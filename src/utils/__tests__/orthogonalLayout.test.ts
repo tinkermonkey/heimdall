@@ -1,5 +1,6 @@
 import { describe, it, expect } from 'vitest'
 import { orthogonalLayout, rowPairCrossings } from '../orthogonalLayout'
+import { drawingScore } from '../orthogonalRefine'
 import type { LayoutNode, LayoutEdge } from '../graphLayout'
 import type { Point } from '../graph'
 
@@ -410,8 +411,10 @@ describe('orthogonalLayout channel router (graphs the lattice router cannot rout
 
 describe('orthogonalLayout golden output', () => {
   // FNV-1a over the serialized positions and routes: any change to placement or routing changes
-  // it. The values are main's output before the speed-ups (80ba9ed), which these must keep; update
-  // them only for an intended layout change, and say so in the commit.
+  // it. The first three are main's layered output before the speed-ups (80ba9ed), with the grid
+  // refinement off (`refine: false`), so they keep pinning the layering itself; the refined ones
+  // below are the default output since the placement run (2026-11-06). Update them only for an
+  // intended layout change, and say so in the commit.
   const fingerprint = (r: { positions: Map<string, Point>; routes: Point[][] }) => {
     const s = JSON.stringify([[...r.positions], r.routes])
     let h = 0x811c9dc5
@@ -420,7 +423,7 @@ describe('orthogonalLayout golden output', () => {
   }
   it('keeps the tree layout', () => {
     const { nodes, edges } = tree()
-    const r = orthogonalLayout(nodes, edges)
+    const r = orthogonalLayout(nodes, edges, { refine: false })
     expect(fingerprint(r)).toBe('5fc510dc')
     expect([r.stats.rows, r.stats.cols]).toEqual([4, 5])
   })
@@ -428,15 +431,163 @@ describe('orthogonalLayout golden output', () => {
     const top = Array.from({ length: 13 }, (_, i) => `t${i}`), bot = Array.from({ length: 11 }, (_, i) => `b${i}`)
     const links = [[0, 7], [0, 5], [1, 3], [1, 9], [2, 0], [2, 10], [3, 6], [4, 9], [5, 4], [5, 0], [6, 10], [6, 5], [7, 1], [7, 9], [8, 7], [8, 0], [9, 0], [10, 5], [10, 3], [11, 5], [11, 4], [12, 10]]
     const edges: LayoutEdge[] = [...top.map(t => ({ source: 'hub', target: t })), ...links.map(([a, b]) => ({ source: top[a], target: bot[b] }))]
-    const r = orthogonalLayout(nodesOf(['hub', ...top, ...bot]), edges)
+    const r = orthogonalLayout(nodesOf(['hub', ...top, ...bot]), edges, { refine: false })
     expect(fingerprint(r)).toBe('8ba7cb03')
     expect([r.stats.rows, r.stats.cols]).toEqual([6, 9])
   })
   it('keeps a layout with more than 64 root candidates (the cap decides which are ordered)', () => {
     const ids = Array.from({ length: 82 }, (_, i) => `c${String(i).padStart(2, '0')}`)
-    const r = orthogonalLayout(nodesOf(ids), [...chain(ids), { source: 'c47', target: 'c33' }])
+    const r = orthogonalLayout(nodesOf(ids), [...chain(ids), { source: 'c47', target: 'c33' }], { refine: false })
     expect(fingerprint(r)).toBe('1a285006')
     expect([r.stats.rows, r.stats.cols]).toEqual([42, 2])
+  })
+})
+
+describe('orthogonalLayout grid refinement (placement run, 2026-11-06)', () => {
+  const fp = (r: { positions: Map<string, Point>; routes: Point[][] }) => JSON.stringify([[...r.positions], r.routes])
+  const bendsOf = (routes: Point[][]) => routes.reduce((s, pl) => s + pl.length - 2, 0)
+  const cellOf = (r: { positions: Map<string, Point>; cell: { w: number; h: number }; origin: Point }, id: string) =>
+    ({ c: Math.round((r.positions.get(id)!.x - r.origin.x) / r.cell.w), r: Math.round((r.positions.get(id)!.y - r.origin.y) / r.cell.h) })
+  // A score of the routed drawing, the one the candidates are compared by.
+  const scoreOf = (r: ReturnType<typeof orthogonalLayout>, ids: string[], edges: LayoutEdge[]) => {
+    const at = new Map(ids.map((id, i) => [id, i]))
+    const ends = edges.map(e => (at.has(e.source) && at.has(e.target) && e.source !== e.target ? [at.get(e.source)!, at.get(e.target)!] as [number, number] : null))
+    const col = Int32Array.from(ids.map(id => cellOf(r, id).c)), row = Int32Array.from(ids.map(id => cellOf(r, id).r))
+    return drawingScore(r.routes, ends, col, row, r.cell.w, r.cell.h)
+  }
+  // Sparse graphs with leaves (the DR layers' shape: about one edge per node, a few hubs).
+  const leafy = (seed: number) => {
+    let x = seed >>> 0
+    const rnd = () => { x = (Math.imul(x, 1664525) + 1013904223) >>> 0; return x / 2 ** 32 }
+    const n = 12 + Math.floor(rnd() * 30)
+    const ids = Array.from({ length: n }, (_, i) => `v${String(i).padStart(2, '0')}`)
+    const edges: LayoutEdge[] = ids.slice(1).map((id, i) => ({ source: ids[Math.floor(rnd() * rnd() * (i + 1))], target: id }))
+    for (let k = 0; k < Math.floor(n / 6); k++) {
+      const a = ids[Math.floor(rnd() * n)], b = ids[Math.floor(rnd() * n)]
+      if (a !== b) edges.push({ source: a, target: b })
+    }
+    return { nodes: nodesOf(ids), edges, ids }
+  }
+
+  it('puts a hub\'s leaves beside it, so every edge of a star of four is straight', () => {
+    const ids = ['hub', 'l1', 'l2', 'l3', 'l4']
+    const edges = ['l1', 'l2', 'l3', 'l4'].map(l => ({ source: 'hub', target: l }))
+    const layered = orthogonalLayout(nodesOf(ids), edges, { refine: false })
+    const refined = orthogonalLayout(nodesOf(ids), edges)
+    expect(bendsOf(layered.routes)).toBeGreaterThan(0)
+    expect(bendsOf(refined.routes)).toBe(0)
+    expect(refined.stats.fallbackRoutes).toBe(0)
+    expect(boxOverlaps(nodesOf(ids), refined.positions)).toBe(0)
+  })
+
+  it('never gives a drawing that scores worse than the layered placement, and routes as cleanly', () => {
+    let better = 0
+    for (let seed = 1; seed <= 24; seed++) {
+      const { nodes, edges, ids } = leafy(seed)
+      const layered = orthogonalLayout(nodes, edges, { refine: false })
+      const refined = orthogonalLayout(nodes, edges)
+      expect(refined.stats.fallbackRoutes).toBeLessThanOrEqual(layered.stats.fallbackRoutes)
+      expect(throughNode(nodes, edges, refined.positions, refined.routes, 10)).toBeLessThanOrEqual(throughNode(nodes, edges, layered.positions, layered.routes, 10))
+      expect(boxOverlaps(nodes, refined.positions)).toBe(0)
+      expect(sharedSegments(refined.routes)).toBeLessThanOrEqual(sharedSegments(layered.routes))
+      if (refined.stats.router === 'lattice' && layered.stats.router === 'lattice' && layered.stats.fallbackRoutes === 0) {
+        const a = scoreOf(layered, ids, edges), b = scoreOf(refined, ids, edges)
+        expect(b).toBeLessThanOrEqual(a + 1e-9)
+        if (b < a - 1e-9) better++
+      }
+    }
+    // The refinement is not a no-op: most of these sparse graphs draw better.
+    expect(better).toBeGreaterThan(12)
+  }, 30_000)
+
+  it('keeps structural children strictly below their parents', () => {
+    const { nodes, edges } = tree()
+    const flagged = edges.map((e, i) => ({ ...e, structural: i < 9 }))
+    const r = orthogonalLayout(nodes, flagged)
+    for (const e of flagged) if (e.structural) expect(cellOf(r, e.target).r).toBeGreaterThan(cellOf(r, e.source).r)
+    expect(r.stats.fallbackRoutes).toBe(0)
+  })
+
+  it('is deterministic', () => {
+    for (const seed of [3, 17, 29]) {
+      const { nodes, edges } = leafy(seed)
+      expect(fp(orthogonalLayout(nodes, edges))).toBe(fp(orthogonalLayout(nodes, edges)))
+    }
+  })
+
+  it('keeps every cell and route when re-run on its own output, as a sketch or with every node pinned', () => {
+    for (const seed of [5, 11, 23]) {
+      const { nodes, edges } = leafy(seed)
+      const first = orthogonalLayout(nodes, edges)
+      for (const pinned of [false, true]) {
+        const again = orthogonalLayout(nodes.map(nd => ({ ...nd, ...first.positions.get(nd.id)!, pinned })), edges)
+        expect(again.stats.sketch).toBe(true)
+        expect(fp(again)).toBe(fp(first))
+      }
+    }
+  })
+
+  it('survives a one-node drag with every node pinned: the dragged node lands on its cell, nothing else moves', () => {
+    const { nodes, edges } = leafy(7)
+    const first = orthogonalLayout(nodes, edges)
+    const dragged = nodes[4].id
+    const p = first.positions.get(dragged)!
+    // Drop it three cells right of everything, between grid lines.
+    const maxX = Math.max(...[...first.positions.values()].map(q => q.x))
+    const drop = { x: maxX + 3 * first.cell.w + 7, y: p.y - 5 }
+    const moved = orthogonalLayout(nodes.map(nd => ({ ...nd, ...(nd.id === dragged ? drop : first.positions.get(nd.id)!), pinned: true })), edges)
+    for (const nd of nodes) if (nd.id !== dragged) expect(moved.positions.get(nd.id)).toEqual(first.positions.get(nd.id))
+    const q = moved.positions.get(dragged)!
+    expect(Math.abs(q.x - drop.x)).toBeLessThanOrEqual(moved.cell.w / 2)
+    expect(Math.abs(q.y - drop.y)).toBeLessThanOrEqual(moved.cell.h / 2)
+    expect(boxOverlaps(nodes, moved.positions)).toBe(0)
+    expect(moved.stats.fallbackRoutes).toBe(0)
+  })
+
+  it('holds a single pin on a refined cold layout and keeps the rest on the grid', () => {
+    const { nodes, edges } = leafy(13)
+    const pin = { x: 333, y: -77 }
+    const r = orthogonalLayout(nodes.map((nd, i) => (i === 2 ? { ...nd, ...pin, pinned: true } : { ...nd, x: NaN, y: NaN })), edges)
+    expect(r.positions.get(nodes[2].id)).toEqual(pin)
+    for (const q of r.positions.values()) {
+      expect(Math.abs((q.x - r.origin.x) / r.cell.w - Math.round((q.x - r.origin.x) / r.cell.w))).toBeLessThan(1e-9)
+      expect(Math.abs((q.y - r.origin.y) / r.cell.h - Math.round((q.y - r.origin.y) / r.cell.h))).toBeLessThan(1e-9)
+    }
+    expect(boxOverlaps(nodes, r.positions)).toBe(0)
+  })
+
+  it('leaves the layered placement alone with refine: false, busTreeEdges, view fans, or above 150 edges', () => {
+    const { nodes, edges } = leafy(9)
+    expect(fp(orthogonalLayout(nodes, edges, { refine: false }))).not.toBe(fp(orthogonalLayout(nodes, edges)))
+    const big = hubGraph(160, 200, 7)
+    expect(fp(orthogonalLayout(big.nodes, big.edges, { refine: false }))).toBe(fp(orthogonalLayout(big.nodes, big.edges)))
+    const ids = ['home', 'settings', 'v_table', 'v_chart', 'v_form']
+    const fan = [
+      { source: 'home', target: 'settings', structural: true },
+      { source: 'home', target: 'v_table', structural: true }, { source: 'home', target: 'v_chart', structural: true },
+      { source: 'settings', target: 'v_form', structural: true },
+    ]
+    const opts = { isPageNode: (id: string) => !id.startsWith('v_') }
+    expect(fp(orthogonalLayout(nodesOf(ids), fan, { ...opts, refine: false }))).toBe(fp(orthogonalLayout(nodesOf(ids), fan, opts)))
+  })
+})
+
+describe('orthogonalLayout refined golden output', () => {
+  const fingerprint = (r: { positions: Map<string, Point>; routes: Point[][] }) => {
+    const s = JSON.stringify([[...r.positions], r.routes])
+    let h = 0x811c9dc5
+    for (let i = 0; i < s.length; i++) { h ^= s.charCodeAt(i); h = Math.imul(h, 0x01000193) >>> 0 }
+    return h.toString(16).padStart(8, '0')
+  }
+  it('keeps the refined tree layout', () => {
+    const { nodes, edges } = tree()
+    expect(fingerprint(orthogonalLayout(nodes, edges))).toBe('7b6c6652')
+  })
+  it('keeps the refined layout of a hub with leaves and cycles', () => {
+    const top = Array.from({ length: 13 }, (_, i) => `t${i}`), bot = Array.from({ length: 11 }, (_, i) => `b${i}`)
+    const links = [[0, 7], [0, 5], [1, 3], [1, 9], [2, 0], [2, 10], [3, 6], [4, 9], [5, 4], [5, 0], [6, 10], [6, 5], [7, 1], [7, 9], [8, 7], [8, 0], [9, 0], [10, 5], [10, 3], [11, 5], [11, 4], [12, 10]]
+    const edges: LayoutEdge[] = [...top.map(t => ({ source: 'hub', target: t })), ...links.map(([a, b]) => ({ source: top[a], target: bot[b] }))]
+    expect(fingerprint(orthogonalLayout(nodesOf(['hub', ...top, ...bot]), edges))).toBe('180d0cc1')
   })
 })
 
