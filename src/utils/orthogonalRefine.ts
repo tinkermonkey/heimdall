@@ -26,6 +26,11 @@ export interface RefineInput {
   n: number
   /** Undirected simple edges between local nodes, each once. */
   edges: Array<[number, number]>
+  /** How many input edges each pair carries (parallel and bidirectional edges); default 1. */
+  weight?: number[]
+  /** Node box sizes (px), for the gap a straight edge between adjacent cells leaves its label. */
+  width?: number[]
+  height?: number[]
   /** Initial cells (mutated in place). */
   col: Int32Array
   row: Int32Array
@@ -45,6 +50,25 @@ const CROSSING_WEIGHT = 3
 const BEND_WEIGHT = 1
 const LENGTH_WEIGHT = 0.3
 const FIT_WEIGHT = 6
+// A pair carrying several edges (a bidirectional pair, parallel predicates) drawn between adjacent
+// cells leaves one short gap for all their labels (review of prototype 1: the exemplar's
+// DataConfig/ErrorConfig pair). Each extra edge of such a pair costs this much.
+const CROWD_WEIGHT = 1.5
+// Side by side the gap is a card-width short of a label already (84 px for equal cards): a pair with
+// several edges there stacks unreadable labels, so it costs this much per extra edge instead.
+const CROWD_WEIGHT_H = 6
+// Candidate cells are generated around the node and at most this many of its neighbours (a hub's
+// hundred leaves would otherwise make thousands of candidates).
+const MAX_SEED_NEIGHBOURS = 12
+// Label room. GraphCanvas centres an edge's label pill on one of its straight segments. On a
+// horizontal segment the pill's width must fit (a 13-character predicate: 6.2 px a character + 14,
+// about 96 px); on a vertical one only its height (LABEL_RUN_V). An edge with no segment long
+// enough costs LABEL_WEIGHT in drawingScore; in the refinement a straight edge between horizontally
+// adjacent cards whose gap is under LABEL_RUN costs PROXY_LABEL_WEIGHT.
+const LABEL_RUN = 96
+const LABEL_RUN_V = 32
+const LABEL_WEIGHT = 0.5
+const PROXY_LABEL_WEIGHT = 1
 // GraphCanvas's fit-to-view target (the harness renders at 1280 x 800).
 const VIEW_W = 1280
 const VIEW_H = 800
@@ -52,14 +76,15 @@ const MAX_PASSES = 12
 // Candidate cells: within this Chebyshev distance of the node's own cell or a neighbour's.
 const REACH = 2
 // Work bound (edge-proxy evaluations): about 1,300 candidate moves on a 50-edge component, 100 ms.
-const WORK_LIMIT = 400_000
+export const WORK_LIMIT = 400_000
 
 type Seg = [number, number, number, number]
-interface Proxy { bends: number; len: number; segs: Seg[] }
+interface Proxy { bends: number; len: number; segs: Seg[]; x0?: number; x1?: number; y0?: number; y1?: number }
 
 export function refineGrid(inp: RefineInput, workLimit = WORK_LIMIT): { moves: number; work: number; score: number; crossings: number; bends: number } {
   const { n, edges, col, row, structural, cw, ch } = inp
   const E = edges.length
+  const w = inp.weight ?? edges.map(() => 1)
   if (n < 3 || E < 2) return { moves: 0, work: 0, score: 0, crossings: 0, bends: 0 }
   const OFF = 1 << 12
   const key = (c: number, r: number) => (c + OFF) * (OFF * 2) + (r + OFF)
@@ -84,7 +109,15 @@ export function refineGrid(inp: RefineInput, workLimit = WORK_LIMIT): { moves: n
     for (let r = lo + 1; r < hi; r++) if (!empty(c, r)) return false
     return true
   }
+  // Each proxy carries its bounding box, so crossing tests can skip far-apart pairs.
   const proxyOf = (a: number, b: number): Proxy => {
+    const p = proxyRaw(a, b)
+    let x0 = Infinity, x1 = -Infinity, y0 = Infinity, y1 = -Infinity
+    for (const sg of p.segs) { x0 = Math.min(x0, sg[0], sg[2]); x1 = Math.max(x1, sg[0], sg[2]); y0 = Math.min(y0, sg[1], sg[3]); y1 = Math.max(y1, sg[1], sg[3]) }
+    p.x0 = x0; p.x1 = x1; p.y0 = y0; p.y1 = y1
+    return p
+  }
+  function proxyRaw(a: number, b: number): Proxy {
     const c1 = col[a], r1 = row[a], c2 = col[b], r2 = row[b]
     const dc = Math.abs(c2 - c1), dr = Math.abs(r2 - r1)
     if (r1 === r2) {
@@ -112,6 +145,8 @@ export function refineGrid(inp: RefineInput, workLimit = WORK_LIMIT): { moves: n
     return { bends: 3, len: dc + dr + 1, segs: [[c1, r1, c1, y0], [c1, y0, x, y0], [x, y0, x, r2], [x, r2, c2, r2]] }
   }
   const crosses = (s: Seg, t: Seg): boolean => {
+    // Bounding boxes first: most pairs are far apart.
+    if (Math.max(s[0], s[2]) < Math.min(t[0], t[2]) || Math.max(t[0], t[2]) < Math.min(s[0], s[2]) || Math.max(s[1], s[3]) < Math.min(t[1], t[3]) || Math.max(t[1], t[3]) < Math.min(s[1], s[3])) return false
     const sh = s[1] === s[3], th = t[1] === t[3]
     if (sh === th) return false
     const h = sh ? s : t, v = sh ? t : s
@@ -120,12 +155,14 @@ export function refineGrid(inp: RefineInput, workLimit = WORK_LIMIT): { moves: n
     return vx > hx0 + 1e-9 && vx < hx1 - 1e-9 && hy > vy0 + 1e-9 && hy < vy1 - 1e-9
   }
   const pairCross = (p: Proxy, q: Proxy): number => {
+    if (p.x1! < q.x0! || q.x1! < p.x0! || p.y1! < q.y0! || q.y1! < p.y0!) return 0
     let k = 0
     for (const s of p.segs) for (const t of q.segs) if (crosses(s, t)) k++
     return k
   }
+  const endA = Int32Array.from(edges.map(e => e[0])), endB = Int32Array.from(edges.map(e => e[1]))
   const sharesEnd = (i: number, j: number) => {
-    const [a, b] = edges[i], [c, d] = edges[j]
+    const a = endA[i], b = endB[i], c = endA[j], d = endB[j]
     return a === c || a === d || b === c || b === d
   }
 
@@ -136,29 +173,54 @@ export function refineGrid(inp: RefineInput, workLimit = WORK_LIMIT): { moves: n
     return { c0, c1, r0, r1 }
   }
   const fitOf = () => { const b = bbox(); return FIT_WEIGHT * Math.max(((b.c1 - b.c0 + 1) * cw) / VIEW_W, ((b.r1 - b.r0 + 1) * ch) / VIEW_H) }
-  const edgeCost = (p: Proxy) => BEND_WEIGHT * p.bends + LENGTH_WEIGHT * p.len
+  // A straight edge between adjacent cells is drawn across the gap between the two cards; when that
+  // gap is shorter than a label (LABEL_RUN) the label has no room (review of prototype 1).
+  const gapOf = (k: number) => {
+    const [a, b] = edges[k]
+    return row[a] === row[b] ? cw - ((inp.width?.[a] ?? 0) + (inp.width?.[b] ?? 0)) / 2 : Infinity
+  }
+  const edgeCost = (p: Proxy, k: number) => w[k] * (BEND_WEIGHT * p.bends + LENGTH_WEIGHT * p.len) +
+    (p.len === 1 ? (w[k] > 1 ? (edges[k] && row[edges[k][0]] === row[edges[k][1]] ? CROWD_WEIGHT_H : CROWD_WEIGHT) * (w[k] - 1) : 0) + (p.bends === 0 && gapOf(k) < LABEL_RUN ? PROXY_LABEL_WEIGHT * w[k] : 0) : 0)
 
   let work = 0
   // Score change of the current (already applied) cell change against `proxies`, the routes before it.
-  const delta = (): { d: number; next: Proxy[] } => {
-    const next = edges.map(([a, b]) => proxyOf(a, b))
-    work += E
+  // A proxy route only reads cells inside its ends' bounding box (grown by one), so after moving
+  // nodes between cells (cells) only incident edges and edges whose box holds one of those cells
+  // can change; the others keep their proxy.
+  const isMoved = new Uint8Array(n), mark = new Int32Array(E).fill(-1)
+  const nextOf: Array<Proxy | null> = new Array(E).fill(null)
+  let stamp = 0
+  const delta = (moved: number[], cA: number, rA: number, cB: number, rB: number): { d: number; upd: Array<[number, Proxy]> } => {
+    stamp++
+    for (const v of moved) isMoved[v] = 1
     const changed: number[] = []
     for (let k = 0; k < E; k++) {
-      const p = proxies[k], q = next[k]
-      if (p.segs.length !== q.segs.length || p.segs.some((s, i) => s[0] !== q.segs[i][0] || s[1] !== q.segs[i][1] || s[2] !== q.segs[i][2] || s[3] !== q.segs[i][3])) changed.push(k)
+      const a = endA[k], b = endB[k]
+      if (!isMoved[a] && !isMoved[b]) {
+        const ca = col[a], cb = col[b], ra = row[a], rb = row[b]
+        const c0 = (ca < cb ? ca : cb) - 1, c1 = (ca > cb ? ca : cb) + 1, r0 = (ra < rb ? ra : rb) - 1, r1 = (ra > rb ? ra : rb) + 1
+        if (!((cA >= c0 && cA <= c1 && rA >= r0 && rA <= r1) || (cB >= c0 && cB <= c1 && rB >= r0 && rB <= r1))) continue
+      }
+      work++
+      const q = proxyOf(a, b), p = proxies[k]
+      if (p.segs.length !== q.segs.length || p.segs.some((s, i) => s[0] !== q.segs[i][0] || s[1] !== q.segs[i][1] || s[2] !== q.segs[i][2] || s[3] !== q.segs[i][3])) {
+        changed.push(k); mark[k] = stamp; nextOf[k] = q
+      }
     }
+    for (const v of moved) isMoved[v] = 0
     let d = 0
-    const isChanged = new Uint8Array(E)
-    for (const k of changed) { isChanged[k] = 1; d += edgeCost(next[k]) - edgeCost(proxies[k]) }
+    for (const k of changed) d += edgeCost(nextOf[k]!, k) - edgeCost(proxies[k], k)
     for (const k of changed) {
+      const qk = nextOf[k]!, pk = proxies[k]
       for (let j = 0; j < E; j++) {
-        if (j === k || (isChanged[j] && j < k) || sharesEnd(k, j)) continue
-        d += CROSSING_WEIGHT * (pairCross(next[k], next[j]) - pairCross(proxies[k], proxies[j]))
+        if (j === k || sharesEnd(k, j)) continue
+        const jc = mark[j] === stamp
+        if (jc && j < k) continue
+        d += CROSSING_WEIGHT * w[k] * w[j] * (pairCross(qk, jc ? nextOf[j]! : proxies[j]) - pairCross(pk, proxies[j]))
       }
       work += E
     }
-    return { d, next }
+    return { d, upd: changed.map(k => [k, nextOf[k]!] as [number, Proxy]) }
   }
   const rowsOk = (i: number) => {
     for (const p of parentsOf[i]) if (row[i] <= row[p]) return false
@@ -174,7 +236,7 @@ export function refineGrid(inp: RefineInput, workLimit = WORK_LIMIT): { moves: n
       // Candidate cells: near a neighbour (or the node itself), inside the bbox grown by one.
       const cand = new Set<number>()
       const cells: Array<[number, number]> = []
-      for (const v of [i, ...nbrs[i]]) {
+      for (const v of [i, ...nbrs[i].slice(0, MAX_SEED_NEIGHBOURS)]) {
         for (let dc = -REACH; dc <= REACH; dc++) for (let dr = -REACH; dr <= REACH; dr++) {
           const c = col[v] + dc, r = row[v] + dr
           if (c < b.c0 - 1 || c > b.c1 + 1 || r < b.r0 - 1 || r > b.r1 + 1) continue
@@ -186,18 +248,19 @@ export function refineGrid(inp: RefineInput, workLimit = WORK_LIMIT): { moves: n
       }
       cells.sort((p, q) => p[1] - q[1] || p[0] - q[0])
       const fit0 = fitOf()
-      let best: { d: number; c: number; r: number; next: Proxy[] } | null = null
+      let best: { d: number; c: number; r: number; upd: Array<[number, Proxy]> } | null = null
       const ci = col[i], ri = row[i]
       for (const [c, r] of cells) {
+        if (work >= workLimit) break
         const other = occ.get(key(c, r))
         // apply
         occ.delete(key(ci, ri))
         if (other !== undefined) { col[other] = ci; row[other] = ri; occ.set(key(ci, ri), other) }
         col[i] = c; row[i] = r; occ.set(key(c, r), i)
         if (rowsOk(i) && (other === undefined || rowsOk(other))) {
-          const { d, next } = delta()
+          const { d, upd } = delta(other === undefined ? [i] : [i, other], ci, ri, c, r)
           const dd = d + fitOf() - fit0
-          if (dd < -1e-9 && (!best || dd < best.d - 1e-9)) best = { d: dd, c, r, next }
+          if (dd < -1e-9 && (!best || dd < best.d - 1e-9)) best = { d: dd, c, r, upd }
         }
         // revert
         occ.delete(key(c, r))
@@ -210,7 +273,7 @@ export function refineGrid(inp: RefineInput, workLimit = WORK_LIMIT): { moves: n
         occ.delete(key(ci, ri))
         if (other !== undefined) { col[other] = ci; row[other] = ri; occ.set(key(ci, ri), other) }
         col[i] = best.c; row[i] = best.r; occ.set(key(best.c, best.r), i)
-        proxies = best.next
+        for (const [k, q] of best.upd) proxies[k] = q
         moves++; improved = true
       }
     }
@@ -225,8 +288,8 @@ export function refineGrid(inp: RefineInput, workLimit = WORK_LIMIT): { moves: n
   proxies = edges.map(([a, b]) => proxyOf(a, b))
   let score = fitOf(), crossings = 0, bends = 0
   for (let k = 0; k < E; k++) {
-    score += edgeCost(proxies[k]); bends += proxies[k].bends
-    for (let j = k + 1; j < E; j++) if (!sharesEnd(k, j)) crossings += pairCross(proxies[k], proxies[j])
+    score += edgeCost(proxies[k], k); bends += proxies[k].bends
+    for (let j = k + 1; j < E; j++) if (!sharesEnd(k, j)) crossings += w[k] * w[j] * pairCross(proxies[k], proxies[j])
   }
   score += CROSSING_WEIGHT * crossings
   return { moves, work, score, crossings, bends }
@@ -237,12 +300,16 @@ export function refineGrid(inp: RefineInput, workLimit = WORK_LIMIT): { moves: n
  * grid snapping). SMACOF stress majorization on graph distances, started from the layered cells,
  * rotated to its principal axes, stretched so the grid it snaps to fills the viewport at the base
  * pitch (about OCCUPANCY of the cells used), then snapped to cells: hubs first, collisions to the
- * nearest free cell. Structural children are then pushed below their parents.
+ * nearest free cell. Structural children are then pushed below their parents. Returns false (and
+ * leaves the cells alone) for a near one-dimensional drawing, a chain or a long path, whose minor axis
+ * the stretch would blow up into scatter (review of prototype 1).
  */
 const OCCUPANCY = 0.4
-export function stressSeed(inp: RefineInput): void {
+// Minor-axis spread / major-axis spread below which the stress drawing counts as one-dimensional.
+const MIN_SEED_ASPECT = 0.25
+export function stressSeed(inp: RefineInput, occupancy = OCCUPANCY): boolean {
   const { n, edges, col, row, structural, cw, ch } = inp
-  if (n < 3) return
+  if (n < 3) return false
   const nb: number[][] = Array.from({ length: n }, () => [])
   for (const [a, b] of edges) { nb[a].push(b); nb[b].push(a) }
   // All-pairs hop distances (the component is connected).
@@ -283,11 +350,12 @@ export function stressSeed(inp: RefineInput): void {
   const U = new Float64Array(n), V = new Float64Array(n) // U: major axis, V: minor
   for (let i = 0; i < n; i++) { const dx = X[i] - mx, dy = Y[i] - my; U[i] = dx * cos + dy * sin; V[i] = -dx * sin + dy * cos }
   // Target grid in cells: balanced fit (cols*cw/VIEW_W = rows*ch/VIEW_H), n / OCCUPANCY cells.
-  const cells = n / OCCUPANCY
+  const cells = n / occupancy
   const ratio = (VIEW_W / cw) / (VIEW_H / ch) // cols / rows
   const C = Math.max(1, Math.sqrt(cells * ratio)), Rn = Math.max(1, cells / C)
   const spread = (a: Float64Array) => { let lo = Infinity, hi = -Infinity; for (const v of a) { lo = Math.min(lo, v); hi = Math.max(hi, v) } return { lo, hi: hi - lo || 1 } }
   const su = spread(U), sv = spread(V)
+  if (sv.hi < MIN_SEED_ASPECT * su.hi) return false
   const longIsCols = C >= Rn
   const gx = longIsCols ? U : V, gy = longIsCols ? V : U
   const sgx = longIsCols ? su : sv, sgy = longIsCols ? sv : su
@@ -337,6 +405,7 @@ export function stressSeed(inp: RefineInput): void {
   const usedR = [...new Set(Array.from(row))].sort((a, b) => a - b)
   const mc = new Map(usedC.map((c, k) => [c, k])), mr = new Map(usedR.map((r, k) => [r, k]))
   for (let i = 0; i < n; i++) { col[i] = mc.get(col[i])!; row[i] = mr.get(row[i])! }
+  return true
 }
 
 /**
@@ -345,17 +414,30 @@ export function stressSeed(inp: RefineInput): void {
  * whole placement. Routes are merged polylines; dropped edges (null ends) are skipped.
  */
 export function drawingScore(routes: Array<Array<{ x: number; y: number }>>, ends: Array<[number, number] | null>, col: Int32Array, row: Int32Array, cw: number, ch: number): number {
+  return drawingStats(routes, ends, col, row, cw, ch).score
+}
+
+/**
+ * drawingScore's parts, and how many of the vision's per-drawing bars the drawing breaks (item 2:
+ * mean bends <= 1, no edge over 4 bends; item 3: crossings <= max(2, 0.1 per edge)). The candidates
+ * in orthogonalLayout rank by broken bars first, then by score.
+ */
+export function drawingStats(routes: Array<Array<{ x: number; y: number }>>, ends: Array<[number, number] | null>, col: Int32Array, row: Int32Array, cw: number, ch: number): { score: number; crossings: number; bends: number; maxBends: number; barsBroken: number } {
   type S = { e: number; h: boolean; at: number; lo: number; hi: number }
   const hs: S[] = [], vs: S[] = []
-  let bends = 0, len = 0
+  let bends = 0, len = 0, cramped = 0, maxBends = 0, drawn = 0
   routes.forEach((pl, e) => {
     if (!ends[e] || pl.length < 2) return
-    bends += pl.length - 2
+    bends += pl.length - 2; drawn++
+    maxBends = Math.max(maxBends, pl.length - 2)
+    let room = false
     for (let k = 1; k < pl.length; k++) {
       const a = pl[k - 1], b = pl[k]
+      if (Math.abs(a.x - b.x) >= LABEL_RUN || Math.abs(a.y - b.y) >= LABEL_RUN_V) room = true
       if (Math.abs(a.y - b.y) < 0.5) { hs.push({ e, h: true, at: a.y, lo: Math.min(a.x, b.x), hi: Math.max(a.x, b.x) }); len += Math.abs(a.x - b.x) / cw }
       else { vs.push({ e, h: false, at: a.x, lo: Math.min(a.y, b.y), hi: Math.max(a.y, b.y) }); len += Math.abs(a.y - b.y) / ch }
     }
+    if (!room) cramped++
   })
   let crossings = 0
   for (const h of hs) for (const v of vs) {
@@ -365,5 +447,16 @@ export function drawingScore(routes: Array<Array<{ x: number; y: number }>>, end
   let c0 = Infinity, c1 = -Infinity, r0 = Infinity, r1 = -Infinity
   for (let i = 0; i < col.length; i++) { c0 = Math.min(c0, col[i]); c1 = Math.max(c1, col[i]); r0 = Math.min(r0, row[i]); r1 = Math.max(r1, row[i]) }
   const fit = col.length ? Math.max(((c1 - c0 + 1) * cw) / VIEW_W, ((r1 - r0 + 1) * ch) / VIEW_H) : 0
-  return CROSSING_WEIGHT * crossings + BEND_WEIGHT * bends + LENGTH_WEIGHT * len + FIT_WEIGHT * fit
+  // Pairs carrying several edges in adjacent cells (CROWD_WEIGHT): one short gap for all their labels.
+  const pairs = new Map<string, number>()
+  for (const e of ends) if (e) { const k = e[0] < e[1] ? `${e[0]}|${e[1]}` : `${e[1]}|${e[0]}`; pairs.set(k, (pairs.get(k) ?? 0) + 1) }
+  let crowd = 0
+  for (const [k, m] of pairs) {
+    if (m < 2) continue
+    const [a, b] = k.split('|').map(Number)
+    if (Math.abs(col[a] - col[b]) + Math.abs(row[a] - row[b]) === 1) crowd += (row[a] === row[b] ? CROWD_WEIGHT_H / CROWD_WEIGHT : 1) * (m - 1)
+  }
+  const score = CROSSING_WEIGHT * crossings + BEND_WEIGHT * bends + LENGTH_WEIGHT * len + FIT_WEIGHT * fit + CROWD_WEIGHT * crowd + LABEL_WEIGHT * cramped
+  const barsBroken = (drawn && bends / drawn > 1 ? 1 : 0) + (maxBends > 4 ? 1 : 0) + (crossings > Math.max(2, Math.ceil(0.1 * drawn)) ? 1 : 0)
+  return { score, crossings, bends, maxBends, barsBroken }
 }

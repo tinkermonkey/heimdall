@@ -1,6 +1,6 @@
 import { describe, it, expect } from 'vitest'
 import { orthogonalLayout, rowPairCrossings } from '../orthogonalLayout'
-import { drawingScore } from '../orthogonalRefine'
+import { drawingScore, refineGrid, stressSeed, WORK_LIMIT } from '../orthogonalRefine'
 import type { LayoutNode, LayoutEdge } from '../graphLayout'
 import type { Point } from '../graph'
 
@@ -469,13 +469,18 @@ describe('orthogonalLayout grid refinement (placement run, 2026-11-06)', () => {
     return { nodes: nodesOf(ids), edges, ids }
   }
 
-  it('puts a hub\'s leaves beside it, so every edge of a star of four is straight', () => {
+  it('puts a hub\'s leaves in line with it, leaving label room between side-by-side cards', () => {
     const ids = ['hub', 'l1', 'l2', 'l3', 'l4']
     const edges = ['l1', 'l2', 'l3', 'l4'].map(l => ({ source: 'hub', target: l }))
     const layered = orthogonalLayout(nodesOf(ids), edges, { refine: false })
     const refined = orthogonalLayout(nodesOf(ids), edges)
-    expect(bendsOf(layered.routes)).toBeGreaterThan(0)
-    expect(bendsOf(refined.routes)).toBe(0)
+    expect(bendsOf(refined.routes)).toBeLessThan(bendsOf(layered.routes))
+    expect(bendsOf(refined.routes)).toBeLessThanOrEqual(1)
+    // Two equal cards side by side leave an 84 px gap, too short for a label: no leaf is there.
+    for (const l of ['l1', 'l2', 'l3', 'l4']) {
+      const h = cellOf(refined, 'hub'), c = cellOf(refined, l)
+      expect(c.r === h.r && Math.abs(c.c - h.c) === 1).toBe(false)
+    }
     expect(refined.stats.fallbackRoutes).toBe(0)
     expect(boxOverlaps(nodesOf(ids), refined.positions)).toBe(0)
   })
@@ -572,6 +577,54 @@ describe('orthogonalLayout grid refinement (placement run, 2026-11-06)', () => {
   })
 })
 
+describe('orthogonalLayout grid refinement bounds (review of prototype 1)', () => {
+  const starInput = (k: number) => ({
+    n: k + 1, edges: Array.from({ length: k }, (_, i) => [0, i + 1] as [number, number]),
+    col: Int32Array.from({ length: k + 1 }, (_, i) => (i === 0 ? Math.floor(k / 2) : i - 1)), row: Int32Array.from({ length: k + 1 }, (_, i) => (i === 0 ? 0 : 1)),
+    structural: [] as Array<[number, number]>, cw: 222, ch: 114,
+  })
+  it('keeps the refinement within twice its work bound on a 149-leaf star and on K2,74', () => {
+    expect(refineGrid(starInput(149)).work).toBeLessThanOrEqual(2 * WORK_LIMIT)
+    const edges: Array<[number, number]> = []
+    for (let j = 2; j < 76; j++) { edges.push([0, j]); edges.push([1, j]) }
+    const col = Int32Array.from({ length: 76 }, (_, i) => (i < 2 ? 30 + 10 * i : i - 2)), row = Int32Array.from({ length: 76 }, (_, i) => (i < 2 ? 0 : 1))
+    expect(refineGrid({ n: 76, edges, col, row, structural: [], cw: 222, ch: 114 }).work).toBeLessThanOrEqual(2 * WORK_LIMIT)
+  })
+  it('does not stress-seed a chain (its minor axis would scatter it)', () => {
+    const n = 40
+    const inp = { n, edges: Array.from({ length: n - 1 }, (_, i) => [i, i + 1] as [number, number]), col: new Int32Array(n), row: Int32Array.from({ length: n }, (_, i) => i), structural: [] as Array<[number, number]>, cw: 222, ch: 114 }
+    expect(stressSeed(inp)).toBe(false)
+    expect(Array.from(inp.row)).toEqual(Array.from({ length: n }, (_, i) => i))
+  })
+  it('does not put a pair carrying two edges in horizontally adjacent cells', () => {
+    for (const seed of [2, 4, 6, 8]) {
+      let x = seed
+      const rnd = () => { x = (Math.imul(x, 1664525) + 1013904223) >>> 0; return x / 2 ** 32 }
+      const ids = Array.from({ length: 16 }, (_, i) => `p${i}`)
+      const edges: LayoutEdge[] = ids.slice(1).map((id, i) => ({ source: ids[Math.floor(rnd() * (i + 1))], target: id }))
+      for (const e of edges.slice(0, 6)) edges.push({ source: e.target, target: e.source })
+      const r = orthogonalLayout(nodesOf(ids), edges)
+      const cellOf = (id: string) => ({ c: Math.round((r.positions.get(id)!.x - r.origin.x) / r.cell.w), r: Math.round((r.positions.get(id)!.y - r.origin.y) / r.cell.h) })
+      for (const e of edges.slice(0, 6)) {
+        const a = cellOf(e.source), b = cellOf(e.target)
+        expect(a.r === b.r && Math.abs(a.c - b.c) === 1).toBe(false)
+      }
+    }
+  })
+  it('reproduces the base placement exactly with refine: false on a graph of two components', () => {
+    const fingerprint = (r: { positions: Map<string, Point>; routes: Point[][] }) => {
+      const s = JSON.stringify([[...r.positions], r.routes])
+      let h = 0x811c9dc5
+      for (let i = 0; i < s.length; i++) { h ^= s.charCodeAt(i); h = Math.imul(h, 0x01000193) >>> 0 }
+      return h.toString(16).padStart(8, '0')
+    }
+    const ids = ['a', 'b', 'c', 'd', 'e', 'f', 'g', 'h', 'i', 'j', 'k', 'x', 'y']
+    const edges = [['a', 'b'], ['a', 'c'], ['a', 'd'], ['b', 'e'], ['c', 'e'], ['f', 'g'], ['f', 'h'], ['f', 'i'], ['g', 'j'], ['i', 'k'], ['k', 'j']].map(([source, target]) => ({ source, target }))
+    // edae847's output (before the refinement existed) on the same input.
+    expect(fingerprint(orthogonalLayout(nodesOf(ids), edges, { refine: false }))).toBe('e444ed60')
+  })
+})
+
 describe('orthogonalLayout refined golden output', () => {
   const fingerprint = (r: { positions: Map<string, Point>; routes: Point[][] }) => {
     const s = JSON.stringify([[...r.positions], r.routes])
@@ -581,13 +634,13 @@ describe('orthogonalLayout refined golden output', () => {
   }
   it('keeps the refined tree layout', () => {
     const { nodes, edges } = tree()
-    expect(fingerprint(orthogonalLayout(nodes, edges))).toBe('7b6c6652')
+    expect(fingerprint(orthogonalLayout(nodes, edges))).toBe('5932fc8c')
   })
   it('keeps the refined layout of a hub with leaves and cycles', () => {
     const top = Array.from({ length: 13 }, (_, i) => `t${i}`), bot = Array.from({ length: 11 }, (_, i) => `b${i}`)
     const links = [[0, 7], [0, 5], [1, 3], [1, 9], [2, 0], [2, 10], [3, 6], [4, 9], [5, 4], [5, 0], [6, 10], [6, 5], [7, 1], [7, 9], [8, 7], [8, 0], [9, 0], [10, 5], [10, 3], [11, 5], [11, 4], [12, 10]]
     const edges: LayoutEdge[] = [...top.map(t => ({ source: 'hub', target: t })), ...links.map(([a, b]) => ({ source: top[a], target: bot[b] }))]
-    expect(fingerprint(orthogonalLayout(nodesOf(['hub', ...top, ...bot]), edges))).toBe('180d0cc1')
+    expect(fingerprint(orthogonalLayout(nodesOf(['hub', ...top, ...bot]), edges))).toBe('1a41be3c')
   })
 })
 
