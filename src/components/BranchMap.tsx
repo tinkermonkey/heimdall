@@ -415,8 +415,9 @@ export const BranchMap = React.forwardRef<HTMLDivElement, BranchMapProps>(
     }, [frame, zoomTo, panTo])
 
     // `initialView: 'fit'`: fit once there is a frame and a measured container, again when the set
-    // of groups changes, and again when the label measure changes (web fonts loading moves the
-    // frame before anyone has touched the map). Not on expand or collapse, which move the frame
+    // of groups changes, and again when the canvas label measure is re-made (web fonts loading moves the
+    // frame before anyone has touched the map; a `measureText` prop is not tracked, since an
+    // inline one is a new function every render). Not on expand or collapse, which move the frame
     // on purpose. The ResizeObserver covers a container that is not measured at mount, and the
     // fit that follows entering fullscreen once the container has its new size.
     const groupsKey = scene.groups.map((g) => g.id).join('\u0000')
@@ -425,8 +426,8 @@ export const BranchMap = React.forwardRef<HTMLDivElement, BranchMapProps>(
     const settle = () => {
       if (initialView !== 'fit') return
       const f = fitted.current
-      if (f && f.groupsKey === groupsKey && f.measure === measure) return
-      if (fit()) fitted.current = { groupsKey, measure }
+      if (f && f.groupsKey === groupsKey && f.measure === canvasMeasure) return
+      if (fit()) fitted.current = { groupsKey, measure: canvasMeasure }
     }
     const settleRef = useRef(settle)
     settleRef.current = settle
