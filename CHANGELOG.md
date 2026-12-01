@@ -6,6 +6,14 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.17.0]
+
+Fixes found putting `BranchMap` on live data in House's browser view (#421, #423), plus a
+read-only `KanbanBoard`, an uncontrolled `Sidebar` toggle and a `ProgressBar` track that reads on a
+light canvas. `BranchMap` now shows the graph toolbar by default and routes links orthogonally, so
+its pictures change, and `BranchMapRoutedLink.points` now holds a route's corners. Link accessible
+names change from "Dependency: A to B" to "Depends on: A → B" / "Provides: A → B".
+
 ### Added
 
 - **`KanbanBoard` read-only mode (#422).** New `readOnly` prop disables drag and keyboard moves while
@@ -20,7 +28,6 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   moves. The container sets `touch-action: none` while unlocked; `locked` turns touch off and hands
   touch back to the page, so a locked map sits in a page that still scrolls. Taps on nodes and
   stations are unchanged.
-
 - **`BranchMap` toolbar (#423).** `BranchMap` now draws the standard `GraphToolbar` (zoom in, zoom out,
   zoom to fit, lock, fullscreen), on by default at the bottom right, with `GraphCanvas`'s
   `showToolbar`, `toolbarPosition` and `fullscreenContainerRef`. New `locked` / `defaultLocked` /
@@ -42,7 +49,6 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   and zoom to fit refits to the width. With the toolbar shown, the map reserves a band below the
   content for it (`BRANCH_MAP_TOOLBAR_BAND`, 60px) so the toolbar never covers the map; its position
   moves to the bottom edge. New helper `fitBranchMapWidth`. New visual baselines only.
-
 - **`BranchMap` links by keyboard (#449, completes #421).** Dependency and provides links are now
   keyboard-reachable: one extra Tab stop after the stations and lines, then arrow keys, Home and End
   move between links (top to bottom). Focus shows what hover shows (label, tooltip, `onHoverChange`)
