@@ -3,7 +3,7 @@ import { usePanZoom } from '../hooks/usePanZoom'
 import { useControllable } from '../hooks/useControllable'
 import { layerPaletteColor } from '../utils/layered/buildLayeredIndex'
 import { branchMapScene } from '../utils/branchMap'
-import { fitBranchMapView, fitBranchMapWidth } from '../utils/branchMap/fit'
+import { BRANCH_MAP_TOOLBAR_BAND, fitBranchMapView, fitBranchMapWidth } from '../utils/branchMap/fit'
 import { BRANCH_MAP_META, branchMapGroupMeta, branchMapGroupOfId, branchMapGroupToggle, branchMapToggleLabel, branchMapToggleOffset } from '../utils/branchMap/header'
 import type {
   BranchMapData,
@@ -100,11 +100,17 @@ export interface BranchMapProps extends Omit<React.HTMLAttributes<HTMLDivElement
    * change, a group expands or collapses, and once label fonts load. Unlocking keeps the height
    * and brings pan and zoom back; locking again snaps back to the fit. `initialView` has no effect,
    * and fullscreen fits the whole map to the screen instead. Read when the map mounts for the lock
-   * (a controlled `locked` or an explicit `defaultLocked` wins). Default false.
+   * (a controlled `locked` or an explicit `defaultLocked` wins). With the toolbar shown, a band below the
+   * content is reserved for it (`BRANCH_MAP_TOOLBAR_BAND`), so it never covers the map; its position is
+   * moved to the bottom edge, on the same side. Default false.
    */
   autoHeight?: boolean
   onLockedChange?: (locked: boolean) => void
 }
+
+/** `autoHeight` reserves the toolbar's band below the content, so the toolbar sits at the bottom edge on the same side. */
+const bandPosition = (p: GraphToolbarPosition): GraphToolbarPosition =>
+  p === 'top-left' || p === 'left-center' ? 'bottom-left' : p === 'top-right' || p === 'right-center' ? 'bottom-right' : p === 'top-center' ? 'bottom-center' : p
 
 const EMPTY: readonly string[] = []
 const PAD = 24
@@ -427,13 +433,13 @@ export const BranchMap = React.forwardRef<HTMLDivElement, BranchMapProps>(
     // Reads the width only, so the height it sets does not trigger it again.
     const fitWidth = useCallback(() => {
       const el = containerRef.current
-      const f = el && fitBranchMapWidth(frame, el.clientWidth, { minZoom: MIN_ZOOM, maxZoom: MAX_ZOOM })
+      const f = el && fitBranchMapWidth(frame, el.clientWidth, { minZoom: MIN_ZOOM, maxZoom: MAX_ZOOM }, showToolbar ? BRANCH_MAP_TOOLBAR_BAND : 0)
       if (!f) return false
       zoomTo(f.view.zoom)
       panTo(f.view.x, f.view.y)
       setAutoHeightPx(f.height)
       return true
-    }, [frame, zoomTo, panTo])
+    }, [frame, zoomTo, panTo, showToolbar])
 
     // Fits the whole frame (the computed one, link arches and headers included) in the view.
     // Imperative, so it works while locked. False before the container is measured.
@@ -1020,7 +1026,7 @@ export const BranchMap = React.forwardRef<HTMLDivElement, BranchMapProps>(
         )}
         {showToolbar && (
           <GraphCanvasContext.Provider value={toolbarContext}>
-            <GraphToolbar position={toolbarPosition} />
+            <GraphToolbar position={autoHeight && !isFullscreen ? bandPosition(toolbarPosition) : toolbarPosition} />
           </GraphCanvasContext.Provider>
         )}
       </div>

@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { fitBranchMapView, fitBranchMapWidth } from '../branchMap/fit'
+import { BRANCH_MAP_TOOLBAR_BAND, fitBranchMapView, fitBranchMapWidth } from '../branchMap/fit'
 
 const opts = { minZoom: 0.05, maxZoom: 4 }
 // screen = (point - frame) * zoom + pan, so a frame corner lands at pan.
@@ -70,6 +70,13 @@ describe('fitBranchMapWidth', () => {
     const f = fitBranchMapWidth({ x: 0, y: 0, w: 100000, h: 2000 }, 400, opts)!
     expect(f.view.zoom).toBe(0.05)
     expect(f.height).toBe(100)
+  })
+
+  it('adds the reserved band to the height and leaves the view alone', () => {
+    const f = fitBranchMapWidth({ x: 0, y: 0, w: 1600, h: 1000 }, 400, opts, BRANCH_MAP_TOOLBAR_BAND)!
+    expect(f.height).toBe(250 + BRANCH_MAP_TOOLBAR_BAND)
+    expect(f.view.y).toBe(0)
+    expect(f.view.zoom).toBeCloseTo(0.25)
   })
 
   it('is null while the frame or the width is empty', () => {

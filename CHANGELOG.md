@@ -39,7 +39,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   or collapses, and when fonts load. Unlocking keeps the height and brings pan and zoom back;
   locking again snaps back to the fit. While locked in `autoHeight`, the toolbar's zoom in and out
   are disabled (new optional `zoomDisabled` on `GraphCanvasContextValue`, read by `GraphToolbar`)
-  and zoom to fit refits to the width. New helper `fitBranchMapWidth`. New visual baselines only.
+  and zoom to fit refits to the width. With the toolbar shown, the map reserves a band below the
+  content for it (`BRANCH_MAP_TOOLBAR_BAND`, 60px) so the toolbar never covers the map; its position
+  moves to the bottom edge. New helper `fitBranchMapWidth`. New visual baselines only.
 
 ### Fixed
 

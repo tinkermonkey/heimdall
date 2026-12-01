@@ -343,7 +343,13 @@ test.describe('BranchMap autoHeight', () => {
     page.evaluate(() => {
       const root = document.querySelector('[data-testid="branch-map"]')!.getBoundingClientRect()
       const g = document.querySelector('[data-testid="branch-map"] svg.branch-map__svg > g')!.getBoundingClientRect()
-      return { inside: g.bottom <= root.bottom + 1 && g.top >= root.top - 1 && g.right <= root.right + 1 && g.left >= root.left - 1, spare: root.bottom - g.bottom }
+      const bar = document.querySelector('[data-testid="branch-map"] .graph-toolbar')?.getBoundingClientRect()
+      return {
+        inside: g.bottom <= root.bottom + 1 && g.top >= root.top - 1 && g.right <= root.right + 1 && g.left >= root.left - 1,
+        spare: root.bottom - g.bottom,
+        // The toolbar sits in the band below the content, covering none of it.
+        toolbarClear: bar ? bar.top >= g.bottom && bar.bottom <= root.bottom + 1 : true,
+      }
     })
 
   for (const [label, viewport] of [['phone', { width: 390, height: 700 }], ['desktop', { width: 1280, height: 800 }]] as const) {
@@ -352,9 +358,12 @@ test.describe('BranchMap autoHeight', () => {
 
       test('takes its content height at the width, with the page around it', async ({ page }) => {
         await openAuto(page)
-        const { inside, spare } = await heightFollowsContent(page)
+        const { inside, spare, toolbarClear } = await heightFollowsContent(page)
         expect(inside).toBe(true)
-        expect(spare).toBeLessThan(60)
+        expect(toolbarClear).toBe(true)
+        // The frame's padding plus the toolbar's band.
+        expect(spare).toBeGreaterThanOrEqual(60)
+        expect(spare).toBeLessThan(60 + 60)
         const z = (await zoomOf(page)).zoom
         expect(z).toBeLessThanOrEqual(1)
         if (label === 'phone') expect(z).toBeLessThan(0.5)
@@ -416,7 +425,7 @@ test.describe('BranchMap autoHeight', () => {
         await toolbar(page).getByRole('button', { name: 'Unlock pan and zoom' }).click()
         await swipe(page)
         await page.waitForTimeout(300)
-        expect(await scrollY(page)).toBe(0)
+        expect(await scrollY(page)).toBeLessThan(20) // the touch slop at most; a scroll is 300px
       })
     })
 
@@ -459,6 +468,11 @@ test.describe('BranchMap autoHeight', () => {
       await page.getByRole('button', { name: 'Drop last group' }).click()
       await expect.poll(async () => (await zoomOf(page)).zoom).toBeGreaterThan(z)
       expect((await heightFollowsContent(page)).inside).toBe(true)
+    })
+
+    test('toolbar=0 reserves no band', async ({ page }) => {
+      await openAuto(page, `${WIDE}&toolbar=0`)
+      expect((await heightFollowsContent(page)).spare).toBeLessThan(60)
     })
 
     test('an explicit locked=0 opens it unlocked', async ({ page }) => {
