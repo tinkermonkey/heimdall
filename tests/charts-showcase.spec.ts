@@ -459,6 +459,18 @@ test.describe('integration: Chart Components', () => {
       }
     })
 
+    test('showLabel draws the label and keeps aria-label', async ({ page }) => {
+      const bar = page.locator('[data-testid="progress-labelled"]')
+      await expect(bar).toHaveAttribute('aria-label', '2 of 5 criteria met')
+      await expect(page.locator('.progress-bar__label')).toHaveText('2 of 5 criteria met')
+      await expect(page.locator('[data-testid="progress-0"]').locator('xpath=..')).not.toHaveClass(/progress-bar-field/)
+    })
+
+    test('track uses a canvas token, not the shell surface', async ({ page }) => {
+      const bg = await page.locator('[data-testid="progress-0"]').evaluate((el) => getComputedStyle(el).backgroundColor)
+      expect(bg).toBe('rgb(214, 220, 227)')
+    })
+
     test('0% bar has empty fill', async ({ page }) => {
       const fill = page.locator('[data-testid="progress-0"] .progress-bar__fill')
       const w = await fill.evaluate((el: HTMLElement) => el.style.width)

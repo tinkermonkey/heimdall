@@ -2,7 +2,8 @@
   display: flex;
   align-items: center;
   width: 100%;
-  background-color: rgb(var(--shell-surface));
+  /* Canvas token: the shell surface reads as a full dark bar on a light canvas. */
+  background-color: rgb(var(--canvas-border-strong));
   border-radius: 2px;
   overflow: hidden;
 }
@@ -35,4 +36,24 @@
 
 .progress-bar--violet .progress-bar__fill {
   background-color: rgb(var(--status-violet));
+}
+
+.progress-bar-field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  width: 100%;
+  min-width: 0;
+}
+
+.progress-bar__label {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: rgb(var(--canvas-fg-3));
+  font-weight: var(--font-weight-medium);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
