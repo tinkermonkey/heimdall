@@ -72,14 +72,14 @@ export const BarH = React.forwardRef<SVGSVGElement, BarHProps>(
           return (
             <g key={it.label}>
               <text x={pad.left - 10} y={y + barH * 0.78}
-                textAnchor="end" fontFamily="JetBrains Mono, monospace" fontSize="11" fill={T.fg2}>
+                textAnchor="end" fontFamily="var(--font-mono)" fontSize="11" fill={T.fg2}>
                 {it.label}
               </text>
               <rect x={pad.left} y={y} width={innerW} height={barH} fill={T.inset} rx="2" />
               <rect x={pad.left} y={y} width={w} height={barH} fill={c} rx="2" />
               {showValues && (
                 <text x={pad.left + w + 6} y={y + barH * 0.78}
-                  fontFamily="JetBrains Mono, monospace" fontSize="11" fill={T.fg2} fontWeight="500">
+                  fontFamily="var(--font-mono)" fontSize="11" fill={T.fg2} fontWeight="500">
                   {formatValue(it.value)}
                 </text>
               )}

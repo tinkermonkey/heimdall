@@ -83,7 +83,7 @@ export const BarV = React.forwardRef<SVGSVGElement, BarVProps>(
               stroke={T.border} strokeWidth="1" />
             {yTickVals.map((v, i) => (
               <text key={'yt' + i} x={pad.left - 6} y={yAt(v) + 3}
-                textAnchor="end" fontFamily="JetBrains Mono, monospace" fontSize="10" fill={T.fg3}>
+                textAnchor="end" fontFamily="var(--font-mono)" fontSize="10" fill={T.fg3}>
                 {fmt(v)}
               </text>
             ))}
@@ -98,7 +98,7 @@ export const BarV = React.forwardRef<SVGSVGElement, BarVProps>(
               <rect x={x} y={y} width={bw} height={pad.top + innerH - y} fill={c} rx="1" />
               {axes && xLabels && xLabels[i] !== undefined && (
                 <text x={x + bw / 2} y={pad.top + innerH + 14}
-                  textAnchor="middle" fontFamily="JetBrains Mono, monospace" fontSize="10" fill={T.fg3}>
+                  textAnchor="middle" fontFamily="var(--font-mono)" fontSize="10" fill={T.fg3}>
                   {xLabels[i]}
                 </text>
               )}
@@ -113,7 +113,7 @@ export const BarV = React.forwardRef<SVGSVGElement, BarVProps>(
               stroke={T.fg3} strokeWidth="1" strokeDasharray="3 3" />
             {threshold.label && (
               <text x={width - pad.right - 4} y={yAt(threshold.value) - 4}
-                textAnchor="end" fontFamily="JetBrains Mono, monospace" fontSize="9.5" fill={T.fg3}
+                textAnchor="end" fontFamily="var(--font-mono)" fontSize="9.5" fill={T.fg3}
                 style={{ textTransform: 'uppercase', letterSpacing: '0.08em' }}>
                 {threshold.label}
               </text>

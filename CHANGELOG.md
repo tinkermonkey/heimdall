@@ -6,6 +6,19 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Fixed
+
+- **Chart text follows the font tokens (#427).** `Donut`, `BarChart`, `BarH`, `BarV`, `Heatmap`,
+  `LineChart`, `StackedBar` and `StatusTimeline` named Inter / JetBrains Mono in their SVG
+  `fontFamily`, so a theme that overrides `--font-sans` / `--font-mono` never reached chart labels.
+  They now use `var(--font-sans)` / `var(--font-mono)`; the defaults are the same fonts, so nothing
+  changes without a theme.
+
+### Changed
+
+- `npm run check:colors` also fails on a `font-family` literal (CSS or SVG `fontFamily`) outside
+  `src/tokens/` and `src/index.css`. `inherit` and `var(--font-*)` pass.
+
 ## [0.16.1]
 
 Fixes found using `BranchMap` and `ShellLayout` in House's browser view (tinkermonkey/house#205, #207, #208, #211). No breaking changes.

@@ -152,13 +152,13 @@ export const LineChart = React.forwardRef<SVGSVGElement, LineChartProps>(
               stroke={T.border} strokeWidth="1" />
             {yTickVals.map((v, i) => (
               <text key={'yt' + i} x={pad.left - 6} y={yAt(v) + 3}
-                textAnchor="end" fontFamily="JetBrains Mono, monospace" fontSize="10" fill={T.fg3}>
+                textAnchor="end" fontFamily="var(--font-mono)" fontSize="10" fill={T.fg3}>
                 {fmt(v)}
               </text>
             ))}
             {xLabels && xLabels.map((lab, i) => (
               <text key={'xt' + i} x={xAt(i)} y={pad.top + innerH + 14}
-                textAnchor="middle" fontFamily="JetBrains Mono, monospace" fontSize="10" fill={T.fg3}>
+                textAnchor="middle" fontFamily="var(--font-mono)" fontSize="10" fill={T.fg3}>
                 {lab}
               </text>
             ))}
@@ -173,7 +173,7 @@ export const LineChart = React.forwardRef<SVGSVGElement, LineChartProps>(
               stroke={T.fg3} strokeWidth="1" strokeDasharray="3 3" />
             {threshold.label && (
               <text x={width - pad.right - 4} y={yAt(threshold.value) - 4}
-                textAnchor="end" fontFamily="JetBrains Mono, monospace" fontSize="9.5" fill={T.fg3}
+                textAnchor="end" fontFamily="var(--font-mono)" fontSize="9.5" fill={T.fg3}
                 style={{ textTransform: 'uppercase', letterSpacing: '0.08em' }}>
                 {threshold.label}
               </text>
@@ -189,7 +189,7 @@ export const LineChart = React.forwardRef<SVGSVGElement, LineChartProps>(
             <circle cx={xAt(m.x)} cy={pad.top + 4} r="3" fill={ACCENT_PRIMARY} />
             {m.label && (
               <text x={xAt(m.x) + 6} y={pad.top + 7}
-                fontFamily="JetBrains Mono, monospace" fontSize="9.5" fill={ACCENT_PRIMARY_DEEP}
+                fontFamily="var(--font-mono)" fontSize="9.5" fill={ACCENT_PRIMARY_DEEP}
                 style={{ textTransform: 'uppercase', letterSpacing: '0.08em' }}>
                 {m.label}
               </text>
@@ -241,7 +241,7 @@ export const LineChart = React.forwardRef<SVGSVGElement, LineChartProps>(
               <rect x={tx} y={ty} width={tw} height={th} rx="6"
                 fill={POPOVER_BG} stroke={POPOVER_BORDER} />
               <text x={tx + 9} y={ty + 13}
-                fontFamily="JetBrains Mono, monospace" fontSize="9.5" fill={POPOVER_FG_MUTED}
+                fontFamily="var(--font-mono)" fontSize="9.5" fill={POPOVER_FG_MUTED}
                 style={{ textTransform: 'uppercase', letterSpacing: '0.10em' }}>
                 {xLabels ? xLabels[hover] : `t${hover}`}
               </text>
@@ -250,7 +250,7 @@ export const LineChart = React.forwardRef<SVGSVGElement, LineChartProps>(
                   <rect x={tx + 9} y={ty + 22 + si * 16} width="6" height="6" rx="1"
                     fill={cs[si % cs.length]} />
                   <text x={tx + 20} y={ty + 28 + si * 16}
-                    fontFamily="JetBrains Mono, monospace" fontSize="10.5" fill={POPOVER_FG}>
+                    fontFamily="var(--font-mono)" fontSize="10.5" fill={POPOVER_FG}>
                     {s[hover] != null ? fmt(s[hover]) : '—'}
                   </text>
                 </g>
