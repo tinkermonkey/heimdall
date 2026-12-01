@@ -19,6 +19,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - `npm run check:colors` also fails on a `font-family` literal (CSS or SVG `fontFamily`) outside
   `src/tokens/` and `src/index.css`. `inherit` and `var(--font-*)` pass.
 
+### Security
+
+- Workflow actions are pinned to full commit SHAs, with the tag kept as a comment, so the workflows run in organizations that require SHA-pinned actions. Dependabot opens one weekly PR for all action updates.
+
 ## [0.16.1]
 
 Fixes found using `BranchMap` and `ShellLayout` in House's browser view (tinkermonkey/house#205, #207, #208, #211). No breaking changes.
