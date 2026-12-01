@@ -219,3 +219,13 @@ export function linkLabelPoint(points: readonly Point[]): Point {
   const b = points[points.length - 1]
   return { x: (a.x + b.x) / 2, y: (a.y + b.y) / 2 }
 }
+
+/** The keyboard order of links: top to bottom by where the label sits, then left to right, then by id. */
+export function orderLinks<T extends { id: string; mid: Point }>(links: readonly T[]): T[] {
+  return [...links].sort((a, b) => a.mid.y - b.mid.y || a.mid.x - b.mid.x || a.id.localeCompare(b.id))
+}
+
+/** A link's accessible name: "Depends on: <from> → <to>" or "Provides: <from> → <to>", then its label. */
+export function linkName(kind: 'dependency' | 'provides', from: string, to: string, label?: string): string {
+  return `${kind === 'dependency' ? 'Depends on' : 'Provides'}: ${from} → ${to}${label ? `, ${label}` : ''}`
+}

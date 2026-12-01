@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest'
 import { branchMapScene, layoutBranchMap, type BranchMapData, type BranchMapScene } from '../branchMap'
 import { BRANCH_MAP_META, branchMapGroupMeta, branchMapGroupOfId, branchMapGroupToggle, branchMapMetaWidth } from '../branchMap/header'
-import { LINK_CLEAR, routeLink, type LinkWorld } from '../branchMap/links'
+import { LINK_CLEAR, linkName, orderLinks, routeLink, type LinkWorld } from '../branchMap/links'
 import { branchMapGateLink, branchMapNarrowGroups } from '../../test-pages/fixtures/branchMapCases'
 import { branchMapSample } from '../../test-pages/fixtures/branchMapSample'
 import { houseToBranchMap } from '../../test-pages/branchMap/houseBranchMapAdapter'
@@ -173,5 +173,21 @@ describe('group headers', () => {
     const bundled = layoutBranchMap(data).groups[0]
     expect(bundled.counts.bundled).toBeGreaterThan(0)
     expect(bundled.width).toBeGreaterThanOrEqual(branchMapMetaWidth(branchMapGroupMeta(bundled.counts), 'expand'))
+  })
+})
+
+describe('link keyboard helpers', () => {
+  it('orders links top to bottom, then left to right, then by id', () => {
+    const at = (id: string, x: number, y: number) => ({ id, mid: { x, y } })
+    expect(orderLinks([at('c', 5, 20), at('b', 9, 10), at('a', 9, 10), at('d', 1, 10)]).map((k) => k.id)).toEqual(['d', 'a', 'b', 'c'])
+  })
+  it('does not reorder its input', () => {
+    const input = [{ id: 'b', mid: { x: 0, y: 2 } }, { id: 'a', mid: { x: 0, y: 1 } }]
+    orderLinks(input)
+    expect(input[0].id).toBe('b')
+  })
+  it('names a link by its kind and ends, then its label', () => {
+    expect(linkName('dependency', 'Ship', 'Build')).toBe('Depends on: Ship → Build')
+    expect(linkName('provides', 'A start', 'B', 'v2')).toBe('Provides: A start → B, v2')
   })
 })

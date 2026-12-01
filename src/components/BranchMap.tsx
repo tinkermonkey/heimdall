@@ -3,6 +3,7 @@ import { usePanZoom } from '../hooks/usePanZoom'
 import { useControllable } from '../hooks/useControllable'
 import { layerPaletteColor } from '../utils/layered/buildLayeredIndex'
 import { branchMapScene } from '../utils/branchMap'
+import { linkName, orderLinks } from '../utils/branchMap/links'
 import { BRANCH_MAP_TOOLBAR_BAND, fitBranchMapView, fitBranchMapWidth } from '../utils/branchMap/fit'
 import { BRANCH_MAP_META, branchMapGroupMeta, branchMapGroupOfId, branchMapGroupToggle, branchMapToggleLabel, branchMapToggleOffset } from '../utils/branchMap/header'
 import type {
@@ -602,6 +603,10 @@ export const BranchMap = React.forwardRef<HTMLDivElement, BranchMapProps>(
       if (el) itemEls.current.set(id, el)
       else itemEls.current.delete(id)
     }
+    // Links are one more tab stop after the stations and lines, with their own arrow-key order.
+    const linkOrder = useMemo(() => orderLinks(scene.links), [scene.links])
+    const linkStop =
+      (focusId && linkOrder.some((k) => k.id === focusId) && focusId) || (selected && linkOrder.some((k) => k.id === selected) && selected) || linkOrder[0]?.id || null
     const tabStop =
       (focusId && nav.where.has(focusId) && focusId) || (selected && nav.where.has(selected) && selected) || nav.cols.find((c) => c.length)?.[0]?.id || null
 
@@ -610,6 +615,11 @@ export const BranchMap = React.forwardRef<HTMLDivElement, BranchMapProps>(
       const p = anchorOf(id)
       const el = containerRef.current
       if (!p || !el) return
+      // Fitted to the page: everything is in the frame, so the page scrolls, not the map.
+      if (autoFit) {
+        itemEls.current.get(id)?.scrollIntoView({ block: 'nearest', inline: 'nearest' })
+        return
+      }
       const v = getViewport()
       const sx = (p.x - frame.x) * v.zoom + v.x
       const sy = (p.y - frame.y) * v.zoom + v.y
@@ -698,6 +708,38 @@ export const BranchMap = React.forwardRef<HTMLDivElement, BranchMapProps>(
       moveFocus(next)
     }
 
+    const onLinkKey = (e: React.KeyboardEvent, id: string) => {
+      const i = linkOrder.findIndex((k) => k.id === id)
+      let next: string | undefined
+      switch (e.key) {
+        case 'Enter':
+        case ' ':
+          e.preventDefault()
+          e.stopPropagation()
+          activate(id)
+          return
+        case 'ArrowDown':
+        case 'ArrowRight':
+          next = linkOrder[Math.min(linkOrder.length - 1, i + 1)]?.id
+          break
+        case 'ArrowUp':
+        case 'ArrowLeft':
+          next = linkOrder[Math.max(0, i - 1)]?.id
+          break
+        case 'Home':
+          next = linkOrder[0]?.id
+          break
+        case 'End':
+          next = linkOrder[linkOrder.length - 1]?.id
+          break
+        default:
+          return
+      }
+      e.preventDefault()
+      e.stopPropagation()
+      moveFocus(next)
+    }
+
     const onRootKeyDown = (e: React.KeyboardEvent<HTMLDivElement>) => {
       onKeyDown?.(e)
       if (e.defaultPrevented) return
@@ -736,7 +778,7 @@ export const BranchMap = React.forwardRef<HTMLDivElement, BranchMapProps>(
       }
       const k = item.link
       const end = (id: string) => (index.items.get(id)?.kind === 'group' ? `${index.groupLabel.get(id) ?? id} start` : labelOf(id))
-      return `${k.kind === 'dependency' ? 'Dependency' : 'Provides'}: ${end(k.from)} to ${end(k.to)}${k.label ? `, ${k.label}` : ''}`
+      return linkName(k.kind, end(k.from), end(k.to), k.label)
     }
     function labelOf(id: string): string {
       const item = index.items.get(id)
@@ -1015,6 +1057,30 @@ export const BranchMap = React.forwardRef<HTMLDivElement, BranchMapProps>(
                       </text>
                     )
                   })}
+
+                {/* link focus layer: after the stations so Tab reaches links after them; draws the focus ring only */}
+                {scene.links.map((k) => (
+                  <g
+                    key={k.id}
+                    ref={elRef(k.id)}
+                    className="branch-map__link-focus"
+                    data-link-focus-id={k.id}
+                    role="button"
+                    tabIndex={linkStop === k.id ? 0 : -1}
+                    aria-label={nameOf(index.items.get(k.id)!)}
+                    aria-pressed={selected === k.id}
+                    onFocus={() => {
+                      setFocusId(k.id)
+                      setHovered(k.id)
+                    }}
+                    onBlur={() => {
+                      if (hovered === k.id) setHovered(null)
+                    }}
+                    onKeyDown={(e) => onLinkKey(e, k.id)}
+                  >
+                    <path className="branch-map__link-ring" d={k.path} />
+                  </g>
+                ))}
               </g>
             </g>
           </svg>

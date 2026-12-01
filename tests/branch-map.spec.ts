@@ -184,6 +184,42 @@ test.describe('BranchMap defect cases: visual', () => {
   })
 })
 
+// #449: links are reachable by keyboard. They are one tab stop after the stations and lines
+// (arrow keys move between links); focus shows what hover shows, Enter/Space selects.
+test.describe('BranchMap links by keyboard', () => {
+  test.use({ viewport: { width: 900, height: 700 } })
+  const link = (page: Page) => map(page).locator('[data-link-focus-id]').first()
+
+  test('Tab reaches a link after the stations: named, ringed, and Enter selects it', async ({ page }) => {
+    await page.goto('/?example=branch-map-cases&case=gate-link')
+    await page.waitForLoadState('networkidle')
+    await page.evaluate(() => document.fonts.ready)
+    await expect(map(page)).toBeVisible()
+    // One stop for stations and lines, then one for links.
+    await map(page).getByRole('button').first().focus()
+    await page.keyboard.press('Tab')
+    await expect(link(page)).toBeFocused()
+    await expect(link(page)).toHaveAttribute('aria-label', /^(Depends on|Provides): .+ → .+/)
+    await expect(map(page)).toHaveScreenshot('branch-map-link-focused.png')
+    await page.keyboard.press('Enter')
+    await expect(link(page)).toHaveAttribute('aria-pressed', 'true')
+    await page.keyboard.press('Space')
+    await expect(link(page)).toHaveAttribute('aria-pressed', 'false')
+  })
+
+  test('autoHeight, locked: moving to a link leaves the map where it is', async ({ page }) => {
+    await page.goto('/?example=branch-map-cases&case=gate-link&autoheight=1')
+    await page.waitForLoadState('networkidle')
+    await page.evaluate(() => document.fonts.ready)
+    await expect(map(page).getByRole('button').first()).toBeVisible()
+    const transform = () => map(page).locator('svg.branch-map__svg > g').first().getAttribute('transform')
+    const before = await transform()
+    await link(page).focus()
+    await expect(link(page)).toBeFocused()
+    expect(await transform()).toBe(before)
+  })
+})
+
 // #423 (toolbar) and #448 (fit on open): the wide-groups case is six groups side by side, far
 // wider than a phone.
 test.describe('BranchMap toolbar and fit', () => {
