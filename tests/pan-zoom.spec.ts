@@ -406,8 +406,8 @@ test.describe('touch: usePanZoom', () => {
       const box = (await canvas.boundingBox())!
       const before = await read()
       const f = await fingers(page)
-      await f.down(1, box.x + box.width - 30, box.y + box.height - 30)
-      await f.move({ 1: { x: box.x + box.width - 80, y: box.y + box.height - 80 } })
+      await f.down(1, box.x + 30, box.y + box.height / 2)
+      await f.move({ 1: { x: box.x + 80, y: box.y + box.height / 2 - 50 } })
       await f.up(1)
       await f.down(1, box.x + box.width / 2 - 30, box.y + box.height / 2)
       await f.down(2, box.x + box.width / 2 + 30, box.y + box.height / 2)
@@ -416,6 +416,8 @@ test.describe('touch: usePanZoom', () => {
       await settle(page)
       expect(await read()).toEqual(before)
 
+      // The locked pinch is left to the browser, which zooms the page itself, so the toolbar has moved
+      // under a real pointer; click it through the DOM.
       await page.getByRole('button', { name: 'Unlock pan and zoom' }).dispatchEvent('click')
       await expect(canvas).toHaveCSS('touch-action', 'none')
     })

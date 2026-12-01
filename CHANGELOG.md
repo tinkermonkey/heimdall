@@ -8,12 +8,24 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
+- **`KanbanBoard` read-only mode (#422).** New `readOnly` prop disables drag and keyboard moves while
+  cards stay selectable, and `onMoveCard` is now optional; a board without it is read-only too, so
+  it never offers a move it cannot complete. Empty columns read "No cards" instead of "Drop cards
+  here" when read-only; the new `emptyLabel` prop overrides either text.
+- **`ProgressBar` `showLabel` (#422).** Draws `label` above the bar as a mono eyebrow; it is still the
+  `aria-label`.
 - **Touch pan and pinch zoom (#445).** `usePanZoom`, and so `BranchMap`, `GraphCanvas` and
   `MapCanvas`, now pans with one finger (same inertia and bounds as the mouse drag) and zooms with a
   two-finger pinch about the pinch centre, within `minZoom` / `maxZoom`, panning as the centre
   moves. The container sets `touch-action: none` while unlocked; `locked` turns touch off and hands
   touch back to the page, so a locked map sits in a page that still scrolls. Taps on nodes and
   stations are unchanged.
+
+### Fixed
+
+- **`ProgressBar` track on a light canvas (#422).** The track used `--shell-surface`, so a 0% bar read
+  as a full dark bar. It now uses `--canvas-border-strong`, which reads as an empty track on both
+  canvases. Visual baselines that include a `ProgressBar` change.
 
 ## [0.16.2]
 
