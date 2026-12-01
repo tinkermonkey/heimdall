@@ -91,7 +91,7 @@ export const StatusTimeline = React.forwardRef<SVGSVGElement, StatusTimelineProp
           return (
             <g key={i}>
               <text x={pad.left - 10} y={y + barH * 0.78}
-                textAnchor="end" fontFamily="JetBrains Mono, monospace" fontSize="11" fill={T.fg2}>
+                textAnchor="end" fontFamily="var(--font-mono)" fontSize="11" fill={T.fg2}>
                 {t.label}
               </text>
               {/* inset track */}
@@ -112,7 +112,7 @@ export const StatusTimeline = React.forwardRef<SVGSVGElement, StatusTimelineProp
           <text key={'x' + i}
             x={pad.left + (i / (xLabels.length - 1)) * innerW}
             y={pad.top + innerH + 14}
-            textAnchor="middle" fontFamily="JetBrains Mono, monospace" fontSize="10" fill={T.fg3}>
+            textAnchor="middle" fontFamily="var(--font-mono)" fontSize="10" fill={T.fg3}>
             {lab}
           </text>
         ))}
@@ -125,7 +125,7 @@ export const StatusTimeline = React.forwardRef<SVGSVGElement, StatusTimelineProp
             <circle cx={xAt(marker.x)} cy={pad.top - 2} r="3" fill={KIND_COLORS.warn} />
             {marker.label && (
               <text x={xAt(marker.x) + 6} y={pad.top + 2}
-                fontFamily="JetBrains Mono, monospace" fontSize="9.5" fill={ACCENT_PRIMARY_DEEP}
+                fontFamily="var(--font-mono)" fontSize="9.5" fill={ACCENT_PRIMARY_DEEP}
                 style={{ textTransform: 'uppercase', letterSpacing: '0.08em' }}>
                 {marker.label}
               </text>

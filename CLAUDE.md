@@ -91,7 +91,7 @@ Tokens live in `src/tokens/tokens.css` as CSS custom properties. Tailwind's them
 
 Dark canvas is toggled by adding `dark-canvas` class to `<body>` — the token file overrides all `--canvas-*` variables under `.dark-canvas`. Never use `filter()` or `invert()`.
 
-Every component color comes from a token: `rgb(var(--token))` in CSS and TypeScript alike (SVG presentation attributes resolve `var()`). No color literals outside `src/tokens/`; pure black and white, at any alpha, are the only exception. A new color gets a token in `tokens.css`. Do not add numeric fallbacks such as `rgb(var(--canvas-border, 30, 42, 68))`. `npm run check:colors` enforces this and runs in CI after `check:skills`. A downstream mirror restyles the library from `src/tokens/theme.css`, which stays empty upstream: never put palette changes there, and keep colors reachable from it.
+Every component color comes from a token: `rgb(var(--token))` in CSS and TypeScript alike (SVG presentation attributes resolve `var()`). No color literals outside `src/tokens/`; pure black and white, at any alpha, are the only exception. A new color gets a token in `tokens.css`. Do not add numeric fallbacks such as `rgb(var(--canvas-border, 30, 42, 68))`. Font families come from `--font-sans` / `--font-mono` the same way: `var(--font-mono)` in CSS and in SVG `fontFamily` alike, never a literal such as `JetBrains Mono, monospace` (the families are named only in `src/tokens/` and `src/index.css`). `npm run check:colors` enforces both and runs in CI after `check:skills`. A downstream mirror restyles the library from `src/tokens/theme.css`, which stays empty upstream: never put palette changes there, and keep colors and fonts reachable from it.
 
 ### React Pattern
 

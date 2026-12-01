@@ -89,7 +89,7 @@ export const StackedBar = React.forwardRef<SVGSVGElement, StackedBarProps>(
               stroke={T.border} strokeWidth="1" />
             {yTickVals.map((v, i) => (
               <text key={'yt' + i} x={pad.left - 6} y={yAt(v) + 3}
-                textAnchor="end" fontFamily="JetBrains Mono, monospace" fontSize="10" fill={T.fg3}>
+                textAnchor="end" fontFamily="var(--font-mono)" fontSize="10" fill={T.fg3}>
                 {normalized ? `${Math.round(v * 100)}%` : fmt(v)}
               </text>
             ))}
@@ -113,13 +113,13 @@ export const StackedBar = React.forwardRef<SVGSVGElement, StackedBarProps>(
               })}
               {stackLabel && !isNaN(totals[si]) && (
                 <text x={x + bw / 2} y={pad.top + innerH - acc - 6}
-                  textAnchor="middle" fontFamily="JetBrains Mono, monospace" fontSize="10" fill={T.fg3}>
+                  textAnchor="middle" fontFamily="var(--font-mono)" fontSize="10" fill={T.fg3}>
                   {stackLabel === 'total' ? fmt(totals[si]) : stackLabel(s)}
                 </text>
               )}
               {axes && (
                 <text x={x + bw / 2} y={pad.top + innerH + 14}
-                  textAnchor="middle" fontFamily="JetBrains Mono, monospace" fontSize="10" fill={T.fg3}>
+                  textAnchor="middle" fontFamily="var(--font-mono)" fontSize="10" fill={T.fg3}>
                   {s.label}
                 </text>
               )}

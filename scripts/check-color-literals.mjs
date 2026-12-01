@@ -1,6 +1,6 @@
 #!/usr/bin/env node
-// Checks that component code takes its colors from tokens, so a theme (src/tokens/theme.css) can
-// restyle every one of them (#402).
+// Checks that component code takes its colors and font families from tokens, so a theme
+// (src/tokens/theme.css) can restyle every one of them (#402, #427).
 //
 // Scans src/**/*.{css,ts,tsx}, skipping src/tokens/, src/test-pages/ and *.test.* files. Comments
 // are stripped first, so `#320` in a comment is not a color.
@@ -9,6 +9,12 @@
 //   - hex colors: #rgb, #rgba, #rrggbb, #rrggbbaa
 //   - rgb() / rgba() / hsl() / hsla() whose arguments are numbers
 //   - var(--x, N, N, N): a numeric RGB fallback for a token
+//   - font-family literals: a CSS `font-family:` declaration, or an SVG `fontFamily="..."` /
+//     `fontFamily: '...'` in TS, whose value is anything but `inherit` (also initial, unset,
+//     revert) or `var(--font-sans)` / `var(--font-mono)`. A bare `monospace` or `'Inter'` is a
+//     font the theme's --font-sans / --font-mono can't change. src/index.css is exempt (its
+//     @font-face rules name the bundled fonts); so are src/tokens/ and src/test-pages/. A
+//     `fontFamily={expr}` that is not a string literal is not judged.
 //
 // Allowed:
 //   - pure black and white at any alpha (#000, #ffffff80, rgb(0 0 0 / .5), rgba(255,255,255,0.4),
@@ -24,6 +30,9 @@
 // A numeric var() fallback is flagged even when it is black or white: the token is the color, and
 // the fallback only hides a missing token.
 //
+// A font token may carry a fallback made only of generic families: var(--font-mono, monospace)
+// passes, var(--font-mono, 'JetBrains Mono') does not (it names a font).
+//
 // Usage: npm run check:colors
 //        node scripts/check-color-literals.mjs [dir]   (scan another directory, e.g. fixtures)
 
@@ -34,6 +43,9 @@ import { fileURLToPath } from 'node:url'
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..')
 const SCAN_DIR = path.resolve(process.argv[2] ?? path.join(ROOT, 'src'))
 const EXCLUDED_DIRS = new Set(['tokens', 'test-pages'])
+// Files exempt from the font-family rule only (colors are still checked): the global stylesheet
+// declares @font-face for the bundled fonts.
+const FONT_EXEMPT_FILES = new Set([path.join(SCAN_DIR, 'index.css')])
 const rel = (p) => path.relative(process.cwd(), p)
 
 // ---------------------------------------------------------------------------
@@ -220,6 +232,27 @@ function isBlackOrWhiteHex(digits) {
 
 const num = (s) => Number.parseFloat(s)
 
+// CSS: the value of a font-family declaration, up to `;`, `}` or the end of the line.
+const CSS_FONT_FAMILY = /(?<![\w-])font-family\s*:\s*([^;}\n]+)/gi
+// TS/TSX: fontFamily="..." or fontFamily: '...' / {'...'} / {`...`}, with a string literal value.
+const TS_FONT_FAMILY = /\bfontFamily\s*[=:]\s*\{?\s*(["'`])((?:\\.|(?!\1)[^\\\n])*)\1/g
+const CSS_WIDE_KEYWORDS = /^(?:inherit|initial|unset|revert|revert-layer)$/i
+const GENERIC_FAMILIES = new Set([
+  'serif', 'sans-serif', 'monospace', 'cursive', 'fantasy', 'system-ui', 'ui-serif', 'ui-sans-serif',
+  'ui-monospace', 'ui-rounded', 'math', 'emoji', 'fangsong',
+])
+const FONT_TOKEN_VAR = /^var\(\s*--font-[\w-]+\s*(?:,([^()]*))?\)$/i
+
+// True when a font-family value takes its family from a font token (or inherits it).
+function isTokenFontFamily(value) {
+  const v = value.replace(/\s*!important\s*$/i, '').trim()
+  if (CSS_WIDE_KEYWORDS.test(v)) return true
+  const m = FONT_TOKEN_VAR.exec(v)
+  if (!m) return false
+  if (m[1] === undefined) return true
+  return m[1].split(',').every((f) => GENERIC_FAMILIES.has(f.trim().toLowerCase()))
+}
+
 // `args` are the arguments of a color function. Undefined when they are not numbers.
 function colorFnKind(fn, args) {
   const parts = args.trim().split(/[\s,/]+/).filter(Boolean)
@@ -260,10 +293,17 @@ function scan(file) {
   for (const m of text.matchAll(VAR_FALLBACK)) {
     hits.push({ index: m.index, literal: m[0] })
   }
+  if (!FONT_EXEMPT_FILES.has(file)) {
+    const fontRule = isCss ? CSS_FONT_FAMILY : TS_FONT_FAMILY
+    for (const m of text.matchAll(fontRule)) {
+      const value = isCss ? m[1] : m[2]
+      if (!isTokenFontFamily(value)) hits.push({ index: m.index, literal: m[0].trim(), font: true })
+    }
+  }
 
   return hits
     .sort((a, b) => a.index - b.index)
-    .map((h) => ({ file, line: lineOf(h.index), literal: h.literal.replace(/\s+/g, ' ') }))
+    .map((h) => ({ file, line: lineOf(h.index), literal: h.literal.replace(/\s+/g, ' '), font: !!h.font }))
 }
 
 // ---------------------------------------------------------------------------
@@ -278,11 +318,23 @@ const hits = files.flatMap(scan)
 
 if (hits.length) {
   for (const h of hits) console.log(`${rel(h.file)}:${h.line}: ${h.literal}`)
-  console.log(
-    `\ncheck:colors: ${hits.length} color literal${hits.length === 1 ? '' : 's'} in ` +
-      `${new Set(hits.map((h) => h.file)).size} file(s). Use a token from src/tokens/tokens.css ` +
-      `(rgb(var(--token)) in CSS and TS alike), or add one there.`,
-  )
+  const fonts = hits.filter((h) => h.font).length
+  const colors = hits.length - fonts
+  const hint = []
+  if (colors) {
+    hint.push(
+      `${colors} color literal${colors === 1 ? '' : 's'}: use a token from src/tokens/tokens.css ` +
+        `(rgb(var(--token)) in CSS and TS alike), or add one there.`,
+    )
+  }
+  if (fonts) {
+    hint.push(
+      `${fonts} font-family literal${fonts === 1 ? '' : 's'}: use var(--font-sans) or ` +
+        `var(--font-mono), so a theme can change the font.`,
+    )
+  }
+  console.log(`\ncheck:colors: ${hits.length} literal${hits.length === 1 ? '' : 's'} in ` +
+    `${new Set(hits.map((h) => h.file)).size} file(s). ${hint.join(' ')}`)
   process.exit(1)
 }
-console.log(`check:colors: no color literals in ${files.length} files under ${rel(SCAN_DIR) || '.'}.`)
+console.log(`check:colors: no color or font-family literals in ${files.length} files under ${rel(SCAN_DIR) || '.'}.`)

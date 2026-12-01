@@ -345,7 +345,7 @@ scripts/ci-dev-server.sh: starts the Vite dev server for Playwright in CI from a
 
 **Type**: `artifact`
 
-scripts/check-color-literals.mjs (npm run check:colors): scans src/\*\*/\*.\{css,ts,tsx\} except src/tokens/, src/test-pages/ and \*.test.\*, comments stripped; fails on hex colors (3/4/6/8 digits, not after /), rgb/rgba/hsl/hsla with numeric arguments, and var(--x, N, N, N) fallbacks; allows pure black and white at any alpha.
+scripts/check-color-literals.mjs (npm run check:colors): scans src/\*\*/\*.\{css,ts,tsx\} except src/tokens/, src/test-pages/ and \*.test.\*, comments stripped; fails on hex colors (3/4/6/8 digits, not after /), rgb/rgba/hsl/hsla with numeric arguments, var(--x, N, N, N) fallbacks, and font-family literals (a CSS font-family declaration or SVG fontFamily that is not inherit or var(--font-\*); src/index.css is exempt for its @font-face rules, #427); allows pure black and white at any alpha.
 
 #### Attributes
 
@@ -1362,4 +1362,4 @@ External package registry the release publishes @tinkermonkey/heimdall-ui to and
 
 ---
 
-Generated: 2026-11-25T23:27:05.105Z | Model Version: 0.1.0
+Generated: 2026-12-01T14:16:22.538Z | Model Version: 0.1.0

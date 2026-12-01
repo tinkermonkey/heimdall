@@ -113,7 +113,7 @@ export const Heatmap = React.forwardRef<SVGSVGElement, HeatmapProps>(
                     x={cellCenterX}
                     y={cellCenterY + 3.5}
                     textAnchor="middle"
-                    fontFamily="JetBrains Mono, monospace"
+                    fontFamily="var(--font-mono)"
                     fontSize="10"
                     fill={getTextColor(v)}>
                     {formatValue(v)}
@@ -131,14 +131,14 @@ export const Heatmap = React.forwardRef<SVGSVGElement, HeatmapProps>(
         {axes && yLabels && yLabels.map((lab, i) => (
           <text key={'y' + i}
             x={pad.left - 6} y={pad.top + i * ch + ch / 2 + 3}
-            textAnchor="end" fontFamily="JetBrains Mono, monospace" fontSize="9.5" fill={T.fg3}>
+            textAnchor="end" fontFamily="var(--font-mono)" fontSize="9.5" fill={T.fg3}>
             {lab}
           </text>
         ))}
         {axes && xLabels && xLabels.map((lab, i) => (
           <text key={'x' + i}
             x={pad.left + i * cw + cw / 2} y={height - pad.bottom + 12}
-            textAnchor="middle" fontFamily="JetBrains Mono, monospace" fontSize="9.5" fill={T.fg3}>
+            textAnchor="middle" fontFamily="var(--font-mono)" fontSize="9.5" fill={T.fg3}>
             {lab}
           </text>
         ))}

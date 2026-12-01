@@ -18,8 +18,8 @@ Goals, requirements, drivers, and strategic outcomes of the architecture.
 | ------------------------- | ----- |
 | Elements                  | 42    |
 | Intra-Layer Relationships | 51    |
-| Inter-Layer Relationships | 290   |
-| Inbound Relationships     | 290   |
+| Inter-Layer Relationships | 294   |
+| Inbound Relationships     | 294   |
 | Outbound Relationships    | 0     |
 
 **Cross-Layer References**:
@@ -192,6 +192,10 @@ flowchart TB
 | `testing.testcasesketch.satisfies.motivation.requirement`          | `testing.testcasesketch.branch-map-visual-documentation-robotics-bundled-and-expanded`                                                | `motivation.requirement.branch-map-groups-stay-within-a-lane-budget`                        | `motivation` | `satisfies`  | many-to-many | high     |
 | `testing.testcasesketch.satisfies.motivation.requirement`          | `testing.testcasesketch.channel-router-route-navigation-edges-applies-nudge-pass-to-spread-overlapping-segments`                      | `motivation.requirement.no-two-node-boxes-overlap-after-any-layout-engine-runs`             | `motivation` | `satisfies`  | many-to-many | high     |
 | `testing.testcasesketch.satisfies.motivation.requirement`          | `testing.testcasesketch.channel-router-route-navigation-edges-nudges-overlapping-segments-while-maintaining-orthogonality`            | `motivation.requirement.no-two-node-boxes-overlap-after-any-layout-engine-runs`             | `motivation` | `satisfies`  | many-to-many | high     |
+| `testing.testcasesketch.satisfies.motivation.requirement`          | `testing.testcasesketch.checkcolors-font-family-rule-fails-on-s`                                                                      | `motivation.requirement.a-mirror-can-restyle-the-library-from-one-file`                     | `motivation` | `satisfies`  | many-to-many | high     |
+| `testing.testcasesketch.satisfies.motivation.requirement`          | `testing.testcasesketch.checkcolors-font-family-rule-passes-on-s`                                                                     | `motivation.requirement.a-mirror-can-restyle-the-library-from-one-file`                     | `motivation` | `satisfies`  | many-to-many | high     |
+| `testing.testcasesketch.satisfies.motivation.requirement`          | `testing.testcasesketch.checkcolors-font-family-rule-reports-colors-and-fonts-together`                                               | `motivation.requirement.a-mirror-can-restyle-the-library-from-one-file`                     | `motivation` | `satisfies`  | many-to-many | high     |
+| `testing.testcasesketch.satisfies.motivation.requirement`          | `testing.testcasesketch.checkcolors-font-family-rule-still-checks-colors-in-src-index-css-which-is-exempt-from-the-font-950ce48d`     | `motivation.requirement.a-mirror-can-restyle-the-library-from-one-file`                     | `motivation` | `satisfies`  | many-to-many | high     |
 | `testing.testcasesketch.satisfies.motivation.requirement`          | `testing.testcasesketch.color-literal-check-rejects-a-component-literal`                                                              | `motivation.requirement.a-mirror-can-restyle-the-library-from-one-file`                     | `motivation` | `satisfies`  | many-to-many | high     |
 | `testing.testcasesketch.satisfies.motivation.requirement`          | `testing.testcasesketch.force-layout-keeps-default-sized-chip-nodes-non-overlapping-in-a-simple-chain`                                | `motivation.requirement.no-two-node-boxes-overlap-after-any-layout-engine-runs`             | `motivation` | `satisfies`  | many-to-many | high     |
 | `testing.testcasesketch.satisfies.motivation.requirement`          | `testing.testcasesketch.galaxy-layout-galaxies-in-a-busy-forest-never-overlap-packed-by-system-circles`                               | `motivation.requirement.no-two-node-boxes-overlap-after-any-layout-engine-runs`             | `motivation` | `satisfies`  | many-to-many | high     |
@@ -685,7 +689,7 @@ Inferred from graphClustering.ts's header comment: louvainCluster never uses Mat
 
 **Type**: `principle`
 
-Component CSS and TypeScript take colors only from design tokens (rgb(var(--token)) in both); no color literals outside src/tokens/, except pure black and white. npm run check:colors enforces it.
+Component CSS and TypeScript take colors only from design tokens (rgb(var(--token)) in both) and font families only from var(--font-sans) / var(--font-mono) (CSS font-family and SVG fontFamily alike); no color literals outside src/tokens/, except pure black and white, and no font-family literals outside src/tokens/ and src/index.css. npm run check:colors enforces both, so a theme can restyle colors and fonts.
 
 #### Attributes
 
@@ -919,19 +923,23 @@ Every color the library paints must be reachable from one override file that ups
 
 #### Relationships
 
-| Type        | Related Element                                                                                                     | Predicate         | Direction |
-| ----------- | ------------------------------------------------------------------------------------------------------------------- | ----------------- | --------- |
-| inter-layer | `product.feature.theme-slot`                                                                                        | `satisfies`       | inbound   |
-| inter-layer | `product.softwarecapability.ui-primitives`                                                                          | `satisfies`       | inbound   |
-| inter-layer | `testing.testcasesketch.color-literal-check-rejects-a-component-literal`                                            | `satisfies`       | inbound   |
-| inter-layer | `testing.testcasesketch.integration-chart-components-heatmap-cell-fill-is-the-base-color-fill-opacity-is-in-0-12-1` | `satisfies`       | inbound   |
-| inter-layer | `testing.testcasesketch.integration-chart-components-line-chart-feature-renders-multi-series-with-markers`          | `satisfies`       | inbound   |
-| inter-layer | `testing.testcasesketch.integration-chart-components-status-timeline-feature-renders-amber-event-marker`            | `satisfies`       | inbound   |
-| inter-layer | `testing.testcasesketch.integration-chart-components-status-timeline-segment-rects-use-semantic-status-colors`      | `satisfies`       | inbound   |
-| inter-layer | `testing.testcasesketch.theme-override-ships-after-the-tokens`                                                      | `satisfies`       | inbound   |
-| intra-layer | `motivation.goal.consistent-component-library-for-data-dense-ide-style-applications`                                | `realizes`        | outbound  |
-| intra-layer | `motivation.principle.every-component-color-comes-from-a-token`                                                     | `realizes`        | outbound  |
-| intra-layer | `motivation.stakeholder.mirror-maintainer`                                                                          | `associated-with` | inbound   |
+| Type        | Related Element                                                                                                                   | Predicate         | Direction |
+| ----------- | --------------------------------------------------------------------------------------------------------------------------------- | ----------------- | --------- |
+| inter-layer | `product.feature.theme-slot`                                                                                                      | `satisfies`       | inbound   |
+| inter-layer | `product.softwarecapability.ui-primitives`                                                                                        | `satisfies`       | inbound   |
+| inter-layer | `testing.testcasesketch.checkcolors-font-family-rule-fails-on-s`                                                                  | `satisfies`       | inbound   |
+| inter-layer | `testing.testcasesketch.checkcolors-font-family-rule-passes-on-s`                                                                 | `satisfies`       | inbound   |
+| inter-layer | `testing.testcasesketch.checkcolors-font-family-rule-reports-colors-and-fonts-together`                                           | `satisfies`       | inbound   |
+| inter-layer | `testing.testcasesketch.checkcolors-font-family-rule-still-checks-colors-in-src-index-css-which-is-exempt-from-the-font-950ce48d` | `satisfies`       | inbound   |
+| inter-layer | `testing.testcasesketch.color-literal-check-rejects-a-component-literal`                                                          | `satisfies`       | inbound   |
+| inter-layer | `testing.testcasesketch.integration-chart-components-heatmap-cell-fill-is-the-base-color-fill-opacity-is-in-0-12-1`               | `satisfies`       | inbound   |
+| inter-layer | `testing.testcasesketch.integration-chart-components-line-chart-feature-renders-multi-series-with-markers`                        | `satisfies`       | inbound   |
+| inter-layer | `testing.testcasesketch.integration-chart-components-status-timeline-feature-renders-amber-event-marker`                          | `satisfies`       | inbound   |
+| inter-layer | `testing.testcasesketch.integration-chart-components-status-timeline-segment-rects-use-semantic-status-colors`                    | `satisfies`       | inbound   |
+| inter-layer | `testing.testcasesketch.theme-override-ships-after-the-tokens`                                                                    | `satisfies`       | inbound   |
+| intra-layer | `motivation.goal.consistent-component-library-for-data-dense-ide-style-applications`                                              | `realizes`        | outbound  |
+| intra-layer | `motivation.principle.every-component-color-comes-from-a-token`                                                                   | `realizes`        | outbound  |
+| intra-layer | `motivation.stakeholder.mirror-maintainer`                                                                                        | `associated-with` | inbound   |
 
 ### Branch Map Groups Stay Within a Lane Budget {#branch-map-groups-stay-within-a-lane-budget}
 
@@ -1614,4 +1622,4 @@ A downstream team that keeps a mirror of this repo (not a GitHub fork) with its 
 
 ---
 
-Generated: 2026-11-26T13:40:58.223Z | Model Version: 0.1.0
+Generated: 2026-12-01T14:21:33.850Z | Model Version: 0.1.0

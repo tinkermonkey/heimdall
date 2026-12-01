@@ -103,14 +103,14 @@ export const Donut = React.forwardRef<SVGSVGElement, DonutProps>(
         ))}
         {centerValue != null && (
           <text x={cx} y={cy + 1} textAnchor="middle"
-            fontFamily="Inter, sans-serif" fontSize={valFontSize} fontWeight="700"
+            fontFamily="var(--font-sans)" fontSize={valFontSize} fontWeight="700"
             fill={T.fg1} style={{ letterSpacing: '-0.02em', fontVariantNumeric: 'tabular-nums' }}>
             {centerValue}
           </text>
         )}
         {centerLabel != null && (
           <text x={cx} y={labelY} textAnchor="middle"
-            fontFamily="JetBrains Mono, monospace" fontSize="10" fill={T.fg3}
+            fontFamily="var(--font-mono)" fontSize="10" fill={T.fg3}
             style={{ textTransform: 'uppercase', letterSpacing: '0.08em' }}>
             {centerLabel}
           </text>
