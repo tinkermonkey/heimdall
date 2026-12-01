@@ -117,6 +117,22 @@ export default function KanbanBoardTestPage() {
     })
   }
 
+  if (new URLSearchParams(window.location.search).get('mode') === 'read-only') {
+    return (
+      <div style={{ padding: '22px 26px 32px', backgroundColor: 'rgb(var(--canvas-bg))', minHeight: '100vh' }}>
+        <div style={{ height: '320px', border: '1px solid rgb(var(--canvas-border))', borderRadius: 'var(--radius-lg)', overflow: 'hidden' }}>
+          <KanbanBoard
+            columns={columns.slice(0, 3)}
+            cards={cards.filter((c) => c.columnId !== 'ready').slice(0, 5)}
+            selectedId={selectedId}
+            onSelectCard={setSelectedId}
+            readOnly
+          />
+        </div>
+      </div>
+    )
+  }
+
   return (
     <div style={{ padding: '22px 26px 32px', backgroundColor: 'rgb(var(--canvas-bg))', minHeight: '100vh', display: 'flex', flexDirection: 'column' }}>
       <section style={{ marginBottom: '16px' }}>

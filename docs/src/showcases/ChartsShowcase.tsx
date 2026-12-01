@@ -1025,12 +1025,18 @@ export function ProgressBarShowcase() {
           ))}
         </div>
       </ShowcaseSection>
+      <ShowcaseSection label="Visible label">
+        <div style={{ maxWidth: 360 }}>
+          <ProgressBar percent={60} color="amber" label="3 of 5 criteria met" showLabel />
+        </div>
+      </ShowcaseSection>
       <ShowcaseSection label="Props">
         <PropsTable>
           <PropRow name="percent" type="number" required description="Fill level from 0 to 100. NaN is treated as 0." />
           <PropRow name="color" type="ProgressBarColor" def="'emerald'" description="StatusColor name: emerald, amber, rose, cyan, violet, or neutral." />
           <PropRow name="height" type="number" def="6" description="Track height in pixels." />
           <PropRow name="label" type="string" description="aria-label text for screen readers." />
+          <PropRow name="showLabel" type="boolean" def="false" description="Also draws label above the bar as a mono eyebrow. Needs label." />
           <PropRow name="className" type="string" description="Additional CSS class names appended to the track element." />
         </PropsTable>
       </ShowcaseSection>
