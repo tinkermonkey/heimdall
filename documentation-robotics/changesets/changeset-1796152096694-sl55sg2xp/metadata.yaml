@@ -1,0 +1,26 @@
+id: changeset-1796152096694-sl55sg2xp
+name: branchmap-autoheight-450
+description: |-
+  BranchMap can sit in a page as an ordinary element: `autoHeight` fits it to the container's width, takes its height from the content, and opens locked so the page scrolls over it (#450).
+
+  Builds on `branchmap-toolbar-fit-423-448` (#458, merged, not yet landed): land that one first. The BranchMap description below repeats #458's text and adds autoHeight.
+
+  **In scope:**
+  - `ux.librarycomponent.branch-map`: new `autoHeight` (fit to width, never magnified; height = content at that zoom plus a `BRANCH_MAP_TOOLBAR_BAND` of 60px for the toolbar when it is shown; `defaultLocked` defaults to `autoHeight`; a controlled `locked` or explicit `defaultLocked` wins; unlocking gives pan and zoom back, locking again snaps back to the fit; width, group set and expand changes work the height out again).
+  - New `application.applicationfunction.branch-map-width-fit` (`fitBranchMapWidth` and `BRANCH_MAP_TOOLBAR_BAND` in `src/utils/branchMap/fit.ts`).
+  - `ux.librarycomponent.graph-toolbar-ux` and `application.applicationfunction.graph-canvas-context-lookup`: the context gains optional `zoomDisabled`, which GraphToolbar reads to disable zoom in and out (BranchMap sets it while autoHeight and locked).
+  - New Playwright cases ("BranchMap autoHeight") on `testing.testcoveragetarget.branch-map-view`.
+
+  **Done when:** the descriptions say what was built, the width fit and the new tests are in the model, and source references match the code.
+created: 2026-12-01T19:08:16.724Z
+modified: 2026-12-01T19:08:28.202Z
+status: staged
+baseSnapshot: v2:sha256:a59cfce7bb948bc69fbffd792a8e2146d8015add7cf973ce1a4b6ae9d3e1e127
+origin:
+  kind: plan
+purpose: plan
+stats:
+  additions: 42
+  modifications: 3
+  deletions: 0
+lastSequence: 44

@@ -1,0 +1,755 @@
+- type: update
+  elementId: ux.librarycomponent.branch-map
+  layerName: ux
+  before:
+    id: 93a52678-8b62-4a21-8f09-b10723be3a48
+    path: ux.librarycomponent.branch-map
+    spec_node_id: ux.librarycomponent
+    type: librarycomponent
+    layer_id: ux
+    name: BranchMap
+    description: "A standalone SVG view of a branch map: it runs branchMapScene, draws groups, trunks, lines, stations, ticks, links and placed labels in --graph-layer-* colours, and handles direct manipulation only (no chrome). Selection is controllable (selectedId, onSelect(id, item); uncontrolled when selectedId is unset; Escape clears), hover and keyboard focus set hoveredId (onHoverChange), pan and zoom come from usePanZoom, stations and lines are one roving tab stop with accessible names, a bundle or 'N more' line expands when activated (expanded, defaultExpanded, onExpandedChange) and a group with bundled or expanded lines has an expand or collapse toggle, startLabel names the start markers, and renderTooltip draws hover detail. Layout options are individual props. Links are mouse-only."
+    attributes: &a1
+      type: display
+      category: heimdall-graph
+      label: BranchMap
+    source_reference: &a2
+      provenance: manual
+      locations:
+        - file: src/components/BranchMap.tsx
+          symbol: BranchMap
+    accepted_gaps: &a3
+      - direction: outgoing
+        predicate: composes
+        other_spec_node_id: ux.librarycomponent
+        reason: BranchMap draws its own SVG scene and has no chrome (the layered-graph precedent); hover detail comes through the caller's renderTooltip, so it composes no other library component.
+        decided_by: agent
+        decided_at: 2026-11-25T17:41:34.543Z
+        changeset: changeset-1795628359757-v0v6gnap1
+    metadata: &a4
+      created_at: 2026-11-25T17:41:12.936Z
+      updated_at: 2026-11-25T17:41:12.936Z
+      version: 1
+  after:
+    id: 93a52678-8b62-4a21-8f09-b10723be3a48
+    path: ux.librarycomponent.branch-map
+    spec_node_id: ux.librarycomponent
+    type: librarycomponent
+    layer_id: ux
+    name: BranchMap
+    description: "A standalone SVG view of a branch map: it runs branchMapScene, draws groups, trunks, lines, stations, ticks, links and placed labels in --graph-layer-* colours, and handles direct manipulation. Selection is controllable (selectedId, onSelect(id, item); uncontrolled when selectedId is unset; Escape clears), hover and keyboard focus set hoveredId (onHoverChange), pan and zoom come from usePanZoom, stations and lines are one roving tab stop with accessible names, a bundle or 'N more' line expands when activated (expanded, defaultExpanded, onExpandedChange) and a group with bundled or expanded lines has an expand or collapse toggle, startLabel names the start markers, and renderTooltip draws hover detail. Layout options are individual props. Links are mouse-only. Chrome: the same GraphToolbar as GraphCanvas (zoom in/out/fit, lock, fullscreen), fed through GraphCanvasContext, shown by default (showToolbar, toolbarPosition default bottom-right, fullscreenContainerRef); a toolbar click does not clear the selection. The lock is controllable (locked, defaultLocked, onLockedChange): it freezes wheel, drag, touch and keyboard pan and zoom while the toolbar buttons still work. initialView 'top' | 'start' | 'fit': 'fit' fits the computed frame on mount (fitBranchMapView), fits again when the set of groups changes, and never magnifies past 1:1 (#423, #448). autoHeight makes the map a page element: it fits the container's width (fitBranchMapWidth, never magnified), takes its height from the content at that zoom plus a BRANCH_MAP_TOOLBAR_BAND below it for the toolbar so the toolbar never covers the map, and opens locked (defaultLocked defaults to autoHeight) so wheel and touch scroll the page; while locked the toolbar's zoom buttons are off (zoomDisabled). Unlocking gives pan and zoom back and keeps the height; locking again snaps back to the fit; a width, group-set or expand change works the height out again (#450)."
+    attributes: *a1
+    source_reference: *a2
+    accepted_gaps: *a3
+    metadata: *a4
+  timestamp: 2026-12-01T19:08:17.219Z
+  sequenceNumber: 0
+- type: update
+  elementId: ux.librarycomponent.graph-toolbar-ux
+  layerName: ux
+  before:
+    id: 6bcb4d41-f2b0-45a8-ab54-e86eb6ec3533
+    path: ux.librarycomponent.graph-toolbar-ux
+    spec_node_id: ux.librarycomponent
+    type: librarycomponent
+    layer_id: ux
+    name: GraphToolbar (UX)
+    description: "Floating control cluster: zoom in/out/fit, pan-lock toggle, fullscreen toggle, and (galaxy layout only) live-simulation toggle."
+    attributes: &a5
+      type: navigation
+    source_reference: &a6
+      provenance: extracted
+      locations:
+        - file: src/components/GraphToolbar.tsx
+          symbol: GraphToolbar
+    metadata: &a7
+      created_at: 2026-09-18T14:39:45.933Z
+      updated_at: 2026-09-18T14:39:45.933Z
+      version: 1
+  after:
+    id: 6bcb4d41-f2b0-45a8-ab54-e86eb6ec3533
+    path: ux.librarycomponent.graph-toolbar-ux
+    spec_node_id: ux.librarycomponent
+    type: librarycomponent
+    layer_id: ux
+    name: GraphToolbar (UX)
+    description: "Floating control cluster: zoom in/out/fit, pan-lock toggle, fullscreen toggle, and (galaxy layout only) live-simulation toggle. Zoom in and out are disabled when the host's context sets zoomDisabled (BranchMap with autoHeight, while locked, #450)."
+    attributes: *a5
+    source_reference: *a6
+    metadata: *a7
+  timestamp: 2026-12-01T19:08:17.223Z
+  sequenceNumber: 1
+- type: update
+  elementId: application.applicationfunction.graph-canvas-context-lookup
+  layerName: application
+  before:
+    id: ab921037-2870-463c-a874-05bad7833415
+    path: application.applicationfunction.graph-canvas-context-lookup
+    spec_node_id: application.applicationfunction
+    type: applicationfunction
+    layer_id: application
+    name: Graph Canvas Context Lookup
+    description: "useGraphCanvas(): returns the enclosing GraphCanvas's context (viewport, selection and the canvas's imperative actions) for chrome rendered inside it, and throws when called outside a GraphCanvas."
+    source_reference: &a8
+      provenance: manual
+      locations:
+        - file: src/components/GraphCanvasContext.tsx
+          symbol: useGraphCanvas
+    metadata: &a9
+      created_at: 2026-11-25T10:42:22.991Z
+      updated_at: 2026-11-25T10:42:22.991Z
+      version: 1
+  after:
+    id: ab921037-2870-463c-a874-05bad7833415
+    path: application.applicationfunction.graph-canvas-context-lookup
+    spec_node_id: application.applicationfunction
+    type: applicationfunction
+    layer_id: application
+    name: Graph Canvas Context Lookup
+    description: "useGraphCanvas(): returns the enclosing GraphCanvas's context (viewport, selection and the canvas's imperative actions) for chrome rendered inside it, and throws when called outside a GraphCanvas. The context also carries an optional zoomDisabled, which GraphToolbar reads to disable zoom in and out (#450)."
+    source_reference: *a8
+    metadata: *a9
+  timestamp: 2026-12-01T19:08:17.226Z
+  sequenceNumber: 2
+- type: add
+  elementId: application.applicationfunction.branch-map-width-fit
+  layerName: application
+  after:
+    id: 3b423a17-11f3-4834-a4a8-b9d04cc4a97d
+    path: application.applicationfunction.branch-map-width-fit
+    spec_node_id: application.applicationfunction
+    type: applicationfunction
+    layer_id: application
+    name: Branch Map Width Fit
+    description: "fitBranchMapWidth() in src/utils/branchMap/fit.ts: for an autoHeight BranchMap, the view that fits the frame to the container's width (zoom min(1, width / frame.w), floored at minZoom, view at the top, a narrower frame centred across) and the height that shows all of it: frame.h * zoom rounded up, plus a reserved band. BRANCH_MAP_TOOLBAR_BAND (60px) is that band when the toolbar is shown. Null while the frame or the width is empty (#450)."
+    source_reference:
+      provenance: manual
+      locations:
+        - file: src/utils/branchMap/fit.ts
+          symbol: fitBranchMapWidth
+    metadata:
+      created_at: 2026-12-01T19:08:17.664Z
+      updated_at: 2026-12-01T19:08:17.664Z
+      version: 1
+  timestamp: 2026-12-01T19:08:17.677Z
+  sequenceNumber: 3
+- type: add
+  elementId: testing.testcasesketch.branch-map-auto-height-at-phone-width-takes-its-content-height-at-the-width-with-the-page-around-it
+  layerName: testing
+  after:
+    id: b3088587-7c83-4f69-b1e2-2df8e3c73f2e
+    path: testing.testcasesketch.branch-map-auto-height-at-phone-width-takes-its-content-height-at-the-width-with-the-page-around-it
+    spec_node_id: testing.testcasesketch
+    type: testcasesketch
+    layer_id: testing
+    name: BranchMap autoHeight > at phone width > takes its content height at the width, with the page around it
+    attributes:
+      status: automated
+    source_reference:
+      provenance: extracted
+      locations:
+        - file: tests/branch-map.spec.ts
+          symbol: BranchMap autoHeight > at phone width > takes its content height at the width, with the page around it
+    metadata:
+      created_at: 2026-12-01T19:08:17.664Z
+      updated_at: 2026-12-01T19:08:17.664Z
+      version: 1
+  timestamp: 2026-12-01T19:08:17.677Z
+  sequenceNumber: 4
+- type: add
+  elementId: testing.testcasesketch.branch-map-auto-height-at-phone-width-opens-locked-the-toolbar-offers-unlock-and-the-zoom-buttons-43727bf6
+  layerName: testing
+  after:
+    id: 6181e0d4-1211-4022-bd3a-cd396a877d6e
+    path: testing.testcasesketch.branch-map-auto-height-at-phone-width-opens-locked-the-toolbar-offers-unlock-and-the-zoom-buttons-43727bf6
+    spec_node_id: testing.testcasesketch
+    type: testcasesketch
+    layer_id: testing
+    name: "BranchMap autoHeight > at phone width > opens locked: the toolbar offers unlock and the zoom buttons are off"
+    attributes:
+      status: automated
+    source_reference:
+      provenance: extracted
+      locations:
+        - file: tests/branch-map.spec.ts
+          symbol: "BranchMap autoHeight > at phone width > opens locked: the toolbar offers unlock and the zoom buttons are off"
+    metadata:
+      created_at: 2026-12-01T19:08:17.664Z
+      updated_at: 2026-12-01T19:08:17.664Z
+      version: 1
+  timestamp: 2026-12-01T19:08:17.677Z
+  sequenceNumber: 5
+- type: add
+  elementId: testing.testcasesketch.branch-map-auto-height-at-desktop-width-takes-its-content-height-at-the-width-with-the-page-around-82657b73
+  layerName: testing
+  after:
+    id: 7ac5d6ba-40df-44aa-9166-8a93ff5d5dcf
+    path: testing.testcasesketch.branch-map-auto-height-at-desktop-width-takes-its-content-height-at-the-width-with-the-page-around-82657b73
+    spec_node_id: testing.testcasesketch
+    type: testcasesketch
+    layer_id: testing
+    name: BranchMap autoHeight > at desktop width > takes its content height at the width, with the page around it
+    attributes:
+      status: automated
+    source_reference:
+      provenance: extracted
+      locations:
+        - file: tests/branch-map.spec.ts
+          symbol: BranchMap autoHeight > at desktop width > takes its content height at the width, with the page around it
+    metadata:
+      created_at: 2026-12-01T19:08:17.664Z
+      updated_at: 2026-12-01T19:08:17.664Z
+      version: 1
+  timestamp: 2026-12-01T19:08:17.677Z
+  sequenceNumber: 6
+- type: add
+  elementId: testing.testcasesketch.branch-map-auto-height-at-desktop-width-opens-locked-the-toolbar-offers-unlock-and-the-zoom-buttons-84414304
+  layerName: testing
+  after:
+    id: 181d8e31-e646-4d19-be2a-90cbd129ade6
+    path: testing.testcasesketch.branch-map-auto-height-at-desktop-width-opens-locked-the-toolbar-offers-unlock-and-the-zoom-buttons-84414304
+    spec_node_id: testing.testcasesketch
+    type: testcasesketch
+    layer_id: testing
+    name: "BranchMap autoHeight > at desktop width > opens locked: the toolbar offers unlock and the zoom buttons are off"
+    attributes:
+      status: automated
+    source_reference:
+      provenance: extracted
+      locations:
+        - file: tests/branch-map.spec.ts
+          symbol: "BranchMap autoHeight > at desktop width > opens locked: the toolbar offers unlock and the zoom buttons are off"
+    metadata:
+      created_at: 2026-12-01T19:08:17.664Z
+      updated_at: 2026-12-01T19:08:17.664Z
+      version: 1
+  timestamp: 2026-12-01T19:08:17.677Z
+  sequenceNumber: 7
+- type: add
+  elementId: testing.testcasesketch.branch-map-auto-height-in-a-page-wheel-over-the-locked-map-scrolls-the-page-and-the-map-does-not-8f4c9126
+  layerName: testing
+  after:
+    id: a9140e77-102d-42d8-bbfd-9b047eb3b564
+    path: testing.testcasesketch.branch-map-auto-height-in-a-page-wheel-over-the-locked-map-scrolls-the-page-and-the-map-does-not-8f4c9126
+    spec_node_id: testing.testcasesketch
+    type: testcasesketch
+    layer_id: testing
+    name: BranchMap autoHeight > in a page > wheel over the locked map scrolls the page, and the map does not move
+    attributes:
+      status: automated
+    source_reference:
+      provenance: extracted
+      locations:
+        - file: tests/branch-map.spec.ts
+          symbol: BranchMap autoHeight > in a page > wheel over the locked map scrolls the page, and the map does not move
+    metadata:
+      created_at: 2026-12-01T19:08:17.664Z
+      updated_at: 2026-12-01T19:08:17.664Z
+      version: 1
+  timestamp: 2026-12-01T19:08:17.677Z
+  sequenceNumber: 8
+- type: add
+  elementId: testing.testcasesketch.branch-map-auto-height-in-a-page-touch-a-swipe-on-the-locked-map-scrolls-the-page-the-map-leaves-5cc190ca
+  layerName: testing
+  after:
+    id: 5bd45f08-603c-4cff-9a3a-f1b81e2a1f33
+    path: testing.testcasesketch.branch-map-auto-height-in-a-page-touch-a-swipe-on-the-locked-map-scrolls-the-page-the-map-leaves-5cc190ca
+    spec_node_id: testing.testcasesketch
+    type: testcasesketch
+    layer_id: testing
+    name: "BranchMap autoHeight > in a page > touch > a swipe on the locked map scrolls the page: the map leaves touch to the browser"
+    attributes:
+      status: automated
+    source_reference:
+      provenance: extracted
+      locations:
+        - file: tests/branch-map.spec.ts
+          symbol: "BranchMap autoHeight > in a page > touch > a swipe on the locked map scrolls the page: the map leaves touch to the browser"
+    metadata:
+      created_at: 2026-12-01T19:08:17.664Z
+      updated_at: 2026-12-01T19:08:17.664Z
+      version: 1
+  timestamp: 2026-12-01T19:08:17.677Z
+  sequenceNumber: 9
+- type: add
+  elementId: testing.testcasesketch.branch-map-auto-height-in-a-page-touch-unlocked-the-map-takes-the-swipe-and-the-page-stays-put
+  layerName: testing
+  after:
+    id: 0ba22b8a-5919-4702-aa2f-80b34017d943
+    path: testing.testcasesketch.branch-map-auto-height-in-a-page-touch-unlocked-the-map-takes-the-swipe-and-the-page-stays-put
+    spec_node_id: testing.testcasesketch
+    type: testcasesketch
+    layer_id: testing
+    name: BranchMap autoHeight > in a page > touch > unlocked, the map takes the swipe and the page stays put
+    attributes:
+      status: automated
+    source_reference:
+      provenance: extracted
+      locations:
+        - file: tests/branch-map.spec.ts
+          symbol: BranchMap autoHeight > in a page > touch > unlocked, the map takes the swipe and the page stays put
+    metadata:
+      created_at: 2026-12-01T19:08:17.664Z
+      updated_at: 2026-12-01T19:08:17.664Z
+      version: 1
+  timestamp: 2026-12-01T19:08:17.677Z
+  sequenceNumber: 10
+- type: add
+  elementId: testing.testcasesketch.branch-map-auto-height-in-a-page-unlocking-gives-pan-and-zoom-back-and-keeps-the-height-locking-ed3f2952
+  layerName: testing
+  after:
+    id: 78f2416e-7e24-46e5-a501-7bfc165e249a
+    path: testing.testcasesketch.branch-map-auto-height-in-a-page-unlocking-gives-pan-and-zoom-back-and-keeps-the-height-locking-ed3f2952
+    spec_node_id: testing.testcasesketch
+    type: testcasesketch
+    layer_id: testing
+    name: BranchMap autoHeight > in a page > unlocking gives pan and zoom back and keeps the height; locking again snaps back to the fit
+    attributes:
+      status: automated
+    source_reference:
+      provenance: extracted
+      locations:
+        - file: tests/branch-map.spec.ts
+          symbol: BranchMap autoHeight > in a page > unlocking gives pan and zoom back and keeps the height; locking again snaps back to the fit
+    metadata:
+      created_at: 2026-12-01T19:08:17.664Z
+      updated_at: 2026-12-01T19:08:17.664Z
+      version: 1
+  timestamp: 2026-12-01T19:08:17.677Z
+  sequenceNumber: 11
+- type: add
+  elementId: testing.testcasesketch.branch-map-auto-height-in-a-page-a-width-change-works-the-height-out-again
+  layerName: testing
+  after:
+    id: 9f7eb635-ab3b-4ba2-806d-ec63e9ea71a4
+    path: testing.testcasesketch.branch-map-auto-height-in-a-page-a-width-change-works-the-height-out-again
+    spec_node_id: testing.testcasesketch
+    type: testcasesketch
+    layer_id: testing
+    name: BranchMap autoHeight > in a page > a width change works the height out again
+    attributes:
+      status: automated
+    source_reference:
+      provenance: extracted
+      locations:
+        - file: tests/branch-map.spec.ts
+          symbol: BranchMap autoHeight > in a page > a width change works the height out again
+    metadata:
+      created_at: 2026-12-01T19:08:17.664Z
+      updated_at: 2026-12-01T19:08:17.664Z
+      version: 1
+  timestamp: 2026-12-01T19:08:17.677Z
+  sequenceNumber: 12
+- type: add
+  elementId: testing.testcasesketch.branch-map-auto-height-in-a-page-a-changed-set-of-groups-works-the-height-out-again
+  layerName: testing
+  after:
+    id: 793112c0-443f-4911-9c4c-485ad115e62f
+    path: testing.testcasesketch.branch-map-auto-height-in-a-page-a-changed-set-of-groups-works-the-height-out-again
+    spec_node_id: testing.testcasesketch
+    type: testcasesketch
+    layer_id: testing
+    name: BranchMap autoHeight > in a page > a changed set of groups works the height out again
+    attributes:
+      status: automated
+    source_reference:
+      provenance: extracted
+      locations:
+        - file: tests/branch-map.spec.ts
+          symbol: BranchMap autoHeight > in a page > a changed set of groups works the height out again
+    metadata:
+      created_at: 2026-12-01T19:08:17.664Z
+      updated_at: 2026-12-01T19:08:17.664Z
+      version: 1
+  timestamp: 2026-12-01T19:08:17.677Z
+  sequenceNumber: 13
+- type: add
+  elementId: testing.testcasesketch.branch-map-auto-height-in-a-page-toolbar0-reserves-no-band
+  layerName: testing
+  after:
+    id: e07a4b37-d471-4633-8e3e-5e3ef2f56e74
+    path: testing.testcasesketch.branch-map-auto-height-in-a-page-toolbar0-reserves-no-band
+    spec_node_id: testing.testcasesketch
+    type: testcasesketch
+    layer_id: testing
+    name: BranchMap autoHeight > in a page > toolbar=0 reserves no band
+    attributes:
+      status: automated
+    source_reference:
+      provenance: extracted
+      locations:
+        - file: tests/branch-map.spec.ts
+          symbol: BranchMap autoHeight > in a page > toolbar=0 reserves no band
+    metadata:
+      created_at: 2026-12-01T19:08:17.664Z
+      updated_at: 2026-12-01T19:08:17.664Z
+      version: 1
+  timestamp: 2026-12-01T19:08:17.677Z
+  sequenceNumber: 14
+- type: add
+  elementId: testing.testcasesketch.branch-map-auto-height-in-a-page-an-explicit-locked0-opens-it-unlocked
+  layerName: testing
+  after:
+    id: 8b78079e-4278-4d30-b1a1-2d71c9a96ae9
+    path: testing.testcasesketch.branch-map-auto-height-in-a-page-an-explicit-locked0-opens-it-unlocked
+    spec_node_id: testing.testcasesketch
+    type: testcasesketch
+    layer_id: testing
+    name: BranchMap autoHeight > in a page > an explicit locked=0 opens it unlocked
+    attributes:
+      status: automated
+    source_reference:
+      provenance: extracted
+      locations:
+        - file: tests/branch-map.spec.ts
+          symbol: BranchMap autoHeight > in a page > an explicit locked=0 opens it unlocked
+    metadata:
+      created_at: 2026-12-01T19:08:17.664Z
+      updated_at: 2026-12-01T19:08:17.664Z
+      version: 1
+  timestamp: 2026-12-01T19:08:17.677Z
+  sequenceNumber: 15
+- type: add
+  elementId: testing.testcasesketch.branch-map-auto-height-expanding-expand-and-collapse-work-the-height-out-again
+  layerName: testing
+  after:
+    id: 07c05820-6c06-4c82-8ba8-dc532f3a1410
+    path: testing.testcasesketch.branch-map-auto-height-expanding-expand-and-collapse-work-the-height-out-again
+    spec_node_id: testing.testcasesketch
+    type: testcasesketch
+    layer_id: testing
+    name: BranchMap autoHeight > expanding > expand and collapse work the height out again
+    attributes:
+      status: automated
+    source_reference:
+      provenance: extracted
+      locations:
+        - file: tests/branch-map.spec.ts
+          symbol: BranchMap autoHeight > expanding > expand and collapse work the height out again
+    metadata:
+      created_at: 2026-12-01T19:08:17.664Z
+      updated_at: 2026-12-01T19:08:17.664Z
+      version: 1
+  timestamp: 2026-12-01T19:08:17.677Z
+  sequenceNumber: 16
+- type: relationship-add
+  elementId: testing.testcoveragetarget.branch-map-view::composes::testing.testcasesketch.branch-map-auto-height-at-phone-width-takes-its-content-height-at-the-width-with-the-page-around-it
+  layerName: testing
+  after:
+    source: testing.testcoveragetarget.branch-map-view
+    target: testing.testcasesketch.branch-map-auto-height-at-phone-width-takes-its-content-height-at-the-width-with-the-page-around-it
+    predicate: composes
+    layer: testing
+    category: structural
+  timestamp: 2026-12-01T19:08:28.175Z
+  sequenceNumber: 17
+- type: relationship-add
+  elementId: testing.testcasesketch.branch-map-auto-height-at-phone-width-takes-its-content-height-at-the-width-with-the-page-around-it::tests::ux.librarycomponent.branch-map
+  layerName: testing
+  after:
+    source: testing.testcasesketch.branch-map-auto-height-at-phone-width-takes-its-content-height-at-the-width-with-the-page-around-it
+    target: ux.librarycomponent.branch-map
+    predicate: tests
+    layer: testing
+    targetLayer: ux
+    category: structural
+  timestamp: 2026-12-01T19:08:28.175Z
+  sequenceNumber: 18
+- type: relationship-add
+  elementId: testing.testcoveragetarget.branch-map-view::composes::testing.testcasesketch.branch-map-auto-height-at-phone-width-opens-locked-the-toolbar-offers-unlock-and-the-zoom-buttons-43727bf6
+  layerName: testing
+  after:
+    source: testing.testcoveragetarget.branch-map-view
+    target: testing.testcasesketch.branch-map-auto-height-at-phone-width-opens-locked-the-toolbar-offers-unlock-and-the-zoom-buttons-43727bf6
+    predicate: composes
+    layer: testing
+    category: structural
+  timestamp: 2026-12-01T19:08:28.175Z
+  sequenceNumber: 19
+- type: relationship-add
+  elementId: testing.testcasesketch.branch-map-auto-height-at-phone-width-opens-locked-the-toolbar-offers-unlock-and-the-zoom-buttons-43727bf6::tests::ux.librarycomponent.branch-map
+  layerName: testing
+  after:
+    source: testing.testcasesketch.branch-map-auto-height-at-phone-width-opens-locked-the-toolbar-offers-unlock-and-the-zoom-buttons-43727bf6
+    target: ux.librarycomponent.branch-map
+    predicate: tests
+    layer: testing
+    targetLayer: ux
+    category: structural
+  timestamp: 2026-12-01T19:08:28.175Z
+  sequenceNumber: 20
+- type: relationship-add
+  elementId: testing.testcoveragetarget.branch-map-view::composes::testing.testcasesketch.branch-map-auto-height-at-desktop-width-takes-its-content-height-at-the-width-with-the-page-around-82657b73
+  layerName: testing
+  after:
+    source: testing.testcoveragetarget.branch-map-view
+    target: testing.testcasesketch.branch-map-auto-height-at-desktop-width-takes-its-content-height-at-the-width-with-the-page-around-82657b73
+    predicate: composes
+    layer: testing
+    category: structural
+  timestamp: 2026-12-01T19:08:28.175Z
+  sequenceNumber: 21
+- type: relationship-add
+  elementId: testing.testcasesketch.branch-map-auto-height-at-desktop-width-takes-its-content-height-at-the-width-with-the-page-around-82657b73::tests::ux.librarycomponent.branch-map
+  layerName: testing
+  after:
+    source: testing.testcasesketch.branch-map-auto-height-at-desktop-width-takes-its-content-height-at-the-width-with-the-page-around-82657b73
+    target: ux.librarycomponent.branch-map
+    predicate: tests
+    layer: testing
+    targetLayer: ux
+    category: structural
+  timestamp: 2026-12-01T19:08:28.175Z
+  sequenceNumber: 22
+- type: relationship-add
+  elementId: testing.testcoveragetarget.branch-map-view::composes::testing.testcasesketch.branch-map-auto-height-at-desktop-width-opens-locked-the-toolbar-offers-unlock-and-the-zoom-buttons-84414304
+  layerName: testing
+  after:
+    source: testing.testcoveragetarget.branch-map-view
+    target: testing.testcasesketch.branch-map-auto-height-at-desktop-width-opens-locked-the-toolbar-offers-unlock-and-the-zoom-buttons-84414304
+    predicate: composes
+    layer: testing
+    category: structural
+  timestamp: 2026-12-01T19:08:28.175Z
+  sequenceNumber: 23
+- type: relationship-add
+  elementId: testing.testcasesketch.branch-map-auto-height-at-desktop-width-opens-locked-the-toolbar-offers-unlock-and-the-zoom-buttons-84414304::tests::ux.librarycomponent.branch-map
+  layerName: testing
+  after:
+    source: testing.testcasesketch.branch-map-auto-height-at-desktop-width-opens-locked-the-toolbar-offers-unlock-and-the-zoom-buttons-84414304
+    target: ux.librarycomponent.branch-map
+    predicate: tests
+    layer: testing
+    targetLayer: ux
+    category: structural
+  timestamp: 2026-12-01T19:08:28.175Z
+  sequenceNumber: 24
+- type: relationship-add
+  elementId: testing.testcoveragetarget.branch-map-view::composes::testing.testcasesketch.branch-map-auto-height-in-a-page-wheel-over-the-locked-map-scrolls-the-page-and-the-map-does-not-8f4c9126
+  layerName: testing
+  after:
+    source: testing.testcoveragetarget.branch-map-view
+    target: testing.testcasesketch.branch-map-auto-height-in-a-page-wheel-over-the-locked-map-scrolls-the-page-and-the-map-does-not-8f4c9126
+    predicate: composes
+    layer: testing
+    category: structural
+  timestamp: 2026-12-01T19:08:28.175Z
+  sequenceNumber: 25
+- type: relationship-add
+  elementId: testing.testcasesketch.branch-map-auto-height-in-a-page-wheel-over-the-locked-map-scrolls-the-page-and-the-map-does-not-8f4c9126::tests::ux.librarycomponent.branch-map
+  layerName: testing
+  after:
+    source: testing.testcasesketch.branch-map-auto-height-in-a-page-wheel-over-the-locked-map-scrolls-the-page-and-the-map-does-not-8f4c9126
+    target: ux.librarycomponent.branch-map
+    predicate: tests
+    layer: testing
+    targetLayer: ux
+    category: structural
+  timestamp: 2026-12-01T19:08:28.175Z
+  sequenceNumber: 26
+- type: relationship-add
+  elementId: testing.testcoveragetarget.branch-map-view::composes::testing.testcasesketch.branch-map-auto-height-in-a-page-touch-a-swipe-on-the-locked-map-scrolls-the-page-the-map-leaves-5cc190ca
+  layerName: testing
+  after:
+    source: testing.testcoveragetarget.branch-map-view
+    target: testing.testcasesketch.branch-map-auto-height-in-a-page-touch-a-swipe-on-the-locked-map-scrolls-the-page-the-map-leaves-5cc190ca
+    predicate: composes
+    layer: testing
+    category: structural
+  timestamp: 2026-12-01T19:08:28.175Z
+  sequenceNumber: 27
+- type: relationship-add
+  elementId: testing.testcasesketch.branch-map-auto-height-in-a-page-touch-a-swipe-on-the-locked-map-scrolls-the-page-the-map-leaves-5cc190ca::tests::ux.librarycomponent.branch-map
+  layerName: testing
+  after:
+    source: testing.testcasesketch.branch-map-auto-height-in-a-page-touch-a-swipe-on-the-locked-map-scrolls-the-page-the-map-leaves-5cc190ca
+    target: ux.librarycomponent.branch-map
+    predicate: tests
+    layer: testing
+    targetLayer: ux
+    category: structural
+  timestamp: 2026-12-01T19:08:28.175Z
+  sequenceNumber: 28
+- type: relationship-add
+  elementId: testing.testcoveragetarget.branch-map-view::composes::testing.testcasesketch.branch-map-auto-height-in-a-page-touch-unlocked-the-map-takes-the-swipe-and-the-page-stays-put
+  layerName: testing
+  after:
+    source: testing.testcoveragetarget.branch-map-view
+    target: testing.testcasesketch.branch-map-auto-height-in-a-page-touch-unlocked-the-map-takes-the-swipe-and-the-page-stays-put
+    predicate: composes
+    layer: testing
+    category: structural
+  timestamp: 2026-12-01T19:08:28.175Z
+  sequenceNumber: 29
+- type: relationship-add
+  elementId: testing.testcasesketch.branch-map-auto-height-in-a-page-touch-unlocked-the-map-takes-the-swipe-and-the-page-stays-put::tests::ux.librarycomponent.branch-map
+  layerName: testing
+  after:
+    source: testing.testcasesketch.branch-map-auto-height-in-a-page-touch-unlocked-the-map-takes-the-swipe-and-the-page-stays-put
+    target: ux.librarycomponent.branch-map
+    predicate: tests
+    layer: testing
+    targetLayer: ux
+    category: structural
+  timestamp: 2026-12-01T19:08:28.175Z
+  sequenceNumber: 30
+- type: relationship-add
+  elementId: testing.testcoveragetarget.branch-map-view::composes::testing.testcasesketch.branch-map-auto-height-in-a-page-unlocking-gives-pan-and-zoom-back-and-keeps-the-height-locking-ed3f2952
+  layerName: testing
+  after:
+    source: testing.testcoveragetarget.branch-map-view
+    target: testing.testcasesketch.branch-map-auto-height-in-a-page-unlocking-gives-pan-and-zoom-back-and-keeps-the-height-locking-ed3f2952
+    predicate: composes
+    layer: testing
+    category: structural
+  timestamp: 2026-12-01T19:08:28.175Z
+  sequenceNumber: 31
+- type: relationship-add
+  elementId: testing.testcasesketch.branch-map-auto-height-in-a-page-unlocking-gives-pan-and-zoom-back-and-keeps-the-height-locking-ed3f2952::tests::ux.librarycomponent.branch-map
+  layerName: testing
+  after:
+    source: testing.testcasesketch.branch-map-auto-height-in-a-page-unlocking-gives-pan-and-zoom-back-and-keeps-the-height-locking-ed3f2952
+    target: ux.librarycomponent.branch-map
+    predicate: tests
+    layer: testing
+    targetLayer: ux
+    category: structural
+  timestamp: 2026-12-01T19:08:28.175Z
+  sequenceNumber: 32
+- type: relationship-add
+  elementId: testing.testcoveragetarget.branch-map-view::composes::testing.testcasesketch.branch-map-auto-height-in-a-page-a-width-change-works-the-height-out-again
+  layerName: testing
+  after:
+    source: testing.testcoveragetarget.branch-map-view
+    target: testing.testcasesketch.branch-map-auto-height-in-a-page-a-width-change-works-the-height-out-again
+    predicate: composes
+    layer: testing
+    category: structural
+  timestamp: 2026-12-01T19:08:28.175Z
+  sequenceNumber: 33
+- type: relationship-add
+  elementId: testing.testcasesketch.branch-map-auto-height-in-a-page-a-width-change-works-the-height-out-again::tests::ux.librarycomponent.branch-map
+  layerName: testing
+  after:
+    source: testing.testcasesketch.branch-map-auto-height-in-a-page-a-width-change-works-the-height-out-again
+    target: ux.librarycomponent.branch-map
+    predicate: tests
+    layer: testing
+    targetLayer: ux
+    category: structural
+  timestamp: 2026-12-01T19:08:28.175Z
+  sequenceNumber: 34
+- type: relationship-add
+  elementId: testing.testcoveragetarget.branch-map-view::composes::testing.testcasesketch.branch-map-auto-height-in-a-page-a-changed-set-of-groups-works-the-height-out-again
+  layerName: testing
+  after:
+    source: testing.testcoveragetarget.branch-map-view
+    target: testing.testcasesketch.branch-map-auto-height-in-a-page-a-changed-set-of-groups-works-the-height-out-again
+    predicate: composes
+    layer: testing
+    category: structural
+  timestamp: 2026-12-01T19:08:28.175Z
+  sequenceNumber: 35
+- type: relationship-add
+  elementId: testing.testcasesketch.branch-map-auto-height-in-a-page-a-changed-set-of-groups-works-the-height-out-again::tests::ux.librarycomponent.branch-map
+  layerName: testing
+  after:
+    source: testing.testcasesketch.branch-map-auto-height-in-a-page-a-changed-set-of-groups-works-the-height-out-again
+    target: ux.librarycomponent.branch-map
+    predicate: tests
+    layer: testing
+    targetLayer: ux
+    category: structural
+  timestamp: 2026-12-01T19:08:28.175Z
+  sequenceNumber: 36
+- type: relationship-add
+  elementId: testing.testcoveragetarget.branch-map-view::composes::testing.testcasesketch.branch-map-auto-height-in-a-page-toolbar0-reserves-no-band
+  layerName: testing
+  after:
+    source: testing.testcoveragetarget.branch-map-view
+    target: testing.testcasesketch.branch-map-auto-height-in-a-page-toolbar0-reserves-no-band
+    predicate: composes
+    layer: testing
+    category: structural
+  timestamp: 2026-12-01T19:08:28.175Z
+  sequenceNumber: 37
+- type: relationship-add
+  elementId: testing.testcasesketch.branch-map-auto-height-in-a-page-toolbar0-reserves-no-band::tests::ux.librarycomponent.branch-map
+  layerName: testing
+  after:
+    source: testing.testcasesketch.branch-map-auto-height-in-a-page-toolbar0-reserves-no-band
+    target: ux.librarycomponent.branch-map
+    predicate: tests
+    layer: testing
+    targetLayer: ux
+    category: structural
+  timestamp: 2026-12-01T19:08:28.175Z
+  sequenceNumber: 38
+- type: relationship-add
+  elementId: testing.testcoveragetarget.branch-map-view::composes::testing.testcasesketch.branch-map-auto-height-in-a-page-an-explicit-locked0-opens-it-unlocked
+  layerName: testing
+  after:
+    source: testing.testcoveragetarget.branch-map-view
+    target: testing.testcasesketch.branch-map-auto-height-in-a-page-an-explicit-locked0-opens-it-unlocked
+    predicate: composes
+    layer: testing
+    category: structural
+  timestamp: 2026-12-01T19:08:28.175Z
+  sequenceNumber: 39
+- type: relationship-add
+  elementId: testing.testcasesketch.branch-map-auto-height-in-a-page-an-explicit-locked0-opens-it-unlocked::tests::ux.librarycomponent.branch-map
+  layerName: testing
+  after:
+    source: testing.testcasesketch.branch-map-auto-height-in-a-page-an-explicit-locked0-opens-it-unlocked
+    target: ux.librarycomponent.branch-map
+    predicate: tests
+    layer: testing
+    targetLayer: ux
+    category: structural
+  timestamp: 2026-12-01T19:08:28.175Z
+  sequenceNumber: 40
+- type: relationship-add
+  elementId: testing.testcoveragetarget.branch-map-view::composes::testing.testcasesketch.branch-map-auto-height-expanding-expand-and-collapse-work-the-height-out-again
+  layerName: testing
+  after:
+    source: testing.testcoveragetarget.branch-map-view
+    target: testing.testcasesketch.branch-map-auto-height-expanding-expand-and-collapse-work-the-height-out-again
+    predicate: composes
+    layer: testing
+    category: structural
+  timestamp: 2026-12-01T19:08:28.175Z
+  sequenceNumber: 41
+- type: relationship-add
+  elementId: testing.testcasesketch.branch-map-auto-height-expanding-expand-and-collapse-work-the-height-out-again::tests::ux.librarycomponent.branch-map
+  layerName: testing
+  after:
+    source: testing.testcasesketch.branch-map-auto-height-expanding-expand-and-collapse-work-the-height-out-again
+    target: ux.librarycomponent.branch-map
+    predicate: tests
+    layer: testing
+    targetLayer: ux
+    category: structural
+  timestamp: 2026-12-01T19:08:28.175Z
+  sequenceNumber: 42
+- type: relationship-add
+  elementId: application.applicationfunction.branch-map-width-fit::realizes::application.applicationservice.interactive-graph-rendering
+  layerName: application
+  after:
+    source: application.applicationfunction.branch-map-width-fit
+    target: application.applicationservice.interactive-graph-rendering
+    predicate: realizes
+    layer: application
+    category: structural
+  timestamp: 2026-12-01T19:08:28.175Z
+  sequenceNumber: 43
+- type: relationship-add
+  elementId: application.applicationcomponent.heimdall-ui-library-module::assigned-to::application.applicationfunction.branch-map-width-fit
+  layerName: application
+  after:
+    source: application.applicationcomponent.heimdall-ui-library-module
+    target: application.applicationfunction.branch-map-width-fit
+    predicate: assigned-to
+    layer: application
+    category: structural
+  timestamp: 2026-12-01T19:08:28.175Z
+  sequenceNumber: 44
