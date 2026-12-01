@@ -6,6 +6,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Security
+
+- Workflow actions are pinned to full commit SHAs, with the tag kept as a comment, so the workflows run in organizations that require SHA-pinned actions. Dependabot opens one weekly PR for all action updates.
+
 ## [0.16.0]
 
 A branch map of project organization. No breaking changes: everything here is new.
