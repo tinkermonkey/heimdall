@@ -6,8 +6,20 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added
+
+- **`KanbanBoard` read-only mode (#422).** New `readOnly` prop disables drag and keyboard moves while
+  cards stay selectable, and `onMoveCard` is now optional; a board without it is read-only too, so
+  it never offers a move it cannot complete. Empty columns read "No cards" instead of "Drop cards
+  here" when read-only; the new `emptyLabel` prop overrides either text.
+- **`ProgressBar` `showLabel` (#422).** Draws `label` above the bar as a mono eyebrow; it is still the
+  `aria-label`.
+
 ### Fixed
 
+- **`ProgressBar` track on a light canvas (#422).** The track used `--shell-surface`, so a 0% bar read
+  as a full dark bar. It now uses `--canvas-border-strong`, which reads as an empty track on both
+  canvases. Visual baselines that include a `ProgressBar` change.
 - **`BranchMap` links route clear of labels (#446).** A dependency link used to be a curve that could run straight through a station's label, such as a gate waited on by the next project's milestone. Links are now orthogonal routes, found around label boxes, group headers and station marks, that leave and arrive vertically. `BranchMapRoutedLink.points` is the route's corners rather than a Bezier's four control points, and `mid`, the label point, is the middle of its longest horizontal stretch. Where no clear route exists, a plain step or arch is drawn.
 - **`BranchMap` group meta lines no longer overlap (#447).** A group's column was as wide as its stations and lines, so with narrow groups side by side the left group's meta line (`2 LINES · 1 STOP · …`) ran under the right group's. A column is now at least as wide as its name and its meta line with the EXPAND / COLLAPSE toggle.
 

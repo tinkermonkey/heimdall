@@ -155,6 +155,49 @@ test.describe("integration: KanbanBoard Component", () => {
     });
   });
 
+  test.describe("Read-only", () => {
+    test.beforeEach(async ({ page }) => {
+      await page.goto("/?example=kanban-board&mode=read-only");
+      await page.waitForLoadState("networkidle");
+      await loadSelfHostedFonts(page);
+    });
+
+    test("empty column says No cards", async ({ page }) => {
+      await expect(page.locator(".kanban-column__empty").first()).toHaveText("No cards");
+    });
+
+    test("pointer drag and keyboard grab do nothing", async ({ page }) => {
+      const first = page.locator('[data-column-id="backlog"] .kanban-card').first();
+      const before = await page.locator(".kanban-card").allInnerTexts();
+      const box = (await first.boundingBox())!;
+      await page.mouse.move(box.x + 20, box.y + 20);
+      await page.mouse.down();
+      await page.mouse.move(box.x + 300, box.y + 40, { steps: 5 });
+      await expect(page.locator(".kanban-column__insertion-line")).toHaveCount(0);
+      await page.mouse.up();
+      await first.focus();
+      await page.keyboard.press("Space");
+      await page.keyboard.press("ArrowRight");
+      await expect(page.locator(".kanban-column__insertion-line")).toHaveCount(0);
+      await page.keyboard.press("Space");
+      expect(await page.locator(".kanban-card").allInnerTexts()).toEqual(before);
+      await expect(page.locator(".kanban-board__live-region")).toHaveText("");
+    });
+
+    test("cards can still be selected", async ({ page }) => {
+      const first = page.locator(".kanban-card").first();
+      await first.click();
+      await expect(first).toHaveClass(/kanban-card--selected/);
+    });
+
+    test("should match read-only snapshot", async ({ page }) => {
+      await freezeAnimations(page);
+      await expect(page).toHaveScreenshot("kanban-board-read-only-light.png", {
+        maxDiffPixelRatio: 0.01,
+      });
+    });
+  });
+
   test.describe("Card Selection", () => {
     test("should clear selection when clicking clear button", async ({
       page,

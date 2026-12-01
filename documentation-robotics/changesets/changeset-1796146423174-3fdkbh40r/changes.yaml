@@ -1,0 +1,362 @@
+- type: update
+  elementId: ux.librarycomponent.kanban-board
+  layerName: ux
+  before:
+    id: fe6d83de-ac33-45e2-98c1-bd30a3e5bead
+    path: ux.librarycomponent.kanban-board
+    spec_node_id: ux.librarycomponent
+    type: librarycomponent
+    layer_id: ux
+    name: KanbanBoard
+    description: Column board of cards with pointer drag-and-drop, keyboard moves, per-column counts, WIP-limit warnings and controlled selection.
+    attributes: &a1
+      type: display
+      category: heimdall-planning
+      label: KanbanBoard
+    source_reference: &a2
+      provenance: extracted
+      locations:
+        - file: src/components/KanbanBoard.tsx
+          symbol: KanbanBoard
+    metadata: &a3
+      created_at: 2026-11-23T16:44:48.925Z
+      updated_at: 2026-11-23T16:44:48.925Z
+      version: 1
+  after:
+    id: fe6d83de-ac33-45e2-98c1-bd30a3e5bead
+    path: ux.librarycomponent.kanban-board
+    spec_node_id: ux.librarycomponent
+    type: librarycomponent
+    layer_id: ux
+    name: KanbanBoard
+    description: Column board of cards with pointer drag-and-drop, keyboard moves, per-column counts, WIP-limit warnings and controlled selection. `readOnly` (implied when the optional `onMoveCard` is omitted) disables dragging and keyboard moves while cards stay selectable; `emptyLabel` sets the empty-column text, "Drop cards here" by default or "No cards" when read-only (#422).
+    attributes: *a1
+    source_reference: *a2
+    metadata: *a3
+  timestamp: 2026-12-01T17:33:53.882Z
+  sequenceNumber: 0
+- type: update
+  elementId: ux.librarycomponent.progress-bar
+  layerName: ux
+  before:
+    id: 990fc98b-c779-4dbc-8131-93a17c3019ac
+    path: ux.librarycomponent.progress-bar
+    spec_node_id: ux.librarycomponent
+    type: librarycomponent
+    layer_id: ux
+    name: ProgressBar
+    description: Thin horizontal fill bar for progress, quota or utilization, with `role="progressbar"`.
+    attributes: &a4
+      type: chart
+      category: heimdall-charts
+      label: ProgressBar
+    source_reference: &a5
+      provenance: extracted
+      locations:
+        - file: src/components/ProgressBar.tsx
+          symbol: ProgressBar
+    metadata: &a6
+      created_at: 2026-11-23T16:44:48.924Z
+      updated_at: 2026-11-23T16:44:48.924Z
+      version: 1
+  after:
+    id: 990fc98b-c779-4dbc-8131-93a17c3019ac
+    path: ux.librarycomponent.progress-bar
+    spec_node_id: ux.librarycomponent
+    type: librarycomponent
+    layer_id: ux
+    name: ProgressBar
+    description: Thin horizontal fill bar for progress, quota or utilization, with `role="progressbar"`. The track is the canvas token `--canvas-border-strong` (not the shell surface), and `showLabel` draws `label` above the bar as a mono eyebrow while keeping it as the `aria-label` (#422).
+    attributes: *a4
+    source_reference: *a5
+    metadata: *a6
+  timestamp: 2026-12-01T17:33:53.995Z
+  sequenceNumber: 1
+- type: add
+  elementId: testing.testcasesketch.integration-kanban-board-component-read-only-empty-column-says-no-cards
+  layerName: testing
+  after:
+    id: 9ec5a8b4-60a6-4d9e-a0dd-8e562d509a49
+    path: testing.testcasesketch.integration-kanban-board-component-read-only-empty-column-says-no-cards
+    spec_node_id: testing.testcasesketch
+    type: testcasesketch
+    layer_id: testing
+    name: "integration: KanbanBoard Component > Read-only > empty column says No cards"
+    attributes:
+      status: automated
+    source_reference:
+      provenance: extracted
+      locations:
+        - file: tests/kanban-board.spec.ts
+          symbol: "integration: KanbanBoard Component > Read-only > empty column says No cards"
+    metadata:
+      created_at: 2026-12-01T17:33:54.761Z
+      updated_at: 2026-12-01T17:33:54.761Z
+      version: 1
+  timestamp: 2026-12-01T17:33:54.784Z
+  sequenceNumber: 2
+- type: add
+  elementId: testing.testcasesketch.integration-kanban-board-component-read-only-pointer-drag-and-keyboard-grab-do-nothing
+  layerName: testing
+  after:
+    id: ad9b9bc5-3dff-4113-aa5d-df4353cf5bdb
+    path: testing.testcasesketch.integration-kanban-board-component-read-only-pointer-drag-and-keyboard-grab-do-nothing
+    spec_node_id: testing.testcasesketch
+    type: testcasesketch
+    layer_id: testing
+    name: "integration: KanbanBoard Component > Read-only > pointer drag and keyboard grab do nothing"
+    attributes:
+      status: automated
+    source_reference:
+      provenance: extracted
+      locations:
+        - file: tests/kanban-board.spec.ts
+          symbol: "integration: KanbanBoard Component > Read-only > pointer drag and keyboard grab do nothing"
+    metadata:
+      created_at: 2026-12-01T17:33:54.762Z
+      updated_at: 2026-12-01T17:33:54.762Z
+      version: 1
+  timestamp: 2026-12-01T17:33:54.784Z
+  sequenceNumber: 3
+- type: add
+  elementId: testing.testcasesketch.integration-kanban-board-component-read-only-cards-can-still-be-selected
+  layerName: testing
+  after:
+    id: 144e893e-59b7-4d71-90f2-2699ed968fa5
+    path: testing.testcasesketch.integration-kanban-board-component-read-only-cards-can-still-be-selected
+    spec_node_id: testing.testcasesketch
+    type: testcasesketch
+    layer_id: testing
+    name: "integration: KanbanBoard Component > Read-only > cards can still be selected"
+    attributes:
+      status: automated
+    source_reference:
+      provenance: extracted
+      locations:
+        - file: tests/kanban-board.spec.ts
+          symbol: "integration: KanbanBoard Component > Read-only > cards can still be selected"
+    metadata:
+      created_at: 2026-12-01T17:33:54.762Z
+      updated_at: 2026-12-01T17:33:54.762Z
+      version: 1
+  timestamp: 2026-12-01T17:33:54.784Z
+  sequenceNumber: 4
+- type: add
+  elementId: testing.testcasesketch.integration-kanban-board-component-read-only-should-match-read-only-snapshot
+  layerName: testing
+  after:
+    id: f71ebc3e-ea96-46ef-8225-7b61eb16c6b1
+    path: testing.testcasesketch.integration-kanban-board-component-read-only-should-match-read-only-snapshot
+    spec_node_id: testing.testcasesketch
+    type: testcasesketch
+    layer_id: testing
+    name: "integration: KanbanBoard Component > Read-only > should match read-only snapshot"
+    attributes:
+      status: automated
+    source_reference:
+      provenance: extracted
+      locations:
+        - file: tests/kanban-board.spec.ts
+          symbol: "integration: KanbanBoard Component > Read-only > should match read-only snapshot"
+    metadata:
+      created_at: 2026-12-01T17:33:54.762Z
+      updated_at: 2026-12-01T17:33:54.762Z
+      version: 1
+  timestamp: 2026-12-01T17:33:54.784Z
+  sequenceNumber: 5
+- type: add
+  elementId: testing.testcasesketch.integration-chart-components-progress-bar-show-label-draws-the-label-and-keeps-aria-label
+  layerName: testing
+  after:
+    id: 2a64f66b-4314-42b0-9175-3f313f36b229
+    path: testing.testcasesketch.integration-chart-components-progress-bar-show-label-draws-the-label-and-keeps-aria-label
+    spec_node_id: testing.testcasesketch
+    type: testcasesketch
+    layer_id: testing
+    name: "integration: Chart Components > ProgressBar > showLabel draws the label and keeps aria-label"
+    attributes:
+      status: automated
+    source_reference:
+      provenance: extracted
+      locations:
+        - file: tests/charts-showcase.spec.ts
+          symbol: "integration: Chart Components > ProgressBar > showLabel draws the label and keeps aria-label"
+    metadata:
+      created_at: 2026-12-01T17:33:54.762Z
+      updated_at: 2026-12-01T17:33:54.762Z
+      version: 1
+  timestamp: 2026-12-01T17:33:54.784Z
+  sequenceNumber: 6
+- type: add
+  elementId: testing.testcasesketch.integration-chart-components-progress-bar-track-uses-a-canvas-token-not-the-shell-surface
+  layerName: testing
+  after:
+    id: 09ba9dec-a858-4657-b3db-bb86d25e94f6
+    path: testing.testcasesketch.integration-chart-components-progress-bar-track-uses-a-canvas-token-not-the-shell-surface
+    spec_node_id: testing.testcasesketch
+    type: testcasesketch
+    layer_id: testing
+    name: "integration: Chart Components > ProgressBar > track uses a canvas token, not the shell surface"
+    attributes:
+      status: automated
+    source_reference:
+      provenance: extracted
+      locations:
+        - file: tests/charts-showcase.spec.ts
+          symbol: "integration: Chart Components > ProgressBar > track uses a canvas token, not the shell surface"
+    metadata:
+      created_at: 2026-12-01T17:33:54.762Z
+      updated_at: 2026-12-01T17:33:54.762Z
+      version: 1
+  timestamp: 2026-12-01T17:33:54.784Z
+  sequenceNumber: 7
+- type: relationship-add
+  elementId: testing.testcasesketch.integration-kanban-board-component-read-only-empty-column-says-no-cards::tests::ux.librarycomponent.kanban-board
+  layerName: testing
+  after:
+    source: testing.testcasesketch.integration-kanban-board-component-read-only-empty-column-says-no-cards
+    target: ux.librarycomponent.kanban-board
+    predicate: tests
+    layer: testing
+    targetLayer: ux
+    category: structural
+  timestamp: 2026-12-01T17:34:03.417Z
+  sequenceNumber: 8
+- type: relationship-add
+  elementId: testing.testcasesketch.integration-kanban-board-component-read-only-pointer-drag-and-keyboard-grab-do-nothing::tests::ux.librarycomponent.kanban-board
+  layerName: testing
+  after:
+    source: testing.testcasesketch.integration-kanban-board-component-read-only-pointer-drag-and-keyboard-grab-do-nothing
+    target: ux.librarycomponent.kanban-board
+    predicate: tests
+    layer: testing
+    targetLayer: ux
+    category: structural
+  timestamp: 2026-12-01T17:34:03.417Z
+  sequenceNumber: 9
+- type: relationship-add
+  elementId: testing.testcasesketch.integration-kanban-board-component-read-only-cards-can-still-be-selected::tests::ux.librarycomponent.kanban-board
+  layerName: testing
+  after:
+    source: testing.testcasesketch.integration-kanban-board-component-read-only-cards-can-still-be-selected
+    target: ux.librarycomponent.kanban-board
+    predicate: tests
+    layer: testing
+    targetLayer: ux
+    category: structural
+  timestamp: 2026-12-01T17:34:03.417Z
+  sequenceNumber: 10
+- type: relationship-add
+  elementId: testing.testcasesketch.integration-kanban-board-component-read-only-should-match-read-only-snapshot::tests::ux.librarycomponent.kanban-board
+  layerName: testing
+  after:
+    source: testing.testcasesketch.integration-kanban-board-component-read-only-should-match-read-only-snapshot
+    target: ux.librarycomponent.kanban-board
+    predicate: tests
+    layer: testing
+    targetLayer: ux
+    category: structural
+  timestamp: 2026-12-01T17:34:03.417Z
+  sequenceNumber: 11
+- type: relationship-add
+  elementId: testing.testcasesketch.integration-chart-components-progress-bar-show-label-draws-the-label-and-keeps-aria-label::tests::ux.librarycomponent.progress-bar
+  layerName: testing
+  after:
+    source: testing.testcasesketch.integration-chart-components-progress-bar-show-label-draws-the-label-and-keeps-aria-label
+    target: ux.librarycomponent.progress-bar
+    predicate: tests
+    layer: testing
+    targetLayer: ux
+    category: structural
+  timestamp: 2026-12-01T17:34:03.417Z
+  sequenceNumber: 12
+- type: relationship-add
+  elementId: testing.testcasesketch.integration-chart-components-progress-bar-track-uses-a-canvas-token-not-the-shell-surface::tests::ux.librarycomponent.progress-bar
+  layerName: testing
+  after:
+    source: testing.testcasesketch.integration-chart-components-progress-bar-track-uses-a-canvas-token-not-the-shell-surface
+    target: ux.librarycomponent.progress-bar
+    predicate: tests
+    layer: testing
+    targetLayer: ux
+    category: structural
+  timestamp: 2026-12-01T17:34:03.417Z
+  sequenceNumber: 13
+- type: relationship-add
+  elementId: testing.testcoveragetarget.kanban-board::composes::testing.testcasesketch.integration-kanban-board-component-read-only-empty-column-says-no-cards
+  layerName: testing
+  after:
+    source: testing.testcoveragetarget.kanban-board
+    target: testing.testcasesketch.integration-kanban-board-component-read-only-empty-column-says-no-cards
+    predicate: composes
+    layer: testing
+    category: structural
+  timestamp: 2026-12-01T17:34:03.417Z
+  sequenceNumber: 14
+- type: relationship-add
+  elementId: testing.testcoveragetarget.kanban-board::composes::testing.testcasesketch.integration-kanban-board-component-read-only-pointer-drag-and-keyboard-grab-do-nothing
+  layerName: testing
+  after:
+    source: testing.testcoveragetarget.kanban-board
+    target: testing.testcasesketch.integration-kanban-board-component-read-only-pointer-drag-and-keyboard-grab-do-nothing
+    predicate: composes
+    layer: testing
+    category: structural
+  timestamp: 2026-12-01T17:34:03.417Z
+  sequenceNumber: 15
+- type: relationship-add
+  elementId: testing.testcoveragetarget.kanban-board::composes::testing.testcasesketch.integration-kanban-board-component-read-only-cards-can-still-be-selected
+  layerName: testing
+  after:
+    source: testing.testcoveragetarget.kanban-board
+    target: testing.testcasesketch.integration-kanban-board-component-read-only-cards-can-still-be-selected
+    predicate: composes
+    layer: testing
+    category: structural
+  timestamp: 2026-12-01T17:34:03.417Z
+  sequenceNumber: 16
+- type: relationship-add
+  elementId: testing.testcoveragetarget.kanban-board::composes::testing.testcasesketch.integration-kanban-board-component-read-only-should-match-read-only-snapshot
+  layerName: testing
+  after:
+    source: testing.testcoveragetarget.kanban-board
+    target: testing.testcasesketch.integration-kanban-board-component-read-only-should-match-read-only-snapshot
+    predicate: composes
+    layer: testing
+    category: structural
+  timestamp: 2026-12-01T17:34:03.417Z
+  sequenceNumber: 17
+- type: relationship-add
+  elementId: testing.testcoveragetarget.chart-components::composes::testing.testcasesketch.integration-chart-components-progress-bar-show-label-draws-the-label-and-keeps-aria-label
+  layerName: testing
+  after:
+    source: testing.testcoveragetarget.chart-components
+    target: testing.testcasesketch.integration-chart-components-progress-bar-show-label-draws-the-label-and-keeps-aria-label
+    predicate: composes
+    layer: testing
+    category: structural
+  timestamp: 2026-12-01T17:34:03.417Z
+  sequenceNumber: 18
+- type: relationship-add
+  elementId: testing.testcoveragetarget.chart-components::composes::testing.testcasesketch.integration-chart-components-progress-bar-track-uses-a-canvas-token-not-the-shell-surface
+  layerName: testing
+  after:
+    source: testing.testcoveragetarget.chart-components
+    target: testing.testcasesketch.integration-chart-components-progress-bar-track-uses-a-canvas-token-not-the-shell-surface
+    predicate: composes
+    layer: testing
+    category: structural
+  timestamp: 2026-12-01T17:34:03.417Z
+  sequenceNumber: 19
+- type: relationship-add
+  elementId: ux.librarycomponent.progress-bar::satisfies::motivation.principle.every-component-color-comes-from-a-token
+  layerName: ux
+  after:
+    source: ux.librarycomponent.progress-bar
+    target: motivation.principle.every-component-color-comes-from-a-token
+    predicate: satisfies
+    layer: ux
+    targetLayer: motivation
+    category: structural
+  timestamp: 2026-12-01T17:34:03.417Z
+  sequenceNumber: 20
