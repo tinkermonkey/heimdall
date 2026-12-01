@@ -989,7 +989,7 @@ flowchart TB
 
 **Type**: `applicationcomponent`
 
-test-app/: a separate Vite app that installs the package as a consumer would (file:..) and renders components from the built dist, so packaging mistakes surface outside the library's own source tree. Not run by CI.
+test-app/: a separate Vite 6 app that installs the package as a consumer would (file:..) and renders its components, with the library aliased to ../src. The CI Checks job builds it on every PR (npm ci + npm run build).
 
 #### Attributes
 
@@ -4404,4 +4404,4 @@ GraphCanvasContext's nodeRects/getNodeRect — every currently-visible node's me
 
 ---
 
-Generated: 2026-11-26T13:40:58.223Z | Model Version: 0.1.0
+Generated: 2026-12-01T15:34:54.779Z | Model Version: 0.1.0

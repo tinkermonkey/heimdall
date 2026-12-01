@@ -16,6 +16,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Changed
 
+- **`docs/` and `test-app/` move to Vite 6 (#429).** `vite` goes from `^5.0.10` to `^6.4.6` in both, and their lockfiles pick up patched `postcss`, `nanoid`, `source-map-js`, `esbuild`, `@babel/core`, `browserslist` and `baseline-browser-mapping`, so `npm audit` reports nothing in either. Neither is published; the library is unchanged.
+- PR CI builds both (`npm ci` + `npm run build`) in the `Checks` job, so a Vite or dependency update to the showcase or the consumer app is caught before merge. A change confined to `test-app/` now skips the visual suite, as `docs/` already did.
 - `npm run check:colors` also fails on a `font-family` literal (CSS or SVG `fontFamily`) outside
   `src/tokens/` and `src/index.css`. `inherit` and `var(--font-*)` pass.
 

@@ -1,0 +1,65 @@
+- type: update
+  elementId: technology.technologyprocess.ci-checks-workflow
+  layerName: technology
+  before:
+    id: b19c09f6-a697-4208-9af5-a663df8e28c9
+    path: technology.technologyprocess.ci-checks-workflow
+    spec_node_id: technology.technologyprocess
+    type: technologyprocess
+    layer_id: technology
+    name: CI Checks Workflow
+    description: ".github/workflows/ci.yml on PRs and pushes to main: tsc --noEmit, lint, Vitest, check:skills, build + check:package, then the Playwright suite sharded over 4 runners against -linux.png baselines."
+    source_reference: &a1
+      provenance: extracted
+      locations:
+        - file: .github/workflows/ci.yml
+    metadata: &a2
+      created_at: 2026-11-24T19:01:20.530Z
+      updated_at: 2026-11-24T19:01:20.530Z
+      version: 1
+  after:
+    id: b19c09f6-a697-4208-9af5-a663df8e28c9
+    path: technology.technologyprocess.ci-checks-workflow
+    spec_node_id: technology.technologyprocess
+    type: technologyprocess
+    layer_id: technology
+    name: CI Checks Workflow
+    description: ".github/workflows/ci.yml on PRs and pushes to main: tsc --noEmit, lint, Vitest, check:skills, check:colors, build + check:package, then npm ci + build of docs/ and test-app/, then the Playwright suite sharded over 4 runners against -linux.png baselines. Changes confined to docs/, test-app/, design-reference/, agent-skills/, .claude/, documentation-robotics/ or Markdown skip the Playwright suite."
+    source_reference: *a1
+    metadata: *a2
+  timestamp: 2026-12-01T15:21:37.320Z
+  sequenceNumber: 0
+- type: update
+  elementId: application.applicationcomponent.consumer-smoke-test-app
+  layerName: application
+  before:
+    id: 63c2b349-c239-4e01-b4f3-f4b9917c157b
+    path: application.applicationcomponent.consumer-smoke-test-app
+    spec_node_id: application.applicationcomponent
+    type: applicationcomponent
+    layer_id: application
+    name: Consumer Smoke Test App
+    description: "test-app/: a separate Vite app that installs the package as a consumer would (file:..) and renders components from the built dist, so packaging mistakes surface outside the library's own source tree. Not run by CI."
+    attributes: &a3
+      type: internal
+    source_reference: &a4
+      provenance: extracted
+      locations:
+        - file: test-app/package.json
+    metadata: &a5
+      created_at: 2026-11-24T19:01:20.527Z
+      updated_at: 2026-11-24T19:01:20.527Z
+      version: 1
+  after:
+    id: 63c2b349-c239-4e01-b4f3-f4b9917c157b
+    path: application.applicationcomponent.consumer-smoke-test-app
+    spec_node_id: application.applicationcomponent
+    type: applicationcomponent
+    layer_id: application
+    name: Consumer Smoke Test App
+    description: "test-app/: a separate Vite 6 app that installs the package as a consumer would (file:..) and renders its components, with the library aliased to ../src. The CI Checks job builds it on every PR (npm ci + npm run build)."
+    attributes: *a3
+    source_reference: *a4
+    metadata: *a5
+  timestamp: 2026-12-01T15:21:37.325Z
+  sequenceNumber: 1
