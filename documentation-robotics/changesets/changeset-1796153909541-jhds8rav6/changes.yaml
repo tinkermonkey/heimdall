@@ -1,0 +1,196 @@
+- type: update
+  elementId: ux.librarycomponent.branch-map
+  layerName: ux
+  before:
+    id: 93a52678-8b62-4a21-8f09-b10723be3a48
+    path: ux.librarycomponent.branch-map
+    spec_node_id: ux.librarycomponent
+    type: librarycomponent
+    layer_id: ux
+    name: BranchMap
+    description: "A standalone SVG view of a branch map: it runs branchMapScene, draws groups, trunks, lines, stations, ticks, links and placed labels in --graph-layer-* colours, and handles direct manipulation only (no chrome). Selection is controllable (selectedId, onSelect(id, item); uncontrolled when selectedId is unset; Escape clears), hover and keyboard focus set hoveredId (onHoverChange), pan and zoom come from usePanZoom, stations and lines are one roving tab stop with accessible names, a bundle or 'N more' line expands when activated (expanded, defaultExpanded, onExpandedChange) and a group with bundled or expanded lines has an expand or collapse toggle, startLabel names the start markers, and renderTooltip draws hover detail. Layout options are individual props. Links are mouse-only."
+    attributes: &a1
+      type: display
+      category: heimdall-graph
+      label: BranchMap
+    source_reference: &a2
+      provenance: manual
+      locations:
+        - file: src/components/BranchMap.tsx
+          symbol: BranchMap
+    accepted_gaps: &a3
+      - direction: outgoing
+        predicate: composes
+        other_spec_node_id: ux.librarycomponent
+        reason: BranchMap draws its own SVG scene and has no chrome (the layered-graph precedent); hover detail comes through the caller's renderTooltip, so it composes no other library component.
+        decided_by: agent
+        decided_at: 2026-11-25T17:41:34.543Z
+        changeset: changeset-1795628359757-v0v6gnap1
+    metadata: &a4
+      created_at: 2026-11-25T17:41:12.936Z
+      updated_at: 2026-11-25T17:41:12.936Z
+      version: 1
+  after:
+    id: 93a52678-8b62-4a21-8f09-b10723be3a48
+    path: ux.librarycomponent.branch-map
+    spec_node_id: ux.librarycomponent
+    type: librarycomponent
+    layer_id: ux
+    name: BranchMap
+    description: 'A standalone SVG view of a branch map: it runs branchMapScene, draws groups, trunks, lines, stations, ticks, links and placed labels in --graph-layer-* colours, and handles direct manipulation. Selection is controllable (selectedId, onSelect(id, item); uncontrolled when selectedId is unset; Escape clears), hover and keyboard focus set hoveredId (onHoverChange), pan and zoom come from usePanZoom, stations and lines are one roving tab stop with accessible names, a bundle or ''N more'' line expands when activated (expanded, defaultExpanded, onExpandedChange) and a group with bundled or expanded lines has an expand or collapse toggle, startLabel names the start markers, and renderTooltip draws hover detail. Layout options are individual props. Dependency and provides links are reachable by keyboard: each is a focusable role=button in a second roving tab stop after stations and lines; arrows, Home and End move between links top to bottom by label position (orderLinks); focus shows the same label and tooltip as hover; Enter and Space activate a link like a click; accessible names are "Depends on: A → B" or "Provides: A → B", then the label (linkName) (#449). Chrome: the same GraphToolbar as GraphCanvas (zoom in/out/fit, lock, fullscreen), fed through GraphCanvasContext, shown by default (showToolbar, toolbarPosition default bottom-right, fullscreenContainerRef); a toolbar click does not clear the selection. The lock is controllable (locked, defaultLocked, onLockedChange): it freezes wheel, drag, touch and keyboard pan and zoom while the toolbar buttons still work. initialView ''top'' | ''start'' | ''fit'': ''fit'' fits the computed frame on mount (fitBranchMapView), fits again when the set of groups changes, and never magnifies past 1:1 (#423, #448). autoHeight makes the map a page element: it fits the container''s width (fitBranchMapWidth, never magnified), takes its height from the content at that zoom plus a BRANCH_MAP_TOOLBAR_BAND below it for the toolbar so the toolbar never covers the map, and opens locked (defaultLocked defaults to autoHeight) so wheel and touch scroll the page; while locked the toolbar''s zoom buttons are off (zoomDisabled), and revealing a focused station, line or link scrolls the page instead of panning the map. Unlocking gives pan and zoom back and keeps the height; locking again snaps back to the fit; a width, group-set or expand change works the height out again (#450).'
+    attributes: *a1
+    source_reference: *a2
+    accepted_gaps: *a3
+    metadata: *a4
+  timestamp: 2026-12-01T19:38:30.004Z
+  sequenceNumber: 0
+- type: add
+  elementId: application.applicationfunction.branch-map-link-keyboard-order
+  layerName: application
+  after:
+    id: de442b22-8cf9-43da-9be2-4f38c424b2c4
+    path: application.applicationfunction.branch-map-link-keyboard-order
+    spec_node_id: application.applicationfunction
+    type: applicationfunction
+    layer_id: application
+    name: Branch Map Link Keyboard Order
+    description: 'orderLinks() and linkName() in src/utils/branchMap/links.ts: the keyboard order of a branch map''s links (top to bottom by where the label sits, then left to right, then by id, without reordering the input) and a link''s accessible name ("Depends on: <from> → <to>" or "Provides: <from> → <to>", then its label) (#449).'
+    source_reference:
+      provenance: manual
+      locations:
+        - file: src/utils/branchMap/links.ts
+          symbol: orderLinks
+        - file: src/utils/branchMap/links.ts
+          symbol: linkName
+    metadata:
+      created_at: 2026-12-01T19:38:30.430Z
+      updated_at: 2026-12-01T19:38:30.430Z
+      version: 1
+  timestamp: 2026-12-01T19:39:18.868Z
+  sequenceNumber: 1
+- type: add
+  elementId: testing.testcasesketch.branch-map-links-by-keyboard-tab-reaches-a-link-after-the-stations-named-ringed-and-enter-selects-it
+  layerName: testing
+  after:
+    id: 29edbb40-b5f7-4e23-a66b-fc9fb9940d8e
+    path: testing.testcasesketch.branch-map-links-by-keyboard-tab-reaches-a-link-after-the-stations-named-ringed-and-enter-selects-it
+    spec_node_id: testing.testcasesketch
+    type: testcasesketch
+    layer_id: testing
+    name: "BranchMap links by keyboard > Tab reaches a link after the stations: named, ringed, and Enter selects it"
+    attributes:
+      status: automated
+    source_reference:
+      provenance: extracted
+      locations:
+        - file: tests/branch-map.spec.ts
+          symbol: "BranchMap links by keyboard > Tab reaches a link after the stations: named, ringed, and Enter selects it"
+    metadata:
+      created_at: 2026-12-01T19:38:30.430Z
+      updated_at: 2026-12-01T19:38:30.430Z
+      version: 1
+  timestamp: 2026-12-01T19:38:30.445Z
+  sequenceNumber: 2
+- type: add
+  elementId: testing.testcasesketch.branch-map-links-by-keyboard-auto-height-locked-moving-to-a-link-leaves-the-map-where-it-is
+  layerName: testing
+  after:
+    id: b5c44595-457d-45d2-8522-2ec64ffb8e88
+    path: testing.testcasesketch.branch-map-links-by-keyboard-auto-height-locked-moving-to-a-link-leaves-the-map-where-it-is
+    spec_node_id: testing.testcasesketch
+    type: testcasesketch
+    layer_id: testing
+    name: "BranchMap links by keyboard > autoHeight, locked: moving to a link leaves the map where it is"
+    attributes:
+      status: automated
+    source_reference:
+      provenance: extracted
+      locations:
+        - file: tests/branch-map.spec.ts
+          symbol: "BranchMap links by keyboard > autoHeight, locked: moving to a link leaves the map where it is"
+    metadata:
+      created_at: 2026-12-01T19:38:30.430Z
+      updated_at: 2026-12-01T19:38:30.430Z
+      version: 1
+  timestamp: 2026-12-01T19:38:30.445Z
+  sequenceNumber: 3
+- type: relationship-add
+  elementId: application.applicationfunction.branch-map-link-keyboard-order::realizes::application.applicationservice.interactive-graph-rendering
+  layerName: application
+  after:
+    source: application.applicationfunction.branch-map-link-keyboard-order
+    target: application.applicationservice.interactive-graph-rendering
+    predicate: realizes
+    layer: application
+    category: structural
+  timestamp: 2026-12-01T19:38:30.445Z
+  sequenceNumber: 4
+- type: relationship-add
+  elementId: application.applicationfunction.branch-map-link-keyboard-order::satisfies::motivation.requirement.graph-nodes-and-edges-have-accessible-names
+  layerName: application
+  after:
+    source: application.applicationfunction.branch-map-link-keyboard-order
+    target: motivation.requirement.graph-nodes-and-edges-have-accessible-names
+    predicate: satisfies
+    layer: application
+    targetLayer: motivation
+    category: structural
+  timestamp: 2026-12-01T19:38:30.445Z
+  sequenceNumber: 5
+- type: relationship-add
+  elementId: application.applicationcomponent.heimdall-ui-library-module::assigned-to::application.applicationfunction.branch-map-link-keyboard-order
+  layerName: application
+  after:
+    source: application.applicationcomponent.heimdall-ui-library-module
+    target: application.applicationfunction.branch-map-link-keyboard-order
+    predicate: assigned-to
+    layer: application
+    category: structural
+  timestamp: 2026-12-01T19:38:30.445Z
+  sequenceNumber: 6
+- type: relationship-add
+  elementId: testing.testcoveragetarget.branch-map-view::composes::testing.testcasesketch.branch-map-links-by-keyboard-tab-reaches-a-link-after-the-stations-named-ringed-and-enter-selects-it
+  layerName: testing
+  after:
+    source: testing.testcoveragetarget.branch-map-view
+    target: testing.testcasesketch.branch-map-links-by-keyboard-tab-reaches-a-link-after-the-stations-named-ringed-and-enter-selects-it
+    predicate: composes
+    layer: testing
+    category: structural
+  timestamp: 2026-12-01T19:38:30.445Z
+  sequenceNumber: 7
+- type: relationship-add
+  elementId: testing.testcoveragetarget.branch-map-view::composes::testing.testcasesketch.branch-map-links-by-keyboard-auto-height-locked-moving-to-a-link-leaves-the-map-where-it-is
+  layerName: testing
+  after:
+    source: testing.testcoveragetarget.branch-map-view
+    target: testing.testcasesketch.branch-map-links-by-keyboard-auto-height-locked-moving-to-a-link-leaves-the-map-where-it-is
+    predicate: composes
+    layer: testing
+    category: structural
+  timestamp: 2026-12-01T19:38:30.445Z
+  sequenceNumber: 8
+- type: relationship-add
+  elementId: testing.testcasesketch.branch-map-links-by-keyboard-tab-reaches-a-link-after-the-stations-named-ringed-and-enter-selects-it::tests::ux.librarycomponent.branch-map
+  layerName: testing
+  after:
+    source: testing.testcasesketch.branch-map-links-by-keyboard-tab-reaches-a-link-after-the-stations-named-ringed-and-enter-selects-it
+    target: ux.librarycomponent.branch-map
+    predicate: tests
+    layer: testing
+    targetLayer: ux
+    category: structural
+  timestamp: 2026-12-01T19:38:30.445Z
+  sequenceNumber: 9
+- type: relationship-add
+  elementId: testing.testcasesketch.branch-map-links-by-keyboard-auto-height-locked-moving-to-a-link-leaves-the-map-where-it-is::tests::ux.librarycomponent.branch-map
+  layerName: testing
+  after:
+    source: testing.testcasesketch.branch-map-links-by-keyboard-auto-height-locked-moving-to-a-link-leaves-the-map-where-it-is
+    target: ux.librarycomponent.branch-map
+    predicate: tests
+    layer: testing
+    targetLayer: ux
+    category: structural
+  timestamp: 2026-12-01T19:38:30.445Z
+  sequenceNumber: 10
