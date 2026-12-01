@@ -218,6 +218,47 @@ test.describe('BranchMap links by keyboard', () => {
     await expect(link(page)).toBeFocused()
     expect(await transform()).toBe(before)
   })
+
+  // Hover shows a link's label when it would land in a third group's column; focus must too.
+  test('focus shows a label that is hidden at rest, as hover does', async ({ page }) => {
+    await page.goto(`${BASE}${THREE}`)
+    await page.waitForLoadState('networkidle')
+    await page.evaluate(() => document.fonts.ready)
+    await expect(map(page)).toBeVisible()
+    const id = 'if:2:01a2126a-dd0e-719e-8da1-302978b32cf0:heimdall->context_studio'
+    const label = map(page).locator(`[data-link-id="${id}"] .branch-map__link-label`)
+    await expect(label).toHaveCount(0)
+    await map(page).locator(`[data-link-focus-id="${id}"]`).focus()
+    await expect(label).toHaveText('heimdall-ui for apps')
+    await map(page).locator('[data-link-focus-id]').first().focus()
+    await expect(label).toHaveCount(0)
+  })
+
+  test('unlocked, an off-screen link is panned into view by the keyboard', async ({ page }) => {
+    await page.setViewportSize({ width: 900, height: 900 })
+    await page.goto(`${BASE}${THREE}&locked=0`)
+    await page.waitForLoadState('networkidle')
+    await page.evaluate(() => document.fonts.ready)
+    await expect(map(page)).toBeVisible()
+    const content = map(page).locator('svg.branch-map__svg > g').first()
+    const first = map(page).locator('[data-link-focus-id]').first()
+    const last = map(page).locator('[data-link-focus-id]:focus')
+    const inside = async () => {
+      const m = (await map(page).boundingBox())!
+      const b = (await last.locator('.branch-map__link-ring').boundingBox())!
+      const cx = b.x + b.width / 2
+      const cy = b.y + b.height / 2
+      return cx >= m.x && cx <= m.x + m.width && cy >= m.y && cy <= m.y + m.height
+    }
+    // Zoomed in, so some links are off screen.
+    for (let i = 0; i < 4; i++) await map(page).getByRole('button', { name: /zoom in/i }).click()
+    await first.focus()
+    const before = await content.getAttribute('transform')
+    await page.keyboard.press('Home')
+    await expect(last).toHaveCount(1)
+    await expect.poll(async () => await content.getAttribute('transform')).not.toBe(before)
+    await expect.poll(inside).toBe(true)
+  })
 })
 
 // #423 (toolbar) and #448 (fit on open): the wide-groups case is six groups side by side, far
