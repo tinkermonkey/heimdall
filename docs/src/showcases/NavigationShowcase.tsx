@@ -126,10 +126,11 @@ export function SidebarShowcase() {
         <PropsTable>
           <PropRow name="sections" type="SidebarSection[]" description="Array of section groups, each with a title and items array" />
           <PropRow name="activeItemId" type="string" description="ID of the currently active nav item" />
-          <PropRow name="collapsed" type="boolean" def="false" description="Collapsed state — icon-only 64px width" />
+          <PropRow name="collapsed" type="boolean" description="Controlled collapsed state — icon-only 64px width. When omitted the sidebar keeps its own state and the toggle works with no handler" />
+          <PropRow name="defaultCollapsed" type="boolean" def="false" description="Initial collapsed state when collapsed is not provided (uncontrolled)" />
           <PropRow name="onSelectItem" type="(id: string, event: MouseEvent) => void" description="Called when a non-parent nav item is clicked; for a link item (href), on plain clicks only (not cmd/ctrl/shift/alt or middle clicks), before the browser follows it. Call event.preventDefault() to route client-side instead" />
           <PropRow name="sections[].items[].href" type="string" description="Renders a leaf item or child as an <a href> (same classes, aria-current on the active one). Ignored on a parent with children." />
-          <PropRow name="onCollapse" type="(collapsed: boolean) => void" description="Called when the toggle button is clicked, receives next collapsed value" />
+          <PropRow name="onCollapse" type="(collapsed: boolean) => void" description="Called when the toggle button is clicked, receives next collapsed value; called whether or not collapsed is controlled" />
           <PropRow name="defaultExpandedIds" type="string[]" description="Parent item ids expanded on first render (uncontrolled)" />
           <PropRow name="expandedIds" type="string[]" description="Controlled expansion — reflect this set and report changes via onExpandedChange" />
           <PropRow name="onExpandedChange" type="(ids: string[]) => void" description="Called with the next expanded id set when a parent is toggled" />

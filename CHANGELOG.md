@@ -20,6 +20,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - **`ProgressBar` track on a light canvas (#422).** The track used `--shell-surface`, so a 0% bar read
   as a full dark bar. It now uses `--canvas-border-strong`, which reads as an empty track on both
   canvases. Visual baselines that include a `ProgressBar` change.
+- **`Sidebar` collapse toggle works uncontrolled (#424).** The toggle was shown by default but kept
+  no state, so an app passing neither `collapsed` nor `onCollapse` got a button that did nothing.
+  `Sidebar` (and `ShellLayout`'s `sidebar` prop) now holds its own collapsed state when `collapsed`
+  is omitted, seeded from the new `defaultCollapsed` prop; `onCollapse` is called either way. A
+  controlled `collapsed` behaves as before.
 
 ## [0.16.2]
 

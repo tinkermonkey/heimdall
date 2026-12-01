@@ -94,8 +94,9 @@ import { Sidebar } from '@tinkermonkey/heimdall-ui'
 | ---- | ---- | ------- | ----------- |
 | `sections` | `SidebarSection[]` | required | Titled groups of items |
 | `activeItemId` | `string` | — | Id of the highlighted item or child |
-| `collapsed` | `boolean` | `false` | Icon-only 64px mode; controlled by the parent |
-| `onCollapse` | `(collapsed: boolean) => void` | — | Toggle clicked; receives the next value |
+| `collapsed` | `boolean` | — | Controlled collapsed state (icon-only 64px mode). When omitted, the sidebar keeps its own state |
+| `defaultCollapsed` | `boolean` | `false` | Initial collapsed state when `collapsed` is not provided (uncontrolled) |
+| `onCollapse` | `(collapsed: boolean) => void` | — | Toggle clicked; receives the next value, controlled or not |
 | `onSelectItem` | `(itemId: string, event: React.MouseEvent) => void` | — | Leaf item or child clicked. For a link, plain clicks only (not cmd/ctrl/shift/alt or middle clicks, or ones already `preventDefault`ed), before the browser follows it |
 | `defaultExpandedIds` | `string[]` | — | Parents expanded on first render (uncontrolled) |
 | `expandedIds` | `string[]` | — | Controlled set of expanded parents |
@@ -215,7 +216,7 @@ import { Sidebar } from '@tinkermonkey/heimdall-ui'
 - A link item (`href`) calls `onSelectItem` on a plain click and lets the browser navigate; it does not call `preventDefault` itself. Modifier and middle clicks (open in a new tab) don't call `onSelectItem`. For client-side routing keep `href` (so the link still works without JavaScript and in a new tab) and route in the callback: `onSelectItem={(id, event) => { event.preventDefault(); navigate(hrefOf(id)) }}`.
 - Without JavaScript (server HTML before hydration), parent items can't expand. Pass the parent of the current page in `defaultExpandedIds` so its children render in the server HTML.
 - Expansion is uncontrolled by default. `defaultExpandedIds` is read once on mount. Passing `expandedIds` switches to controlled mode: the component only reflects that prop, so update it in `onExpandedChange` or toggles do nothing.
-- `collapsed` is fully controlled. The toggle only calls `onCollapse(!collapsed)`; without `onCollapse` it does nothing, so hide it with `showCollapseToggle={false}`.
+- `collapsed` is optional-controlled. Without it the sidebar holds its own state (seeded from `defaultCollapsed`) and the toggle works with no handler; with it, the toggle only calls `onCollapse(!collapsed)`. `onCollapse` is called either way. Hide the toggle with `showCollapseToggle={false}`.
 - Collapsed mode hides section titles, labels, counts, chevrons, and child items. Items without an `icon` render as empty buttons, so give every top-level item an icon when collapse is enabled. Clicking a parent while collapsed still flips its expansion state, which shows up after expanding the sidebar.
 - With `appTitle`: when expanded, the toggle sits in the AppTitle `action` slot; when collapsed, the AppTitle shows the mark only and the toggle renders below it. The AppTitle's `collapsed` always follows the sidebar's. Passing `appTitle.action` replaces the toggle while expanded, which leaves no collapse control in that state.
 - The root uses `flex: 1; min-height: 0` with a fixed `width` (200ms width transition). Place it in a flex **column** container that has a height, as above. As a direct child of a flex row it grows past 256px to fill the free width.
