@@ -22,6 +22,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Security
 
 - Workflow actions are pinned to full commit SHAs, with the tag kept as a comment, so the workflows run in organizations that require SHA-pinned actions. Dependabot opens one weekly PR for all action updates.
+- Root dev dependencies updated within their declared ranges, so `npm audit` reports nothing: `vite` 6.4.6, `vitest` and `@vitest/mocker` 4.1.12, `@typescript-eslint/*` 8.74.0 (with `minimatch` 11.0.10), `source-map-js` 1.3.0, `postcss-selector-parser` 6.1.6 and `cross-spawn` 7.1.2 (GHSA-ghv9-86vm-4v8m, critical). Build tooling only: the published package and its dependencies are unchanged (#428).
 
 ## [0.16.1]
 
