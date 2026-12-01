@@ -1,0 +1,15 @@
+id: changeset-1796138488380-mb5d6mix9
+name: docs-test-app-ci-build-429
+description: PR CI builds docs/ and test-app/ (npm ci + npm run build) in the Checks job (#429); the model's CI workflow and consumer smoke test app descriptions say what runs.
+created: 2026-12-01T15:21:28.398Z
+modified: 2026-12-01T15:21:37.326Z
+status: staged
+baseSnapshot: v2:sha256:8aaa0b2b82d01477befd7df708a0473d3b2edb2e341dc4840cb8af8d6b9c3296
+origin:
+  kind: plan
+purpose: plan
+stats:
+  additions: 0
+  modifications: 2
+  deletions: 0
+lastSequence: 1

@@ -29,6 +29,10 @@ jobs:
         with:
           node-version: "22"
           cache: "npm"
+          cache-dependency-path: |
+            package-lock.json
+            docs/package-lock.json
+            test-app/package-lock.json
 
       - name: Install dependencies
         run: npm ci
@@ -55,10 +59,27 @@ jobs:
           npm run build
           npm run check:package
 
+      # docs/ is deployed by deploy-docs.yml from main and test-app/ is a consumer app; neither
+      # was built on PRs, so a dependency or Vite update could break them unseen (#429). Both
+      # alias the library to ../src, so the root install above supplies what that source imports.
+      - name: Build docs
+        working-directory: docs
+        run: |
+          npm ci
+          npm run build
+
+      - name: Build test-app
+        working-directory: test-app
+        run: |
+          npm ci
+          npm run build
+
   # Decides whether the PR can change anything the Playwright suite renders.
-  # Only changes confined to docs/, design-reference/, agent-skills/, .claude/,
-  # documentation-robotics/ or Markdown files skip it; anything else runs the
-  # full suite. The suite is not narrowed to "specs for changed components":
+  # Only changes confined to docs/, test-app/, design-reference/, agent-skills/,
+  # .claude/, documentation-robotics/ or Markdown files skip it; anything else
+  # runs the full suite. The Playwright suite serves the root dev server, never
+  # docs/ or test-app/, so they cannot change its screenshots; the Checks job
+  # builds both on every PR. The suite is not narrowed to "specs for changed components":
   # test pages import shared components (and src/index.ts), so a per-spec
   # selection would miss transitive changes and report a false pass.
   changes:
@@ -90,7 +111,7 @@ jobs:
           fi
           git diff --name-only "$BASE_SHA...HEAD" > /tmp/changed.txt
           echo "Changed files:"; cat /tmp/changed.txt
-          if grep -Ev '^(docs/|design-reference/|agent-skills/|\.claude/|documentation-robotics/)|\.md$' /tmp/changed.txt > /dev/null; then
+          if grep -Ev '^(docs/|test-app/|design-reference/|agent-skills/|\.claude/|documentation-robotics/)|\.md$' /tmp/changed.txt > /dev/null; then
             echo "visual=true" >> "$GITHUB_OUTPUT"
           else
             echo "No changes the visual suite renders; skipping it."
