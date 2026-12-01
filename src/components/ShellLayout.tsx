@@ -166,6 +166,7 @@ export const ShellLayout = React.forwardRef<HTMLDivElement, ShellLayoutProps>(
             position="left"
             width="280px"
             keepMounted={true}
+            className="shell-layout__drawer"
           >
             <Sidebar
               {...sidebarPropsWithMobileOverrides}

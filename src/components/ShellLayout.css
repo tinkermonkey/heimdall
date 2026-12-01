@@ -111,6 +111,35 @@ body.dark-canvas .shell-layout__content {
   border-right: none;
 }
 
+/* The mobile menu is the sidebar itself: shell surface edge to edge, its close control on the shell. */
+.drawer.shell-layout__drawer {
+  background: rgb(var(--shell-bg));
+  border-color: rgb(var(--shell-border));
+}
+
+.shell-layout__drawer .drawer__header {
+  border-bottom-color: rgb(var(--shell-border));
+}
+
+.shell-layout__drawer .drawer__close {
+  color: rgb(var(--shell-fg-2));
+}
+
+.shell-layout__drawer .drawer__close:hover {
+  background: rgb(var(--shell-surface));
+  color: rgb(var(--shell-fg-1));
+}
+
+.shell-layout__drawer .drawer__body {
+  padding: 0;
+  display: flex;
+}
+
+.shell-layout__drawer .drawer__body > .sidebar {
+  flex: 1;
+  min-height: 100%;
+}
+
 @media (max-width: 768px) {
   .shell-layout__sidebar-col {
     display: none;
