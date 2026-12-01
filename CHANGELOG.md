@@ -21,6 +21,17 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   touch back to the page, so a locked map sits in a page that still scrolls. Taps on nodes and
   stations are unchanged.
 
+- **`BranchMap` toolbar (#423).** `BranchMap` now draws the standard `GraphToolbar` (zoom in, zoom out,
+  zoom to fit, lock, fullscreen), on by default at the bottom right, with `GraphCanvas`'s
+  `showToolbar`, `toolbarPosition` and `fullscreenContainerRef`. New `locked` / `defaultLocked` /
+  `onLockedChange` props hold the lock (controlled or uncontrolled); locked, wheel, drag, touch and
+  keys do nothing, while the toolbar's buttons still zoom. The zoom floor is now 0.05 so a wide map
+  fits a phone. Every `BranchMap` visual baseline changes.
+- **`BranchMap` `initialView: 'fit'` (#448).** Fits the whole map in the view when it opens (never
+  magnified past 1:1, so a small map is centred), and fits again when the set of groups in `data`
+  changes. Uses the view's computed frame, so link arches above the group headers are inside it.
+  The toolbar's zoom to fit is the same fit. `'top'` stays the default.
+
 ### Fixed
 
 - **`ProgressBar` track on a light canvas (#422).** The track used `--shell-surface`, so a 0% bar read

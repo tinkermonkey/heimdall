@@ -53,5 +53,22 @@ export const branchMapGateLink: BranchMapData = {
   links: [{ id: 'gate-for-client', kind: 'dependency', from: 'plat-gate', to: 'app-1' }],
 }
 
-export const BRANCH_MAP_CASES = { 'narrow-groups': branchMapNarrowGroups, 'gate-link': branchMapGateLink } as const
+/**
+ * #448: six groups side by side, a map far wider than a phone, for `initialView: 'fit'` and the
+ * toolbar's zoom to fit. `branchMapWideGroups(n)` takes the first n groups.
+ */
+export const branchMapWideGroups = (n = 6): BranchMapData => {
+  const names = ['Platform', 'Application', 'Operations', 'Data', 'Security', 'Docs']
+  const ids = names.slice(0, n).map((name) => name.toLowerCase())
+  return {
+    groups: ids.map((id, i) => ({ id, label: names[i] })),
+    stations: ids.flatMap((id, i) => [
+      { id: `${id}-1`, group: id, label: `${names[i]} ready`, kind: 'stop' as const, status: 'planned' as const },
+      { id: `${id}-2`, group: id, label: `${names[i]} released`, kind: 'stop' as const, status: 'planned' as const, after: [`${id}-1`] },
+    ]),
+    lines: ids.flatMap((id, i) => [{ id: `${id}-l1`, group: id, label: `Build ${names[i].toLowerCase()}`, from: null, to: `${id}-2`, status: 'active' as const }]),
+  }
+}
+
+export const BRANCH_MAP_CASES = { 'narrow-groups': branchMapNarrowGroups, 'gate-link': branchMapGateLink, 'wide-groups': branchMapWideGroups() } as const
 export type BranchMapCaseName = keyof typeof BRANCH_MAP_CASES

@@ -122,6 +122,8 @@ export default function BranchMapTestPage() {
           data-testid="branch-map"
           data={data}
           startLabel="NOW"
+          initialView={params.get('view') === 'fit' ? 'fit' : params.get('view') === 'start' ? 'start' : 'top'}
+          defaultLocked={params.get('locked') === '1'}
           width={width === 'off' ? 'off' : 'weight'}
           expanded={expanded}
           onExpandedChange={setExpanded}

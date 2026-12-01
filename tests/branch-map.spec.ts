@@ -183,3 +183,137 @@ test.describe('BranchMap defect cases: visual', () => {
     await expect(map(page)).toHaveScreenshot('branch-map-gate-link.png')
   })
 })
+
+// #423 (toolbar) and #448 (fit on open): the wide-groups case is six groups side by side, far
+// wider than a phone.
+test.describe('BranchMap toolbar and fit', () => {
+  const WIDE = '/?example=branch-map-cases&case=wide-groups'
+  const content = (page: Page) => map(page).locator('svg.branch-map__svg > g').first()
+  const toolbar = (page: Page) => map(page).locator('.graph-toolbar')
+  const zoomOf = async (page: Page) => {
+    const m = /matrix\(([^,]+),[^,]+,[^,]+,[^,]+,([^,]+),([^)]+)\)/.exec((await content(page).getAttribute('transform')) ?? '')
+    return { zoom: Number(m?.[1]), x: Number(m?.[2]), y: Number(m?.[3]) }
+  }
+  async function openWide(page: Page, query = '') {
+    await page.goto(WIDE + query)
+    await page.waitForLoadState('networkidle')
+    await page.evaluate(() => document.fonts.ready)
+    await expect(map(page)).toBeVisible()
+    await expect(map(page).getByRole('button').first()).toBeVisible()
+  }
+  /** Whether everything the map drew sits inside the map's own box. */
+  const wholeMapInView = (page: Page) =>
+    page.evaluate(() => {
+      const root = document.querySelector('[data-testid="branch-map"]')!.getBoundingClientRect()
+      const r = document.querySelector('[data-testid="branch-map"] svg.branch-map__svg > g')!.getBoundingClientRect()
+      return r.left >= root.left - 1 && r.right <= root.right + 1 && r.top >= root.top - 1 && r.bottom <= root.bottom + 1
+    })
+
+  test.describe('at phone width', () => {
+    test.use({ viewport: { width: 390, height: 700 } })
+
+    test("initialView 'fit' shows the whole wide map", async ({ page }) => {
+      await openWide(page, '&view=fit&toolbar=0')
+      expect((await zoomOf(page)).zoom).toBeLessThan(0.5)
+      await expect.poll(() => wholeMapInView(page)).toBe(true)
+      await expect(map(page)).toHaveScreenshot('branch-map-wide-fit-phone.png')
+    })
+
+    test("without 'fit' the wide map opens at 1:1 and runs off the view", async ({ page }) => {
+      await openWide(page)
+      expect((await zoomOf(page)).zoom).toBe(1)
+      expect(await wholeMapInView(page)).toBe(false)
+    })
+
+    test("'fit' fits again when the set of groups changes", async ({ page }) => {
+      await openWide(page, '&view=fit')
+      await expect.poll(() => wholeMapInView(page)).toBe(true)
+      const before = (await zoomOf(page)).zoom
+      await page.getByRole('button', { name: 'Drop last group' }).click()
+      await expect.poll(async () => (await zoomOf(page)).zoom).toBeGreaterThan(before)
+      await expect.poll(() => wholeMapInView(page)).toBe(true)
+    })
+  })
+
+  test.describe('toolbar', () => {
+    test.use({ viewport: { width: 1000, height: 700 } })
+
+    test('shows by default at the bottom right, with the five controls', async ({ page }) => {
+      await openWide(page)
+      await expect(toolbar(page)).toHaveClass(/graph-toolbar--bottom-right/)
+      for (const name of ['Zoom in', 'Zoom out', 'Zoom to fit', 'Lock pan and zoom', 'Fullscreen']) {
+        await expect(toolbar(page).getByRole('button', { name })).toBeVisible()
+      }
+      const m = (await map(page).boundingBox())!
+      const t = (await toolbar(page).boundingBox())!
+      expect(m.x + m.width - (t.x + t.width)).toBeLessThan(30)
+      expect(m.y + m.height - (t.y + t.height)).toBeLessThan(30)
+      expect(t.x).toBeGreaterThan(m.x + m.width / 2)
+    })
+
+    test('toolbar=0 (showToolbar false) draws none', async ({ page }) => {
+      await openWide(page, '&toolbar=0')
+      await expect(toolbar(page)).toHaveCount(0)
+    })
+
+    test('zoom in and out change the transform; zoom to fit shows the whole map', async ({ page }) => {
+      await openWide(page)
+      const start = await zoomOf(page)
+      await toolbar(page).getByRole('button', { name: 'Zoom in' }).click()
+      expect((await zoomOf(page)).zoom).toBeGreaterThan(start.zoom)
+      await toolbar(page).getByRole('button', { name: 'Zoom out' }).click()
+      await toolbar(page).getByRole('button', { name: 'Zoom out' }).click()
+      expect((await zoomOf(page)).zoom).toBeLessThan(start.zoom)
+      await toolbar(page).getByRole('button', { name: 'Zoom to fit' }).click()
+      await expect.poll(() => wholeMapInView(page)).toBe(true)
+    })
+
+    test('a toolbar click does not clear the selection', async ({ page }) => {
+      await openWide(page)
+      const s = map(page).getByRole('button', { name: /^Platform ready, stop,/ })
+      await s.click()
+      await expect(s).toHaveAttribute('aria-pressed', 'true')
+      await toolbar(page).getByRole('button', { name: 'Zoom in' }).click()
+      await expect(s).toHaveAttribute('aria-pressed', 'true')
+    })
+
+    test('lock stops wheel and drag; unlock gives them back; the buttons still zoom', async ({ page }) => {
+      await openWide(page)
+      const box = (await map(page).boundingBox())!
+      const cx = box.x + box.width / 2
+      const cy = box.y + 8 // empty canvas above the headers
+      await toolbar(page).getByRole('button', { name: 'Lock pan and zoom' }).click()
+      await expect(toolbar(page).getByRole('button', { name: 'Unlock pan and zoom' })).toHaveAttribute('aria-pressed', 'true')
+
+      const locked = await zoomOf(page)
+      await page.mouse.move(cx, cy)
+      await page.mouse.wheel(0, -400)
+      await page.mouse.move(cx, cy)
+      await page.mouse.down()
+      await page.mouse.move(cx + 120, cy + 60, { steps: 6 })
+      await page.mouse.up()
+      await page.waitForTimeout(150)
+      expect(await zoomOf(page)).toEqual(locked)
+
+      await toolbar(page).getByRole('button', { name: 'Zoom in' }).click()
+      expect((await zoomOf(page)).zoom).toBeGreaterThan(locked.zoom)
+
+      await toolbar(page).getByRole('button', { name: 'Unlock pan and zoom' }).click()
+      const unlocked = await zoomOf(page)
+      await page.mouse.move(cx, cy)
+      await page.mouse.wheel(0, -400)
+      await expect.poll(async () => (await zoomOf(page)).zoom).toBeGreaterThan(unlocked.zoom)
+    })
+
+    test('a map can open locked: defaultLocked', async ({ page }) => {
+      await openWide(page, '&locked=1')
+      await expect(toolbar(page).getByRole('button', { name: 'Unlock pan and zoom' })).toBeVisible()
+      const before = await zoomOf(page)
+      const box = (await map(page).boundingBox())!
+      await page.mouse.move(box.x + box.width / 2, box.y + 8)
+      await page.mouse.wheel(0, -400)
+      await page.waitForTimeout(150)
+      expect(await zoomOf(page)).toEqual(before)
+    })
+  })
+})
