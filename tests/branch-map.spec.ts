@@ -200,6 +200,11 @@ test.describe('BranchMap toolbar and fit', () => {
     await page.evaluate(() => document.fonts.ready)
     await expect(map(page)).toBeVisible()
     await expect(map(page).getByRole('button').first()).toBeVisible()
+    // Ready means the map has laid out and set its view, and the toolbar (unless switched off) has mounted.
+    // A cold dev server can reload the page once while it optimizes dependencies; the first assertion
+    // that holds after the reload is this one, so the tests below never act on a half-mounted map.
+    await expect(content(page)).toHaveAttribute('transform', /matrix\(/)
+    if (!query.includes('toolbar=0')) await expect(toolbar(page)).toBeVisible()
   }
   /** Whether everything the map drew sits inside the map's own box. */
   const wholeMapInView = (page: Page) =>
@@ -422,10 +427,13 @@ test.describe('BranchMap autoHeight', () => {
 
       test('unlocked, the map takes the swipe and the page stays put', async ({ page }) => {
         await openAuto(page)
+        // Clicking the toolbar scrolls it into view when it sits below the fold; that is the page moving
+        // for the click, not for the swipe, so the swipe is measured from where the click left it.
         await toolbar(page).getByRole('button', { name: 'Unlock pan and zoom' }).click()
+        const before = await scrollY(page)
         await swipe(page)
         await page.waitForTimeout(300)
-        expect(await scrollY(page)).toBeLessThan(20) // the touch slop at most; a scroll is 300px
+        expect(await scrollY(page)).toBe(before)
       })
     })
 
