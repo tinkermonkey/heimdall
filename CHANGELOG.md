@@ -22,6 +22,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   canvases. Visual baselines that include a `ProgressBar` change.
 - **`BranchMap` links route clear of labels (#446).** A dependency link used to be a curve that could run straight through a station's label, such as a gate waited on by the next project's milestone. Links are now orthogonal routes, found around label boxes, group headers and station marks, that leave and arrive vertically. `BranchMapRoutedLink.points` is the route's corners rather than a Bezier's four control points, and `mid`, the label point, is the middle of its longest horizontal stretch. Where no clear route exists, a plain step or arch is drawn.
 - **`BranchMap` group meta lines no longer overlap (#447).** A group's column was as wide as its stations and lines, so with narrow groups side by side the left group's meta line (`2 LINES · 1 STOP · …`) ran under the right group's. A column is now at least as wide as its name and its meta line with the EXPAND / COLLAPSE toggle.
+- **`Sidebar` collapse toggle works uncontrolled (#424).** The toggle was shown by default but kept
+  no state, so an app passing neither `collapsed` nor `onCollapse` got a button that did nothing.
+  `Sidebar` (and `ShellLayout`'s `sidebar` prop) now holds its own collapsed state when `collapsed`
+  is omitted, seeded from the new `defaultCollapsed` prop; `onCollapse` is called either way. A
+  controlled `collapsed` behaves as before.
 
 ## [0.16.2]
 

@@ -2,6 +2,7 @@ import React, { useState } from 'react'
 import { Icon, type IconName } from './Icon'
 import { AppTitle, type AppTitleProps } from './AppTitle'
 import { isPlainLinkClick } from '../utils/linkClick'
+import { useControllable } from '../hooks/useControllable'
 import './Sidebar.css'
 
 export interface SidebarItem {
@@ -31,7 +32,12 @@ export interface SidebarSection {
 export interface SidebarProps extends React.HTMLAttributes<HTMLDivElement> {
   sections: SidebarSection[]
   activeItemId?: string
+  /** Controlled collapsed state. When provided, the sidebar reflects it and reports toggles via
+   *  `onCollapse`; when omitted, the sidebar keeps its own state (seeded from `defaultCollapsed`). */
   collapsed?: boolean
+  /** Initial collapsed state when `collapsed` is not provided (uncontrolled). Default `false`. */
+  defaultCollapsed?: boolean
+  /** Called with the next collapsed state on every toggle, controlled or not. */
   onCollapse?: (collapsed: boolean) => void
   /** Called with the item's id and the click. For a link item it runs on plain clicks only (not
    *  cmd/ctrl/shift/alt or middle clicks, or ones already `preventDefault`ed); call
@@ -58,7 +64,8 @@ export const Sidebar = React.forwardRef<HTMLDivElement, SidebarProps>(
     {
       sections,
       activeItemId,
-      collapsed = false,
+      collapsed: collapsedProp,
+      defaultCollapsed = false,
       onCollapse,
       onSelectItem,
       defaultExpandedIds,
@@ -72,6 +79,7 @@ export const Sidebar = React.forwardRef<HTMLDivElement, SidebarProps>(
     },
     ref
   ) => {
+    const [collapsed, setCollapsed] = useControllable<boolean>(collapsedProp, defaultCollapsed, onCollapse)
     const isControlled = expandedIds !== undefined
     const [internalExpanded, setInternalExpanded] = useState<Set<string>>(
       () => new Set(defaultExpandedIds)
@@ -103,7 +111,7 @@ export const Sidebar = React.forwardRef<HTMLDivElement, SidebarProps>(
       <button
         type="button"
         className="sidebar__toggle"
-        onClick={() => onCollapse?.(!collapsed)}
+        onClick={() => setCollapsed(!collapsed)}
         aria-label={collapsed ? 'Expand sidebar' : 'Collapse sidebar'}
       >
         <Icon name={collapsed ? 'chevronRight' : 'chevronLeft'} size={16} />

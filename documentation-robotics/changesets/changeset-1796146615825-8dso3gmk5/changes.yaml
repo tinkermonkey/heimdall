@@ -1,0 +1,306 @@
+- type: update
+  elementId: ux.librarycomponent.sidebar
+  layerName: ux
+  before:
+    id: 64abcc11-7df3-424e-a3a9-b80a584d1926
+    path: ux.librarycomponent.sidebar
+    spec_node_id: ux.librarycomponent
+    type: librarycomponent
+    layer_id: ux
+    name: Sidebar
+    description: Left navigation column with titled sections, expandable parent items, a 256px/64px collapse toggle, an optional `AppTitle` header, and a footer slot.
+    attributes: &a1
+      type: navigation
+      category: heimdall-navigation
+      label: Sidebar
+    source_reference: &a2
+      provenance: extracted
+      locations:
+        - file: src/components/Sidebar.tsx
+          symbol: Sidebar
+    metadata: &a3
+      created_at: 2026-11-23T16:44:48.924Z
+      updated_at: 2026-11-23T16:44:48.924Z
+      version: 1
+  after:
+    id: 64abcc11-7df3-424e-a3a9-b80a584d1926
+    path: ux.librarycomponent.sidebar
+    spec_node_id: ux.librarycomponent
+    type: librarycomponent
+    layer_id: ux
+    name: Sidebar
+    description: Left navigation column with titled sections, expandable parent items, a 256px/64px collapse toggle, an optional `AppTitle` header, and a footer slot. The collapse state is controlled when `collapsed` is passed and otherwise kept internally, seeded from `defaultCollapsed`; `onCollapse` is called with the next state on every toggle in both modes (#424).
+    attributes: *a1
+    source_reference: *a2
+    metadata: *a3
+  timestamp: 2026-12-01T17:37:10.599Z
+  sequenceNumber: 0
+- type: update
+  elementId: ux.librarycomponent.shell-layout
+  layerName: ux
+  before:
+    id: fb66b6e7-7a8f-4199-9489-8a99043fce5b
+    path: ux.librarycomponent.shell-layout
+    spec_node_id: ux.librarycomponent
+    type: librarycomponent
+    layer_id: ux
+    name: ShellLayout
+    description: "Full-viewport IDE chrome: optional Titlebar on top, Sidebar (with AppTitle) on the left, Topbar above a scrolling canvas `<main>`, optional Statusbar at the bottom, and a drawer-based sidebar below a mobile breakpoint."
+    attributes: &a4
+      type: layout
+      category: heimdall-shell
+      label: ShellLayout
+    source_reference: &a5
+      provenance: extracted
+      locations:
+        - file: src/components/ShellLayout.tsx
+          symbol: ShellLayout
+    metadata: &a6
+      created_at: 2026-11-23T16:44:48.924Z
+      updated_at: 2026-11-23T16:44:48.924Z
+      version: 1
+  after:
+    id: fb66b6e7-7a8f-4199-9489-8a99043fce5b
+    path: ux.librarycomponent.shell-layout
+    spec_node_id: ux.librarycomponent
+    type: librarycomponent
+    layer_id: ux
+    name: ShellLayout
+    description: "Full-viewport IDE chrome: optional Titlebar on top, Sidebar (with AppTitle) on the left, Topbar above a scrolling canvas `<main>`, optional Statusbar at the bottom, and a drawer-based sidebar below a mobile breakpoint. The sidebar's collapse toggle works without the caller passing `collapsed` / `onCollapse` (#424)."
+    attributes: *a4
+    source_reference: *a5
+    metadata: *a6
+  timestamp: 2026-12-01T17:37:10.612Z
+  sequenceNumber: 1
+- type: add
+  elementId: testing.testcoveragetarget.sidebar-uncontrolled
+  layerName: testing
+  after:
+    id: 9c5a3e7f-2806-4ec9-ac23-6b1c841ebc10
+    path: testing.testcoveragetarget.sidebar-uncontrolled
+    spec_node_id: testing.testcoveragetarget
+    type: testcoveragetarget
+    layer_id: testing
+    name: Sidebar Uncontrolled
+    description: Playwright spec tests/sidebar-uncontrolled.spec.ts.
+    attributes:
+      targetType: ui-component
+      priority: medium
+    source_reference:
+      provenance: extracted
+      locations:
+        - file: tests/sidebar-uncontrolled.spec.ts
+    metadata:
+      created_at: 2026-12-01T17:37:11.758Z
+      updated_at: 2026-12-01T17:37:11.758Z
+      version: 1
+  timestamp: 2026-12-01T17:37:11.793Z
+  sequenceNumber: 2
+- type: add
+  elementId: testing.testcasesketch.sidebar-uncontrolled-collapse-toggle-collapses-and-expands-with-no-props
+  layerName: testing
+  after:
+    id: 5e67f6e1-b790-4c16-bece-e156967d8951
+    path: testing.testcasesketch.sidebar-uncontrolled-collapse-toggle-collapses-and-expands-with-no-props
+    spec_node_id: testing.testcasesketch
+    type: testcasesketch
+    layer_id: testing
+    name: Sidebar uncontrolled collapse > toggle collapses and expands with no props
+    attributes:
+      status: automated
+    source_reference:
+      provenance: extracted
+      locations:
+        - file: tests/sidebar-uncontrolled.spec.ts
+          symbol: Sidebar uncontrolled collapse > toggle collapses and expands with no props
+    metadata:
+      created_at: 2026-12-01T17:37:11.758Z
+      updated_at: 2026-12-01T17:37:11.758Z
+      version: 1
+  timestamp: 2026-12-01T17:37:11.793Z
+  sequenceNumber: 3
+- type: add
+  elementId: testing.testcasesketch.sidebar-uncontrolled-collapse-default-collapsed-seeds-the-initial-state
+  layerName: testing
+  after:
+    id: 42726265-e23f-457a-8270-c8d176eebb38
+    path: testing.testcasesketch.sidebar-uncontrolled-collapse-default-collapsed-seeds-the-initial-state
+    spec_node_id: testing.testcasesketch
+    type: testcasesketch
+    layer_id: testing
+    name: Sidebar uncontrolled collapse > defaultCollapsed seeds the initial state
+    attributes:
+      status: automated
+    source_reference:
+      provenance: extracted
+      locations:
+        - file: tests/sidebar-uncontrolled.spec.ts
+          symbol: Sidebar uncontrolled collapse > defaultCollapsed seeds the initial state
+    metadata:
+      created_at: 2026-12-01T17:37:11.758Z
+      updated_at: 2026-12-01T17:37:11.758Z
+      version: 1
+  timestamp: 2026-12-01T17:37:11.793Z
+  sequenceNumber: 4
+- type: add
+  elementId: testing.testcasesketch.sidebar-uncontrolled-collapse-on-collapse-is-still-called-when-uncontrolled
+  layerName: testing
+  after:
+    id: 8c6aebe0-3540-4644-8c97-70a07795205e
+    path: testing.testcasesketch.sidebar-uncontrolled-collapse-on-collapse-is-still-called-when-uncontrolled
+    spec_node_id: testing.testcasesketch
+    type: testcasesketch
+    layer_id: testing
+    name: Sidebar uncontrolled collapse > onCollapse is still called when uncontrolled
+    attributes:
+      status: automated
+    source_reference:
+      provenance: extracted
+      locations:
+        - file: tests/sidebar-uncontrolled.spec.ts
+          symbol: Sidebar uncontrolled collapse > onCollapse is still called when uncontrolled
+    metadata:
+      created_at: 2026-12-01T17:37:11.758Z
+      updated_at: 2026-12-01T17:37:11.758Z
+      version: 1
+  timestamp: 2026-12-01T17:37:11.793Z
+  sequenceNumber: 5
+- type: add
+  elementId: testing.testcasesketch.sidebar-uncontrolled-collapse-shell-layout-sidebar-toggle-works-uncontrolled
+  layerName: testing
+  after:
+    id: 18f46ecc-922a-4f7c-afce-9ab0d6dba671
+    path: testing.testcasesketch.sidebar-uncontrolled-collapse-shell-layout-sidebar-toggle-works-uncontrolled
+    spec_node_id: testing.testcasesketch
+    type: testcasesketch
+    layer_id: testing
+    name: Sidebar uncontrolled collapse > ShellLayout sidebar toggle works uncontrolled
+    attributes:
+      status: automated
+    source_reference:
+      provenance: extracted
+      locations:
+        - file: tests/sidebar-uncontrolled.spec.ts
+          symbol: Sidebar uncontrolled collapse > ShellLayout sidebar toggle works uncontrolled
+    metadata:
+      created_at: 2026-12-01T17:37:11.758Z
+      updated_at: 2026-12-01T17:37:11.758Z
+      version: 1
+  timestamp: 2026-12-01T17:37:11.793Z
+  sequenceNumber: 6
+- type: relationship-add
+  elementId: testing.testcoveragetarget.sidebar-uncontrolled::covers::ux.librarycomponent.sidebar
+  layerName: testing
+  after:
+    source: testing.testcoveragetarget.sidebar-uncontrolled
+    target: ux.librarycomponent.sidebar
+    predicate: covers
+    layer: testing
+    targetLayer: ux
+    category: structural
+  timestamp: 2026-12-01T17:37:11.793Z
+  sequenceNumber: 7
+- type: relationship-add
+  elementId: testing.testcoveragetarget.sidebar-uncontrolled::covers::ux.librarycomponent.shell-layout
+  layerName: testing
+  after:
+    source: testing.testcoveragetarget.sidebar-uncontrolled
+    target: ux.librarycomponent.shell-layout
+    predicate: covers
+    layer: testing
+    targetLayer: ux
+    category: structural
+  timestamp: 2026-12-01T17:37:11.793Z
+  sequenceNumber: 8
+- type: relationship-add
+  elementId: testing.testcoveragetarget.sidebar-uncontrolled::composes::testing.testcasesketch.sidebar-uncontrolled-collapse-toggle-collapses-and-expands-with-no-props
+  layerName: testing
+  after:
+    source: testing.testcoveragetarget.sidebar-uncontrolled
+    target: testing.testcasesketch.sidebar-uncontrolled-collapse-toggle-collapses-and-expands-with-no-props
+    predicate: composes
+    layer: testing
+    category: structural
+  timestamp: 2026-12-01T17:37:11.793Z
+  sequenceNumber: 9
+- type: relationship-add
+  elementId: testing.testcoveragetarget.sidebar-uncontrolled::composes::testing.testcasesketch.sidebar-uncontrolled-collapse-default-collapsed-seeds-the-initial-state
+  layerName: testing
+  after:
+    source: testing.testcoveragetarget.sidebar-uncontrolled
+    target: testing.testcasesketch.sidebar-uncontrolled-collapse-default-collapsed-seeds-the-initial-state
+    predicate: composes
+    layer: testing
+    category: structural
+  timestamp: 2026-12-01T17:37:11.793Z
+  sequenceNumber: 10
+- type: relationship-add
+  elementId: testing.testcoveragetarget.sidebar-uncontrolled::composes::testing.testcasesketch.sidebar-uncontrolled-collapse-on-collapse-is-still-called-when-uncontrolled
+  layerName: testing
+  after:
+    source: testing.testcoveragetarget.sidebar-uncontrolled
+    target: testing.testcasesketch.sidebar-uncontrolled-collapse-on-collapse-is-still-called-when-uncontrolled
+    predicate: composes
+    layer: testing
+    category: structural
+  timestamp: 2026-12-01T17:37:11.793Z
+  sequenceNumber: 11
+- type: relationship-add
+  elementId: testing.testcoveragetarget.sidebar-uncontrolled::composes::testing.testcasesketch.sidebar-uncontrolled-collapse-shell-layout-sidebar-toggle-works-uncontrolled
+  layerName: testing
+  after:
+    source: testing.testcoveragetarget.sidebar-uncontrolled
+    target: testing.testcasesketch.sidebar-uncontrolled-collapse-shell-layout-sidebar-toggle-works-uncontrolled
+    predicate: composes
+    layer: testing
+    category: structural
+  timestamp: 2026-12-01T17:37:11.793Z
+  sequenceNumber: 12
+- type: relationship-add
+  elementId: testing.testcasesketch.sidebar-uncontrolled-collapse-toggle-collapses-and-expands-with-no-props::tests::ux.librarycomponent.sidebar
+  layerName: testing
+  after:
+    source: testing.testcasesketch.sidebar-uncontrolled-collapse-toggle-collapses-and-expands-with-no-props
+    target: ux.librarycomponent.sidebar
+    predicate: tests
+    layer: testing
+    targetLayer: ux
+    category: structural
+  timestamp: 2026-12-01T17:37:11.793Z
+  sequenceNumber: 13
+- type: relationship-add
+  elementId: testing.testcasesketch.sidebar-uncontrolled-collapse-default-collapsed-seeds-the-initial-state::tests::ux.librarycomponent.sidebar
+  layerName: testing
+  after:
+    source: testing.testcasesketch.sidebar-uncontrolled-collapse-default-collapsed-seeds-the-initial-state
+    target: ux.librarycomponent.sidebar
+    predicate: tests
+    layer: testing
+    targetLayer: ux
+    category: structural
+  timestamp: 2026-12-01T17:37:11.793Z
+  sequenceNumber: 14
+- type: relationship-add
+  elementId: testing.testcasesketch.sidebar-uncontrolled-collapse-on-collapse-is-still-called-when-uncontrolled::tests::ux.librarycomponent.sidebar
+  layerName: testing
+  after:
+    source: testing.testcasesketch.sidebar-uncontrolled-collapse-on-collapse-is-still-called-when-uncontrolled
+    target: ux.librarycomponent.sidebar
+    predicate: tests
+    layer: testing
+    targetLayer: ux
+    category: structural
+  timestamp: 2026-12-01T17:37:11.793Z
+  sequenceNumber: 15
+- type: relationship-add
+  elementId: testing.testcasesketch.sidebar-uncontrolled-collapse-shell-layout-sidebar-toggle-works-uncontrolled::tests::ux.librarycomponent.shell-layout
+  layerName: testing
+  after:
+    source: testing.testcasesketch.sidebar-uncontrolled-collapse-shell-layout-sidebar-toggle-works-uncontrolled
+    target: ux.librarycomponent.shell-layout
+    predicate: tests
+    layer: testing
+    targetLayer: ux
+    category: structural
+  timestamp: 2026-12-01T17:37:11.793Z
+  sequenceNumber: 16
