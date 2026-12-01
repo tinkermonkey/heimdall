@@ -317,3 +317,170 @@ test.describe('BranchMap toolbar and fit', () => {
     })
   })
 })
+
+// #450: autoHeight. The map sits in a scrolling page (the test pages' ?autoheight=1) and takes the
+// height of its content at the container's width. It opens locked, so wheel and touch scroll the page.
+test.describe('BranchMap autoHeight', () => {
+  const WIDE = '/?example=branch-map-cases&case=wide-groups&autoheight=1'
+  const DR_PAGE = '/?example=branch-map&projects=documentation_robotics&autoheight=1'
+  const content = (page: Page) => map(page).locator('svg.branch-map__svg > g').first()
+  const toolbar = (page: Page) => map(page).locator('.graph-toolbar')
+  const zoomOf = async (page: Page) => {
+    const m = /matrix\(([^,]+),[^,]+,[^,]+,[^,]+,([^,]+),([^)]+)\)/.exec((await content(page).getAttribute('transform')) ?? '')
+    return { zoom: Number(m?.[1]), x: Number(m?.[2]), y: Number(m?.[3]) }
+  }
+  const heightOf = async (page: Page) => (await map(page).boundingBox())!.height
+  const scrollY = (page: Page) => page.evaluate(() => window.scrollY)
+  async function openAuto(page: Page, url = WIDE) {
+    await page.goto(url)
+    await page.waitForLoadState('networkidle')
+    await page.evaluate(() => document.fonts.ready)
+    await expect(map(page)).toBeVisible()
+    await expect(map(page).getByRole('button').first()).toBeVisible()
+  }
+  /** The map's height is its content's: everything drawn is inside it, and what is left is the frame's padding. */
+  const heightFollowsContent = (page: Page) =>
+    page.evaluate(() => {
+      const root = document.querySelector('[data-testid="branch-map"]')!.getBoundingClientRect()
+      const g = document.querySelector('[data-testid="branch-map"] svg.branch-map__svg > g')!.getBoundingClientRect()
+      return { inside: g.bottom <= root.bottom + 1 && g.top >= root.top - 1 && g.right <= root.right + 1 && g.left >= root.left - 1, spare: root.bottom - g.bottom }
+    })
+
+  for (const [label, viewport] of [['phone', { width: 390, height: 700 }], ['desktop', { width: 1280, height: 800 }]] as const) {
+    test.describe(`at ${label} width`, () => {
+      test.use({ viewport })
+
+      test('takes its content height at the width, with the page around it', async ({ page }) => {
+        await openAuto(page)
+        const { inside, spare } = await heightFollowsContent(page)
+        expect(inside).toBe(true)
+        expect(spare).toBeLessThan(60)
+        const z = (await zoomOf(page)).zoom
+        expect(z).toBeLessThanOrEqual(1)
+        if (label === 'phone') expect(z).toBeLessThan(0.5)
+        const m = (await map(page).boundingBox())!
+        expect(m.width).toBeGreaterThan(viewport.width - 40)
+        await expect(map(page)).toHaveScreenshot(`branch-map-auto-height-${label}.png`)
+      })
+
+      test('opens locked: the toolbar offers unlock and the zoom buttons are off', async ({ page }) => {
+        await openAuto(page)
+        await expect(toolbar(page).getByRole('button', { name: 'Unlock pan and zoom' })).toHaveAttribute('aria-pressed', 'true')
+        await expect(toolbar(page).getByRole('button', { name: 'Zoom in' })).toBeDisabled()
+        await expect(toolbar(page).getByRole('button', { name: 'Zoom out' })).toBeDisabled()
+        await expect(toolbar(page).getByRole('button', { name: 'Zoom to fit' })).toBeEnabled()
+      })
+    })
+  }
+
+  test.describe('in a page', () => {
+    test.use({ viewport: { width: 390, height: 700 } })
+
+    test('wheel over the locked map scrolls the page, and the map does not move', async ({ page }) => {
+      await openAuto(page)
+      const before = await zoomOf(page)
+      const h = await heightOf(page)
+      const box = (await map(page).boundingBox())!
+      await page.mouse.move(box.x + box.width / 2, box.y + box.height / 2)
+      await page.mouse.wheel(0, 300)
+      await expect.poll(() => scrollY(page)).toBeGreaterThan(100)
+      expect(await zoomOf(page)).toEqual(before)
+      expect(await heightOf(page)).toBe(h)
+    })
+
+    test.describe('touch', () => {
+      test.use({ hasTouch: true })
+
+      // One finger drawn up the page, as real touch input (a synthesized scroll gesture skips touch-action).
+      const swipe = async (page: Page, on = map(page)) => {
+        const box = (await on.boundingBox())!
+        const x = Math.round(box.x + box.width / 2)
+        const y = Math.round(box.y + box.height / 2)
+        const cdp = await page.context().newCDPSession(page)
+        const touch = (type: 'touchStart' | 'touchMove' | 'touchEnd', dy: number) =>
+          cdp.send('Input.dispatchTouchEvent', { type, touchPoints: type === 'touchEnd' ? [] : [{ x, y: y + dy }] })
+        await touch('touchStart', 0)
+        for (let i = 1; i <= 10; i++) await touch('touchMove', -30 * i)
+        await touch('touchEnd', 0)
+      }
+
+      test('a swipe on the locked map scrolls the page: the map leaves touch to the browser', async ({ page }) => {
+        await openAuto(page)
+        await expect(map(page)).toHaveCSS('touch-action', 'manipulation') // pan-x pan-y pinch-zoom, as the browser reports it
+        await swipe(page)
+        await expect.poll(() => scrollY(page)).toBeGreaterThan(100)
+      })
+
+      test('unlocked, the map takes the swipe and the page stays put', async ({ page }) => {
+        await openAuto(page)
+        await toolbar(page).getByRole('button', { name: 'Unlock pan and zoom' }).click()
+        await swipe(page)
+        await page.waitForTimeout(300)
+        expect(await scrollY(page)).toBe(0)
+      })
+    })
+
+    test('unlocking gives pan and zoom back and keeps the height; locking again snaps back to the fit', async ({ page }) => {
+      await openAuto(page)
+      const fitted = await zoomOf(page)
+      const h = await heightOf(page)
+      const box = (await map(page).boundingBox())!
+      await toolbar(page).getByRole('button', { name: 'Unlock pan and zoom' }).click()
+      await expect(map(page)).toHaveCSS('touch-action', 'none')
+      await expect(toolbar(page).getByRole('button', { name: 'Zoom in' })).toBeEnabled()
+      expect(await heightOf(page)).toBe(h)
+
+      await page.mouse.move(box.x + box.width / 2, box.y + 30)
+      await page.mouse.wheel(0, -400)
+      await expect.poll(async () => (await zoomOf(page)).zoom).toBeGreaterThan(fitted.zoom)
+      expect(await heightOf(page)).toBe(h)
+
+      await toolbar(page).getByRole('button', { name: 'Lock pan and zoom' }).click()
+      await expect.poll(async () => (await zoomOf(page)).zoom).toBeCloseTo(fitted.zoom, 5)
+      expect(await zoomOf(page)).toEqual(fitted)
+      expect(await heightOf(page)).toBe(h)
+    })
+
+    test('a width change works the height out again', async ({ page }) => {
+      await openAuto(page)
+      const z = (await zoomOf(page)).zoom
+      const h = await heightOf(page)
+      await page.setViewportSize({ width: 700, height: 700 })
+      await expect.poll(async () => (await zoomOf(page)).zoom).toBeGreaterThan(z)
+      await expect.poll(() => heightOf(page)).toBeGreaterThan(h)
+      expect((await heightFollowsContent(page)).inside).toBe(true)
+      await page.setViewportSize({ width: 390, height: 700 })
+      await expect.poll(() => heightOf(page)).toBe(h)
+    })
+
+    test('a changed set of groups works the height out again', async ({ page }) => {
+      await openAuto(page)
+      const z = (await zoomOf(page)).zoom
+      await page.getByRole('button', { name: 'Drop last group' }).click()
+      await expect.poll(async () => (await zoomOf(page)).zoom).toBeGreaterThan(z)
+      expect((await heightFollowsContent(page)).inside).toBe(true)
+    })
+
+    test('an explicit locked=0 opens it unlocked', async ({ page }) => {
+      await openAuto(page, `${WIDE}&locked=0`)
+      await expect(toolbar(page).getByRole('button', { name: 'Lock pan and zoom' })).toBeVisible()
+      await expect(map(page)).toHaveCSS('touch-action', 'none')
+    })
+  })
+
+  test.describe('expanding', () => {
+    test.use({ viewport: { width: 1000, height: 800 } })
+
+    test('expand and collapse work the height out again', async ({ page }) => {
+      await openAuto(page, DR_PAGE)
+      const h = await heightOf(page)
+      await map(page).getByRole('button', { name: /^Expand Documentation Robotics:/ }).click()
+      await expect(expandedIds(page)).toHaveText('expanded documentation_robotics')
+      await expect.poll(() => heightOf(page)).toBeGreaterThan(h)
+      expect((await heightFollowsContent(page)).inside).toBe(true)
+      await map(page).getByRole('button', { name: /^Collapse Documentation Robotics:/ }).click()
+      await expect(expandedIds(page)).toHaveText('expanded none')
+      await expect.poll(() => heightOf(page)).toBe(h)
+    })
+  })
+})

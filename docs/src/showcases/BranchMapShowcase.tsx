@@ -149,7 +149,8 @@ export function BranchMapShowcase() {
           <PropRow name="toolbarPosition" type="GraphToolbarPosition" def="'bottom-right'" description="Any of the 4 corners or 4 edge-centers." />
           <PropRow name="fullscreenContainerRef" type="RefObject<HTMLElement>" description="Ancestor to fullscreen instead of the map, so chrome around it stays visible." />
           <PropRow name="locked" type="boolean" description="Freezes pan and zoom by wheel, drag, touch and keyboard (controlled). The toolbar buttons and zoom to fit still work." />
-          <PropRow name="defaultLocked" type="boolean" def="false" description="Initial locked when uncontrolled." />
+          <PropRow name="defaultLocked" type="boolean" def="false" description="Initial locked when uncontrolled. true with autoHeight unless set." />
+          <PropRow name="autoHeight" type="boolean" def="false" description="For a map in a scrolling page: fits the container's width (never past 1:1) and takes the content's height at that zoom. Opens locked; locked, wheel and touch scroll the page and the toolbar's zoom in and out are disabled. Refits when the width, the groups, an expand or collapse, or the fonts change. Unlocking keeps the height; locking again snaps back to the fit." />
           <PropRow name="onLockedChange" type="(locked) => void" description="The lock button was toggled." />
         </PropsTable>
       </ShowcaseSection>

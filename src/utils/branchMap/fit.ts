@@ -29,3 +29,22 @@ export function fitBranchMapView(frame: BranchMapFrame, width: number, height: n
   const zoom = Math.min(Math.max(Math.min(width / frame.w, height / frame.h), minZoom), Math.min(maxZoom, 1))
   return { zoom, x: (width - frame.w * zoom) / 2, y: (height - frame.h * zoom) / 2 }
 }
+
+/** The fit of an `autoHeight` map: the view, and the height the container takes to show it. */
+export interface BranchMapWidthFit {
+  view: BranchMapView
+  /** The container's height in px: `frame.h * zoom`, rounded up to a whole pixel so nothing is clipped. */
+  height: number
+}
+
+/**
+ * Fits `frame` to a container `width` and reports the height that shows all of it at that zoom:
+ * the zoom is `min(1, width / frame.w)` (never magnified, like `fitBranchMapView`) floored at
+ * `minZoom`, the view sits at the top, and a frame narrower than the container is centred across.
+ * The frame already carries the map's padding. Null while the frame or the width is empty.
+ */
+export function fitBranchMapWidth(frame: BranchMapFrame, width: number, { minZoom, maxZoom }: BranchMapFitOptions): BranchMapWidthFit | null {
+  if (!(frame.w > 0) || !(frame.h > 0) || !(width > 0)) return null
+  const zoom = Math.min(Math.max(width / frame.w, minZoom), Math.min(maxZoom, 1))
+  return { view: { zoom, x: (width - frame.w * zoom) / 2, y: 0 }, height: Math.ceil(frame.h * zoom) }
+}

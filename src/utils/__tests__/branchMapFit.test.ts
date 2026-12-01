@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { fitBranchMapView } from '../branchMap/fit'
+import { fitBranchMapView, fitBranchMapWidth } from '../branchMap/fit'
 
 const opts = { minZoom: 0.05, maxZoom: 4 }
 // screen = (point - frame) * zoom + pan, so a frame corner lands at pan.
@@ -43,5 +43,37 @@ describe('fitBranchMapView', () => {
   it('is null for an empty frame or an unmeasured container', () => {
     expect(fitBranchMapView({ x: 0, y: 0, w: 0, h: 0 }, 400, 400, opts)).toBeNull()
     expect(fitBranchMapView({ x: 0, y: 0, w: 100, h: 100 }, 0, 400, opts)).toBeNull()
+  })
+})
+
+describe('fitBranchMapWidth', () => {
+  it('fits a wide frame to the width and takes its height at that zoom', () => {
+    const f = fitBranchMapWidth({ x: -50, y: -200, w: 1600, h: 1000 }, 400, opts)!
+    expect(f.view.zoom).toBeCloseTo(0.25)
+    expect(f.height).toBe(250)
+    expect(f.view.x).toBeCloseTo(0)
+    expect(f.view.y).toBe(0)
+  })
+
+  it('never magnifies: a narrow frame keeps 1:1 and is centred across', () => {
+    const f = fitBranchMapWidth({ x: 0, y: 0, w: 300, h: 800 }, 900, opts)!
+    expect(f.view.zoom).toBe(1)
+    expect(f.view.x).toBeCloseTo(300)
+    expect(f.height).toBe(800)
+  })
+
+  it('rounds the height up so the last pixel row is not clipped', () => {
+    expect(fitBranchMapWidth({ x: 0, y: 0, w: 1000, h: 1001 }, 333, opts)!.height).toBe(334)
+  })
+
+  it('floors the zoom, so a very wide frame overflows rather than vanishing', () => {
+    const f = fitBranchMapWidth({ x: 0, y: 0, w: 100000, h: 2000 }, 400, opts)!
+    expect(f.view.zoom).toBe(0.05)
+    expect(f.height).toBe(100)
+  })
+
+  it('is null while the frame or the width is empty', () => {
+    expect(fitBranchMapWidth({ x: 0, y: 0, w: 0, h: 0 }, 400, opts)).toBeNull()
+    expect(fitBranchMapWidth({ x: 0, y: 0, w: 400, h: 400 }, 0, opts)).toBeNull()
   })
 })

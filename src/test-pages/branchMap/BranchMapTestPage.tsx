@@ -17,7 +17,7 @@ import './BranchMapTestPage.css'
 
 // The branch map POC on House data: houseToBranchMap (this folder) feeding the library's BranchMap.
 //   ?example=branch-map&projects=heimdall,dr_viewer&horizon=forward|all&width=off|streams|tasks
-//   &expand=<group or bundle ids>&select=<id>&dark=1
+//   &expand=<group or bundle ids>&select=<id>&dark=1&autoheight=1 (a scrolling page: the map takes its content height, the inspector sits below)
 const params = new URLSearchParams(window.location.search)
 
 type WidthChoice = 'off' | 'streams' | 'tasks'
@@ -51,6 +51,7 @@ export default function BranchMapTestPage() {
   })
   const [expanded, setExpanded] = useState<string[]>(csv('expand') ?? [])
   const [selected, setSelected] = useState<string | null>(params.get('select'))
+  const autoHeight = params.get('autoheight') === '1'
   const [dark, setDark] = useState(params.get('dark') === '1')
 
   useEffect(() => {
@@ -78,7 +79,7 @@ export default function BranchMapTestPage() {
   const bundled = layout.groups.reduce((a, g) => a + g.counts.bundled, 0)
 
   return (
-    <div className="bmt">
+    <div className={`bmt${autoHeight ? ' bmt--page' : ''}`}>
       <header className="bmt__head">
         <div>
           <div className="bmt__eyebrow">HOUSE · ORGANIZING SNAPSHOT {DATA.snapshot}</div>
@@ -123,7 +124,8 @@ export default function BranchMapTestPage() {
           data={data}
           startLabel="NOW"
           initialView={params.get('view') === 'fit' ? 'fit' : params.get('view') === 'start' ? 'start' : 'top'}
-          defaultLocked={params.get('locked') === '1'}
+          autoHeight={autoHeight}
+          defaultLocked={params.has('locked') ? params.get('locked') === '1' : undefined}
           width={width === 'off' ? 'off' : 'weight'}
           expanded={expanded}
           onExpandedChange={setExpanded}
