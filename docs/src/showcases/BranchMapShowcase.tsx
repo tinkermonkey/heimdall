@@ -144,6 +144,13 @@ export function BranchMapShowcase() {
           <PropRow name="maxLabelWidth" type="number" def="180" description="Labels wrap to two lines at this width, then end with an ellipsis." />
           <PropRow name="rowGap, rankGap, laneGap, groupGap, minBranchRanks" type="number" description="Spacing. laneGap defaults to 24." />
           <PropRow name="measureText" type="(text, role) => number" description="Label width in px. Unset: measured with a canvas in the map's fonts." />
+          <PropRow name="initialView" type="'top' | 'start' | 'fit'" def="'top'" description="Where the view opens. 'start' scrolls to the start markers; 'fit' fits the whole map in the view (never past 1:1) and fits again when the set of groups changes. 'top' and 'start' are read at mount." />
+          <PropRow name="showToolbar" type="boolean" def="true" description="The built-in GraphToolbar: zoom in, zoom out, zoom to fit, lock and fullscreen. Zoom to fit is the same fit as initialView 'fit'." />
+          <PropRow name="toolbarPosition" type="GraphToolbarPosition" def="'bottom-right'" description="Any of the 4 corners or 4 edge-centers." />
+          <PropRow name="fullscreenContainerRef" type="RefObject<HTMLElement>" description="Ancestor to fullscreen instead of the map, so chrome around it stays visible." />
+          <PropRow name="locked" type="boolean" description="Freezes pan and zoom by wheel, drag, touch and keyboard (controlled). The toolbar buttons and zoom to fit still work." />
+          <PropRow name="defaultLocked" type="boolean" def="false" description="Initial locked when uncontrolled." />
+          <PropRow name="onLockedChange" type="(locked) => void" description="The lock button was toggled." />
         </PropsTable>
       </ShowcaseSection>
 

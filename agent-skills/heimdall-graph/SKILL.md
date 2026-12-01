@@ -1796,7 +1796,13 @@ const [expanded, setExpanded] = useState<string[]>([])
 | `onExpandedChange` | `(expanded: string[]) => void` | — | Called when a bundle is clicked or a group toggled |
 | `renderTooltip` | `(item: BranchMapItem) => ReactNode` | native `<title>` | Hover detail in a floating box beside the item |
 | `startLabel` | `string` | — | Text beside each group's start marker, e.g. `NOW` |
-| `initialView` | `'top' \| 'start'` | `'top'` | Where the map first opens: the top, or scrolled to the start markers when history is drawn above them |
+| `initialView` | `'top' \| 'start' \| 'fit'` | `'top'` | Where the map opens: the top, scrolled to the start markers when history is drawn above them, or `'fit'` (the whole map in the view, never magnified past 1:1, fitted again when the set of groups changes) |
+| `showToolbar` | `boolean` | `true` | The built-in `GraphToolbar`: zoom in, zoom out, zoom to fit (the same fit as `initialView: 'fit'`), lock, fullscreen |
+| `toolbarPosition` | `GraphToolbarPosition` | `'bottom-right'` | Any of the 4 corners or 4 edge-centers |
+| `fullscreenContainerRef` | `RefObject<HTMLElement \| null>` | the map's root | Ancestor to fullscreen instead, so chrome around the map stays visible |
+| `locked` | `boolean` | uncontrolled | Freezes pan and zoom by wheel, drag, touch and keyboard. The toolbar's buttons still zoom |
+| `defaultLocked` | `boolean` | `false` | Initial `locked` when uncontrolled |
+| `onLockedChange` | `(locked: boolean) => void` | — | The lock button was toggled |
 | `rowGap` | `number` | `BRANCH_MAP_DEFAULTS` (26) | Layout: between the sub-rows of one rank band |
 | `rankGap` | `number` | `18` | Layout: between rank bands |
 | `laneGap` | `number` | `24` | Layout: between lanes |

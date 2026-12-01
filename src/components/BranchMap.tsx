@@ -3,6 +3,7 @@ import { usePanZoom } from '../hooks/usePanZoom'
 import { useControllable } from '../hooks/useControllable'
 import { layerPaletteColor } from '../utils/layered/buildLayeredIndex'
 import { branchMapScene } from '../utils/branchMap'
+import { fitBranchMapView } from '../utils/branchMap/fit'
 import { BRANCH_MAP_META, branchMapGroupMeta, branchMapGroupOfId, branchMapGroupToggle, branchMapToggleLabel, branchMapToggleOffset } from '../utils/branchMap/header'
 import type {
   BranchMapData,
@@ -17,6 +18,8 @@ import type {
   BranchMapWidthMode,
 } from '../utils/branchMap'
 import type { Point } from '../utils/graph'
+import { GraphCanvasContext, type GraphCanvasContextValue } from './GraphCanvasContext'
+import { GraphToolbar, type GraphToolbarPosition } from './GraphToolbar'
 import './BranchMap.css'
 
 /** Something drawn on the map, as passed to `onSelect`, `onHoverChange` and `renderTooltip`. */
@@ -68,10 +71,27 @@ export interface BranchMapProps extends Omit<React.HTMLAttributes<HTMLDivElement
   /**
    * Where the view opens: `'top'` (default) shows the top of the map, headers included; `'start'`
    * scrolls to the start markers when they sit far below the headers (a map with history above
-   * now), leaving room for one line of context above them. Read when the map mounts: give it a new
-   * `key` to apply it again.
+   * now), leaving room for one line of context above them; `'fit'` fits the whole map in the view
+   * (never magnified past 1:1, so a small map is centred) and fits again when the set of groups in
+   * `data` changes, or once label fonts load. `'top'` and `'start'` are read when the map mounts:
+   * give it a new `key` to apply them again.
    */
-  initialView?: 'top' | 'start'
+  initialView?: 'top' | 'start' | 'fit'
+  /** Shows the built-in zoom in/out/fit, lock and fullscreen toolbar, the same `GraphToolbar` as `GraphCanvas`. Default true. Set false for a map with no viewport controls. */
+  showToolbar?: boolean
+  /** Where the built-in toolbar sits — any of the 4 corners or 4 edge-centers. Default `'bottom-right'`. No effect when `showToolbar` is false. */
+  toolbarPosition?: GraphToolbarPosition
+  /**
+   * Ancestor element to request/exit the Fullscreen API on instead of the map's own root, as on
+   * `GraphCanvas`: for chrome around the map (a header, an inspector beside it) that should stay
+   * visible while fullscreen.
+   */
+  fullscreenContainerRef?: React.RefObject<HTMLElement | null>
+  /** Freezes pan and zoom by wheel, drag, touch and keyboard (controlled); the toolbar's lock button reports through `onLockedChange`. Zoom to fit and the toolbar's zoom buttons still work while locked. Unset: the map keeps its own, seeded from `defaultLocked`. */
+  locked?: boolean
+  /** Initial `locked` when uncontrolled. Default false. */
+  defaultLocked?: boolean
+  onLockedChange?: (locked: boolean) => void
 }
 
 const EMPTY: readonly string[] = []
@@ -81,6 +101,9 @@ const REVEAL_MARGIN = 40
 /** `initialView: 'start'`: where the start markers land, from the top of the view. */
 const START_VIEW_OFFSET = 120
 const NAME_FS = 13
+// A wide map has to fit a phone, so the zoom floor is lower than usePanZoom's default.
+const MIN_ZOOM = 0.05
+const MAX_ZOOM = 4
 
 // The fonts the labels are drawn in (BranchMap.css), for measuring them.
 const LABEL_FONT: Record<BranchMapLabelRole, (sans: string, mono: string) => string> = {
@@ -88,6 +111,9 @@ const LABEL_FONT: Record<BranchMapLabelRole, (sans: string, mono: string) => str
   line: (_sans, mono) => `400 10px ${mono}`,
   group: (sans) => `600 ${NAME_FS}px ${sans}`,
 }
+
+/** The press began on something that opts out of pan and deselect, such as the toolbar. */
+const inNoDrag = (e: React.SyntheticEvent) => e.target instanceof Element && e.target.closest('[data-no-drag]') != null
 
 const r1 = (v: number) => Math.round(v * 10) / 10
 
@@ -186,6 +212,12 @@ export const BranchMap = React.forwardRef<HTMLDivElement, BranchMapProps>(
       measureText,
       looseStations,
       initialView = 'top',
+      showToolbar = true,
+      toolbarPosition = 'bottom-right',
+      fullscreenContainerRef,
+      locked: lockedProp,
+      defaultLocked = false,
+      onLockedChange,
       className = '',
       onKeyDown,
       onPointerDown,
@@ -366,7 +398,101 @@ export const BranchMap = React.forwardRef<HTMLDivElement, BranchMapProps>(
 
     // ---- Pan and zoom -------------------------------------------------------------------------
 
-    const { transform, viewport, bind, panTo, getViewport } = usePanZoom({ containerRef })
+    const [locked, setLockedValue] = useControllable<boolean>(lockedProp, defaultLocked, onLockedChange)
+    const lockedRef = useRef(locked)
+    lockedRef.current = locked
+    const { transform, viewport, bind, panTo, zoomTo, getViewport } = usePanZoom({ containerRef, locked, minZoom: MIN_ZOOM, maxZoom: MAX_ZOOM })
+
+    // Fits the whole frame (the computed one, link arches and headers included) in the view.
+    // Imperative, so it works while locked. False before the container is measured.
+    const fit = useCallback(() => {
+      const el = containerRef.current
+      const v = el && fitBranchMapView(frame, el.clientWidth, el.clientHeight, { minZoom: MIN_ZOOM, maxZoom: MAX_ZOOM })
+      if (!v) return false
+      zoomTo(v.zoom)
+      panTo(v.x, v.y)
+      return true
+    }, [frame, zoomTo, panTo])
+
+    // `initialView: 'fit'`: fit once there is a frame and a measured container, again when the set
+    // of groups changes, and again when the canvas label measure is re-made (web fonts loading moves the
+    // frame before anyone has touched the map; a `measureText` prop is not tracked, since an
+    // inline one is a new function every render). Not on expand or collapse, which move the frame
+    // on purpose. The ResizeObserver covers a container that is not measured at mount, and the
+    // fit that follows entering fullscreen once the container has its new size.
+    const groupsKey = scene.groups.map((g) => g.id).join('\u0000')
+    const fitted = useRef<{ groupsKey: string; measure: unknown } | null>(null)
+    const fitPending = useRef(false)
+    const settle = () => {
+      if (initialView !== 'fit') return
+      const f = fitted.current
+      if (f && f.groupsKey === groupsKey && f.measure === canvasMeasure) return
+      if (fit()) fitted.current = { groupsKey, measure: canvasMeasure }
+    }
+    const settleRef = useRef(settle)
+    settleRef.current = settle
+    useEffect(settle)
+    const fitRef = useRef(fit)
+    fitRef.current = fit
+    useEffect(() => {
+      const el = containerRef.current
+      if (!el || typeof ResizeObserver === 'undefined') return
+      const ro = new ResizeObserver(() => {
+        if (fitPending.current && fitRef.current()) fitPending.current = false
+        settleRef.current()
+      })
+      ro.observe(el)
+      return () => ro.disconnect()
+    }, [])
+
+    // ---- Toolbar: the same GraphToolbar as GraphCanvas, fed through GraphCanvasContext --------
+
+    const [isFullscreen, setIsFullscreen] = useState(false)
+    useEffect(() => {
+      const sync = () => {
+        const on = document.fullscreenElement != null && document.fullscreenElement === (fullscreenContainerRef?.current ?? containerRef.current)
+        setIsFullscreen(on)
+        // The container is resized by the transition: fit once it has its new size.
+        fitPending.current = on
+      }
+      document.addEventListener('fullscreenchange', sync)
+      return () => document.removeEventListener('fullscreenchange', sync)
+    }, [fullscreenContainerRef])
+    const toggleFullscreen = useCallback(() => {
+      const target = fullscreenContainerRef?.current ?? containerRef.current
+      if (document.fullscreenElement === target) document.exitFullscreen?.()?.catch((err: unknown) => console.warn('BranchMap: exitFullscreen() was rejected', err))
+      else target?.requestFullscreen?.()?.catch((err: unknown) => console.warn('BranchMap: requestFullscreen() was rejected', err))
+    }, [fullscreenContainerRef])
+    const zoomBy = useCallback(
+      (factor: number) => {
+        const el = containerRef.current
+        // About the middle of the view, so the content stays put.
+        zoomTo(getViewport().zoom * factor, el ? el.clientWidth / 2 : undefined, el ? el.clientHeight / 2 : undefined)
+      },
+      [zoomTo, getViewport],
+    )
+    const toolbarContext = useMemo<GraphCanvasContextValue>(
+      () => ({
+        getNodeRect: () => null,
+        nodeRects: [],
+        zoom: viewport.zoom,
+        pan: { x: viewport.x, y: viewport.y },
+        zoomToFit: () => void fit(),
+        setZoom: (z) => zoomTo(z),
+        zoomBy,
+        setPan: (x, y) => panTo(x, y),
+        setViewport: () => {},
+        getViewport: () => null,
+        locked,
+        setLocked: (a) => setLockedValue(typeof a === 'function' ? a(lockedRef.current) : a),
+        isFullscreen,
+        toggleFullscreen,
+        layout: 'manual',
+        liveSimulation: false,
+        setLiveSimulation: () => {},
+      }),
+      [viewport, fit, zoomTo, zoomBy, panTo, locked, setLockedValue, isFullscreen, toggleFullscreen],
+    )
     // Opening view: with `initialView: 'start'`, once there is a frame, scroll down so the highest
     // start marker sits near the top when it is far below it (history drawn above now).
     const opened = useRef(false)
@@ -531,11 +657,12 @@ export const BranchMap = React.forwardRef<HTMLDivElement, BranchMapProps>(
     const onRootPointerDown = (e: React.PointerEvent<HTMLDivElement>) => {
       onPointerDown?.(e)
       down.current = { x: e.clientX, y: e.clientY }
+      if (inNoDrag(e)) return
       if (e.button === 0 && !e.defaultPrevented) bind.onPointerDown(e)
     }
     const onRootClick = (e: React.MouseEvent<HTMLDivElement>) => {
       onClick?.(e)
-      if (!e.defaultPrevented && !dragged(e) && selected) setSelected(null)
+      if (!e.defaultPrevented && !inNoDrag(e) && !dragged(e) && selected) setSelected(null)
     }
 
     // ---- Accessible names and titles ----------------------------------------------------------
@@ -841,6 +968,11 @@ export const BranchMap = React.forwardRef<HTMLDivElement, BranchMapProps>(
           <div className="branch-map__tooltip" role="tooltip" style={{ left: r1(tipAt.x + 14), top: r1(tipAt.y + 10) }}>
             {tooltip}
           </div>
+        )}
+        {showToolbar && (
+          <GraphCanvasContext.Provider value={toolbarContext}>
+            <GraphToolbar position={toolbarPosition} />
+          </GraphCanvasContext.Provider>
         )}
       </div>
     )
