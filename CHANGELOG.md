@@ -6,6 +6,15 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added
+
+- **Touch pan and pinch zoom (#445).** `usePanZoom`, and so `BranchMap`, `GraphCanvas` and
+  `MapCanvas`, now pans with one finger (same inertia and bounds as the mouse drag) and zooms with a
+  two-finger pinch about the pinch centre, within `minZoom` / `maxZoom`, panning as the centre
+  moves. The container sets `touch-action: none` while unlocked; `locked` turns touch off and hands
+  touch back to the page, so a locked map sits in a page that still scrolls. Taps on nodes and
+  stations are unchanged.
+
 ## [0.16.2]
 
 Fixes for teams that theme and mirror the library (#425): chart text follows the font tokens,
