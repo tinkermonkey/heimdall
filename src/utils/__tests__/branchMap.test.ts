@@ -425,15 +425,19 @@ describe('routeBranchMap', () => {
     const dep = scene.links.find((k) => k.id === 'k-dep-1')!
     const from = station.get('a-s3')!
     const to = station.get('d-s1')!
+    const last = (k: { points: { x: number; y: number }[] }) => k.points[k.points.length - 1]
     expect(dep.points[0]).toEqual({ x: from.x, y: from.y + BRANCH_MAP_MARK.station })
-    expect(dep.points[3].x).toBe(to.x)
-    expect(dep.points[3].y).toBeLessThan(to.y)
+    expect(dep.points[1].x).toBe(from.x) // leaves downward
+    expect(last(dep).x).toBe(to.x)
+    expect(last(dep).y).toBeLessThan(to.y) // arrives from above
+    expect(dep.points[dep.points.length - 2].x).toBe(to.x)
     expect(dep.path.startsWith('M')).toBe(true)
     const arch = scene.links.find((k) => k.id === 'k-prov-1')!
     const start = groupOf.get('borealis')!.start
-    expect(arch.points[3]).toEqual({ x: start.x, y: start.y - BRANCH_MAP_MARK.start })
-    // Both control points lift above both ends: an arch over the top.
-    expect(Math.max(arch.points[1].y, arch.points[2].y)).toBeLessThan(Math.min(arch.points[0].y, arch.points[3].y))
+    expect(last(arch)).toEqual({ x: start.x, y: start.y - BRANCH_MAP_MARK.start })
+    // An arch over the top: it leaves the provider upward and drops onto the other group's start.
+    expect(arch.points[1].y).toBeLessThan(arch.points[0].y)
+    expect(arch.points[arch.points.length - 2].y).toBeLessThan(last(arch).y)
   })
 })
 

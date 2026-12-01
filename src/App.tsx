@@ -27,6 +27,7 @@ import OrganicLayoutTestPage from './test-pages/OrganicLayoutTestPage'
 import OrthogonalLayoutTestPage from './test-pages/OrthogonalLayoutTestPage'
 import AdjacencyMatrixTestPage from './test-pages/AdjacencyMatrixTestPage'
 import LayerLanesTestPage from './test-pages/LayerLanesTestPage'
+import BranchMapCasesPage from './test-pages/branchMap/BranchMapCasesPage'
 import BranchMapConceptsPage from './test-pages/branchMap/BranchMapConceptsPage'
 import BranchMapTestPage from './test-pages/branchMap/BranchMapTestPage'
 import LayerStackTestPage from './test-pages/LayerStackTestPage'
@@ -168,6 +169,10 @@ export default function App() {
 
   if (exampleParam === 'branch-map-concepts') {
     return <BranchMapConceptsPage />
+  }
+
+  if (exampleParam === 'branch-map-cases') {
+    return <BranchMapCasesPage />
   }
 
   if (exampleParam === 'branch-map') {
