@@ -31,6 +31,17 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   magnified past 1:1, so a small map is centred), and fits again when the set of groups in `data`
   changes. Uses the view's computed frame, so link arches above the group headers are inside it.
   The toolbar's zoom to fit is the same fit. `'top'` stays the default.
+- **`BranchMap` `autoHeight` (#450).** For a map inside a scrolling page: the map fits its container's
+  width (`min(1, width / content width)`, never magnified) and takes the content's height at that
+  zoom, so the page needs to give it none. It opens locked (a controlled `locked` or an explicit
+  `defaultLocked={false}` wins), and locked it is a plain page element: wheel and touch scroll the
+  page. The height is worked out again when the width changes, the groups change, a group expands
+  or collapses, and when fonts load. Unlocking keeps the height and brings pan and zoom back;
+  locking again snaps back to the fit. While locked in `autoHeight`, the toolbar's zoom in and out
+  are disabled (new optional `zoomDisabled` on `GraphCanvasContextValue`, read by `GraphToolbar`)
+  and zoom to fit refits to the width. With the toolbar shown, the map reserves a band below the
+  content for it (`BRANCH_MAP_TOOLBAR_BAND`, 60px) so the toolbar never covers the map; its position
+  moves to the bottom edge. New helper `fitBranchMapWidth`. New visual baselines only.
 
 ### Fixed
 

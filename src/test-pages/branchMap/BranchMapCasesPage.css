@@ -17,3 +17,19 @@
   flex: 1;
   min-height: 0;
 }
+
+/* autoheight: the page is taller than the window and scrolls; the map takes its content height. */
+.bmcase--page {
+  height: auto;
+  min-height: 100vh;
+}
+
+.bmcase--page .bmcase__map {
+  flex: none;
+}
+
+.bmcase__filler {
+  padding: 260px 0;
+  color: rgb(var(--canvas-fg-3));
+  font-size: 13px;
+}

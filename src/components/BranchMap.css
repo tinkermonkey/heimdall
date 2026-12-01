@@ -20,6 +20,17 @@
   cursor: grabbing;
 }
 
+/* autoHeight: the height comes from the content (an inline height once measured). Locked, the map
+   is a page element: nothing to grab. */
+.branch-map--auto-height {
+  height: auto;
+}
+
+.branch-map--page,
+.branch-map--page:active {
+  cursor: default;
+}
+
 .branch-map:focus-visible {
   box-shadow: inset 0 0 0 3px rgb(var(--accent-primary) / 0.18);
 }

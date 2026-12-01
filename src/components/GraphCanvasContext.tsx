@@ -88,6 +88,8 @@ export interface GraphCanvasContextValue {
    *  input locking is meant to guard against. Read/set by GraphToolbar's lock button. */
   locked: boolean
   setLocked: Dispatch<SetStateAction<boolean>>
+  /** Disables GraphToolbar's zoom in and zoom out buttons, for a host whose view is fitted by its own size (BranchMap with `autoHeight`, while locked). Default false. */
+  zoomDisabled?: boolean
   /** Whether the canvas's own container element is the page's current Fullscreen API element.
    *  Kept in sync with the platform's own fullscreen state (not just calls through
    *  toggleFullscreen) — Esc, browser chrome, or any other exit path all update this too. */

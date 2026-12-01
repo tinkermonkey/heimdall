@@ -88,6 +88,11 @@
   color: rgb(var(--canvas-fg-1));
 }
 
+.graph-toolbar__btn:disabled {
+  opacity: 0.4;
+  pointer-events: none;
+}
+
 .graph-toolbar__btn:focus-visible {
   outline: none;
   box-shadow: var(--focus-ring);

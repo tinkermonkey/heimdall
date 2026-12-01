@@ -30,7 +30,7 @@ const ZOOM_BUTTON_FACTOR = 1.3
 export const GraphToolbar = React.forwardRef<HTMLDivElement, GraphToolbarProps>(
   ({ position = 'bottom-right', className = '', ...props }, ref) => {
     const {
-      zoomBy: contextZoomBy, zoomToFit: contextZoomToFit, locked, setLocked, isFullscreen, toggleFullscreen,
+      zoomBy: contextZoomBy, zoomToFit: contextZoomToFit, locked, setLocked, isFullscreen, toggleFullscreen, zoomDisabled,
       layout, liveSimulation, setLiveSimulation,
     } = useGraphCanvas()
     // GraphCanvas's toolbar-tagged versions of the zoom actions, so a toolbar click reports as a
@@ -60,10 +60,10 @@ export const GraphToolbar = React.forwardRef<HTMLDivElement, GraphToolbarProps>(
         data-no-drag
         {...props}
       >
-        <button type="button" className="graph-toolbar__btn" onClick={zoomIn} aria-label="Zoom in">
+        <button type="button" className="graph-toolbar__btn" onClick={zoomIn} disabled={zoomDisabled} aria-label="Zoom in">
           <Icon name="zoomIn" size={16} />
         </button>
-        <button type="button" className="graph-toolbar__btn" onClick={zoomOut} aria-label="Zoom out">
+        <button type="button" className="graph-toolbar__btn" onClick={zoomOut} disabled={zoomDisabled} aria-label="Zoom out">
           <Icon name="zoomOut" size={16} />
         </button>
         <button type="button" className="graph-toolbar__btn" onClick={fitToView} aria-label="Zoom to fit">

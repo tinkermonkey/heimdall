@@ -1,9 +1,9 @@
-import React, { useCallback, useEffect, useId, useMemo, useRef, useState } from 'react'
+import React, { useCallback, useEffect, useId, useLayoutEffect, useMemo, useRef, useState } from 'react'
 import { usePanZoom } from '../hooks/usePanZoom'
 import { useControllable } from '../hooks/useControllable'
 import { layerPaletteColor } from '../utils/layered/buildLayeredIndex'
 import { branchMapScene } from '../utils/branchMap'
-import { fitBranchMapView } from '../utils/branchMap/fit'
+import { BRANCH_MAP_TOOLBAR_BAND, fitBranchMapView, fitBranchMapWidth } from '../utils/branchMap/fit'
 import { BRANCH_MAP_META, branchMapGroupMeta, branchMapGroupOfId, branchMapGroupToggle, branchMapToggleLabel, branchMapToggleOffset } from '../utils/branchMap/header'
 import type {
   BranchMapData,
@@ -89,10 +89,28 @@ export interface BranchMapProps extends Omit<React.HTMLAttributes<HTMLDivElement
   fullscreenContainerRef?: React.RefObject<HTMLElement | null>
   /** Freezes pan and zoom by wheel, drag, touch and keyboard (controlled); the toolbar's lock button reports through `onLockedChange`. Zoom to fit and the toolbar's zoom buttons still work while locked. Unset: the map keeps its own, seeded from `defaultLocked`. */
   locked?: boolean
-  /** Initial `locked` when uncontrolled. Default false. */
+  /** Initial `locked` when uncontrolled. Default false, or true with `autoHeight`. */
   defaultLocked?: boolean
+  /**
+   * For a map inside a scrolling page: the map fits the container's width and its height follows
+   * the laid-out content at that zoom (`min(1, width / content width)`, never magnified), so the page
+   * gives it no height. It opens locked, and while locked it is a plain page element: pan and zoom
+   * are off, wheel and touch scroll the page, and the toolbar's zoom in and out are disabled (zoom to
+   * fit still refits). The height is worked out again when the container's width changes, the groups
+   * change, a group expands or collapses, and once label fonts load. Unlocking keeps the height
+   * and brings pan and zoom back; locking again snaps back to the fit. `initialView` has no effect,
+   * and fullscreen fits the whole map to the screen instead. Read when the map mounts for the lock
+   * (a controlled `locked` or an explicit `defaultLocked` wins). With the toolbar shown, a band below the
+   * content is reserved for it (`BRANCH_MAP_TOOLBAR_BAND`), so it never covers the map; its position is
+   * moved to the bottom edge, on the same side. Default false.
+   */
+  autoHeight?: boolean
   onLockedChange?: (locked: boolean) => void
 }
+
+/** `autoHeight` reserves the toolbar's band below the content, so the toolbar sits at the bottom edge on the same side. */
+const bandPosition = (p: GraphToolbarPosition): GraphToolbarPosition =>
+  p === 'top-left' || p === 'left-center' ? 'bottom-left' : p === 'top-right' || p === 'right-center' ? 'bottom-right' : p === 'top-center' ? 'bottom-center' : p
 
 const EMPTY: readonly string[] = []
 const PAD = 24
@@ -216,7 +234,9 @@ export const BranchMap = React.forwardRef<HTMLDivElement, BranchMapProps>(
       toolbarPosition = 'bottom-right',
       fullscreenContainerRef,
       locked: lockedProp,
-      defaultLocked = false,
+      defaultLocked,
+      autoHeight = false,
+      style,
       onLockedChange,
       className = '',
       onKeyDown,
@@ -398,21 +418,40 @@ export const BranchMap = React.forwardRef<HTMLDivElement, BranchMapProps>(
 
     // ---- Pan and zoom -------------------------------------------------------------------------
 
-    const [locked, setLockedValue] = useControllable<boolean>(lockedProp, defaultLocked, onLockedChange)
+    const [locked, setLockedValue] = useControllable<boolean>(lockedProp, defaultLocked ?? autoHeight, onLockedChange)
     const lockedRef = useRef(locked)
     lockedRef.current = locked
     const { transform, viewport, bind, panTo, zoomTo, getViewport } = usePanZoom({ containerRef, locked, minZoom: MIN_ZOOM, maxZoom: MAX_ZOOM })
+
+    const [isFullscreen, setIsFullscreen] = useState(false)
+    // `autoHeight` and locked: the map is a page element, fitted to its width. Fullscreen has a size of
+    // its own, so it fits the screen instead.
+    const autoFit = autoHeight && locked && !isFullscreen
+    const [autoHeightPx, setAutoHeightPx] = useState<number | null>(null)
+
+    // `autoHeight`: zoom to the container's width, top aligned, and take the height that shows all of it.
+    // Reads the width only, so the height it sets does not trigger it again.
+    const fitWidth = useCallback(() => {
+      const el = containerRef.current
+      const f = el && fitBranchMapWidth(frame, el.clientWidth, { minZoom: MIN_ZOOM, maxZoom: MAX_ZOOM }, showToolbar ? BRANCH_MAP_TOOLBAR_BAND : 0)
+      if (!f) return false
+      zoomTo(f.view.zoom)
+      panTo(f.view.x, f.view.y)
+      setAutoHeightPx(f.height)
+      return true
+    }, [frame, zoomTo, panTo, showToolbar])
 
     // Fits the whole frame (the computed one, link arches and headers included) in the view.
     // Imperative, so it works while locked. False before the container is measured.
     const fit = useCallback(() => {
       const el = containerRef.current
+      if (autoFit) return fitWidth()
       const v = el && fitBranchMapView(frame, el.clientWidth, el.clientHeight, { minZoom: MIN_ZOOM, maxZoom: MAX_ZOOM })
       if (!v) return false
       zoomTo(v.zoom)
       panTo(v.x, v.y)
       return true
-    }, [frame, zoomTo, panTo])
+    }, [frame, zoomTo, panTo, autoFit, fitWidth])
 
     // `initialView: 'fit'`: fit once there is a frame and a measured container, again when the set
     // of groups changes, and again when the canvas label measure is re-made (web fonts loading moves the
@@ -424,7 +463,7 @@ export const BranchMap = React.forwardRef<HTMLDivElement, BranchMapProps>(
     const fitted = useRef<{ groupsKey: string; measure: unknown } | null>(null)
     const fitPending = useRef(false)
     const settle = () => {
-      if (initialView !== 'fit') return
+      if (initialView !== 'fit' || autoHeight) return
       const f = fitted.current
       if (f && f.groupsKey === groupsKey && f.measure === canvasMeasure) return
       if (fit()) fitted.current = { groupsKey, measure: canvasMeasure }
@@ -434,12 +473,27 @@ export const BranchMap = React.forwardRef<HTMLDivElement, BranchMapProps>(
     useEffect(settle)
     const fitRef = useRef(fit)
     fitRef.current = fit
+    // `autoHeight` while locked: fit again whenever the frame changes (groups, expand and collapse,
+    // fonts), on locking and on leaving fullscreen. Before paint, so the page never shows the old height.
+    useLayoutEffect(() => {
+      if (autoFit) fitWidth()
+    }, [autoFit, fitWidth])
+    const autoFitRef = useRef(autoFit)
+    autoFitRef.current = autoFit
+    const fitWidthRef = useRef(fitWidth)
+    fitWidthRef.current = fitWidth
     useEffect(() => {
       const el = containerRef.current
       if (!el || typeof ResizeObserver === 'undefined') return
+      let width = el.clientWidth
       const ro = new ResizeObserver(() => {
         if (fitPending.current && fitRef.current()) fitPending.current = false
         settleRef.current()
+        // Width only: the height `autoHeight` sets changes the box too.
+        if (el.clientWidth !== width) {
+          width = el.clientWidth
+          if (autoFitRef.current) fitWidthRef.current()
+        }
       })
       ro.observe(el)
       return () => ro.disconnect()
@@ -447,7 +501,6 @@ export const BranchMap = React.forwardRef<HTMLDivElement, BranchMapProps>(
 
     // ---- Toolbar: the same GraphToolbar as GraphCanvas, fed through GraphCanvasContext --------
 
-    const [isFullscreen, setIsFullscreen] = useState(false)
     useEffect(() => {
       const sync = () => {
         const on = document.fullscreenElement != null && document.fullscreenElement === (fullscreenContainerRef?.current ?? containerRef.current)
@@ -484,6 +537,7 @@ export const BranchMap = React.forwardRef<HTMLDivElement, BranchMapProps>(
         setViewport: () => {},
         getViewport: () => null,
         locked,
+        zoomDisabled: autoFit,
         setLocked: (a) => setLockedValue(typeof a === 'function' ? a(lockedRef.current) : a),
         isFullscreen,
         toggleFullscreen,
@@ -491,7 +545,7 @@ export const BranchMap = React.forwardRef<HTMLDivElement, BranchMapProps>(
         liveSimulation: false,
         setLiveSimulation: () => {},
       }),
-      [viewport, fit, zoomTo, zoomBy, panTo, locked, setLockedValue, isFullscreen, toggleFullscreen],
+      [viewport, fit, zoomTo, zoomBy, panTo, locked, autoFit, setLockedValue, isFullscreen, toggleFullscreen],
     )
     // Opening view: with `initialView: 'start'`, once there is a frame, scroll down so the highest
     // start marker sits near the top when it is far below it (history drawn above now).
@@ -706,7 +760,8 @@ export const BranchMap = React.forwardRef<HTMLDivElement, BranchMapProps>(
     return (
       <div
         ref={setRefs}
-        className={['branch-map', className].filter(Boolean).join(' ')}
+        className={['branch-map', autoHeight && !isFullscreen ? 'branch-map--auto-height' : '', autoFit ? 'branch-map--page' : '', className].filter(Boolean).join(' ')}
+        style={autoHeight && !isFullscreen && autoHeightPx != null ? { ...style, height: autoHeightPx } : style}
         tabIndex={bind.tabIndex}
         role={bind.role}
         aria-label={`Branch map, ${scene.groups.length} groups, ${stationCount} stations; Tab to the map items, arrow keys move between them, plus and minus zoom`}
@@ -971,7 +1026,7 @@ export const BranchMap = React.forwardRef<HTMLDivElement, BranchMapProps>(
         )}
         {showToolbar && (
           <GraphCanvasContext.Provider value={toolbarContext}>
-            <GraphToolbar position={toolbarPosition} />
+            <GraphToolbar position={autoHeight && !isFullscreen ? bandPosition(toolbarPosition) : toolbarPosition} />
           </GraphCanvasContext.Provider>
         )}
       </div>
