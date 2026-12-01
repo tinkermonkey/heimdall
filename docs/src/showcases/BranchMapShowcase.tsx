@@ -114,7 +114,7 @@ export function BranchMapShowcase() {
         <ul style={listStyle}>
           <li>A station is a stop (circle) or a decision (diamond), with a status: planned, active, done, set-aside or dropped. A done station with a date sits above the start marker, in date order; the rest sit below it in dependency order (after, line from and to, dependency links).</li>
           <li>A line runs from a station, or from the group's start marker (from: null), to the station it delivers to, or to an open end (to: null). Dropped lines end with a bar; style is solid, dashed or dotted; marks draw ticks along its run.</li>
-          <li>A dependency link is an arrow from the station waited on to the waiting one, and it orders ranks across groups. A provides link is a dotted arch from a provider station to another group's start.</li>
+          <li>A dependency link is an arrow from the station waited on to the waiting one, and it orders ranks across groups. A provides link is a dotted arch from a provider station to another group's start. Both are routed around the labels in their way.</li>
           <li>The trunk is the heaviest chain of stops, unless the group states one (group.trunk).</li>
         </ul>
         <Code>{DATA_CODE}</Code>

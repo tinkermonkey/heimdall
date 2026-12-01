@@ -368,9 +368,11 @@ export interface BranchMapTrunk {
 }
 
 export interface BranchMapRoutedLink extends BranchMapLinkLayout {
+  /** The corners of its orthogonal route, start first; it keeps clear of every label box. */
   points: Point[]
+  /** The route with rounded corners, as an SVG path. */
   path: string
-  /** Where its label goes. */
+  /** Where its label goes: the middle of its longest horizontal stretch. */
   mid: Point
 }
 

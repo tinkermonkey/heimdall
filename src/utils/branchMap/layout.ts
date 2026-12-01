@@ -17,7 +17,8 @@
  * 6. fan: the rows are laid again with room under the start, where the lines that fork from it
  *    leave the trunk one row apart, the outermost first (no crossings, a row for each name);
  * 7. labels (labels.ts): station and line labels per group, no overlaps;
- * 8. pack: groups left to right by their measured width, headers on top.
+ * 8. pack: groups left to right by their measured width (content, name and the header's meta
+ *    line), headers on top.
  *
  * Exported beside it for the view: `BRANCH_MAP_MARK` (the mark sizes kept clear) and
  * `BRANCH_MAP_TEXT` (the type sizes labels were measured at).
@@ -27,6 +28,7 @@
  */
 import type { Point } from '../graph'
 import { bundleBranchLines, type BranchLineSet } from './bundle'
+import { branchMapGroupMeta, branchMapGroupOfId, branchMapGroupToggle, branchMapMetaWidth } from './header'
 import { BRANCH_MAP_TEXT, estimateBranchMapText, placeBranchMapLabels, wrapBranchMapLabel, type BranchLabelLine } from './labels'
 import { assignBranchLanes, type BranchLaneSpan } from './lanes'
 import { rankBranchMapStations } from './rank'
@@ -477,21 +479,26 @@ export function layoutBranchMap(data: BranchMapData, options: BranchMapOptions =
   const lines: BranchMapLineLayout[] = []
   const labels: BranchMapLabelBox[] = []
   const unplacedLabels: BranchMapUnplacedLabel[] = []
+  const groupIds = valid.groups.map((g) => g.id)
   let x = PAD
   placedGroups.forEach((p, i) => {
     const header = headers[i]
-    const width = Math.max(p.width, header.width + RIGHT_PAD)
     const mine = stationsOf.get(p.group.id)!
+    const counts = {
+      lines: linesOf.get(p.group.id)!.length,
+      stops: mine.filter((s) => s.kind === 'stop').length,
+      decisions: mine.filter((s) => s.kind === 'decision').length,
+      blocked: mine.filter((s) => s.blocked).length,
+      bundled: p.bundled,
+    }
+    // The column is as wide as its content and its header: the name, and the meta line with its toggle.
+    const toggle = branchMapGroupToggle(counts, opts.expanded.filter((e) => branchMapGroupOfId(e, groupIds) === p.group.id).length)
+    const metaWidth = branchMapMetaWidth(branchMapGroupMeta(counts), toggle)
+    const width = Math.max(p.width, header.width + RIGHT_PAD, Math.ceil(metaWidth) + RIGHT_PAD)
     groups.push({
       id: p.group.id, label: p.group.label, index: p.index, color: p.group.color ?? p.index, x, width,
       trunkX: x + p.trunkX, start: { x: x + p.start.x, y: p.start.y + dy }, lanes: p.lanes, trunk: trunkOf.get(p.group.id)!,
-      counts: {
-        lines: linesOf.get(p.group.id)!.length,
-        stops: mine.filter((s) => s.kind === 'stop').length,
-        decisions: mine.filter((s) => s.kind === 'decision').length,
-        blocked: mine.filter((s) => s.blocked).length,
-        bundled: p.bundled,
-      },
+      counts,
     })
     labels.push({ role: 'group', target: p.group.id, group: p.group.id, text: p.group.label, lines: header.lines, truncated: header.truncated, x, y: PAD, width: header.width, height: header.height, anchor: 'start' })
     for (const s of p.stations) stations.push({ ...s, x: s.x + x, y: s.y + dy })

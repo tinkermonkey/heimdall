@@ -1,0 +1,24 @@
+id: changeset-1796146905790-cw407820q
+name: branchmap-link-routing-446-447
+description: |-
+  BranchMap's links between groups route around labels instead of through them (#446), and a group's column is wide enough for its header's meta line and toggle (#447).
+
+  **In scope:**
+  - New `application.applicationfunction.branch-map-link-routing` (`src/utils/branchMap/links.ts`: `routeLink`, an A* search over lane columns, gutters and rows beside labels that gives an orthogonal route clear of every label box; `linkLabelPoint`). `branch-map-routing` uses it for dependency and provides links, with a stepped fallback when there is no clear route.
+  - New `application.applicationfunction.branch-map-group-header` (`src/utils/branchMap/header.ts`: meta line text, toggle, width, which group an expanded id belongs to). Shared by placement (column width) and the BranchMap view.
+  - `data-model.schemadefinition.branch-map-scene`: `BranchMapRoutedLink.points` are now the route's corners; `mid` is the middle of its longest horizontal stretch.
+  - Tests: the new Vitest file `src/utils/__tests__/branchMapLinks.test.ts` (coverage target), three new Playwright visual cases, and the new test page `src/test-pages/branchMap/BranchMapCasesPage.tsx` with `fixtures/branchMapCases.ts` as evidence on `testing.testcoveragetarget.branch-map-view`.
+
+  **Done when:** the model names both new functions and their tests, the routing, placement and scene descriptions say what was built, and the source references match the code.
+created: 2026-12-01T17:41:45.963Z
+modified: 2026-12-01T17:47:14.614Z
+status: staged
+baseSnapshot: v2:sha256:a59cfce7bb948bc69fbffd792a8e2146d8015add7cf973ce1a4b6ae9d3e1e127
+origin:
+  kind: plan
+purpose: plan
+stats:
+  additions: 24
+  modifications: 5
+  deletions: 0
+lastSequence: 28

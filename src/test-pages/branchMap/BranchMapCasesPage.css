@@ -1,0 +1,11 @@
+.bmcase {
+  height: 100vh;
+  padding: 16px;
+  box-sizing: border-box;
+  background: rgb(var(--canvas-bg));
+}
+
+.bmcase__map {
+  width: 100%;
+  height: 100%;
+}

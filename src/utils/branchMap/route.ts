@@ -13,6 +13,7 @@
  */
 import type { Point } from '../graph'
 import { polylineCurve } from '../laneLayout'
+import { linkLabelPoint, routeLink } from './links'
 import type {
   BranchMapGroupLayout,
   BranchMapLayout,
@@ -36,6 +37,8 @@ export const BRANCH_MAP_MARK = { station: 7, start: 8 } as const
 
 /** Corner radius of routed lines. */
 const CORNER = 8
+/** How far above a group's name its meta line reaches, in px: links keep clear of it too. */
+const HEADER_META = 18
 /** Stroke widths with `width: 'off'`. */
 const FLAT = { line: 2.5, spur: 1.5, trunk: 4 } as const
 
@@ -122,6 +125,9 @@ function dedupe(points: Point[]): Point[] {
 
 const r1 = (v: number) => Math.round(v * 10) / 10
 
+/** Down, across at `y`, down: a link's route where it finds no way clear of the labels. */
+const stepBetween = (a: Point, b: Point, y: number): Point[] => [a, { x: a.x, y }, { x: b.x, y }, b]
+
 /** Routing: line, trunk and link geometry, read from the layout alone. */
 export function routeBranchMap(layout: BranchMapLayout): BranchMapScene {
   const opts = layout.options
@@ -195,30 +201,42 @@ export function routeBranchMap(layout: BranchMapLayout): BranchMapScene {
     const s = station(id)
     return s ? { p: { x: s.x, y: s.y }, r: BRANCH_MAP_MARK.station } : undefined
   }
+  // Links keep clear of every label box; a group's header box reaches up over its meta line and
+  // along the whole column, which is as wide as the header needs.
+  const boxes = layout.labels.map((b) => {
+    if (b.role !== 'group') return b
+    const g = groupById.get(b.target)
+    return { x: b.x, width: Math.max(b.width, g?.width ?? 0), y: b.y - HEADER_META, height: b.height + HEADER_META }
+  })
+  const marks = layout.stations.map((s) => ({ x: s.x - BRANCH_MAP_MARK.station, y: s.y - BRANCH_MAP_MARK.station, width: 2 * BRANCH_MAP_MARK.station, height: 2 * BRANCH_MAP_MARK.station }))
+  const gutters = layout.groups.map((g, i) => {
+    const next = layout.groups[i + 1]
+    return next ? (g.x + g.width + next.x) / 2 : g.x + g.width + opts.groupGap / 2
+  })
+  if (layout.groups.length) gutters.unshift(layout.groups[0].x - opts.groupGap / 2)
+  const groupOfEnd = (id: string, isGroup: boolean) => (isGroup ? groupById.get(id) : groupById.get(station(id)?.group ?? ''))
+  const laneColumns = (g: BranchMapGroupLayout | undefined): number[] =>
+    g ? Array.from({ length: g.lanes + 1 }, (_, i) => g.trunkX + i * opts.laneGap) : []
   const links: BranchMapRoutedLink[] = []
   for (const l of layout.links) {
     const a = endpoint(l.from, l.fromGroupStart)
     const b = endpoint(l.to, l.toGroupStart)
     if (!a || !b) continue
-    let c: Point[]
-    if (l.kind === 'provides') {
-      // An arch over the top: from the provider up and across to the other group's start.
-      const lift = Math.min(a.p.y - a.r, b.p.y - b.r) - 26
-      const p0 = { x: a.p.x, y: a.p.y - a.r }
-      const p3 = { x: b.p.x, y: b.p.y - b.r }
-      c = [p0, { x: p0.x, y: lift }, { x: p3.x, y: lift }, p3]
-    } else {
-      // A vertical S from the station waited on to the waiting one, arriving from above.
-      const down = a.p.y <= b.p.y
-      const p0 = { x: a.p.x, y: a.p.y + (down ? a.r : -a.r) }
-      const p3 = { x: b.p.x, y: b.p.y + (down ? -b.r - 2 : b.r + 2) }
-      const my = (p0.y + p3.y) / 2
-      c = [p0, { x: p0.x, y: my }, { x: p3.x, y: my }, p3]
-    }
-    const points = c.map((p) => ({ x: r1(p.x), y: r1(p.y) }))
-    const [p0, c1, c2, p3] = points
-    const mid = { x: r1((p0.x + 3 * c1.x + 3 * c2.x + p3.x) / 8), y: r1((p0.y + 3 * c1.y + 3 * c2.y + p3.y) / 8) }
-    links.push({ ...l, points, path: `M${p0.x},${p0.y} C${c1.x},${c1.y} ${c2.x},${c2.y} ${p3.x},${p3.y}`, mid })
+    // A provides arch leaves the provider upward and drops onto the other group's start; a
+    // dependency leaves the station waited on and arrives at the waiting one, from above.
+    const provides = l.kind === 'provides'
+    const down = a.p.y <= b.p.y
+    const leaveUp = provides || !down
+    const arriveDown = provides || down
+    const p0 = { x: a.p.x, y: a.p.y + (leaveUp ? -a.r : a.r) }
+    const p3 = { x: b.p.x, y: b.p.y + (arriveDown ? -b.r - (provides ? 0 : 2) : b.r + 2) }
+    const columns = [...gutters, ...laneColumns(groupOfEnd(l.from, l.fromGroupStart)), ...laneColumns(groupOfEnd(l.to, l.toGroupStart))]
+    const route =
+      routeLink({ p: p0, dir: leaveUp ? 'up' : 'down' }, { p: p3, dir: arriveDown ? 'down' : 'up' }, { boxes, marks, columns }) ??
+      // No clear route: an arch over both ends, or a plain step at mid height.
+      stepBetween(p0, p3, provides ? Math.min(p0.y, p3.y) - 26 : (p0.y + p3.y) / 2)
+    const points = route.map((p) => ({ x: r1(p.x), y: r1(p.y) }))
+    links.push({ ...l, points, path: polylineCurve(points, CORNER).d, mid: linkLabelPoint(points) })
   }
 
   return { ...layout, lines, links, trunks }

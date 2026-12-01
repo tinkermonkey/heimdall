@@ -153,4 +153,33 @@ test.describe('BranchMap on House data: visual', () => {
     await open(page, `${DR}&expand=documentation_robotics`)
     await expect(map(page)).toHaveScreenshot('branch-map-dr-expanded.png')
   })
+
+  // The House case behind #446: Heimdall's gate waited on by a Documentation Robotics Viewer milestone.
+  test('House: a gate and the milestone waiting on it in the next project', async ({ page }) => {
+    await open(page, '&projects=heimdall,dr_viewer')
+    await expect(map(page)).toHaveScreenshot('branch-map-house-gate-link.png')
+  })
+})
+
+// Small fixtures that reproduce one defect each (BranchMapCasesPage, fixtures/branchMapCases.ts).
+test.describe('BranchMap defect cases: visual', () => {
+  test.use({ viewport: { width: 900, height: 700 } })
+
+  // #447: the left group's meta line ran under the right group's.
+  test('narrow groups side by side keep their meta lines apart', async ({ page }) => {
+    await page.goto('/?example=branch-map-cases&case=narrow-groups')
+    await page.waitForLoadState('networkidle')
+    await page.evaluate(() => document.fonts.ready)
+    await expect(map(page)).toBeVisible()
+    await expect(map(page)).toHaveScreenshot('branch-map-narrow-groups.png')
+  })
+
+  // #446: a gate waited on by the next group's station; the link clears the first group's labels.
+  test('a dependency link leaves a gate clear of the station labels', async ({ page }) => {
+    await page.goto('/?example=branch-map-cases&case=gate-link')
+    await page.waitForLoadState('networkidle')
+    await page.evaluate(() => document.fonts.ready)
+    await expect(map(page)).toBeVisible()
+    await expect(map(page)).toHaveScreenshot('branch-map-gate-link.png')
+  })
 })

@@ -3,7 +3,7 @@ import { usePanZoom } from '../hooks/usePanZoom'
 import { useControllable } from '../hooks/useControllable'
 import { layerPaletteColor } from '../utils/layered/buildLayeredIndex'
 import { branchMapScene } from '../utils/branchMap'
-import { moreIdOf } from '../utils/branchMap/bundle'
+import { BRANCH_MAP_META, branchMapGroupMeta, branchMapGroupOfId, branchMapGroupToggle, branchMapToggleLabel, branchMapToggleOffset } from '../utils/branchMap/header'
 import type {
   BranchMapData,
   BranchMapGroupLayout,
@@ -80,9 +80,6 @@ const DRAG_PX = 4
 const REVEAL_MARGIN = 40
 /** `initialView: 'start'`: where the start markers land, from the top of the view. */
 const START_VIEW_OFFSET = 120
-const EYEBROW_FS = 9.5
-// JetBrains Mono advance (0.6em) plus the eyebrow's 0.06em letter spacing.
-const EYEBROW_CHAR = EYEBROW_FS * 0.66
 const NAME_FS = 13
 
 // The fonts the labels are drawn in (BranchMap.css), for measuring them.
@@ -264,18 +261,7 @@ export const BranchMap = React.forwardRef<HTMLDivElement, BranchMapProps>(
     // Which group an expanded id belongs to, read from the id itself (a group id, `more:<group>` or
     // `bundle:<group>:<from>:<to>`), so the group toggle also collapses bundles that arrived through
     // `expanded` or `defaultExpanded` and were never drawn as a bundle here.
-    const groupOfExpanded = useCallback(
-      (id: string): string | null => {
-        let best: string | null = null
-        for (const g of scene.groups) {
-          if (id === g.id || id === moreIdOf(g.id) || id.startsWith(`bundle:${g.id}:`)) {
-            if (best === null || g.id.length > best.length) best = g.id
-          }
-        }
-        return best
-      },
-      [scene.groups],
-    )
+    const groupOfExpanded = useCallback((id: string): string | null => branchMapGroupOfId(id, scene.groups.map((g) => g.id)), [scene.groups])
 
     // ---- Selection context: everything not in it is dimmed -----------------------------------
 
@@ -365,20 +351,13 @@ export const BranchMap = React.forwardRef<HTMLDivElement, BranchMapProps>(
         const nameBox = scene.labels.find((b) => b.role === 'group' && b.target === g.id) ?? null
         const nameY = nameBox ? nameBox.y + nameBox.height : top - 10
         const metaY = (nameBox ? nameBox.y : nameY - NAME_FS) - 6
-        const c = g.counts
-        const meta = [
-          `${c.lines} ${c.lines === 1 ? 'LINE' : 'LINES'}`,
-          `${c.stops} ${c.stops === 1 ? 'STOP' : 'STOPS'}`,
-          ...(c.decisions ? [`${c.decisions} ${c.decisions === 1 ? 'DECISION' : 'DECISIONS'}`] : []),
-          ...(c.blocked ? [`${c.blocked} BLOCKED`] : []),
-          ...(c.bundled ? [`${c.bundled} BUNDLED`] : []),
-        ].join(' · ')
+        const meta = branchMapGroupMeta(g.counts)
         const expandedIds = expanded.filter((e) => groupOfExpanded(e) === g.id)
-        const toggle = expandedIds.length ? 'collapse' : c.bundled > 0 ? 'expand' : null
-        const toggleX = g.x + meta.length * EYEBROW_CHAR + 10
+        const toggle = branchMapGroupToggle(g.counts, expandedIds.length)
+        const toggleX = g.x + branchMapToggleOffset(meta)
         const nameW = nameBox ? nameBox.width : (measure?.(g.label, 'group') ?? g.label.length * NAME_FS * 0.55)
-        add(g.x, metaY - EYEBROW_FS)
-        add(Math.max(g.x + nameW, toggleX + (toggle ? 9 * EYEBROW_CHAR : 0)), nameY)
+        add(g.x, metaY - BRANCH_MAP_META.fontSize)
+        add(Math.max(g.x + nameW, toggleX + (toggle ? branchMapToggleLabel(toggle).length * BRANCH_MAP_META.charWidth : 0)), nameY)
         return { group: g, x: g.x, metaY, nameBox, nameY, meta, expandedIds, toggle, toggleX }
       })
       if (!Number.isFinite(minX)) return { headers: hs, frame: { x: 0, y: 0, w: 0, h: 0 } }
@@ -646,7 +625,7 @@ export const BranchMap = React.forwardRef<HTMLDivElement, BranchMapProps>(
                           toggleGroup(h)
                         }}
                       >
-                        {h.toggle === 'expand' ? 'EXPAND' : 'COLLAPSE'}
+                        {branchMapToggleLabel(h.toggle)}
                       </text>
                     )}
                     <text
