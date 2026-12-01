@@ -117,9 +117,9 @@ export const Sidebar = React.forwardRef<HTMLDivElement, SidebarProps>(
             <AppTitle
               {...appTitle}
               collapsed={collapsed}
-              action={collapsed ? appTitle.action : (appTitle.action ?? collapseButton)}
+              action={collapsed ? appTitle.action : (appTitle.action ?? (showCollapseToggle ? collapseButton : undefined))}
             />
-            {collapsed && collapseButton}
+            {collapsed && showCollapseToggle && collapseButton}
           </>
         ) : (
           showCollapseToggle && collapseButton

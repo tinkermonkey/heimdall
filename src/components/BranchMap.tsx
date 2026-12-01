@@ -65,12 +65,21 @@ export interface BranchMapProps extends Omit<React.HTMLAttributes<HTMLDivElement
   measureText?: BranchMapMeasureText
   /** Layout: where stations no line leads to go. */
   looseStations?: BranchMapLooseStations
+  /**
+   * Where the view opens: `'top'` (default) shows the top of the map, headers included; `'start'`
+   * scrolls to the start markers when they sit far below the headers (a map with history above
+   * now), leaving room for one line of context above them. Read when the map mounts: give it a new
+   * `key` to apply it again.
+   */
+  initialView?: 'top' | 'start'
 }
 
 const EMPTY: readonly string[] = []
 const PAD = 24
 const DRAG_PX = 4
 const REVEAL_MARGIN = 40
+/** `initialView: 'start'`: where the start markers land, from the top of the view. */
+const START_VIEW_OFFSET = 120
 const EYEBROW_FS = 9.5
 // JetBrains Mono advance (0.6em) plus the eyebrow's 0.06em letter spacing.
 const EYEBROW_CHAR = EYEBROW_FS * 0.66
@@ -179,6 +188,7 @@ export const BranchMap = React.forwardRef<HTMLDivElement, BranchMapProps>(
       maxLabelWidth,
       measureText,
       looseStations,
+      initialView = 'top',
       className = '',
       onKeyDown,
       onPointerDown,
@@ -306,6 +316,23 @@ export const BranchMap = React.forwardRef<HTMLDivElement, BranchMapProps>(
     }, [selected, index, scene])
     const dim = (id: string) => (related && !related.has(id) ? ' branch-map__dim' : '')
 
+    // Links whose label would land in a third group's column, over its lines: their label shows
+    // on hover or selection only (the link keeps its title and tooltip).
+    const crossesOther = useMemo(() => {
+      const groupOfEnd = (id: string, isGroup: boolean) => {
+        if (isGroup) return id
+        const item = index.items.get(id)
+        return item?.kind === 'station' ? item.station.group : null
+      }
+      const out = new Set<string>()
+      for (const k of scene.links) {
+        if (!k.label) continue
+        const ends = new Set([groupOfEnd(k.from, k.fromGroupStart), groupOfEnd(k.to, k.toGroupStart)])
+        if (scene.groups.some((g) => !ends.has(g.id) && k.mid.x >= g.x && k.mid.x <= g.x + g.width)) out.add(k.id)
+      }
+      return out
+    }, [scene, index])
+
     // ---- Frame and headers --------------------------------------------------------------------
 
     const { headers, frame } = useMemo(() => {
@@ -361,6 +388,17 @@ export const BranchMap = React.forwardRef<HTMLDivElement, BranchMapProps>(
     // ---- Pan and zoom -------------------------------------------------------------------------
 
     const { transform, viewport, bind, panTo, getViewport } = usePanZoom({ containerRef })
+    // Opening view: with `initialView: 'start'`, once there is a frame, scroll down so the highest
+    // start marker sits near the top when it is far below it (history drawn above now).
+    const opened = useRef(false)
+    useEffect(() => {
+      if (opened.current || frame.w === 0) return
+      opened.current = true
+      if (initialView !== 'start' || !scene.groups.length) return
+      const startY = Math.min(...scene.groups.map((g) => g.start.y)) - frame.y
+      if (startY > START_VIEW_OFFSET * 2) panTo(getViewport().x, START_VIEW_OFFSET - startY)
+    }, [frame, scene, initialView, panTo, getViewport])
+
     const toScreen = (p: Point) => {
       const v = viewport
       return { x: (p.x - frame.x) * v.zoom + v.x, y: (p.y - frame.y) * v.zoom + v.y }
@@ -642,7 +680,7 @@ export const BranchMap = React.forwardRef<HTMLDivElement, BranchMapProps>(
                     {title(index.items.get(k.id)!)}
                     <path className="branch-map__link-hit" d={k.path} />
                     <path className="branch-map__link-path" d={k.path} markerEnd={k.kind === 'dependency' ? `url(#${arrowId})` : undefined} />
-                    {k.label && (
+                    {k.label && (!crossesOther.has(k.id) || hovered === k.id || selected === k.id) && (
                       <text className="branch-map__link-label" x={r1(k.mid.x + 4)} y={r1(k.mid.y - 4)}>
                         {k.label}
                       </text>
@@ -804,6 +842,7 @@ export const BranchMap = React.forwardRef<HTMLDivElement, BranchMapProps>(
                         key={`${b.role}:${b.target}`}
                         className={`branch-map__label branch-map__label--${b.role}${done ? ' branch-map__label--done' : ''}${selected === b.target ? ' branch-map__label--selected' : ''}${dim(b.target)}`}
                         textAnchor={b.anchor}
+                        aria-hidden={target ? true : undefined}
                         onClick={target ? pick(b.target) : undefined}
                         {...(target ? hoverProps(b.target) : {})}
                       >

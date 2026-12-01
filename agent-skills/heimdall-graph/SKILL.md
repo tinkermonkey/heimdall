@@ -1796,6 +1796,7 @@ const [expanded, setExpanded] = useState<string[]>([])
 | `onExpandedChange` | `(expanded: string[]) => void` | — | Called when a bundle is clicked or a group toggled |
 | `renderTooltip` | `(item: BranchMapItem) => ReactNode` | native `<title>` | Hover detail in a floating box beside the item |
 | `startLabel` | `string` | — | Text beside each group's start marker, e.g. `NOW` |
+| `initialView` | `'top' \| 'start'` | `'top'` | Where the map first opens: the top, or scrolled to the start markers when history is drawn above them |
 | `rowGap` | `number` | `BRANCH_MAP_DEFAULTS` (26) | Layout: between the sub-rows of one rank band |
 | `rankGap` | `number` | `18` | Layout: between rank bands |
 | `laneGap` | `number` | `24` | Layout: between lanes |
