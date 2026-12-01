@@ -441,3 +441,23 @@ body.dark-canvas .branch-map__label--selected {
   pointer-events: none;
   z-index: 300;
 }
+
+/* Link focus layer: a keyboard-focusable twin of each link, drawn after the stations. It never takes the pointer. */
+.branch-map__link-focus {
+  outline: none;
+  pointer-events: none;
+}
+
+.branch-map__link-ring {
+  fill: none;
+  stroke: transparent;
+  stroke-width: 8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  pointer-events: none;
+}
+
+/* The house focus ring (3px amber-400 at 18%), as an SVG stroke. */
+.branch-map__link-focus:focus-visible .branch-map__link-ring {
+  stroke: rgb(var(--accent-primary) / 0.18);
+}

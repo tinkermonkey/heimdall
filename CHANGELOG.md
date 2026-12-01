@@ -43,6 +43,13 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   content for it (`BRANCH_MAP_TOOLBAR_BAND`, 60px) so the toolbar never covers the map; its position
   moves to the bottom edge. New helper `fitBranchMapWidth`. New visual baselines only.
 
+- **`BranchMap` links by keyboard (#449, completes #421).** Dependency and provides links are now
+  keyboard-reachable: one extra Tab stop after the stations and lines, then arrow keys, Home and End
+  move between links (top to bottom). Focus shows what hover shows (label, tooltip, `onHoverChange`)
+  with the amber focus ring on the link; Enter or Space selects it, as a click does. Each is a
+  `role="button"` named "Depends on: A → B" or "Provides: A → B" (was "Dependency: A to B"). A focused
+  link off screen is panned into view; on a locked `autoHeight` map the page scrolls instead.
+
 ### Fixed
 
 - **`ProgressBar` track on a light canvas (#422).** The track used `--shell-surface`, so a 0% bar read

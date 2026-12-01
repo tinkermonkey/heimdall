@@ -184,6 +184,83 @@ test.describe('BranchMap defect cases: visual', () => {
   })
 })
 
+// #449: links are reachable by keyboard. They are one tab stop after the stations and lines
+// (arrow keys move between links); focus shows what hover shows, Enter/Space selects.
+test.describe('BranchMap links by keyboard', () => {
+  test.use({ viewport: { width: 900, height: 700 } })
+  const link = (page: Page) => map(page).locator('[data-link-focus-id]').first()
+
+  test('Tab reaches a link after the stations: named, ringed, and Enter selects it', async ({ page }) => {
+    await page.goto('/?example=branch-map-cases&case=gate-link')
+    await page.waitForLoadState('networkidle')
+    await page.evaluate(() => document.fonts.ready)
+    await expect(map(page)).toBeVisible()
+    // One stop for stations and lines, then one for links.
+    await map(page).getByRole('button').first().focus()
+    await page.keyboard.press('Tab')
+    await expect(link(page)).toBeFocused()
+    await expect(link(page)).toHaveAttribute('aria-label', /^(Depends on|Provides): .+ → .+/)
+    await expect(map(page)).toHaveScreenshot('branch-map-link-focused.png')
+    await page.keyboard.press('Enter')
+    await expect(link(page)).toHaveAttribute('aria-pressed', 'true')
+    await page.keyboard.press('Space')
+    await expect(link(page)).toHaveAttribute('aria-pressed', 'false')
+  })
+
+  test('autoHeight, locked: moving to a link leaves the map where it is', async ({ page }) => {
+    await page.goto('/?example=branch-map-cases&case=gate-link&autoheight=1')
+    await page.waitForLoadState('networkidle')
+    await page.evaluate(() => document.fonts.ready)
+    await expect(map(page).getByRole('button').first()).toBeVisible()
+    const transform = () => map(page).locator('svg.branch-map__svg > g').first().getAttribute('transform')
+    const before = await transform()
+    await link(page).focus()
+    await expect(link(page)).toBeFocused()
+    expect(await transform()).toBe(before)
+  })
+
+  // Hover shows a link's label when it would land in a third group's column; focus must too.
+  test('focus shows a label that is hidden at rest, as hover does', async ({ page }) => {
+    await page.goto(`${BASE}${THREE}`)
+    await page.waitForLoadState('networkidle')
+    await page.evaluate(() => document.fonts.ready)
+    await expect(map(page)).toBeVisible()
+    const id = 'if:2:01a2126a-dd0e-719e-8da1-302978b32cf0:heimdall->context_studio'
+    const label = map(page).locator(`[data-link-id="${id}"] .branch-map__link-label`)
+    await expect(label).toHaveCount(0)
+    await map(page).locator(`[data-link-focus-id="${id}"]`).focus()
+    await expect(label).toHaveText('heimdall-ui for apps')
+    await map(page).locator('[data-link-focus-id]').first().focus()
+    await expect(label).toHaveCount(0)
+  })
+
+  test('unlocked, an off-screen link is panned into view by the keyboard', async ({ page }) => {
+    await page.setViewportSize({ width: 900, height: 900 })
+    await page.goto(`${BASE}${THREE}&locked=0`)
+    await page.waitForLoadState('networkidle')
+    await page.evaluate(() => document.fonts.ready)
+    await expect(map(page)).toBeVisible()
+    const content = map(page).locator('svg.branch-map__svg > g').first()
+    const first = map(page).locator('[data-link-focus-id]').first()
+    const last = map(page).locator('[data-link-focus-id]:focus')
+    const inside = async () => {
+      const m = (await map(page).boundingBox())!
+      const b = (await last.locator('.branch-map__link-ring').boundingBox())!
+      const cx = b.x + b.width / 2
+      const cy = b.y + b.height / 2
+      return cx >= m.x && cx <= m.x + m.width && cy >= m.y && cy <= m.y + m.height
+    }
+    // Zoomed in, so some links are off screen.
+    for (let i = 0; i < 4; i++) await map(page).getByRole('button', { name: /zoom in/i }).click()
+    await first.focus()
+    const before = await content.getAttribute('transform')
+    await page.keyboard.press('Home')
+    await expect(last).toHaveCount(1)
+    await expect.poll(async () => await content.getAttribute('transform')).not.toBe(before)
+    await expect.poll(inside).toBe(true)
+  })
+})
+
 // #423 (toolbar) and #448 (fit on open): the wide-groups case is six groups side by side, far
 // wider than a phone.
 test.describe('BranchMap toolbar and fit', () => {
