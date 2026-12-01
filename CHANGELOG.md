@@ -6,6 +6,25 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.16.1]
+
+Fixes found using `BranchMap` and `ShellLayout` in House's browser view (tinkermonkey/house#205, #207, #208, #211). No breaking changes.
+
+### Added
+
+- **`BranchMap` `initialView`.** `'start'` opens the map scrolled to the start markers when history
+  above them would otherwise fill the first view; `'top'` (the default) keeps today's behavior.
+
+### Fixed
+
+- **`BranchMap` link labels** no longer sit over a third group's lines: a label whose midpoint
+  falls in another group's column shows on hover or selection only.
+- **`BranchMap` labels** are hidden from assistive technology, since each station's and line's
+  own control already carries its full name; wrapped labels no longer read as run-together words.
+- **`Sidebar`** honours `showCollapseToggle={false}` when it has an `appTitle`.
+- **`ShellLayout` mobile menu** is the sidebar itself: shell surface edge to edge, with no canvas
+  frame around it and no collapse toggle.
+
 ## [0.16.0]
 
 A branch map of project organization. No breaking changes: everything here is new.
