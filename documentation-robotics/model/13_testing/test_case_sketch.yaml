@@ -30445,7 +30445,7 @@ testing.testcasesketch.color-literal-check-rejects-a-component-literal:
   type: testcasesketch
   layer_id: testing
   name: Color Literal Check Rejects a Component Literal
-  description: "npm run check:colors passes on the branch and fails when a literal such as #f59e0b is added to any component file; pure black and white, URL fragments and issue references in comments (#320) pass."
+  description: "npm run check:colors passes on the branch and fails when a literal such as #f59e0b or a font-family such as JetBrains Mono, monospace is added to any component file; pure black and white, URL fragments, issue references in comments (#320), var(--font-*) and inherit pass."
   attributes:
     status: automated
     implementationFormat: automated
@@ -30453,6 +30453,7 @@ testing.testcasesketch.color-literal-check-rejects-a-component-literal:
     provenance: manual
     locations:
       - file: scripts/check-color-literals.mjs
+      - file: src/utils/__tests__/checkColorLiterals.test.ts
   metadata:
     created_at: 2026-11-24T21:49:32.045Z
     updated_at: 2026-11-24T21:49:32.045Z

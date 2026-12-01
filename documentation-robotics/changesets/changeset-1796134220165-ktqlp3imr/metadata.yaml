@@ -1,0 +1,15 @@
+id: changeset-1796134220165-ktqlp3imr
+name: check-colors-font-family-427
+description: check:colors also fails on font-family literals outside src/tokens/ and src/index.css (#427); chart components use var(--font-sans)/var(--font-mono).
+created: 2026-12-01T14:10:20.180Z
+modified: 2026-12-01T14:16:22.525Z
+status: committed
+baseSnapshot: v2:sha256:bccde2de4003cc684894b9ccc6f43b3afea7af0e30dafd37867e3cf091a94421
+origin:
+  kind: plan
+purpose: plan
+stats:
+  additions: 0
+  modifications: 2
+  deletions: 0
+lastSequence: 1

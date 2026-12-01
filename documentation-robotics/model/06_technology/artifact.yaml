@@ -609,7 +609,7 @@ technology.artifact.color-literal-check-script:
   type: artifact
   layer_id: technology
   name: Color Literal Check Script
-  description: "scripts/check-color-literals.mjs (npm run check:colors): scans src/**/*.{css,ts,tsx} except src/tokens/, src/test-pages/ and *.test.*, comments stripped; fails on hex colors (3/4/6/8 digits, not after /), rgb/rgba/hsl/hsla with numeric arguments, and var(--x, N, N, N) fallbacks; allows pure black and white at any alpha."
+  description: "scripts/check-color-literals.mjs (npm run check:colors): scans src/**/*.{css,ts,tsx} except src/tokens/, src/test-pages/ and *.test.*, comments stripped; fails on hex colors (3/4/6/8 digits, not after /), rgb/rgba/hsl/hsla with numeric arguments, var(--x, N, N, N) fallbacks, and font-family literals (a CSS font-family declaration or SVG fontFamily that is not inherit or var(--font-*); src/index.css is exempt for its @font-face rules, #427); allows pure black and white at any alpha."
   attributes:
     artifactType: script
   source_reference:

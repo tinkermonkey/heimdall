@@ -1,0 +1,73 @@
+- type: update
+  elementId: technology.artifact.color-literal-check-script
+  layerName: technology
+  before:
+    id: 498b22c7-d6d4-4fa2-9c83-794c05dd896a
+    path: technology.artifact.color-literal-check-script
+    spec_node_id: technology.artifact
+    type: artifact
+    layer_id: technology
+    name: Color Literal Check Script
+    description: "scripts/check-color-literals.mjs (npm run check:colors): scans src/**/*.{css,ts,tsx} except src/tokens/, src/test-pages/ and *.test.*, comments stripped; fails on hex colors (3/4/6/8 digits, not after /), rgb/rgba/hsl/hsla with numeric arguments, and var(--x, N, N, N) fallbacks; allows pure black and white at any alpha."
+    attributes: &a1
+      artifactType: script
+    source_reference: &a2
+      provenance: manual
+      locations:
+        - file: scripts/check-color-literals.mjs
+    metadata: &a3
+      created_at: 2026-11-24T21:49:32.045Z
+      updated_at: 2026-11-24T21:49:32.045Z
+      version: 1
+  after:
+    id: 498b22c7-d6d4-4fa2-9c83-794c05dd896a
+    path: technology.artifact.color-literal-check-script
+    spec_node_id: technology.artifact
+    type: artifact
+    layer_id: technology
+    name: Color Literal Check Script
+    description: "scripts/check-color-literals.mjs (npm run check:colors): scans src/**/*.{css,ts,tsx} except src/tokens/, src/test-pages/ and *.test.*, comments stripped; fails on hex colors (3/4/6/8 digits, not after /), rgb/rgba/hsl/hsla with numeric arguments, var(--x, N, N, N) fallbacks, and font-family literals (a CSS font-family declaration or SVG fontFamily that is not inherit or var(--font-*); src/index.css is exempt for its @font-face rules, #427); allows pure black and white at any alpha."
+    attributes: *a1
+    source_reference: *a2
+    metadata: *a3
+  timestamp: 2026-12-01T14:10:29.364Z
+  sequenceNumber: 0
+- type: update
+  elementId: testing.testcasesketch.color-literal-check-rejects-a-component-literal
+  layerName: testing
+  before:
+    id: 62a5dedc-efed-44dc-83ec-695af391db75
+    path: testing.testcasesketch.color-literal-check-rejects-a-component-literal
+    spec_node_id: testing.testcasesketch
+    type: testcasesketch
+    layer_id: testing
+    name: Color Literal Check Rejects a Component Literal
+    description: "npm run check:colors passes on the branch and fails when a literal such as #f59e0b is added to any component file; pure black and white, URL fragments and issue references in comments (#320) pass."
+    attributes: &a4
+      status: automated
+      implementationFormat: automated
+    source_reference:
+      provenance: manual
+      locations:
+        - file: scripts/check-color-literals.mjs
+    metadata: &a5
+      created_at: 2026-11-24T21:49:32.045Z
+      updated_at: 2026-11-24T21:49:32.045Z
+      version: 1
+  after:
+    id: 62a5dedc-efed-44dc-83ec-695af391db75
+    path: testing.testcasesketch.color-literal-check-rejects-a-component-literal
+    spec_node_id: testing.testcasesketch
+    type: testcasesketch
+    layer_id: testing
+    name: Color Literal Check Rejects a Component Literal
+    description: "npm run check:colors passes on the branch and fails when a literal such as #f59e0b or a font-family such as JetBrains Mono, monospace is added to any component file; pure black and white, URL fragments, issue references in comments (#320), var(--font-*) and inherit pass."
+    attributes: *a4
+    source_reference:
+      provenance: manual
+      locations:
+        - file: scripts/check-color-literals.mjs
+        - file: src/utils/__tests__/checkColorLiterals.test.ts
+    metadata: *a5
+  timestamp: 2026-12-01T14:10:29.388Z
+  sequenceNumber: 1

@@ -123,7 +123,7 @@ export const BarChart = React.forwardRef<HTMLDivElement, BarChartProps>(
                 x={pad.left - 6}
                 y={tick.y + 3}
                 textAnchor="end"
-                fontFamily="JetBrains Mono, monospace"
+                fontFamily="var(--font-mono)"
                 fontSize="10"
                 fill={T.fg3}
               >
@@ -169,7 +169,7 @@ export const BarChart = React.forwardRef<HTMLDivElement, BarChartProps>(
               x={pad.left + (i + 0.5) * groupW}
               y={pad.top + innerH + 14}
               textAnchor="middle"
-              fontFamily="JetBrains Mono, monospace"
+              fontFamily="var(--font-mono)"
               fontSize="10"
               fill={T.fg3}
             >

@@ -6187,7 +6187,7 @@ Integration test suite for layout="force-clustered": nested bubble boundaries re
 
 **Type**: `testcasesketch`
 
-npm run check:colors passes on the branch and fails when a literal such as #f59e0b is added to any component file; pure black and white, URL fragments and issue references in comments (#320) pass.
+npm run check:colors passes on the branch and fails when a literal such as #f59e0b or a font-family such as JetBrains Mono, monospace is added to any component file; pure black and white, URL fragments, issue references in comments (#320), var(--font-\*) and inherit pass.
 
 #### Attributes
 
@@ -41444,4 +41444,4 @@ Vitest unit test src/utils/__tests__/yieldToPaint.test.ts.
 
 ---
 
-Generated: 2026-11-26T13:40:58.223Z | Model Version: 0.1.0
+Generated: 2026-12-01T14:16:22.538Z | Model Version: 0.1.0

@@ -245,7 +245,9 @@ it first with `getComputedStyle`. `Heatmap.baseColor` and `MapCanvas.heatmapColo
 **Keeping literals out.** `npm run check:colors` scans `src/**/*.{css,ts,tsx}` (not `src/tokens/`,
 `src/test-pages/` or tests) and fails on hex colors, numeric `rgb()`, `rgba()`, `hsl()` and
 `hsla()`, and `var(--x, N, N, N)` fallbacks. Pure black and white at any alpha are allowed. It
-runs in CI after `check:skills`.
+also fails on a `font-family` that is not `inherit` or `var(--font-sans)` / `var(--font-mono)`
+(CSS declarations and SVG `fontFamily`; `src/index.css` is exempt for its `@font-face` rules), so
+a theme's `--font-sans` and `--font-mono` reach chart text too. It runs in CI after `check:skills`.
 
 **Workflows that run only here.** `release.yml` (npm publish on `v*` tags) and `deploy-docs.yml`
 (GitHub Pages) are guarded with `github.repository == 'tinkermonkey/heimdall'`, so a mirror that
