@@ -30453,7 +30453,6 @@ testing.testcasesketch.color-literal-check-rejects-a-component-literal:
     provenance: manual
     locations:
       - file: scripts/check-color-literals.mjs
-      - file: src/utils/__tests__/checkColorLiterals.test.ts
   metadata:
     created_at: 2026-11-24T21:49:32.045Z
     updated_at: 2026-11-24T21:49:32.045Z
@@ -32249,4 +32248,76 @@ testing.testcasesketch.integration-pane-rail-component-visual-regression-dark-ca
   metadata:
     created_at: 2026-11-25T23:32:47.370Z
     updated_at: 2026-11-25T23:32:47.370Z
+    version: 1
+testing.testcasesketch.checkcolors-font-family-rule-fails-on-s:
+  id: 14ccb3b4-b07f-4cf4-8da2-4af7e6607690
+  path: testing.testcasesketch.checkcolors-font-family-rule-fails-on-s
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: check:colors font-family rule > fails on %s
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: src/utils/__tests__/checkColorLiterals.test.ts
+        symbol: check:colors font-family rule > fails on %s
+  metadata:
+    created_at: 2026-12-01T14:18:37.149Z
+    updated_at: 2026-12-01T14:18:37.149Z
+    version: 1
+testing.testcasesketch.checkcolors-font-family-rule-passes-on-s:
+  id: 5a46d4c1-1d21-41dd-9cec-0f9078f6dfd8
+  path: testing.testcasesketch.checkcolors-font-family-rule-passes-on-s
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: check:colors font-family rule > passes on %s
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: src/utils/__tests__/checkColorLiterals.test.ts
+        symbol: check:colors font-family rule > passes on %s
+  metadata:
+    created_at: 2026-12-01T14:18:37.149Z
+    updated_at: 2026-12-01T14:18:37.149Z
+    version: 1
+testing.testcasesketch.checkcolors-font-family-rule-still-checks-colors-in-src-index-css-which-is-exempt-from-the-font-950ce48d:
+  id: 715f7699-14ae-4d66-aea4-680332589337
+  path: testing.testcasesketch.checkcolors-font-family-rule-still-checks-colors-in-src-index-css-which-is-exempt-from-the-font-950ce48d
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: check:colors font-family rule > still checks colors in src/index.css, which is exempt from the font rule only
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: src/utils/__tests__/checkColorLiterals.test.ts
+        symbol: check:colors font-family rule > still checks colors in src/index.css, which is exempt from the font rule only
+  metadata:
+    created_at: 2026-12-01T14:18:37.149Z
+    updated_at: 2026-12-01T14:18:37.149Z
+    version: 1
+testing.testcasesketch.checkcolors-font-family-rule-reports-colors-and-fonts-together:
+  id: 77bdbd90-4aff-424c-b9cb-3cdcf3819129
+  path: testing.testcasesketch.checkcolors-font-family-rule-reports-colors-and-fonts-together
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: check:colors font-family rule > reports colors and fonts together
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: src/utils/__tests__/checkColorLiterals.test.ts
+        symbol: check:colors font-family rule > reports colors and fonts together
+  metadata:
+    created_at: 2026-12-01T14:18:37.149Z
+    updated_at: 2026-12-01T14:18:37.149Z
     version: 1

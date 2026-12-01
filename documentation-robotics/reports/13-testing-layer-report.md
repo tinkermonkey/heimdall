@@ -16,11 +16,11 @@ Test strategies, test cases, test data, and test coverage.
 
 | Metric                    | Count |
 | ------------------------- | ----- |
-| Elements                  | 1900  |
+| Elements                  | 1904  |
 | Intra-Layer Relationships | 1984  |
-| Inter-Layer Relationships | 1388  |
+| Inter-Layer Relationships | 1392  |
 | Inbound Relationships     | 0     |
-| Outbound Relationships    | 1388  |
+| Outbound Relationships    | 1392  |
 
 **Cross-Layer References**:
 
@@ -167,6 +167,10 @@ Test strategies, test cases, test data, and test coverage.
 | `testing.testcasesketch.channel-router-route-navigation-edges-routes-multiple-edges-without-breaking-polylines`                       | `testcasesketch`          | 1             |
 | `testing.testcasesketch.channel-router-route-navigation-edges-routes-multiple-edges-without-obstacles`                                | `testcasesketch`          | 1             |
 | `testing.testcasesketch.channel-router-route-navigation-edges-routes-single-edge-with-specified-trace-spacing`                        | `testcasesketch`          | 1             |
+| `testing.testcasesketch.checkcolors-font-family-rule-fails-on-s`                                                                      | `testcasesketch`          | 0             |
+| `testing.testcasesketch.checkcolors-font-family-rule-passes-on-s`                                                                     | `testcasesketch`          | 0             |
+| `testing.testcasesketch.checkcolors-font-family-rule-reports-colors-and-fonts-together`                                               | `testcasesketch`          | 0             |
+| `testing.testcasesketch.checkcolors-font-family-rule-still-checks-colors-in-src-index-css-which-is-exempt-from-the-font-950ce48d`     | `testcasesketch`          | 0             |
 | `testing.testcasesketch.clamp-pane-rail-position-clamps-positions-outside-0-1`                                                        | `testcasesketch`          | 1             |
 | `testing.testcasesketch.clamp-pane-rail-position-keeps-positions-inside-0-1`                                                          | `testcasesketch`          | 1             |
 | `testing.testcasesketch.clamp-pane-rail-position-sends-non-finite-positions-to-0`                                                     | `testcasesketch`          | 1             |
@@ -2090,6 +2094,10 @@ flowchart TB
 | `testing.testcasesketch.tests.application.applicationfunction`       | `testing.testcasesketch.channel-router-route-navigation-edges-routes-multiple-edges-without-breaking-polylines`                       | `application.applicationfunction.navigation-edge-orthogonal-routing`                 | `application` | `tests`      | many-to-many | medium   |
 | `testing.testcasesketch.tests.application.applicationfunction`       | `testing.testcasesketch.channel-router-route-navigation-edges-routes-multiple-edges-without-obstacles`                                | `application.applicationfunction.navigation-edge-orthogonal-routing`                 | `application` | `tests`      | many-to-many | medium   |
 | `testing.testcasesketch.tests.application.applicationfunction`       | `testing.testcasesketch.channel-router-route-navigation-edges-routes-single-edge-with-specified-trace-spacing`                        | `application.applicationfunction.navigation-edge-orthogonal-routing`                 | `application` | `tests`      | many-to-many | medium   |
+| `testing.testcasesketch.satisfies.motivation.requirement`            | `testing.testcasesketch.checkcolors-font-family-rule-fails-on-s`                                                                      | `motivation.requirement.a-mirror-can-restyle-the-library-from-one-file`              | `motivation`  | `satisfies`  | many-to-many | high     |
+| `testing.testcasesketch.satisfies.motivation.requirement`            | `testing.testcasesketch.checkcolors-font-family-rule-passes-on-s`                                                                     | `motivation.requirement.a-mirror-can-restyle-the-library-from-one-file`              | `motivation`  | `satisfies`  | many-to-many | high     |
+| `testing.testcasesketch.satisfies.motivation.requirement`            | `testing.testcasesketch.checkcolors-font-family-rule-reports-colors-and-fonts-together`                                               | `motivation.requirement.a-mirror-can-restyle-the-library-from-one-file`              | `motivation`  | `satisfies`  | many-to-many | high     |
+| `testing.testcasesketch.satisfies.motivation.requirement`            | `testing.testcasesketch.checkcolors-font-family-rule-still-checks-colors-in-src-index-css-which-is-exempt-from-the-font-950ce48d`     | `motivation.requirement.a-mirror-can-restyle-the-library-from-one-file`              | `motivation`  | `satisfies`  | many-to-many | high     |
 | `testing.testcasesketch.tests.application.applicationfunction`       | `testing.testcasesketch.clamp-pane-rail-position-clamps-positions-outside-0-1`                                                        | `application.applicationfunction.pane-rail-marks`                                    | `application` | `tests`      | many-to-many | medium   |
 | `testing.testcasesketch.tests.application.applicationfunction`       | `testing.testcasesketch.clamp-pane-rail-position-keeps-positions-inside-0-1`                                                          | `application.applicationfunction.pane-rail-marks`                                    | `application` | `tests`      | many-to-many | medium   |
 | `testing.testcasesketch.tests.application.applicationfunction`       | `testing.testcasesketch.clamp-pane-rail-position-sends-non-finite-positions-to-0`                                                     | `application.applicationfunction.pane-rail-marks`                                    | `application` | `tests`      | many-to-many | medium   |
@@ -6024,6 +6032,78 @@ Light and dark canvas baselines of Heimdall, DR Viewer and Context Studio.
 | ----------- | -------------------------------------------------------------------- | ---------- | --------- |
 | inter-layer | `application.applicationfunction.navigation-edge-orthogonal-routing` | `tests`    | outbound  |
 | intra-layer | `testing.testcoveragetarget.navigation-edge-channel-routing`         | `composes` | inbound   |
+
+### check:colors font-family rule &gt; fails on %s {#check-colors-font-family-rule-fails-on-s}
+
+**ID**: `testing.testcasesketch.checkcolors-font-family-rule-fails-on-s`
+
+**Type**: `testcasesketch`
+
+#### Attributes
+
+| Name   | Value     |
+| ------ | --------- |
+| status | automated |
+
+#### Relationships
+
+| Type        | Related Element                                                         | Predicate   | Direction |
+| ----------- | ----------------------------------------------------------------------- | ----------- | --------- |
+| inter-layer | `motivation.requirement.a-mirror-can-restyle-the-library-from-one-file` | `satisfies` | outbound  |
+
+### check:colors font-family rule &gt; passes on %s {#check-colors-font-family-rule-passes-on-s}
+
+**ID**: `testing.testcasesketch.checkcolors-font-family-rule-passes-on-s`
+
+**Type**: `testcasesketch`
+
+#### Attributes
+
+| Name   | Value     |
+| ------ | --------- |
+| status | automated |
+
+#### Relationships
+
+| Type        | Related Element                                                         | Predicate   | Direction |
+| ----------- | ----------------------------------------------------------------------- | ----------- | --------- |
+| inter-layer | `motivation.requirement.a-mirror-can-restyle-the-library-from-one-file` | `satisfies` | outbound  |
+
+### check:colors font-family rule &gt; reports colors and fonts together {#check-colors-font-family-rule-reports-colors-and-fonts-together}
+
+**ID**: `testing.testcasesketch.checkcolors-font-family-rule-reports-colors-and-fonts-together`
+
+**Type**: `testcasesketch`
+
+#### Attributes
+
+| Name   | Value     |
+| ------ | --------- |
+| status | automated |
+
+#### Relationships
+
+| Type        | Related Element                                                         | Predicate   | Direction |
+| ----------- | ----------------------------------------------------------------------- | ----------- | --------- |
+| inter-layer | `motivation.requirement.a-mirror-can-restyle-the-library-from-one-file` | `satisfies` | outbound  |
+
+### check:colors font-family rule &gt; still checks colors in src/index.css, which is exempt from the font rule only {#check-colors-font-family-rule-still-checks-colors-in-src-index-css-which-is-exempt-from-the-font-rule-only}
+
+**ID**: `testing.testcasesketch.checkcolors-font-family-rule-still-checks-colors-in-src-index-css-which-is-exempt-from-the-font-950ce48d`
+
+**Type**: `testcasesketch`
+
+#### Attributes
+
+| Name   | Value     |
+| ------ | --------- |
+| status | automated |
+
+#### Relationships
+
+| Type        | Related Element                                                         | Predicate   | Direction |
+| ----------- | ----------------------------------------------------------------------- | ----------- | --------- |
+| inter-layer | `motivation.requirement.a-mirror-can-restyle-the-library-from-one-file` | `satisfies` | outbound  |
 
 ### clampPaneRailPosition &gt; clamps positions outside 0..1 {#clamppanerailposition-clamps-positions-outside-0-1}
 
@@ -41444,4 +41524,4 @@ Vitest unit test src/utils/__tests__/yieldToPaint.test.ts.
 
 ---
 
-Generated: 2026-12-01T14:16:22.538Z | Model Version: 0.1.0
+Generated: 2026-12-01T14:21:33.850Z | Model Version: 0.1.0

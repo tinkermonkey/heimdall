@@ -1,0 +1,15 @@
+id: changeset-1796134677318-3xi09girb
+name: font-token-principle-427
+description: "Review of PR #433: the principle that component colors come from tokens also covers font families (check:colors enforces both)."
+created: 2026-12-01T14:17:57.333Z
+modified: 2026-12-01T14:21:33.846Z
+status: committed
+baseSnapshot: v2:sha256:72fbde86e20a34f88fb28a97667a6546407a3c9f2a6e2c56c972f92aeddb35b0
+origin:
+  kind: plan
+purpose: plan
+stats:
+  additions: 8
+  modifications: 2
+  deletions: 0
+lastSequence: 9

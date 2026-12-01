@@ -71,7 +71,7 @@ motivation.principle.every-component-color-comes-from-a-token:
   type: principle
   layer_id: motivation
   name: Every Component Color Comes From a Token
-  description: Component CSS and TypeScript take colors only from design tokens (rgb(var(--token)) in both); no color literals outside src/tokens/, except pure black and white. npm run check:colors enforces it.
+  description: Component CSS and TypeScript take colors only from design tokens (rgb(var(--token)) in both) and font families only from var(--font-sans) / var(--font-mono) (CSS font-family and SVG fontFamily alike); no color literals outside src/tokens/, except pure black and white, and no font-family literals outside src/tokens/ and src/index.css. npm run check:colors enforces both, so a theme can restyle colors and fonts.
   attributes:
     category: architecture
   metadata:
