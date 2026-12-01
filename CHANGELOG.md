@@ -6,6 +6,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.16.2]
+
+Fixes for teams that theme and mirror the library (#425): chart text follows the font tokens,
+dependency advisories are patched, and workflow actions are pinned to commit SHAs. No breaking
+changes; the published package's dependencies are unchanged.
+
 ### Fixed
 
 - **Chart text follows the font tokens (#427).** `Donut`, `BarChart`, `BarH`, `BarV`, `Heatmap`,
