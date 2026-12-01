@@ -1,0 +1,23 @@
+id: changeset-1796147323128-t9qw1d8rx
+name: touch-pan-pinch-445
+description: |-
+  usePanZoom handles touch: one finger pans and two fingers pinch-zoom about their centre, in every view that uses the hook (BranchMap, GraphCanvas, MapCanvas) (#445).
+
+  **In scope:**
+  - `application.applicationfunction.pan-and-zoom-viewport-control` (and the gesture interaction and action pattern that describe the same hook): touch fingers tracked per pointer; a second finger, even one landing on a node, turns a drag into a pinch; lifting back to one finger carries on as a pan; `pointercancel` ends a gesture. While unlocked the container sets `touch-action: none`; while locked it sets `pan-x pan-y pinch-zoom`, so the page scrolls and zooms under a locked map.
+  - New `application.applicationfunction.pinch-zoom` (`src/utils/pinchZoom.ts`: `pinchViewport`, `midpoint`, `distance`) with its Vitest coverage target.
+  - Eight new Playwright touch cases in `tests/pan-zoom.spec.ts` (BranchMap and GraphCanvas), which now also covers BranchMap.
+
+  **Done when:** the hook's descriptions say what was built, the pinch function and its tests are in the model, and source references match the code.
+created: 2026-12-01T17:48:43.324Z
+modified: 2026-12-01T17:49:20.625Z
+status: staged
+baseSnapshot: v2:sha256:a59cfce7bb948bc69fbffd792a8e2146d8015add7cf973ce1a4b6ae9d3e1e127
+origin:
+  kind: plan
+purpose: plan
+stats:
+  additions: 33
+  modifications: 3
+  deletions: 0
+lastSequence: 35

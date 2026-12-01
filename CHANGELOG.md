@@ -14,6 +14,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   here" when read-only; the new `emptyLabel` prop overrides either text.
 - **`ProgressBar` `showLabel` (#422).** Draws `label` above the bar as a mono eyebrow; it is still the
   `aria-label`.
+- **Touch pan and pinch zoom (#445).** `usePanZoom`, and so `BranchMap`, `GraphCanvas` and
+  `MapCanvas`, now pans with one finger (same inertia and bounds as the mouse drag) and zooms with a
+  two-finger pinch about the pinch centre, within `minZoom` / `maxZoom`, panning as the centre
+  moves. The container sets `touch-action: none` while unlocked; `locked` turns touch off and hands
+  touch back to the page, so a locked map sits in a page that still scrolls. Taps on nodes and
+  stations are unchanged.
 
 ### Fixed
 

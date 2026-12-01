@@ -1,0 +1,597 @@
+- type: update
+  elementId: application.applicationfunction.pan-and-zoom-viewport-control
+  layerName: application
+  before:
+    id: 8876a78c-c6d0-49a9-b479-2d01b12c265a
+    path: application.applicationfunction.pan-and-zoom-viewport-control
+    spec_node_id: application.applicationfunction
+    type: applicationfunction
+    layer_id: application
+    name: Pan and Zoom Viewport Control
+    description: "usePanZoom(): the viewport transform for a pannable, zoomable surface: wheel and pinch zoom through a non-passive native listener, drag-to-pan with inertial glide, keyboard zoom and pan, imperative zoomTo/panTo/reset, a lock that freezes user input, and start/change/end reports of user-driven viewport input only."
+    source_reference: &a1
+      provenance: manual
+      locations:
+        - file: src/hooks/usePanZoom.ts
+          symbol: usePanZoom
+    metadata: &a2
+      created_at: 2026-11-25T10:42:22.992Z
+      updated_at: 2026-11-25T10:42:22.992Z
+      version: 1
+  after:
+    id: 8876a78c-c6d0-49a9-b479-2d01b12c265a
+    path: application.applicationfunction.pan-and-zoom-viewport-control
+    spec_node_id: application.applicationfunction
+    type: applicationfunction
+    layer_id: application
+    name: Pan and Zoom Viewport Control
+    description: "usePanZoom(): the viewport transform for a pannable, zoomable surface: wheel and trackpad-pinch zoom through a non-passive native listener, drag-to-pan with inertial glide, touch (one finger pans like the mouse; a second finger, even one that lands on a node, turns the drag into a pinch that zooms about the fingers' centre and pans with it via pinchViewport; lifting back to one finger carries on as a pan; pointercancel ends the gesture), keyboard zoom and pan, imperative zoomTo/panTo/reset, a lock that freezes user input, and start/change/end reports of user-driven viewport input only. While unlocked the container takes touch (touch-action: none); while locked it hands touch back to the page (pan-x pan-y pinch-zoom) (#445)."
+    source_reference: *a1
+    metadata: *a2
+  timestamp: 2026-12-01T17:49:17.075Z
+  sequenceNumber: 0
+- type: update
+  elementId: application.applicationinteraction.panzoom-gesture-handling
+  layerName: application
+  before:
+    id: 59e21377-56d1-43ff-9945-4556d35265c9
+    path: application.applicationinteraction.panzoom-gesture-handling
+    spec_node_id: application.applicationinteraction
+    type: applicationinteraction
+    layer_id: application
+    name: Pan/Zoom Gesture Handling
+    description: "usePanZoom(): wheel/pinch/drag/keyboard-driven pan and zoom with inertia, anchored-zoom math, and bounds clamping — reacts continuously to pointer/wheel/keyboard events rather than a single request/response."
+    attributes: &a3
+      pattern: event-driven
+    source_reference: &a4
+      provenance: extracted
+      locations:
+        - file: src/hooks/usePanZoom.ts
+          symbol: usePanZoom
+    metadata: &a5
+      created_at: 2026-09-18T14:35:20.132Z
+      updated_at: 2026-09-18T14:35:20.132Z
+      version: 1
+  after:
+    id: 59e21377-56d1-43ff-9945-4556d35265c9
+    path: application.applicationinteraction.panzoom-gesture-handling
+    spec_node_id: application.applicationinteraction
+    type: applicationinteraction
+    layer_id: application
+    name: Pan/Zoom Gesture Handling
+    description: "usePanZoom(): wheel/trackpad-pinch/drag/touch/keyboard-driven pan and zoom with inertia, one-finger touch pan and two-finger pinch zoom (#445), anchored-zoom math, and bounds clamping — reacts continuously to pointer/wheel/keyboard events rather than a single request/response."
+    attributes: *a3
+    source_reference: *a4
+    metadata: *a5
+  timestamp: 2026-12-01T17:49:17.194Z
+  sequenceNumber: 1
+- type: update
+  elementId: ux.actionpattern.panzoom-viewport-gesture
+  layerName: ux
+  before:
+    id: 097112ea-025b-4665-9d7a-93bcdd2e3fe5
+    path: ux.actionpattern.panzoom-viewport-gesture
+    spec_node_id: ux.actionpattern
+    type: actionpattern
+    layer_id: ux
+    name: Pan/Zoom Viewport Gesture
+    description: Wheel/pinch zoom (anchored under the cursor), pointer-drag pan with release inertia, and +/-/arrow-key shortcuts, via usePanZoom.
+    attributes: &a6
+      category: navigation
+      trigger: swipe
+      feedback: none
+    source_reference: &a7
+      provenance: extracted
+      locations:
+        - file: src/hooks/usePanZoom.ts
+          symbol: usePanZoom
+    metadata: &a8
+      created_at: 2026-09-18T14:39:47.790Z
+      updated_at: 2026-09-18T14:39:47.790Z
+      version: 1
+  after:
+    id: 097112ea-025b-4665-9d7a-93bcdd2e3fe5
+    path: ux.actionpattern.panzoom-viewport-gesture
+    spec_node_id: ux.actionpattern
+    type: actionpattern
+    layer_id: ux
+    name: Pan/Zoom Viewport Gesture
+    description: Wheel/trackpad-pinch zoom (anchored under the cursor), pointer-drag pan with release inertia, one-finger touch pan and two-finger pinch zoom about the fingers' centre (#445), and +/-/arrow-key shortcuts, via usePanZoom. A locked view leaves touch to the page.
+    attributes: *a6
+    source_reference: *a7
+    metadata: *a8
+  timestamp: 2026-12-01T17:49:17.452Z
+  sequenceNumber: 2
+- type: add
+  elementId: application.applicationfunction.pinch-zoom
+  layerName: application
+  after:
+    id: 604b4a3c-6a6d-4af2-9f54-dbeff8af0687
+    path: application.applicationfunction.pinch-zoom
+    spec_node_id: application.applicationfunction
+    type: applicationfunction
+    layer_id: application
+    name: Pinch Zoom
+    description: "pinchViewport(), midpoint() and distance() in src/utils/pinchZoom.ts: the viewport a two-finger pinch gives, relative to the zoom and pan when it started: zoom scales by the change in finger spread (clamped to the zoom limits), and the world point under the starting centre stays under the fingers' current centre, so a pinch also pans (#445)."
+    source_reference:
+      provenance: manual
+      locations:
+        - file: src/utils/pinchZoom.ts
+          symbol: pinchViewport
+    metadata:
+      created_at: 2026-12-01T17:49:20.495Z
+      updated_at: 2026-12-01T17:49:20.495Z
+      version: 1
+  timestamp: 2026-12-01T17:49:20.620Z
+  sequenceNumber: 3
+- type: add
+  elementId: testing.testcoveragetarget.pinch-zoom
+  layerName: testing
+  after:
+    id: 295df3ae-3360-4132-8abc-afa7576c28bd
+    path: testing.testcoveragetarget.pinch-zoom
+    spec_node_id: testing.testcoveragetarget
+    type: testcoveragetarget
+    layer_id: testing
+    name: Pinch Zoom
+    description: Vitest unit test src/utils/__tests__/pinchZoom.test.ts.
+    attributes:
+      targetType: application-component
+      priority: low
+    source_reference:
+      provenance: manual
+      locations:
+        - file: src/utils/__tests__/pinchZoom.test.ts
+    metadata:
+      created_at: 2026-12-01T17:49:20.519Z
+      updated_at: 2026-12-01T17:49:20.519Z
+      version: 1
+  timestamp: 2026-12-01T17:49:20.620Z
+  sequenceNumber: 4
+- type: add
+  elementId: testing.testcasesketch.touch-use-pan-zoom-branch-map-one-finger-pans-the-map
+  layerName: testing
+  after:
+    id: b781e77a-a3d9-4a87-831b-a16698940e6f
+    path: testing.testcasesketch.touch-use-pan-zoom-branch-map-one-finger-pans-the-map
+    spec_node_id: testing.testcasesketch
+    type: testcasesketch
+    layer_id: testing
+    name: "touch: usePanZoom > BranchMap > one finger pans the map"
+    attributes:
+      status: automated
+    source_reference:
+      provenance: extracted
+      locations:
+        - file: tests/pan-zoom.spec.ts
+          symbol: "touch: usePanZoom > BranchMap > one finger pans the map"
+    metadata:
+      created_at: 2026-12-01T17:49:20.520Z
+      updated_at: 2026-12-01T17:49:20.520Z
+      version: 1
+  timestamp: 2026-12-01T17:49:20.620Z
+  sequenceNumber: 5
+- type: add
+  elementId: testing.testcasesketch.touch-use-pan-zoom-branch-map-two-fingers-pinch-zoom-about-their-centre-and-pan-with-it
+  layerName: testing
+  after:
+    id: 51711772-1aa9-4ca2-97c1-d79944b7fcc2
+    path: testing.testcasesketch.touch-use-pan-zoom-branch-map-two-fingers-pinch-zoom-about-their-centre-and-pan-with-it
+    spec_node_id: testing.testcasesketch
+    type: testcasesketch
+    layer_id: testing
+    name: "touch: usePanZoom > BranchMap > two fingers pinch zoom about their centre and pan with it"
+    attributes:
+      status: automated
+    source_reference:
+      provenance: extracted
+      locations:
+        - file: tests/pan-zoom.spec.ts
+          symbol: "touch: usePanZoom > BranchMap > two fingers pinch zoom about their centre and pan with it"
+    metadata:
+      created_at: 2026-12-01T17:49:20.520Z
+      updated_at: 2026-12-01T17:49:20.520Z
+      version: 1
+  timestamp: 2026-12-01T17:49:20.620Z
+  sequenceNumber: 6
+- type: add
+  elementId: testing.testcasesketch.touch-use-pan-zoom-branch-map-a-pinch-stops-at-the-maximum-zoom
+  layerName: testing
+  after:
+    id: 92651fd3-75b2-49f8-8b8e-43df4a2b1bc1
+    path: testing.testcasesketch.touch-use-pan-zoom-branch-map-a-pinch-stops-at-the-maximum-zoom
+    spec_node_id: testing.testcasesketch
+    type: testcasesketch
+    layer_id: testing
+    name: "touch: usePanZoom > BranchMap > a pinch stops at the maximum zoom"
+    attributes:
+      status: automated
+    source_reference:
+      provenance: extracted
+      locations:
+        - file: tests/pan-zoom.spec.ts
+          symbol: "touch: usePanZoom > BranchMap > a pinch stops at the maximum zoom"
+    metadata:
+      created_at: 2026-12-01T17:49:20.521Z
+      updated_at: 2026-12-01T17:49:20.521Z
+      version: 1
+  timestamp: 2026-12-01T17:49:20.620Z
+  sequenceNumber: 7
+- type: add
+  elementId: testing.testcasesketch.touch-use-pan-zoom-branch-map-lifting-one-finger-of-a-pinch-carries-on-as-a-pan
+  layerName: testing
+  after:
+    id: 0f00a0ee-0ddc-4e5b-af86-81755f7f8887
+    path: testing.testcasesketch.touch-use-pan-zoom-branch-map-lifting-one-finger-of-a-pinch-carries-on-as-a-pan
+    spec_node_id: testing.testcasesketch
+    type: testcasesketch
+    layer_id: testing
+    name: "touch: usePanZoom > BranchMap > lifting one finger of a pinch carries on as a pan"
+    attributes:
+      status: automated
+    source_reference:
+      provenance: extracted
+      locations:
+        - file: tests/pan-zoom.spec.ts
+          symbol: "touch: usePanZoom > BranchMap > lifting one finger of a pinch carries on as a pan"
+    metadata:
+      created_at: 2026-12-01T17:49:20.522Z
+      updated_at: 2026-12-01T17:49:20.522Z
+      version: 1
+  timestamp: 2026-12-01T17:49:20.620Z
+  sequenceNumber: 8
+- type: add
+  elementId: testing.testcasesketch.touch-use-pan-zoom-branch-map-tapping-a-station-still-selects-it
+  layerName: testing
+  after:
+    id: 88e63249-2e84-4e6c-bc40-f153c8e40bdf
+    path: testing.testcasesketch.touch-use-pan-zoom-branch-map-tapping-a-station-still-selects-it
+    spec_node_id: testing.testcasesketch
+    type: testcasesketch
+    layer_id: testing
+    name: "touch: usePanZoom > BranchMap > tapping a station still selects it"
+    attributes:
+      status: automated
+    source_reference:
+      provenance: extracted
+      locations:
+        - file: tests/pan-zoom.spec.ts
+          symbol: "touch: usePanZoom > BranchMap > tapping a station still selects it"
+    metadata:
+      created_at: 2026-12-01T17:49:20.522Z
+      updated_at: 2026-12-01T17:49:20.522Z
+      version: 1
+  timestamp: 2026-12-01T17:49:20.620Z
+  sequenceNumber: 9
+- type: add
+  elementId: testing.testcasesketch.touch-use-pan-zoom-branch-map-the-map-takes-touch-while-unlocked
+  layerName: testing
+  after:
+    id: 65e30981-d0cc-4a38-9ee8-d1b6ddac1d31
+    path: testing.testcasesketch.touch-use-pan-zoom-branch-map-the-map-takes-touch-while-unlocked
+    spec_node_id: testing.testcasesketch
+    type: testcasesketch
+    layer_id: testing
+    name: "touch: usePanZoom > BranchMap > the map takes touch while unlocked"
+    attributes:
+      status: automated
+    source_reference:
+      provenance: extracted
+      locations:
+        - file: tests/pan-zoom.spec.ts
+          symbol: "touch: usePanZoom > BranchMap > the map takes touch while unlocked"
+    metadata:
+      created_at: 2026-12-01T17:49:20.522Z
+      updated_at: 2026-12-01T17:49:20.522Z
+      version: 1
+  timestamp: 2026-12-01T17:49:20.620Z
+  sequenceNumber: 10
+- type: add
+  elementId: testing.testcasesketch.touch-use-pan-zoom-graph-canvas-one-finger-pans-and-two-fingers-pinch
+  layerName: testing
+  after:
+    id: 169b50f8-bd3f-4d7a-94f4-d908cc7f26b6
+    path: testing.testcasesketch.touch-use-pan-zoom-graph-canvas-one-finger-pans-and-two-fingers-pinch
+    spec_node_id: testing.testcasesketch
+    type: testcasesketch
+    layer_id: testing
+    name: "touch: usePanZoom > GraphCanvas > one finger pans and two fingers pinch"
+    attributes:
+      status: automated
+    source_reference:
+      provenance: extracted
+      locations:
+        - file: tests/pan-zoom.spec.ts
+          symbol: "touch: usePanZoom > GraphCanvas > one finger pans and two fingers pinch"
+    metadata:
+      created_at: 2026-12-01T17:49:20.522Z
+      updated_at: 2026-12-01T17:49:20.522Z
+      version: 1
+  timestamp: 2026-12-01T17:49:20.620Z
+  sequenceNumber: 11
+- type: add
+  elementId: testing.testcasesketch.touch-use-pan-zoom-graph-canvas-a-locked-canvas-ignores-touch-and-leaves-the-page-to-scroll
+  layerName: testing
+  after:
+    id: 8fe0035e-e272-412d-8ef2-e330ada9720c
+    path: testing.testcasesketch.touch-use-pan-zoom-graph-canvas-a-locked-canvas-ignores-touch-and-leaves-the-page-to-scroll
+    spec_node_id: testing.testcasesketch
+    type: testcasesketch
+    layer_id: testing
+    name: "touch: usePanZoom > GraphCanvas > a locked canvas ignores touch and leaves the page to scroll"
+    attributes:
+      status: automated
+    source_reference:
+      provenance: extracted
+      locations:
+        - file: tests/pan-zoom.spec.ts
+          symbol: "touch: usePanZoom > GraphCanvas > a locked canvas ignores touch and leaves the page to scroll"
+    metadata:
+      created_at: 2026-12-01T17:49:20.522Z
+      updated_at: 2026-12-01T17:49:20.522Z
+      version: 1
+  timestamp: 2026-12-01T17:49:20.620Z
+  sequenceNumber: 12
+- type: relationship-add
+  elementId: application.applicationfunction.pinch-zoom::realizes::application.applicationservice.interactive-graph-rendering
+  layerName: application
+  after:
+    source: application.applicationfunction.pinch-zoom
+    target: application.applicationservice.interactive-graph-rendering
+    predicate: realizes
+    layer: application
+    category: structural
+  timestamp: 2026-12-01T17:49:20.620Z
+  sequenceNumber: 13
+- type: relationship-add
+  elementId: application.applicationcomponent.heimdall-ui-library-module::assigned-to::application.applicationfunction.pinch-zoom
+  layerName: application
+  after:
+    source: application.applicationcomponent.heimdall-ui-library-module
+    target: application.applicationfunction.pinch-zoom
+    predicate: assigned-to
+    layer: application
+    category: structural
+  timestamp: 2026-12-01T17:49:20.620Z
+  sequenceNumber: 14
+- type: relationship-add
+  elementId: application.applicationfunction.pan-and-zoom-viewport-control::depends-on::application.applicationfunction.pinch-zoom
+  layerName: application
+  after:
+    source: application.applicationfunction.pan-and-zoom-viewport-control
+    target: application.applicationfunction.pinch-zoom
+    predicate: depends-on
+    layer: application
+    category: structural
+  timestamp: 2026-12-01T17:49:20.620Z
+  sequenceNumber: 15
+- type: relationship-add
+  elementId: testing.testcoveragemodel.heimdall-ui-test-coverage::composes::testing.testcoveragetarget.pinch-zoom
+  layerName: testing
+  after:
+    source: testing.testcoveragemodel.heimdall-ui-test-coverage
+    target: testing.testcoveragetarget.pinch-zoom
+    predicate: composes
+    layer: testing
+    category: structural
+  timestamp: 2026-12-01T17:49:20.620Z
+  sequenceNumber: 16
+- type: relationship-add
+  elementId: testing.testcoveragemodel.heimdall-graph-layout-test-coverage::composes::testing.testcoveragetarget.pinch-zoom
+  layerName: testing
+  after:
+    source: testing.testcoveragemodel.heimdall-graph-layout-test-coverage
+    target: testing.testcoveragetarget.pinch-zoom
+    predicate: composes
+    layer: testing
+    category: structural
+  timestamp: 2026-12-01T17:49:20.620Z
+  sequenceNumber: 17
+- type: relationship-add
+  elementId: testing.testcoveragetarget.pinch-zoom::covers::application.applicationservice.pan-and-zoom-hook
+  layerName: testing
+  after:
+    source: testing.testcoveragetarget.pinch-zoom
+    target: application.applicationservice.pan-and-zoom-hook
+    predicate: covers
+    layer: testing
+    targetLayer: application
+    category: structural
+  timestamp: 2026-12-01T17:49:20.620Z
+  sequenceNumber: 18
+- type: relationship-add
+  elementId: testing.testcoveragetarget.pan-and-zoom::covers::ux.librarycomponent.branch-map
+  layerName: testing
+  after:
+    source: testing.testcoveragetarget.pan-and-zoom
+    target: ux.librarycomponent.branch-map
+    predicate: covers
+    layer: testing
+    targetLayer: ux
+    category: structural
+  timestamp: 2026-12-01T17:49:20.620Z
+  sequenceNumber: 19
+- type: relationship-add
+  elementId: testing.testcoveragetarget.pan-and-zoom::composes::testing.testcasesketch.touch-use-pan-zoom-branch-map-one-finger-pans-the-map
+  layerName: testing
+  after:
+    source: testing.testcoveragetarget.pan-and-zoom
+    target: testing.testcasesketch.touch-use-pan-zoom-branch-map-one-finger-pans-the-map
+    predicate: composes
+    layer: testing
+    category: structural
+  timestamp: 2026-12-01T17:49:20.620Z
+  sequenceNumber: 20
+- type: relationship-add
+  elementId: testing.testcoveragetarget.pan-and-zoom::composes::testing.testcasesketch.touch-use-pan-zoom-branch-map-two-fingers-pinch-zoom-about-their-centre-and-pan-with-it
+  layerName: testing
+  after:
+    source: testing.testcoveragetarget.pan-and-zoom
+    target: testing.testcasesketch.touch-use-pan-zoom-branch-map-two-fingers-pinch-zoom-about-their-centre-and-pan-with-it
+    predicate: composes
+    layer: testing
+    category: structural
+  timestamp: 2026-12-01T17:49:20.620Z
+  sequenceNumber: 21
+- type: relationship-add
+  elementId: testing.testcoveragetarget.pan-and-zoom::composes::testing.testcasesketch.touch-use-pan-zoom-branch-map-a-pinch-stops-at-the-maximum-zoom
+  layerName: testing
+  after:
+    source: testing.testcoveragetarget.pan-and-zoom
+    target: testing.testcasesketch.touch-use-pan-zoom-branch-map-a-pinch-stops-at-the-maximum-zoom
+    predicate: composes
+    layer: testing
+    category: structural
+  timestamp: 2026-12-01T17:49:20.620Z
+  sequenceNumber: 22
+- type: relationship-add
+  elementId: testing.testcoveragetarget.pan-and-zoom::composes::testing.testcasesketch.touch-use-pan-zoom-branch-map-lifting-one-finger-of-a-pinch-carries-on-as-a-pan
+  layerName: testing
+  after:
+    source: testing.testcoveragetarget.pan-and-zoom
+    target: testing.testcasesketch.touch-use-pan-zoom-branch-map-lifting-one-finger-of-a-pinch-carries-on-as-a-pan
+    predicate: composes
+    layer: testing
+    category: structural
+  timestamp: 2026-12-01T17:49:20.620Z
+  sequenceNumber: 23
+- type: relationship-add
+  elementId: testing.testcoveragetarget.pan-and-zoom::composes::testing.testcasesketch.touch-use-pan-zoom-branch-map-tapping-a-station-still-selects-it
+  layerName: testing
+  after:
+    source: testing.testcoveragetarget.pan-and-zoom
+    target: testing.testcasesketch.touch-use-pan-zoom-branch-map-tapping-a-station-still-selects-it
+    predicate: composes
+    layer: testing
+    category: structural
+  timestamp: 2026-12-01T17:49:20.620Z
+  sequenceNumber: 24
+- type: relationship-add
+  elementId: testing.testcoveragetarget.pan-and-zoom::composes::testing.testcasesketch.touch-use-pan-zoom-branch-map-the-map-takes-touch-while-unlocked
+  layerName: testing
+  after:
+    source: testing.testcoveragetarget.pan-and-zoom
+    target: testing.testcasesketch.touch-use-pan-zoom-branch-map-the-map-takes-touch-while-unlocked
+    predicate: composes
+    layer: testing
+    category: structural
+  timestamp: 2026-12-01T17:49:20.620Z
+  sequenceNumber: 25
+- type: relationship-add
+  elementId: testing.testcoveragetarget.pan-and-zoom::composes::testing.testcasesketch.touch-use-pan-zoom-graph-canvas-one-finger-pans-and-two-fingers-pinch
+  layerName: testing
+  after:
+    source: testing.testcoveragetarget.pan-and-zoom
+    target: testing.testcasesketch.touch-use-pan-zoom-graph-canvas-one-finger-pans-and-two-fingers-pinch
+    predicate: composes
+    layer: testing
+    category: structural
+  timestamp: 2026-12-01T17:49:20.620Z
+  sequenceNumber: 26
+- type: relationship-add
+  elementId: testing.testcoveragetarget.pan-and-zoom::composes::testing.testcasesketch.touch-use-pan-zoom-graph-canvas-a-locked-canvas-ignores-touch-and-leaves-the-page-to-scroll
+  layerName: testing
+  after:
+    source: testing.testcoveragetarget.pan-and-zoom
+    target: testing.testcasesketch.touch-use-pan-zoom-graph-canvas-a-locked-canvas-ignores-touch-and-leaves-the-page-to-scroll
+    predicate: composes
+    layer: testing
+    category: structural
+  timestamp: 2026-12-01T17:49:20.620Z
+  sequenceNumber: 27
+- type: relationship-add
+  elementId: testing.testcasesketch.touch-use-pan-zoom-branch-map-one-finger-pans-the-map::tests::application.applicationfunction.pan-and-zoom-viewport-control
+  layerName: testing
+  after:
+    source: testing.testcasesketch.touch-use-pan-zoom-branch-map-one-finger-pans-the-map
+    target: application.applicationfunction.pan-and-zoom-viewport-control
+    predicate: tests
+    layer: testing
+    targetLayer: application
+    category: structural
+  timestamp: 2026-12-01T17:49:20.620Z
+  sequenceNumber: 28
+- type: relationship-add
+  elementId: testing.testcasesketch.touch-use-pan-zoom-branch-map-two-fingers-pinch-zoom-about-their-centre-and-pan-with-it::tests::application.applicationfunction.pan-and-zoom-viewport-control
+  layerName: testing
+  after:
+    source: testing.testcasesketch.touch-use-pan-zoom-branch-map-two-fingers-pinch-zoom-about-their-centre-and-pan-with-it
+    target: application.applicationfunction.pan-and-zoom-viewport-control
+    predicate: tests
+    layer: testing
+    targetLayer: application
+    category: structural
+  timestamp: 2026-12-01T17:49:20.620Z
+  sequenceNumber: 29
+- type: relationship-add
+  elementId: testing.testcasesketch.touch-use-pan-zoom-branch-map-a-pinch-stops-at-the-maximum-zoom::tests::application.applicationfunction.pan-and-zoom-viewport-control
+  layerName: testing
+  after:
+    source: testing.testcasesketch.touch-use-pan-zoom-branch-map-a-pinch-stops-at-the-maximum-zoom
+    target: application.applicationfunction.pan-and-zoom-viewport-control
+    predicate: tests
+    layer: testing
+    targetLayer: application
+    category: structural
+  timestamp: 2026-12-01T17:49:20.620Z
+  sequenceNumber: 30
+- type: relationship-add
+  elementId: testing.testcasesketch.touch-use-pan-zoom-branch-map-lifting-one-finger-of-a-pinch-carries-on-as-a-pan::tests::application.applicationfunction.pan-and-zoom-viewport-control
+  layerName: testing
+  after:
+    source: testing.testcasesketch.touch-use-pan-zoom-branch-map-lifting-one-finger-of-a-pinch-carries-on-as-a-pan
+    target: application.applicationfunction.pan-and-zoom-viewport-control
+    predicate: tests
+    layer: testing
+    targetLayer: application
+    category: structural
+  timestamp: 2026-12-01T17:49:20.620Z
+  sequenceNumber: 31
+- type: relationship-add
+  elementId: testing.testcasesketch.touch-use-pan-zoom-branch-map-tapping-a-station-still-selects-it::tests::ux.librarycomponent.branch-map
+  layerName: testing
+  after:
+    source: testing.testcasesketch.touch-use-pan-zoom-branch-map-tapping-a-station-still-selects-it
+    target: ux.librarycomponent.branch-map
+    predicate: tests
+    layer: testing
+    targetLayer: ux
+    category: structural
+  timestamp: 2026-12-01T17:49:20.620Z
+  sequenceNumber: 32
+- type: relationship-add
+  elementId: testing.testcasesketch.touch-use-pan-zoom-branch-map-the-map-takes-touch-while-unlocked::tests::application.applicationfunction.pan-and-zoom-viewport-control
+  layerName: testing
+  after:
+    source: testing.testcasesketch.touch-use-pan-zoom-branch-map-the-map-takes-touch-while-unlocked
+    target: application.applicationfunction.pan-and-zoom-viewport-control
+    predicate: tests
+    layer: testing
+    targetLayer: application
+    category: structural
+  timestamp: 2026-12-01T17:49:20.620Z
+  sequenceNumber: 33
+- type: relationship-add
+  elementId: testing.testcasesketch.touch-use-pan-zoom-graph-canvas-one-finger-pans-and-two-fingers-pinch::tests::application.applicationfunction.pan-and-zoom-viewport-control
+  layerName: testing
+  after:
+    source: testing.testcasesketch.touch-use-pan-zoom-graph-canvas-one-finger-pans-and-two-fingers-pinch
+    target: application.applicationfunction.pan-and-zoom-viewport-control
+    predicate: tests
+    layer: testing
+    targetLayer: application
+    category: structural
+  timestamp: 2026-12-01T17:49:20.620Z
+  sequenceNumber: 34
+- type: relationship-add
+  elementId: testing.testcasesketch.touch-use-pan-zoom-graph-canvas-a-locked-canvas-ignores-touch-and-leaves-the-page-to-scroll::tests::application.applicationfunction.pan-and-zoom-viewport-control
+  layerName: testing
+  after:
+    source: testing.testcasesketch.touch-use-pan-zoom-graph-canvas-a-locked-canvas-ignores-touch-and-leaves-the-page-to-scroll
+    target: application.applicationfunction.pan-and-zoom-viewport-control
+    predicate: tests
+    layer: testing
+    targetLayer: application
+    category: structural
+  timestamp: 2026-12-01T17:49:20.620Z
+  sequenceNumber: 35

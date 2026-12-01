@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
+import { distance, midpoint, pinchViewport, type PinchStart } from '../utils/pinchZoom'
 import { decayVelocity, glideHasSettled, pruneSamples, releaseVelocity, type PointerSample } from '../utils/panInertia'
 
 export interface UsePanZoomOptions {
@@ -21,7 +22,9 @@ export interface UsePanZoomOptions {
    * listener, which can genuinely suppress the browser default.
    */
   containerRef: React.RefObject<HTMLElement>
-  /** Freezes wheel-zoom, drag-to-pan, and the keyboard zoom/pan shortcuts. Doesn't affect
+  /** Freezes wheel-zoom, drag-to-pan, touch pan and pinch, and the keyboard zoom/pan shortcuts.
+   *  While locked the container also stops claiming touch (`touch-action` returns to scrolling
+   *  and page pinch-zoom), so a locked map sits in a page that still scrolls by touch. Doesn't affect
    *  imperative calls (zoomTo/panTo/reset) — those are deliberate actions, not the accidental
    *  scroll/drag input this is meant to guard against. Default false. */
   locked?: boolean
@@ -133,7 +136,12 @@ export function usePanZoom({
   const dragRef = useRef<{ x: number; y: number; panX: number; panY: number; samples: PointerSample[] } | null>(null)
   const listenersAttachedRef = useRef(false)
   const handlePointerMoveRef = useRef<(e: PointerEvent) => void>()
-  const handlePointerUpRef = useRef<() => void>()
+  const handlePointerUpRef = useRef<(e: PointerEvent) => void>()
+  // Touch: the fingers currently down (client px), and the pinch baseline while two or more are.
+  // One finger pans through dragRef like the mouse; a second finger drops the drag for a pinch,
+  // and lifting back to one finger resumes the drag from where that finger is.
+  const touchPointsRef = useRef(new Map<number, { x: number; y: number }>())
+  const pinchRef = useRef<PinchStart | null>(null)
   // Wheel and keyboard input write zoomRef/panRef at event time and share one rAF that flushes
   // the refs to state: whichever fires first schedules it, and the flush picks up everything
   // written since, so no input source can cancel another's pending update. The drag rAF is
@@ -208,14 +216,15 @@ export function usePanZoom({
     handlePointerMoveRef.current?.(e)
   }, [])
 
-  const stableHandlePointerUp = useCallback(() => {
-    handlePointerUpRef.current?.()
+  const stableHandlePointerUp = useCallback((e: PointerEvent) => {
+    handlePointerUpRef.current?.(e)
   }, [])
 
   const attachListeners = useCallback(() => {
     if (listenersAttachedRef.current) return
     document.addEventListener('pointermove', stableHandlePointerMove)
     document.addEventListener('pointerup', stableHandlePointerUp)
+    document.addEventListener('pointercancel', stableHandlePointerUp)
     listenersAttachedRef.current = true
   }, [stableHandlePointerMove, stableHandlePointerUp])
 
@@ -223,10 +232,64 @@ export function usePanZoom({
     if (!listenersAttachedRef.current) return
     document.removeEventListener('pointermove', stableHandlePointerMove)
     document.removeEventListener('pointerup', stableHandlePointerUp)
+    document.removeEventListener('pointercancel', stableHandlePointerUp)
     listenersAttachedRef.current = false
   }, [stableHandlePointerMove, stableHandlePointerUp])
 
+  // Rebases the pinch on the first two fingers as they are now, against the current viewport.
+  const startPinch = useCallback(() => {
+    const container = containerRef.current
+    const [a, b] = [...touchPointsRef.current.values()]
+    if (!container || !a || !b) return
+    const rect = container.getBoundingClientRect()
+    const pa = { x: a.x - rect.left, y: a.y - rect.top }
+    const pb = { x: b.x - rect.left, y: b.y - rect.top }
+    pinchRef.current = {
+      centre: midpoint(pa, pb),
+      distance: distance(pa, pb),
+      zoom: zoomRef.current,
+      pan: { ...panRef.current },
+    }
+  }, [containerRef])
+
+  // A second finger turns the drag into a pinch.
+  const beginPinch = useCallback(() => {
+    dragRef.current = null
+    if (dragRafRef.current !== null) {
+      cancelAnimationFrame(dragRafRef.current)
+      dragRafRef.current = null
+    }
+    startPinch()
+  }, [startPinch])
+
+  const applyPinch = useCallback(() => {
+    const start = pinchRef.current
+    const container = containerRef.current
+    const [a, b] = [...touchPointsRef.current.values()]
+    if (!start || !container || !a || !b) return
+    const rect = container.getBoundingClientRect()
+    const pa = { x: a.x - rect.left, y: a.y - rect.top }
+    const pb = { x: b.x - rect.left, y: b.y - rect.top }
+    const next = pinchViewport(start, midpoint(pa, pb), distance(pa, pb), minZoom, maxZoom)
+    // zoomRef first: clampPan scales the bounds by it.
+    zoomRef.current = next.zoom
+    panRef.current = clampPan(next.pan.x, next.pan.y)
+    scheduleFlush()
+    reportGesture('change')
+  }, [containerRef, minZoom, maxZoom, clampPan, scheduleFlush, reportGesture])
+
   const handlePointerMove = useCallback((e: PointerEvent) => {
+    if (e.pointerType === 'touch') {
+      // Only fingers that went down on the map count; one on a node (a node drag) is not ours.
+      const finger = touchPointsRef.current.get(e.pointerId)
+      if (!finger) return
+      finger.x = e.clientX
+      finger.y = e.clientY
+      if (pinchRef.current) {
+        applyPinch()
+        return
+      }
+    }
     if (!dragRef.current) return
 
     const now = performance.now()
@@ -250,9 +313,34 @@ export function usePanZoom({
       dragRafRef.current = null
       reportGesture('change')
     })
-  }, [clampPan, commitPan, reportGesture])
+  }, [applyPinch, clampPan, commitPan, reportGesture])
 
-  const handlePointerUp = useCallback(() => {
+  const handlePointerUp = useCallback((e: PointerEvent) => {
+    if (e.pointerType === 'touch') {
+      if (!touchPointsRef.current.delete(e.pointerId)) return
+      if (pinchRef.current) {
+        const fingers = [...touchPointsRef.current.values()]
+        if (fingers.length >= 2) {
+          startPinch()
+          return
+        }
+        pinchRef.current = null
+        if (fingers.length === 1) {
+          // Back to one finger: pan on from where it is, with no jump.
+          dragRef.current = {
+            x: fingers[0].x,
+            y: fingers[0].y,
+            panX: panRef.current.x,
+            panY: panRef.current.y,
+            samples: [{ x: fingers[0].x, y: fingers[0].y, t: performance.now() }],
+          }
+          return
+        }
+        detachListeners()
+        reportGesture('end')
+        return
+      }
+    }
     if (!dragRef.current) {
       detachListeners()
       return
@@ -300,11 +388,21 @@ export function usePanZoom({
     }
 
     inertiaRafRef.current = requestAnimationFrame(animate)
-  }, [detachListeners, clampPan, commitPan, reportGesture])
+  }, [detachListeners, clampPan, commitPan, reportGesture, startPinch])
 
   const handlePointerDown = useCallback((e: React.PointerEvent<HTMLElement>) => {
     if (lockedRef.current) return
     cancelInertia()
+
+    if (e.pointerType === 'touch') {
+      if (touchPointsRef.current.has(e.pointerId)) return
+      touchPointsRef.current.set(e.pointerId, { x: e.clientX, y: e.clientY })
+      if (touchPointsRef.current.size >= 2) {
+        beginPinch()
+        attachListeners()
+        return
+      }
+    }
 
     dragRef.current = {
       x: e.clientX,
@@ -315,7 +413,40 @@ export function usePanZoom({
     }
     attachListeners()
     reportGesture('start')
-  }, [attachListeners, cancelInertia, reportGesture])
+  }, [attachListeners, beginPinch, cancelInertia, reportGesture])
+
+  // A second finger can land on a node, which swallows the pointerdown before it reaches the
+  // component's handler. This native listener sees every touch on the container first, and only
+  // acts once a finger is already down on the map, so a lone touch on a node still belongs to
+  // the node.
+  const handleSecondFinger = useCallback((e: PointerEvent) => {
+    if (e.pointerType !== 'touch' || lockedRef.current) return
+    const fingers = touchPointsRef.current
+    if (fingers.size === 0 || fingers.has(e.pointerId)) return
+    cancelInertia()
+    fingers.set(e.pointerId, { x: e.clientX, y: e.clientY })
+    beginPinch()
+    attachListeners()
+  }, [attachListeners, beginPinch, cancelInertia])
+
+  useEffect(() => {
+    const container = containerRef.current
+    if (!container) return
+    container.addEventListener('pointerdown', handleSecondFinger)
+    return () => container.removeEventListener('pointerdown', handleSecondFinger)
+  }, [containerRef, handleSecondFinger])
+
+  // The container owns touch while unlocked, so the browser doesn't scroll or zoom the page
+  // under a pan or pinch. Locked, it hands touch back: one finger scrolls the page, two pinch it.
+  // Set inline so it wins over a stylesheet's touch-action: none on the component.
+  useEffect(() => {
+    const container = containerRef.current
+    if (!container) return
+    container.style.touchAction = locked ? 'pan-x pan-y pinch-zoom' : 'none'
+    return () => {
+      container.style.touchAction = ''
+    }
+  }, [containerRef, locked])
 
   // Keep refs in sync with the current implementations
   useEffect(() => {
