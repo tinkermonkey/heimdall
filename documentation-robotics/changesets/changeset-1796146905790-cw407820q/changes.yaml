@@ -1,0 +1,525 @@
+- type: add
+  elementId: application.applicationfunction.branch-map-link-routing
+  layerName: application
+  after:
+    id: 66f0351a-42fc-4275-ae8b-b50512d40183
+    path: application.applicationfunction.branch-map-link-routing
+    spec_node_id: application.applicationfunction
+    type: applicationfunction
+    layer_id: application
+    name: Branch Map Link Routing
+    description: "routeLink() in src/utils/branchMap/links.ts: a link between two groups as an orthogonal polyline that leaves its start and reaches its end vertically and keeps clear of every label box (station and line names, group headers). A* over the candidate columns (the lanes of both end groups and the gutters between groups) and rows (just above and below each label), with bends costed so the straightest clear route wins; null when the ends are walled in. linkLabelPoint() puts a link's label at the middle of its longest horizontal stretch (#446)."
+    source_reference:
+      provenance: manual
+      locations:
+        - file: src/utils/branchMap/links.ts
+          symbol: routeLink
+    metadata:
+      created_at: 2026-12-01T17:42:15.543Z
+      updated_at: 2026-12-01T17:42:15.543Z
+      version: 1
+  timestamp: 2026-12-01T17:42:15.674Z
+  sequenceNumber: 0
+- type: add
+  elementId: application.applicationfunction.branch-map-group-header
+  layerName: application
+  after:
+    id: 97a2a5bb-8688-411f-acab-185e06d707a5
+    path: application.applicationfunction.branch-map-group-header
+    spec_node_id: application.applicationfunction
+    type: applicationfunction
+    layer_id: application
+    name: Branch Map Group Header
+    description: "src/utils/branchMap/header.ts: a group header's eyebrow line, decided once for placement and the view. branchMapGroupMeta() words the counts (lines, stops, decisions, blocked, bundled), branchMapGroupToggle() offers expand for bundled lines and collapse for expanded ones, branchMapMetaWidth() measures the monospace meta line with its toggle so a column is at least that wide (#447), and branchMapGroupOfId() reads which group an expanded id (group, more:<group>, bundle:<group>:...) belongs to."
+    source_reference:
+      provenance: manual
+      locations:
+        - file: src/utils/branchMap/header.ts
+          symbol: branchMapGroupMeta
+    metadata:
+      created_at: 2026-12-01T17:42:15.543Z
+      updated_at: 2026-12-01T17:42:15.543Z
+      version: 1
+  timestamp: 2026-12-01T17:42:15.674Z
+  sequenceNumber: 1
+- type: add
+  elementId: testing.testcoveragetarget.branch-map-link-tests
+  layerName: testing
+  after:
+    id: 92ce06e2-8d57-4758-9f93-390ab8cef8ff
+    path: testing.testcoveragetarget.branch-map-link-tests
+    spec_node_id: testing.testcoveragetarget
+    type: testcoveragetarget
+    layer_id: testing
+    name: Branch Map Link Tests
+    description: "Vitest unit tests src/utils/__tests__/branchMapLinks.test.ts: routeLink on small worlds (straight, around a box, arching over the top, walled in), every link route in the sample, the gate-link fixture and the House data clear of labels, and the group header's meta line, toggle and column width."
+    attributes:
+      targetType: application-component
+      priority: medium
+    source_reference:
+      provenance: manual
+      locations:
+        - file: src/utils/__tests__/branchMapLinks.test.ts
+    metadata:
+      created_at: 2026-12-01T17:42:15.543Z
+      updated_at: 2026-12-01T17:42:15.543Z
+      version: 1
+  timestamp: 2026-12-01T17:42:15.674Z
+  sequenceNumber: 2
+- type: add
+  elementId: testing.testcasesketch.branch-map-on-house-data-visual-house-a-gate-and-the-milestone-waiting-on-it-in-the-next-project
+  layerName: testing
+  after:
+    id: 1070c559-6029-4895-b70a-b97045479593
+    path: testing.testcasesketch.branch-map-on-house-data-visual-house-a-gate-and-the-milestone-waiting-on-it-in-the-next-project
+    spec_node_id: testing.testcasesketch
+    type: testcasesketch
+    layer_id: testing
+    name: "BranchMap on House data: visual > House: a gate and the milestone waiting on it in the next project"
+    attributes:
+      status: automated
+    source_reference:
+      provenance: extracted
+      locations:
+        - file: tests/branch-map.spec.ts
+          symbol: "BranchMap on House data: visual > House: a gate and the milestone waiting on it in the next project"
+    metadata:
+      created_at: 2026-12-01T17:42:15.543Z
+      updated_at: 2026-12-01T17:42:15.543Z
+      version: 1
+  timestamp: 2026-12-01T17:42:15.674Z
+  sequenceNumber: 3
+- type: add
+  elementId: testing.testcasesketch.branch-map-defect-cases-visual-narrow-groups-side-by-side-keep-their-meta-lines-apart
+  layerName: testing
+  after:
+    id: e977c4b0-fbf6-4868-ab17-5ad8832340a8
+    path: testing.testcasesketch.branch-map-defect-cases-visual-narrow-groups-side-by-side-keep-their-meta-lines-apart
+    spec_node_id: testing.testcasesketch
+    type: testcasesketch
+    layer_id: testing
+    name: "BranchMap defect cases: visual > narrow groups side by side keep their meta lines apart"
+    attributes:
+      status: automated
+    source_reference:
+      provenance: extracted
+      locations:
+        - file: tests/branch-map.spec.ts
+          symbol: "BranchMap defect cases: visual > narrow groups side by side keep their meta lines apart"
+    metadata:
+      created_at: 2026-12-01T17:42:15.544Z
+      updated_at: 2026-12-01T17:42:15.544Z
+      version: 1
+  timestamp: 2026-12-01T17:42:15.674Z
+  sequenceNumber: 4
+- type: add
+  elementId: testing.testcasesketch.branch-map-defect-cases-visual-a-dependency-link-leaves-a-gate-clear-of-the-station-labels
+  layerName: testing
+  after:
+    id: 7daee17c-0214-4e3c-9fa1-f94c2da7bccf
+    path: testing.testcasesketch.branch-map-defect-cases-visual-a-dependency-link-leaves-a-gate-clear-of-the-station-labels
+    spec_node_id: testing.testcasesketch
+    type: testcasesketch
+    layer_id: testing
+    name: "BranchMap defect cases: visual > a dependency link leaves a gate clear of the station labels"
+    attributes:
+      status: automated
+    source_reference:
+      provenance: extracted
+      locations:
+        - file: tests/branch-map.spec.ts
+          symbol: "BranchMap defect cases: visual > a dependency link leaves a gate clear of the station labels"
+    metadata:
+      created_at: 2026-12-01T17:42:15.544Z
+      updated_at: 2026-12-01T17:42:15.544Z
+      version: 1
+  timestamp: 2026-12-01T17:42:15.674Z
+  sequenceNumber: 5
+- type: relationship-add
+  elementId: application.applicationfunction.branch-map-link-routing::realizes::application.applicationservice.branch-map-layout
+  layerName: application
+  after:
+    source: application.applicationfunction.branch-map-link-routing
+    target: application.applicationservice.branch-map-layout
+    predicate: realizes
+    layer: application
+    category: structural
+  timestamp: 2026-12-01T17:42:15.674Z
+  sequenceNumber: 6
+- type: relationship-add
+  elementId: application.applicationfunction.branch-map-link-routing::satisfies::motivation.requirement.layout-output-is-deterministic-for-a-given-input
+  layerName: application
+  after:
+    source: application.applicationfunction.branch-map-link-routing
+    target: motivation.requirement.layout-output-is-deterministic-for-a-given-input
+    predicate: satisfies
+    layer: application
+    targetLayer: motivation
+    category: structural
+  timestamp: 2026-12-01T17:42:15.674Z
+  sequenceNumber: 7
+- type: relationship-add
+  elementId: application.applicationfunction.branch-map-link-routing::satisfies::motivation.requirement.branch-map-labels-sit-beside-their-stations-without-overlap
+  layerName: application
+  after:
+    source: application.applicationfunction.branch-map-link-routing
+    target: motivation.requirement.branch-map-labels-sit-beside-their-stations-without-overlap
+    predicate: satisfies
+    layer: application
+    targetLayer: motivation
+    category: structural
+  timestamp: 2026-12-01T17:42:15.674Z
+  sequenceNumber: 8
+- type: relationship-add
+  elementId: application.applicationfunction.branch-map-routing::depends-on::application.applicationfunction.branch-map-link-routing
+  layerName: application
+  after:
+    source: application.applicationfunction.branch-map-routing
+    target: application.applicationfunction.branch-map-link-routing
+    predicate: depends-on
+    layer: application
+    category: structural
+  timestamp: 2026-12-01T17:42:15.674Z
+  sequenceNumber: 9
+- type: relationship-add
+  elementId: application.applicationfunction.branch-map-group-header::realizes::application.applicationservice.branch-map-layout
+  layerName: application
+  after:
+    source: application.applicationfunction.branch-map-group-header
+    target: application.applicationservice.branch-map-layout
+    predicate: realizes
+    layer: application
+    category: structural
+  timestamp: 2026-12-01T17:42:15.674Z
+  sequenceNumber: 10
+- type: relationship-add
+  elementId: application.applicationfunction.branch-map-placement::depends-on::application.applicationfunction.branch-map-group-header
+  layerName: application
+  after:
+    source: application.applicationfunction.branch-map-placement
+    target: application.applicationfunction.branch-map-group-header
+    predicate: depends-on
+    layer: application
+    category: structural
+  timestamp: 2026-12-01T17:42:15.674Z
+  sequenceNumber: 11
+- type: relationship-add
+  elementId: application.applicationcomponent.heimdall-ui-library-module::assigned-to::application.applicationfunction.branch-map-link-routing
+  layerName: application
+  after:
+    source: application.applicationcomponent.heimdall-ui-library-module
+    target: application.applicationfunction.branch-map-link-routing
+    predicate: assigned-to
+    layer: application
+    category: structural
+  timestamp: 2026-12-01T17:42:15.674Z
+  sequenceNumber: 12
+- type: relationship-add
+  elementId: application.applicationcomponent.heimdall-ui-library-module::assigned-to::application.applicationfunction.branch-map-group-header
+  layerName: application
+  after:
+    source: application.applicationcomponent.heimdall-ui-library-module
+    target: application.applicationfunction.branch-map-group-header
+    predicate: assigned-to
+    layer: application
+    category: structural
+  timestamp: 2026-12-01T17:42:15.674Z
+  sequenceNumber: 13
+- type: relationship-add
+  elementId: testing.testcoveragemodel.heimdall-ui-test-coverage::composes::testing.testcoveragetarget.branch-map-link-tests
+  layerName: testing
+  after:
+    source: testing.testcoveragemodel.heimdall-ui-test-coverage
+    target: testing.testcoveragetarget.branch-map-link-tests
+    predicate: composes
+    layer: testing
+    category: structural
+  timestamp: 2026-12-01T17:42:15.674Z
+  sequenceNumber: 14
+- type: relationship-add
+  elementId: testing.testcoveragetarget.branch-map-link-tests::covers::application.applicationfunction.branch-map-link-routing
+  layerName: testing
+  after:
+    source: testing.testcoveragetarget.branch-map-link-tests
+    target: application.applicationfunction.branch-map-link-routing
+    predicate: covers
+    layer: testing
+    targetLayer: application
+    category: structural
+  timestamp: 2026-12-01T17:42:15.674Z
+  sequenceNumber: 15
+- type: relationship-add
+  elementId: testing.testcoveragetarget.branch-map-link-tests::covers::application.applicationfunction.branch-map-group-header
+  layerName: testing
+  after:
+    source: testing.testcoveragetarget.branch-map-link-tests
+    target: application.applicationfunction.branch-map-group-header
+    predicate: covers
+    layer: testing
+    targetLayer: application
+    category: structural
+  timestamp: 2026-12-01T17:42:15.674Z
+  sequenceNumber: 16
+- type: relationship-add
+  elementId: testing.testcoveragetarget.branch-map-view::composes::testing.testcasesketch.branch-map-on-house-data-visual-house-a-gate-and-the-milestone-waiting-on-it-in-the-next-project
+  layerName: testing
+  after:
+    source: testing.testcoveragetarget.branch-map-view
+    target: testing.testcasesketch.branch-map-on-house-data-visual-house-a-gate-and-the-milestone-waiting-on-it-in-the-next-project
+    predicate: composes
+    layer: testing
+    category: structural
+  timestamp: 2026-12-01T17:42:15.674Z
+  sequenceNumber: 17
+- type: relationship-add
+  elementId: testing.testcoveragetarget.branch-map-view::composes::testing.testcasesketch.branch-map-defect-cases-visual-narrow-groups-side-by-side-keep-their-meta-lines-apart
+  layerName: testing
+  after:
+    source: testing.testcoveragetarget.branch-map-view
+    target: testing.testcasesketch.branch-map-defect-cases-visual-narrow-groups-side-by-side-keep-their-meta-lines-apart
+    predicate: composes
+    layer: testing
+    category: structural
+  timestamp: 2026-12-01T17:42:15.674Z
+  sequenceNumber: 18
+- type: relationship-add
+  elementId: testing.testcoveragetarget.branch-map-view::composes::testing.testcasesketch.branch-map-defect-cases-visual-a-dependency-link-leaves-a-gate-clear-of-the-station-labels
+  layerName: testing
+  after:
+    source: testing.testcoveragetarget.branch-map-view
+    target: testing.testcasesketch.branch-map-defect-cases-visual-a-dependency-link-leaves-a-gate-clear-of-the-station-labels
+    predicate: composes
+    layer: testing
+    category: structural
+  timestamp: 2026-12-01T17:42:15.674Z
+  sequenceNumber: 19
+- type: relationship-add
+  elementId: testing.testcasesketch.branch-map-on-house-data-visual-house-a-gate-and-the-milestone-waiting-on-it-in-the-next-project::tests::ux.librarycomponent.branch-map
+  layerName: testing
+  after:
+    source: testing.testcasesketch.branch-map-on-house-data-visual-house-a-gate-and-the-milestone-waiting-on-it-in-the-next-project
+    target: ux.librarycomponent.branch-map
+    predicate: tests
+    layer: testing
+    targetLayer: ux
+    category: structural
+  timestamp: 2026-12-01T17:42:15.674Z
+  sequenceNumber: 20
+- type: relationship-add
+  elementId: testing.testcasesketch.branch-map-defect-cases-visual-narrow-groups-side-by-side-keep-their-meta-lines-apart::tests::ux.librarycomponent.branch-map
+  layerName: testing
+  after:
+    source: testing.testcasesketch.branch-map-defect-cases-visual-narrow-groups-side-by-side-keep-their-meta-lines-apart
+    target: ux.librarycomponent.branch-map
+    predicate: tests
+    layer: testing
+    targetLayer: ux
+    category: structural
+  timestamp: 2026-12-01T17:42:15.674Z
+  sequenceNumber: 21
+- type: relationship-add
+  elementId: testing.testcasesketch.branch-map-defect-cases-visual-a-dependency-link-leaves-a-gate-clear-of-the-station-labels::tests::ux.librarycomponent.branch-map
+  layerName: testing
+  after:
+    source: testing.testcasesketch.branch-map-defect-cases-visual-a-dependency-link-leaves-a-gate-clear-of-the-station-labels
+    target: ux.librarycomponent.branch-map
+    predicate: tests
+    layer: testing
+    targetLayer: ux
+    category: structural
+  timestamp: 2026-12-01T17:42:15.674Z
+  sequenceNumber: 22
+- type: update
+  elementId: application.applicationfunction.branch-map-routing
+  layerName: application
+  before:
+    id: 71bed825-1608-4b2e-90a8-4f8dd472aef6
+    path: application.applicationfunction.branch-map-routing
+    spec_node_id: application.applicationfunction
+    type: applicationfunction
+    layer_id: application
+    name: Branch Map Routing
+    description: "routeBranchMap(): from a BranchMapLayout only, each line's polyline (fork at 45 degrees, straight run along its lane, rejoin at 45 degrees, corners rounded with polylineCurve from laneLayout.ts) with its run for ticks, how it ends (join, station, open, dead), the trunk as straight segments with per-segment width when width is on (fork takes weight off, join gives it back, a dead end never returns it), and link curves (dependency arrows between stations, arches from a provider station to a group's start). Output is BranchMapScene."
+    source_reference: &a1
+      provenance: manual
+      locations:
+        - file: src/utils/branchMap/route.ts
+          symbol: routeBranchMap
+    metadata: &a2
+      created_at: 2026-11-25T17:41:12.936Z
+      updated_at: 2026-11-25T17:41:12.936Z
+      version: 1
+  after:
+    id: 71bed825-1608-4b2e-90a8-4f8dd472aef6
+    path: application.applicationfunction.branch-map-routing
+    spec_node_id: application.applicationfunction
+    type: applicationfunction
+    layer_id: application
+    name: Branch Map Routing
+    description: "routeBranchMap(): from a BranchMapLayout only, each line's polyline (fork at 45 degrees, straight run along its lane, rejoin at 45 degrees, corners rounded with polylineCurve from laneLayout.ts) with its run for ticks, how it ends (join, station, open, dead), the trunk as straight segments with per-segment width when width is on (fork takes weight off, join gives it back, a dead end never returns it), and links (dependency arrows between stations, arches from a provider station to a group's start) routed by routeLink (links.ts) orthogonally clear of every label box and group header, with rounded corners; where no clear route exists, a plain down-across-down step. Output is BranchMapScene."
+    source_reference: *a1
+    metadata: *a2
+  timestamp: 2026-12-01T17:42:16.878Z
+  sequenceNumber: 23
+- type: update
+  elementId: application.applicationfunction.branch-map-placement
+  layerName: application
+  before:
+    id: 05923b0b-b2d5-4d23-9045-f625886d93e0
+    path: application.applicationfunction.branch-map-placement
+    spec_node_id: application.applicationfunction
+    type: applicationfunction
+    layer_id: application
+    name: Branch Map Placement
+    description: "layoutBranchMap() in src/utils/branchMap/layout.ts: validate the input (duplicate ids, dangling references and cycles go to issues, never throw), rank stations (rank.ts: dated done stations above the start marker by date; open stations below it by longest path over station.after, line from-to with a minimum span, and dependency links, solved across all groups so cross-group links point down), choose each trunk (dated done stations no live line leads to join it), bundle lines, assign rank bands with one sub-row per station per group, assign lanes by interval colouring (lanes.ts: trunk on lane 0, freed lanes reused; lines from the start leave the trunk one row apart as a staggered fan), place the labels, then pack groups left to right by their measured width. Output is BranchMapLayout: positions only."
+    source_reference: &a3
+      provenance: manual
+      locations:
+        - file: src/utils/branchMap/layout.ts
+          symbol: layoutBranchMap
+    metadata: &a4
+      created_at: 2026-11-25T17:41:12.936Z
+      updated_at: 2026-11-25T17:41:12.936Z
+      version: 1
+  after:
+    id: 05923b0b-b2d5-4d23-9045-f625886d93e0
+    path: application.applicationfunction.branch-map-placement
+    spec_node_id: application.applicationfunction
+    type: applicationfunction
+    layer_id: application
+    name: Branch Map Placement
+    description: "layoutBranchMap() in src/utils/branchMap/layout.ts: validate the input (duplicate ids, dangling references and cycles go to issues, never throw), rank stations (rank.ts: dated done stations above the start marker by date; open stations below it by longest path over station.after, line from-to with a minimum span, and dependency links, solved across all groups so cross-group links point down), choose each trunk (dated done stations no live line leads to join it), bundle lines, assign rank bands with one sub-row per station per group, assign lanes by interval colouring (lanes.ts: trunk on lane 0, freed lanes reused; lines from the start leave the trunk one row apart as a staggered fan), place the labels, then pack groups left to right by their measured width: content, name, and the header's meta line with its toggle (header.ts, #447). Output is BranchMapLayout: positions only."
+    source_reference: *a3
+    metadata: *a4
+  timestamp: 2026-12-01T17:42:16.916Z
+  sequenceNumber: 24
+- type: update
+  elementId: data-model.schemadefinition.branch-map-scene
+  layerName: data-model
+  before:
+    id: 497ba143-cec6-4aff-8a0b-45a1878e6748
+    path: data-model.schemadefinition.branch-map-scene
+    spec_node_id: data-model.schemadefinition
+    type: schemadefinition
+    layer_id: data-model
+    name: BranchMapScene
+    description: "Output of routeBranchMap: the layout plus each line's points, path, run and end, trunk segments with width and weight, and link paths with a mid point for labels."
+    attributes: &a5
+      title: BranchMapScene
+      type: object
+    source_reference: &a6
+      provenance: extracted
+      locations:
+        - file: src/utils/branchMap/types.ts
+          symbol: BranchMapScene
+    metadata: &a7
+      created_at: 2026-11-25T17:41:12.936Z
+      updated_at: 2026-11-25T17:41:12.936Z
+      version: 1
+  after:
+    id: 497ba143-cec6-4aff-8a0b-45a1878e6748
+    path: data-model.schemadefinition.branch-map-scene
+    spec_node_id: data-model.schemadefinition
+    type: schemadefinition
+    layer_id: data-model
+    name: BranchMapScene
+    description: "Output of routeBranchMap: the layout plus each line's points, path, run and end, trunk segments with width and weight, and links as BranchMapRoutedLink: points are the corners of its orthogonal route (clear of every label box), path the route with rounded corners, and mid the middle of its longest horizontal stretch, for its label."
+    attributes: *a5
+    source_reference: *a6
+    metadata: *a7
+  timestamp: 2026-12-01T17:42:16.963Z
+  sequenceNumber: 25
+- type: update
+  elementId: testing.testcoveragetarget.branch-map-view
+  layerName: testing
+  before:
+    id: cae58113-f2c2-49ef-a1ce-f1bb69a80c59
+    path: testing.testcoveragetarget.branch-map-view
+    spec_node_id: testing.testcoveragetarget
+    type: testcoveragetarget
+    layer_id: testing
+    name: Branch Map View
+    description: "Playwright spec tests/branch-map.spec.ts against ?example=branch-map: selection, keyboard, expand, and visual baselines."
+    attributes: &a8
+      targetType: ui-component
+      priority: high
+    source_reference:
+      provenance: manual
+      locations:
+        - file: tests/branch-map.spec.ts
+    metadata: &a9
+      created_at: 2026-11-25T17:41:12.937Z
+      updated_at: 2026-11-25T17:41:12.937Z
+      version: 1
+  after:
+    id: cae58113-f2c2-49ef-a1ce-f1bb69a80c59
+    path: testing.testcoveragetarget.branch-map-view
+    spec_node_id: testing.testcoveragetarget
+    type: testcoveragetarget
+    layer_id: testing
+    name: Branch Map View
+    description: "Playwright spec tests/branch-map.spec.ts against ?example=branch-map: selection, keyboard, expand, and visual baselines; and against ?example=branch-map-cases (src/test-pages/branchMap/BranchMapCasesPage.tsx on src/test-pages/fixtures/branchMapCases.ts), small fixtures that each reproduce one defect (narrow groups, #447; a gate link, #446)."
+    attributes: *a8
+    source_reference:
+      provenance: manual
+      locations:
+        - file: tests/branch-map.spec.ts
+        - file: src/test-pages/branchMap/BranchMapCasesPage.tsx
+          symbol: BranchMapCasesPage
+    metadata: *a9
+  timestamp: 2026-12-01T17:42:17.041Z
+  sequenceNumber: 26
+- type: update
+  elementId: testing.testcoveragetarget.branch-map-view
+  layerName: testing
+  before:
+    id: cae58113-f2c2-49ef-a1ce-f1bb69a80c59
+    path: testing.testcoveragetarget.branch-map-view
+    spec_node_id: testing.testcoveragetarget
+    type: testcoveragetarget
+    layer_id: testing
+    name: Branch Map View
+    description: "Playwright spec tests/branch-map.spec.ts against ?example=branch-map: selection, keyboard, expand, and visual baselines; and against ?example=branch-map-cases (src/test-pages/branchMap/BranchMapCasesPage.tsx on src/test-pages/fixtures/branchMapCases.ts), small fixtures that each reproduce one defect (narrow groups, #447; a gate link, #446)."
+    attributes: &a10
+      targetType: ui-component
+      priority: high
+    source_reference:
+      provenance: manual
+      locations:
+        - file: tests/branch-map.spec.ts
+        - file: src/test-pages/branchMap/BranchMapCasesPage.tsx
+          symbol: BranchMapCasesPage
+    metadata: &a11
+      created_at: 2026-11-25T17:41:12.937Z
+      updated_at: 2026-11-25T17:41:12.937Z
+      version: 1
+  after:
+    id: cae58113-f2c2-49ef-a1ce-f1bb69a80c59
+    path: testing.testcoveragetarget.branch-map-view
+    spec_node_id: testing.testcoveragetarget
+    type: testcoveragetarget
+    layer_id: testing
+    name: Branch Map View
+    description: "Playwright spec tests/branch-map.spec.ts against ?example=branch-map: selection, keyboard, expand, and visual baselines; and against ?example=branch-map-cases (src/test-pages/branchMap/BranchMapCasesPage.tsx on src/test-pages/fixtures/branchMapCases.ts), small fixtures that each reproduce one defect (narrow groups, #447; a gate link, #446)."
+    attributes: *a10
+    source_reference:
+      provenance: manual
+      locations:
+        - file: tests/branch-map.spec.ts
+        - file: src/test-pages/branchMap/BranchMapCasesPage.tsx
+          symbol: BranchMapCasesPage
+        - file: src/test-pages/fixtures/branchMapCases.ts
+    metadata: *a11
+  timestamp: 2026-12-01T17:42:17.097Z
+  sequenceNumber: 27
+- type: relationship-add
+  elementId: application.applicationfunction.branch-map-group-header::depends-on::application.applicationfunction.branch-map-line-bundling
+  layerName: application
+  after:
+    source: application.applicationfunction.branch-map-group-header
+    target: application.applicationfunction.branch-map-line-bundling
+    predicate: depends-on
+    layer: application
+    category: structural
+  timestamp: 2026-12-01T17:47:14.563Z
+  sequenceNumber: 28
