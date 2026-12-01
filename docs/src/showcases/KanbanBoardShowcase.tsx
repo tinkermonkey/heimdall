@@ -104,6 +104,20 @@ export function KanbanBoardShowcase() {
         </div>
       </ShowcaseSection>
 
+      <ShowcaseSection label="Read-only">
+        <div
+          style={{
+            width: '100%',
+            height: '320px',
+            border: '1px solid rgb(var(--canvas-border))',
+            borderRadius: 'var(--radius-lg)',
+            overflow: 'hidden',
+          }}
+        >
+          <KanbanBoard columns={columns.slice(0, 3)} cards={cards.slice(0, 3)} readOnly />
+        </div>
+      </ShowcaseSection>
+
       <ShowcaseSection label="With renderCard Escape Hatch">
         <div
           style={{
@@ -194,8 +208,17 @@ export function KanbanBoardShowcase() {
           <PropRow
             name="onMoveCard"
             type="(cardId, toColumnId, index) => void"
-            description="Fired when card is moved via pointer drag or keyboard; single callback for both"
-            required
+            description="Fired when card is moved via pointer drag or keyboard; single callback for both. Omit it for a read-only board"
+          />
+          <PropRow
+            name="readOnly"
+            type="boolean"
+            description="Disables dragging and keyboard moves; cards can still be selected. Implied when onMoveCard is omitted"
+          />
+          <PropRow
+            name="emptyLabel"
+            type="string"
+            description="Text for an empty column. Defaults to 'Drop cards here', or 'No cards' when read-only"
           />
           <PropRow
             name="selectedId"

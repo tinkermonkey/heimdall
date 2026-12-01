@@ -744,6 +744,7 @@ import { ProgressBar, type ProgressBarColor } from '@tinkermonkey/heimdall-ui'
 | `color` | `ProgressBarColor` | `'emerald'` | `StatusColor` name for the fill |
 | `height` | `number` | `6` | Bar height in px |
 | `label` | `string` | — | `aria-label` |
+| `showLabel` | `boolean` | `false` | Also draws `label` above the bar as a mono eyebrow; `...divProps` still land on the bar itself |
 | `...divProps` | | | Remaining props spread onto the root `<div>` |
 
 ### Usage

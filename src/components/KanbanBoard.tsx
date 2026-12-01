@@ -31,8 +31,14 @@ export interface KanbanBoardProps extends React.HTMLAttributes<HTMLDivElement> {
   selectedId?: string
   onSelectCard?: (cardId: string) => void
   /** Called when a card is dropped or moved with the keyboard. `index` is the card's final
-   *  position in `toColumnId` once it has been removed from its old place, for every input method. */
-  onMoveCard: (cardId: string, toColumnId: string, index: number) => void
+   *  position in `toColumnId` once it has been removed from its old place, for every input method.
+   *  Optional: a board without it is read-only, the same as `readOnly`. */
+  onMoveCard?: (cardId: string, toColumnId: string, index: number) => void
+  /** Disables dragging and keyboard moves; cards can still be selected. Implied when `onMoveCard`
+   *  is omitted, so the board never offers a move it cannot complete. */
+  readOnly?: boolean
+  /** Text for an empty column. Defaults to "Drop cards here", or "No cards" when the board is read-only. */
+  emptyLabel?: string
   renderCard?: (card: KanbanCard, isSelected: boolean) => React.ReactNode
 }
 
@@ -121,6 +127,7 @@ const KanbanColumnComponent = ({
   insertionIndex,
   onCardPointerDown,
   onCardKeyDown,
+  emptyLabel,
 }: {
   column: KanbanColumn
   cards: KanbanCard[]
@@ -131,6 +138,7 @@ const KanbanColumnComponent = ({
   insertionIndex?: number
   onCardPointerDown: (e: React.PointerEvent<HTMLDivElement>, cardId: string) => void
   onCardKeyDown: (e: React.KeyboardEvent<HTMLDivElement>, cardId: string) => void
+  emptyLabel: string
 }) => {
   const scrollContainerRef = useRef<HTMLDivElement>(null)
 
@@ -163,7 +171,7 @@ const KanbanColumnComponent = ({
         className="kanban-column__body"
       >
           {cards.length === 0 ? (
-            <div className="kanban-column__empty">Drop cards here</div>
+            <div className="kanban-column__empty">{emptyLabel}</div>
           ) : (
             cards.map((card, index) => (
               <React.Fragment key={card.id}>
@@ -208,10 +216,14 @@ export const KanbanBoard = React.forwardRef<HTMLDivElement, KanbanBoardProps>(
     selectedId,
     onSelectCard,
     onMoveCard,
+    readOnly = false,
+    emptyLabel,
     renderCard,
     className = '',
     ...props
   }, ref) => {
+    const canMove = !readOnly && !!onMoveCard
+    const resolvedEmptyLabel = emptyLabel ?? (canMove ? 'Drop cards here' : 'No cards')
     const dragStateRef = useRef<DragState | null>(null)
     const [draggedCardId, setDraggedCardId] = useState<string | null>(null)
     const [insertionIndex, setInsertionIndex] = useState<number | null>(null)
@@ -235,6 +247,7 @@ export const KanbanBoard = React.forwardRef<HTMLDivElement, KanbanBoardProps>(
 
     const handleCardPointerDown = useCallback(
       (e: React.PointerEvent, cardId: string) => {
+        if (!canMove) return
         const card = cards.find((c) => c.id === cardId)
         if (!card) return
 
@@ -253,7 +266,7 @@ export const KanbanBoard = React.forwardRef<HTMLDivElement, KanbanBoardProps>(
         setDraggedCardId(cardId)
         setHoveredColumnId(card.columnId)
       },
-      [cards, cardsByColumn]
+      [canMove, cards, cardsByColumn]
     )
 
     const handlePointerMove = useCallback(
@@ -329,7 +342,7 @@ export const KanbanBoard = React.forwardRef<HTMLDivElement, KanbanBoardProps>(
                 hoveredColumnId === state.sourceColumnId && insertionIndex > state.sourceIndex
                   ? insertionIndex - 1
                   : insertionIndex
-              onMoveCard(state.cardId, hoveredColumnId, finalIndex)
+              onMoveCard?.(state.cardId, hoveredColumnId, finalIndex)
               announceMove(card.title, toColumn.title, finalIndex)
             }
           }
@@ -352,6 +365,7 @@ export const KanbanBoard = React.forwardRef<HTMLDivElement, KanbanBoardProps>(
 
     const handleCardKeyDown = useCallback(
       (e: React.KeyboardEvent, cardId: string) => {
+        if (!canMove) return
         const card = cards.find((c) => c.id === cardId)
         if (!card) return
 
@@ -360,7 +374,7 @@ export const KanbanBoard = React.forwardRef<HTMLDivElement, KanbanBoardProps>(
           const state = dragStateRef.current
           if (state?.isKeyboardGrab) {
             // Space while grabbed commits the move
-            onMoveCard(state.cardId, state.sourceColumnId, state.sourceIndex)
+            onMoveCard?.(state.cardId, state.sourceColumnId, state.sourceIndex)
             const targetColumn = columns.find((c) => c.id === state.sourceColumnId)
             announceMove(card.title, targetColumn?.title || '', state.sourceIndex)
             dragStateRef.current = null
@@ -427,7 +441,7 @@ export const KanbanBoard = React.forwardRef<HTMLDivElement, KanbanBoardProps>(
         } else if (e.key === 'Escape') {
           const state = dragStateRef.current
           if (state?.isKeyboardGrab && state.originalColumnId !== undefined && state.originalIndex !== undefined) {
-            onMoveCard(state.cardId, state.originalColumnId, state.originalIndex)
+            onMoveCard?.(state.cardId, state.originalColumnId, state.originalIndex)
             announceMove(card.title, columns.find((c) => c.id === state.originalColumnId)?.title || '', state.originalIndex)
           }
           dragStateRef.current = null
@@ -436,7 +450,7 @@ export const KanbanBoard = React.forwardRef<HTMLDivElement, KanbanBoardProps>(
           setHoveredColumnId(null)
         }
       },
-      [cards, cardsByColumn, columns, onMoveCard, announceMove]
+      [canMove, cards, cardsByColumn, columns, onMoveCard, announceMove]
     )
 
     return (
@@ -460,6 +474,7 @@ export const KanbanBoard = React.forwardRef<HTMLDivElement, KanbanBoardProps>(
                 insertionIndex={hoveredColumnId === column.id ? (insertionIndex ?? 0) : undefined}
                 onCardPointerDown={handleCardPointerDown}
                 onCardKeyDown={handleCardKeyDown}
+                emptyLabel={resolvedEmptyLabel}
               />
             </div>
           ))}

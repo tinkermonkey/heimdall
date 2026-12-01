@@ -443,6 +443,7 @@ export default function ChartsTestPage() {
           <ProgressBar percent={75}  color="rose"    data-testid="progress-75" />
           <ProgressBar percent={100} color="neutral" data-testid="progress-100" />
           <ProgressBar percent={NaN} color="emerald" data-testid="progress-nan" />
+          <ProgressBar percent={40} color="violet" label="2 of 5 criteria met" showLabel data-testid="progress-labelled" />
         </div>
       </section>
 

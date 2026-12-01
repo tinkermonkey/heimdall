@@ -1,0 +1,23 @@
+id: changeset-1796146423174-3fdkbh40r
+name: kanban-readonly-progress-track-422
+description: |-
+  KanbanBoard can be shown read-only, and ProgressBar's track sits on the canvas and can draw its label (#422).
+
+  **In scope:**
+  - `ux.librarycomponent.kanban-board`: `onMoveCard` optional; new `readOnly` (pointer drag and keyboard grab disabled, selection still works; implied when `onMoveCard` is omitted); new `emptyLabel` ("Drop cards here", or "No cards" when read-only).
+  - `ux.librarycomponent.progress-bar`: track on `--canvas-border-strong` instead of `--shell-surface`; new `showLabel` draws `label` above the bar as a mono eyebrow, `aria-label` kept.
+  - New Playwright test cases in `tests/kanban-board.spec.ts` (Read-only) and `tests/charts-showcase.spec.ts` (ProgressBar).
+
+  **Done when:** both component descriptions say what was built, the new test cases are in the model and test the components, and source references match the code.
+created: 2026-12-01T17:33:43.199Z
+modified: 2026-12-01T17:34:03.421Z
+status: staged
+baseSnapshot: v2:sha256:a59cfce7bb948bc69fbffd792a8e2146d8015add7cf973ce1a4b6ae9d3e1e127
+origin:
+  kind: plan
+purpose: plan
+stats:
+  additions: 19
+  modifications: 2
+  deletions: 0
+lastSequence: 20
