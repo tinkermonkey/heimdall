@@ -50,7 +50,7 @@ application.applicationcomponent.consumer-smoke-test-app:
   type: applicationcomponent
   layer_id: application
   name: Consumer Smoke Test App
-  description: "test-app/: a separate Vite app that installs the package as a consumer would (file:..) and renders components from the built dist, so packaging mistakes surface outside the library's own source tree. Not run by CI."
+  description: "test-app/: a separate Vite 6 app that installs the package as a consumer would (file:..) and renders its components, with the library aliased to ../src. The CI Checks job builds it on every PR (npm ci + npm run build)."
   attributes:
     type: internal
   source_reference:

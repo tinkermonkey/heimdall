@@ -1226,7 +1226,7 @@ The heimdall-css-sheets Vite plugin: reads where each module's CSS sat in ESM ev
 
 **Type**: `technologyprocess`
 
-.github/workflows/ci.yml on PRs and pushes to main: tsc --noEmit, lint, Vitest, check:skills, build + check:package, then the Playwright suite sharded over 4 runners against -linux.png baselines.
+.github/workflows/ci.yml on PRs and pushes to main: tsc --noEmit, lint, Vitest, check:skills, check:colors, build + check:package, then npm ci + build of docs/ and test-app/, then the Playwright suite sharded over 4 runners against -linux.png baselines. Changes confined to docs/, test-app/, design-reference/, agent-skills/, .claude/, documentation-robotics/ or Markdown skip the Playwright suite.
 
 #### Relationships
 
@@ -1362,4 +1362,4 @@ External package registry the release publishes @tinkermonkey/heimdall-ui to and
 
 ---
 
-Generated: 2026-12-01T14:16:22.538Z | Model Version: 0.1.0
+Generated: 2026-12-01T15:34:54.779Z | Model Version: 0.1.0

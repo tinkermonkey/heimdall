@@ -5,9 +5,7 @@ technology.technologyprocess.npm-run-build-vite-build:
   type: technologyprocess
   layer_id: technology
   name: npm run build (vite build)
-  description: The package.json 'build'/'prepare' script that invokes the Vite
-    build — runs automatically on npm install via the prepare lifecycle hook,
-    producing the dist/ artifact this package publishes.
+  description: The package.json 'build'/'prepare' script that invokes the Vite build — runs automatically on npm install via the prepare lifecycle hook, producing the dist/ artifact this package publishes.
   source_reference:
     provenance: extracted
     locations:
@@ -24,8 +22,7 @@ technology.technologyprocess.npm-test-npm-run-testunit:
   type: technologyprocess
   layer_id: technology
   name: npm test / npm run test:unit
-  description: The package.json scripts invoking Playwright ('test'/'test:ui') and
-    Vitest ('test:unit') against the graph-visualization test suite.
+  description: The package.json scripts invoking Playwright ('test'/'test:ui') and Vitest ('test:unit') against the graph-visualization test suite.
   source_reference:
     provenance: extracted
     locations:
@@ -42,9 +39,7 @@ technology.technologyprocess.ci-checks-workflow:
   type: technologyprocess
   layer_id: technology
   name: CI Checks Workflow
-  description: ".github/workflows/ci.yml on PRs and pushes to main: tsc --noEmit,
-    lint, Vitest, check:skills, build + check:package, then the Playwright suite
-    sharded over 4 runners against -linux.png baselines."
+  description: ".github/workflows/ci.yml on PRs and pushes to main: tsc --noEmit, lint, Vitest, check:skills, check:colors, build + check:package, then npm ci + build of docs/ and test-app/, then the Playwright suite sharded over 4 runners against -linux.png baselines. Changes confined to docs/, test-app/, design-reference/, agent-skills/, .claude/, documentation-robotics/ or Markdown skip the Playwright suite."
   source_reference:
     provenance: extracted
     locations:
@@ -60,9 +55,7 @@ technology.technologyprocess.release-to-npm:
   type: technologyprocess
   layer_id: technology
   name: Release to npm
-  description: ".github/workflows/release.yml on a version tag: test job (skill
-    coverage, package exports, Playwright) then publish to npm via Trusted
-    Publisher."
+  description: ".github/workflows/release.yml on a version tag: test job (skill coverage, package exports, Playwright) then publish to npm via Trusted Publisher."
   source_reference:
     provenance: extracted
     locations:
@@ -78,8 +71,7 @@ technology.technologyprocess.deploy-docs-to-git-hub-pages:
   type: technologyprocess
   layer_id: technology
   name: Deploy Docs to GitHub Pages
-  description: ".github/workflows/deploy-docs.yml on push to main: builds the
-    library and the docs app and deploys docs/dist to GitHub Pages."
+  description: ".github/workflows/deploy-docs.yml on push to main: builds the library and the docs app and deploys docs/dist to GitHub Pages."
   source_reference:
     provenance: extracted
     locations:
@@ -95,9 +87,7 @@ technology.technologyprocess.update-visual-snapshots-workflow:
   type: technologyprocess
   layer_id: technology
   name: Update Visual Snapshots Workflow
-  description: ".github/workflows/update-snapshots.yml (manual): regenerates
-    -linux.png baselines on ubuntu-latest and uploads them as an artifact for
-    review."
+  description: ".github/workflows/update-snapshots.yml (manual): regenerates -linux.png baselines on ubuntu-latest and uploads them as an artifact for review."
   source_reference:
     provenance: extracted
     locations:
