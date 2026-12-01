@@ -1,0 +1,23 @@
+id: changeset-1796150210250-5bcylg0v1
+name: branchmap-toolbar-fit-423-448
+description: |-
+  BranchMap gets the same viewport toolbar as GraphCanvas, on by default (#423), and an `initialView: 'fit'` that shows the whole map on open (#448).
+
+  **In scope:**
+  - `ux.librarycomponent.branch-map`: new `showToolbar` (default true), `toolbarPosition` (default bottom-right) and `fullscreenContainerRef`, matching GraphCanvas. It renders `GraphToolbar` through `GraphCanvasContext` (zoom in/out/fit, lock, fullscreen). New `locked`, `defaultLocked` and `onLockedChange` (controllable lock: wheel, drag, touch and keyboard frozen, toolbar buttons still work). `initialView` gains `'fit'`: fits the computed frame on mount, refits when the set of groups changes, and never magnifies past 1:1. BranchMap now composes GraphToolbar, so the accepted "composes no library component" gap is reopened.
+  - New `application.applicationfunction.branch-map-fit` (`src/utils/branchMap/fit.ts`: `fitBranchMapView`) with its Vitest coverage target (`branchMapFit.test.ts`).
+  - New Playwright cases in `tests/branch-map.spec.ts` ("BranchMap toolbar and fit").
+
+  **Done when:** the BranchMap description and links say what was built, the fit function and the new tests are in the model, and source references match the code.
+created: 2026-12-01T18:36:50.319Z
+modified: 2026-12-01T18:36:52.636Z
+status: staged
+baseSnapshot: v2:sha256:a59cfce7bb948bc69fbffd792a8e2146d8015add7cf973ce1a4b6ae9d3e1e127
+origin:
+  kind: plan
+purpose: plan
+stats:
+  additions: 34
+  modifications: 2
+  deletions: 0
+lastSequence: 35

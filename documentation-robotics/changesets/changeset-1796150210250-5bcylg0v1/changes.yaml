@@ -1,0 +1,599 @@
+- type: update
+  elementId: ux.librarycomponent.branch-map
+  layerName: ux
+  before:
+    id: 93a52678-8b62-4a21-8f09-b10723be3a48
+    path: ux.librarycomponent.branch-map
+    spec_node_id: ux.librarycomponent
+    type: librarycomponent
+    layer_id: ux
+    name: BranchMap
+    description: "A standalone SVG view of a branch map: it runs branchMapScene, draws groups, trunks, lines, stations, ticks, links and placed labels in --graph-layer-* colours, and handles direct manipulation only (no chrome). Selection is controllable (selectedId, onSelect(id, item); uncontrolled when selectedId is unset; Escape clears), hover and keyboard focus set hoveredId (onHoverChange), pan and zoom come from usePanZoom, stations and lines are one roving tab stop with accessible names, a bundle or 'N more' line expands when activated (expanded, defaultExpanded, onExpandedChange) and a group with bundled or expanded lines has an expand or collapse toggle, startLabel names the start markers, and renderTooltip draws hover detail. Layout options are individual props. Links are mouse-only."
+    attributes: &a1
+      type: display
+      category: heimdall-graph
+      label: BranchMap
+    source_reference: &a2
+      provenance: manual
+      locations:
+        - file: src/components/BranchMap.tsx
+          symbol: BranchMap
+    accepted_gaps:
+      - direction: outgoing
+        predicate: composes
+        other_spec_node_id: ux.librarycomponent
+        reason: BranchMap draws its own SVG scene and has no chrome (the layered-graph precedent); hover detail comes through the caller's renderTooltip, so it composes no other library component.
+        decided_by: agent
+        decided_at: 2026-11-25T17:41:34.543Z
+        changeset: changeset-1795628359757-v0v6gnap1
+    metadata: &a3
+      created_at: 2026-11-25T17:41:12.936Z
+      updated_at: 2026-11-25T17:41:12.936Z
+      version: 1
+  after:
+    id: 93a52678-8b62-4a21-8f09-b10723be3a48
+    path: ux.librarycomponent.branch-map
+    spec_node_id: ux.librarycomponent
+    type: librarycomponent
+    layer_id: ux
+    name: BranchMap
+    description: "A standalone SVG view of a branch map: it runs branchMapScene, draws groups, trunks, lines, stations, ticks, links and placed labels in --graph-layer-* colours, and handles direct manipulation only (no chrome). Selection is controllable (selectedId, onSelect(id, item); uncontrolled when selectedId is unset; Escape clears), hover and keyboard focus set hoveredId (onHoverChange), pan and zoom come from usePanZoom, stations and lines are one roving tab stop with accessible names, a bundle or 'N more' line expands when activated (expanded, defaultExpanded, onExpandedChange) and a group with bundled or expanded lines has an expand or collapse toggle, startLabel names the start markers, and renderTooltip draws hover detail. Layout options are individual props. Links are mouse-only."
+    attributes: *a1
+    source_reference: *a2
+    accepted_gaps: []
+    metadata: *a3
+  timestamp: 2026-12-01T18:36:51.332Z
+  sequenceNumber: 0
+- type: update
+  elementId: ux.librarycomponent.branch-map
+  layerName: ux
+  before:
+    id: 93a52678-8b62-4a21-8f09-b10723be3a48
+    path: ux.librarycomponent.branch-map
+    spec_node_id: ux.librarycomponent
+    type: librarycomponent
+    layer_id: ux
+    name: BranchMap
+    description: "A standalone SVG view of a branch map: it runs branchMapScene, draws groups, trunks, lines, stations, ticks, links and placed labels in --graph-layer-* colours, and handles direct manipulation only (no chrome). Selection is controllable (selectedId, onSelect(id, item); uncontrolled when selectedId is unset; Escape clears), hover and keyboard focus set hoveredId (onHoverChange), pan and zoom come from usePanZoom, stations and lines are one roving tab stop with accessible names, a bundle or 'N more' line expands when activated (expanded, defaultExpanded, onExpandedChange) and a group with bundled or expanded lines has an expand or collapse toggle, startLabel names the start markers, and renderTooltip draws hover detail. Layout options are individual props. Links are mouse-only."
+    attributes: &a4
+      type: display
+      category: heimdall-graph
+      label: BranchMap
+    source_reference: &a5
+      provenance: manual
+      locations:
+        - file: src/components/BranchMap.tsx
+          symbol: BranchMap
+    metadata: &a6
+      created_at: 2026-11-25T17:41:12.936Z
+      updated_at: 2026-11-25T17:41:12.936Z
+      version: 1
+  after:
+    id: 93a52678-8b62-4a21-8f09-b10723be3a48
+    path: ux.librarycomponent.branch-map
+    spec_node_id: ux.librarycomponent
+    type: librarycomponent
+    layer_id: ux
+    name: BranchMap
+    description: "A standalone SVG view of a branch map: it runs branchMapScene, draws groups, trunks, lines, stations, ticks, links and placed labels in --graph-layer-* colours, and handles direct manipulation. Selection is controllable (selectedId, onSelect(id, item); uncontrolled when selectedId is unset; Escape clears), hover and keyboard focus set hoveredId (onHoverChange), pan and zoom come from usePanZoom, stations and lines are one roving tab stop with accessible names, a bundle or 'N more' line expands when activated (expanded, defaultExpanded, onExpandedChange) and a group with bundled or expanded lines has an expand or collapse toggle, startLabel names the start markers, and renderTooltip draws hover detail. Layout options are individual props. Links are mouse-only. Chrome: the same GraphToolbar as GraphCanvas (zoom in/out/fit, lock, fullscreen), fed through GraphCanvasContext, shown by default (showToolbar, toolbarPosition default bottom-right, fullscreenContainerRef); a toolbar click does not clear the selection. The lock is controllable (locked, defaultLocked, onLockedChange): it freezes wheel, drag, touch and keyboard pan and zoom while the toolbar buttons still work. initialView 'top' | 'start' | 'fit': 'fit' fits the computed frame on mount (fitBranchMapView), fits again when the set of groups changes, and never magnifies past 1:1 (#423, #448)."
+    attributes: *a4
+    source_reference: *a5
+    metadata: *a6
+  timestamp: 2026-12-01T18:36:51.946Z
+  sequenceNumber: 1
+- type: add
+  elementId: application.applicationfunction.branch-map-fit
+  layerName: application
+  after:
+    id: 3fa4814c-9263-4bf6-9079-71cd8880e1e9
+    path: application.applicationfunction.branch-map-fit
+    spec_node_id: application.applicationfunction
+    type: applicationfunction
+    layer_id: application
+    name: Branch Map Fit
+    description: "fitBranchMapView() in src/utils/branchMap/fit.ts: the pan and zoom that show all of a branch map's computed frame inside a measured container, centred, with zoom clamped to the floor and to min(maxZoom, 1) so a small map is centred rather than magnified; null while the frame or the container is empty. Used by BranchMap for initialView 'fit' and the toolbar's zoom to fit (#448)."
+    source_reference:
+      provenance: manual
+      locations:
+        - file: src/utils/branchMap/fit.ts
+          symbol: fitBranchMapView
+    metadata:
+      created_at: 2026-12-01T18:36:52.553Z
+      updated_at: 2026-12-01T18:36:52.553Z
+      version: 1
+  timestamp: 2026-12-01T18:36:52.634Z
+  sequenceNumber: 2
+- type: add
+  elementId: testing.testcoveragetarget.branch-map-fit-tests
+  layerName: testing
+  after:
+    id: 26210fb6-5fb7-4dcc-aff6-ba5931fc1655
+    path: testing.testcoveragetarget.branch-map-fit-tests
+    spec_node_id: testing.testcoveragetarget
+    type: testcoveragetarget
+    layer_id: testing
+    name: Branch Map Fit Tests
+    description: "Vitest unit tests src/utils/__tests__/branchMapFit.test.ts: wide and tall frames scaled and centred, the whole frame inside the container, no magnification past 1, the zoom floor, and null for an empty frame or unmeasured container."
+    attributes:
+      targetType: application-component
+      priority: low
+    source_reference:
+      provenance: manual
+      locations:
+        - file: src/utils/__tests__/branchMapFit.test.ts
+    metadata:
+      created_at: 2026-12-01T18:36:52.553Z
+      updated_at: 2026-12-01T18:36:52.553Z
+      version: 1
+  timestamp: 2026-12-01T18:36:52.634Z
+  sequenceNumber: 3
+- type: add
+  elementId: testing.testcasesketch.branch-map-toolbar-and-fit-at-phone-width-initial-view-fit-shows-the-whole-wide-map
+  layerName: testing
+  after:
+    id: d793ce2b-c5d5-4939-9dba-d856f968956d
+    path: testing.testcasesketch.branch-map-toolbar-and-fit-at-phone-width-initial-view-fit-shows-the-whole-wide-map
+    spec_node_id: testing.testcasesketch
+    type: testcasesketch
+    layer_id: testing
+    name: BranchMap toolbar and fit > at phone width > initialView 'fit' shows the whole wide map
+    attributes:
+      status: automated
+    source_reference:
+      provenance: extracted
+      locations:
+        - file: tests/branch-map.spec.ts
+          symbol: BranchMap toolbar and fit > at phone width > initialView 'fit' shows the whole wide map
+    metadata:
+      created_at: 2026-12-01T18:36:52.553Z
+      updated_at: 2026-12-01T18:36:52.553Z
+      version: 1
+  timestamp: 2026-12-01T18:36:52.634Z
+  sequenceNumber: 4
+- type: add
+  elementId: testing.testcasesketch.branch-map-toolbar-and-fit-at-phone-width-without-fit-the-wide-map-opens-at-11-and-runs-off-the-view
+  layerName: testing
+  after:
+    id: 38533ac7-917b-4daa-b87a-a5d046bd5cd8
+    path: testing.testcasesketch.branch-map-toolbar-and-fit-at-phone-width-without-fit-the-wide-map-opens-at-11-and-runs-off-the-view
+    spec_node_id: testing.testcasesketch
+    type: testcasesketch
+    layer_id: testing
+    name: BranchMap toolbar and fit > at phone width > without 'fit' the wide map opens at 1:1 and runs off the view
+    attributes:
+      status: automated
+    source_reference:
+      provenance: extracted
+      locations:
+        - file: tests/branch-map.spec.ts
+          symbol: BranchMap toolbar and fit > at phone width > without 'fit' the wide map opens at 1:1 and runs off the view
+    metadata:
+      created_at: 2026-12-01T18:36:52.553Z
+      updated_at: 2026-12-01T18:36:52.553Z
+      version: 1
+  timestamp: 2026-12-01T18:36:52.634Z
+  sequenceNumber: 5
+- type: add
+  elementId: testing.testcasesketch.branch-map-toolbar-and-fit-at-phone-width-fit-fits-again-when-the-set-of-groups-changes
+  layerName: testing
+  after:
+    id: 95765ac7-0eee-4ce6-b28d-009cbc1208fc
+    path: testing.testcasesketch.branch-map-toolbar-and-fit-at-phone-width-fit-fits-again-when-the-set-of-groups-changes
+    spec_node_id: testing.testcasesketch
+    type: testcasesketch
+    layer_id: testing
+    name: BranchMap toolbar and fit > at phone width > 'fit' fits again when the set of groups changes
+    attributes:
+      status: automated
+    source_reference:
+      provenance: extracted
+      locations:
+        - file: tests/branch-map.spec.ts
+          symbol: BranchMap toolbar and fit > at phone width > 'fit' fits again when the set of groups changes
+    metadata:
+      created_at: 2026-12-01T18:36:52.553Z
+      updated_at: 2026-12-01T18:36:52.553Z
+      version: 1
+  timestamp: 2026-12-01T18:36:52.634Z
+  sequenceNumber: 6
+- type: add
+  elementId: testing.testcasesketch.branch-map-toolbar-and-fit-toolbar-shows-by-default-at-the-bottom-right-with-the-five-controls
+  layerName: testing
+  after:
+    id: 605fee91-b96d-4909-a7f7-73799f1de21c
+    path: testing.testcasesketch.branch-map-toolbar-and-fit-toolbar-shows-by-default-at-the-bottom-right-with-the-five-controls
+    spec_node_id: testing.testcasesketch
+    type: testcasesketch
+    layer_id: testing
+    name: BranchMap toolbar and fit > toolbar > shows by default at the bottom right, with the five controls
+    attributes:
+      status: automated
+    source_reference:
+      provenance: extracted
+      locations:
+        - file: tests/branch-map.spec.ts
+          symbol: BranchMap toolbar and fit > toolbar > shows by default at the bottom right, with the five controls
+    metadata:
+      created_at: 2026-12-01T18:36:52.553Z
+      updated_at: 2026-12-01T18:36:52.553Z
+      version: 1
+  timestamp: 2026-12-01T18:36:52.634Z
+  sequenceNumber: 7
+- type: add
+  elementId: testing.testcasesketch.branch-map-toolbar-and-fit-toolbar-toolbar0-show-toolbar-false-draws-none
+  layerName: testing
+  after:
+    id: 9dabf956-f6ec-491c-8dac-3a1d1de3ca47
+    path: testing.testcasesketch.branch-map-toolbar-and-fit-toolbar-toolbar0-show-toolbar-false-draws-none
+    spec_node_id: testing.testcasesketch
+    type: testcasesketch
+    layer_id: testing
+    name: BranchMap toolbar and fit > toolbar > toolbar=0 (showToolbar false) draws none
+    attributes:
+      status: automated
+    source_reference:
+      provenance: extracted
+      locations:
+        - file: tests/branch-map.spec.ts
+          symbol: BranchMap toolbar and fit > toolbar > toolbar=0 (showToolbar false) draws none
+    metadata:
+      created_at: 2026-12-01T18:36:52.553Z
+      updated_at: 2026-12-01T18:36:52.553Z
+      version: 1
+  timestamp: 2026-12-01T18:36:52.634Z
+  sequenceNumber: 8
+- type: add
+  elementId: testing.testcasesketch.branch-map-toolbar-and-fit-toolbar-zoom-in-and-out-change-the-transform-zoom-to-fit-shows-the-whole-54a6c1f2
+  layerName: testing
+  after:
+    id: b2e83fda-aa2c-498b-b23a-afffa367d5d6
+    path: testing.testcasesketch.branch-map-toolbar-and-fit-toolbar-zoom-in-and-out-change-the-transform-zoom-to-fit-shows-the-whole-54a6c1f2
+    spec_node_id: testing.testcasesketch
+    type: testcasesketch
+    layer_id: testing
+    name: BranchMap toolbar and fit > toolbar > zoom in and out change the transform; zoom to fit shows the whole map
+    attributes:
+      status: automated
+    source_reference:
+      provenance: extracted
+      locations:
+        - file: tests/branch-map.spec.ts
+          symbol: BranchMap toolbar and fit > toolbar > zoom in and out change the transform; zoom to fit shows the whole map
+    metadata:
+      created_at: 2026-12-01T18:36:52.553Z
+      updated_at: 2026-12-01T18:36:52.553Z
+      version: 1
+  timestamp: 2026-12-01T18:36:52.634Z
+  sequenceNumber: 9
+- type: add
+  elementId: testing.testcasesketch.branch-map-toolbar-and-fit-toolbar-a-toolbar-click-does-not-clear-the-selection
+  layerName: testing
+  after:
+    id: 25172e37-0d4f-4494-89df-e2a80b528005
+    path: testing.testcasesketch.branch-map-toolbar-and-fit-toolbar-a-toolbar-click-does-not-clear-the-selection
+    spec_node_id: testing.testcasesketch
+    type: testcasesketch
+    layer_id: testing
+    name: BranchMap toolbar and fit > toolbar > a toolbar click does not clear the selection
+    attributes:
+      status: automated
+    source_reference:
+      provenance: extracted
+      locations:
+        - file: tests/branch-map.spec.ts
+          symbol: BranchMap toolbar and fit > toolbar > a toolbar click does not clear the selection
+    metadata:
+      created_at: 2026-12-01T18:36:52.554Z
+      updated_at: 2026-12-01T18:36:52.554Z
+      version: 1
+  timestamp: 2026-12-01T18:36:52.634Z
+  sequenceNumber: 10
+- type: add
+  elementId: testing.testcasesketch.branch-map-toolbar-and-fit-toolbar-lock-stops-wheel-and-drag-unlock-gives-them-back-the-buttons-b69d6b37
+  layerName: testing
+  after:
+    id: 097c5b04-b10a-4d84-bf76-e6bc8e73f3e0
+    path: testing.testcasesketch.branch-map-toolbar-and-fit-toolbar-lock-stops-wheel-and-drag-unlock-gives-them-back-the-buttons-b69d6b37
+    spec_node_id: testing.testcasesketch
+    type: testcasesketch
+    layer_id: testing
+    name: BranchMap toolbar and fit > toolbar > lock stops wheel and drag; unlock gives them back; the buttons still zoom
+    attributes:
+      status: automated
+    source_reference:
+      provenance: extracted
+      locations:
+        - file: tests/branch-map.spec.ts
+          symbol: BranchMap toolbar and fit > toolbar > lock stops wheel and drag; unlock gives them back; the buttons still zoom
+    metadata:
+      created_at: 2026-12-01T18:36:52.554Z
+      updated_at: 2026-12-01T18:36:52.554Z
+      version: 1
+  timestamp: 2026-12-01T18:36:52.634Z
+  sequenceNumber: 11
+- type: add
+  elementId: testing.testcasesketch.branch-map-toolbar-and-fit-toolbar-a-map-can-open-locked-default-locked
+  layerName: testing
+  after:
+    id: ad02c451-a5e0-4a9a-be69-9fc9862150c4
+    path: testing.testcasesketch.branch-map-toolbar-and-fit-toolbar-a-map-can-open-locked-default-locked
+    spec_node_id: testing.testcasesketch
+    type: testcasesketch
+    layer_id: testing
+    name: "BranchMap toolbar and fit > toolbar > a map can open locked: defaultLocked"
+    attributes:
+      status: automated
+    source_reference:
+      provenance: extracted
+      locations:
+        - file: tests/branch-map.spec.ts
+          symbol: "BranchMap toolbar and fit > toolbar > a map can open locked: defaultLocked"
+    metadata:
+      created_at: 2026-12-01T18:36:52.554Z
+      updated_at: 2026-12-01T18:36:52.554Z
+      version: 1
+  timestamp: 2026-12-01T18:36:52.634Z
+  sequenceNumber: 12
+- type: relationship-add
+  elementId: ux.librarycomponent.branch-map::composes::ux.librarycomponent.graph-toolbar-ux
+  layerName: ux
+  after:
+    source: ux.librarycomponent.branch-map
+    target: ux.librarycomponent.graph-toolbar-ux
+    predicate: composes
+    layer: ux
+    category: structural
+  timestamp: 2026-12-01T18:36:52.634Z
+  sequenceNumber: 13
+- type: relationship-add
+  elementId: application.applicationfunction.branch-map-fit::realizes::application.applicationservice.interactive-graph-rendering
+  layerName: application
+  after:
+    source: application.applicationfunction.branch-map-fit
+    target: application.applicationservice.interactive-graph-rendering
+    predicate: realizes
+    layer: application
+    category: structural
+  timestamp: 2026-12-01T18:36:52.634Z
+  sequenceNumber: 14
+- type: relationship-add
+  elementId: application.applicationcomponent.heimdall-ui-library-module::assigned-to::application.applicationfunction.branch-map-fit
+  layerName: application
+  after:
+    source: application.applicationcomponent.heimdall-ui-library-module
+    target: application.applicationfunction.branch-map-fit
+    predicate: assigned-to
+    layer: application
+    category: structural
+  timestamp: 2026-12-01T18:36:52.634Z
+  sequenceNumber: 15
+- type: relationship-add
+  elementId: testing.testcoveragemodel.heimdall-ui-test-coverage::composes::testing.testcoveragetarget.branch-map-fit-tests
+  layerName: testing
+  after:
+    source: testing.testcoveragemodel.heimdall-ui-test-coverage
+    target: testing.testcoveragetarget.branch-map-fit-tests
+    predicate: composes
+    layer: testing
+    category: structural
+  timestamp: 2026-12-01T18:36:52.634Z
+  sequenceNumber: 16
+- type: relationship-add
+  elementId: testing.testcoveragetarget.branch-map-fit-tests::covers::ux.librarycomponent.branch-map
+  layerName: testing
+  after:
+    source: testing.testcoveragetarget.branch-map-fit-tests
+    target: ux.librarycomponent.branch-map
+    predicate: covers
+    layer: testing
+    targetLayer: ux
+    category: structural
+  timestamp: 2026-12-01T18:36:52.634Z
+  sequenceNumber: 17
+- type: relationship-add
+  elementId: testing.testcoveragetarget.branch-map-view::composes::testing.testcasesketch.branch-map-toolbar-and-fit-at-phone-width-initial-view-fit-shows-the-whole-wide-map
+  layerName: testing
+  after:
+    source: testing.testcoveragetarget.branch-map-view
+    target: testing.testcasesketch.branch-map-toolbar-and-fit-at-phone-width-initial-view-fit-shows-the-whole-wide-map
+    predicate: composes
+    layer: testing
+    category: structural
+  timestamp: 2026-12-01T18:36:52.634Z
+  sequenceNumber: 18
+- type: relationship-add
+  elementId: testing.testcoveragetarget.branch-map-view::composes::testing.testcasesketch.branch-map-toolbar-and-fit-at-phone-width-without-fit-the-wide-map-opens-at-11-and-runs-off-the-view
+  layerName: testing
+  after:
+    source: testing.testcoveragetarget.branch-map-view
+    target: testing.testcasesketch.branch-map-toolbar-and-fit-at-phone-width-without-fit-the-wide-map-opens-at-11-and-runs-off-the-view
+    predicate: composes
+    layer: testing
+    category: structural
+  timestamp: 2026-12-01T18:36:52.634Z
+  sequenceNumber: 19
+- type: relationship-add
+  elementId: testing.testcoveragetarget.branch-map-view::composes::testing.testcasesketch.branch-map-toolbar-and-fit-at-phone-width-fit-fits-again-when-the-set-of-groups-changes
+  layerName: testing
+  after:
+    source: testing.testcoveragetarget.branch-map-view
+    target: testing.testcasesketch.branch-map-toolbar-and-fit-at-phone-width-fit-fits-again-when-the-set-of-groups-changes
+    predicate: composes
+    layer: testing
+    category: structural
+  timestamp: 2026-12-01T18:36:52.634Z
+  sequenceNumber: 20
+- type: relationship-add
+  elementId: testing.testcoveragetarget.branch-map-view::composes::testing.testcasesketch.branch-map-toolbar-and-fit-toolbar-shows-by-default-at-the-bottom-right-with-the-five-controls
+  layerName: testing
+  after:
+    source: testing.testcoveragetarget.branch-map-view
+    target: testing.testcasesketch.branch-map-toolbar-and-fit-toolbar-shows-by-default-at-the-bottom-right-with-the-five-controls
+    predicate: composes
+    layer: testing
+    category: structural
+  timestamp: 2026-12-01T18:36:52.634Z
+  sequenceNumber: 21
+- type: relationship-add
+  elementId: testing.testcoveragetarget.branch-map-view::composes::testing.testcasesketch.branch-map-toolbar-and-fit-toolbar-toolbar0-show-toolbar-false-draws-none
+  layerName: testing
+  after:
+    source: testing.testcoveragetarget.branch-map-view
+    target: testing.testcasesketch.branch-map-toolbar-and-fit-toolbar-toolbar0-show-toolbar-false-draws-none
+    predicate: composes
+    layer: testing
+    category: structural
+  timestamp: 2026-12-01T18:36:52.634Z
+  sequenceNumber: 22
+- type: relationship-add
+  elementId: testing.testcoveragetarget.branch-map-view::composes::testing.testcasesketch.branch-map-toolbar-and-fit-toolbar-zoom-in-and-out-change-the-transform-zoom-to-fit-shows-the-whole-54a6c1f2
+  layerName: testing
+  after:
+    source: testing.testcoveragetarget.branch-map-view
+    target: testing.testcasesketch.branch-map-toolbar-and-fit-toolbar-zoom-in-and-out-change-the-transform-zoom-to-fit-shows-the-whole-54a6c1f2
+    predicate: composes
+    layer: testing
+    category: structural
+  timestamp: 2026-12-01T18:36:52.634Z
+  sequenceNumber: 23
+- type: relationship-add
+  elementId: testing.testcoveragetarget.branch-map-view::composes::testing.testcasesketch.branch-map-toolbar-and-fit-toolbar-a-toolbar-click-does-not-clear-the-selection
+  layerName: testing
+  after:
+    source: testing.testcoveragetarget.branch-map-view
+    target: testing.testcasesketch.branch-map-toolbar-and-fit-toolbar-a-toolbar-click-does-not-clear-the-selection
+    predicate: composes
+    layer: testing
+    category: structural
+  timestamp: 2026-12-01T18:36:52.634Z
+  sequenceNumber: 24
+- type: relationship-add
+  elementId: testing.testcoveragetarget.branch-map-view::composes::testing.testcasesketch.branch-map-toolbar-and-fit-toolbar-lock-stops-wheel-and-drag-unlock-gives-them-back-the-buttons-b69d6b37
+  layerName: testing
+  after:
+    source: testing.testcoveragetarget.branch-map-view
+    target: testing.testcasesketch.branch-map-toolbar-and-fit-toolbar-lock-stops-wheel-and-drag-unlock-gives-them-back-the-buttons-b69d6b37
+    predicate: composes
+    layer: testing
+    category: structural
+  timestamp: 2026-12-01T18:36:52.634Z
+  sequenceNumber: 25
+- type: relationship-add
+  elementId: testing.testcoveragetarget.branch-map-view::composes::testing.testcasesketch.branch-map-toolbar-and-fit-toolbar-a-map-can-open-locked-default-locked
+  layerName: testing
+  after:
+    source: testing.testcoveragetarget.branch-map-view
+    target: testing.testcasesketch.branch-map-toolbar-and-fit-toolbar-a-map-can-open-locked-default-locked
+    predicate: composes
+    layer: testing
+    category: structural
+  timestamp: 2026-12-01T18:36:52.634Z
+  sequenceNumber: 26
+- type: relationship-add
+  elementId: testing.testcasesketch.branch-map-toolbar-and-fit-at-phone-width-initial-view-fit-shows-the-whole-wide-map::tests::ux.librarycomponent.branch-map
+  layerName: testing
+  after:
+    source: testing.testcasesketch.branch-map-toolbar-and-fit-at-phone-width-initial-view-fit-shows-the-whole-wide-map
+    target: ux.librarycomponent.branch-map
+    predicate: tests
+    layer: testing
+    targetLayer: ux
+    category: structural
+  timestamp: 2026-12-01T18:36:52.634Z
+  sequenceNumber: 27
+- type: relationship-add
+  elementId: testing.testcasesketch.branch-map-toolbar-and-fit-at-phone-width-without-fit-the-wide-map-opens-at-11-and-runs-off-the-view::tests::ux.librarycomponent.branch-map
+  layerName: testing
+  after:
+    source: testing.testcasesketch.branch-map-toolbar-and-fit-at-phone-width-without-fit-the-wide-map-opens-at-11-and-runs-off-the-view
+    target: ux.librarycomponent.branch-map
+    predicate: tests
+    layer: testing
+    targetLayer: ux
+    category: structural
+  timestamp: 2026-12-01T18:36:52.634Z
+  sequenceNumber: 28
+- type: relationship-add
+  elementId: testing.testcasesketch.branch-map-toolbar-and-fit-at-phone-width-fit-fits-again-when-the-set-of-groups-changes::tests::ux.librarycomponent.branch-map
+  layerName: testing
+  after:
+    source: testing.testcasesketch.branch-map-toolbar-and-fit-at-phone-width-fit-fits-again-when-the-set-of-groups-changes
+    target: ux.librarycomponent.branch-map
+    predicate: tests
+    layer: testing
+    targetLayer: ux
+    category: structural
+  timestamp: 2026-12-01T18:36:52.634Z
+  sequenceNumber: 29
+- type: relationship-add
+  elementId: testing.testcasesketch.branch-map-toolbar-and-fit-toolbar-shows-by-default-at-the-bottom-right-with-the-five-controls::tests::ux.librarycomponent.branch-map
+  layerName: testing
+  after:
+    source: testing.testcasesketch.branch-map-toolbar-and-fit-toolbar-shows-by-default-at-the-bottom-right-with-the-five-controls
+    target: ux.librarycomponent.branch-map
+    predicate: tests
+    layer: testing
+    targetLayer: ux
+    category: structural
+  timestamp: 2026-12-01T18:36:52.634Z
+  sequenceNumber: 30
+- type: relationship-add
+  elementId: testing.testcasesketch.branch-map-toolbar-and-fit-toolbar-toolbar0-show-toolbar-false-draws-none::tests::ux.librarycomponent.branch-map
+  layerName: testing
+  after:
+    source: testing.testcasesketch.branch-map-toolbar-and-fit-toolbar-toolbar0-show-toolbar-false-draws-none
+    target: ux.librarycomponent.branch-map
+    predicate: tests
+    layer: testing
+    targetLayer: ux
+    category: structural
+  timestamp: 2026-12-01T18:36:52.634Z
+  sequenceNumber: 31
+- type: relationship-add
+  elementId: testing.testcasesketch.branch-map-toolbar-and-fit-toolbar-zoom-in-and-out-change-the-transform-zoom-to-fit-shows-the-whole-54a6c1f2::tests::ux.librarycomponent.branch-map
+  layerName: testing
+  after:
+    source: testing.testcasesketch.branch-map-toolbar-and-fit-toolbar-zoom-in-and-out-change-the-transform-zoom-to-fit-shows-the-whole-54a6c1f2
+    target: ux.librarycomponent.branch-map
+    predicate: tests
+    layer: testing
+    targetLayer: ux
+    category: structural
+  timestamp: 2026-12-01T18:36:52.634Z
+  sequenceNumber: 32
+- type: relationship-add
+  elementId: testing.testcasesketch.branch-map-toolbar-and-fit-toolbar-a-toolbar-click-does-not-clear-the-selection::tests::ux.librarycomponent.branch-map
+  layerName: testing
+  after:
+    source: testing.testcasesketch.branch-map-toolbar-and-fit-toolbar-a-toolbar-click-does-not-clear-the-selection
+    target: ux.librarycomponent.branch-map
+    predicate: tests
+    layer: testing
+    targetLayer: ux
+    category: structural
+  timestamp: 2026-12-01T18:36:52.634Z
+  sequenceNumber: 33
+- type: relationship-add
+  elementId: testing.testcasesketch.branch-map-toolbar-and-fit-toolbar-lock-stops-wheel-and-drag-unlock-gives-them-back-the-buttons-b69d6b37::tests::ux.librarycomponent.branch-map
+  layerName: testing
+  after:
+    source: testing.testcasesketch.branch-map-toolbar-and-fit-toolbar-lock-stops-wheel-and-drag-unlock-gives-them-back-the-buttons-b69d6b37
+    target: ux.librarycomponent.branch-map
+    predicate: tests
+    layer: testing
+    targetLayer: ux
+    category: structural
+  timestamp: 2026-12-01T18:36:52.634Z
+  sequenceNumber: 34
+- type: relationship-add
+  elementId: testing.testcasesketch.branch-map-toolbar-and-fit-toolbar-a-map-can-open-locked-default-locked::tests::ux.librarycomponent.branch-map
+  layerName: testing
+  after:
+    source: testing.testcasesketch.branch-map-toolbar-and-fit-toolbar-a-map-can-open-locked-default-locked
+    target: ux.librarycomponent.branch-map
+    predicate: tests
+    layer: testing
+    targetLayer: ux
+    category: structural
+  timestamp: 2026-12-01T18:36:52.634Z
+  sequenceNumber: 35
