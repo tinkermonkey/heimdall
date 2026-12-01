@@ -6,6 +6,14 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Fixed
+
+- **`Sidebar` collapse toggle works uncontrolled (#424).** The toggle was shown by default but kept
+  no state, so an app passing neither `collapsed` nor `onCollapse` got a button that did nothing.
+  `Sidebar` (and `ShellLayout`'s `sidebar` prop) now holds its own collapsed state when `collapsed`
+  is omitted, seeded from the new `defaultCollapsed` prop; `onCollapse` is called either way. A
+  controlled `collapsed` behaves as before.
+
 ## [0.16.2]
 
 Fixes for teams that theme and mirror the library (#425): chart text follows the font tokens,

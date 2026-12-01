@@ -18,6 +18,7 @@ import OverlayComponentsTestPage from './test-pages/OverlayComponentsTestPage'
 import AdvancedOverlayComponentsTestPage from './test-pages/AdvancedOverlayComponentsTestPage'
 import FoundationTestPage from './test-pages/FoundationTestPage'
 import NavigationComponentTestPage from './test-pages/NavigationComponentTestPage'
+import SidebarUncontrolledTestPage from './test-pages/SidebarUncontrolledTestPage'
 import ChartsTestPage from './test-pages/ChartsTestPage'
 import PagePatternsShowcase from './test-pages/PagePatternsShowcase'
 import ChatShowcase from './test-pages/ChatShowcase'
@@ -124,6 +125,10 @@ export default function App() {
 
   if (exampleParam === 'navigation') {
     return <NavigationComponentTestPage />
+  }
+
+  if (exampleParam === 'sidebar-uncontrolled') {
+    return <SidebarUncontrolledTestPage />
   }
 
   if (exampleParam === 'static-links') {
