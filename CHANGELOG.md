@@ -6,6 +6,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Fixed
+
+- **`GraphInspector` and `GraphEdgeInspector` empty states (#465).** With nothing selected, `GraphInspector`'s empty-state text ran flush against the panel edge, and `GraphEdgeInspector`'s wrapped text sat left-aligned. Both are now padded `24px 20px` and centred. New visual baselines only (`inspector-empty-state.spec.ts`).
+
 ## [0.17.0]
 
 Fixes found putting `BranchMap` on live data in House's browser view (#421, #423), plus a
