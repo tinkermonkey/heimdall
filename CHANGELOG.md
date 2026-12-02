@@ -6,6 +6,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Fixed
+
+- **`GraphInspector` empty state padding (#465).** With no node selected the empty-state text ran flush against the panel edge. It is now padded and centred. Visual baselines that show an empty inspector change.
+
 ## [0.17.0]
 
 Fixes found putting `BranchMap` on live data in House's browser view (#421, #423), plus a

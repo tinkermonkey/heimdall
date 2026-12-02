@@ -12,6 +12,9 @@
   flex: 1;
   display: grid;
   place-items: center;
+  padding: 24px 20px;
+  text-align: center;
+  line-height: 1.5;
   color: rgb(var(--canvas-fg-3));
   font-size: 12.5px;
 }
