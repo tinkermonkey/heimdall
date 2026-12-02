@@ -8,7 +8,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Fixed
 
-- **`GraphInspector` empty state padding (#465).** With no node selected the empty-state text ran flush against the panel edge. It is now padded and centred. Visual baselines that show an empty inspector change.
+- **`GraphInspector` empty state padding (#465).** With no node selected the empty-state text ran flush against the panel edge. It is now padded and centred.
 
 ## [0.17.0]
 
