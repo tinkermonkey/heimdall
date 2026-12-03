@@ -79,7 +79,13 @@ export function SidebarShowcase() {
           id: 'schema', label: 'Schema', icon: 'schema' as const, count: 128,
           children: [
             { id: 'cls-organism', label: 'life.organism', count: 42 },
-            { id: 'cls-cell', label: 'life.cell', count: 18 },
+            {
+              id: 'cls-cell', label: 'life.cell', count: 18,
+              children: [
+                { id: 'cls-neuron', label: 'life.cell.neuron', count: 7 },
+                { id: 'cls-myocyte', label: 'life.cell.myocyte', count: 4 },
+              ],
+            },
             { id: 'cls-gene', label: 'molecular.gene', count: 67 },
           ],
         },
@@ -99,7 +105,7 @@ export function SidebarShowcase() {
   return (
     <div>
       <PageHeader name="Sidebar" description="Left navigation panel. 256px expanded, 64px collapsed. Groups items into labeled sections. Toggle button at top-right collapses and expands the sidebar." />
-      <ShowcaseSection label="Interactive" description="Click the chevron toggle button to collapse or expand. Click items to select. Click a parent with children to expand its sub-items.">
+      <ShowcaseSection label="Interactive" description="Click the chevron toggle button to collapse or expand. Click items to select. Click a parent with children to expand its sub-items; children nest to any depth.">
         <div style={{ border: `1px solid #1e2733`, borderRadius: 8, overflow: 'hidden', display: 'inline-block' }}>
           <Sidebar
             sections={sections}
@@ -107,7 +113,7 @@ export function SidebarShowcase() {
             collapsed={collapsed}
             onSelectItem={setActiveItem}
             onCollapse={setCollapsed}
-            defaultExpandedIds={['schema']}
+            defaultExpandedIds={['schema', 'cls-cell']}
           />
         </div>
       </ShowcaseSection>
@@ -129,7 +135,8 @@ export function SidebarShowcase() {
           <PropRow name="collapsed" type="boolean" description="Controlled collapsed state — icon-only 64px width. When omitted the sidebar keeps its own state and the toggle works with no handler" />
           <PropRow name="defaultCollapsed" type="boolean" def="false" description="Initial collapsed state when collapsed is not provided (uncontrolled)" />
           <PropRow name="onSelectItem" type="(id: string, event: MouseEvent) => void" description="Called when a non-parent nav item is clicked; for a link item (href), on plain clicks only (not cmd/ctrl/shift/alt or middle clicks), before the browser follows it. Call event.preventDefault() to route client-side instead" />
-          <PropRow name="sections[].items[].href" type="string" description="Renders a leaf item or child as an <a href> (same classes, aria-current on the active one). Ignored on a parent with children." />
+          <PropRow name="sections[].items[].href" type="string" description="Renders the item as an <a href> (same classes, aria-current on the active one). On a parent with children, the label is the link and the chevron is a separate expand/collapse button." />
+          <PropRow name="sections[].items[].children" type="SidebarItem[]" description="Sub-items, nested to any depth; each level is indented one step further. Collapsed, only the top level shows." />
           <PropRow name="onCollapse" type="(collapsed: boolean) => void" description="Called when the toggle button is clicked, receives next collapsed value; called whether or not collapsed is controlled" />
           <PropRow name="defaultExpandedIds" type="string[]" description="Parent item ids expanded on first render (uncontrolled)" />
           <PropRow name="expandedIds" type="string[]" description="Controlled expansion — reflect this set and report changes via onExpandedChange" />
