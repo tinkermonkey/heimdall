@@ -1,0 +1,20 @@
+id: changeset-1796307716967-eo9z0m71e
+name: sidebar-nesting-469
+description: |-
+  Sidebar nests items to any depth, and a parent with an `href` is a link with its own expand button (#469, PR #470).
+
+  **In scope:** `ux.librarycomponent.sidebar` description.
+
+  **Done when:** the model says the Sidebar nests to any depth and a parent can be a link.
+created: 2026-12-03T14:21:56.982Z
+modified: 2026-12-03T14:24:07.854Z
+status: committed
+baseSnapshot: v2:sha256:a59cfce7bb948bc69fbffd792a8e2146d8015add7cf973ce1a4b6ae9d3e1e127
+origin:
+  kind: plan
+purpose: plan
+stats:
+  additions: 0
+  modifications: 1
+  deletions: 0
+lastSequence: 0

@@ -8,20 +8,17 @@ import './Sidebar.css'
 export interface SidebarItem {
   id: string
   label: string
+  /** Shown on top-level items only. */
   icon?: IconName
   count?: number
   /** Render the item as a link (`<a href>`) instead of a button. A plain click calls
    *  `onSelectItem`, then the browser follows the link (unless the callback calls
-   *  `event.preventDefault()`, e.g. to route client-side); a modifier or middle click doesn't call it. Ignored on an item with `children`,
-   *  which stays the button that expands and collapses them. */
+   *  `event.preventDefault()`, e.g. to route client-side); a modifier or middle click doesn't call it.
+   *  On an item with `children`, the label is the link and the chevron is a separate button that
+   *  expands and collapses them; without `href`, the whole item is that button. */
   href?: string
-  children?: Array<{
-    id: string
-    label: string
-    count?: number
-    /** Render the child as a link (`<a href>`); a plain click still calls `onSelectItem`. */
-    href?: string
-  }>
+  /** Items nested under this one, to any depth. Each level is indented one step further. */
+  children?: SidebarItem[]
 }
 
 export interface SidebarSection {
@@ -99,6 +96,100 @@ export const Sidebar = React.forwardRef<HTMLDivElement, SidebarProps>(
       onExpandedChange?.(Array.from(next))
     }
 
+    const renderItem = (item: SidebarItem, depth: number): React.ReactNode => {
+      // Collapsed, the sidebar shows the top level only, as icons.
+      if (collapsed && depth > 0) return null
+      const hasChildren = !!item.children && item.children.length > 0
+      const isExpanded = expandedItems.has(item.id)
+      const isActive = activeItemId === item.id
+      const isLink = item.href !== undefined
+      const splitToggle = hasChildren && isLink && !collapsed
+
+      const chevron = (
+        <Icon
+          name="chevronRight"
+          size={14}
+          className={`sidebar__item-chevron ${isExpanded ? 'sidebar__item-chevron--open' : ''}`}
+        />
+      )
+      const itemContent = (
+        <>
+          {depth === 0 && item.icon && (
+            <Icon name={item.icon} size={18} className="sidebar__item-icon" />
+          )}
+          {!collapsed && <span className="sidebar__item-label">{item.label}</span>}
+          {!collapsed && item.count !== undefined && (
+            <span className="sidebar__item-count">{item.count}</span>
+          )}
+          {!collapsed && hasChildren && !splitToggle && chevron}
+        </>
+      )
+      const itemClassName = [
+        'sidebar__item',
+        depth > 0 && 'sidebar__item--child',
+        depth > 1 && 'sidebar__item--nested',
+        splitToggle && 'sidebar__item--with-toggle',
+        isActive && 'sidebar__item--active',
+      ]
+        .filter(Boolean)
+        .join(' ')
+      // Depth 1 keeps its fixed indent; each level below adds one step (Sidebar.css).
+      const depthStyle = depth > 1 ? ({ '--sidebar-depth': depth - 1 } as React.CSSProperties) : undefined
+      const common = {
+        className: itemClassName,
+        style: depthStyle,
+        title: collapsed ? item.label : undefined,
+        'aria-current': isActive ? ('page' as const) : undefined,
+      }
+
+      const element =
+        isLink && (!hasChildren || splitToggle) ? (
+          <a
+            href={item.href}
+            {...common}
+            onClick={(event) => {
+              if (isPlainLinkClick(event)) onSelectItem?.(item.id, event)
+            }}
+          >
+            {itemContent}
+          </a>
+        ) : (
+          <button
+            type="button"
+            {...common}
+            onClick={(event) => {
+              if (hasChildren) toggleExpanded(item.id)
+              else onSelectItem?.(item.id, event)
+            }}
+            aria-expanded={hasChildren ? isExpanded : undefined}
+          >
+            {itemContent}
+          </button>
+        )
+
+      return (
+        <React.Fragment key={item.id}>
+          {splitToggle ? (
+            <div className="sidebar__row">
+              {element}
+              <button
+                type="button"
+                className="sidebar__item-toggle"
+                onClick={() => toggleExpanded(item.id)}
+                aria-expanded={isExpanded}
+                aria-label={`${isExpanded ? 'Collapse' : 'Expand'} ${item.label}`}
+              >
+                {chevron}
+              </button>
+            </div>
+          ) : (
+            element
+          )}
+          {hasChildren && isExpanded && item.children!.map(child => renderItem(child, depth + 1))}
+        </React.Fragment>
+      )
+    }
+
     const classNames = [
       'sidebar',
       collapsed && 'sidebar--collapsed',
@@ -138,96 +229,7 @@ export const Sidebar = React.forwardRef<HTMLDivElement, SidebarProps>(
             <div key={section.title} className="sidebar__section">
               {!collapsed && <div className="sidebar__section-title">{section.title}</div>}
               <div className="sidebar__items">
-                {section.items.map(item => {
-                  const hasChildren = item.children && item.children.length > 0
-                  const isExpanded = expandedItems.has(item.id)
-                  const isActive = activeItemId === item.id
-
-                  const itemContent = (
-                    <>
-                      {item.icon && (
-                        <Icon name={item.icon} size={18} className="sidebar__item-icon" />
-                      )}
-                      {!collapsed && (
-                        <span className="sidebar__item-label">{item.label}</span>
-                      )}
-                      {!collapsed && item.count !== undefined && (
-                        <span className="sidebar__item-count">{item.count}</span>
-                      )}
-                      {!collapsed && hasChildren && (
-                        <Icon
-                          name="chevronRight"
-                          size={14}
-                          className={`sidebar__item-chevron ${isExpanded ? 'sidebar__item-chevron--open' : ''}`}
-                        />
-                      )}
-                    </>
-                  )
-                  const itemClassName = `sidebar__item ${isActive ? 'sidebar__item--active' : ''}`
-
-                  return (
-                    <React.Fragment key={item.id}>
-                      {item.href !== undefined && !hasChildren ? (
-                        <a
-                          href={item.href}
-                          className={itemClassName}
-                          onClick={(event) => {
-                            if (isPlainLinkClick(event)) onSelectItem?.(item.id, event)
-                          }}
-                          title={collapsed ? item.label : undefined}
-                          aria-current={isActive ? 'page' : undefined}
-                        >
-                          {itemContent}
-                        </a>
-                      ) : (
-                        <button
-                          type="button"
-                          className={itemClassName}
-                          onClick={(event) => {
-                            if (hasChildren) {
-                              toggleExpanded(item.id)
-                            } else {
-                              onSelectItem?.(item.id, event)
-                            }
-                          }}
-                          title={collapsed ? item.label : undefined}
-                          aria-current={isActive ? 'page' : undefined}
-                          aria-expanded={hasChildren ? isExpanded : undefined}
-                        >
-                          {itemContent}
-                        </button>
-                      )}
-
-                      {!collapsed && hasChildren && isExpanded && item.children!.map(child => {
-                        const childActive = activeItemId === child.id
-                        const childProps = {
-                          className: `sidebar__item sidebar__item--child ${childActive ? 'sidebar__item--active' : ''}`,
-                          onClick: (event: React.MouseEvent<HTMLAnchorElement | HTMLButtonElement>) => {
-                            if (child.href === undefined || isPlainLinkClick(event)) onSelectItem?.(child.id, event)
-                          },
-                          'aria-current': childActive ? ('page' as const) : undefined,
-                        }
-                        const childContent = (
-                          <>
-                            <span className="sidebar__item-label">{child.label}</span>
-                            {child.count !== undefined && (
-                              <span className="sidebar__item-count">{child.count}</span>
-                            )}
-                          </>
-                        )
-                        return child.href !== undefined ? (
-                          <a key={child.id} href={child.href} {...childProps}>
-                            {childContent}
-                          </a>
-                        ) : (
-                          <button key={child.id} type="button" {...childProps}>
-                            {childContent}
-                          </button>
-                        )
-                      })}
-                    </React.Fragment>
-                  )
-                })}
+                {section.items.map(item => renderItem(item, 0))}
               </div>
             </div>
           ))}

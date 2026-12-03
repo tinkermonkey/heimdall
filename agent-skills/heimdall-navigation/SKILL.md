@@ -121,10 +121,10 @@ import { Sidebar } from '@tinkermonkey/heimdall-ui'
 | ----- | ---- | ----------- |
 | `id` | `string` | Passed to `onSelectItem`; matched against `activeItemId` |
 | `label` | `string` | Display text; becomes the `title` tooltip when collapsed |
-| `icon` | `IconName` | 18px icon; the only thing visible when collapsed |
+| `icon` | `IconName` | 18px icon on top-level items; the only thing visible when collapsed |
 | `count` | `number` | Mono count, right-aligned |
-| `href` | `string` | Renders the item as `<a href>` (same classes, `aria-current="page"` when active); ignored on a parent with `children` |
-| `children` | `Array<{ id: string; label: string; count?: number; href?: string }>` | One level of sub-items; makes the item an expandable parent. A child with `href` renders as a link |
+| `href` | `string` | Renders the item as `<a href>` (same classes, `aria-current="page"` when active). On a parent with `children`, the label is the link and the chevron is a separate expand/collapse button |
+| `children` | `SidebarItem[]` | Sub-items, nested to any depth, each level indented one step further; makes the item an expandable parent. Without `href` the whole parent is the toggle. Collapsed, only the top level shows |
 
 ### Usage
 

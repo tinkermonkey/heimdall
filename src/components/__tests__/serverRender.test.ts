@@ -38,8 +38,8 @@ describe('server rendering', () => {
     )
     expect(html).not.toContain('data-mobile')
     expect(html).toContain('<a href="/" class="sidebar__item sidebar__item--active" aria-current="page">')
-    expect(html).toContain('<a href="/graphs" class="sidebar__item sidebar__item--child ">')
-    expect(html).toMatch(/<button type="button" class="sidebar__item "[^>]*aria-expanded="true"/)
+    expect(html).toContain('<a href="/graphs" class="sidebar__item sidebar__item--child">')
+    expect(html).toMatch(/<button type="button" class="sidebar__item"[^>]*aria-expanded="true"/)
     expect(html).toContain('shell-layout__sidebar-col')
   })
 

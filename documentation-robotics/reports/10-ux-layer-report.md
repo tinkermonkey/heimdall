@@ -4283,7 +4283,7 @@ Virtualized line diff with +/− gutter markers, tinted added and removed rows, 
 
 **Type**: `librarycomponent`
 
-Left navigation column with titled sections, expandable parent items, a 256px/64px collapse toggle, an optional `AppTitle` header, and a footer slot.
+Left navigation column with titled sections, expandable items nested to any depth (a parent with an href is a link with its own expand button), a 256px/64px collapse toggle, an optional `AppTitle` header, and a footer slot.
 
 #### Attributes
 
@@ -5295,4 +5295,4 @@ The @tinkermonkey/heimdall-ui package: the full public component inventory expor
 
 ---
 
-Generated: 2026-11-26T13:40:58.223Z | Model Version: 0.1.0
+Generated: 2026-12-03T14:24:07.857Z | Model Version: 0.1.0

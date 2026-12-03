@@ -19,6 +19,7 @@ import AdvancedOverlayComponentsTestPage from './test-pages/AdvancedOverlayCompo
 import FoundationTestPage from './test-pages/FoundationTestPage'
 import NavigationComponentTestPage from './test-pages/NavigationComponentTestPage'
 import SidebarUncontrolledTestPage from './test-pages/SidebarUncontrolledTestPage'
+import SidebarNestedTestPage from './test-pages/SidebarNestedTestPage'
 import InspectorEmptyStateTestPage from './test-pages/InspectorEmptyStateTestPage'
 import ChartsTestPage from './test-pages/ChartsTestPage'
 import PagePatternsShowcase from './test-pages/PagePatternsShowcase'
@@ -131,6 +132,10 @@ export default function App() {
 
   if (exampleParam === 'sidebar-uncontrolled') {
     return <SidebarUncontrolledTestPage />
+  }
+
+  if (exampleParam === 'sidebar-nested') {
+    return <SidebarNestedTestPage />
   }
 
   if (exampleParam === 'inspector-empty-state') {
