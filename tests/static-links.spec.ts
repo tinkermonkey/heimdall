@@ -40,10 +40,10 @@ test.describe('static sites: link variants', () => {
     await expect(home).toHaveAttribute('aria-current', 'page')
     await expect(links.locator('a.sidebar__item', { hasText: 'About' })).not.toHaveAttribute('aria-current', /.*/)
     await expect(links.locator('a.sidebar__item--child', { hasText: 'Graphs' })).toHaveAttribute('href', '#topic-graphs')
-    // A parent with children stays the button that expands them.
+    // A parent with children and an href is a link; its chevron is the button that expands them (#469).
     const topics = links.locator('.sidebar__item', { hasText: 'Topics' })
-    await expect(topics).toHaveJSProperty('tagName', 'BUTTON')
-    await expect(topics).toHaveAttribute('aria-expanded', 'true')
+    await expect(topics).toHaveJSProperty('tagName', 'A')
+    await expect(links.getByRole('button', { name: 'Collapse Topics' })).toHaveAttribute('aria-expanded', 'true')
 
     for (const label of ['Home', 'Graphs', 'Layout', 'About']) {
       const button = await boxAndStyle(buttons.locator('button.sidebar__item', { hasText: label }))

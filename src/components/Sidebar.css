@@ -227,3 +227,56 @@ a.sidebar__item:focus-visible {
 .sidebar__item-chevron--open {
   transform: rotate(90deg);
 }
+
+/* Deeper levels (depth 2 and below): one indent step per level past the first. */
+.sidebar__item--nested {
+  padding-left: calc(34px + var(--sidebar-depth) * 14px);
+}
+
+.sidebar__item--nested.sidebar__item--active::before {
+  left: calc(18px + var(--sidebar-depth) * 14px);
+}
+
+/* A parent that is also a link: the label is the link, the chevron its own button. */
+.sidebar__row {
+  position: relative;
+  display: flex;
+}
+
+.sidebar__row > .sidebar__item {
+  flex: 1;
+  min-width: 0;
+}
+
+.sidebar__item--with-toggle {
+  padding-right: 32px;
+}
+
+.sidebar__item-toggle {
+  position: absolute;
+  right: 4px;
+  top: 50%;
+  transform: translateY(-50%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  padding: 0;
+  border: none;
+  border-radius: var(--radius-sm);
+  background: transparent;
+  color: rgb(var(--shell-fg-3));
+  cursor: pointer;
+  transition: all 80ms ease-out;
+}
+
+.sidebar__item-toggle:hover {
+  background: rgb(var(--shell-surface-2));
+  color: rgb(var(--shell-fg-1));
+}
+
+.sidebar__item-toggle:focus-visible {
+  outline: none;
+  box-shadow: var(--focus-ring);
+}
