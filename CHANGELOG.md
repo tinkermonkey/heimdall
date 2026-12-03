@@ -6,6 +6,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.18.0]
+
+`Sidebar` nests to any depth (#469). One behavior change: a parent with an `href` is now a link with its own expand button. One-level sidebars render as before.
+
 ### Added
 
 - **`Sidebar` nests to any depth (#469).** `SidebarItem.children` is now `SidebarItem[]`, so a child can have children of its own; each level past the first is indented one more step. A parent with an `href` is now a link, with its chevron as a separate expand/collapse button (before, `href` was ignored on a parent). Apps that built their own deeper trees (the DR viewer's `NavTree`, House's flattened project list) can use `Sidebar` directly. Existing one-level sidebars render as before.
