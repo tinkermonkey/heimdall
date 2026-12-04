@@ -446,7 +446,7 @@ export const AdjacencyMatrix = React.forwardRef<HTMLDivElement, AdjacencyMatrixP
             data-row={virtual ? i : undefined}
             role="button"
             tabIndex={0}
-            aria-label={`${node.label}, ${layer.label} layer${selectedId === id ? ', selected' : ''}`}
+            aria-label={`${node.label}, ${layer.label} ${index.layerNoun}${selectedId === id ? ', selected' : ''}`}
             onClick={select}
             onKeyDown={(e) => activateOnKey(e, select)}
             onFocus={virtual ? () => setFocusedRowId(id) : undefined}
@@ -929,7 +929,7 @@ function LayerHeatMap({ g, cellSize, labelWidth, symmetric, onLayerCellSelect }:
                 className="adjacency-matrix__header"
                 role="button"
                 tabIndex={0}
-                aria-label={`${layer.label} layer, ${plural(layer.nodeIds.length, 'node')}${focused ? ', focused' : ''}`}
+                aria-label={`${layer.label} ${index.layerNoun}, ${plural(layer.nodeIds.length, 'node')}${focused ? ', focused' : ''}`}
                 onClick={() => focus(id)}
                 onKeyDown={(e) => activateOnKey(e, () => focus(id))}
               >

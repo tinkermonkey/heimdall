@@ -816,10 +816,10 @@ const mid = findClearLabelPosition(points, edgeLabelSize('writes'), [])
 
 ## GraphToolbar
 
-Floating zoom in / zoom out / zoom to fit / lock / fullscreen controls for a `GraphCanvas`, plus a live-simulation toggle under `layout="galaxy"`. GraphCanvas renders one itself; configure it with `showToolbar` and `toolbarPosition`.
+Floating zoom in / zoom out / zoom to fit / lock / fullscreen controls, plus a live-simulation toggle under `layout="galaxy"`. GraphCanvas renders one itself; configure it with `showToolbar` and `toolbarPosition`. A custom diagram built on `usePanZoom` renders it with `controls`.
 
 ```tsx
-import { GraphToolbar, type GraphToolbarPosition } from '@tinkermonkey/heimdall-ui'
+import { GraphToolbar, type GraphToolbarControls, type GraphToolbarPosition } from '@tinkermonkey/heimdall-ui'
 ```
 
 ### Props
@@ -827,7 +827,10 @@ import { GraphToolbar, type GraphToolbarPosition } from '@tinkermonkey/heimdall-
 | Prop | Type | Default | Description |
 | ---- | ---- | ------- | ----------- |
 | `position` | `GraphToolbarPosition` | `'bottom-right'` | Corner or edge center; side centers stack vertically |
+| `controls` | `GraphToolbarControls` | — | The actions to drive, for a toolbar outside a `GraphCanvas`. Wins over the canvas's own when both exist. Without a canvas the live-simulation toggle is left out |
 | `...divProps` | | | Remaining props spread onto the root `<div>` |
+
+`GraphToolbarControls` is `{ zoomBy(factor), zoomToFit(), locked, setLocked(locked), isFullscreen, toggleFullscreen(), zoomDisabled? }`. The zoom buttons call `zoomBy` with 1.3 and 1/1.3.
 
 `GraphToolbarPosition` is `'top-left' | 'top-center' | 'top-right' | 'right-center' | 'bottom-right' | 'bottom-center' | 'bottom-left' | 'left-center'`.
 
@@ -843,9 +846,27 @@ import { GraphToolbar, type GraphToolbarPosition } from '@tinkermonkey/heimdall-
 <GraphCanvas nodes={nodes} edges={edges} showToolbar={false} draggable={false} fitView style={{ width: 320, height: 200 }} />
 ```
 
+```tsx
+// A custom diagram on usePanZoom, with the same toolbar
+const containerRef = useRef<HTMLDivElement>(null)
+const [locked, setLocked] = useState(false)
+const pz = usePanZoom({ containerRef, locked })
+// ...inside the positioned container:
+<GraphToolbar
+  controls={{
+    zoomBy: (factor) => pz.zoomTo(pz.getViewport().zoom * factor),
+    zoomToFit: fitMyDiagram,
+    locked,
+    setLocked,
+    isFullscreen,
+    toggleFullscreen,
+  }}
+/>
+```
+
 ### Gotchas
 
-- Reads `useGraphCanvas()` and throws outside a canvas. GraphCanvas renders no `children`, so a standalone `GraphToolbar` can only appear in content the canvas renders itself; in practice use `showToolbar`/`toolbarPosition`.
+- Inside a `GraphCanvas` it reads the canvas's own controls; outside one, it needs `controls` and throws a clear error without it. GraphCanvas renders no `children`, so for a custom placement inside a canvas use `showToolbar`/`toolbarPosition`.
 - Zoom buttons step by ×1.3 anchored at the canvas center. Fit uses `fitPadding`.
 - Lock freezes wheel zoom, drag-to-pan and keyboard pan/zoom, and pauses automatic viewport moves (`centerOnSelect`, the fit on entering fullscreen). Node dragging, background clicks and the toolbar's own zoom and fit buttons still work.
 - Zoom in/out count as user moves (`onViewportDwell` on GraphCanvas); zoom to fit reports `onViewportNavigate` with `{ kind: 'fit', reason: 'toolbar' }`.
@@ -918,6 +939,7 @@ import { GraphInspector, type GraphNodeMetadata, type RelationshipLink } from '@
 | `onNodeSelect` | `(nodeId: string) => void` | — | Called when a relationship target is clicked |
 | `domainVariants` | `Record<string, ChipVariant>` | — | Chip color for the domain label, keyed by domain; a domain with no entry renders neutral |
 | `emptyStateText` | `string` | `'Select a node to inspect.'` | Empty state message |
+| `layerNoun` | `string` | `'layer'` | What a relationship's `layer` is called in the row's accessible name ("Navigate to Web app, API layer"); `type` for a by-type view. Match the layering's `layerNoun` |
 | `...divProps` | | | Remaining props spread onto the root `<div>` |
 
 ### Data types
@@ -1349,6 +1371,8 @@ Options: `containerRef` (required; element that receives wheel events), `minZoom
 
 Returns: `transform` (a `matrix(...)` string), `viewport: { x, y, zoom }`, `bind: { onPointerDown, onKeyDown, tabIndex: 0, role: 'region' }`, `zoomTo(zoom, cx?, cy?)` (anchored at container point when given), `panTo(x, y)`, `reset()`, `getViewport()` (current `{ x, y, zoom }`, up to date before the next render).
 
+`zoomTo` and `panTo` take effect when called from a layout effect on mount, like at any other time (the test-app's `?example=pan-zoom-mount` does it). They clamp: the zoom to `minZoom`..`maxZoom`, the pan to `bounds` as given in that render. A fit for a large diagram that comes out at a smaller zoom than `minZoom` (0.25) needs a lower `minZoom`; a pan that depends on bounds measured after mount has to be made again once they are known.
+
 ```tsx
 function FloorPlan() {
   const containerRef = useRef<HTMLDivElement>(null)
@@ -1543,7 +1567,7 @@ const graph = useLayeredGraph({ nodes, edges, layering, defaultFollow: 1 })
 
 ### Vocabulary
 
-- **Layer**: a distinct value of the `layerBy` attribute, as a string. `layers` sets order, label and color for known values; unlisted values follow in first-appearance order. Colors default to the `--graph-layer-1…12` palette by rank (`layerPaletteColor`, `LAYER_PALETTE_SIZE`).
+- **Layer**: a distinct value of the `layerBy` attribute, as a string. Accessible names (and the reach inspector's labels) call it a "layer"; set `layerNoun: 'type'` when the layering is by node type, and they say "type", "cross-type links" and so on instead. `layers` sets order, label and color for known values; unlisted values follow in first-appearance order. Colors default to the `--graph-layer-1…12` palette by rank (`layerPaletteColor`, `LAYER_PALETTE_SIZE`).
 - **Link**: every edge between the same two node instances in the same direction, bundled. An edge's `label` is its predicate, read source to target. A→B and B→A stay separate links.
 - **Cross-layer link**: ends on different layers. `pairKey` names the unordered layer pair (`layerPairKey`).
 - **Reach**: what a selection lights up. Hop 1 is every link of the selected node; with `follow` > 0 it continues from nodes reached over cross-layer links, along cross-layer links, into any layer but the selected node's own ("away from the clicked layer").
@@ -1555,7 +1579,7 @@ const graph = useLayeredGraph({ nodes, edges, layering, defaultFollow: 1 })
 | Option | Type | Description |
 | ------ | ---- | ----------- |
 | `nodes`, `edges` | `GraphNodeData[]`, `GraphEdgeData[]` | Same data as GraphCanvas |
-| `layering` | `BuildLayeredIndexOptions` | `layerBy` (required), `multiValue`, `missingValue`, `missingLayerLabel`, `layers`, `linkCategoryBy`, `catalog`, `fallbackCategory`, `categoryOrder`, `maxLabelLength` |
+| `layering` | `BuildLayeredIndexOptions` | `layerBy` (required), `multiValue`, `missingValue`, `missingLayerLabel`, `layerNoun`, `layers`, `linkCategoryBy`, `catalog`, `fallbackCategory`, `categoryOrder`, `maxLabelLength` |
 | `layout` | `LayerLayoutOptions \| false` | In-layer layout options; `false` skips layout |
 | `asyncLayoutMinNodes` | `number \| false` | Opt-in asynchronous layout (`layoutLayersAsync`) from this many nodes. Default `false` (synchronous, as before); `ASYNC_LAYOUT_MIN_NODES` (200) is the recommended value, `0` always. Requires memoized `nodes`, `edges`, `layering` and `layout`, including any `nodeSize`: a `layout` or `nodeSize` rebuilt every render restarts the run forever (dev warning). Without a custom `nodeSize`, an index rebuilt with equal content reuses the landed result (dev warning); with one, only the same index does. `layoutPending` is true while a run is in flight. `layout` is null until the first run lands, then keeps the last landed result while a newer run is pending. On first load the views draw their fallbacks (circles in `LayerStack`, `degree` order in `AdjacencyMatrix` and lanes) and reorder once the layout lands |
 | `selectedId` / `defaultSelectedId` / `onSelect` | `string \| null` | Selected node instance: the single-select path. With several selected, the primary (first of `selectedIds`); `onSelect` fires on every `select` and `restore`. The other selection and filter actions (`setSelectedIds`, `toggleSelected`, `toggleLayer`, `setFilters`, …) fire it when they change the visible primary (the first selected node in the graph and not on a hidden layer), with that node. A parent changing a controlled `filters` or `selectedIds` prop is not reported back |

@@ -796,8 +796,8 @@ export const LayeredGraphExplorer = React.forwardRef<HTMLDivElement, LayeredGrap
     const { index } = g
     const crossCount = useMemo(() => index.links.filter((l) => l.cross).length, [index])
     const statusParts = [
-      `${index.nodes.length} nodes · ${index.links.length} links · ${crossCount} cross-layer · ${index.layers.length} layers`,
-      `${LAYERED_GRAPH_VIEW_LABELS[view].toLowerCase()} · follow ${followOptionLabel(g.follow).toLowerCase()}`,
+      `${index.nodes.length} nodes · ${index.links.length} links · ${crossCount} cross-${index.layerNoun} · ${index.layers.length} ${index.layerNoun}s`,
+      `${LAYERED_GRAPH_VIEW_LABELS[view].toLowerCase()} · follow ${followOptionLabel(g.follow, index.layerNoun).toLowerCase()}`,
     ]
 
     return (

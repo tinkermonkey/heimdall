@@ -50,7 +50,12 @@ export interface UsePanZoomReturn {
     tabIndex: number
     role: string
   }
+  /** Sets the zoom, anchored at the container point (x, y) when given. Takes effect from a layout
+   *  effect on mount, like a call at any other time. The zoom is clamped to minZoom..maxZoom
+   *  (0.25 to 4 by default), so a fit for a large diagram needs a lower `minZoom`. */
   zoomTo: (zoom: number, x?: number, y?: number) => void
+  /** Sets the pan. Clamped to `bounds` when given, using the bounds of the render the call was
+   *  made in, so pass bounds that are already known on mount. */
   panTo: (x: number, y: number) => void
   reset: () => void
   /** The current zoom and pan, read from the refs every write lands in synchronously — so it is

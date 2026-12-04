@@ -501,7 +501,7 @@ export const HivePlot = React.forwardRef<HTMLDivElement, HivePlotProps>(
           viewBox={`${viewBox.x} ${viewBox.y} ${viewBox.w} ${viewBox.h}`}
           preserveAspectRatio="xMidYMid meet"
           role="group"
-          aria-label={`Hive plot, ${hive.axes.length} ${byLayer ? 'layer ' : ''}axes, ${hive.radiusOf.size} nodes${selectedId && !hive.radiusOf.has(selectedId) ? ', selection not shown' : ''}; arrow keys move between nodes`}
+          aria-label={`Hive plot, ${hive.axes.length} ${byLayer ? `${index.layerNoun} ` : ''}axes, ${hive.radiusOf.size} nodes${selectedId && !hive.radiusOf.has(selectedId) ? ', selection not shown' : ''}; arrow keys move between nodes`}
           onKeyDown={onSvgKey}
           onMouseLeave={() => setHover(null)}
         >
@@ -616,7 +616,7 @@ export const HivePlot = React.forwardRef<HTMLDivElement, HivePlotProps>(
                 role="button"
                 tabIndex={tabStop === node.id ? 0 : -1}
                 aria-pressed={em.selected}
-                aria-label={`${node.label}, ${layer.label} layer${byLayer ? '' : `, ${meta.title} axis`}${em.selected ? ', selected' : ''}`}
+                aria-label={`${node.label}, ${layer.label} ${index.layerNoun}${byLayer ? '' : `, ${meta.title} axis`}${em.selected ? ', selected' : ''}`}
                 onClick={() => toggle(node.id)}
                 onFocus={() => setFocusId(node.id)}
                 onKeyDown={(e) => onNodeKey(e, node)}

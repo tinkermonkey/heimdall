@@ -1,5 +1,5 @@
 import React, { useCallback, useContext } from 'react'
-import { GraphToolbarActionsContext, useGraphCanvas } from './GraphCanvasContext'
+import { GraphCanvasContext, GraphToolbarActionsContext } from './GraphCanvasContext'
 import { Icon } from './Icon'
 import './GraphToolbar.css'
 
@@ -14,6 +14,23 @@ export interface GraphToolbarProps extends React.HTMLAttributes<HTMLDivElement> 
   /** Default 'bottom-right'. left-center/right-center stack the buttons vertically instead of
    *  in a row, matching the edge they sit against. */
   position?: GraphToolbarPosition
+  /** The actions to drive, for a toolbar rendered outside a GraphCanvas (a custom diagram built
+   *  on usePanZoom). Inside a GraphCanvas it is optional and wins over the canvas's own controls
+   *  when given. Without a canvas the live-simulation toggle is left out. */
+  controls?: GraphToolbarControls
+}
+
+/** What GraphToolbar needs to drive a view that is not a GraphCanvas. */
+export interface GraphToolbarControls {
+  /** Multiplies the zoom by `factor`; the zoom buttons call it with 1.3 and 1/1.3. */
+  zoomBy: (factor: number) => void
+  zoomToFit: () => void
+  locked: boolean
+  setLocked: (locked: boolean) => void
+  isFullscreen: boolean
+  toggleFullscreen: () => void
+  /** Disables the zoom in and zoom out buttons. Default false. */
+  zoomDisabled?: boolean
 }
 
 // Multiplicative step for the zoom in/out buttons — matches the discrete-step feel users expect
@@ -21,29 +38,36 @@ export interface GraphToolbarProps extends React.HTMLAttributes<HTMLDivElement> 
 const ZOOM_BUTTON_FACTOR = 1.3
 
 /**
- * Floating zoom in / zoom out / zoom to fit / lock / fullscreen controls for a GraphCanvas, plus
- * a live-simulation toggle shown only when layout="galaxy" (meaningless otherwise). Must be
- * rendered where useGraphCanvas() can reach it — GraphCanvas renders one itself by default (see
- * its showToolbar/toolbarPosition props), so most consumers never need to use this directly; it's
- * exported for anyone building a custom placement or a different control set.
+ * Floating zoom in / zoom out / zoom to fit / lock / fullscreen controls, plus a
+ * live-simulation toggle shown only for a GraphCanvas with layout="galaxy". GraphCanvas renders
+ * one itself by default (see its showToolbar/toolbarPosition props), so most consumers never need
+ * to use this directly. Render it inside a GraphCanvas for a custom placement, or anywhere else
+ * with the `controls` prop to give a custom diagram (usePanZoom) the same toolbar.
  */
 export const GraphToolbar = React.forwardRef<HTMLDivElement, GraphToolbarProps>(
-  ({ position = 'bottom-right', className = '', ...props }, ref) => {
+  ({ position = 'bottom-right', className = '', controls, ...props }, ref) => {
+    const canvas = useContext(GraphCanvasContext)
+    const source = controls ?? canvas
+    if (!source) {
+      throw new Error('GraphToolbar needs a GraphCanvas around it or a `controls` prop')
+    }
     const {
       zoomBy: contextZoomBy, zoomToFit: contextZoomToFit, locked, setLocked, isFullscreen, toggleFullscreen, zoomDisabled,
-      layout, liveSimulation, setLiveSimulation,
-    } = useGraphCanvas()
+    } = source
+    const layout = canvas?.layout
+    const liveSimulation = canvas?.liveSimulation ?? false
+    const setLiveSimulation = canvas?.setLiveSimulation
     // GraphCanvas's toolbar-tagged versions of the zoom actions, so a toolbar click reports as a
     // user move / toolbar fit rather than an app's imperative call (see GraphToolbarActions).
     const toolbarActions = useContext(GraphToolbarActionsContext)
-    const zoomBy = toolbarActions?.zoomBy ?? contextZoomBy
-    const zoomToFit = toolbarActions?.zoomToFit ?? contextZoomToFit
+    const zoomBy = (!controls && toolbarActions?.zoomBy) || contextZoomBy
+    const zoomToFit = (!controls && toolbarActions?.zoomToFit) || contextZoomToFit
 
     const zoomIn = useCallback(() => zoomBy(ZOOM_BUTTON_FACTOR), [zoomBy])
     const zoomOut = useCallback(() => zoomBy(1 / ZOOM_BUTTON_FACTOR), [zoomBy])
     const fitToView = useCallback(() => zoomToFit(), [zoomToFit])
-    const toggleLocked = useCallback(() => setLocked(l => !l), [setLocked])
-    const toggleLiveSimulation = useCallback(() => setLiveSimulation(v => !v), [setLiveSimulation])
+    const toggleLocked = useCallback(() => setLocked(!locked), [setLocked, locked])
+    const toggleLiveSimulation = useCallback(() => setLiveSimulation?.(v => !v), [setLiveSimulation])
 
     const classNames = [
       'graph-toolbar',
@@ -89,7 +113,7 @@ export const GraphToolbar = React.forwardRef<HTMLDivElement, GraphToolbarProps>(
         >
           <Icon name={isFullscreen ? 'fullscreenExit' : 'fullscreen'} size={16} />
         </button>
-        {layout === 'galaxy' && (
+        {canvas && layout === 'galaxy' && (
           <>
             <div className="graph-toolbar__divider" />
             <button

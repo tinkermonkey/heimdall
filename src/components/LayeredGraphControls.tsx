@@ -87,17 +87,18 @@ export interface FollowControlProps extends SegmentedChromeProps {
   formatOption?: (follow: number) => React.ReactNode
 }
 
-/** `0` → `Direct`, `1` → `+1 layer`, `n` → `+n layers`. */
-export function followOptionLabel(follow: number): string {
-  return follow <= 0 ? 'Direct' : `+${follow} layer${follow > 1 ? 's' : ''}`
+/** `0` → `Direct`, `1` → `+1 layer`, `n` → `+n layers`. `layerNoun` replaces `layer` (see `BuildLayeredIndexOptions.layerNoun`). */
+export function followOptionLabel(follow: number, layerNoun = 'layer'): string {
+  return follow <= 0 ? 'Direct' : `+${follow} ${layerNoun}${follow > 1 ? 's' : ''}`
 }
 
 const DEFAULT_FOLLOW_OPTIONS = [0, 1, 2] as const
 
 /** How far the selection's reach follows cross-layer links: Direct / +1 layer / +2 layers. Sets `follow`. */
 export const FollowControl = React.forwardRef<HTMLDivElement, FollowControlProps>(
-  ({ graph, options = DEFAULT_FOLLOW_OPTIONS, formatOption = followOptionLabel, label = 'Follow', ...props }, ref) => {
+  ({ graph, options = DEFAULT_FOLLOW_OPTIONS, formatOption, label = 'Follow', ...props }, ref) => {
     const g = useLayeredGraphProp(graph, 'FollowControl')
+    const format = formatOption ?? ((n: number) => followOptionLabel(n, g.index.layerNoun))
     return (
       <SegmentedChrome
         ref={ref}
@@ -105,7 +106,7 @@ export const FollowControl = React.forwardRef<HTMLDivElement, FollowControlProps
         label={label}
         ariaLabel="Follow links from the selection"
         value={g.follow}
-        options={options.map((n) => ({ value: n, label: formatOption(n) }))}
+        options={options.map((n) => ({ value: n, label: format(n) }))}
         onChange={(v) => g.setFollow(Number(v))}
       />
     )
@@ -467,7 +468,7 @@ export const LayerList = React.forwardRef<HTMLDivElement, LayerListProps>(
                   type="button"
                   className={cx('layered-row', focused && 'layered-row--on')}
                   aria-pressed={focused}
-                  aria-label={`${layer.label} layer, ${counts}${hidden ? ', hidden' : ''}`}
+                  aria-label={`${layer.label} ${index.layerNoun}, ${counts}${hidden ? ', hidden' : ''}`}
                   disabled={hidden}
                   onClick={() => g.focusLayer(focused ? null : layer.id)}
                 >
@@ -544,7 +545,7 @@ export const LayerPairList = React.forwardRef<HTMLDivElement, LayerPairListProps
                 type="button"
                 className={cx('layered-row', on && 'layered-row--on')}
                 aria-pressed={on}
-                aria-label={`${a.label} and ${b.label}, ${p.linkCount} cross-layer links`}
+                aria-label={`${a.label} and ${b.label}, ${p.linkCount} cross-${index.layerNoun} links`}
                 onClick={() => {
                   if (clearSelection && !on) g.select(null)
                   g.setLayerPair(p.key)
@@ -603,7 +604,7 @@ export const BridgeNodeList = React.forwardRef<HTMLDivElement, BridgeNodeListPro
                 type="button"
                 className={cx('layered-row', on && 'layered-row--on')}
                 aria-pressed={on}
-                aria-label={`${n.label}, ${layer.label} layer, ${n.crossDegree} cross-layer links`}
+                aria-label={`${n.label}, ${layer.label} ${index.layerNoun}, ${n.crossDegree} cross-${index.layerNoun} links`}
                 onClick={() => g.select(n.id)}
               >
                 <Dot color={layer.color} />

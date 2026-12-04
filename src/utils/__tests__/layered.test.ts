@@ -33,6 +33,13 @@ const edge = (id: string, s: string, t: string, label?: string, category?: strin
   ({ id, sourceId: s, targetId: t, label, attributes: category ? { category } : undefined })
 
 describe('buildLayeredIndex', () => {
+  it('names a layer by layerNoun, default layer, and ignores a blank one', () => {
+    const base = { layerBy: 'layer' }
+    expect(buildLayeredIndex([node('a', 'x')], [], base).layerNoun).toBe('layer')
+    expect(buildLayeredIndex([node('a', 'x')], [], { ...base, layerNoun: 'type' }).layerNoun).toBe('type')
+    expect(buildLayeredIndex([node('a', 'x')], [], { ...base, layerNoun: '  ' }).layerNoun).toBe('layer')
+  })
+
   it('indexes the DR spec fixture: layers in order, bundled links, cross-layer counts', () => {
     const ix = spec()
     expect(ix.layers.map((l) => l.id)).toEqual(['business', 'application', 'technology'])

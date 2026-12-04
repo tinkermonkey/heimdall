@@ -34,6 +34,10 @@ export interface GraphInspectorProps extends React.HTMLAttributes<HTMLDivElement
   /** Chip color for the node's domain label, keyed by domain. A domain with no entry renders neutral. */
   domainVariants?: Record<string, ChipVariant>
   emptyStateText?: string
+  /** What a relationship's `layer` is called in the row's accessible name, singular. Default `layer`
+   *  ("Navigate to Web app, API layer"). `type` for a by-type view. Match the `layerNoun` of the
+   *  layered index the relationships came from. */
+  layerNoun?: string
 }
 
 export const GraphInspector = React.forwardRef<HTMLDivElement, GraphInspectorProps>(
@@ -44,6 +48,7 @@ export const GraphInspector = React.forwardRef<HTMLDivElement, GraphInspectorPro
       onNodeSelect,
       domainVariants,
       emptyStateText = 'Select a node to inspect.',
+      layerNoun = 'layer',
       className = '',
       ...props
     },
@@ -113,7 +118,7 @@ export const GraphInspector = React.forwardRef<HTMLDivElement, GraphInspectorPro
                       className="graph-inspector__rel-target"
                       data-domain={rel.targetDomain}
                       onClick={() => onNodeSelect?.(rel.target)}
-                      aria-label={`Navigate to ${rel.targetTitle}${rel.layer ? `, ${rel.layer.label} layer` : ''}`}
+                      aria-label={`Navigate to ${rel.targetTitle}${rel.layer ? `, ${rel.layer.label} ${layerNoun}` : ''}`}
                       data-testid={`inspector-rel-${rel.id}`}
                     >
                       <span
@@ -151,7 +156,7 @@ export const GraphInspector = React.forwardRef<HTMLDivElement, GraphInspectorPro
                       className="graph-inspector__rel-target"
                       data-domain={rel.targetDomain}
                       onClick={() => onNodeSelect?.(rel.target)}
-                      aria-label={`Navigate to ${rel.targetTitle}${rel.layer ? `, ${rel.layer.label} layer` : ''}`}
+                      aria-label={`Navigate to ${rel.targetTitle}${rel.layer ? `, ${rel.layer.label} ${layerNoun}` : ''}`}
                       data-testid={`inspector-rel-${rel.id}`}
                     >
                       <span

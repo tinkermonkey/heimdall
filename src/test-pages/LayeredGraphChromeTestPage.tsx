@@ -16,7 +16,8 @@ import { drCategoryOrder, drLayers, drSpecEdges, drSpecNodes, heimdallUxEdges, h
 
 // The layered-graph chrome (controls and ReachInspector) around an AdjacencyMatrix, all wired
 // through one useLayeredGraph + LayeredGraphContext. URL params make screenshots deterministic:
-//   ?example=layered-graph-chrome&data=spec|ux&select=<node id>[,<node id>…]&follow=0|1|2&dark=1
+//   ?example=layered-graph-chrome&data=spec|ux&select=<node id>[,<node id>…]&follow=0|1|2&dark=1&noun=type
+// `noun` sets the layering's `layerNoun`: what the accessible names call a layer.
 // Several ids in `select` make a multi-selection (`defaultSelectedIds`), primary first.
 // `shell=1` renders the controls with surface="shell" on a shell strip instead (data-testid
 // chrome-shell; the link bar is chrome-shell-bar, with a PredicateLabelControl after its divider).
@@ -32,7 +33,7 @@ export default function LayeredGraphChromeTestPage() {
   }, [])
 
   const layering = useMemo<BuildLayeredIndexOptions>(
-    () => ({ layerBy: 'layer', layers: drLayers, categoryOrder: drCategoryOrder, linkCategoryBy: 'category' }),
+    () => ({ layerBy: 'layer', layerNoun: params.get('noun') ?? undefined, layers: drLayers, categoryOrder: drCategoryOrder, linkCategoryBy: 'category' }),
     [],
   )
   const layout = useMemo(() => ({ layoutCategories: DATA === 'spec' ? ['structural'] : null }), [])

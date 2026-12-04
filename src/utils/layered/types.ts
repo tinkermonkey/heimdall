@@ -56,6 +56,12 @@ export type PredicateCatalog = Readonly<Record<string, LinkCategoryInfo>>
 
 export interface BuildLayeredIndexOptions {
   layerBy: LayerAccessor
+  /**
+   * What a layer is called in the views' accessible names, as a singular noun. Default `layer`
+   * ("API layer"). Set it when the layering is not layers: `type` for a by-type view gives "Class
+   * type" and "cross-type links". The plural adds an `s`.
+   */
+  layerNoun?: string
   multiValue?: MultiValuePolicy
   missingValue?: MissingValuePolicy
   /** Label of the layer `missingValue: 'layer'` creates. Default `Unassigned`. Its id is `''`. */
@@ -166,6 +172,8 @@ export interface LayeredIndexIssue {
 export interface LayeredIndex {
   /** In rank order. */
   layers: IndexedLayer[]
+  /** What a layer is called in accessible names: `BuildLayeredIndexOptions.layerNoun`, default `layer`. */
+  layerNoun: string
   /** Node instances, in input order. */
   nodes: IndexedNode[]
   /** Bundled links, in order of first appearance. */

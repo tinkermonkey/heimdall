@@ -430,6 +430,8 @@ function paintBatches(group: Element, pool: Map<string, Element>, batches: reado
 }
 
 /** Positions for a graph built without layout: each layer's nodes on a circle. */
+const upperFirst = (s: string) => s.charAt(0).toUpperCase() + s.slice(1)
+
 function circlePositions(nodesByLayer: ReadonlyMap<string, readonly IndexedNode[]>): Map<string, Point> {
   const out = new Map<string, Point>()
   for (const group of nodesByLayer.values()) {
@@ -1417,7 +1419,7 @@ export const LayerStack = React.forwardRef<LayerStackHandle, LayerStackProps>(
     }
     const label =
       ariaLabel ??
-      `Layer stack: ${visibleLayers.length} layers, ${visibleNodes.length} nodes, ${linkEm.length} links${selNode ? `; ${selNode.label} selected` : ''}`
+      `${upperFirst(index.layerNoun)} stack: ${visibleLayers.length} ${index.layerNoun}s, ${visibleNodes.length} nodes, ${linkEm.length} links${selNode ? `; ${selNode.label} selected` : ''}`
 
     return (
       <div
@@ -1426,7 +1428,7 @@ export const LayerStack = React.forwardRef<LayerStackHandle, LayerStackProps>(
         style={{ aspectRatio: `${W} / ${H}`, ...style }}
         tabIndex={-1}
         role="group"
-        aria-roledescription="3D layer stack"
+        aria-roledescription={`3D ${index.layerNoun} stack`}
         aria-label={label}
         data-preset={preset ?? ''}
         data-focused-layer={focusedLayerId ?? ''}
@@ -1547,7 +1549,7 @@ export const LayerStack = React.forwardRef<LayerStackHandle, LayerStackProps>(
                     data-node-id={n.id}
                     tabIndex={n.id === tabStop ? 0 : -1}
                     aria-pressed={em.selected}
-                    aria-label={`${n.label}, ${l.label} layer${em.selected ? ', selected' : ''}`}
+                    aria-label={`${n.label}, ${l.label} ${index.layerNoun}${em.selected ? ', selected' : ''}`}
                     style={{ '--label-opacity': r2(Math.max(em.opacity, 0.35)) } as React.CSSProperties}
                     onClick={(e) => toggleSelect(e, n.id)}
                     onFocus={() => {
@@ -1586,7 +1588,7 @@ export const LayerStack = React.forwardRef<LayerStackHandle, LayerStackProps>(
                 type="button"
                 {...common}
                 aria-pressed={focused}
-                aria-label={`${focused ? 'Exit focus on' : 'Focus'} ${layer.label} layer: ${layer.nodeIds.length} nodes, ${layer.intraLinkCount} links`}
+                aria-label={`${focused ? 'Exit focus on' : 'Focus'} ${layer.label} ${index.layerNoun}: ${layer.nodeIds.length} nodes, ${layer.intraLinkCount} links`}
                 onClick={(e) => onTitleClick(e, layer.id)}
               >
                 {body}

@@ -260,3 +260,27 @@ test.describe('Layered graph chrome', () => {
     })
   }
 })
+
+// Accessible names call a layer what `layerNoun` says (tinkermonkey/heimdall#475): a by-type view
+// is not a layer view.
+test.describe('Layered graph chrome: layerNoun', () => {
+  const names = (page: Page) =>
+    page.evaluate(() => [...document.querySelectorAll('[aria-label]')].map((el) => el.getAttribute('aria-label') ?? ''))
+
+  test('says layer by default', async ({ page }) => {
+    await open(page, `&select=${ORIGIN}`)
+    const all = await names(page)
+    expect(all.some((n) => / layer(,|$)/.test(n))).toBe(true)
+    expect(all.some((n) => /cross-layer links/.test(n))).toBe(true)
+    expect(all.some((n) => /\btype\b/.test(n))).toBe(false)
+  })
+
+  test('says type when the layering says so', async ({ page }) => {
+    await open(page, `&select=${ORIGIN}&noun=type`)
+    const all = await names(page)
+    expect(all.filter((n) => /layer/i.test(n))).toEqual([])
+    expect(all.some((n) => / type(,|$)/.test(n))).toBe(true)
+    expect(all.some((n) => /cross-type links/.test(n))).toBe(true)
+    await expect(inspector(page).locator('section[aria-label$=" type"]')).toHaveCount(1)
+  })
+})
