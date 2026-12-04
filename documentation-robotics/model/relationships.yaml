@@ -1,6 +1,6 @@
 # Intra-layer relationships
 # Format: source_id -> predicate -> target_id
-# Last updated: 2026-12-01T14:21:33.781Z
+# Last updated: 2026-12-04T17:36:56.140Z
 
 - source: technology.artifact.heimdall-ui-package
   target: technology.artifact.react-peer-dependency
@@ -25295,4 +25295,24 @@
   predicate: satisfies
   layer: testing
   targetLayer: motivation
+  category: structural
+- source: ux.librarycomponent.graph-inspector-ux
+  target: ux.librarycomponent.chip
+  predicate: composes
+  layer: ux
+  category: structural
+- source: ux.librarycomponent.graph-inspector-ux
+  target: ux.librarycomponent.kvgrid
+  predicate: composes
+  layer: ux
+  category: structural
+- source: ux.librarycomponent.graph-edge-inspector-ux
+  target: ux.librarycomponent.chip
+  predicate: composes
+  layer: ux
+  category: structural
+- source: ux.librarycomponent.graph-edge-inspector-ux
+  target: ux.librarycomponent.kvgrid
+  predicate: composes
+  layer: ux
   category: structural

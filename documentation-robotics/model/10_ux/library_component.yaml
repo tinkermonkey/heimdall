@@ -144,7 +144,7 @@ ux.librarycomponent.chip:
   type: librarycomponent
   layer_id: ux
   name: Chip
-  description: Inline tag for statuses, identifiers, versions, environments and inferred values.
+  description: Inline tag for statuses, identifiers, versions, environments and inferred values. The default form's status dot is optional, for plain labels.
   attributes:
     type: display
     category: heimdall-primitives
@@ -2330,7 +2330,7 @@ ux.librarycomponent.graph-inspector-ux:
   type: librarycomponent
   layer_id: ux
   name: GraphInspector (UX)
-  description: "Detail panel for a selected node: title, kind and domain badges, description, key-value metadata, and outgoing and incoming relationship links."
+  description: "Detail panel for a selected node: title, kind and domain chips (domain colour from a caller-supplied mapping, neutral by default), description, key-value metadata, and outgoing and incoming relationship links."
   attributes:
     type: display
   source_reference:

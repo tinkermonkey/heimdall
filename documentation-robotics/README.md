@@ -5,9 +5,9 @@
 | Metric              | Value                    |
 | ------------------- | ------------------------ |
 | Total Elements      | 2367                     |
-| Total Relationships | 4680                     |
+| Total Relationships | 4684                     |
 | Populated Layers    | 10                       |
-| Last Updated        | 2026-12-01T14:21:33.847Z |
+| Last Updated        | 2026-12-04T17:36:56.300Z |
 | CLI Version         | 0.9.0                    |
 | Spec Version        | 0.16.0                   |
 
@@ -68,4 +68,4 @@ Each layer is independently managed but interconnected, allowing elements in hig
 
 ---
 
-Generated: 2026-12-01T14:21:33.850Z | Model Version: 0.1.0
+Generated: 2026-12-04T17:36:56.306Z | Model Version: 0.1.0

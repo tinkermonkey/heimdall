@@ -1,9 +1,9 @@
 version: 0.1.0
 schema: documentation-robotics-v1
-cli_version: 0.9.0
+cli_version: 0.11.0
 spec_version: 0.16.0
 created: 2026-09-18T14:21:24.388Z
-updated: 2026-12-03T14:24:07.855Z
+updated: 2026-12-04T17:36:56.300Z
 project:
   name: heimdall-ux
   description: ""
@@ -173,4 +173,7 @@ changeset_history:
     action: committed
   - name: sidebar-nesting-469
     committed_at: 2026-12-03T14:24:07.852Z
+    action: committed
+  - name: graph-inspectors-compose-chip-kvgrid-438
+    committed_at: 2026-12-04T17:36:56.297Z
     action: committed

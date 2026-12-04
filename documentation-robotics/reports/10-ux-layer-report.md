@@ -17,7 +17,7 @@ User interface components, screens, and user experience elements.
 | Metric                    | Count |
 | ------------------------- | ----- |
 | Elements                  | 128   |
-| Intra-Layer Relationships | 323   |
+| Intra-Layer Relationships | 327   |
 | Inter-Layer Relationships | 915   |
 | Inbound Relationships     | 641   |
 | Outbound Relationships    | 274   |
@@ -62,7 +62,7 @@ User interface components, screens, and user experience elements.
 | `ux.librarycomponent.chat-markdown-content`                          | `librarycomponent` | 1             |
 | `ux.librarycomponent.chat-message`                                   | `librarycomponent` | 2             |
 | `ux.librarycomponent.chat-suggestions`                               | `librarycomponent` | 1             |
-| `ux.librarycomponent.chip`                                           | `librarycomponent` | 10            |
+| `ux.librarycomponent.chip`                                           | `librarycomponent` | 12            |
 | `ux.librarycomponent.command-palette`                                | `librarycomponent` | 2             |
 | `ux.librarycomponent.config-tile`                                    | `librarycomponent` | 2             |
 | `ux.librarycomponent.confirm-dialog`                                 | `librarycomponent` | 4             |
@@ -78,10 +78,10 @@ User interface components, screens, and user experience elements.
 | `ux.librarycomponent.form-callout`                                   | `librarycomponent` | 2             |
 | `ux.librarycomponent.graph-canvas-ux`                                | `librarycomponent` | 15            |
 | `ux.librarycomponent.graph-collapse-control-ux`                      | `librarycomponent` | 4             |
-| `ux.librarycomponent.graph-edge-inspector-ux`                        | `librarycomponent` | 3             |
+| `ux.librarycomponent.graph-edge-inspector-ux`                        | `librarycomponent` | 5             |
 | `ux.librarycomponent.graph-edge-shape-ux`                            | `librarycomponent` | 3             |
 | `ux.librarycomponent.graph-edge-ux`                                  | `librarycomponent` | 5             |
-| `ux.librarycomponent.graph-inspector-ux`                             | `librarycomponent` | 1             |
+| `ux.librarycomponent.graph-inspector-ux`                             | `librarycomponent` | 3             |
 | `ux.librarycomponent.graph-node-ux`                                  | `librarycomponent` | 4             |
 | `ux.librarycomponent.graph-toolbar-ux`                               | `librarycomponent` | 3             |
 | `ux.librarycomponent.hash-set-diff`                                  | `librarycomponent` | 3             |
@@ -93,7 +93,7 @@ User interface components, screens, and user experience elements.
 | `ux.librarycomponent.inspector-panel`                                | `librarycomponent` | 2             |
 | `ux.librarycomponent.kanban-board`                                   | `librarycomponent` | 5             |
 | `ux.librarycomponent.key-value-editor`                               | `librarycomponent` | 5             |
-| `ux.librarycomponent.kvgrid`                                         | `librarycomponent` | 1             |
+| `ux.librarycomponent.kvgrid`                                         | `librarycomponent` | 3             |
 | `ux.librarycomponent.layer-list`                                     | `librarycomponent` | 8             |
 | `ux.librarycomponent.layer-pair-list`                                | `librarycomponent` | 8             |
 | `ux.librarycomponent.layer-stack`                                    | `librarycomponent` | 7             |
@@ -1987,7 +1987,7 @@ Row of quick-reply chips. Once one is selected, the others are disabled.
 
 **Type**: `librarycomponent`
 
-Inline tag for statuses, identifiers, versions, environments and inferred values.
+Inline tag for statuses, identifiers, versions, environments and inferred values. The default form's status dot is optional, for plain labels.
 
 #### Attributes
 
@@ -2010,6 +2010,8 @@ Inline tag for statuses, identifiers, versions, environments and inferred values
 | intra-layer | `ux.librarycomponent.calendar`                           | `composes`   | inbound   |
 | intra-layer | `ux.librarycomponent.entity-picker`                      | `composes`   | inbound   |
 | intra-layer | `ux.librarycomponent.filter-bar`                         | `composes`   | inbound   |
+| intra-layer | `ux.librarycomponent.graph-edge-inspector-ux`            | `composes`   | inbound   |
+| intra-layer | `ux.librarycomponent.graph-inspector-ux`                 | `composes`   | inbound   |
 | intra-layer | `ux.librarycomponent.kanban-board`                       | `composes`   | inbound   |
 | intra-layer | `ux.librarycomponent.lineage-rail`                       | `composes`   | inbound   |
 | intra-layer | `ux.librarycomponent.page-header`                        | `composes`   | inbound   |
@@ -2590,7 +2592,9 @@ Detail panel for a selected edge: predicate or title, source and target endpoint
 | inter-layer | `technology.systemsoftware.web-browser`                             | `depends-on` | outbound  |
 | inter-layer | `motivation.principle.two-surface-shell-and-canvas`                 | `satisfies`  | outbound  |
 | intra-layer | `ux.librarycomponent.adjacency-matrix`                              | `composes`   | inbound   |
+| intra-layer | `ux.librarycomponent.chip`                                          | `composes`   | outbound  |
 | intra-layer | `ux.librarycomponent.icon`                                          | `composes`   | outbound  |
+| intra-layer | `ux.librarycomponent.kvgrid`                                        | `composes`   | outbound  |
 | intra-layer | `ux.uxlibrary.heimdall-ui`                                          | `aggregates` | inbound   |
 
 ### GraphEdgeShape (UX) {#graphedgeshape-ux}
@@ -2653,7 +2657,7 @@ Standalone edge component for use outside GraphCanvas's own edge renderer: compu
 
 **Type**: `librarycomponent`
 
-Detail panel for a selected node: title, kind and domain badges, description, key-value metadata, and outgoing and incoming relationship links.
+Detail panel for a selected node: title, kind and domain chips (domain colour from a caller-supplied mapping, neutral by default), description, key-value metadata, and outgoing and incoming relationship links.
 
 #### Attributes
 
@@ -2668,6 +2672,8 @@ Detail panel for a selected node: title, kind and domain badges, description, ke
 | inter-layer | `testing.testcoveragetarget.graph-canvas-rendering-and-interaction` | `covers`     | inbound   |
 | inter-layer | `technology.systemsoftware.web-browser`                             | `depends-on` | outbound  |
 | inter-layer | `motivation.principle.two-surface-shell-and-canvas`                 | `satisfies`  | outbound  |
+| intra-layer | `ux.librarycomponent.chip`                                          | `composes`   | outbound  |
+| intra-layer | `ux.librarycomponent.kvgrid`                                        | `composes`   | outbound  |
 | intra-layer | `ux.uxlibrary.heimdall-ui`                                          | `aggregates` | inbound   |
 
 ### GraphNode (UX) {#graphnode-ux}
@@ -3108,6 +3114,8 @@ Two-column key/value list for entity metadata, rendered as `&lt;dl&gt;`/`&lt;dt&
 | inter-layer | `testing.testcoveragetarget.inspector-panel-and-kvgrid` | `covers`     | inbound   |
 | inter-layer | `technology.systemsoftware.web-browser`                 | `depends-on` | outbound  |
 | inter-layer | `motivation.principle.two-surface-shell-and-canvas`     | `satisfies`  | outbound  |
+| intra-layer | `ux.librarycomponent.graph-edge-inspector-ux`           | `composes`   | inbound   |
+| intra-layer | `ux.librarycomponent.graph-inspector-ux`                | `composes`   | inbound   |
 | intra-layer | `ux.uxlibrary.heimdall-ui`                              | `aggregates` | inbound   |
 
 ### LayerList {#layerlist}
@@ -5295,4 +5303,4 @@ The @tinkermonkey/heimdall-ui package: the full public component inventory expor
 
 ---
 
-Generated: 2026-12-03T14:24:07.857Z | Model Version: 0.1.0
+Generated: 2026-12-04T17:36:56.306Z | Model Version: 0.1.0
