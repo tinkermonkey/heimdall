@@ -341,3 +341,40 @@ body.dark-canvas .graph-canvas {
 .graph-lane-tag--followed .graph-lane-tag__text {
   fill: rgb(var(--graph-hop-2));
 }
+
+/* layout="compound": an open group's rectangle, label strip and label. Border only, like the
+   cluster boundary; a deeper group sits one tint lighter inside its parent. */
+.graph-group__box {
+  fill: rgb(var(--canvas-fg-3) / 0.04);
+  stroke: rgb(var(--canvas-border-2));
+  stroke-width: 1;
+  pointer-events: none;
+}
+
+.graph-group[data-depth="1"] .graph-group__box,
+.graph-group[data-depth="3"] .graph-group__box {
+  fill: rgb(var(--canvas-fg-3) / 0.06);
+}
+
+.graph-group.selected .graph-group__box {
+  stroke: rgb(var(--accent-primary));
+}
+
+.graph-group__header {
+  fill: transparent;
+  pointer-events: none;
+}
+
+.graph-group__header.interactive {
+  pointer-events: all;
+  cursor: pointer;
+}
+
+.graph-group__label {
+  fill: rgb(var(--canvas-fg-2));
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  pointer-events: none;
+}

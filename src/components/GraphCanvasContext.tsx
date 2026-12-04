@@ -7,6 +7,14 @@ export interface GraphNodeRect {
   height: number
 }
 
+/** A group's rectangle under layout="compound": centre x/y and size in world coordinates, the
+ *  same convention as `GraphNodeRect`. */
+export interface GraphGroupRect extends GraphNodeRect {
+  id: string
+  /** 0 for a group at the top level, 1 for a group inside it, and so on. */
+  depth: number
+}
+
 /** A viewport in world coordinates — the same space node x/y live in — so it means the same
  *  thing at any container size and can round-trip through a URL. */
 export interface GraphViewportSnapshot {
@@ -59,6 +67,9 @@ export interface GraphViewportHandle {
 
 export interface GraphCanvasContextValue {
   getNodeRect: (id: string) => GraphNodeRect | null
+  /** layout="compound" only: every open group's rect, by id; empty for other layouts. Also what
+   *  `getNodeRect` returns for a group's id. */
+  groupRects?: ReadonlyMap<string, GraphGroupRect>
   /** Every currently-visible node's rect — used by edges to keep their label clear of nodes
    *  (see findClearLabelPosition in utils/graph). Not for hit-testing; use getNodeRect for that. */
   nodeRects: GraphNodeRect[]
@@ -102,7 +113,7 @@ export interface GraphCanvasContextValue {
   /** The canvas's own `layout` prop, exposed read-only — GraphToolbar uses this to conditionally
    *  show controls that are only meaningful for one engine (e.g. its live-simulation button,
    *  galaxy-only). Not settable through context; change the `layout` prop on GraphCanvas itself. */
-  layout: 'manual' | 'force' | 'organic' | 'orthogonal' | 'galaxy' | 'force-clustered' | 'ux-navigation' | 'radial-tree' | 'layer-lanes'
+  layout: 'manual' | 'force' | 'organic' | 'orthogonal' | 'galaxy' | 'force-clustered' | 'ux-navigation' | 'radial-tree' | 'layer-lanes' | 'compound'
   /** Whether GraphCanvas is running galaxy layout as a continuous, draggable elastic simulation
    *  instead of a one-shot computed-then-frozen layout. Meaningful only when layout="galaxy" — no
    *  effect otherwise. Read/set by GraphToolbar's live-simulation button. */

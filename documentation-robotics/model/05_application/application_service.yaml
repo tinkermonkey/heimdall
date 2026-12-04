@@ -838,3 +838,22 @@ application.applicationservice.branch-map-layout:
     created_at: 2026-11-25T17:41:12.932Z
     updated_at: 2026-11-25T17:41:12.932Z
     version: 1
+application.applicationservice.compound-layout:
+  id: 3ce66e32-1f9a-49a5-a2db-95db36de177a
+  path: application.applicationservice.compound-layout
+  spec_node_id: application.applicationservice
+  type: applicationservice
+  layer_id: application
+  name: Compound Layout
+  description: "Exported from the package entry point (src/index.ts) out of src/utils/compoundLayout.ts: compoundLayout."
+  attributes:
+    serviceType: synchronous
+  source_reference:
+    provenance: manual
+    locations:
+      - file: src/utils/compoundLayout.ts
+        symbol: compoundLayout
+  metadata:
+    created_at: 2026-12-04T17:44:22.687Z
+    updated_at: 2026-12-04T17:44:22.687Z
+    version: 1

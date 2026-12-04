@@ -28,6 +28,7 @@ import FormsShowcase from './test-pages/FormsShowcase'
 import GraphShowcase from './test-pages/GraphShowcase'
 import OrganicLayoutTestPage from './test-pages/OrganicLayoutTestPage'
 import OrthogonalLayoutTestPage from './test-pages/OrthogonalLayoutTestPage'
+import CompoundLayoutTestPage from './test-pages/CompoundLayoutTestPage'
 import AdjacencyMatrixTestPage from './test-pages/AdjacencyMatrixTestPage'
 import LayerLanesTestPage from './test-pages/LayerLanesTestPage'
 import BranchMapCasesPage from './test-pages/branchMap/BranchMapCasesPage'
@@ -175,6 +176,9 @@ export default function App() {
     return <OrganicLayoutTestPage />
   }
 
+  if (exampleParam === 'compound-layout') {
+    return <CompoundLayoutTestPage />
+  }
   if (exampleParam === 'orthogonal-layout') {
     return <OrthogonalLayoutTestPage />
   }

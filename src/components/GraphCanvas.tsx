@@ -32,6 +32,7 @@ import {
 } from "../utils/graphLayout";
 import { organicLayout } from "../utils/organicLayout";
 import { orthogonalLayout } from "../utils/orthogonalLayout";
+import { compoundLayout, resolveCompoundParents } from "../utils/compoundLayout";
 import {
   galaxyLayout,
   galaxyEffectiveWeights,
@@ -55,6 +56,7 @@ import {
   GraphCanvasContext,
   GraphToolbarActionsContext,
   useGraphCanvas,
+  type GraphGroupRect,
   type GraphSetViewportOptions,
   type GraphViewport,
   type GraphViewportCause,
@@ -83,6 +85,7 @@ import "./GraphEdge.css";
 
 export type {
   GraphCanvasContextValue,
+  GraphGroupRect,
   GraphSetViewportOptions,
   GraphViewport,
   GraphViewportCause,
@@ -116,7 +119,8 @@ const isEngineLayout = (layout: GraphCanvasProps["layout"]): boolean =>
   layout === "galaxy" ||
   layout === "force-clustered" ||
   layout === "ux-navigation" ||
-  layout === "radial-tree";
+  layout === "radial-tree" ||
+  layout === "compound";
 
 /** Sanitize an ID for use as an HTML id attribute. Replaces invalid characters with underscores. */
 const sanitizeId = (id: string): string =>
@@ -138,6 +142,14 @@ export interface GraphNodeData {
   /** Explicit position. When omitted with layout="force", the engine places the node. */
   x?: number;
   y?: number;
+  /**
+   * layout="compound" only: the id of the node that contains this one. A node with children is a
+   * group, drawn as a rectangle (see `GraphGroupRect`) sized to fit them; nesting can go any depth.
+   * A group listed in `collapsedNodeIds` is drawn as an ordinary node instead and hides its
+   * descendants. An unknown id, or one that would make a cycle, puts the node at the top level.
+   * Ignored by every other layout.
+   */
+  parentId?: string;
   /**
    * layout="galaxy" only (ignored by every other layout): the node's size weight, e.g. a budget
    * figure or headcount. Galaxy draws each node as a round body whose AREA is proportional to its
@@ -207,6 +219,13 @@ export interface GraphNodeHierarchyMeta {
 
 // ─── Internal edge component ──────────────────────────────────────────────────
 
+/** Height of an open group's label strip; matches compoundLayout's default headerHeight. */
+const GROUP_HEADER_H = 28;
+/** The width an open group's label strip needs: the uppercase 11px mono label, its padding, and
+ *  the collapse button when there is one. An estimate; the strip clips nothing if it is a little off. */
+const groupLabelWidth = (label: string, withToggle: boolean): number =>
+  Math.ceil(label.length * 8.5) + 24 + (withToggle ? 32 : 0);
+const NO_GROUPS: ReadonlyMap<string, GraphGroupRect> = new Map();
 const DEFAULT_NODE_W = 138;
 const DEFAULT_NODE_H = 30;
 // Wide by default — a caller with a graph that spans thousands of px should be able to zoom out
@@ -232,6 +251,29 @@ export type EdgeGeometry = {
 };
 
 // Safe wrapper to catch errors from consumer-provided callbacks during render phase
+/**
+ * Reorders each labelled route's `labelAnchors` so the first is the best: clear of every node by
+ * the label margin and of the labels already placed (two labels on parallel tracks stagger along
+ * the run instead of printing over each other); failing that, clear of the nodes at least.
+ */
+function chooseLabelAnchors(
+  items: ReadonlyArray<{ edge: GraphEdge; route: RoutedEdge }>,
+  nodeBoxes: ReadonlyArray<{ x: number; y: number; w: number; h: number }>,
+): void {
+  const placedLabels: Array<{ x: number; y: number; w: number; h: number }> = [];
+  for (const { edge, route: r } of items) {
+    if (!edge.label || !r.labelAnchors?.length) continue;
+    const size = edgeLabelSize(edge.label);
+    const apart = (p: { x: number; y: number }, o: { x: number; y: number; w: number; h: number }, margin: number) =>
+      Math.abs(p.x - o.x) >= (size.width + o.w) / 2 + margin || Math.abs(p.y - o.y) >= (size.height + o.h) / 2 + margin;
+    const clearOfNodes = (p: { x: number; y: number }) => nodeBoxes.every((o) => apart(p, o, EDGE_LABEL_MARGIN));
+    const clear = (p: { x: number; y: number }) => clearOfNodes(p) && placedLabels.every((o) => apart(p, o, 2));
+    const pick = r.labelAnchors.find(clear) ?? r.labelAnchors.find(clearOfNodes) ?? r.labelAnchors[0];
+    r.labelAnchors = [pick, ...r.labelAnchors.filter((a) => a !== pick)];
+    placedLabels.push({ x: pick.x, y: pick.y, w: size.width, h: size.height });
+  }
+}
+
 function safeRenderEdgeCallback(
   renderEdge: (edge: GraphEdge, geometry: EdgeGeometry) => React.ReactNode,
   edge: GraphEdge,
@@ -1068,8 +1110,13 @@ export interface GraphCanvasProps extends Omit<
    *  order, links within a layer as arcs, links between layers as curves across the gap, with
    *  the layered framework's emphasis (reach hop ramp, dimming, category dash), arrowheads and
    *  predicate pills. Under it the drawn nodes and links are the layered index's node instances
-   *  and bundled links, and selection is the layered state's (see layeredGraph). */
-  layout?: "manual" | "force" | "organic" | "orthogonal" | "galaxy" | "force-clustered" | "ux-navigation" | "radial-tree" | "layer-lanes";
+   *  and bundled links, and selection is the layered state's (see layeredGraph).
+   *  'compound' lays out nested nodes (`GraphNodeData.parentId`): a node with children is a group,
+   *  drawn as a labelled rectangle sized to fit them, at any depth, with edges routed as
+   *  orthogonal polylines that cross a group's border only where an endpoint is inside it (see
+   *  utils/compoundLayout.ts). A group in `collapsedNodeIds` is drawn as a single node. Nodes are
+   *  not draggable under it. See `showGroups`, `compoundDirection` and `onGroupRects`. */
+  layout?: "manual" | "force" | "organic" | "orthogonal" | "galaxy" | "force-clustered" | "ux-navigation" | "radial-tree" | "layer-lanes" | "compound";
   /**
    * layout="layer-lanes" only. Shared layered state from `useLayeredGraph`, so selection,
    * follow, filters and predicate-label mode are shared with other views (AdjacencyMatrix,
@@ -1129,6 +1176,16 @@ export interface GraphCanvasProps extends Omit<
    * shown, are the smallest circle enclosing each planet's system).
    */
   showClusterBoundaries?: boolean;
+  /** layout="compound" only: draw each open group's rectangle and label. Default true. Turn off to
+   *  draw the groups yourself from `onGroupRects`. */
+  showGroups?: boolean;
+  /** layout="compound" only: how layers flow, 'down' (default) or 'right'. */
+  compoundDirection?: "down" | "right";
+  /** layout="compound" only: called with every open group's rectangle each time a layout lands,
+   *  so a consumer can draw or hit-test the groups. Centre x/y and size in world coordinates, like
+   *  a node's rect. Also available as `groupRects` from useGraphCanvas(). Read through a ref, so
+   *  an inline arrow is fine. */
+  onGroupRects?: (rects: ReadonlyMap<string, GraphGroupRect>) => void;
   /**
    * layout="radial-tree" only, no effect otherwise. Shows concentric rings marking each occupied
    * hierarchy depth level per trunk, centered on that trunk's layout origin. Purely visual — does
@@ -1339,6 +1396,9 @@ export const GraphCanvas = React.forwardRef<HTMLDivElement, GraphCanvasProps>(
       layout = "manual",
       nodeMargin,
       showClusterBoundaries: showClusterBoundariesProp,
+      showGroups = true,
+      compoundDirection = "down",
+      onGroupRects,
       showHierarchyRings = false,
       isStructuralEdge,
       structuralEdgeCurvature = DEFAULT_QUADRATIC_CURVATURE,
@@ -1357,7 +1417,7 @@ export const GraphCanvas = React.forwardRef<HTMLDivElement, GraphCanvasProps>(
       onBackgroundClick: onBackgroundClickProp,
       onLayoutStateChange,
       showLayoutIndicator = true,
-      draggable = true,
+      draggable: draggableProp = true,
       onNodeDragEnd,
       showToolbar = true,
       toolbarPosition = "bottom-right",
@@ -1381,6 +1441,8 @@ export const GraphCanvas = React.forwardRef<HTMLDivElement, GraphCanvasProps>(
     // nodes and edges everything below measures, positions, hovers and tooltips; its selection
     // replaces selectedNodeId. Every other layout keeps nodesProp/edgesProp untouched.
     const nodesProp = nodesPropRaw ?? NO_NODES;
+    // A node dragged out of its group would break the containment compound layout draws.
+    const draggable = draggableProp && layout !== "compound";
     const lanesMode = layout === "layer-lanes";
     const layeredContext = useContext(LayeredGraphContext);
     const externalLayered = lanesMode ? (layeredGraph ?? layeredContext) : null;
@@ -1671,6 +1733,14 @@ export const GraphCanvas = React.forwardRef<HTMLDivElement, GraphCanvasProps>(
     // hidden, so a collapsed node's affordance (hasChildren, hiddenDescendantCount) stays
     // correct even while its subtree isn't rendered.
     const forest = useMemo(() => {
+      // layout="compound": containment is the hierarchy, not edges.
+      if (layout === "compound") {
+        const parents = resolveCompoundParents(nodes);
+        return buildStructuralForest(
+          nodes.map((n) => n.id),
+          [...parents].flatMap(([id, parent]) => (parent === undefined ? [] : [{ source: parent, target: id, structural: true }])),
+        );
+      }
       const hierarchyEdges = edges.map((e) => ({
         source: e.sourceId,
         target: e.targetId,
@@ -1759,6 +1829,21 @@ export const GraphCanvas = React.forwardRef<HTMLDivElement, GraphCanvasProps>(
       );
     }, [layout, isNavigationRoute, edges, hoveredNodeId, forest, collapsedNodeIds, isPageNode, nodes]);
 
+    // The layout effect only needs to know whether groups get a toggle (it widens the label strip),
+    // not the callback itself: an inline onToggleCollapse is new every render and must not relayout.
+    const hasCollapseToggle = !!onToggleCollapse;
+
+    // layout="compound": the groups that are open (have children, not collapsed, not inside a
+    // collapsed group). They are drawn as rectangles, not as nodes, so they are never measured.
+    const openGroupIds = useMemo(() => {
+      const open = new Set<string>();
+      if (layout !== "compound") return open;
+      for (const [id, kids] of forest.childrenOf) {
+        if (kids.length > 0 && !collapsedNodeIds?.has(id) && !hiddenIds.has(id)) open.add(id);
+      }
+      return open;
+    }, [layout, forest, collapsedNodeIds, hiddenIds]);
+
     // The node list actually measured, laid out, and rendered. Edges touching a hidden node
     // simply don't resolve a rect (see getNodeRect below) and render nothing — no separate
     // edge filtering needed.
@@ -1770,14 +1855,14 @@ export const GraphCanvas = React.forwardRef<HTMLDivElement, GraphCanvasProps>(
         for (const node of nodes) {
           if (!seenIds.has(node.id)) {
             seenIds.add(node.id);
-            if (!hiddenIds.has(node.id)) {
+            if (!hiddenIds.has(node.id) && !openGroupIds.has(node.id)) {
               result.push(node);
             }
           }
         }
         return result;
       },
-      [nodes, hiddenIds],
+      [nodes, hiddenIds, openGroupIds],
     );
 
     // Clears stale hoveredNodeId if the hovered node was collapsed away and is no longer visible.
@@ -1811,6 +1896,18 @@ export const GraphCanvas = React.forwardRef<HTMLDivElement, GraphCanvasProps>(
     // place of bezier paths via GraphEdgeInternal's preRoutedEdge (the same path navigation
     // routes take). Empty for every other layout.
     const [computedRoutes, setComputedRoutes] = useState<Map<string, RoutedEdge>>(new Map());
+    // layout="compound" only: every open group's rect, from the same engine run as the positions.
+    const [computedGroups, setComputedGroups] = useState<ReadonlyMap<string, GraphGroupRect>>(NO_GROUPS);
+    const onGroupRectsRef = useRef(onGroupRects);
+    onGroupRectsRef.current = onGroupRects;
+    useEffect(() => {
+      if (layout !== "compound") return;
+      try {
+        onGroupRectsRef.current?.(computedGroups);
+      } catch (error) {
+        console.error("Error in onGroupRects callback:", error);
+      }
+    }, [computedGroups, layout]);
     // True from the moment an engine layout run is scheduled until its result is applied (or it
     // is superseded by a run that has nothing to do). Starts true when there is a first layout to
     // run, so the root reports "computing" from the very first render.
@@ -2250,6 +2347,7 @@ export const GraphCanvas = React.forwardRef<HTMLDivElement, GraphCanvasProps>(
         let routes = new Map<string, RoutedEdge>();
         let boundaries = new Map<string, { x: number; y: number; r: number }>();
         let rings: RingGeometry[] = [];
+        let groups: ReadonlyMap<string, GraphGroupRect> = NO_GROUPS;
         try {
           const layoutNodes = visibleNodes.map((n, i) => ({
             id: n.id,
@@ -2261,7 +2359,43 @@ export const GraphCanvas = React.forwardRef<HTMLDivElement, GraphCanvasProps>(
             height: dims.get(n.id)?.height ?? DEFAULT_NODE_H,
             pinned: n.x !== undefined && n.y !== undefined,
           }));
-          if (layout === "force") {
+          if (layout === "compound") {
+            const seenIds = new Set<string>();
+            const compoundNodes = [];
+            for (const n of nodes) {
+              if (seenIds.has(n.id)) continue;
+              seenIds.add(n.id);
+              compoundNodes.push({
+                id: n.id,
+                parentId: n.parentId,
+                // An open group is not measured: its width is the room its label (and collapse
+                // button) needs, and it grows to fit its children.
+                width: openGroupIds.has(n.id) ? groupLabelWidth(n.label, hasCollapseToggle) : dims.get(n.id)?.width ?? DEFAULT_NODE_W,
+                height: openGroupIds.has(n.id) ? 0 : dims.get(n.id)?.height ?? DEFAULT_NODE_H,
+              });
+            }
+            const edgeList = edges ?? [];
+            const result = compoundLayout(
+              compoundNodes,
+              edgeList.map((e) => ({ source: e.sourceId, target: e.targetId })),
+              { collapsed: collapsedNodeIds, direction: compoundDirection },
+            );
+            positions = result.positions;
+            groups = result.groups;
+            const nodeBoxes = [...result.positions].map(([id, p]) => ({
+              ...p,
+              w: dims.get(id)?.width ?? DEFAULT_NODE_W,
+              h: dims.get(id)?.height ?? DEFAULT_NODE_H,
+            }));
+            const withRoutes: Array<{ edge: GraphEdge; route: RoutedEdge }> = [];
+            edgeList.forEach((e, i) => {
+              const r = polylineToRoutedEdge(result.routes[i] ?? []);
+              if (!r) return;
+              withRoutes.push({ edge: e, route: r });
+              routes.set(e.id, r);
+            });
+            chooseLabelAnchors(withRoutes, nodeBoxes);
+          } else if (layout === "force") {
             const layoutEdges = (edges ?? []).map((e) => ({
               source: e.sourceId,
               target: e.targetId,
@@ -2326,29 +2460,18 @@ export const GraphCanvas = React.forwardRef<HTMLDivElement, GraphCanvasProps>(
                 : {},
             );
             // Labels: each route offers anchors on its straight segments (longest first); take the
-            // first that keeps this label clear of the labels already placed, so two labels on
-            // parallel tracks 16 px apart stagger along the run instead of printing over each other.
+            // first that keeps this label clear of the labels already placed.
             const routed = new Map<string, RoutedEdge>();
-            const placedLabels: Array<{ x: number; y: number; w: number; h: number }> = [];
             positions = result.positions;
             const nodeBoxes = orthogonalNodes.map((n) => ({ ...result.positions.get(n.id)!, w: n.width, h: n.height }));
+            const withRoutes: Array<{ edge: GraphEdge; route: RoutedEdge }> = [];
             engineEdges.forEach((e, i) => {
               const r = polylineToRoutedEdge(result.routes[i] ?? []);
               if (!r) return;
-              if (e.label && r.labelAnchors?.length) {
-                const size = edgeLabelSize(e.label);
-                const apart = (p: { x: number; y: number }, o: { x: number; y: number; w: number; h: number }, margin: number) =>
-                  Math.abs(p.x - o.x) >= (size.width + o.w) / 2 + margin || Math.abs(p.y - o.y) >= (size.height + o.h) / 2 + margin;
-                // Clear of every node by the label margin (what GraphEdgeInternal re-checks) and of
-                // every label placed so far; failing that, clear of the nodes at least.
-                const clearOfNodes = (p: { x: number; y: number }) => nodeBoxes.every((o) => apart(p, o, EDGE_LABEL_MARGIN));
-                const clear = (p: { x: number; y: number }) => clearOfNodes(p) && placedLabels.every((o) => apart(p, o, 2));
-                const pick = r.labelAnchors.find(clear) ?? r.labelAnchors.find(clearOfNodes) ?? r.labelAnchors[0];
-                r.labelAnchors = [pick, ...r.labelAnchors.filter((a) => a !== pick)];
-                placedLabels.push({ x: pick.x, y: pick.y, w: size.width, h: size.height });
-              }
+              withRoutes.push({ edge: e, route: r });
               routed.set(e.id, r);
             });
+            chooseLabelAnchors(withRoutes, nodeBoxes);
             routes = routed;
           } else if (layout === "force-clustered") {
             const layoutEdges = (edges ?? []).map((e) => ({
@@ -2424,6 +2547,7 @@ export const GraphCanvas = React.forwardRef<HTMLDivElement, GraphCanvasProps>(
         // batching (a legacy React root) it never sees it before the positions and boundaries.
         setComputedPositions(positions);
         setComputedRoutes(routes);
+        setComputedGroups(groups);
         setClusterBoundaries(boundaries);
         setRingGeometry(rings);
         setComputedLayout(layout);
@@ -2450,6 +2574,9 @@ export const GraphCanvas = React.forwardRef<HTMLDivElement, GraphCanvasProps>(
       collapsedNodeIds,
       galaxyNodeExtras,
       galaxyBoundaryRadiusOf,
+      compoundDirection,
+      openGroupIds,
+      hasCollapseToggle,
     ]);
 
     // Starts the run the engine-layout effect above handed over. Keyed on layoutRunId, so it runs
@@ -2731,11 +2858,12 @@ export const GraphCanvas = React.forwardRef<HTMLDivElement, GraphCanvasProps>(
         if (dragged) return dragged;
         const lanePos = laneLayout?.positions.get(node.id);
         if (lanePos) return lanePos;
-        if (node.x !== undefined && node.y !== undefined)
+        // layout="compound" places every node itself; x/y are not pins there.
+        if (layout !== "compound" && node.x !== undefined && node.y !== undefined)
           return { x: node.x, y: node.y };
         return computedPositions.get(node.id) ?? { x: 0, y: 0 };
       },
-      [dragPositions, computedPositions, laneLayout],
+      [dragPositions, computedPositions, laneLayout, layout],
     );
 
     // Computes the current node bounding box in graph space (world coordinates).
@@ -2759,6 +2887,15 @@ export const GraphCanvas = React.forwardRef<HTMLDivElement, GraphCanvasProps>(
         maxY = Math.max(maxY, pos.y + d.height / 2);
       }
       if (!Number.isFinite(minX)) return null;
+      // layout="compound": frame the group rectangles too, not just the nodes inside them.
+      if (layout === "compound") {
+        for (const g of computedGroups.values()) {
+          minX = Math.min(minX, g.x - g.width / 2);
+          maxX = Math.max(maxX, g.x + g.width / 2);
+          minY = Math.min(minY, g.y - g.height / 2);
+          maxY = Math.max(maxY, g.y + g.height / 2);
+        }
+      }
       // layout="layer-lanes": frame the lane bands too, not just the nodes inside them.
       if (laneLayout && laneLayout.bands.length > 0) {
         minX = Math.min(minX, laneLayout.bounds.minX);
@@ -2773,7 +2910,7 @@ export const GraphCanvas = React.forwardRef<HTMLDivElement, GraphCanvasProps>(
         maxY = Math.max(maxY, laneGutterBounds.maxY);
       }
       return { minX, maxX, minY, maxY };
-    }, [visibleNodes, dims, getNodePosition, laneLayout, laneGutterBounds]);
+    }, [visibleNodes, dims, getNodePosition, laneLayout, laneGutterBounds, layout, computedGroups]);
 
     // The decoration circles currently rendered (same conditions as the render layers below):
     // cluster/trunk boundaries and radial-tree hierarchy rings. They can reach well past the
@@ -2804,7 +2941,8 @@ export const GraphCanvas = React.forwardRef<HTMLDivElement, GraphCanvasProps>(
           layout === "galaxy" ||
           layout === "force-clustered" ||
           layout === "ux-navigation" ||
-          layout === "radial-tree") &&
+          layout === "radial-tree" ||
+          layout === "compound") &&
         (computedPositions.size === 0 || computedLayout !== layout)
       )
         return;
@@ -3338,6 +3476,17 @@ export const GraphCanvas = React.forwardRef<HTMLDivElement, GraphCanvasProps>(
       (id: string) => {
         // Only visible nodes resolve — an edge touching a hidden (collapsed-away) node just
         // won't find one here and renders nothing (see GraphEdgeInternal's null guard).
+        // layout="compound": an open group resolves to its rectangle, and a node inside a
+        // collapsed group to that group's node, so an edge keeps its endpoints through a collapse.
+        if (layout === "compound") {
+          const g = computedGroups.get(id);
+          if (g) return { x: g.x, y: g.y, width: g.width, height: g.height };
+          while (hiddenIds.has(id)) {
+            const parent = forest.parentOf.get(id);
+            if (parent === undefined) break;
+            id = parent;
+          }
+        }
         const node = visibleNodes.find((n) => n.id === id);
         if (!node) {
           // Distinguish a legitimately hidden node (expected, silent) from an id that isn't in
@@ -3359,7 +3508,7 @@ export const GraphCanvas = React.forwardRef<HTMLDivElement, GraphCanvasProps>(
         const radius = galaxyRadii?.get(id);
         return { x: pos.x, y: pos.y, width: d.width, height: d.height, ...(radius !== undefined ? { radius } : {}) };
       },
-      [nodes, visibleNodes, dims, getNodePosition, galaxyRadii],
+      [nodes, visibleNodes, dims, getNodePosition, galaxyRadii, layout, computedGroups, hiddenIds, forest],
     );
 
     // Node dragging. Pointer capture is deliberately NOT taken on pointerdown — capturing
@@ -3603,7 +3752,7 @@ export const GraphCanvas = React.forwardRef<HTMLDivElement, GraphCanvasProps>(
     // Orthogonal routes to render: none unless layout="orthogonal", and never for an edge whose
     // endpoint is being dragged (that edge falls back to a live bezier until the next layout).
     const effectiveRoutes = useMemo(() => {
-      if (layout !== "orthogonal" || computedRoutes.size === 0) return new Map<string, RoutedEdge>();
+      if ((layout !== "orthogonal" && layout !== "compound") || computedRoutes.size === 0) return new Map<string, RoutedEdge>();
       if (dragPositions.size === 0) return computedRoutes;
       const out = new Map<string, RoutedEdge>();
       for (const e of edges ?? []) {
@@ -3690,6 +3839,9 @@ export const GraphCanvas = React.forwardRef<HTMLDivElement, GraphCanvasProps>(
         // label alike disappear, and it isn't clickable while hidden either.
         if (hidden) continue;
         if (unplacedNodeIds.has(edge.sourceId) || unplacedNodeIds.has(edge.targetId)) continue;
+        // Under compound layout every drawn edge has a route from the engine; one without (both
+        // ends in one collapsed group, or one end inside the other) is not drawn.
+        if (layout === "compound" && !computedRoutes.has(edge.id)) continue;
         drawn.set(edge.id, {
           ...routing,
           label: labelOnlyInFocus(layout, routing) && !touchesFocus ? undefined : edge.label,
@@ -3699,7 +3851,7 @@ export const GraphCanvas = React.forwardRef<HTMLDivElement, GraphCanvasProps>(
       return drawn;
     }, [
       lanesMode, edges, edgeRoutingInputs, hoveredNodeId, hoveredEdgeId, selectedNodeId, selectedEdgeId,
-      visibleNavigationRouteIds, showAllRelations, unplacedNodeIds, layout,
+      visibleNavigationRouteIds, showAllRelations, unplacedNodeIds, layout, computedRoutes,
     ]);
 
     // The edges whose label is drawn at rest (nothing hovered or selected), as a key. It does not
@@ -4202,6 +4354,7 @@ export const GraphCanvas = React.forwardRef<HTMLDivElement, GraphCanvasProps>(
     const contextValue = useMemo(
       () => ({
         getNodeRect,
+        groupRects: layout === "compound" ? computedGroups : NO_GROUPS,
         nodeRects,
         zoom: viewport.zoom,
         pan: { x: viewport.x, y: viewport.y },
@@ -4224,6 +4377,7 @@ export const GraphCanvas = React.forwardRef<HTMLDivElement, GraphCanvasProps>(
       }),
       [
         getNodeRect,
+        computedGroups,
         nodeRects,
         viewport,
         selectedNodeId,
@@ -4363,6 +4517,56 @@ export const GraphCanvas = React.forwardRef<HTMLDivElement, GraphCanvasProps>(
                       r={ring.r}
                     />
                   ))}
+                </g>
+              )}
+
+              {layout === "compound" && showGroups && computedGroups.size > 0 && (
+                <g className="graph-groups">
+                  {[...computedGroups.values()]
+                    .sort((a, b) => a.depth - b.depth)
+                    .map((g) => {
+                      const left = g.x - g.width / 2;
+                      const top = g.y - g.height / 2;
+                      const label = nodeLabelById.get(g.id) || g.id;
+                      const selectedGroup = g.id === selectedNodeId;
+                      return (
+                        <g
+                          key={g.id}
+                          className={["graph-group", selectedGroup && "selected"].filter(Boolean).join(" ")}
+                          data-group-id={g.id}
+                          data-depth={g.depth}
+                          role="group"
+                          aria-label={label}
+                        >
+                          <rect className="graph-group__box" x={left} y={top} width={g.width} height={g.height} rx={8} />
+                          <rect
+                            className={["graph-group__header", onNodeSelect && "interactive"].filter(Boolean).join(" ")}
+                            x={left}
+                            y={top}
+                            width={g.width}
+                            height={GROUP_HEADER_H}
+                            rx={8}
+                            data-no-drag
+                            onClick={onNodeSelect ? () => onNodeSelect(g.id) : undefined}
+                          />
+                          <text className="graph-group__label" x={left + 12} y={top + GROUP_HEADER_H / 2} dominantBaseline="central">
+                            {label}
+                          </text>
+                          {onToggleCollapse && (
+                            <GraphCollapseControl
+                              nodeId={g.id}
+                              label={label}
+                              collapsed={false}
+                              hiddenDescendantCount={0}
+                              onToggleCollapse={() => onToggleCollapse(g.id)}
+                              x={left + g.width - 4 - 24 - 4}
+                              y={top + GROUP_HEADER_H / 2}
+                              nodeWidth={0}
+                            />
+                          )}
+                        </g>
+                      );
+                    })}
                 </g>
               )}
 

@@ -1,0 +1,75 @@
+id: changeset-1796406248725-pswmzf135
+name: compound-layout-476
+description: |-
+  GraphCanvas lays out compound (nested) graphs natively: layout="compound" with rectangular group boundaries (#476, part of #474).
+
+  **In scope:** `product.softwarecapability.compound-graph-layout`, `application.applicationfunction.compound-layout-algorithm`, `application.applicationservice.compound-layout`, the compound layout data shapes, and their tests.
+
+  **Done when:** children sit inside parents at any depth, parents fit children, edges cross boundaries on orthogonal routes, a group collapses to a node, and each group's rectangle is reported.
+created: 2026-12-04T17:44:08.743Z
+modified: 2026-12-04T17:50:35.920Z
+status: committed
+baseSnapshot: v2:sha256:b9ab97e7458c2eb5c4e0ef86e51862767058ad9d3a9c7fec64d614883c442d9e
+origin:
+  kind: plan
+purpose: plan
+stats:
+  additions: 27
+  modifications: 0
+  deletions: 0
+lastSequence: 28
+unstaged:
+  - sequence: 5
+    removedAt: 27
+    change:
+      type: add
+      elementId: testing.testcoveragetarget.compound-layout-algorithm
+      layerName: testing
+      after:
+        id: 4bb88abc-4ee7-4e3b-8bc8-5ff7b86c214a
+        path: testing.testcoveragetarget.compound-layout-algorithm
+        spec_node_id: testing.testcoveragetarget
+        type: testcoveragetarget
+        layer_id: testing
+        name: Compound Layout Algorithm
+        description: Vitest unit test src/utils/compoundLayout.test.ts.
+        attributes:
+          targetType: application-component
+          priority: high
+        source_reference:
+          provenance: manual
+          locations:
+            - file: src/utils/compoundLayout.test.ts
+        metadata:
+          created_at: 2026-12-04T17:44:22.687Z
+          updated_at: 2026-12-04T17:44:22.687Z
+          version: 1
+      timestamp: 2026-12-04T17:44:22.724Z
+    rewritten: true
+  - sequence: 6
+    removedAt: 28
+    change:
+      type: add
+      elementId: testing.testcoveragetarget.compound-layout-browser
+      layerName: testing
+      after:
+        id: fad6513b-3453-476b-a7c2-b9f53e72fa97
+        path: testing.testcoveragetarget.compound-layout-browser
+        spec_node_id: testing.testcoveragetarget
+        type: testcoveragetarget
+        layer_id: testing
+        name: Compound Layout (Browser)
+        description: Playwright spec tests/compound-layout.spec.ts.
+        attributes:
+          targetType: application-component
+          priority: high
+        source_reference:
+          provenance: manual
+          locations:
+            - file: tests/compound-layout.spec.ts
+        metadata:
+          created_at: 2026-12-04T17:44:22.687Z
+          updated_at: 2026-12-04T17:44:22.687Z
+          version: 1
+      timestamp: 2026-12-04T17:44:22.724Z
+    rewritten: true

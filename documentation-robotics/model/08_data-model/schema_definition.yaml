@@ -962,3 +962,43 @@ data-model.schemadefinition.house-organizing-snapshot:
     created_at: 2026-11-25T17:41:12.936Z
     updated_at: 2026-11-25T17:41:12.936Z
     version: 1
+data-model.schemadefinition.compound-layout-result:
+  id: 00da952c-5678-4663-9a85-2770f1007884
+  path: data-model.schemadefinition.compound-layout-result
+  spec_node_id: data-model.schemadefinition
+  type: schemadefinition
+  layer_id: data-model
+  name: CompoundLayoutResult
+  description: "Return shape of compoundLayout: leaf and collapsed-group centres, every open group's rectangle with depth, and one route per input edge."
+  attributes:
+    title: CompoundLayoutResult
+    type: object
+  source_reference:
+    provenance: manual
+    locations:
+      - file: src/utils/compoundLayout.ts
+        symbol: CompoundLayoutResult
+  metadata:
+    created_at: 2026-12-04T17:44:22.687Z
+    updated_at: 2026-12-04T17:44:22.687Z
+    version: 1
+data-model.schemadefinition.compound-layout-options:
+  id: 61b31c50-c31e-49f6-8689-4349a5ab4d9d
+  path: data-model.schemadefinition.compound-layout-options
+  spec_node_id: data-model.schemadefinition
+  type: schemadefinition
+  layer_id: data-model
+  name: CompoundLayoutOptions
+  description: "Tuning for compoundLayout: collapsed, direction, padding, headerHeight, nodeGap, layerGap, maxPerLayer."
+  attributes:
+    title: CompoundLayoutOptions
+    type: object
+  source_reference:
+    provenance: manual
+    locations:
+      - file: src/utils/compoundLayout.ts
+        symbol: CompoundLayoutOptions
+  metadata:
+    created_at: 2026-12-04T17:44:22.687Z
+    updated_at: 2026-12-04T17:44:22.687Z
+    version: 1
