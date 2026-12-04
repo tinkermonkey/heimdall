@@ -1762,3 +1762,41 @@ testing.testcoveragetarget.collapse-toggling:
     created_at: 2026-12-04T17:51:02.390Z
     updated_at: 2026-12-04T17:51:02.390Z
     version: 1
+testing.testcoveragetarget.compound-layout-algorithm:
+  id: 4bb88abc-4ee7-4e3b-8bc8-5ff7b86c214a
+  path: testing.testcoveragetarget.compound-layout-algorithm
+  spec_node_id: testing.testcoveragetarget
+  type: testcoveragetarget
+  layer_id: testing
+  name: Compound Layout Algorithm
+  description: Vitest unit test src/utils/compoundLayout.test.ts.
+  attributes:
+    targetType: library
+  source_reference:
+    provenance: manual
+    locations:
+      - file: src/utils/compoundLayout.test.ts
+        symbol: compoundLayout
+  metadata:
+    created_at: 2026-12-04T17:44:22.687Z
+    updated_at: 2026-12-04T17:44:22.687Z
+    version: 1
+testing.testcoveragetarget.compound-layout-browser:
+  id: fad6513b-3453-476b-a7c2-b9f53e72fa97
+  path: testing.testcoveragetarget.compound-layout-browser
+  spec_node_id: testing.testcoveragetarget
+  type: testcoveragetarget
+  layer_id: testing
+  name: Compound Layout (Browser)
+  description: Playwright spec tests/compound-layout.spec.ts.
+  attributes:
+    targetType: ui-component
+  source_reference:
+    provenance: manual
+    locations:
+      - file: tests/compound-layout.spec.ts
+        symbol: "integration: compound layout"
+  metadata:
+    created_at: 2026-12-04T17:44:22.687Z
+    updated_at: 2026-12-04T17:44:22.687Z
+    version: 1

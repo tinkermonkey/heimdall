@@ -41,7 +41,7 @@ layers:
       feature: 14
       milestone: 1
       persona: 3
-      softwarecapability: 23
+      softwarecapability: 24
   security:
     order: 4
     name: Security
@@ -60,10 +60,10 @@ layers:
     elements:
       applicationcomponent: 3
       applicationevent: 9
-      applicationfunction: 74
+      applicationfunction: 75
       applicationinteraction: 1
       applicationprocess: 1
-      applicationservice: 45
+      applicationservice: 46
       dataobject: 2
   technology:
     order: 6
@@ -88,7 +88,7 @@ layers:
     path: documentation-robotics/model/08_data-model/
     enabled: true
     elements:
-      schemadefinition: 48
+      schemadefinition: 50
   data-store:
     order: 9
     name: Data store
@@ -179,4 +179,7 @@ changeset_history:
     action: committed
   - name: graph-callback-tests-and-coverage-targets-440-441-442
     committed_at: 2026-12-04T17:52:43.704Z
+    action: committed
+  - name: compound-layout-476
+    committed_at: 2026-12-04T17:50:35.917Z
     action: committed

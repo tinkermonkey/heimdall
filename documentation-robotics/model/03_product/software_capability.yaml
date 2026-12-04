@@ -405,3 +405,22 @@ product.softwarecapability.branch-map-visualization:
     created_at: 2026-11-25T17:41:12.931Z
     updated_at: 2026-11-25T17:41:12.931Z
     version: 1
+product.softwarecapability.compound-graph-layout:
+  id: 8e02f950-0204-4857-8845-ac787dd88029
+  path: product.softwarecapability.compound-graph-layout
+  spec_node_id: product.softwarecapability
+  type: softwarecapability
+  layer_id: product
+  name: Compound Graph Layout
+  description: 'Capability: layout="compound" lays out nested nodes (GraphNodeData.parentId) as rectangular groups at any depth, with orthogonal edge routes across the boundaries, collapsible groups and each group''s rectangle reported (#474, #476).'
+  attributes:
+    status: delivered
+  source_reference:
+    provenance: manual
+    locations:
+      - file: src/utils/compoundLayout.ts
+        symbol: compoundLayout
+  metadata:
+    created_at: 2026-12-04T17:44:22.686Z
+    updated_at: 2026-12-04T17:44:22.686Z
+    version: 1

@@ -1266,3 +1266,20 @@ application.applicationfunction.house-branch-map-adapter:
     created_at: 2026-11-25T17:41:12.936Z
     updated_at: 2026-11-25T17:41:12.936Z
     version: 1
+application.applicationfunction.compound-layout-algorithm:
+  id: b56c16f2-61c9-4fa9-a1cf-63d784996cf1
+  path: application.applicationfunction.compound-layout-algorithm
+  spec_node_id: application.applicationfunction
+  type: applicationfunction
+  layer_id: application
+  name: Compound Layout Algorithm
+  description: "compoundLayout(): recursive bottom-up layered placement of children inside groups sized to fit, then A* orthogonal routing that avoids nodes and prefers not to cross unrelated groups; collapsed groups are leaves."
+  source_reference:
+    provenance: manual
+    locations:
+      - file: src/utils/compoundLayout.ts
+        symbol: compoundLayout
+  metadata:
+    created_at: 2026-12-04T17:44:22.686Z
+    updated_at: 2026-12-04T17:44:22.686Z
+    version: 1
