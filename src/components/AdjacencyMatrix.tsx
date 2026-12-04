@@ -5,7 +5,7 @@ import { GraphEdgeInspector } from './GraphEdgeInspector'
 import { Icon } from './Icon'
 import { LayeredGraphContext, useLayeredGraph, type LayeredGraphState, type UseLayeredGraphOptions } from '../hooks/useLayeredGraph'
 import { orderAcrossLayers, type NodeOrder } from '../utils/layered/layout'
-import { linkPredicateLabel } from '../utils/layered/labels'
+import { linkPredicateLabel, upperFirst } from '../utils/layered/labels'
 import { isLinkVisible } from '../utils/layered/filters'
 import {
   clusterOrder,
@@ -446,7 +446,7 @@ export const AdjacencyMatrix = React.forwardRef<HTMLDivElement, AdjacencyMatrixP
             data-row={virtual ? i : undefined}
             role="button"
             tabIndex={0}
-            aria-label={`${node.label}, ${layer.label} layer${selectedId === id ? ', selected' : ''}`}
+            aria-label={`${node.label}, ${layer.label} ${index.layerNoun}${selectedId === id ? ', selected' : ''}`}
             onClick={select}
             onKeyDown={(e) => activateOnKey(e, select)}
             onFocus={virtual ? () => setFocusedRowId(id) : undefined}
@@ -866,7 +866,7 @@ function LayerHeatMap({ g, cellSize, labelWidth, symmetric, onLayerCellSelect }:
   const LW = labelWidth
   const maxChars = layerIds.reduce((m, id) => Math.max(m, index.layerById.get(id)!.label.length), 0)
   const total = cells.reduce((sum, c) => sum + c.linkCount, 0)
-  const caption = `${symmetric ? 'undirected · each pair above the diagonal' : 'row = source layer · column = target layer'} · ${n} × ${n} layers · ${total} links`
+  const caption = `${symmetric ? 'undirected · each pair above the diagonal' : `row = source ${index.layerNoun} · column = target ${index.layerNoun}`} · ${n} × ${n} ${index.layerNoun}s · ${total} links`
   const { TH, width, height } = frame(maxChars, fs, LW, n, cs, caption)
   const label = (id: string) => index.layerById.get(id)!.label
 
@@ -894,8 +894,8 @@ function LayerHeatMap({ g, cellSize, labelWidth, symmetric, onLayerCellSelect }:
         role="group"
         aria-label={
           symmetric
-            ? `Layer heat map, ${n} by ${n} layers, undirected: link counts per layer pair above the diagonal`
-            : `Layer heat map, ${n} by ${n} layers: rows are source layers, columns target layers`
+            ? `${upperFirst(index.layerNoun)} heat map, ${n} by ${n} ${index.layerNoun}s, undirected: link counts per ${index.layerNoun} pair above the diagonal`
+            : `${upperFirst(index.layerNoun)} heat map, ${n} by ${n} ${index.layerNoun}s: rows are source ${index.layerNoun}s, columns target ${index.layerNoun}s`
         }
         onMouseLeave={() => setHover(null)}
       >
@@ -929,7 +929,7 @@ function LayerHeatMap({ g, cellSize, labelWidth, symmetric, onLayerCellSelect }:
                 className="adjacency-matrix__header"
                 role="button"
                 tabIndex={0}
-                aria-label={`${layer.label} layer, ${plural(layer.nodeIds.length, 'node')}${focused ? ', focused' : ''}`}
+                aria-label={`${layer.label} ${index.layerNoun}, ${plural(layer.nodeIds.length, 'node')}${focused ? ', focused' : ''}`}
                 onClick={() => focus(id)}
                 onKeyDown={(e) => activateOnKey(e, () => focus(id))}
               >

@@ -4,7 +4,7 @@ import { LayeredGraphContext, useLayeredGraph, type LayeredGraphState, type UseL
 import { useControllable } from '../hooks/useControllable'
 import { useTweenChannels } from '../hooks/useTween'
 import { lineCurve, placeEdgeLabels, edgeLabelPriority, type EdgeLabelCandidate, type LabelBox } from '../utils/layered/edgeLabels'
-import { arrowHeadPoints, linkPredicateLabel } from '../utils/layered/labels'
+import { arrowHeadPoints, linkPredicateLabel, upperFirst } from '../utils/layered/labels'
 import { mixLayerPositions } from '../utils/layered/layout'
 import { reorder } from '../utils/layered/domOrder'
 import { batchLinks, pointsToPath, type BatchItem, type LinkBatch } from '../utils/layered/linkBatches'
@@ -1417,7 +1417,7 @@ export const LayerStack = React.forwardRef<LayerStackHandle, LayerStackProps>(
     }
     const label =
       ariaLabel ??
-      `Layer stack: ${visibleLayers.length} layers, ${visibleNodes.length} nodes, ${linkEm.length} links${selNode ? `; ${selNode.label} selected` : ''}`
+      `${upperFirst(index.layerNoun)} stack: ${visibleLayers.length} ${index.layerNoun}s, ${visibleNodes.length} nodes, ${linkEm.length} links${selNode ? `; ${selNode.label} selected` : ''}`
 
     return (
       <div
@@ -1426,7 +1426,7 @@ export const LayerStack = React.forwardRef<LayerStackHandle, LayerStackProps>(
         style={{ aspectRatio: `${W} / ${H}`, ...style }}
         tabIndex={-1}
         role="group"
-        aria-roledescription="3D layer stack"
+        aria-roledescription={`3D ${index.layerNoun} stack`}
         aria-label={label}
         data-preset={preset ?? ''}
         data-focused-layer={focusedLayerId ?? ''}
@@ -1547,7 +1547,7 @@ export const LayerStack = React.forwardRef<LayerStackHandle, LayerStackProps>(
                     data-node-id={n.id}
                     tabIndex={n.id === tabStop ? 0 : -1}
                     aria-pressed={em.selected}
-                    aria-label={`${n.label}, ${l.label} layer${em.selected ? ', selected' : ''}`}
+                    aria-label={`${n.label}, ${l.label} ${index.layerNoun}${em.selected ? ', selected' : ''}`}
                     style={{ '--label-opacity': r2(Math.max(em.opacity, 0.35)) } as React.CSSProperties}
                     onClick={(e) => toggleSelect(e, n.id)}
                     onFocus={() => {
@@ -1586,7 +1586,7 @@ export const LayerStack = React.forwardRef<LayerStackHandle, LayerStackProps>(
                 type="button"
                 {...common}
                 aria-pressed={focused}
-                aria-label={`${focused ? 'Exit focus on' : 'Focus'} ${layer.label} layer: ${layer.nodeIds.length} nodes, ${layer.intraLinkCount} links`}
+                aria-label={`${focused ? 'Exit focus on' : 'Focus'} ${layer.label} ${index.layerNoun}: ${layer.nodeIds.length} nodes, ${layer.intraLinkCount} links`}
                 onClick={(e) => onTitleClick(e, layer.id)}
               >
                 {body}

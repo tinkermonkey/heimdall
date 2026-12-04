@@ -100,11 +100,11 @@ export function reachRelationships(graph: Pick<LayeredGraphState, 'index' | 'fil
   }
 }
 
-/** `reach 13 nodes across 3 layers · follow +1 layer`. */
-export function reachSummaryText(rels: Pick<ReachRelationships, 'reachCount' | 'reachLayerCount'>, follow: number): string {
+/** `reach 13 nodes across 3 layers · follow +1 layer`. `layerNoun` replaces `layer` (see `BuildLayeredIndexOptions.layerNoun`). */
+export function reachSummaryText(rels: Pick<ReachRelationships, 'reachCount' | 'reachLayerCount'>, follow: number, layerNoun = 'layer'): string {
   const nodes = `${rels.reachCount} node${rels.reachCount === 1 ? '' : 's'}`
-  const layers = `${rels.reachLayerCount} layer${rels.reachLayerCount === 1 ? '' : 's'}`
-  return `reach ${nodes} across ${layers} · follow ${follow > 0 ? followOptionLabel(follow) : 'direct only'}`
+  const layers = `${rels.reachLayerCount} ${layerNoun}${rels.reachLayerCount === 1 ? '' : 's'}`
+  return `reach ${nodes} across ${layers} · follow ${follow > 0 ? followOptionLabel(follow, layerNoun) : 'direct only'}`
 }
 
 export interface ReachInspectorProps extends React.HTMLAttributes<HTMLDivElement> {
@@ -128,14 +128,14 @@ export interface ReachInspectorProps extends React.HTMLAttributes<HTMLDivElement
   onNodeSelect?: (nodeId: string) => void
 }
 
-function RelRow({ rel, showLayer, onPick }: { rel: RelationshipLink; showLayer: boolean; onPick: (id: string) => void }) {
+function RelRow({ rel, showLayer, layerNoun, onPick }: { rel: RelationshipLink; showLayer: boolean; layerNoun: string; onPick: (id: string) => void }) {
   const dir = rel.direction === 'out' ? 'outgoing' : 'incoming'
   return (
     <li>
       <button
         type="button"
         className="layered-row reach-inspector__rel"
-        aria-label={`${rel.targetTitle}, ${dir}${rel.predicate ? ` ${rel.predicate}` : ''}${showLayer && rel.layer ? `, ${rel.layer.label} layer` : ''}`}
+        aria-label={`${rel.targetTitle}, ${dir}${rel.predicate ? ` ${rel.predicate}` : ''}${showLayer && rel.layer ? `, ${rel.layer.label} ${layerNoun}` : ''}`}
         onClick={() => onPick(rel.target)}
       >
         <Icon className="reach-inspector__dir" name={rel.direction === 'out' ? 'arrowRight' : 'arrowLeft'} size={13} aria-hidden="true" />
@@ -190,9 +190,9 @@ export const ReachInspector = React.forwardRef<HTMLDivElement, ReachInspectorPro
     const layerStyle = { '--reach-inspector-layer': layer.color } as React.CSSProperties
     return (
       <div ref={ref} className={classNames} style={{ ...layerStyle, ...style }} {...props}>
-        <section className="reach-inspector__head" aria-label={`${node.label}, ${layer.label} layer`}>
+        <section className="reach-inspector__head" aria-label={`${node.label}, ${layer.label} ${index.layerNoun}`}>
           <div className="reach-inspector__eyebrow-row">
-            <span className="layered-control__eyebrow reach-inspector__layer">{layer.label} layer</span>
+            <span className="layered-control__eyebrow reach-inspector__layer">{layer.label} {index.layerNoun}</span>
             {showClear && (
               <Button variant="ghost" size="sm" icon aria-label="Clear selection" onClick={() => g.select(null)}>
                 <Icon name="x" size={14} aria-hidden="true" />
@@ -204,34 +204,34 @@ export const ReachInspector = React.forwardRef<HTMLDivElement, ReachInspectorPro
           {showDescription && node.description && <p className="reach-inspector__description">{node.description}</p>}
           {showStats && (
             <div className="reach-inspector__stats">
-              <StatTile className="reach-inspector__stat" color="amber" label="Across layers" value={cross.length} />
-              <StatTile className="reach-inspector__stat reach-inspector__stat--layer" color="neutral" label="Within layer" value={intra.length} />
+              <StatTile className="reach-inspector__stat" color="amber" label={`Across ${index.layerNoun}s`} value={cross.length} />
+              <StatTile className="reach-inspector__stat reach-inspector__stat--layer" color="neutral" label={`Within ${index.layerNoun}`} value={intra.length} />
             </div>
           )}
         </section>
 
         <section className="reach-inspector__section">
-          <span className="layered-control__eyebrow">Across layers</span>
+          <span className="layered-control__eyebrow">Across {index.layerNoun}s</span>
           {cross.length > 0 ? (
             <ul className="layered-list__items">
-              {cross.map((r) => <RelRow key={r.id} rel={r} showLayer onPick={pick} />)}
+              {cross.map((r) => <RelRow key={r.id} rel={r} showLayer layerNoun={index.layerNoun} onPick={pick} />)}
             </ul>
           ) : (
-            <p className="reach-inspector__empty-mini">No cross-layer links on this node.</p>
+            <p className="reach-inspector__empty-mini">No cross-{index.layerNoun} links on this node.</p>
           )}
-          {showReachSummary && <span className="reach-inspector__summary">{reachSummaryText(rels, follow)}</span>}
+          {showReachSummary && <span className="reach-inspector__summary">{reachSummaryText(rels, follow, index.layerNoun)}</span>}
         </section>
 
         {showFollowed && followed.length > 0 && (
           <section className="reach-inspector__section">
-            <span className="layered-control__eyebrow reach-inspector__followed-title">Followed across layers · {followed.length}</span>
+            <span className="layered-control__eyebrow reach-inspector__followed-title">Followed across {index.layerNoun}s · {followed.length}</span>
             <ul className="layered-list__items">
               {followed.map((r) => (
                 <li key={r.id}>
                   <button
                     type="button"
                     className="layered-row reach-inspector__rel reach-inspector__rel--followed"
-                    aria-label={`${r.targetTitle}, ${r.layer?.label} layer, ${r.hop! - 1} past direct${r.via ? `, via ${r.via.title} ${r.via.predicate}` : ''}`}
+                    aria-label={`${r.targetTitle}, ${r.layer?.label} ${index.layerNoun}, ${r.hop! - 1} past direct${r.via ? `, via ${r.via.title} ${r.via.predicate}` : ''}`}
                     onClick={() => pick(r.target)}
                   >
                     <span className="layered-dot" style={{ background: r.layer?.color }} aria-hidden="true" />
@@ -256,10 +256,10 @@ export const ReachInspector = React.forwardRef<HTMLDivElement, ReachInspectorPro
           <span className="layered-control__eyebrow">Within {layer.label}</span>
           {intra.length > 0 ? (
             <ul className="layered-list__items">
-              {intra.map((r) => <RelRow key={r.id} rel={r} showLayer={false} onPick={pick} />)}
+              {intra.map((r) => <RelRow key={r.id} rel={r} showLayer={false} layerNoun={index.layerNoun} onPick={pick} />)}
             </ul>
           ) : (
-            <p className="reach-inspector__empty-mini">No links within this layer.</p>
+            <p className="reach-inspector__empty-mini">No links within this {index.layerNoun}.</p>
           )}
         </section>
       </div>

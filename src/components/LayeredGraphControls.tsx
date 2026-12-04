@@ -4,6 +4,7 @@ import { Icon } from './Icon'
 import { SegmentedControl, type ChromeSurface } from './SegmentedControl'
 import { LayeredGraphContext, type LayeredGraphState } from '../hooks/useLayeredGraph'
 import { linkCategoryStyle } from '../utils/layered/emphasis'
+import { upperFirst } from '../utils/layered/labels'
 import type { PlaneLayoutMode, PredicateLabelMode } from '../utils/layered/types'
 import '../styles/utilities.css'
 import './LayeredGraphControls.css'
@@ -87,17 +88,18 @@ export interface FollowControlProps extends SegmentedChromeProps {
   formatOption?: (follow: number) => React.ReactNode
 }
 
-/** `0` → `Direct`, `1` → `+1 layer`, `n` → `+n layers`. */
-export function followOptionLabel(follow: number): string {
-  return follow <= 0 ? 'Direct' : `+${follow} layer${follow > 1 ? 's' : ''}`
+/** `0` → `Direct`, `1` → `+1 layer`, `n` → `+n layers`. `layerNoun` replaces `layer` (see `BuildLayeredIndexOptions.layerNoun`). */
+export function followOptionLabel(follow: number, layerNoun = 'layer'): string {
+  return follow <= 0 ? 'Direct' : `+${follow} ${layerNoun}${follow > 1 ? 's' : ''}`
 }
 
 const DEFAULT_FOLLOW_OPTIONS = [0, 1, 2] as const
 
 /** How far the selection's reach follows cross-layer links: Direct / +1 layer / +2 layers. Sets `follow`. */
 export const FollowControl = React.forwardRef<HTMLDivElement, FollowControlProps>(
-  ({ graph, options = DEFAULT_FOLLOW_OPTIONS, formatOption = followOptionLabel, label = 'Follow', ...props }, ref) => {
+  ({ graph, options = DEFAULT_FOLLOW_OPTIONS, formatOption, label = 'Follow', ...props }, ref) => {
     const g = useLayeredGraphProp(graph, 'FollowControl')
+    const format = formatOption ?? ((n: number) => followOptionLabel(n, g.index.layerNoun))
     return (
       <SegmentedChrome
         ref={ref}
@@ -105,7 +107,7 @@ export const FollowControl = React.forwardRef<HTMLDivElement, FollowControlProps
         label={label}
         ariaLabel="Follow links from the selection"
         value={g.follow}
-        options={options.map((n) => ({ value: n, label: formatOption(n) }))}
+        options={options.map((n) => ({ value: n, label: format(n) }))}
         onChange={(v) => g.setFollow(Number(v))}
       />
     )
@@ -310,7 +312,7 @@ export const LinkCategoryFilter = React.forwardRef<HTMLDivElement, LinkCategoryF
       showCounts = true,
       label = 'Links',
       showIntraToggle = true,
-      intraLabel = 'Intra-layer links',
+      intraLabel: intraLabelProp,
       showLabelToggle,
       nodeLabels: nodeLabelsProp,
       onNodeLabelsChange,
@@ -335,6 +337,7 @@ export const LinkCategoryFilter = React.forwardRef<HTMLDivElement, LinkCategoryF
     const g = useLayeredGraphProp(graph, 'LinkCategoryFilter')
     const { index, filters, emphasisContext } = g
     const cats = categories ?? index.categories
+    const intraLabel = intraLabelProp ?? `Intra-${index.layerNoun} links`
     const labelToggle = showLabelToggle ?? onNodeLabelsChange !== undefined
     const nodeLabels = nodeLabelsProp ?? (g.nodeLabels !== false)
     const toggleNodeLabels = () => {
@@ -440,9 +443,10 @@ export interface LayerListProps extends React.HTMLAttributes<HTMLDivElement> {
 
 /** One row per layer: colour swatch, name, node and intra-layer link counts; the row focuses the layer, the eye button hides it. */
 export const LayerList = React.forwardRef<HTMLDivElement, LayerListProps>(
-  ({ graph, label = 'Layers', focusable = true, hideable = true, showCounts = true, className, ...props }, ref) => {
+  ({ graph, label: labelProp, focusable = true, hideable = true, showCounts = true, className, ...props }, ref) => {
     const g = useLayeredGraphProp(graph, 'LayerList')
     const { index, filters, focusedLayerId } = g
+    const label = labelProp ?? `${upperFirst(index.layerNoun)}s`
     return (
       <ListSection ref={ref} label={label} className={cx('layer-list', className)} {...props}>
         {index.layers.map((layer) => {
@@ -467,7 +471,7 @@ export const LayerList = React.forwardRef<HTMLDivElement, LayerListProps>(
                   type="button"
                   className={cx('layered-row', focused && 'layered-row--on')}
                   aria-pressed={focused}
-                  aria-label={`${layer.label} layer, ${counts}${hidden ? ', hidden' : ''}`}
+                  aria-label={`${layer.label} ${index.layerNoun}, ${counts}${hidden ? ', hidden' : ''}`}
                   disabled={hidden}
                   onClick={() => g.focusLayer(focused ? null : layer.id)}
                 >
@@ -520,11 +524,13 @@ export interface LayerPairListProps extends React.HTMLAttributes<HTMLDivElement>
 /** One row per layer pair: both swatches, the names and the cross-layer link count; a row toggles layer-pair focus. */
 export const LayerPairList = React.forwardRef<HTMLDivElement, LayerPairListProps>(
   (
-    { graph, label = 'Cross-layer links', showEmptyPairs = false, sort = 'rank', limit, clearSelection = true, emptyText = 'No cross-layer links.', className, ...props },
+    { graph, label: labelProp, showEmptyPairs = false, sort = 'rank', limit, clearSelection = true, emptyText: emptyTextProp, className, ...props },
     ref,
   ) => {
     const g = useLayeredGraphProp(graph, 'LayerPairList')
     const { index, filters } = g
+    const label = labelProp ?? `Cross-${index.layerNoun} links`
+    const emptyText = emptyTextProp ?? `No cross-${index.layerNoun} links.`
     const pairs = useMemo(() => {
       let ps = index.layerPairs.filter(
         (p) => (showEmptyPairs || p.linkCount > 0) && !p.layerIds.some((id) => filters.hiddenLayers.includes(id)),
@@ -544,7 +550,7 @@ export const LayerPairList = React.forwardRef<HTMLDivElement, LayerPairListProps
                 type="button"
                 className={cx('layered-row', on && 'layered-row--on')}
                 aria-pressed={on}
-                aria-label={`${a.label} and ${b.label}, ${p.linkCount} cross-layer links`}
+                aria-label={`${a.label} and ${b.label}, ${p.linkCount} cross-${index.layerNoun} links`}
                 onClick={() => {
                   if (clearSelection && !on) g.select(null)
                   g.setLayerPair(p.key)
@@ -580,9 +586,11 @@ export interface BridgeNodeListProps extends React.HTMLAttributes<HTMLDivElement
 
 /** The nodes with the most cross-layer links (ties by total degree); a row selects the node. Skips hidden layers. */
 export const BridgeNodeList = React.forwardRef<HTMLDivElement, BridgeNodeListProps>(
-  ({ graph, label = 'Bridge nodes · most cross-layer links', limit = 6, emptyText = 'No cross-layer links.', className, ...props }, ref) => {
+  ({ graph, label: labelProp, limit = 6, emptyText: emptyTextProp, className, ...props }, ref) => {
     const g = useLayeredGraphProp(graph, 'BridgeNodeList')
     const { index, filters, selectedId } = g
+    const label = labelProp ?? `Bridge nodes · most cross-${index.layerNoun} links`
+    const emptyText = emptyTextProp ?? `No cross-${index.layerNoun} links.`
     const bridges = useMemo(
       () =>
         index.nodes
@@ -603,7 +611,7 @@ export const BridgeNodeList = React.forwardRef<HTMLDivElement, BridgeNodeListPro
                 type="button"
                 className={cx('layered-row', on && 'layered-row--on')}
                 aria-pressed={on}
-                aria-label={`${n.label}, ${layer.label} layer, ${n.crossDegree} cross-layer links`}
+                aria-label={`${n.label}, ${layer.label} ${index.layerNoun}, ${n.crossDegree} cross-${index.layerNoun} links`}
                 onClick={() => g.select(n.id)}
               >
                 <Dot color={layer.color} />

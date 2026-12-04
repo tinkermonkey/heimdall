@@ -39,7 +39,7 @@ export default function HivePlotTestPage() {
   }, [])
 
   const layering = useMemo<BuildLayeredIndexOptions>(
-    () => ({ layerBy: 'layer', layers: drLayers, categoryOrder: drCategoryOrder, linkCategoryBy: 'category' }),
+    () => ({ layerBy: 'layer', layerNoun: params.get('noun') ?? undefined, layers: drLayers, categoryOrder: drCategoryOrder, linkCategoryBy: 'category' }),
     [],
   )
   const graph = useLayeredGraph({

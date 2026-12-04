@@ -31,6 +31,7 @@ import OrthogonalLayoutTestPage from './test-pages/OrthogonalLayoutTestPage'
 import CompoundLayoutTestPage from './test-pages/CompoundLayoutTestPage'
 import GraphNodeCardTestPage from './test-pages/GraphNodeCardTestPage'
 import CompoundCardsTestPage from './test-pages/CompoundCardsTestPage'
+import PanZoomMountTestPage from './test-pages/PanZoomMountTestPage'
 import AdjacencyMatrixTestPage from './test-pages/AdjacencyMatrixTestPage'
 import LayerLanesTestPage from './test-pages/LayerLanesTestPage'
 import BranchMapCasesPage from './test-pages/branchMap/BranchMapCasesPage'
@@ -180,6 +181,9 @@ export default function App() {
 
   if (exampleParam === 'compound-layout') {
     return <CompoundLayoutTestPage />
+  }
+  if (exampleParam === 'pan-zoom-mount') {
+    return <PanZoomMountTestPage />
   }
   if (exampleParam === 'compound-cards') {
     return <CompoundCardsTestPage />

@@ -19,8 +19,7 @@ import type {
   BranchMapWidthMode,
 } from '../utils/branchMap'
 import type { Point } from '../utils/graph'
-import { GraphCanvasContext, type GraphCanvasContextValue } from './GraphCanvasContext'
-import { GraphToolbar, type GraphToolbarPosition } from './GraphToolbar'
+import { GraphToolbar, type GraphToolbarControls, type GraphToolbarPosition } from './GraphToolbar'
 import './BranchMap.css'
 
 /** Something drawn on the map, as passed to `onSelect`, `onHoverChange` and `renderTooltip`. */
@@ -420,8 +419,6 @@ export const BranchMap = React.forwardRef<HTMLDivElement, BranchMapProps>(
     // ---- Pan and zoom -------------------------------------------------------------------------
 
     const [locked, setLockedValue] = useControllable<boolean>(lockedProp, defaultLocked ?? autoHeight, onLockedChange)
-    const lockedRef = useRef(locked)
-    lockedRef.current = locked
     const { transform, viewport, bind, panTo, zoomTo, getViewport } = usePanZoom({ containerRef, locked, minZoom: MIN_ZOOM, maxZoom: MAX_ZOOM })
 
     const [isFullscreen, setIsFullscreen] = useState(false)
@@ -500,7 +497,7 @@ export const BranchMap = React.forwardRef<HTMLDivElement, BranchMapProps>(
       return () => ro.disconnect()
     }, [])
 
-    // ---- Toolbar: the same GraphToolbar as GraphCanvas, fed through GraphCanvasContext --------
+    // ---- Toolbar: the same GraphToolbar as GraphCanvas, driven through its `controls` prop --------
 
     useEffect(() => {
       const sync = () => {
@@ -525,28 +522,17 @@ export const BranchMap = React.forwardRef<HTMLDivElement, BranchMapProps>(
       },
       [zoomTo, getViewport],
     )
-    const toolbarContext = useMemo<GraphCanvasContextValue>(
+    const toolbarControls = useMemo<GraphToolbarControls>(
       () => ({
-        getNodeRect: () => null,
-        nodeRects: [],
-        zoom: viewport.zoom,
-        pan: { x: viewport.x, y: viewport.y },
-        zoomToFit: () => void fit(),
-        setZoom: (z) => zoomTo(z),
         zoomBy,
-        setPan: (x, y) => panTo(x, y),
-        setViewport: () => {},
-        getViewport: () => null,
+        zoomToFit: () => void fit(),
         locked,
         zoomDisabled: autoFit,
-        setLocked: (a) => setLockedValue(typeof a === 'function' ? a(lockedRef.current) : a),
+        setLocked: setLockedValue,
         isFullscreen,
         toggleFullscreen,
-        layout: 'manual',
-        liveSimulation: false,
-        setLiveSimulation: () => {},
       }),
-      [viewport, fit, zoomTo, zoomBy, panTo, locked, autoFit, setLockedValue, isFullscreen, toggleFullscreen],
+      [zoomBy, fit, locked, autoFit, setLockedValue, isFullscreen, toggleFullscreen],
     )
     // Opening view: with `initialView: 'start'`, once there is a frame, scroll down so the highest
     // start marker sits near the top when it is far below it (history drawn above now).
@@ -1091,9 +1077,7 @@ export const BranchMap = React.forwardRef<HTMLDivElement, BranchMapProps>(
           </div>
         )}
         {showToolbar && (
-          <GraphCanvasContext.Provider value={toolbarContext}>
-            <GraphToolbar position={autoHeight && !isFullscreen ? bandPosition(toolbarPosition) : toolbarPosition} />
-          </GraphCanvasContext.Provider>
+          <GraphToolbar controls={toolbarControls} position={autoHeight && !isFullscreen ? bandPosition(toolbarPosition) : toolbarPosition} />
         )}
       </div>
     )

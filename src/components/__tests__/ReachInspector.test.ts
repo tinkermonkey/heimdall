@@ -124,6 +124,10 @@ describe('reachSummaryText', () => {
     expect(reachSummaryText({ reachCount: 13, reachLayerCount: 3 }, 1)).toBe('reach 13 nodes across 3 layers · follow +1 layer')
     expect(reachSummaryText({ reachCount: 1, reachLayerCount: 1 }, 0)).toBe('reach 1 node across 1 layer · follow direct only')
   })
+
+  it('calls a layer what layerNoun says', () => {
+    expect(reachSummaryText({ reachCount: 13, reachLayerCount: 3 }, 2, 'type')).toBe('reach 13 nodes across 3 types · follow +2 types')
+  })
 })
 
 describe('ReachInspector', () => {

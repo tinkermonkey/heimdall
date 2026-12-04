@@ -261,5 +261,5 @@ export function buildLayeredIndex(
 
   const predicateCodes = assignPredicateCodes(links.flatMap((l) => l.predicates), catalog)
 
-  return { layers, nodes, links, layerById, nodeById, linkById, instancesOf, layerPairs, categoryCounts, categories, catalog, predicateCodes, issues }
+  return { layers, layerNoun: options.layerNoun?.trim() || 'layer', nodes, links, layerById, nodeById, linkById, instancesOf, layerPairs, categoryCounts, categories, catalog, predicateCodes, issues }
 }

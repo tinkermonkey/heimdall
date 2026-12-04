@@ -1,0 +1,20 @@
+id: changeset-1796410185409-t7po0qyim
+name: viewer-frictions-475
+description: |-
+  Three frictions the DR viewer hit (#475). GraphToolbar takes a `controls` prop so it works outside a GraphCanvas; usePanZoom mount-time zoomTo/panTo is covered by a regression test and documented (did not reproduce); accessible names of the layered views call a layer what `layerNoun` says (`type` for by-type views).
+
+  **In scope:** `ux.librarycomponent.graph-toolbar-ux`, the layered views' accessible names.
+
+  **Done when:** GraphToolbar renders with `controls` and no canvas; `layerNoun` reaches every layered view's accessible names.
+created: 2026-12-04T18:49:45.426Z
+modified: 2026-12-04T18:50:50.060Z
+status: committed
+baseSnapshot: v2:sha256:46aadc17b5ce027c762e77a883da604b8ac45f4834a21d0a9cf10e45bbc596c1
+origin:
+  kind: plan
+purpose: plan
+stats:
+  additions: 0
+  modifications: 1
+  deletions: 0
+lastSequence: 0

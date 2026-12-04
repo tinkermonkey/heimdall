@@ -168,7 +168,7 @@ export {
 export { GraphNode, type GraphNodeProps } from './components/GraphNode'
 export { GraphEdge, type GraphEdgeProps } from './components/GraphEdge'
 export { GraphEdgeShape, type GraphEdgeShapeProps } from './components/GraphEdgeShape'
-export { GraphToolbar, type GraphToolbarProps, type GraphToolbarPosition } from './components/GraphToolbar'
+export { GraphToolbar, type GraphToolbarProps, type GraphToolbarPosition, type GraphToolbarControls } from './components/GraphToolbar'
 export { GraphCollapseControl, type GraphCollapseControlProps } from './components/GraphCollapseControl'
 export { AdjacencyMatrix, type AdjacencyMatrixProps, type LayerMatrixCell } from './components/AdjacencyMatrix'
 export { linkEdgeMetadata } from './utils/layered/matrix'

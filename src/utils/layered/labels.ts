@@ -15,3 +15,8 @@ export function arrowHeadPoints(tip: { x: number; y: number }, ux: number, uy: n
   const by = tip.y - uy * length
   return `${r(tip.x)},${r(tip.y)} ${r(bx - uy * halfWidth)},${r(by + ux * halfWidth)} ${r(bx + uy * halfWidth)},${r(by - ux * halfWidth)}`
 }
+
+/** `layer` → `Layer`. For `layerNoun` at the start of an accessible name. */
+export function upperFirst(s: string): string {
+  return s.charAt(0).toUpperCase() + s.slice(1)
+}
