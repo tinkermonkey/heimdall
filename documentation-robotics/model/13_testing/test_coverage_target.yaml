@@ -1800,3 +1800,23 @@ testing.testcoveragetarget.compound-layout-browser:
     created_at: 2026-12-04T17:44:22.687Z
     updated_at: 2026-12-04T17:44:22.687Z
     version: 1
+testing.testcoveragetarget.graph-node-card-browser:
+  id: 51b7214d-b175-460f-8c65-6d94e5f2b3c6
+  path: testing.testcoveragetarget.graph-node-card-browser
+  spec_node_id: testing.testcoveragetarget
+  type: testcoveragetarget
+  layer_id: testing
+  name: Graph Node Card Browser
+  description: "DOM-geometry coverage of GraphNodeCard under layout=compound: wrapping, growth with text, no overlap, nothing clipped, keyboard selection."
+  attributes:
+    targetType: ui-component
+    priority: medium
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: tests/graph-node-card.spec.ts
+        symbol: "integration: GraphNodeCard"
+  metadata:
+    created_at: 2026-12-04T18:15:58.051Z
+    updated_at: 2026-12-04T18:15:58.051Z
+    version: 1

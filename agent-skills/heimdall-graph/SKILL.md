@@ -1,6 +1,6 @@
 ---
 name: heimdall-graph
-description: Heimdall component guide for Graph: GraphCanvas (layout modes, popovers, tooltips, custom node and edge renderers), GraphNode, GraphEdge, GraphEdgeShape, GraphToolbar, GraphCollapseControl, GraphInspector, GraphEdgeInspector, DetailDrawer, TopologyNode, HierarchyRow, HierarchyTree, LayeredGraphContext, LayerStack, AdjacencyMatrix, HivePlot, BranchMap, FollowControl, PredicateLabelControl, PlaneLayoutControl, LinkCategoryFilter, LayerList, LayerPairList, BridgeNodeList, ReachInspector, LayeredGraphExplorer, ViewSwitcher, CameraControls, plus useGraphCanvas, usePanZoom, useLayeredGraph, the headless layout engines, the edge geometry utilities and the layered graph framework
+description: Heimdall component guide for Graph: GraphCanvas (layout modes, popovers, tooltips, custom node and edge renderers), GraphNode, GraphNodeCard, GraphEdge, GraphEdgeShape, GraphToolbar, GraphCollapseControl, GraphInspector, GraphEdgeInspector, DetailDrawer, TopologyNode, HierarchyRow, HierarchyTree, LayeredGraphContext, LayerStack, AdjacencyMatrix, HivePlot, BranchMap, FollowControl, PredicateLabelControl, PlaneLayoutControl, LinkCategoryFilter, LayerList, LayerPairList, BridgeNodeList, ReachInspector, LayeredGraphExplorer, ViewSwitcher, CameraControls, plus useGraphCanvas, usePanZoom, useLayeredGraph, the headless layout engines, the edge geometry utilities and the layered graph framework
 ---
 
 Import all components from `@tinkermonkey/heimdall-ui`. Import the CSS once at your app entry point:
@@ -574,6 +574,52 @@ useEffect(() => {
 - An edge whose `sourceId` or `targetId` is not in `nodes` logs a warning and is not drawn. Edges touching a collapsed-away node are hidden silently.
 - Errors thrown by `renderNode` and `renderEdge` are logged and that node or edge renders nothing. A throwing classifier is logged and falls back to its omitted-prop default.
 - Input: drag empty canvas to pan (with inertia, disabled under `prefers-reduced-motion`; a drag held still for about 100ms before the release doesn't glide), wheel or pinch to zoom under the cursor. With the canvas focused (`role="region"`, `aria-label="Graph canvas"`), `+`/`-` zoom in or out by a factor of 1.2 about the view centre and the arrow keys pan 20px. The toolbar's lock button freezes all three.
+
+---
+
+## GraphNodeCard
+
+A titled card for `GraphCanvas` `renderNode`: a title, an optional subtitle (mono eyebrow) and an optional wrapped body under a divider. The width is fixed (`width`, default `GRAPH_NODE_CARD_WIDTH` = 220) and the height follows the text, so GraphCanvas measures the real card and every layout spaces it by that size: nothing clips and cards do not overlap. Use it when a node needs more than a label, such as a C4 element with a technology and a description.
+
+```tsx
+import { GraphNodeCard, GRAPH_NODE_CARD_WIDTH, type GraphNodeCardProps } from '@tinkermonkey/heimdall-ui'
+```
+
+### Usage
+
+```tsx
+<GraphCanvas
+  layout="compound"
+  nodes={nodes}
+  edges={edges}
+  renderNode={(node, selected, _hierarchy, props) => (
+    <GraphNodeCard
+      title={node.label}
+      subtitle={node.kind}
+      body={node.description}
+      selected={selected}
+      onSelect={props?.onSelect ? () => props.onSelect?.(node.id) : undefined}
+    />
+  )}
+/>
+```
+
+### Props
+
+| Prop | Type | Default | Description |
+| ---- | ---- | ------- | ----------- |
+| `title` | `string` | required | Heading. Wraps; never truncated |
+| `subtitle` | `string` | — | Mono uppercase line under the title |
+| `body` | `string` | — | Wrapped text under a divider |
+| `width` | `number` | `220` | Card width in px |
+| `selected` | `boolean` | `false` | Selected border |
+| `onSelect` | `() => void` | — | Makes the card a focusable button (click, Enter, Space) |
+| `...divProps` | | | Remaining props spread onto the root `<div>` |
+
+### Gotchas
+
+- `onSelect` takes no argument: bind the node id yourself. It does not open popovers; for that use `GraphNode` or call `props.onPopoverOpen` from your own handler.
+- It draws no collapse toggle. Under `layout="compound"` groups are not nodes, so their toggle is the group's label strip; for a collapsed group drawn as a node, wire `hierarchy.onToggleCollapse` yourself.
 
 ---
 
