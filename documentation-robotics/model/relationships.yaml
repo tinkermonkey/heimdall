@@ -1,6 +1,6 @@
 # Intra-layer relationships
 # Format: source_id -> predicate -> target_id
-# Last updated: 2026-12-04T17:36:56.140Z
+# Last updated: 2026-12-04T17:52:43.622Z
 
 - source: technology.artifact.heimdall-ui-package
   target: technology.artifact.react-peer-dependency
@@ -19460,16 +19460,6 @@
   predicate: realizes
   layer: application
   category: structural
-- source: testing.coveragegap.background-click-has-no-test
-  target: testing.testcoveragetarget.graph-canvas-rendering-and-interaction
-  predicate: references
-  layer: testing
-  category: structural
-- source: testing.coveragegap.collapse-toggle-callback-has-no-test
-  target: testing.testcoveragetarget.galaxy-layout-collapse-and-expand
-  predicate: references
-  layer: testing
-  category: structural
 - source: testing.testcasesketch.reach-relationships-is-null-without-a-selection-or-with-an-unknown-one
   target: application.applicationfunction.reach-relationship-listing
   predicate: tests
@@ -25315,4 +25305,99 @@
   target: ux.librarycomponent.kvgrid
   predicate: composes
   layer: ux
+  category: structural
+- source: testing.testcoveragetarget.canvas-pointer-handling
+  target: application.applicationfunction.canvas-pointer-handling
+  predicate: covers
+  layer: testing
+  targetLayer: application
+  category: structural
+- source: testing.testcoveragetarget.collapse-toggling
+  target: application.applicationfunction.collapse-toggling
+  predicate: covers
+  layer: testing
+  targetLayer: application
+  category: structural
+- source: testing.testcoveragetarget.canvas-pointer-handling
+  target: ux.librarycomponent.graph-canvas-ux
+  predicate: covers
+  layer: testing
+  targetLayer: ux
+  category: structural
+- source: testing.testcoveragetarget.collapse-toggling
+  target: ux.librarycomponent.graph-canvas-ux
+  predicate: covers
+  layer: testing
+  targetLayer: ux
+  category: structural
+- source: testing.testcoveragetarget.collapse-toggling
+  target: ux.librarycomponent.graph-collapse-control-ux
+  predicate: covers
+  layer: testing
+  targetLayer: ux
+  category: structural
+- source: testing.testcoveragemodel.heimdall-graph-layout-test-coverage
+  target: testing.testcoveragetarget.canvas-pointer-handling
+  predicate: composes
+  layer: testing
+  category: structural
+- source: testing.testcoveragemodel.heimdall-graph-layout-test-coverage
+  target: testing.testcoveragetarget.collapse-toggling
+  predicate: composes
+  layer: testing
+  category: structural
+- source: testing.testcoveragetarget.canvas-pointer-handling
+  target: testing.testcasesketch.graph-canvas-on-background-click-a-press-and-release-on-empty-canvas-fires-it-once
+  predicate: composes
+  layer: testing
+  category: structural
+- source: testing.testcoveragetarget.canvas-pointer-handling
+  target: testing.testcasesketch.graph-canvas-on-background-click-a-release-within-the-drag-threshold-still-counts-as-a-click
+  predicate: composes
+  layer: testing
+  category: structural
+- source: testing.testcoveragetarget.canvas-pointer-handling
+  target: testing.testcasesketch.graph-canvas-on-background-click-a-pan-drag-never-fires-it
+  predicate: composes
+  layer: testing
+  category: structural
+- source: testing.testcoveragetarget.canvas-pointer-handling
+  target: testing.testcasesketch.graph-canvas-on-background-click-it-fires-while-pan-zoom-is-locked-and-a-drag-still-does-not
+  predicate: composes
+  layer: testing
+  category: structural
+- source: testing.testcoveragetarget.canvas-pointer-handling
+  target: testing.testcasesketch.graph-canvas-on-background-click-a-click-on-a-node-does-not-fire-it
+  predicate: composes
+  layer: testing
+  category: structural
+- source: testing.testcoveragetarget.collapse-toggling
+  target: testing.testcasesketch.graph-canvas-on-toggle-collapse-graph-collapse-control-reports-the-node-id-and-the-caller-collapses-93d1251e
+  predicate: composes
+  layer: testing
+  category: structural
+- source: testing.testcoveragetarget.collapse-toggling
+  target: testing.testcasesketch.graph-canvas-on-toggle-collapse-graph-collapse-control-is-operable-from-the-keyboard
+  predicate: composes
+  layer: testing
+  category: structural
+- source: testing.testcoveragetarget.collapse-toggling
+  target: testing.testcasesketch.graph-canvas-on-toggle-collapse-shiftenter-on-a-focused-custom-rendered-node-reports-it-plain-enter-70e94185
+  predicate: composes
+  layer: testing
+  category: structural
+- source: testing.testcoveragetarget.collapse-toggling
+  target: testing.testcasesketch.graph-canvas-on-toggle-collapse-a-leaf-node-reports-nothing-and-offers-no-control
+  predicate: composes
+  layer: testing
+  category: structural
+- source: testing.coveragegap.background-click-has-no-test
+  target: testing.testcoveragetarget.canvas-pointer-handling
+  predicate: references
+  layer: testing
+  category: structural
+- source: testing.coveragegap.collapse-toggle-callback-has-no-test
+  target: testing.testcoveragetarget.collapse-toggling
+  predicate: references
+  layer: testing
   category: structural

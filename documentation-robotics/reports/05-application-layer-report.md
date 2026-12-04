@@ -18,8 +18,8 @@ Application components, services, and interactions.
 | ------------------------- | ----- |
 | Elements                  | 135   |
 | Intra-Layer Relationships | 269   |
-| Inter-Layer Relationships | 778   |
-| Inbound Relationships     | 620   |
+| Inter-Layer Relationships | 780   |
+| Inbound Relationships     | 622   |
 | Outbound Relationships    | 158   |
 
 **Cross-Layer References**:
@@ -945,6 +945,8 @@ flowchart TB
 | `testing.testcasesketch.tests.application.applicationfunction`          | `testing.testcasesketch.yield-to-paint-still-runs-when-no-frame-arrives-a-background-tab-pauses-r-af`                                 | `application.applicationfunction.yield-to-paint`                                            | `application` | `tests`      | many-to-many | medium   |
 | `testing.testcoveragemodel.covers.application.applicationcomponent`     | `testing.testcoveragemodel.heimdall-graph-layout-test-coverage`                                                                       | `application.applicationcomponent.heimdall-ui-library-module`                               | `application` | `covers`     | many-to-many | medium   |
 | `testing.testcoveragetarget.covers.application.applicationservice`      | `testing.testcoveragetarget.branch-map-layout-tests`                                                                                  | `application.applicationservice.branch-map-layout`                                          | `application` | `covers`     | many-to-many | medium   |
+| `testing.testcoveragetarget.covers.application.applicationfunction`     | `testing.testcoveragetarget.canvas-pointer-handling`                                                                                  | `application.applicationfunction.canvas-pointer-handling`                                   | `application` | `covers`     | many-to-many | medium   |
+| `testing.testcoveragetarget.covers.application.applicationfunction`     | `testing.testcoveragetarget.collapse-toggling`                                                                                        | `application.applicationfunction.collapse-toggling`                                         | `application` | `covers`     | many-to-many | medium   |
 | `testing.testcoveragetarget.covers.application.applicationservice`      | `testing.testcoveragetarget.edge-label-placement-and-styling`                                                                         | `application.applicationservice.force-layout`                                               | `application` | `covers`     | many-to-many | medium   |
 | `testing.testcoveragetarget.covers.application.applicationservice`      | `testing.testcoveragetarget.force-force-clustered-layout-algorithms`                                                                  | `application.applicationservice.force-layout`                                               | `application` | `covers`     | many-to-many | medium   |
 | `testing.testcoveragetarget.covers.application.applicationservice`      | `testing.testcoveragetarget.force-force-clustered-layout-algorithms`                                                                  | `application.applicationservice.graph-layout-engine-service`                                | `application` | `covers`     | many-to-many | medium   |
@@ -1634,6 +1636,7 @@ GraphCanvas's pointer-up handler on the canvas background: a click that is not a
 
 | Type        | Related Element                                               | Predicate     | Direction |
 | ----------- | ------------------------------------------------------------- | ------------- | --------- |
+| inter-layer | `testing.testcoveragetarget.canvas-pointer-handling`          | `covers`      | inbound   |
 | intra-layer | `application.applicationcomponent.heimdall-ui-library-module` | `assigned-to` | inbound   |
 | intra-layer | `application.applicationservice.interactive-graph-rendering`  | `realizes`    | outbound  |
 | intra-layer | `application.applicationevent.background-click-event`         | `triggers`    | outbound  |
@@ -1690,6 +1693,7 @@ GraphCanvas hands each node with structural children an onToggleCollapse that re
 
 | Type        | Related Element                                               | Predicate     | Direction |
 | ----------- | ------------------------------------------------------------- | ------------- | --------- |
+| inter-layer | `testing.testcoveragetarget.collapse-toggling`                | `covers`      | inbound   |
 | intra-layer | `application.applicationcomponent.heimdall-ui-library-module` | `assigned-to` | inbound   |
 | intra-layer | `application.applicationservice.interactive-graph-rendering`  | `realizes`    | outbound  |
 | intra-layer | `application.applicationevent.collapse-toggle-event`          | `triggers`    | outbound  |
@@ -4404,4 +4408,4 @@ GraphCanvasContext's nodeRects/getNodeRect — every currently-visible node's me
 
 ---
 
-Generated: 2026-12-01T15:34:54.779Z | Model Version: 0.1.0
+Generated: 2026-12-04T17:52:43.714Z | Model Version: 0.1.0

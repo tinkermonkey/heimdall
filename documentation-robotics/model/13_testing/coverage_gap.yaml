@@ -5,12 +5,12 @@ testing.coveragegap.background-click-has-no-test:
   type: coveragegap
   layer_id: testing
   name: Background Click Has No Test
-  description: No test exercises GraphCanvas's onBackgroundClick callback or its background pointer-up handling (application.applicationfunction.canvas-pointer-handling). The Graph canvas specs click nodes, edges and toolbar controls, never empty canvas. Found 2026-11-24 when S1/S10 recorded it as an accepted gap; it is a real gap, recorded here until a test covers it.
+  description: "No test exercised GraphCanvas's onBackgroundClick callback or its background pointer-up handling (application.applicationfunction.canvas-pointer-handling). Closed by tests/graph-callbacks.spec.ts (#440): a press and release within the drag threshold fires it, a pan drag never does, and it works while pan/zoom is locked."
   attributes:
     severity: medium
     affectedRequirements: "application.applicationfunction.canvas-pointer-handling: GraphCanvas calls onBackgroundClick when a press and release on empty canvas stay within the drag threshold; a pan drag never fires it, and it keeps working while pan/zoom is locked"
-    remediationStatus: open
-    targetRef: testing.testcoveragetarget.graph-canvas-rendering-and-interaction
+    remediationStatus: resolved
+    targetRef: testing.testcoveragetarget.canvas-pointer-handling
   metadata:
     created_at: 2026-11-25T10:42:42.768Z
     updated_at: 2026-11-25T10:42:42.768Z
@@ -22,12 +22,12 @@ testing.coveragegap.collapse-toggle-callback-has-no-test:
   type: coveragegap
   layer_id: testing
   name: Collapse Toggle Callback Has No Test
-  description: No test exercises GraphCanvas's onToggleCollapse callback (application.applicationfunction.collapse-toggling). The collapse tests are visual snapshots of the rendered control and of collapsed layouts, not of what a toggle reports. Found 2026-11-24 when S1/S10 recorded it as an accepted gap; it is a real gap, recorded here until a test covers it.
+  description: "No test exercised GraphCanvas's onToggleCollapse callback (application.applicationfunction.collapse-toggling); the collapse tests were visual snapshots. Closed by tests/graph-callbacks.spec.ts (#441): GraphCollapseControl, by pointer and keyboard, and Shift+Enter report onToggleCollapse(nodeId)."
   attributes:
     severity: medium
     affectedRequirements: "application.applicationfunction.collapse-toggling: GraphCanvas reports a node's collapse toggle to the consumer's onToggleCollapse(nodeId); GraphCollapseControl and Shift+Enter call it"
-    remediationStatus: open
-    targetRef: testing.testcoveragetarget.galaxy-layout-collapse-and-expand
+    remediationStatus: resolved
+    targetRef: testing.testcoveragetarget.collapse-toggling
   metadata:
     created_at: 2026-11-25T10:42:42.768Z
     updated_at: 2026-11-25T10:42:42.768Z
