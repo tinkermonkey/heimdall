@@ -9,6 +9,7 @@ import TopologyNode, { type TopologyNodeStatus } from '../components/TopologyNod
 import type { EdgeAnchor } from '../utils/graph'
 import type { GraphNodeData, GraphNodeHierarchyMeta, EdgeGeometry } from '../components/GraphCanvas'
 import { GALAXY_DEMO_NODES, GALAXY_DEMO_EDGES, isGalaxyDemoEdgeStructural } from './galaxyDemoData'
+import type { ChipVariant } from '../components/Chip'
 import { weightToStrokeWidth, strokeDashToDasharray } from '../utils/graphEdgeStyle'
 
 interface NodeData extends GraphNodeData {
@@ -29,6 +30,8 @@ interface EdgeData {
   targetAnchor?: EdgeAnchor
   curvature?: number
 }
+
+const DOMAIN_VARIANTS: Record<string, ChipVariant> = { life: 'emerald', climate: 'amber', software: 'violet' }
 
 const GRAPH_NODES: NodeData[] = [
   { id: 'cls_cell',    x: 230,  y: 250, label: 'Cell',          kind: 'C', domainColor: 'life',    title: 'Cell',            domain: 'life',    description: 'Basic unit of life' },
@@ -1052,6 +1055,7 @@ export default function GraphShowcase() {
             <div data-testid="graph-edge-inspector-stack" style={{ display: 'flex', flexDirection: 'column', gap: 12 }}>
               {edgeSourceNode && (
                 <GraphInspector
+                  domainVariants={DOMAIN_VARIANTS}
                   data-testid="graph-inspector-panel-source"
                   node={{ id: edgeSourceNode.id, title: edgeSourceNode.title || edgeSourceNode.label, kind: edgeSourceNode.kind, domain: edgeSourceNode.domain }}
                   onNodeSelect={handleNodeSelect}
@@ -1060,6 +1064,7 @@ export default function GraphShowcase() {
               <GraphEdgeInspector data-testid="graph-edge-inspector-panel" edge={edgeInspectorData} onNodeSelect={handleNodeSelect} />
               {edgeTargetNode && (
                 <GraphInspector
+                  domainVariants={DOMAIN_VARIANTS}
                   data-testid="graph-inspector-panel-target"
                   node={{ id: edgeTargetNode.id, title: edgeTargetNode.title || edgeTargetNode.label, kind: edgeTargetNode.kind, domain: edgeTargetNode.domain }}
                   onNodeSelect={handleNodeSelect}
@@ -1071,6 +1076,7 @@ export default function GraphShowcase() {
             // is the empty state; rendering GraphInspector's own "nothing selected" text inside
             // a drawer that exists specifically because something's selected would be redundant.
             <GraphInspector
+              domainVariants={DOMAIN_VARIANTS}
               data-testid="graph-inspector-panel"
               node={inspectorNode}
               relationships={relationships}

@@ -1,5 +1,7 @@
 import React from 'react'
 import { Icon } from './Icon'
+import { Chip, type ChipVariant } from './Chip'
+import { KVGrid } from './KVGrid'
 import './GraphEdgeInspector.css'
 
 export interface GraphEdgeMetadata {
@@ -18,6 +20,8 @@ export interface GraphEdgeMetadata {
   weight?: number
   metadata?: Record<string, string | number | boolean | null | undefined>
 }
+
+const EDGE_VARIANT_CHIP: Record<'hot' | 'irrelevant', ChipVariant> = { hot: 'amber', irrelevant: 'rose' }
 
 export interface GraphEdgeInspectorProps extends React.HTMLAttributes<HTMLDivElement> {
   edge?: GraphEdgeMetadata | null
@@ -56,7 +60,10 @@ export const GraphEdgeInspector = React.forwardRef<HTMLDivElement, GraphEdgeInsp
       )
     }
 
-    const metadataEntries = edge.metadata ? Object.entries(edge.metadata) : []
+    const metadataRows = [
+      ...(edge.weight !== undefined ? [{ key: 'weight', value: String(edge.weight) }] : []),
+      ...Object.entries(edge.metadata ?? {}).map(([key, value]) => ({ key, value: String(value) })),
+    ]
 
     const renderEndpoint = (nodeId: string, title: string, domain: string | undefined, testId: string) => {
       const swatch = <span className="graph-edge-inspector__endpoint-swatch" />
@@ -88,9 +95,9 @@ export const GraphEdgeInspector = React.forwardRef<HTMLDivElement, GraphEdgeInsp
         <div className="graph-edge-inspector__head">
           <div className="graph-edge-inspector__head-eyebrow">
             {edge.variant && edge.variant !== 'default' && (
-              <span className={`graph-edge-inspector__badge graph-edge-inspector__badge--${edge.variant}`}>
+              <Chip dot={false} variant={EDGE_VARIANT_CHIP[edge.variant]}>
                 {edge.variant}
-              </span>
+              </Chip>
             )}
           </div>
           <div className="graph-edge-inspector__title" data-testid="edge-inspector-title">
@@ -108,21 +115,11 @@ export const GraphEdgeInspector = React.forwardRef<HTMLDivElement, GraphEdgeInsp
             {renderEndpoint(edge.targetId, edge.targetTitle, edge.targetDomain, 'edge-inspector-target')}
           </div>
 
-          {(edge.weight !== undefined || metadataEntries.length > 0) && (
-            <dl className="graph-edge-inspector__kv" data-testid="edge-inspector-metadata">
-              {edge.weight !== undefined && (
-                <React.Fragment>
-                  <dt>weight</dt>
-                  <dd>{edge.weight}</dd>
-                </React.Fragment>
-              )}
-              {metadataEntries.map(([key, value]) => (
-                <React.Fragment key={key}>
-                  <dt>{key}</dt>
-                  <dd>{String(value)}</dd>
-                </React.Fragment>
-              ))}
-            </dl>
+          {metadataRows.length > 0 && (
+            <KVGrid
+              data-testid="edge-inspector-metadata"
+              rows={metadataRows}
+            />
           )}
         </div>
       </div>

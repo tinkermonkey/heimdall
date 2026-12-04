@@ -1,4 +1,6 @@
 import React from 'react'
+import { Chip, type ChipVariant } from './Chip'
+import { KVGrid } from './KVGrid'
 import './GraphInspector.css'
 
 export interface GraphNodeMetadata {
@@ -29,6 +31,8 @@ export interface GraphInspectorProps extends React.HTMLAttributes<HTMLDivElement
   node?: GraphNodeMetadata | null
   relationships?: RelationshipLink[]
   onNodeSelect?: (nodeId: string) => void
+  /** Chip color for the node's domain label, keyed by domain. A domain with no entry renders neutral. */
+  domainVariants?: Record<string, ChipVariant>
   emptyStateText?: string
 }
 
@@ -38,6 +42,7 @@ export const GraphInspector = React.forwardRef<HTMLDivElement, GraphInspectorPro
       node,
       relationships = [],
       onNodeSelect,
+      domainVariants,
       emptyStateText = 'Select a node to inspect.',
       className = '',
       ...props
@@ -63,11 +68,11 @@ export const GraphInspector = React.forwardRef<HTMLDivElement, GraphInspectorPro
       <div ref={ref} className={classNames} {...props}>
         <div className="graph-inspector__head">
           <div className="graph-inspector__head-eyebrow">
-            {node.kind && <span className="graph-inspector__badge">{node.kind}</span>}
+            {node.kind && <Chip dot={false}>{node.kind}</Chip>}
             {node.domain && (
-              <span className={`graph-inspector__badge graph-inspector__badge--${node.domain}`}>
+              <Chip dot={false} variant={domainVariants?.[node.domain] ?? 'neutral'}>
                 {node.domain}
-              </span>
+              </Chip>
             )}
           </div>
           <div className="graph-inspector__title" data-testid="inspector-title">
@@ -86,14 +91,11 @@ export const GraphInspector = React.forwardRef<HTMLDivElement, GraphInspectorPro
           )}
 
           {node.metadata && Object.keys(node.metadata).length > 0 && (
-            <dl className="graph-inspector__kv" data-testid="inspector-metadata">
-              {Object.entries(node.metadata).map(([key, value]) => (
-                <React.Fragment key={key}>
-                  <dt>{key}</dt>
-                  <dd>{String(value)}</dd>
-                </React.Fragment>
-              ))}
-            </dl>
+            <KVGrid
+              className="graph-inspector__kv"
+              data-testid="inspector-metadata"
+              rows={Object.entries(node.metadata).map(([key, value]) => ({ key, value: String(value) }))}
+            />
           )}
 
           {outgoing.length > 0 && (

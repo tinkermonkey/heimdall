@@ -188,7 +188,7 @@ export function BareGraphInspector() {
       </AxisRow>
       <AxisRow label="with node + relationships" align="stretch">
         <div style={{ width: 360 }}>
-          <GraphInspector node={NODE_META} relationships={RELATIONSHIPS} />
+          <GraphInspector node={NODE_META} relationships={RELATIONSHIPS} domainVariants={{ life: 'emerald', climate: 'amber', software: 'violet' }} />
         </div>
       </AxisRow>
     </BareSection>

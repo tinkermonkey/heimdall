@@ -840,7 +840,7 @@ import { GraphCollapseControl } from '@tinkermonkey/heimdall-ui'
 
 ## GraphInspector
 
-Detail panel for a selected graph node: kind and domain badges, title, ID, description, metadata and relationship links.
+Detail panel for a selected graph node: kind and domain chips, title, ID, description, metadata and relationship links.
 
 ```tsx
 import { GraphInspector, type GraphNodeMetadata, type RelationshipLink } from '@tinkermonkey/heimdall-ui'
@@ -853,6 +853,7 @@ import { GraphInspector, type GraphNodeMetadata, type RelationshipLink } from '@
 | `node` | `GraphNodeMetadata \| null` | — | Node to inspect; `null`/omitted shows the empty state |
 | `relationships` | `RelationshipLink[]` | `[]` | Incoming and outgoing links |
 | `onNodeSelect` | `(nodeId: string) => void` | — | Called when a relationship target is clicked |
+| `domainVariants` | `Record<string, ChipVariant>` | — | Chip color for the domain label, keyed by domain; a domain with no entry renders neutral |
 | `emptyStateText` | `string` | `'Select a node to inspect.'` | Empty state message |
 | `...divProps` | | | Remaining props spread onto the root `<div>` |
 

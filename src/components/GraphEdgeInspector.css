@@ -36,30 +36,6 @@
   min-height: 0;
 }
 
-.graph-edge-inspector__badge {
-  display: inline-flex;
-  align-items: center;
-  padding: 2px 8px;
-  background: rgb(var(--canvas-bg-2));
-  color: rgb(var(--canvas-fg-2));
-  font-size: 11px;
-  font-weight: 500;
-  border-radius: 4px;
-  font-family: var(--font-mono, monospace);
-}
-
-.graph-edge-inspector__badge--hot {
-  background: var(--status-amber-bg-alpha);
-  color: rgb(var(--accent-primary-deep));
-  border: 1px solid var(--status-amber-border-alpha);
-}
-
-.graph-edge-inspector__badge--irrelevant {
-  background: var(--status-rose-bg-alpha);
-  color: rgb(var(--status-rose));
-  border: 1px solid var(--status-rose-border-alpha);
-}
-
 .graph-edge-inspector__title {
   font-size: 16px;
   font-weight: 600;
@@ -172,29 +148,6 @@
   background: rgb(var(--dom-software));
 }
 
-.graph-edge-inspector__kv {
-  display: grid;
-  grid-template-columns: 86px 1fr;
-  gap: 6px 12px;
-  font-size: 12.5px;
-  margin: 0;
-}
-
-.graph-edge-inspector__kv dt {
-  color: rgb(var(--canvas-fg-3));
-  font-family: var(--font-mono, monospace);
-  font-size: 10px;
-  text-transform: uppercase;
-  letter-spacing: 0.07em;
-  align-self: center;
-}
-
-.graph-edge-inspector__kv dd {
-  margin: 0;
-  color: rgb(var(--canvas-fg-1));
-  font-family: var(--font-mono, monospace);
-}
-
 body.dark-canvas .graph-edge-inspector {
   background: rgb(var(--canvas-card));
   border-color: rgb(var(--canvas-border));
@@ -202,10 +155,6 @@ body.dark-canvas .graph-edge-inspector {
 }
 
 body.dark-canvas .graph-edge-inspector__title {
-  color: rgb(var(--canvas-fg-1));
-}
-
-body.dark-canvas .graph-edge-inspector__kv dd {
   color: rgb(var(--canvas-fg-1));
 }
 

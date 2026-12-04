@@ -11,8 +11,11 @@ import {
   type GraphNodeMetadata,
   type GraphEdgeMetadata,
   type RelationshipLink,
+  type ChipVariant,
 } from '@tinkermonkey/heimdall-ui'
 import { PageHeader, ShowcaseSection, DemoCard, PropsTable, PropRow, TypeBlock } from '../components/ShowcaseSection'
+
+const DOMAIN_VARIANTS: Record<string, ChipVariant> = { life: 'emerald', climate: 'amber', software: 'violet' }
 
 const NODES: (GraphNodeData & { title?: string; domain?: string; description?: string })[] = [
   { id: 'cls_cell', x: 200, y: 160, label: 'Cell', kind: 'C', domainColor: 'life', title: 'Cell', domain: 'life', description: 'Basic unit of life' },
@@ -288,7 +291,7 @@ export function GraphCanvasShowcase() {
             <DetailDrawer open={!!(inspectorData || edgeInspectorData)} width={drawerWidth} onWidthChange={setDrawerWidth}>
               {edgeInspectorData
                 ? <GraphEdgeInspector edge={edgeInspectorData} onNodeSelect={handleNodeSelect} />
-                : inspectorData && <GraphInspector node={inspectorData} relationships={relationships} />
+                : inspectorData && <GraphInspector node={inspectorData} relationships={relationships} domainVariants={DOMAIN_VARIANTS} />
               }
             </DetailDrawer>
           </div>
@@ -401,7 +404,7 @@ export function GraphInspectorShowcase() {
       <PageHeader name="GraphInspector" description="Side-panel component for displaying node metadata, properties, and relationships when a graph node is selected." />
       <ShowcaseSection label="Node detail panel">
         <div style={{ maxWidth: 320, border: '1px solid rgb(var(--canvas-border, 229 231 235))', borderRadius: 8, overflow: 'hidden' }}>
-          <GraphInspector node={node} relationships={relationships} />
+          <GraphInspector node={node} relationships={relationships} domainVariants={DOMAIN_VARIANTS} />
         </div>
       </ShowcaseSection>
       <ShowcaseSection label="Empty state (no node selected)">
@@ -416,7 +419,7 @@ export function GraphInspectorShowcase() {
       </ShowcaseSection>
       <ShowcaseSection label="No relationships">
         <div style={{ maxWidth: 320, border: '1px solid rgb(var(--canvas-border, 229 231 235))', borderRadius: 8, overflow: 'hidden' }}>
-          <GraphInspector node={node} relationships={[]} />
+          <GraphInspector node={node} relationships={[]} domainVariants={DOMAIN_VARIANTS} />
         </div>
       </ShowcaseSection>
       <ShowcaseSection label="Props">
@@ -424,6 +427,7 @@ export function GraphInspectorShowcase() {
           <PropRow name="node" type="GraphNodeMetadata | null" description="Node to inspect. When null or undefined, the empty state is shown." />
           <PropRow name="relationships" type="RelationshipLink[]" def="[]" description="Edges connected to the selected node, split into incoming and outgoing sections." />
           <PropRow name="onNodeSelect" type="(nodeId: string) => void" description="Called when a relationship target button is clicked, enabling navigation to that node." />
+          <PropRow name="domainVariants" type="Record<string, ChipVariant>" description="Chip color for the node's domain label, keyed by domain. A domain with no entry renders neutral." />
           <PropRow name="emptyStateText" type="string" def="'Select a node to inspect.'" description="Text shown when no node is selected." />
         </PropsTable>
       </ShowcaseSection>

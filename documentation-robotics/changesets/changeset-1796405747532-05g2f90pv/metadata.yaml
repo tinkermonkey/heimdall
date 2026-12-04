@@ -1,0 +1,15 @@
+id: changeset-1796405747532-05g2f90pv
+name: graph-inspectors-compose-chip-kvgrid-438
+description: GraphInspector and GraphEdgeInspector compose Chip and KVGrid instead of hand-built badges and key-value lists (#438). Chip gains a dot-less option; the inspectors take a caller-supplied domain to ChipVariant mapping. Resolves the composition red flag on graph-inspector-ux.
+created: 2026-12-04T17:35:47.577Z
+modified: 2026-12-04T17:36:56.298Z
+status: committed
+baseSnapshot: v2:sha256:b9ab97e7458c2eb5c4e0ef86e51862767058ad9d3a9c7fec64d614883c442d9e
+origin:
+  kind: plan
+purpose: plan
+stats:
+  additions: 4
+  modifications: 2
+  deletions: 0
+lastSequence: 5

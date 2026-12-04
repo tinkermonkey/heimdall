@@ -6,6 +6,15 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added
+
+- **`Chip` `dot` prop (#438).** `dot={false}` drops the default form's status dot, for plain labels such as kinds and domains. Defaults to `true`.
+- **`GraphInspector` `domainVariants` (#438).** A `Record<string, ChipVariant>` that colors the domain chip. A domain with no entry renders neutral.
+
+### Changed
+
+- **`GraphInspector` and `GraphEdgeInspector` compose `Chip` and `KVGrid` (#438).** Kind, domain and edge-variant labels render as `Chip`, and metadata as `KVGrid`. The hand-built badge and key-value CSS is gone. Domain chips no longer color `life`, `climate` and `software` on their own: pass `domainVariants` to keep them colored (before, any other domain rendered uncolored). Metadata values are no longer monospace and the key column is wider (130px, `KVGrid`'s default); the edge `hot` and `irrelevant` chips now use the `amber` and `rose` `Chip` tones. Baselines regenerated.
+
 ## [0.18.0]
 
 `Sidebar` nests to any depth (#469). One behavior change: a parent with an `href` is now a link with its own expand button. One-level sidebars render as before.

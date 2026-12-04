@@ -8,11 +8,13 @@ export type ChipForm = 'default' | 'id-tag' | 'version' | 'env' | 'inferred'
 export interface ChipProps extends React.HTMLAttributes<HTMLSpanElement> {
   variant?: ChipVariant
   form?: ChipForm
+  /** Leading status dot on the default form. Defaults to true; set false for plain labels such as kinds and domains. */
+  dot?: boolean
   children: React.ReactNode
 }
 
 export const Chip = React.forwardRef<HTMLSpanElement, ChipProps>(
-  ({ variant = 'neutral', form = 'default', className = '', children, ...props }, ref) => {
+  ({ variant = 'neutral', form = 'default', dot = true, className = '', children, ...props }, ref) => {
     const classNames = [
       'chip',
       `chip--${form}`,
@@ -28,7 +30,7 @@ export const Chip = React.forwardRef<HTMLSpanElement, ChipProps>(
         className={classNames}
         {...props}
       >
-        {form === 'default' && <span className="chip__dot" />}
+        {form === 'default' && dot && <span className="chip__dot" />}
         {form === 'env' && <span className="chip__dot chip__dot--env" />}
         {children}
       </span>
