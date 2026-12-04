@@ -29,6 +29,7 @@ import GraphShowcase from './test-pages/GraphShowcase'
 import OrganicLayoutTestPage from './test-pages/OrganicLayoutTestPage'
 import OrthogonalLayoutTestPage from './test-pages/OrthogonalLayoutTestPage'
 import CompoundLayoutTestPage from './test-pages/CompoundLayoutTestPage'
+import GraphNodeCardTestPage from './test-pages/GraphNodeCardTestPage'
 import AdjacencyMatrixTestPage from './test-pages/AdjacencyMatrixTestPage'
 import LayerLanesTestPage from './test-pages/LayerLanesTestPage'
 import BranchMapCasesPage from './test-pages/branchMap/BranchMapCasesPage'
@@ -178,6 +179,9 @@ export default function App() {
 
   if (exampleParam === 'compound-layout') {
     return <CompoundLayoutTestPage />
+  }
+  if (exampleParam === 'graph-node-card') {
+    return <GraphNodeCardTestPage />
   }
   if (exampleParam === 'orthogonal-layout') {
     return <OrthogonalLayoutTestPage />

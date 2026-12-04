@@ -306,6 +306,7 @@ export {
   type GraphEdgeMetadata,
   type GraphEdgeInspectorProps,
 } from './components/GraphEdgeInspector'
+export { GraphNodeCard, GRAPH_NODE_CARD_WIDTH, type GraphNodeCardProps } from './components/GraphNodeCard'
 export { TopologyNode, type TopologyNodeStatus, type TopologyNodeMetric, type TopologyNodeProps } from './components/TopologyNode'
 export {
   bezierPath,
