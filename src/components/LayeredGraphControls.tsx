@@ -4,6 +4,7 @@ import { Icon } from './Icon'
 import { SegmentedControl, type ChromeSurface } from './SegmentedControl'
 import { LayeredGraphContext, type LayeredGraphState } from '../hooks/useLayeredGraph'
 import { linkCategoryStyle } from '../utils/layered/emphasis'
+import { upperFirst } from '../utils/layered/labels'
 import type { PlaneLayoutMode, PredicateLabelMode } from '../utils/layered/types'
 import '../styles/utilities.css'
 import './LayeredGraphControls.css'
@@ -311,7 +312,7 @@ export const LinkCategoryFilter = React.forwardRef<HTMLDivElement, LinkCategoryF
       showCounts = true,
       label = 'Links',
       showIntraToggle = true,
-      intraLabel = 'Intra-layer links',
+      intraLabel: intraLabelProp,
       showLabelToggle,
       nodeLabels: nodeLabelsProp,
       onNodeLabelsChange,
@@ -336,6 +337,7 @@ export const LinkCategoryFilter = React.forwardRef<HTMLDivElement, LinkCategoryF
     const g = useLayeredGraphProp(graph, 'LinkCategoryFilter')
     const { index, filters, emphasisContext } = g
     const cats = categories ?? index.categories
+    const intraLabel = intraLabelProp ?? `Intra-${index.layerNoun} links`
     const labelToggle = showLabelToggle ?? onNodeLabelsChange !== undefined
     const nodeLabels = nodeLabelsProp ?? (g.nodeLabels !== false)
     const toggleNodeLabels = () => {
@@ -441,9 +443,10 @@ export interface LayerListProps extends React.HTMLAttributes<HTMLDivElement> {
 
 /** One row per layer: colour swatch, name, node and intra-layer link counts; the row focuses the layer, the eye button hides it. */
 export const LayerList = React.forwardRef<HTMLDivElement, LayerListProps>(
-  ({ graph, label = 'Layers', focusable = true, hideable = true, showCounts = true, className, ...props }, ref) => {
+  ({ graph, label: labelProp, focusable = true, hideable = true, showCounts = true, className, ...props }, ref) => {
     const g = useLayeredGraphProp(graph, 'LayerList')
     const { index, filters, focusedLayerId } = g
+    const label = labelProp ?? `${upperFirst(index.layerNoun)}s`
     return (
       <ListSection ref={ref} label={label} className={cx('layer-list', className)} {...props}>
         {index.layers.map((layer) => {
@@ -521,11 +524,13 @@ export interface LayerPairListProps extends React.HTMLAttributes<HTMLDivElement>
 /** One row per layer pair: both swatches, the names and the cross-layer link count; a row toggles layer-pair focus. */
 export const LayerPairList = React.forwardRef<HTMLDivElement, LayerPairListProps>(
   (
-    { graph, label = 'Cross-layer links', showEmptyPairs = false, sort = 'rank', limit, clearSelection = true, emptyText = 'No cross-layer links.', className, ...props },
+    { graph, label: labelProp, showEmptyPairs = false, sort = 'rank', limit, clearSelection = true, emptyText: emptyTextProp, className, ...props },
     ref,
   ) => {
     const g = useLayeredGraphProp(graph, 'LayerPairList')
     const { index, filters } = g
+    const label = labelProp ?? `Cross-${index.layerNoun} links`
+    const emptyText = emptyTextProp ?? `No cross-${index.layerNoun} links.`
     const pairs = useMemo(() => {
       let ps = index.layerPairs.filter(
         (p) => (showEmptyPairs || p.linkCount > 0) && !p.layerIds.some((id) => filters.hiddenLayers.includes(id)),
@@ -581,9 +586,11 @@ export interface BridgeNodeListProps extends React.HTMLAttributes<HTMLDivElement
 
 /** The nodes with the most cross-layer links (ties by total degree); a row selects the node. Skips hidden layers. */
 export const BridgeNodeList = React.forwardRef<HTMLDivElement, BridgeNodeListProps>(
-  ({ graph, label = 'Bridge nodes · most cross-layer links', limit = 6, emptyText = 'No cross-layer links.', className, ...props }, ref) => {
+  ({ graph, label: labelProp, limit = 6, emptyText: emptyTextProp, className, ...props }, ref) => {
     const g = useLayeredGraphProp(graph, 'BridgeNodeList')
     const { index, filters, selectedId } = g
+    const label = labelProp ?? `Bridge nodes · most cross-${index.layerNoun} links`
+    const emptyText = emptyTextProp ?? `No cross-${index.layerNoun} links.`
     const bridges = useMemo(
       () =>
         index.nodes

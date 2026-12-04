@@ -217,7 +217,7 @@ export const ReachInspector = React.forwardRef<HTMLDivElement, ReachInspectorPro
               {cross.map((r) => <RelRow key={r.id} rel={r} showLayer layerNoun={index.layerNoun} onPick={pick} />)}
             </ul>
           ) : (
-            <p className="reach-inspector__empty-mini">No cross-layer links on this node.</p>
+            <p className="reach-inspector__empty-mini">No cross-{index.layerNoun} links on this node.</p>
           )}
           {showReachSummary && <span className="reach-inspector__summary">{reachSummaryText(rels, follow, index.layerNoun)}</span>}
         </section>

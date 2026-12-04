@@ -4,7 +4,7 @@ import { LayeredGraphContext, useLayeredGraph, type LayeredGraphState, type UseL
 import { useControllable } from '../hooks/useControllable'
 import { useTweenChannels } from '../hooks/useTween'
 import { lineCurve, placeEdgeLabels, edgeLabelPriority, type EdgeLabelCandidate, type LabelBox } from '../utils/layered/edgeLabels'
-import { arrowHeadPoints, linkPredicateLabel } from '../utils/layered/labels'
+import { arrowHeadPoints, linkPredicateLabel, upperFirst } from '../utils/layered/labels'
 import { mixLayerPositions } from '../utils/layered/layout'
 import { reorder } from '../utils/layered/domOrder'
 import { batchLinks, pointsToPath, type BatchItem, type LinkBatch } from '../utils/layered/linkBatches'
@@ -430,8 +430,6 @@ function paintBatches(group: Element, pool: Map<string, Element>, batches: reado
 }
 
 /** Positions for a graph built without layout: each layer's nodes on a circle. */
-const upperFirst = (s: string) => s.charAt(0).toUpperCase() + s.slice(1)
-
 function circlePositions(nodesByLayer: ReadonlyMap<string, readonly IndexedNode[]>): Map<string, Point> {
   const out = new Map<string, Point>()
   for (const group of nodesByLayer.values()) {

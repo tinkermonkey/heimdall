@@ -27,5 +27,11 @@ test.describe('pan-zoom-mount', () => {
     expect(await viewport(page)).toEqual({ x: 0, y: 0, zoom: 1 })
     await toolbar.getByRole('button', { name: 'Lock pan and zoom' }).click()
     await expect(toolbar.getByRole('button', { name: 'Unlock pan and zoom' })).toHaveAttribute('aria-pressed', 'true')
+    // `locked` reaches usePanZoom: a wheel zoom no longer moves the viewport.
+    const before = await viewport(page)
+    await page.getByTestId('pz-container').hover()
+    await page.mouse.wheel(0, -300)
+    await page.waitForTimeout(200)
+    expect(await viewport(page)).toEqual(before)
   })
 })

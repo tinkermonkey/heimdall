@@ -262,16 +262,26 @@ test.describe('Layered graph chrome', () => {
 })
 
 // Accessible names call a layer what `layerNoun` says (tinkermonkey/heimdall#475): a by-type view
-// is not a layer view.
+// is not a layer view. Every name a screen reader can read on the page: aria-labels, the targets of
+// aria-labelledby, and button text.
 test.describe('Layered graph chrome: layerNoun', () => {
   const names = (page: Page) =>
-    page.evaluate(() => [...document.querySelectorAll('[aria-label]')].map((el) => el.getAttribute('aria-label') ?? ''))
+    page.evaluate(() => {
+      const out: string[] = []
+      for (const el of document.querySelectorAll('[aria-label]')) out.push(el.getAttribute('aria-label') ?? '')
+      for (const el of document.querySelectorAll('[aria-labelledby]')) {
+        for (const id of (el.getAttribute('aria-labelledby') ?? '').split(' ')) out.push(document.getElementById(id)?.textContent ?? '')
+      }
+      for (const el of document.querySelectorAll('button')) out.push(el.textContent ?? '')
+      return out.map((n) => n.trim()).filter(Boolean)
+    })
 
   test('says layer by default', async ({ page }) => {
     await open(page, `&select=${ORIGIN}`)
     const all = await names(page)
     expect(all.some((n) => / layer(,|$)/.test(n))).toBe(true)
-    expect(all.some((n) => /cross-layer links/.test(n))).toBe(true)
+    expect(all).toContain('Cross-layer links')
+    expect(all).toContain('Intra-layer links')
     expect(all.some((n) => /\btype\b/.test(n))).toBe(false)
   })
 
@@ -280,7 +290,16 @@ test.describe('Layered graph chrome: layerNoun', () => {
     const all = await names(page)
     expect(all.filter((n) => /layer/i.test(n))).toEqual([])
     expect(all.some((n) => / type(,|$)/.test(n))).toBe(true)
-    expect(all.some((n) => /cross-type links/.test(n))).toBe(true)
+    expect(all).toContain('Cross-type links')
+    expect(all).toContain('Intra-type links')
     await expect(inspector(page).locator('section[aria-label$=" type"]')).toHaveCount(1)
+  })
+
+  test('the hive plot says type too', async ({ page }) => {
+    await page.goto('/?example=hive-plot&noun=type')
+    await page.waitForLoadState('networkidle')
+    const all = await page.evaluate(() => [...document.querySelectorAll('[aria-label]')].map((el) => el.getAttribute('aria-label') ?? ''))
+    expect(all.filter((n) => /layer/i.test(n))).toEqual([])
+    expect(all.some((n) => /Hive plot, \d+ type axes/.test(n))).toBe(true)
   })
 })
