@@ -58,6 +58,7 @@ import SemanticTokensTestPage from './test-pages/SemanticTokensTestPage'
 import UxNavigationTestPage from './test-pages/UxNavigationTestPage'
 import RadialTreeTestPage from './test-pages/RadialTreeTestPage'
 import LineChartDataToggleTestPage from './test-pages/LineChartDataToggleTestPage'
+import GraphCallbacksTestPage from './test-pages/GraphCallbacksTestPage'
 import GraphViewportHistoryTestPage from './test-pages/GraphViewportHistoryTestPage'
 import GraphA11yNamesTestPage from './test-pages/GraphA11yNamesTestPage'
 import GraphNodeMeasureTestPage from './test-pages/GraphNodeMeasureTestPage'
@@ -252,6 +253,10 @@ export default function App() {
 
   if (exampleParam === 'line-chart-data-toggle') {
     return <LineChartDataToggleTestPage />
+  }
+
+  if (exampleParam === 'graph-callbacks') {
+    return <GraphCallbacksTestPage />
   }
 
   if (exampleParam === 'graph-viewport-history') {

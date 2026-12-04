@@ -18,8 +18,8 @@ User interface components, screens, and user experience elements.
 | ------------------------- | ----- |
 | Elements                  | 128   |
 | Intra-Layer Relationships | 327   |
-| Inter-Layer Relationships | 915   |
-| Inbound Relationships     | 641   |
+| Inter-Layer Relationships | 918   |
+| Inbound Relationships     | 644   |
 | Outbound Relationships    | 274   |
 
 **Cross-Layer References**:
@@ -595,6 +595,7 @@ flowchart TB
 | `testing.testcoveragetarget.covers.ux.librarycomponent`    | `testing.testcoveragetarget.calendar-and-mini-calendar`                                                                               | `ux.librarycomponent.calendar`                                                              | `ux`         | `covers`     | many-to-many | medium   |
 | `testing.testcoveragetarget.covers.ux.librarycomponent`    | `testing.testcoveragetarget.calendar-and-mini-calendar`                                                                               | `ux.librarycomponent.mini-calendar`                                                         | `ux`         | `covers`     | many-to-many | medium   |
 | `testing.testcoveragetarget.covers.ux.librarycomponent`    | `testing.testcoveragetarget.calendar-and-mini-calendar`                                                                               | `ux.librarycomponent.select`                                                                | `ux`         | `covers`     | many-to-many | medium   |
+| `testing.testcoveragetarget.covers.ux.librarycomponent`    | `testing.testcoveragetarget.canvas-pointer-handling`                                                                                  | `ux.librarycomponent.graph-canvas-ux`                                                       | `ux`         | `covers`     | many-to-many | medium   |
 | `testing.testcoveragetarget.covers.ux.librarycomponent`    | `testing.testcoveragetarget.cards-and-lists`                                                                                          | `ux.librarycomponent.asset-card`                                                            | `ux`         | `covers`     | many-to-many | medium   |
 | `testing.testcoveragetarget.covers.ux.librarycomponent`    | `testing.testcoveragetarget.cards-and-lists`                                                                                          | `ux.librarycomponent.asset-grid`                                                            | `ux`         | `covers`     | many-to-many | medium   |
 | `testing.testcoveragetarget.covers.ux.librarycomponent`    | `testing.testcoveragetarget.cards-and-lists`                                                                                          | `ux.librarycomponent.badge`                                                                 | `ux`         | `covers`     | many-to-many | medium   |
@@ -622,6 +623,8 @@ flowchart TB
 | `testing.testcoveragetarget.covers.ux.librarycomponent`    | `testing.testcoveragetarget.chat-components`                                                                                          | `ux.librarycomponent.chat-suggestions`                                                      | `ux`         | `covers`     | many-to-many | medium   |
 | `testing.testcoveragetarget.covers.ux.librarycomponent`    | `testing.testcoveragetarget.chat-components`                                                                                          | `ux.librarycomponent.thinking-block`                                                        | `ux`         | `covers`     | many-to-many | medium   |
 | `testing.testcoveragetarget.covers.ux.librarycomponent`    | `testing.testcoveragetarget.chat-components`                                                                                          | `ux.librarycomponent.tool-block`                                                            | `ux`         | `covers`     | many-to-many | medium   |
+| `testing.testcoveragetarget.covers.ux.librarycomponent`    | `testing.testcoveragetarget.collapse-toggling`                                                                                        | `ux.librarycomponent.graph-canvas-ux`                                                       | `ux`         | `covers`     | many-to-many | medium   |
+| `testing.testcoveragetarget.covers.ux.librarycomponent`    | `testing.testcoveragetarget.collapse-toggling`                                                                                        | `ux.librarycomponent.graph-collapse-control-ux`                                             | `ux`         | `covers`     | many-to-many | medium   |
 | `testing.testcoveragetarget.covers.ux.librarycomponent`    | `testing.testcoveragetarget.dark-canvas-semantic-tokens`                                                                              | `ux.librarycomponent.activity-timeline`                                                     | `ux`         | `covers`     | many-to-many | medium   |
 | `testing.testcoveragetarget.covers.ux.librarycomponent`    | `testing.testcoveragetarget.dark-canvas-semantic-tokens`                                                                              | `ux.librarycomponent.chip`                                                                  | `ux`         | `covers`     | many-to-many | medium   |
 | `testing.testcoveragetarget.covers.ux.librarycomponent`    | `testing.testcoveragetarget.dark-canvas-semantic-tokens`                                                                              | `ux.librarycomponent.form-callout`                                                          | `ux`         | `covers`     | many-to-many | medium   |
@@ -2483,6 +2486,8 @@ Interactive graph canvas: pan/zoom viewport with history, selectable, hoverable 
 | inter-layer | `testing.testcasesketch.graph-canvas-node-measurement-331-each-foreign-object-matches-its-rendered-node-in-world-units`               | `tests`      | inbound   |
 | inter-layer | `testing.testcasesketch.graph-canvas-node-measurement-331-edge-endpoints-land-on-the-node-outline`                                    | `tests`      | inbound   |
 | inter-layer | `testing.testcasesketch.graph-canvas-node-measurement-331-no-node-label-is-ellipsized-as-rendered-or-held-to-its-measured-7cf51b32`   | `tests`      | inbound   |
+| inter-layer | `testing.testcoveragetarget.canvas-pointer-handling`                                                                                  | `covers`     | inbound   |
+| inter-layer | `testing.testcoveragetarget.collapse-toggling`                                                                                        | `covers`     | inbound   |
 | inter-layer | `testing.testcoveragetarget.edge-label-placement-and-styling`                                                                         | `covers`     | inbound   |
 | inter-layer | `testing.testcoveragetarget.force-force-clustered-layout-algorithms`                                                                  | `covers`     | inbound   |
 | inter-layer | `testing.testcoveragetarget.galaxy-layout-algorithm-unit`                                                                             | `covers`     | inbound   |
@@ -2561,6 +2566,7 @@ Small floating button anchored to a node's right edge for toggling structural co
 
 | Type        | Related Element                                                      | Predicate    | Direction |
 | ----------- | -------------------------------------------------------------------- | ------------ | --------- |
+| inter-layer | `testing.testcoveragetarget.collapse-toggling`                       | `covers`     | inbound   |
 | inter-layer | `testing.testcoveragetarget.galaxy-layout-collapse-and-expand`       | `covers`     | inbound   |
 | inter-layer | `technology.systemsoftware.web-browser`                              | `depends-on` | outbound  |
 | inter-layer | `motivation.principle.two-surface-shell-and-canvas`                  | `satisfies`  | outbound  |
@@ -5303,4 +5309,4 @@ The @tinkermonkey/heimdall-ui package: the full public component inventory expor
 
 ---
 
-Generated: 2026-12-04T17:36:56.306Z | Model Version: 0.1.0
+Generated: 2026-12-04T17:52:43.714Z | Model Version: 0.1.0

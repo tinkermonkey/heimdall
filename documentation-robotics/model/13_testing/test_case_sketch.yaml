@@ -32321,3 +32321,165 @@ testing.testcasesketch.checkcolors-font-family-rule-reports-colors-and-fonts-tog
     created_at: 2026-12-01T14:18:37.149Z
     updated_at: 2026-12-01T14:18:37.149Z
     version: 1
+testing.testcasesketch.graph-canvas-on-background-click-a-press-and-release-on-empty-canvas-fires-it-once:
+  id: 2f846b55-0a9d-4a86-beed-f5a95b7d132c
+  path: testing.testcasesketch.graph-canvas-on-background-click-a-press-and-release-on-empty-canvas-fires-it-once
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: GraphCanvas onBackgroundClick > a press and release on empty canvas fires it once
+  attributes:
+    status: automated
+  source_reference:
+    provenance: manual
+    locations:
+      - file: tests/graph-callbacks.spec.ts
+        symbol: GraphCanvas onBackgroundClick > a press and release on empty canvas fires it once
+  metadata:
+    created_at: 2026-12-04T17:51:12.634Z
+    updated_at: 2026-12-04T17:51:12.634Z
+    version: 1
+testing.testcasesketch.graph-canvas-on-background-click-a-release-within-the-drag-threshold-still-counts-as-a-click:
+  id: 0c8ec13e-346a-47b6-a05a-840f3009b6d7
+  path: testing.testcasesketch.graph-canvas-on-background-click-a-release-within-the-drag-threshold-still-counts-as-a-click
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: GraphCanvas onBackgroundClick > a release within the drag threshold still counts as a click
+  attributes:
+    status: automated
+  source_reference:
+    provenance: manual
+    locations:
+      - file: tests/graph-callbacks.spec.ts
+        symbol: GraphCanvas onBackgroundClick > a release within the drag threshold still counts as a click
+  metadata:
+    created_at: 2026-12-04T17:51:12.634Z
+    updated_at: 2026-12-04T17:51:12.634Z
+    version: 1
+testing.testcasesketch.graph-canvas-on-background-click-a-pan-drag-never-fires-it:
+  id: 85ae0687-a8d5-40b4-8581-f1ba041019d6
+  path: testing.testcasesketch.graph-canvas-on-background-click-a-pan-drag-never-fires-it
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: GraphCanvas onBackgroundClick > a pan drag never fires it
+  attributes:
+    status: automated
+  source_reference:
+    provenance: manual
+    locations:
+      - file: tests/graph-callbacks.spec.ts
+        symbol: GraphCanvas onBackgroundClick > a pan drag never fires it
+  metadata:
+    created_at: 2026-12-04T17:51:12.634Z
+    updated_at: 2026-12-04T17:51:12.634Z
+    version: 1
+testing.testcasesketch.graph-canvas-on-background-click-it-fires-while-pan-zoom-is-locked-and-a-drag-still-does-not:
+  id: dd5fe70c-6eb6-40ae-8674-8cb38c7d8f2c
+  path: testing.testcasesketch.graph-canvas-on-background-click-it-fires-while-pan-zoom-is-locked-and-a-drag-still-does-not
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: GraphCanvas onBackgroundClick > it fires while pan/zoom is locked, and a drag still does not
+  attributes:
+    status: automated
+  source_reference:
+    provenance: manual
+    locations:
+      - file: tests/graph-callbacks.spec.ts
+        symbol: GraphCanvas onBackgroundClick > it fires while pan/zoom is locked, and a drag still does not
+  metadata:
+    created_at: 2026-12-04T17:51:12.635Z
+    updated_at: 2026-12-04T17:51:12.635Z
+    version: 1
+testing.testcasesketch.graph-canvas-on-background-click-a-click-on-a-node-does-not-fire-it:
+  id: 741a4d8e-ba5f-4deb-b25a-504234d5bf6f
+  path: testing.testcasesketch.graph-canvas-on-background-click-a-click-on-a-node-does-not-fire-it
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: GraphCanvas onBackgroundClick > a click on a node does not fire it
+  attributes:
+    status: automated
+  source_reference:
+    provenance: manual
+    locations:
+      - file: tests/graph-callbacks.spec.ts
+        symbol: GraphCanvas onBackgroundClick > a click on a node does not fire it
+  metadata:
+    created_at: 2026-12-04T17:51:12.635Z
+    updated_at: 2026-12-04T17:51:12.635Z
+    version: 1
+testing.testcasesketch.graph-canvas-on-toggle-collapse-graph-collapse-control-reports-the-node-id-and-the-caller-collapses-93d1251e:
+  id: ea361877-d10f-491a-8ba3-ceed1f29db80
+  path: testing.testcasesketch.graph-canvas-on-toggle-collapse-graph-collapse-control-reports-the-node-id-and-the-caller-collapses-93d1251e
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: GraphCanvas onToggleCollapse > GraphCollapseControl reports the node id, and the caller collapses the subtree
+  attributes:
+    status: automated
+  source_reference:
+    provenance: manual
+    locations:
+      - file: tests/graph-callbacks.spec.ts
+        symbol: GraphCanvas onToggleCollapse > GraphCollapseControl reports the node id, and the caller collapses the subtree
+  metadata:
+    created_at: 2026-12-04T17:51:12.635Z
+    updated_at: 2026-12-04T17:51:12.635Z
+    version: 1
+testing.testcasesketch.graph-canvas-on-toggle-collapse-graph-collapse-control-is-operable-from-the-keyboard:
+  id: 017fa6c0-c9e9-497d-b229-ae2eab0cb13f
+  path: testing.testcasesketch.graph-canvas-on-toggle-collapse-graph-collapse-control-is-operable-from-the-keyboard
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: GraphCanvas onToggleCollapse > GraphCollapseControl is operable from the keyboard
+  attributes:
+    status: automated
+  source_reference:
+    provenance: manual
+    locations:
+      - file: tests/graph-callbacks.spec.ts
+        symbol: GraphCanvas onToggleCollapse > GraphCollapseControl is operable from the keyboard
+  metadata:
+    created_at: 2026-12-04T17:51:12.635Z
+    updated_at: 2026-12-04T17:51:12.635Z
+    version: 1
+testing.testcasesketch.graph-canvas-on-toggle-collapse-shiftenter-on-a-focused-custom-rendered-node-reports-it-plain-enter-70e94185:
+  id: d09e4dd3-695f-4cf4-9673-7f060fd4f9b8
+  path: testing.testcasesketch.graph-canvas-on-toggle-collapse-shiftenter-on-a-focused-custom-rendered-node-reports-it-plain-enter-70e94185
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: GraphCanvas onToggleCollapse > Shift+Enter on a focused custom-rendered node reports it; plain Enter does not
+  attributes:
+    status: automated
+  source_reference:
+    provenance: manual
+    locations:
+      - file: tests/graph-callbacks.spec.ts
+        symbol: GraphCanvas onToggleCollapse > Shift+Enter on a focused custom-rendered node reports it; plain Enter does not
+  metadata:
+    created_at: 2026-12-04T17:51:12.635Z
+    updated_at: 2026-12-04T17:51:12.635Z
+    version: 1
+testing.testcasesketch.graph-canvas-on-toggle-collapse-a-leaf-node-reports-nothing-and-offers-no-control:
+  id: 68be8fb3-ad06-4fa2-bb95-35939db57c83
+  path: testing.testcasesketch.graph-canvas-on-toggle-collapse-a-leaf-node-reports-nothing-and-offers-no-control
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: GraphCanvas onToggleCollapse > a leaf node reports nothing and offers no control
+  attributes:
+    status: automated
+  source_reference:
+    provenance: manual
+    locations:
+      - file: tests/graph-callbacks.spec.ts
+        symbol: GraphCanvas onToggleCollapse > a leaf node reports nothing and offers no control
+  metadata:
+    created_at: 2026-12-04T17:51:12.635Z
+    updated_at: 2026-12-04T17:51:12.635Z
+    version: 1

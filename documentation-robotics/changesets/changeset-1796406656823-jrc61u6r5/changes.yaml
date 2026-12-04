@@ -1,0 +1,552 @@
+- type: add
+  elementId: testing.testcoveragetarget.canvas-pointer-handling
+  layerName: testing
+  after:
+    id: 6156d388-470a-40c5-b39f-c3cbad520ebb
+    path: testing.testcoveragetarget.canvas-pointer-handling
+    spec_node_id: testing.testcoveragetarget
+    type: testcoveragetarget
+    layer_id: testing
+    name: Canvas Pointer Handling
+    description: "Playwright spec tests/graph-callbacks.spec.ts: GraphCanvas reports onBackgroundClick for a press and release on empty canvas within the drag threshold, never for a pan drag, and while pan/zoom is locked."
+    attributes:
+      targetType: application-component
+      priority: medium
+    source_reference:
+      provenance: manual
+      locations:
+        - file: tests/graph-callbacks.spec.ts
+          symbol: GraphCanvas onBackgroundClick
+    metadata:
+      created_at: 2026-12-04T17:51:02.390Z
+      updated_at: 2026-12-04T17:51:02.390Z
+      version: 1
+  timestamp: 2026-12-04T17:51:02.453Z
+  sequenceNumber: 0
+- type: add
+  elementId: testing.testcoveragetarget.collapse-toggling
+  layerName: testing
+  after:
+    id: 62433803-4b4b-41d1-996b-ac88812915d2
+    path: testing.testcoveragetarget.collapse-toggling
+    spec_node_id: testing.testcoveragetarget
+    type: testcoveragetarget
+    layer_id: testing
+    name: Collapse Toggling
+    description: "Playwright spec tests/graph-callbacks.spec.ts: GraphCanvas reports a node's collapse toggle to onToggleCollapse(nodeId) from GraphCollapseControl (pointer and keyboard) and from Shift+Enter on a focused custom-rendered node."
+    attributes:
+      targetType: application-component
+      priority: medium
+    source_reference:
+      provenance: manual
+      locations:
+        - file: tests/graph-callbacks.spec.ts
+          symbol: GraphCanvas onToggleCollapse
+    metadata:
+      created_at: 2026-12-04T17:51:02.390Z
+      updated_at: 2026-12-04T17:51:02.390Z
+      version: 1
+  timestamp: 2026-12-04T17:51:02.453Z
+  sequenceNumber: 1
+- type: add
+  elementId: testing.testcasesketch.graph-canvas-on-background-click-a-press-and-release-on-empty-canvas-fires-it-once
+  layerName: testing
+  after:
+    id: 2f846b55-0a9d-4a86-beed-f5a95b7d132c
+    path: testing.testcasesketch.graph-canvas-on-background-click-a-press-and-release-on-empty-canvas-fires-it-once
+    spec_node_id: testing.testcasesketch
+    type: testcasesketch
+    layer_id: testing
+    name: GraphCanvas onBackgroundClick > a press and release on empty canvas fires it once
+    attributes:
+      status: automated
+    source_reference:
+      provenance: manual
+      locations:
+        - file: tests/graph-callbacks.spec.ts
+          symbol: GraphCanvas onBackgroundClick > a press and release on empty canvas fires it once
+    metadata:
+      created_at: 2026-12-04T17:51:12.634Z
+      updated_at: 2026-12-04T17:51:12.634Z
+      version: 1
+  timestamp: 2026-12-04T17:51:12.687Z
+  sequenceNumber: 2
+- type: add
+  elementId: testing.testcasesketch.graph-canvas-on-background-click-a-release-within-the-drag-threshold-still-counts-as-a-click
+  layerName: testing
+  after:
+    id: 0c8ec13e-346a-47b6-a05a-840f3009b6d7
+    path: testing.testcasesketch.graph-canvas-on-background-click-a-release-within-the-drag-threshold-still-counts-as-a-click
+    spec_node_id: testing.testcasesketch
+    type: testcasesketch
+    layer_id: testing
+    name: GraphCanvas onBackgroundClick > a release within the drag threshold still counts as a click
+    attributes:
+      status: automated
+    source_reference:
+      provenance: manual
+      locations:
+        - file: tests/graph-callbacks.spec.ts
+          symbol: GraphCanvas onBackgroundClick > a release within the drag threshold still counts as a click
+    metadata:
+      created_at: 2026-12-04T17:51:12.634Z
+      updated_at: 2026-12-04T17:51:12.634Z
+      version: 1
+  timestamp: 2026-12-04T17:51:12.687Z
+  sequenceNumber: 3
+- type: add
+  elementId: testing.testcasesketch.graph-canvas-on-background-click-a-pan-drag-never-fires-it
+  layerName: testing
+  after:
+    id: 85ae0687-a8d5-40b4-8581-f1ba041019d6
+    path: testing.testcasesketch.graph-canvas-on-background-click-a-pan-drag-never-fires-it
+    spec_node_id: testing.testcasesketch
+    type: testcasesketch
+    layer_id: testing
+    name: GraphCanvas onBackgroundClick > a pan drag never fires it
+    attributes:
+      status: automated
+    source_reference:
+      provenance: manual
+      locations:
+        - file: tests/graph-callbacks.spec.ts
+          symbol: GraphCanvas onBackgroundClick > a pan drag never fires it
+    metadata:
+      created_at: 2026-12-04T17:51:12.634Z
+      updated_at: 2026-12-04T17:51:12.634Z
+      version: 1
+  timestamp: 2026-12-04T17:51:12.687Z
+  sequenceNumber: 4
+- type: add
+  elementId: testing.testcasesketch.graph-canvas-on-background-click-it-fires-while-pan-zoom-is-locked-and-a-drag-still-does-not
+  layerName: testing
+  after:
+    id: dd5fe70c-6eb6-40ae-8674-8cb38c7d8f2c
+    path: testing.testcasesketch.graph-canvas-on-background-click-it-fires-while-pan-zoom-is-locked-and-a-drag-still-does-not
+    spec_node_id: testing.testcasesketch
+    type: testcasesketch
+    layer_id: testing
+    name: GraphCanvas onBackgroundClick > it fires while pan/zoom is locked, and a drag still does not
+    attributes:
+      status: automated
+    source_reference:
+      provenance: manual
+      locations:
+        - file: tests/graph-callbacks.spec.ts
+          symbol: GraphCanvas onBackgroundClick > it fires while pan/zoom is locked, and a drag still does not
+    metadata:
+      created_at: 2026-12-04T17:51:12.635Z
+      updated_at: 2026-12-04T17:51:12.635Z
+      version: 1
+  timestamp: 2026-12-04T17:51:12.687Z
+  sequenceNumber: 5
+- type: add
+  elementId: testing.testcasesketch.graph-canvas-on-background-click-a-click-on-a-node-does-not-fire-it
+  layerName: testing
+  after:
+    id: 741a4d8e-ba5f-4deb-b25a-504234d5bf6f
+    path: testing.testcasesketch.graph-canvas-on-background-click-a-click-on-a-node-does-not-fire-it
+    spec_node_id: testing.testcasesketch
+    type: testcasesketch
+    layer_id: testing
+    name: GraphCanvas onBackgroundClick > a click on a node does not fire it
+    attributes:
+      status: automated
+    source_reference:
+      provenance: manual
+      locations:
+        - file: tests/graph-callbacks.spec.ts
+          symbol: GraphCanvas onBackgroundClick > a click on a node does not fire it
+    metadata:
+      created_at: 2026-12-04T17:51:12.635Z
+      updated_at: 2026-12-04T17:51:12.635Z
+      version: 1
+  timestamp: 2026-12-04T17:51:12.687Z
+  sequenceNumber: 6
+- type: add
+  elementId: testing.testcasesketch.graph-canvas-on-toggle-collapse-graph-collapse-control-reports-the-node-id-and-the-caller-collapses-93d1251e
+  layerName: testing
+  after:
+    id: ea361877-d10f-491a-8ba3-ceed1f29db80
+    path: testing.testcasesketch.graph-canvas-on-toggle-collapse-graph-collapse-control-reports-the-node-id-and-the-caller-collapses-93d1251e
+    spec_node_id: testing.testcasesketch
+    type: testcasesketch
+    layer_id: testing
+    name: GraphCanvas onToggleCollapse > GraphCollapseControl reports the node id, and the caller collapses the subtree
+    attributes:
+      status: automated
+    source_reference:
+      provenance: manual
+      locations:
+        - file: tests/graph-callbacks.spec.ts
+          symbol: GraphCanvas onToggleCollapse > GraphCollapseControl reports the node id, and the caller collapses the subtree
+    metadata:
+      created_at: 2026-12-04T17:51:12.635Z
+      updated_at: 2026-12-04T17:51:12.635Z
+      version: 1
+  timestamp: 2026-12-04T17:51:12.687Z
+  sequenceNumber: 7
+- type: add
+  elementId: testing.testcasesketch.graph-canvas-on-toggle-collapse-graph-collapse-control-is-operable-from-the-keyboard
+  layerName: testing
+  after:
+    id: 017fa6c0-c9e9-497d-b229-ae2eab0cb13f
+    path: testing.testcasesketch.graph-canvas-on-toggle-collapse-graph-collapse-control-is-operable-from-the-keyboard
+    spec_node_id: testing.testcasesketch
+    type: testcasesketch
+    layer_id: testing
+    name: GraphCanvas onToggleCollapse > GraphCollapseControl is operable from the keyboard
+    attributes:
+      status: automated
+    source_reference:
+      provenance: manual
+      locations:
+        - file: tests/graph-callbacks.spec.ts
+          symbol: GraphCanvas onToggleCollapse > GraphCollapseControl is operable from the keyboard
+    metadata:
+      created_at: 2026-12-04T17:51:12.635Z
+      updated_at: 2026-12-04T17:51:12.635Z
+      version: 1
+  timestamp: 2026-12-04T17:51:12.687Z
+  sequenceNumber: 8
+- type: add
+  elementId: testing.testcasesketch.graph-canvas-on-toggle-collapse-shiftenter-on-a-focused-custom-rendered-node-reports-it-plain-enter-70e94185
+  layerName: testing
+  after:
+    id: d09e4dd3-695f-4cf4-9673-7f060fd4f9b8
+    path: testing.testcasesketch.graph-canvas-on-toggle-collapse-shiftenter-on-a-focused-custom-rendered-node-reports-it-plain-enter-70e94185
+    spec_node_id: testing.testcasesketch
+    type: testcasesketch
+    layer_id: testing
+    name: GraphCanvas onToggleCollapse > Shift+Enter on a focused custom-rendered node reports it; plain Enter does not
+    attributes:
+      status: automated
+    source_reference:
+      provenance: manual
+      locations:
+        - file: tests/graph-callbacks.spec.ts
+          symbol: GraphCanvas onToggleCollapse > Shift+Enter on a focused custom-rendered node reports it; plain Enter does not
+    metadata:
+      created_at: 2026-12-04T17:51:12.635Z
+      updated_at: 2026-12-04T17:51:12.635Z
+      version: 1
+  timestamp: 2026-12-04T17:51:12.687Z
+  sequenceNumber: 9
+- type: add
+  elementId: testing.testcasesketch.graph-canvas-on-toggle-collapse-a-leaf-node-reports-nothing-and-offers-no-control
+  layerName: testing
+  after:
+    id: 68be8fb3-ad06-4fa2-bb95-35939db57c83
+    path: testing.testcasesketch.graph-canvas-on-toggle-collapse-a-leaf-node-reports-nothing-and-offers-no-control
+    spec_node_id: testing.testcasesketch
+    type: testcasesketch
+    layer_id: testing
+    name: GraphCanvas onToggleCollapse > a leaf node reports nothing and offers no control
+    attributes:
+      status: automated
+    source_reference:
+      provenance: manual
+      locations:
+        - file: tests/graph-callbacks.spec.ts
+          symbol: GraphCanvas onToggleCollapse > a leaf node reports nothing and offers no control
+    metadata:
+      created_at: 2026-12-04T17:51:12.635Z
+      updated_at: 2026-12-04T17:51:12.635Z
+      version: 1
+  timestamp: 2026-12-04T17:51:12.687Z
+  sequenceNumber: 10
+- type: relationship-add
+  elementId: testing.testcoveragetarget.canvas-pointer-handling::covers::application.applicationfunction.canvas-pointer-handling
+  layerName: testing
+  after:
+    source: testing.testcoveragetarget.canvas-pointer-handling
+    target: application.applicationfunction.canvas-pointer-handling
+    predicate: covers
+    layer: testing
+    targetLayer: application
+    category: structural
+  timestamp: 2026-12-04T17:51:23.037Z
+  sequenceNumber: 11
+- type: relationship-add
+  elementId: testing.testcoveragetarget.collapse-toggling::covers::application.applicationfunction.collapse-toggling
+  layerName: testing
+  after:
+    source: testing.testcoveragetarget.collapse-toggling
+    target: application.applicationfunction.collapse-toggling
+    predicate: covers
+    layer: testing
+    targetLayer: application
+    category: structural
+  timestamp: 2026-12-04T17:51:23.037Z
+  sequenceNumber: 12
+- type: relationship-add
+  elementId: testing.testcoveragetarget.canvas-pointer-handling::covers::ux.librarycomponent.graph-canvas-ux
+  layerName: testing
+  after:
+    source: testing.testcoveragetarget.canvas-pointer-handling
+    target: ux.librarycomponent.graph-canvas-ux
+    predicate: covers
+    layer: testing
+    targetLayer: ux
+    category: structural
+  timestamp: 2026-12-04T17:51:23.037Z
+  sequenceNumber: 13
+- type: relationship-add
+  elementId: testing.testcoveragetarget.collapse-toggling::covers::ux.librarycomponent.graph-canvas-ux
+  layerName: testing
+  after:
+    source: testing.testcoveragetarget.collapse-toggling
+    target: ux.librarycomponent.graph-canvas-ux
+    predicate: covers
+    layer: testing
+    targetLayer: ux
+    category: structural
+  timestamp: 2026-12-04T17:51:23.037Z
+  sequenceNumber: 14
+- type: relationship-add
+  elementId: testing.testcoveragetarget.collapse-toggling::covers::ux.librarycomponent.graph-collapse-control-ux
+  layerName: testing
+  after:
+    source: testing.testcoveragetarget.collapse-toggling
+    target: ux.librarycomponent.graph-collapse-control-ux
+    predicate: covers
+    layer: testing
+    targetLayer: ux
+    category: structural
+  timestamp: 2026-12-04T17:51:23.037Z
+  sequenceNumber: 15
+- type: relationship-add
+  elementId: testing.testcoveragemodel.heimdall-graph-layout-test-coverage::composes::testing.testcoveragetarget.canvas-pointer-handling
+  layerName: testing
+  after:
+    source: testing.testcoveragemodel.heimdall-graph-layout-test-coverage
+    target: testing.testcoveragetarget.canvas-pointer-handling
+    predicate: composes
+    layer: testing
+    category: structural
+  timestamp: 2026-12-04T17:51:23.037Z
+  sequenceNumber: 16
+- type: relationship-add
+  elementId: testing.testcoveragemodel.heimdall-graph-layout-test-coverage::composes::testing.testcoveragetarget.collapse-toggling
+  layerName: testing
+  after:
+    source: testing.testcoveragemodel.heimdall-graph-layout-test-coverage
+    target: testing.testcoveragetarget.collapse-toggling
+    predicate: composes
+    layer: testing
+    category: structural
+  timestamp: 2026-12-04T17:51:23.037Z
+  sequenceNumber: 17
+- type: relationship-add
+  elementId: testing.testcoveragetarget.canvas-pointer-handling::composes::testing.testcasesketch.graph-canvas-on-background-click-a-press-and-release-on-empty-canvas-fires-it-once
+  layerName: testing
+  after:
+    source: testing.testcoveragetarget.canvas-pointer-handling
+    target: testing.testcasesketch.graph-canvas-on-background-click-a-press-and-release-on-empty-canvas-fires-it-once
+    predicate: composes
+    layer: testing
+    category: structural
+  timestamp: 2026-12-04T17:51:23.037Z
+  sequenceNumber: 18
+- type: relationship-add
+  elementId: testing.testcoveragetarget.canvas-pointer-handling::composes::testing.testcasesketch.graph-canvas-on-background-click-a-release-within-the-drag-threshold-still-counts-as-a-click
+  layerName: testing
+  after:
+    source: testing.testcoveragetarget.canvas-pointer-handling
+    target: testing.testcasesketch.graph-canvas-on-background-click-a-release-within-the-drag-threshold-still-counts-as-a-click
+    predicate: composes
+    layer: testing
+    category: structural
+  timestamp: 2026-12-04T17:51:23.037Z
+  sequenceNumber: 19
+- type: relationship-add
+  elementId: testing.testcoveragetarget.canvas-pointer-handling::composes::testing.testcasesketch.graph-canvas-on-background-click-a-pan-drag-never-fires-it
+  layerName: testing
+  after:
+    source: testing.testcoveragetarget.canvas-pointer-handling
+    target: testing.testcasesketch.graph-canvas-on-background-click-a-pan-drag-never-fires-it
+    predicate: composes
+    layer: testing
+    category: structural
+  timestamp: 2026-12-04T17:51:23.037Z
+  sequenceNumber: 20
+- type: relationship-add
+  elementId: testing.testcoveragetarget.canvas-pointer-handling::composes::testing.testcasesketch.graph-canvas-on-background-click-it-fires-while-pan-zoom-is-locked-and-a-drag-still-does-not
+  layerName: testing
+  after:
+    source: testing.testcoveragetarget.canvas-pointer-handling
+    target: testing.testcasesketch.graph-canvas-on-background-click-it-fires-while-pan-zoom-is-locked-and-a-drag-still-does-not
+    predicate: composes
+    layer: testing
+    category: structural
+  timestamp: 2026-12-04T17:51:23.037Z
+  sequenceNumber: 21
+- type: relationship-add
+  elementId: testing.testcoveragetarget.canvas-pointer-handling::composes::testing.testcasesketch.graph-canvas-on-background-click-a-click-on-a-node-does-not-fire-it
+  layerName: testing
+  after:
+    source: testing.testcoveragetarget.canvas-pointer-handling
+    target: testing.testcasesketch.graph-canvas-on-background-click-a-click-on-a-node-does-not-fire-it
+    predicate: composes
+    layer: testing
+    category: structural
+  timestamp: 2026-12-04T17:51:23.037Z
+  sequenceNumber: 22
+- type: relationship-add
+  elementId: testing.testcoveragetarget.collapse-toggling::composes::testing.testcasesketch.graph-canvas-on-toggle-collapse-graph-collapse-control-reports-the-node-id-and-the-caller-collapses-93d1251e
+  layerName: testing
+  after:
+    source: testing.testcoveragetarget.collapse-toggling
+    target: testing.testcasesketch.graph-canvas-on-toggle-collapse-graph-collapse-control-reports-the-node-id-and-the-caller-collapses-93d1251e
+    predicate: composes
+    layer: testing
+    category: structural
+  timestamp: 2026-12-04T17:51:23.037Z
+  sequenceNumber: 23
+- type: relationship-add
+  elementId: testing.testcoveragetarget.collapse-toggling::composes::testing.testcasesketch.graph-canvas-on-toggle-collapse-graph-collapse-control-is-operable-from-the-keyboard
+  layerName: testing
+  after:
+    source: testing.testcoveragetarget.collapse-toggling
+    target: testing.testcasesketch.graph-canvas-on-toggle-collapse-graph-collapse-control-is-operable-from-the-keyboard
+    predicate: composes
+    layer: testing
+    category: structural
+  timestamp: 2026-12-04T17:51:23.037Z
+  sequenceNumber: 24
+- type: relationship-add
+  elementId: testing.testcoveragetarget.collapse-toggling::composes::testing.testcasesketch.graph-canvas-on-toggle-collapse-shiftenter-on-a-focused-custom-rendered-node-reports-it-plain-enter-70e94185
+  layerName: testing
+  after:
+    source: testing.testcoveragetarget.collapse-toggling
+    target: testing.testcasesketch.graph-canvas-on-toggle-collapse-shiftenter-on-a-focused-custom-rendered-node-reports-it-plain-enter-70e94185
+    predicate: composes
+    layer: testing
+    category: structural
+  timestamp: 2026-12-04T17:51:23.037Z
+  sequenceNumber: 25
+- type: relationship-add
+  elementId: testing.testcoveragetarget.collapse-toggling::composes::testing.testcasesketch.graph-canvas-on-toggle-collapse-a-leaf-node-reports-nothing-and-offers-no-control
+  layerName: testing
+  after:
+    source: testing.testcoveragetarget.collapse-toggling
+    target: testing.testcasesketch.graph-canvas-on-toggle-collapse-a-leaf-node-reports-nothing-and-offers-no-control
+    predicate: composes
+    layer: testing
+    category: structural
+  timestamp: 2026-12-04T17:51:23.037Z
+  sequenceNumber: 26
+- type: relationship-add
+  elementId: testing.coveragegap.background-click-has-no-test::references::testing.testcoveragetarget.canvas-pointer-handling
+  layerName: testing
+  after:
+    source: testing.coveragegap.background-click-has-no-test
+    target: testing.testcoveragetarget.canvas-pointer-handling
+    predicate: references
+    layer: testing
+    category: structural
+  timestamp: 2026-12-04T17:51:23.037Z
+  sequenceNumber: 27
+- type: relationship-add
+  elementId: testing.coveragegap.collapse-toggle-callback-has-no-test::references::testing.testcoveragetarget.collapse-toggling
+  layerName: testing
+  after:
+    source: testing.coveragegap.collapse-toggle-callback-has-no-test
+    target: testing.testcoveragetarget.collapse-toggling
+    predicate: references
+    layer: testing
+    category: structural
+  timestamp: 2026-12-04T17:51:23.037Z
+  sequenceNumber: 28
+- type: relationship-delete
+  elementId: testing.coveragegap.background-click-has-no-test::references::testing.testcoveragetarget.graph-canvas-rendering-and-interaction
+  layerName: testing
+  before:
+    source: testing.coveragegap.background-click-has-no-test
+    target: testing.testcoveragetarget.graph-canvas-rendering-and-interaction
+    predicate: references
+    layer: testing
+  timestamp: 2026-12-04T17:51:27.323Z
+  sequenceNumber: 29
+- type: relationship-delete
+  elementId: testing.coveragegap.collapse-toggle-callback-has-no-test::references::testing.testcoveragetarget.galaxy-layout-collapse-and-expand
+  layerName: testing
+  before:
+    source: testing.coveragegap.collapse-toggle-callback-has-no-test
+    target: testing.testcoveragetarget.galaxy-layout-collapse-and-expand
+    predicate: references
+    layer: testing
+  timestamp: 2026-12-04T17:51:27.323Z
+  sequenceNumber: 30
+- type: update
+  elementId: testing.coveragegap.background-click-has-no-test
+  layerName: testing
+  before:
+    id: de6a95d9-97d0-4aa1-8696-5ced727aba21
+    path: testing.coveragegap.background-click-has-no-test
+    spec_node_id: testing.coveragegap
+    type: coveragegap
+    layer_id: testing
+    name: Background Click Has No Test
+    description: No test exercises GraphCanvas's onBackgroundClick callback or its background pointer-up handling (application.applicationfunction.canvas-pointer-handling). The Graph canvas specs click nodes, edges and toolbar controls, never empty canvas. Found 2026-11-24 when S1/S10 recorded it as an accepted gap; it is a real gap, recorded here until a test covers it.
+    attributes:
+      severity: medium
+      affectedRequirements: "application.applicationfunction.canvas-pointer-handling: GraphCanvas calls onBackgroundClick when a press and release on empty canvas stay within the drag threshold; a pan drag never fires it, and it keeps working while pan/zoom is locked"
+      remediationStatus: open
+      targetRef: testing.testcoveragetarget.graph-canvas-rendering-and-interaction
+    metadata: &a1
+      created_at: 2026-11-25T10:42:42.768Z
+      updated_at: 2026-11-25T10:42:42.768Z
+      version: 1
+  after:
+    id: de6a95d9-97d0-4aa1-8696-5ced727aba21
+    path: testing.coveragegap.background-click-has-no-test
+    spec_node_id: testing.coveragegap
+    type: coveragegap
+    layer_id: testing
+    name: Background Click Has No Test
+    description: "No test exercised GraphCanvas's onBackgroundClick callback or its background pointer-up handling (application.applicationfunction.canvas-pointer-handling). Closed by tests/graph-callbacks.spec.ts (#440): a press and release within the drag threshold fires it, a pan drag never does, and it works while pan/zoom is locked."
+    attributes:
+      severity: medium
+      affectedRequirements: "application.applicationfunction.canvas-pointer-handling: GraphCanvas calls onBackgroundClick when a press and release on empty canvas stay within the drag threshold; a pan drag never fires it, and it keeps working while pan/zoom is locked"
+      remediationStatus: resolved
+      targetRef: testing.testcoveragetarget.canvas-pointer-handling
+    metadata: *a1
+  timestamp: 2026-12-04T17:51:30.097Z
+  sequenceNumber: 31
+- type: update
+  elementId: testing.coveragegap.collapse-toggle-callback-has-no-test
+  layerName: testing
+  before:
+    id: 5e8f6c44-c4c7-4744-95c4-dce2c8fc030e
+    path: testing.coveragegap.collapse-toggle-callback-has-no-test
+    spec_node_id: testing.coveragegap
+    type: coveragegap
+    layer_id: testing
+    name: Collapse Toggle Callback Has No Test
+    description: No test exercises GraphCanvas's onToggleCollapse callback (application.applicationfunction.collapse-toggling). The collapse tests are visual snapshots of the rendered control and of collapsed layouts, not of what a toggle reports. Found 2026-11-24 when S1/S10 recorded it as an accepted gap; it is a real gap, recorded here until a test covers it.
+    attributes:
+      severity: medium
+      affectedRequirements: "application.applicationfunction.collapse-toggling: GraphCanvas reports a node's collapse toggle to the consumer's onToggleCollapse(nodeId); GraphCollapseControl and Shift+Enter call it"
+      remediationStatus: open
+      targetRef: testing.testcoveragetarget.galaxy-layout-collapse-and-expand
+    metadata: &a2
+      created_at: 2026-11-25T10:42:42.768Z
+      updated_at: 2026-11-25T10:42:42.768Z
+      version: 1
+  after:
+    id: 5e8f6c44-c4c7-4744-95c4-dce2c8fc030e
+    path: testing.coveragegap.collapse-toggle-callback-has-no-test
+    spec_node_id: testing.coveragegap
+    type: coveragegap
+    layer_id: testing
+    name: Collapse Toggle Callback Has No Test
+    description: "No test exercised GraphCanvas's onToggleCollapse callback (application.applicationfunction.collapse-toggling); the collapse tests were visual snapshots. Closed by tests/graph-callbacks.spec.ts (#441): GraphCollapseControl, by pointer and keyboard, and Shift+Enter report onToggleCollapse(nodeId)."
+    attributes:
+      severity: medium
+      affectedRequirements: "application.applicationfunction.collapse-toggling: GraphCanvas reports a node's collapse toggle to the consumer's onToggleCollapse(nodeId); GraphCollapseControl and Shift+Enter call it"
+      remediationStatus: resolved
+      targetRef: testing.testcoveragetarget.collapse-toggling
+    metadata: *a2
+  timestamp: 2026-12-04T17:51:30.138Z
+  sequenceNumber: 32

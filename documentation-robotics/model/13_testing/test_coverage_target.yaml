@@ -1722,3 +1722,43 @@ testing.testcoveragetarget.house-branch-map-adapter-tests:
     created_at: 2026-11-25T17:41:12.937Z
     updated_at: 2026-11-25T17:41:12.937Z
     version: 1
+testing.testcoveragetarget.canvas-pointer-handling:
+  id: 6156d388-470a-40c5-b39f-c3cbad520ebb
+  path: testing.testcoveragetarget.canvas-pointer-handling
+  spec_node_id: testing.testcoveragetarget
+  type: testcoveragetarget
+  layer_id: testing
+  name: Canvas Pointer Handling
+  description: "Playwright spec tests/graph-callbacks.spec.ts: GraphCanvas reports onBackgroundClick for a press and release on empty canvas within the drag threshold, never for a pan drag, and while pan/zoom is locked."
+  attributes:
+    targetType: application-component
+    priority: medium
+  source_reference:
+    provenance: manual
+    locations:
+      - file: tests/graph-callbacks.spec.ts
+        symbol: GraphCanvas onBackgroundClick
+  metadata:
+    created_at: 2026-12-04T17:51:02.390Z
+    updated_at: 2026-12-04T17:51:02.390Z
+    version: 1
+testing.testcoveragetarget.collapse-toggling:
+  id: 62433803-4b4b-41d1-996b-ac88812915d2
+  path: testing.testcoveragetarget.collapse-toggling
+  spec_node_id: testing.testcoveragetarget
+  type: testcoveragetarget
+  layer_id: testing
+  name: Collapse Toggling
+  description: "Playwright spec tests/graph-callbacks.spec.ts: GraphCanvas reports a node's collapse toggle to onToggleCollapse(nodeId) from GraphCollapseControl (pointer and keyboard) and from Shift+Enter on a focused custom-rendered node."
+  attributes:
+    targetType: application-component
+    priority: medium
+  source_reference:
+    provenance: manual
+    locations:
+      - file: tests/graph-callbacks.spec.ts
+        symbol: GraphCanvas onToggleCollapse
+  metadata:
+    created_at: 2026-12-04T17:51:02.390Z
+    updated_at: 2026-12-04T17:51:02.390Z
+    version: 1
