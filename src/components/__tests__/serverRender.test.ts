@@ -5,6 +5,7 @@ import { createElement as h } from 'react'
 import { renderToString } from 'react-dom/server'
 import { ShellLayout } from '../ShellLayout'
 import { NavItem } from '../NavItem'
+import { Sidebar } from '../Sidebar'
 import { QuickAccessTile } from '../QuickAccessTile'
 import { ActivityTimeline } from '../ActivityTimeline'
 import { VersionTimeline } from '../VersionTimeline'
@@ -41,6 +42,31 @@ describe('server rendering', () => {
     expect(html).toContain('<a href="/graphs" class="sidebar__item sidebar__item--child">')
     expect(html).toMatch(/<button type="button" class="sidebar__item"[^>]*aria-expanded="true"/)
     expect(html).toContain('shell-layout__sidebar-col')
+  })
+
+  it('renders Sidebar row attributes, status rows and untitled sections', () => {
+    const html = renderToString(
+      h(Sidebar, {
+        sections: [
+          {
+            items: [
+              {
+                id: 'a',
+                label: 'A',
+                title: 'A, 1 part',
+                ariaLabel: 'A, 1 part',
+                attributes: { 'data-testid': 'nav-a', 'data-n': 1 },
+                children: [{ id: 'b', label: 'Loading…', kind: 'status' as const }],
+              },
+            ],
+          },
+        ],
+        defaultExpandedIds: ['a'],
+      })
+    )
+    expect(html).not.toContain('sidebar__section-title')
+    expect(html).toMatch(/<button type="button" class="sidebar__item"[^>]*title="A, 1 part"[^>]*aria-label="A, 1 part"[^>]*data-testid="nav-a" data-n="1"/)
+    expect(html).toContain('<div role="status" class="sidebar__status sidebar__status--child">Loading…</div>')
   })
 
   it('renders NavItem and QuickAccessTile as links with href, buttons without', () => {

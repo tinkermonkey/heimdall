@@ -20,6 +20,7 @@ import FoundationTestPage from './test-pages/FoundationTestPage'
 import NavigationComponentTestPage from './test-pages/NavigationComponentTestPage'
 import SidebarUncontrolledTestPage from './test-pages/SidebarUncontrolledTestPage'
 import SidebarNestedTestPage from './test-pages/SidebarNestedTestPage'
+import SidebarPassthroughTestPage from './test-pages/SidebarPassthroughTestPage'
 import InspectorEmptyStateTestPage from './test-pages/InspectorEmptyStateTestPage'
 import ChartsTestPage from './test-pages/ChartsTestPage'
 import PagePatternsShowcase from './test-pages/PagePatternsShowcase'
@@ -141,6 +142,10 @@ export default function App() {
 
   if (exampleParam === 'sidebar-nested') {
     return <SidebarNestedTestPage />
+  }
+
+  if (exampleParam === 'sidebar-passthrough') {
+    return <SidebarPassthroughTestPage />
   }
 
   if (exampleParam === 'inspector-empty-state') {

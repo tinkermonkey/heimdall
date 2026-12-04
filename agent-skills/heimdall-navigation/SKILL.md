@@ -112,7 +112,7 @@ import { Sidebar } from '@tinkermonkey/heimdall-ui'
 
 | Field | Type | Description |
 | ----- | ---- | ----------- |
-| `title` | `string` | Mono uppercase eyebrow; also the React key, so keep unique |
+| `title` | `string` | Mono uppercase eyebrow, also the React key when set, so keep unique. Optional: leave it out for a section with no heading |
 | `items` | `SidebarItem[]` | Items in the section |
 
 #### SidebarItem
@@ -124,7 +124,12 @@ import { Sidebar } from '@tinkermonkey/heimdall-ui'
 | `icon` | `IconName` | 18px icon on top-level items; the only thing visible when collapsed |
 | `count` | `number` | Mono count, right-aligned |
 | `href` | `string` | Renders the item as `<a href>` (same classes, `aria-current="page"` when active). On a parent with `children`, the label is the link and the chevron is a separate expand/collapse button |
-| `children` | `SidebarItem[]` | Sub-items, nested to any depth, each level indented one step further; makes the item an expandable parent. Without `href` the whole parent is the toggle. Collapsed, only the top level shows |
+| `children` | `SidebarItem[]` | Sub-items, nested to any depth, each level indented one step further; makes the item an expandable parent. Without `href` or `selectable` the whole parent is the toggle. Collapsed, only the top level shows |
+| `selectable` | `boolean` | A parent without `href` that also selects: its label calls `onSelectItem` (and `activeItemId` can highlight it) and its chevron, a separate button, expands and collapses. A parent with `href` already does this. No effect without `children` |
+| `kind` | `'item' \| 'status'` | `'status'` makes the row polite status text (`role="status"`) such as "Loading…": `label` is the text; no icon, count, chevron or click; `children` ignored. Hidden when collapsed. Default `'item'` |
+| `title` | `string` | Tooltip for the row; defaults to `label` while collapsed |
+| `ariaLabel` | `string` | Accessible name when it should say more than `label` ("Containers, 3 parts"). The chevron button of a link or selectable parent still names `label` |
+| `attributes` | `SidebarItemAttributes` | `data-*` attributes set on the row's link or button (its text element for a status row), e.g. `{ 'data-testid': 'nav-home' }` |
 
 ### Usage
 

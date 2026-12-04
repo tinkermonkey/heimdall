@@ -33,7 +33,7 @@ export {
 } from './components/SegmentedControl'
 export { Table, type Column, type TableProps } from './components/Table'
 export { NavItem, type NavItemProps, type NavItemButtonProps, type NavItemLinkProps } from './components/NavItem'
-export { Sidebar, type SidebarProps, type SidebarItem, type SidebarSection } from './components/Sidebar'
+export { Sidebar, type SidebarProps, type SidebarItem, type SidebarItemAttributes, type SidebarSection } from './components/Sidebar'
 export { Topbar, type TopbarProps, type BreadcrumbItem } from './components/Topbar'
 export { TabBar, type TabBarProps, type Tab } from './components/TabBar'
 export { AppTitle, type AppTitleProps } from './components/AppTitle'

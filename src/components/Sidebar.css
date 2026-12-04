@@ -280,3 +280,19 @@ a.sidebar__item:focus-visible {
   outline: none;
   box-shadow: var(--focus-ring);
 }
+
+/* Status row (`kind: 'status'`): a line of status text under an item or section, not an item. */
+.sidebar__status {
+  padding: 8px 10px;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: rgb(var(--shell-fg-4));
+}
+
+.sidebar__status--child {
+  padding-left: 34px;
+}
+
+.sidebar__status--nested {
+  padding-left: calc(34px + var(--sidebar-depth) * 14px);
+}
