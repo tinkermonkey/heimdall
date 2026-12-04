@@ -6,6 +6,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.19.0]
+
+`GraphCanvas` lays out nested (compound) graphs, with a titled `GraphNodeCard` and wrapped edge labels, so an app can draw a diagram with groups natively (#474). Also: `GraphToolbar` works outside a `GraphCanvas`, by-type views can say "type" instead of "layer", `Sidebar` rows carry test ids and accessible names, status rows and selectable parents, and the graph inspectors compose `Chip` and `KVGrid`. One visual change: inspector metadata values are no longer monospace and the key column is wider. Everything else is additive.
+
 ### Added
 
 - **`Chip` `dot` prop (#438).** `dot={false}` drops the default form's status dot, for plain labels such as kinds and domains. Defaults to `true`.
