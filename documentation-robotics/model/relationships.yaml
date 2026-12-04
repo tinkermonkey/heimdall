@@ -1,6 +1,6 @@
 # Intra-layer relationships
 # Format: source_id -> predicate -> target_id
-# Last updated: 2026-12-04T18:31:58.593Z
+# Last updated: 2026-12-04T21:40:25.578Z
 
 - source: technology.artifact.heimdall-ui-package
   target: technology.artifact.react-peer-dependency
@@ -25598,4 +25598,10 @@
   target: testing.testcoveragetarget.compound-graph-with-cards-and-wrapped-labels
   predicate: composes
   layer: testing
+  category: structural
+- source: testing.testcoveragetarget.sidebar-passthrough-browser
+  target: ux.librarycomponent.sidebar
+  predicate: covers
+  layer: testing
+  targetLayer: ux
   category: structural

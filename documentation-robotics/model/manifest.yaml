@@ -3,7 +3,7 @@ schema: documentation-robotics-v1
 cli_version: 0.11.0
 spec_version: 0.17.0
 created: 2026-09-18T14:21:24.388Z
-updated: 2026-12-04T18:50:50.061Z
+updated: 2026-12-04T21:40:25.695Z
 project:
   name: heimdall-ux
   description: ""
@@ -133,7 +133,7 @@ layers:
       targetinputfield: 2
       testcasesketch: 1800
       testcoveragemodel: 2
-      testcoveragetarget: 96
+      testcoveragetarget: 97
 changeset_history:
   - name: wire-technology-orphans
     committed_at: 2026-09-18T14:45:21.201Z
@@ -191,4 +191,7 @@ changeset_history:
     action: committed
   - name: viewer-frictions-475
     committed_at: 2026-12-04T18:50:50.060Z
+    action: committed
+  - name: sidebar-passthrough-485
+    committed_at: 2026-12-04T21:40:25.691Z
     action: committed

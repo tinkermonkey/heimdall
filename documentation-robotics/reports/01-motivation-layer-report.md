@@ -18,8 +18,8 @@ Goals, requirements, drivers, and strategic outcomes of the architecture.
 | ------------------------- | ----- |
 | Elements                  | 42    |
 | Intra-Layer Relationships | 51    |
-| Inter-Layer Relationships | 294   |
-| Inbound Relationships     | 294   |
+| Inter-Layer Relationships | 298   |
+| Inbound Relationships     | 298   |
 | Outbound Relationships    | 0     |
 
 **Cross-Layer References**:
@@ -117,6 +117,7 @@ flowchart TB
 | `application.applicationfunction.satisfies.motivation.requirement` | `application.applicationfunction.branch-map-routing`                                                                                  | `motivation.requirement.layout-output-is-deterministic-for-a-given-input`                   | `motivation` | `satisfies`  | many-to-many | medium   |
 | `application.applicationfunction.satisfies.motivation.requirement` | `application.applicationfunction.branch-map-trunk-selection`                                                                          | `motivation.requirement.layout-output-is-deterministic-for-a-given-input`                   | `motivation` | `satisfies`  | many-to-many | medium   |
 | `application.applicationfunction.satisfies.motivation.requirement` | `application.applicationfunction.clustered-force-layout-algorithm`                                                                    | `motivation.requirement.layout-engines-must-be-pluggable-without-breaking-existing-callers` | `motivation` | `satisfies`  | many-to-many | medium   |
+| `application.applicationfunction.satisfies.motivation.requirement` | `application.applicationfunction.compound-layout-algorithm`                                                                           | `motivation.requirement.layout-output-is-deterministic-for-a-given-input`                   | `motivation` | `satisfies`  | many-to-many | medium   |
 | `application.applicationfunction.satisfies.motivation.requirement` | `application.applicationfunction.dropdown-portal-and-outside-click-containment`                                                       | `motivation.requirement.dropdown-panels-render-in-a-portal-by-default`                      | `motivation` | `satisfies`  | many-to-many | medium   |
 | `application.applicationfunction.satisfies.motivation.requirement` | `application.applicationfunction.fixed-clock-date-formatting`                                                                         | `motivation.requirement.server-rendered-output-hydrates-without-mismatch`                   | `motivation` | `satisfies`  | many-to-many | medium   |
 | `application.applicationfunction.satisfies.motivation.requirement` | `application.applicationfunction.force-directed-layout-algorithm`                                                                     | `motivation.requirement.layout-engines-must-be-pluggable-without-breaking-existing-callers` | `motivation` | `satisfies`  | many-to-many | medium   |
@@ -162,6 +163,7 @@ flowchart TB
 | `product.softwarecapability.supports.motivation.goal`              | `product.softwarecapability.chat-ui`                                                                                                  | `motivation.goal.consistent-component-library-for-data-dense-ide-style-applications`        | `motivation` | `supports`   | many-to-many | medium   |
 | `product.softwarecapability.satisfies.motivation.requirement`      | `product.softwarecapability.clustered-force-layout-community-bubbles`                                                                 | `motivation.requirement.layout-engines-must-be-pluggable-without-breaking-existing-callers` | `motivation` | `satisfies`  | many-to-many | medium   |
 | `product.softwarecapability.supports.motivation.goal`              | `product.softwarecapability.clustered-force-layout-community-bubbles`                                                                 | `motivation.goal.layout-algorithms-that-scale-to-large-dense-and-pathological-graphs`       | `motivation` | `supports`   | many-to-many | medium   |
+| `product.softwarecapability.supports.motivation.goal`              | `product.softwarecapability.compound-graph-layout`                                                                                    | `motivation.goal.readable-layout-for-structurally-complex-graphs`                           | `motivation` | `supports`   | many-to-many | medium   |
 | `product.softwarecapability.supports.motivation.goal`              | `product.softwarecapability.data-display`                                                                                             | `motivation.goal.consistent-component-library-for-data-dense-ide-style-applications`        | `motivation` | `supports`   | many-to-many | medium   |
 | `product.softwarecapability.supports.motivation.goal`              | `product.softwarecapability.force-directed-graph-layout`                                                                              | `motivation.goal.readable-layout-for-structurally-complex-graphs`                           | `motivation` | `supports`   | many-to-many | medium   |
 | `product.softwarecapability.supports.motivation.goal`              | `product.softwarecapability.form-input`                                                                                               | `motivation.goal.consistent-component-library-for-data-dense-ide-style-applications`        | `motivation` | `supports`   | many-to-many | medium   |
@@ -306,6 +308,8 @@ flowchart TB
 | `ux.librarycomponent.satisfies.motivation.principle`               | `ux.librarycomponent.graph-edge-shape-ux`                                                                                             | `motivation.principle.two-surface-shell-and-canvas`                                         | `motivation` | `satisfies`  | many-to-many | medium   |
 | `ux.librarycomponent.satisfies.motivation.principle`               | `ux.librarycomponent.graph-edge-ux`                                                                                                   | `motivation.principle.two-surface-shell-and-canvas`                                         | `motivation` | `satisfies`  | many-to-many | medium   |
 | `ux.librarycomponent.satisfies.motivation.principle`               | `ux.librarycomponent.graph-inspector-ux`                                                                                              | `motivation.principle.two-surface-shell-and-canvas`                                         | `motivation` | `satisfies`  | many-to-many | medium   |
+| `ux.librarycomponent.satisfies.motivation.principle`               | `ux.librarycomponent.graph-node-card`                                                                                                 | `motivation.principle.every-component-color-comes-from-a-token`                             | `motivation` | `satisfies`  | many-to-many | medium   |
+| `ux.librarycomponent.satisfies.motivation.principle`               | `ux.librarycomponent.graph-node-card`                                                                                                 | `motivation.principle.two-surface-shell-and-canvas`                                         | `motivation` | `satisfies`  | many-to-many | medium   |
 | `ux.librarycomponent.satisfies.motivation.principle`               | `ux.librarycomponent.graph-node-ux`                                                                                                   | `motivation.principle.every-component-color-comes-from-a-token`                             | `motivation` | `satisfies`  | many-to-many | medium   |
 | `ux.librarycomponent.satisfies.motivation.principle`               | `ux.librarycomponent.graph-node-ux`                                                                                                   | `motivation.principle.two-surface-shell-and-canvas`                                         | `motivation` | `satisfies`  | many-to-many | medium   |
 | `ux.librarycomponent.satisfies.motivation.requirement`             | `ux.librarycomponent.graph-node-ux`                                                                                                   | `motivation.requirement.graph-nodes-and-edges-have-accessible-names`                        | `motivation` | `satisfies`  | many-to-many | medium   |
@@ -623,6 +627,7 @@ Inferred from graphLayout.ts's resolveOverlaps/separationPass documentation and 
 | ----------- | ------------------------------------------------------------------------------------ | ----------- | --------- |
 | inter-layer | `business.businessservice.hierarchical-and-navigation-structure-visualization`       | `realizes`  | inbound   |
 | inter-layer | `product.softwarecapability.branch-map-visualization`                                | `supports`  | inbound   |
+| inter-layer | `product.softwarecapability.compound-graph-layout`                                   | `supports`  | inbound   |
 | inter-layer | `product.softwarecapability.force-directed-graph-layout`                             | `supports`  | inbound   |
 | inter-layer | `product.softwarecapability.galaxy-radial-orbit-layout`                              | `supports`  | inbound   |
 | inter-layer | `product.softwarecapability.interactive-graph-exploration`                           | `supports`  | inbound   |
@@ -712,6 +717,7 @@ Component CSS and TypeScript take colors only from design tokens (rgb(var(--toke
 | inter-layer | `ux.librarycomponent.chat-suggestions`                                  | `satisfies`       | inbound   |
 | inter-layer | `ux.librarycomponent.diff-viewer`                                       | `satisfies`       | inbound   |
 | inter-layer | `ux.librarycomponent.donut`                                             | `satisfies`       | inbound   |
+| inter-layer | `ux.librarycomponent.graph-node-card`                                   | `satisfies`       | inbound   |
 | inter-layer | `ux.librarycomponent.graph-node-ux`                                     | `satisfies`       | inbound   |
 | inter-layer | `ux.librarycomponent.heatmap`                                           | `satisfies`       | inbound   |
 | inter-layer | `ux.librarycomponent.kanban-board`                                      | `satisfies`       | inbound   |
@@ -808,6 +814,7 @@ Every screen is built from two surfaces: an always-dark slate-navy shell and a c
 | inter-layer | `ux.librarycomponent.graph-edge-shape-ux`                                            | `satisfies` | inbound   |
 | inter-layer | `ux.librarycomponent.graph-edge-ux`                                                  | `satisfies` | inbound   |
 | inter-layer | `ux.librarycomponent.graph-inspector-ux`                                             | `satisfies` | inbound   |
+| inter-layer | `ux.librarycomponent.graph-node-card`                                                | `satisfies` | inbound   |
 | inter-layer | `ux.librarycomponent.graph-node-ux`                                                  | `satisfies` | inbound   |
 | inter-layer | `ux.librarycomponent.graph-toolbar-ux`                                               | `satisfies` | inbound   |
 | inter-layer | `ux.librarycomponent.hash-set-diff`                                                  | `satisfies` | inbound   |
@@ -1282,6 +1289,7 @@ The same nodes and edges produce the same positions on every run: no Math.random
 | inter-layer | `application.applicationfunction.branch-map-placement`                         | `satisfies` | inbound   |
 | inter-layer | `application.applicationfunction.branch-map-routing`                           | `satisfies` | inbound   |
 | inter-layer | `application.applicationfunction.branch-map-trunk-selection`                   | `satisfies` | inbound   |
+| inter-layer | `application.applicationfunction.compound-layout-algorithm`                    | `satisfies` | inbound   |
 | inter-layer | `application.applicationfunction.galaxy-live-simulation-step`                  | `satisfies` | inbound   |
 | inter-layer | `application.applicationfunction.louvain-community-clustering`                 | `satisfies` | inbound   |
 | inter-layer | `application.applicationfunction.organic-layout-algorithm`                     | `satisfies` | inbound   |
@@ -1622,4 +1630,4 @@ A downstream team that keeps a mirror of this repo (not a GitHub fork) with its 
 
 ---
 
-Generated: 2026-12-01T14:21:33.850Z | Model Version: 0.1.0
+Generated: 2026-12-04T21:40:25.699Z | Model Version: 0.1.0

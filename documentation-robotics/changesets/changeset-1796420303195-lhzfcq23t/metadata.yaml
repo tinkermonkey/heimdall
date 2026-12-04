@@ -1,0 +1,15 @@
+id: changeset-1796420303195-lhzfcq23t
+name: sidebar-passthrough-485
+description: "Sidebar carries what a data-heavy tree needs (#485): data-*/title/aria-label on a row, a status row kind, a selectable parent, an untitled section."
+created: 2026-12-04T21:38:23.217Z
+modified: 2026-12-04T21:40:25.692Z
+status: committed
+baseSnapshot: v2:sha256:78a65055f926acb9e73c317bb8c2587ae10588e9851f4c37dc74c792d58009ea
+origin:
+  kind: plan
+purpose: plan
+stats:
+  additions: 2
+  modifications: 1
+  deletions: 0
+lastSequence: 2

@@ -1,0 +1,74 @@
+- type: update
+  elementId: ux.librarycomponent.sidebar
+  layerName: ux
+  before:
+    id: 64abcc11-7df3-424e-a3a9-b80a584d1926
+    path: ux.librarycomponent.sidebar
+    spec_node_id: ux.librarycomponent
+    type: librarycomponent
+    layer_id: ux
+    name: Sidebar
+    description: Left navigation column with titled sections, expandable items nested to any depth (a parent with an href is a link with its own expand button), a 256px/64px collapse toggle, an optional `AppTitle` header, and a footer slot.
+    attributes: &a1
+      type: navigation
+      category: heimdall-navigation
+      label: Sidebar
+    source_reference: &a2
+      provenance: extracted
+      locations:
+        - file: src/components/Sidebar.tsx
+          symbol: Sidebar
+    metadata: &a3
+      created_at: 2026-11-23T16:44:48.924Z
+      updated_at: 2026-11-23T16:44:48.924Z
+      version: 1
+  after:
+    id: 64abcc11-7df3-424e-a3a9-b80a584d1926
+    path: ux.librarycomponent.sidebar
+    spec_node_id: ux.librarycomponent
+    type: librarycomponent
+    layer_id: ux
+    name: Sidebar
+    description: Left navigation column with titled (or untitled) sections, expandable items nested to any depth (a parent with an href, or marked selectable, is selected by its label and expanded by its own chevron button), per-row data-* attributes, title and aria-label, non-interactive status rows, a 256px/64px collapse toggle, an optional `AppTitle` header, and a footer slot.
+    attributes: *a1
+    source_reference: *a2
+    metadata: *a3
+  timestamp: 2026-12-04T21:38:31.030Z
+  sequenceNumber: 0
+- type: add
+  elementId: testing.testcoveragetarget.sidebar-passthrough-browser
+  layerName: testing
+  after:
+    id: 1acc16a0-4d58-4066-a7a8-803ea5c7b764
+    path: testing.testcoveragetarget.sidebar-passthrough-browser
+    spec_node_id: testing.testcoveragetarget
+    type: testcoveragetarget
+    layer_id: testing
+    name: Sidebar Passthrough Browser
+    description: "DOM coverage of Sidebar rows (#485): data-* attributes, title and accessible name, status rows, selectable parents, untitled sections, collapsed behavior."
+    attributes:
+      targetType: ui-component
+      priority: medium
+    source_reference:
+      provenance: extracted
+      locations:
+        - file: tests/sidebar-passthrough.spec.ts
+          symbol: Sidebar passthrough, status rows and selectable parents
+    metadata:
+      created_at: 2026-12-04T21:38:32.782Z
+      updated_at: 2026-12-04T21:38:32.782Z
+      version: 1
+  timestamp: 2026-12-04T21:38:32.793Z
+  sequenceNumber: 1
+- type: relationship-add
+  elementId: testing.testcoveragetarget.sidebar-passthrough-browser::covers::ux.librarycomponent.sidebar
+  layerName: testing
+  after:
+    source: testing.testcoveragetarget.sidebar-passthrough-browser
+    target: ux.librarycomponent.sidebar
+    predicate: covers
+    layer: testing
+    targetLayer: ux
+    category: structural
+  timestamp: 2026-12-04T21:38:32.793Z
+  sequenceNumber: 2

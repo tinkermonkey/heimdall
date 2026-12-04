@@ -459,7 +459,7 @@ ux.librarycomponent.sidebar:
   type: librarycomponent
   layer_id: ux
   name: Sidebar
-  description: Left navigation column with titled sections, expandable items nested to any depth (a parent with an href is a link with its own expand button), a 256px/64px collapse toggle, an optional `AppTitle` header, and a footer slot.
+  description: Left navigation column with titled (or untitled) sections, expandable items nested to any depth (a parent with an href, or marked selectable, is selected by its label and expanded by its own chevron button), per-row data-* attributes, title and aria-label, non-interactive status rows, a 256px/64px collapse toggle, an optional `AppTitle` header, and a footer slot.
   attributes:
     type: navigation
     category: heimdall-navigation
