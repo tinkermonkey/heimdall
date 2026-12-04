@@ -73,4 +73,23 @@ test.describe('integration: compound layout', () => {
     await expect(page.locator(node('ui'))).toHaveCount(1)
     await expect(page.getByTestId('compound-group-ids')).toHaveText('data,platform,web')
   })
+
+  test('settles: an inline onToggleCollapse does not relayout in a loop', async ({ page }) => {
+    await page.goto('/?example=compound-layout')
+    await page.waitForLoadState('networkidle')
+    await expect(page.locator('[data-group-id]')).toHaveCount(3)
+    await page.waitForTimeout(500)
+    // Once laid out, nothing in the canvas should change on its own.
+    const mutations = await page.evaluate(
+      () =>
+        new Promise<number>((resolve) => {
+          let n = 0
+          const root = document.querySelector('.graph-groups')!.closest('svg')!.parentElement!
+          const mo = new MutationObserver((list) => { n += list.length })
+          mo.observe(root, { subtree: true, childList: true, attributes: true })
+          setTimeout(() => { mo.disconnect(); resolve(n) }, 1000)
+        }),
+    )
+    expect(mutations).toBe(0)
+  })
 })

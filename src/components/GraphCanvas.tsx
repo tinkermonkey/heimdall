@@ -32,7 +32,7 @@ import {
 } from "../utils/graphLayout";
 import { organicLayout } from "../utils/organicLayout";
 import { orthogonalLayout } from "../utils/orthogonalLayout";
-import { compoundLayout } from "../utils/compoundLayout";
+import { compoundLayout, resolveCompoundParents } from "../utils/compoundLayout";
 import {
   galaxyLayout,
   galaxyEffectiveWeights,
@@ -1735,12 +1735,10 @@ export const GraphCanvas = React.forwardRef<HTMLDivElement, GraphCanvasProps>(
     const forest = useMemo(() => {
       // layout="compound": containment is the hierarchy, not edges.
       if (layout === "compound") {
-        const ids = new Set(nodes.map((n) => n.id));
+        const parents = resolveCompoundParents(nodes);
         return buildStructuralForest(
           nodes.map((n) => n.id),
-          nodes
-            .filter((n) => n.parentId !== undefined && ids.has(n.parentId))
-            .map((n) => ({ source: n.parentId as string, target: n.id, structural: true })),
+          [...parents].flatMap(([id, parent]) => (parent === undefined ? [] : [{ source: parent, target: id, structural: true }])),
         );
       }
       const hierarchyEdges = edges.map((e) => ({
@@ -1830,6 +1828,10 @@ export const GraphCanvas = React.forwardRef<HTMLDivElement, GraphCanvasProps>(
         collapsedNodeIds,
       );
     }, [layout, isNavigationRoute, edges, hoveredNodeId, forest, collapsedNodeIds, isPageNode, nodes]);
+
+    // The layout effect only needs to know whether groups get a toggle (it widens the label strip),
+    // not the callback itself: an inline onToggleCollapse is new every render and must not relayout.
+    const hasCollapseToggle = !!onToggleCollapse;
 
     // layout="compound": the groups that are open (have children, not collapsed, not inside a
     // collapsed group). They are drawn as rectangles, not as nodes, so they are never measured.
@@ -2368,7 +2370,7 @@ export const GraphCanvas = React.forwardRef<HTMLDivElement, GraphCanvasProps>(
                 parentId: n.parentId,
                 // An open group is not measured: its width is the room its label (and collapse
                 // button) needs, and it grows to fit its children.
-                width: openGroupIds.has(n.id) ? groupLabelWidth(n.label, !!onToggleCollapse) : dims.get(n.id)?.width ?? DEFAULT_NODE_W,
+                width: openGroupIds.has(n.id) ? groupLabelWidth(n.label, hasCollapseToggle) : dims.get(n.id)?.width ?? DEFAULT_NODE_W,
                 height: openGroupIds.has(n.id) ? 0 : dims.get(n.id)?.height ?? DEFAULT_NODE_H,
               });
             }
@@ -2574,7 +2576,7 @@ export const GraphCanvas = React.forwardRef<HTMLDivElement, GraphCanvasProps>(
       galaxyBoundaryRadiusOf,
       compoundDirection,
       openGroupIds,
-      onToggleCollapse,
+      hasCollapseToggle,
     ]);
 
     // Starts the run the engine-layout effect above handed over. Keyed on layoutRunId, so it runs

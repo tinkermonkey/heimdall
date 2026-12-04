@@ -103,17 +103,14 @@ interface Placed {
   children?: Map<string, { x: number; y: number }>
 }
 
-export function compoundLayout(
-  nodes: readonly CompoundNode[],
-  edges: readonly CompoundEdge[],
-  options: CompoundLayoutOptions = {},
-): CompoundLayoutResult {
-  const opt = { ...DEFAULTS, ...options }
-  const collapsed = options.collapsed ?? new Set<string>()
-  const byId = new Map<string, CompoundNode>()
+/**
+ * Each node's valid parent: an unknown parent, a self-parent, or a cycle of parents means top level
+ * (undefined). Nodes with a duplicate id keep the first. GraphCanvas uses this too, so the canvas
+ * and the layout agree on what is a group.
+ */
+export function resolveCompoundParents(nodes: ReadonlyArray<{ id: string; parentId?: string }>): Map<string, string | undefined> {
+  const byId = new Map<string, { id: string; parentId?: string }>()
   for (const n of nodes) if (!byId.has(n.id)) byId.set(n.id, n)
-
-  // Parent links; an unknown parent, or a cycle of parents, means top level.
   const rawParent = (id: string): string | undefined => {
     const p = byId.get(id)?.parentId
     return p !== undefined && p !== id && byId.has(p) ? p : undefined
@@ -124,6 +121,20 @@ export function compoundLayout(
     for (let hops = 0; cur !== undefined && cur !== id && hops <= byId.size; hops++) cur = rawParent(cur)
     parentOf.set(id, cur === id ? undefined : rawParent(id))
   }
+  return parentOf
+}
+
+export function compoundLayout(
+  nodes: readonly CompoundNode[],
+  edges: readonly CompoundEdge[],
+  options: CompoundLayoutOptions = {},
+): CompoundLayoutResult {
+  const opt = { ...DEFAULTS, ...options }
+  const collapsed = options.collapsed ?? new Set<string>()
+  const byId = new Map<string, CompoundNode>()
+  for (const n of nodes) if (!byId.has(n.id)) byId.set(n.id, n)
+
+  const parentOf = resolveCompoundParents(nodes)
   const kids = new Map<string | undefined, string[]>()
   for (const id of byId.keys()) {
     const p = parentOf.get(id)

@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { compoundLayout, type CompoundEdge, type CompoundNode } from './compoundLayout'
+import { compoundLayout, resolveCompoundParents, type CompoundEdge, type CompoundNode } from './compoundLayout'
 
 const leaf = (id: string, parentId?: string, width = 100, height = 40): CompoundNode => ({ id, parentId, width, height })
 const group = (id: string, parentId?: string): CompoundNode => ({ id, parentId, width: 0, height: 0 })
@@ -137,5 +137,10 @@ describe('compoundLayout', () => {
     const many = Array.from({ length: 13 }, (_, i) => leaf(`n${i}`))
     const ys = new Set([...compoundLayout(many, []).positions.values()].map((p) => p.y))
     expect(ys.size).toBe(3)
+  })
+
+  it('resolves parents the way the layout does: unknown, self and cyclic parents are top level', () => {
+    const parents = resolveCompoundParents([leaf('a', 'b'), leaf('b', 'a'), leaf('c', 'c'), leaf('d', 'ghost'), leaf('e', 'f'), leaf('f')])
+    expect([...parents]).toEqual([['a', undefined], ['b', undefined], ['c', undefined], ['d', undefined], ['e', 'f'], ['f', undefined]])
   })
 })
