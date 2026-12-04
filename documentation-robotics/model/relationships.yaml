@@ -1,6 +1,6 @@
 # Intra-layer relationships
 # Format: source_id -> predicate -> target_id
-# Last updated: 2026-12-04T17:52:43.622Z
+# Last updated: 2026-12-04T18:16:45.106Z
 
 - source: technology.artifact.heimdall-ui-package
   target: technology.artifact.react-peer-dependency
@@ -25520,6 +25520,40 @@
   category: structural
 - source: testing.testcoveragemodel.heimdall-graph-layout-test-coverage
   target: testing.testcoveragetarget.compound-layout-algorithm
+  predicate: composes
+  layer: testing
+  category: structural
+- source: ux.uxlibrary.heimdall-ui
+  target: ux.librarycomponent.graph-node-card
+  predicate: aggregates
+  layer: ux
+  category: structural
+- source: ux.librarycomponent.graph-node-card
+  target: motivation.principle.two-surface-shell-and-canvas
+  predicate: satisfies
+  layer: ux
+  targetLayer: motivation
+  category: structural
+- source: ux.librarycomponent.graph-node-card
+  target: motivation.principle.every-component-color-comes-from-a-token
+  predicate: satisfies
+  layer: ux
+  targetLayer: motivation
+  category: structural
+- source: ux.librarycomponent.graph-node-card
+  target: technology.systemsoftware.web-browser
+  predicate: depends-on
+  layer: ux
+  targetLayer: technology
+  category: structural
+- source: testing.testcoveragetarget.graph-node-card-browser
+  target: ux.librarycomponent.graph-node-card
+  predicate: covers
+  layer: testing
+  targetLayer: ux
+  category: structural
+- source: testing.testcoveragemodel.heimdall-ui-test-coverage
+  target: testing.testcoveragetarget.graph-node-card-browser
   predicate: composes
   layer: testing
   category: structural

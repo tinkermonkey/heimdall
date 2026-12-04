@@ -3,7 +3,7 @@ schema: documentation-robotics-v1
 cli_version: 0.11.0
 spec_version: 0.17.0
 created: 2026-09-18T14:21:24.388Z
-updated: 2026-12-04T17:52:43.710Z
+updated: 2026-12-04T18:16:45.171Z
 project:
   name: heimdall-ux
   description: ""
@@ -101,7 +101,7 @@ layers:
     enabled: true
     elements:
       actionpattern: 6
-      librarycomponent: 115
+      librarycomponent: 116
       statepattern: 6
       uxlibrary: 1
   navigation:
@@ -133,7 +133,7 @@ layers:
       targetinputfield: 2
       testcasesketch: 1800
       testcoveragemodel: 2
-      testcoveragetarget: 92
+      testcoveragetarget: 95
 changeset_history:
   - name: wire-technology-orphans
     committed_at: 2026-09-18T14:45:21.201Z
@@ -182,4 +182,7 @@ changeset_history:
     action: committed
   - name: compound-layout-476
     committed_at: 2026-12-04T17:50:35.917Z
+    action: committed
+  - name: graph-node-card-477
+    committed_at: 2026-12-04T18:16:45.169Z
     action: committed

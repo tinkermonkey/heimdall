@@ -2411,3 +2411,24 @@ ux.librarycomponent.branch-map:
     created_at: 2026-11-25T17:41:12.936Z
     updated_at: 2026-11-25T17:41:12.936Z
     version: 1
+ux.librarycomponent.graph-node-card:
+  id: f871bcc1-c135-4d8a-b5f8-d2f7eeaf4d0d
+  path: ux.librarycomponent.graph-node-card
+  spec_node_id: ux.librarycomponent
+  type: librarycomponent
+  layer_id: ux
+  name: GraphNodeCard
+  description: "Titled card for GraphCanvas `renderNode`: a title, an optional subtitle and an optional wrapped body at a fixed width. The height follows the text, so GraphCanvas measures the rendered card and every layout spaces it by its real size."
+  attributes:
+    type: display
+    category: heimdall-graph
+    label: GraphNodeCard
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: src/components/GraphNodeCard.tsx
+        symbol: GraphNodeCard
+  metadata:
+    created_at: 2026-12-04T18:15:58.051Z
+    updated_at: 2026-12-04T18:15:58.051Z
+    version: 1
