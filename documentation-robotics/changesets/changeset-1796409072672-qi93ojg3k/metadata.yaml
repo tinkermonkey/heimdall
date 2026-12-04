@@ -1,0 +1,15 @@
+id: changeset-1796409072672-qi93ojg3k
+name: wrapped-edge-labels-478
+description: "Edge labels wrap to a maximum width (edgeLabelMaxWidth); the wrapped size feeds label placement and collision avoidance (#478, closes #474). Done when a long label breaks into lines, the pill grows taller, and placement clears nodes and other labels by the wrapped size."
+created: 2026-12-04T18:31:12.703Z
+modified: 2026-12-04T18:31:58.678Z
+status: committed
+baseSnapshot: v2:sha256:af0019949232dd2d9f846c95ee7c62ff348742d6733eaee13cd56a22523c5b45
+origin:
+  kind: plan
+purpose: plan
+stats:
+  additions: 10
+  modifications: 0
+  deletions: 0
+lastSequence: 9

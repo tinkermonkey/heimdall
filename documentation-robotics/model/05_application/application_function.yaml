@@ -1283,3 +1283,20 @@ application.applicationfunction.compound-layout-algorithm:
     created_at: 2026-12-04T17:44:22.686Z
     updated_at: 2026-12-04T17:44:22.686Z
     version: 1
+application.applicationfunction.edge-label-wrapping:
+  id: 8085a6b5-102c-4458-b539-6d507f5bfec7
+  path: application.applicationfunction.edge-label-wrapping
+  spec_node_id: application.applicationfunction
+  type: applicationfunction
+  layer_id: application
+  name: Edge Label Wrapping
+  description: "wrapEdgeLabel(): breaks an edge label into lines to fit a maximum width (after a space or - _ / . :, splitting a word longer than a line); edgeLabelSize(label, maxWidth) sizes the pill from the wrapped lines, so label placement and collision avoidance use the real footprint."
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: src/utils/graph.ts
+        symbol: wrapEdgeLabel
+  metadata:
+    created_at: 2026-12-04T18:31:19.431Z
+    updated_at: 2026-12-04T18:31:19.431Z
+    version: 1

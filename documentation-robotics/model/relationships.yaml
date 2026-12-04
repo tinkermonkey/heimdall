@@ -1,6 +1,6 @@
 # Intra-layer relationships
 # Format: source_id -> predicate -> target_id
-# Last updated: 2026-12-04T18:16:45.106Z
+# Last updated: 2026-12-04T18:31:58.593Z
 
 - source: technology.artifact.heimdall-ui-package
   target: technology.artifact.react-peer-dependency
@@ -25554,6 +25554,48 @@
   category: structural
 - source: testing.testcoveragemodel.heimdall-ui-test-coverage
   target: testing.testcoveragetarget.graph-node-card-browser
+  predicate: composes
+  layer: testing
+  category: structural
+- source: application.applicationcomponent.heimdall-ui-library-module
+  target: application.applicationfunction.edge-label-wrapping
+  predicate: assigned-to
+  layer: application
+  category: structural
+- source: application.applicationfunction.edge-label-wrapping
+  target: application.applicationservice.edge-geometry
+  predicate: realizes
+  layer: application
+  category: structural
+- source: application.applicationfunction.edge-label-wrapping
+  target: application.applicationservice.interactive-graph-rendering
+  predicate: realizes
+  layer: application
+  category: structural
+- source: application.applicationfunction.joint-edge-label-placement
+  target: application.applicationfunction.edge-label-wrapping
+  predicate: depends-on
+  layer: application
+  category: structural
+- source: application.applicationfunction.edge-label-clear-position-search
+  target: application.applicationfunction.edge-label-wrapping
+  predicate: depends-on
+  layer: application
+  category: structural
+- source: testing.testcoveragetarget.compound-graph-with-cards-and-wrapped-labels
+  target: ux.librarycomponent.graph-canvas-ux
+  predicate: covers
+  layer: testing
+  targetLayer: ux
+  category: structural
+- source: testing.testcoveragetarget.compound-graph-with-cards-and-wrapped-labels
+  target: ux.librarycomponent.graph-node-card
+  predicate: covers
+  layer: testing
+  targetLayer: ux
+  category: structural
+- source: testing.testcoveragemodel.heimdall-ui-test-coverage
+  target: testing.testcoveragetarget.compound-graph-with-cards-and-wrapped-labels
   predicate: composes
   layer: testing
   category: structural

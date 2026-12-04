@@ -1820,3 +1820,23 @@ testing.testcoveragetarget.graph-node-card-browser:
     created_at: 2026-12-04T18:15:58.051Z
     updated_at: 2026-12-04T18:15:58.051Z
     version: 1
+testing.testcoveragetarget.compound-graph-with-cards-and-wrapped-labels:
+  id: a936f624-024b-44ed-a5b9-f5032e6b3d35
+  path: testing.testcoveragetarget.compound-graph-with-cards-and-wrapped-labels
+  spec_node_id: testing.testcoveragetarget
+  type: testcoveragetarget
+  layer_id: testing
+  name: Compound Graph With Cards And Wrapped Labels
+  description: "DOM-geometry coverage of the 0.19.0 demo: four levels of compound nesting, titled cards and wrapped edge labels; no node, label or group overlap, and edges attached to their cards."
+  attributes:
+    targetType: ui-component
+    priority: medium
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: tests/compound-cards.spec.ts
+        symbol: "integration: compound graph with cards and wrapped labels"
+  metadata:
+    created_at: 2026-12-04T18:31:19.432Z
+    updated_at: 2026-12-04T18:31:19.432Z
+    version: 1

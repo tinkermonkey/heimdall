@@ -1,0 +1,137 @@
+- type: add
+  elementId: application.applicationfunction.edge-label-wrapping
+  layerName: application
+  after:
+    id: 8085a6b5-102c-4458-b539-6d507f5bfec7
+    path: application.applicationfunction.edge-label-wrapping
+    spec_node_id: application.applicationfunction
+    type: applicationfunction
+    layer_id: application
+    name: Edge Label Wrapping
+    description: "wrapEdgeLabel(): breaks an edge label into lines to fit a maximum width (after a space or - _ / . :, splitting a word longer than a line); edgeLabelSize(label, maxWidth) sizes the pill from the wrapped lines, so label placement and collision avoidance use the real footprint."
+    source_reference:
+      provenance: extracted
+      locations:
+        - file: src/utils/graph.ts
+          symbol: wrapEdgeLabel
+    metadata:
+      created_at: 2026-12-04T18:31:19.431Z
+      updated_at: 2026-12-04T18:31:19.431Z
+      version: 1
+  timestamp: 2026-12-04T18:31:19.442Z
+  sequenceNumber: 0
+- type: add
+  elementId: testing.testcoveragetarget.compound-graph-with-cards-and-wrapped-labels
+  layerName: testing
+  after:
+    id: a936f624-024b-44ed-a5b9-f5032e6b3d35
+    path: testing.testcoveragetarget.compound-graph-with-cards-and-wrapped-labels
+    spec_node_id: testing.testcoveragetarget
+    type: testcoveragetarget
+    layer_id: testing
+    name: Compound Graph With Cards And Wrapped Labels
+    description: "DOM-geometry coverage of the 0.19.0 demo: four levels of compound nesting, titled cards and wrapped edge labels; no node, label or group overlap, and edges attached to their cards."
+    attributes:
+      targetType: ui-component
+      priority: medium
+    source_reference:
+      provenance: extracted
+      locations:
+        - file: tests/compound-cards.spec.ts
+          symbol: "integration: compound graph with cards and wrapped labels"
+    metadata:
+      created_at: 2026-12-04T18:31:19.432Z
+      updated_at: 2026-12-04T18:31:19.432Z
+      version: 1
+  timestamp: 2026-12-04T18:31:19.442Z
+  sequenceNumber: 1
+- type: relationship-add
+  elementId: application.applicationcomponent.heimdall-ui-library-module::assigned-to::application.applicationfunction.edge-label-wrapping
+  layerName: application
+  after:
+    source: application.applicationcomponent.heimdall-ui-library-module
+    target: application.applicationfunction.edge-label-wrapping
+    predicate: assigned-to
+    layer: application
+    category: structural
+  timestamp: 2026-12-04T18:31:19.442Z
+  sequenceNumber: 2
+- type: relationship-add
+  elementId: application.applicationfunction.edge-label-wrapping::realizes::application.applicationservice.edge-geometry
+  layerName: application
+  after:
+    source: application.applicationfunction.edge-label-wrapping
+    target: application.applicationservice.edge-geometry
+    predicate: realizes
+    layer: application
+    category: structural
+  timestamp: 2026-12-04T18:31:19.442Z
+  sequenceNumber: 3
+- type: relationship-add
+  elementId: application.applicationfunction.edge-label-wrapping::realizes::application.applicationservice.interactive-graph-rendering
+  layerName: application
+  after:
+    source: application.applicationfunction.edge-label-wrapping
+    target: application.applicationservice.interactive-graph-rendering
+    predicate: realizes
+    layer: application
+    category: structural
+  timestamp: 2026-12-04T18:31:19.442Z
+  sequenceNumber: 4
+- type: relationship-add
+  elementId: application.applicationfunction.joint-edge-label-placement::depends-on::application.applicationfunction.edge-label-wrapping
+  layerName: application
+  after:
+    source: application.applicationfunction.joint-edge-label-placement
+    target: application.applicationfunction.edge-label-wrapping
+    predicate: depends-on
+    layer: application
+    category: structural
+  timestamp: 2026-12-04T18:31:19.442Z
+  sequenceNumber: 5
+- type: relationship-add
+  elementId: application.applicationfunction.edge-label-clear-position-search::depends-on::application.applicationfunction.edge-label-wrapping
+  layerName: application
+  after:
+    source: application.applicationfunction.edge-label-clear-position-search
+    target: application.applicationfunction.edge-label-wrapping
+    predicate: depends-on
+    layer: application
+    category: structural
+  timestamp: 2026-12-04T18:31:19.442Z
+  sequenceNumber: 6
+- type: relationship-add
+  elementId: testing.testcoveragetarget.compound-graph-with-cards-and-wrapped-labels::covers::ux.librarycomponent.graph-canvas-ux
+  layerName: testing
+  after:
+    source: testing.testcoveragetarget.compound-graph-with-cards-and-wrapped-labels
+    target: ux.librarycomponent.graph-canvas-ux
+    predicate: covers
+    layer: testing
+    targetLayer: ux
+    category: structural
+  timestamp: 2026-12-04T18:31:19.442Z
+  sequenceNumber: 7
+- type: relationship-add
+  elementId: testing.testcoveragetarget.compound-graph-with-cards-and-wrapped-labels::covers::ux.librarycomponent.graph-node-card
+  layerName: testing
+  after:
+    source: testing.testcoveragetarget.compound-graph-with-cards-and-wrapped-labels
+    target: ux.librarycomponent.graph-node-card
+    predicate: covers
+    layer: testing
+    targetLayer: ux
+    category: structural
+  timestamp: 2026-12-04T18:31:19.442Z
+  sequenceNumber: 8
+- type: relationship-add
+  elementId: testing.testcoveragemodel.heimdall-ui-test-coverage::composes::testing.testcoveragetarget.compound-graph-with-cards-and-wrapped-labels
+  layerName: testing
+  after:
+    source: testing.testcoveragemodel.heimdall-ui-test-coverage
+    target: testing.testcoveragetarget.compound-graph-with-cards-and-wrapped-labels
+    predicate: composes
+    layer: testing
+    category: structural
+  timestamp: 2026-12-04T18:31:19.442Z
+  sequenceNumber: 9
