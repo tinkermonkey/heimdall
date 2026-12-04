@@ -30,36 +30,6 @@
   margin-bottom: 8px;
 }
 
-.graph-inspector__badge {
-  display: inline-flex;
-  align-items: center;
-  padding: 2px 8px;
-  background: rgb(var(--canvas-bg-2));
-  color: rgb(var(--canvas-fg-2));
-  font-size: 11px;
-  font-weight: 500;
-  border-radius: 4px;
-  font-family: var(--font-mono, monospace);
-}
-
-.graph-inspector__badge--life {
-  background: var(--status-emerald-bg-alpha);
-  color: rgb(var(--status-emerald));
-  border: 1px solid var(--status-emerald-border-alpha);
-}
-
-.graph-inspector__badge--climate {
-  background: var(--status-amber-bg-alpha);
-  color: rgb(var(--status-amber));
-  border: 1px solid var(--status-amber-border-alpha);
-}
-
-.graph-inspector__badge--software {
-  background: var(--status-violet-bg-alpha);
-  color: rgb(var(--status-violet));
-  border: 1px solid var(--status-violet-border-alpha);
-}
-
 .graph-inspector__title {
   font-size: 18px;
   font-weight: 600;
@@ -101,26 +71,7 @@
 }
 
 .graph-inspector__kv {
-  display: grid;
-  grid-template-columns: 86px 1fr;
-  gap: 6px 12px;
-  font-size: 12.5px;
   margin: 0 0 14px;
-}
-
-.graph-inspector__kv dt {
-  color: rgb(var(--canvas-fg-3));
-  font-family: var(--font-mono, monospace);
-  font-size: 10px;
-  text-transform: uppercase;
-  letter-spacing: 0.07em;
-  align-self: center;
-}
-
-.graph-inspector__kv dd {
-  margin: 0;
-  color: rgb(var(--canvas-fg-1));
-  font-family: var(--font-mono, monospace);
 }
 
 .graph-inspector__section-label {
@@ -265,10 +216,6 @@ body.dark-canvas .graph-inspector {
 }
 
 body.dark-canvas .graph-inspector__title {
-  color: rgb(var(--canvas-fg-1));
-}
-
-body.dark-canvas .graph-inspector__kv dd {
   color: rgb(var(--canvas-fg-1));
 }
 

@@ -1,0 +1,116 @@
+- type: relationship-add
+  elementId: ux.librarycomponent.graph-inspector-ux::composes::ux.librarycomponent.chip
+  layerName: ux
+  after:
+    source: ux.librarycomponent.graph-inspector-ux
+    target: ux.librarycomponent.chip
+    predicate: composes
+    layer: ux
+    category: structural
+  timestamp: 2026-12-04T17:35:55.478Z
+  sequenceNumber: 0
+- type: relationship-add
+  elementId: ux.librarycomponent.graph-inspector-ux::composes::ux.librarycomponent.kvgrid
+  layerName: ux
+  after:
+    source: ux.librarycomponent.graph-inspector-ux
+    target: ux.librarycomponent.kvgrid
+    predicate: composes
+    layer: ux
+    category: structural
+  timestamp: 2026-12-04T17:35:55.478Z
+  sequenceNumber: 1
+- type: relationship-add
+  elementId: ux.librarycomponent.graph-edge-inspector-ux::composes::ux.librarycomponent.chip
+  layerName: ux
+  after:
+    source: ux.librarycomponent.graph-edge-inspector-ux
+    target: ux.librarycomponent.chip
+    predicate: composes
+    layer: ux
+    category: structural
+  timestamp: 2026-12-04T17:35:55.478Z
+  sequenceNumber: 2
+- type: relationship-add
+  elementId: ux.librarycomponent.graph-edge-inspector-ux::composes::ux.librarycomponent.kvgrid
+  layerName: ux
+  after:
+    source: ux.librarycomponent.graph-edge-inspector-ux
+    target: ux.librarycomponent.kvgrid
+    predicate: composes
+    layer: ux
+    category: structural
+  timestamp: 2026-12-04T17:35:55.478Z
+  sequenceNumber: 3
+- type: update
+  elementId: ux.librarycomponent.graph-inspector-ux
+  layerName: ux
+  before:
+    id: 82403aaf-8d74-43be-9c2d-9363e9024dc6
+    path: ux.librarycomponent.graph-inspector-ux
+    spec_node_id: ux.librarycomponent
+    type: librarycomponent
+    layer_id: ux
+    name: GraphInspector (UX)
+    description: "Detail panel for a selected node: title, kind and domain badges, description, key-value metadata, and outgoing and incoming relationship links."
+    attributes: &a1
+      type: display
+    source_reference: &a2
+      provenance: manual
+      locations:
+        - file: src/components/GraphInspector.tsx
+          symbol: GraphInspector
+    metadata: &a3
+      created_at: 2026-11-24T19:01:20.527Z
+      updated_at: 2026-11-24T19:01:20.527Z
+      version: 1
+  after:
+    id: 82403aaf-8d74-43be-9c2d-9363e9024dc6
+    path: ux.librarycomponent.graph-inspector-ux
+    spec_node_id: ux.librarycomponent
+    type: librarycomponent
+    layer_id: ux
+    name: GraphInspector (UX)
+    description: "Detail panel for a selected node: title, kind and domain chips (domain colour from a caller-supplied mapping, neutral by default), description, key-value metadata, and outgoing and incoming relationship links."
+    attributes: *a1
+    source_reference: *a2
+    metadata: *a3
+  timestamp: 2026-12-04T17:35:59.226Z
+  sequenceNumber: 4
+- type: update
+  elementId: ux.librarycomponent.chip
+  layerName: ux
+  before:
+    id: 360b4d29-1539-48a3-8873-307570187c9d
+    path: ux.librarycomponent.chip
+    spec_node_id: ux.librarycomponent
+    type: librarycomponent
+    layer_id: ux
+    name: Chip
+    description: Inline tag for statuses, identifiers, versions, environments and inferred values.
+    attributes: &a4
+      type: display
+      category: heimdall-primitives
+      label: Chip
+    source_reference: &a5
+      provenance: extracted
+      locations:
+        - file: src/components/Chip.tsx
+          symbol: Chip
+    metadata: &a6
+      created_at: 2026-11-23T16:44:48.923Z
+      updated_at: 2026-11-23T16:44:48.923Z
+      version: 1
+  after:
+    id: 360b4d29-1539-48a3-8873-307570187c9d
+    path: ux.librarycomponent.chip
+    spec_node_id: ux.librarycomponent
+    type: librarycomponent
+    layer_id: ux
+    name: Chip
+    description: Inline tag for statuses, identifiers, versions, environments and inferred values. The default form's status dot is optional, for plain labels.
+    attributes: *a4
+    source_reference: *a5
+    metadata: *a6
+  timestamp: 2026-12-04T17:35:59.238Z
+  sequenceNumber: 5
