@@ -27,7 +27,7 @@ The edge data type is declared as `GraphEdge` in `GraphCanvas.tsx` but exported 
 | ---- | ---- | ------- | ----------- |
 | `nodes` | `GraphNodeData[]` | required | Nodes to render. Optional under `layout="layer-lanes"` with a `layeredGraph` prop or a `LayeredGraphContext` |
 | `edges` | `GraphEdgeData[]` | `[]` | Edges to render. Under `layer-lanes` with shared state, only adds each link's source edge fields (for `edgeTooltip`, `renderEdge`) |
-| `layout` | `'manual' \| 'force' \| 'organic' \| 'orthogonal' \| 'galaxy' \| 'force-clustered' \| 'radial-tree' \| 'ux-navigation' \| 'layer-lanes'` | `'manual'` | Layout engine. See [Choosing a layout](#choosing-a-layout) |
+| `layout` | `'manual' \| 'force' \| 'organic' \| 'orthogonal' \| 'galaxy' \| 'force-clustered' \| 'radial-tree' \| 'ux-navigation' \| 'layer-lanes' \| 'compound'` | `'manual'` | Layout engine. See [Choosing a layout](#choosing-a-layout) |
 | `selectedNodeId` | `string` | — | Controlled selected node ID |
 | `onNodeSelect` | `(nodeId: string) => void` | — | Called when a node is clicked or activated with Enter/Space |
 | `selectedEdgeId` | `string` | — | Controlled selected edge ID; drawn in the accent color |
@@ -63,6 +63,9 @@ The edge data type is declared as `GraphEdge` in `GraphCanvas.tsx` but exported 
 | `nodeMargin` | `number` | per engine | `force`, `force-clustered`, `organic`, `galaxy` | Extra clear space around each node. See each layout below |
 | `showClusterBoundaries` | `boolean` | `true` (`false` for `galaxy`) | `galaxy`, `force-clustered`, `radial-tree` | Circle around each top-level group |
 | `showHierarchyRings` | `boolean` | `false` | `radial-tree` | Ring per occupied depth around each trunk. Visual only |
+| `showGroups` | `boolean` | `true` | `compound` | Draw each open group's rectangle and label. Off to draw them yourself from `onGroupRects` |
+| `compoundDirection` | `'down' \| 'right'` | `'down'` | `compound` | Flow of the layers |
+| `onGroupRects` | `(rects: ReadonlyMap<string, GraphGroupRect>) => void` | — | `compound` | Every open group's rectangle (centre `x`/`y`, `width`, `height`, `depth`, world coordinates) each time a layout lands. Also `groupRects` from `useGraphCanvas()` |
 | `isPageNode` | `(node) => boolean` | — | `ux-navigation`, `orthogonal` | `true` = page, `false` = view. Omitted = every node is a page |
 | `isNavigationRoute` | `(edge) => boolean` | — | `ux-navigation`, `orthogonal` | Marks user-flow route edges. Omitted = no routes |
 
@@ -108,6 +111,7 @@ The edge data type is declared as `GraphEdge` in `GraphCanvas.tsx` but exported 
 | `kind` | `string` | Type badge on the default node (e.g. `'C'`) |
 | `domainColor` | `string` | Domain color key (`'life'`, `'climate'`, `'software'`, `'default'`) |
 | `x`, `y` | `number` | Required for `layout="manual"`. Pins the node under every other layout |
+| `parentId` | `string` | `layout="compound"` only: the containing group's id. A node with children is a group |
 | `weight` | `number` | `layout="galaxy"` only: body area grows with weight. Ignored elsewhere |
 | `attributes` | `Record<string, GraphAttributeValue \| GraphAttributeValue[]>` | Free-form data. GraphCanvas ignores it; the layered graph framework reads one attribute as the node's layer (`layerBy`) and `description` as inspector text |
 
@@ -164,6 +168,7 @@ Viewport types, all in world coordinates (the space node `x`/`y` live in), so th
 | `force-clustered` | Graphs with real community structure | — | Stable |
 | `radial-tree` | Strict trees or forests, up to about 35 nodes per trunk | `isStructuralEdge` | Stable |
 | `ux-navigation` | App screen maps: pages, views, navigation routes | `isStructuralEdge`, `isPageNode`, `isNavigationRoute` | Stable |
+| `compound` | Nested graphs: groups holding nodes and other groups, edges across the boundaries (C4, architecture diagrams) | `parentId` on child nodes | Proof of concept |
 | `layer-lanes` | Layered graphs (a layering attribute on every node): how layers connect | `layering` or a `LayeredGraphContext` | Proof of concept |
 
 Every engine layout pins nodes that have both `x` and `y`. Nodes without them are placed by the engine.
@@ -194,6 +199,15 @@ Cell-grid placement with axis-parallel edge routes that never cross a node or sh
 - `nodeMargin` has no effect.
 - Pass `showAllRelations` when `isStructuralEdge` is set: routing every edge is the point of this layout, and non-structural edges are otherwise hidden until hovered.
 - Limits (proof of concept): best on sparse, mostly-tree graphs of 15-60 nodes. No edge bundling or incremental routing; trunk sharing (`busTreeEdges`) is available from `orthogonalLayout()` only.
+
+#### `compound`
+
+Nested groups: a node with children (`GraphNodeData.parentId`) is a group, drawn as a labelled rectangle sized to fit them, at any depth. Children are laid out in layers (flow set by `compoundDirection`); an edge between nodes in different groups orders the groups where they meet. Edges are orthogonal routes that cross a group's border only where an endpoint is inside it, and go around groups that hold neither end when a way around exists. An edge may name a group itself as an endpoint.
+
+- Put a group id in `collapsedNodeIds` to draw it as a single node; its descendants hide and edges to them end on it. Pass `onToggleCollapse` for the collapse button in each group's label strip.
+- Groups are not nodes: they are never measured or passed to `renderNode`. Click a group's label strip to `onNodeSelect` its id. `onGroupRects` reports every open group's rectangle.
+- Nodes are not draggable and `x`/`y` are ignored; the layout places everything.
+- Limits (proof of concept): routes of edges leaving one node can share a segment, and the route search is capped (past about 250k grid vertices, an edge falls back to a straight clipped segment).
 
 #### `galaxy`
 
@@ -1324,6 +1338,7 @@ The engines behind GraphCanvas are exported for use outside it: precomputing pos
 import {
   organicLayout,
   orthogonalLayout,
+  compoundLayout,
   radialTreeLayout,
   uxNavLayout,
   galaxyLayout,
@@ -1339,6 +1354,7 @@ Nodes are `LayoutNode`: `{ id, x, y, width, height, pinned? }`. `width`/`height`
 | -------- | --------- | ------- |
 | `organicLayout` | `(nodes, edges: { source, target, length?, label? }[], options?: OrganicLayoutOptions)` | `{ positions, stressHistory, stats }` |
 | `orthogonalLayout` | `(nodes, edges: { source, target, structural?, navigationRoute? }[], options?: OrthogonalLayoutOptions)` | `{ positions, routes, groups, cell, origin, stats }` |
+| `compoundLayout` | `(nodes: { id, parentId?, width, height }[], edges: { source, target }[], options?: CompoundLayoutOptions)` | `{ positions, groups, routes }` |
 | `radialTreeLayout` | `(nodes, edges: HierarchyEdge[], dims, forest: StructuralForest, options?: RadialTreeLayoutOptions)` | `{ positions, trunkBoundaries, ringGeometry }` |
 | `uxNavLayout` | `(nodes, edges: HierarchyEdge[], dims, isPageNode: (node) => boolean, options?: UxNavLayoutOptions)` | `Map<id, { x, y }>` |
 | `galaxyLayout` | `(nodes: GalaxyLayoutNode[], edges: GalaxyLayoutEdge[], options?: GalaxyLayoutOptions)` | `Map<id, { x, y }>` |
@@ -1351,6 +1367,7 @@ Options:
 
 - **`OrganicLayoutOptions`**: `preferredEdgeLength` (160), `minimumNodeDistance` (24), `compactness` 0-1 (0.5), `componentSpacing` (40), `maxIterations` (300), `tolerance` (1e-4), `scope` (`'auto' | 'all' | 'affected'`), `affectedIds`. An edge `label` is the label box `{ width, height, offset? }`, reserved between its endpoints. Re-running on its own output is a no-op; after changing the graph, name the nodes to re-settle in `affectedIds` or pass `scope: 'all'`.
 - **`OrthogonalLayoutOptions`**: `clearance` (10), `laneSpacing` (16), `lanes` (4), `bendPenalty`, `crossingPenalty`, `componentGap` (1 cell), `orderingSweeps` (6), `isPageNode: (id) => boolean`, `busTreeEdges` (false), `scope` (`'auto' | 'cold' | 'sketch'`). `routes[i]` is the polyline for `edges[i]`, from source box boundary to target box boundary.
+- **`CompoundLayoutOptions`**: `collapsed` (`Set` of group ids drawn as one node), `direction` (`'down' | 'right'`), `padding` (20), `headerHeight` (28), `nodeGap` (32), `layerGap` (64), `maxPerLayer` (6). `width`/`height` is a leaf's box, and the smallest an open group may be. `positions` holds leaf and collapsed-group centres; `groups` is each open group's `{ id, x, y, width, height, depth }` (centre); `routes[i]` is the polyline for `edges[i]`, empty when it has none.
 - **`RadialTreeLayoutOptions`**: `ringSpacing` (80), `nodeSeparationGap` (12), `trunkPadding` (6). Build `forest` with `buildStructuralForest(allNodeIds, edges)` over the full node list, so collapsed nodes keep their slots.
 - **`UxNavLayoutOptions`**: `rowSpacing` (80), `columnSpacing` (60), `viewFanGap` (40), `viewSpacing` (20), `trunkSpacing` (120), `maxRowWidth` (1024). A view with several parent pages appears once per parent, keyed `viewId:parentId`.
 - **`GalaxyLayoutOptions`**: `nodeSpread` (0.6, a multiple of the median body radius, at least 12 px), `nodeMargin` (px; replaces that gap), `startAngle` (π, 9 o'clock), `aspectRatio`, `homeStrength`. `settleCycles`, `separateGroups` and `resolvedAspectScale` are deprecated and ignored.
