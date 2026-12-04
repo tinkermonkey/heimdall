@@ -298,12 +298,63 @@ export function computeEdgePath(source: EdgeEndpointRect, target: EdgeEndpointRe
 
 const LABEL_CHAR_WIDTH = 6.6
 const LABEL_PADDING_X = 14
-const LABEL_HEIGHT = 18
+const LABEL_LINE_HEIGHT = 13
+const LABEL_PADDING_Y = 5
+
+/** Segments of a label, each ending just after a break character (a space or one of `- _ / . :`).
+ *  No lookbehind: older Safari lacks it and would fail to load the module. */
+const LABEL_SEGMENT = /[^-_/.: ]+[-_/.: ]?|[-_/.: ]/g
+
+/**
+ * The lines of an edge label wrapped to `maxWidth` px (the pill's outer width, padding included).
+ * Breaks fall after a space or a `- _ / . :`, and a word longer than a line is split. With no
+ * `maxWidth`, or a label that fits, it is one line. Line length is estimated from the mono
+ * character width, the same estimate edgeLabelSize measures with.
+ */
+export function wrapEdgeLabel(label: string, maxWidth?: number): string[] {
+  const maxChars =
+    maxWidth !== undefined && Number.isFinite(maxWidth)
+      ? Math.max(1, Math.floor((maxWidth - LABEL_PADDING_X) / LABEL_CHAR_WIDTH))
+      : Infinity
+  if (label.length <= maxChars) return [label]
+  const lines: string[] = []
+  let current = ''
+  const flush = () => {
+    const line = current.trimEnd()
+    if (line) lines.push(line)
+    current = ''
+  }
+  for (const segment of label.match(LABEL_SEGMENT) ?? [label]) {
+    if ((current + segment).trimEnd().length <= maxChars) {
+      current += segment
+      continue
+    }
+    flush()
+    let rest = segment
+    while (rest.trimEnd().length > maxChars) {
+      lines.push(rest.slice(0, maxChars))
+      rest = rest.slice(maxChars)
+    }
+    current = rest.trimStart()
+  }
+  flush()
+  return lines.length ? lines : [label]
+}
 
 /** The rendered footprint of an edge label pill — same sizing GraphEdgeShape draws, reused here
- *  so collision-avoidance checks against the exact box that will actually be on screen. */
-export function edgeLabelSize(label: string): { width: number; height: number } {
-  return { width: label.length * LABEL_CHAR_WIDTH + LABEL_PADDING_X, height: LABEL_HEIGHT }
+ *  so collision-avoidance checks against the exact box that will actually be on screen. With
+ *  `maxWidth` the label is wrapped (wrapEdgeLabel): the pill is as wide as its longest line and
+ *  as tall as its lines. */
+export function edgeLabelSize(label: string, maxWidth?: number): { width: number; height: number } {
+  const lines = wrapEdgeLabel(label, maxWidth)
+  const longest = Math.max(...lines.map((l) => l.length))
+  return { width: longest * LABEL_CHAR_WIDTH + LABEL_PADDING_X, height: lines.length * LABEL_LINE_HEIGHT + LABEL_PADDING_Y }
+}
+
+/** Where line `index` of an `n`-line label sits, as an offset in px below the pill's vertical
+ *  centre (the single line of an unwrapped label is at 3, as it has always been drawn). */
+export function edgeLabelLineOffset(index: number, n: number): number {
+  return 3 + (index - (n - 1) / 2) * LABEL_LINE_HEIGHT
 }
 
 function quadraticPointAt(p1: Point, c: Point, p2: Point, t: number): Point {
@@ -491,11 +542,12 @@ export function edgeLabelRequest(
   id: string,
   label: string,
   route: { points: readonly Point[]; isPolyline?: boolean; labelAnchors?: readonly Point[] },
+  maxWidth?: number,
 ): EdgeLabelRequest {
   const sampleAt = edgePathSampler(route.points, route.isPolyline)
   return {
     id,
-    size: edgeLabelSize(label),
+    size: edgeLabelSize(label, maxWidth),
     candidates: [...(route.labelAnchors ?? []), ...EDGE_LABEL_TS.map(sampleAt)],
     fallback: sampleAt(0.5),
     alternatives: EDGE_LABEL_REPAIR_TS.map(sampleAt),

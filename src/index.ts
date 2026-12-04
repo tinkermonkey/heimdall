@@ -313,6 +313,8 @@ export {
   rectEdgePoint,
   rectEdgeDirection,
   edgeLabelSize,
+  wrapEdgeLabel,
+  edgeLabelLineOffset,
   findClearLabelPosition,
   type Point,
   type BezierPathResult,

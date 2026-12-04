@@ -1,5 +1,5 @@
 import React from 'react'
-import { edgeLabelSize } from '../utils/graph'
+import { edgeLabelLineOffset, edgeLabelSize, wrapEdgeLabel } from '../utils/graph'
 import {
   DEFAULT_EDGE_MARKER_SIZE,
   DEFAULT_EDGE_STROKE_WIDTH,
@@ -14,6 +14,9 @@ export interface GraphEdgeShapeProps {
   d: string
   mid: { x: number; y: number }
   label?: string
+  /** Wrap the label to this outer width in px (padding included); it grows taller instead of wider.
+   *  Unset, the label is one line. Pass the same value to whatever places the label. */
+  labelMaxWidth?: number
   /** Set when the label is laid out but not drawn: it stays in the DOM with `visibility: hidden`
    *  and `data-label-state` naming why ("no-room": no clear spot, shown on focus; "drag": its
    *  route is moving in a node drag), so a test or capture can still find it. */
@@ -41,6 +44,7 @@ export function GraphEdgeShape({
   d,
   mid,
   label,
+  labelMaxWidth,
   labelHidden,
   variant,
   weight,
@@ -75,7 +79,8 @@ export function GraphEdgeShape({
   const cyanMarkerSize = markerSize(DEFAULT_EDGE_MARKER_SIZE.hot)
 
   const handleClick = onSelect ? (e: React.MouseEvent) => { e.stopPropagation(); onSelect(id) } : undefined
-  const labelSize = label ? edgeLabelSize(label) : null
+  const labelLines = label ? wrapEdgeLabel(label, labelMaxWidth) : []
+  const labelSize = label ? edgeLabelSize(label, labelMaxWidth) : null
 
   return (
     <>
@@ -153,11 +158,17 @@ export function GraphEdgeShape({
           />
           <text
             x={labelSize.width / 2}
-            y={labelSize.height / 2 + 3}
+            y={labelSize.height / 2 + edgeLabelLineOffset(0, labelLines.length)}
             className="graph-edge__label-text"
             data-testid={detailedTestIds ? `graph-edge-label-text-${id}` : undefined}
           >
-            {label}
+            {labelLines.length > 1
+              ? labelLines.map((line, i) => (
+                  <tspan key={i} x={labelSize.width / 2} y={labelSize.height / 2 + edgeLabelLineOffset(i, labelLines.length)}>
+                    {line}
+                  </tspan>
+                ))
+              : label}
           </text>
         </g>
       )}

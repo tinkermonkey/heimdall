@@ -3,7 +3,7 @@ schema: documentation-robotics-v1
 cli_version: 0.11.0
 spec_version: 0.17.0
 created: 2026-09-18T14:21:24.388Z
-updated: 2026-12-04T18:16:45.171Z
+updated: 2026-12-04T18:31:58.679Z
 project:
   name: heimdall-ux
   description: ""
@@ -60,7 +60,7 @@ layers:
     elements:
       applicationcomponent: 3
       applicationevent: 9
-      applicationfunction: 75
+      applicationfunction: 76
       applicationinteraction: 1
       applicationprocess: 1
       applicationservice: 46
@@ -133,7 +133,7 @@ layers:
       targetinputfield: 2
       testcasesketch: 1800
       testcoveragemodel: 2
-      testcoveragetarget: 95
+      testcoveragetarget: 96
 changeset_history:
   - name: wire-technology-orphans
     committed_at: 2026-09-18T14:45:21.201Z
@@ -185,4 +185,7 @@ changeset_history:
     action: committed
   - name: graph-node-card-477
     committed_at: 2026-12-04T18:16:45.169Z
+    action: committed
+  - name: wrapped-edge-labels-478
+    committed_at: 2026-12-04T18:31:58.677Z
     action: committed
