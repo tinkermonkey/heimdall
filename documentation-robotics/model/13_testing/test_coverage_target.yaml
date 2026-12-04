@@ -1840,3 +1840,23 @@ testing.testcoveragetarget.compound-graph-with-cards-and-wrapped-labels:
     created_at: 2026-12-04T18:31:19.432Z
     updated_at: 2026-12-04T18:31:19.432Z
     version: 1
+testing.testcoveragetarget.sidebar-passthrough-browser:
+  id: 1acc16a0-4d58-4066-a7a8-803ea5c7b764
+  path: testing.testcoveragetarget.sidebar-passthrough-browser
+  spec_node_id: testing.testcoveragetarget
+  type: testcoveragetarget
+  layer_id: testing
+  name: Sidebar Passthrough Browser
+  description: "DOM coverage of Sidebar rows (#485): data-* attributes, title and accessible name, status rows, selectable parents, untitled sections, collapsed behavior."
+  attributes:
+    targetType: ui-component
+    priority: medium
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: tests/sidebar-passthrough.spec.ts
+        symbol: Sidebar passthrough, status rows and selectable parents
+  metadata:
+    created_at: 2026-12-04T21:38:32.782Z
+    updated_at: 2026-12-04T21:38:32.782Z
+    version: 1

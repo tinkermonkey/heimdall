@@ -16,11 +16,11 @@ User interface components, screens, and user experience elements.
 
 | Metric                    | Count |
 | ------------------------- | ----- |
-| Elements                  | 128   |
-| Intra-Layer Relationships | 327   |
-| Inter-Layer Relationships | 918   |
-| Inbound Relationships     | 644   |
-| Outbound Relationships    | 274   |
+| Elements                  | 129   |
+| Intra-Layer Relationships | 328   |
+| Inter-Layer Relationships | 926   |
+| Inbound Relationships     | 649   |
+| Outbound Relationships    | 277   |
 
 **Cross-Layer References**:
 
@@ -82,6 +82,7 @@ User interface components, screens, and user experience elements.
 | `ux.librarycomponent.graph-edge-shape-ux`                            | `librarycomponent` | 3             |
 | `ux.librarycomponent.graph-edge-ux`                                  | `librarycomponent` | 5             |
 | `ux.librarycomponent.graph-inspector-ux`                             | `librarycomponent` | 3             |
+| `ux.librarycomponent.graph-node-card`                                | `librarycomponent` | 1             |
 | `ux.librarycomponent.graph-node-ux`                                  | `librarycomponent` | 4             |
 | `ux.librarycomponent.graph-toolbar-ux`                               | `librarycomponent` | 3             |
 | `ux.librarycomponent.hash-set-diff`                                  | `librarycomponent` | 3             |
@@ -160,7 +161,7 @@ User interface components, screens, and user experience elements.
 | `ux.statepattern.layout-computation-state`                           | `statepattern`     | 1             |
 | `ux.statepattern.live-simulation-vs-static-layout-state`             | `statepattern`     | 1             |
 | `ux.statepattern.node-hover-and-selection-state`                     | `statepattern`     | 3             |
-| `ux.uxlibrary.heimdall-ui`                                           | `uxlibrary`        | 115           |
+| `ux.uxlibrary.heimdall-ui`                                           | `uxlibrary`        | 116           |
 
 ## Inter-Layer Dependencies
 
@@ -625,6 +626,9 @@ flowchart TB
 | `testing.testcoveragetarget.covers.ux.librarycomponent`    | `testing.testcoveragetarget.chat-components`                                                                                          | `ux.librarycomponent.tool-block`                                                            | `ux`         | `covers`     | many-to-many | medium   |
 | `testing.testcoveragetarget.covers.ux.librarycomponent`    | `testing.testcoveragetarget.collapse-toggling`                                                                                        | `ux.librarycomponent.graph-canvas-ux`                                                       | `ux`         | `covers`     | many-to-many | medium   |
 | `testing.testcoveragetarget.covers.ux.librarycomponent`    | `testing.testcoveragetarget.collapse-toggling`                                                                                        | `ux.librarycomponent.graph-collapse-control-ux`                                             | `ux`         | `covers`     | many-to-many | medium   |
+| `testing.testcoveragetarget.covers.ux.librarycomponent`    | `testing.testcoveragetarget.compound-graph-with-cards-and-wrapped-labels`                                                             | `ux.librarycomponent.graph-canvas-ux`                                                       | `ux`         | `covers`     | many-to-many | medium   |
+| `testing.testcoveragetarget.covers.ux.librarycomponent`    | `testing.testcoveragetarget.compound-graph-with-cards-and-wrapped-labels`                                                             | `ux.librarycomponent.graph-node-card`                                                       | `ux`         | `covers`     | many-to-many | medium   |
+| `testing.testcoveragetarget.covers.ux.librarycomponent`    | `testing.testcoveragetarget.compound-layout-browser`                                                                                  | `ux.librarycomponent.graph-canvas-ux`                                                       | `ux`         | `covers`     | many-to-many | medium   |
 | `testing.testcoveragetarget.covers.ux.librarycomponent`    | `testing.testcoveragetarget.dark-canvas-semantic-tokens`                                                                              | `ux.librarycomponent.activity-timeline`                                                     | `ux`         | `covers`     | many-to-many | medium   |
 | `testing.testcoveragetarget.covers.ux.librarycomponent`    | `testing.testcoveragetarget.dark-canvas-semantic-tokens`                                                                              | `ux.librarycomponent.chip`                                                                  | `ux`         | `covers`     | many-to-many | medium   |
 | `testing.testcoveragetarget.covers.ux.librarycomponent`    | `testing.testcoveragetarget.dark-canvas-semantic-tokens`                                                                              | `ux.librarycomponent.form-callout`                                                          | `ux`         | `covers`     | many-to-many | medium   |
@@ -712,6 +716,7 @@ flowchart TB
 | `testing.testcoveragetarget.covers.ux.librarycomponent`    | `testing.testcoveragetarget.graph-edge-geometry-utilities`                                                                            | `ux.librarycomponent.graph-canvas-ux`                                                       | `ux`         | `covers`     | many-to-many | medium   |
 | `testing.testcoveragetarget.covers.ux.librarycomponent`    | `testing.testcoveragetarget.graph-edge-style-utilities`                                                                               | `ux.librarycomponent.graph-edge-shape-ux`                                                   | `ux`         | `covers`     | many-to-many | medium   |
 | `testing.testcoveragetarget.covers.ux.librarycomponent`    | `testing.testcoveragetarget.graph-geometry-and-joint-label-placement`                                                                 | `ux.librarycomponent.graph-canvas-ux`                                                       | `ux`         | `covers`     | many-to-many | medium   |
+| `testing.testcoveragetarget.covers.ux.librarycomponent`    | `testing.testcoveragetarget.graph-node-card-browser`                                                                                  | `ux.librarycomponent.graph-node-card`                                                       | `ux`         | `covers`     | many-to-many | medium   |
 | `testing.testcoveragetarget.covers.ux.librarycomponent`    | `testing.testcoveragetarget.hive-plot-layout`                                                                                         | `ux.librarycomponent.hive-plot`                                                             | `ux`         | `covers`     | many-to-many | medium   |
 | `testing.testcoveragetarget.covers.ux.librarycomponent`    | `testing.testcoveragetarget.hive-plot-view`                                                                                           | `ux.librarycomponent.hive-plot`                                                             | `ux`         | `covers`     | many-to-many | medium   |
 | `testing.testcoveragetarget.covers.ux.librarycomponent`    | `testing.testcoveragetarget.inspector-panel-and-kvgrid`                                                                               | `ux.librarycomponent.inspector-panel`                                                       | `ux`         | `covers`     | many-to-many | medium   |
@@ -819,6 +824,7 @@ flowchart TB
 | `testing.testcoveragetarget.covers.ux.librarycomponent`    | `testing.testcoveragetarget.shell-framework-components`                                                                               | `ux.librarycomponent.tab-bar`                                                               | `ux`         | `covers`     | many-to-many | medium   |
 | `testing.testcoveragetarget.covers.ux.librarycomponent`    | `testing.testcoveragetarget.shell-framework-components`                                                                               | `ux.librarycomponent.titlebar`                                                              | `ux`         | `covers`     | many-to-many | medium   |
 | `testing.testcoveragetarget.covers.ux.librarycomponent`    | `testing.testcoveragetarget.shell-framework-components`                                                                               | `ux.librarycomponent.topbar`                                                                | `ux`         | `covers`     | many-to-many | medium   |
+| `testing.testcoveragetarget.covers.ux.librarycomponent`    | `testing.testcoveragetarget.sidebar-passthrough-browser`                                                                              | `ux.librarycomponent.sidebar`                                                               | `ux`         | `covers`     | many-to-many | medium   |
 | `testing.testcoveragetarget.covers.ux.librarycomponent`    | `testing.testcoveragetarget.static-site-link-variants`                                                                                | `ux.librarycomponent.activity-timeline`                                                     | `ux`         | `covers`     | many-to-many | medium   |
 | `testing.testcoveragetarget.covers.ux.librarycomponent`    | `testing.testcoveragetarget.static-site-link-variants`                                                                                | `ux.librarycomponent.mini-calendar`                                                         | `ux`         | `covers`     | many-to-many | medium   |
 | `testing.testcoveragetarget.covers.ux.librarycomponent`    | `testing.testcoveragetarget.static-site-link-variants`                                                                                | `ux.librarycomponent.nav-item`                                                              | `ux`         | `covers`     | many-to-many | medium   |
@@ -944,6 +950,9 @@ flowchart TB
 | `ux.librarycomponent.satisfies.motivation.principle`       | `ux.librarycomponent.graph-edge-ux`                                                                                                   | `motivation.principle.two-surface-shell-and-canvas`                                         | `motivation` | `satisfies`  | many-to-many | medium   |
 | `ux.librarycomponent.depends-on.technology.systemsoftware` | `ux.librarycomponent.graph-inspector-ux`                                                                                              | `technology.systemsoftware.web-browser`                                                     | `technology` | `depends-on` | many-to-many | medium   |
 | `ux.librarycomponent.satisfies.motivation.principle`       | `ux.librarycomponent.graph-inspector-ux`                                                                                              | `motivation.principle.two-surface-shell-and-canvas`                                         | `motivation` | `satisfies`  | many-to-many | medium   |
+| `ux.librarycomponent.depends-on.technology.systemsoftware` | `ux.librarycomponent.graph-node-card`                                                                                                 | `technology.systemsoftware.web-browser`                                                     | `technology` | `depends-on` | many-to-many | medium   |
+| `ux.librarycomponent.satisfies.motivation.principle`       | `ux.librarycomponent.graph-node-card`                                                                                                 | `motivation.principle.every-component-color-comes-from-a-token`                             | `motivation` | `satisfies`  | many-to-many | medium   |
+| `ux.librarycomponent.satisfies.motivation.principle`       | `ux.librarycomponent.graph-node-card`                                                                                                 | `motivation.principle.two-surface-shell-and-canvas`                                         | `motivation` | `satisfies`  | many-to-many | medium   |
 | `ux.librarycomponent.depends-on.technology.systemsoftware` | `ux.librarycomponent.graph-node-ux`                                                                                                   | `technology.systemsoftware.web-browser`                                                     | `technology` | `depends-on` | many-to-many | medium   |
 | `ux.librarycomponent.satisfies.motivation.principle`       | `ux.librarycomponent.graph-node-ux`                                                                                                   | `motivation.principle.every-component-color-comes-from-a-token`                             | `motivation` | `satisfies`  | many-to-many | medium   |
 | `ux.librarycomponent.satisfies.motivation.principle`       | `ux.librarycomponent.graph-node-ux`                                                                                                   | `motivation.principle.two-surface-shell-and-canvas`                                         | `motivation` | `satisfies`  | many-to-many | medium   |
@@ -2488,6 +2497,8 @@ Interactive graph canvas: pan/zoom viewport with history, selectable, hoverable 
 | inter-layer | `testing.testcasesketch.graph-canvas-node-measurement-331-no-node-label-is-ellipsized-as-rendered-or-held-to-its-measured-7cf51b32`   | `tests`      | inbound   |
 | inter-layer | `testing.testcoveragetarget.canvas-pointer-handling`                                                                                  | `covers`     | inbound   |
 | inter-layer | `testing.testcoveragetarget.collapse-toggling`                                                                                        | `covers`     | inbound   |
+| inter-layer | `testing.testcoveragetarget.compound-graph-with-cards-and-wrapped-labels`                                                             | `covers`     | inbound   |
+| inter-layer | `testing.testcoveragetarget.compound-layout-browser`                                                                                  | `covers`     | inbound   |
 | inter-layer | `testing.testcoveragetarget.edge-label-placement-and-styling`                                                                         | `covers`     | inbound   |
 | inter-layer | `testing.testcoveragetarget.force-force-clustered-layout-algorithms`                                                                  | `covers`     | inbound   |
 | inter-layer | `testing.testcoveragetarget.galaxy-layout-algorithm-unit`                                                                             | `covers`     | inbound   |
@@ -2682,6 +2693,33 @@ Detail panel for a selected node: title, kind and domain chips (domain colour fr
 | intra-layer | `ux.librarycomponent.kvgrid`                                        | `composes`   | outbound  |
 | intra-layer | `ux.uxlibrary.heimdall-ui`                                          | `aggregates` | inbound   |
 
+### GraphNodeCard {#graphnodecard}
+
+**ID**: `ux.librarycomponent.graph-node-card`
+
+**Type**: `librarycomponent`
+
+Titled card for GraphCanvas `renderNode`: a title, an optional subtitle and an optional wrapped body at a fixed width. The height follows the text, so GraphCanvas measures the rendered card and every layout spaces it by its real size.
+
+#### Attributes
+
+| Name     | Value          |
+| -------- | -------------- |
+| category | heimdall-graph |
+| label    | GraphNodeCard  |
+| type     | display        |
+
+#### Relationships
+
+| Type        | Related Element                                                           | Predicate    | Direction |
+| ----------- | ------------------------------------------------------------------------- | ------------ | --------- |
+| inter-layer | `testing.testcoveragetarget.compound-graph-with-cards-and-wrapped-labels` | `covers`     | inbound   |
+| inter-layer | `testing.testcoveragetarget.graph-node-card-browser`                      | `covers`     | inbound   |
+| inter-layer | `technology.systemsoftware.web-browser`                                   | `depends-on` | outbound  |
+| inter-layer | `motivation.principle.every-component-color-comes-from-a-token`           | `satisfies`  | outbound  |
+| inter-layer | `motivation.principle.two-surface-shell-and-canvas`                       | `satisfies`  | outbound  |
+| intra-layer | `ux.uxlibrary.heimdall-ui`                                                | `aggregates` | inbound   |
+
 ### GraphNode (UX) {#graphnode-ux}
 
 **ID**: `ux.librarycomponent.graph-node-ux`
@@ -2720,7 +2758,7 @@ Default node visual: label, kind badge, domain-color swatch, selection ring, and
 
 **Type**: `librarycomponent`
 
-Floating control cluster: zoom in/out/fit, pan-lock toggle, fullscreen toggle, and (galaxy layout only) live-simulation toggle.
+Floating control cluster: zoom in/out/fit, pan-lock toggle, fullscreen toggle, and (galaxy layout only) live-simulation toggle. Runs inside a GraphCanvas or, through the `controls` prop (GraphToolbarControls), over any view built on usePanZoom.
 
 #### Attributes
 
@@ -4297,7 +4335,7 @@ Virtualized line diff with +/− gutter markers, tinted added and removed rows, 
 
 **Type**: `librarycomponent`
 
-Left navigation column with titled sections, expandable items nested to any depth (a parent with an href is a link with its own expand button), a 256px/64px collapse toggle, an optional `AppTitle` header, and a footer slot.
+Left navigation column with titled (or untitled) sections, expandable items nested to any depth (a parent with an href, or marked selectable, is selected by its label and expanded by its own chevron button), per-row data-\* attributes, title and aria-label, non-interactive status rows, a 256px/64px collapse toggle, an optional `AppTitle` header, and a footer slot.
 
 #### Attributes
 
@@ -4309,18 +4347,19 @@ Left navigation column with titled sections, expandable items nested to any dept
 
 #### Relationships
 
-| Type        | Related Element                                         | Predicate    | Direction |
-| ----------- | ------------------------------------------------------- | ------------ | --------- |
-| inter-layer | `testing.testcoveragetarget.responsive-shell`           | `covers`     | inbound   |
-| inter-layer | `testing.testcoveragetarget.shell-framework-components` | `covers`     | inbound   |
-| inter-layer | `testing.testcoveragetarget.static-site-link-variants`  | `covers`     | inbound   |
-| inter-layer | `technology.systemsoftware.web-browser`                 | `depends-on` | outbound  |
-| inter-layer | `motivation.principle.two-surface-shell-and-canvas`     | `satisfies`  | outbound  |
-| intra-layer | `ux.librarycomponent.shell-layout`                      | `composes`   | inbound   |
-| intra-layer | `ux.librarycomponent.app-title`                         | `composes`   | outbound  |
-| intra-layer | `ux.librarycomponent.icon`                              | `composes`   | outbound  |
-| intra-layer | `ux.actionpattern.link-navigation`                      | `uses`       | outbound  |
-| intra-layer | `ux.uxlibrary.heimdall-ui`                              | `aggregates` | inbound   |
+| Type        | Related Element                                          | Predicate    | Direction |
+| ----------- | -------------------------------------------------------- | ------------ | --------- |
+| inter-layer | `testing.testcoveragetarget.responsive-shell`            | `covers`     | inbound   |
+| inter-layer | `testing.testcoveragetarget.shell-framework-components`  | `covers`     | inbound   |
+| inter-layer | `testing.testcoveragetarget.sidebar-passthrough-browser` | `covers`     | inbound   |
+| inter-layer | `testing.testcoveragetarget.static-site-link-variants`   | `covers`     | inbound   |
+| inter-layer | `technology.systemsoftware.web-browser`                  | `depends-on` | outbound  |
+| inter-layer | `motivation.principle.two-surface-shell-and-canvas`      | `satisfies`  | outbound  |
+| intra-layer | `ux.librarycomponent.shell-layout`                       | `composes`   | inbound   |
+| intra-layer | `ux.librarycomponent.app-title`                          | `composes`   | outbound  |
+| intra-layer | `ux.librarycomponent.icon`                               | `composes`   | outbound  |
+| intra-layer | `ux.actionpattern.link-navigation`                       | `uses`       | outbound  |
+| intra-layer | `ux.uxlibrary.heimdall-ui`                               | `aggregates` | inbound   |
 
 ### Sparkline {#sparkline}
 
@@ -5234,6 +5273,7 @@ The @tinkermonkey/heimdall-ui package: the full public component inventory expor
 | intra-layer | `ux.librarycomponent.graph-edge-shape-ux`       | `aggregates` | outbound  |
 | intra-layer | `ux.librarycomponent.graph-edge-ux`             | `aggregates` | outbound  |
 | intra-layer | `ux.librarycomponent.graph-inspector-ux`        | `aggregates` | outbound  |
+| intra-layer | `ux.librarycomponent.graph-node-card`           | `aggregates` | outbound  |
 | intra-layer | `ux.librarycomponent.graph-node-ux`             | `aggregates` | outbound  |
 | intra-layer | `ux.librarycomponent.graph-toolbar-ux`          | `aggregates` | outbound  |
 | intra-layer | `ux.librarycomponent.hash-set-diff`             | `aggregates` | outbound  |
@@ -5309,4 +5349,4 @@ The @tinkermonkey/heimdall-ui package: the full public component inventory expor
 
 ---
 
-Generated: 2026-12-04T17:52:43.714Z | Model Version: 0.1.0
+Generated: 2026-12-04T21:40:25.699Z | Model Version: 0.1.0

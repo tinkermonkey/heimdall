@@ -18,8 +18,8 @@ Infrastructure, platforms, systems, and technology components.
 | ------------------------- | ----- |
 | Elements                  | 50    |
 | Intra-Layer Relationships | 65    |
-| Inter-Layer Relationships | 118   |
-| Inbound Relationships     | 116   |
+| Inter-Layer Relationships | 119   |
+| Inbound Relationships     | 117   |
 | Outbound Relationships    | 2     |
 
 **Cross-Layer References**:
@@ -160,6 +160,7 @@ flowchart TB
 | `ux.librarycomponent.depends-on.technology.systemsoftware`       | `ux.librarycomponent.graph-edge-shape-ux`                     | `technology.systemsoftware.web-browser`                       | `technology`  | `depends-on` | many-to-many | medium   |
 | `ux.librarycomponent.depends-on.technology.systemsoftware`       | `ux.librarycomponent.graph-edge-ux`                           | `technology.systemsoftware.web-browser`                       | `technology`  | `depends-on` | many-to-many | medium   |
 | `ux.librarycomponent.depends-on.technology.systemsoftware`       | `ux.librarycomponent.graph-inspector-ux`                      | `technology.systemsoftware.web-browser`                       | `technology`  | `depends-on` | many-to-many | medium   |
+| `ux.librarycomponent.depends-on.technology.systemsoftware`       | `ux.librarycomponent.graph-node-card`                         | `technology.systemsoftware.web-browser`                       | `technology`  | `depends-on` | many-to-many | medium   |
 | `ux.librarycomponent.depends-on.technology.systemsoftware`       | `ux.librarycomponent.graph-node-ux`                           | `technology.systemsoftware.web-browser`                       | `technology`  | `depends-on` | many-to-many | medium   |
 | `ux.librarycomponent.depends-on.technology.systemsoftware`       | `ux.librarycomponent.graph-toolbar-ux`                        | `technology.systemsoftware.web-browser`                       | `technology`  | `depends-on` | many-to-many | medium   |
 | `ux.librarycomponent.depends-on.technology.systemsoftware`       | `ux.librarycomponent.hash-set-diff`                           | `technology.systemsoftware.web-browser`                       | `technology`  | `depends-on` | many-to-many | medium   |
@@ -1046,6 +1047,7 @@ The consumer's browser, which runs every Heimdall component: DOM and SVG renderi
 | inter-layer | `ux.librarycomponent.graph-edge-shape-ux`                     | `depends-on` | inbound   |
 | inter-layer | `ux.librarycomponent.graph-edge-ux`                           | `depends-on` | inbound   |
 | inter-layer | `ux.librarycomponent.graph-inspector-ux`                      | `depends-on` | inbound   |
+| inter-layer | `ux.librarycomponent.graph-node-card`                         | `depends-on` | inbound   |
 | inter-layer | `ux.librarycomponent.graph-node-ux`                           | `depends-on` | inbound   |
 | inter-layer | `ux.librarycomponent.graph-toolbar-ux`                        | `depends-on` | inbound   |
 | inter-layer | `ux.librarycomponent.hash-set-diff`                           | `depends-on` | inbound   |
@@ -1362,4 +1364,4 @@ External package registry the release publishes @tinkermonkey/heimdall-ui to and
 
 ---
 
-Generated: 2026-12-01T15:34:54.779Z | Model Version: 0.1.0
+Generated: 2026-12-04T21:40:25.699Z | Model Version: 0.1.0

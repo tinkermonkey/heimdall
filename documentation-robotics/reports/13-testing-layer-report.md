@@ -16,11 +16,11 @@ Test strategies, test cases, test data, and test coverage.
 
 | Metric                    | Count |
 | ------------------------- | ----- |
-| Elements                  | 1915  |
-| Intra-Layer Relationships | 1995  |
-| Inter-Layer Relationships | 1397  |
+| Elements                  | 1920  |
+| Intra-Layer Relationships | 2002  |
+| Inter-Layer Relationships | 1405  |
 | Inbound Relationships     | 0     |
-| Outbound Relationships    | 1397  |
+| Outbound Relationships    | 1405  |
 
 **Cross-Layer References**:
 
@@ -33,8 +33,8 @@ Test strategies, test cases, test data, and test coverage.
 | Element                                                                                                                               | Type                      | Relationships |
 | ------------------------------------------------------------------------------------------------------------------------------------- | ------------------------- | ------------- |
 | `testing.contextvariation.visual-regression`                                                                                          | `contextvariation`        | 2             |
-| `testing.coveragegap.background-click-has-no-test`                                                                                    | `coveragegap`             | 1             |
-| `testing.coveragegap.collapse-toggle-callback-has-no-test`                                                                            | `coveragegap`             | 1             |
+| `testing.coveragegap.background-click-has-no-test`                                                                                    | `coveragegap`             | 2             |
+| `testing.coveragegap.collapse-toggle-callback-has-no-test`                                                                            | `coveragegap`             | 2             |
 | `testing.coveragerequirement.edge-endpoints-at-rect-sides-and-corners`                                                                | `coveragerequirement`     | 1             |
 | `testing.coveragerequirement.every-canvas-control-and-overlay-exercised`                                                              | `coveragerequirement`     | 1             |
 | `testing.coveragerequirement.galaxy-across-relation-aspect-and-live-modes`                                                            | `coveragerequirement`     | 1             |
@@ -1853,8 +1853,8 @@ Test strategies, test cases, test data, and test coverage.
 | `testing.testcasesketch.yield-to-paint-never-runs-once-cancelled-at-any-stage`                                                        | `testcasesketch`          | 1             |
 | `testing.testcasesketch.yield-to-paint-runs-only-after-an-animation-frame-and-one-more-macrotask`                                     | `testcasesketch`          | 1             |
 | `testing.testcasesketch.yield-to-paint-still-runs-when-no-frame-arrives-a-background-tab-pauses-r-af`                                 | `testcasesketch`          | 1             |
-| `testing.testcoveragemodel.heimdall-graph-layout-test-coverage`                                                                       | `testcoveragemodel`       | 93            |
-| `testing.testcoveragemodel.heimdall-ui-test-coverage`                                                                                 | `testcoveragemodel`       | 82            |
+| `testing.testcoveragemodel.heimdall-graph-layout-test-coverage`                                                                       | `testcoveragemodel`       | 94            |
+| `testing.testcoveragemodel.heimdall-ui-test-coverage`                                                                                 | `testcoveragemodel`       | 86            |
 | `testing.testcoveragetarget.adjacency-matrix-view`                                                                                    | `testcoveragetarget`      | 41            |
 | `testing.testcoveragetarget.advanced-overlays`                                                                                        | `testcoveragetarget`      | 23            |
 | `testing.testcoveragetarget.avatar`                                                                                                   | `testcoveragetarget`      | 13            |
@@ -1866,6 +1866,9 @@ Test strategies, test cases, test data, and test coverage.
 | `testing.testcoveragetarget.chart-components`                                                                                         | `testcoveragetarget`      | 82            |
 | `testing.testcoveragetarget.chat-components`                                                                                          | `testcoveragetarget`      | 41            |
 | `testing.testcoveragetarget.collapse-toggling`                                                                                        | `testcoveragetarget`      | 6             |
+| `testing.testcoveragetarget.compound-graph-with-cards-and-wrapped-labels`                                                             | `testcoveragetarget`      | 1             |
+| `testing.testcoveragetarget.compound-layout-algorithm`                                                                                | `testcoveragetarget`      | 2             |
+| `testing.testcoveragetarget.compound-layout-browser`                                                                                  | `testcoveragetarget`      | 1             |
 | `testing.testcoveragetarget.dark-canvas-semantic-tokens`                                                                              | `testcoveragetarget`      | 6             |
 | `testing.testcoveragetarget.data-display-components`                                                                                  | `testcoveragetarget`      | 28            |
 | `testing.testcoveragetarget.date-utilities`                                                                                           | `testcoveragetarget`      | 10            |
@@ -1880,7 +1883,7 @@ Test strategies, test cases, test data, and test coverage.
 | `testing.testcoveragetarget.form-components`                                                                                          | `testcoveragetarget`      | 72            |
 | `testing.testcoveragetarget.galaxy-layout-algorithm-unit`                                                                             | `testcoveragetarget`      | 11            |
 | `testing.testcoveragetarget.galaxy-layout-and-live-simulation`                                                                        | `testcoveragetarget`      | 27            |
-| `testing.testcoveragetarget.galaxy-layout-collapse-and-expand`                                                                        | `testcoveragetarget`      | 21            |
+| `testing.testcoveragetarget.galaxy-layout-collapse-and-expand`                                                                        | `testcoveragetarget`      | 22            |
 | `testing.testcoveragetarget.galaxy-live-drag`                                                                                         | `testcoveragetarget`      | 9             |
 | `testing.testcoveragetarget.graph-canvas-accessible-names`                                                                            | `testcoveragetarget`      | 6             |
 | `testing.testcoveragetarget.graph-canvas-center-on-select`                                                                            | `testcoveragetarget`      | 11            |
@@ -1892,11 +1895,12 @@ Test strategies, test cases, test data, and test coverage.
 | `testing.testcoveragetarget.graph-canvas-layout-busy-state`                                                                           | `testcoveragetarget`      | 8             |
 | `testing.testcoveragetarget.graph-canvas-node-measurement`                                                                            | `testcoveragetarget`      | 6             |
 | `testing.testcoveragetarget.graph-canvas-popovers`                                                                                    | `testcoveragetarget`      | 33            |
-| `testing.testcoveragetarget.graph-canvas-rendering-and-interaction`                                                                   | `testcoveragetarget`      | 103           |
+| `testing.testcoveragetarget.graph-canvas-rendering-and-interaction`                                                                   | `testcoveragetarget`      | 104           |
 | `testing.testcoveragetarget.graph-canvas-viewport-history`                                                                            | `testcoveragetarget`      | 14            |
 | `testing.testcoveragetarget.graph-edge-geometry-utilities`                                                                            | `testcoveragetarget`      | 48            |
 | `testing.testcoveragetarget.graph-edge-style-utilities`                                                                               | `testcoveragetarget`      | 14            |
 | `testing.testcoveragetarget.graph-geometry-and-joint-label-placement`                                                                 | `testcoveragetarget`      | 18            |
+| `testing.testcoveragetarget.graph-node-card-browser`                                                                                  | `testcoveragetarget`      | 1             |
 | `testing.testcoveragetarget.hive-plot-layout`                                                                                         | `testcoveragetarget`      | 21            |
 | `testing.testcoveragetarget.hive-plot-view`                                                                                           | `testcoveragetarget`      | 20            |
 | `testing.testcoveragetarget.house-branch-map-adapter-tests`                                                                           | `testcoveragetarget`      | 19            |
@@ -1937,6 +1941,7 @@ Test strategies, test cases, test data, and test coverage.
 | `testing.testcoveragetarget.responsive-shell`                                                                                         | `testcoveragetarget`      | 22            |
 | `testing.testcoveragetarget.server-rendering`                                                                                         | `testcoveragetarget`      | 9             |
 | `testing.testcoveragetarget.shell-framework-components`                                                                               | `testcoveragetarget`      | 19            |
+| `testing.testcoveragetarget.sidebar-passthrough-browser`                                                                              | `testcoveragetarget`      | 0             |
 | `testing.testcoveragetarget.static-site-link-variants`                                                                                | `testcoveragetarget`      | 11            |
 | `testing.testcoveragetarget.tooltip-placement`                                                                                        | `testcoveragetarget`      | 11            |
 | `testing.testcoveragetarget.trace-adapters`                                                                                           | `testcoveragetarget`      | 29            |
@@ -3124,6 +3129,12 @@ flowchart TB
 | `testing.testcoveragetarget.covers.application.applicationfunction`  | `testing.testcoveragetarget.collapse-toggling`                                                                                        | `application.applicationfunction.collapse-toggling`                                  | `application` | `covers`     | many-to-many | medium   |
 | `testing.testcoveragetarget.covers.ux.librarycomponent`              | `testing.testcoveragetarget.collapse-toggling`                                                                                        | `ux.librarycomponent.graph-canvas-ux`                                                | `ux`          | `covers`     | many-to-many | medium   |
 | `testing.testcoveragetarget.covers.ux.librarycomponent`              | `testing.testcoveragetarget.collapse-toggling`                                                                                        | `ux.librarycomponent.graph-collapse-control-ux`                                      | `ux`          | `covers`     | many-to-many | medium   |
+| `testing.testcoveragetarget.covers.ux.librarycomponent`              | `testing.testcoveragetarget.compound-graph-with-cards-and-wrapped-labels`                                                             | `ux.librarycomponent.graph-canvas-ux`                                                | `ux`          | `covers`     | many-to-many | medium   |
+| `testing.testcoveragetarget.covers.ux.librarycomponent`              | `testing.testcoveragetarget.compound-graph-with-cards-and-wrapped-labels`                                                             | `ux.librarycomponent.graph-node-card`                                                | `ux`          | `covers`     | many-to-many | medium   |
+| `testing.testcoveragetarget.covers.application.applicationservice`   | `testing.testcoveragetarget.compound-layout-algorithm`                                                                                | `application.applicationservice.compound-layout`                                     | `application` | `covers`     | many-to-many | medium   |
+| `testing.testcoveragetarget.covers.application.applicationservice`   | `testing.testcoveragetarget.compound-layout-algorithm`                                                                                | `application.applicationservice.graph-layout-engine-service`                         | `application` | `covers`     | many-to-many | medium   |
+| `testing.testcoveragetarget.covers.application.applicationservice`   | `testing.testcoveragetarget.compound-layout-browser`                                                                                  | `application.applicationservice.compound-layout`                                     | `application` | `covers`     | many-to-many | medium   |
+| `testing.testcoveragetarget.covers.ux.librarycomponent`              | `testing.testcoveragetarget.compound-layout-browser`                                                                                  | `ux.librarycomponent.graph-canvas-ux`                                                | `ux`          | `covers`     | many-to-many | medium   |
 | `testing.testcoveragetarget.covers.ux.librarycomponent`              | `testing.testcoveragetarget.dark-canvas-semantic-tokens`                                                                              | `ux.librarycomponent.activity-timeline`                                              | `ux`          | `covers`     | many-to-many | medium   |
 | `testing.testcoveragetarget.covers.ux.librarycomponent`              | `testing.testcoveragetarget.dark-canvas-semantic-tokens`                                                                              | `ux.librarycomponent.chip`                                                           | `ux`          | `covers`     | many-to-many | medium   |
 | `testing.testcoveragetarget.covers.ux.librarycomponent`              | `testing.testcoveragetarget.dark-canvas-semantic-tokens`                                                                              | `ux.librarycomponent.form-callout`                                                   | `ux`          | `covers`     | many-to-many | medium   |
@@ -3228,6 +3239,7 @@ flowchart TB
 | `testing.testcoveragetarget.covers.ux.librarycomponent`              | `testing.testcoveragetarget.graph-edge-style-utilities`                                                                               | `ux.librarycomponent.graph-edge-shape-ux`                                            | `ux`          | `covers`     | many-to-many | medium   |
 | `testing.testcoveragetarget.covers.product.feature`                  | `testing.testcoveragetarget.graph-geometry-and-joint-label-placement`                                                                 | `product.feature.joint-edge-label-placement`                                         | `product`     | `covers`     | many-to-many | medium   |
 | `testing.testcoveragetarget.covers.ux.librarycomponent`              | `testing.testcoveragetarget.graph-geometry-and-joint-label-placement`                                                                 | `ux.librarycomponent.graph-canvas-ux`                                                | `ux`          | `covers`     | many-to-many | medium   |
+| `testing.testcoveragetarget.covers.ux.librarycomponent`              | `testing.testcoveragetarget.graph-node-card-browser`                                                                                  | `ux.librarycomponent.graph-node-card`                                                | `ux`          | `covers`     | many-to-many | medium   |
 | `testing.testcoveragetarget.covers.ux.librarycomponent`              | `testing.testcoveragetarget.hive-plot-layout`                                                                                         | `ux.librarycomponent.hive-plot`                                                      | `ux`          | `covers`     | many-to-many | medium   |
 | `testing.testcoveragetarget.covers.ux.librarycomponent`              | `testing.testcoveragetarget.hive-plot-view`                                                                                           | `ux.librarycomponent.hive-plot`                                                      | `ux`          | `covers`     | many-to-many | medium   |
 | `testing.testcoveragetarget.covers.application.applicationcomponent` | `testing.testcoveragetarget.house-branch-map-adapter-tests`                                                                           | `application.applicationcomponent.test-page-host-app`                                | `application` | `covers`     | many-to-many | medium   |
@@ -3354,6 +3366,7 @@ flowchart TB
 | `testing.testcoveragetarget.covers.ux.librarycomponent`              | `testing.testcoveragetarget.shell-framework-components`                                                                               | `ux.librarycomponent.tab-bar`                                                        | `ux`          | `covers`     | many-to-many | medium   |
 | `testing.testcoveragetarget.covers.ux.librarycomponent`              | `testing.testcoveragetarget.shell-framework-components`                                                                               | `ux.librarycomponent.titlebar`                                                       | `ux`          | `covers`     | many-to-many | medium   |
 | `testing.testcoveragetarget.covers.ux.librarycomponent`              | `testing.testcoveragetarget.shell-framework-components`                                                                               | `ux.librarycomponent.topbar`                                                         | `ux`          | `covers`     | many-to-many | medium   |
+| `testing.testcoveragetarget.covers.ux.librarycomponent`              | `testing.testcoveragetarget.sidebar-passthrough-browser`                                                                              | `ux.librarycomponent.sidebar`                                                        | `ux`          | `covers`     | many-to-many | medium   |
 | `testing.testcoveragetarget.covers.product.feature`                  | `testing.testcoveragetarget.static-site-link-variants`                                                                                | `product.feature.link-navigation-with-href`                                          | `product`     | `covers`     | many-to-many | medium   |
 | `testing.testcoveragetarget.covers.ux.librarycomponent`              | `testing.testcoveragetarget.static-site-link-variants`                                                                                | `ux.librarycomponent.activity-timeline`                                              | `ux`          | `covers`     | many-to-many | medium   |
 | `testing.testcoveragetarget.covers.ux.librarycomponent`              | `testing.testcoveragetarget.static-site-link-variants`                                                                                | `ux.librarycomponent.mini-calendar`                                                  | `ux`          | `covers`     | many-to-many | medium   |
@@ -3419,9 +3432,10 @@ No test exercised GraphCanvas's onBackgroundClick callback or its background poi
 
 #### Relationships
 
-| Type        | Related Element                                      | Predicate    | Direction |
-| ----------- | ---------------------------------------------------- | ------------ | --------- |
-| intra-layer | `testing.testcoveragetarget.canvas-pointer-handling` | `references` | outbound  |
+| Type        | Related Element                                                     | Predicate    | Direction |
+| ----------- | ------------------------------------------------------------------- | ------------ | --------- |
+| intra-layer | `testing.testcoveragetarget.canvas-pointer-handling`                | `references` | outbound  |
+| intra-layer | `testing.testcoveragetarget.graph-canvas-rendering-and-interaction` | `references` | outbound  |
 
 ### Collapse Toggle Callback Has No Test {#collapse-toggle-callback-has-no-test}
 
@@ -3442,9 +3456,10 @@ No test exercised GraphCanvas's onToggleCollapse callback (application.applicati
 
 #### Relationships
 
-| Type        | Related Element                                | Predicate    | Direction |
-| ----------- | ---------------------------------------------- | ------------ | --------- |
-| intra-layer | `testing.testcoveragetarget.collapse-toggling` | `references` | outbound  |
+| Type        | Related Element                                                | Predicate    | Direction |
+| ----------- | -------------------------------------------------------------- | ------------ | --------- |
+| intra-layer | `testing.testcoveragetarget.collapse-toggling`                 | `references` | outbound  |
+| intra-layer | `testing.testcoveragetarget.galaxy-layout-collapse-and-expand` | `references` | outbound  |
 
 ### Edge Endpoints at Rect Sides and Corners {#edge-endpoints-at-rect-sides-and-corners}
 
@@ -37460,6 +37475,7 @@ Coverage model for heimdall's graph-visualization surface: Playwright browser te
 | intra-layer | `testing.testcoveragetarget.chart-components`                                        | `composes`  | outbound  |
 | intra-layer | `testing.testcoveragetarget.chat-components`                                         | `composes`  | outbound  |
 | intra-layer | `testing.testcoveragetarget.collapse-toggling`                                       | `composes`  | outbound  |
+| intra-layer | `testing.testcoveragetarget.compound-layout-algorithm`                               | `composes`  | outbound  |
 | intra-layer | `testing.testcoveragetarget.dark-canvas-semantic-tokens`                             | `composes`  | outbound  |
 | intra-layer | `testing.testcoveragetarget.data-display-components`                                 | `composes`  | outbound  |
 | intra-layer | `testing.testcoveragetarget.date-utilities`                                          | `composes`  | outbound  |
@@ -37556,90 +37572,94 @@ Coverage model for the whole @tinkermonkey/heimdall-ui package beyond the graph-
 
 #### Relationships
 
-| Type        | Related Element                                                       | Predicate  | Direction |
-| ----------- | --------------------------------------------------------------------- | ---------- | --------- |
-| intra-layer | `testing.testcoveragetarget.adjacency-matrix-view`                    | `composes` | outbound  |
-| intra-layer | `testing.testcoveragetarget.advanced-overlays`                        | `composes` | outbound  |
-| intra-layer | `testing.testcoveragetarget.avatar`                                   | `composes` | outbound  |
-| intra-layer | `testing.testcoveragetarget.branch-map-view`                          | `composes` | outbound  |
-| intra-layer | `testing.testcoveragetarget.calendar-and-mini-calendar`               | `composes` | outbound  |
-| intra-layer | `testing.testcoveragetarget.cards-and-lists`                          | `composes` | outbound  |
-| intra-layer | `testing.testcoveragetarget.chart-components`                         | `composes` | outbound  |
-| intra-layer | `testing.testcoveragetarget.chat-components`                          | `composes` | outbound  |
-| intra-layer | `testing.testcoveragetarget.dark-canvas-semantic-tokens`              | `composes` | outbound  |
-| intra-layer | `testing.testcoveragetarget.data-display-components`                  | `composes` | outbound  |
-| intra-layer | `testing.testcoveragetarget.date-utilities`                           | `composes` | outbound  |
-| intra-layer | `testing.testcoveragetarget.design-foundation-tokens-and-typography`  | `composes` | outbound  |
-| intra-layer | `testing.testcoveragetarget.design-reference-comparison`              | `composes` | outbound  |
-| intra-layer | `testing.testcoveragetarget.diff-viewer-components`                   | `composes` | outbound  |
-| intra-layer | `testing.testcoveragetarget.dropdown-placement`                       | `composes` | outbound  |
-| intra-layer | `testing.testcoveragetarget.dropdown-portal`                          | `composes` | outbound  |
-| intra-layer | `testing.testcoveragetarget.filter-dropdown`                          | `composes` | outbound  |
-| intra-layer | `testing.testcoveragetarget.form-components`                          | `composes` | outbound  |
-| intra-layer | `testing.testcoveragetarget.galaxy-layout-algorithm-unit`             | `composes` | outbound  |
-| intra-layer | `testing.testcoveragetarget.galaxy-layout-collapse-and-expand`        | `composes` | outbound  |
-| intra-layer | `testing.testcoveragetarget.galaxy-live-drag`                         | `composes` | outbound  |
-| intra-layer | `testing.testcoveragetarget.graph-canvas-accessible-names`            | `composes` | outbound  |
-| intra-layer | `testing.testcoveragetarget.graph-canvas-center-on-select`            | `composes` | outbound  |
-| intra-layer | `testing.testcoveragetarget.graph-canvas-click-tooltips`              | `composes` | outbound  |
-| intra-layer | `testing.testcoveragetarget.graph-canvas-fit-to-boundaries`           | `composes` | outbound  |
-| intra-layer | `testing.testcoveragetarget.graph-canvas-fullscreen-container`        | `composes` | outbound  |
-| intra-layer | `testing.testcoveragetarget.graph-canvas-hover-tooltip-placement`     | `composes` | outbound  |
-| intra-layer | `testing.testcoveragetarget.graph-canvas-layer-lanes`                 | `composes` | outbound  |
-| intra-layer | `testing.testcoveragetarget.graph-canvas-layout-busy-state`           | `composes` | outbound  |
-| intra-layer | `testing.testcoveragetarget.graph-canvas-node-measurement`            | `composes` | outbound  |
-| intra-layer | `testing.testcoveragetarget.graph-canvas-popovers`                    | `composes` | outbound  |
-| intra-layer | `testing.testcoveragetarget.graph-canvas-viewport-history`            | `composes` | outbound  |
-| intra-layer | `testing.testcoveragetarget.graph-edge-style-utilities`               | `composes` | outbound  |
-| intra-layer | `testing.testcoveragetarget.graph-geometry-and-joint-label-placement` | `composes` | outbound  |
-| intra-layer | `testing.testcoveragetarget.hive-plot-layout`                         | `composes` | outbound  |
-| intra-layer | `testing.testcoveragetarget.hive-plot-view`                           | `composes` | outbound  |
-| intra-layer | `testing.testcoveragetarget.house-branch-map-adapter-tests`           | `composes` | outbound  |
-| intra-layer | `testing.testcoveragetarget.inspector-panel-and-kvgrid`               | `composes` | outbound  |
-| intra-layer | `testing.testcoveragetarget.kanban-board`                             | `composes` | outbound  |
-| intra-layer | `testing.testcoveragetarget.lane-layout-and-gutter-routing`           | `composes` | outbound  |
-| intra-layer | `testing.testcoveragetarget.layer-stack-projection`                   | `composes` | outbound  |
-| intra-layer | `testing.testcoveragetarget.layer-stack-view`                         | `composes` | outbound  |
-| intra-layer | `testing.testcoveragetarget.layered-adjacency-matrix-cells`           | `composes` | outbound  |
-| intra-layer | `testing.testcoveragetarget.layered-async-layout`                     | `composes` | outbound  |
-| intra-layer | `testing.testcoveragetarget.layered-dom-order`                        | `composes` | outbound  |
-| intra-layer | `testing.testcoveragetarget.layered-edge-labels`                      | `composes` | outbound  |
-| intra-layer | `testing.testcoveragetarget.layered-graph-chrome`                     | `composes` | outbound  |
-| intra-layer | `testing.testcoveragetarget.layered-graph-explorer`                   | `composes` | outbound  |
-| intra-layer | `testing.testcoveragetarget.layered-graph-index-and-reach`            | `composes` | outbound  |
-| intra-layer | `testing.testcoveragetarget.layered-link-batches`                     | `composes` | outbound  |
-| intra-layer | `testing.testcoveragetarget.layered-selection-and-emphasis`           | `composes` | outbound  |
-| intra-layer | `testing.testcoveragetarget.layered-snapshot-sanitization`            | `composes` | outbound  |
-| intra-layer | `testing.testcoveragetarget.line-chart-data-toggle`                   | `composes` | outbound  |
-| intra-layer | `testing.testcoveragetarget.lineage-rail`                             | `composes` | outbound  |
-| intra-layer | `testing.testcoveragetarget.map-canvas`                               | `composes` | outbound  |
-| intra-layer | `testing.testcoveragetarget.navigation-edge-channel-routing-browser`  | `composes` | outbound  |
-| intra-layer | `testing.testcoveragetarget.organic-layout-algorithm`                 | `composes` | outbound  |
-| intra-layer | `testing.testcoveragetarget.organic-layout-browser`                   | `composes` | outbound  |
-| intra-layer | `testing.testcoveragetarget.orthogonal-layout-algorithm-and-routers`  | `composes` | outbound  |
-| intra-layer | `testing.testcoveragetarget.orthogonal-layout-browser`                | `composes` | outbound  |
-| intra-layer | `testing.testcoveragetarget.overlay-components`                       | `composes` | outbound  |
-| intra-layer | `testing.testcoveragetarget.page-pattern-components`                  | `composes` | outbound  |
-| intra-layer | `testing.testcoveragetarget.pan-and-zoom`                             | `composes` | outbound  |
-| intra-layer | `testing.testcoveragetarget.pan-inertia`                              | `composes` | outbound  |
-| intra-layer | `testing.testcoveragetarget.pane-rail`                                | `composes` | outbound  |
-| intra-layer | `testing.testcoveragetarget.pane-rail-marks`                          | `composes` | outbound  |
-| intra-layer | `testing.testcoveragetarget.primitive-components`                     | `composes` | outbound  |
-| intra-layer | `testing.testcoveragetarget.radial-tree-layout-browser`               | `composes` | outbound  |
-| intra-layer | `testing.testcoveragetarget.reach-inspector-relationships`            | `composes` | outbound  |
-| intra-layer | `testing.testcoveragetarget.responsive-shell`                         | `composes` | outbound  |
-| intra-layer | `testing.testcoveragetarget.server-rendering`                         | `composes` | outbound  |
-| intra-layer | `testing.testcoveragetarget.shell-framework-components`               | `composes` | outbound  |
-| intra-layer | `testing.testcoveragetarget.static-site-link-variants`                | `composes` | outbound  |
-| intra-layer | `testing.testcoveragetarget.tooltip-placement`                        | `composes` | outbound  |
-| intra-layer | `testing.testcoveragetarget.trace-adapters`                           | `composes` | outbound  |
-| intra-layer | `testing.testcoveragetarget.trace-viewer`                             | `composes` | outbound  |
-| intra-layer | `testing.testcoveragetarget.ux-navigation-edge-visibility`            | `composes` | outbound  |
-| intra-layer | `testing.testcoveragetarget.ux-navigation-layout-algorithm`           | `composes` | outbound  |
-| intra-layer | `testing.testcoveragetarget.ux-navigation-layout-browser`             | `composes` | outbound  |
-| intra-layer | `testing.testcoveragetarget.version-timeline`                         | `composes` | outbound  |
-| intra-layer | `testing.testcoveragetarget.workspace-switcher-dialog`                | `composes` | outbound  |
-| intra-layer | `testing.testcoveragetarget.yield-to-paint`                           | `composes` | outbound  |
+| Type        | Related Element                                                           | Predicate  | Direction |
+| ----------- | ------------------------------------------------------------------------- | ---------- | --------- |
+| intra-layer | `testing.testcoveragetarget.adjacency-matrix-view`                        | `composes` | outbound  |
+| intra-layer | `testing.testcoveragetarget.advanced-overlays`                            | `composes` | outbound  |
+| intra-layer | `testing.testcoveragetarget.avatar`                                       | `composes` | outbound  |
+| intra-layer | `testing.testcoveragetarget.branch-map-view`                              | `composes` | outbound  |
+| intra-layer | `testing.testcoveragetarget.calendar-and-mini-calendar`                   | `composes` | outbound  |
+| intra-layer | `testing.testcoveragetarget.cards-and-lists`                              | `composes` | outbound  |
+| intra-layer | `testing.testcoveragetarget.chart-components`                             | `composes` | outbound  |
+| intra-layer | `testing.testcoveragetarget.chat-components`                              | `composes` | outbound  |
+| intra-layer | `testing.testcoveragetarget.compound-graph-with-cards-and-wrapped-labels` | `composes` | outbound  |
+| intra-layer | `testing.testcoveragetarget.compound-layout-algorithm`                    | `composes` | outbound  |
+| intra-layer | `testing.testcoveragetarget.compound-layout-browser`                      | `composes` | outbound  |
+| intra-layer | `testing.testcoveragetarget.dark-canvas-semantic-tokens`                  | `composes` | outbound  |
+| intra-layer | `testing.testcoveragetarget.data-display-components`                      | `composes` | outbound  |
+| intra-layer | `testing.testcoveragetarget.date-utilities`                               | `composes` | outbound  |
+| intra-layer | `testing.testcoveragetarget.design-foundation-tokens-and-typography`      | `composes` | outbound  |
+| intra-layer | `testing.testcoveragetarget.design-reference-comparison`                  | `composes` | outbound  |
+| intra-layer | `testing.testcoveragetarget.diff-viewer-components`                       | `composes` | outbound  |
+| intra-layer | `testing.testcoveragetarget.dropdown-placement`                           | `composes` | outbound  |
+| intra-layer | `testing.testcoveragetarget.dropdown-portal`                              | `composes` | outbound  |
+| intra-layer | `testing.testcoveragetarget.filter-dropdown`                              | `composes` | outbound  |
+| intra-layer | `testing.testcoveragetarget.form-components`                              | `composes` | outbound  |
+| intra-layer | `testing.testcoveragetarget.galaxy-layout-algorithm-unit`                 | `composes` | outbound  |
+| intra-layer | `testing.testcoveragetarget.galaxy-layout-collapse-and-expand`            | `composes` | outbound  |
+| intra-layer | `testing.testcoveragetarget.galaxy-live-drag`                             | `composes` | outbound  |
+| intra-layer | `testing.testcoveragetarget.graph-canvas-accessible-names`                | `composes` | outbound  |
+| intra-layer | `testing.testcoveragetarget.graph-canvas-center-on-select`                | `composes` | outbound  |
+| intra-layer | `testing.testcoveragetarget.graph-canvas-click-tooltips`                  | `composes` | outbound  |
+| intra-layer | `testing.testcoveragetarget.graph-canvas-fit-to-boundaries`               | `composes` | outbound  |
+| intra-layer | `testing.testcoveragetarget.graph-canvas-fullscreen-container`            | `composes` | outbound  |
+| intra-layer | `testing.testcoveragetarget.graph-canvas-hover-tooltip-placement`         | `composes` | outbound  |
+| intra-layer | `testing.testcoveragetarget.graph-canvas-layer-lanes`                     | `composes` | outbound  |
+| intra-layer | `testing.testcoveragetarget.graph-canvas-layout-busy-state`               | `composes` | outbound  |
+| intra-layer | `testing.testcoveragetarget.graph-canvas-node-measurement`                | `composes` | outbound  |
+| intra-layer | `testing.testcoveragetarget.graph-canvas-popovers`                        | `composes` | outbound  |
+| intra-layer | `testing.testcoveragetarget.graph-canvas-viewport-history`                | `composes` | outbound  |
+| intra-layer | `testing.testcoveragetarget.graph-edge-style-utilities`                   | `composes` | outbound  |
+| intra-layer | `testing.testcoveragetarget.graph-geometry-and-joint-label-placement`     | `composes` | outbound  |
+| intra-layer | `testing.testcoveragetarget.graph-node-card-browser`                      | `composes` | outbound  |
+| intra-layer | `testing.testcoveragetarget.hive-plot-layout`                             | `composes` | outbound  |
+| intra-layer | `testing.testcoveragetarget.hive-plot-view`                               | `composes` | outbound  |
+| intra-layer | `testing.testcoveragetarget.house-branch-map-adapter-tests`               | `composes` | outbound  |
+| intra-layer | `testing.testcoveragetarget.inspector-panel-and-kvgrid`                   | `composes` | outbound  |
+| intra-layer | `testing.testcoveragetarget.kanban-board`                                 | `composes` | outbound  |
+| intra-layer | `testing.testcoveragetarget.lane-layout-and-gutter-routing`               | `composes` | outbound  |
+| intra-layer | `testing.testcoveragetarget.layer-stack-projection`                       | `composes` | outbound  |
+| intra-layer | `testing.testcoveragetarget.layer-stack-view`                             | `composes` | outbound  |
+| intra-layer | `testing.testcoveragetarget.layered-adjacency-matrix-cells`               | `composes` | outbound  |
+| intra-layer | `testing.testcoveragetarget.layered-async-layout`                         | `composes` | outbound  |
+| intra-layer | `testing.testcoveragetarget.layered-dom-order`                            | `composes` | outbound  |
+| intra-layer | `testing.testcoveragetarget.layered-edge-labels`                          | `composes` | outbound  |
+| intra-layer | `testing.testcoveragetarget.layered-graph-chrome`                         | `composes` | outbound  |
+| intra-layer | `testing.testcoveragetarget.layered-graph-explorer`                       | `composes` | outbound  |
+| intra-layer | `testing.testcoveragetarget.layered-graph-index-and-reach`                | `composes` | outbound  |
+| intra-layer | `testing.testcoveragetarget.layered-link-batches`                         | `composes` | outbound  |
+| intra-layer | `testing.testcoveragetarget.layered-selection-and-emphasis`               | `composes` | outbound  |
+| intra-layer | `testing.testcoveragetarget.layered-snapshot-sanitization`                | `composes` | outbound  |
+| intra-layer | `testing.testcoveragetarget.line-chart-data-toggle`                       | `composes` | outbound  |
+| intra-layer | `testing.testcoveragetarget.lineage-rail`                                 | `composes` | outbound  |
+| intra-layer | `testing.testcoveragetarget.map-canvas`                                   | `composes` | outbound  |
+| intra-layer | `testing.testcoveragetarget.navigation-edge-channel-routing-browser`      | `composes` | outbound  |
+| intra-layer | `testing.testcoveragetarget.organic-layout-algorithm`                     | `composes` | outbound  |
+| intra-layer | `testing.testcoveragetarget.organic-layout-browser`                       | `composes` | outbound  |
+| intra-layer | `testing.testcoveragetarget.orthogonal-layout-algorithm-and-routers`      | `composes` | outbound  |
+| intra-layer | `testing.testcoveragetarget.orthogonal-layout-browser`                    | `composes` | outbound  |
+| intra-layer | `testing.testcoveragetarget.overlay-components`                           | `composes` | outbound  |
+| intra-layer | `testing.testcoveragetarget.page-pattern-components`                      | `composes` | outbound  |
+| intra-layer | `testing.testcoveragetarget.pan-and-zoom`                                 | `composes` | outbound  |
+| intra-layer | `testing.testcoveragetarget.pan-inertia`                                  | `composes` | outbound  |
+| intra-layer | `testing.testcoveragetarget.pane-rail`                                    | `composes` | outbound  |
+| intra-layer | `testing.testcoveragetarget.pane-rail-marks`                              | `composes` | outbound  |
+| intra-layer | `testing.testcoveragetarget.primitive-components`                         | `composes` | outbound  |
+| intra-layer | `testing.testcoveragetarget.radial-tree-layout-browser`                   | `composes` | outbound  |
+| intra-layer | `testing.testcoveragetarget.reach-inspector-relationships`                | `composes` | outbound  |
+| intra-layer | `testing.testcoveragetarget.responsive-shell`                             | `composes` | outbound  |
+| intra-layer | `testing.testcoveragetarget.server-rendering`                             | `composes` | outbound  |
+| intra-layer | `testing.testcoveragetarget.shell-framework-components`                   | `composes` | outbound  |
+| intra-layer | `testing.testcoveragetarget.static-site-link-variants`                    | `composes` | outbound  |
+| intra-layer | `testing.testcoveragetarget.tooltip-placement`                            | `composes` | outbound  |
+| intra-layer | `testing.testcoveragetarget.trace-adapters`                               | `composes` | outbound  |
+| intra-layer | `testing.testcoveragetarget.trace-viewer`                                 | `composes` | outbound  |
+| intra-layer | `testing.testcoveragetarget.ux-navigation-edge-visibility`                | `composes` | outbound  |
+| intra-layer | `testing.testcoveragetarget.ux-navigation-layout-algorithm`               | `composes` | outbound  |
+| intra-layer | `testing.testcoveragetarget.ux-navigation-layout-browser`                 | `composes` | outbound  |
+| intra-layer | `testing.testcoveragetarget.version-timeline`                             | `composes` | outbound  |
+| intra-layer | `testing.testcoveragetarget.workspace-switcher-dialog`                    | `composes` | outbound  |
+| intra-layer | `testing.testcoveragetarget.yield-to-paint`                               | `composes` | outbound  |
 
 ### AdjacencyMatrix View {#adjacencymatrix-view}
 
@@ -38242,6 +38262,74 @@ Playwright spec tests/graph-callbacks.spec.ts: GraphCanvas reports a node's coll
 | intra-layer | `testing.testcasesketch.graph-canvas-on-toggle-collapse-graph-collapse-control-is-operable-from-the-keyboard`                         | `composes`   | outbound  |
 | intra-layer | `testing.testcasesketch.graph-canvas-on-toggle-collapse-graph-collapse-control-reports-the-node-id-and-the-caller-collapses-93d1251e` | `composes`   | outbound  |
 | intra-layer | `testing.testcasesketch.graph-canvas-on-toggle-collapse-shiftenter-on-a-focused-custom-rendered-node-reports-it-plain-enter-70e94185` | `composes`   | outbound  |
+
+### Compound Graph With Cards And Wrapped Labels {#compound-graph-with-cards-and-wrapped-labels}
+
+**ID**: `testing.testcoveragetarget.compound-graph-with-cards-and-wrapped-labels`
+
+**Type**: `testcoveragetarget`
+
+DOM-geometry coverage of the 0.19.0 demo: four levels of compound nesting, titled cards and wrapped edge labels; no node, label or group overlap, and edges attached to their cards.
+
+#### Attributes
+
+| Name       | Value        |
+| ---------- | ------------ |
+| priority   | medium       |
+| targetType | ui-component |
+
+#### Relationships
+
+| Type        | Related Element                                       | Predicate  | Direction |
+| ----------- | ----------------------------------------------------- | ---------- | --------- |
+| inter-layer | `ux.librarycomponent.graph-canvas-ux`                 | `covers`   | outbound  |
+| inter-layer | `ux.librarycomponent.graph-node-card`                 | `covers`   | outbound  |
+| intra-layer | `testing.testcoveragemodel.heimdall-ui-test-coverage` | `composes` | inbound   |
+
+### Compound Layout Algorithm {#compound-layout-algorithm}
+
+**ID**: `testing.testcoveragetarget.compound-layout-algorithm`
+
+**Type**: `testcoveragetarget`
+
+Vitest unit test src/utils/compoundLayout.test.ts.
+
+#### Attributes
+
+| Name       | Value   |
+| ---------- | ------- |
+| targetType | library |
+
+#### Relationships
+
+| Type        | Related Element                                                 | Predicate  | Direction |
+| ----------- | --------------------------------------------------------------- | ---------- | --------- |
+| inter-layer | `application.applicationservice.compound-layout`                | `covers`   | outbound  |
+| inter-layer | `application.applicationservice.graph-layout-engine-service`    | `covers`   | outbound  |
+| intra-layer | `testing.testcoveragemodel.heimdall-graph-layout-test-coverage` | `composes` | inbound   |
+| intra-layer | `testing.testcoveragemodel.heimdall-ui-test-coverage`           | `composes` | inbound   |
+
+### Compound Layout (Browser) {#compound-layout-browser}
+
+**ID**: `testing.testcoveragetarget.compound-layout-browser`
+
+**Type**: `testcoveragetarget`
+
+Playwright spec tests/compound-layout.spec.ts.
+
+#### Attributes
+
+| Name       | Value        |
+| ---------- | ------------ |
+| targetType | ui-component |
+
+#### Relationships
+
+| Type        | Related Element                                       | Predicate  | Direction |
+| ----------- | ----------------------------------------------------- | ---------- | --------- |
+| inter-layer | `application.applicationservice.compound-layout`      | `covers`   | outbound  |
+| inter-layer | `ux.librarycomponent.graph-canvas-ux`                 | `covers`   | outbound  |
+| intra-layer | `testing.testcoveragemodel.heimdall-ui-test-coverage` | `composes` | inbound   |
 
 ### Dark-Canvas Semantic Tokens {#dark-canvas-semantic-tokens}
 
@@ -38851,34 +38939,35 @@ Playwright spec tests/galaxy-layout-collapse.spec.ts.
 
 #### Relationships
 
-| Type        | Related Element                                                                                                                       | Predicate  | Direction |
-| ----------- | ------------------------------------------------------------------------------------------------------------------------------------- | ---------- | --------- |
-| inter-layer | `ux.librarycomponent.badge`                                                                                                           | `covers`   | outbound  |
-| inter-layer | `ux.librarycomponent.graph-canvas-ux`                                                                                                 | `covers`   | outbound  |
-| inter-layer | `ux.librarycomponent.graph-collapse-control-ux`                                                                                       | `covers`   | outbound  |
-| inter-layer | `ux.librarycomponent.graph-node-ux`                                                                                                   | `covers`   | outbound  |
-| inter-layer | `ux.librarycomponent.topology-node`                                                                                                   | `covers`   | outbound  |
-| intra-layer | `testing.testcoveragemodel.heimdall-graph-layout-test-coverage`                                                                       | `composes` | inbound   |
-| intra-layer | `testing.testcoveragemodel.heimdall-ui-test-coverage`                                                                                 | `composes` | inbound   |
-| intra-layer | `testing.testcasesketch.integration-galaxy-layout-collapse-expand-cards-mode-renders-without-overlaps-after-collapse`                 | `composes` | outbound  |
-| intra-layer | `testing.testcasesketch.integration-galaxy-layout-collapse-expand-collapse-maintains-zero-overlap-guarantee-for-galaxy-f1dd0343`      | `composes` | outbound  |
-| intra-layer | `testing.testcasesketch.integration-galaxy-layout-collapse-expand-collapse-toggle-is-visible-and-functional-for-parent-nodes`         | `composes` | outbound  |
-| intra-layer | `testing.testcasesketch.integration-galaxy-layout-collapse-expand-collapsing-a-node-hides-its-structural-descendants-and-113521f3`    | `composes` | outbound  |
-| intra-layer | `testing.testcasesketch.integration-galaxy-layout-collapse-expand-edges-connected-to-collapsed-subtree-are-not-rendered`              | `composes` | outbound  |
-| intra-layer | `testing.testcasesketch.integration-galaxy-layout-collapse-expand-expand-after-collapse-maintains-zero-overlap-guarantee`             | `composes` | outbound  |
-| intra-layer | `testing.testcasesketch.integration-galaxy-layout-collapse-expand-expanding-a-collapsed-node-restores-its-structural-e8c5dd9e`        | `composes` | outbound  |
-| intra-layer | `testing.testcasesketch.integration-galaxy-layout-collapse-expand-galaxy-layout-collapse-visual-snapshot`                             | `composes` | outbound  |
-| intra-layer | `testing.testcasesketch.integration-galaxy-layout-collapse-expand-galaxy-layout-collapse-works-in-dark-mode`                          | `composes` | outbound  |
-| intra-layer | `testing.testcasesketch.integration-galaxy-layout-collapse-expand-galaxy-layout-expand-visual-snapshot`                               | `composes` | outbound  |
-| intra-layer | `testing.testcasesketch.integration-galaxy-layout-collapse-expand-hidden-badge-shows-correct-descendant-count`                        | `composes` | outbound  |
-| intra-layer | `testing.testcasesketch.integration-galaxy-layout-collapse-expand-inline-chevron-icon-points-right-when-collapsed-and-down-ace90c94`  | `composes` | outbound  |
-| intra-layer | `testing.testcasesketch.integration-galaxy-layout-collapse-expand-inline-collapse-toggle-has-correct-aria-expanded-and-aria-73cde9e1` | `composes` | outbound  |
-| intra-layer | `testing.testcasesketch.integration-galaxy-layout-collapse-expand-inline-collapse-toggle-updates-aria-expanded-and-aria-80bf398c`     | `composes` | outbound  |
-| intra-layer | `testing.testcasesketch.integration-galaxy-layout-collapse-expand-inline-hidden-badge-displays-with-correct-count-when-5959e4e8`      | `composes` | outbound  |
-| intra-layer | `testing.testcasesketch.integration-galaxy-layout-collapse-expand-multiple-collapses-maintain-zero-overlap-guarantee`                 | `composes` | outbound  |
-| intra-layer | `testing.testcasesketch.integration-galaxy-layout-collapse-expand-nodes-without-structural-children-render-no-collapse-b051d33e`      | `composes` | outbound  |
-| intra-layer | `testing.testcasesketch.integration-galaxy-layout-collapse-expand-renders-every-node-with-no-overlapping-bounding-boxes`              | `composes` | outbound  |
-| intra-layer | `testing.testcasesketch.integration-galaxy-layout-collapse-expand-restored-features-work-in-dark-canvas-mode`                         | `composes` | outbound  |
+| Type        | Related Element                                                                                                                       | Predicate    | Direction |
+| ----------- | ------------------------------------------------------------------------------------------------------------------------------------- | ------------ | --------- |
+| inter-layer | `ux.librarycomponent.badge`                                                                                                           | `covers`     | outbound  |
+| inter-layer | `ux.librarycomponent.graph-canvas-ux`                                                                                                 | `covers`     | outbound  |
+| inter-layer | `ux.librarycomponent.graph-collapse-control-ux`                                                                                       | `covers`     | outbound  |
+| inter-layer | `ux.librarycomponent.graph-node-ux`                                                                                                   | `covers`     | outbound  |
+| inter-layer | `ux.librarycomponent.topology-node`                                                                                                   | `covers`     | outbound  |
+| intra-layer | `testing.coveragegap.collapse-toggle-callback-has-no-test`                                                                            | `references` | inbound   |
+| intra-layer | `testing.testcoveragemodel.heimdall-graph-layout-test-coverage`                                                                       | `composes`   | inbound   |
+| intra-layer | `testing.testcoveragemodel.heimdall-ui-test-coverage`                                                                                 | `composes`   | inbound   |
+| intra-layer | `testing.testcasesketch.integration-galaxy-layout-collapse-expand-cards-mode-renders-without-overlaps-after-collapse`                 | `composes`   | outbound  |
+| intra-layer | `testing.testcasesketch.integration-galaxy-layout-collapse-expand-collapse-maintains-zero-overlap-guarantee-for-galaxy-f1dd0343`      | `composes`   | outbound  |
+| intra-layer | `testing.testcasesketch.integration-galaxy-layout-collapse-expand-collapse-toggle-is-visible-and-functional-for-parent-nodes`         | `composes`   | outbound  |
+| intra-layer | `testing.testcasesketch.integration-galaxy-layout-collapse-expand-collapsing-a-node-hides-its-structural-descendants-and-113521f3`    | `composes`   | outbound  |
+| intra-layer | `testing.testcasesketch.integration-galaxy-layout-collapse-expand-edges-connected-to-collapsed-subtree-are-not-rendered`              | `composes`   | outbound  |
+| intra-layer | `testing.testcasesketch.integration-galaxy-layout-collapse-expand-expand-after-collapse-maintains-zero-overlap-guarantee`             | `composes`   | outbound  |
+| intra-layer | `testing.testcasesketch.integration-galaxy-layout-collapse-expand-expanding-a-collapsed-node-restores-its-structural-e8c5dd9e`        | `composes`   | outbound  |
+| intra-layer | `testing.testcasesketch.integration-galaxy-layout-collapse-expand-galaxy-layout-collapse-visual-snapshot`                             | `composes`   | outbound  |
+| intra-layer | `testing.testcasesketch.integration-galaxy-layout-collapse-expand-galaxy-layout-collapse-works-in-dark-mode`                          | `composes`   | outbound  |
+| intra-layer | `testing.testcasesketch.integration-galaxy-layout-collapse-expand-galaxy-layout-expand-visual-snapshot`                               | `composes`   | outbound  |
+| intra-layer | `testing.testcasesketch.integration-galaxy-layout-collapse-expand-hidden-badge-shows-correct-descendant-count`                        | `composes`   | outbound  |
+| intra-layer | `testing.testcasesketch.integration-galaxy-layout-collapse-expand-inline-chevron-icon-points-right-when-collapsed-and-down-ace90c94`  | `composes`   | outbound  |
+| intra-layer | `testing.testcasesketch.integration-galaxy-layout-collapse-expand-inline-collapse-toggle-has-correct-aria-expanded-and-aria-73cde9e1` | `composes`   | outbound  |
+| intra-layer | `testing.testcasesketch.integration-galaxy-layout-collapse-expand-inline-collapse-toggle-updates-aria-expanded-and-aria-80bf398c`     | `composes`   | outbound  |
+| intra-layer | `testing.testcasesketch.integration-galaxy-layout-collapse-expand-inline-hidden-badge-displays-with-correct-count-when-5959e4e8`      | `composes`   | outbound  |
+| intra-layer | `testing.testcasesketch.integration-galaxy-layout-collapse-expand-multiple-collapses-maintain-zero-overlap-guarantee`                 | `composes`   | outbound  |
+| intra-layer | `testing.testcasesketch.integration-galaxy-layout-collapse-expand-nodes-without-structural-children-render-no-collapse-b051d33e`      | `composes`   | outbound  |
+| intra-layer | `testing.testcasesketch.integration-galaxy-layout-collapse-expand-renders-every-node-with-no-overlapping-bounding-boxes`              | `composes`   | outbound  |
+| intra-layer | `testing.testcasesketch.integration-galaxy-layout-collapse-expand-restored-features-work-in-dark-canvas-mode`                         | `composes`   | outbound  |
 
 ### Galaxy Live Drag {#galaxy-live-drag}
 
@@ -39301,124 +39390,125 @@ Integration coverage for GraphCanvas: fit-view/viewport controls, tooltips/popov
 
 #### Relationships
 
-| Type        | Related Element                                                                                                                       | Predicate  | Direction |
-| ----------- | ------------------------------------------------------------------------------------------------------------------------------------- | ---------- | --------- |
-| inter-layer | `application.applicationservice.force-layout`                                                                                         | `covers`   | outbound  |
-| inter-layer | `application.applicationservice.galaxy-layout`                                                                                        | `covers`   | outbound  |
-| inter-layer | `business.businessprocess.render-graph-from-domain-data-to-interactive-view`                                                          | `covers`   | outbound  |
-| inter-layer | `product.feature.node-and-edge-tooltips-and-popovers`                                                                                 | `covers`   | outbound  |
-| inter-layer | `ux.librarycomponent.graph-canvas-ux`                                                                                                 | `covers`   | outbound  |
-| inter-layer | `ux.librarycomponent.graph-edge-inspector-ux`                                                                                         | `covers`   | outbound  |
-| inter-layer | `ux.librarycomponent.graph-edge-shape-ux`                                                                                             | `covers`   | outbound  |
-| inter-layer | `ux.librarycomponent.graph-edge-ux`                                                                                                   | `covers`   | outbound  |
-| inter-layer | `ux.librarycomponent.graph-inspector-ux`                                                                                              | `covers`   | outbound  |
-| inter-layer | `ux.librarycomponent.graph-node-ux`                                                                                                   | `covers`   | outbound  |
-| inter-layer | `ux.librarycomponent.graph-toolbar-ux`                                                                                                | `covers`   | outbound  |
-| inter-layer | `ux.librarycomponent.tooltip`                                                                                                         | `covers`   | outbound  |
-| inter-layer | `ux.librarycomponent.topology-node`                                                                                                   | `covers`   | outbound  |
-| intra-layer | `testing.testcoveragemodel.heimdall-graph-layout-test-coverage`                                                                       | `composes` | inbound   |
-| intra-layer | `testing.coveragerequirement.every-canvas-control-and-overlay-exercised`                                                              | `composes` | outbound  |
-| intra-layer | `testing.testcasesketch.clustered-view-bubble-packing-integration`                                                                    | `composes` | outbound  |
-| intra-layer | `testing.testcasesketch.integration-galaxy-layout-lab-poc-dataset-stress-test-renders-every-node-with-no-overlapping-7d5e01b7`        | `composes` | outbound  |
-| intra-layer | `testing.testcasesketch.integration-graph-canvas-components-a-background-pan-drag-does-not-deselect-the-node-or-close-the-de0bc2ee`   | `composes` | outbound  |
-| intra-layer | `testing.testcasesketch.integration-graph-canvas-components-a-drag-interrupted-by-pointercancel-does-not-swallow-the-next-7e328c5a`   | `composes` | outbound  |
-| intra-layer | `testing.testcasesketch.integration-graph-canvas-components-a-label-with-no-clear-spot-hides-during-the-drag-stays-hidden-82a8c24a`   | `composes` | outbound  |
-| intra-layer | `testing.testcasesketch.integration-graph-canvas-components-a-real-drag-does-not-also-fire-node-selection`                            | `composes` | outbound  |
-| intra-layer | `testing.testcasesketch.integration-graph-canvas-components-bus-view-edge-anchors-curvature-anchored-edges-enter-the-target-d19b337f` | `composes` | outbound  |
-| intra-layer | `testing.testcasesketch.integration-graph-canvas-components-bus-view-edge-anchors-curvature-anchored-edges-exit-the-source-45f0fc49`  | `composes` | outbound  |
-| intra-layer | `testing.testcasesketch.integration-graph-canvas-components-bus-view-edge-anchors-curvature-bus-view-visual-snapshot`                 | `composes` | outbound  |
-| intra-layer | `testing.testcasesketch.integration-graph-canvas-components-bus-view-edge-anchors-curvature-bus-view-visual-snapshot-in-6c3f29d7`     | `composes` | outbound  |
-| intra-layer | `testing.testcasesketch.integration-graph-canvas-components-bus-view-edge-anchors-curvature-labeled-anchored-edge-places-ac778be6`    | `composes` | outbound  |
-| intra-layer | `testing.testcasesketch.integration-graph-canvas-components-bus-view-edge-anchors-curvature-mixed-anchors-pin-only-the-e4bade07`      | `composes` | outbound  |
-| intra-layer | `testing.testcasesketch.integration-graph-canvas-components-bus-view-edge-anchors-curvature-two-edges-between-the-same-node-0c36bb99` | `composes` | outbound  |
-| intra-layer | `testing.testcasesketch.integration-graph-canvas-components-canvas-background-grid-is-visible`                                        | `composes` | outbound  |
-| intra-layer | `testing.testcasesketch.integration-graph-canvas-components-clicking-an-edge-label-selects-the-same-edge-as-clicking-its-b5f85cd9`    | `composes` | outbound  |
-| intra-layer | `testing.testcasesketch.integration-graph-canvas-components-clicking-an-edge-line-selects-it-and-shows-the-source-edge-e4988ded`      | `composes` | outbound  |
-| intra-layer | `testing.testcasesketch.integration-graph-canvas-components-clicking-the-canvas-background-deselects-the-node-and-closes-f3ef1ad7`    | `composes` | outbound  |
-| intra-layer | `testing.testcasesketch.integration-graph-canvas-components-clustered-view-bubble-packing-layoutforce-clustered-clustered-aefe75c3`   | `composes` | outbound  |
-| intra-layer | `testing.testcasesketch.integration-graph-canvas-components-clustered-view-bubble-packing-layoutforce-clustered-clustered-bced0dcf`   | `composes` | outbound  |
-| intra-layer | `testing.testcasesketch.integration-graph-canvas-components-clustered-view-bubble-packing-layoutforce-clustered-the-two-44d0f9bb`     | `composes` | outbound  |
-| intra-layer | `testing.testcasesketch.integration-graph-canvas-components-detail-drawer-is-hidden-until-a-node-is-selected`                         | `composes` | outbound  |
-| intra-layer | `testing.testcasesketch.integration-graph-canvas-components-draggablefalse-disables-node-dragging-without-affecting-click-5f75a55a`   | `composes` | outbound  |
-| intra-layer | `testing.testcasesketch.integration-graph-canvas-components-fit-view-and-viewport-controls-fit-view-demo-visual-snapshot`             | `composes` | outbound  |
-| intra-layer | `testing.testcasesketch.integration-graph-canvas-components-fit-view-and-viewport-controls-fit-zoom-is-clamped-within-min-e4b3ba3c`   | `composes` | outbound  |
-| intra-layer | `testing.testcasesketch.integration-graph-canvas-components-fit-view-and-viewport-controls-fits-the-full-node-bounding-box-fa8341e3`  | `composes` | outbound  |
-| intra-layer | `testing.testcasesketch.integration-graph-canvas-components-fit-view-and-viewport-controls-set-pan-changes-only-pan-leaving-68cd0b41` | `composes` | outbound  |
-| intra-layer | `testing.testcasesketch.integration-graph-canvas-components-fit-view-and-viewport-controls-set-zoom-changes-only-zoom-dcd71cbb`       | `composes` | outbound  |
-| intra-layer | `testing.testcasesketch.integration-graph-canvas-components-fit-view-and-viewport-controls-zoom-to-fit-recomputes-and-0d70e48a`       | `composes` | outbound  |
-| intra-layer | `testing.testcasesketch.integration-graph-canvas-components-galaxy-view-layout-relations-an-orphan-node-renders-on-its-own-e58606d6`  | `composes` | outbound  |
-| intra-layer | `testing.testcasesketch.integration-graph-canvas-components-galaxy-view-layout-relations-aspect-ratio-aware-layout-ca3d390e`          | `composes` | outbound  |
-| intra-layer | `testing.testcasesketch.integration-graph-canvas-components-galaxy-view-layout-relations-aspect-ratio-aware-layout-live-dde0e8ae`     | `composes` | outbound  |
-| intra-layer | `testing.testcasesketch.integration-graph-canvas-components-galaxy-view-layout-relations-aspect-ratio-aware-layout-locking-a28e4430`  | `composes` | outbound  |
-| intra-layer | `testing.testcasesketch.integration-graph-canvas-components-galaxy-view-layout-relations-aspect-ratio-aware-layout-the-ab54c9a4`      | `composes` | outbound  |
-| intra-layer | `testing.testcasesketch.integration-graph-canvas-components-galaxy-view-layout-relations-cards-mode-renders-substantial-13266211`     | `composes` | outbound  |
-| intra-layer | `testing.testcasesketch.integration-graph-canvas-components-galaxy-view-layout-relations-cards-mode-supports-collapse-cc94f7f2`       | `composes` | outbound  |
-| intra-layer | `testing.testcasesketch.integration-graph-canvas-components-galaxy-view-layout-relations-collapse-toggle-is-keyboard-9005fd41`        | `composes` | outbound  |
-| intra-layer | `testing.testcasesketch.integration-graph-canvas-components-galaxy-view-layout-relations-galaxy-view-cards-mode-visual-688b79b5`      | `composes` | outbound  |
-| intra-layer | `testing.testcasesketch.integration-graph-canvas-components-galaxy-view-layout-relations-galaxy-view-visual-snapshot`                 | `composes` | outbound  |
-| intra-layer | `testing.testcasesketch.integration-graph-canvas-components-galaxy-view-layout-relations-galaxy-view-visual-snapshot-in-254c6b51`     | `composes` | outbound  |
-| intra-layer | `testing.testcasesketch.integration-graph-canvas-components-galaxy-view-layout-relations-hovering-a-node-reveals-its-hidden-3533bd52` | `composes` | outbound  |
-| intra-layer | `testing.testcasesketch.integration-graph-canvas-components-galaxy-view-layout-relations-hovering-any-body-shows-its-orbit-378f0ade`  | `composes` | outbound  |
-| intra-layer | `testing.testcasesketch.integration-graph-canvas-components-galaxy-view-layout-relations-live-simulation-the-simulation-5a5e51f9`     | `composes` | outbound  |
-| intra-layer | `testing.testcasesketch.integration-graph-canvas-components-galaxy-view-layout-relations-nodes-without-structural-children-83a54773`  | `composes` | outbound  |
-| intra-layer | `testing.testcasesketch.integration-graph-canvas-components-galaxy-view-layout-relations-non-structural-edges-are-hidden-by-b07587b4` | `composes` | outbound  |
-| intra-layer | `testing.testcasesketch.integration-graph-canvas-components-galaxy-view-layout-relations-show-all-relations-renders-every-7f4962cb`   | `composes` | outbound  |
-| intra-layer | `testing.testcasesketch.integration-graph-canvas-components-galaxy-view-layout-relations-structural-edges-render-at-full-5c023c68`    | `composes` | outbound  |
-| intra-layer | `testing.testcasesketch.integration-graph-canvas-components-galaxy-view-layout-relations-toolbar-zoom-in-out-buttons-anchor-e1575089` | `composes` | outbound  |
-| intra-layer | `testing.testcasesketch.integration-graph-canvas-components-graph-canvas-panning-works-on-mouse-drag`                                 | `composes` | outbound  |
-| intra-layer | `testing.testcasesketch.integration-graph-canvas-components-graph-canvas-renders-with-nodes`                                          | `composes` | outbound  |
-| intra-layer | `testing.testcasesketch.integration-graph-canvas-components-graph-canvas-zoom-works-with-scroll`                                      | `composes` | outbound  |
-| intra-layer | `testing.testcasesketch.integration-graph-canvas-components-graph-edge-opacity-applies-to-the-line-and-marker-not-the-label-ae6018a2` | `composes` | outbound  |
-| intra-layer | `testing.testcasesketch.integration-graph-canvas-components-graph-edge-renders-with-correct-path`                                     | `composes` | outbound  |
-| intra-layer | `testing.testcasesketch.integration-graph-canvas-components-graph-edge-stroke-dash-overrides-variant-based-dashing`                   | `composes` | outbound  |
-| intra-layer | `testing.testcasesketch.integration-graph-canvas-components-graph-edge-weight-maps-to-stroke-width-via-the-sqrt-curve`                | `composes` | outbound  |
-| intra-layer | `testing.testcasesketch.integration-graph-canvas-components-graph-inspector-shows-node-metadata`                                      | `composes` | outbound  |
-| intra-layer | `testing.testcasesketch.integration-graph-canvas-components-graph-inspector-shows-relationships`                                      | `composes` | outbound  |
-| intra-layer | `testing.testcasesketch.integration-graph-canvas-components-graph-node-domain-color-is-applied-correctly`                             | `composes` | outbound  |
-| intra-layer | `testing.testcasesketch.integration-graph-canvas-components-graph-node-selection-applies-selected-state`                              | `composes` | outbound  |
-| intra-layer | `testing.testcasesketch.integration-graph-canvas-components-graph-nodes-are-positioned-correctly`                                     | `composes` | outbound  |
-| intra-layer | `testing.testcasesketch.integration-graph-canvas-components-hover-state-cleanup-on-edge-hover-fires-with-undefined-when-a-b8d380eb`   | `composes` | outbound  |
-| intra-layer | `testing.testcasesketch.integration-graph-canvas-components-hover-state-cleanup-on-node-hover-fires-with-undefined-when-a-bd987714`   | `composes` | outbound  |
-| intra-layer | `testing.testcasesketch.integration-graph-canvas-components-node-edge-tooltips-aria-describedby-is-present-only-while-9e2e4afa`       | `composes` | outbound  |
-| intra-layer | `testing.testcasesketch.integration-graph-canvas-components-node-edge-tooltips-edge-tooltip-aria-describedby-points-to-c0879e90`      | `composes` | outbound  |
-| intra-layer | `testing.testcasesketch.integration-graph-canvas-components-node-edge-tooltips-edge-tooltip-shows-content-near-the-hovered-0a4d2cf4`  | `composes` | outbound  |
-| intra-layer | `testing.testcasesketch.integration-graph-canvas-components-node-edge-tooltips-node-tooltip-aria-describedby-points-to-3c57563c`      | `composes` | outbound  |
-| intra-layer | `testing.testcasesketch.integration-graph-canvas-components-node-edge-tooltips-node-tooltip-shows-content-near-the-hovered-9c851af1`  | `composes` | outbound  |
-| intra-layer | `testing.testcasesketch.integration-graph-canvas-components-node-edge-tooltips-only-one-tooltip-renders-at-a-time`                    | `composes` | outbound  |
-| intra-layer | `testing.testcasesketch.integration-graph-canvas-components-node-edge-tooltips-tooltip-position-tracks-pan-and-zoom-while-41225bd2`   | `composes` | outbound  |
-| intra-layer | `testing.testcasesketch.integration-graph-canvas-components-node-selection-persists-across-canvas-interactions`                       | `composes` | outbound  |
-| intra-layer | `testing.testcasesketch.integration-graph-canvas-components-render-edge-custom-callback-custom-render-edge-angle-indicator-e136f2f1`  | `composes` | outbound  |
-| intra-layer | `testing.testcasesketch.integration-graph-canvas-components-render-edge-custom-callback-custom-render-edge-receives-correct-eb860c63` | `composes` | outbound  |
-| intra-layer | `testing.testcasesketch.integration-graph-canvas-components-render-edge-custom-callback-custom-render-edge-renders-hovered-3dbb875a`  | `composes` | outbound  |
-| intra-layer | `testing.testcasesketch.integration-graph-canvas-components-render-edge-custom-callback-custom-render-edge-renders-svg-024b58c2`      | `composes` | outbound  |
-| intra-layer | `testing.testcasesketch.integration-graph-canvas-components-render-edge-custom-callback-hit-target-remains-interactive-with-5707e066` | `composes` | outbound  |
-| intra-layer | `testing.testcasesketch.integration-graph-canvas-components-selecting-a-different-edge-deselects-the-previous-one`                    | `composes` | outbound  |
-| intra-layer | `testing.testcasesketch.integration-graph-canvas-components-selecting-a-node-clears-any-selected-edge`                                | `composes` | outbound  |
-| intra-layer | `testing.testcasesketch.integration-graph-canvas-components-the-toolbar-fullscreen-button-toggles-the-canvas-into-and-out-eb2b5938`   | `composes` | outbound  |
-| intra-layer | `testing.testcasesketch.integration-graph-canvas-components-the-toolbar-live-simulation-button-only-appears-for-0dc4810c`             | `composes` | outbound  |
-| intra-layer | `testing.testcasesketch.integration-graph-canvas-components-toggling-draggable-off-mid-drag-leaves-the-node-in-a-normal-c909b1b1`     | `composes` | outbound  |
-| intra-layer | `testing.testcasesketch.integration-graph-canvas-components-topology-node-displays-status-dot`                                        | `composes` | outbound  |
-| intra-layer | `testing.testcasesketch.integration-graph-canvas-components-topology-node-renders-in-topology-view`                                   | `composes` | outbound  |
-| intra-layer | `testing.testcasesketch.integration-graph-canvas-components-topology-node-status-variants-dark-canvas-topology-node-error-4c733023`   | `composes` | outbound  |
-| intra-layer | `testing.testcasesketch.integration-graph-canvas-components-topology-node-status-variants-dark-canvas-topology-node-idle-11c8bc05`    | `composes` | outbound  |
-| intra-layer | `testing.testcasesketch.integration-graph-canvas-components-topology-node-status-variants-dark-canvas-topology-node-ok-3c0d2ecf`      | `composes` | outbound  |
-| intra-layer | `testing.testcasesketch.integration-graph-canvas-components-topology-node-status-variants-dark-canvas-topology-node-warning-6eae66a1` | `composes` | outbound  |
-| intra-layer | `testing.testcasesketch.integration-graph-canvas-components-topology-node-status-variants-topology-node-error-status-visual-fb593623` | `composes` | outbound  |
-| intra-layer | `testing.testcasesketch.integration-graph-canvas-components-topology-node-status-variants-topology-node-idle-status-visual-89b71e24`  | `composes` | outbound  |
-| intra-layer | `testing.testcasesketch.integration-graph-canvas-components-topology-node-status-variants-topology-node-ok-status-visual-9c21eca8`    | `composes` | outbound  |
-| intra-layer | `testing.testcasesketch.integration-graph-canvas-components-topology-node-status-variants-topology-node-warning-status-99080e1d`      | `composes` | outbound  |
-| intra-layer | `testing.testcasesketch.integration-graph-canvas-components-visual-regression-dark-canvas-graph-canvas-with-nodes-visual-78db1273`    | `composes` | outbound  |
-| intra-layer | `testing.testcasesketch.integration-graph-canvas-components-visual-regression-dark-canvas-graph-edge-component-visual-b07d6085`       | `composes` | outbound  |
-| intra-layer | `testing.testcasesketch.integration-graph-canvas-components-visual-regression-dark-canvas-graph-inspector-panel-visual-c23e69c7`      | `composes` | outbound  |
-| intra-layer | `testing.testcasesketch.integration-graph-canvas-components-visual-regression-dark-canvas-graph-node-component-visual-efdbe45d`       | `composes` | outbound  |
-| intra-layer | `testing.testcasesketch.integration-graph-canvas-components-visual-regression-dark-canvas-node-hover-border-color-still-78a99130`     | `composes` | outbound  |
-| intra-layer | `testing.testcasesketch.integration-graph-canvas-components-visual-regression-dark-canvas-node-selected-border-color-still-ed12ae0a`  | `composes` | outbound  |
-| intra-layer | `testing.testcasesketch.integration-graph-canvas-components-visual-regression-dark-canvas-weighted-graph-edge-visual-30c6fdf8`        | `composes` | outbound  |
-| intra-layer | `testing.testcasesketch.integration-graph-canvas-components-visual-regression-light-canvas-graph-canvas-with-nodes-visual-ccdfa533`   | `composes` | outbound  |
-| intra-layer | `testing.testcasesketch.integration-graph-canvas-components-visual-regression-light-canvas-graph-edge-component-visual-0aa182d4`      | `composes` | outbound  |
-| intra-layer | `testing.testcasesketch.integration-graph-canvas-components-visual-regression-light-canvas-graph-inspector-panel-visual-fe3bddeb`     | `composes` | outbound  |
-| intra-layer | `testing.testcasesketch.integration-graph-canvas-components-visual-regression-light-canvas-graph-node-component-visual-80b2a66a`      | `composes` | outbound  |
-| intra-layer | `testing.testcasesketch.integration-graph-canvas-components-visual-regression-light-canvas-weighted-graph-edge-visual-4beebb99`       | `composes` | outbound  |
+| Type        | Related Element                                                                                                                       | Predicate    | Direction |
+| ----------- | ------------------------------------------------------------------------------------------------------------------------------------- | ------------ | --------- |
+| inter-layer | `application.applicationservice.force-layout`                                                                                         | `covers`     | outbound  |
+| inter-layer | `application.applicationservice.galaxy-layout`                                                                                        | `covers`     | outbound  |
+| inter-layer | `business.businessprocess.render-graph-from-domain-data-to-interactive-view`                                                          | `covers`     | outbound  |
+| inter-layer | `product.feature.node-and-edge-tooltips-and-popovers`                                                                                 | `covers`     | outbound  |
+| inter-layer | `ux.librarycomponent.graph-canvas-ux`                                                                                                 | `covers`     | outbound  |
+| inter-layer | `ux.librarycomponent.graph-edge-inspector-ux`                                                                                         | `covers`     | outbound  |
+| inter-layer | `ux.librarycomponent.graph-edge-shape-ux`                                                                                             | `covers`     | outbound  |
+| inter-layer | `ux.librarycomponent.graph-edge-ux`                                                                                                   | `covers`     | outbound  |
+| inter-layer | `ux.librarycomponent.graph-inspector-ux`                                                                                              | `covers`     | outbound  |
+| inter-layer | `ux.librarycomponent.graph-node-ux`                                                                                                   | `covers`     | outbound  |
+| inter-layer | `ux.librarycomponent.graph-toolbar-ux`                                                                                                | `covers`     | outbound  |
+| inter-layer | `ux.librarycomponent.tooltip`                                                                                                         | `covers`     | outbound  |
+| inter-layer | `ux.librarycomponent.topology-node`                                                                                                   | `covers`     | outbound  |
+| intra-layer | `testing.coveragegap.background-click-has-no-test`                                                                                    | `references` | inbound   |
+| intra-layer | `testing.testcoveragemodel.heimdall-graph-layout-test-coverage`                                                                       | `composes`   | inbound   |
+| intra-layer | `testing.coveragerequirement.every-canvas-control-and-overlay-exercised`                                                              | `composes`   | outbound  |
+| intra-layer | `testing.testcasesketch.clustered-view-bubble-packing-integration`                                                                    | `composes`   | outbound  |
+| intra-layer | `testing.testcasesketch.integration-galaxy-layout-lab-poc-dataset-stress-test-renders-every-node-with-no-overlapping-7d5e01b7`        | `composes`   | outbound  |
+| intra-layer | `testing.testcasesketch.integration-graph-canvas-components-a-background-pan-drag-does-not-deselect-the-node-or-close-the-de0bc2ee`   | `composes`   | outbound  |
+| intra-layer | `testing.testcasesketch.integration-graph-canvas-components-a-drag-interrupted-by-pointercancel-does-not-swallow-the-next-7e328c5a`   | `composes`   | outbound  |
+| intra-layer | `testing.testcasesketch.integration-graph-canvas-components-a-label-with-no-clear-spot-hides-during-the-drag-stays-hidden-82a8c24a`   | `composes`   | outbound  |
+| intra-layer | `testing.testcasesketch.integration-graph-canvas-components-a-real-drag-does-not-also-fire-node-selection`                            | `composes`   | outbound  |
+| intra-layer | `testing.testcasesketch.integration-graph-canvas-components-bus-view-edge-anchors-curvature-anchored-edges-enter-the-target-d19b337f` | `composes`   | outbound  |
+| intra-layer | `testing.testcasesketch.integration-graph-canvas-components-bus-view-edge-anchors-curvature-anchored-edges-exit-the-source-45f0fc49`  | `composes`   | outbound  |
+| intra-layer | `testing.testcasesketch.integration-graph-canvas-components-bus-view-edge-anchors-curvature-bus-view-visual-snapshot`                 | `composes`   | outbound  |
+| intra-layer | `testing.testcasesketch.integration-graph-canvas-components-bus-view-edge-anchors-curvature-bus-view-visual-snapshot-in-6c3f29d7`     | `composes`   | outbound  |
+| intra-layer | `testing.testcasesketch.integration-graph-canvas-components-bus-view-edge-anchors-curvature-labeled-anchored-edge-places-ac778be6`    | `composes`   | outbound  |
+| intra-layer | `testing.testcasesketch.integration-graph-canvas-components-bus-view-edge-anchors-curvature-mixed-anchors-pin-only-the-e4bade07`      | `composes`   | outbound  |
+| intra-layer | `testing.testcasesketch.integration-graph-canvas-components-bus-view-edge-anchors-curvature-two-edges-between-the-same-node-0c36bb99` | `composes`   | outbound  |
+| intra-layer | `testing.testcasesketch.integration-graph-canvas-components-canvas-background-grid-is-visible`                                        | `composes`   | outbound  |
+| intra-layer | `testing.testcasesketch.integration-graph-canvas-components-clicking-an-edge-label-selects-the-same-edge-as-clicking-its-b5f85cd9`    | `composes`   | outbound  |
+| intra-layer | `testing.testcasesketch.integration-graph-canvas-components-clicking-an-edge-line-selects-it-and-shows-the-source-edge-e4988ded`      | `composes`   | outbound  |
+| intra-layer | `testing.testcasesketch.integration-graph-canvas-components-clicking-the-canvas-background-deselects-the-node-and-closes-f3ef1ad7`    | `composes`   | outbound  |
+| intra-layer | `testing.testcasesketch.integration-graph-canvas-components-clustered-view-bubble-packing-layoutforce-clustered-clustered-aefe75c3`   | `composes`   | outbound  |
+| intra-layer | `testing.testcasesketch.integration-graph-canvas-components-clustered-view-bubble-packing-layoutforce-clustered-clustered-bced0dcf`   | `composes`   | outbound  |
+| intra-layer | `testing.testcasesketch.integration-graph-canvas-components-clustered-view-bubble-packing-layoutforce-clustered-the-two-44d0f9bb`     | `composes`   | outbound  |
+| intra-layer | `testing.testcasesketch.integration-graph-canvas-components-detail-drawer-is-hidden-until-a-node-is-selected`                         | `composes`   | outbound  |
+| intra-layer | `testing.testcasesketch.integration-graph-canvas-components-draggablefalse-disables-node-dragging-without-affecting-click-5f75a55a`   | `composes`   | outbound  |
+| intra-layer | `testing.testcasesketch.integration-graph-canvas-components-fit-view-and-viewport-controls-fit-view-demo-visual-snapshot`             | `composes`   | outbound  |
+| intra-layer | `testing.testcasesketch.integration-graph-canvas-components-fit-view-and-viewport-controls-fit-zoom-is-clamped-within-min-e4b3ba3c`   | `composes`   | outbound  |
+| intra-layer | `testing.testcasesketch.integration-graph-canvas-components-fit-view-and-viewport-controls-fits-the-full-node-bounding-box-fa8341e3`  | `composes`   | outbound  |
+| intra-layer | `testing.testcasesketch.integration-graph-canvas-components-fit-view-and-viewport-controls-set-pan-changes-only-pan-leaving-68cd0b41` | `composes`   | outbound  |
+| intra-layer | `testing.testcasesketch.integration-graph-canvas-components-fit-view-and-viewport-controls-set-zoom-changes-only-zoom-dcd71cbb`       | `composes`   | outbound  |
+| intra-layer | `testing.testcasesketch.integration-graph-canvas-components-fit-view-and-viewport-controls-zoom-to-fit-recomputes-and-0d70e48a`       | `composes`   | outbound  |
+| intra-layer | `testing.testcasesketch.integration-graph-canvas-components-galaxy-view-layout-relations-an-orphan-node-renders-on-its-own-e58606d6`  | `composes`   | outbound  |
+| intra-layer | `testing.testcasesketch.integration-graph-canvas-components-galaxy-view-layout-relations-aspect-ratio-aware-layout-ca3d390e`          | `composes`   | outbound  |
+| intra-layer | `testing.testcasesketch.integration-graph-canvas-components-galaxy-view-layout-relations-aspect-ratio-aware-layout-live-dde0e8ae`     | `composes`   | outbound  |
+| intra-layer | `testing.testcasesketch.integration-graph-canvas-components-galaxy-view-layout-relations-aspect-ratio-aware-layout-locking-a28e4430`  | `composes`   | outbound  |
+| intra-layer | `testing.testcasesketch.integration-graph-canvas-components-galaxy-view-layout-relations-aspect-ratio-aware-layout-the-ab54c9a4`      | `composes`   | outbound  |
+| intra-layer | `testing.testcasesketch.integration-graph-canvas-components-galaxy-view-layout-relations-cards-mode-renders-substantial-13266211`     | `composes`   | outbound  |
+| intra-layer | `testing.testcasesketch.integration-graph-canvas-components-galaxy-view-layout-relations-cards-mode-supports-collapse-cc94f7f2`       | `composes`   | outbound  |
+| intra-layer | `testing.testcasesketch.integration-graph-canvas-components-galaxy-view-layout-relations-collapse-toggle-is-keyboard-9005fd41`        | `composes`   | outbound  |
+| intra-layer | `testing.testcasesketch.integration-graph-canvas-components-galaxy-view-layout-relations-galaxy-view-cards-mode-visual-688b79b5`      | `composes`   | outbound  |
+| intra-layer | `testing.testcasesketch.integration-graph-canvas-components-galaxy-view-layout-relations-galaxy-view-visual-snapshot`                 | `composes`   | outbound  |
+| intra-layer | `testing.testcasesketch.integration-graph-canvas-components-galaxy-view-layout-relations-galaxy-view-visual-snapshot-in-254c6b51`     | `composes`   | outbound  |
+| intra-layer | `testing.testcasesketch.integration-graph-canvas-components-galaxy-view-layout-relations-hovering-a-node-reveals-its-hidden-3533bd52` | `composes`   | outbound  |
+| intra-layer | `testing.testcasesketch.integration-graph-canvas-components-galaxy-view-layout-relations-hovering-any-body-shows-its-orbit-378f0ade`  | `composes`   | outbound  |
+| intra-layer | `testing.testcasesketch.integration-graph-canvas-components-galaxy-view-layout-relations-live-simulation-the-simulation-5a5e51f9`     | `composes`   | outbound  |
+| intra-layer | `testing.testcasesketch.integration-graph-canvas-components-galaxy-view-layout-relations-nodes-without-structural-children-83a54773`  | `composes`   | outbound  |
+| intra-layer | `testing.testcasesketch.integration-graph-canvas-components-galaxy-view-layout-relations-non-structural-edges-are-hidden-by-b07587b4` | `composes`   | outbound  |
+| intra-layer | `testing.testcasesketch.integration-graph-canvas-components-galaxy-view-layout-relations-show-all-relations-renders-every-7f4962cb`   | `composes`   | outbound  |
+| intra-layer | `testing.testcasesketch.integration-graph-canvas-components-galaxy-view-layout-relations-structural-edges-render-at-full-5c023c68`    | `composes`   | outbound  |
+| intra-layer | `testing.testcasesketch.integration-graph-canvas-components-galaxy-view-layout-relations-toolbar-zoom-in-out-buttons-anchor-e1575089` | `composes`   | outbound  |
+| intra-layer | `testing.testcasesketch.integration-graph-canvas-components-graph-canvas-panning-works-on-mouse-drag`                                 | `composes`   | outbound  |
+| intra-layer | `testing.testcasesketch.integration-graph-canvas-components-graph-canvas-renders-with-nodes`                                          | `composes`   | outbound  |
+| intra-layer | `testing.testcasesketch.integration-graph-canvas-components-graph-canvas-zoom-works-with-scroll`                                      | `composes`   | outbound  |
+| intra-layer | `testing.testcasesketch.integration-graph-canvas-components-graph-edge-opacity-applies-to-the-line-and-marker-not-the-label-ae6018a2` | `composes`   | outbound  |
+| intra-layer | `testing.testcasesketch.integration-graph-canvas-components-graph-edge-renders-with-correct-path`                                     | `composes`   | outbound  |
+| intra-layer | `testing.testcasesketch.integration-graph-canvas-components-graph-edge-stroke-dash-overrides-variant-based-dashing`                   | `composes`   | outbound  |
+| intra-layer | `testing.testcasesketch.integration-graph-canvas-components-graph-edge-weight-maps-to-stroke-width-via-the-sqrt-curve`                | `composes`   | outbound  |
+| intra-layer | `testing.testcasesketch.integration-graph-canvas-components-graph-inspector-shows-node-metadata`                                      | `composes`   | outbound  |
+| intra-layer | `testing.testcasesketch.integration-graph-canvas-components-graph-inspector-shows-relationships`                                      | `composes`   | outbound  |
+| intra-layer | `testing.testcasesketch.integration-graph-canvas-components-graph-node-domain-color-is-applied-correctly`                             | `composes`   | outbound  |
+| intra-layer | `testing.testcasesketch.integration-graph-canvas-components-graph-node-selection-applies-selected-state`                              | `composes`   | outbound  |
+| intra-layer | `testing.testcasesketch.integration-graph-canvas-components-graph-nodes-are-positioned-correctly`                                     | `composes`   | outbound  |
+| intra-layer | `testing.testcasesketch.integration-graph-canvas-components-hover-state-cleanup-on-edge-hover-fires-with-undefined-when-a-b8d380eb`   | `composes`   | outbound  |
+| intra-layer | `testing.testcasesketch.integration-graph-canvas-components-hover-state-cleanup-on-node-hover-fires-with-undefined-when-a-bd987714`   | `composes`   | outbound  |
+| intra-layer | `testing.testcasesketch.integration-graph-canvas-components-node-edge-tooltips-aria-describedby-is-present-only-while-9e2e4afa`       | `composes`   | outbound  |
+| intra-layer | `testing.testcasesketch.integration-graph-canvas-components-node-edge-tooltips-edge-tooltip-aria-describedby-points-to-c0879e90`      | `composes`   | outbound  |
+| intra-layer | `testing.testcasesketch.integration-graph-canvas-components-node-edge-tooltips-edge-tooltip-shows-content-near-the-hovered-0a4d2cf4`  | `composes`   | outbound  |
+| intra-layer | `testing.testcasesketch.integration-graph-canvas-components-node-edge-tooltips-node-tooltip-aria-describedby-points-to-3c57563c`      | `composes`   | outbound  |
+| intra-layer | `testing.testcasesketch.integration-graph-canvas-components-node-edge-tooltips-node-tooltip-shows-content-near-the-hovered-9c851af1`  | `composes`   | outbound  |
+| intra-layer | `testing.testcasesketch.integration-graph-canvas-components-node-edge-tooltips-only-one-tooltip-renders-at-a-time`                    | `composes`   | outbound  |
+| intra-layer | `testing.testcasesketch.integration-graph-canvas-components-node-edge-tooltips-tooltip-position-tracks-pan-and-zoom-while-41225bd2`   | `composes`   | outbound  |
+| intra-layer | `testing.testcasesketch.integration-graph-canvas-components-node-selection-persists-across-canvas-interactions`                       | `composes`   | outbound  |
+| intra-layer | `testing.testcasesketch.integration-graph-canvas-components-render-edge-custom-callback-custom-render-edge-angle-indicator-e136f2f1`  | `composes`   | outbound  |
+| intra-layer | `testing.testcasesketch.integration-graph-canvas-components-render-edge-custom-callback-custom-render-edge-receives-correct-eb860c63` | `composes`   | outbound  |
+| intra-layer | `testing.testcasesketch.integration-graph-canvas-components-render-edge-custom-callback-custom-render-edge-renders-hovered-3dbb875a`  | `composes`   | outbound  |
+| intra-layer | `testing.testcasesketch.integration-graph-canvas-components-render-edge-custom-callback-custom-render-edge-renders-svg-024b58c2`      | `composes`   | outbound  |
+| intra-layer | `testing.testcasesketch.integration-graph-canvas-components-render-edge-custom-callback-hit-target-remains-interactive-with-5707e066` | `composes`   | outbound  |
+| intra-layer | `testing.testcasesketch.integration-graph-canvas-components-selecting-a-different-edge-deselects-the-previous-one`                    | `composes`   | outbound  |
+| intra-layer | `testing.testcasesketch.integration-graph-canvas-components-selecting-a-node-clears-any-selected-edge`                                | `composes`   | outbound  |
+| intra-layer | `testing.testcasesketch.integration-graph-canvas-components-the-toolbar-fullscreen-button-toggles-the-canvas-into-and-out-eb2b5938`   | `composes`   | outbound  |
+| intra-layer | `testing.testcasesketch.integration-graph-canvas-components-the-toolbar-live-simulation-button-only-appears-for-0dc4810c`             | `composes`   | outbound  |
+| intra-layer | `testing.testcasesketch.integration-graph-canvas-components-toggling-draggable-off-mid-drag-leaves-the-node-in-a-normal-c909b1b1`     | `composes`   | outbound  |
+| intra-layer | `testing.testcasesketch.integration-graph-canvas-components-topology-node-displays-status-dot`                                        | `composes`   | outbound  |
+| intra-layer | `testing.testcasesketch.integration-graph-canvas-components-topology-node-renders-in-topology-view`                                   | `composes`   | outbound  |
+| intra-layer | `testing.testcasesketch.integration-graph-canvas-components-topology-node-status-variants-dark-canvas-topology-node-error-4c733023`   | `composes`   | outbound  |
+| intra-layer | `testing.testcasesketch.integration-graph-canvas-components-topology-node-status-variants-dark-canvas-topology-node-idle-11c8bc05`    | `composes`   | outbound  |
+| intra-layer | `testing.testcasesketch.integration-graph-canvas-components-topology-node-status-variants-dark-canvas-topology-node-ok-3c0d2ecf`      | `composes`   | outbound  |
+| intra-layer | `testing.testcasesketch.integration-graph-canvas-components-topology-node-status-variants-dark-canvas-topology-node-warning-6eae66a1` | `composes`   | outbound  |
+| intra-layer | `testing.testcasesketch.integration-graph-canvas-components-topology-node-status-variants-topology-node-error-status-visual-fb593623` | `composes`   | outbound  |
+| intra-layer | `testing.testcasesketch.integration-graph-canvas-components-topology-node-status-variants-topology-node-idle-status-visual-89b71e24`  | `composes`   | outbound  |
+| intra-layer | `testing.testcasesketch.integration-graph-canvas-components-topology-node-status-variants-topology-node-ok-status-visual-9c21eca8`    | `composes`   | outbound  |
+| intra-layer | `testing.testcasesketch.integration-graph-canvas-components-topology-node-status-variants-topology-node-warning-status-99080e1d`      | `composes`   | outbound  |
+| intra-layer | `testing.testcasesketch.integration-graph-canvas-components-visual-regression-dark-canvas-graph-canvas-with-nodes-visual-78db1273`    | `composes`   | outbound  |
+| intra-layer | `testing.testcasesketch.integration-graph-canvas-components-visual-regression-dark-canvas-graph-edge-component-visual-b07d6085`       | `composes`   | outbound  |
+| intra-layer | `testing.testcasesketch.integration-graph-canvas-components-visual-regression-dark-canvas-graph-inspector-panel-visual-c23e69c7`      | `composes`   | outbound  |
+| intra-layer | `testing.testcasesketch.integration-graph-canvas-components-visual-regression-dark-canvas-graph-node-component-visual-efdbe45d`       | `composes`   | outbound  |
+| intra-layer | `testing.testcasesketch.integration-graph-canvas-components-visual-regression-dark-canvas-node-hover-border-color-still-78a99130`     | `composes`   | outbound  |
+| intra-layer | `testing.testcasesketch.integration-graph-canvas-components-visual-regression-dark-canvas-node-selected-border-color-still-ed12ae0a`  | `composes`   | outbound  |
+| intra-layer | `testing.testcasesketch.integration-graph-canvas-components-visual-regression-dark-canvas-weighted-graph-edge-visual-30c6fdf8`        | `composes`   | outbound  |
+| intra-layer | `testing.testcasesketch.integration-graph-canvas-components-visual-regression-light-canvas-graph-canvas-with-nodes-visual-ccdfa533`   | `composes`   | outbound  |
+| intra-layer | `testing.testcasesketch.integration-graph-canvas-components-visual-regression-light-canvas-graph-edge-component-visual-0aa182d4`      | `composes`   | outbound  |
+| intra-layer | `testing.testcasesketch.integration-graph-canvas-components-visual-regression-light-canvas-graph-inspector-panel-visual-fe3bddeb`     | `composes`   | outbound  |
+| intra-layer | `testing.testcasesketch.integration-graph-canvas-components-visual-regression-light-canvas-graph-node-component-visual-80b2a66a`      | `composes`   | outbound  |
+| intra-layer | `testing.testcasesketch.integration-graph-canvas-components-visual-regression-light-canvas-weighted-graph-edge-visual-4beebb99`       | `composes`   | outbound  |
 
 ### GraphCanvas Viewport History {#graphcanvas-viewport-history}
 
@@ -39598,6 +39688,28 @@ Vitest unit test src/utils/graph.test.ts.
 | intra-layer | `testing.testcasesketch.place-edge-labels-jointly-puts-a-label-that-collides-with-nothing-where-find-clear-label-position-16f07cc2`  | `composes` | outbound  |
 | intra-layer | `testing.testcasesketch.place-edge-labels-jointly-staggers-the-labels-of-two-parallel-edges-instead-of-stacking-them`                | `composes` | outbound  |
 | intra-layer | `testing.testcasesketch.place-edge-labels-jointly-takes-the-least-covered-spot-when-no-spot-clears-the-nodes-not-the-8dd0613e`       | `composes` | outbound  |
+
+### Graph Node Card Browser {#graph-node-card-browser}
+
+**ID**: `testing.testcoveragetarget.graph-node-card-browser`
+
+**Type**: `testcoveragetarget`
+
+DOM-geometry coverage of GraphNodeCard under layout=compound: wrapping, growth with text, no overlap, nothing clipped, keyboard selection.
+
+#### Attributes
+
+| Name       | Value        |
+| ---------- | ------------ |
+| priority   | medium       |
+| targetType | ui-component |
+
+#### Relationships
+
+| Type        | Related Element                                       | Predicate  | Direction |
+| ----------- | ----------------------------------------------------- | ---------- | --------- |
+| inter-layer | `ux.librarycomponent.graph-node-card`                 | `covers`   | outbound  |
+| intra-layer | `testing.testcoveragemodel.heimdall-ui-test-coverage` | `composes` | inbound   |
 
 ### Hive Plot Layout {#hive-plot-layout}
 
@@ -41392,6 +41504,27 @@ Playwright spec tests/shell-framework.spec.ts.
 | intra-layer | `testing.testcasesketch.integration-shell-framework-components-topbar-and-tab-bar-components-visual-regression-topbar-f9c950c5`       | `composes` | outbound  |
 | intra-layer | `testing.testcasesketch.integration-shell-framework-components-topbar-and-tab-bar-components-visual-regression-topbar-with-67f4dd11`  | `composes` | outbound  |
 
+### Sidebar Passthrough Browser {#sidebar-passthrough-browser}
+
+**ID**: `testing.testcoveragetarget.sidebar-passthrough-browser`
+
+**Type**: `testcoveragetarget`
+
+DOM coverage of Sidebar rows (#485): data-\* attributes, title and accessible name, status rows, selectable parents, untitled sections, collapsed behavior.
+
+#### Attributes
+
+| Name       | Value        |
+| ---------- | ------------ |
+| priority   | medium       |
+| targetType | ui-component |
+
+#### Relationships
+
+| Type        | Related Element               | Predicate | Direction |
+| ----------- | ----------------------------- | --------- | --------- |
+| inter-layer | `ux.librarycomponent.sidebar` | `covers`  | outbound  |
+
 ### Static-Site Link Variants {#static-site-link-variants}
 
 **ID**: `testing.testcoveragetarget.static-site-link-variants`
@@ -41760,4 +41893,4 @@ Vitest unit test src/utils/__tests__/yieldToPaint.test.ts.
 
 ---
 
-Generated: 2026-12-04T17:52:43.714Z | Model Version: 0.1.0
+Generated: 2026-12-04T21:40:25.699Z | Model Version: 0.1.0

@@ -63,6 +63,31 @@ const SIDEBAR_SECTIONS = [
   },
 ]
 
+const SIDEBAR_TREE_SECTIONS = [
+  {
+    items: [
+      {
+        id: 'architecture',
+        label: 'Architecture',
+        icon: 'component' as const,
+        count: 3,
+        selectable: true,
+        attributes: { 'data-testid': 'nav-architecture' },
+        children: [
+          { id: 'containers', label: 'Containers', count: 2, ariaLabel: 'Containers, 2 parts', title: 'Containers, 2 parts', attributes: { 'data-testid': 'nav-containers' } },
+          { id: 'loading', kind: 'status' as const, label: 'Loading…' },
+        ],
+      },
+      {
+        id: 'changesets',
+        label: 'Changesets',
+        icon: 'clock' as const,
+        children: [{ id: 'cs-none', kind: 'status' as const, label: 'could not load changesets' }],
+      },
+    ],
+  },
+]
+
 export function BareSidebar() {
   const [active, setActive] = useState('dashboard')
   const [collapsed, setCollapsed] = useState(false)
@@ -88,6 +113,17 @@ export function BareSidebar() {
             onSelectItem={setActive}
             collapsed
             onCollapse={() => {}}
+          />
+        </div>
+      </AxisRow>
+      <AxisRow label="data attributes, status rows, selectable parent, untitled section" align="stretch">
+        <div style={{ height: 300, display: 'flex', background: 'rgb(var(--shell-bg))' }}>
+          <Sidebar
+            sections={SIDEBAR_TREE_SECTIONS}
+            activeItemId="architecture"
+            onSelectItem={setActive}
+            showCollapseToggle={false}
+            defaultExpandedIds={['architecture', 'changesets']}
           />
         </div>
       </AxisRow>

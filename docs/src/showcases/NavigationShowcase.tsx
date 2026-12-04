@@ -137,6 +137,12 @@ export function SidebarShowcase() {
           <PropRow name="onSelectItem" type="(id: string, event: MouseEvent) => void" description="Called when a non-parent nav item is clicked; for a link item (href), on plain clicks only (not cmd/ctrl/shift/alt or middle clicks), before the browser follows it. Call event.preventDefault() to route client-side instead" />
           <PropRow name="sections[].items[].href" type="string" description="Renders the item as an <a href> (same classes, aria-current on the active one). On a parent with children, the label is the link and the chevron is a separate expand/collapse button." />
           <PropRow name="sections[].items[].children" type="SidebarItem[]" description="Sub-items, nested to any depth; each level is indented one step further. Collapsed, only the top level shows." />
+          <PropRow name="sections[].title" type="string" description="Optional eyebrow above the section; leave it out for a section with no heading." />
+          <PropRow name="sections[].items[].selectable" type="boolean" description="A parent without href that also selects: the label calls onSelectItem and can be the active item, and its chevron is a separate expand/collapse button. A parent with href already works this way." />
+          <PropRow name="sections[].items[].kind" type="'item' | 'status'" def="'item'" description="'status' renders the label as polite status text (role=status), such as Loading…, not an item. Hidden when collapsed." />
+          <PropRow name="sections[].items[].title" type="string" description="Tooltip for the row; defaults to the label while collapsed." />
+          <PropRow name="sections[].items[].ariaLabel" type="string" description="Accessible name for the row when it should say more than the label (for example Containers, 3 parts)." />
+          <PropRow name="sections[].items[].attributes" type="SidebarItemAttributes" description="data-* attributes set on the row's link or button, such as { 'data-testid': 'nav-home' }." />
           <PropRow name="onCollapse" type="(collapsed: boolean) => void" description="Called when the toggle button is clicked, receives next collapsed value; called whether or not collapsed is controlled" />
           <PropRow name="defaultExpandedIds" type="string[]" description="Parent item ids expanded on first render (uncontrolled)" />
           <PropRow name="expandedIds" type="string[]" description="Controlled expansion — reflect this set and report changes via onExpandedChange" />
