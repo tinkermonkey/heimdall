@@ -301,8 +301,9 @@ const LABEL_PADDING_X = 14
 const LABEL_LINE_HEIGHT = 13
 const LABEL_PADDING_Y = 5
 
-/** Where a long label may break: after a space or one of `- _ / . :`. */
-const LABEL_BREAK_AFTER = /(?<=[-_/.: ])/
+/** Segments of a label, each ending just after a break character (a space or one of `- _ / . :`).
+ *  No lookbehind: older Safari lacks it and would fail to load the module. */
+const LABEL_SEGMENT = /[^-_/.: ]+[-_/.: ]?|[-_/.: ]/g
 
 /**
  * The lines of an edge label wrapped to `maxWidth` px (the pill's outer width, padding included).
@@ -323,7 +324,7 @@ export function wrapEdgeLabel(label: string, maxWidth?: number): string[] {
     if (line) lines.push(line)
     current = ''
   }
-  for (const segment of label.split(LABEL_BREAK_AFTER)) {
+  for (const segment of label.match(LABEL_SEGMENT) ?? [label]) {
     if ((current + segment).trimEnd().length <= maxChars) {
       current += segment
       continue

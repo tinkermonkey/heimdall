@@ -581,6 +581,7 @@ function GraphEdgeInternal({
   }, [
     preRoutedEdge,
     label,
+    labelMaxWidth,
     placedLabel,
     nodeRects,
     getNodeRect,
