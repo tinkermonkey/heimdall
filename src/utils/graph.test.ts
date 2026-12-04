@@ -2,6 +2,7 @@ import { describe, it, expect } from 'vitest'
 import {
   extendBoundingBoxByCircles,
   edgeLabelSize,
+  wrapEdgeLabel,
   edgePathSampler,
   findClearLabelPosition,
   placeEdgeLabelsJointly,
@@ -253,5 +254,58 @@ describe('placeEdgeLabelsJointly', () => {
     expect(placeEdgeLabelsJointly([], []).size).toBe(0)
     const nan = { ...r1, id: 'n', candidates: [{ x: NaN, y: NaN }], fallback: { x: NaN, y: NaN }, alternatives: [] }
     expect(Number.isNaN(placeEdgeLabelsJointly([nan], []).get('n')!.x)).toBe(true)
+  })
+})
+
+describe('wrapEdgeLabel and edgeLabelSize with a max width', () => {
+  const LONG = 'validates the request and writes the order to the database'
+
+  it('keeps a label that fits, and any label with no max width, on one line', () => {
+    expect(wrapEdgeLabel(LONG)).toEqual([LONG])
+    expect(wrapEdgeLabel('reads', 200)).toEqual(['reads'])
+    expect(edgeLabelSize('reads', 200)).toEqual(edgeLabelSize('reads'))
+    expect(edgeLabelSize('reads').height).toBe(18)
+  })
+
+  it('wraps at spaces and joins back to the same words', () => {
+    const lines = wrapEdgeLabel(LONG, 120)
+    expect(lines.length).toBeGreaterThan(2)
+    expect(lines.join(' ')).toBe(LONG)
+    for (const line of lines) expect(edgeLabelSize(line).width).toBeLessThanOrEqual(120)
+  })
+
+  it('breaks after hyphens and splits a word longer than a line', () => {
+    expect(wrapEdgeLabel('depends-on-the-other-service', 80)).toEqual(['depends-', 'on-the-', 'other-', 'service'])
+    const split = wrapEdgeLabel('abcdefghijklmnopqrstuvwxyz', 60)
+    expect(split.join('')).toBe('abcdefghijklmnopqrstuvwxyz')
+    expect(split.length).toBeGreaterThan(1)
+  })
+
+  it('sizes the pill by its widest line and its line count', () => {
+    const lines = wrapEdgeLabel(LONG, 120)
+    const size = edgeLabelSize(LONG, 120)
+    expect(size.width).toBeLessThanOrEqual(120)
+    expect(size.width).toBe(edgeLabelSize(lines.reduce((a, b) => (b.length > a.length ? b : a))).width)
+    expect(size.height).toBe(lines.length * 13 + 5)
+  })
+
+  it('never returns an empty list, and survives a max width smaller than one character', () => {
+    expect(wrapEdgeLabel('', 100)).toEqual([''])
+    expect(wrapEdgeLabel('ab', 1)).toEqual(['a', 'b'])
+    expect(wrapEdgeLabel('ab', NaN)).toEqual(['ab'])
+  })
+
+  it('places a wrapped label clear of a node by its wrapped size', () => {
+    const pts: Point[] = [{ x: 0, y: 0 }, { x: 400, y: 0 }]
+    const size = edgeLabelSize(LONG, 110)
+    const nodes = [{ x: 200, y: 0, width: 40, height: 20 }]
+    const at = edgePathSampler(pts, true)
+    const placed = placeEdgeLabelsJointly(
+      [{ id: 'a', size, candidates: [0.5, 0.3, 0.1].map(at), fallback: at(0.5), alternatives: [] }],
+      nodes,
+    ).get('a')!
+    const apartX = Math.abs(placed.x - 200) >= (size.width + 40) / 2
+    const apartY = Math.abs(placed.y - 0) >= (size.height + 20) / 2
+    expect(apartX || apartY).toBe(true)
   })
 })

@@ -66,6 +66,7 @@ The edge data type is declared as `GraphEdge` in `GraphCanvas.tsx` but exported 
 | `showGroups` | `boolean` | `true` | `compound` | Draw each open group's rectangle and label. Off to draw them yourself from `onGroupRects` |
 | `compoundDirection` | `'down' \| 'right'` | `'down'` | `compound` | Flow of the layers |
 | `onGroupRects` | `(rects: ReadonlyMap<string, GraphGroupRect>) => void` | — | `compound` | Every open group's rectangle (centre `x`/`y`, `width`, `height`, `depth`, world coordinates) each time a layout lands. Also `groupRects` from `useGraphCanvas()` |
+| `edgeLabelMaxWidth` | `number` | — | all | Wrap edge labels to this outer width in px (padding included). A long label breaks after a space or `- _ / . :` and the pill grows taller, not wider; label placement, collision avoidance and the layouts that reserve room for labels (`organic`) use the wrapped size. Unset: labels stay on one line |
 | `isPageNode` | `(node) => boolean` | — | `ux-navigation`, `orthogonal` | `true` = page, `false` = view. Omitted = every node is a page |
 | `isNavigationRoute` | `(edge) => boolean` | — | `ux-navigation`, `orthogonal` | Marks user-flow route edges. Omitted = no routes |
 
@@ -708,6 +709,7 @@ import { GraphEdge } from '@tinkermonkey/heimdall-ui'
 | `sourceLabel` | `string` | `sourceId` | Source node's name in the interactive edge's `aria-label` |
 | `targetLabel` | `string` | `targetId` | Target node's name in the interactive edge's `aria-label` |
 | `label` | `string` | — | Label pill, placed clear of nearby nodes |
+| `labelMaxWidth` | `number` | — | Wrap the label to this outer width in px; it grows taller instead of wider. Unset: one line |
 | `variant` | `'default' \| 'hot' \| 'irrelevant'` | `'default'` | Neutral gray, amber accent, or rose dashed |
 | `weight` | `number` | — | 0-100 → 1-8 px stroke; unset = variant default |
 | `opacity` | `number` | — | 0-1 on line and arrow, not the label |
@@ -782,6 +784,7 @@ import { GraphEdgeShape } from '@tinkermonkey/heimdall-ui'
 | `mid` | `{ x: number; y: number }` | required | Label center |
 | `variant` | `'default' \| 'hot' \| 'irrelevant'` | required | Selects the arrow marker color |
 | `label` | `string` | — | Label pill text |
+| `labelMaxWidth` | `number` | — | Wrap the label to this outer width in px (`wrapEdgeLabel`); pass the same value to whatever places the label. Unset: one line |
 | `labelHidden` | `'no-room' \| 'drag'` | — | Hides the label pill. It stays in the DOM with `visibility: hidden` and `data-label-state` set to the reason. GraphCanvas sets `'no-room'` for a label with no clear spot until the edge or an endpoint is in focus, and `'drag'` while a node drag moves its route |
 | `weight` | `number` | — | 0-100 → 1-8 px stroke; marker scales with it |
 | `opacity` | `number` | — | 0-1 on line and arrow |
@@ -1474,7 +1477,9 @@ Pure functions GraphCanvas uses to draw edges. Points are `{ x, y }`; rectangles
 | `rectEdgePoint` | `(cx, cy, w, h, tx, ty)` | Point where the line from the box center toward `(tx, ty)` leaves the box |
 | `rectEdgeDirection` | `(cx, cy, w, h, tx, ty)` | Outward unit axis vector of that side (`{ x: ±1, y: 0 }` or `{ x: 0, y: ±1 }`) |
 | `bezierPath` | `(p1, p2, curvature = 0.22)` | `{ d, mid, angle, points }` for a quadratic curve bowed left of p1→p2 (offset capped at 80 px) |
-| `edgeLabelSize` | `(label: string)` | `{ width, height }` of the label pill GraphEdgeShape draws |
+| `edgeLabelSize` | `(label: string, maxWidth?: number)` | `{ width, height }` of the label pill GraphEdgeShape draws; with `maxWidth`, of the wrapped label |
+| `wrapEdgeLabel` | `(label: string, maxWidth?: number)` | The label's lines, broken after a space or `- _ / . :` to fit `maxWidth` (a word longer than a line is split). One line with no `maxWidth` |
+| `edgeLabelLineOffset` | `(index: number, lineCount: number)` | Where line `index` sits, in px below the pill's centre, for drawing wrapped lines yourself |
 | `findClearLabelPosition` | `(points, size, obstacles: { x, y, width, height }[], margin = 6, isPolyline?)` | Label center clear of every obstacle, else the midpoint |
 
 `findClearLabelPosition` samples the curve described by `points` (3 points = quadratic, 4 = cubic, or a polyline with `isPolyline`) from the middle outward and returns the first spot where a label of `size` clears every obstacle box by `margin`.

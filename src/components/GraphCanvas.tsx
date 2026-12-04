@@ -259,11 +259,12 @@ export type EdgeGeometry = {
 function chooseLabelAnchors(
   items: ReadonlyArray<{ edge: GraphEdge; route: RoutedEdge }>,
   nodeBoxes: ReadonlyArray<{ x: number; y: number; w: number; h: number }>,
+  labelMaxWidth?: number,
 ): void {
   const placedLabels: Array<{ x: number; y: number; w: number; h: number }> = [];
   for (const { edge, route: r } of items) {
     if (!edge.label || !r.labelAnchors?.length) continue;
-    const size = edgeLabelSize(edge.label);
+    const size = edgeLabelSize(edge.label, labelMaxWidth);
     const apart = (p: { x: number; y: number }, o: { x: number; y: number; w: number; h: number }, margin: number) =>
       Math.abs(p.x - o.x) >= (size.width + o.w) / 2 + margin || Math.abs(p.y - o.y) >= (size.height + o.h) / 2 + margin;
     const clearOfNodes = (p: { x: number; y: number }) => nodeBoxes.every((o) => apart(p, o, EDGE_LABEL_MARGIN));
@@ -373,6 +374,8 @@ function safeIsNavigationRoute(
 }
 
 type InternalEdgeProps = GraphEdge & {
+  /** edgeLabelMaxWidth: the label wraps to this outer width. */
+  labelMaxWidth?: number;
   /** Endpoint node labels for the accessible name; each falls back to its id. */
   sourceLabel?: string;
   targetLabel?: string;
@@ -475,8 +478,9 @@ function organicLabelHints(
   label: string,
   source: { width: number; height: number } | undefined,
   target: { width: number; height: number } | undefined,
+  labelMaxWidth?: number,
 ): { length: number; label: { width: number; height: number; offset: number } } {
-  const { width, height } = edgeLabelSize(label);
+  const { width, height } = edgeLabelSize(label, labelMaxWidth);
   const sw = source?.width ?? DEFAULT_NODE_W, sh = source?.height ?? DEFAULT_NODE_H;
   const tw = target?.width ?? DEFAULT_NODE_W, th = target?.height ?? DEFAULT_NODE_H;
   const horizontal = (sw + tw) / 2 + width;
@@ -500,6 +504,7 @@ function GraphEdgeInternal({
   sourceLabel,
   targetLabel,
   label,
+  labelMaxWidth,
   variant = "default",
   weight,
   opacity,
@@ -536,7 +541,7 @@ function GraphEdgeInternal({
       if (label) {
         // The route's own anchors first (orthogonal: straight-segment midpoints, longest first),
         // taking the first that clears every node by the label margin; else the generic sampler.
-        const size = edgeLabelSize(label);
+        const size = edgeLabelSize(label, labelMaxWidth);
         const halfW = size.width / 2 + EDGE_LABEL_MARGIN, halfH = size.height / 2 + EDGE_LABEL_MARGIN;
         const clearAnchor = (preRoutedEdge.labelAnchors ?? []).find((p) =>
           nodeRects.every((o) => Math.abs(p.x - o.x) >= halfW + o.width / 2 || Math.abs(p.y - o.y) >= halfH + o.height / 2),
@@ -566,7 +571,7 @@ function GraphEdgeInternal({
     const labelPos = label
       ? findClearLabelPosition(
           path.points,
-          edgeLabelSize(label),
+          edgeLabelSize(label, labelMaxWidth),
           nodeRects,
           EDGE_LABEL_MARGIN,
           (path as any).isPolyline,
@@ -689,6 +694,7 @@ function GraphEdgeInternal({
           d={result.d}
           mid={result.labelPos}
           label={label}
+          labelMaxWidth={labelMaxWidth}
           labelHidden={labelHidden}
           variant={variant}
           weight={weight}
@@ -1181,6 +1187,12 @@ export interface GraphCanvasProps extends Omit<
   showGroups?: boolean;
   /** layout="compound" only: how layers flow, 'down' (default) or 'right'. */
   compoundDirection?: "down" | "right";
+  /**
+   * Wrap edge labels to this outer width in px (padding included): a longer label breaks after a
+   * space or `- _ / . :` and the pill grows taller, not wider. Layout, label placement and
+   * collision avoidance use the wrapped size. Unset (default), labels stay on one line. Every layout.
+   */
+  edgeLabelMaxWidth?: number;
   /** layout="compound" only: called with every open group's rectangle each time a layout lands,
    *  so a consumer can draw or hit-test the groups. Centre x/y and size in world coordinates, like
    *  a node's rect. Also available as `groupRects` from useGraphCanvas(). Read through a ref, so
@@ -1398,6 +1410,7 @@ export const GraphCanvas = React.forwardRef<HTMLDivElement, GraphCanvasProps>(
       showClusterBoundaries: showClusterBoundariesProp,
       showGroups = true,
       compoundDirection = "down",
+      edgeLabelMaxWidth,
       onGroupRects,
       showHierarchyRings = false,
       isStructuralEdge,
@@ -2394,7 +2407,7 @@ export const GraphCanvas = React.forwardRef<HTMLDivElement, GraphCanvasProps>(
               withRoutes.push({ edge: e, route: r });
               routes.set(e.id, r);
             });
-            chooseLabelAnchors(withRoutes, nodeBoxes);
+            chooseLabelAnchors(withRoutes, nodeBoxes, edgeLabelMaxWidth);
           } else if (layout === "force") {
             const layoutEdges = (edges ?? []).map((e) => ({
               source: e.sourceId,
@@ -2409,7 +2422,7 @@ export const GraphCanvas = React.forwardRef<HTMLDivElement, GraphCanvasProps>(
             const layoutEdges = (edges ?? []).map((e) => ({
               source: e.sourceId,
               target: e.targetId,
-              ...(e.label ? organicLabelHints(e.label, dims.get(e.sourceId), dims.get(e.targetId)) : {}),
+              ...(e.label ? organicLabelHints(e.label, dims.get(e.sourceId), dims.get(e.targetId), edgeLabelMaxWidth) : {}),
             }));
             // organicLayout reads node x/y as a sketch only when at least 70% of nodes have
             // coordinates and the placed nodes already honor its post-conditions; nodes without
@@ -2471,7 +2484,7 @@ export const GraphCanvas = React.forwardRef<HTMLDivElement, GraphCanvasProps>(
               withRoutes.push({ edge: e, route: r });
               routed.set(e.id, r);
             });
-            chooseLabelAnchors(withRoutes, nodeBoxes);
+            chooseLabelAnchors(withRoutes, nodeBoxes, edgeLabelMaxWidth);
             routes = routed;
           } else if (layout === "force-clustered") {
             const layoutEdges = (edges ?? []).map((e) => ({
@@ -2577,6 +2590,7 @@ export const GraphCanvas = React.forwardRef<HTMLDivElement, GraphCanvasProps>(
       compoundDirection,
       openGroupIds,
       hasCollapseToggle,
+      edgeLabelMaxWidth,
     ]);
 
     // Starts the run the engine-layout effect above handed over. Keyed on layoutRunId, so it runs
@@ -3929,7 +3943,7 @@ export const GraphCanvas = React.forwardRef<HTMLDivElement, GraphCanvasProps>(
           }
           routes.set(edge.id, route);
           texts.set(edge.id, edge.label);
-          requests.push(edgeLabelRequest(edge.id, edge.label, route));
+          requests.push(edgeLabelRequest(edge.id, edge.label, route, edgeLabelMaxWidth));
         }
         if (!requests.length) return placed;
         const positions = placeEdgeLabelsJointly(requests, nodeRects, { margin: EDGE_LABEL_MARGIN, ...options });
@@ -3943,7 +3957,7 @@ export const GraphCanvas = React.forwardRef<HTMLDivElement, GraphCanvasProps>(
         }
         return placed;
       },
-      [edges, edgeRoutingInputs, getNodeRect, nodeRects],
+      [edges, edgeRoutingInputs, getNodeRect, nodeRects, edgeLabelMaxWidth],
     );
 
     // The resting labels, placed together. A label with no spot clear of the nodes and the other
@@ -3963,13 +3977,13 @@ export const GraphCanvas = React.forwardRef<HTMLDivElement, GraphCanvasProps>(
       const fixedLabels: EdgeEndpointRect[] = [];
       for (const p of restingLabelPlacement.values()) {
         if (p.state || !p.label) continue;
-        const size = edgeLabelSize(p.label);
+        const size = edgeLabelSize(p.label, edgeLabelMaxWidth);
         fixedLabels.push({ x: p.labelPos.x, y: p.labelPos.y, width: size.width, height: size.height });
       }
       const placed = placeLabelSet(focusLabelKey, focusPlacementRef.current, nodeDragging, { fixedLabels });
       focusPlacementRef.current = placed;
       return placed;
-    }, [focusLabelKey, restingLabelPlacement, nodeDragging, placeLabelSet]);
+    }, [focusLabelKey, restingLabelPlacement, nodeDragging, placeLabelSet, edgeLabelMaxWidth]);
 
 
     const hierarchyMetaFor = useCallback(
@@ -4695,6 +4709,7 @@ export const GraphCanvas = React.forwardRef<HTMLDivElement, GraphCanvasProps>(
                       sourceLabel={nodeName(edge.sourceId)}
                       targetLabel={nodeName(edge.targetId)}
                       label={edgeLabel}
+                      labelMaxWidth={edgeLabelMaxWidth}
                       variant={edge.variant}
                       weight={edge.weight}
                       opacity={edge.opacity}

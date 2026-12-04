@@ -15,6 +15,8 @@ export interface GraphEdgeProps extends Omit<React.SVGAttributes<SVGGElement>, '
    *  `targetId`. */
   targetLabel?: string
   label?: string
+  /** Wrap the label to this outer width in px; it grows taller instead of wider. Unset: one line. */
+  labelMaxWidth?: number
   variant?: 'default' | 'hot' | 'irrelevant'
   /** 0-100. Maps to a 1-8px stroke width via a square-root curve. Unset renders the current variant default. */
   weight?: number
@@ -44,6 +46,7 @@ export const GraphEdge = React.forwardRef<SVGGElement, GraphEdgeProps>(
       sourceLabel,
       targetLabel,
       label,
+      labelMaxWidth,
       variant = 'default',
       weight,
       opacity,
@@ -67,10 +70,10 @@ export const GraphEdge = React.forwardRef<SVGGElement, GraphEdgeProps>(
       if (!tgt) { console.warn(`GraphEdge: target node "${targetId}" not found`); return null }
       const computed = computeEdgePath(src, tgt, { sourceAnchor, targetAnchor, curvature })
       const labelPos = label
-        ? findClearLabelPosition(computed.points, edgeLabelSize(label), nodeRects, 6)
+        ? findClearLabelPosition(computed.points, edgeLabelSize(label, labelMaxWidth), nodeRects, 6)
         : computed.mid
       return { ...computed, labelPos }
-    }, [getNodeRect, sourceId, targetId, sourceAnchor, targetAnchor, curvature, label, nodeRects])
+    }, [getNodeRect, sourceId, targetId, sourceAnchor, targetAnchor, curvature, label, labelMaxWidth, nodeRects])
 
     if (!path) return null
 
@@ -105,6 +108,7 @@ export const GraphEdge = React.forwardRef<SVGGElement, GraphEdgeProps>(
           d={path.d}
           mid={path.labelPos}
           label={label}
+          labelMaxWidth={labelMaxWidth}
           variant={variant}
           weight={weight}
           opacity={opacity}
