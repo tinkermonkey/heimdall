@@ -10,6 +10,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 - **`Chip` `dot` prop (#438).** `dot={false}` drops the default form's status dot, for plain labels such as kinds and domains. Defaults to `true`.
 - **`GraphInspector` `domainVariants` (#438).** A `Record<string, ChipVariant>` that colors the domain chip. A domain with no entry renders neutral.
+- **Tests for `GraphCanvas` `onBackgroundClick` and `onToggleCollapse` (#440, #441).** `tests/graph-callbacks.spec.ts` covers a click within the drag threshold, a pan drag, and a click while pan/zoom is locked; and `GraphCollapseControl` (pointer and keyboard) and Shift+Enter reporting `onToggleCollapse(nodeId)`. No library change.
 
 ### Changed
 
