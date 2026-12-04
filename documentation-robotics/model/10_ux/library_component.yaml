@@ -43,7 +43,7 @@ ux.librarycomponent.graph-toolbar-ux:
   type: librarycomponent
   layer_id: ux
   name: GraphToolbar (UX)
-  description: "Floating control cluster: zoom in/out/fit, pan-lock toggle, fullscreen toggle, and (galaxy layout only) live-simulation toggle."
+  description: "Floating control cluster: zoom in/out/fit, pan-lock toggle, fullscreen toggle, and (galaxy layout only) live-simulation toggle. Runs inside a GraphCanvas or, through the `controls` prop (GraphToolbarControls), over any view built on usePanZoom."
   attributes:
     type: navigation
   source_reference:
