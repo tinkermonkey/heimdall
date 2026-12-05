@@ -30,6 +30,7 @@ import GraphShowcase from './test-pages/GraphShowcase'
 import OrganicLayoutTestPage from './test-pages/OrganicLayoutTestPage'
 import OrthogonalLayoutTestPage from './test-pages/OrthogonalLayoutTestPage'
 import CompoundLayoutTestPage from './test-pages/CompoundLayoutTestPage'
+import CompoundGroupKeyboardTestPage from './test-pages/CompoundGroupKeyboardTestPage'
 import GraphNodeCardTestPage from './test-pages/GraphNodeCardTestPage'
 import CompoundCardsTestPage from './test-pages/CompoundCardsTestPage'
 import PanZoomMountTestPage from './test-pages/PanZoomMountTestPage'
@@ -186,6 +187,9 @@ export default function App() {
 
   if (exampleParam === 'compound-layout') {
     return <CompoundLayoutTestPage />
+  }
+  if (exampleParam === 'compound-group-keyboard') {
+    return <CompoundGroupKeyboardTestPage />
   }
   if (exampleParam === 'pan-zoom-mount') {
     return <PanZoomMountTestPage />

@@ -4,10 +4,10 @@
 
 | Metric              | Value                    |
 | ------------------- | ------------------------ |
-| Total Elements      | 2390                     |
-| Total Relationships | 4737                     |
+| Total Elements      | 2391                     |
+| Total Relationships | 4738                     |
 | Populated Layers    | 10                       |
-| Last Updated        | 2026-12-04T21:40:25.695Z |
+| Last Updated        | 2026-12-05T14:06:25.875Z |
 | CLI Version         | 0.11.0                   |
 | Spec Version        | 0.17.0                   |
 
@@ -64,8 +64,8 @@ Each layer is independently managed but interconnected, allowing elements in hig
 | UX          | 129      | [10-ux-layer-report.md](./reports/10-ux-layer-report.md)                   |
 | Navigation  | 1        | [11-navigation-layer-report.md](./reports/11-navigation-layer-report.md)   |
 | APM         | 0        | —                                                                          |
-| Testing     | 1920     | [13-testing-layer-report.md](./reports/13-testing-layer-report.md)         |
+| Testing     | 1921     | [13-testing-layer-report.md](./reports/13-testing-layer-report.md)         |
 
 ---
 
-Generated: 2026-12-04T21:40:25.699Z | Model Version: 0.1.0
+Generated: 2026-12-05T14:06:25.878Z | Model Version: 0.1.0

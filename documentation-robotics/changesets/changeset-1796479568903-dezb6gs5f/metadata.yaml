@@ -1,0 +1,22 @@
+id: changeset-1796479568903-dezb6gs5f
+name: compound-group-keyboard-489
+description: |-
+  GraphCanvas layout="compound" group label strips are keyboard targets (#489), for 0.19.1.
+
+  **In scope:**
+  - `ux.librarycomponent.graph-canvas-ux`: a group strip is a role=button named by the group label with aria-pressed and a focus ring; Enter/Space selects; new optional props `groupTabStopId`, `onGroupFocus`, `onGroupKeyDown`, `groupsRef` and `focusGroup` on the context.
+  - New test coverage target for tests/compound-group-keyboard.spec.ts.
+
+  **Done when:** the spec passes and the model describes the props.
+created: 2026-12-05T14:06:08.921Z
+modified: 2026-12-05T14:06:25.874Z
+status: committed
+baseSnapshot: v2:sha256:211b5b0b773cf9ab1b7a94604fe44777177d3d985b9306d3b6ec3873c0977bc7
+origin:
+  kind: plan
+purpose: plan
+stats:
+  additions: 2
+  modifications: 1
+  deletions: 0
+lastSequence: 2

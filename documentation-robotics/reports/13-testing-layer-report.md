@@ -16,11 +16,11 @@ Test strategies, test cases, test data, and test coverage.
 
 | Metric                    | Count |
 | ------------------------- | ----- |
-| Elements                  | 1920  |
+| Elements                  | 1921  |
 | Intra-Layer Relationships | 2002  |
-| Inter-Layer Relationships | 1405  |
+| Inter-Layer Relationships | 1406  |
 | Inbound Relationships     | 0     |
-| Outbound Relationships    | 1405  |
+| Outbound Relationships    | 1406  |
 
 **Cross-Layer References**:
 
@@ -1867,6 +1867,7 @@ Test strategies, test cases, test data, and test coverage.
 | `testing.testcoveragetarget.chat-components`                                                                                          | `testcoveragetarget`      | 41            |
 | `testing.testcoveragetarget.collapse-toggling`                                                                                        | `testcoveragetarget`      | 6             |
 | `testing.testcoveragetarget.compound-graph-with-cards-and-wrapped-labels`                                                             | `testcoveragetarget`      | 1             |
+| `testing.testcoveragetarget.compound-group-keyboard-browser`                                                                          | `testcoveragetarget`      | 0             |
 | `testing.testcoveragetarget.compound-layout-algorithm`                                                                                | `testcoveragetarget`      | 2             |
 | `testing.testcoveragetarget.compound-layout-browser`                                                                                  | `testcoveragetarget`      | 1             |
 | `testing.testcoveragetarget.dark-canvas-semantic-tokens`                                                                              | `testcoveragetarget`      | 6             |
@@ -3131,6 +3132,7 @@ flowchart TB
 | `testing.testcoveragetarget.covers.ux.librarycomponent`              | `testing.testcoveragetarget.collapse-toggling`                                                                                        | `ux.librarycomponent.graph-collapse-control-ux`                                      | `ux`          | `covers`     | many-to-many | medium   |
 | `testing.testcoveragetarget.covers.ux.librarycomponent`              | `testing.testcoveragetarget.compound-graph-with-cards-and-wrapped-labels`                                                             | `ux.librarycomponent.graph-canvas-ux`                                                | `ux`          | `covers`     | many-to-many | medium   |
 | `testing.testcoveragetarget.covers.ux.librarycomponent`              | `testing.testcoveragetarget.compound-graph-with-cards-and-wrapped-labels`                                                             | `ux.librarycomponent.graph-node-card`                                                | `ux`          | `covers`     | many-to-many | medium   |
+| `testing.testcoveragetarget.covers.ux.librarycomponent`              | `testing.testcoveragetarget.compound-group-keyboard-browser`                                                                          | `ux.librarycomponent.graph-canvas-ux`                                                | `ux`          | `covers`     | many-to-many | medium   |
 | `testing.testcoveragetarget.covers.application.applicationservice`   | `testing.testcoveragetarget.compound-layout-algorithm`                                                                                | `application.applicationservice.compound-layout`                                     | `application` | `covers`     | many-to-many | medium   |
 | `testing.testcoveragetarget.covers.application.applicationservice`   | `testing.testcoveragetarget.compound-layout-algorithm`                                                                                | `application.applicationservice.graph-layout-engine-service`                         | `application` | `covers`     | many-to-many | medium   |
 | `testing.testcoveragetarget.covers.application.applicationservice`   | `testing.testcoveragetarget.compound-layout-browser`                                                                                  | `application.applicationservice.compound-layout`                                     | `application` | `covers`     | many-to-many | medium   |
@@ -38286,6 +38288,27 @@ DOM-geometry coverage of the 0.19.0 demo: four levels of compound nesting, title
 | inter-layer | `ux.librarycomponent.graph-node-card`                 | `covers`   | outbound  |
 | intra-layer | `testing.testcoveragemodel.heimdall-ui-test-coverage` | `composes` | inbound   |
 
+### Compound Group Keyboard (Browser) {#compound-group-keyboard-browser}
+
+**ID**: `testing.testcoveragetarget.compound-group-keyboard-browser`
+
+**Type**: `testcoveragetarget`
+
+DOM coverage of compound group label strips as keyboard targets (#489): role, accessible name, aria-pressed, Enter and Space, roving Tab stop, onGroupFocus, onGroupKeyDown with groupsRef.focusGroup, pan suppression for handled keys, and a 3:1 focus ring on both canvases.
+
+#### Attributes
+
+| Name       | Value        |
+| ---------- | ------------ |
+| priority   | medium       |
+| targetType | ui-component |
+
+#### Relationships
+
+| Type        | Related Element                       | Predicate | Direction |
+| ----------- | ------------------------------------- | --------- | --------- |
+| inter-layer | `ux.librarycomponent.graph-canvas-ux` | `covers`  | outbound  |
+
 ### Compound Layout Algorithm {#compound-layout-algorithm}
 
 **ID**: `testing.testcoveragetarget.compound-layout-algorithm`
@@ -41893,4 +41916,4 @@ Vitest unit test src/utils/__tests__/yieldToPaint.test.ts.
 
 ---
 
-Generated: 2026-12-04T21:40:25.699Z | Model Version: 0.1.0
+Generated: 2026-12-05T14:06:25.878Z | Model Version: 0.1.0

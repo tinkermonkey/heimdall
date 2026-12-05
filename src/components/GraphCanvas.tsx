@@ -57,6 +57,7 @@ import {
   GraphToolbarActionsContext,
   useGraphCanvas,
   type GraphGroupRect,
+  type GraphGroupsHandle,
   type GraphSetViewportOptions,
   type GraphViewport,
   type GraphViewportCause,
@@ -86,6 +87,7 @@ import "./GraphEdge.css";
 export type {
   GraphCanvasContextValue,
   GraphGroupRect,
+  GraphGroupsHandle,
   GraphSetViewportOptions,
   GraphViewport,
   GraphViewportCause,
@@ -1199,6 +1201,20 @@ export interface GraphCanvasProps extends Omit<
    *  a node's rect. Also available as `groupRects` from useGraphCanvas(). Read through a ref, so
    *  an inline arrow is fine. */
   onGroupRects?: (rects: ReadonlyMap<string, GraphGroupRect>) => void;
+  /** layout="compound" only, with `onNodeSelect`: a group's label strip is a keyboard target, a
+   *  `role="button"` named by the group's label, pressed when it is `selectedNodeId`; Enter or
+   *  Space calls `onNodeSelect(groupId)`. By default every strip is its own Tab stop. Pass this to
+   *  roving focus instead: the one group id that stays in the Tab order (`null`: none does), the
+   *  rest take focus by arrow key or `focusGroup`. Leave it unset to keep every strip a Tab stop. */
+  groupTabStopId?: string | null;
+  /** layout="compound" only: a group's strip took keyboard focus (its group id) or lost it
+   *  (`null`). For the app's own roving-focus state, e.g. the last focused item. Read through a ref. */
+  onGroupFocus?: (groupId: string | null) => void;
+  /** layout="compound" only: a key other than Enter or Space pressed on a focused group strip, so
+   *  an app's arrow-key scheme can include groups (move focus with `focusGroup` from
+   *  `useGraphCanvas()`, or onto one of your own cards). Call `event.preventDefault()` to handle
+   *  the key: the canvas then doesn't pan on it (an arrow key pans otherwise). Read through a ref. */
+  onGroupKeyDown?: (groupId: string, event: React.KeyboardEvent<SVGElement>) => void;
   /**
    * layout="radial-tree" only, no effect otherwise. Shows concentric rings marking each occupied
    * hierarchy depth level per trunk, centered on that trunk's layout origin. Purely visual — does
@@ -1371,6 +1387,13 @@ export interface GraphCanvasProps extends Omit<
    * rendered inside the canvas.
    */
   viewportRef?: React.Ref<GraphViewportHandle>;
+  /**
+   * layout="compound" only: receives `{ focusGroup }` (see GraphGroupsHandle), the way to move
+   * keyboard focus to a group's label strip from outside the canvas, e.g. from `onGroupKeyDown`
+   * or an app's own roving focus. `focusGroup` is also on useGraphCanvas() for code rendered
+   * inside the canvas.
+   */
+  groupsRef?: React.Ref<GraphGroupsHandle>;
 }
 
 const DEFAULT_DWELL_MS = 1500;
@@ -1413,6 +1436,9 @@ export const GraphCanvas = React.forwardRef<HTMLDivElement, GraphCanvasProps>(
       compoundDirection = "down",
       edgeLabelMaxWidth,
       onGroupRects,
+      groupTabStopId,
+      onGroupFocus,
+      onGroupKeyDown,
       showHierarchyRings = false,
       isStructuralEdge,
       structuralEdgeCurvature = DEFAULT_QUADRATIC_CURVATURE,
@@ -1441,6 +1467,7 @@ export const GraphCanvas = React.forwardRef<HTMLDivElement, GraphCanvasProps>(
       onViewportNavigate,
       initialViewport,
       viewportRef,
+      groupsRef,
       layeredGraph,
       layering,
       layeredGraphOptions,
@@ -1914,6 +1941,29 @@ export const GraphCanvas = React.forwardRef<HTMLDivElement, GraphCanvasProps>(
     const [computedGroups, setComputedGroups] = useState<ReadonlyMap<string, GraphGroupRect>>(NO_GROUPS);
     const onGroupRectsRef = useRef(onGroupRects);
     onGroupRectsRef.current = onGroupRects;
+    const onGroupFocusRef = useRef(onGroupFocus);
+    onGroupFocusRef.current = onGroupFocus;
+    const onGroupKeyDownRef = useRef(onGroupKeyDown);
+    onGroupKeyDownRef.current = onGroupKeyDown;
+    // A group strip's keys. Enter/Space select it. Any other key goes to onGroupKeyDown, and one it
+    // handled (preventDefault) stops here, so the canvas's own arrow-key pan doesn't also run.
+    const handleGroupKeyDown = (groupId: string, e: React.KeyboardEvent<SVGElement>) => {
+      if (e.key === "Enter" || e.key === " ") {
+        e.preventDefault();
+        e.stopPropagation();
+        onNodeSelect?.(groupId);
+        return;
+      }
+      try { onGroupKeyDownRef.current?.(groupId, e); } catch (err) { console.error("onGroupKeyDown failed:", err); }
+      if (e.defaultPrevented) e.stopPropagation();
+    };
+    const focusGroup = useCallback((id: string) => {
+      const esc = typeof CSS !== "undefined" && CSS.escape ? CSS.escape(id) : id.replace(/["\\]/g, "\\$&");
+      containerRef.current?.querySelector<SVGElement>(`[data-group-header="${esc}"]`)?.focus({ preventScroll: true });
+      // Focus can scroll the overflow-hidden canvas to show the strip; undo that.
+      const c = containerRef.current;
+      if (c && (c.scrollLeft || c.scrollTop)) c.scrollTo(0, 0);
+    }, []);
     useEffect(() => {
       if (layout !== "compound") return;
       try {
@@ -2211,6 +2261,8 @@ export const GraphCanvas = React.forwardRef<HTMLDivElement, GraphCanvasProps>(
       () => snapshotOf(getViewport()),
       [snapshotOf, getViewport],
     );
+
+    useImperativeHandle(groupsRef, () => ({ focusGroup }), [focusGroup]);
 
     useImperativeHandle(
       viewportRef,
@@ -4370,6 +4422,7 @@ export const GraphCanvas = React.forwardRef<HTMLDivElement, GraphCanvasProps>(
       () => ({
         getNodeRect,
         groupRects: layout === "compound" ? computedGroups : NO_GROUPS,
+        focusGroup,
         nodeRects,
         zoom: viewport.zoom,
         pan: { x: viewport.x, y: viewport.y },
@@ -4393,6 +4446,7 @@ export const GraphCanvas = React.forwardRef<HTMLDivElement, GraphCanvasProps>(
       [
         getNodeRect,
         computedGroups,
+        focusGroup,
         nodeRects,
         viewport,
         selectedNodeId,
@@ -4562,7 +4616,15 @@ export const GraphCanvas = React.forwardRef<HTMLDivElement, GraphCanvasProps>(
                             height={GROUP_HEADER_H}
                             rx={8}
                             data-no-drag
+                            data-group-header={g.id}
+                            role={onNodeSelect ? "button" : undefined}
+                            aria-label={onNodeSelect ? label : undefined}
+                            aria-pressed={onNodeSelect ? selectedGroup : undefined}
+                            tabIndex={onNodeSelect ? (groupTabStopId === undefined || groupTabStopId === g.id ? 0 : -1) : undefined}
                             onClick={onNodeSelect ? () => onNodeSelect(g.id) : undefined}
+                            onKeyDown={onNodeSelect ? (e) => handleGroupKeyDown(g.id, e) : undefined}
+                            onFocus={onNodeSelect ? () => onGroupFocusRef.current?.(g.id) : undefined}
+                            onBlur={onNodeSelect ? () => onGroupFocusRef.current?.(null) : undefined}
                           />
                           <text className="graph-group__label" x={left + 12} y={top + GROUP_HEADER_H / 2} dominantBaseline="central">
                             {label}

@@ -6,6 +6,14 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.19.1]
+
+`GraphCanvas layout="compound"` group label strips are keyboard targets (#489). Additive: the new props are optional. One visible change: with `onNodeSelect` set, each group strip is now a Tab stop (set `groupTabStopId` for one stop across groups and cards).
+
+### Added
+
+- **Keyboard-reachable group headers under `layout="compound"` (#489).** With `onNodeSelect` set, a group's label strip is a `role="button"` named by the group's label, `aria-pressed` when it is `selectedNodeId`, with a focus ring (`--graph-hop-1`, over 3:1 on both canvases); Enter or Space calls `onNodeSelect(groupId)`. For an app's own roving focus: `groupTabStopId` (the one strip left in the Tab order), `onGroupFocus(groupId | null)`, `onGroupKeyDown(groupId, event)` (`preventDefault()` keeps the canvas from panning on that key), and `focusGroup(id)` on the new `groupsRef` handle (`GraphGroupsHandle`) and on `useGraphCanvas()`. The canvas does not move focus between groups and cards itself. Demo and test: `?example=compound-group-keyboard`, `tests/compound-group-keyboard.spec.ts`.
+
 ## [0.19.0]
 
 `GraphCanvas` lays out nested (compound) graphs, with a titled `GraphNodeCard` and wrapped edge labels, so an app can draw a diagram with groups natively (#474). Also: `GraphToolbar` works outside a `GraphCanvas`, by-type views can say "type" instead of "layer", `Sidebar` rows carry test ids and accessible names, status rows and selectable parents, and the graph inspectors compose `Chip` and `KVGrid`. One visual change: inspector metadata values are no longer monospace and the key column is wider. Everything else is additive.

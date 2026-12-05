@@ -18,8 +18,8 @@ User interface components, screens, and user experience elements.
 | ------------------------- | ----- |
 | Elements                  | 129   |
 | Intra-Layer Relationships | 328   |
-| Inter-Layer Relationships | 926   |
-| Inbound Relationships     | 649   |
+| Inter-Layer Relationships | 927   |
+| Inbound Relationships     | 650   |
 | Outbound Relationships    | 277   |
 
 **Cross-Layer References**:
@@ -628,6 +628,7 @@ flowchart TB
 | `testing.testcoveragetarget.covers.ux.librarycomponent`    | `testing.testcoveragetarget.collapse-toggling`                                                                                        | `ux.librarycomponent.graph-collapse-control-ux`                                             | `ux`         | `covers`     | many-to-many | medium   |
 | `testing.testcoveragetarget.covers.ux.librarycomponent`    | `testing.testcoveragetarget.compound-graph-with-cards-and-wrapped-labels`                                                             | `ux.librarycomponent.graph-canvas-ux`                                                       | `ux`         | `covers`     | many-to-many | medium   |
 | `testing.testcoveragetarget.covers.ux.librarycomponent`    | `testing.testcoveragetarget.compound-graph-with-cards-and-wrapped-labels`                                                             | `ux.librarycomponent.graph-node-card`                                                       | `ux`         | `covers`     | many-to-many | medium   |
+| `testing.testcoveragetarget.covers.ux.librarycomponent`    | `testing.testcoveragetarget.compound-group-keyboard-browser`                                                                          | `ux.librarycomponent.graph-canvas-ux`                                                       | `ux`         | `covers`     | many-to-many | medium   |
 | `testing.testcoveragetarget.covers.ux.librarycomponent`    | `testing.testcoveragetarget.compound-layout-browser`                                                                                  | `ux.librarycomponent.graph-canvas-ux`                                                       | `ux`         | `covers`     | many-to-many | medium   |
 | `testing.testcoveragetarget.covers.ux.librarycomponent`    | `testing.testcoveragetarget.dark-canvas-semantic-tokens`                                                                              | `ux.librarycomponent.activity-timeline`                                                     | `ux`         | `covers`     | many-to-many | medium   |
 | `testing.testcoveragetarget.covers.ux.librarycomponent`    | `testing.testcoveragetarget.dark-canvas-semantic-tokens`                                                                              | `ux.librarycomponent.chip`                                                                  | `ux`         | `covers`     | many-to-many | medium   |
@@ -2426,7 +2427,7 @@ Inline info, warning, or error block inside forms, with backtick-delimited code 
 
 **Type**: `librarycomponent`
 
-Interactive graph canvas: pan/zoom viewport with history, selectable, hoverable and draggable nodes and edges, jointly placed edge labels, tooltips and popovers, toolbar, and progressive-disclosure collapse controls, over nine layouts.
+Interactive graph canvas: pan/zoom viewport with history, selectable, hoverable and draggable nodes and edges, jointly placed edge labels, tooltips and popovers, toolbar, and progressive-disclosure collapse controls, over nine layouts. Under layout="compound" a group's label strip is a keyboard target (role=button, aria-pressed, focus ring, Enter/Space select) with optional roving-focus hooks: groupTabStopId, onGroupFocus, onGroupKeyDown, groupsRef and focusGroup.
 
 #### Attributes
 
@@ -2498,6 +2499,7 @@ Interactive graph canvas: pan/zoom viewport with history, selectable, hoverable 
 | inter-layer | `testing.testcoveragetarget.canvas-pointer-handling`                                                                                  | `covers`     | inbound   |
 | inter-layer | `testing.testcoveragetarget.collapse-toggling`                                                                                        | `covers`     | inbound   |
 | inter-layer | `testing.testcoveragetarget.compound-graph-with-cards-and-wrapped-labels`                                                             | `covers`     | inbound   |
+| inter-layer | `testing.testcoveragetarget.compound-group-keyboard-browser`                                                                          | `covers`     | inbound   |
 | inter-layer | `testing.testcoveragetarget.compound-layout-browser`                                                                                  | `covers`     | inbound   |
 | inter-layer | `testing.testcoveragetarget.edge-label-placement-and-styling`                                                                         | `covers`     | inbound   |
 | inter-layer | `testing.testcoveragetarget.force-force-clustered-layout-algorithms`                                                                  | `covers`     | inbound   |
@@ -5349,4 +5351,4 @@ The @tinkermonkey/heimdall-ui package: the full public component inventory expor
 
 ---
 
-Generated: 2026-12-04T21:40:25.699Z | Model Version: 0.1.0
+Generated: 2026-12-05T14:06:25.878Z | Model Version: 0.1.0
