@@ -370,6 +370,18 @@ body.dark-canvas .graph-canvas {
   cursor: pointer;
 }
 
+/* A keyboard target (role="button"): the strip's outline in --graph-hop-1, which is amber-700 on
+   the light canvas and amber-400 on the dark one (both over 3:1 against the canvas). The plain
+   outline is replaced because the strip is a thin rounded rect inside a larger box. */
+.graph-group__header.interactive:focus {
+  outline: none;
+}
+
+.graph-group__header.interactive:focus-visible {
+  stroke: rgb(var(--graph-hop-1));
+  stroke-width: 2.5;
+}
+
 .graph-group__label {
   fill: rgb(var(--canvas-fg-2));
   font-family: var(--font-mono);

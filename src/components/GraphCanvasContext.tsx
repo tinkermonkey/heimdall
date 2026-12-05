@@ -65,11 +65,20 @@ export interface GraphViewportHandle {
   getViewport: () => GraphViewportSnapshot | null
 }
 
+/** The imperative handle GraphCanvas writes into its `groupsRef` prop (layout="compound"). */
+export interface GraphGroupsHandle {
+  /** Moves keyboard focus to a group's label strip. A no-op for an id that is not an open group,
+   *  or when `onNodeSelect` is not set (the strip is not a keyboard target then). */
+  focusGroup: (id: string) => void
+}
+
 export interface GraphCanvasContextValue {
   getNodeRect: (id: string) => GraphNodeRect | null
   /** layout="compound" only: every open group's rect, by id; empty for other layouts. Also what
    *  `getNodeRect` returns for a group's id. */
   groupRects?: ReadonlyMap<string, GraphGroupRect>
+  /** layout="compound" only: same as the groupsRef handle's focusGroup (see GraphGroupsHandle). */
+  focusGroup?: GraphGroupsHandle['focusGroup']
   /** Every currently-visible node's rect — used by edges to keep their label clear of nodes
    *  (see findClearLabelPosition in utils/graph). Not for hit-testing; use getNodeRect for that. */
   nodeRects: GraphNodeRect[]

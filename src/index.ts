@@ -163,6 +163,7 @@ export {
   type GraphViewportSnapshot,
   type GraphViewportCause,
   type GraphViewportHandle,
+  type GraphGroupsHandle,
   type GraphSetViewportOptions,
 } from './components/GraphCanvasContext'
 export { GraphNode, type GraphNodeProps } from './components/GraphNode'

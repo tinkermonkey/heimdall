@@ -3,7 +3,7 @@ schema: documentation-robotics-v1
 cli_version: 0.11.0
 spec_version: 0.17.0
 created: 2026-09-18T14:21:24.388Z
-updated: 2026-12-04T21:40:25.695Z
+updated: 2026-12-05T14:06:25.875Z
 project:
   name: heimdall-ux
   description: ""
@@ -133,7 +133,7 @@ layers:
       targetinputfield: 2
       testcasesketch: 1800
       testcoveragemodel: 2
-      testcoveragetarget: 97
+      testcoveragetarget: 98
 changeset_history:
   - name: wire-technology-orphans
     committed_at: 2026-09-18T14:45:21.201Z
@@ -194,4 +194,7 @@ changeset_history:
     action: committed
   - name: sidebar-passthrough-485
     committed_at: 2026-12-04T21:40:25.691Z
+    action: committed
+  - name: compound-group-keyboard-489
+    committed_at: 2026-12-05T14:06:25.874Z
     action: committed
