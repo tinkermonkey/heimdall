@@ -5,8 +5,7 @@ technology.technologyservice.npm-registry:
   type: technologyservice
   layer_id: technology
   name: npm Registry
-  description: External package registry the release publishes
-    @tinkermonkey/heimdall-ui to and consumers install from.
+  description: External package registry the release publishes @tinkermonkey/heimdall-ui to and consumers install from.
   attributes:
     serviceType: storage
   source_reference:

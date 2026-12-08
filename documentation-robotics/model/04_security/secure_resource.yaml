@@ -5,8 +5,7 @@ security.secureresource.rendered-chat-markdown:
   type: secureresource
   layer_id: security
   name: Rendered Chat Markdown
-  description: Markdown from chat messages (often model or tool output the
-    consumer does not control) rendered to DOM by ChatMarkdownContent.
+  description: Markdown from chat messages (often model or tool output the consumer does not control) rendered to DOM by ChatMarkdownContent.
   attributes:
     resource: ChatMarkdownContent output
     type: ui
@@ -25,8 +24,7 @@ security.secureresource.published-npm-package:
   type: secureresource
   layer_id: security
   name: Published npm Package
-  description: The @tinkermonkey/heimdall-ui tarball on the npm registry that
-    every consumer installs.
+  description: The @tinkermonkey/heimdall-ui tarball on the npm registry that every consumer installs.
   attributes:
     resource: "@tinkermonkey/heimdall-ui on registry.npmjs.org"
     type: file

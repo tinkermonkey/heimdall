@@ -5,9 +5,7 @@ business.businessactor.embedding-application-developer:
   type: businessactor
   layer_id: business
   name: Embedding Application Developer
-  description: "Inferred actor: the developer who installs
-    @tinkermonkey/heimdall-ui and wires GraphCanvas into their own application,
-    choosing a layout mode and supplying node/edge data."
+  description: "Inferred actor: the developer who installs @tinkermonkey/heimdall-ui and wires GraphCanvas into their own application, choosing a layout mode and supplying node/edge data."
   source_reference:
     provenance: inferred
   metadata:
@@ -21,8 +19,7 @@ business.businessactor.end-user-exploring-a-graph-view:
   type: businessactor
   layer_id: business
   name: End User Exploring a Graph View
-  description: "Inferred actor: the person who ultimately pans, zooms, selects,
-    hovers, drags, and collapses/expands nodes in a rendered GraphCanvas."
+  description: "Inferred actor: the person who ultimately pans, zooms, selects, hovers, drags, and collapses/expands nodes in a rendered GraphCanvas."
   source_reference:
     provenance: inferred
   metadata:

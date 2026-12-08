@@ -5,8 +5,7 @@ navigation.route.test-page-example-route:
   type: route
   layer_id: navigation
   name: Test Page Example Route
-  description: "/?example=<name>: selects which test page the host app renders;
-    the address every Playwright spec opens (e.g. /?example=primitives)."
+  description: "/?example=<name>: selects which test page the host app renders; the address every Playwright spec opens (e.g. /?example=primitives)."
   attributes:
     type: public
     title: Test page

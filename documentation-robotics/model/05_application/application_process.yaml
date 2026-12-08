@@ -5,10 +5,7 @@ application.applicationprocess.graph-render-and-layout-recomputation-pipeline:
   type: applicationprocess
   layer_id: application
   name: Graph Render and Layout Recomputation Pipeline
-  description: "GraphCanvas's core pipeline: measure node dimensions -> run the
-    selected layout engine once dims are ready -> commit positions to state ->
-    compute per-edge geometry (path/label) against the committed node rects ->
-    render nodes/edges/toolbar."
+  description: "GraphCanvas's core pipeline: measure node dimensions -> run the selected layout engine once dims are ready -> commit positions to state -> compute per-edge geometry (path/label) against the committed node rects -> render nodes/edges/toolbar."
   source_reference:
     provenance: extracted
     locations:

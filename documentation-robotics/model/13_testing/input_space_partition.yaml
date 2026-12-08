@@ -5,8 +5,7 @@ testing.inputspacepartition.node-size-class:
   type: inputspacepartition
   layer_id: testing
   name: Node Size Class
-  description: "Node box size the overlap tests vary: default chip-sized nodes
-    versus large card-sized nodes."
+  description: "Node box size the overlap tests vary: default chip-sized nodes versus large card-sized nodes."
   attributes:
     presenceRule: required
   source_reference:

@@ -5,10 +5,7 @@ business.businessservice.large-graph-visualization:
   type: businessservice
   layer_id: business
   name: Large Graph Visualization
-  description: "Inferred business capability: enable consumers to render and let
-    end users navigate graphs with hundreds of nodes while staying visually
-    readable (non-overlapping, low edge-crossing) — the problem
-    forceLayout/clusteredForceLayout solve."
+  description: "Inferred business capability: enable consumers to render and let end users navigate graphs with hundreds of nodes while staying visually readable (non-overlapping, low edge-crossing) — the problem forceLayout/clusteredForceLayout solve."
   source_reference:
     provenance: inferred
   metadata:
@@ -22,9 +19,7 @@ business.businessservice.hierarchical-and-navigation-structure-visualization:
   type: businessservice
   layer_id: business
   name: Hierarchical and Navigation Structure Visualization
-  description: "Inferred business capability: visualize page/view navigation
-    hierarchies and general tree/DAG structures as radial or top-down layouts —
-    the problem galaxyLayout/uxNavLayout/radialTreeLayout solve."
+  description: "Inferred business capability: visualize page/view navigation hierarchies and general tree/DAG structures as radial or top-down layouts — the problem galaxyLayout/uxNavLayout/radialTreeLayout solve."
   source_reference:
     provenance: inferred
   metadata:
@@ -38,10 +33,7 @@ business.businessservice.design-system-components-for-data-dense-applications:
   type: businessservice
   layer_id: business
   name: Design-System Components for Data-Dense Applications
-  description: "Inferred business service: give application teams ready-made,
-    consistent UI building blocks (shell chrome, inputs, tables, charts,
-    overlays, chat, observability and planning views) so they assemble
-    data-dense IDE-style screens instead of building them."
+  description: "Inferred business service: give application teams ready-made, consistent UI building blocks (shell chrome, inputs, tables, charts, overlays, chat, observability and planning views) so they assemble data-dense IDE-style screens instead of building them."
   metadata:
     created_at: 2026-11-23T16:44:40.170Z
     updated_at: 2026-11-23T16:44:40.170Z

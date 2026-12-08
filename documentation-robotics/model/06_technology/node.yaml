@@ -5,8 +5,7 @@ technology.node.git-hub-actions-ubuntu-latest-runner:
   type: node
   layer_id: technology
   name: GitHub Actions ubuntu-latest Runner
-  description: Hosted runner VM that runs every workflow; the reference rasterizer
-    for the -linux.png baselines.
+  description: Hosted runner VM that runs every workflow; the reference rasterizer for the -linux.png baselines.
   attributes:
     nodeType: virtual-machine
   source_reference:

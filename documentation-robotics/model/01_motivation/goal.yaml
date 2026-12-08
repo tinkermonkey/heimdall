@@ -5,10 +5,7 @@ motivation.goal.readable-layout-for-structurally-complex-graphs:
   type: goal
   layer_id: motivation
   name: Readable Layout for Structurally Complex Graphs
-  description: "Inferred from graphLayout.ts's resolveOverlaps/separationPass
-    documentation and repeated CHANGELOG entries: minimize node overlap and edge
-    crossings, and keep edge-length deviation / neighborhood preservation good,
-    even for bushy hub-and-spoke or large-card-node topologies."
+  description: "Inferred from graphLayout.ts's resolveOverlaps/separationPass documentation and repeated CHANGELOG entries: minimize node overlap and edge crossings, and keep edge-length deviation / neighborhood preservation good, even for bushy hub-and-spoke or large-card-node topologies."
   attributes:
     priority: high
   source_reference:
@@ -27,10 +24,7 @@ motivation.goal.layout-algorithms-that-scale-to-large-dense-and-pathological-gra
   type: goal
   layer_id: motivation
   name: Layout Algorithms That Scale to Large, Dense, and Pathological Graphs
-  description: Inferred from graphLayout.ts's MACRO_EDGE_CAP handling of a
-    measured 564-duplicate-edge pathological dense-cluster fixture, and
-    FINAL_CLEANUP_MAX_PASSES's docs about an 18-large-card dense hub-and-spoke
-    case.
+  description: Inferred from graphLayout.ts's MACRO_EDGE_CAP handling of a measured 564-duplicate-edge pathological dense-cluster fixture, and FINAL_CLEANUP_MAX_PASSES's docs about an 18-large-card dense hub-and-spoke case.
   attributes:
     priority: high
   source_reference:
@@ -49,11 +43,7 @@ motivation.goal.consistent-component-library-for-data-dense-ide-style-applicatio
   type: goal
   layer_id: motivation
   name: Consistent Component Library for Data-Dense IDE-Style Applications
-  description: One React component library, published as
-    @tinkermonkey/heimdall-ui, that gives IDE-density applications a consistent
-    look (two-surface shell and canvas, amber accent, Inter and JetBrains Mono)
-    and behaviour across primitives, inputs, data display, charts, overlays,
-    chat, observability and graph views. Stated in CLAUDE.md and README.md.
+  description: One React component library, published as @tinkermonkey/heimdall-ui, that gives IDE-density applications a consistent look (two-surface shell and canvas, amber accent, Inter and JetBrains Mono) and behaviour across primitives, inputs, data display, charts, overlays, chat, observability and graph views. Stated in CLAUDE.md and README.md.
   attributes:
     priority: high
   metadata:
@@ -67,9 +57,7 @@ motivation.goal.low-friction-adoption-in-any-react-toolchain:
   type: goal
   layer_id: motivation
   name: Low-Friction Adoption in Any React Toolchain
-  description: A consumer can install the package and import only what it uses, in
-    a browser bundle, an SSR build or a test runner, with paths that resolve and
-    CSS it can load whole or per component.
+  description: A consumer can install the package and import only what it uses, in a browser bundle, an SSR build or a test runner, with paths that resolve and CSS it can load whole or per component.
   attributes:
     priority: high
   source_reference:
@@ -87,8 +75,7 @@ motivation.goal.usable-by-every-end-user:
   type: goal
   layer_id: motivation
   name: Usable by Every End User
-  description: Graph and component UI that works with keyboard and assistive
-    technology and respects motion preferences.
+  description: Graph and component UI that works with keyboard and assistive technology and respects motion preferences.
   attributes:
     priority: high
   source_reference:

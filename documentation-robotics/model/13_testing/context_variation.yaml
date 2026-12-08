@@ -5,8 +5,7 @@ testing.contextvariation.visual-regression:
   type: contextvariation
   layer_id: testing
   name: Visual Regression
-  description: Playwright toHaveScreenshot comparisons with maxDiffPixelRatio 1%,
-    single worker and 2 retries in CI.
+  description: Playwright toHaveScreenshot comparisons with maxDiffPixelRatio 1%, single worker and 2 retries in CI.
   attributes:
     contextType: regression
   source_reference:

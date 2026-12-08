@@ -5,9 +5,7 @@ business.businessfunction.automatic-node-layout-computation:
   type: businessfunction
   layer_id: business
   name: Automatic Node Layout Computation
-  description: "Inferred business function: given arbitrary node/edge data with no
-    pre-set positions, automatically compute a readable 2D arrangement instead
-    of requiring a consumer to hand-place nodes."
+  description: "Inferred business function: given arbitrary node/edge data with no pre-set positions, automatically compute a readable 2D arrangement instead of requiring a consumer to hand-place nodes."
   source_reference:
     provenance: inferred
   metadata:
@@ -21,9 +19,7 @@ business.businessfunction.community-and-cluster-discovery-in-relationship-graphs
   type: businessfunction
   layer_id: business
   name: Community and Cluster Discovery in Relationship Graphs
-  description: "Inferred business function: surface community structure in a
-    relationship graph (via Louvain clustering) so densely-interconnected groups
-    read visually as groups."
+  description: "Inferred business function: surface community structure in a relationship graph (via Louvain clustering) so densely-interconnected groups read visually as groups."
   source_reference:
     provenance: inferred
   metadata:
@@ -37,9 +33,7 @@ business.businessfunction.assemble-application-screens-from-library-components:
   type: businessfunction
   layer_id: business
   name: Assemble Application Screens from Library Components
-  description: "Inferred business function: an application developer composes
-    screens from heimdall components and tokens, importing only the components a
-    page uses."
+  description: "Inferred business function: an application developer composes screens from heimdall components and tokens, importing only the components a page uses."
   metadata:
     created_at: 2026-11-23T16:44:40.170Z
     updated_at: 2026-11-23T16:44:40.170Z

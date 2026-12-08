@@ -5,12 +5,10 @@ testing.environmentfactor.ci-chromium-rendering-environment:
   type: environmentfactor
   layer_id: testing
   name: CI Chromium Rendering Environment
-  description: Screenshots are compared against -linux.png baselines rasterized
-    here; a different OS, Chromium build or font set shifts pixels.
+  description: Screenshots are compared against -linux.png baselines rasterized here; a different OS, Chromium build or font set shifts pixels.
   attributes:
     factorType: os
-    value: ubuntu-latest, Playwright Chromium, TZ=UTC, bundled Inter and JetBrains
-      Mono fonts
+    value: ubuntu-latest, Playwright Chromium, TZ=UTC, bundled Inter and JetBrains Mono fonts
   source_reference:
     provenance: inferred
     locations:
