@@ -1,9 +1,8 @@
 version: 0.1.0
 schema: documentation-robotics-v1
-cli_version: 0.11.0
-spec_version: 0.17.0
+cli_version: 0.16.0
+spec_version: 0.20.0
 created: 2026-09-18T14:21:24.388Z
-updated: 2026-12-05T14:06:25.875Z
 project:
   name: heimdall-ux
   description: ""
@@ -15,68 +14,31 @@ layers:
     name: Motivation
     path: documentation-robotics/model/01_motivation/
     enabled: true
-    elements:
-      constraint: 4
-      driver: 1
-      goal: 5
-      principle: 5
-      requirement: 23
-      stakeholder: 4
   business:
     order: 2
     name: Business
     path: documentation-robotics/model/02_business/
     enabled: true
-    elements:
-      businessactor: 2
-      businessfunction: 3
-      businessprocess: 1
-      businessservice: 3
   product:
     order: 3
     name: Product
     path: documentation-robotics/model/03_product/
     enabled: true
-    elements:
-      feature: 14
-      milestone: 1
-      persona: 3
-      softwarecapability: 24
   security:
     order: 4
     name: Security
     path: documentation-robotics/model/04_security/
     enabled: true
-    elements:
-      countermeasure: 3
-      secureresource: 2
-      securitymodel: 1
-      threat: 3
   application:
     order: 5
     name: Application
     path: documentation-robotics/model/05_application/
     enabled: true
-    elements:
-      applicationcomponent: 3
-      applicationevent: 9
-      applicationfunction: 76
-      applicationinteraction: 1
-      applicationprocess: 1
-      applicationservice: 46
-      dataobject: 2
   technology:
     order: 6
     name: Technology
     path: documentation-robotics/model/06_technology/
     enabled: true
-    elements:
-      artifact: 34
-      node: 1
-      systemsoftware: 1
-      technologyfunction: 6
-      technologyprocess: 6
-      technologyservice: 2
   api:
     order: 7
     name: Api
@@ -87,8 +49,6 @@ layers:
     name: Data model
     path: documentation-robotics/model/08_data-model/
     enabled: true
-    elements:
-      schemadefinition: 50
   data-store:
     order: 9
     name: Data store
@@ -99,18 +59,11 @@ layers:
     name: Ux
     path: documentation-robotics/model/10_ux/
     enabled: true
-    elements:
-      actionpattern: 6
-      librarycomponent: 116
-      statepattern: 6
-      uxlibrary: 1
   navigation:
     order: 11
     name: Navigation
     path: documentation-robotics/model/11_navigation/
     enabled: true
-    elements:
-      route: 1
   apm:
     order: 12
     name: Apm
@@ -121,80 +74,3 @@ layers:
     name: Testing
     path: documentation-robotics/model/13_testing/
     enabled: true
-    elements:
-      contextvariation: 1
-      coveragegap: 2
-      coveragerequirement: 6
-      coveragesummary: 1
-      environmentfactor: 1
-      inputpartitionselection: 2
-      inputspacepartition: 2
-      partitionvalue: 4
-      targetinputfield: 2
-      testcasesketch: 1800
-      testcoveragemodel: 2
-      testcoveragetarget: 98
-changeset_history:
-  - name: wire-technology-orphans
-    committed_at: 2026-09-18T14:45:21.201Z
-    action: committed
-  - name: heimdall-model-audit-2026-11
-    committed_at: 2026-11-23T17:44:43.295Z
-    action: committed
-  - name: reconcile-pilot-with-model-audit
-    committed_at: 2026-11-24T20:12:20.893Z
-    action: committed
-  - name: replay-theme-slot-onto-pilot
-    committed_at: 2026-11-25T02:07:35.719Z
-    action: committed
-  - name: pane-rail
-    committed_at: 2026-11-25T10:08:47.647Z
-    action: committed
-  - name: gap-treatment-after-reconcile
-    committed_at: 2026-11-25T10:55:49.801Z
-    action: committed
-  - name: branch-map-poc
-    committed_at: 2026-11-25T23:27:05.066Z
-    action: committed
-  - name: close-testing-layer-gaps
-    committed_at: 2026-11-26T13:40:58.220Z
-    action: committed
-  - name: branch-map-poc-milestone-reached
-    committed_at: 2026-11-26T14:25:36.517Z
-    action: committed
-  - name: check-colors-font-family-427
-    committed_at: 2026-12-01T14:16:22.522Z
-    action: committed
-  - name: font-token-principle-427
-    committed_at: 2026-12-01T14:21:33.845Z
-    action: committed
-  - name: docs-test-app-ci-build-429
-    committed_at: 2026-12-01T15:34:54.773Z
-    action: committed
-  - name: sidebar-nesting-469
-    committed_at: 2026-12-03T14:24:07.852Z
-    action: committed
-  - name: graph-inspectors-compose-chip-kvgrid-438
-    committed_at: 2026-12-04T17:36:56.297Z
-    action: committed
-  - name: graph-callback-tests-and-coverage-targets-440-441-442
-    committed_at: 2026-12-04T17:52:43.704Z
-    action: committed
-  - name: compound-layout-476
-    committed_at: 2026-12-04T17:50:35.917Z
-    action: committed
-  - name: graph-node-card-477
-    committed_at: 2026-12-04T18:16:45.169Z
-    action: committed
-  - name: wrapped-edge-labels-478
-    committed_at: 2026-12-04T18:31:58.677Z
-    action: committed
-  - name: viewer-frictions-475
-    committed_at: 2026-12-04T18:50:50.060Z
-    action: committed
-  - name: sidebar-passthrough-485
-    committed_at: 2026-12-04T21:40:25.691Z
-    action: committed
-  - name: compound-group-keyboard-489
-    committed_at: 2026-12-05T14:06:25.874Z
-    action: committed
