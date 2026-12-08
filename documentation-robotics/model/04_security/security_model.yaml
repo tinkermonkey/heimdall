@@ -5,9 +5,7 @@ security.securitymodel.heimdall-ui-security-model:
   type: securitymodel
   layer_id: security
   name: Heimdall UI Security Model
-  description: "Security concerns of a client-side component library with no
-    authentication or data of its own: content it renders from consumer data,
-    and the integrity of what it publishes to npm."
+  description: "Security concerns of a client-side component library with no authentication or data of its own: content it renders from consumer data, and the integrity of what it publishes to npm."
   attributes:
     version: 0.13.0
     application: "@tinkermonkey/heimdall-ui"

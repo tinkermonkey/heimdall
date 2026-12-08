@@ -5,9 +5,7 @@ security.countermeasure.markdown-rendered-without-raw-html:
   type: countermeasure
   layer_id: security
   name: Markdown Rendered Without Raw HTML
-  description: "ChatMarkdownContent uses react-markdown with remark-gfm only: no
-    rehype-raw, so raw HTML is not rendered, and react-markdown's default URL
-    transform drops unsafe protocols such as javascript:."
+  description: "ChatMarkdownContent uses react-markdown with remark-gfm only: no rehype-raw, so raw HTML is not rendered, and react-markdown's default URL transform drops unsafe protocols such as javascript:."
   attributes:
     type: technical
   source_reference:
@@ -44,9 +42,7 @@ security.countermeasure.trusted-publishing-with-provenance:
   type: countermeasure
   layer_id: security
   name: Trusted Publishing With Provenance
-  description: release.yml publishes with npm Trusted Publishing (GitHub OIDC, no
-    stored NPM_TOKEN) and --provenance, only after the tag matches package.json
-    and the build, skills and package checks pass.
+  description: release.yml publishes with npm Trusted Publishing (GitHub OIDC, no stored NPM_TOKEN) and --provenance, only after the tag matches package.json and the build, skills and package checks pass.
   attributes:
     type: technical
   source_reference:

@@ -5,9 +5,7 @@ application.applicationevent.node-drag-end-event:
   type: applicationevent
   layer_id: application
   name: Node Drag End Event
-  description: onNodeDragEnd callback fired once a node drag ends past
-    DRAG_THRESHOLD, carrying the node's id and new position — a UI-domain event,
-    not a system/integration one.
+  description: onNodeDragEnd callback fired once a node drag ends past DRAG_THRESHOLD, carrying the node's id and new position — a UI-domain event, not a system/integration one.
   attributes:
     eventType: domain
   source_reference:
@@ -26,9 +24,7 @@ application.applicationevent.node-hover-change-event:
   type: applicationevent
   layer_id: application
   name: Node Hover Change Event
-  description: onNodeHover callback fired with a node's id on pointer-enter and
-    undefined on pointer-leave, mirrored in GraphCanvasContext.hoveredNodeId;
-    drives structural/navigation edge visibility.
+  description: onNodeHover callback fired with a node's id on pointer-enter and undefined on pointer-leave, mirrored in GraphCanvasContext.hoveredNodeId; drives structural/navigation edge visibility.
   attributes:
     eventType: domain
   source_reference:
@@ -47,8 +43,7 @@ application.applicationevent.edge-select-event:
   type: applicationevent
   layer_id: application
   name: Edge Select Event
-  description: "onEdgeSelect(edgeId): fired when an edge is clicked or activated
-    by keyboard; drives the selected-edge highlight and GraphEdgeInspector."
+  description: "onEdgeSelect(edgeId): fired when an edge is clicked or activated by keyboard; drives the selected-edge highlight and GraphEdgeInspector."
   attributes:
     eventType: domain
   source_reference:
@@ -67,8 +62,7 @@ application.applicationevent.edge-hover-change-event:
   type: applicationevent
   layer_id: application
   name: Edge Hover Change Event
-  description: "onEdgeHover(edgeId | undefined): pointer enters or leaves an
-    edge's hit path; drives edge tooltips."
+  description: "onEdgeHover(edgeId | undefined): pointer enters or leaves an edge's hit path; drives edge tooltips."
   attributes:
     eventType: domain
   source_reference:
@@ -87,8 +81,7 @@ application.applicationevent.background-click-event:
   type: applicationevent
   layer_id: application
   name: Background Click Event
-  description: "onBackgroundClick(): a click on empty canvas, used by callers to
-    clear selection."
+  description: "onBackgroundClick(): a click on empty canvas, used by callers to clear selection."
   attributes:
     eventType: domain
   source_reference:
@@ -107,8 +100,7 @@ application.applicationevent.collapse-toggle-event:
   type: applicationevent
   layer_id: application
   name: Collapse Toggle Event
-  description: "onToggleCollapse(nodeId): the user asked to collapse or expand a
-    node; the caller owns collapsedNodeIds and answers by changing it."
+  description: "onToggleCollapse(nodeId): the user asked to collapse or expand a node; the caller owns collapsedNodeIds and answers by changing it."
   attributes:
     eventType: domain
   source_reference:
@@ -127,9 +119,7 @@ application.applicationevent.layout-state-change-event:
   type: applicationevent
   layer_id: application
   name: Layout State Change Event
-  description: "onLayoutStateChange(state): GraphCanvas moved between idle,
-    computing and simulating, e.g. while an engine layout runs after
-    yieldToPaint."
+  description: "onLayoutStateChange(state): GraphCanvas moved between idle, computing and simulating, e.g. while an engine layout runs after yieldToPaint."
   attributes:
     eventType: domain
   source_reference:
@@ -148,8 +138,7 @@ application.applicationevent.viewport-dwell-event:
   type: applicationevent
   layer_id: application
   name: Viewport Dwell Event
-  description: "onViewportDwell(snapshot): the viewport has rested for dwellMs;
-    callers record it as a history entry."
+  description: "onViewportDwell(snapshot): the viewport has rested for dwellMs; callers record it as a history entry."
   attributes:
     eventType: domain
   source_reference:
@@ -168,9 +157,7 @@ application.applicationevent.viewport-navigate-event:
   type: applicationevent
   layer_id: application
   name: Viewport Navigate Event
-  description: "onViewportNavigate(snapshot, cause): the viewport moved for a
-    stated cause (fit, center on select, programmatic, user); with
-    onViewportDwell it lets a caller keep back/forward viewport history."
+  description: "onViewportNavigate(snapshot, cause): the viewport moved for a stated cause (fit, center on select, programmatic, user); with onViewportDwell it lets a caller keep back/forward viewport history."
   attributes:
     eventType: domain
   source_reference:

@@ -5,8 +5,7 @@ ux.actionpattern.node-select-on-click-or-enterspace:
   type: actionpattern
   layer_id: ux
   name: Node Select on Click or Enter/Space
-  description: Clicking a node, or pressing Enter/Space while it's focused, fires
-    onSelect — GraphNode's primary interaction.
+  description: Clicking a node, or pressing Enter/Space while it's focused, fires onSelect — GraphNode's primary interaction.
   attributes:
     category: crud
     trigger: click
@@ -27,9 +26,7 @@ ux.actionpattern.collapseexpand-toggle-shiftenter-or-chevron-click:
   type: actionpattern
   layer_id: ux
   name: Collapse/Expand Toggle (Shift+Enter or Chevron Click)
-  description: Shift+Enter on a focused hierarchical node, or clicking its chevron
-    button, toggles collapsed state via onToggleCollapse — progressive
-    disclosure for dense hierarchies.
+  description: Shift+Enter on a focused hierarchical node, or clicking its chevron button, toggles collapsed state via onToggleCollapse — progressive disclosure for dense hierarchies.
   attributes:
     category: crud
     trigger: keyboard
@@ -50,9 +47,7 @@ ux.actionpattern.node-drag-reposition:
   type: actionpattern
   layer_id: ux
   name: Node Drag Reposition
-  description: Dragging a node past DRAG_THRESHOLD pixels repositions it,
-    persisting locally until the node list changes; onNodeDragEnd lets the
-    caller persist it elsewhere.
+  description: Dragging a node past DRAG_THRESHOLD pixels repositions it, persisting locally until the node list changes; onNodeDragEnd lets the caller persist it elsewhere.
   attributes:
     category: crud
     trigger: click
@@ -73,8 +68,7 @@ ux.actionpattern.panzoom-viewport-gesture:
   type: actionpattern
   layer_id: ux
   name: Pan/Zoom Viewport Gesture
-  description: Wheel/pinch zoom (anchored under the cursor), pointer-drag pan with
-    release inertia, and +/-/arrow-key shortcuts, via usePanZoom.
+  description: Wheel/pinch zoom (anchored under the cursor), pointer-drag pan with release inertia, and +/-/arrow-key shortcuts, via usePanZoom.
   attributes:
     category: navigation
     trigger: swipe
@@ -95,10 +89,7 @@ ux.actionpattern.layer-stack-camera-orbit-and-presets:
   type: actionpattern
   layer_id: ux
   name: Layer Stack Camera Orbit and Presets
-  description: Drag to orbit the layer stack (pitch clamped, 4px click threshold),
-    wheel or pinch to zoom while focused, pick a stack, exploded, top or profile
-    preset, or run the turntable; moves tween and jump under
-    prefers-reduced-motion.
+  description: Drag to orbit the layer stack (pitch clamped, 4px click threshold), wheel or pinch to zoom while focused, pick a stack, exploded, top or profile preset, or run the turntable; moves tween and jump under prefers-reduced-motion.
   source_reference:
     provenance: extracted
     locations:
@@ -115,9 +106,7 @@ ux.actionpattern.link-navigation:
   type: actionpattern
   layer_id: ux
   name: Link Navigation
-  description: "A navigation item with href renders an anchor: a plain click runs
-    onClick (client routing), a modified click opens a new tab or window as the
-    browser does."
+  description: "A navigation item with href renders an anchor: a plain click runs onClick (client routing), a modified click opens a new tab or window as the browser does."
   source_reference:
     provenance: extracted
     locations:

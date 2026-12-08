@@ -5,9 +5,7 @@ application.applicationinteraction.panzoom-gesture-handling:
   type: applicationinteraction
   layer_id: application
   name: Pan/Zoom Gesture Handling
-  description: "usePanZoom(): wheel/pinch/drag/keyboard-driven pan and zoom with
-    inertia, anchored-zoom math, and bounds clamping — reacts continuously to
-    pointer/wheel/keyboard events rather than a single request/response."
+  description: "usePanZoom(): wheel/pinch/drag/keyboard-driven pan and zoom with inertia, anchored-zoom math, and bounds clamping — reacts continuously to pointer/wheel/keyboard events rather than a single request/response."
   attributes:
     pattern: event-driven
   source_reference:

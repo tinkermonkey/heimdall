@@ -5,10 +5,7 @@ application.dataobject.node-position-map:
   type: dataobject
   layer_id: application
   name: Node Position Map
-  description: "Map<string, {x, y}> of node centres: the universal output every
-    layout engine returns (forceLayout, clusteredForceLayout, organicLayout,
-    orthogonalLayout, galaxyLayout, uxNavLayout, radialTreeLayout, layoutLanes),
-    which GraphCanvas commits to state."
+  description: "Map<string, {x, y}> of node centres: the universal output every layout engine returns (forceLayout, clusteredForceLayout, organicLayout, orthogonalLayout, galaxyLayout, uxNavLayout, radialTreeLayout, layoutLanes), which GraphCanvas commits to state."
   source_reference:
     provenance: extracted
     locations:
@@ -25,9 +22,7 @@ application.dataobject.node-rect-registry:
   type: dataobject
   layer_id: application
   name: Node Rect Registry
-  description: GraphCanvasContext's nodeRects/getNodeRect — every
-    currently-visible node's measured rect, used by edge components to compute
-    paths and keep labels clear of node boxes.
+  description: GraphCanvasContext's nodeRects/getNodeRect — every currently-visible node's measured rect, used by edge components to compute paths and keep labels clear of node boxes.
   source_reference:
     provenance: extracted
     locations:

@@ -5,9 +5,7 @@ ux.statepattern.node-hover-and-selection-state:
   type: statepattern
   layer_id: ux
   name: Node Hover and Selection State
-  description: hoveredNodeId/selectedNodeId (and their edge equivalents) tracked
-    in GraphCanvasContext, driving highlighting, tooltip/popover visibility, and
-    structural/relational edge reveal.
+  description: hoveredNodeId/selectedNodeId (and their edge equivalents) tracked in GraphCanvasContext, driving highlighting, tooltip/popover visibility, and structural/relational edge reveal.
   attributes:
     category: data-loading
   source_reference:
@@ -26,9 +24,7 @@ ux.statepattern.collapsed-node-set-progressive-disclosure:
   type: statepattern
   layer_id: ux
   name: Collapsed Node Set (Progressive Disclosure)
-  description: collapsedNodeIds (controlled by the caller) hides a collapsed
-    node's structural descendants and any edge touching one, while the collapsed
-    node itself keeps rendering.
+  description: collapsedNodeIds (controlled by the caller) hides a collapsed node's structural descendants and any edge touching one, while the collapsed node itself keeps rendering.
   attributes:
     category: data-loading
   source_reference:
@@ -47,9 +43,7 @@ ux.statepattern.live-simulation-vs-static-layout-state:
   type: statepattern
   layer_id: ux
   name: Live Simulation vs. Static Layout State
-  description: liveSimulation (galaxy layout only) switches GraphCanvas between a
-    one-shot computed-then-frozen layout and a continuous, draggable elastic
-    simulation.
+  description: liveSimulation (galaxy layout only) switches GraphCanvas between a one-shot computed-then-frozen layout and a continuous, draggable elastic simulation.
   attributes:
     category: data-loading
   source_reference:
@@ -68,10 +62,7 @@ ux.statepattern.layered-selection-and-reach:
   type: statepattern
   layer_id: ux
   name: Layered Selection and Reach
-  description: The layered views share one selection and its reach (followed
-    across up to two layers, lit in the amber hop ramp), plus link-category
-    filters, hidden and focused layers, predicate label mode and plane layout,
-    held by useLayeredGraph and restorable from a snapshot.
+  description: The layered views share one selection and its reach (followed across up to two layers, lit in the amber hop ramp), plus link-category filters, hidden and focused layers, predicate label mode and plane layout, held by useLayeredGraph and restorable from a snapshot.
   source_reference:
     provenance: extracted
     locations:
@@ -88,9 +79,7 @@ ux.statepattern.layout-computation-state:
   type: statepattern
   layer_id: ux
   name: Layout Computation State
-  description: "idle -> computing -> idle (or simulating for live galaxy):
-    GraphCanvas renders computing first, yields a frame (yieldToPaint), then
-    runs the engine, so the indicator paints before the main thread blocks."
+  description: "idle -> computing -> idle (or simulating for live galaxy): GraphCanvas renders computing first, yields a frame (yieldToPaint), then runs the engine, so the indicator paints before the main thread blocks."
   source_reference:
     provenance: extracted
     locations:
@@ -107,9 +96,7 @@ ux.statepattern.canvas-theme-light-or-dark-canvas:
   type: statepattern
   layer_id: ux
   name: Canvas Theme (Light or Dark Canvas)
-  description: Light canvas by default; the consumer adds dark-canvas to body and
-    every --canvas-* token switches to its explicit dark value (no filter or
-    invert). The shell surface stays dark in both.
+  description: Light canvas by default; the consumer adds dark-canvas to body and every --canvas-* token switches to its explicit dark value (no filter or invert). The shell surface stays dark in both.
   source_reference:
     provenance: extracted
     locations:

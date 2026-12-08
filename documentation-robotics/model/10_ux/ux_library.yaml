@@ -5,11 +5,7 @@ ux.uxlibrary.heimdall-ui:
   type: uxlibrary
   layer_id: ux
   name: Heimdall UI
-  description: "The @tinkermonkey/heimdall-ui package: the full public component
-    inventory exported from src/index.ts (primitives, inputs, data display,
-    navigation, shell, overlays, layout, charts, page patterns, chat, graph and
-    layered graph, observability, planning), with design tokens and Tailwind
-    theme."
+  description: "The @tinkermonkey/heimdall-ui package: the full public component inventory exported from src/index.ts (primitives, inputs, data display, navigation, shell, overlays, layout, charts, page patterns, chat, graph and layered graph, observability, planning), with design tokens and Tailwind theme."
   attributes:
     version: 0.14.0
     license: MIT

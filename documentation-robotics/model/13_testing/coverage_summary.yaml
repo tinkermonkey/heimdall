@@ -5,8 +5,7 @@ testing.coveragesummary.graph-layout-rendering-test-coverage-summary:
   type: coveragesummary
   layer_id: testing
   name: Graph Layout & Rendering Test Coverage Summary
-  description: Roll-up counts for this extraction's testing-layer coverage of
-    heimdall's graph-visualization surface.
+  description: Roll-up counts for this extraction's testing-layer coverage of heimdall's graph-visualization surface.
   attributes:
     totalTargets: 7
     totalRequirements: 1
