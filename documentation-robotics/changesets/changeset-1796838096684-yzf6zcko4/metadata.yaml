@@ -1,0 +1,15 @@
+id: changeset-1796838096684-yzf6zcko4
+name: centered-branch-map-model-and-layout
+description: |-
+  Centered branch map, model and headless layout (heimdall#493, #494).
+
+  **In scope:** the vocabulary-free model gains items on a line, lines that start on a line, Now and a fold; a pure, deterministic `layoutCenteredBranchMap` (shared rows, width groups, sides and columns) beside the existing layout, with Vitest tests. The columns layout is unchanged.
+
+  **Done when:** the model and layout are in `src/utils/branchMap/`, tested on a Heimdall-sized fixture, and seams exist for routing (#495) and the fold pass (#496).
+created: 2026-12-09T17:41:36.704Z
+modified: 2026-12-09T17:43:40.018Z
+status: committed
+baseSnapshot: v2:sha256:f433540e89d2b3313069e9d4a6140bd342a08e80dedffb275bb7cd0a1db9d419
+origin:
+  kind: plan
+purpose: plan

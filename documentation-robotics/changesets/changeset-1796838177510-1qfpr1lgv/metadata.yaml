@@ -1,0 +1,14 @@
+id: changeset-1796838177510-1qfpr1lgv
+name: extract-centered-map
+description: As-built record of the centered branch map model and layout (verification of the plan).
+created: 2026-12-09T17:42:57.525Z
+modified: 2026-12-09T17:43:40.063Z
+status: recorded
+baseSnapshot: v2:sha256:f433540e89d2b3313069e9d4a6140bd342a08e80dedffb275bb7cd0a1db9d419
+origin:
+  kind: extract
+purpose: verification
+verifies: changeset-1796838096684-yzf6zcko4
+scope:
+  since: origin/main
+  codeCommit: 0e5e26e5a23fd41cb4c4660b0d1e790eb61a9a85

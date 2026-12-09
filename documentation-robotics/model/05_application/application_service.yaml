@@ -827,7 +827,7 @@ application.applicationservice.branch-map-layout:
   type: applicationservice
   layer_id: application
   name: Branch Map Layout
-  description: "Exported from the package entry point out of src/utils/branchMap/: layoutBranchMap (placement and label placement), routeBranchMap (line and link routing) and branchMapScene (both, memoizable), with the BranchMap* types."
+  description: "Exported from the package entry point out of src/utils/branchMap/: layoutBranchMap (placement and label placement), routeBranchMap (line and link routing), branchMapScene (both, memoizable) and layoutCenteredBranchMap (one group as a centered map: trunk in the middle, lanes beside it), with the BranchMap* types."
   attributes:
     serviceType: synchronous
   source_reference:

@@ -1,0 +1,469 @@
+- type: add
+  elementId: data-model.schemadefinition.branch-map-line-item
+  layerName: data-model
+  after:
+    id: 227d4fc0-1288-4c08-ad67-178e381c898c
+    path: data-model.schemadefinition.branch-map-line-item
+    spec_node_id: data-model.schemadefinition
+    type: schemadefinition
+    layer_id: data-model
+    name: BranchMapLineItem
+    description: "What a line carries in the centered map, first to last: a task (label, open or done, next, meta, steps, waits, after), a head naming a run of tasks, or a station item pointing at a station the line reaches. Vocabulary-free."
+    attributes:
+      title: BranchMapLineItem
+      type: object
+    source_reference:
+      provenance: extracted
+      locations:
+        - file: src/utils/branchMap/types.ts
+          symbol: BranchMapLineItem
+    metadata:
+      created_at: 2026-12-09T17:41:51.344Z
+      updated_at: 2026-12-09T17:41:51.344Z
+      version: 1
+  timestamp: 2026-12-09T17:41:51.355Z
+  sequenceNumber: 0
+#
+- type: add
+  elementId: data-model.schemadefinition.branch-map-now
+  layerName: data-model
+  after:
+    id: 6d7b98e4-c2f2-433d-9678-c851f0311985
+    path: data-model.schemadefinition.branch-map-now
+    spec_node_id: data-model.schemadefinition
+    type: schemadefinition
+    layer_id: data-model
+    name: BranchMapNow
+    description: The marker on the centered map's trunk between what has landed (done stations, above, in date order) and what is in play (below). Open lines fork from it.
+    attributes:
+      title: BranchMapNow
+      type: object
+    source_reference:
+      provenance: extracted
+      locations:
+        - file: src/utils/branchMap/types.ts
+          symbol: BranchMapNow
+    metadata:
+      created_at: 2026-12-09T17:41:51.344Z
+      updated_at: 2026-12-09T17:41:51.344Z
+      version: 1
+  timestamp: 2026-12-09T17:41:51.355Z
+  sequenceNumber: 1
+#
+- type: add
+  elementId: data-model.schemadefinition.branch-map-fold
+  layerName: data-model
+  after:
+    id: 7440c327-6917-48fb-a54c-7ee411a30f06
+    path: data-model.schemadefinition.branch-map-fold
+    spec_node_id: data-model.schemadefinition
+    type: schemadefinition
+    layer_id: data-model
+    name: BranchMapFold
+    description: "Folded history: the station the visible trunk starts at, a label and a summary (counts of stops, decisions, lines, tasks) for the plate that stands for what is above it."
+    attributes:
+      title: BranchMapFold
+      type: object
+    source_reference:
+      provenance: extracted
+      locations:
+        - file: src/utils/branchMap/types.ts
+          symbol: BranchMapFold
+    metadata:
+      created_at: 2026-12-09T17:41:51.344Z
+      updated_at: 2026-12-09T17:41:51.344Z
+      version: 1
+  timestamp: 2026-12-09T17:41:51.355Z
+  sequenceNumber: 2
+#
+- type: add
+  elementId: data-model.schemadefinition.centered-branch-map-layout
+  layerName: data-model
+  after:
+    id: 7d1ebe97-5b7c-463a-aae1-233d6926027c
+    path: data-model.schemadefinition.centered-branch-map-layout
+    spec_node_id: data-model.schemadefinition
+    type: schemadefinition
+    layer_id: data-model
+    name: CenteredBranchMapLayout
+    description: "Output of layoutCenteredBranchMap: positions only. Nodes with row, x, y and a label box, lanes with side, column, width group and row span, edges (trunk, fork, lane, join, wait) for a router, rows, bounds, fold and issues."
+    attributes:
+      title: CenteredBranchMapLayout
+      type: object
+    source_reference:
+      provenance: extracted
+      locations:
+        - file: src/utils/branchMap/types.ts
+          symbol: CenteredBranchMapLayout
+    metadata:
+      created_at: 2026-12-09T17:41:51.344Z
+      updated_at: 2026-12-09T17:41:51.344Z
+      version: 1
+  timestamp: 2026-12-09T17:41:51.355Z
+  sequenceNumber: 3
+#
+- type: add
+  elementId: application.applicationfunction.centered-branch-map-placement
+  layerName: application
+  after:
+    id: 0e8a8439-0e62-4378-b6c0-f797828377db
+    path: application.applicationfunction.centered-branch-map-placement
+    spec_node_id: application.applicationfunction
+    type: applicationfunction
+    layer_id: application
+    name: Centered Branch Map Placement
+    description: "layoutCenteredBranchMap(): validate (issues, never thrown); the trunk is the stations no line carries, done ones above Now in date order, the rest below by id after what they follow; a fold starts the trunk at one station under a plate; nodes and edges for the trunk and every lane; rows (shared across lanes); spans, width groups, sides and columns; row heights from the tallest label at its column width. Pure and deterministic, no DOM."
+    source_reference:
+      provenance: extracted
+      locations:
+        - file: src/utils/branchMap/centered.ts
+          symbol: layoutCenteredBranchMap
+    metadata:
+      created_at: 2026-12-09T17:41:51.344Z
+      updated_at: 2026-12-09T17:41:51.344Z
+      version: 1
+  timestamp: 2026-12-09T17:41:51.355Z
+  sequenceNumber: 4
+#
+- type: add
+  elementId: application.applicationfunction.centered-branch-map-rows
+  layerName: application
+  after:
+    id: 676e351a-788f-4beb-8639-aafa771b4460
+    path: application.applicationfunction.centered-branch-map-rows
+    spec_node_id: application.applicationfunction
+    type: applicationfunction
+    layer_id: application
+    name: Centered Branch Map Rows
+    description: "placeCenteredRows(): the longest path over the nodes' edges in one topological pass; a node sits one row below everything it follows. A cycle is reported and broken at the first node in order."
+    source_reference:
+      provenance: extracted
+      locations:
+        - file: src/utils/branchMap/centeredRows.ts
+          symbol: placeCenteredRows
+    metadata:
+      created_at: 2026-12-09T17:41:51.344Z
+      updated_at: 2026-12-09T17:41:51.344Z
+      version: 1
+  timestamp: 2026-12-09T17:41:51.355Z
+  sequenceNumber: 5
+#
+- type: add
+  elementId: application.applicationfunction.centered-branch-map-columns
+  layerName: application
+  after:
+    id: a9241795-6619-4605-a852-da98d829ec40
+    path: application.applicationfunction.centered-branch-map-columns
+    spec_node_id: application.applicationfunction
+    type: applicationfunction
+    layer_id: application
+    name: Centered Branch Map Columns
+    description: "assignCenteredColumns(): lanes whose row spans overlap form a width group (union-find) that divides one side's width (capped per column); a lane's side is given, its parent's, else alternating; the lane that ends first goes innermost, a lane takes the lowest free column, a column hint is honoured when free, and a child lane sits outside its parent."
+    source_reference:
+      provenance: extracted
+      locations:
+        - file: src/utils/branchMap/centeredColumns.ts
+          symbol: assignCenteredColumns
+    metadata:
+      created_at: 2026-12-09T17:41:51.344Z
+      updated_at: 2026-12-09T17:41:51.344Z
+      version: 1
+  timestamp: 2026-12-09T17:41:51.355Z
+  sequenceNumber: 6
+#
+- type: add
+  elementId: testing.testcoveragetarget.centered-branch-map-layout-tests
+  layerName: testing
+  after:
+    id: 4a33b8f8-cf88-49ac-a2ac-a5db815a9bd5
+    path: testing.testcoveragetarget.centered-branch-map-layout-tests
+    spec_node_id: testing.testcoveragetarget
+    type: testcoveragetarget
+    layer_id: testing
+    name: Centered Branch Map Layout Tests
+    description: "Vitest tests src/utils/__tests__/branchMapCentered.test.ts on Heimdall's own project (src/test-pages/fixtures/branchMapCenteredSample.ts, 25 workstreams, 49 tasks): rows, columns, sides, widths, overlap, determinism under shuffled input, fold, issues and that the columns layout ignores the centered fields."
+    attributes:
+      targetType: library
+      priority: high
+    source_reference:
+      provenance: manual
+      locations:
+        - file: src/utils/__tests__/branchMapCentered.test.ts
+    metadata:
+      created_at: 2026-12-09T17:41:51.344Z
+      updated_at: 2026-12-09T17:41:51.344Z
+      version: 1
+  timestamp: 2026-12-09T17:41:51.355Z
+  sequenceNumber: 7
+#
+- type: relationship-add
+  elementId: data-model.schemadefinition.branch-map-data::composes::data-model.schemadefinition.branch-map-line-item
+  layerName: data-model
+  after:
+    source: data-model.schemadefinition.branch-map-data
+    target: data-model.schemadefinition.branch-map-line-item
+    predicate: composes
+    layer: data-model
+    category: structural
+  timestamp: 2026-12-09T17:41:51.355Z
+  sequenceNumber: 8
+#
+- type: relationship-add
+  elementId: data-model.schemadefinition.branch-map-data::composes::data-model.schemadefinition.branch-map-now
+  layerName: data-model
+  after:
+    source: data-model.schemadefinition.branch-map-data
+    target: data-model.schemadefinition.branch-map-now
+    predicate: composes
+    layer: data-model
+    category: structural
+  timestamp: 2026-12-09T17:41:51.355Z
+  sequenceNumber: 9
+#
+- type: relationship-add
+  elementId: data-model.schemadefinition.branch-map-data::composes::data-model.schemadefinition.branch-map-fold
+  layerName: data-model
+  after:
+    source: data-model.schemadefinition.branch-map-data
+    target: data-model.schemadefinition.branch-map-fold
+    predicate: composes
+    layer: data-model
+    category: structural
+  timestamp: 2026-12-09T17:41:51.355Z
+  sequenceNumber: 10
+#
+- type: relationship-add
+  elementId: application.applicationfunction.centered-branch-map-placement::accesses::data-model.schemadefinition.branch-map-data
+  layerName: application
+  after:
+    source: application.applicationfunction.centered-branch-map-placement
+    target: data-model.schemadefinition.branch-map-data
+    predicate: accesses
+    layer: application
+    targetLayer: data-model
+    category: structural
+  timestamp: 2026-12-09T17:41:51.355Z
+  sequenceNumber: 11
+#
+- type: relationship-add
+  elementId: application.applicationfunction.centered-branch-map-placement::accesses::data-model.schemadefinition.centered-branch-map-layout
+  layerName: application
+  after:
+    source: application.applicationfunction.centered-branch-map-placement
+    target: data-model.schemadefinition.centered-branch-map-layout
+    predicate: accesses
+    layer: application
+    targetLayer: data-model
+    category: structural
+  timestamp: 2026-12-09T17:41:51.355Z
+  sequenceNumber: 12
+#
+- type: relationship-add
+  elementId: application.applicationfunction.centered-branch-map-placement::depends-on::application.applicationfunction.centered-branch-map-rows
+  layerName: application
+  after:
+    source: application.applicationfunction.centered-branch-map-placement
+    target: application.applicationfunction.centered-branch-map-rows
+    predicate: depends-on
+    layer: application
+    category: structural
+  timestamp: 2026-12-09T17:41:51.355Z
+  sequenceNumber: 13
+#
+- type: relationship-add
+  elementId: application.applicationfunction.centered-branch-map-placement::depends-on::application.applicationfunction.centered-branch-map-columns
+  layerName: application
+  after:
+    source: application.applicationfunction.centered-branch-map-placement
+    target: application.applicationfunction.centered-branch-map-columns
+    predicate: depends-on
+    layer: application
+    category: structural
+  timestamp: 2026-12-09T17:41:51.355Z
+  sequenceNumber: 14
+#
+- type: relationship-add
+  elementId: application.applicationfunction.centered-branch-map-placement::realizes::application.applicationservice.branch-map-layout
+  layerName: application
+  after:
+    source: application.applicationfunction.centered-branch-map-placement
+    target: application.applicationservice.branch-map-layout
+    predicate: realizes
+    layer: application
+    category: structural
+  timestamp: 2026-12-09T17:41:51.355Z
+  sequenceNumber: 15
+#
+- type: relationship-add
+  elementId: application.applicationcomponent.heimdall-ui-library-module::assigned-to::application.applicationfunction.centered-branch-map-placement
+  layerName: application
+  after:
+    source: application.applicationcomponent.heimdall-ui-library-module
+    target: application.applicationfunction.centered-branch-map-placement
+    predicate: assigned-to
+    layer: application
+    category: structural
+  timestamp: 2026-12-09T17:41:51.355Z
+  sequenceNumber: 16
+#
+- type: relationship-add
+  elementId: application.applicationfunction.centered-branch-map-placement::satisfies::motivation.requirement.layout-output-is-deterministic-for-a-given-input
+  layerName: application
+  after:
+    source: application.applicationfunction.centered-branch-map-placement
+    target: motivation.requirement.layout-output-is-deterministic-for-a-given-input
+    predicate: satisfies
+    layer: application
+    targetLayer: motivation
+    category: structural
+  timestamp: 2026-12-09T17:41:51.355Z
+  sequenceNumber: 17
+#
+- type: relationship-add
+  elementId: application.applicationfunction.centered-branch-map-placement::satisfies::motivation.requirement.no-two-node-boxes-overlap-after-any-layout-engine-runs
+  layerName: application
+  after:
+    source: application.applicationfunction.centered-branch-map-placement
+    target: motivation.requirement.no-two-node-boxes-overlap-after-any-layout-engine-runs
+    predicate: satisfies
+    layer: application
+    targetLayer: motivation
+    category: structural
+  timestamp: 2026-12-09T17:41:51.355Z
+  sequenceNumber: 18
+#
+- type: relationship-add
+  elementId: data-model.schemadefinition.branch-map-line-item::satisfies::motivation.requirement.branch-map-library-stays-vocabulary-free
+  layerName: data-model
+  after:
+    source: data-model.schemadefinition.branch-map-line-item
+    target: motivation.requirement.branch-map-library-stays-vocabulary-free
+    predicate: satisfies
+    layer: data-model
+    targetLayer: motivation
+    category: structural
+  timestamp: 2026-12-09T17:41:51.355Z
+  sequenceNumber: 19
+#
+- type: relationship-add
+  elementId: testing.testcoveragetarget.centered-branch-map-layout-tests::covers::application.applicationfunction.centered-branch-map-placement
+  layerName: testing
+  after:
+    source: testing.testcoveragetarget.centered-branch-map-layout-tests
+    target: application.applicationfunction.centered-branch-map-placement
+    predicate: covers
+    layer: testing
+    targetLayer: application
+    category: structural
+  timestamp: 2026-12-09T17:41:53.615Z
+  sequenceNumber: 20
+#
+- type: update
+  elementId: application.applicationservice.branch-map-layout
+  layerName: application
+  before:
+    id: a8e4c971-82cf-4393-9415-21739b08c45c
+    path: application.applicationservice.branch-map-layout
+    spec_node_id: application.applicationservice
+    type: applicationservice
+    layer_id: application
+    name: Branch Map Layout
+    description: "Exported from the package entry point out of src/utils/branchMap/: layoutBranchMap (placement and label placement), routeBranchMap (line and link routing) and branchMapScene (both, memoizable), with the BranchMap* types."
+    attributes: &a1
+      serviceType: synchronous
+    source_reference: &a2
+      provenance: manual
+      locations:
+        - file: src/utils/branchMap/index.ts
+    metadata: &a3
+      created_at: 2026-11-25T17:41:12.932Z
+      updated_at: 2026-11-25T17:41:12.932Z
+      version: 1
+  after:
+    id: a8e4c971-82cf-4393-9415-21739b08c45c
+    path: application.applicationservice.branch-map-layout
+    spec_node_id: application.applicationservice
+    type: applicationservice
+    layer_id: application
+    name: Branch Map Layout
+    description: "Exported from the package entry point out of src/utils/branchMap/: layoutBranchMap (placement and label placement), routeBranchMap (line and link routing), branchMapScene (both, memoizable) and layoutCenteredBranchMap (one group as a centered map: trunk in the middle, lanes beside it), with the BranchMap* types."
+    attributes: *a1
+    source_reference: *a2
+    metadata: *a3
+  timestamp: 2026-12-09T17:41:56.272Z
+  sequenceNumber: 21
+#
+- type: update
+  elementId: data-model.schemadefinition.branch-map-data
+  layerName: data-model
+  before:
+    id: 4b3e4812-a62a-4e77-9fd6-565c81c38692
+    path: data-model.schemadefinition.branch-map-data
+    spec_node_id: data-model.schemadefinition
+    type: schemadefinition
+    layer_id: data-model
+    name: BranchMapData
+    description: "The branch map's input: groups, stations, lines and links. Vocabulary-free; ids are unique across groups, stations, lines and links, and a duplicate or a reference to an unknown id is reported in the layout's issues, never thrown."
+    attributes: &a1
+      title: BranchMapData
+      type: object
+    source_reference: &a2
+      provenance: extracted
+      locations:
+        - file: src/utils/branchMap/types.ts
+          symbol: BranchMapData
+    metadata: &a3
+      created_at: 2026-11-25T17:41:12.936Z
+      updated_at: 2026-11-25T17:41:12.936Z
+      version: 1
+  after:
+    id: 4b3e4812-a62a-4e77-9fd6-565c81c38692
+    path: data-model.schemadefinition.branch-map-data
+    spec_node_id: data-model.schemadefinition
+    type: schemadefinition
+    layer_id: data-model
+    name: BranchMapData
+    description: "The branch map's input: groups, stations, lines and links, and for the centered map a now marker and a fold. Vocabulary-free; ids are unique across groups, stations, lines, items and links, and a duplicate or a reference to an unknown id is reported in the layout's issues, never thrown."
+    attributes: *a1
+    source_reference: *a2
+    metadata: *a3
+  timestamp: 2026-12-09T17:41:56.293Z
+  sequenceNumber: 22
+#
+- type: update
+  elementId: data-model.schemadefinition.branch-map-line
+  layerName: data-model
+  before:
+    id: cf922bb8-78df-4c96-9f51-dfe21af8709a
+    path: data-model.schemadefinition.branch-map-line
+    spec_node_id: data-model.schemadefinition
+    type: schemadefinition
+    layer_id: data-model
+    name: BranchMapLine
+    description: "A line (a branch): id, group, label, from (a station id, or null for the group's start), to (a station id, or null for an open end), status ('active', 'done', 'set-aside', 'dropped': dropped ends with a bar), style ('solid', 'dashed', 'dotted'), weight (for width and bundling), marks ({ total, emphasized }: ticks along the run) and data."
+    attributes: &a1
+      title: BranchMapLine
+      type: object
+    source_reference: &a2
+      provenance: extracted
+      locations:
+        - file: src/utils/branchMap/types.ts
+          symbol: BranchMapLine
+    metadata: &a3
+      created_at: 2026-11-25T17:41:12.936Z
+      updated_at: 2026-11-25T17:41:12.936Z
+      version: 1
+  after:
+    id: cf922bb8-78df-4c96-9f51-dfe21af8709a
+    path: data-model.schemadefinition.branch-map-line
+    spec_node_id: data-model.schemadefinition
+    type: schemadefinition
+    layer_id: data-model
+    name: BranchMapLine
+    description: "A line: group, label, from (a station, the start, or for the centered map a line or item), to, status, style, weight, marks, and for the centered map items, side and column. The columns layout ignores the centered fields."
+    attributes: *a1
+    source_reference: *a2
+    metadata: *a3
+  timestamp: 2026-12-09T17:41:56.308Z
+  sequenceNumber: 23
+#

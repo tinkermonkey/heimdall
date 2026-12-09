@@ -789,7 +789,7 @@ data-model.schemadefinition.branch-map-data:
   type: schemadefinition
   layer_id: data-model
   name: BranchMapData
-  description: "The branch map's input: groups, stations, lines and links. Vocabulary-free; ids are unique across groups, stations, lines and links, and a duplicate or a reference to an unknown id is reported in the layout's issues, never thrown."
+  description: "The branch map's input: groups, stations, lines and links, and for the centered map a now marker and a fold. Vocabulary-free; ids are unique across groups, stations, lines, items and links, and a duplicate or a reference to an unknown id is reported in the layout's issues, never thrown."
   attributes:
     title: BranchMapData
     type: object
@@ -849,7 +849,7 @@ data-model.schemadefinition.branch-map-line:
   type: schemadefinition
   layer_id: data-model
   name: BranchMapLine
-  description: "A line (a branch): id, group, label, from (a station id, or null for the group's start), to (a station id, or null for an open end), status ('active', 'done', 'set-aside', 'dropped': dropped ends with a bar), style ('solid', 'dashed', 'dotted'), weight (for width and bundling), marks ({ total, emphasized }: ticks along the run) and data."
+  description: "A line: group, label, from (a station, the start, or for the centered map a line or item), to, status, style, weight, marks, and for the centered map items, side and column. The columns layout ignores the centered fields."
   attributes:
     title: BranchMapLine
     type: object
@@ -1001,4 +1001,84 @@ data-model.schemadefinition.compound-layout-options:
   metadata:
     created_at: 2026-12-04T17:44:22.687Z
     updated_at: 2026-12-04T17:44:22.687Z
+    version: 1
+data-model.schemadefinition.branch-map-line-item:
+  id: 227d4fc0-1288-4c08-ad67-178e381c898c
+  path: data-model.schemadefinition.branch-map-line-item
+  spec_node_id: data-model.schemadefinition
+  type: schemadefinition
+  layer_id: data-model
+  name: BranchMapLineItem
+  description: "What a line carries in the centered map, first to last: a task (label, open or done, next, meta, steps, waits, after), a head naming a run of tasks, or a station item pointing at a station the line reaches. Vocabulary-free."
+  attributes:
+    title: BranchMapLineItem
+    type: object
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: src/utils/branchMap/types.ts
+        symbol: BranchMapLineItem
+  metadata:
+    created_at: 2026-12-09T17:41:51.344Z
+    updated_at: 2026-12-09T17:41:51.344Z
+    version: 1
+data-model.schemadefinition.branch-map-now:
+  id: 6d7b98e4-c2f2-433d-9678-c851f0311985
+  path: data-model.schemadefinition.branch-map-now
+  spec_node_id: data-model.schemadefinition
+  type: schemadefinition
+  layer_id: data-model
+  name: BranchMapNow
+  description: The marker on the centered map's trunk between what has landed (done stations, above, in date order) and what is in play (below). Open lines fork from it.
+  attributes:
+    title: BranchMapNow
+    type: object
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: src/utils/branchMap/types.ts
+        symbol: BranchMapNow
+  metadata:
+    created_at: 2026-12-09T17:41:51.344Z
+    updated_at: 2026-12-09T17:41:51.344Z
+    version: 1
+data-model.schemadefinition.branch-map-fold:
+  id: 7440c327-6917-48fb-a54c-7ee411a30f06
+  path: data-model.schemadefinition.branch-map-fold
+  spec_node_id: data-model.schemadefinition
+  type: schemadefinition
+  layer_id: data-model
+  name: BranchMapFold
+  description: "Folded history: the station the visible trunk starts at, a label and a summary (counts of stops, decisions, lines, tasks) for the plate that stands for what is above it."
+  attributes:
+    title: BranchMapFold
+    type: object
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: src/utils/branchMap/types.ts
+        symbol: BranchMapFold
+  metadata:
+    created_at: 2026-12-09T17:41:51.344Z
+    updated_at: 2026-12-09T17:41:51.344Z
+    version: 1
+data-model.schemadefinition.centered-branch-map-layout:
+  id: 7d1ebe97-5b7c-463a-aae1-233d6926027c
+  path: data-model.schemadefinition.centered-branch-map-layout
+  spec_node_id: data-model.schemadefinition
+  type: schemadefinition
+  layer_id: data-model
+  name: CenteredBranchMapLayout
+  description: "Output of layoutCenteredBranchMap: positions only. Nodes with row, x, y and a label box, lanes with side, column, width group and row span, edges (trunk, fork, lane, join, wait) for a router, rows, bounds, fold and issues."
+  attributes:
+    title: CenteredBranchMapLayout
+    type: object
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: src/utils/branchMap/types.ts
+        symbol: CenteredBranchMapLayout
+  metadata:
+    created_at: 2026-12-09T17:41:51.344Z
+    updated_at: 2026-12-09T17:41:51.344Z
     version: 1

@@ -1,0 +1,89 @@
+{
+  "version": 1,
+  "changesetId": "changeset-1796838177510-1qfpr1lgv",
+  "changesetName": "extract-centered-map",
+  "gitHead": "0e5e26e5a23fd41cb4c4660b0d1e790eb61a9a85",
+  "since": "origin/main",
+  "layers": null,
+  "writtenAt": "2026-12-09T17:43:18.359Z",
+  "staged": [
+    {
+      "id": "application.applicationfunction.layout-centered-branch-map",
+      "file": "src/utils/branchMap/centered.ts",
+      "symbol": "layoutCenteredBranchMap",
+      "name": "layoutCenteredBranchMap",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "application.applicationfunction.assign-centered-columns",
+      "file": "src/utils/branchMap/centeredColumns.ts",
+      "symbol": "assignCenteredColumns",
+      "name": "assignCenteredColumns",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "application.applicationfunction.place-centered-rows",
+      "file": "src/utils/branchMap/centeredRows.ts",
+      "symbol": "placeCenteredRows",
+      "name": "placeCenteredRows",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "data-model.schemadefinition.branch-map-fold",
+      "file": "src/utils/branchMap/types.ts",
+      "symbol": "BranchMapFold",
+      "name": "BranchMapFold",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "data-model.schemadefinition.branch-map-line-item",
+      "file": "src/utils/branchMap/types.ts",
+      "symbol": "BranchMapLineItem",
+      "name": "BranchMapLineItem",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "data-model.schemadefinition.branch-map-now",
+      "file": "src/utils/branchMap/types.ts",
+      "symbol": "BranchMapNow",
+      "name": "BranchMapNow",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "data-model.schemadefinition.centered-branch-map-layout",
+      "file": "src/utils/branchMap/types.ts",
+      "symbol": "CenteredBranchMapLayout",
+      "name": "CenteredBranchMapLayout",
+      "origin": {
+        "by": "agent"
+      }
+    }
+  ],
+  "updated": [],
+  "candidateDeletes": [],
+  "suggestedLinks": [
+    "application.applicationfunction.branch-map-placement::accesses::data-model.schemadefinition.branch-map-line",
+    "application.applicationfunction.branch-map-trunk-selection::accesses::data-model.schemadefinition.branch-map-line",
+    "application.applicationfunction.house-branch-map-adapter::accesses::data-model.schemadefinition.branch-map-line",
+    "application.applicationfunction.layout-centered-branch-map::accesses::data-model.schemadefinition.branch-map-data",
+    "application.applicationfunction.layout-centered-branch-map::accesses::data-model.schemadefinition.branch-map-line",
+    "application.applicationfunction.layout-centered-branch-map::accesses::data-model.schemadefinition.branch-map-line-item",
+    "application.applicationfunction.layout-centered-branch-map::accesses::data-model.schemadefinition.branch-map-station",
+    "application.applicationfunction.layout-centered-branch-map::accesses::data-model.schemadefinition.centered-branch-map-layout",
+    "application.applicationfunction.layout-centered-branch-map::depends-on::application.applicationfunction.assign-centered-columns",
+    "application.applicationfunction.layout-centered-branch-map::depends-on::application.applicationfunction.place-centered-rows"
+  ],
+  "suggestedDeletes": []
+}

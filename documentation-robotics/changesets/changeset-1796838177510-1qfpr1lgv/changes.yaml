@@ -1,0 +1,192 @@
+- type: add
+  elementId: application.applicationfunction.layout-centered-branch-map
+  layerName: application
+  after:
+    id: 401259e4-c312-423a-98f1-114fffb6ddce
+    path: application.applicationfunction.layout-centered-branch-map
+    spec_node_id: application.applicationfunction
+    type: applicationfunction
+    layer_id: application
+    name: layoutCenteredBranchMap
+    source_reference:
+      provenance: extracted
+      locations:
+        - file: src/utils/branchMap/centered.ts
+          symbol: layoutCenteredBranchMap
+    metadata:
+      created_at: 2026-12-09T17:42:55.897Z
+      updated_at: 2026-12-09T17:42:55.897Z
+      version: 1
+  timestamp: 2026-12-09T17:42:57.533Z
+  sequenceNumber: 0
+  origin:
+    by: agent
+    rule: project:decide-card-1
+#
+- type: add
+  elementId: application.applicationfunction.assign-centered-columns
+  layerName: application
+  after:
+    id: e2e7c6ed-2832-485c-9e30-99c9a29634f8
+    path: application.applicationfunction.assign-centered-columns
+    spec_node_id: application.applicationfunction
+    type: applicationfunction
+    layer_id: application
+    name: assignCenteredColumns
+    source_reference:
+      provenance: extracted
+      locations:
+        - file: src/utils/branchMap/centeredColumns.ts
+          symbol: assignCenteredColumns
+    metadata:
+      created_at: 2026-12-09T17:42:55.897Z
+      updated_at: 2026-12-09T17:42:55.897Z
+      version: 1
+  timestamp: 2026-12-09T17:42:57.533Z
+  sequenceNumber: 1
+  origin:
+    by: agent
+    rule: project:decide-card-0
+#
+- type: add
+  elementId: application.applicationfunction.place-centered-rows
+  layerName: application
+  after:
+    id: c35438c6-70f7-46a2-950e-0aa66d2cf243
+    path: application.applicationfunction.place-centered-rows
+    spec_node_id: application.applicationfunction
+    type: applicationfunction
+    layer_id: application
+    name: placeCenteredRows
+    description: "`nodes` is the order ties are broken in. An edge naming an unknown node is ignored. Nodes in a cycle are reported in `cyclic` and still get a row (below everything that was resolved first)."
+    source_reference:
+      provenance: extracted
+      locations:
+        - file: src/utils/branchMap/centeredRows.ts
+          symbol: placeCenteredRows
+    metadata:
+      created_at: 2026-12-09T17:42:55.897Z
+      updated_at: 2026-12-09T17:42:55.897Z
+      version: 1
+  timestamp: 2026-12-09T17:42:57.533Z
+  sequenceNumber: 2
+  origin:
+    by: agent
+    rule: project:decide-card-2
+#
+- type: add
+  elementId: data-model.schemadefinition.branch-map-fold
+  layerName: data-model
+  after:
+    id: fb124c11-98ef-4980-8559-c5cd2f934d4a
+    path: data-model.schemadefinition.branch-map-fold
+    spec_node_id: data-model.schemadefinition
+    type: schemadefinition
+    layer_id: data-model
+    name: BranchMapFold
+    description: Folded history. The trunk starts at the station `from`; the stations above it are folded into one plate. A line that ends in the folded part is left out, and so is a dropped line that forked from it; any other line that forks from it forks from the plate. Choosing `from` and t...
+    attributes:
+      title: BranchMapFold
+      type: object
+    source_reference:
+      provenance: extracted
+      locations:
+        - file: src/utils/branchMap/types.ts
+          symbol: BranchMapFold
+    metadata:
+      created_at: 2026-12-09T17:43:16.581Z
+      updated_at: 2026-12-09T17:43:16.581Z
+      version: 1
+  timestamp: 2026-12-09T17:43:17.930Z
+  sequenceNumber: 3
+  origin:
+    by: agent
+    rule: project:decide-card-0
+#
+- type: add
+  elementId: data-model.schemadefinition.branch-map-line-item
+  layerName: data-model
+  after:
+    id: 41ce8ccc-77c9-45e7-a5a7-d2e675402213
+    path: data-model.schemadefinition.branch-map-line-item
+    spec_node_id: data-model.schemadefinition
+    type: schemadefinition
+    layer_id: data-model
+    name: BranchMapLineItem
+    description: One thing a line carries, in order. Ids are unique across everything in `BranchMapData`.
+    attributes:
+      title: BranchMapLineItem
+      type: object
+    source_reference:
+      provenance: extracted
+      locations:
+        - file: src/utils/branchMap/types.ts
+          symbol: BranchMapLineItem
+    metadata:
+      created_at: 2026-12-09T17:43:16.581Z
+      updated_at: 2026-12-09T17:43:16.581Z
+      version: 1
+  timestamp: 2026-12-09T17:43:17.930Z
+  sequenceNumber: 4
+  origin:
+    by: agent
+    rule: project:decide-card-1
+#
+- type: add
+  elementId: data-model.schemadefinition.branch-map-now
+  layerName: data-model
+  after:
+    id: b38acb6d-50ea-4c42-8969-f34f0e3f460f
+    path: data-model.schemadefinition.branch-map-now
+    spec_node_id: data-model.schemadefinition
+    type: schemadefinition
+    layer_id: data-model
+    name: BranchMapNow
+    description: "Now: a marker on the trunk. Stations that are done and dated sit above it, in date order; every other station of the group sits below it. Open lines fork from it (`from: now.id`)."
+    attributes:
+      title: BranchMapNow
+      type: object
+    source_reference:
+      provenance: extracted
+      locations:
+        - file: src/utils/branchMap/types.ts
+          symbol: BranchMapNow
+    metadata:
+      created_at: 2026-12-09T17:43:16.581Z
+      updated_at: 2026-12-09T17:43:16.581Z
+      version: 1
+  timestamp: 2026-12-09T17:43:17.930Z
+  sequenceNumber: 5
+  origin:
+    by: agent
+    rule: project:decide-card-2
+#
+- type: add
+  elementId: data-model.schemadefinition.centered-branch-map-layout
+  layerName: data-model
+  after:
+    id: 38f29828-9a4d-4547-9c58-9334eca85ca9
+    path: data-model.schemadefinition.centered-branch-map-layout
+    spec_node_id: data-model.schemadefinition
+    type: schemadefinition
+    layer_id: data-model
+    name: CenteredBranchMapLayout
+    description: "Output of `layoutCenteredBranchMap`: positions only; routing reads it alone."
+    attributes:
+      title: CenteredBranchMapLayout
+      type: object
+    source_reference:
+      provenance: extracted
+      locations:
+        - file: src/utils/branchMap/types.ts
+          symbol: CenteredBranchMapLayout
+    metadata:
+      created_at: 2026-12-09T17:43:16.581Z
+      updated_at: 2026-12-09T17:43:16.581Z
+      version: 1
+  timestamp: 2026-12-09T17:43:17.930Z
+  sequenceNumber: 6
+  origin:
+    by: agent
+    rule: project:decide-card-3
+#
