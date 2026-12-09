@@ -608,3 +608,63 @@ export interface CenteredBranchMapLayout {
   bounds: BranchMapBounds
   issues: BranchMapIssue[]
 }
+
+// ---- Centered map: scene (routed) ----------------------------------------------------------
+
+/** How a lane ends: it rejoins a plate or another lane (`join`), stops open with a fading tail (`open`), or was dropped and ends in a bar (`dropped`). */
+export type CenteredBranchMapLaneEnd = 'join' | 'open' | 'dropped'
+
+/** A lane's route: leaves where it forks, passes through each of its dots, and ends. */
+export interface CenteredBranchMapRoutedLane {
+  /** The lane's id. */
+  id: string
+  side: BranchMapSide
+  /** The corners of the route, first to last: the fork point, each dot of the lane, the end. */
+  points: Point[]
+  /** The route with rounded corners, as an SVG path. */
+  path: string
+  /** Stroke width in px. One value per lane; the weights step sets it. */
+  width: number
+  /** Width of the white casing drawn under the route so crossings read: `width` plus `CENTERED_BRANCH_MAP_ROUTE.casing`. */
+  casing: number
+  end: CenteredBranchMapLaneEnd
+  /** Node ids it forks from and rejoins; `null` for an open or dropped end. */
+  from: string | null
+  to: string | null
+  /** Open end: the short tail past the last dot, drawn fading. */
+  tail?: { points: Point[]; path: string }
+  /** Dropped end: the bar across the end of the route. */
+  bar?: { x1: number; x2: number; y: number }
+  /** The route runs from above the Now marker to below it: done work whose destination is still open. */
+  crossesNow: boolean
+}
+
+/** A piece of the trunk between two neighbouring nodes, centre to centre. */
+export interface CenteredBranchMapRoutedTrunk {
+  from: string
+  to: string
+  points: Point[]
+  path: string
+  /** Stroke width in px. */
+  width: number
+}
+
+/** A wait: from just below the item waited on, across in the row gap, down beside the waiting item and into it. */
+export interface CenteredBranchMapRoutedWait {
+  from: string
+  to: string
+  points: Point[]
+  path: string
+  /** The arrowhead: three points of a chevron whose tip is the last of `points`' end. */
+  arrow: Point[]
+  arrowPath: string
+  /** Stroke width in px. */
+  width: number
+}
+
+/** Output of `routeCenteredBranchMap`: the layout plus geometry. */
+export interface CenteredBranchMapScene extends CenteredBranchMapLayout {
+  trunks: CenteredBranchMapRoutedTrunk[]
+  routes: CenteredBranchMapRoutedLane[]
+  waits: CenteredBranchMapRoutedWait[]
+}

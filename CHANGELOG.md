@@ -9,6 +9,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Added
 
 - **Centered branch map: model and headless layout (#493, #494).** The branch map model can describe one project as a centered map: `line.items` (tasks, heads, station items), lines that start or end on another line or an item (`from`/`to`, `side`, `column`), `data.now` and `data.fold`. `layoutCenteredBranchMap(data, options)` places it with shared rows, width groups, sides and columns (positions only, deterministic, no DOM), with `CENTERED_BRANCH_MAP_DEFAULTS`, `CENTERED_BRANCH_MAP_TEXT` and `CENTERED_BRANCH_MAP_PLATE`. `BranchMap` does not draw it yet, and the columns layout is unchanged.
+- **Centered branch map: routing (#495).** `routeCenteredBranchMap(layout)` reads the centered layout alone and returns the scene geometry: the trunk, a route per lane (forks and joins staggered on a plate, forks from Now, straight runs with rounded corners, a rejoin, a fading tail for an open lane, a bar for a dropped one, white casing, and which routes cross Now) and the dashed waits between lanes with arrowheads. Each lane has one `width` the weights step can set. `BranchMap` does not draw it yet.
 
 ## [0.19.1]
 
