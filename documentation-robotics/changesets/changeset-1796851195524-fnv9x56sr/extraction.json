@@ -1,0 +1,37 @@
+{
+  "version": 1,
+  "changesetId": "changeset-1796851195524-fnv9x56sr",
+  "changesetName": "extract-bb5c6f2..6e1ce54",
+  "gitHead": "6e1ce543a6bcfd4e8b2b8fb997977e63c758a8c5",
+  "since": "main",
+  "layers": null,
+  "writtenAt": "2026-12-09T21:20:14.190Z",
+  "staged": [
+    {
+      "id": "application.applicationfunction.route-centered-branch-map",
+      "file": "src/utils/branchMap/centeredRoute.ts",
+      "symbol": "routeCenteredBranchMap",
+      "name": "routeCenteredBranchMap",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "data-model.schemadefinition.centered-branch-map-scene",
+      "file": "src/utils/branchMap/types.ts",
+      "symbol": "CenteredBranchMapScene",
+      "name": "CenteredBranchMapScene",
+      "origin": {
+        "by": "agent"
+      }
+    }
+  ],
+  "updated": [],
+  "candidateDeletes": [],
+  "suggestedLinks": [
+    "application.applicationfunction.route-centered-branch-map::accesses::data-model.schemadefinition.centered-branch-map-layout",
+    "application.applicationfunction.route-centered-branch-map::accesses::data-model.schemadefinition.centered-branch-map-scene",
+    "application.applicationservice.lane-layout::serves::application.applicationfunction.route-centered-branch-map"
+  ],
+  "suggestedDeletes": []
+}

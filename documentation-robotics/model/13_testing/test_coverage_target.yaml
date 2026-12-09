@@ -1899,3 +1899,22 @@ testing.testcoveragetarget.centered-branch-map-layout-tests:
     created_at: 2026-12-09T17:41:51.344Z
     updated_at: 2026-12-09T17:41:51.344Z
     version: 1
+testing.testcoveragetarget.centered-branch-map-routing-tests:
+  id: 3b7f2f1d-5a17-4555-96be-85b42237de3d
+  path: testing.testcoveragetarget.centered-branch-map-routing-tests
+  spec_node_id: testing.testcoveragetarget
+  type: testcoveragetarget
+  layer_id: testing
+  name: Centered Branch Map Routing Tests
+  description: "Vitest tests src/utils/__tests__/branchMapCenteredRoute.test.ts: trunk, plate forks and joins (halves, stagger, order, sides), forks from Now, runs, ends, crossing Now, lanes on lanes, waits, and Heimdall's own project (folded and unfolded), including that a serialized layout routes the same and shuffled input gives the same scene."
+  attributes:
+    targetType: library
+    priority: high
+  source_reference:
+    provenance: manual
+    locations:
+      - file: src/utils/__tests__/branchMapCenteredRoute.test.ts
+  metadata:
+    created_at: 2026-12-09T21:18:53.292Z
+    updated_at: 2026-12-09T21:18:53.292Z
+    version: 1

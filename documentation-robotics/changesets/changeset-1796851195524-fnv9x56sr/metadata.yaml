@@ -1,0 +1,14 @@
+id: changeset-1796851195524-fnv9x56sr
+name: extract-bb5c6f2..6e1ce54
+description: "As-built record of #495: the routing function, its scene type and its tests."
+created: 2026-12-09T21:19:55.541Z
+modified: 2026-12-09T21:21:14.547Z
+status: recorded
+baseSnapshot: v2:sha256:2ed0141615ed0efdc83e9cde3d77f9bede8e9a196feaa9149ebee73e04f7e759
+origin:
+  kind: extract
+purpose: verification
+verifies: changeset-1796851124193-y4h44j6qc
+scope:
+  since: main
+  codeCommit: 6e1ce543a6bcfd4e8b2b8fb997977e63c758a8c5

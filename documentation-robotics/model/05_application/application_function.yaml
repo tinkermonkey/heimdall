@@ -1351,3 +1351,20 @@ application.applicationfunction.centered-branch-map-columns:
     created_at: 2026-12-09T17:41:51.344Z
     updated_at: 2026-12-09T17:41:51.344Z
     version: 1
+application.applicationfunction.centered-branch-map-routing:
+  id: 90610e7b-297f-432b-ba99-a2f7295fc0ac
+  path: application.applicationfunction.centered-branch-map-routing
+  spec_node_id: application.applicationfunction
+  type: applicationfunction
+  layer_id: application
+  name: Centered Branch Map Routing
+  description: "routeCenteredBranchMap(): reads a centered layout alone and returns the scene geometry. Trunk pieces centre to centre; per lane a route (forks staggered on the lower half of a plate side, outer lanes higher; joins on the upper half, inner lanes higher; forks from Now just below it; a lane starting or ending on another lane leaves in the row gap below and returns in the gap above; straight runs through the dots with rounded corners; a rejoin, a fading tail for an open lane or a bar for a dropped one; one width and a casing; crossesNow); dashed waits between lanes with arrowheads, arriving from the side nearer the trunk. Pure and deterministic."
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: src/utils/branchMap/centeredRoute.ts
+        symbol: routeCenteredBranchMap
+  metadata:
+    created_at: 2026-12-09T21:18:53.292Z
+    updated_at: 2026-12-09T21:18:53.292Z
+    version: 1
