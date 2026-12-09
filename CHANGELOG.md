@@ -6,6 +6,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added
+
+- **Centered branch map: model and headless layout (#493, #494).** The branch map model can describe one project as a centered map: `line.items` (tasks, heads, station items), lines that start or end on another line or an item (`from`/`to`, `side`, `column`), `data.now` and `data.fold`. `layoutCenteredBranchMap(data, options)` places it with shared rows, width groups, sides and columns (positions only, deterministic, no DOM), with `CENTERED_BRANCH_MAP_DEFAULTS`, `CENTERED_BRANCH_MAP_TEXT` and `CENTERED_BRANCH_MAP_PLATE`. `BranchMap` does not draw it yet, and the columns layout is unchanged.
+
 ## [0.19.1]
 
 `GraphCanvas layout="compound"` group label strips are keyboard targets (#489). Additive: the new props are optional. One visible change: with `onNodeSelect` set, each group strip is now a Tab stop (set `groupTabStopId` for one stop across groups and cards).

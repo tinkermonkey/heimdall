@@ -1300,3 +1300,54 @@ application.applicationfunction.edge-label-wrapping:
     created_at: 2026-12-04T18:31:19.431Z
     updated_at: 2026-12-04T18:31:19.431Z
     version: 1
+application.applicationfunction.centered-branch-map-placement:
+  id: 0e8a8439-0e62-4378-b6c0-f797828377db
+  path: application.applicationfunction.centered-branch-map-placement
+  spec_node_id: application.applicationfunction
+  type: applicationfunction
+  layer_id: application
+  name: Centered Branch Map Placement
+  description: "layoutCenteredBranchMap(): validate (issues, never thrown); the trunk is the stations no line carries, done ones above Now in date order, the rest below by id after what they follow; a fold starts the trunk at one station under a plate; nodes and edges for the trunk and every lane; rows (shared across lanes); spans, width groups, sides and columns; row heights from the tallest label at its column width. Pure and deterministic, no DOM."
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: src/utils/branchMap/centered.ts
+        symbol: layoutCenteredBranchMap
+  metadata:
+    created_at: 2026-12-09T17:41:51.344Z
+    updated_at: 2026-12-09T17:41:51.344Z
+    version: 1
+application.applicationfunction.centered-branch-map-rows:
+  id: 676e351a-788f-4beb-8639-aafa771b4460
+  path: application.applicationfunction.centered-branch-map-rows
+  spec_node_id: application.applicationfunction
+  type: applicationfunction
+  layer_id: application
+  name: Centered Branch Map Rows
+  description: "placeCenteredRows(): the longest path over the nodes' edges in one topological pass; a node sits one row below everything it follows. A cycle is reported and broken at the first node in order."
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: src/utils/branchMap/centeredRows.ts
+        symbol: placeCenteredRows
+  metadata:
+    created_at: 2026-12-09T17:41:51.344Z
+    updated_at: 2026-12-09T17:41:51.344Z
+    version: 1
+application.applicationfunction.centered-branch-map-columns:
+  id: a9241795-6619-4605-a852-da98d829ec40
+  path: application.applicationfunction.centered-branch-map-columns
+  spec_node_id: application.applicationfunction
+  type: applicationfunction
+  layer_id: application
+  name: Centered Branch Map Columns
+  description: "assignCenteredColumns(): lanes whose row spans overlap form a width group (union-find) that divides one side's width (capped per column); a lane's side is given, its parent's, else alternating; the lane that ends first goes innermost, a lane takes the lowest free column, a column hint is honoured when free, and a child lane sits outside its parent."
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: src/utils/branchMap/centeredColumns.ts
+        symbol: assignCenteredColumns
+  metadata:
+    created_at: 2026-12-09T17:41:51.344Z
+    updated_at: 2026-12-09T17:41:51.344Z
+    version: 1
