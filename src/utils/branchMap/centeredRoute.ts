@@ -22,7 +22,6 @@
 import type { Point } from '../graph'
 import { polylineCurve } from '../laneLayout'
 import type {
-  CenteredBranchMapEdge,
   CenteredBranchMapLane,
   CenteredBranchMapLayout,
   CenteredBranchMapNode,
@@ -176,7 +175,7 @@ export function routeCenteredBranchMap(layout: CenteredBranchMapLayout): Centere
   // ---- Waits -------------------------------------------------------------------------------------
   const drawn = new Set(layout.edges.filter((e) => e.kind !== 'wait').map((e) => `${e.from}|${e.to}`))
   const waits: CenteredBranchMapRoutedWait[] = []
-  for (const edge of layout.edges as readonly CenteredBranchMapEdge[]) {
+  for (const edge of layout.edges) {
     if (edge.kind !== 'wait') continue
     const a = nodeById.get(edge.from)
     const b = nodeById.get(edge.to)
