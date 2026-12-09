@@ -176,7 +176,19 @@ export { linkEdgeMetadata } from './utils/layered/matrix'
 export { HivePlot, type HivePlotProps, type HivePlotInteractions } from './components/HivePlot'
 // Branch map: a vertical metro map of how groups of work are organized (headless layout + view)
 export { BranchMap, type BranchMapProps, type BranchMapItem } from './components/BranchMap'
-export { layoutBranchMap, routeBranchMap, branchMapScene, resolveBranchMapOptions, BRANCH_MAP_DEFAULTS } from './utils/branchMap'
+export {
+  layoutBranchMap,
+  routeBranchMap,
+  branchMapScene,
+  resolveBranchMapOptions,
+  BRANCH_MAP_DEFAULTS,
+  layoutCenteredBranchMap,
+  resolveCenteredBranchMapOptions,
+  centeredTaskText,
+  CENTERED_BRANCH_MAP_DEFAULTS,
+  CENTERED_BRANCH_MAP_TEXT,
+  CENTERED_BRANCH_MAP_PLATE,
+} from './utils/branchMap'
 export type {
   BranchMapData,
   BranchMapGroup,
@@ -214,6 +226,25 @@ export type {
   BranchMapTrunk,
   BranchMapTrunkSegment,
   BranchMapRoutedLink,
+  BranchMapSide,
+  BranchMapLineItem,
+  BranchMapTaskItem,
+  BranchMapHeadItem,
+  BranchMapStationItem,
+  BranchMapNow,
+  BranchMapFold,
+  BranchMapFoldSummary,
+  CenteredBranchMapOptions,
+  CenteredBranchMapResolvedOptions,
+  CenteredBranchMapMeasureText,
+  CenteredBranchMapTextRole,
+  CenteredBranchMapLayout,
+  CenteredBranchMapNode,
+  CenteredBranchMapNodeKind,
+  CenteredBranchMapLane,
+  CenteredBranchMapEdge,
+  CenteredBranchMapEdgeKind,
+  CenteredBranchMapRow,
 } from './utils/branchMap'
 export {
   LayerStack,

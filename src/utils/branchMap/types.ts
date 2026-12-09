@@ -13,6 +13,10 @@
  * - `routeBranchMap(layout)` → `BranchMapScene`: line, trunk and link geometry, read from the
  *   layout alone.
  * - `branchMapScene(data, options)`: both.
+ *
+ * The same model also describes one group as a centered map (see "Centered map" below): items on
+ * a line, lines that start on a line, a Now marker and a folded history. The columns layout
+ * ignores those fields; `layoutCenteredBranchMap` (centered.ts) reads them.
  */
 import type { Point } from '../graph'
 
@@ -81,9 +85,16 @@ export interface BranchMapLine {
   /** Id of the group it belongs to. */
   group: string
   label: string
-  /** Station it forks from. `null`: the group's start marker. */
+  /**
+   * Where it forks from. A station id; `null`: the group's start marker. The centered layout also
+   * takes the Now marker's id, a line id (its first item) or an item id, so a line can start on
+   * another line.
+   */
   from: string | null
-  /** Station it delivers to. `null`: an open end. */
+  /**
+   * Where it delivers. A station id; `null`: an open end. The centered layout also takes a line id
+   * (its last item) or an item id, so a line can end on another line.
+   */
   to: string | null
   status: BranchMapLineStatus
   /** Default `solid`. */
@@ -91,6 +102,12 @@ export interface BranchMapLine {
   /** Drives width (with `width: 'weight'`) and which lines bundle first. Default 1. */
   weight?: number
   marks?: BranchMapLineMarks
+  /** What the line carries, first to last. Read by the centered layout only. */
+  items?: readonly BranchMapLineItem[]
+  /** Centered layout: which side of the trunk the line runs on. Unset: its parent's side, else alternating. */
+  side?: BranchMapSide
+  /** Centered layout: preferred column, 0 nearest the trunk. Honoured when free over the line's whole span. */
+  column?: number
   /** Passed through untouched, for the caller's callbacks. */
   data?: unknown
 }
@@ -115,6 +132,85 @@ export interface BranchMapData {
   stations: readonly BranchMapStation[]
   lines: readonly BranchMapLine[]
   links?: readonly BranchMapLink[]
+  /** Centered layout: the marker between what has landed and what is in play. */
+  now?: BranchMapNow
+  /** Centered layout: the history folded away above the trunk. */
+  fold?: BranchMapFold
+}
+
+// ---- Centered map: the model ---------------------------------------------------------------
+
+export type BranchMapSide = 'left' | 'right'
+
+/** One thing a line carries, in order. Ids are unique across everything in `BranchMapData`. */
+export type BranchMapLineItem = BranchMapTaskItem | BranchMapHeadItem | BranchMapStationItem
+
+/** A task on a line: a dot with a label. */
+export interface BranchMapTaskItem {
+  kind: 'task'
+  id: string
+  label: string
+  status: 'open' | 'done'
+  /** The one to pick up next. */
+  next?: boolean
+  /** Short text after the label, such as an issue number. */
+  meta?: string
+  /** Steps done of total, as `[done, total]`. */
+  steps?: readonly [number, number]
+  /** Text for what it waits on, drawn after the label. */
+  waits?: string
+  /** Ids of items or stations (any line) this one follows. Orders rows; drawn as no link of its own. */
+  after?: readonly string[]
+  /** Passed through untouched, for the caller's callbacks. */
+  data?: unknown
+}
+
+/** A heading on a line: names the run of tasks that follows it. */
+export interface BranchMapHeadItem {
+  kind: 'head'
+  id: string
+  label: string
+  status: BranchMapLineStatus
+  data?: unknown
+}
+
+/** A station the line reaches on the way: the id of a `BranchMapStation` that sits on the line, not the trunk. */
+export interface BranchMapStationItem {
+  kind: 'station'
+  /** Id of the station. */
+  id: string
+}
+
+/**
+ * Now: a marker on the trunk. Stations that are done and dated sit above it, in date order;
+ * every other station of the group sits below it. Open lines fork from it (`from: now.id`).
+ */
+export interface BranchMapNow {
+  id: string
+  /** Default `Now`. */
+  label?: string
+}
+
+/** Counts for the folded plate. */
+export interface BranchMapFoldSummary {
+  stops?: number
+  decisions?: number
+  lines?: number
+  tasks?: number
+}
+
+/**
+ * Folded history. The trunk starts at the station `from`; the stations above it are folded into
+ * one plate. A line that ends in the folded part is left out, and so is a dropped line that forked
+ * from it; any other line that forks from it forks from the plate. Choosing `from` and the summary is the caller's, or the fold pass's.
+ */
+export interface BranchMapFold {
+  /** Id of the plate. Default `fold`. */
+  id?: string
+  label: string
+  /** Station id: the first trunk station that stays visible. */
+  from: string
+  summary?: BranchMapFoldSummary
 }
 
 // ---- Options -------------------------------------------------------------------------------
@@ -294,7 +390,7 @@ export interface BranchMapLinkLayout {
   label?: string
 }
 
-export type BranchMapIssueKind = 'duplicate-id' | 'dangling-reference' | 'cycle' | 'invalid-trunk'
+export type BranchMapIssueKind = 'duplicate-id' | 'dangling-reference' | 'cycle' | 'invalid-trunk' | 'empty-line'
 
 /** Something in the input the layout could not use as given. */
 export interface BranchMapIssue {
@@ -381,4 +477,134 @@ export interface BranchMapScene extends BranchMapLayout {
   lines: BranchMapRoutedLine[]
   links: BranchMapRoutedLink[]
   trunks: BranchMapTrunk[]
+}
+
+// ---- Centered map: layout ------------------------------------------------------------------
+
+/** `station` and `now` and `fold` are plates on the trunk; `head`, `task` and `station` on a lane are dots with labels. */
+export type CenteredBranchMapNodeKind = 'station' | 'now' | 'fold' | 'head' | 'task'
+
+/** What a centered label's text is, for `measureText`. */
+export type CenteredBranchMapTextRole = 'plate' | 'station' | 'head' | 'task'
+
+/** Text width in px, injected so layout stays headless. Unset: a character-width estimate. */
+export type CenteredBranchMapMeasureText = (text: string, role: CenteredBranchMapTextRole) => number
+
+export interface CenteredBranchMapOptions {
+  /** Id of the group drawn. Default: the first group. */
+  group?: string
+  /** Width of the map. The trunk runs down its middle. Default 1440. */
+  width?: number
+  /** Space kept round the map. Default 36. */
+  margin?: number
+  /** Y of the top of the first row. Default 0. */
+  top?: number
+  /** Width of a plate on the trunk. Default 232. */
+  plateWidth?: number
+  /** From the trunk to the first column's edge. Default 128. */
+  trunkHalfWidth?: number
+  /** A column is never wider. Default 300. */
+  maxColumnWidth?: number
+  /** Between rows. Default 6. */
+  rowGap?: number
+  measureText?: CenteredBranchMapMeasureText
+}
+
+/** The options a centered layout ran with, defaults filled in. Serializable: `measureText` is left out. */
+export interface CenteredBranchMapResolvedOptions {
+  group: string
+  width: number
+  margin: number
+  top: number
+  plateWidth: number
+  trunkHalfWidth: number
+  maxColumnWidth: number
+  rowGap: number
+}
+
+/** A placed node: a plate on the trunk, or a dot with its label on a lane. */
+export interface CenteredBranchMapNode {
+  id: string
+  kind: CenteredBranchMapNodeKind
+  /** Shared by every lane: a node sits one row below everything it follows. */
+  row: number
+  /** The trunk's x for a plate, the lane's x for a dot. */
+  x: number
+  /** The middle of its row. */
+  y: number
+  /** The plate on the trunk, or the label's box beside the dot. */
+  box: BranchMapBounds
+  /** Id of the lane it is on; `null` on the trunk. */
+  lane: string | null
+  onTrunk: boolean
+  /** Which side of the dot the label is on: `end` of its box is at the dot for a left lane. Plates: `middle`. */
+  anchor: 'start' | 'end' | 'middle'
+  /** The label as one string; for a task, with its meta, steps and wait. */
+  text: string
+  /** The station, for `station`. */
+  station?: BranchMapStation
+  /** The item, for a lane node. */
+  item?: BranchMapLineItem
+}
+
+/** A lane: one line placed beside the trunk. */
+export interface CenteredBranchMapLane {
+  /** The input line's id. */
+  id: string
+  line: BranchMapLine
+  side: BranchMapSide
+  /** 0 is nearest the trunk. */
+  column: number
+  /** Lanes whose spans overlap share a width group and a column width. */
+  widthGroup: number
+  columnWidth: number
+  /** The x of the lane's line and dots. */
+  x: number
+  /** Where the lane's labels run: left edge and width. */
+  textX: number
+  textWidth: number
+  /** First and last row it occupies: from where it starts to where it ends (an open lane ends one row below its last node). */
+  fromRow: number
+  toRow: number
+  /** Node id it starts from: where its `from` resolves, else the first trunk node. `null` only when the map has no trunk. */
+  from: string | null
+  /** Node id it ends at; `null` for an open end. */
+  to: string | null
+  /** Its own nodes, first to last. */
+  nodes: string[]
+}
+
+/** Why one node follows another. `trunk`: next on the trunk; `lane`: next on a lane; `fork` and `join`: a lane's ends; `wait`: an `after` or dependency link. */
+export type CenteredBranchMapEdgeKind = 'trunk' | 'lane' | 'fork' | 'join' | 'wait'
+
+export interface CenteredBranchMapEdge {
+  from: string
+  to: string
+  kind: CenteredBranchMapEdgeKind
+  /** The lane, for `lane`, `fork` and `join`. */
+  lane?: string
+}
+
+export interface CenteredBranchMapRow {
+  index: number
+  /** Top edge. */
+  y: number
+  height: number
+}
+
+/** Output of `layoutCenteredBranchMap`: positions only; routing reads it alone. */
+export interface CenteredBranchMapLayout {
+  options: CenteredBranchMapResolvedOptions
+  /** The group drawn. */
+  group: string
+  /** Node ids on the trunk, top to bottom, plates included. */
+  trunk: string[]
+  nodes: CenteredBranchMapNode[]
+  lanes: CenteredBranchMapLane[]
+  edges: CenteredBranchMapEdge[]
+  rows: CenteredBranchMapRow[]
+  /** The fold, as drawn. `lines`: ids of the lines left out because they end in the folded part. */
+  fold?: { id: string; label: string; summary?: BranchMapFoldSummary; lines: string[] }
+  bounds: BranchMapBounds
+  issues: BranchMapIssue[]
 }
