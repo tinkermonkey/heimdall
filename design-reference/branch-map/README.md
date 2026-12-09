@@ -1,4 +1,203 @@
-# Branch map: concept designs and proof of concept
+# Branch map
+
+The branch map draws how a project is organized, read the way you read a git history graph or a
+subway map. This folder holds two pieces of design work:
+
+- [The centered branch map](#the-centered-branch-map): one project drawn at full page width, with
+  the trunk down the centre and parallel workstreams in lanes either side. This is the page that
+  sets expectations for anyone building or changing it.
+- [Concepts and the multi-project proof of concept](#concepts-and-the-multi-project-proof-of-concept):
+  the five concepts drawn on 2026-11-25 and the `BranchMap` view built from the one chosen. It
+  draws several projects as columns, and stays as it is.
+
+## The centered branch map
+
+### What it shows and why
+
+A project is more than a list of tasks. People want to see, at a glance, what has landed, what is
+in play right now, what is waiting on what, and what each piece of work leads to. The centered
+branch map answers those four questions in one picture of one project:
+
+- **The trunk** runs down the centre of the page. Its stations are the project's milestones,
+  gates and releases, in the order they land.
+- **Now** is a marker on the trunk. Above it is what has landed; below it is what is in play.
+- **Lanes** are workstreams. Each forks from where its work started, carries its tasks as dots,
+  and rejoins the trunk at the station it delivers. Workstreams that are in play at the same time
+  sit side by side, left and right of the trunk, on shared rows.
+- **Waits** are dashed routes from the station a piece of work waits on to the station that is
+  waiting, so a blocked item shows what blocks it.
+- **Width** can show work. With line weights on, a line is as thick as the tasks it carries.
+
+Everything is drawn: every milestone, gate, workstream and task. The map is fitted to the page
+width, so it is read by scrolling down the page, with no pan or zoom. History before the last
+landed station folds into a single plate by default, so the page opens on the recent past and the
+present.
+
+A prototype, drawn from House data for Heimdall on 2026-12-09, is the reference for how it
+should look: [Branch map redesign, Heimdall full project](https://claude.ai/artifact/EmrZZmwgGuS4em5oK6cRnt).
+Its **history folded** artboard is the default view. The **weighted** artboards show the line
+width option and an illustrative sub-workstream.
+
+The multi-project view in the second half of this document is a different layout for a different
+question (how several projects intertwine). The two share the model's vocabulary and the
+`BranchMap` component, and neither replaces the other.
+
+### The algorithm, conceptually
+
+The layout is a pure function from the model to positions: deterministic, no DOM, and no iteration
+to converge. It runs in stages: layout, then routing, then the scene. The detail of each stage
+belongs to its own issue; this section is the shape they share.
+
+#### 1. Nodes and edges
+
+The nodes are the trunk stations in order, and every lane node: a workstream's head, each of its
+tasks, and each station on the lane. The edges are:
+
+- trunk order, from one trunk station to the next;
+- a lane's start to its first node;
+- each node to the next on the same lane;
+- a lane's last node to the station where it rejoins;
+- waits, from the item waited on to the item waiting.
+
+#### 2. Rows
+
+Rows come from the longest path over those edges. A node sits one row below everything it
+follows. Rows are shared across all lanes, which is what puts tasks that are in play at the same
+time side by side, and a wait pushes the waiting station below what it waits for. There is no
+dated vertical axis: House records no schedule, so the order is dependency order, as it is in the
+multi-project concepts below.
+
+#### 3. Lane spans
+
+Each lane occupies the rows from its start to where it rejoins, or to its last node when it is
+still open.
+
+#### 4. Width groups
+
+Lanes whose spans overlap belong to one group, found with union-find. Each group divides one
+side's width among the lanes on its most crowded side. A busy period therefore gets narrower
+columns, and a quiet one keeps wide ones; the prototype caps a column at 300 px. On Heimdall's
+data (49 tasks, 25 workstreams) the dense period around 0.17.0 squeezes columns to about 140 px,
+which still reads.
+
+#### 5. Sides and columns
+
+A lane's side is given, or alternates right and left. Within a side, the lane that ends first goes
+innermost, nearest the trunk, so short lanes do not cross long ones. A lane takes the lowest
+column that is free over its whole span, and a column hint is honoured when that column is free.
+
+#### 6. Row heights
+
+A row is as tall as its tallest label at that row's column width, plus a small gap. Width comes
+from an estimate or from `measureText`. Labels sit beside their dot, on the side away from the
+trunk, and plates are centered on the trunk.
+
+The whole map runs to about 40 rows for Heimdall's real data.
+
+### Routing rules
+
+Routing draws the lines from the placement alone.
+
+- **Forks and joins on a plate.** A lane leaves a plate from the lower half of its side and
+  rejoins on the upper half, so a fork and a join at one plate never share a point. Outer lanes
+  fork higher and inner lanes join higher, so routes do not cross on the way out.
+- **Forks from now.** Lanes leave the trunk just below the now marker, staggered a few pixels
+  apart, so they do not run along the now rule.
+- **Runs.** A lane runs straight down its column with rounded corners.
+- **Ends.** A lane that delivers rejoins its station. An open lane ends in a short fading tail. A
+  dropped lane ends in a bar.
+- **Waits across lanes.** A wait is a dashed amber route from just below the station waited on,
+  across in the row gap, down beside the waiting station and into it with an arrowhead, arriving
+  from the side nearer the trunk.
+- **Done work that crosses now.** A lane whose work is done but whose destination is still open
+  (a release not yet cut) crosses the now rule. That is correct and stays visible.
+- **Casing.** Every lane has a white casing under it so crossings read.
+
+### Sub-workstreams
+
+A workstream nested under another is drawn as its own lane off its parent. It forks from the
+parent in the row gap just below the parent's head, runs in the next column out, and rejoins in
+the row gap just above the parent station it delivers into (the parent's destination, or a
+station on the parent lane). Its head says SUB-WORKSTREAM with its own done and total, and the
+parent's head counts its subs. A sub-workstream with a destination elsewhere is just a lane that
+starts on the parent, and nesting deeper works the same way.
+
+### Folding history
+
+By default, everything before the last landed station collapses into one plate at the top of the
+trunk, titled with the date range and counts of milestones reached, gates decided and tasks done.
+A control shows it all.
+
+- A lane that started in the folded history and is still running is drawn as starting from the
+  folded plate.
+- A lane that started and ended inside the folded history disappears into the plate.
+- With line weights on, the trunk leaves the folded plate already carrying the folded tasks.
+
+### Line weights
+
+Width by tasks carried is an option each graph turns on or off, off by default. It is a choice
+per graph, not a global setting.
+
+- **Weight is tasks carried.** A workstream weighs its task total, done and open. Waits carry no
+  weight and keep a fixed thin stroke.
+- **Uniform for a lifecycle.** A lane is one width from its workstream's head to where it
+  rejoins, and does not thin as tasks finish.
+- **Lines only get thicker as work feeds in.** A lane that carries several workstreams in
+  sequence steps up when the next one starts. Where a sub-workstream rejoins its parent, the
+  parent steps up by the sub-workstream's weight from that point on. The trunk steps up at each
+  station where lanes rejoin it, by the weight of each lane that rejoins; open lanes add nothing
+  until they land. With history folded, the trunk leaves the folded plate already carrying the
+  folded tasks.
+- **Elastic scale.** `width = min + (max − min) × weight ÷ maxWeight`, where `maxWeight` is the
+  largest weight anywhere on the map, usually the trunk at its end. The heaviest line always
+  draws at the maximum whatever the project's size, and a line with no tasks draws at the
+  minimum. The prototype uses 2 px and 18 px.
+- **Marks grow with the line.** Task dots and workstream squares grow with the line under them
+  so they stay visible on a thick line, and the dashes on planned and loose lines lengthen with
+  the width.
+- **Planned trunk.** A trunk segment heading into a proposed release draws as a pale band at the
+  width it will carry, with the planned dashes down its middle.
+- **Legend.** "Width = tasks carried, 0 to N".
+
+On Heimdall's data on 2026-12-09, `maxWeight` is 37 (the trunk into 0.20.0), and the trunk grows
+4, 10, 21, 26, 30 and 31 tasks as the branch map proof of concept, 0.16.2, 0.17.0, the DR gaps and
+the compound layout land.
+
+The scale is linear, which has a known cost: the trunk takes most of the range, so lanes on a big
+project stay between about 2 and 6 px, and a sub-workstream rejoining is a small step. A
+square-root scale would separate lanes better but would no longer be proportional. Linear is the
+choice for now, and the scale belongs in one function so it can change. The multi-project layout
+keeps its own `'weight'` mode, described in the concepts below.
+
+### Prior art
+
+This is, as far as the survey below found, an interpretation of existing forms and not a new
+one. It borrows from four:
+
+- **The commit graph.** `git log --graph`, gitk and GitKraken draw one row per commit with
+  branches as lanes, merges as joins and abandoned branches as dead ends. Pierre Vigier's
+  ["Commit graph drawing algorithms"](https://pvigier.github.io/2019/05/06/commit-graph-drawing-algorithms.html)
+  describes a topological row order and a lane assignment that keeps branches straight and reuses
+  freed lanes. The lane-taking rule here, where a lane takes the lowest column free over its whole
+  span, is in that family.
+- **The metro map metaphor.** Nesbitt introduced it for abstract data ("Getting to more Abstract
+  Places using the Metro Map Metaphor", IV 2004), and Stott, Rodgers et al. applied it to project
+  plans ("Automatic Layout of Project Plans Using a Metro Map Metaphor", IV 2005). The rounded
+  corners and stations on lines follow its vocabulary.
+- **Minard-style width as volume.** Minard's 1812 campaign map is the canonical band whose
+  width is a quantity. Width by tasks carried borrows it, and the rule that a line steps up as
+  work feeds in echoes the alluvial and storyline forms (Rosvall and Bergstrom 2010; Tanahashi and
+  Ma, InfoVis 2012), though those let streams thin as well as thicken.
+- **Layered graph drawing.** Assigning each node to the row below everything it follows, by
+  longest path, is the simplest layering step of the layered drawing approach that Sugiyama,
+  Tagawa and Toda described (1981). Grouping lanes by overlap with union-find (the disjoint-set
+  structure) and placing them on columns is ordinary interval bookkeeping.
+
+The prototype and this write-up are one reading of those ideas applied to House's workstreams,
+gates and milestones. Where this page and the issues for the layout, routing, folding and weights
+differ in detail, the issues carry the detail and this page sets the expectation.
+
+## Concepts and the multi-project proof of concept
 
 Five concepts were drawn on 2026-11-25 and **Metro bands** was chosen (see
 [Decisions for the POC](#decisions-for-the-poc)). The proof of concept that builds on it is
