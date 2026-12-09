@@ -8,4 +8,5 @@ export {
   CENTERED_BRANCH_MAP_TEXT,
   CENTERED_BRANCH_MAP_PLATE,
 } from './centered'
+export { chooseCenteredFold, foldCenteredHistory, type CenteredFoldOptions } from './centeredFold'
 export { routeCenteredBranchMap, CENTERED_BRANCH_MAP_ROUTE } from './centeredRoute'

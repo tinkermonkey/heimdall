@@ -1899,6 +1899,25 @@ testing.testcoveragetarget.centered-branch-map-layout-tests:
     created_at: 2026-12-09T17:41:51.344Z
     updated_at: 2026-12-09T17:41:51.344Z
     version: 1
+testing.testcoveragetarget.centered-branch-map-fold-tests:
+  id: b58d1838-f114-4dc7-8101-5872c6042fc9
+  path: testing.testcoveragetarget.centered-branch-map-fold-tests
+  spec_node_id: testing.testcoveragetarget
+  type: testcoveragetarget
+  layer_id: testing
+  name: Centered Branch Map Fold Tests
+  description: "Vitest tests src/utils/__tests__/branchMapCenteredFold.test.ts: station choice, summary counts and label on Heimdall's sample (matching the prototype), nothing to fold, a caller's own fold kept, lane hiding and redrawing, determinism under shuffled input."
+  attributes:
+    targetType: library
+    priority: high
+  source_reference:
+    provenance: manual
+    locations:
+      - file: src/utils/__tests__/branchMapCenteredFold.test.ts
+  metadata:
+    created_at: 2026-12-09T21:15:25.266Z
+    updated_at: 2026-12-09T21:15:25.266Z
+    version: 1
 testing.testcoveragetarget.centered-branch-map-routing-tests:
   id: 3b7f2f1d-5a17-4555-96be-85b42237de3d
   path: testing.testcoveragetarget.centered-branch-map-routing-tests

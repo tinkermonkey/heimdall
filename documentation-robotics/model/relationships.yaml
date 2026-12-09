@@ -127,6 +127,11 @@
   layer: application
   category: structural
 - source: application.applicationcomponent.heimdall-ui-library-module
+  target: application.applicationfunction.centered-branch-map-fold
+  predicate: assigned-to
+  layer: application
+  category: structural
+- source: application.applicationcomponent.heimdall-ui-library-module
   target: application.applicationfunction.centered-branch-map-placement
   predicate: assigned-to
   layer: application
@@ -873,6 +878,28 @@
   target: application.applicationevent.background-click-event
   predicate: triggers
   layer: application
+  category: structural
+- source: application.applicationfunction.centered-branch-map-fold
+  target: data-model.schemadefinition.branch-map-data
+  predicate: accesses
+  layer: application
+  targetLayer: data-model
+  category: structural
+- source: application.applicationfunction.centered-branch-map-fold
+  target: application.applicationfunction.centered-branch-map-placement
+  predicate: depends-on
+  layer: application
+  category: structural
+- source: application.applicationfunction.centered-branch-map-fold
+  target: application.applicationservice.branch-map-layout
+  predicate: realizes
+  layer: application
+  category: structural
+- source: application.applicationfunction.centered-branch-map-fold
+  target: motivation.requirement.layout-output-is-deterministic-for-a-given-input
+  predicate: satisfies
+  layer: application
+  targetLayer: motivation
   category: structural
 - source: application.applicationfunction.centered-branch-map-placement
   target: data-model.schemadefinition.branch-map-data
@@ -12631,6 +12658,12 @@
   predicate: covers
   layer: testing
   targetLayer: ux
+  category: structural
+- source: testing.testcoveragetarget.centered-branch-map-fold-tests
+  target: application.applicationfunction.centered-branch-map-fold
+  predicate: covers
+  layer: testing
+  targetLayer: application
   category: structural
 - source: testing.testcoveragetarget.centered-branch-map-layout-tests
   target: application.applicationfunction.centered-branch-map-placement

@@ -1,0 +1,18 @@
+id: changeset-1796850919256-vlu28uglk
+name: centered-map-fold-history-496
+description: |-
+  Fold branch map history into one plate by default (#496): a headless pre-layout pass that chooses `fold.from` (the last landed trunk station), the plate label (date range) and the summary counts for the centered branch map, so the layout can fold. 
+
+  **In scope:**
+  - New `application.applicationfunction.centered-branch-map-fold` (`chooseCenteredFold`, `foldCenteredHistory` in src/utils/branchMap/centeredFold.ts), realizing branch-map-layout, accessing branch-map-data.
+  - Tests: new `testing.testcoveragetarget.centered-branch-map-fold-tests`.
+  - Layout: lines forking from an item of a hidden lane fork from the plate.
+
+  **Done when:** the fold pass is exported, deterministic, tested on the Heimdall sample (counts match the prototype), and the model describes it.
+created: 2026-12-09T21:15:19.271Z
+modified: 2026-12-09T21:18:02.984Z
+status: committed
+baseSnapshot: v2:sha256:2ed0141615ed0efdc83e9cde3d77f9bede8e9a196feaa9149ebee73e04f7e759
+origin:
+  kind: plan
+purpose: plan
