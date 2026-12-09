@@ -1307,7 +1307,7 @@ application.applicationfunction.centered-branch-map-placement:
   type: applicationfunction
   layer_id: application
   name: Centered Branch Map Placement
-  description: "layoutCenteredBranchMap(): validate (issues, never thrown); the trunk is the stations no line carries, done ones above Now in date order, the rest below by id after what they follow; a fold starts the trunk at one station under a plate; nodes and edges for the trunk and every lane; rows (shared across lanes); spans, width groups, sides and columns; row heights from the tallest label at its column width. Pure and deterministic, no DOM."
+  description: "layoutCenteredBranchMap(): validate (issues, never thrown); the trunk is the stations no line carries, done ones above Now in date order, the rest below by id after what they follow; a fold (chosen by the fold pass, or the caller) starts the trunk at one station under a plate, leaves out the lines it hides (isHiddenByFold) and forks a running line, or one forking from something on a hidden line, from the plate; nodes and edges for the trunk and every lane; rows (shared across lanes); spans, width groups, sides and columns; row heights from the tallest label at its column width. Pure and deterministic, no DOM."
   source_reference:
     provenance: extracted
     locations:
@@ -1350,4 +1350,21 @@ application.applicationfunction.centered-branch-map-columns:
   metadata:
     created_at: 2026-12-09T17:41:51.344Z
     updated_at: 2026-12-09T17:41:51.344Z
+    version: 1
+application.applicationfunction.centered-branch-map-fold:
+  id: 277e0acf-4d4f-4f94-9e7c-11eb12cae4a1
+  path: application.applicationfunction.centered-branch-map-fold
+  spec_node_id: application.applicationfunction
+  type: applicationfunction
+  layer_id: application
+  name: Centered Branch Map Fold
+  description: "chooseCenteredFold() / foldCenteredHistory(): before the layout, picks fold.from (the last landed trunk station, in the layout's own trunk order), the plate label (the folded stations' date range) and the summary counts (stops, decisions, lines, tasks hidden); undefined when fewer than two landed stations are above Now or the caller already chose a fold. Pure and deterministic, no DOM. Showing all history is not folding."
+  source_reference:
+    provenance: manual
+    locations:
+      - file: src/utils/branchMap/centeredFold.ts
+        symbol: chooseCenteredFold
+  metadata:
+    created_at: 2026-12-09T21:15:23.529Z
+    updated_at: 2026-12-09T21:15:23.529Z
     version: 1

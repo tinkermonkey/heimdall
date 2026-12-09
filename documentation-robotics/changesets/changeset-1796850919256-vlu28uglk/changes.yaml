@@ -1,0 +1,156 @@
+- type: add
+  elementId: application.applicationfunction.centered-branch-map-fold
+  layerName: application
+  after:
+    id: 277e0acf-4d4f-4f94-9e7c-11eb12cae4a1
+    path: application.applicationfunction.centered-branch-map-fold
+    spec_node_id: application.applicationfunction
+    type: applicationfunction
+    layer_id: application
+    name: Centered Branch Map Fold
+    description: "chooseCenteredFold() / foldCenteredHistory(): before the layout, picks fold.from (the last landed trunk station, in the layout's own trunk order), the plate label (the folded stations' date range) and the summary counts (stops, decisions, lines, tasks hidden); undefined when fewer than two landed stations are above Now or the caller already chose a fold. Pure and deterministic, no DOM. Showing all history is not folding."
+    metadata:
+      created_at: 2026-12-09T21:15:23.529Z
+      updated_at: 2026-12-09T21:15:23.529Z
+      version: 1
+    source_reference:
+      provenance: manual
+      locations:
+        - file: src/utils/branchMap/centeredFold.ts
+          symbol: chooseCenteredFold
+  timestamp: 2026-12-09T21:15:23.539Z
+  sequenceNumber: 0
+#
+- type: relationship-add
+  elementId: application.applicationfunction.centered-branch-map-fold::accesses::data-model.schemadefinition.branch-map-data
+  layerName: application
+  after:
+    source: application.applicationfunction.centered-branch-map-fold
+    target: data-model.schemadefinition.branch-map-data
+    predicate: accesses
+    layer: application
+    targetLayer: data-model
+    category: structural
+  timestamp: 2026-12-09T21:15:23.539Z
+  sequenceNumber: 1
+#
+- type: relationship-add
+  elementId: application.applicationfunction.centered-branch-map-fold::realizes::application.applicationservice.branch-map-layout
+  layerName: application
+  after:
+    source: application.applicationfunction.centered-branch-map-fold
+    target: application.applicationservice.branch-map-layout
+    predicate: realizes
+    layer: application
+    category: structural
+  timestamp: 2026-12-09T21:15:23.539Z
+  sequenceNumber: 2
+#
+- type: relationship-add
+  elementId: application.applicationfunction.centered-branch-map-fold::satisfies::motivation.requirement.layout-output-is-deterministic-for-a-given-input
+  layerName: application
+  after:
+    source: application.applicationfunction.centered-branch-map-fold
+    target: motivation.requirement.layout-output-is-deterministic-for-a-given-input
+    predicate: satisfies
+    layer: application
+    targetLayer: motivation
+    category: structural
+  timestamp: 2026-12-09T21:15:23.539Z
+  sequenceNumber: 3
+#
+- type: relationship-add
+  elementId: application.applicationcomponent.heimdall-ui-library-module::assigned-to::application.applicationfunction.centered-branch-map-fold
+  layerName: application
+  after:
+    source: application.applicationcomponent.heimdall-ui-library-module
+    target: application.applicationfunction.centered-branch-map-fold
+    predicate: assigned-to
+    layer: application
+    category: structural
+  timestamp: 2026-12-09T21:15:23.539Z
+  sequenceNumber: 4
+#
+- type: add
+  elementId: testing.testcoveragetarget.centered-branch-map-fold-tests
+  layerName: testing
+  after:
+    id: b58d1838-f114-4dc7-8101-5872c6042fc9
+    path: testing.testcoveragetarget.centered-branch-map-fold-tests
+    spec_node_id: testing.testcoveragetarget
+    type: testcoveragetarget
+    layer_id: testing
+    name: Centered Branch Map Fold Tests
+    description: "Vitest tests src/utils/__tests__/branchMapCenteredFold.test.ts: station choice, summary counts and label on Heimdall's sample (matching the prototype), nothing to fold, a caller's own fold kept, lane hiding and redrawing, determinism under shuffled input."
+    attributes:
+      targetType: library
+      priority: high
+    metadata:
+      created_at: 2026-12-09T21:15:25.266Z
+      updated_at: 2026-12-09T21:15:25.266Z
+      version: 1
+    source_reference:
+      provenance: manual
+      locations:
+        - file: src/utils/__tests__/branchMapCenteredFold.test.ts
+  timestamp: 2026-12-09T21:15:25.272Z
+  sequenceNumber: 5
+#
+- type: relationship-add
+  elementId: testing.testcoveragetarget.centered-branch-map-fold-tests::covers::application.applicationfunction.centered-branch-map-fold
+  layerName: testing
+  after:
+    source: testing.testcoveragetarget.centered-branch-map-fold-tests
+    target: application.applicationfunction.centered-branch-map-fold
+    predicate: covers
+    layer: testing
+    targetLayer: application
+    category: structural
+  timestamp: 2026-12-09T21:15:25.272Z
+  sequenceNumber: 6
+#
+- type: update
+  elementId: application.applicationfunction.centered-branch-map-placement
+  layerName: application
+  before:
+    id: 0e8a8439-0e62-4378-b6c0-f797828377db
+    path: application.applicationfunction.centered-branch-map-placement
+    spec_node_id: application.applicationfunction
+    type: applicationfunction
+    layer_id: application
+    name: Centered Branch Map Placement
+    description: "layoutCenteredBranchMap(): validate (issues, never thrown); the trunk is the stations no line carries, done ones above Now in date order, the rest below by id after what they follow; a fold starts the trunk at one station under a plate; nodes and edges for the trunk and every lane; rows (shared across lanes); spans, width groups, sides and columns; row heights from the tallest label at its column width. Pure and deterministic, no DOM."
+    source_reference: &a1
+      provenance: extracted
+      locations:
+        - file: src/utils/branchMap/centered.ts
+          symbol: layoutCenteredBranchMap
+    metadata: &a2
+      created_at: 2026-12-09T17:41:51.344Z
+      updated_at: 2026-12-09T17:41:51.344Z
+      version: 1
+  after:
+    id: 0e8a8439-0e62-4378-b6c0-f797828377db
+    path: application.applicationfunction.centered-branch-map-placement
+    spec_node_id: application.applicationfunction
+    type: applicationfunction
+    layer_id: application
+    name: Centered Branch Map Placement
+    description: "layoutCenteredBranchMap(): validate (issues, never thrown); the trunk is the stations no line carries, done ones above Now in date order, the rest below by id after what they follow; a fold (chosen by the fold pass, or the caller) starts the trunk at one station under a plate, leaves out the lines it hides (isHiddenByFold) and forks a running line, or one forking from something on a hidden line, from the plate; nodes and edges for the trunk and every lane; rows (shared across lanes); spans, width groups, sides and columns; row heights from the tallest label at its column width. Pure and deterministic, no DOM."
+    source_reference: *a1
+    metadata: *a2
+  timestamp: 2026-12-09T21:17:54.145Z
+  sequenceNumber: 7
+#
+- type: relationship-add
+  elementId: application.applicationfunction.centered-branch-map-fold::depends-on::application.applicationfunction.centered-branch-map-placement
+  layerName: application
+  after:
+    source: application.applicationfunction.centered-branch-map-fold
+    target: application.applicationfunction.centered-branch-map-placement
+    predicate: depends-on
+    layer: application
+    category: structural
+  timestamp: 2026-12-09T21:17:55.068Z
+  sequenceNumber: 8
+#
