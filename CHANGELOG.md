@@ -9,6 +9,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Added
 
 - **Centered branch map: model and headless layout (#493, #494).** The branch map model can describe one project as a centered map: `line.items` (tasks, heads, station items), lines that start or end on another line or an item (`from`/`to`, `side`, `column`), `data.now` and `data.fold`. `layoutCenteredBranchMap(data, options)` places it with shared rows, width groups, sides and columns (positions only, deterministic, no DOM), with `CENTERED_BRANCH_MAP_DEFAULTS`, `CENTERED_BRANCH_MAP_TEXT` and `CENTERED_BRANCH_MAP_PLATE`. `BranchMap` does not draw it yet, and the columns layout is unchanged.
+- **Fold branch map history (#496).** `foldCenteredHistory(data)` sets `data.fold` for the centered map: the trunk starts at the last landed station, and everything before it becomes one plate labelled with its date range ("History, 11-25 to 12-04") and counts of the stops, decisions, lines and tasks it hides. `chooseCenteredFold(data)` returns the fold alone; both take `{ group, id }`, leave a `fold` the caller chose alone, and answer nothing when fewer than two stations have landed. Showing all history is leaving the pass out. In the layout, a line that forks from something on a line the fold leaves out now forks from the plate. Headless: `BranchMap` does not draw the centered map yet.
 
 ## [0.19.1]
 

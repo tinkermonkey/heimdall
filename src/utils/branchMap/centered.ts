@@ -16,7 +16,7 @@
  * 5. heights: a row is as tall as its tallest label at its column width, plus a gap.
  *
  * Seams: routing (#495) reads the layout alone (`nodes`, `lanes`, `edges`, `rows`); the fold pass
- * (#496) chooses `fold.from` and the summary before the layout runs.
+ * (centeredFold.ts) chooses `fold.from` and the summary before the layout runs.
  *
  * Labels sit beside their dot on the side away from the trunk; plates are centered on it. See
  * design-reference/branch-map/README.md.
@@ -181,11 +181,15 @@ export function layoutCenteredBranchMap(data: BranchMapData, rawOptions: Centere
 
   // A line that ends in the folded part is left out, with what it carries.
   const hiddenLines: string[] = []
+  const hiddenItems = new Set<string>()
   const lanesIn: BranchMapLine[] = []
   for (const line of lines) {
     if (!itemsOf.has(line.id)) continue
-    if ((line.to !== null && folded.has(line.to)) || (line.status === 'dropped' && line.from !== null && folded.has(line.from))) hiddenLines.push(line.id)
-    else lanesIn.push(line)
+    if (isHiddenByFold(line, folded)) {
+      hiddenLines.push(line.id)
+      hiddenItems.add(line.id)
+      for (const item of itemsOf.get(line.id)!) hiddenItems.add(item.id)
+    } else lanesIn.push(line)
   }
 
   // ---- 2. nodes and edges ----------------------------------------------------------------
@@ -215,7 +219,7 @@ export function layoutCenteredBranchMap(data: BranchMapData, rawOptions: Centere
   /** The node an id names: a node, a folded station (its plate), or a line (its first or last node). */
   const resolve = (id: string, end: 'first' | 'last'): string | null => {
     if (draft.has(id)) return id
-    if (folding && folded.has(id)) return foldId
+    if (folding && (folded.has(id) || hiddenItems.has(id))) return foldId
     if (laneIds.has(id)) {
       const ids = nodesOf.get(id)!
       return end === 'first' ? ids[0] : ids[ids.length - 1]
@@ -391,8 +395,13 @@ export function layoutCenteredBranchMap(data: BranchMapData, rawOptions: Centere
   }
 }
 
+/** A line the fold leaves out: it ends in the folded part, or it was dropped from there. */
+export function isHiddenByFold(line: Pick<BranchMapLine, 'from' | 'to' | 'status'>, folded: ReadonlySet<string>): boolean {
+  return (line.to !== null && folded.has(line.to)) || (line.status === 'dropped' && line.from !== null && folded.has(line.from))
+}
+
 /** Stations in `compare` order (which must not depend on input order), but each after the ones it follows. A cycle is reported and broken in `compare` order. */
-function orderFollowing(
+export function orderFollowing(
   stations: readonly BranchMapStation[],
   compare: (a: BranchMapStation, b: BranchMapStation) => number,
   issue: (kind: BranchMapIssue['kind'], message: string, ids: string[]) => void,

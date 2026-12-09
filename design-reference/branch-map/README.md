@@ -133,6 +133,12 @@ A control shows it all.
 - A lane that started and ended inside the folded history disappears into the plate.
 - With line weights on, the trunk leaves the folded plate already carrying the folded tasks.
 
+A headless pass, `foldCenteredHistory`, chooses the fold before the layout runs: the last landed trunk
+station (in the layout's own trunk order) stays visible and starts the trunk, the plate's label is the
+date range of what is folded, and its summary counts the stops and decisions that landed, the lines
+left out and the tasks those lines carried. The layout does the folding from `data.fold`. Showing all
+history is leaving the pass out.
+
 ### Line weights
 
 Width by tasks carried is an option each graph turns on or off, off by default. It is a choice
