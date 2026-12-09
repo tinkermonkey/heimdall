@@ -1,0 +1,55 @@
+- type: add
+  elementId: application.applicationfunction.route-centered-branch-map
+  layerName: application
+  after:
+    id: df3dfb91-91fa-474f-9469-ccecef054a70
+    path: application.applicationfunction.route-centered-branch-map
+    spec_node_id: application.applicationfunction
+    type: applicationfunction
+    layer_id: application
+    name: routeCenteredBranchMap
+    description: "Routing: trunk, lane and wait geometry, read from the layout alone."
+    source_reference:
+      provenance: extracted
+      locations:
+        - file: src/utils/branchMap/centeredRoute.ts
+          symbol: routeCenteredBranchMap
+    metadata:
+      created_at: 2026-12-09T21:19:53.166Z
+      updated_at: 2026-12-09T21:19:53.166Z
+      version: 1
+  timestamp: 2026-12-09T21:19:55.546Z
+  sequenceNumber: 0
+  origin:
+    by: agent
+    rule: project:decide-card-0
+#
+- type: add
+  elementId: data-model.schemadefinition.centered-branch-map-scene
+  layerName: data-model
+  after:
+    id: 1c38df1e-9563-4338-a60a-e0fad3ec1397
+    path: data-model.schemadefinition.centered-branch-map-scene
+    spec_node_id: data-model.schemadefinition
+    type: schemadefinition
+    layer_id: data-model
+    name: CenteredBranchMapScene
+    description: "Output of `routeCenteredBranchMap`: the layout plus geometry."
+    attributes:
+      title: CenteredBranchMapScene
+      type: object
+    source_reference:
+      provenance: extracted
+      locations:
+        - file: src/utils/branchMap/types.ts
+          symbol: CenteredBranchMapScene
+    metadata:
+      created_at: 2026-12-09T21:20:12.421Z
+      updated_at: 2026-12-09T21:20:12.421Z
+      version: 1
+  timestamp: 2026-12-09T21:20:13.779Z
+  sequenceNumber: 1
+  origin:
+    by: agent
+    rule: project:decide-card-0
+#

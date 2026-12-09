@@ -1,0 +1,162 @@
+- type: add
+  elementId: application.applicationfunction.centered-branch-map-routing
+  layerName: application
+  after:
+    id: 90610e7b-297f-432b-ba99-a2f7295fc0ac
+    path: application.applicationfunction.centered-branch-map-routing
+    spec_node_id: application.applicationfunction
+    type: applicationfunction
+    layer_id: application
+    name: Centered Branch Map Routing
+    description: "routeCenteredBranchMap(): reads a centered layout alone and returns the scene geometry. Trunk pieces centre to centre; per lane a route (forks staggered on the lower half of a plate side, outer lanes higher; joins on the upper half, inner lanes higher; forks from Now just below it; a lane starting or ending on another lane leaves in the row gap below and returns in the gap above; straight runs through the dots with rounded corners; a rejoin, a fading tail for an open lane or a bar for a dropped one; one width and a casing; crossesNow); dashed waits between lanes with arrowheads, arriving from the side nearer the trunk. Pure and deterministic."
+    source_reference:
+      provenance: extracted
+      locations:
+        - file: src/utils/branchMap/centeredRoute.ts
+          symbol: routeCenteredBranchMap
+    metadata:
+      created_at: 2026-12-09T21:18:53.292Z
+      updated_at: 2026-12-09T21:18:53.292Z
+      version: 1
+  timestamp: 2026-12-09T21:18:53.300Z
+  sequenceNumber: 0
+#
+- type: add
+  elementId: testing.testcoveragetarget.centered-branch-map-routing-tests
+  layerName: testing
+  after:
+    id: 3b7f2f1d-5a17-4555-96be-85b42237de3d
+    path: testing.testcoveragetarget.centered-branch-map-routing-tests
+    spec_node_id: testing.testcoveragetarget
+    type: testcoveragetarget
+    layer_id: testing
+    name: Centered Branch Map Routing Tests
+    description: "Vitest tests src/utils/__tests__/branchMapCenteredRoute.test.ts: trunk, plate forks and joins (halves, stagger, order, sides), forks from Now, runs, ends, crossing Now, lanes on lanes, waits, and Heimdall's own project (folded and unfolded), including that a serialized layout routes the same and shuffled input gives the same scene."
+    attributes:
+      targetType: library
+      priority: high
+    source_reference:
+      provenance: manual
+      locations:
+        - file: src/utils/__tests__/branchMapCenteredRoute.test.ts
+    metadata:
+      created_at: 2026-12-09T21:18:53.292Z
+      updated_at: 2026-12-09T21:18:53.292Z
+      version: 1
+  timestamp: 2026-12-09T21:18:53.300Z
+  sequenceNumber: 1
+#
+- type: relationship-add
+  elementId: application.applicationfunction.centered-branch-map-routing::accesses::data-model.schemadefinition.centered-branch-map-layout
+  layerName: application
+  after:
+    source: application.applicationfunction.centered-branch-map-routing
+    target: data-model.schemadefinition.centered-branch-map-layout
+    predicate: accesses
+    layer: application
+    targetLayer: data-model
+    category: structural
+  timestamp: 2026-12-09T21:18:59.682Z
+  sequenceNumber: 2
+#
+- type: relationship-add
+  elementId: application.applicationfunction.centered-branch-map-routing::realizes::application.applicationservice.branch-map-layout
+  layerName: application
+  after:
+    source: application.applicationfunction.centered-branch-map-routing
+    target: application.applicationservice.branch-map-layout
+    predicate: realizes
+    layer: application
+    category: structural
+  timestamp: 2026-12-09T21:18:59.682Z
+  sequenceNumber: 3
+#
+- type: relationship-add
+  elementId: application.applicationcomponent.heimdall-ui-library-module::assigned-to::application.applicationfunction.centered-branch-map-routing
+  layerName: application
+  after:
+    source: application.applicationcomponent.heimdall-ui-library-module
+    target: application.applicationfunction.centered-branch-map-routing
+    predicate: assigned-to
+    layer: application
+    category: structural
+  timestamp: 2026-12-09T21:18:59.682Z
+  sequenceNumber: 4
+#
+- type: relationship-add
+  elementId: application.applicationfunction.centered-branch-map-routing::satisfies::motivation.requirement.layout-output-is-deterministic-for-a-given-input
+  layerName: application
+  after:
+    source: application.applicationfunction.centered-branch-map-routing
+    target: motivation.requirement.layout-output-is-deterministic-for-a-given-input
+    predicate: satisfies
+    layer: application
+    targetLayer: motivation
+    category: structural
+  timestamp: 2026-12-09T21:18:59.682Z
+  sequenceNumber: 5
+#
+- type: relationship-add
+  elementId: testing.testcoveragetarget.centered-branch-map-routing-tests::covers::application.applicationfunction.centered-branch-map-routing
+  layerName: testing
+  after:
+    source: testing.testcoveragetarget.centered-branch-map-routing-tests
+    target: application.applicationfunction.centered-branch-map-routing
+    predicate: covers
+    layer: testing
+    targetLayer: application
+    category: structural
+  timestamp: 2026-12-09T21:18:59.682Z
+  sequenceNumber: 6
+#
+- type: add
+  elementId: data-model.schemadefinition.centered-branch-map-scene
+  layerName: data-model
+  after:
+    id: a17e7e80-25e6-472f-8687-356ee8a84276
+    path: data-model.schemadefinition.centered-branch-map-scene
+    spec_node_id: data-model.schemadefinition
+    type: schemadefinition
+    layer_id: data-model
+    name: CenteredBranchMapScene
+    description: "Output of routeCenteredBranchMap: the centered layout plus trunk pieces, a route per lane (points, SVG path, one width, casing, end, tail or bar, crossesNow) and the dashed waits with arrowheads."
+    attributes:
+      title: CenteredBranchMapScene
+      type: object
+    source_reference:
+      provenance: extracted
+      locations:
+        - file: src/utils/branchMap/types.ts
+          symbol: CenteredBranchMapScene
+    metadata:
+      created_at: 2026-12-09T21:19:04.805Z
+      updated_at: 2026-12-09T21:19:04.805Z
+      version: 1
+  timestamp: 2026-12-09T21:19:04.811Z
+  sequenceNumber: 7
+#
+- type: relationship-add
+  elementId: application.applicationfunction.centered-branch-map-routing::accesses::data-model.schemadefinition.centered-branch-map-scene
+  layerName: application
+  after:
+    source: application.applicationfunction.centered-branch-map-routing
+    target: data-model.schemadefinition.centered-branch-map-scene
+    predicate: accesses
+    layer: application
+    targetLayer: data-model
+    category: structural
+  timestamp: 2026-12-09T21:19:07.035Z
+  sequenceNumber: 8
+#
+- type: relationship-add
+  elementId: data-model.schemadefinition.centered-branch-map-scene::composes::data-model.schemadefinition.centered-branch-map-layout
+  layerName: data-model
+  after:
+    source: data-model.schemadefinition.centered-branch-map-scene
+    target: data-model.schemadefinition.centered-branch-map-layout
+    predicate: composes
+    layer: data-model
+    category: structural
+  timestamp: 2026-12-09T21:19:07.035Z
+  sequenceNumber: 9
+#

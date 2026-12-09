@@ -137,6 +137,11 @@
   layer: application
   category: structural
 - source: application.applicationcomponent.heimdall-ui-library-module
+  target: application.applicationfunction.centered-branch-map-routing
+  predicate: assigned-to
+  layer: application
+  category: structural
+- source: application.applicationcomponent.heimdall-ui-library-module
   target: application.applicationfunction.clustered-force-layout-algorithm
   predicate: assigned-to
   layer: application
@@ -931,6 +936,29 @@
   category: structural
 - source: application.applicationfunction.centered-branch-map-placement
   target: motivation.requirement.no-two-node-boxes-overlap-after-any-layout-engine-runs
+  predicate: satisfies
+  layer: application
+  targetLayer: motivation
+  category: structural
+- source: application.applicationfunction.centered-branch-map-routing
+  target: data-model.schemadefinition.centered-branch-map-layout
+  predicate: accesses
+  layer: application
+  targetLayer: data-model
+  category: structural
+- source: application.applicationfunction.centered-branch-map-routing
+  target: data-model.schemadefinition.centered-branch-map-scene
+  predicate: accesses
+  layer: application
+  targetLayer: data-model
+  category: structural
+- source: application.applicationfunction.centered-branch-map-routing
+  target: application.applicationservice.branch-map-layout
+  predicate: realizes
+  layer: application
+  category: structural
+- source: application.applicationfunction.centered-branch-map-routing
+  target: motivation.requirement.layout-output-is-deterministic-for-a-given-input
   predicate: satisfies
   layer: application
   targetLayer: motivation
@@ -2603,6 +2631,11 @@
   category: structural
 - source: data-model.schemadefinition.build-layered-index-options
   target: data-model.schemadefinition.predicate-catalog
+  predicate: composes
+  layer: data-model
+  category: structural
+- source: data-model.schemadefinition.centered-branch-map-scene
+  target: data-model.schemadefinition.centered-branch-map-layout
   predicate: composes
   layer: data-model
   category: structural
@@ -12634,6 +12667,12 @@
   category: structural
 - source: testing.testcoveragetarget.centered-branch-map-layout-tests
   target: application.applicationfunction.centered-branch-map-placement
+  predicate: covers
+  layer: testing
+  targetLayer: application
+  category: structural
+- source: testing.testcoveragetarget.centered-branch-map-routing-tests
+  target: application.applicationfunction.centered-branch-map-routing
   predicate: covers
   layer: testing
   targetLayer: application

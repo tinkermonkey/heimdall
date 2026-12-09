@@ -188,6 +188,8 @@ export {
   CENTERED_BRANCH_MAP_DEFAULTS,
   CENTERED_BRANCH_MAP_TEXT,
   CENTERED_BRANCH_MAP_PLATE,
+  routeCenteredBranchMap,
+  CENTERED_BRANCH_MAP_ROUTE,
 } from './utils/branchMap'
 export type {
   BranchMapData,
@@ -245,6 +247,11 @@ export type {
   CenteredBranchMapEdge,
   CenteredBranchMapEdgeKind,
   CenteredBranchMapRow,
+  CenteredBranchMapScene,
+  CenteredBranchMapRoutedLane,
+  CenteredBranchMapRoutedTrunk,
+  CenteredBranchMapRoutedWait,
+  CenteredBranchMapLaneEnd,
 } from './utils/branchMap'
 export {
   LayerStack,

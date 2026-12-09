@@ -1082,3 +1082,23 @@ data-model.schemadefinition.centered-branch-map-layout:
     created_at: 2026-12-09T17:41:51.344Z
     updated_at: 2026-12-09T17:41:51.344Z
     version: 1
+data-model.schemadefinition.centered-branch-map-scene:
+  id: a17e7e80-25e6-472f-8687-356ee8a84276
+  path: data-model.schemadefinition.centered-branch-map-scene
+  spec_node_id: data-model.schemadefinition
+  type: schemadefinition
+  layer_id: data-model
+  name: CenteredBranchMapScene
+  description: "Output of routeCenteredBranchMap: the centered layout plus trunk pieces, a route per lane (points, SVG path, one width, casing, end, tail or bar, crossesNow) and the dashed waits with arrowheads."
+  attributes:
+    title: CenteredBranchMapScene
+    type: object
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: src/utils/branchMap/types.ts
+        symbol: CenteredBranchMapScene
+  metadata:
+    created_at: 2026-12-09T21:19:04.805Z
+    updated_at: 2026-12-09T21:19:04.805Z
+    version: 1
