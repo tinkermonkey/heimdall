@@ -422,7 +422,7 @@ export function drawingScore(routes: Array<Array<{ x: number; y: number }>>, end
  * mean bends <= 1, no edge over 4 bends; item 3: crossings <= max(2, 0.1 per edge)). The candidates
  * in orthogonalLayout rank by broken bars first, then by score.
  */
-export function drawingStats(routes: Array<Array<{ x: number; y: number }>>, ends: Array<[number, number] | null>, col: Int32Array, row: Int32Array, cw: number, ch: number): { score: number; crossings: number; bends: number; maxBends: number; barsBroken: number } {
+export function drawingStats(routes: Array<Array<{ x: number; y: number }>>, ends: Array<[number, number] | null>, col: Int32Array, row: Int32Array, cw: number, ch: number): { score: number; crossings: number; bends: number; maxBends: number; barsBroken: number; drawn: number } {
   type S = { e: number; h: boolean; at: number; lo: number; hi: number }
   const hs: S[] = [], vs: S[] = []
   let bends = 0, len = 0, cramped = 0, maxBends = 0, drawn = 0
@@ -457,6 +457,43 @@ export function drawingStats(routes: Array<Array<{ x: number; y: number }>>, end
     if (Math.abs(col[a] - col[b]) + Math.abs(row[a] - row[b]) === 1) crowd += (row[a] === row[b] ? CROWD_WEIGHT_H / CROWD_WEIGHT : 1) * (m - 1)
   }
   const score = CROSSING_WEIGHT * crossings + BEND_WEIGHT * bends + LENGTH_WEIGHT * len + FIT_WEIGHT * fit + CROWD_WEIGHT * crowd + LABEL_WEIGHT * cramped
-  const barsBroken = (drawn && bends / drawn > 1 ? 1 : 0) + (maxBends > 4 ? 1 : 0) + (crossings > Math.max(2, Math.ceil(0.1 * drawn)) ? 1 : 0)
-  return { score, crossings, bends, maxBends, barsBroken }
+  const barsBroken = (drawn && bends / drawn > 1 ? 1 : 0) + (maxBends > MAX_BENDS_BAR ? 1 : 0) + (crossings > crossingBar(drawn) ? 1 : 0)
+  return { score, crossings, bends, maxBends, barsBroken, drawn }
+}
+
+/** Vision item 2: no edge has more than 4 bends. */
+export const MAX_BENDS_BAR = 4
+/** Vision item 3: at most 0.1 crossings per edge (and at least 2 allowed). */
+export function crossingBar(edges: number): number { return Math.max(2, Math.ceil(0.1 * edges)) }
+
+/**
+ * A lower bound on drawingScore for a placement, before routing it: the fit and crowding terms
+ * (exact: they depend on the cells only), no crossings, no cramped labels, and for each edge the
+ * fewest bends and the shortest length its two boxes allow (no bend when the boxes overlap in x or
+ * in y, otherwise one; length the gap between the boxes in each axis). A candidate whose bound is
+ * not below the best routed score need not be routed (review of prototype 2).
+ */
+export function drawingLowerBound(ends: Array<[number, number] | null>, col: Int32Array, row: Int32Array, cw: number, ch: number, width: number[], height: number[]): number {
+  let bends = 0, len = 0
+  const pairs = new Map<string, number>()
+  for (const e of ends) {
+    if (!e) continue
+    const [a, b] = e
+    const dx = Math.abs(col[a] - col[b]) * cw, dy = Math.abs(row[a] - row[b]) * ch
+    const gx = dx - (width[a] + width[b]) / 2, gy = dy - (height[a] + height[b]) / 2
+    if (gx > 0 && gy > 0) bends++
+    len += Math.max(0, gx) / cw + Math.max(0, gy) / ch
+    const k = a < b ? `${a}|${b}` : `${b}|${a}`
+    pairs.set(k, (pairs.get(k) ?? 0) + 1)
+  }
+  let crowd = 0
+  for (const [k, m] of pairs) {
+    if (m < 2) continue
+    const [a, b] = k.split('|').map(Number)
+    if (Math.abs(col[a] - col[b]) + Math.abs(row[a] - row[b]) === 1) crowd += (row[a] === row[b] ? CROWD_WEIGHT_H / CROWD_WEIGHT : 1) * (m - 1)
+  }
+  let c0 = Infinity, c1 = -Infinity, r0 = Infinity, r1 = -Infinity
+  for (let i = 0; i < col.length; i++) { c0 = Math.min(c0, col[i]); c1 = Math.max(c1, col[i]); r0 = Math.min(r0, row[i]); r1 = Math.max(r1, row[i]) }
+  const fit = col.length ? Math.max(((c1 - c0 + 1) * cw) / VIEW_W, ((r1 - r0 + 1) * ch) / VIEW_H) : 0
+  return BEND_WEIGHT * bends + LENGTH_WEIGHT * len + FIT_WEIGHT * fit + CROWD_WEIGHT * crowd
 }

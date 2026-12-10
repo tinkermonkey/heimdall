@@ -2,7 +2,7 @@ import type { LayoutNode, LayoutEdge } from './graphLayout'
 import type { Point } from './graph'
 import { buildStructuralForest } from './graphHierarchy'
 import { routeChannels } from './orthogonalChannelRouter'
-import { refineGrid, stressSeed, drawingStats } from './orthogonalRefine'
+import { refineGrid, stressSeed, drawingStats, drawingLowerBound, crossingBar, MAX_BENDS_BAR, WORK_LIMIT } from './orthogonalRefine'
 
 /**
  * Orthogonal layout — phase-1 engine described in
@@ -219,6 +219,7 @@ export function orthogonalLayout(
   for (const e of edgeEnds) if (e) { const k = e[0] < e[1] ? `${e[0]}|${e[1]}` : `${e[1]}|${e[0]}`; pairCount.set(k, (pairCount.get(k) ?? 0) + 1) }
   // Refinement is for graphs the lattice router takes (it is how the candidates are compared).
   const refine = options.refine !== false && !options.busTreeEdges && routable <= EXACT_ROUTE_MAX_EDGES
+  lastPlacementWork = 0
   let components = 0, isolates = 0, sketch = false
   let groups: Array<number | undefined> = edges.map(() => undefined)
   type Routed = { pitch: { w: number; h: number }; origin: Point; positions: Map<string, Point>; points: Point[][]; fallbacks: number; router: 'lattice' | 'channel' }
@@ -245,19 +246,38 @@ export function orthogonalLayout(
       // Cold placement does not depend on the pitch: computed once, pins re-applied each round.
       if (!cold) {
         const st = placeComponents(n, adj, componentGap, sweeps, forest, index, pageOf, sorted, refine ? { cw, ch, pairCount } : null)
-        // Candidates (the layered placement and its refined variants) are compared by the drawing
-        // they give: each is routed by the lattice router at the base pitch, unpinned. A candidate
-        // with any fallback is out; of the rest the lowest drawingScore wins, the layered placement
-        // on a tie, and with no clean candidate the layered one is kept (and routed as before).
-        let pick: { p: Placement; routed: { points: Point[][]; fallbacks: number } | null; score: number; over: number } = { p: st.placements[0], routed: null, score: Infinity, over: Infinity }
-        if (st.placements.length > 1) {
-          for (const p of st.placements) {
-            const center = sorted.map((_, i) => ({ x: p.col[i] * cw, y: p.row[i] * ch }))
-            const lr = routeAll(sorted, center, edgeEnds, p.col, p.row, cw, ch, { x: 0, y: 0 }, edgeClass, groups, { clearance, laneSpacing, lanes, bendPenalty, crossingPenalty, stopOnFallback: true, capBends: true })
-            if (lr.fallbacks > 0) continue
-            // The vision's bars a drawing breaks (items 2-3) rank before the score.
-            const { score, barsBroken: over } = drawingStats(lr.points, edgeEnds, p.col, p.row, cw, ch)
-            if (over < pick.over || (over === pick.over && score < pick.score - 1e-9)) pick = { p, routed: lr, score, over }
+        // The layered placement is routed first (lattice router, base pitch, unpinned). Refinement
+        // exists to fix a drawing that breaks one of the vision's bars (items 2-3, drawingStats): a
+        // layered drawing that breaks none is kept as it is, and so is one the lattice cannot route
+        // cleanly (a hub over the lattice's port capacity: every candidate falls back there too).
+        // Otherwise the refined candidates, cheapest proxy score first, are routed the same way. A
+        // candidate with a fallback is out; of the rest the one breaking fewest bars wins, then the
+        // lowest drawingScore, provided it is no worse than the layered drawing on max bends and
+        // crossings; the layered placement on a tie. A candidate whose lower bound (fit, crowding and
+        // the least bends and length its cells allow) cannot beat the best clean score is not routed.
+        const routeTrial = (p: Placement) => {
+          const center = sorted.map((_, i) => ({ x: p.col[i] * cw, y: p.row[i] * ch }))
+          return routeAll(sorted, center, edgeEnds, p.col, p.row, cw, ch, { x: 0, y: 0 }, edgeClass, groups, { clearance, laneSpacing, lanes, bendPenalty, crossingPenalty, stopOnFallback: true, capBends: true })
+        }
+        const layered = st.placements[0]
+        let pick: { p: Placement; routed: { points: Point[][]; fallbacks: number } | null; score: number; over: number } = { p: layered, routed: null, score: Infinity, over: Infinity }
+        if (st.refineVariants) {
+          const lr0 = routeTrial(layered)
+          if (lr0.fallbacks === 0) {
+            const s0 = drawingStats(lr0.points, edgeEnds, layered.col, layered.row, cw, ch)
+            pick = { p: layered, routed: lr0, score: s0.score, over: s0.barsBroken }
+            if (s0.barsBroken > 0) {
+              const widths = sorted.map(nd => nd.width), heights = sorted.map(nd => nd.height)
+              for (const p of st.refineVariants()) {
+                if (pick.over === 0 && drawingLowerBound(edgeEnds, p.col, p.row, cw, ch, widths, heights) >= pick.score - 1e-9) continue
+                const lr = routeTrial(p)
+                if (lr.fallbacks > 0) continue
+                const s = drawingStats(lr.points, edgeEnds, p.col, p.row, cw, ch)
+                if (s.maxBends > s0.maxBends && s0.maxBends <= MAX_BENDS_BAR) continue
+                if (s.crossings > s0.crossings && s0.crossings <= crossingBar(s0.drawn)) continue
+                if (s.barsBroken < pick.over || (s.barsBroken === pick.over && s.score < pick.score - 1e-9)) pick = { p, routed: lr, score: s.score, over: s.barsBroken }
+              }
+            }
           }
         }
         cold = { col: pick.p.col, row: pick.p.row, components: st.components, isolates: st.isolates, kind: pick.p.kind, routed: pick.routed }
@@ -514,7 +534,7 @@ function placeComponents(
   n: number, adj: number[][], gap: number, sweeps: number,
   forest: Forest | null, index: Map<string, number>, pageOf: (i: number) => boolean, nodes: readonly LayoutNode[],
   refine: { cw: number; ch: number; pairCount: Map<string, number> } | null,
-): { placements: Placement[]; components: number; isolates: number } {
+): { placements: Placement[]; refineVariants: (() => Placement[]) | null; components: number; isolates: number } {
   const compOf = new Int32Array(n).fill(-1)
   const comps: number[][] = []
   for (let s = 0; s < n; s++) {
@@ -535,22 +555,19 @@ function placeComponents(
   // Largest component first, then by lowest id, left to right.
   connected.sort((a, b) => b.length - a.length || a[0] - b[0])
 
-  // Each component's cells: the layered placement, and (refine) the two refined variants.
+  // Each component's layered cells; which components the refinement may take.
   type Local = { col: Map<number, number>; row: Map<number, number> }
-  const layered: Local[] = [], refinedL: Local[] = [], refinedS: Local[][] = STRESS_OCCUPANCIES.map(() => [])
-  let anyRefined = false
+  const layered: Local[] = [], refinable: boolean[] = []
   for (const m of connected) {
     const local = layoutComponent(m, adj, sweeps, forest, index, pageOf, nodes)
     layered.push(local)
-    let variants: Array<Local | null> | null = null
+    let ok = false
     if (refine && !local.fanned && m.length <= REFINE_MAX_NODES) {
       let pairs = 0
       for (const g of m) pairs += adj[g].length
-      if (pairs / 2 <= REFINE_MAX_DENSITY * m.length) variants = refineComponent(m, adj, local, forest, index, nodes, refine.cw, refine.ch, refine.pairCount)
+      ok = pairs / 2 <= REFINE_MAX_DENSITY * m.length
     }
-    if (variants && (variants[0] || variants[1])) anyRefined = true
-    refinedL.push(variants?.[0] ?? local)
-    STRESS_OCCUPANCIES.forEach((_, j) => refinedS[j].push(variants?.[1 + j] ?? local))
+    refinable.push(ok)
   }
 
   // Components are shelf-packed left to right, wrapping to a new shelf once a near-square target
@@ -578,22 +595,50 @@ function placeComponents(
     return { col, row, kind }
   }
   const placements = [pack(layered, 'layered')]
-  if (anyRefined) {
+  // The refined candidates are made only when the caller asks (the layered drawing breaks a bar).
+  // All components and variants share one work budget, WORK_LIMIT per layout (review of prototype 2):
+  // each component gets an equal share of what is left, half of it for the refinement from the
+  // layered cells and the rest split between the stress seeds. Candidates come cheapest proxy first.
+  let refineVariants: (() => Placement[]) | null = null
+  if (refine && refinable.some(Boolean)) refineVariants = () => {
+    const budget = { left: WORK_LIMIT }
+    const kinds = 1 + STRESS_OCCUPANCIES.length
+    const variant: Array<Array<Local | null>> = Array.from({ length: kinds }, () => [])
+    const proxy = new Float64Array(kinds)
+    let todo = refinable.filter(Boolean).length
+    connected.forEach((m, k) => {
+      if (!refinable[k]) { for (let j = 0; j < kinds; j++) variant[j].push(null); return }
+      const share = budget.left / todo--
+      const r = refineComponent(m, adj, layered[k], forest, index, nodes, refine.cw, refine.ch, refine.pairCount, budget, share)
+      for (let j = 0; j < kinds; j++) { variant[j].push(r.variants[j]); proxy[j] += r.variants[j]?.score ?? r.base }
+    })
+    lastPlacementWork = WORK_LIMIT - budget.left
     const same = (a: Placement, b: Placement) => a.col.every((c, i) => c === b.col[i]) && a.row.every((r, i) => r === b.row[i])
-    for (const p of [pack(refinedL, 'refined'), ...refinedS.map(l => pack(l, 'stress'))]) if (!placements.some(q => same(p, q))) placements.push(p)
+    const out: Array<{ p: Placement; score: number }> = []
+    for (let j = 0; j < kinds; j++) {
+      if (!variant[j].some(Boolean)) continue
+      const p = pack(variant[j].map((v, k) => v ?? layered[k]), j === 0 ? 'refined' : 'stress')
+      if (!placements.some(q => same(p, q)) && !out.some(q => same(p, q.p))) out.push({ p, score: proxy[j] })
+    }
+    return out.sort((x, y) => x.score - y.score).map(x => x.p)
   }
-  return { placements, components: connected.length, isolates: isolates.length }
+  return { placements, refineVariants, components: connected.length, isolates: isolates.length }
 }
 
+/** Proxy work spent by the last layout's refinement (orthogonalRefine.ts); for tests and profiling. @internal */
+export let lastPlacementWork = 0
+
 /**
- * The two refined variants of one component's cells (orthogonalRefine.ts): the refinement started
- * from the layered cells, and from a stress seed. Structural children stay below their parents.
+ * The refined variants of one component's cells (orthogonalRefine.ts): the refinement started from
+ * the layered cells, and from each stress seed, out of a shared work budget (`share` of it at most
+ * for this component). A variant whose proxy score does not beat the layered cells' is null.
+ * Structural children stay below their parents.
  */
 function refineComponent(
   m: number[], adj: number[][], local: { col: Map<number, number>; row: Map<number, number> },
   forest: Forest | null, index: Map<string, number>, nodes: readonly LayoutNode[], cw: number, ch: number,
-  pairCount: Map<string, number>,
-): Array<{ col: Map<number, number>; row: Map<number, number>; score: number } | null> {
+  pairCount: Map<string, number>, budget: { left: number }, share: number,
+): { base: number; variants: Array<{ col: Map<number, number>; row: Map<number, number>; score: number } | null> } {
   const at = new Map(m.map((g, k) => [g, k]))
   const edges: Array<[number, number]> = []
   for (const g of m) for (const v of adj[g]) if (v > g && at.has(v)) edges.push([at.get(g)!, at.get(v)!])
@@ -608,16 +653,18 @@ function refineComponent(
   const fresh = () => ({ n: m.length, edges, weight, width: m.map(g => nodes[g].width), height: m.map(g => nodes[g].height), col: Int32Array.from(m.map(g => local.col.get(g)!)), row: Int32Array.from(m.map(g => local.row.get(g)!)), structural, cw, ch })
   // The layered cells' own proxy score (no moves): a variant that does not beat it is not routed.
   const base = refineGrid(fresh(), 0).score
-  const out: Array<{ col: Map<number, number>; row: Map<number, number>; score: number } | null> = []
-  const a = fresh(), ra = refineGrid(a)
-  out.push(ra.score < base - 1e-9 ? { ...toMaps(a.col, a.row), score: ra.score } : null)
-  for (const occupancy of STRESS_OCCUPANCIES) {
-    const b = fresh()
-    let v = null
-    if (stressSeed(b, occupancy)) { const rb = refineGrid(b); if (rb.score < base - 1e-9) v = { ...toMaps(b.col, b.row), score: rb.score } }
-    out.push(v)
+  const end = budget.left - share
+  const run = (inp: ReturnType<typeof fresh>, limit: number) => {
+    const r = refineGrid(inp, Math.max(0, limit))
+    budget.left -= r.work
+    return r.score < base - 1e-9 ? { ...toMaps(inp.col, inp.row), score: r.score } : null
   }
-  return out
+  const variants: Array<{ col: Map<number, number>; row: Map<number, number>; score: number } | null> = [run(fresh(), share / 2)]
+  STRESS_OCCUPANCIES.forEach((occupancy, j) => {
+    const b = fresh()
+    variants.push(stressSeed(b, occupancy) ? run(b, (budget.left - end) / (STRESS_OCCUPANCIES.length - j)) : null)
+  })
+  return { base, variants }
 }
 
 const REFINE_MAX_NODES = 150
