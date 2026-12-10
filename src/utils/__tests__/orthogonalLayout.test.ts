@@ -1,6 +1,7 @@
 import { describe, it, expect } from 'vitest'
 import { orthogonalLayout, rowPairCrossings } from '../orthogonalLayout'
 import { drawingScore, refineGrid, stressSeed, WORK_LIMIT } from '../orthogonalRefine'
+import { lastPlacementWork } from '../orthogonalLayout'
 import type { LayoutNode, LayoutEdge } from '../graphLayout'
 import type { Point } from '../graph'
 
@@ -579,6 +580,7 @@ describe('orthogonalLayout grid refinement (placement run, 2026-11-06)', () => {
 })
 
 describe('orthogonalLayout grid refinement bounds (review of prototype 1)', () => {
+  const fpOf = (r: { positions: Map<string, Point>; routes: Point[][] }) => JSON.stringify([[...r.positions], r.routes])
   const starInput = (k: number) => ({
     n: k + 1, edges: Array.from({ length: k }, (_, i) => [0, i + 1] as [number, number]),
     col: Int32Array.from({ length: k + 1 }, (_, i) => (i === 0 ? Math.floor(k / 2) : i - 1)), row: Int32Array.from({ length: k + 1 }, (_, i) => (i === 0 ? 0 : 1)),
@@ -590,6 +592,45 @@ describe('orthogonalLayout grid refinement bounds (review of prototype 1)', () =
     for (let j = 2; j < 76; j++) { edges.push([0, j]); edges.push([1, j]) }
     const col = Int32Array.from({ length: 76 }, (_, i) => (i < 2 ? 30 + 10 * i : i - 2)), row = Int32Array.from({ length: 76 }, (_, i) => (i < 2 ? 0 : 1))
     expect(refineGrid({ n: 76, edges, col, row, structural: [], cw: 222, ch: 114 }).work).toBeLessThanOrEqual(2 * WORK_LIMIT)
+  })
+  it('keeps a whole layout\'s refinement work within twice the bound (review of prototype 2)', () => {
+    const star = (k: number) => ({ nodes: nodesOf(['hub', ...Array.from({ length: k }, (_, i) => `l${i}`)]), edges: Array.from({ length: k }, (_, i) => ({ source: 'hub', target: `l${i}` })) })
+    // 149 leaves: the lattice cannot route the layered drawing, so nothing is refined.
+    const s149 = star(149)
+    orthogonalLayout(s149.nodes, s149.edges)
+    expect(lastPlacementWork()).toBe(0)
+    // K2,74: two hubs sharing 74 leaves, the same.
+    const k2 = ['h0', 'h1', ...Array.from({ length: 74 }, (_, i) => `k${i}`)]
+    orthogonalLayout(nodesOf(k2), k2.slice(2).flatMap(l => [{ source: 'h0', target: l }, { source: 'h1', target: l }]))
+    expect(lastPlacementWork()).toBe(0)
+    // Graphs that are refined spend at most twice WORK_LIMIT in all, every component and start included.
+    for (const k of [8, 12, 20]) {
+      const sk = star(k)
+      const r = orthogonalLayout(sk.nodes, sk.edges)
+      expect(lastPlacementWork()).toBeGreaterThan(0)
+      expect(lastPlacementWork()).toBeLessThanOrEqual(2 * WORK_LIMIT)
+      expect(r.stats.fallbackRoutes).toBe(0)
+    }
+  })
+  it('leaves a 150-node chain on its layered placement, without refining or routing a candidate', () => {
+    const ids = Array.from({ length: 150 }, (_, i) => `c${i}`)
+    const edges = ids.slice(1).map((id, i) => ({ source: ids[i], target: id }))
+    const r = orthogonalLayout(nodesOf(ids), edges)
+    expect(r.stats.placement).toBe('layered')
+    expect(lastPlacementWork()).toBe(0)
+    expect(fpOf(r)).toBe(fpOf(orthogonalLayout(nodesOf(ids), edges, { refine: false })))
+  })
+  it('keeps a drawing that breaks no bar as the layered placement draws it (the exemplar\'s hub with parallel edges)', () => {
+    // A hub with parallel and bidirectional labelled edges among a few configs, like ux-intra's
+    // ComponentInstance and DataConfig/ErrorConfig: the layered drawing passes every bar.
+    const ids = ['hub', 'a', 'b', 'c', 'd', 'e', 'f']
+    const pairs = [['hub', 'a'], ['hub', 'a'], ['hub', 'b'], ['b', 'hub'], ['hub', 'c'], ['c', 'd'], ['d', 'c'], ['hub', 'e'], ['e', 'f'], ['a', 'f']]
+    const edges = pairs.map(([source, target]) => ({ source, target }))
+    const r = orthogonalLayout(nodesOf(ids), edges)
+    const maxBends = Math.max(...r.routes.map(p => p.length - 2))
+    expect(maxBends).toBeLessThanOrEqual(3)
+    expect(r.stats.placement).toBe('layered')
+    expect(fpOf(r)).toBe(fpOf(orthogonalLayout(nodesOf(ids), edges, { refine: false })))
   })
   it('does not stress-seed a chain (its minor axis would scatter it)', () => {
     const n = 40
@@ -635,13 +676,13 @@ describe('orthogonalLayout refined golden output', () => {
   }
   it('keeps the refined tree layout', () => {
     const { nodes, edges } = tree()
-    expect(fingerprint(orthogonalLayout(nodes, edges))).toBe('5932fc8c')
+    expect(fingerprint(orthogonalLayout(nodes, edges))).toBe('5fc510dc')
   })
   it('keeps the refined layout of a hub with leaves and cycles', () => {
     const top = Array.from({ length: 13 }, (_, i) => `t${i}`), bot = Array.from({ length: 11 }, (_, i) => `b${i}`)
     const links = [[0, 7], [0, 5], [1, 3], [1, 9], [2, 0], [2, 10], [3, 6], [4, 9], [5, 4], [5, 0], [6, 10], [6, 5], [7, 1], [7, 9], [8, 7], [8, 0], [9, 0], [10, 5], [10, 3], [11, 5], [11, 4], [12, 10]]
     const edges: LayoutEdge[] = [...top.map(t => ({ source: 'hub', target: t })), ...links.map(([a, b]) => ({ source: top[a], target: bot[b] }))]
-    expect(fingerprint(orthogonalLayout(nodesOf(['hub', ...top, ...bot]), edges))).toBe('1a41be3c')
+    expect(fingerprint(orthogonalLayout(nodesOf(['hub', ...top, ...bot]), edges))).toBe('a0dd1c83')
   })
 })
 

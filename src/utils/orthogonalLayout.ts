@@ -219,7 +219,7 @@ export function orthogonalLayout(
   for (const e of edgeEnds) if (e) { const k = e[0] < e[1] ? `${e[0]}|${e[1]}` : `${e[1]}|${e[0]}`; pairCount.set(k, (pairCount.get(k) ?? 0) + 1) }
   // Refinement is for graphs the lattice router takes (it is how the candidates are compared).
   const refine = options.refine !== false && !options.busTreeEdges && routable <= EXACT_ROUTE_MAX_EDGES
-  lastPlacementWork = 0
+  placementWork = 0
   let components = 0, isolates = 0, sketch = false
   let groups: Array<number | undefined> = edges.map(() => undefined)
   type Routed = { pitch: { w: number; h: number }; origin: Point; positions: Map<string, Point>; points: Point[][]; fallbacks: number; router: 'lattice' | 'channel' }
@@ -255,14 +255,17 @@ export function orthogonalLayout(
         // lowest drawingScore, provided it is no worse than the layered drawing on max bends and
         // crossings; the layered placement on a tie. A candidate whose lower bound (fit, crowding and
         // the least bends and length its cells allow) cannot beat the best clean score is not routed.
-        const routeTrial = (p: Placement) => {
+        // The layered drawing is routed in full (fallbacks included): when it is kept, the routing
+        // below reuses it, so a graph the lattice cannot route pays for one lattice attempt, as before.
+        const routeTrial = (p: Placement, stopOnFallback: boolean) => {
           const center = sorted.map((_, i) => ({ x: p.col[i] * cw, y: p.row[i] * ch }))
-          return routeAll(sorted, center, edgeEnds, p.col, p.row, cw, ch, { x: 0, y: 0 }, edgeClass, groups, { clearance, laneSpacing, lanes, bendPenalty, crossingPenalty, stopOnFallback: true, capBends: true })
+          return routeAll(sorted, center, edgeEnds, p.col, p.row, cw, ch, { x: 0, y: 0 }, edgeClass, groups, { clearance, laneSpacing, lanes, bendPenalty, crossingPenalty, stopOnFallback, capBends: true })
         }
         const layered = st.placements[0]
         let pick: { p: Placement; routed: { points: Point[][]; fallbacks: number } | null; score: number; over: number } = { p: layered, routed: null, score: Infinity, over: Infinity }
         if (st.refineVariants) {
-          const lr0 = routeTrial(layered)
+          const lr0 = routeTrial(layered, false)
+          pick.routed = lr0
           if (lr0.fallbacks === 0) {
             const s0 = drawingStats(lr0.points, edgeEnds, layered.col, layered.row, cw, ch)
             pick = { p: layered, routed: lr0, score: s0.score, over: s0.barsBroken }
@@ -270,12 +273,15 @@ export function orthogonalLayout(
               const widths = sorted.map(nd => nd.width), heights = sorted.map(nd => nd.height)
               for (const p of st.refineVariants()) {
                 if (pick.over === 0 && drawingLowerBound(edgeEnds, p.col, p.row, cw, ch, widths, heights) >= pick.score - 1e-9) continue
-                const lr = routeTrial(p)
+                const lr = routeTrial(p, true)
                 if (lr.fallbacks > 0) continue
                 const s = drawingStats(lr.points, edgeEnds, p.col, p.row, cw, ch)
                 if (s.maxBends > s0.maxBends && s0.maxBends <= MAX_BENDS_BAR) continue
                 if (s.crossings > s0.crossings && s0.crossings <= crossingBar(s0.drawn)) continue
                 if (s.barsBroken < pick.over || (s.barsBroken === pick.over && s.score < pick.score - 1e-9)) pick = { p, routed: lr, score: s.score, over: s.barsBroken }
+                // Cheapest proxy first: the first candidate that breaks no bar is taken (review of prototype 2:
+                // each further trial is a full lattice routing, and the later ones rarely win).
+                if (pick.over === 0 && pick.p !== layered) break
               }
             }
           }
@@ -601,7 +607,7 @@ function placeComponents(
   // layered cells and the rest split between the stress seeds. Candidates come cheapest proxy first.
   let refineVariants: (() => Placement[]) | null = null
   if (refine && refinable.some(Boolean)) refineVariants = () => {
-    const budget = { left: WORK_LIMIT }
+    const budget = { left: REFINE_BUDGET }
     const kinds = 1 + STRESS_OCCUPANCIES.length
     const variant: Array<Array<Local | null>> = Array.from({ length: kinds }, () => [])
     const proxy = new Float64Array(kinds)
@@ -612,7 +618,7 @@ function placeComponents(
       const r = refineComponent(m, adj, layered[k], forest, index, nodes, refine.cw, refine.ch, refine.pairCount, budget, share)
       for (let j = 0; j < kinds; j++) { variant[j].push(r.variants[j]); proxy[j] += r.variants[j]?.score ?? r.base }
     })
-    lastPlacementWork = WORK_LIMIT - budget.left
+    placementWork = REFINE_BUDGET - budget.left
     const same = (a: Placement, b: Placement) => a.col.every((c, i) => c === b.col[i]) && a.row.every((r, i) => r === b.row[i])
     const out: Array<{ p: Placement; score: number }> = []
     for (let j = 0; j < kinds; j++) {
@@ -625,8 +631,9 @@ function placeComponents(
   return { placements, refineVariants, components: connected.length, isolates: isolates.length }
 }
 
-/** Proxy work spent by the last layout's refinement (orthogonalRefine.ts); for tests and profiling. @internal */
-export let lastPlacementWork = 0
+let placementWork = 0
+/** Proxy work the last orthogonalLayout call's refinement spent (orthogonalRefine.ts); for tests and profiling. @internal */
+export function lastPlacementWork(): number { return placementWork }
 
 /**
  * The refined variants of one component's cells (orthogonalRefine.ts): the refinement started from
@@ -653,20 +660,28 @@ function refineComponent(
   const fresh = () => ({ n: m.length, edges, weight, width: m.map(g => nodes[g].width), height: m.map(g => nodes[g].height), col: Int32Array.from(m.map(g => local.col.get(g)!)), row: Int32Array.from(m.map(g => local.row.get(g)!)), structural, cw, ch })
   // The layered cells' own proxy score (no moves): a variant that does not beat it is not routed.
   const base = refineGrid(fresh(), 0).score
+  // Successive halving: every start (the layered cells, each stress seed) gets an eighth of the
+  // share, then the one with the best proxy score continues with what is left of it.
+  const starts: Array<ReturnType<typeof fresh> | null> = [fresh()]
+  for (const occupancy of STRESS_OCCUPANCIES) { const b = fresh(); starts.push(stressSeed(b, occupancy) ? b : null) }
   const end = budget.left - share
-  const run = (inp: ReturnType<typeof fresh>, limit: number) => {
-    const r = refineGrid(inp, Math.max(0, limit))
+  const score: number[] = starts.map(() => Infinity)
+  const run = (k: number, limit: number) => {
+    const r = refineGrid(starts[k]!, Math.max(0, limit))
     budget.left -= r.work
-    return r.score < base - 1e-9 ? { ...toMaps(inp.col, inp.row), score: r.score } : null
+    score[k] = r.score
   }
-  const variants: Array<{ col: Map<number, number>; row: Map<number, number>; score: number } | null> = [run(fresh(), share / 2)]
-  STRESS_OCCUPANCIES.forEach((occupancy, j) => {
-    const b = fresh()
-    variants.push(stressSeed(b, occupancy) ? run(b, (budget.left - end) / (STRESS_OCCUPANCIES.length - j)) : null)
-  })
+  starts.forEach((st, k) => { if (st) run(k, share / 8) })
+  let best = -1
+  score.forEach((v, k) => { if (starts[k] && (best < 0 || v < score[best] - 1e-9)) best = k })
+  if (best >= 0) run(best, budget.left - end)
+  const variants = starts.map((st, k) => st && score[k] < base - 1e-9 ? { ...toMaps(st.col, st.row), score: score[k] } : null)
   return { base, variants }
 }
 
+// Proxy work per layout, shared by every component and variant (review of prototype 2: at most
+// 2 x WORK_LIMIT; one candidate's moves may run past it).
+const REFINE_BUDGET = 1.75 * WORK_LIMIT
 const REFINE_MAX_NODES = 150
 // Stress seeds at these occupancies (cells used / cells in the grid). One seed is fragile: a wide
 // card makes the grid tall and narrow, and the router may need a 5-bend detour on it; a roomier
