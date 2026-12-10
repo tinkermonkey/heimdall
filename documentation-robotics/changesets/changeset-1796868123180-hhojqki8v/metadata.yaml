@@ -1,0 +1,14 @@
+id: changeset-1796868123180-hhojqki8v
+name: centered-branch-map-view
+description: |-
+  BranchMap gains `layout="centered"` (#499): one project drawn with the trunk down the middle, lanes either side, fitted to page width, with a fold control for history.
+
+  **In scope:** `application.applicationfunction.centered-branch-map-view`, `application.applicationfunction.branch-map-viewport`, `application.applicationfunction.centered-branch-map-text-wrapping`, and their tests.
+
+  **Done when:** the three functions and their test targets are in the model and wired to the layout service, the library module and the fold and routing functions.
+created: 2026-12-10T02:02:03.209Z
+status: staged
+baseSnapshot: v2:sha256:dac2ebee3e8df215e2157e35841e9ed0706d1553d9cb1447742117c6a635026d
+origin:
+  kind: plan
+purpose: plan
