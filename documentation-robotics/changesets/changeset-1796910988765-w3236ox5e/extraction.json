@@ -1,0 +1,41 @@
+{
+  "version": 1,
+  "changesetId": "changeset-1796910988765-w3236ox5e",
+  "changesetName": "extract-837b84d..08826ff",
+  "gitHead": "08826ff43e0df3424d16f6700fc10aea9dbbf693",
+  "since": "837b84d",
+  "layers": null,
+  "writtenAt": "2026-12-10T13:57:06.940Z",
+  "staged": [
+    {
+      "id": "application.applicationfunction.house-to-centered-branch-map",
+      "file": "src/test-pages/branchMap/houseCenteredAdapter.ts",
+      "symbol": "houseToCenteredBranchMap",
+      "name": "houseToCenteredBranchMap",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcoveragetarget.house-to-centered-branch-map",
+      "file": "src/test-pages/branchMap/houseCenteredAdapter.test.ts",
+      "symbol": "houseToCenteredBranchMap",
+      "name": "houseToCenteredBranchMap",
+      "origin": {
+        "by": "agent"
+      }
+    }
+  ],
+  "updated": [],
+  "candidateDeletes": [],
+  "suggestedLinks": [
+    "application.applicationfunction.house-to-centered-branch-map::accesses::data-model.schemadefinition.branch-map-data",
+    "application.applicationfunction.house-to-centered-branch-map::accesses::data-model.schemadefinition.branch-map-line",
+    "application.applicationfunction.house-to-centered-branch-map::accesses::data-model.schemadefinition.branch-map-line-item",
+    "application.applicationfunction.house-to-centered-branch-map::accesses::data-model.schemadefinition.branch-map-station",
+    "application.applicationfunction.house-to-centered-branch-map::accesses::data-model.schemadefinition.house-organizing-snapshot",
+    "application.applicationfunction.house-to-centered-branch-map::depends-on::application.applicationfunction.centered-branch-map-fold",
+    "application.applicationfunction.house-to-centered-branch-map::depends-on::application.applicationfunction.house-branch-map-adapter"
+  ],
+  "suggestedDeletes": []
+}

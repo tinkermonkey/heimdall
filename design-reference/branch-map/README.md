@@ -184,6 +184,28 @@ so the planned trunk into 0.20.0 is the heaviest line on the map. A sub-workstre
 to its parent lane and, from there, to the trunk once; it is not counted twice. `scene.weights`
 holds the legend range, 0 to `maxWeight`, for the page to draw.
 
+### Drawing one House project
+
+The centered map takes the same vocabulary-free model as the columns map, so a House project reaches
+it through an adapter that lives with the test pages, `houseToCenteredBranchMap(snapshot, { project })`
+in `src/test-pages/branchMap/houseCenteredAdapter.ts`. It is the one place that knows House.
+
+| House | Centered branch map |
+|---|---|
+| the project | the one group |
+| a milestone, a gate | a `stop`, a `decision` on the trunk, ordered by what it waits on and the gates that open it |
+| a workstream | a lane: a head, then its open tasks, ending at its `leads_to` |
+| a nested workstream | a sub-workstream: forks from its parent's head, rejoins at its own `leads_to`, else its parent's |
+| now | the Now marker; open workstreams fork from it, closed ones from the latest closed station that opened them |
+| the fold | `chooseCenteredFold`'s answer, set on `data.fold` when the adapter is asked (`fold: true`) |
+
+House's snapshot names a workstream's open tasks but only counts the finished ones, so a lane draws
+its open tasks and not the finished ones. The fold is never written by hand: the plate's date range
+and counts always come from the fold pass, so a fixture cannot drift from its data.
+
+Try it at `?example=branch-map-centered&data=house`. `data=dense` is one busy period (six stations
+landed on one day, five lines in play), and `data=subs` adds a sub-workstream.
+
 ### Prior art
 
 This is, as far as the survey below found, an interpretation of existing forms and not a new
@@ -509,6 +531,7 @@ The proof of concept:
 - `src/utils/branchMap/`: the model, layout and routing (exported from the package).
 - `src/components/BranchMap.tsx` and `.css`: the view.
 - `src/test-pages/branchMap/houseBranchMapAdapter.ts`: House to the model, with its unit test.
+- `src/test-pages/branchMap/houseCenteredAdapter.ts`: House to the centered model, with its unit test.
 - `src/test-pages/branchMap/BranchMapTestPage.tsx` and `.css`: the test page (`?example=branch-map`).
 - `tests/branch-map.spec.ts`: selection, keyboard, expanding bundles and visual baselines.
 - `docs/src/showcases/BranchMapShowcase.tsx`: the docs page, on the vocabulary-free sample.

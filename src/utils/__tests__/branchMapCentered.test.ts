@@ -501,7 +501,7 @@ describe('layoutCenteredBranchMap', () => {
 
     it('starts the trunk with a plate, then the first station that stays', () => {
       expect(layout.issues).toEqual([])
-      expect(layout.trunk).toEqual(['fold', 'm-compound', 'r-0191', 'now', 'r-0190', 'r-0200'])
+      expect(layout.trunk).toEqual(['fold', 'r-0191', 'now', 'r-0190', 'r-0200'])
       expect(node(layout, 'fold')).toMatchObject({ kind: 'fold', onTrunk: true, text: 'History, 11-25 to 12-04', row: 0 })
       expect(layout.fold).toMatchObject({ id: 'fold', label: 'History, 11-25 to 12-04', summary: branchMapCenteredFold.summary })
     })
@@ -510,10 +510,10 @@ describe('layoutCenteredBranchMap', () => {
       expect(layout.fold!.lines).toContain('lane-00')
       expect(layout.fold!.lines).toContain('lane-16') // dropped, forked from the folded part
       expect(layout.lanes.map((l) => l.id)).not.toContain('lane-00')
-      expect(layout.lanes.map((l) => l.id)).toEqual(expect.arrayContaining(['lane-19', 'lane-20', 'ortho']))
+      expect(layout.lanes.map((l) => l.id)).toEqual(expect.arrayContaining(['lane-21', 'lane-22', 'ortho']))
       const fromPlate = layout.lanes.filter((l) => l.from === 'fold')
       expect(fromPlate.length).toBeGreaterThan(0)
-      expect(fromPlate.map((l) => l.id)).toEqual(['lane-19', 'lane-20'])
+      expect(fromPlate.map((l) => l.id)).toEqual(['lane-21', 'lane-22'])
     })
 
     it('is much shorter than the whole history, and every edge still points down', () => {
@@ -535,7 +535,7 @@ describe('layoutCenteredBranchMap', () => {
     it('gives the plate its own id when asked', () => {
       const l = layoutCenteredBranchMap({ ...branchMapCenteredSample, fold: { ...branchMapCenteredFold, id: 'history' } })
       expect(l.trunk[0]).toBe('history')
-      expect(l.edges[0]).toEqual({ from: 'history', to: 'm-compound', kind: 'trunk' })
+      expect(l.edges[0]).toEqual({ from: 'history', to: branchMapCenteredFold.from, kind: 'trunk' })
     })
   })
 })

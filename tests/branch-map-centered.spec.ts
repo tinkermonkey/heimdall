@@ -141,6 +141,29 @@ test.describe('BranchMap, centered layout', () => {
     }
   })
 
+  // The House adapter's output, and a busy period.
+  test.describe('data', () => {
+    test('the House snapshot, through the adapter, draws with no console errors', async ({ page }) => {
+      const errors = await open(page, '&data=house')
+      await expect(map(page).locator('[data-line-id]').first()).toBeVisible()
+      await expect(line(page, 'Resume the orthogonal placement run')).toBeVisible()
+      expect(errors).toEqual([])
+    })
+
+    for (const dark of [false, true]) {
+      test(`draws a dense period, ${dark ? 'dark' : 'light'} canvas`, async ({ page }) => {
+        const errors = await open(page, `&data=dense&fold=0${dark ? '&dark=1' : ''}`)
+        expect(errors).toEqual([])
+        await expect(map(page)).toHaveScreenshot(`branch-map-centered-dense-${dark ? 'dark' : 'light'}.png`)
+      })
+    }
+
+    test('draws the House snapshot', async ({ page }) => {
+      await open(page, '&data=house&fold=0')
+      await expect(map(page)).toHaveScreenshot('branch-map-centered-house.png')
+    })
+  })
+
   // Line widths by tasks carried (width="tasks"): off by default, a choice per graph.
   test.describe('line weights', () => {
     test('are off by default: no legend, every lane one piece and one width', async ({ page }) => {

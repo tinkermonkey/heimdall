@@ -1944,7 +1944,7 @@ testing.testcoveragetarget.centered-branch-map-view-tests:
   type: testcoveragetarget
   layer_id: testing
   name: Centered Branch Map View Tests
-  description: "Playwright spec tests/branch-map-centered.spec.ts on ?example=branch-map-centered: folded, all-history, sub-workstream and weighted (width=tasks) baselines (light and dark), selection and dimming, fold control, keyboard, the legend. Vitest src/utils/__tests__/branchMapCenteredText.test.ts for wrapping and row heights."
+  description: "Playwright spec tests/branch-map-centered.spec.ts on ?example=branch-map-centered: folded, all-history, sub-workstream, weighted (width=tasks), dense-period (data=dense) and House-snapshot (data=house, through the House adapter) baselines in light and dark, plus selection, keyboard, fold control and fit to width."
   attributes:
     targetType: library
     priority: high
@@ -1974,4 +1974,24 @@ testing.testcoveragetarget.centered-branch-map-line-weight-tests:
   metadata:
     created_at: 2026-12-10T13:22:15.730Z
     updated_at: 2026-12-10T13:22:15.730Z
+    version: 1
+testing.testcoveragetarget.house-to-centered-branch-map-tests:
+  id: c7672ae1-f919-4741-9dc0-293eaab5314c
+  path: testing.testcoveragetarget.house-to-centered-branch-map-tests
+  spec_node_id: testing.testcoveragetarget
+  type: testcoveragetarget
+  layer_id: testing
+  name: House To Centered Branch Map Tests
+  description: "Vitest tests src/test-pages/branchMap/houseCenteredAdapter.test.ts: one project's stations and lines, ordering by what a station follows, heads and open tasks with the next one marked, forks from Now and from the opening station, a sub-workstream's fork and rejoin, a layout with no issues, the fold taken from the fold pass, determinism, an unknown project, and the House snapshot's Heimdall project."
+  attributes:
+    targetType: library
+    priority: medium
+  source_reference:
+    provenance: manual
+    locations:
+      - file: src/test-pages/branchMap/houseCenteredAdapter.test.ts
+        symbol: houseToCenteredBranchMap
+  metadata:
+    created_at: 2026-12-10T13:55:48.804Z
+    updated_at: 2026-12-10T13:55:48.804Z
     version: 1

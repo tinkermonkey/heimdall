@@ -49,6 +49,8 @@ export interface HouseWorkstream extends OrganizingNode {
   mode: 'delivery' | 'exploration'
   /** leads_to: its one destination, a milestone or a gate. */
   leadsTo: string | null
+  /** The workstream this one is nested in (a sub-workstream), by ref. */
+  parent?: string
   /** The gates whose decision opened it (the inverse of opens). */
   openedBy: string[]
   tasks: { open: number; done: number; inProgress: number }
