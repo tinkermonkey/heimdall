@@ -1,0 +1,160 @@
+- type: add
+  elementId: application.applicationfunction.house-to-centered-branch-map
+  layerName: application
+  after:
+    id: 0c10cfb0-f988-4c70-90c6-12164ac139f0
+    path: application.applicationfunction.house-to-centered-branch-map
+    spec_node_id: application.applicationfunction
+    type: applicationfunction
+    layer_id: application
+    name: House To Centered Branch Map
+    description: "houseToCenteredBranchMap(snapshot, { project, nowId, fold }) in src/test-pages/branchMap/houseCenteredAdapter.ts: maps one House project onto the centered model. Milestones and gates become stop and decision stations ordered by what they wait on and the gates that open them; a workstream becomes a lane with a head and its open tasks (House counts finished tasks without naming them), forking from Now when open and from the latest closed station that opened it when closed; a nested workstream forks from its parent's head and rejoins at its own leads_to, else its parent's; with fold: true, data.fold is chooseCenteredFold's answer. Pure and deterministic. Lives in the test pages: the library stays vocabulary-free."
+    source_reference:
+      provenance: manual
+      locations:
+        - file: src/test-pages/branchMap/houseCenteredAdapter.ts
+          symbol: houseToCenteredBranchMap
+    metadata:
+      created_at: 2026-12-10T13:55:48.804Z
+      updated_at: 2026-12-10T13:55:48.804Z
+      version: 1
+  timestamp: 2026-12-10T13:55:48.813Z
+  sequenceNumber: 0
+#
+- type: add
+  elementId: testing.testcoveragetarget.house-to-centered-branch-map-tests
+  layerName: testing
+  after:
+    id: c7672ae1-f919-4741-9dc0-293eaab5314c
+    path: testing.testcoveragetarget.house-to-centered-branch-map-tests
+    spec_node_id: testing.testcoveragetarget
+    type: testcoveragetarget
+    layer_id: testing
+    name: House To Centered Branch Map Tests
+    description: "Vitest tests src/test-pages/branchMap/houseCenteredAdapter.test.ts: one project's stations and lines, ordering by what a station follows, heads and open tasks with the next one marked, forks from Now and from the opening station, a sub-workstream's fork and rejoin, a layout with no issues, the fold taken from the fold pass, determinism, an unknown project, and the House snapshot's Heimdall project."
+    attributes:
+      targetType: library
+      priority: medium
+    source_reference:
+      provenance: manual
+      locations:
+        - file: src/test-pages/branchMap/houseCenteredAdapter.test.ts
+    metadata:
+      created_at: 2026-12-10T13:55:48.804Z
+      updated_at: 2026-12-10T13:55:48.804Z
+      version: 1
+  timestamp: 2026-12-10T13:55:48.813Z
+  sequenceNumber: 1
+#
+- type: relationship-add
+  elementId: application.applicationfunction.house-to-centered-branch-map::accesses::data-model.schemadefinition.branch-map-data
+  layerName: application
+  after:
+    source: application.applicationfunction.house-to-centered-branch-map
+    target: data-model.schemadefinition.branch-map-data
+    predicate: accesses
+    layer: application
+    targetLayer: data-model
+    category: structural
+  timestamp: 2026-12-10T13:55:48.813Z
+  sequenceNumber: 2
+#
+- type: relationship-add
+  elementId: application.applicationfunction.house-to-centered-branch-map::accesses::data-model.schemadefinition.house-organizing-snapshot
+  layerName: application
+  after:
+    source: application.applicationfunction.house-to-centered-branch-map
+    target: data-model.schemadefinition.house-organizing-snapshot
+    predicate: accesses
+    layer: application
+    targetLayer: data-model
+    category: structural
+  timestamp: 2026-12-10T13:55:48.813Z
+  sequenceNumber: 3
+#
+- type: relationship-add
+  elementId: application.applicationfunction.house-to-centered-branch-map::depends-on::application.applicationfunction.centered-branch-map-fold
+  layerName: application
+  after:
+    source: application.applicationfunction.house-to-centered-branch-map
+    target: application.applicationfunction.centered-branch-map-fold
+    predicate: depends-on
+    layer: application
+    category: structural
+  timestamp: 2026-12-10T13:55:48.813Z
+  sequenceNumber: 4
+#
+- type: relationship-add
+  elementId: application.applicationfunction.house-to-centered-branch-map::satisfies::motivation.requirement.layout-output-is-deterministic-for-a-given-input
+  layerName: application
+  after:
+    source: application.applicationfunction.house-to-centered-branch-map
+    target: motivation.requirement.layout-output-is-deterministic-for-a-given-input
+    predicate: satisfies
+    layer: application
+    targetLayer: motivation
+    category: structural
+  timestamp: 2026-12-10T13:55:48.813Z
+  sequenceNumber: 5
+#
+- type: relationship-add
+  elementId: application.applicationcomponent.heimdall-ui-library-module::assigned-to::application.applicationfunction.house-to-centered-branch-map
+  layerName: application
+  after:
+    source: application.applicationcomponent.heimdall-ui-library-module
+    target: application.applicationfunction.house-to-centered-branch-map
+    predicate: assigned-to
+    layer: application
+    category: structural
+  timestamp: 2026-12-10T13:55:48.813Z
+  sequenceNumber: 6
+#
+- type: relationship-add
+  elementId: testing.testcoveragetarget.house-to-centered-branch-map-tests::covers::application.applicationfunction.house-to-centered-branch-map
+  layerName: testing
+  after:
+    source: testing.testcoveragetarget.house-to-centered-branch-map-tests
+    target: application.applicationfunction.house-to-centered-branch-map
+    predicate: covers
+    layer: testing
+    targetLayer: application
+    category: structural
+  timestamp: 2026-12-10T13:55:48.813Z
+  sequenceNumber: 7
+#
+- type: update
+  elementId: testing.testcoveragetarget.centered-branch-map-view-tests
+  layerName: testing
+  before:
+    id: 307628a6-fe3d-4402-9ddb-b587f819daf8
+    path: testing.testcoveragetarget.centered-branch-map-view-tests
+    spec_node_id: testing.testcoveragetarget
+    type: testcoveragetarget
+    layer_id: testing
+    name: Centered Branch Map View Tests
+    description: "Playwright spec tests/branch-map-centered.spec.ts on ?example=branch-map-centered: folded, all-history, sub-workstream and weighted (width=tasks) baselines (light and dark), selection and dimming, fold control, keyboard, the legend. Vitest src/utils/__tests__/branchMapCenteredText.test.ts for wrapping and row heights."
+    attributes: &a1
+      targetType: library
+      priority: high
+    source_reference: &a2
+      provenance: manual
+      locations:
+        - file: tests/branch-map-centered.spec.ts
+    metadata: &a3
+      created_at: 2026-12-10T02:02:21.317Z
+      updated_at: 2026-12-10T02:02:21.317Z
+      version: 1
+  after:
+    id: 307628a6-fe3d-4402-9ddb-b587f819daf8
+    path: testing.testcoveragetarget.centered-branch-map-view-tests
+    spec_node_id: testing.testcoveragetarget
+    type: testcoveragetarget
+    layer_id: testing
+    name: Centered Branch Map View Tests
+    description: "Playwright spec tests/branch-map-centered.spec.ts on ?example=branch-map-centered: folded, all-history, sub-workstream, weighted (width=tasks), dense-period (data=dense) and House-snapshot (data=house, through the House adapter) baselines in light and dark, plus selection, keyboard, fold control and fit to width."
+    attributes: *a1
+    source_reference: *a2
+    metadata: *a3
+  timestamp: 2026-12-10T13:55:49.994Z
+  sequenceNumber: 8
+#

@@ -1,12 +1,14 @@
 import { useEffect, useMemo, useState } from 'react'
 import { BranchMap, type BranchMapCenteredItem } from '../../components/BranchMap'
 import { foldCenteredHistory, layoutCenteredBranchMap, routeCenteredBranchMap } from '../../utils/branchMap'
-import { branchMapCenteredSample, branchMapCenteredSubSample } from '../fixtures/branchMapCenteredSample'
+import { houseOrganizingSnapshot } from '../fixtures/houseOrganizingSnapshot'
+import { branchMapCenteredDenseSample, branchMapCenteredSample, branchMapCenteredSubSample } from '../fixtures/branchMapCenteredSample'
+import { houseToCenteredBranchMap } from './houseCenteredAdapter'
 import './BranchMapCenteredTestPage.css'
 
 // The centered branch map on Heimdall's own project (fixtures/branchMapCenteredSample.ts), in a page
 // that scrolls: the map fits the page width and takes its content height.
-//   ?example=branch-map-centered&fold=0|1&select=<id>&dark=1&autoheight=0|1&data=subs&width=tasks
+//   ?example=branch-map-centered&fold=0|1&select=<id>&dark=1&autoheight=0|1&data=subs|dense|house&width=tasks
 const params = new URLSearchParams(window.location.search)
 
 const nameOf = (item: BranchMapCenteredItem) => (item.kind === 'lane' ? item.lane.line.label : (item.node.station?.label ?? item.node.text))
@@ -22,8 +24,17 @@ export default function BranchMapCenteredTestPage() {
     return () => document.body.classList.remove('dark-canvas')
   }, [dark])
 
-  const subs = params.get('data') === 'subs'
-  const data = useMemo(() => ({ ...(subs ? branchMapCenteredSubSample : branchMapCenteredSample), fold: undefined }), [subs])
+  // data: the sample (default); subs: with a sub-workstream; dense: one busy period; house: the House
+  // snapshot's Heimdall project, through the adapter.
+  const source = params.get('data')
+  const data = useMemo(() => {
+    const picked =
+      source === 'subs' ? branchMapCenteredSubSample
+      : source === 'dense' ? branchMapCenteredDenseSample
+      : source === 'house' ? houseToCenteredBranchMap(houseOrganizingSnapshot, { project: 'heimdall' })
+      : branchMapCenteredSample
+    return { ...picked, fold: undefined }
+  }, [source])
 
   // Line widths by tasks carried, and the legend the page draws from the scene's scale.
   const weighted = params.get('width') === 'tasks'
@@ -36,7 +47,7 @@ export default function BranchMapCenteredTestPage() {
   return (
     <div className={`bmcen${autoHeight ? '' : ' bmcen--fill'}`}>
       <header className="bmcen__head">
-        <h1 className="bmcen__title">Heimdall</h1>
+        <h1 className="bmcen__title">{source === 'dense' ? 'Dense period' : 'Heimdall'}</h1>
         <div className="bmcen__status">
           <span data-testid="branch-map-centered-selection">{selected ? `selected ${selected}` : 'selected none'}</span>
           <span data-testid="branch-map-centered-fold">{folded ? 'history folded' : 'history shown'}</span>

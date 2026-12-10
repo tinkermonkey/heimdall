@@ -1,9 +1,9 @@
 /**
  * Heimdall's own project as the centered branch map draws it: the House data of 2026-12-09 (25
  * workstreams, 49 tasks) as a trunk with Now, and lanes beside it. Mapped by hand from the
- * prototype's data; the folded view keeps the history from 'm-compound' on.
+ * prototype's data; the folded view is the fold pass's (`branchMapCenteredFold`).
  */
-import type { BranchMapData, BranchMapFold } from '../../utils/branchMap'
+import { chooseCenteredFold, type BranchMapData, type BranchMapFold } from '../../utils/branchMap'
 
 export const branchMapCenteredSample: BranchMapData = {
   groups: [{ id: 'heimdall', label: 'Heimdall' }],
@@ -583,12 +583,8 @@ export const branchMapCenteredSample: BranchMapData = {
   now: { id: 'now' },
 }
 
-/** Folds the history before the last closed station; the counts are what the fold hides. */
-export const branchMapCenteredFold: BranchMapFold = {
-  label: 'History, 11-25 to 12-04',
-  from: 'm-compound',
-  summary: { stops: 11, decisions: 5, lines: 21, tasks: 36 },
-}
+/** The fold the centered map opens on: the fold pass's own answer, so its counts always match the data. */
+export const branchMapCenteredFold: BranchMapFold = chooseCenteredFold(branchMapCenteredSample)!
 
 /**
  * The same project with an illustrative sub-workstream (not in House yet): the bus groups tasks
@@ -620,3 +616,57 @@ export const branchMapCenteredSubSample: BranchMapData = {
     },
   ],
 }
+
+/**
+ * A dense period: six stations that landed on one day with seven lines running through them, and
+ * five lines in play at once beside the trunk. Generated, so the shape is easy to change.
+ */
+export const branchMapCenteredDenseSample: BranchMapData = (() => {
+  const day = '2026-12-08'
+  const stations = Array.from({ length: 6 }, (_, i) => ({
+    id: `d-s${i}`,
+    group: 'dense',
+    label: `Station ${i + 1} landed`,
+    kind: i % 3 === 2 ? ('decision' as const) : ('stop' as const),
+    status: 'done' as const,
+    date: day,
+    progress: [2, 2] as [number, number],
+    ...(i > 0 ? { after: [`d-s${i - 1}`] } : {}),
+  }))
+  const closed = Array.from({ length: 7 }, (_, i) => ({
+    id: `d-c${i}`,
+    group: 'dense',
+    label: `Landed work ${i + 1}`,
+    from: `d-s${i % 5}`,
+    to: `d-s${(i % 5) + 1}`,
+    status: 'done' as const,
+    items: [
+      { kind: 'head' as const, id: `d-c${i}-h`, label: `Landed work ${i + 1}`, status: 'done' as const },
+      { kind: 'task' as const, id: `d-c${i}-t1`, label: `Task for landed work ${i + 1}`, status: 'done' as const, meta: `#${600 + i}` },
+    ],
+  }))
+  const open = Array.from({ length: 5 }, (_, i) => ({
+    id: `d-o${i}`,
+    group: 'dense',
+    label: `In play ${i + 1}`,
+    from: 'now',
+    to: i % 2 === 0 ? 'd-next' : null,
+    status: 'active' as const,
+    items: [
+      { kind: 'head' as const, id: `d-o${i}-h`, label: `In play ${i + 1}`, status: 'active' as const },
+      ...Array.from({ length: 2 + (i % 3) }, (_, j) => ({
+        kind: 'task' as const,
+        id: `d-o${i}-t${j + 1}`,
+        label: `Open task ${j + 1} of in play ${i + 1}`,
+        status: 'open' as const,
+        meta: `#${700 + i * 10 + j}`,
+      })),
+    ],
+  }))
+  return {
+    groups: [{ id: 'dense', label: 'Dense period' }],
+    stations: [...stations, { id: 'd-next', group: 'dense', label: 'Next release', kind: 'stop', status: 'planned', after: ['d-s5'] }],
+    lines: [...closed, ...open],
+    now: { id: 'now' },
+  }
+})()
