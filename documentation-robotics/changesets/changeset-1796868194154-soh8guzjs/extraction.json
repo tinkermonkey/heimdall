@@ -1,0 +1,54 @@
+{
+  "version": 1,
+  "changesetId": "changeset-1796868194154-soh8guzjs",
+  "changesetName": "centered-branch-map-view-as-built",
+  "gitHead": "4e24900dd11a1a50fb2cf0cc5c28b2da24eb9a6f",
+  "since": "main",
+  "layers": null,
+  "writtenAt": "2026-12-10T02:03:35.795Z",
+  "staged": [
+    {
+      "id": "application.applicationfunction.centered-branch-map",
+      "file": "src/components/BranchMapCentered.tsx",
+      "symbol": "CenteredBranchMap",
+      "name": "CenteredBranchMap",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "application.applicationfunction.use-branch-map-viewport",
+      "file": "src/hooks/useBranchMapViewport.ts",
+      "symbol": "useBranchMapViewport",
+      "name": "useBranchMapViewport",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "application.applicationfunction.wrap-centered-runs",
+      "file": "src/utils/branchMap/centeredText.ts",
+      "symbol": "wrapCenteredRuns",
+      "name": "wrapCenteredRuns",
+      "origin": {
+        "by": "agent"
+      }
+    }
+  ],
+  "updated": [],
+  "candidateDeletes": [],
+  "suggestedLinks": [
+    "application.applicationfunction.centered-branch-map::accesses::data-model.schemadefinition.branch-map-data",
+    "application.applicationfunction.centered-branch-map::accesses::data-model.schemadefinition.branch-map-station",
+    "application.applicationfunction.centered-branch-map::depends-on::application.applicationfunction.layered-graph-index-construction",
+    "application.applicationfunction.centered-branch-map::depends-on::application.applicationfunction.use-branch-map-viewport",
+    "application.applicationfunction.centered-branch-map-placement::accesses::data-model.schemadefinition.branch-map-line",
+    "application.applicationfunction.centered-branch-map-placement::accesses::data-model.schemadefinition.branch-map-line-item",
+    "application.applicationfunction.centered-branch-map-placement::accesses::data-model.schemadefinition.branch-map-station",
+    "application.applicationfunction.centered-branch-map-placement::depends-on::application.applicationfunction.wrap-centered-runs",
+    "application.applicationfunction.use-branch-map-viewport::depends-on::application.applicationfunction.controlled-or-uncontrolled-state",
+    "application.applicationfunction.use-branch-map-viewport::depends-on::application.applicationfunction.pan-and-zoom-viewport-control",
+    "application.applicationfunction.wrap-centered-runs::accesses::data-model.schemadefinition.branch-map-line-item"
+  ],
+  "suggestedDeletes": []
+}

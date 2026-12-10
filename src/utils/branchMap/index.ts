@@ -5,8 +5,14 @@ export {
   resolveCenteredBranchMapOptions,
   centeredTaskText,
   CENTERED_BRANCH_MAP_DEFAULTS,
-  CENTERED_BRANCH_MAP_TEXT,
   CENTERED_BRANCH_MAP_PLATE,
 } from './centered'
 export { chooseCenteredFold, foldCenteredHistory, type CenteredFoldOptions } from './centeredFold'
 export { routeCenteredBranchMap, CENTERED_BRANCH_MAP_ROUTE } from './centeredRoute'
+export {
+  wrapCenteredRuns,
+  centeredTaskRuns,
+  CENTERED_BRANCH_MAP_TEXT,
+  type CenteredTextRun,
+  type CenteredRunTone,
+} from './centeredText'

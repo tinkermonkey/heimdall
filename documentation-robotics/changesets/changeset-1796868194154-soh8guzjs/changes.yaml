@@ -1,0 +1,77 @@
+- type: add
+  elementId: application.applicationfunction.centered-branch-map
+  layerName: application
+  after:
+    id: dd1eec53-ea22-4b31-a325-563d4b47373f
+    path: application.applicationfunction.centered-branch-map
+    spec_node_id: application.applicationfunction
+    type: applicationfunction
+    layer_id: application
+    name: CenteredBranchMap
+    source_reference:
+      provenance: extracted
+      locations:
+        - file: src/components/BranchMapCentered.tsx
+          symbol: CenteredBranchMap
+    metadata:
+      created_at: 2026-12-10T02:03:32.370Z
+      updated_at: 2026-12-10T02:03:32.370Z
+      version: 1
+  timestamp: 2026-12-10T02:03:35.174Z
+  sequenceNumber: 0
+  origin:
+    by: agent
+    rule: project:decide-card-2
+#
+- type: add
+  elementId: application.applicationfunction.use-branch-map-viewport
+  layerName: application
+  after:
+    id: 416df04e-0ed8-49ae-88e7-997859f90fe6
+    path: application.applicationfunction.use-branch-map-viewport
+    spec_node_id: application.applicationfunction
+    type: applicationfunction
+    layer_id: application
+    name: useBranchMapViewport
+    description: Pan, zoom, fit, fullscreen and the toolbar's controls, shared by both layouts of `BranchMap`. See `BranchMapProps.autoHeight` and `initialView` for what they do.
+    source_reference:
+      provenance: extracted
+      locations:
+        - file: src/hooks/useBranchMapViewport.ts
+          symbol: useBranchMapViewport
+    metadata:
+      created_at: 2026-12-10T02:03:32.370Z
+      updated_at: 2026-12-10T02:03:32.370Z
+      version: 1
+  timestamp: 2026-12-10T02:03:35.174Z
+  sequenceNumber: 1
+  origin:
+    by: agent
+    rule: project:decide-card-0
+#
+- type: add
+  elementId: application.applicationfunction.wrap-centered-runs
+  layerName: application
+  after:
+    id: ddb6c384-7e2b-434a-8c2f-bb1fc745315d
+    path: application.applicationfunction.wrap-centered-runs
+    spec_node_id: application.applicationfunction
+    type: applicationfunction
+    layer_id: application
+    name: wrapCenteredRuns
+    description: "Breaks `runs` into lines no wider than `width` at the type size of `role`: greedy, at spaces (a word wider than the width stands alone), at most the role's `maxLines`, the last ending in an ellipsis when text is left. Each line is runs of one tone, with the spaces between word..."
+    source_reference:
+      provenance: extracted
+      locations:
+        - file: src/utils/branchMap/centeredText.ts
+          symbol: wrapCenteredRuns
+    metadata:
+      created_at: 2026-12-10T02:03:32.370Z
+      updated_at: 2026-12-10T02:03:32.370Z
+      version: 1
+  timestamp: 2026-12-10T02:03:35.174Z
+  sequenceNumber: 2
+  origin:
+    by: agent
+    rule: project:decide-card-1
+#

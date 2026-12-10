@@ -1,0 +1,42 @@
+.bmc {
+  background: rgb(var(--canvas-bg));
+  color: rgb(var(--canvas-fg-1));
+  font-family: var(--font-sans);
+  font-size: 14px;
+}
+
+.bmcen--fill {
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+.bmcen--fill .bmcen__map {
+  flex: 1;
+}
+
+.bmcen__head {
+  padding: 18px 26px 12px;
+  display: flex;
+  align-items: baseline;
+  gap: 24px;
+}
+
+.bmcen__title {
+  margin: 0;
+  font-size: 24px;
+  font-weight: 600;
+}
+
+.bmcen__status {
+  display: flex;
+  gap: 16px;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: rgb(var(--canvas-fg-3));
+}
+
+.bmcen__tip {
+  display: flex;
+  flex-direction: column;
+}

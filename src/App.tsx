@@ -39,6 +39,7 @@ import LayerLanesTestPage from './test-pages/LayerLanesTestPage'
 import BranchMapCasesPage from './test-pages/branchMap/BranchMapCasesPage'
 import BranchMapConceptsPage from './test-pages/branchMap/BranchMapConceptsPage'
 import BranchMapTestPage from './test-pages/branchMap/BranchMapTestPage'
+import BranchMapCenteredTestPage from './test-pages/branchMap/BranchMapCenteredTestPage'
 import LayerStackTestPage from './test-pages/LayerStackTestPage'
 import LayeredGraphChromeTestPage from './test-pages/LayeredGraphChromeTestPage'
 import LayeredGraphExplorerTestPage from './test-pages/LayeredGraphExplorerTestPage'
@@ -214,6 +215,10 @@ export default function App() {
 
   if (exampleParam === 'branch-map-cases') {
     return <BranchMapCasesPage />
+  }
+
+  if (exampleParam === 'branch-map-centered') {
+    return <BranchMapCenteredTestPage />
   }
 
   if (exampleParam === 'branch-map') {

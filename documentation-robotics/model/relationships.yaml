@@ -122,6 +122,11 @@
   layer: application
   category: structural
 - source: application.applicationcomponent.heimdall-ui-library-module
+  target: application.applicationfunction.branch-map-viewport
+  predicate: assigned-to
+  layer: application
+  category: structural
+- source: application.applicationcomponent.heimdall-ui-library-module
   target: application.applicationfunction.canvas-pointer-handling
   predicate: assigned-to
   layer: application
@@ -138,6 +143,16 @@
   category: structural
 - source: application.applicationcomponent.heimdall-ui-library-module
   target: application.applicationfunction.centered-branch-map-routing
+  predicate: assigned-to
+  layer: application
+  category: structural
+- source: application.applicationcomponent.heimdall-ui-library-module
+  target: application.applicationfunction.centered-branch-map-text-wrapping
+  predicate: assigned-to
+  layer: application
+  category: structural
+- source: application.applicationcomponent.heimdall-ui-library-module
+  target: application.applicationfunction.centered-branch-map-view
   predicate: assigned-to
   layer: application
   category: structural
@@ -869,6 +884,11 @@
   layer: application
   targetLayer: motivation
   category: structural
+- source: application.applicationfunction.branch-map-viewport
+  target: application.applicationservice.branch-map-layout
+  predicate: realizes
+  layer: application
+  category: structural
 - source: application.applicationfunction.canvas-pointer-handling
   target: application.applicationservice.interactive-graph-rendering
   predicate: realizes
@@ -962,6 +982,34 @@
   predicate: satisfies
   layer: application
   targetLayer: motivation
+  category: structural
+- source: application.applicationfunction.centered-branch-map-text-wrapping
+  target: application.applicationservice.branch-map-layout
+  predicate: realizes
+  layer: application
+  category: structural
+- source: application.applicationfunction.centered-branch-map-text-wrapping
+  target: motivation.requirement.layout-output-is-deterministic-for-a-given-input
+  predicate: satisfies
+  layer: application
+  targetLayer: motivation
+  category: structural
+- source: application.applicationfunction.centered-branch-map-view
+  target: data-model.schemadefinition.centered-branch-map-layout
+  predicate: accesses
+  layer: application
+  targetLayer: data-model
+  category: structural
+- source: application.applicationfunction.centered-branch-map-view
+  target: data-model.schemadefinition.centered-branch-map-scene
+  predicate: accesses
+  layer: application
+  targetLayer: data-model
+  category: structural
+- source: application.applicationfunction.centered-branch-map-view
+  target: application.applicationservice.branch-map-layout
+  predicate: realizes
+  layer: application
   category: structural
 - source: application.applicationfunction.cluster-circle-packing
   target: data-model.schemadefinition.cluster-tree-node
@@ -12673,6 +12721,24 @@
   category: structural
 - source: testing.testcoveragetarget.centered-branch-map-routing-tests
   target: application.applicationfunction.centered-branch-map-routing
+  predicate: covers
+  layer: testing
+  targetLayer: application
+  category: structural
+- source: testing.testcoveragetarget.centered-branch-map-view-tests
+  target: application.applicationfunction.branch-map-viewport
+  predicate: covers
+  layer: testing
+  targetLayer: application
+  category: structural
+- source: testing.testcoveragetarget.centered-branch-map-view-tests
+  target: application.applicationfunction.centered-branch-map-text-wrapping
+  predicate: covers
+  layer: testing
+  targetLayer: application
+  category: structural
+- source: testing.testcoveragetarget.centered-branch-map-view-tests
+  target: application.applicationfunction.centered-branch-map-view
   predicate: covers
   layer: testing
   targetLayer: application

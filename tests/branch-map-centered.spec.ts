@@ -1,0 +1,118 @@
+import { test, expect, type Page } from '@playwright/test'
+
+// BranchMap with layout="centered" on Heimdall's own project (src/test-pages/branchMap/BranchMapCenteredTestPage.tsx).
+// The headless layout and routing are unit-tested in src/utils/__tests__/branchMapCentered*.test.ts; this
+// checks the drawing: folded history by default and the control that shows all of it, selection, the
+// keyboard, fit to the page width, and both canvases.
+//
+// Hooks: a station and a task are role="button" named "<label>, <stop|decision>, <status>, …" and
+// "<label>, task, <open|done>…"; a line is "<label>, line, <status>, …" (data-line-id); the fold control
+// is "Show all history" / "Fold history".
+
+const BASE = '/?example=branch-map-centered'
+
+async function open(page: Page, query = '') {
+  const errors: string[] = []
+  page.on('console', (msg) => { if (msg.type() === 'error') errors.push(msg.text()) })
+  page.on('pageerror', (err) => errors.push(String(err)))
+  await page.goto(BASE + query)
+  await page.waitForLoadState('networkidle')
+  await expect(map(page)).toBeVisible()
+  await expect(map(page).getByRole('button').first()).toBeVisible()
+  await page.evaluate(() => document.fonts.ready)
+  return errors
+}
+
+const map = (page: Page) => page.getByTestId('branch-map-centered')
+const selection = (page: Page) => page.getByTestId('branch-map-centered-selection')
+const foldState = (page: Page) => page.getByTestId('branch-map-centered-fold')
+const station = (page: Page, label: string) => map(page).getByRole('button', { name: new RegExp(`^${label}, (stop|decision),`) })
+const line = (page: Page, label: string) => map(page).getByRole('button', { name: new RegExp(`^${label}, line,`) })
+
+test.describe('BranchMap, centered layout', () => {
+  test('folds the history by default and draws with no console errors', async ({ page }) => {
+    const errors = await open(page)
+    await expect(foldState(page)).toHaveText('history folded')
+    await expect(station(page, '0.19.0 — C4 for the viewer')).toBeVisible()
+    await expect(station(page, 'Layout engine approach')).toHaveCount(0)
+    await expect(map(page).getByRole('button', { name: 'Show all history' })).toBeVisible()
+    expect(errors).toEqual([])
+  })
+
+  test('the control shows all history, and folds it again', async ({ page }) => {
+    await open(page)
+    await map(page).getByRole('button', { name: 'Show all history' }).click()
+    await expect(foldState(page)).toHaveText('history shown')
+    await expect(station(page, 'Layout engine approach')).toBeVisible()
+    await map(page).getByRole('button', { name: 'Fold history' }).click()
+    await expect(foldState(page)).toHaveText('history folded')
+    await expect(station(page, 'Layout engine approach')).toHaveCount(0)
+  })
+
+  test('fits the page width and takes its content height', async ({ page }) => {
+    await page.setViewportSize({ width: 1200, height: 800 })
+    await open(page)
+    const box = (await map(page).boundingBox())!
+    expect(Math.round(box.width)).toBe(1200)
+    expect(box.height).toBeGreaterThan(800)
+    expect(await page.evaluate(() => document.documentElement.scrollHeight)).toBeGreaterThan(800)
+  })
+
+  test('click selects a station, again clears', async ({ page }) => {
+    await open(page)
+    const target = station(page, '0.19.0 — C4 for the viewer')
+    await target.click()
+    await expect(selection(page)).toHaveText('selected r-0190')
+    await expect(target).toHaveAttribute('aria-pressed', 'true')
+    await target.click()
+    await expect(selection(page)).toHaveText('selected none')
+  })
+
+  test('keyboard: Enter selects a station, Space a line, arrows move, Escape clears', async ({ page }) => {
+    await open(page)
+    const target = station(page, '0.19.0 — C4 for the viewer')
+    await target.focus()
+    await page.keyboard.press('Enter')
+    await expect(selection(page)).toHaveText('selected r-0190')
+
+    await page.keyboard.press('ArrowDown')
+    await expect(map(page).locator(':focus')).not.toHaveAttribute('data-station-id', 'r-0190')
+
+    const stream = line(page, 'Resume the orthogonal placement run')
+    await stream.focus()
+    await page.keyboard.press('Space')
+    await expect(stream).toHaveAttribute('aria-pressed', 'true')
+    await page.keyboard.press('Escape')
+    await expect(selection(page)).toHaveText('selected none')
+  })
+
+  test('clicking a workstream head selects its line', async ({ page }) => {
+    await open(page)
+    await map(page).locator('[data-head-id]').first().click()
+    await expect(selection(page)).not.toHaveText('selected none')
+    await expect(map(page).locator('[data-line-id][aria-pressed="true"]')).toHaveCount(1)
+  })
+
+  test('hover shows the tooltip', async ({ page }) => {
+    await open(page)
+    await station(page, '0.19.0 — C4 for the viewer').hover()
+    await expect(map(page).getByRole('tooltip')).toContainText('0.19.0 — C4 for the viewer')
+  })
+
+  for (const dark of [false, true]) {
+    test(`draws the folded map, ${dark ? 'dark' : 'light'} canvas`, async ({ page }) => {
+      await open(page, dark ? '&dark=1' : '')
+      await expect(map(page)).toHaveScreenshot(`branch-map-centered-folded-${dark ? 'dark' : 'light'}.png`)
+    })
+  }
+
+  test('draws all history', async ({ page }) => {
+    await open(page, '&fold=0')
+    await expect(map(page)).toHaveScreenshot('branch-map-centered-all-history.png')
+  })
+
+  test('draws a selected line in context, the rest dimmed', async ({ page }) => {
+    await open(page, '&select=r-0190')
+    await expect(map(page)).toHaveScreenshot('branch-map-centered-selected.png')
+  })
+})
