@@ -1,7 +1,9 @@
-import { useState } from 'react'
-import { BranchMap, SegmentedControl } from '@tinkermonkey/heimdall-ui'
+import { useMemo, useState } from 'react'
+import { BranchMap, SegmentedControl, StatTile, chooseCenteredFold, foldCenteredHistory, layoutCenteredBranchMap, routeCenteredBranchMap, type BranchMapData } from '@tinkermonkey/heimdall-ui'
 import { branchMapSample, BRANCH_MAP_SAMPLE_GROUPS } from '@/test-pages/fixtures/branchMapSample'
-import { branchMapCenteredSample } from '@/test-pages/fixtures/branchMapCenteredSample'
+import { branchMapCenteredSubSample } from '@/test-pages/fixtures/branchMapCenteredSample'
+import { houseOrganizingSnapshot } from '@/test-pages/fixtures/houseOrganizingSnapshot'
+import { houseToCenteredBranchMap } from '@/test-pages/branchMap/houseCenteredAdapter'
 import { PageHeader, ShowcaseSection, PropsTable, PropRow } from '../components/ShowcaseSection'
 
 const fg1 = 'rgb(var(--canvas-fg-1))'
@@ -63,7 +65,8 @@ const data: BranchMapData = {
 }
 
 // Fitted to the page width, folded history unless asked for; memoize data and layoutOptions.
-<BranchMap layout="centered" data={data} selectedId={selected} onSelect={(id) => setSelected(id)} />`
+// width="tasks" draws each line as wide as the tasks it carries; foldHistory={false} shows all history.
+<BranchMap layout="centered" data={data} width="tasks" selectedId={selected} onSelect={(id) => setSelected(id)} />`
 
 const HEADLESS_CODE = `import { layoutBranchMap, routeBranchMap, branchMapScene } from '@tinkermonkey/heimdall-ui'
 
@@ -199,15 +202,52 @@ export function BranchMapShowcase() {
   )
 }
 
+const HOUSE_CENTERED_DATA = { ...houseToCenteredBranchMap(houseOrganizingSnapshot, { project: 'heimdall' }), fold: undefined }
+const SUBS_CENTERED_DATA = { ...branchMapCenteredSubSample, fold: undefined }
+
+const countTasks = (data: BranchMapData) => data.lines.reduce((n, l) => n + (l.items ?? []).filter((i) => i.kind === 'task').length, 0)
+
+function LegendItem({ children, swatch }: { children: React.ReactNode; swatch: React.ReactNode }) {
+  return (
+    <span style={{ display: 'inline-flex', alignItems: 'center', gap: 8, fontFamily: mono, fontSize: 11, color: fg2 }}>
+      {swatch}
+      {children}
+    </span>
+  )
+}
+
 function CenteredDemo() {
   const [selected, setSelected] = useState<string | null>(null)
   const [folded, setFolded] = useState(true)
+  const [weighted, setWeighted] = useState(false)
+  const [subs, setSubs] = useState(false)
+
+  const data = subs ? SUBS_CENTERED_DATA : HOUSE_CENTERED_DATA
+  const fold = useMemo(() => chooseCenteredFold(data), [data])
+  const shown = folded ? foldCenteredHistory(data) : data
+  const stats = useMemo(() => {
+    const stops = data.stations.filter((s) => s.kind === 'stop').length
+    const decisions = data.stations.filter((s) => s.kind === 'decision').length
+    return { stops, decisions, lines: data.lines.length, tasks: countTasks(data) }
+  }, [data])
+  const foldedAway = (n: number | undefined) => (folded && n ? `${n} folded into the history plate` : undefined)
+  const weights = useMemo(
+    () => (weighted ? routeCenteredBranchMap(layoutCenteredBranchMap(shown), { width: 'tasks' }).weights : undefined),
+    [weighted, shown],
+  )
+  const summary = fold?.summary
 
   return (
     <ShowcaseSection
       label="Centered layout"
-      description={'layout="centered" draws one project down the middle of the page: milestones and decisions as plates on the trunk, workstreams as lanes either side carrying their tasks, Now as an amber tag with what has landed above it and what is in play below, and dashed routes where one piece of work waits on another. It fits the width of the page and takes the height of its content, so the page scrolls and the map needs no pan or zoom. History before the last landed station is folded into one plate; the control at the top shows all of it. The sample is Heimdall\'s own project, drawn from the House data of 2026-12-09.'}
+      description={'layout="centered" draws one project down the middle of the page: milestones and decisions as plates on the trunk, workstreams as lanes either side carrying their tasks, Now as an amber tag with what has landed above it and what is in play below, and dashed routes where one piece of work waits on another. It fits the width of the page and takes the height of its content, so the page scrolls and the map needs no pan or zoom. History before the last landed station is folded into one plate; the control at the top shows all of it. The map below is Heimdall\'s own project, mapped from a House snapshot of 2026-11-25 by an adapter in the test pages. "With sub-workstream" swaps in a hand-written sample of the same project from 2026-12-09, with an illustrative sub-workstream that is not in House: it forks from the head of its parent, runs one column out and rejoins above the station the parent delivers into.'}
     >
+      <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(150px, 1fr))', gap: 10, marginBottom: 12 }}>
+        <StatTile label="MILESTONES" value={stats.stops} color="cyan" meta={foldedAway(summary?.stops)} />
+        <StatTile label="DECISIONS" value={stats.decisions} color="violet" meta={foldedAway(summary?.decisions)} />
+        <StatTile label="WORKSTREAMS" value={stats.lines} color="emerald" meta={foldedAway(summary?.lines)} />
+        <StatTile label="TASKS" value={stats.tasks} color="amber" meta={foldedAway(summary?.tasks)} />
+      </div>
       <div style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: 16, marginBottom: 10 }}>
         <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
           <Eyebrow>History</Eyebrow>
@@ -218,12 +258,47 @@ function CenteredDemo() {
             options={[{ value: 'folded', label: 'Folded' }, { value: 'all', label: 'All' }]}
           />
         </div>
+        <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
+          <Eyebrow>Line width</Eyebrow>
+          <SegmentedControl
+            aria-label="Line width"
+            value={weighted ? 'tasks' : 'off'}
+            onChange={(v) => setWeighted(v === 'tasks')}
+            options={[{ value: 'off', label: 'Even' }, { value: 'tasks', label: 'Tasks carried' }]}
+          />
+        </div>
+        <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
+          <Eyebrow>Data</Eyebrow>
+          <SegmentedControl
+            aria-label="Data"
+            value={subs ? 'subs' : 'house'}
+            onChange={(v) => setSubs(v === 'subs')}
+            options={[{ value: 'house', label: 'From House' }, { value: 'subs', label: 'With sub-workstream' }]}
+          />
+        </div>
         <span style={{ fontFamily: mono, fontSize: 11, color: fg3 }}>{selected ? `selected ${selected}` : 'nothing selected'}</span>
+      </div>
+      <div style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: 20, marginBottom: 10 }} data-testid="centered-legend">
+        <LegendItem swatch={<svg width="28" height="8" aria-hidden="true"><path d="M1,4 H27" stroke="currentColor" strokeWidth="2" /></svg>}>workstream lane</LegendItem>
+        <LegendItem swatch={<svg width="28" height="8" aria-hidden="true"><path d="M1,4 H27" stroke="currentColor" strokeWidth="2" strokeDasharray="4 3" /></svg>}>waits on other work</LegendItem>
+        {weights && (
+          <LegendItem
+            swatch={
+              <svg width="56" height={weights.maxWidth + 2} aria-hidden="true">
+                <path d={`M2,${weights.maxWidth / 2 + 1} H28`} stroke="currentColor" strokeWidth={weights.minWidth} />
+                <path d={`M30,${weights.maxWidth / 2 + 1} H54`} stroke="currentColor" strokeWidth={weights.maxWidth} />
+              </svg>
+            }
+          >
+            width = tasks carried, 0 to {weights.maxWeight}
+          </LegendItem>
+        )}
       </div>
       <div style={{ border: `1px solid ${border}`, borderRadius: 8, overflow: 'hidden' }}>
         <BranchMap
           layout="centered"
-          data={branchMapCenteredSample}
+          data={data}
+          width={weighted ? 'tasks' : 'off'}
           foldHistory={folded}
           onFoldHistoryChange={setFolded}
           selectedId={selected}
