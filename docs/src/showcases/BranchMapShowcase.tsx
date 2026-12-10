@@ -165,7 +165,8 @@ export function BranchMapShowcase() {
           <PropRow name="renderTooltip" type="(item) => ReactNode" description="Hover detail in a floating box. Unset: native tooltips." />
           <PropRow name="startLabel" type="string" description="Text beside each group's start marker, such as NOW." />
           <PropRow name="maxLanes" type="number" def="8" description="Branch lanes per group before lines bundle." />
-          <PropRow name="width" type="'off' | 'weight'" def="'off'" description="'weight' widens lines and the trunk by the square root of weight." />
+          <PropRow name="width" type="'off' | 'weight' | 'tasks'" def="'off'" description="'weight' widens lines and the trunk by the square root of weight (columns layout). 'tasks' (centered layout) draws each line as wide as the tasks it carries, on a linear scale from lineWidth.min to lineWidth.max (2 and 18 px)." />
+          <PropRow name="lineWidth" type="{ min?: number; max?: number }" def="{ min: 2, max: 18 }" description="Centered layout with width='tasks': the narrowest and widest line, in px." />
           <PropRow name="maxLabelWidth" type="number" def="180" description="Labels wrap to two lines at this width, then end with an ellipsis." />
           <PropRow name="layout" type="'columns' | 'centered'" def="'columns'" description="'centered' draws one project down the middle of the page (see the centered layout above): foldHistory, defaultFoldHistory, onFoldHistoryChange, layoutOptions, and autoHeight on by default. Its callbacks get a BranchMapCenteredItem: a node (station or task) or a lane." />
           <PropRow name="rowGap, rankGap, laneGap, groupGap, minBranchRanks" type="number" description="Spacing. laneGap defaults to 24." />

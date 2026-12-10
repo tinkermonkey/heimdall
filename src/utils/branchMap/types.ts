@@ -215,8 +215,12 @@ export interface BranchMapFold {
 
 // ---- Options -------------------------------------------------------------------------------
 
-/** `off`: every line one width. `weight`: width grows with weight (square root), trunk included. */
-export type BranchMapWidthMode = 'off' | 'weight'
+/**
+ * `off`: every line one width. `weight`: width grows with weight (square root), trunk included; the
+ * columns layout's. `tasks`: width is the tasks a line carries, on a linear scale; the centered
+ * layout's (the columns layout draws `tasks` as `off`).
+ */
+export type BranchMapWidthMode = 'off' | 'weight' | 'tasks'
 
 /** `spur`: stations no line leads to sit on one dotted planned line per group, in rank order. */
 export type BranchMapLooseStations = 'spur'
@@ -629,6 +633,17 @@ export interface CenteredBranchMapLayout {
 /** How a lane ends: it rejoins a plate or another lane (`join`), stops open with a fading tail (`open`), or was dropped and ends in a bar (`dropped`). */
 export type CenteredBranchMapLaneEnd = 'join' | 'open' | 'dropped'
 
+/** One piece of a lane's route, drawn at one width. */
+export interface CenteredBranchMapRoutedSegment {
+  points: Point[]
+  path: string
+  /** Stroke width in px. */
+  width: number
+  casing: number
+  /** Tasks the lane carries along this piece. With weights off, 0. */
+  weight: number
+}
+
 /** A lane's route: leaves where it forks, passes through each of its dots, and ends. */
 export interface CenteredBranchMapRoutedLane {
   /** The lane's id. */
@@ -638,16 +653,25 @@ export interface CenteredBranchMapRoutedLane {
   points: Point[]
   /** The route with rounded corners, as an SVG path. */
   path: string
-  /** Stroke width in px. One value per lane; the weights step sets it. */
+  /** Stroke width in px: the widest the lane gets. Every piece of `segments` is this wide with weights off. */
   width: number
   /** Width of the white casing drawn under the route so crossings read: `width` plus `CENTERED_BRANCH_MAP_ROUTE.casing`. */
   casing: number
+  /** Tasks the lane carries where it ends. With weights off, 0. */
+  weight: number
+  /**
+   * The route in pieces, first to last, each one width: a lane steps up where a later workstream
+   * starts and where a sub-workstream rejoins, and each step starts a piece. One piece with weights off.
+   */
+  segments: CenteredBranchMapRoutedSegment[]
+  /** Stroke width at each of the lane's nodes (by node id), so a dot or a head square can grow with the line under it. */
+  nodeWidths: Record<string, number>
   end: CenteredBranchMapLaneEnd
   /** Node ids it forks from and rejoins; `null` for an open or dropped end. */
   from: string | null
   to: string | null
-  /** Open end: the short tail past the last dot, drawn fading. */
-  tail?: { points: Point[]; path: string }
+  /** Open end: the short tail past the last dot, drawn fading, as wide as the lane's last piece. */
+  tail?: { points: Point[]; path: string; width: number }
   /** Dropped end: the bar across the end of the route. */
   bar?: { x1: number; x2: number; y: number }
   /** The route runs from above the Now marker to below it: done work whose destination is still open. */
@@ -662,6 +686,10 @@ export interface CenteredBranchMapRoutedTrunk {
   path: string
   /** Stroke width in px. */
   width: number
+  /** Tasks the trunk carries along this piece; a planned piece, what it will carry once the lanes headed for its station land. With weights off, 0. */
+  weight: number
+  /** Heads into a station that has not landed. With weights on it is drawn as a pale band, at the width it will carry there. */
+  planned: boolean
 }
 
 /** A wait: from just below the item waited on, across in the row gap, down beside the waiting item and into it. */
@@ -677,8 +705,29 @@ export interface CenteredBranchMapRoutedWait {
   width: number
 }
 
+/** Options of `routeCenteredBranchMap`. */
+export interface CenteredBranchMapRouteOptions {
+  /** `tasks`: line width is the tasks a line carries (`centeredLineWidth`). Anything else: every lane one width. Default `off`. */
+  width?: BranchMapWidthMode
+  /** Width of a line with no tasks, in px. Default `CENTERED_BRANCH_MAP_WIDTH.min`. */
+  minWidth?: number
+  /** Width of the heaviest line, in px. Default `CENTERED_BRANCH_MAP_WIDTH.max`. */
+  maxWidth?: number
+}
+
+/** The scale a scene drew its widths on; the page draws the legend ("Width = tasks carried, 0 to `maxWeight`") from it. */
+export interface CenteredBranchMapWeights {
+  /** `tasks` when line widths are weights, else `off`. */
+  mode: 'off' | 'tasks'
+  minWidth: number
+  maxWidth: number
+  /** Tasks on the heaviest line anywhere on the map: the legend runs from 0 to this. 0 with weights off. */
+  maxWeight: number
+}
+
 /** Output of `routeCenteredBranchMap`: the layout plus geometry. */
 export interface CenteredBranchMapScene extends CenteredBranchMapLayout {
+  weights: CenteredBranchMapWeights
   trunks: CenteredBranchMapRoutedTrunk[]
   routes: CenteredBranchMapRoutedLane[]
   waits: CenteredBranchMapRoutedWait[]

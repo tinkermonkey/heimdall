@@ -1,0 +1,262 @@
+- type: add
+  elementId: application.applicationfunction.centered-branch-map-line-weights
+  layerName: application
+  after:
+    id: 5064949d-dba5-453f-af49-e7fe6a970f3f
+    path: application.applicationfunction.centered-branch-map-line-weights
+    spec_node_id: application.applicationfunction
+    type: applicationfunction
+    layer_id: application
+    name: Centered Branch Map Line Weights
+    description: "weighCenteredBranchMap() and centeredLineWidth() in centeredWeights.ts, called by the router for `width: 'tasks'`: a workstream weighs its tasks (done and open); a lane is one weight from its head and steps up where a later workstream on it starts and where a sub-workstream that lands rejoins it (by its whole weight); the trunk starts with the folded plate's tasks and steps up where a lane lands on it (once, through its parent lane when it has one), open and dropped lanes add nothing; a trunk piece into a planned station carries what will land there. The scale is the one function width = min + (max − min) × weight ÷ maxWeight (2px and 18px). Pure and deterministic."
+    source_reference:
+      provenance: manual
+      locations:
+        - file: src/utils/branchMap/centeredWeights.ts
+          symbol: weighCenteredBranchMap
+    metadata:
+      created_at: 2026-12-10T13:22:15.730Z
+      updated_at: 2026-12-10T13:22:15.730Z
+      version: 1
+  timestamp: 2026-12-10T13:22:15.740Z
+  sequenceNumber: 0
+#
+- type: add
+  elementId: testing.testcoveragetarget.centered-branch-map-line-weight-tests
+  layerName: testing
+  after:
+    id: a779c802-2d3f-4939-a554-4fae7b68bb46
+    path: testing.testcoveragetarget.centered-branch-map-line-weight-tests
+    spec_node_id: testing.testcoveragetarget
+    type: testcoveragetarget
+    layer_id: testing
+    name: Centered Branch Map Line Weight Tests
+    description: "Vitest tests src/utils/__tests__/branchMapCenteredWeights.test.ts: the scale, weights off as before, tasks carried, uniform lanes, steps at a later head and at a rejoining sub-workstream, trunk steps and open lanes, the fold plate's tasks, planned trunk pieces, and the issue's worked example on Heimdall's sample (maxWeight 37; the orthogonal lane 2, 3, 5)."
+    attributes:
+      targetType: library
+      priority: high
+    source_reference:
+      provenance: manual
+      locations:
+        - file: src/utils/__tests__/branchMapCenteredWeights.test.ts
+    metadata:
+      created_at: 2026-12-10T13:22:15.730Z
+      updated_at: 2026-12-10T13:22:15.730Z
+      version: 1
+  timestamp: 2026-12-10T13:22:21.369Z
+  sequenceNumber: 1
+#
+- type: relationship-add
+  elementId: application.applicationfunction.centered-branch-map-line-weights::accesses::data-model.schemadefinition.centered-branch-map-layout
+  layerName: application
+  after:
+    source: application.applicationfunction.centered-branch-map-line-weights
+    target: data-model.schemadefinition.centered-branch-map-layout
+    predicate: accesses
+    layer: application
+    targetLayer: data-model
+    category: structural
+  timestamp: 2026-12-10T13:22:15.740Z
+  sequenceNumber: 2
+#
+- type: relationship-add
+  elementId: application.applicationfunction.centered-branch-map-line-weights::realizes::application.applicationservice.branch-map-layout
+  layerName: application
+  after:
+    source: application.applicationfunction.centered-branch-map-line-weights
+    target: application.applicationservice.branch-map-layout
+    predicate: realizes
+    layer: application
+    category: structural
+  timestamp: 2026-12-10T13:22:15.740Z
+  sequenceNumber: 3
+#
+- type: relationship-add
+  elementId: application.applicationfunction.centered-branch-map-line-weights::satisfies::motivation.requirement.layout-output-is-deterministic-for-a-given-input
+  layerName: application
+  after:
+    source: application.applicationfunction.centered-branch-map-line-weights
+    target: motivation.requirement.layout-output-is-deterministic-for-a-given-input
+    predicate: satisfies
+    layer: application
+    targetLayer: motivation
+    category: structural
+  timestamp: 2026-12-10T13:22:15.740Z
+  sequenceNumber: 4
+#
+- type: relationship-add
+  elementId: application.applicationcomponent.heimdall-ui-library-module::assigned-to::application.applicationfunction.centered-branch-map-line-weights
+  layerName: application
+  after:
+    source: application.applicationcomponent.heimdall-ui-library-module
+    target: application.applicationfunction.centered-branch-map-line-weights
+    predicate: assigned-to
+    layer: application
+    category: structural
+  timestamp: 2026-12-10T13:22:15.740Z
+  sequenceNumber: 5
+#
+- type: relationship-add
+  elementId: testing.testcoveragetarget.centered-branch-map-line-weight-tests::covers::application.applicationfunction.centered-branch-map-line-weights
+  layerName: testing
+  after:
+    source: testing.testcoveragetarget.centered-branch-map-line-weight-tests
+    target: application.applicationfunction.centered-branch-map-line-weights
+    predicate: covers
+    layer: testing
+    targetLayer: application
+    category: structural
+  timestamp: 2026-12-10T13:22:15.740Z
+  sequenceNumber: 6
+#
+- type: relationship-add
+  elementId: application.applicationfunction.centered-branch-map-routing::depends-on::application.applicationfunction.centered-branch-map-line-weights
+  layerName: application
+  after:
+    source: application.applicationfunction.centered-branch-map-routing
+    target: application.applicationfunction.centered-branch-map-line-weights
+    predicate: depends-on
+    layer: application
+    category: structural
+  timestamp: 2026-12-10T13:22:15.740Z
+  sequenceNumber: 7
+#
+- type: update
+  elementId: application.applicationfunction.centered-branch-map-routing
+  layerName: application
+  before:
+    id: 90610e7b-297f-432b-ba99-a2f7295fc0ac
+    path: application.applicationfunction.centered-branch-map-routing
+    spec_node_id: application.applicationfunction
+    type: applicationfunction
+    layer_id: application
+    name: Centered Branch Map Routing
+    description: "routeCenteredBranchMap(): reads a centered layout alone and returns the scene geometry. Trunk pieces centre to centre; per lane a route (forks staggered on the lower half of a plate side, outer lanes higher; joins on the upper half, inner lanes higher; forks from Now just below it; a lane starting or ending on another lane leaves in the row gap below and returns in the gap above; straight runs through the dots with rounded corners; a rejoin, a fading tail for an open lane or a bar for a dropped one; one width and a casing; crossesNow); dashed waits between lanes with arrowheads, arriving from the side nearer the trunk. Pure and deterministic."
+    source_reference: &a1
+      provenance: extracted
+      locations:
+        - file: src/utils/branchMap/centeredRoute.ts
+          symbol: routeCenteredBranchMap
+    metadata: &a2
+      created_at: 2026-12-09T21:18:53.292Z
+      updated_at: 2026-12-09T21:18:53.292Z
+      version: 1
+  after:
+    id: 90610e7b-297f-432b-ba99-a2f7295fc0ac
+    path: application.applicationfunction.centered-branch-map-routing
+    spec_node_id: application.applicationfunction
+    type: applicationfunction
+    layer_id: application
+    name: Centered Branch Map Routing
+    description: "routeCenteredBranchMap(layout, options?): reads a centered layout alone and returns the scene geometry. Trunk pieces centre to centre; per lane a route (forks staggered on the lower half of a plate side, outer lanes higher; joins on the upper half, inner lanes higher; forks from Now just below it; a lane starting or ending on another lane leaves in the row gap below and returns in the gap above; straight runs through the dots with rounded corners; a rejoin, a fading tail for an open lane or a bar for a dropped one; a casing; crossesNow); dashed waits between lanes with arrowheads, arriving from the side nearer the trunk. One width per lane, or with width 'tasks' the weights' widths: a lane drawn in pieces (segments), a width per node, trunk pieces with weight and planned, and the scene's weights (range and maxWeight, for the legend). Pure and deterministic."
+    source_reference: *a1
+    metadata: *a2
+  timestamp: 2026-12-10T13:22:21.374Z
+  sequenceNumber: 9
+#
+- type: update
+  elementId: data-model.schemadefinition.centered-branch-map-scene
+  layerName: data-model
+  before:
+    id: a17e7e80-25e6-472f-8687-356ee8a84276
+    path: data-model.schemadefinition.centered-branch-map-scene
+    spec_node_id: data-model.schemadefinition
+    type: schemadefinition
+    layer_id: data-model
+    name: CenteredBranchMapScene
+    description: "Output of routeCenteredBranchMap: the centered layout plus trunk pieces, a route per lane (points, SVG path, one width, casing, end, tail or bar, crossesNow) and the dashed waits with arrowheads."
+    attributes: &a1
+      title: CenteredBranchMapScene
+      type: object
+    source_reference: &a2
+      provenance: extracted
+      locations:
+        - file: src/utils/branchMap/types.ts
+          symbol: CenteredBranchMapScene
+    metadata: &a3
+      created_at: 2026-12-09T21:19:04.805Z
+      updated_at: 2026-12-09T21:19:04.805Z
+      version: 1
+  after:
+    id: a17e7e80-25e6-472f-8687-356ee8a84276
+    path: data-model.schemadefinition.centered-branch-map-scene
+    spec_node_id: data-model.schemadefinition
+    type: schemadefinition
+    layer_id: data-model
+    name: CenteredBranchMapScene
+    description: "Output of routeCenteredBranchMap: the centered layout plus trunk pieces (width, weight, planned), a route per lane (points, SVG path, width, casing, weight, segments, nodeWidths, end, tail or bar, crossesNow), the waits, and weights (mode, minWidth, maxWidth, maxWeight: the legend runs 0 to maxWeight)."
+    attributes: *a1
+    source_reference: *a2
+    metadata: *a3
+  timestamp: 2026-12-10T13:22:21.386Z
+  sequenceNumber: 10
+#
+- type: update
+  elementId: application.applicationfunction.centered-branch-map-view
+  layerName: application
+  before:
+    id: 4c1c15cd-7db2-407a-9cdd-420c7ec6024b
+    path: application.applicationfunction.centered-branch-map-view
+    spec_node_id: application.applicationfunction
+    type: applicationfunction
+    layer_id: application
+    name: Centered Branch Map View
+    description: 'CenteredBranchMap in src/components/BranchMapCentered.tsx: BranchMap with layout="centered". Folds history by default (foldCenteredHistory) with a control to show it all, lays out and routes the scene, and draws the now rule, trunk, waits, lanes, plates and task dots at page width with height following content. A head says its own done/total; a sub-workstream''s head says SUB-WORKSTREAM, and a parent head counts its subs ("1 SUB"). Reuses the toolbar, selection, hover, tooltips, keyboard and measureText; line width comes from each route''s width; colours from tokens only.'
+    source_reference: &a1
+      provenance: manual
+      locations:
+        - file: src/components/BranchMapCentered.tsx
+          symbol: CenteredBranchMap
+    metadata: &a2
+      created_at: 2026-12-10T02:02:21.317Z
+      updated_at: 2026-12-10T02:02:21.317Z
+      version: 1
+  after:
+    id: 4c1c15cd-7db2-407a-9cdd-420c7ec6024b
+    path: application.applicationfunction.centered-branch-map-view
+    spec_node_id: application.applicationfunction
+    type: applicationfunction
+    layer_id: application
+    name: Centered Branch Map View
+    description: 'CenteredBranchMap in src/components/BranchMapCentered.tsx: BranchMap with layout="centered". Folds history by default (foldCenteredHistory) with a control to show it all, lays out and routes the scene, and draws the now rule, trunk, waits, lanes, plates and task dots at page width with height following content. A head says its own done/total; a sub-workstream''s head says SUB-WORKSTREAM, and a parent head counts its subs ("1 SUB"). Reuses the toolbar, selection, hover, tooltips, keyboard and measureText; line width comes from each route''s pieces, uniform by default or with width="tasks" by the tasks a line carries (dots, head squares and dashes grow with the line; a planned trunk is a pale band with dashes down its middle); colours from tokens only.'
+    source_reference: *a1
+    metadata: *a2
+  timestamp: 2026-12-10T13:22:24.702Z
+  sequenceNumber: 11
+#
+- type: update
+  elementId: testing.testcoveragetarget.centered-branch-map-view-tests
+  layerName: testing
+  before:
+    id: 307628a6-fe3d-4402-9ddb-b587f819daf8
+    path: testing.testcoveragetarget.centered-branch-map-view-tests
+    spec_node_id: testing.testcoveragetarget
+    type: testcoveragetarget
+    layer_id: testing
+    name: Centered Branch Map View Tests
+    description: "Playwright spec tests/branch-map-centered.spec.ts on ?example=branch-map-centered: folded and all-history baselines (light and dark), selection and dimming, fold control, keyboard. Vitest src/utils/__tests__/branchMapCenteredText.test.ts for wrapping and row heights."
+    attributes: &a1
+      targetType: library
+      priority: high
+    source_reference: &a2
+      provenance: manual
+      locations:
+        - file: tests/branch-map-centered.spec.ts
+    metadata: &a3
+      created_at: 2026-12-10T02:02:21.317Z
+      updated_at: 2026-12-10T02:02:21.317Z
+      version: 1
+  after:
+    id: 307628a6-fe3d-4402-9ddb-b587f819daf8
+    path: testing.testcoveragetarget.centered-branch-map-view-tests
+    spec_node_id: testing.testcoveragetarget
+    type: testcoveragetarget
+    layer_id: testing
+    name: Centered Branch Map View Tests
+    description: "Playwright spec tests/branch-map-centered.spec.ts on ?example=branch-map-centered: folded, all-history, sub-workstream and weighted (width=tasks) baselines (light and dark), selection and dimming, fold control, keyboard, the legend. Vitest src/utils/__tests__/branchMapCenteredText.test.ts for wrapping and row heights."
+    attributes: *a1
+    source_reference: *a2
+    metadata: *a3
+  timestamp: 2026-12-10T13:22:29.511Z
+  sequenceNumber: 12
+#

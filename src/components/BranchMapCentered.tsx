@@ -14,6 +14,7 @@ import {
 import type {
   BranchMapData,
   BranchMapStation,
+  BranchMapWidthMode,
   CenteredBranchMapMeasureText,
   CenteredBranchMapNode,
   CenteredBranchMapOptions,
@@ -52,6 +53,14 @@ export interface BranchMapCenteredProps extends Omit<React.HTMLAttributes<HTMLDi
   /** Initial `foldHistory` when uncontrolled. Default true. */
   defaultFoldHistory?: boolean
   onFoldHistoryChange?: (folded: boolean) => void
+  /**
+   * `'tasks'` draws each line as wide as the tasks it carries (see `routeCenteredBranchMap`), on one
+   * scale for the whole map; any other value draws every lane one width. Off by default, per graph.
+   * The page draws the legend, "Width = tasks carried, 0 to N", from `CenteredBranchMapScene.weights`.
+   */
+  width?: BranchMapWidthMode
+  /** The narrowest and widest line with `width="tasks"`, in px. Default 2 and 18. Memoize it. */
+  lineWidth?: { min?: number; max?: number }
   /** Width, margins, plate size and the like, as `layoutCenteredBranchMap` takes them. `measureText` overrides the canvas measure. Memoize it. */
   layoutOptions?: CenteredBranchMapOptions
   /** Where the view opens when not fitted to the page (`autoHeight` off): `'top'` (default), or `'fit'` to fit the whole map in the view. `'top'` is read when the map mounts. */
@@ -90,9 +99,20 @@ const DRAG_PX = 4
 const REVEAL_MARGIN = 40
 const DOT_R = 5
 const HEAD_HALF = 5
+/** A dot or head square is at least half the line's width plus this. */
+const DOT_GROW = 2.5
 const PLATE_TEXT_X = 40
 const PLATE_TEXT_PAD = 52
 const PROGRESS_HEIGHT = 3
+/** Width of the dashes down the middle of a planned trunk band. */
+const PLANNED_DASH_WIDTH = 1.5
+
+/** Dashes of a dashed, dotted or set-aside lane grow with the line, so they read on a thick one (weights on). */
+function laneDash(style: string | undefined, width: number): string | undefined {
+  if (style === 'dashed') return `${r1(Math.max(7, width * 2.3))} ${r1(Math.max(4, width * 1.3))}`
+  if (style === 'dotted') return `${r1(width)} ${r1(width * 1.5 + 1)}`
+  return undefined
+}
 
 const r1 = (v: number) => Math.round(v * 10) / 10
 const plural = (n: number, one: string, many: string) => `${n} ${n === 1 ? one : many}`
@@ -158,6 +178,8 @@ export const CenteredBranchMap = React.forwardRef<HTMLDivElement, BranchMapCente
       foldHistory: foldProp,
       defaultFoldHistory,
       onFoldHistoryChange,
+      width: widthMode = 'off',
+      lineWidth,
       layoutOptions,
       initialView = 'top',
       showToolbar = true,
@@ -198,6 +220,9 @@ export const CenteredBranchMap = React.forwardRef<HTMLDivElement, BranchMapCente
     const folded = foldWanted && canFold
     const shown = useMemo(() => (folded ? foldCenteredHistory(data, { group }) : data.fold ? withoutFold(data) : data), [data, folded, group])
 
+    const weighted = widthMode === 'tasks'
+    const lineMin = lineWidth?.min
+    const lineMax = lineWidth?.max
     const scene = useMemo(
       () =>
         routeCenteredBranchMap(
@@ -206,8 +231,9 @@ export const CenteredBranchMap = React.forwardRef<HTMLDivElement, BranchMapCente
             top: layoutOptions?.top ?? TOP_BAND,
             measureText: measure,
           }),
+          { width: weighted ? 'tasks' : 'off', minWidth: lineMin, maxWidth: lineMax },
         ),
-      [shown, layoutOptions, measure],
+      [shown, layoutOptions, measure, weighted, lineMin, lineMax],
     )
 
     const warnedIssues = useRef<unknown>(null)
@@ -506,7 +532,9 @@ export const CenteredBranchMap = React.forwardRef<HTMLDivElement, BranchMapCente
         t?.next ? 'branch-map-centered__dot--next' : '',
         t?.waits ? 'branch-map-centered__dot--waiting' : '',
       ]
-      const r = st ? DOT_R + 1 : DOT_R
+      // A dot grows with the line under it, so it stays visible on a thick one.
+      const under = n.lane === null ? 0 : (index.routeOf.get(n.lane)?.nodeWidths[n.id] ?? 0)
+      const r = Math.max(st ? DOT_R + 1 : DOT_R, under / 2 + DOT_GROW)
       return (
         <>
           <circle className="branch-map-centered__hit" cx={r1(n.x)} cy={r1(n.y)} r={11} />
@@ -636,15 +664,23 @@ export const CenteredBranchMap = React.forwardRef<HTMLDivElement, BranchMapCente
                 )}
 
                 {/* trunk */}
-                {scene.trunks.map((t) => (
-                  <path
-                    key={`${t.from}|${t.to}`}
-                    className={`branch-map-centered__trunk${dim(t.from, t.to)}`}
-                    style={{ color: projectColor }}
-                    d={t.path}
-                    strokeWidth={t.width}
-                  />
-                ))}
+                {scene.trunks.map((t) =>
+                  weighted && t.planned ? (
+                    // A planned piece is a pale band at the width it will carry, its dashes down the middle.
+                    <g key={`${t.from}|${t.to}`} className={`branch-map-centered__trunk-planned${dim(t.from, t.to)}`} style={{ color: projectColor }}>
+                      <path className="branch-map-centered__trunk-band" d={t.path} strokeWidth={t.width} />
+                      <path className="branch-map-centered__trunk-dashes" d={t.path} strokeWidth={PLANNED_DASH_WIDTH} strokeDasharray={`${r1(4 + t.width / 3)} ${r1(3 + t.width / 4)}`} />
+                    </g>
+                  ) : (
+                    <path
+                      key={`${t.from}|${t.to}`}
+                      className={`branch-map-centered__trunk${weighted ? ' branch-map-centered__trunk--weighted' : ''}${dim(t.from, t.to)}`}
+                      style={{ color: projectColor }}
+                      d={t.path}
+                      strokeWidth={t.width}
+                    />
+                  ),
+                )}
 
                 {/* waits */}
                 {scene.waits.map((w) => (
@@ -660,7 +696,12 @@ export const CenteredBranchMap = React.forwardRef<HTMLDivElement, BranchMapCente
                   if (lane?.kind !== 'lane') return null
                   const line = lane.lane.line
                   const isSelected = selected === route.id
-                  const mods = [`branch-map-centered__lane--${line.status}`, `branch-map-centered__lane--${line.style ?? 'solid'}`, isSelected ? 'branch-map-centered__lane--selected' : '']
+                  const mods = [
+                    `branch-map-centered__lane--${line.status}`,
+                    `branch-map-centered__lane--${line.style ?? 'solid'}`,
+                    weighted ? 'branch-map-centered__lane--weighted' : '',
+                    isSelected ? 'branch-map-centered__lane--selected' : '',
+                  ]
                     .filter(Boolean)
                     .join(' ')
                   return (
@@ -678,9 +719,13 @@ export const CenteredBranchMap = React.forwardRef<HTMLDivElement, BranchMapCente
                       {title(lane)}
                       {isSelected && <path className="branch-map__line-selection" d={route.path} strokeWidth={route.width + 8} />}
                       {hovered === route.id && <path className="branch-map__line-hover" d={route.path} strokeWidth={route.width + 8} />}
-                      <path className="branch-map-centered__casing" d={route.path} strokeWidth={route.casing} />
-                      <path className="branch-map-centered__stroke" d={route.path} strokeWidth={route.width} />
-                      {route.tail && <path className="branch-map-centered__tail" d={route.tail.path} strokeWidth={route.width} stroke={`url(#${uid}-tail)`} />}
+                      {route.segments.map((seg, i) => (
+                        <path key={`c${i}`} className="branch-map-centered__casing" d={seg.path} strokeWidth={seg.casing} />
+                      ))}
+                      {route.segments.map((seg, i) => (
+                        <path key={`s${i}`} className="branch-map-centered__stroke" d={seg.path} strokeWidth={seg.width} style={weighted ? { strokeDasharray: laneDash(line.status === 'set-aside' ? 'dotted' : line.style, seg.width) } : undefined} />
+                      ))}
+                      {route.tail && <path className="branch-map-centered__tail" d={route.tail.path} strokeWidth={route.tail.width} stroke={`url(#${uid}-tail)`} />}
                       {route.bar && <line className="branch-map-centered__bar-end" x1={route.bar.x1} x2={route.bar.x2} y1={r1(route.bar.y)} y2={r1(route.bar.y)} />}
                       <path className="branch-map__line-hit" d={route.path} />
                     </g>
@@ -747,6 +792,7 @@ export const CenteredBranchMap = React.forwardRef<HTMLDivElement, BranchMapCente
                         .filter(Boolean)
                         .join(' · ')
                       const top = n.y - (lines.length * lh + 16) / 2
+                      const headHalf = Math.max(HEAD_HALF, (index.routeOf.get(lane.id)?.nodeWidths[n.id] ?? 0) / 2 + DOT_GROW)
                       return (
                         <g
                           key={n.id}
@@ -757,7 +803,7 @@ export const CenteredBranchMap = React.forwardRef<HTMLDivElement, BranchMapCente
                           onClick={pick(lane.id)}
                           {...hoverProps(lane.id)}
                         >
-                          <rect className="branch-map-centered__head-mark" x={r1(n.x - HEAD_HALF)} y={r1(n.y - HEAD_HALF)} width={HEAD_HALF * 2} height={HEAD_HALF * 2} rx={1.5} />
+                          <rect className="branch-map-centered__head-mark" x={r1(n.x - headHalf)} y={r1(n.y - headHalf)} width={headHalf * 2} height={headHalf * 2} rx={1.5} />
                           <text className="branch-map-centered__label branch-map-centered__label--head">
                             <Runs lines={lines} x={x} top={top} lineHeight={lh} anchor={anchor} />
                           </text>

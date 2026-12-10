@@ -16,16 +16,20 @@
  *   lane, waits a structural edge already draws, and waits the layout ignored (a cycle: the
  *   waiting item is not below the one it waits on) are not drawn.
  *
- * Every lane has one stroke `width`, and a casing wider than it; the weights step (#497) sets
- * the width per lane. See design-reference/branch-map/README.md.
+ * Every lane has one stroke `width`, and a casing wider than it. With `width: 'tasks'` the width
+ * is the tasks a line carries (centeredWeights.ts): a lane is drawn in pieces, one per step up,
+ * and a trunk piece steps up where a lane lands on it. See design-reference/branch-map/README.md.
  */
 import type { Point } from '../graph'
 import { polylineCurve } from '../laneLayout'
+import { CENTERED_BRANCH_MAP_WIDTH, centeredLineWidth, centeredWeightAt, weighCenteredBranchMap } from './centeredWeights'
 import type {
   CenteredBranchMapLane,
   CenteredBranchMapLayout,
   CenteredBranchMapNode,
+  CenteredBranchMapRouteOptions,
   CenteredBranchMapRoutedLane,
+  CenteredBranchMapRoutedSegment,
   CenteredBranchMapRoutedTrunk,
   CenteredBranchMapRoutedWait,
   CenteredBranchMapScene,
@@ -33,7 +37,7 @@ import type {
 
 /** Stroke widths and sizes of routed lines, in px. */
 export const CENTERED_BRANCH_MAP_ROUTE = {
-  /** Default lane width: the weights step replaces it per lane. */
+  /** Lane width with weights off; with `width: 'tasks'` the weight sets it per piece. */
   lane: 3,
   trunk: 5,
   wait: 1.75,
@@ -68,7 +72,7 @@ const ARROW_HALF = 4
 const r1 = (v: number) => Math.round(v * 10) / 10
 
 /** Routing: trunk, lane and wait geometry, read from the layout alone. */
-export function routeCenteredBranchMap(layout: CenteredBranchMapLayout): CenteredBranchMapScene {
+export function routeCenteredBranchMap(layout: CenteredBranchMapLayout, options: CenteredBranchMapRouteOptions = {}): CenteredBranchMapScene {
   const cx = layout.options.width / 2
   const gap = layout.options.rowGap
   const nodeById = new Map(layout.nodes.map((n) => [n.id, n]))
@@ -108,7 +112,7 @@ export function routeCenteredBranchMap(layout: CenteredBranchMapLayout): Centere
 
   // ---- Lanes -----------------------------------------------------------------------------------
   const now = layout.nodes.find((n) => n.kind === 'now')
-  const routes: CenteredBranchMapRoutedLane[] = layout.lanes.map((lane) => {
+  const base: CenteredBranchMapRoutedLane[] = layout.lanes.map((lane) => {
     const own = lane.nodes.map((id) => nodeById.get(id)!)
     const first = own[0]
     const last = own[own.length - 1]
@@ -142,18 +146,23 @@ export function routeCenteredBranchMap(layout: CenteredBranchMapLayout): Centere
     } else {
       end = 'open'
       const t = [{ x: lane.x, y: last.y }, { x: lane.x, y: last.y + CENTERED_BRANCH_MAP_ROUTE.tail }]
-      tail = { points: t, path: polylineCurve(t, CENTERED_BRANCH_MAP_ROUTE.corner).d }
+      tail = { points: t, path: polylineCurve(t, CENTERED_BRANCH_MAP_ROUTE.corner).d, width: CENTERED_BRANCH_MAP_ROUTE.lane }
     }
 
     const ys = points.map((p) => p.y)
     const width = CENTERED_BRANCH_MAP_ROUTE.lane
+    const path = polylineCurve(points, CENTERED_BRANCH_MAP_ROUTE.corner).d
+    const casing = width + CENTERED_BRANCH_MAP_ROUTE.casing
     return {
       id: lane.id,
       side: lane.side,
       points,
-      path: polylineCurve(points, CENTERED_BRANCH_MAP_ROUTE.corner).d,
+      path,
       width,
-      casing: width + CENTERED_BRANCH_MAP_ROUTE.casing,
+      casing,
+      weight: 0,
+      segments: [{ points, path, width, casing, weight: 0 }],
+      nodeWidths: Object.fromEntries(lane.nodes.map((id) => [id, width])),
       end,
       from: lane.from,
       to: target ? lane.to : null,
@@ -163,13 +172,49 @@ export function routeCenteredBranchMap(layout: CenteredBranchMapLayout): Centere
     }
   })
 
+  // ---- Weights: width by the tasks a line carries ------------------------------------------------
+  const range = { min: options.minWidth ?? CENTERED_BRANCH_MAP_WIDTH.min, max: options.maxWidth ?? CENTERED_BRANCH_MAP_WIDTH.max }
+  const weighted = options.width === 'tasks'
+  const weights = weighted ? weighCenteredBranchMap(layout, base, CENTERED_BRANCH_MAP_ROUTE.corner) : undefined
+  const widthOf = (weight: number) => centeredLineWidth(weight, weights?.maxWeight ?? 0, range)
+  const routes: CenteredBranchMapRoutedLane[] = weights
+    ? base.map((route) => {
+        const steps = weights.lanes.get(route.id)!.steps
+        const pieces = splitAtSteps(route.points, steps.slice(1).map((s) => s.y))
+        const segments: CenteredBranchMapRoutedSegment[] = pieces.map((points) => {
+          const ys = points.map((p) => p.y)
+          const weight = centeredWeightAt(steps, (Math.min(...ys) + Math.max(...ys)) / 2)
+          const width = widthOf(weight)
+          return { points, path: polylineCurve(points, CENTERED_BRANCH_MAP_ROUTE.corner).d, width, casing: width + CENTERED_BRANCH_MAP_ROUTE.casing, weight }
+        })
+        const total = steps[steps.length - 1].weight
+        const widest = Math.max(...segments.map((s) => s.width))
+        const nodeWidths = Object.fromEntries(
+          layout.lanes.find((l) => l.id === route.id)!.nodes.map((id) => [id, widthOf(centeredWeightAt(steps, nodeById.get(id)!.y))]),
+        )
+        return {
+          ...route,
+          width: widest,
+          casing: widest + CENTERED_BRANCH_MAP_ROUTE.casing,
+          weight: total,
+          segments,
+          nodeWidths,
+          ...(route.tail ? { tail: { ...route.tail, width: widthOf(total) } } : {}),
+        }
+      })
+    : base
+
   // ---- Trunk -------------------------------------------------------------------------------------
   const trunks: CenteredBranchMapRoutedTrunk[] = []
   for (let i = 0; i + 1 < layout.trunk.length; i++) {
     const a = nodeById.get(layout.trunk[i])!
     const b = nodeById.get(layout.trunk[i + 1])!
     const points = [{ x: a.x, y: a.y }, { x: b.x, y: b.y }]
-    trunks.push({ from: a.id, to: b.id, points, path: polylineCurve(points).d, width: CENTERED_BRANCH_MAP_ROUTE.trunk })
+    // The trunk after `a` carries what landed on it up to and including `a`. A piece heading into a
+    // station that has not landed is drawn at the width it will carry there: with what lands on it.
+    const planned = b.kind === 'station' && b.station?.status !== 'done'
+    const weight = weights?.trunk.get(planned ? b.id : a.id) ?? 0
+    trunks.push({ from: a.id, to: b.id, points, path: polylineCurve(points).d, width: weights ? widthOf(weight) : CENTERED_BRANCH_MAP_ROUTE.trunk, weight, planned })
   }
 
   // ---- Waits -------------------------------------------------------------------------------------
@@ -205,5 +250,40 @@ export function routeCenteredBranchMap(layout: CenteredBranchMapLayout): Centere
     })
   }
 
-  return { ...layout, trunks, routes, waits }
+  return {
+    ...layout,
+    weights: { mode: weights ? 'tasks' : 'off', minWidth: range.min, maxWidth: range.max, maxWeight: weights?.maxWeight ?? 0 },
+    trunks,
+    routes,
+    waits,
+  }
+}
+
+/**
+ * The route cut into pieces at each y in `ys`, where a lane's weight steps up. A cut falls on a
+ * straight vertical run (between two points, or on a point whose neighbours are both straight
+ * above and below it), never on a corner or an end, so each piece keeps its own rounded corners.
+ * A y that is not on such a run is ignored.
+ */
+function splitAtSteps(points: readonly Point[], ys: readonly number[]): Point[][] {
+  const cuts = [...new Set(ys)].filter((y) => Number.isFinite(y)).sort((a, b) => a - b)
+  if (cuts.length === 0) return [points.slice()]
+  const eq = (a: number, b: number) => Math.abs(a - b) < 1e-9
+  const out: { p: Point; cut: boolean }[] = []
+  points.forEach((p, i) => {
+    const prev = points[i - 1]
+    const next = points[i + 1]
+    const inRun = prev !== undefined && next !== undefined && eq(prev.x, p.x) && eq(next.x, p.x)
+    out.push({ p, cut: inRun && cuts.some((y) => eq(y, p.y)) })
+    if (next && eq(next.x, p.x)) {
+      const [lo, hi] = p.y < next.y ? [p.y, next.y] : [next.y, p.y]
+      for (const y of p.y < next.y ? cuts : [...cuts].reverse()) if (y > lo + 1e-9 && y < hi - 1e-9) out.push({ p: { x: p.x, y }, cut: true })
+    }
+  })
+  const pieces: Point[][] = [[]]
+  for (const { p, cut } of out) {
+    pieces[pieces.length - 1].push(p)
+    if (cut) pieces.push([p])
+  }
+  return pieces
 }
