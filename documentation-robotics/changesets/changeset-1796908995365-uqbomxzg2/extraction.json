@@ -1,0 +1,28 @@
+{
+  "version": 1,
+  "changesetId": "changeset-1796908995365-uqbomxzg2",
+  "changesetName": "extract-c4d9ea5..a328977",
+  "gitHead": "a32897790916760debad46e86b0d4bdafe9e2db3",
+  "since": "origin/main",
+  "layers": null,
+  "writtenAt": "2026-12-10T13:23:15.788Z",
+  "staged": [
+    {
+      "id": "application.applicationfunction.weigh-centered-branch-map",
+      "file": "src/utils/branchMap/centeredWeights.ts",
+      "symbol": "weighCenteredBranchMap",
+      "name": "weighCenteredBranchMap",
+      "origin": {
+        "by": "agent"
+      }
+    }
+  ],
+  "updated": [],
+  "candidateDeletes": [],
+  "suggestedLinks": [
+    "application.applicationfunction.centered-branch-map-routing::depends-on::application.applicationfunction.weigh-centered-branch-map",
+    "application.applicationfunction.weigh-centered-branch-map::accesses::data-model.schemadefinition.centered-branch-map-layout",
+    "application.applicationservice.lane-layout::serves::application.applicationfunction.centered-branch-map-routing"
+  ],
+  "suggestedDeletes": []
+}

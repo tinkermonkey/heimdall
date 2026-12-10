@@ -137,6 +137,11 @@
   layer: application
   category: structural
 - source: application.applicationcomponent.heimdall-ui-library-module
+  target: application.applicationfunction.centered-branch-map-line-weights
+  predicate: assigned-to
+  layer: application
+  category: structural
+- source: application.applicationcomponent.heimdall-ui-library-module
   target: application.applicationfunction.centered-branch-map-placement
   predicate: assigned-to
   layer: application
@@ -921,6 +926,23 @@
   layer: application
   targetLayer: motivation
   category: structural
+- source: application.applicationfunction.centered-branch-map-line-weights
+  target: data-model.schemadefinition.centered-branch-map-layout
+  predicate: accesses
+  layer: application
+  targetLayer: data-model
+  category: structural
+- source: application.applicationfunction.centered-branch-map-line-weights
+  target: application.applicationservice.branch-map-layout
+  predicate: realizes
+  layer: application
+  category: structural
+- source: application.applicationfunction.centered-branch-map-line-weights
+  target: motivation.requirement.layout-output-is-deterministic-for-a-given-input
+  predicate: satisfies
+  layer: application
+  targetLayer: motivation
+  category: structural
 - source: application.applicationfunction.centered-branch-map-placement
   target: data-model.schemadefinition.branch-map-data
   predicate: accesses
@@ -971,6 +993,11 @@
   predicate: accesses
   layer: application
   targetLayer: data-model
+  category: structural
+- source: application.applicationfunction.centered-branch-map-routing
+  target: application.applicationfunction.centered-branch-map-line-weights
+  predicate: depends-on
+  layer: application
   category: structural
 - source: application.applicationfunction.centered-branch-map-routing
   target: application.applicationservice.branch-map-layout
@@ -12715,6 +12742,12 @@
   category: structural
 - source: testing.testcoveragetarget.centered-branch-map-layout-tests
   target: application.applicationfunction.centered-branch-map-placement
+  predicate: covers
+  layer: testing
+  targetLayer: application
+  category: structural
+- source: testing.testcoveragetarget.centered-branch-map-line-weight-tests
+  target: application.applicationfunction.centered-branch-map-line-weights
   predicate: covers
   layer: testing
   targetLayer: application

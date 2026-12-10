@@ -175,6 +175,15 @@ square-root scale would separate lanes better but would no longer be proportiona
 choice for now, and the scale belongs in one function so it can change. The multi-project layout
 keeps its own `'weight'` mode, described in the concepts below.
 
+In the component it is `width="tasks"` on `<BranchMap layout="centered">` (`lineWidth` sets the
+2 and 18 px). The router reads it as `routeCenteredBranchMap(layout, { width: 'tasks' })`: a lane
+is drawn in pieces (`route.segments`), one per step up, a trunk piece carries its `weight`, and
+the scale is `centeredLineWidth` in `centeredWeights.ts`. A trunk piece into a planned station
+(`trunk.planned`) is drawn at the weight it will carry once the lanes headed for that station land,
+so the planned trunk into 0.20.0 is the heaviest line on the map. A sub-workstream's weight goes
+to its parent lane and, from there, to the trunk once; it is not counted twice. `scene.weights`
+holds the legend range, 0 to `maxWeight`, for the page to draw.
+
 ### Prior art
 
 This is, as far as the survey below found, an interpretation of existing forms and not a new

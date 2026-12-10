@@ -65,6 +65,31 @@
   opacity: 1;
 }
 
+/* Line widths by tasks carried: a lane is drawn in pieces, one per step up, so the pieces end
+   square and meet flush, with no round cap bulging into the thinner one. */
+.branch-map-centered__lane--weighted .branch-map-centered__stroke,
+.branch-map-centered__lane--weighted .branch-map-centered__casing {
+  stroke-linecap: butt;
+}
+
+/* A planned trunk with weights on: a pale band at the width it will carry, dashes down its middle. */
+.branch-map-centered__trunk-band {
+  fill: none;
+  stroke: currentColor;
+  stroke-linecap: butt;
+  opacity: 0.22;
+}
+
+.branch-map-centered__trunk-dashes {
+  fill: none;
+  stroke: currentColor;
+  stroke-linecap: butt;
+}
+
+.branch-map-centered__trunk-planned {
+  transition: opacity 120ms ease;
+}
+
 .branch-map-centered__bar-end {
   stroke: currentColor;
   stroke-width: 2.5;

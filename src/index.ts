@@ -195,6 +195,8 @@ export {
   centeredTaskRuns,
   routeCenteredBranchMap,
   CENTERED_BRANCH_MAP_ROUTE,
+  centeredLineWidth,
+  CENTERED_BRANCH_MAP_WIDTH,
 } from './utils/branchMap'
 export type {
   BranchMapData,
@@ -257,6 +259,9 @@ export type {
   CenteredRunTone,
   CenteredFoldOptions,
   CenteredBranchMapRoutedLane,
+  CenteredBranchMapRoutedSegment,
+  CenteredBranchMapRouteOptions,
+  CenteredBranchMapWeights,
   CenteredBranchMapRoutedTrunk,
   CenteredBranchMapRoutedWait,
   CenteredBranchMapLaneEnd,

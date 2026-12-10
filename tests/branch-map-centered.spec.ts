@@ -140,4 +140,37 @@ test.describe('BranchMap, centered layout', () => {
       })
     }
   })
+
+  // Line widths by tasks carried (width="tasks"): off by default, a choice per graph.
+  test.describe('line weights', () => {
+    test('are off by default: no legend, every lane one piece and one width', async ({ page }) => {
+      await open(page)
+      await expect(page.getByTestId('branch-map-centered-legend')).toHaveCount(0)
+      await expect(map(page).locator('.branch-map-centered__lane--weighted')).toHaveCount(0)
+      await expect(map(page).locator('.branch-map-centered__trunk-planned')).toHaveCount(0)
+    })
+
+    test('draw lanes in pieces, plan the trunk as a band, and say what the widths mean', async ({ page }) => {
+      const errors = await open(page, '&data=subs&width=tasks')
+      await expect(page.getByTestId('branch-map-centered-legend')).toHaveText('Width = tasks carried, 0 to 37')
+      await expect(map(page).locator('.branch-map-centered__lane--weighted').first()).toBeVisible()
+      await expect(map(page).locator('.branch-map-centered__trunk-band').first()).toBeAttached()
+      // The orthogonal lane steps up twice: three pieces under the casing.
+      await expect(map(page).locator('[data-line-id="ortho"] .branch-map-centered__stroke')).toHaveCount(3)
+      await expect(map(page).locator('[data-line-id="bus"] .branch-map-centered__stroke')).toHaveCount(1)
+      expect(errors).toEqual([])
+    })
+
+    for (const dark of [false, true]) {
+      test(`draws the folded map with weights on, ${dark ? 'dark' : 'light'} canvas`, async ({ page }) => {
+        await open(page, `&data=subs&width=tasks${dark ? '&dark=1' : ''}`)
+        await expect(map(page)).toHaveScreenshot(`branch-map-centered-weighted-${dark ? 'dark' : 'light'}.png`)
+      })
+    }
+
+    test('draws all history with weights on', async ({ page }) => {
+      await open(page, '&fold=0&width=tasks')
+      await expect(map(page)).toHaveScreenshot('branch-map-centered-weighted-all-history.png')
+    })
+  })
 })

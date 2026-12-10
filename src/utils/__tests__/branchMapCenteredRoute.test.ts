@@ -506,10 +506,11 @@ describe('routeCenteredBranchMap', () => {
 
     it('keeps the layout in the scene untouched', () => {
       const layout = layoutCenteredBranchMap(sample)
-      const { trunks, routes, waits, ...rest } = routeCenteredBranchMap(layout)
+      const { trunks, routes, waits, weights, ...rest } = routeCenteredBranchMap(layout)
       expect(trunks.length).toBe(layout.trunk.length - 1)
       expect(routes.length).toBe(layout.lanes.length)
       expect(waits.length).toBeGreaterThan(0)
+      expect(weights.mode).toBe('off')
       expect(rest).toEqual(layout)
     })
 

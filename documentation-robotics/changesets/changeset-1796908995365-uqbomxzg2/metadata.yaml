@@ -1,0 +1,14 @@
+id: changeset-1796908995365-uqbomxzg2
+name: extract-c4d9ea5..a328977
+description: "Verification record for 497-weight-branch-map-lines: as built, what changed since main."
+created: 2026-12-10T13:23:15.381Z
+modified: 2026-12-10T13:27:38.228Z
+status: recorded
+baseSnapshot: v2:sha256:72d0802b15ef0d9d0b5798bd42e8a3401f9cd8058fe838668426e84c71cd3cec
+origin:
+  kind: extract
+purpose: verification
+verifies: changeset-1796908927752-lnji5k9ui
+scope:
+  since: origin/main
+  codeCommit: a32897790916760debad46e86b0d4bdafe9e2db3

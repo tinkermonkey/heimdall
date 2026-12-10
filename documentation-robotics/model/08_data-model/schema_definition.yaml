@@ -1089,7 +1089,7 @@ data-model.schemadefinition.centered-branch-map-scene:
   type: schemadefinition
   layer_id: data-model
   name: CenteredBranchMapScene
-  description: "Output of routeCenteredBranchMap: the centered layout plus trunk pieces, a route per lane (points, SVG path, one width, casing, end, tail or bar, crossesNow) and the dashed waits with arrowheads."
+  description: "Output of routeCenteredBranchMap: the centered layout plus trunk pieces (width, weight, planned), a route per lane (points, SVG path, width, casing, weight, segments, nodeWidths, end, tail or bar, crossesNow), the waits, and weights (mode, minWidth, maxWidth, maxWeight: the legend runs 0 to maxWeight)."
   attributes:
     title: CenteredBranchMapScene
     type: object
