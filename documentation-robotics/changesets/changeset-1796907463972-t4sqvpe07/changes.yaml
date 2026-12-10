@@ -1,0 +1,103 @@
+- type: update
+  elementId: application.applicationfunction.centered-branch-map-placement
+  layerName: application
+  before:
+    id: 0e8a8439-0e62-4378-b6c0-f797828377db
+    path: application.applicationfunction.centered-branch-map-placement
+    spec_node_id: application.applicationfunction
+    type: applicationfunction
+    layer_id: application
+    name: Centered Branch Map Placement
+    description: "layoutCenteredBranchMap(): validate (issues, never thrown); the trunk is the stations no line carries, done ones above Now in date order, the rest below by id after what they follow; a fold (chosen by the fold pass, or the caller) starts the trunk at one station under a plate, leaves out the lines it hides (isHiddenByFold) and forks a running line, or one forking from something on a hidden line, from the plate; nodes and edges for the trunk and every lane; rows (shared across lanes); spans, width groups, sides and columns; row heights from the tallest label at its column width. Pure and deterministic, no DOM."
+    source_reference: &a1
+      provenance: extracted
+      locations:
+        - file: src/utils/branchMap/centered.ts
+          symbol: layoutCenteredBranchMap
+    metadata: &a2
+      created_at: 2026-12-09T17:41:51.344Z
+      updated_at: 2026-12-09T17:41:51.344Z
+      version: 1
+  after:
+    id: 0e8a8439-0e62-4378-b6c0-f797828377db
+    path: application.applicationfunction.centered-branch-map-placement
+    spec_node_id: application.applicationfunction
+    type: applicationfunction
+    layer_id: application
+    name: Centered Branch Map Placement
+    description: "layoutCenteredBranchMap(): validate (issues, never thrown); the trunk is the stations no line carries, done ones above Now in date order, the rest below by id after what they follow; a fold (chosen by the fold pass, or the caller) starts the trunk at one station under a plate, leaves out the lines it hides (isHiddenByFold) and forks a running line, or one forking from something on a hidden line, from the plate; nodes and edges for the trunk and every lane; rows (shared across lanes); spans, width groups, sides and columns; row heights from the tallest label at its column width. A lane that forks from a head on another lane is a sub-workstream (lane.parent): it sits one column out from its parent on its side, below the parent's head. Each head carries its own done/total (to the lane's next head) and the lanes that fork from it (node.head). Pure and deterministic, no DOM."
+    source_reference: *a1
+    metadata: *a2
+  timestamp: 2026-12-10T12:57:49.251Z
+  sequenceNumber: 0
+#
+- type: update
+  elementId: application.applicationfunction.centered-branch-map-view
+  layerName: application
+  before:
+    id: 4c1c15cd-7db2-407a-9cdd-420c7ec6024b
+    path: application.applicationfunction.centered-branch-map-view
+    spec_node_id: application.applicationfunction
+    type: applicationfunction
+    layer_id: application
+    name: Centered Branch Map View
+    description: 'CenteredBranchMap in src/components/BranchMapCentered.tsx: BranchMap with layout="centered". Folds history by default (foldCenteredHistory) with a control to show it all, lays out and routes the scene, and draws the now rule, trunk, waits, lanes, plates and task dots at page width with height following content. Reuses the toolbar, selection, hover, tooltips, keyboard and measureText; line width comes from each route''s width; colours from tokens only.'
+    source_reference: &a1
+      provenance: manual
+      locations:
+        - file: src/components/BranchMapCentered.tsx
+          symbol: CenteredBranchMap
+    metadata: &a2
+      created_at: 2026-12-10T02:02:21.317Z
+      updated_at: 2026-12-10T02:02:21.317Z
+      version: 1
+  after:
+    id: 4c1c15cd-7db2-407a-9cdd-420c7ec6024b
+    path: application.applicationfunction.centered-branch-map-view
+    spec_node_id: application.applicationfunction
+    type: applicationfunction
+    layer_id: application
+    name: Centered Branch Map View
+    description: 'CenteredBranchMap in src/components/BranchMapCentered.tsx: BranchMap with layout="centered". Folds history by default (foldCenteredHistory) with a control to show it all, lays out and routes the scene, and draws the now rule, trunk, waits, lanes, plates and task dots at page width with height following content. A head says its own done/total; a sub-workstream''s head says SUB-WORKSTREAM, and a parent head counts its subs ("1 SUB"). Reuses the toolbar, selection, hover, tooltips, keyboard and measureText; line width comes from each route''s width; colours from tokens only.'
+    source_reference: *a1
+    metadata: *a2
+  timestamp: 2026-12-10T12:57:49.265Z
+  sequenceNumber: 1
+#
+- type: update
+  elementId: data-model.schemadefinition.centered-branch-map-layout
+  layerName: data-model
+  before:
+    id: 7d1ebe97-5b7c-463a-aae1-233d6926027c
+    path: data-model.schemadefinition.centered-branch-map-layout
+    spec_node_id: data-model.schemadefinition
+    type: schemadefinition
+    layer_id: data-model
+    name: CenteredBranchMapLayout
+    description: "Output of layoutCenteredBranchMap: positions only. Nodes with row, x, y and a label box, lanes with side, column, width group and row span, edges (trunk, fork, lane, join, wait) for a router, rows, bounds, fold and issues."
+    attributes: &a1
+      title: CenteredBranchMapLayout
+      type: object
+    source_reference: &a2
+      provenance: extracted
+      locations:
+        - file: src/utils/branchMap/types.ts
+          symbol: CenteredBranchMapLayout
+    metadata: &a3
+      created_at: 2026-12-09T17:41:51.344Z
+      updated_at: 2026-12-09T17:41:51.344Z
+      version: 1
+  after:
+    id: 7d1ebe97-5b7c-463a-aae1-233d6926027c
+    path: data-model.schemadefinition.centered-branch-map-layout
+    spec_node_id: data-model.schemadefinition
+    type: schemadefinition
+    layer_id: data-model
+    name: CenteredBranchMapLayout
+    description: "Output of layoutCenteredBranchMap: positions only. Nodes with row, x, y and a label box (a head also its done/total and sub lanes), lanes with side, column, width group, row span and the head they fork from when they are sub-workstreams, edges (trunk, fork, lane, join, wait) for a router, rows, bounds, fold and issues."
+    attributes: *a1
+    source_reference: *a2
+    metadata: *a3
+  timestamp: 2026-12-10T12:57:49.276Z
+  sequenceNumber: 2
+#

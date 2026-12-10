@@ -1069,7 +1069,7 @@ data-model.schemadefinition.centered-branch-map-layout:
   type: schemadefinition
   layer_id: data-model
   name: CenteredBranchMapLayout
-  description: "Output of layoutCenteredBranchMap: positions only. Nodes with row, x, y and a label box, lanes with side, column, width group and row span, edges (trunk, fork, lane, join, wait) for a router, rows, bounds, fold and issues."
+  description: "Output of layoutCenteredBranchMap: positions only. Nodes with row, x, y and a label box (a head also its done/total and sub lanes), lanes with side, column, width group, row span and the head they fork from when they are sub-workstreams, edges (trunk, fork, lane, join, wait) for a router, rows, bounds, fold and issues."
   attributes:
     title: CenteredBranchMapLayout
     type: object

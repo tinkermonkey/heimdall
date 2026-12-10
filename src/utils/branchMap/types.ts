@@ -545,6 +545,16 @@ export interface CenteredBranchMapNode {
   station?: BranchMapStation
   /** The item, for a lane node. */
   item?: BranchMapLineItem
+  /** What a workstream's head counts, for `head`. */
+  head?: CenteredBranchMapHeadInfo
+}
+
+/** What a head says about the workstream it names. */
+export interface CenteredBranchMapHeadInfo {
+  /** Tasks done and total under this head: from it to the lane's next head, or the lane's end. */
+  tasks: readonly [number, number]
+  /** Ids of the lanes that fork from this head: its sub-workstreams. Nested deeper, they count their own. */
+  subs: string[]
 }
 
 /** A lane: one line placed beside the trunk. */
@@ -570,6 +580,11 @@ export interface CenteredBranchMapLane {
   from: string | null
   /** Node id it ends at; `null` for an open end. */
   to: string | null
+  /**
+   * Id of the head it forks from, when that head is on another lane: the lane is a sub-workstream
+   * of that head's workstream. A fork from a task, a station, the trunk or Now leaves it `null`.
+   */
+  parent: string | null
   /** Its own nodes, first to last. */
   nodes: string[]
 }

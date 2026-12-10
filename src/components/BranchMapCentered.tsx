@@ -737,7 +737,15 @@ export const CenteredBranchMap = React.forwardRef<HTMLDivElement, BranchMapCente
                     const x = anchor === 'end' ? n.box.x + n.box.width : n.box.x
                     if (n.kind === 'head') {
                       const lh = CENTERED_BRANCH_MAP_TEXT.head.lineHeight
-                      const c = index.counts.get(lane.id)
+                      const info = n.head
+                      const isSub = lane.parent !== null && lane.nodes[0] === n.id
+                      const meta = [
+                        isSub ? 'SUB-WORKSTREAM' : '',
+                        info && info.tasks[1] > 0 ? `${info.tasks[0]}/${info.tasks[1]} done` : isSub ? '' : lane.line.status.replace('-', ' '),
+                        info && info.subs.length ? plural(info.subs.length, 'SUB', 'SUBS') : '',
+                      ]
+                        .filter(Boolean)
+                        .join(' · ')
                       const top = n.y - (lines.length * lh + 16) / 2
                       return (
                         <g
@@ -745,6 +753,7 @@ export const CenteredBranchMap = React.forwardRef<HTMLDivElement, BranchMapCente
                           className={`branch-map-centered__head branch-map-centered__lane--${lane.line.status}${dim(lane.id)}`}
                           style={{ color }}
                           data-head-id={n.id}
+                          data-sub-workstream={isSub ? '' : undefined}
                           onClick={pick(lane.id)}
                           {...hoverProps(lane.id)}
                         >
@@ -753,7 +762,7 @@ export const CenteredBranchMap = React.forwardRef<HTMLDivElement, BranchMapCente
                             <Runs lines={lines} x={x} top={top} lineHeight={lh} anchor={anchor} />
                           </text>
                           <text className="branch-map-centered__meta branch-map-centered__label" x={r1(x)} y={r1(top + lines.length * lh + 8)} dominantBaseline="central" textAnchor={anchor}>
-                            {c && c.total > 0 ? `${c.done}/${c.total} done` : lane.line.status.replace('-', ' ')}
+                            {meta}
                           </text>
                         </g>
                       )

@@ -1,0 +1,15 @@
+id: changeset-1796907463972-t4sqvpe07
+name: sub-workstream-lanes-498
+description: |-
+  Draw a sub-workstream as a lane off its parent (#498). A lane that forks from a head on another lane is a sub-workstream: the layout records its parent head and each head's own done/total and sub lanes; the view's head says SUB-WORKSTREAM and the parent head counts its subs.
+
+  **In scope:** `application.applicationfunction.centered-branch-map-placement`, `application.applicationfunction.centered-branch-map-view`, `data-model.schemadefinition.centered-branch-map-layout`.
+
+  **Done when:** the descriptions say so and verify against the build.
+created: 2026-12-10T12:57:43.989Z
+modified: 2026-12-10T12:58:22.114Z
+status: committed
+baseSnapshot: v2:sha256:2316a3b209e2f74668ecf86a843c9aa9fe6fca64aecba910704b2bbaae51ffa7
+origin:
+  kind: plan
+purpose: plan

@@ -10,7 +10,7 @@ import {
   type CenteredBranchMapLayout,
   type CenteredBranchMapScene,
 } from '../branchMap'
-import { branchMapCenteredFold, branchMapCenteredSample } from '../../test-pages/fixtures/branchMapCenteredSample'
+import { branchMapCenteredFold, branchMapCenteredSample, branchMapCenteredSubSample } from '../../test-pages/fixtures/branchMapCenteredSample'
 
 // ---- small builders --------------------------------------------------------------------------
 
@@ -296,6 +296,46 @@ describe('routeCenteredBranchMap', () => {
       expect(sub.end).toBe('join')
       expect(sub.to).toBe('p2')
       expect(orthogonal(sub.points)).toBe(true)
+    })
+  })
+
+  describe('sub-workstreams', () => {
+    const s = scene(branchMapCenteredSubSample)
+    const bus = route(s, 'bus')
+    const gap = s.options.rowGap
+
+    it('forks in the row gap below the parent’s head, one column out from the parent', () => {
+      const h = node(s, 'ortho-h3')
+      const row = s.rows[h.row]
+      expect(bus.points[0]).toEqual({ x: h.x, y: row.y + row.height + gap / 2 })
+      expect(bus.points[1].x).toBe(s.lanes.find((l) => l.id === 'bus')!.x)
+      expect(bus.points[1].x).toBeGreaterThan(h.x)
+    })
+
+    it('rejoins in the row gap above the parent station it delivers into, and keeps clear of the lane’s dots', () => {
+      const grid = node(s, 'm-grid')
+      const row = s.rows[grid.row]
+      expect(bus.end).toBe('join')
+      expect(bus.to).toBe('m-grid')
+      expect(bus.points.at(-1)).toEqual({ x: grid.x, y: row.y - gap / 2 })
+      expect(orthogonal(bus.points)).toBe(true)
+    })
+
+    it('draws a sub-workstream nested deeper the same way', () => {
+      const d = data({
+        ...spine(),
+        lines: [
+          line('a', 'now', 'release', [head('ah'), task('a1'), task('a2')]),
+          line('b', 'ah', 'a2', [head('bh'), task('b1'), task('b2')]),
+          line('c', 'bh', 'b2', [head('ch'), task('c1')]),
+        ],
+      })
+      const t = scene(d)
+      expect(orthogonal(route(t, 'c').points)).toBe(true)
+      const col = (id: string) => t.lanes.find((l) => l.id === id)!.column
+      expect([col('a'), col('b'), col('c')]).toEqual([0, 1, 2])
+      expect(route(t, 'c').points[0].y).toBeGreaterThan(node(t, 'bh').y)
+      expect(route(t, 'c').points.at(-1)!.y).toBeLessThan(node(t, 'b2').y)
     })
   })
 
