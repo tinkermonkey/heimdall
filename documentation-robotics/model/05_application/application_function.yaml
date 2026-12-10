@@ -1307,7 +1307,7 @@ application.applicationfunction.centered-branch-map-placement:
   type: applicationfunction
   layer_id: application
   name: Centered Branch Map Placement
-  description: "layoutCenteredBranchMap(): validate (issues, never thrown); the trunk is the stations no line carries, done ones above Now in date order, the rest below by id after what they follow; a fold (chosen by the fold pass, or the caller) starts the trunk at one station under a plate, leaves out the lines it hides (isHiddenByFold) and forks a running line, or one forking from something on a hidden line, from the plate; nodes and edges for the trunk and every lane; rows (shared across lanes); spans, width groups, sides and columns; row heights from the tallest label at its column width. Pure and deterministic, no DOM."
+  description: "layoutCenteredBranchMap(): validate (issues, never thrown); the trunk is the stations no line carries, done ones above Now in date order, the rest below by id after what they follow; a fold (chosen by the fold pass, or the caller) starts the trunk at one station under a plate, leaves out the lines it hides (isHiddenByFold) and forks a running line, or one forking from something on a hidden line, from the plate; nodes and edges for the trunk and every lane; rows (shared across lanes); spans, width groups, sides and columns; row heights from the tallest label at its column width. A lane that forks from a head on another lane is a sub-workstream (lane.parent): it sits one column out from its parent on its side, below the parent's head. Each head carries its own done/total (to the lane's next head) and the lanes that fork from it (node.head). Pure and deterministic, no DOM."
   source_reference:
     provenance: extracted
     locations:
@@ -1392,7 +1392,7 @@ application.applicationfunction.centered-branch-map-view:
   type: applicationfunction
   layer_id: application
   name: Centered Branch Map View
-  description: 'CenteredBranchMap in src/components/BranchMapCentered.tsx: BranchMap with layout="centered". Folds history by default (foldCenteredHistory) with a control to show it all, lays out and routes the scene, and draws the now rule, trunk, waits, lanes, plates and task dots at page width with height following content. Reuses the toolbar, selection, hover, tooltips, keyboard and measureText; line width comes from each route''s width; colours from tokens only.'
+  description: 'CenteredBranchMap in src/components/BranchMapCentered.tsx: BranchMap with layout="centered". Folds history by default (foldCenteredHistory) with a control to show it all, lays out and routes the scene, and draws the now rule, trunk, waits, lanes, plates and task dots at page width with height following content. A head says its own done/total; a sub-workstream''s head says SUB-WORKSTREAM, and a parent head counts its subs ("1 SUB"). Reuses the toolbar, selection, hover, tooltips, keyboard and measureText; line width comes from each route''s width; colours from tokens only.'
   source_reference:
     provenance: manual
     locations:
