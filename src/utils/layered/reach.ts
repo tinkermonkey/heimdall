@@ -30,7 +30,8 @@ export function computeReach(
   origin: string | readonly string[] | null | undefined,
   options: ReachOptions = {},
 ): ReachResult {
-  if (origin == null || typeof origin === 'string') return reachFrom(index, origin, options)
+  if (origin == null) return reachFrom(index, null, options)
+  if (typeof origin === 'string') return reachFrom(index, origin, options)
   const results: ReachResult[] = []
   for (const id of new Set(origin)) {
     const r = reachFrom(index, id, options)

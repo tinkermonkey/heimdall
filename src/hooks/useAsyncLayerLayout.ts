@@ -79,7 +79,7 @@ export function useAsyncLayerLayout(
   if (!enabled) return { layout: null, pending: false }
   const current = landed?.request === request ? landed : null
   if (current && 'error' in current) throw current.error
-  if (current) return { layout: current.result, pending: false }
+  if (current && 'result' in current) return { layout: current.result, pending: false }
   const stale = landed && 'result' in landed ? landed.result : null
   return { layout: stale, pending: true }
 }
