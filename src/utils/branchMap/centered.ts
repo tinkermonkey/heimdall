@@ -23,6 +23,7 @@
  */
 import { orderCenteredLanes, assignCenteredColumns, type ColumnLane } from './centeredColumns'
 import { placeCenteredRows } from './centeredRows'
+import { CENTERED_BRANCH_MAP_TEXT, centeredTaskRuns, wrapCenteredRuns } from './centeredText'
 import type {
   BranchMapData,
   BranchMapIssue,
@@ -48,14 +49,6 @@ export const CENTERED_BRANCH_MAP_DEFAULTS: Readonly<Omit<CenteredBranchMapResolv
   trunkHalfWidth: 128,
   maxColumnWidth: 300,
   rowGap: 6,
-}
-
-/** The type sizes labels are measured at, so a view that draws them can measure alike. */
-export const CENTERED_BRANCH_MAP_TEXT: Readonly<Record<CenteredBranchMapTextRole, { size: number; lineHeight: number; maxLines: number }>> = {
-  plate: { size: 13, lineHeight: 18, maxLines: 2 },
-  station: { size: 12.5, lineHeight: 17, maxLines: 2 },
-  head: { size: 12, lineHeight: 16, maxLines: 2 },
-  task: { size: 11.5, lineHeight: 15, maxLines: 4 },
 }
 
 /** Fixed plate sizes: Now is narrow and short, a fold plate is a fixed height. */
@@ -84,12 +77,9 @@ export function resolveCenteredBranchMapOptions(options: CenteredBranchMapOption
 
 /** A task's one-line text: label, meta, steps, next and what it waits on. */
 export function centeredTaskText(item: Extract<BranchMapLineItem, { kind: 'task' }>): string {
-  const parts = [item.label]
-  if (item.meta) parts.push(item.meta)
-  if (item.steps) parts.push(`${item.steps[0]}/${item.steps[1]}`)
-  if (item.next) parts.push('NEXT')
-  if (item.waits) parts.push(`waits for ${item.waits}`)
-  return parts.join('  ')
+  return centeredTaskRuns(item)
+    .map((r) => r.text)
+    .join('  ')
 }
 
 interface Draft {
@@ -336,20 +326,18 @@ export function layoutCenteredBranchMap(data: BranchMapData, rawOptions: Centere
   const laneById = new Map(lanes.map((l) => [l.id, l]))
 
   // ---- 5. heights and positions -------------------------------------------------------------
-  const textLines = (text: string, width: number, role: CenteredBranchMapTextRole) => {
-    const t = CENTERED_BRANCH_MAP_TEXT[role]
-    const w = measure ? measure(text, role) : text.length * t.size * 0.5
-    return Math.min(t.maxLines, Math.max(1, Math.ceil(w / Math.max(MIN_TEXT_WIDTH, width))))
-  }
+  // The lines the view draws: it breaks the same text with the same function.
+  const textLines = (d: Draft, width: number, role: CenteredBranchMapTextRole) =>
+    wrapCenteredRuns(d.item?.kind === 'task' ? centeredTaskRuns(d.item) : [{ text: d.text, tone: 'label' }], width, role, measure).length
   const heightOf = (d: Draft): number => {
     const t = CENTERED_BRANCH_MAP_TEXT
     if (d.kind === 'now') return CENTERED_BRANCH_MAP_PLATE.nowHeight
     if (d.kind === 'fold') return CENTERED_BRANCH_MAP_PLATE.foldHeight
-    if (d.lane === null) return 14 + textLines(d.text, options.plateWidth - 52, 'plate') * t.plate.lineHeight + 15 + 10
+    if (d.lane === null) return 14 + textLines(d, options.plateWidth - 52, 'plate') * t.plate.lineHeight + 15 + 10
     const width = laneById.get(d.lane)!.textWidth
-    if (d.kind === 'head') return Math.max(22, textLines(d.text, width, 'head') * t.head.lineHeight + 16 + 4)
-    if (d.kind === 'task') return Math.max(20, textLines(d.text, width, 'task') * t.task.lineHeight + 6)
-    return textLines(d.text, width, 'station') * t.station.lineHeight + 18 + 8
+    if (d.kind === 'head') return Math.max(22, textLines(d, width, 'head') * t.head.lineHeight + 16 + 4)
+    if (d.kind === 'task') return Math.max(20, textLines(d, width, 'task') * t.task.lineHeight + 6)
+    return textLines(d, width, 'station') * t.station.lineHeight + 18 + 8
   }
   const heights = new Map(drafts.map((d) => [d.id, heightOf(d)]))
   const rowHeight = new Array<number>(lastRow + 1).fill(12) // an empty row is a small gap

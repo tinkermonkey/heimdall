@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import { BranchMap, SegmentedControl } from '@tinkermonkey/heimdall-ui'
 import { branchMapSample, BRANCH_MAP_SAMPLE_GROUPS } from '@/test-pages/fixtures/branchMapSample'
+import { branchMapCenteredSample } from '@/test-pages/fixtures/branchMapCenteredSample'
 import { PageHeader, ShowcaseSection, PropsTable, PropRow } from '../components/ShowcaseSection'
 
 const fg1 = 'rgb(var(--canvas-fg-1))'
@@ -41,6 +42,28 @@ const [expanded, setExpanded] = useState<string[]>([])
   maxLanes={8}
   width="off"                       // or 'weight'
 />`
+
+const CENTERED_CODE = `// One project: stations on the trunk, lines as lanes, tasks as items on a line.
+const data: BranchMapData = {
+  groups: [{ id: 'atlas', label: 'Atlas' }],
+  stations: [
+    { id: 'beta', group: 'atlas', label: 'Public beta', kind: 'stop', status: 'done', date: '2026-11-20', progress: [5, 5] },
+    { id: 'ga', group: 'atlas', label: 'General availability', kind: 'stop', status: 'active', progress: [1, 4], after: ['beta'] },
+  ],
+  lines: [
+    {
+      id: 'docs', group: 'atlas', label: 'Operator docs', from: 'now', to: 'ga', status: 'active',
+      items: [
+        { kind: 'head', id: 'docs-h', label: 'Operator docs', status: 'active' },
+        { kind: 'task', id: 'docs-1', label: 'Write the upgrade guide', status: 'open', next: true, meta: '#41' },
+      ],
+    },
+  ],
+  now: { id: 'now' },
+}
+
+// Fitted to the page width, folded history unless asked for; memoize data and layoutOptions.
+<BranchMap layout="centered" data={data} selectedId={selected} onSelect={(id) => setSelected(id)} />`
 
 const HEADLESS_CODE = `import { layoutBranchMap, routeBranchMap, branchMapScene } from '@tinkermonkey/heimdall-ui'
 
@@ -96,6 +119,8 @@ export function BranchMapShowcase() {
 
       <BranchMapDemo />
 
+      <CenteredDemo />
+
       <ShowcaseSection
         label="Where the idea comes from"
         description="The branch map combines three established forms; it interprets them rather than inventing a new one."
@@ -142,6 +167,7 @@ export function BranchMapShowcase() {
           <PropRow name="maxLanes" type="number" def="8" description="Branch lanes per group before lines bundle." />
           <PropRow name="width" type="'off' | 'weight'" def="'off'" description="'weight' widens lines and the trunk by the square root of weight." />
           <PropRow name="maxLabelWidth" type="number" def="180" description="Labels wrap to two lines at this width, then end with an ellipsis." />
+          <PropRow name="layout" type="'columns' | 'centered'" def="'columns'" description="'centered' draws one project down the middle of the page (see the centered layout above): foldHistory, defaultFoldHistory, onFoldHistoryChange, layoutOptions, and autoHeight on by default. Its callbacks get a BranchMapCenteredItem: a node (station or task) or a lane." />
           <PropRow name="rowGap, rankGap, laneGap, groupGap, minBranchRanks" type="number" description="Spacing. laneGap defaults to 24." />
           <PropRow name="measureText" type="(text, role) => number" description="Label width in px. Unset: measured with a canvas in the map's fonts." />
           <PropRow name="initialView" type="'top' | 'start' | 'fit'" def="'top'" description="Where the view opens. 'start' scrolls to the start markers; 'fit' fits the whole map in the view (never past 1:1) and fits again when the set of groups changes. 'top' and 'start' are read at mount." />
@@ -169,6 +195,42 @@ export function BranchMapShowcase() {
         <Code>{ADAPTER_CODE}</Code>
       </ShowcaseSection>
     </div>
+  )
+}
+
+function CenteredDemo() {
+  const [selected, setSelected] = useState<string | null>(null)
+  const [folded, setFolded] = useState(true)
+
+  return (
+    <ShowcaseSection
+      label="Centered layout"
+      description={'layout="centered" draws one project down the middle of the page: milestones and decisions as plates on the trunk, workstreams as lanes either side carrying their tasks, Now as an amber tag with what has landed above it and what is in play below, and dashed routes where one piece of work waits on another. It fits the width of the page and takes the height of its content, so the page scrolls and the map needs no pan or zoom. History before the last landed station is folded into one plate; the control at the top shows all of it. The sample is Heimdall\'s own project, drawn from the House data of 2026-12-09.'}
+    >
+      <div style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: 16, marginBottom: 10 }}>
+        <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
+          <Eyebrow>History</Eyebrow>
+          <SegmentedControl
+            aria-label="History"
+            value={folded ? 'folded' : 'all'}
+            onChange={(v) => setFolded(v === 'folded')}
+            options={[{ value: 'folded', label: 'Folded' }, { value: 'all', label: 'All' }]}
+          />
+        </div>
+        <span style={{ fontFamily: mono, fontSize: 11, color: fg3 }}>{selected ? `selected ${selected}` : 'nothing selected'}</span>
+      </div>
+      <div style={{ border: `1px solid ${border}`, borderRadius: 8, overflow: 'hidden' }}>
+        <BranchMap
+          layout="centered"
+          data={branchMapCenteredSample}
+          foldHistory={folded}
+          onFoldHistoryChange={setFolded}
+          selectedId={selected}
+          onSelect={(id: string | null) => setSelected(id)}
+        />
+      </div>
+      <Code>{CENTERED_CODE}</Code>
+    </ShowcaseSection>
   )
 }
 

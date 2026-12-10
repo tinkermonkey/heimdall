@@ -1,0 +1,357 @@
+/* BranchMap, centered layout: one project, trunk down the middle, lanes beside it. The root, toolbar,
+   tooltip and selection classes are BranchMap.css's. Project colour comes in as `color` (a
+   --graph-layer-<n> token) on each item, so glyphs draw with currentColor. */
+
+/* ---- Trunk, lanes, waits -------------------------------------------------------------------- */
+
+.branch-map-centered__trunk {
+  fill: none;
+  stroke: currentColor;
+  stroke-linecap: butt;
+  transition: opacity 120ms ease;
+}
+
+.branch-map-centered__lane,
+.branch-map-centered__node,
+.branch-map-centered__head,
+.branch-map-centered__plate,
+.branch-map-centered__fold,
+.branch-map-centered__wait {
+  transition: opacity 120ms ease;
+}
+
+.branch-map-centered__lane {
+  cursor: pointer;
+  outline: none;
+}
+
+.branch-map-centered__casing {
+  fill: none;
+  stroke: rgb(var(--canvas-bg));
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.branch-map-centered__stroke,
+.branch-map-centered__tail {
+  fill: none;
+  stroke: currentColor;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.branch-map-centered__lane--done .branch-map-centered__stroke {
+  opacity: 0.6;
+}
+
+.branch-map-centered__lane--dropped .branch-map-centered__stroke {
+  opacity: 0.7;
+}
+
+.branch-map-centered__lane--set-aside .branch-map-centered__stroke {
+  stroke: rgb(var(--canvas-fg-4));
+  stroke-dasharray: 1 4;
+}
+
+.branch-map-centered__lane--dashed .branch-map-centered__stroke {
+  stroke-dasharray: 7 4;
+}
+
+.branch-map-centered__lane--dotted .branch-map-centered__stroke {
+  stroke-dasharray: 1 4;
+}
+
+.branch-map-centered__lane--selected .branch-map-centered__stroke {
+  opacity: 1;
+}
+
+.branch-map-centered__bar-end {
+  stroke: currentColor;
+  stroke-width: 2.5;
+  stroke-linecap: butt;
+}
+
+.branch-map-centered__lane:focus-visible .branch-map__line-hit {
+  stroke: rgb(var(--accent-primary) / 0.18);
+}
+
+.branch-map-centered__wait path {
+  fill: none;
+  stroke: rgb(var(--status-amber));
+  stroke-dasharray: 4 3;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  pointer-events: none;
+}
+
+.branch-map-centered__wait .branch-map-centered__wait-arrow {
+  stroke-dasharray: none;
+}
+
+/* ---- Now ------------------------------------------------------------------------------------ */
+
+.branch-map-centered__now-rule line {
+  stroke: rgb(var(--canvas-border-strong));
+  stroke-width: 1;
+  stroke-dasharray: 2 4;
+}
+
+.branch-map-centered__now-rule text {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  fill: rgb(var(--canvas-fg-3));
+  stroke: rgb(var(--canvas-bg));
+  stroke-width: 3px;
+  paint-order: stroke;
+}
+
+.branch-map-centered__now rect {
+  fill: rgb(var(--accent-primary));
+}
+
+.branch-map-centered__now text {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  fill: rgb(var(--accent-primary-ink));
+}
+
+/* ---- Plates --------------------------------------------------------------------------------- */
+
+.branch-map-centered__plate {
+  cursor: pointer;
+  outline: none;
+}
+
+.branch-map-centered__plate-box {
+  fill: rgb(var(--canvas-bg));
+  stroke: rgb(var(--canvas-border-strong));
+  stroke-width: 1;
+}
+
+/* A decided decision gets the faint fill. */
+.branch-map-centered__plate-tint {
+  fill: currentColor;
+  opacity: 0.08;
+}
+
+/* The active one gets the project's colour on its border. */
+.branch-map-centered__plate--active .branch-map-centered__plate-box {
+  stroke: currentColor;
+  stroke-width: 2;
+}
+
+.branch-map-centered__plate--planned .branch-map-centered__plate-box {
+  stroke-dasharray: 4 3;
+}
+
+.branch-map-centered__plate-hover {
+  fill: rgb(var(--canvas-fg-1) / 0.06);
+  pointer-events: none;
+}
+
+.branch-map-centered__plate-ring {
+  fill: none;
+  stroke: rgb(var(--accent-primary));
+  stroke-width: 1.5;
+  pointer-events: none;
+}
+
+.branch-map-centered__plate:focus-visible .branch-map-centered__plate-box {
+  stroke: rgb(var(--accent-primary));
+  stroke-width: 2;
+}
+
+.branch-map-centered__plate-name {
+  font-size: 13px;
+  font-weight: 600;
+  fill: rgb(var(--canvas-fg-1));
+}
+
+.branch-map-centered__plate--done .branch-map-centered__plate-name {
+  fill: rgb(var(--canvas-fg-2));
+}
+
+.branch-map-centered__meta {
+  font-family: var(--font-mono);
+  font-size: 9.5px;
+  letter-spacing: 0.04em;
+  fill: rgb(var(--canvas-fg-3));
+}
+
+.branch-map-centered__bar-track {
+  fill: currentColor;
+  opacity: 0.15;
+}
+
+.branch-map-centered__bar {
+  fill: currentColor;
+}
+
+/* ---- Fold ----------------------------------------------------------------------------------- */
+
+.branch-map-centered__fold rect {
+  fill: rgb(var(--canvas-bg-2));
+  stroke: currentColor;
+  stroke-width: 1;
+  stroke-dasharray: 4 3;
+}
+
+.branch-map-centered__fold-label {
+  font-size: 12.5px;
+  font-weight: 600;
+  fill: rgb(var(--canvas-fg-2));
+}
+
+.branch-map-centered__fold-control {
+  cursor: pointer;
+  outline: none;
+}
+
+.branch-map-centered__fold-control rect {
+  fill: rgb(var(--canvas-bg));
+  stroke: rgb(var(--canvas-border-strong));
+}
+
+.branch-map-centered__fold-control text {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  fill: rgb(var(--accent-primary-deep));
+}
+
+body.dark-canvas .branch-map-centered__fold-control text {
+  fill: rgb(var(--accent-primary));
+}
+
+.branch-map-centered__fold-control:hover rect {
+  fill: rgb(var(--canvas-bg-2));
+}
+
+.branch-map-centered__fold-control:focus-visible rect {
+  stroke: rgb(var(--accent-primary));
+  stroke-width: 2;
+}
+
+/* ---- Dots and labels ------------------------------------------------------------------------ */
+
+.branch-map-centered__node {
+  cursor: pointer;
+  outline: none;
+}
+
+.branch-map-centered__node:focus-visible .branch-map__focus {
+  stroke: rgb(var(--accent-primary) / 0.18);
+}
+
+.branch-map-centered__hit {
+  fill: transparent;
+  stroke: none;
+}
+
+.branch-map-centered__dot {
+  fill: rgb(var(--canvas-bg));
+  stroke: currentColor;
+  stroke-width: 2.25;
+  pointer-events: none;
+}
+
+.branch-map-centered__dot--done {
+  fill: currentColor;
+}
+
+.branch-map-centered__dot--planned {
+  stroke-dasharray: 2.5 2;
+}
+
+.branch-map-centered__dot--set-aside,
+.branch-map-centered__dot--dropped {
+  stroke: rgb(var(--canvas-fg-4));
+}
+
+/* The one to pick up next is amber; a task that waits has an amber ring. */
+.branch-map-centered__dot--next {
+  fill: rgb(var(--accent-primary));
+  stroke: rgb(var(--accent-primary-deep));
+}
+
+.branch-map-centered__dot--waiting {
+  stroke: rgb(var(--status-amber));
+  stroke-width: 2.75;
+}
+
+.branch-map-centered__head-mark {
+  fill: currentColor;
+}
+
+.branch-map-centered__head {
+  cursor: pointer;
+}
+
+.branch-map-centered__label {
+  stroke: rgb(var(--canvas-bg));
+  stroke-width: 3px;
+  stroke-linejoin: round;
+  paint-order: stroke;
+  white-space: pre;
+}
+
+.branch-map-centered__label--head {
+  font-size: 12px;
+  font-weight: 600;
+  fill: rgb(var(--canvas-fg-1));
+}
+
+.branch-map-centered__label--station {
+  font-size: 12.5px;
+  font-weight: 500;
+  fill: rgb(var(--canvas-fg-1));
+}
+
+.branch-map-centered__label--task {
+  font-size: 11.5px;
+  fill: rgb(var(--canvas-fg-1));
+}
+
+.branch-map-centered__node--done .branch-map-centered__label {
+  fill: rgb(var(--canvas-fg-3));
+}
+
+.branch-map-centered__label.branch-map-centered__meta {
+  fill: rgb(var(--canvas-fg-3));
+}
+
+.branch-map-centered__label--selected {
+  fill: rgb(var(--accent-primary-deep));
+  font-weight: 600;
+}
+
+body.dark-canvas .branch-map-centered__label--selected {
+  fill: rgb(var(--accent-primary));
+}
+
+.branch-map-centered__tone-meta {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  fill: rgb(var(--canvas-fg-3));
+}
+
+.branch-map-centered__tone-next {
+  font-family: var(--font-mono);
+  font-size: 9.5px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  fill: rgb(var(--accent-primary-deep));
+}
+
+body.dark-canvas .branch-map-centered__tone-next {
+  fill: rgb(var(--accent-primary));
+}
+
+.branch-map-centered__tone-wait {
+  fill: rgb(var(--status-amber));
+}
