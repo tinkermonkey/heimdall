@@ -589,3 +589,34 @@ export const branchMapCenteredFold: BranchMapFold = {
   from: 'm-compound',
   summary: { stops: 11, decisions: 5, lines: 21, tasks: 36 },
 }
+
+/**
+ * The same project with an illustrative sub-workstream (not in House yet): the bus groups tasks
+ * (#443, #398) split out of the grid workstream. It forks from the grid head, runs one column out
+ * and rejoins above the station the grid delivers into; the grid head counts it as 1 SUB.
+ */
+export const branchMapCenteredSubSample: BranchMapData = {
+  ...branchMapCenteredSample,
+  lines: [
+    ...branchMapCenteredSample.lines.map((l) => {
+      if (l.id === 'organic') return { ...l, column: 2 }
+      if (l.id !== 'ortho') return l
+      return { ...l, items: (l.items ?? []).filter((i) => i.id !== 'ortho-t4' && i.id !== 'ortho-t5') }
+    }),
+    {
+      id: 'bus',
+      group: 'heimdall',
+      label: 'Declared bus groups',
+      from: 'ortho-h3',
+      to: 'm-grid',
+      status: 'active',
+      items: [
+        { kind: 'head', id: 'bus-h0', label: 'Declared bus groups', status: 'active' },
+        { kind: 'task', id: 'bus-t1', label: 'Add declared bus groups to the orthogonal engine', status: 'open', meta: '#443' },
+        { kind: 'task', id: 'bus-t2', label: 'Decide and build the edge-label rule on bus trunks', status: 'open', meta: '#398', waits: '#443', after: ['bus-t1'] },
+      ],
+      side: 'right',
+      column: 1,
+    },
+  ],
+}

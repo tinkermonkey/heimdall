@@ -115,4 +115,29 @@ test.describe('BranchMap, centered layout', () => {
     await open(page, '&select=r-0190')
     await expect(map(page)).toHaveScreenshot('branch-map-centered-selected.png')
   })
+
+  test.describe('sub-workstreams', () => {
+    test('a sub-workstream says so in its head, and its parent counts it', async ({ page }) => {
+      const errors = await open(page, '&data=subs')
+      const sub = map(page).locator('[data-head-id="bus-h0"]')
+      await expect(sub).toHaveAttribute('data-sub-workstream', '')
+      await expect(sub).toContainText('SUB-WORKSTREAM · 0/2 done')
+      await expect(map(page).locator('[data-head-id="ortho-h3"]')).toContainText('0/1 done · 1 SUB')
+      await expect(map(page).locator('[data-head-id="ortho-h0"]')).not.toContainText('SUB')
+      expect(errors).toEqual([])
+    })
+
+    test('clicking its head selects the sub-workstream’s line', async ({ page }) => {
+      await open(page, '&data=subs')
+      await map(page).locator('[data-head-id="bus-h0"] text').first().click()
+      await expect(selection(page)).toHaveText('selected bus')
+    })
+
+    for (const dark of [false, true]) {
+      test(`draws a sub-workstream off its parent lane, ${dark ? 'dark' : 'light'} canvas`, async ({ page }) => {
+        await open(page, `&data=subs${dark ? '&dark=1' : ''}`)
+        await expect(map(page)).toHaveScreenshot(`branch-map-centered-sub-workstream-${dark ? 'dark' : 'light'}.png`)
+      })
+    }
+  })
 })

@@ -1,11 +1,11 @@
 import { useEffect, useMemo, useState } from 'react'
 import { BranchMap, type BranchMapCenteredItem } from '../../components/BranchMap'
-import { branchMapCenteredSample } from '../fixtures/branchMapCenteredSample'
+import { branchMapCenteredSample, branchMapCenteredSubSample } from '../fixtures/branchMapCenteredSample'
 import './BranchMapCenteredTestPage.css'
 
 // The centered branch map on Heimdall's own project (fixtures/branchMapCenteredSample.ts), in a page
 // that scrolls: the map fits the page width and takes its content height.
-//   ?example=branch-map-centered&fold=0|1&select=<id>&dark=1&autoheight=0|1
+//   ?example=branch-map-centered&fold=0|1&select=<id>&dark=1&autoheight=0|1&data=subs
 const params = new URLSearchParams(window.location.search)
 
 const nameOf = (item: BranchMapCenteredItem) => (item.kind === 'lane' ? item.lane.line.label : (item.node.station?.label ?? item.node.text))
@@ -21,7 +21,8 @@ export default function BranchMapCenteredTestPage() {
     return () => document.body.classList.remove('dark-canvas')
   }, [dark])
 
-  const data = useMemo(() => ({ ...branchMapCenteredSample, fold: undefined }), [])
+  const subs = params.get('data') === 'subs'
+  const data = useMemo(() => ({ ...(subs ? branchMapCenteredSubSample : branchMapCenteredSample), fold: undefined }), [subs])
 
   return (
     <div className={`bmcen${autoHeight ? '' : ' bmcen--fill'}`}>

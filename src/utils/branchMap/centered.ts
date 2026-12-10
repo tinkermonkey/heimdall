@@ -31,6 +31,7 @@ import type {
   BranchMapLineItem,
   BranchMapStation,
   CenteredBranchMapEdge,
+  CenteredBranchMapHeadInfo,
   CenteredBranchMapLane,
   CenteredBranchMapLayout,
   CenteredBranchMapNode,
@@ -320,10 +321,27 @@ export function layoutCenteredBranchMap(data: BranchMapData, rawOptions: Centere
       toRow: span.toRow,
       from: attach.get(span.id) ?? null,
       to: toId !== null && draft.get(toId)!.lane !== span.id ? toId : null,
+      parent: null,
       nodes: mine,
     }
   })
   const laneById = new Map(lanes.map((l) => [l.id, l]))
+
+  // Heads: the tasks done of total under each (up to the lane's next head), and the lanes that fork from it.
+  const heads = new Map<string, CenteredBranchMapHeadInfo>()
+  for (const l of lanes) {
+    let current: CenteredBranchMapHeadInfo | undefined
+    for (const item of itemsOf.get(l.id)!) {
+      if (item.kind === 'head') heads.set(item.id, (current = { tasks: [0, 0], subs: [] }))
+      else if (item.kind === 'task' && current) current.tasks = [current.tasks[0] + (item.status === 'done' ? 1 : 0), current.tasks[1] + 1]
+    }
+  }
+  for (const l of lanes) {
+    const from = l.from === null ? undefined : draft.get(l.from)
+    if (from?.kind !== 'head' || from.lane === l.id) continue
+    l.parent = from.id
+    heads.get(from.id)!.subs.push(l.id)
+  }
 
   // ---- 5. heights and positions -------------------------------------------------------------
   // The lines the view draws: it breaks the same text with the same function.
@@ -355,7 +373,7 @@ export function layoutCenteredBranchMap(data: BranchMapData, rawOptions: Centere
     const h = heights.get(d.id)!
     const lane = d.lane === null ? null : laneById.get(d.lane)!
     const base = { id: d.id, kind: d.kind, row, y: cy, lane: d.lane, onTrunk: lane === null, text: d.text }
-    const extra = { ...(d.station ? { station: d.station } : {}), ...(d.item ? { item: d.item } : {}) }
+    const extra = { ...(d.station ? { station: d.station } : {}), ...(d.item ? { item: d.item } : {}), ...(heads.has(d.id) ? { head: heads.get(d.id) } : {}) }
     if (lane === null) {
       const w = d.kind === 'now' ? CENTERED_BRANCH_MAP_PLATE.nowWidth : options.plateWidth
       return { ...base, x: cx, box: { x: cx - w / 2, y: cy - h / 2, width: w, height: h }, anchor: 'middle' as const, ...extra }

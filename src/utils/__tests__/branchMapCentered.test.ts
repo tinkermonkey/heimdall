@@ -11,7 +11,7 @@ import {
 } from '../branchMap'
 import { assignCenteredColumns } from '../branchMap/centeredColumns'
 import { placeCenteredRows } from '../branchMap/centeredRows'
-import { branchMapCenteredFold, branchMapCenteredSample } from '../../test-pages/fixtures/branchMapCenteredSample'
+import { branchMapCenteredFold, branchMapCenteredSample, branchMapCenteredSubSample } from '../../test-pages/fixtures/branchMapCenteredSample'
 import { branchMapSample } from '../../test-pages/fixtures/branchMapSample'
 
 type Box = { x: number; y: number; width: number; height: number }
@@ -33,6 +33,7 @@ function shuffled<T>(items: readonly T[], seed: number): T[] {
 
 const station = (id: string, extra: Partial<BranchMapStation> = {}): BranchMapStation => ({ id, group: 'g', label: id, kind: 'stop', status: 'planned', ...extra })
 const task = (id: string, extra: Partial<Extract<BranchMapLineItem, { kind: 'task' }>> = {}): BranchMapLineItem => ({ kind: 'task', id, label: id, status: 'open', ...extra })
+const head = (id: string): BranchMapLineItem => ({ kind: 'head', id, label: id, status: 'active' })
 const line = (id: string, from: string | null, to: string | null, items: BranchMapLineItem[], extra: Partial<BranchMapLine> = {}): BranchMapLine => ({
   id,
   group: 'g',
@@ -332,6 +333,59 @@ describe('layoutCenteredBranchMap', () => {
       // a line id names its first item when a lane starts there, its last when one ends there
       const byLine = layoutCenteredBranchMap(data({ ...spine(), lines: [line('parent', 'now', 'release', [task('p1'), task('p2')]), line('child', 'parent', 'parent', [task('c1')])] }))
       expect(lane(byLine, 'child')).toMatchObject({ from: 'p1', to: 'p2' })
+    })
+
+    describe('sub-workstreams', () => {
+      const subs = () =>
+        layoutCenteredBranchMap(
+          data({
+            ...spine(),
+            lines: [
+              line('parent', 'now', 'release', [head('ph'), task('p1', { status: 'done' }), task('p2'), head('ph2'), task('p3')], { side: 'right' }),
+              line('sub', 'ph2', 'release', [head('sh'), task('s1', { status: 'done' }), task('s2')]),
+              line('deep', 'sh', 'sub', [head('dh'), task('d1')]),
+              line('plain', 'p1', 'p2', [task('q1')]),
+            ],
+          }),
+        )
+
+      it('is a lane that forks from a head on another lane, one column out on its parent’s side', () => {
+        const layout = subs()
+        expect(layout.issues).toEqual([])
+        expect(lane(layout, 'sub')).toMatchObject({ parent: 'ph2', side: 'right', column: 1 })
+        expect(lane(layout, 'deep')).toMatchObject({ parent: 'sh', side: 'right', column: 2 })
+      })
+
+      it('is not one when the lane forks from a task, Now or the trunk', () => {
+        const layout = subs()
+        expect(lane(layout, 'parent').parent).toBeNull()
+        expect(lane(layout, 'plain').parent).toBeNull()
+      })
+
+      it('puts the sub-workstream below its parent’s head, and what it delivers into below it', () => {
+        const layout = subs()
+        expect(node(layout, 'sh').row).toBeGreaterThan(node(layout, 'ph2').row)
+        expect(node(layout, 'dh').row).toBeGreaterThan(node(layout, 'sh').row)
+      })
+
+      it('gives each head its own done and total, up to the lane’s next head, and the lanes that fork from it', () => {
+        const layout = subs()
+        expect(node(layout, 'ph').head).toEqual({ tasks: [1, 2], subs: [] })
+        expect(node(layout, 'ph2').head).toEqual({ tasks: [0, 1], subs: ['sub'] })
+        expect(node(layout, 'sh').head).toEqual({ tasks: [1, 2], subs: ['deep'] })
+        expect(node(layout, 'dh').head?.subs).toEqual([])
+        expect(node(layout, 'p1').head).toBeUndefined()
+      })
+
+      it('lays the sample with a sub-workstream out with no issues, next to its parent', () => {
+        const layout = layoutCenteredBranchMap(branchMapCenteredSubSample)
+        expect(layout.issues).toEqual([])
+        expect(lane(layout, 'bus')).toMatchObject({ parent: 'ortho-h3', from: 'ortho-h3', to: 'm-grid' })
+        expect(lane(layout, 'bus').side).toBe(lane(layout, 'ortho').side)
+        expect(lane(layout, 'bus').column).toBe(lane(layout, 'ortho').column + 1)
+        expect(node(layout, 'ortho-h3').head).toEqual({ tasks: [0, 1], subs: ['bus'] })
+        expect(node(layout, 'bus-h0').head).toEqual({ tasks: [0, 2], subs: [] })
+      })
     })
 
     it('puts what waits below what it waits for, on another lane or the trunk', () => {
