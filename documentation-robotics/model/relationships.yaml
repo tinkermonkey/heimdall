@@ -257,6 +257,11 @@
   layer: application
   category: structural
 - source: application.applicationcomponent.heimdall-ui-library-module
+  target: application.applicationfunction.house-to-centered-branch-map
+  predicate: assigned-to
+  layer: application
+  category: structural
+- source: application.applicationcomponent.heimdall-ui-library-module
   target: application.applicationfunction.joint-edge-label-placement
   predicate: assigned-to
   layer: application
@@ -1477,6 +1482,29 @@
   category: structural
 - source: application.applicationfunction.house-branch-map-adapter
   target: motivation.requirement.branch-map-library-stays-vocabulary-free
+  predicate: satisfies
+  layer: application
+  targetLayer: motivation
+  category: structural
+- source: application.applicationfunction.house-to-centered-branch-map
+  target: data-model.schemadefinition.branch-map-data
+  predicate: accesses
+  layer: application
+  targetLayer: data-model
+  category: structural
+- source: application.applicationfunction.house-to-centered-branch-map
+  target: data-model.schemadefinition.house-organizing-snapshot
+  predicate: accesses
+  layer: application
+  targetLayer: data-model
+  category: structural
+- source: application.applicationfunction.house-to-centered-branch-map
+  target: application.applicationfunction.centered-branch-map-fold
+  predicate: depends-on
+  layer: application
+  category: structural
+- source: application.applicationfunction.house-to-centered-branch-map
+  target: motivation.requirement.layout-output-is-deterministic-for-a-given-input
   predicate: satisfies
   layer: application
   targetLayer: motivation
@@ -17365,6 +17393,12 @@
   category: structural
 - source: testing.testcoveragetarget.house-branch-map-adapter-tests
   target: application.applicationcomponent.test-page-host-app
+  predicate: covers
+  layer: testing
+  targetLayer: application
+  category: structural
+- source: testing.testcoveragetarget.house-to-centered-branch-map-tests
+  target: application.applicationfunction.house-to-centered-branch-map
   predicate: covers
   layer: testing
   targetLayer: application

@@ -2,7 +2,8 @@ id: changeset-1796910936409-iy4fwi8ls
 name: centered-house-adapter-500-513
 description: "The test pages' House adapter maps one project onto the centered branch map (#500): new houseToCenteredBranchMap, its unit tests, two new test-page datasets (house, dense) with visual specs, and the sample fixture's fold taken from the fold pass. #513: the orthogonalLayout 400-node timing test takes the best of three runs against a 6000 ms budget."
 created: 2026-12-10T13:55:36.421Z
-status: staged
+modified: 2026-12-10T13:58:04.671Z
+status: committed
 baseSnapshot: v2:sha256:fbc3eb1006f91cf31b3784ad0178aff54d8653842aa63fd45531218c992564fe
 origin:
   kind: plan
