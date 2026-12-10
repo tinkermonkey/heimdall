@@ -1385,3 +1385,54 @@ application.applicationfunction.centered-branch-map-routing:
     created_at: 2026-12-09T21:18:53.292Z
     updated_at: 2026-12-09T21:18:53.292Z
     version: 1
+application.applicationfunction.centered-branch-map-view:
+  id: 4c1c15cd-7db2-407a-9cdd-420c7ec6024b
+  path: application.applicationfunction.centered-branch-map-view
+  spec_node_id: application.applicationfunction
+  type: applicationfunction
+  layer_id: application
+  name: Centered Branch Map View
+  description: 'CenteredBranchMap in src/components/BranchMapCentered.tsx: BranchMap with layout="centered". Folds history by default (foldCenteredHistory) with a control to show it all, lays out and routes the scene, and draws the now rule, trunk, waits, lanes, plates and task dots at page width with height following content. Reuses the toolbar, selection, hover, tooltips, keyboard and measureText; line width comes from each route''s width; colours from tokens only.'
+  source_reference:
+    provenance: manual
+    locations:
+      - file: src/components/BranchMapCentered.tsx
+        symbol: CenteredBranchMap
+  metadata:
+    created_at: 2026-12-10T02:02:21.317Z
+    updated_at: 2026-12-10T02:02:21.317Z
+    version: 1
+application.applicationfunction.branch-map-viewport:
+  id: 77b29a05-758d-4302-8a9a-74027c6b725d
+  path: application.applicationfunction.branch-map-viewport
+  spec_node_id: application.applicationfunction
+  type: applicationfunction
+  layer_id: application
+  name: Branch Map Viewport
+  description: "useBranchMapViewport() in src/hooks/useBranchMapViewport.ts: pan and zoom, lock, fit to container width, auto height, fullscreen and the toolbar controls, shared by the columns and centered layouts so the columns layout behaves as before."
+  source_reference:
+    provenance: manual
+    locations:
+      - file: src/hooks/useBranchMapViewport.ts
+        symbol: useBranchMapViewport
+  metadata:
+    created_at: 2026-12-10T02:02:21.317Z
+    updated_at: 2026-12-10T02:02:21.317Z
+    version: 1
+application.applicationfunction.centered-branch-map-text-wrapping:
+  id: 512ba42a-78f3-43c0-b072-e77261082848
+  path: application.applicationfunction.centered-branch-map-text-wrapping
+  spec_node_id: application.applicationfunction
+  type: applicationfunction
+  layer_id: application
+  name: Centered Branch Map Text Wrapping
+  description: "wrapCenteredRuns() in src/utils/branchMap/centeredText.ts: greedy wrap of tone-tagged runs to a width with a per-role line cap and an ellipsis. The layout's row heights and the view's drawn lines both use it, so rows fit the text they hold."
+  source_reference:
+    provenance: manual
+    locations:
+      - file: src/utils/branchMap/centeredText.ts
+        symbol: wrapCenteredRuns
+  metadata:
+    created_at: 2026-12-10T02:02:21.317Z
+    updated_at: 2026-12-10T02:02:21.317Z
+    version: 1

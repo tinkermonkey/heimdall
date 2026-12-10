@@ -2,7 +2,8 @@ id: changeset-1796868194154-soh8guzjs
 name: centered-branch-map-view-as-built
 description: As-built record for centered-branch-map-view (#499).
 created: 2026-12-10T02:03:14.172Z
-status: staged
+modified: 2026-12-10T02:14:57.444Z
+status: recorded
 baseSnapshot: v2:sha256:dac2ebee3e8df215e2157e35841e9ed0706d1553d9cb1447742117c6a635026d
 origin:
   kind: plan
