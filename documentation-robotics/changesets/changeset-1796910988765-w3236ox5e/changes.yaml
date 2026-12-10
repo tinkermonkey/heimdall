@@ -1,0 +1,53 @@
+- type: add
+  elementId: application.applicationfunction.house-to-centered-branch-map
+  layerName: application
+  after:
+    id: d7bab7c2-cb65-4ab0-8849-9a1fc565dbde
+    path: application.applicationfunction.house-to-centered-branch-map
+    spec_node_id: application.applicationfunction
+    type: applicationfunction
+    layer_id: application
+    name: houseToCenteredBranchMap
+    description: Maps one project of the snapshot to the centered map's input. Pure and deterministic; an unknown project gives an empty map.
+    source_reference:
+      provenance: extracted
+      locations:
+        - file: src/test-pages/branchMap/houseCenteredAdapter.ts
+          symbol: houseToCenteredBranchMap
+    metadata:
+      created_at: 2026-12-10T13:56:48.480Z
+      updated_at: 2026-12-10T13:56:48.480Z
+      version: 1
+  timestamp: 2026-12-10T13:56:49.892Z
+  sequenceNumber: 0
+  origin:
+    by: agent
+    rule: project:decide-card-0
+#
+- type: add
+  elementId: testing.testcoveragetarget.house-to-centered-branch-map
+  layerName: testing
+  after:
+    id: 8697bf0e-01a1-4f59-81b5-238de12012a6
+    path: testing.testcoveragetarget.house-to-centered-branch-map
+    spec_node_id: testing.testcoveragetarget
+    type: testcoveragetarget
+    layer_id: testing
+    name: houseToCenteredBranchMap
+    attributes:
+      targetType: library
+    source_reference:
+      provenance: extracted
+      locations:
+        - file: src/test-pages/branchMap/houseCenteredAdapter.test.ts
+          symbol: houseToCenteredBranchMap
+    metadata:
+      created_at: 2026-12-10T13:57:05.141Z
+      updated_at: 2026-12-10T13:57:05.141Z
+      version: 1
+  origin:
+    by: agent
+    rule: project:decide-card-0
+  timestamp: 2026-12-10T13:57:06.528Z
+  sequenceNumber: 1
+#

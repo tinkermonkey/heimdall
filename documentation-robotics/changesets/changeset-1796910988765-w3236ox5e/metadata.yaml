@@ -1,0 +1,13 @@
+id: changeset-1796910988765-w3236ox5e
+name: extract-837b84d..08826ff
+description: As-built record of the House adapter, dense/House test-page data and spec changes since main, to verify the centered-house-adapter-500-513 plan
+created: 2026-12-10T13:56:28.779Z
+status: staged
+baseSnapshot: v2:sha256:fbc3eb1006f91cf31b3784ad0178aff54d8653842aa63fd45531218c992564fe
+origin:
+  kind: extract
+purpose: verification
+verifies: changeset-1796910936409-iy4fwi8ls
+scope:
+  since: 837b84d
+  codeCommit: 08826ff43e0df3424d16f6700fc10aea9dbbf693

@@ -39,6 +39,7 @@
       provenance: manual
       locations:
         - file: src/test-pages/branchMap/houseCenteredAdapter.test.ts
+          symbol: houseToCenteredBranchMap
     metadata:
       created_at: 2026-12-10T13:55:48.804Z
       updated_at: 2026-12-10T13:55:48.804Z
