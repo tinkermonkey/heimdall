@@ -1944,7 +1944,7 @@ testing.testcoveragetarget.centered-branch-map-view-tests:
   type: testcoveragetarget
   layer_id: testing
   name: Centered Branch Map View Tests
-  description: "Playwright spec tests/branch-map-centered.spec.ts on ?example=branch-map-centered: folded and all-history baselines (light and dark), selection and dimming, fold control, keyboard. Vitest src/utils/__tests__/branchMapCenteredText.test.ts for wrapping and row heights."
+  description: "Playwright spec tests/branch-map-centered.spec.ts on ?example=branch-map-centered: folded, all-history, sub-workstream and weighted (width=tasks) baselines (light and dark), selection and dimming, fold control, keyboard, the legend. Vitest src/utils/__tests__/branchMapCenteredText.test.ts for wrapping and row heights."
   attributes:
     targetType: library
     priority: high
@@ -1955,4 +1955,23 @@ testing.testcoveragetarget.centered-branch-map-view-tests:
   metadata:
     created_at: 2026-12-10T02:02:21.317Z
     updated_at: 2026-12-10T02:02:21.317Z
+    version: 1
+testing.testcoveragetarget.centered-branch-map-line-weight-tests:
+  id: a779c802-2d3f-4939-a554-4fae7b68bb46
+  path: testing.testcoveragetarget.centered-branch-map-line-weight-tests
+  spec_node_id: testing.testcoveragetarget
+  type: testcoveragetarget
+  layer_id: testing
+  name: Centered Branch Map Line Weight Tests
+  description: "Vitest tests src/utils/__tests__/branchMapCenteredWeights.test.ts: the scale, weights off as before, tasks carried, uniform lanes, steps at a later head and at a rejoining sub-workstream, trunk steps and open lanes, the fold plate's tasks, planned trunk pieces, and the issue's worked example on Heimdall's sample (maxWeight 37; the orthogonal lane 2, 3, 5)."
+  attributes:
+    targetType: library
+    priority: high
+  source_reference:
+    provenance: manual
+    locations:
+      - file: src/utils/__tests__/branchMapCenteredWeights.test.ts
+  metadata:
+    created_at: 2026-12-10T13:22:15.730Z
+    updated_at: 2026-12-10T13:22:15.730Z
     version: 1

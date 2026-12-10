@@ -7,7 +7,8 @@ description: |-
 
   **Done when:** a lane steps up where a later workstream starts or a sub-workstream rejoins; the trunk steps up where lanes land; the scale is one function; tests cover the issue's worked example.
 created: 2026-12-10T13:22:07.770Z
-status: staged
+modified: 2026-12-10T13:27:38.185Z
+status: committed
 baseSnapshot: v2:sha256:72d0802b15ef0d9d0b5798bd42e8a3401f9cd8058fe838668426e84c71cd3cec
 origin:
   kind: plan

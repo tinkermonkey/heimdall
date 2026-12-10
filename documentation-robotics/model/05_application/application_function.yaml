@@ -1375,7 +1375,7 @@ application.applicationfunction.centered-branch-map-routing:
   type: applicationfunction
   layer_id: application
   name: Centered Branch Map Routing
-  description: "routeCenteredBranchMap(): reads a centered layout alone and returns the scene geometry. Trunk pieces centre to centre; per lane a route (forks staggered on the lower half of a plate side, outer lanes higher; joins on the upper half, inner lanes higher; forks from Now just below it; a lane starting or ending on another lane leaves in the row gap below and returns in the gap above; straight runs through the dots with rounded corners; a rejoin, a fading tail for an open lane or a bar for a dropped one; one width and a casing; crossesNow); dashed waits between lanes with arrowheads, arriving from the side nearer the trunk. Pure and deterministic."
+  description: "routeCenteredBranchMap(layout, options?): reads a centered layout alone and returns the scene geometry. Trunk pieces centre to centre; per lane a route (forks staggered on the lower half of a plate side, outer lanes higher; joins on the upper half, inner lanes higher; forks from Now just below it; a lane starting or ending on another lane leaves in the row gap below and returns in the gap above; straight runs through the dots with rounded corners; a rejoin, a fading tail for an open lane or a bar for a dropped one; a casing; crossesNow); dashed waits between lanes with arrowheads, arriving from the side nearer the trunk. One width per lane, or with width 'tasks' the weights' widths: a lane drawn in pieces (segments), a width per node, trunk pieces with weight and planned, and the scene's weights (range and maxWeight, for the legend). Pure and deterministic."
   source_reference:
     provenance: extracted
     locations:
@@ -1392,7 +1392,7 @@ application.applicationfunction.centered-branch-map-view:
   type: applicationfunction
   layer_id: application
   name: Centered Branch Map View
-  description: 'CenteredBranchMap in src/components/BranchMapCentered.tsx: BranchMap with layout="centered". Folds history by default (foldCenteredHistory) with a control to show it all, lays out and routes the scene, and draws the now rule, trunk, waits, lanes, plates and task dots at page width with height following content. A head says its own done/total; a sub-workstream''s head says SUB-WORKSTREAM, and a parent head counts its subs ("1 SUB"). Reuses the toolbar, selection, hover, tooltips, keyboard and measureText; line width comes from each route''s width; colours from tokens only.'
+  description: 'CenteredBranchMap in src/components/BranchMapCentered.tsx: BranchMap with layout="centered". Folds history by default (foldCenteredHistory) with a control to show it all, lays out and routes the scene, and draws the now rule, trunk, waits, lanes, plates and task dots at page width with height following content. A head says its own done/total; a sub-workstream''s head says SUB-WORKSTREAM, and a parent head counts its subs ("1 SUB"). Reuses the toolbar, selection, hover, tooltips, keyboard and measureText; line width comes from each route''s pieces, uniform by default or with width="tasks" by the tasks a line carries (dots, head squares and dashes grow with the line; a planned trunk is a pale band with dashes down its middle); colours from tokens only.'
   source_reference:
     provenance: manual
     locations:
@@ -1435,4 +1435,21 @@ application.applicationfunction.centered-branch-map-text-wrapping:
   metadata:
     created_at: 2026-12-10T02:02:21.317Z
     updated_at: 2026-12-10T02:02:21.317Z
+    version: 1
+application.applicationfunction.centered-branch-map-line-weights:
+  id: 5064949d-dba5-453f-af49-e7fe6a970f3f
+  path: application.applicationfunction.centered-branch-map-line-weights
+  spec_node_id: application.applicationfunction
+  type: applicationfunction
+  layer_id: application
+  name: Centered Branch Map Line Weights
+  description: "weighCenteredBranchMap() and centeredLineWidth() in centeredWeights.ts, called by the router for `width: 'tasks'`: a workstream weighs its tasks (done and open); a lane is one weight from its head and steps up where a later workstream on it starts and where a sub-workstream that lands rejoins it (by its whole weight); the trunk starts with the folded plate's tasks and steps up where a lane lands on it (once, through its parent lane when it has one), open and dropped lanes add nothing; a trunk piece into a planned station carries what will land there. The scale is the one function width = min + (max − min) × weight ÷ maxWeight (2px and 18px). Pure and deterministic."
+  source_reference:
+    provenance: manual
+    locations:
+      - file: src/utils/branchMap/centeredWeights.ts
+        symbol: weighCenteredBranchMap
+  metadata:
+    created_at: 2026-12-10T13:22:15.730Z
+    updated_at: 2026-12-10T13:22:15.730Z
     version: 1

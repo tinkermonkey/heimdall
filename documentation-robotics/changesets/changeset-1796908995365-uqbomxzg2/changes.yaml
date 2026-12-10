@@ -1,0 +1,26 @@
+- type: add
+  elementId: application.applicationfunction.weigh-centered-branch-map
+  layerName: application
+  after:
+    id: c22b4bff-7a44-4dea-bf7e-ae87e2345dfe
+    path: application.applicationfunction.weigh-centered-branch-map
+    spec_node_id: application.applicationfunction
+    type: applicationfunction
+    layer_id: application
+    name: weighCenteredBranchMap
+    description: "Weights of every lane and of the trunk. `routes` are the lane routes as drawn: the y where a head or a rejoining sub-workstream steps its lane up comes from them."
+    source_reference:
+      provenance: extracted
+      locations:
+        - file: src/utils/branchMap/centeredWeights.ts
+          symbol: weighCenteredBranchMap
+    metadata:
+      created_at: 2026-12-10T13:23:13.957Z
+      updated_at: 2026-12-10T13:23:13.957Z
+      version: 1
+  timestamp: 2026-12-10T13:23:15.385Z
+  sequenceNumber: 0
+  origin:
+    by: agent
+    rule: project:decide-card-0
+#
