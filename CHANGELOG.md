@@ -6,6 +6,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.20.0]
+
+`BranchMap` draws one whole project as a centered map (`layout="centered"`, milestone "Centered branch map for one project"): the trunk down the middle, every milestone, gate, workstream and task shown, concurrent workstreams side by side on shared rows, history folded by default, sub-workstreams, and an optional line width by tasks carried. The algorithm is written up in `design-reference/branch-map/README.md` (#501). Additive: without `layout`, or with `layout="columns"`, BranchMap draws as before and its baselines are unchanged.
+
 ### Added
 
 - **Docs: the centered branch map shows a whole project (#505).** The BranchMap page's "Centered layout" section draws Heimdall's project from House through the adapter at the page width, history folded by default, with controls for history, line width (tasks carried) and a sample with a sub-workstream, header stats with what the fold pass folded away, and a legend whose width range comes from the scene.
@@ -19,7 +23,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Fixed
 
-- **orthogonalLayout's 400-node timing test no longer flakes (#513).** It took the best of three runs against a 6000 ms budget, so a busy machine does not fail it and a real slowdown still does.
+- **`useAsyncLayerLayout` and `computeReach` type-check under the docs app's non-strict compiler settings (#516).** No change in behaviour.
+- **orthogonalLayout's 400-node timing test no longer flakes (#513).** It takes the best of three runs against a 6000 ms budget, so a busy machine does not fail it and a real slowdown still does.
 
 ## [0.19.1]
 
