@@ -6,6 +6,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.22.0]
+
+Fixes and additions for House 0.7.1's project map (#529 to #532), and the orthogonal placement refinement (#521). All additive except two appearance changes: the `DetailDrawer` surface is more opaque, and the Zoom to fit button is disabled where zoom in and out already are. A centered branch map with dropped work now shows a second control beside the fold's.
+
 ### Added
 
 - **Centered branch map: show or hide dropped work (#530).** `BranchMap layout="centered"` takes `showDropped` (controlled), `defaultShowDropped` (default `true`, as drawn before) and `onShowDroppedChange`, the history fold's pattern. When the data has dropped lines or stations, a control beside the fold's reads "Hide dropped (N)" or "Show dropped (N)". Hidden leaves dropped lines and stations out of the layout, the fold's summary and the weights; waits on them are removed, a line that forked from one forks from Now (a closed line from the start of the trunk), and one that ended at one is left open; a chosen fold's summary is recounted and a selection inside the hidden work is cleared. New `withoutDroppedWork`, `countDroppedWork` and `droppedWorkIds` (and `CenteredDroppedOptions`) run the same pass headless.
