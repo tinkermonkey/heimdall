@@ -454,12 +454,12 @@ test.describe('BranchMap autoHeight', () => {
         await expect(map(page)).toHaveScreenshot(`branch-map-auto-height-${label}.png`)
       })
 
-      test('opens locked: the toolbar offers unlock and the zoom buttons are off', async ({ page }) => {
+      test('opens locked: the toolbar offers unlock and the zoom and fit buttons are off', async ({ page }) => {
         await openAuto(page)
         await expect(toolbar(page).getByRole('button', { name: 'Unlock pan and zoom' })).toHaveAttribute('aria-pressed', 'true')
         await expect(toolbar(page).getByRole('button', { name: 'Zoom in' })).toBeDisabled()
         await expect(toolbar(page).getByRole('button', { name: 'Zoom out' })).toBeDisabled()
-        await expect(toolbar(page).getByRole('button', { name: 'Zoom to fit' })).toBeEnabled()
+        await expect(toolbar(page).getByRole('button', { name: 'Zoom to fit' })).toBeDisabled()
       })
     })
   }

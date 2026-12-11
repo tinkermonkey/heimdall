@@ -29,7 +29,7 @@ export interface GraphToolbarControls {
   setLocked: (locked: boolean) => void
   isFullscreen: boolean
   toggleFullscreen: () => void
-  /** Disables the zoom in and zoom out buttons. Default false. */
+  /** Disables the zoom in, zoom out and fit buttons, for a view locked at a fixed zoom (the branch map with `autoHeight`). Default false. */
   zoomDisabled?: boolean
 }
 
@@ -90,7 +90,7 @@ export const GraphToolbar = React.forwardRef<HTMLDivElement, GraphToolbarProps>(
         <button type="button" className="graph-toolbar__btn" onClick={zoomOut} disabled={zoomDisabled} aria-label="Zoom out">
           <Icon name="zoomOut" size={16} />
         </button>
-        <button type="button" className="graph-toolbar__btn" onClick={fitToView} aria-label="Zoom to fit">
+        <button type="button" className="graph-toolbar__btn" onClick={fitToView} disabled={zoomDisabled} aria-label="Zoom to fit">
           <Icon name="maximize" size={16} />
         </button>
         <div className="graph-toolbar__divider" />

@@ -49,6 +49,32 @@ test.describe('BranchMap, centered layout', () => {
     await expect(station(page, 'Layout engine approach')).toHaveCount(0)
   })
 
+  test('the dropped control hides dropped work, shows it again, and counts it', async ({ page }) => {
+    await open(page, '&fold=0')
+    const hide = map(page).getByRole('button', { name: /^Hide dropped work \(\d+\)$/ })
+    await expect(page.getByTestId('branch-map-centered-dropped')).toHaveText('dropped shown')
+    await expect(line(page, 'Ship BranchMap fixes for House')).toBeVisible()
+    await hide.click()
+    await expect(page.getByTestId('branch-map-centered-dropped')).toHaveText('dropped hidden')
+    await expect(line(page, 'Ship BranchMap fixes for House')).toHaveCount(0)
+    await map(page).getByRole('button', { name: /^Show dropped work \(\d+\)$/ }).click()
+    await expect(line(page, 'Ship BranchMap fixes for House')).toBeVisible()
+  })
+
+  test('opens with dropped work hidden when asked, and the fold control stays beside it', async ({ page }) => {
+    await open(page, '&dropped=0')
+    await expect(line(page, 'Ship BranchMap fixes for House')).toHaveCount(0)
+    const fold = await map(page).getByRole('button', { name: 'Show all history' }).boundingBox()
+    const dropped = await map(page).getByRole('button', { name: /^Show dropped work/ }).boundingBox()
+    expect(dropped!.x).toBeGreaterThan(fold!.x + fold!.width)
+    expect(Math.abs(dropped!.y - fold!.y)).toBeLessThan(2)
+  })
+
+  test('has no dropped control when there is no dropped work', async ({ page }) => {
+    await open(page, '&data=dense')
+    await expect(map(page).getByRole('button', { name: /dropped work/ })).toHaveCount(0)
+  })
+
   test('fits the page width and takes its content height', async ({ page }) => {
     await page.setViewportSize({ width: 1200, height: 800 })
     await open(page)

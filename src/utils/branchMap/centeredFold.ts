@@ -13,7 +13,7 @@
  * Now in date order, each after what it follows), so `from` is always a trunk station the layout
  * accepts. See design-reference/branch-map/README.md, "Folding history".
  */
-import { isHiddenByFold, orderFollowing } from './centered'
+import { compareLandedStations, isHiddenByFold, orderFollowing } from './centered'
 import type { BranchMapData, BranchMapFold, BranchMapFoldSummary, BranchMapStation } from './types'
 
 export interface CenteredFoldOptions {
@@ -53,7 +53,7 @@ export function chooseCenteredFold(data: BranchMapData, options: CenteredFoldOpt
 
   const landed = orderFollowing(
     stations.filter((s) => !onLane.has(s.id) && s.status === 'done'),
-    (a, b) => cmp(a.date ?? '', b.date ?? '') || cmp(a.id, b.id),
+    compareLandedStations,
     () => {}, // the layout reports a cycle
   )
   if (landed.length < 2) return undefined

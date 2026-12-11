@@ -8,6 +8,7 @@ export {
   CENTERED_BRANCH_MAP_PLATE,
 } from './centered'
 export { chooseCenteredFold, foldCenteredHistory, type CenteredFoldOptions } from './centeredFold'
+export { countDroppedWork, withoutDroppedWork, type CenteredDroppedOptions } from './centeredDropped'
 export { routeCenteredBranchMap, CENTERED_BRANCH_MAP_ROUTE } from './centeredRoute'
 export { centeredLineWidth, CENTERED_BRANCH_MAP_WIDTH } from './centeredWeights'
 export {

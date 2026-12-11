@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useState } from 'react'
 import { BranchMap, type BranchMapCenteredItem } from '../../components/BranchMap'
-import { foldCenteredHistory, layoutCenteredBranchMap, routeCenteredBranchMap } from '../../utils/branchMap'
+import { foldCenteredHistory, withoutDroppedWork, layoutCenteredBranchMap, routeCenteredBranchMap } from '../../utils/branchMap'
 import { houseOrganizingSnapshot } from '../fixtures/houseOrganizingSnapshot'
 import { branchMapCenteredDenseSample, branchMapCenteredSample, branchMapCenteredSubSample } from '../fixtures/branchMapCenteredSample'
 import { houseToCenteredBranchMap } from './houseCenteredAdapter'
@@ -8,13 +8,14 @@ import './BranchMapCenteredTestPage.css'
 
 // The centered branch map on Heimdall's own project (fixtures/branchMapCenteredSample.ts), in a page
 // that scrolls: the map fits the page width and takes its content height.
-//   ?example=branch-map-centered&fold=0|1&select=<id>&dark=1&autoheight=0|1&data=subs|dense|house&width=tasks
+//   ?example=branch-map-centered&fold=0|1&dropped=0|1&select=<id>&dark=1&autoheight=0|1&data=subs|dense|house&width=tasks
 const params = new URLSearchParams(window.location.search)
 
 const nameOf = (item: BranchMapCenteredItem) => (item.kind === 'lane' ? item.lane.line.label : (item.node.station?.label ?? item.node.text))
 
 export default function BranchMapCenteredTestPage() {
   const [folded, setFolded] = useState(params.get('fold') !== '0')
+  const [showDropped, setShowDropped] = useState(params.get('dropped') !== '0')
   const [selected, setSelected] = useState<string | null>(params.get('select'))
   const dark = params.get('dark') === '1'
   const autoHeight = params.get('autoheight') !== '0'
@@ -40,9 +41,10 @@ export default function BranchMapCenteredTestPage() {
   const weighted = params.get('width') === 'tasks'
   const legend = useMemo(() => {
     if (!weighted) return undefined
-    const shown = folded ? foldCenteredHistory(data) : data
+    const visible = showDropped ? data : withoutDroppedWork(data)
+    const shown = folded ? foldCenteredHistory(visible) : visible
     return routeCenteredBranchMap(layoutCenteredBranchMap(shown), { width: 'tasks' }).weights
-  }, [weighted, folded, data])
+  }, [weighted, folded, showDropped, data])
 
   return (
     <div className={`bmcen${autoHeight ? '' : ' bmcen--fill'}`}>
@@ -50,6 +52,7 @@ export default function BranchMapCenteredTestPage() {
         <h1 className="bmcen__title">{source === 'dense' ? 'Dense period' : 'Heimdall'}</h1>
         <div className="bmcen__status">
           <span data-testid="branch-map-centered-selection">{selected ? `selected ${selected}` : 'selected none'}</span>
+          <span data-testid="branch-map-centered-dropped">{showDropped ? 'dropped shown' : 'dropped hidden'}</span>
           <span data-testid="branch-map-centered-fold">{folded ? 'history folded' : 'history shown'}</span>
           {legend && (
             <span className="bmcen__legend" data-testid="branch-map-centered-legend">
@@ -71,6 +74,8 @@ export default function BranchMapCenteredTestPage() {
         autoHeight={autoHeight}
         foldHistory={folded}
         onFoldHistoryChange={setFolded}
+        showDropped={showDropped}
+        onShowDroppedChange={setShowDropped}
         selectedId={selected}
         onSelect={(id: string | null) => setSelected(id)}
         renderTooltip={(item) => (

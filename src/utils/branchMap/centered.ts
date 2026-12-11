@@ -6,8 +6,8 @@
  *
  * Stages:
  * 1. validate and choose: duplicate ids and dangling references go to `issues`, never thrown;
- *    the trunk is every station no line carries: done ones above Now in date order, the rest
- *    below it by id, each placed after what it follows (`after`); a fold starts the trunk at one station and puts
+ *    the trunk is every station no line carries: done ones above Now in date order (then `rank`, then id), the rest
+ *    below it by `rank` then id, each placed after what it follows (`after`); a fold starts the trunk at one station and puts
  *    a plate above it;
  * 2. nodes and edges: the trunk plates in order, and per lane a node for each item; edges for the
  *    trunk, each lane's fork, steps and join, and every wait;
@@ -62,6 +62,19 @@ const TEXT_PAD = 10
 const MIN_TEXT_WIDTH = 40
 
 const cmp = (a: string, b: string) => (a < b ? -1 : a > b ? 1 : 0)
+
+/** A station's `rank`, lower first; a station without one (or with NaN) comes after every ranked one. */
+const rankOf = (s: BranchMapStation) => (typeof s.rank === 'number' && !Number.isNaN(s.rank) ? s.rank : Infinity)
+const cmpRank = (a: BranchMapStation, b: BranchMapStation) => {
+  const x = rankOf(a)
+  const y = rankOf(b)
+  return x === y ? 0 : x < y ? -1 : 1
+}
+
+/** The order of landed trunk stations (above Now): by date (undated first), then `rank`, then id. */
+export const compareLandedStations = (a: BranchMapStation, b: BranchMapStation) => cmp(a.date ?? '', b.date ?? '') || cmpRank(a, b) || cmp(a.id, b.id)
+/** The order of open trunk stations (below Now) that nothing else orders: by `rank`, then id. */
+export const compareOpenStations = (a: BranchMapStation, b: BranchMapStation) => cmpRank(a, b) || cmp(a.id, b.id)
 
 export function resolveCenteredBranchMapOptions(options: CenteredBranchMapOptions = {}, group = ''): CenteredBranchMapResolvedOptions {
   return {
@@ -151,8 +164,8 @@ export function layoutCenteredBranchMap(data: BranchMapData, rawOptions: Centere
   // The trunk: stations no line carries. Done ones above Now (dated, in date order; undated
   // first), the rest below it, each after what it follows.
   const trunkStations = [...stations.values()].filter((s) => !onLane.has(s.id))
-  const above = orderFollowing(trunkStations.filter((s) => s.status === 'done'), (a, b) => cmp(a.date ?? '', b.date ?? '') || cmp(a.id, b.id), issue)
-  const below = orderFollowing(trunkStations.filter((s) => s.status !== 'done'), (a, b) => cmp(a.id, b.id), issue)
+  const above = orderFollowing(trunkStations.filter((s) => s.status === 'done'), compareLandedStations, issue)
+  const below = orderFollowing(trunkStations.filter((s) => s.status !== 'done'), compareOpenStations, issue)
   const order: string[] = [...above.map((s) => s.id), ...(now ? [now.id] : []), ...below.map((s) => s.id)]
 
   // Fold: the trunk starts at `from`; what is above it is folded.

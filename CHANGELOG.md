@@ -6,7 +6,15 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added
+
+- **Centered branch map: show or hide dropped work (#530).** `BranchMap layout="centered"` takes `showDropped` (controlled), `defaultShowDropped` (default `true`, as drawn before) and `onShowDroppedChange`, the history fold's pattern. When the data has dropped lines or stations, a control beside the fold's reads "Hide dropped (N)" or "Show dropped (N)". Hidden leaves dropped lines and stations out of the layout, the fold's summary and the weights; waits on them are removed, a line that forked from one forks from Now, and one that ended at one is left open. New `withoutDroppedWork` and `countDroppedWork` (and `CenteredDroppedOptions`) run the same pass headless.
+- **Centered branch map: `BranchMapStation.rank` orders what nothing orders (#531).** An optional number, lower first, that breaks ties between open stations below Now and between landed stations above it with the same date, before the id. Stations without a rank come after ranked ones; `after` still wins; `chooseCenteredFold` reads the same order. The test pages' House adapter ranks open stations: active before proposed (set aside last), then by the share of tasks done in the workstreams leading to the station, then by ref.
+
 ### Changed
+
+- **DetailDrawer: a more opaque surface (#529).** The background is `rgb(var(--canvas-card) / 0.9)`, up from 0.5, with the same 8px blur, so text over a busy view stays readable in both themes.
+- **`GraphToolbar`: the fit button follows `zoomDisabled` (#532).** Where the zoom in and zoom out buttons are disabled because the view is locked at a fixed zoom (the branch map with `autoHeight`), the Zoom to fit button is disabled too. A plain lock still leaves all three enabled.
 
 - **`orthogonalLayout` refines a placement whose drawing breaks the drawing bars (#521).** The layered placement is routed first. When that drawing has a mean of more than 1 bend per edge, a route with more than 4 bends, or more than max(2, ⌈0.1·E⌉) crossings, the layout tries refined placements, and keeps the first whose drawing breaks none of these limits without adding bends or crossings the layered drawing didn't have. The candidates are the layered cells moved to shorten grid routes, and stress-majorization starts snapped to the grid. Drawings within every limit are unchanged, as are graphs the lattice router can't route without a fallback. On the layout loop's real fixtures, motivation-cross-layer goes from 1.82 to 1.0 bends per edge and from 16 to 2 crossings. Refinement work is capped per layout: graphs that are refined take up to about 60 ms longer at Stage 1 sizes, and dense graphs where no candidate meets the limits take up to about 5× longer (rand-30x60: 36 to 175 ms). `OrthogonalLayoutStats` is unchanged.
 

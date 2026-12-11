@@ -144,6 +144,64 @@ describe('houseToCenteredBranchMap', () => {
     })
   })
 
+  describe('rank for open stations nothing orders', () => {
+    const snap = (parts: Partial<HouseOrganizingSnapshot>): HouseOrganizingSnapshot => ({ ...SMALL, milestones: [], gates: [], workstreams: [], ...parts })
+    const rankOf = (d: ReturnType<typeof houseToCenteredBranchMap>, id: string) => d.stations.find((st) => st.id === id)!.rank
+    const order = (d: ReturnType<typeof houseToCenteredBranchMap>) => layoutCenteredBranchMap(d).trunk.filter((id) => id !== 'now')
+
+    it('ranks active before proposed, and set aside last, then by ref', () => {
+      const d = houseToCenteredBranchMap(snap({ milestones: [ms('a-prop', 'proposed'), ms('b-active', 'active'), ms('c-aside', 'set_aside'), ms('d-active', 'active')] }), { project: 'p' })
+      expect(['b-active', 'd-active', 'a-prop', 'c-aside'].map((r) => rankOf(d, r))).toEqual([0, 1, 2, 3])
+      expect(order(d)).toEqual(['b-active', 'd-active', 'a-prop', 'c-aside'])
+    })
+
+    it('puts the station with the larger share of its tasks done first, within a status', () => {
+      const d = houseToCenteredBranchMap(
+        snap({
+          milestones: [ms('m-a', 'active'), ms('m-b', 'active'), ms('m-c', 'active')],
+          workstreams: [
+            ws('w-a', { leadsTo: 'm-a', tasks: { open: 3, done: 1, inProgress: 0 } }),
+            ws('w-b', { leadsTo: 'm-b', tasks: { open: 1, done: 3, inProgress: 0 } }),
+            ws('w-b2', { leadsTo: 'm-b', tasks: { open: 1, done: 1, inProgress: 1 } }),
+          ],
+        }),
+        { project: 'p' },
+      )
+      // m-b: 4 of 9 done, m-a: 1 of 4 (0.25), m-c: nothing leads to it (0)
+      expect(order(d)).toEqual(['m-b', 'm-a', 'm-c'])
+    })
+
+    it('counts a sub-workstream towards its parent’s destination, and ranks gates the same way', () => {
+      const d = houseToCenteredBranchMap(
+        snap({
+          milestones: [ms('m-a', 'active')],
+          gates: [gate('g-a', 'open')],
+          workstreams: [
+            ws('w-g', { leadsTo: 'g-a', tasks: { open: 1, done: 0, inProgress: 0 } }),
+            ws('w-m', { leadsTo: 'm-a', tasks: { open: 0, done: 1, inProgress: 0 } }),
+            ws('w-sub', { parent: 'w-m', tasks: { open: 1, done: 1, inProgress: 0 } }),
+          ],
+        }),
+        { project: 'p' },
+      )
+      // m-a: 2 of 3 done through its workstream and the sub-workstream; g-a: 0 of 1
+      expect(order(d)).toEqual(['m-a', 'g-a'])
+    })
+
+    it('leaves a landed or dropped station unranked', () => {
+      const d = houseToCenteredBranchMap(snap({ milestones: [ms('m-1', 'reached', { reachedOn: '2026-11-01' }), ms('m-2', 'dropped'), ms('m-3', 'active')] }), { project: 'p' })
+      expect(rankOf(d, 'm-1')).toBeUndefined()
+      expect(rankOf(d, 'm-2')).toBeUndefined()
+      expect(rankOf(d, 'm-3')).toBe(0)
+    })
+
+    it('still orders a station after what it waits on, whatever its rank', () => {
+      const d = houseToCenteredBranchMap(snap({ milestones: [ms('m-a', 'proposed'), ms('m-b', 'active', { dependsOn: ['m-a'] })] }), { project: 'p' })
+      expect(rankOf(d, 'm-b')! < rankOf(d, 'm-a')!).toBe(true)
+      expect(order(d)).toEqual(['m-a', 'm-b'])
+    })
+  })
+
   it('is deterministic, and an unknown project is an empty map', () => {
     expect(houseToCenteredBranchMap(SMALL, { project: 'p' })).toEqual(data)
     expect(houseToCenteredBranchMap(SMALL, { project: 'nope' })).toEqual({ groups: [], stations: [], lines: [] })

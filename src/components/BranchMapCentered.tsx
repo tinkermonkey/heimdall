@@ -6,6 +6,8 @@ import {
   CENTERED_BRANCH_MAP_TEXT,
   centeredTaskRuns,
   chooseCenteredFold,
+  countDroppedWork,
+  withoutDroppedWork,
   foldCenteredHistory,
   layoutCenteredBranchMap,
   routeCenteredBranchMap,
@@ -54,6 +56,18 @@ export interface BranchMapCenteredProps extends Omit<React.HTMLAttributes<HTMLDi
   defaultFoldHistory?: boolean
   onFoldHistoryChange?: (folded: boolean) => void
   /**
+   * Dropped work drawn (controlled): the lines with `status: 'dropped'` and the stations that are
+   * dropped. Shown is the default, as drawn before. When there is dropped work the map shows a
+   * control beside the fold's, "Hide dropped (N)" / "Show dropped (N)", N its lines plus stations.
+   * Hidden leaves them out of the layout, the fold's summary and the line weights (see
+   * `withoutDroppedWork`); a wait on them is dropped, a line that forked from one forks from Now,
+   * and one that ended at one is left open.
+   */
+  showDropped?: boolean
+  /** Initial `showDropped` when uncontrolled. Default true. */
+  defaultShowDropped?: boolean
+  onShowDroppedChange?: (show: boolean) => void
+  /**
    * `'tasks'` draws each line as wide as the tasks it carries (see `routeCenteredBranchMap`), on one
    * scale for the whole map, from its lightest lane to its heaviest line; any other value draws every lane one width. Off by default, per graph.
    * The page draws the legend, "Width = tasks carried, min to max", from `CenteredBranchMapScene.weights`.
@@ -96,6 +110,8 @@ const fontsFor = (sans: string, _mono: string) => textFonts(sans)
 /** Room above the first row for the fold control. */
 const TOP_BAND = 34
 const DRAG_PX = 4
+/** Width of one character of a control's label (10px mono, letter-spaced), for sizing its box. */
+const CONTROL_CHAR_WIDTH = 7.3
 const REVEAL_MARGIN = 40
 const DOT_R = 5
 const HEAD_HALF = 5
@@ -178,6 +194,9 @@ export const CenteredBranchMap = React.forwardRef<HTMLDivElement, BranchMapCente
       foldHistory: foldProp,
       defaultFoldHistory,
       onFoldHistoryChange,
+      showDropped: showDroppedProp,
+      defaultShowDropped,
+      onShowDroppedChange,
       width: widthMode = 'off',
       lineWidth,
       layoutOptions,
@@ -214,11 +233,20 @@ export const CenteredBranchMap = React.forwardRef<HTMLDivElement, BranchMapCente
 
     // ---- Fold: the control shows all history, or folds it again ------------------------------------
 
-    const [foldWanted, setFoldWanted] = useControllable<boolean>(foldProp, defaultFoldHistory ?? true, onFoldHistoryChange)
     const group = layoutOptions?.group
-    const canFold = useMemo(() => data.fold !== undefined || chooseCenteredFold(data, { group }) !== undefined, [data, group])
+
+    // ---- Dropped work: the control hides it or shows it again ---------------------------------------
+
+    const [showDroppedWanted, setShowDropped] = useControllable<boolean>(showDroppedProp, defaultShowDropped ?? true, onShowDroppedChange)
+    const droppedCount = useMemo(() => countDroppedWork(data, { group }), [data, group])
+    const canHideDropped = droppedCount > 0
+    const droppedShown = showDroppedWanted || !canHideDropped
+    const visible = useMemo(() => (droppedShown ? data : withoutDroppedWork(data, { group })), [data, droppedShown, group])
+
+    const [foldWanted, setFoldWanted] = useControllable<boolean>(foldProp, defaultFoldHistory ?? true, onFoldHistoryChange)
+    const canFold = useMemo(() => visible.fold !== undefined || chooseCenteredFold(visible, { group }) !== undefined, [visible, group])
     const folded = foldWanted && canFold
-    const shown = useMemo(() => (folded ? foldCenteredHistory(data, { group }) : data.fold ? withoutFold(data) : data), [data, folded, group])
+    const shown = useMemo(() => (folded ? foldCenteredHistory(visible, { group }) : visible.fold ? withoutFold(visible) : visible), [visible, folded, group])
 
     const weighted = widthMode === 'tasks'
     const lineMin = lineWidth?.min
@@ -519,6 +547,9 @@ export const CenteredBranchMap = React.forwardRef<HTMLDivElement, BranchMapCente
 
     const now = scene.nodes.find((n) => n.kind === 'now')
     const margin = scene.options.margin
+    // The dropped control sits after the fold's (132 or 98 wide, 8 apart), or first when there is no fold control.
+    const droppedLabel = `${droppedShown ? 'HIDE' : 'SHOW'} DROPPED (${droppedCount})`
+    const droppedX = canFold ? margin - 6 + (folded ? 132 : 98) + 8 : margin - 6
     const width = scene.options.width
     const stationCount = scene.nodes.filter((n) => n.kind === 'station').length
 
@@ -646,6 +677,32 @@ export const CenteredBranchMap = React.forwardRef<HTMLDivElement, BranchMapCente
                     <rect x={r1(margin - 6)} y={6} width={folded ? 132 : 98} height={20} rx={4} />
                     <text x={margin} y={16.5} dominantBaseline="central">
                       {folded ? 'SHOW ALL HISTORY' : 'FOLD HISTORY'}
+                    </text>
+                  </g>
+                )}
+
+                {/* the dropped control, beside the fold's */}
+                {canHideDropped && (
+                  <g
+                    className="branch-map-centered__dropped-control"
+                    role="button"
+                    tabIndex={0}
+                    aria-pressed={droppedShown}
+                    aria-label={droppedShown ? `Hide dropped work (${droppedCount})` : `Show dropped work (${droppedCount})`}
+                    onClick={(e) => {
+                      e.stopPropagation()
+                      if (!dragged(e)) setShowDropped(!droppedShown)
+                    }}
+                    onKeyDown={(e) => {
+                      if (e.key !== 'Enter' && e.key !== ' ') return
+                      e.preventDefault()
+                      e.stopPropagation()
+                      setShowDropped(!droppedShown)
+                    }}
+                  >
+                    <rect x={droppedX} y={6} width={droppedLabel.length * CONTROL_CHAR_WIDTH + 18} height={20} rx={4} />
+                    <text x={droppedX + 6} y={16.5} dominantBaseline="central">
+                      {droppedLabel}
                     </text>
                   </g>
                 )}
