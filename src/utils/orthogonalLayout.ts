@@ -2,7 +2,7 @@ import type { LayoutNode, LayoutEdge } from './graphLayout'
 import type { Point } from './graph'
 import { buildStructuralForest } from './graphHierarchy'
 import { routeChannels } from './orthogonalChannelRouter'
-import { refineGrid, stressSeed, drawingStats, drawingLowerBound, crossingBar, MAX_BENDS_BAR, WORK_LIMIT } from './orthogonalRefine'
+import { refineGrid, stressSeed, drawingStats, crossingBar, MAX_BENDS_BAR, WORK_LIMIT } from './orthogonalRefine'
 
 /**
  * Orthogonal layout — phase-1 engine described in
@@ -253,8 +253,7 @@ export function orthogonalLayout(
         // Otherwise the refined candidates, cheapest proxy score first, are routed the same way. A
         // candidate with a fallback is out; of the rest the one breaking fewest bars wins, then the
         // lowest drawingScore, provided it is no worse than the layered drawing on max bends and
-        // crossings; the layered placement on a tie. A candidate whose lower bound (fit, crowding and
-        // the least bends and length its cells allow) cannot beat the best clean score is not routed.
+        // crossings; the layered placement on a tie.
         // The layered drawing is routed in full (fallbacks included): when it is kept, the routing
         // below reuses it, so a graph the lattice cannot route pays for one lattice attempt, as before.
         const routeTrial = (p: Placement, stopOnFallback: boolean) => {
@@ -270,9 +269,7 @@ export function orthogonalLayout(
             const s0 = drawingStats(lr0.points, edgeEnds, layered.col, layered.row, cw, ch)
             pick = { p: layered, routed: lr0, score: s0.score, over: s0.barsBroken }
             if (s0.barsBroken > 0) {
-              const widths = sorted.map(nd => nd.width), heights = sorted.map(nd => nd.height)
               for (const p of st.refineVariants()) {
-                if (pick.over === 0 && drawingLowerBound(edgeEnds, p.col, p.row, cw, ch, widths, heights) >= pick.score - 1e-9) continue
                 const lr = routeTrial(p, true)
                 if (lr.fallbacks > 0) continue
                 const s = drawingStats(lr.points, edgeEnds, p.col, p.row, cw, ch)
