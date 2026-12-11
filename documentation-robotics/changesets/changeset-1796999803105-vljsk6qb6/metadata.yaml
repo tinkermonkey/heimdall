@@ -1,0 +1,15 @@
+id: changeset-1796999803105-vljsk6qb6
+name: house-web-view-fixes-523-526
+description: |-
+  Heimdall fixes for House's web view (#523-#526): DetailDrawer fully hidden when closed; centered branch map line widths scaled per map (lightest lane to heaviest line); a dropped lane never delivers; a `planned` line status; the House test-page adapter forks open workstreams from the station they wait on and marks unstarted ones planned.
+
+  **In scope:** `ux.librarycomponent.detail-drawer`, `application.applicationfunction.centered-branch-map-line-weights`, `...centered-branch-map-routing`, `...house-to-centered-branch-map`.
+
+  **Done when:** each element's description says what the code now does.
+created: 2026-12-11T14:36:43.119Z
+modified: 2026-12-11T14:39:19.761Z
+status: committed
+baseSnapshot: v2:sha256:044ff68c6d5081fbd65f9de54e652bad34e79140f8df6e301f7ff390393c9696
+origin:
+  kind: plan
+purpose: plan
