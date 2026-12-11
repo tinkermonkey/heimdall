@@ -69,6 +69,13 @@ export interface BranchMapStation {
   date?: string
   /** Ids of stations (in any group) this one follows. Orders ranks; drawn as no link of its own. */
   after?: readonly string[]
+  /**
+   * Centered layout: the order of stations nothing else orders, lower first. It breaks ties between
+   * open stations below Now, and between landed stations above it with the same date, before the
+   * id; `after` still wins. A station without a rank comes after the ranked ones. Any finite
+   * number; only the order matters.
+   */
+  rank?: number
   /** Criteria or parts met of total, as `[met, total]`. */
   progress?: readonly [number, number]
   /** Waits on something still open. Set by the caller. */

@@ -1307,7 +1307,7 @@ application.applicationfunction.centered-branch-map-placement:
   type: applicationfunction
   layer_id: application
   name: Centered Branch Map Placement
-  description: "layoutCenteredBranchMap(): validate (issues, never thrown); the trunk is the stations no line carries, done ones above Now in date order, the rest below by id after what they follow; a fold (chosen by the fold pass, or the caller) starts the trunk at one station under a plate, leaves out the lines it hides (isHiddenByFold) and forks a running line, or one forking from something on a hidden line, from the plate; nodes and edges for the trunk and every lane; rows (shared across lanes); spans, width groups, sides and columns; row heights from the tallest label at its column width. A lane that forks from a head on another lane is a sub-workstream (lane.parent): it sits one column out from its parent on its side, below the parent's head. Each head carries its own done/total (to the lane's next head) and the lanes that fork from it (node.head). Pure and deterministic, no DOM."
+  description: "layoutCenteredBranchMap(): validate (issues, never thrown); the trunk is the stations no line carries, done ones above Now in date order (then `rank`, then id), the rest below by `rank` (lower first, unranked after) then id, each after what it follows (`after` always wins; compareLandedStations and compareOpenStations are the two orders); a fold (chosen by the fold pass, or the caller) starts the trunk at one station under a plate, leaves out the lines it hides (isHiddenByFold) and forks a running line, or one forking from something on a hidden line, from the plate; nodes and edges for the trunk and every lane; rows (shared across lanes); spans, width groups, sides and columns; row heights from the tallest label at its column width. A lane that forks from a head on another lane is a sub-workstream (lane.parent): it sits one column out from its parent on its side, below the parent's head. Each head carries its own done/total (to the lane's next head) and the lanes that fork from it (node.head). Pure and deterministic, no DOM."
   source_reference:
     provenance: extracted
     locations:
@@ -1358,7 +1358,7 @@ application.applicationfunction.centered-branch-map-fold:
   type: applicationfunction
   layer_id: application
   name: Centered Branch Map Fold
-  description: "chooseCenteredFold() / foldCenteredHistory(): before the layout, picks fold.from (the last landed trunk station, in the layout's own trunk order), the plate label (the folded stations' date range) and the summary counts (stops, decisions, lines, tasks hidden); undefined when fewer than two landed stations are above Now or the caller already chose a fold. Pure and deterministic, no DOM. Showing all history is not folding."
+  description: "chooseCenteredFold() / foldCenteredHistory(): before the layout, picks fold.from (the last landed trunk station, in the layout's own trunk order, rank included), the plate label (the folded stations' date range) and the summary counts (stops, decisions, lines, tasks hidden); undefined when fewer than two landed stations are above Now or the caller already chose a fold. Pure and deterministic, no DOM. Showing all history is not folding."
   source_reference:
     provenance: manual
     locations:
@@ -1392,7 +1392,7 @@ application.applicationfunction.centered-branch-map-view:
   type: applicationfunction
   layer_id: application
   name: Centered Branch Map View
-  description: 'CenteredBranchMap in src/components/BranchMapCentered.tsx: BranchMap with layout="centered". Folds history by default (foldCenteredHistory) with a control to show it all, lays out and routes the scene, and draws the now rule, trunk, waits, lanes, plates and task dots at page width with height following content. A head says its own done/total; a sub-workstream''s head says SUB-WORKSTREAM, and a parent head counts its subs ("1 SUB"). Reuses the toolbar, selection, hover, tooltips, keyboard and measureText; line width comes from each route''s pieces, uniform by default or with width="tasks" by the tasks a line carries (dots, head squares and dashes grow with the line; a planned trunk is a pale band with dashes down its middle); colours from tokens only.'
+  description: 'CenteredBranchMap in src/components/BranchMapCentered.tsx: BranchMap with layout="centered". Hides dropped work when asked (showDropped, defaultShowDropped default true, onShowDroppedChange; withoutDroppedWork before the fold) and shows a "Hide/Show dropped (N)" control beside the fold''s when there is any. Folds history by default (foldCenteredHistory) with a control to show it all, lays out and routes the scene, and draws the now rule, trunk, waits, lanes, plates and task dots at page width with height following content. A head says its own done/total; a sub-workstream''s head says SUB-WORKSTREAM, and a parent head counts its subs ("1 SUB"). Reuses the toolbar, selection, hover, tooltips, keyboard and measureText; line width comes from each route''s pieces, uniform by default or with width="tasks" by the tasks a line carries (dots, head squares and dashes grow with the line; a planned trunk is a pale band with dashes down its middle); colours from tokens only.'
   source_reference:
     provenance: manual
     locations:
@@ -1460,7 +1460,7 @@ application.applicationfunction.house-to-centered-branch-map:
   type: applicationfunction
   layer_id: application
   name: House To Centered Branch Map
-  description: "houseToCenteredBranchMap(snapshot, { project, nowId, fold }) in src/test-pages/branchMap/houseCenteredAdapter.ts: maps one House project onto the centered model. Milestones and gates become stop and decision stations ordered by what they wait on and the gates that open them; a workstream becomes a lane with a head and its open tasks (House counts finished tasks without naming them); an open one forks from the latest station, open or closed, that it waits on or a gate opened it from (an open one below Now before a closed one) and from Now only when it has none, a closed one from the latest closed station that opened it; an active workstream with no task started or done is `planned`; a nested workstream forks from its parent's head and rejoins at its own leads_to, else its parent's; with fold: true, data.fold is chooseCenteredFold's answer. Pure and deterministic. Lives in the test pages: the library stays vocabulary-free."
+  description: "houseToCenteredBranchMap(snapshot, { project, nowId, fold }) in src/test-pages/branchMap/houseCenteredAdapter.ts: maps one House project onto the centered model. Milestones and gates become stop and decision stations ordered by what they wait on and the gates that open them; an open one gets a `rank`: active before proposed (set aside last), then the larger share of tasks done in the workstreams leading to it first (a sub-workstream counts for its parent's destination), then by ref; a workstream becomes a lane with a head and its open tasks (House counts finished tasks without naming them); an open one forks from the latest station, open or closed, that it waits on or a gate opened it from (an open one below Now before a closed one) and from Now only when it has none, a closed one from the latest closed station that opened it; an active workstream with no task started or done is `planned`; a nested workstream forks from its parent's head and rejoins at its own leads_to, else its parent's; with fold: true, data.fold is chooseCenteredFold's answer. Pure and deterministic. Lives in the test pages: the library stays vocabulary-free."
   source_reference:
     provenance: manual
     locations:
@@ -1486,4 +1486,21 @@ application.applicationfunction.orthogonal-placement-refinement:
   metadata:
     created_at: 2026-12-11T01:47:58.200Z
     updated_at: 2026-12-11T01:47:58.200Z
+    version: 1
+application.applicationfunction.centered-branch-map-dropped-work:
+  id: 8a8dc07a-1ff9-4b67-921d-520a046b67a7
+  path: application.applicationfunction.centered-branch-map-dropped-work
+  spec_node_id: application.applicationfunction
+  type: applicationfunction
+  layer_id: application
+  name: Centered Branch Map Dropped Work
+  description: "countDroppedWork() / withoutDroppedWork() / droppedWorkIds() in src/utils/branchMap/centeredDropped.ts: before the fold pass and the layout, counts the group's dropped lines and stations (those a dropped line carries included) and leaves them out; waits on them are removed, a line that forked from one forks from Now (a closed line from the trunk's start), one that ended at one is left open, a chosen fold starting at one is dropped and a chosen fold that stays has its summary recounted. So hidden work is in no layout, fold summary or line weight. Pure and deterministic, no DOM."
+  source_reference:
+    provenance: manual
+    locations:
+      - file: src/utils/branchMap/centeredDropped.ts
+        symbol: withoutDroppedWork
+  metadata:
+    created_at: 2026-12-11T16:33:20.885Z
+    updated_at: 2026-12-11T16:33:20.885Z
     version: 1

@@ -237,17 +237,20 @@
   fill: rgb(var(--canvas-fg-2));
 }
 
-.branch-map-centered__fold-control {
+.branch-map-centered__fold-control,
+.branch-map-centered__dropped-control {
   cursor: pointer;
   outline: none;
 }
 
-.branch-map-centered__fold-control rect {
+.branch-map-centered__fold-control rect,
+.branch-map-centered__dropped-control rect {
   fill: rgb(var(--canvas-bg));
   stroke: rgb(var(--canvas-border-strong));
 }
 
-.branch-map-centered__fold-control text {
+.branch-map-centered__fold-control text,
+.branch-map-centered__dropped-control text {
   font-family: var(--font-mono);
   font-size: 10px;
   font-weight: 600;
@@ -255,15 +258,18 @@
   fill: rgb(var(--accent-primary-deep));
 }
 
-body.dark-canvas .branch-map-centered__fold-control text {
+body.dark-canvas .branch-map-centered__fold-control text,
+body.dark-canvas .branch-map-centered__dropped-control text {
   fill: rgb(var(--accent-primary));
 }
 
-.branch-map-centered__fold-control:hover rect {
+.branch-map-centered__fold-control:hover rect,
+.branch-map-centered__dropped-control:hover rect {
   fill: rgb(var(--canvas-bg-2));
 }
 
-.branch-map-centered__fold-control:focus-visible rect {
+.branch-map-centered__fold-control:focus-visible rect,
+.branch-map-centered__dropped-control:focus-visible rect {
   stroke: rgb(var(--accent-primary));
   stroke-width: 2;
 }

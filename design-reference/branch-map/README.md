@@ -59,6 +59,12 @@ tasks, and each station on the lane. The edges are:
 - a lane's last node to the station where it rejoins;
 - waits, from the item waited on to the item waiting.
 
+Stations nothing orders are ordered by an optional `rank` (lower first), then by id: the open ones
+below Now, and the landed ones above it that share a date (the date still comes first). A station
+without a rank comes after the ranked ones. `after` always wins; rank only breaks ties between
+stations with no dependency between them, and `chooseCenteredFold` reads the same order. The
+caller decides what a rank means (the House adapter below ranks by status and share of tasks done).
+
 #### 2. Rows
 
 Rows come from the longest path over those edges. A node sits one row below everything it
@@ -144,6 +150,32 @@ date range of what is folded, and its summary counts the stops and decisions tha
 left out and the tasks those lines carried. The layout does the folding from `data.fold`. Showing all
 history is leaving the pass out.
 
+### Dropped work
+
+Dropped work is a line with `status: 'dropped'` (and what it carries) and a station with
+`status: 'dropped'`. The centered map draws it by default, as before, and offers a control beside
+the fold's: "Hide dropped (N)" when it is drawn, "Show dropped (N)" when it is not, N the dropped
+lines plus the dropped stations (the stations a dropped line carries included). It appears only
+when there is dropped work. `showDropped` (controlled), `defaultShowDropped` (default `true`) and
+`onShowDroppedChange` follow the history fold's pattern; a page that would rather open without
+dropped work passes `defaultShowDropped={false}`.
+
+Hidden is not dimmed: `withoutDroppedWork` takes the dropped lines and stations out of the data
+before the fold pass and the layout, so they are in no row or column, in the fold's summary or in
+the line weights (their tasks weigh nothing, so the scale's maximum and minimum are the visible
+ones). What pointed at them is cleaned up rather than reported as an issue:
+
+- a wait on them (`after`, a dependency link) is removed;
+- a line that forked from a hidden station, line or item forks from Now (the start of the trunk
+  when there is no Now), and one that ended at a hidden station or line is left open; a closed line
+  (done or set aside) forks from the start of the trunk, since Now is below the landed station it
+  delivers to;
+- a `fold` the caller chose that starts at a hidden station is dropped, so the fold pass chooses
+  again; one that stays has its summary recounted without the hidden work;
+- a selection inside the hidden work is cleared (`onSelect(null)`), as it would otherwise resolve to nothing.
+
+`countDroppedWork(data, { group })` is the N the control shows, and `droppedWorkIds` names what is hidden.
+
 ### Line weights
 
 Width by tasks carried is an option each graph turns on or off, off by default. It is a choice
@@ -210,6 +242,7 @@ in `src/test-pages/branchMap/houseCenteredAdapter.ts`. It is the one place that 
 | now | the Now marker; an open workstream forks from the latest station, open or closed, that it waits on or a gate opened it from (an open one below Now before a closed one), and from Now only when it has none; a closed one from the latest closed station that opened it |
 | a workstream with no task started or done | `planned`: the lane is drawn muted and dashed |
 | the fold | `chooseCenteredFold`'s answer, set on `data.fold` when the adapter is asked (`fold: true`) |
+| an open milestone or gate | `rank`: active before proposed, then set aside; within a status, the larger share of tasks done in the workstreams leading to it first (a sub-workstream counts for its parent's destination; none leading to it is 0), then by ref |
 
 House's snapshot names a workstream's open tasks but only counts the finished ones, so a lane draws
 its open tasks and not the finished ones. The fold is never written by hand: the plate's date range

@@ -18,6 +18,12 @@
  * | now                                | the Now marker; an open workstream with no station it   |
  * |                                    | waits on or is opened by forks from it                  |
  * | the fold                           | `chooseCenteredFold`'s answer, set on `data.fold`       |
+ * | open stations nothing orders       | `rank`: active before proposed or planned (set aside    |
+ * |                                    | last), then the most done first (see below), then ref   |
+ *
+ * An open station's share done is the tasks done of the tasks in the workstreams that lead to it
+ * (a sub-workstream that rejoins its parent counts for the parent's destination), as the snapshot
+ * counts them: done over done, in progress and open. A station nothing leads to has none, 0.
  *
  * House's snapshot names a workstream's open tasks (`openTasks`) but only counts the finished
  * ones, so a lane carries its open tasks; the finished ones are not drawn. A closed workstream
@@ -66,6 +72,34 @@ export function houseToCenteredBranchMap(snapshot: HouseOrganizingSnapshot, opti
   const openedBy = new Map<string, string[]>()
   for (const g of snapshot.gates) for (const o of g.opens) if (nodes.has(g.ref) && nodes.has(o)) openedBy.set(o, [...(openedBy.get(o) ?? []), g.ref])
 
+  // Share of tasks done in the workstreams leading to each station, for ranking the open ones.
+  const projectStreams = snapshot.workstreams.filter((w) => w.project === project)
+  const streamOf = new Map(projectStreams.map((w) => [w.ref, w]))
+  const destinationOf = (w: HouseWorkstream): string | null => {
+    const own = w.leadsTo && nodes.has(w.leadsTo) ? w.leadsTo : null
+    const parent = w.parent !== undefined && w.parent !== w.ref ? streamOf.get(w.parent) : undefined
+    return own ?? (parent?.leadsTo && nodes.has(parent.leadsTo) ? parent.leadsTo : null)
+  }
+  const tally = new Map<string, [done: number, total: number]>()
+  for (const w of projectStreams) {
+    const to = destinationOf(w)
+    if (to === null) continue
+    const [done, total] = tally.get(to) ?? [0, 0]
+    tally.set(to, [done + w.tasks.done, total + w.tasks.done + w.tasks.inProgress + w.tasks.open])
+  }
+  const shareDone = (ref: string) => {
+    const [done, total] = tally.get(ref) ?? [0, 0]
+    return total > 0 ? done / total : 0
+  }
+  const STATUS_ORDER: Partial<Record<BranchMapStation['status'], number>> = { active: 0, planned: 1, 'set-aside': 2 }
+  const rankOf = new Map(
+    [...nodes]
+      .filter(([, n]) => isOpen(n))
+      .map(([ref, n]) => ({ ref, order: STATUS_ORDER[n.kind === 'milestone' ? MILESTONE_STATUS[n.record.status] : GATE_STATUS[n.record.status]] ?? 3 }))
+      .sort((a, b) => a.order - b.order || shareDone(b.ref) - shareDone(a.ref) || a.ref.localeCompare(b.ref))
+      .map((x, i) => [x.ref, i] as const),
+  )
+
   const stations: BranchMapStation[] = [...nodes].map(([ref, n]) => {
     const r = n.record
     const after = [...new Set([...r.dependsOn, ...(openedBy.get(ref) ?? [])])].filter((d) => nodes.has(d) && d !== ref)
@@ -77,6 +111,7 @@ export function houseToCenteredBranchMap(snapshot: HouseOrganizingSnapshot, opti
       kind: n.kind === 'milestone' ? 'stop' : 'decision',
       status: n.kind === 'milestone' ? MILESTONE_STATUS[n.record.status] : GATE_STATUS[n.record.status],
       ...(date ? { date } : {}),
+      ...(rankOf.has(ref) ? { rank: rankOf.get(ref)! } : {}),
       ...(after.length ? { after } : {}),
       ...(r.criteria[1] > 0 ? { progress: [r.criteria[0], r.criteria[1]] as const } : {}),
       data: n,

@@ -28,6 +28,17 @@ test.describe('DetailDrawer', () => {
     expect(style.width).toBe(0)
   })
 
+  test('is mostly opaque, so its text stays readable, and keeps its blur', async ({ page }) => {
+    const bg = await page.getByTestId('detail-drawer').evaluate((el) => {
+      const s = getComputedStyle(el)
+      return { background: s.backgroundColor, blur: s.backdropFilter }
+    })
+    const alpha = Number(bg.background.match(/\/\s*([\d.]+)\)|,\s*([\d.]+)\)$/)?.slice(1).find(Boolean) ?? 1)
+    expect(alpha).toBeGreaterThanOrEqual(0.85)
+    expect(alpha).toBeLessThan(1)
+    expect(bg.blur).toContain('blur(8px)')
+  })
+
   test('does not cover the view behind it when closed', async ({ page }) => {
     const behind = page.getByTestId('behind-drawer')
     await behind.click({ timeout: 2000 })
