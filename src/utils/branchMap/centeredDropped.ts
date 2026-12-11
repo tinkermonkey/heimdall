@@ -7,12 +7,15 @@
  * they carry) and its stations with `status: 'dropped'`. Leaving it out cleans up what points at it:
  * - a wait (`after`, a dependency link) on a hidden station or item is removed;
  * - a line that forks from a hidden station, line or item forks from Now instead (else from the
- *   start of the trunk);
+ *   start of the trunk); a closed line (done or set aside) forks from the start of the trunk, as Now
+ *   is below the landed station it delivers to;
  * - a line that ends at a hidden station or line is left open;
- * - a `fold` that starts at a hidden station is dropped, so the fold pass can choose again.
+ * - a `fold` that starts at a hidden station is dropped, so the fold pass can choose again; one that
+ *   stays has its `summary` recounted without the hidden work.
  *
  * See design-reference/branch-map/README.md, "Dropped work".
  */
+import { chooseCenteredFold } from './centeredFold'
 import type { BranchMapData, BranchMapLine, BranchMapLineItem, BranchMapStation } from './types'
 
 export interface CenteredDroppedOptions {
@@ -42,6 +45,11 @@ function findDropped(data: BranchMapData, options: CenteredDroppedOptions): Drop
   return { stations, lines: new Set(lines.map((l) => l.id)), ids }
 }
 
+/** The ids of the group's dropped work: its lines, stations, and every item of a dropped line. */
+export function droppedWorkIds(data: BranchMapData, options: CenteredDroppedOptions = {}): ReadonlySet<string> {
+  return findDropped(data, options).ids
+}
+
 /** How much dropped work the group has: its dropped lines plus its dropped stations (those on a dropped line included). */
 export function countDroppedWork(data: BranchMapData, options: CenteredDroppedOptions = {}): number {
   const d = findDropped(data, options)
@@ -68,11 +76,18 @@ export function withoutDroppedWork(data: BranchMapData, options: CenteredDropped
     .filter((l) => !d.lines.has(l.id))
     .map((l) => {
       const items = l.items?.filter((i): i is BranchMapLineItem => !gone(i.id)).map((i) => (i.kind === 'task' ? waits(i) : i))
-      const from = l.from !== null && gone(l.from) ? forkFallback : l.from
+      const closed = l.status === 'done' || l.status === 'set-aside'
+      const from = l.from !== null && gone(l.from) ? (closed ? null : forkFallback) : l.from
       const to = l.to !== null && gone(l.to) ? null : l.to
       return { ...l, from, to, ...(items ? { items } : {}) }
     })
   const links = data.links?.filter((l) => !gone(l.from) && !gone(l.to))
   const { fold, ...rest } = data
-  return { ...rest, stations, lines, ...(links ? { links } : {}), ...(fold && !gone(fold.from) ? { fold } : {}) }
+  const out: BranchMapData = { ...rest, stations, lines, ...(links ? { links } : {}) }
+  if (!fold || gone(fold.from)) return out
+  if (!fold.summary) return { ...out, fold }
+  // The caller's summary counted the hidden work: take the fold pass's recount when it agrees on where the fold starts.
+  const { summary: _summary, ...bare } = fold
+  const recount = chooseCenteredFold(out, options)
+  return { ...out, fold: recount?.from === fold.from && recount.summary ? { ...bare, summary: recount.summary } : bare }
 }

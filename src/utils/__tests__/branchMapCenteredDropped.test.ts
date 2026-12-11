@@ -2,6 +2,9 @@
 import { describe, expect, it } from 'vitest'
 import {
   countDroppedWork,
+  chooseCenteredFold,
+  droppedWorkIds,
+  foldCenteredHistory,
   layoutCenteredBranchMap,
   routeCenteredBranchMap,
   withoutDroppedWork,
@@ -100,6 +103,51 @@ describe('withoutDroppedWork', () => {
     for (const gone of ['gone', 'dead#h', 'dead#1', 'dead#2']) expect(ids).not.toContain(gone)
     expect(shown.lanes.map((l) => l.id).sort()).toEqual(['fromDeadHead', 'fromGone', 'live'])
     expect(layoutCenteredBranchMap(DATA).nodes.map((n) => n.id)).toContain('dead#1')
+  })
+
+  it('forks a closed line from the start of the trunk, not Now, so it does not wait on a station above Now', () => {
+    const d: BranchMapData = {
+      groups: DATA.groups,
+      stations: [station('a', { status: 'done', date: '2026-01-01' }), station('dead', { status: 'dropped' }), station('b', { status: 'done', date: '2026-03-01' }), station('c', { status: 'done', date: '2026-04-01' })],
+      lines: [line('L', 'dead', 'b', [head('L#h'), task('L#1', { status: 'done' })], { status: 'done' })],
+      now: { id: 'now' },
+    }
+    const out = withoutDroppedWork(d)
+    expect(out.lines[0].from).toBeNull()
+    expect(layoutCenteredBranchMap(out).issues).toEqual([])
+  })
+
+  it('recounts the summary of a fold the caller chose, and the fold pass agrees with the layout', () => {
+    const d: BranchMapData = {
+      groups: DATA.groups,
+      stations: [station('a', { status: 'done', date: '2026-01-01' }), station('b', { status: 'done', date: '2026-02-01' }), station('c', { status: 'done', date: '2026-03-01' })],
+      lines: [line('dead', 'a', 'b', [head('dead#h'), task('dead#1')], { status: 'dropped' }), line('old', 'a', 'b', [head('old#h'), task('old#1')], { status: 'done' })],
+      now: { id: 'now' },
+    }
+    const chosen = { ...d, fold: chooseCenteredFold(d)! }
+    expect(chosen.fold.summary).toMatchObject({ lines: 2, tasks: 2 })
+    expect(withoutDroppedWork(chosen).fold!.summary).toMatchObject({ lines: 1, tasks: 1 })
+    const hidden = foldCenteredHistory(withoutDroppedWork(d))
+    expect(hidden.fold!.summary).toMatchObject({ lines: 1, tasks: 1 })
+    expect(layoutCenteredBranchMap(hidden).issues).toEqual([])
+  })
+
+  it('names the ids of dropped work, items included, and takes a dropped station off a live line', () => {
+    expect([...droppedWorkIds(DATA)].sort()).toEqual(['dead', 'dead#1', 'dead#2', 'dead#h', 'gone'])
+    const d: BranchMapData = { ...DATA, stations: [...DATA.stations, station('onLive', { status: 'dropped' })], lines: [line('live', 'now', null, [head('h'), { kind: 'station', id: 'onLive' }, task('t')])], links: [] }
+    const out = withoutDroppedWork(d)
+    expect(out.lines[0].items!.map((i) => i.id)).toEqual(['h', 't'])
+    expect(out.stations.map((x) => x.id)).not.toContain('onLive')
+  })
+
+  it('leaves a line whose destination is a dropped line open', () => {
+    const d: BranchMapData = { ...DATA, lines: [line('live', 'now', 'dead', [head('h')]), DATA.lines[1]] }
+    expect(withoutDroppedWork(d).lines[0].to).toBeNull()
+  })
+
+  it('returns the same data when only another group has dropped work', () => {
+    const two: BranchMapData = { ...DATA, groups: [{ id: 'h', label: 'H' }, ...DATA.groups] }
+    expect(withoutDroppedWork(two)).toBe(two)
   })
 
   it('leaves the dropped lines’ tasks out of the weights', () => {

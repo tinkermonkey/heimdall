@@ -7,6 +7,7 @@ import {
   centeredTaskRuns,
   chooseCenteredFold,
   countDroppedWork,
+  droppedWorkIds,
   withoutDroppedWork,
   foldCenteredHistory,
   layoutCenteredBranchMap,
@@ -297,6 +298,11 @@ export const CenteredBranchMap = React.forwardRef<HTMLDivElement, BranchMapCente
     const [rawSelected, setSelected] = useControllable<string | null>(selectedIdProp, null, (id) => onSelect?.(id, itemOf(resolve(id))))
     const [rawHovered, setHovered] = useControllable<string | null>(hoveredIdProp, null, (id) => onHoverChange?.(id, itemOf(resolve(id))))
     const selected = resolve(rawSelected)
+    // Hiding dropped work clears a selection inside it, so the parent hears it is gone (it would only resolve to nothing).
+    const toggleDropped = () => {
+      if (droppedShown && rawSelected != null && droppedWorkIds(data, { group }).has(rawSelected)) setSelected(null)
+      setShowDropped(!droppedShown)
+    }
     const hovered = resolve(rawHovered)
 
     const colorOf = (groupId: string) => index.colors.get(groupId) ?? layerPaletteColor(0)
@@ -691,13 +697,13 @@ export const CenteredBranchMap = React.forwardRef<HTMLDivElement, BranchMapCente
                     aria-label={droppedShown ? `Hide dropped work (${droppedCount})` : `Show dropped work (${droppedCount})`}
                     onClick={(e) => {
                       e.stopPropagation()
-                      if (!dragged(e)) setShowDropped(!droppedShown)
+                      if (!dragged(e)) toggleDropped()
                     }}
                     onKeyDown={(e) => {
                       if (e.key !== 'Enter' && e.key !== ' ') return
                       e.preventDefault()
                       e.stopPropagation()
-                      setShowDropped(!droppedShown)
+                      toggleDropped()
                     }}
                   >
                     <rect x={droppedX} y={6} width={droppedLabel.length * CONTROL_CHAR_WIDTH + 18} height={20} rx={4} />

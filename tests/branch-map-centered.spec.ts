@@ -70,6 +70,29 @@ test.describe('BranchMap, centered layout', () => {
     expect(Math.abs(dropped!.y - fold!.y)).toBeLessThan(2)
   })
 
+  test('the dropped control works from the keyboard, with the exact count, and clears a selection it hides', async ({ page }) => {
+    await open(page, '&fold=0&select=lane-17')
+    await expect(selection(page)).toHaveText('selected lane-17')
+    const control = map(page).getByRole('button', { name: 'Hide dropped work (1)' })
+    await expect(control).toHaveAttribute('tabindex', '0')
+    await expect(control).toContainText('HIDE DROPPED (1)')
+    await control.focus()
+    await page.keyboard.press('a')
+    await expect(page.getByTestId('branch-map-centered-dropped')).toHaveText('dropped shown')
+    await page.keyboard.press('Enter')
+    await expect(page.getByTestId('branch-map-centered-dropped')).toHaveText('dropped hidden')
+    await expect(selection(page)).toHaveText('selected none')
+    await map(page).getByRole('button', { name: 'Show dropped work (1)' }).focus()
+    await page.keyboard.press('Space')
+    await expect(page.getByTestId('branch-map-centered-dropped')).toHaveText('dropped shown')
+  })
+
+  test('draws everything and offers no control when there is no dropped work, even asked to hide it', async ({ page }) => {
+    await open(page, '&data=dense&dropped=0')
+    await expect(map(page).getByRole('button', { name: /dropped work/ })).toHaveCount(0)
+    await expect(map(page).getByRole('button', { name: /, line,/ }).first()).toBeVisible()
+  })
+
   test('has no dropped control when there is no dropped work', async ({ page }) => {
     await open(page, '&data=dense')
     await expect(map(page).getByRole('button', { name: /dropped work/ })).toHaveCount(0)

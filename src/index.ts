@@ -192,6 +192,7 @@ export {
   chooseCenteredFold,
   foldCenteredHistory,
   countDroppedWork,
+  droppedWorkIds,
   withoutDroppedWork,
   wrapCenteredRuns,
   centeredTaskRuns,

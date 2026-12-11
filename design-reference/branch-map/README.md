@@ -167,11 +167,14 @@ ones). What pointed at them is cleaned up rather than reported as an issue:
 
 - a wait on them (`after`, a dependency link) is removed;
 - a line that forked from a hidden station, line or item forks from Now (the start of the trunk
-  when there is no Now), and one that ended at a hidden station or line is left open;
+  when there is no Now), and one that ended at a hidden station or line is left open; a closed line
+  (done or set aside) forks from the start of the trunk, since Now is below the landed station it
+  delivers to;
 - a `fold` the caller chose that starts at a hidden station is dropped, so the fold pass chooses
-  again.
+  again; one that stays has its summary recounted without the hidden work;
+- a selection inside the hidden work is cleared (`onSelect(null)`), as it would otherwise resolve to nothing.
 
-`countDroppedWork(data, { group })` is the N the control shows.
+`countDroppedWork(data, { group })` is the N the control shows, and `droppedWorkIds` names what is hidden.
 
 ### Line weights
 
