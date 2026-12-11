@@ -2,6 +2,7 @@ import type { LayoutNode, LayoutEdge } from './graphLayout'
 import type { Point } from './graph'
 import { buildStructuralForest } from './graphHierarchy'
 import { routeChannels } from './orthogonalChannelRouter'
+import { refineGrid, stressSeed, drawingStats, crossingBar, MAX_BENDS_BAR, WORK_LIMIT } from './orthogonalRefine'
 
 /**
  * Orthogonal layout — phase-1 engine described in
@@ -16,6 +17,18 @@ import { routeChannels } from './orthogonalChannelRouter'
  * (ux-navigation's shape). Components sit on shelves, isolates in a wrapped block beneath. Every
  * node owns a cell, so zero overlap is a property of the occupancy map; anchors are cell centers
  * at `origin + (col·cw, row·ch)`.
+ *
+ * Grid refinement (orthogonalRefine.ts). The layering fixes rows by hop distance before any edge is
+ * considered, so a hub's leaves land a row below it, side by side, where all but one need a
+ * two-bend Z. For a graph the lattice router takes (at most 150 edges), each sparse component (at
+ * most 150 nodes, 2 edges per node, no view fans) is also refined: nodes move between cells while a
+ * score of the cheapest route each edge could take on the grid (straight, L or Z, crossings between
+ * those routes, length, fit to a 1280 x 800 view) drops; once from the layered cells and once from
+ * a stress-majorization seed snapped to the grid (HOLA's untangle-then-snap). The three placements
+ * are routed by the lattice router and the cleanly routed one with the lowest score of its real
+ * routes wins, the layered one on a tie or when no candidate routes cleanly (see the cold placement
+ * below for when refinement runs at all). Structural children stay
+ * below their parents. Only the cold placement is refined: sketches and pins work as before.
  *
  * Sketches and pins. Node x/y are a sketch when at least 70% of nodes have finite coordinates
  * and they snap to distinct cells: those nodes keep their cells, and nodes without coordinates
@@ -65,6 +78,8 @@ export interface OrthogonalLayoutOptions {
   busTreeEdges?: boolean
   /** 'auto' (sketch when the positions qualify, else cold), 'cold' (ignore positions except pins), 'sketch' (force). */
   scope?: 'auto' | 'cold' | 'sketch'
+  /** Grid refinement of the cold placement (orthogonalRefine.ts); default true. Off with busTreeEdges. */
+  refine?: boolean
 }
 
 export interface OrthogonalLayoutStats {
@@ -197,7 +212,14 @@ export function orthogonalLayout(
   let snapW = latticeFirst ? cw : inferredW
   let snapH = latticeFirst ? ch : inferredH
 
-  let cold: { col: Int32Array; row: Int32Array; components: number; isolates: number } | null = null
+  let cold: { col: Int32Array; row: Int32Array; components: number; isolates: number; kind: Placement['kind']; routed: { points: Point[][]; fallbacks: number } | null } | null = null
+  // Input edges per node pair (parallel and bidirectional edges), for the refinement's weights.
+  const pairCount = new Map<string, number>()
+  for (const e of edgeEnds) if (e) { const k = e[0] < e[1] ? `${e[0]}|${e[1]}` : `${e[1]}|${e[0]}`; pairCount.set(k, (pairCount.get(k) ?? 0) + 1) }
+  // Refinement is for graphs the lattice router takes (it is how the candidates are compared).
+  const refine = options.refine !== false && !options.busTreeEdges && routable <= EXACT_ROUTE_MAX_EDGES
+  placementWork = 0
+  placementKind = 'layered'
   let components = 0, isolates = 0, sketch = false
   let groups: Array<number | undefined> = edges.map(() => undefined)
   type Routed = { pitch: { w: number; h: number }; origin: Point; positions: Map<string, Point>; points: Point[][]; fallbacks: number; router: 'lattice' | 'channel' }
@@ -223,9 +245,45 @@ export function orthogonalLayout(
     } else {
       // Cold placement does not depend on the pitch: computed once, pins re-applied each round.
       if (!cold) {
-        const c0 = new Int32Array(n), r0 = new Int32Array(n)
-        const st = placeComponents(n, adj, c0, r0, componentGap, sweeps, forest, index, pageOf, sorted)
-        cold = { col: c0, row: r0, ...st }
+        const st = placeComponents(n, adj, componentGap, sweeps, forest, index, pageOf, sorted, refine ? { cw, ch, pairCount } : null)
+        // The layered placement is routed first (lattice router, base pitch, unpinned). Refinement
+        // exists to fix a drawing that breaks one of the vision's bars (items 2-3, drawingStats): a
+        // layered drawing that breaks none is kept as it is, and so is one the lattice cannot route
+        // cleanly (a hub over the lattice's port capacity: every candidate falls back there too).
+        // Otherwise the refined candidates, cheapest proxy score first, are routed the same way. A
+        // candidate with a fallback is out; of the rest the one breaking fewest bars wins, then the
+        // lowest drawingScore, provided it is no worse than the layered drawing on max bends and
+        // crossings; the layered placement on a tie.
+        // The layered drawing is routed in full (fallbacks included): when it is kept, the routing
+        // below reuses it, so a graph the lattice cannot route pays for one lattice attempt, as before.
+        const routeTrial = (p: Placement, stopOnFallback: boolean) => {
+          const center = sorted.map((_, i) => ({ x: p.col[i] * cw, y: p.row[i] * ch }))
+          return routeAll(sorted, center, edgeEnds, p.col, p.row, cw, ch, { x: 0, y: 0 }, edgeClass, groups, { clearance, laneSpacing, lanes, bendPenalty, crossingPenalty, stopOnFallback, capBends: true })
+        }
+        const layered = st.placements[0]
+        let pick: { p: Placement; routed: { points: Point[][]; fallbacks: number } | null; score: number; over: number } = { p: layered, routed: null, score: Infinity, over: Infinity }
+        if (st.refineVariants) {
+          const lr0 = routeTrial(layered, false)
+          pick.routed = lr0
+          if (lr0.fallbacks === 0) {
+            const s0 = drawingStats(lr0.points, edgeEnds, layered.col, layered.row, cw, ch)
+            pick = { p: layered, routed: lr0, score: s0.score, over: s0.barsBroken }
+            if (s0.barsBroken > 0) {
+              for (const p of st.refineVariants()) {
+                const lr = routeTrial(p, true)
+                if (lr.fallbacks > 0) continue
+                const s = drawingStats(lr.points, edgeEnds, p.col, p.row, cw, ch)
+                if (s.maxBends > s0.maxBends && s0.maxBends <= MAX_BENDS_BAR) continue
+                if (s.crossings > s0.crossings && s0.crossings <= crossingBar(s0.drawn)) continue
+                if (s.barsBroken < pick.over || (s.barsBroken === pick.over && s.score < pick.score - 1e-9)) pick = { p, routed: lr, score: s.score, over: s.barsBroken }
+                // Cheapest proxy first: the first candidate that breaks no bar is taken (review of prototype 2:
+                // each further trial is a full lattice routing, and the later ones rarely win).
+                if (pick.over === 0 && pick.p !== layered) break
+              }
+            }
+          }
+        }
+        cold = { col: pick.p.col, row: pick.p.row, components: st.components, isolates: st.isolates, kind: pick.p.kind, routed: pick.routed }
       }
       col.set(cold.col); row.set(cold.row)
       components = cold.components; isolates = cold.isolates
@@ -296,7 +354,9 @@ export function orthogonalLayout(
         positions.set(nd.id, p)
         return p
       })
-      const lr = routeAll(sorted, center, edgeEnds, col, row, cw, ch, origin, edgeClass, groups, { clearance, laneSpacing, lanes, bendPenalty, crossingPenalty })
+      // The cold candidate's own routing (unpinned, base pitch, origin 0) is this one: reuse it.
+      const reuse = !sketch && firstPin < 0 && round === 0 && cold?.routed && !options.busTreeEdges ? cold.routed : null
+      const lr = reuse ?? routeAll(sorted, center, edgeEnds, col, row, cw, ch, origin, edgeClass, groups, { clearance, laneSpacing, lanes, bendPenalty, crossingPenalty, capBends: refine })
       lattice = { pitch: { w: cw, h: ch }, origin, positions, points: lr.points, fallbacks: lr.fallbacks, router: 'lattice' as const }
     }
     if (lattice && lattice.fallbacks === 0) { result = lattice; break }
@@ -359,6 +419,7 @@ export function orthogonalLayout(
 
   const cols = n ? Math.max(...Array.from(col)) - Math.min(...Array.from(col)) + 1 : 0
   const rows = n ? Math.max(...Array.from(row)) - Math.min(...Array.from(row)) + 1 : 0
+  placementKind = sketch ? 'sketch' : (cold?.kind ?? 'layered')
   return {
     positions,
     routes: routes.points,
@@ -470,11 +531,14 @@ function placeSketch(
 // ─── placement ────────────────────────────────────────────────────────────────
 
 type Forest = ReturnType<typeof buildStructuralForest>
+/** A cold placement candidate: every node's cell. */
+interface Placement { col: Int32Array; row: Int32Array; kind: 'layered' | 'refined' | 'stress' }
 
 function placeComponents(
-  n: number, adj: number[][], col: Int32Array, row: Int32Array, gap: number, sweeps: number,
+  n: number, adj: number[][], gap: number, sweeps: number,
   forest: Forest | null, index: Map<string, number>, pageOf: (i: number) => boolean, nodes: readonly LayoutNode[],
-): { components: number; isolates: number } {
+  refine: { cw: number; ch: number; pairCount: Map<string, number> } | null,
+): { placements: Placement[]; refineVariants: (() => Placement[]) | null; components: number; isolates: number } {
   const compOf = new Int32Array(n).fill(-1)
   const comps: number[][] = []
   for (let s = 0; s < n; s++) {
@@ -495,34 +559,143 @@ function placeComponents(
   // Largest component first, then by lowest id, left to right.
   connected.sort((a, b) => b.length - a.length || a[0] - b[0])
 
+  // Each component's layered cells; which components the refinement may take.
+  type Local = { col: Map<number, number>; row: Map<number, number> }
+  const layered: Local[] = [], refinable: boolean[] = []
+  for (const m of connected) {
+    const local = layoutComponent(m, adj, sweeps, forest, index, pageOf, nodes)
+    layered.push(local)
+    let ok = false
+    if (refine && !local.fanned && m.length <= REFINE_MAX_NODES) {
+      let pairs = 0
+      for (const g of m) pairs += adj[g].length
+      ok = pairs / 2 <= REFINE_MAX_DENSITY * m.length
+    }
+    refinable.push(ok)
+  }
+
   // Components are shelf-packed left to right, wrapping to a new shelf once a near-square target
   // width is reached, so a layer of many small trees does not become one endless strip.
-  const locals = connected.map(m => {
-    const local = layoutComponent(m, adj, sweeps, forest, index, pageOf, nodes)
-    let width = 0, height = 0
-    for (const g of m) { width = Math.max(width, local.col.get(g)! + 1); height = Math.max(height, local.row.get(g)! + 1) }
-    return { m, local, width, height }
-  })
-  const targetWidth = Math.max(Math.ceil(Math.sqrt(n * 1.6)), ...locals.map(l => l.width))
-  let cursor = 0, shelfTop = 0, shelfHeight = 0, usedWidth = 0
-  for (const { m, local, width, height } of locals) {
-    if (cursor > 0 && cursor + width > targetWidth) { shelfTop += shelfHeight + gap; cursor = 0; shelfHeight = 0 }
-    for (const g of m) { col[g] = cursor + local.col.get(g)!; row[g] = shelfTop + local.row.get(g)! }
-    usedWidth = Math.max(usedWidth, cursor + width)
-    cursor += width + gap
-    shelfHeight = Math.max(shelfHeight, height)
+  const pack = (locals: Local[], kind: Placement['kind']): Placement => {
+    const col = new Int32Array(n), row = new Int32Array(n)
+    const sized = connected.map((m, k) => {
+      let width = 0, height = 0
+      for (const g of m) { width = Math.max(width, locals[k].col.get(g)! + 1); height = Math.max(height, locals[k].row.get(g)! + 1) }
+      return { m, local: locals[k], width, height }
+    })
+    const targetWidth = Math.max(Math.ceil(Math.sqrt(n * 1.6)), ...sized.map(l => l.width))
+    let cursor = 0, shelfTop = 0, shelfHeight = 0, usedWidth = 0
+    for (const { m, local, width, height } of sized) {
+      if (cursor > 0 && cursor + width > targetWidth) { shelfTop += shelfHeight + gap; cursor = 0; shelfHeight = 0 }
+      for (const g of m) { col[g] = cursor + local.col.get(g)!; row[g] = shelfTop + local.row.get(g)! }
+      usedWidth = Math.max(usedWidth, cursor + width)
+      cursor += width + gap
+      shelfHeight = Math.max(shelfHeight, height)
+    }
+    const maxRows = sized.length ? shelfTop + shelfHeight : 0
+    // Isolates: a block beneath everything, wrapped to the same width.
+    const blockWidth = Math.max(1, usedWidth, Math.ceil(Math.sqrt(isolates.length * 1.6)))
+    isolates.forEach((g, i) => { col[g] = i % blockWidth; row[g] = maxRows + Math.floor(i / blockWidth) })
+    return { col, row, kind }
   }
-  const maxRows = locals.length ? shelfTop + shelfHeight : 0
-  // Isolates: a block beneath everything, wrapped to the same width.
-  const blockWidth = Math.max(1, usedWidth, Math.ceil(Math.sqrt(isolates.length * 1.6)))
-  isolates.forEach((g, i) => { col[g] = i % blockWidth; row[g] = maxRows + Math.floor(i / blockWidth) })
-  return { components: connected.length, isolates: isolates.length }
+  const placements = [pack(layered, 'layered')]
+  // The refined candidates are made only when the caller asks (the layered drawing breaks a bar).
+  // All components and variants share one work budget, WORK_LIMIT per layout (review of prototype 2):
+  // each component gets an equal share of what is left, half of it for the refinement from the
+  // layered cells and the rest split between the stress seeds. Candidates come cheapest proxy first.
+  let refineVariants: (() => Placement[]) | null = null
+  if (refine && refinable.some(Boolean)) refineVariants = () => {
+    const budget = { left: REFINE_BUDGET }
+    const kinds = 1 + STRESS_OCCUPANCIES.length
+    const variant: Array<Array<Local | null>> = Array.from({ length: kinds }, () => [])
+    const proxy = new Float64Array(kinds)
+    let todo = refinable.filter(Boolean).length
+    connected.forEach((m, k) => {
+      if (!refinable[k]) { for (let j = 0; j < kinds; j++) variant[j].push(null); return }
+      const share = budget.left / todo--
+      const r = refineComponent(m, adj, layered[k], forest, index, nodes, refine.cw, refine.ch, refine.pairCount, budget, share)
+      for (let j = 0; j < kinds; j++) { variant[j].push(r.variants[j]); proxy[j] += r.variants[j]?.score ?? r.base }
+    })
+    placementWork = REFINE_BUDGET - budget.left
+    const same = (a: Placement, b: Placement) => a.col.every((c, i) => c === b.col[i]) && a.row.every((r, i) => r === b.row[i])
+    const out: Array<{ p: Placement; score: number }> = []
+    for (let j = 0; j < kinds; j++) {
+      if (!variant[j].some(Boolean)) continue
+      const p = pack(variant[j].map((v, k) => v ?? layered[k]), j === 0 ? 'refined' : 'stress')
+      if (!placements.some(q => same(p, q)) && !out.some(q => same(p, q.p))) out.push({ p, score: proxy[j] })
+    }
+    return out.sort((x, y) => x.score - y.score).map(x => x.p)
+  }
+  return { placements, refineVariants, components: connected.length, isolates: isolates.length }
 }
+
+let placementWork = 0
+let placementKind: Placement['kind'] | 'sketch' = 'layered'
+/** Proxy work the last orthogonalLayout call's refinement spent (orthogonalRefine.ts); for tests and profiling. @internal */
+export function lastPlacementWork(): number { return placementWork }
+/** Which cold placement the last orthogonalLayout call kept ('sketch' for a sketch); for tests and profiling. @internal */
+export function lastPlacement(): Placement['kind'] | 'sketch' { return placementKind }
+
+/**
+ * The refined variants of one component's cells (orthogonalRefine.ts): the refinement started from
+ * the layered cells, and from each stress seed, out of a shared work budget (`share` of it at most
+ * for this component). A variant whose proxy score does not beat the layered cells' is null.
+ * Structural children stay below their parents.
+ */
+function refineComponent(
+  m: number[], adj: number[][], local: { col: Map<number, number>; row: Map<number, number> },
+  forest: Forest | null, index: Map<string, number>, nodes: readonly LayoutNode[], cw: number, ch: number,
+  pairCount: Map<string, number>, budget: { left: number }, share: number,
+): { base: number; variants: Array<{ col: Map<number, number>; row: Map<number, number>; score: number } | null> } {
+  const at = new Map(m.map((g, k) => [g, k]))
+  const edges: Array<[number, number]> = []
+  for (const g of m) for (const v of adj[g]) if (v > g && at.has(v)) edges.push([at.get(g)!, at.get(v)!])
+  const structural: Array<[number, number]> = []
+  if (forest) for (const g of m) {
+    const p = forest.parentOf.get(nodes[g].id)
+    const pi = p === undefined ? undefined : index.get(p)
+    if (pi !== undefined && at.has(pi)) structural.push([at.get(pi)!, at.get(g)!])
+  }
+  const weight = edges.map(([a, b]) => pairCount.get(m[a] < m[b] ? `${m[a]}|${m[b]}` : `${m[b]}|${m[a]}`) ?? 1)
+  const toMaps = (col: Int32Array, row: Int32Array) => ({ col: new Map(m.map((g, k) => [g, col[k]])), row: new Map(m.map((g, k) => [g, row[k]])) })
+  const fresh = () => ({ n: m.length, edges, weight, width: m.map(g => nodes[g].width), height: m.map(g => nodes[g].height), col: Int32Array.from(m.map(g => local.col.get(g)!)), row: Int32Array.from(m.map(g => local.row.get(g)!)), structural, cw, ch })
+  // The layered cells' own proxy score (no moves): a variant that does not beat it is not routed.
+  const base = refineGrid(fresh(), 0).score
+  // Successive halving: every start (the layered cells, each stress seed) gets an eighth of the
+  // share, then the one with the best proxy score continues with what is left of it.
+  const starts: Array<ReturnType<typeof fresh> | null> = [fresh()]
+  for (const occupancy of STRESS_OCCUPANCIES) { const b = fresh(); starts.push(stressSeed(b, occupancy) ? b : null) }
+  const end = budget.left - share
+  const score: number[] = starts.map(() => Infinity)
+  const run = (k: number, limit: number) => {
+    const r = refineGrid(starts[k]!, Math.max(0, limit))
+    budget.left -= r.work
+    score[k] = r.score
+  }
+  starts.forEach((st, k) => { if (st) run(k, share / 8) })
+  let best = -1
+  score.forEach((v, k) => { if (starts[k] && (best < 0 || v < score[best] - 1e-9)) best = k })
+  if (best >= 0) run(best, budget.left - end)
+  const variants = starts.map((st, k) => st && score[k] < base - 1e-9 ? { ...toMaps(st.col, st.row), score: score[k] } : null)
+  return { base, variants }
+}
+
+// Proxy work per layout, shared by every component and start (one candidate move may run past it).
+// Review 2 asked for 2 x WORK_LIMIT; at that budget motivation-cross-layer keeps 7 crossings (bar 5).
+// Austin chose 4 x on 2026-12-11: about 70 ms more refinement on a 50-edge graph, and hubs the
+// lattice cannot route are not refined at all.
+const REFINE_BUDGET = 4 * WORK_LIMIT
+const REFINE_MAX_NODES = 150
+// Stress seeds at these occupancies (cells used / cells in the grid). One seed is fragile: a wide
+// card makes the grid tall and narrow, and the router may need a 5-bend detour on it; a roomier
+// grid is the second candidate (motivation-cross-layer, iteration 1).
+const STRESS_OCCUPANCIES = [0.4, 0.3, 0.5]
+const REFINE_MAX_DENSITY = 2
 
 function layoutComponent(
   members: number[], adj: number[][], sweeps: number,
   forest: Forest | null, index: Map<string, number>, pageOf: (i: number) => boolean, nodes: readonly LayoutNode[],
-): { col: Map<number, number>; row: Map<number, number> } {
+): { col: Map<number, number>; row: Map<number, number>; fanned: boolean } {
   // Views (non-pages with a structural page parent) fan to the right of their page in its row:
   // they leave the layering and become extra cells of width on the page.
   const fanOf = new Map<number, number[]>()
@@ -649,7 +822,7 @@ function layoutComponent(
   const row = new Map<number, number>()
   for (const g of core) { col.set(g, remap.get(colOf.get(g)!)!); row.set(g, depth.get(g)!) }
   for (const [page, views] of fanOf) for (const v of views) { col.set(v, remap.get(colOf.get(v)!)!); row.set(v, depth.get(page)!) }
-  return { col, row }
+  return { col, row, fanned: fanned.size > 0 }
 }
 
 /**
@@ -847,7 +1020,7 @@ function spacedPlacement(desired: number[], widths?: number[]): number[] {
 
 // ─── routing ──────────────────────────────────────────────────────────────────
 
-interface RouterOptions { clearance: number; laneSpacing: number; lanes: number; bendPenalty: number; crossingPenalty: number }
+interface RouterOptions { clearance: number; laneSpacing: number; lanes: number; bendPenalty: number; crossingPenalty: number; stopOnFallback?: boolean; capBends?: boolean }
 
 interface Box { x: number; y: number; hw: number; hh: number }
 
@@ -951,6 +1124,7 @@ function routeAll(
     .sort((a, b) => a.cls - b.cls || (groups[a.i] ?? -1) - (groups[b.i] ?? -1) || b.d - a.d || a.i - b.i)
 
   let fallbacks = 0
+  let bendScale = 1
   const heap = new MinHeap()
   // Per-search state, reset by generation stamp instead of clearing the whole lattice per edge.
   // The arrays live for one routeAll call, so `gen` counts its searches and never nears 2^32.
@@ -1027,7 +1201,7 @@ function routeAll(
         if ((horizontal ? hBlocked[segKey] : vBlocked[segKey]) || (used >= 0 && used !== myToken)) continue
         const straight = nd === dir
         let cost = horizontal ? Math.abs(xs[nix] - xs[ix]) : Math.abs(ys[niy] - ys[iy])
-        if (!straight) cost += o.bendPenalty
+        if (!straight) cost += o.bendPenalty * bendScale
         // Passing straight through a vertex that another route crosses perpendicularly.
         if (straight && (horizontal ? throughV[v] : throughH[v])) cost += crossingPenalty
         // Turning on a vertex with through-traffic makes a T-junction; cheap but not free.
@@ -1054,7 +1228,12 @@ function routeAll(
 
   for (const { i: ei } of order) {
     const c = routeOne(ei)
-    if (!c) { fallbacks++; const [s, t] = edgeEnds[ei]!; points[ei] = fallbackRoute(boxes[s], boxes[t]); continue }
+    if (!c) {
+      fallbacks++
+      // A trial that is abandoned on its first fallback (a refined placement) needs no more routes.
+      if (o.stopOnFallback) return { points, fallbacks }
+      const [s, t] = edgeEnds[ei]!; points[ei] = fallbackRoute(boxes[s], boxes[t]); continue
+    }
     commits[ei] = c
     applyUsage(ei, c, 1)
     if (groups[ei] !== undefined && !busSlot.has(groups[ei]!)) busSlot.set(groups[ei]!, c.startSlot)
@@ -1086,6 +1265,20 @@ function routeAll(
       else applyUsage(ei, c, 1)
     }
     if (!changed) break
+  }
+  // Vision item 2: no edge over 4 bends. An edge the search drew with more (a detour round routes it
+  // would otherwise cross) is re-routed alone with bends four times as dear, and the new route kept
+  // when it has at most 4 bends. Drawings without such an edge are unchanged; so is every drawing
+  // with the refinement off (capBends, set with it), which keeps refine: false identical to edae847.
+  for (const { i: ei } of order) {
+    const c = commits[ei]
+    if (!o.capBends || !c || groups[ei] !== undefined || pathOf(c).length - 2 <= 4) continue
+    applyUsage(ei, c, -1)
+    bendScale = 4
+    const alt = routeOne(ei)
+    bendScale = 1
+    if (alt && pathOf(alt).length - 2 <= 4) { commits[ei] = alt; applyUsage(ei, alt, 1) }
+    else applyUsage(ei, c, 1)
   }
   commits.forEach((c, ei) => { if (c) points[ei] = pathOf(c) })
 

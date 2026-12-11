@@ -1,0 +1,121 @@
+- type: add
+  elementId: application.applicationfunction.orthogonal-placement-refinement
+  layerName: application
+  after:
+    id: 6fbfd8c6-d7fe-43ab-9817-068e22923054
+    path: application.applicationfunction.orthogonal-placement-refinement
+    spec_node_id: application.applicationfunction
+    type: applicationfunction
+    layer_id: application
+    name: Orthogonal Placement Refinement
+    description: "refineGrid() and stressSeed(), scored with drawingStats(). When the layered cold placement's drawing breaks a vision bar and routed with no fallback, orthogonalLayout tries other placements. The bars are mean bends > 1, max bends > 4, or crossings > max(2, ceil(0.1·E)). The candidates are the layered cells refined by a grid-route proxy score, and stress-majorization starts snapped to the grid. They are tried in proxy-score order, under one per-layout work budget of 4 × WORK_LIMIT spent by successive halving. The first candidate that breaks no bar, without raising max bends or crossings over a layered drawing that was within them, is kept (PR #522, issue #521). Drawings that meet the bars are unchanged."
+    source_reference:
+      provenance: manual
+      locations:
+        - file: src/utils/orthogonalRefine.ts
+          symbol: refineGrid
+    metadata:
+      created_at: 2026-12-11T01:47:58.200Z
+      updated_at: 2026-12-11T01:47:58.200Z
+      version: 1
+  timestamp: 2026-12-11T01:49:28.148Z
+  sequenceNumber: 0
+#
+- type: relationship-add
+  elementId: application.applicationfunction.orthogonal-placement-refinement::realizes::application.applicationservice.graph-layout-engine-service
+  layerName: application
+  after:
+    source: application.applicationfunction.orthogonal-placement-refinement
+    target: application.applicationservice.graph-layout-engine-service
+    predicate: realizes
+    layer: application
+    category: structural
+  timestamp: 2026-12-11T01:47:58.209Z
+  sequenceNumber: 1
+#
+- type: relationship-add
+  elementId: application.applicationfunction.orthogonal-layout-algorithm::depends-on::application.applicationfunction.orthogonal-placement-refinement
+  layerName: application
+  after:
+    source: application.applicationfunction.orthogonal-layout-algorithm
+    target: application.applicationfunction.orthogonal-placement-refinement
+    predicate: depends-on
+    layer: application
+    category: structural
+  timestamp: 2026-12-11T01:47:58.209Z
+  sequenceNumber: 2
+#
+- type: relationship-add
+  elementId: application.applicationcomponent.heimdall-ui-library-module::assigned-to::application.applicationfunction.orthogonal-placement-refinement
+  layerName: application
+  after:
+    source: application.applicationcomponent.heimdall-ui-library-module
+    target: application.applicationfunction.orthogonal-placement-refinement
+    predicate: assigned-to
+    layer: application
+    category: structural
+  timestamp: 2026-12-11T01:48:07.060Z
+  sequenceNumber: 3
+#
+- type: relationship-add
+  elementId: application.applicationfunction.orthogonal-placement-refinement::accesses::application.dataobject.node-position-map
+  layerName: application
+  after:
+    source: application.applicationfunction.orthogonal-placement-refinement
+    target: application.dataobject.node-position-map
+    predicate: accesses
+    layer: application
+    category: structural
+  timestamp: 2026-12-11T01:48:07.060Z
+  sequenceNumber: 4
+#
+- type: relationship-add
+  elementId: application.applicationfunction.orthogonal-placement-refinement::satisfies::motivation.requirement.layout-output-is-deterministic-for-a-given-input
+  layerName: application
+  after:
+    source: application.applicationfunction.orthogonal-placement-refinement
+    target: motivation.requirement.layout-output-is-deterministic-for-a-given-input
+    predicate: satisfies
+    layer: application
+    targetLayer: motivation
+    category: structural
+  timestamp: 2026-12-11T01:48:07.060Z
+  sequenceNumber: 5
+#
+- type: add
+  elementId: testing.testcasesketch.orthogonal-layout-placement-refinement-keeps-drawings-within-the-bars-and-bounds-per-layout-work
+  layerName: testing
+  after:
+    id: ff73b830-94c2-4951-a031-2f11687ee20b
+    path: testing.testcasesketch.orthogonal-layout-placement-refinement-keeps-drawings-within-the-bars-and-bounds-per-layout-work
+    spec_node_id: testing.testcasesketch
+    type: testcasesketch
+    layer_id: testing
+    name: orthogonal layout placement refinement keeps drawings within the bars and bounds per-layout work
+    description: "src/utils/__tests__/orthogonalLayout.test.ts: per-layout work is 0 on hubs the lattice can't route (star-149, K2,74) and at most 4.25 x WORK_LIMIT with no fallback on stars of 8/12/20 leaves; a 150-node chain and an exemplar-shaped hub stay layered and identical to refine:false."
+    attributes:
+      status: automated
+    source_reference:
+      provenance: manual
+      locations:
+        - file: src/utils/__tests__/orthogonalLayout.test.ts
+    metadata:
+      created_at: 2026-12-11T01:48:11.071Z
+      updated_at: 2026-12-11T01:48:11.071Z
+      version: 1
+  timestamp: 2026-12-11T01:48:11.078Z
+  sequenceNumber: 6
+#
+- type: relationship-add
+  elementId: testing.testcasesketch.orthogonal-layout-placement-refinement-keeps-drawings-within-the-bars-and-bounds-per-layout-work::tests::application.applicationfunction.orthogonal-placement-refinement
+  layerName: testing
+  after:
+    source: testing.testcasesketch.orthogonal-layout-placement-refinement-keeps-drawings-within-the-bars-and-bounds-per-layout-work
+    target: application.applicationfunction.orthogonal-placement-refinement
+    predicate: tests
+    layer: testing
+    targetLayer: application
+    category: structural
+  timestamp: 2026-12-11T01:48:11.078Z
+  sequenceNumber: 7
+#

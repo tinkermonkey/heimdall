@@ -1,0 +1,17 @@
+id: changeset-1796953673071-oh0i37ved
+name: 521-orthogonal-placement-refinement
+description: |-
+  Record the orthogonal cold-placement refinement (heimdall #521, PR #522).
+
+  **In scope:**
+  - `application.applicationfunction.orthogonal-placement-refinement`: new, for `src/utils/orthogonalRefine.ts` (`refineGrid`, `stressSeed`, `drawingStats`). `orthogonal-layout-algorithm` depends on it.
+  - Its test sketch.
+
+  **Done when:** the model says the layered placement is refined, under a per-layout work budget, only when its drawing breaks a vision bar. `OrthogonalLayoutStats` is unchanged, because the placement kind and work stay internal.
+created: 2026-12-11T01:47:53.089Z
+modified: 2026-12-11T01:49:42.108Z
+status: committed
+baseSnapshot: v2:sha256:044ff68c6d5081fbd65f9de54e652bad34e79140f8df6e301f7ff390393c9696
+origin:
+  kind: plan
+purpose: plan

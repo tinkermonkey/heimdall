@@ -6,6 +6,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Changed
+
+- **`orthogonalLayout` refines a placement whose drawing breaks the drawing bars (#521).** The layered placement is routed first. When that drawing has a mean of more than 1 bend per edge, a route with more than 4 bends, or more than max(2, ⌈0.1·E⌉) crossings, the layout tries refined placements, and keeps the first whose drawing breaks none of these limits without adding bends or crossings the layered drawing didn't have. The candidates are the layered cells moved to shorten grid routes, and stress-majorization starts snapped to the grid. Drawings within every limit are unchanged, as are graphs the lattice router can't route without a fallback. On the layout loop's real fixtures, motivation-cross-layer goes from 1.82 to 1.0 bends per edge and from 16 to 2 crossings. Refinement work is capped per layout: graphs that are refined take up to about 60 ms longer at Stage 1 sizes, and dense graphs where no candidate meets the limits take up to about 5× longer (rand-30x60: 36 to 175 ms). `OrthogonalLayoutStats` is unchanged.
+
 ## [0.21.0]
 
 Fixes for the centered branch map and `DetailDrawer` as House 0.7.0 draws them (#523 to #526). One breaking-in-appearance change: with `width="tasks"` the scale runs from each map's lightest lane to its heaviest line, so line widths on an existing map change; pass `lineWidth={{ max: 30 }}` (or your own range) to taste. Otherwise additive.
