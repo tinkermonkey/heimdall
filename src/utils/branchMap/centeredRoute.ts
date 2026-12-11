@@ -132,7 +132,8 @@ export function routeCenteredBranchMap(layout: CenteredBranchMapLayout, options:
     let end: CenteredBranchMapRoutedLane['end']
     let tail: CenteredBranchMapRoutedLane['tail']
     let bar: CenteredBranchMapRoutedLane['bar']
-    const target = lane.to === null ? undefined : nodeById.get(lane.to)
+    // A dropped lane never delivers, so it ends in its bar even when it names a destination.
+    const target = lane.to === null || lane.line.status === 'dropped' ? undefined : nodeById.get(lane.to)
     if (target) {
       end = 'join'
       const a: Point = target.onTrunk ? plateAttach(target, lane, 'to') : { x: target.x, y: rowTop(target) - gap / 2 }
@@ -176,7 +177,7 @@ export function routeCenteredBranchMap(layout: CenteredBranchMapLayout, options:
   const range = { min: options.minWidth ?? CENTERED_BRANCH_MAP_WIDTH.min, max: options.maxWidth ?? CENTERED_BRANCH_MAP_WIDTH.max }
   const weighted = options.width === 'tasks'
   const weights = weighted ? weighCenteredBranchMap(layout, base, CENTERED_BRANCH_MAP_ROUTE.corner) : undefined
-  const widthOf = (weight: number) => centeredLineWidth(weight, weights?.maxWeight ?? 0, range)
+  const widthOf = (weight: number) => centeredLineWidth(weight, weights?.maxWeight ?? 0, range, weights?.minWeight ?? 0)
   const routes: CenteredBranchMapRoutedLane[] = weights
     ? base.map((route) => {
         const steps = weights.lanes.get(route.id)!.steps
@@ -252,7 +253,7 @@ export function routeCenteredBranchMap(layout: CenteredBranchMapLayout, options:
 
   return {
     ...layout,
-    weights: { mode: weights ? 'tasks' : 'off', minWidth: range.min, maxWidth: range.max, maxWeight: weights?.maxWeight ?? 0 },
+    weights: { mode: weights ? 'tasks' : 'off', minWidth: range.min, maxWidth: range.max, minWeight: weights?.minWeight ?? 0, maxWeight: weights?.maxWeight ?? 0 },
     trunks,
     routes,
     waits,

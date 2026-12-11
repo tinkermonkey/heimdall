@@ -192,6 +192,11 @@ body.dark-canvas .branch-map__start-label {
   stroke-dasharray: 1 4;
 }
 
+.branch-map__line--planned .branch-map__line-stroke {
+  opacity: 0.55;
+  stroke-dasharray: 7 4;
+}
+
 .branch-map__line--set-aside .branch-map__line-stroke {
   stroke: rgb(var(--canvas-fg-4));
   stroke-dasharray: 1 4;

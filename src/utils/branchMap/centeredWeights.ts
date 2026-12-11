@@ -11,9 +11,12 @@
  * - The trunk steps up at each plate where a lane lands on it, by that lane's whole weight. An open
  *   or dropped lane adds nothing. With history folded, the trunk starts at the folded plate's task
  *   count. A piece of trunk into a planned station is drawn at what it will carry there.
- * - `width = min + (max − min) × weight ÷ maxWeight`, `maxWeight` the largest weight anywhere on
- *   the map: the heaviest line draws at `max`, a line with no tasks at `min`. The scale is
- *   `centeredLineWidth` alone, so it can change in one place.
+ * - The scale is per map: `width = min + (max − min) × (weight − minWeight) ÷ (maxWeight − minWeight)`.
+ *   `maxWeight` is the largest weight anywhere on the map (usually the trunk at its end) and draws
+ *   at `max`; `minWeight` is the weight of the lightest lane (branch) and draws at `min`. A map's
+ *   own range is used, so a one-task and a ten-task workstream do not look alike. A trunk piece
+ *   lighter than the lightest lane, such as the trunk before anything has landed, is drawn at `min`.
+ *   The scale is `centeredLineWidth` alone, so it can change in one place.
  *
  * See design-reference/branch-map/README.md, "Line weights".
  */
@@ -22,10 +25,22 @@ import type { CenteredBranchMapLane, CenteredBranchMapLayout, CenteredBranchMapR
 /** Stroke width of the lightest and heaviest line, in px. */
 export const CENTERED_BRANCH_MAP_WIDTH = { min: 2, max: 18 } as const
 
-/** The scale: a weight in `0..maxWeight` to a width in `min..max`. A map with no tasks draws every line at `min`. */
-export function centeredLineWidth(weight: number, maxWeight: number, range: { min: number; max: number } = CENTERED_BRANCH_MAP_WIDTH): number {
+/**
+ * The scale: a weight in `minWeight..maxWeight` to a width in `min..max`, linearly. `minWeight`
+ * (default 0) is the weight of the map's lightest lane; a weight outside the range is clamped to
+ * it. A map with no tasks draws every line at `min`; when every line weighs the same, all draw at
+ * `max`.
+ */
+export function centeredLineWidth(
+  weight: number,
+  maxWeight: number,
+  range: { min: number; max: number } = CENTERED_BRANCH_MAP_WIDTH,
+  minWeight = 0,
+): number {
   if (!(maxWeight > 0)) return range.min
-  return range.min + ((range.max - range.min) * Math.min(Math.max(weight, 0), maxWeight)) / maxWeight
+  if (!(maxWeight > minWeight)) return range.max
+  const w = Math.min(Math.max(weight, minWeight), maxWeight)
+  return range.min + ((range.max - range.min) * (w - minWeight)) / (maxWeight - minWeight)
 }
 
 /** A lane's weight from `y` down, until the next step. The first step is at `-Infinity`. */
@@ -47,6 +62,8 @@ export interface CenteredWeights {
   trunk: Map<string, number>
   /** The largest weight anywhere on the map. */
   maxWeight: number
+  /** The weight of the lightest lane: its lightest piece. 0 when the map has no lanes. */
+  minWeight: number
 }
 
 /** The weight in force at `y`: the last step at or above it. */
@@ -139,5 +156,7 @@ export function weighCenteredBranchMap(layout: CenteredBranchMapLayout, routes: 
   let maxWeight = 0
   for (const w of memo.values()) maxWeight = Math.max(maxWeight, w.total)
   for (const w of trunk.values()) maxWeight = Math.max(maxWeight, w)
-  return { lanes: memo, trunk, maxWeight }
+  let minWeight = Infinity
+  for (const w of memo.values()) for (const step of w.steps) minWeight = Math.min(minWeight, step.weight)
+  return { lanes: memo, trunk, maxWeight, minWeight: Number.isFinite(minWeight) ? minWeight : 0 }
 }

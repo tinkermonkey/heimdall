@@ -80,6 +80,70 @@ describe('houseToCenteredBranchMap', () => {
     expect(folded.fold).toMatchObject({ from: 'm-2', summary: { stops: 1, decisions: 1, lines: 0, tasks: 0 } })
   })
 
+  describe('open workstreams that wait on a station', () => {
+    const snap = (workstreams: HouseWorkstream[]): HouseOrganizingSnapshot => ({
+      ...SMALL,
+      milestones: [...SMALL.milestones, ms('m-4', 'active', { dependsOn: ['m-3'] }), ms('m-5', 'active')],
+      gates: [...SMALL.gates, gate('g-2', 'open', { opens: ['w-gated'] })],
+      workstreams,
+    })
+    const from = (workstreams: HouseWorkstream[], id: string) => houseToCenteredBranchMap(snap(workstreams), { project: 'p' }).lines.find((l) => l.id === id)!.from
+
+    it('forks from an open station it waits on, below Now, and from a closed one when that is all there is', () => {
+      expect(from([ws('w', { dependsOn: ['m-3'] })], 'w')).toBe('m-3')
+      expect(from([ws('w', { dependsOn: ['m-2'] })], 'w')).toBe('m-2')
+    })
+
+    it('forks from the gate that opened it, open or decided', () => {
+      expect(from([ws('w-gated', { openedBy: ['g-2'] })], 'w-gated')).toBe('g-2')
+      expect(from([ws('w', { openedBy: ['g-1'] })], 'w')).toBe('g-1')
+    })
+
+    it('takes the latest of several: an open station before a closed one, and the one that follows the other', () => {
+      expect(from([ws('w', { dependsOn: ['m-2', 'm-3'] })], 'w')).toBe('m-3')
+      expect(from([ws('w', { dependsOn: ['m-3', 'm-4'] })], 'w')).toBe('m-4')
+      expect(from([ws('w', { dependsOn: ['m-4', 'm-3'] })], 'w')).toBe('m-4')
+    })
+
+    it('forks from Now with nothing to wait on, or with only stations it does not know', () => {
+      expect(from([ws('w')], 'w')).toBe('now')
+      expect(from([ws('w', { dependsOn: ['elsewhere'] })], 'w')).toBe('now')
+    })
+
+    it('lays out a lane that forks from an open station below Now, under that station', () => {
+      const layout = layoutCenteredBranchMap(houseToCenteredBranchMap(snap([ws('w', { dependsOn: ['m-3'], openTasks: ['a'], tasks: { open: 1, done: 0, inProgress: 0 } })]), { project: 'p' }))
+      expect(layout.issues).toEqual([])
+      const row = (id: string) => layout.nodes.find((n) => n.id === id)!.row
+      const lane = layout.lanes.find((l) => l.id === 'w')!
+      expect(lane.from).toBe('m-3')
+      expect(row('w#h')).toBeGreaterThan(row('m-3'))
+      expect(row('m-3')).toBeGreaterThan(row('now'))
+    })
+  })
+
+  describe('planned workstreams', () => {
+    const status = (extra: Partial<HouseWorkstream>) =>
+      houseToCenteredBranchMap({ ...SMALL, workstreams: [ws('w', { openTasks: ['a', 'b'], tasks: { open: 2, done: 0, inProgress: 0 }, ...extra })] }, { project: 'p' }).lines[0]
+
+    it('marks an active workstream with no task started or done as planned, on the line and its head', () => {
+      const l = status({})
+      expect(l.status).toBe('planned')
+      expect(l.items![0]).toMatchObject({ kind: 'head', status: 'planned' })
+    })
+
+    it('leaves a workstream with a task started or done, or no open tasks, active', () => {
+      expect(status({ tasks: { open: 2, done: 0, inProgress: 1 } }).status).toBe('active')
+      expect(status({ tasks: { open: 2, done: 1, inProgress: 0 } }).status).toBe('active')
+      expect(status({ openTasks: [], tasks: { open: 0, done: 0, inProgress: 0 } }).status).toBe('active')
+    })
+
+    it('does not touch the status of a done, set-aside or dropped workstream', () => {
+      expect(status({ status: 'done' }).status).toBe('done')
+      expect(status({ status: 'set_aside' }).status).toBe('set-aside')
+      expect(status({ status: 'dropped' }).status).toBe('dropped')
+    })
+  })
+
   it('is deterministic, and an unknown project is an empty map', () => {
     expect(houseToCenteredBranchMap(SMALL, { project: 'p' })).toEqual(data)
     expect(houseToCenteredBranchMap(SMALL, { project: 'nope' })).toEqual({ groups: [], stations: [], lines: [] })

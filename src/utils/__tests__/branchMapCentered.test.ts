@@ -317,6 +317,14 @@ describe('layoutCenteredBranchMap', () => {
       expect(lane(layout, 'dead').toRow).toBe(node(layout, 'b').row)
     })
 
+    it('does not let a dropped lane deliver: no join edge, no destination, and the station does not wait on it', () => {
+      const layout = layoutCenteredBranchMap(
+        data({ ...spine(), lines: [line('dead', 'now', 'release', [task('b1'), task('b2')], { status: 'dropped' })] }),
+      )
+      expect(layout.edges.filter((e) => e.kind === 'join')).toEqual([])
+      expect(lane(layout, 'dead')).toMatchObject({ to: null, toRow: node(layout, 'b2').row })
+    })
+
     it('starts a lane on another lane, outside its parent and on its side', () => {
       const layout = layoutCenteredBranchMap(
         data({

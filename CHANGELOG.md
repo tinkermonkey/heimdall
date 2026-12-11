@@ -10,6 +10,24 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 - **`orthogonalLayout` refines a placement whose drawing breaks the drawing bars (#521).** The layered placement is routed first. When that drawing has a mean of more than 1 bend per edge, a route with more than 4 bends, or more than max(2, ⌈0.1·E⌉) crossings, the layout tries refined placements, and keeps the first whose drawing breaks none of these limits without adding bends or crossings the layered drawing didn't have. The candidates are the layered cells moved to shorten grid routes, and stress-majorization starts snapped to the grid. Drawings within every limit are unchanged, as are graphs the lattice router can't route without a fallback. On the layout loop's real fixtures, motivation-cross-layer goes from 1.82 to 1.0 bends per edge and from 16 to 2 crossings. Refinement work is capped per layout: graphs that are refined take up to about 60 ms longer at Stage 1 sizes, and dense graphs where no candidate meets the limits take up to about 5× longer (rand-30x60: 36 to 175 ms). `OrthogonalLayoutStats` is unchanged.
 
+## [0.21.0]
+
+Fixes for the centered branch map and `DetailDrawer` as House 0.7.0 draws them (#523 to #526). One breaking-in-appearance change: with `width="tasks"` the scale runs from each map's lightest lane to its heaviest line, so line widths on an existing map change; pass `lineWidth={{ max: 30 }}` (or your own range) to taste. Otherwise additive.
+
+### Added
+
+- **Branch map: a `planned` line status (#526).** `BranchMapLineStatus` gains `'planned'`, work not started: a lane drawn in its own colour, muted and dashed (in step with a proposed milestone's dashed outline), laid out exactly like `active`. Documented in the branch-map README's routing rules and the docs' model section. The test pages' House adapter marks an active workstream with no task started or done as `planned`.
+
+### Changed
+
+- **Centered branch map: line widths scale per map (#524).** With `width="tasks"`, widths now run from the lightest lane's weight to the heaviest line's onto `lineWidth.min..max`, where they used to run from 0 to the heaviest. Every map's trunk draws at the maximum and its lightest branch at the minimum, so a one-task and a ten-task workstream no longer look alike; a trunk piece lighter than the lightest lane draws at the minimum. The default range is still 2 to 18 px; pass `lineWidth={{ max: 30 }}` for a wider one. `scene.weights` gains `minWeight` (the legend reads "Width = tasks carried, `minWeight` to `maxWeight`"), `centeredLineWidth` takes it as an optional fourth argument (default 0, so existing calls are unchanged), and the weighing pass returns it.
+- **Test pages' House adapter: where an open workstream forks from (#526).** An open workstream forks from the latest station, open or closed, that it waits on or a gate opened it from (an open one below Now before a closed one), and from Now only when it has none. A lane forking from an open station below Now lays out under that station.
+
+### Fixed
+
+- **DetailDrawer: a closed drawer is fully hidden (#523).** A consumer class that adds padding, a border or a shadow no longer shows at width 0 and covers the view: a closed drawer drops them, ignores the pointer, and turns `visibility: hidden` once the width transition has run. The open animation is unchanged.
+- **Centered branch map: a dropped lane never delivers (#525).** A dropped lane with a `to` now ends in its bar like any dropped lane; it draws no join, adds no weight to the destination and the destination does not wait on it.
+
 ## [0.20.0]
 
 `BranchMap` draws one whole project as a centered map (`layout="centered"`, milestone "Centered branch map for one project"): the trunk down the middle, every milestone, gate, workstream and task shown, concurrent workstreams side by side on shared rows, history folded by default, sub-workstreams, and an optional line width by tasks carried. The algorithm is written up in `design-reference/branch-map/README.md` (#501). Additive: without `layout`, or with `layout="columns"`, BranchMap draws as before and its baselines are unchanged.

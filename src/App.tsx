@@ -46,6 +46,7 @@ import LayeredGraphExplorerTestPage from './test-pages/LayeredGraphExplorerTestP
 import HivePlotTestPage from './test-pages/HivePlotTestPage'
 import GalaxyLayoutLab from './test-pages/GalaxyLayoutLab'
 import CenterOnSelectTestPage from './test-pages/CenterOnSelectTestPage'
+import DetailDrawerTestPage from './test-pages/DetailDrawerTestPage'
 import FullscreenContainerRefTestPage from './test-pages/FullscreenContainerRefTestPage'
 import InspectorPanelTestPage from './test-pages/InspectorPanelTestPage'
 import FilterDropdownTestPage from './test-pages/FilterDropdownTestPage'
@@ -249,6 +250,9 @@ export default function App() {
     return <CenterOnSelectTestPage />
   }
 
+  if (exampleParam === 'detail-drawer') {
+    return <DetailDrawerTestPage />
+  }
   if (exampleParam === 'fullscreen-container-ref') {
     return <FullscreenContainerRefTestPage />
   }

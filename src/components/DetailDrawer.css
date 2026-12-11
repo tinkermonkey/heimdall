@@ -13,6 +13,20 @@
   z-index: 2;
 }
 
+/* Closed means gone, whatever a consumer class adds. A consumer's padding or border stays visible
+   at width 0 (a box can't be narrower than its padding and border) and covers the view, so a closed
+   drawer drops them, its shadow and its pointer events, and turns hidden once the width transition
+   has run (the delay on visibility; opening flips it back at once). !important because the consumer's
+   rule can be more specific than this one. */
+.detail-drawer:not(.detail-drawer--open) {
+  visibility: hidden;
+  pointer-events: none;
+  padding: 0 !important;
+  border-width: 0 !important;
+  box-shadow: none !important;
+  transition: width 160ms ease, visibility 0s linear 160ms;
+}
+
 .detail-drawer__resize-handle {
   position: absolute;
   top: 0;
