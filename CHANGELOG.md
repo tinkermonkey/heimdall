@@ -6,6 +6,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.21.0]
+
+Fixes for the centered branch map and `DetailDrawer` as House 0.7.0 draws them (#523 to #526). One breaking-in-appearance change: with `width="tasks"` the scale runs from each map's lightest lane to its heaviest line, so line widths on an existing map change; pass `lineWidth={{ max: 30 }}` (or your own range) to taste. Otherwise additive.
+
 ### Added
 
 - **Branch map: a `planned` line status (#526).** `BranchMapLineStatus` gains `'planned'`, work not started: a lane drawn in its own colour, muted and dashed (in step with a proposed milestone's dashed outline), laid out exactly like `active`. Documented in the branch-map README's routing rules and the docs' model section. The test pages' House adapter marks an active workstream with no task started or done as `planned`.
