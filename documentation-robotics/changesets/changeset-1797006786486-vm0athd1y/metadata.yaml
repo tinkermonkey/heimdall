@@ -1,0 +1,15 @@
+id: changeset-1797006786486-vm0athd1y
+name: house-web-view-round-two-529-532
+description: |-
+  Heimdall fixes for House's web view, round two (#529-#532): DetailDrawer more opaque; centered branch map show/hide dropped work (`showDropped`, a control, `withoutDroppedWork`); `BranchMapStation.rank` orders stations nothing else orders, and the House test-page adapter ranks open stations; GraphToolbar's fit button follows `zoomDisabled`.
+
+  **In scope:** `ux.librarycomponent.detail-drawer`, `ux.librarycomponent.graph-toolbar-ux`, `application.applicationfunction.centered-branch-map-placement`, `...centered-branch-map-fold`, `...centered-branch-map-view`, `...house-to-centered-branch-map`, and a new `...centered-branch-map-dropped-work`.
+
+  **Done when:** each element's description says what the code now does.
+created: 2026-12-11T16:33:06.506Z
+modified: 2026-12-11T16:38:18.683Z
+status: committed
+baseSnapshot: v2:sha256:de87a606a6e2066c0395756e37549a6651b914c37665f4b4f552c2eef15ddfc1
+origin:
+  kind: plan
+purpose: plan

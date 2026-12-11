@@ -43,7 +43,7 @@ ux.librarycomponent.graph-toolbar-ux:
   type: librarycomponent
   layer_id: ux
   name: GraphToolbar (UX)
-  description: "Floating control cluster: zoom in/out/fit, pan-lock toggle, fullscreen toggle, and (galaxy layout only) live-simulation toggle. Runs inside a GraphCanvas or, through the `controls` prop (GraphToolbarControls), over any view built on usePanZoom."
+  description: "Floating control cluster: zoom in/out/fit, pan-lock toggle, fullscreen toggle, and (galaxy layout only) live-simulation toggle. Runs inside a GraphCanvas or, through the `controls` prop (GraphToolbarControls), over any view built on usePanZoom. `zoomDisabled` disables zoom in, zoom out and fit together (a view locked at a fixed zoom, as BranchMap with autoHeight); a plain lock leaves them enabled."
   attributes:
     type: navigation
   source_reference:
@@ -1971,7 +1971,7 @@ ux.librarycomponent.detail-drawer:
   type: librarycomponent
   layer_id: ux
   name: DetailDrawer
-  description: "Non-modal translucent panel that slides over the right edge of its nearest positioned ancestor, opening when `open` is true and collapsing to zero width otherwise. A closed drawer is fully hidden whatever a consumer class adds: padding, border and shadow are dropped, pointer events are off, and visibility turns hidden once the 160ms width transition has run (opening shows it at once, keeping the width animation)."
+  description: "Non-modal, mostly opaque panel (canvas-card at 0.9 alpha over an 8px backdrop blur, so text over a busy view stays readable in both themes) that slides over the right edge of its nearest positioned ancestor, opening when `open` is true and collapsing to zero width otherwise. A closed drawer is fully hidden whatever a consumer class adds: padding, border and shadow are dropped, pointer events are off, and visibility turns hidden once the 160ms width transition has run (opening shows it at once, keeping the width animation)."
   attributes:
     type: layout
     category: heimdall-graph

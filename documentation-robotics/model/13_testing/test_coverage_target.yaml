@@ -1995,3 +1995,22 @@ testing.testcoveragetarget.house-to-centered-branch-map-tests:
     created_at: 2026-12-10T13:55:48.804Z
     updated_at: 2026-12-10T13:55:48.804Z
     version: 1
+testing.testcoveragetarget.centered-branch-map-dropped-work-tests:
+  id: c38674f8-2d5b-45b5-bc55-8d865c5d13bd
+  path: testing.testcoveragetarget.centered-branch-map-dropped-work-tests
+  spec_node_id: testing.testcoveragetarget
+  type: testcoveragetarget
+  layer_id: testing
+  name: Centered Branch Map Dropped Work Tests
+  description: "Vitest tests src/utils/__tests__/branchMapCenteredDropped.test.ts: the count, what is left out and how references to it are cleaned up, the layout and weights of what remains; and branchMapCenteredRank.test.ts: station rank above and below Now, dependency winning over rank. The Playwright spec adds the control (hide, show, beside the fold's, absent with no dropped work)."
+  attributes:
+    targetType: library
+    priority: high
+  source_reference:
+    provenance: manual
+    locations:
+      - file: src/utils/__tests__/branchMapCenteredDropped.test.ts
+  metadata:
+    created_at: 2026-12-11T16:33:32.561Z
+    updated_at: 2026-12-11T16:33:32.561Z
+    version: 1
