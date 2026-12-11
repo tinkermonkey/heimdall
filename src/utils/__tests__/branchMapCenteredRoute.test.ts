@@ -237,9 +237,12 @@ describe('routeCenteredBranchMap', () => {
       expect(r.bar).toEqual({ x1: last.x - CENTERED_BRANCH_MAP_ROUTE.barHalf, x2: last.x + CENTERED_BRANCH_MAP_ROUTE.barHalf, y: last.y + CENTERED_BRANCH_MAP_ROUTE.stub })
     })
 
-    it('treats a dropped lane that still names a destination as delivering', () => {
+    it('ends a dropped lane in its bar even when it names a destination: it never delivers', () => {
       const r = route(scene(data({ ...spine(), lines: [line('l', 'now', 'release', [task('l1')], { status: 'dropped' })] })), 'l')
-      expect(r.end).toBe('join')
+      expect(r.end).toBe('dropped')
+      expect(r.to).toBeNull()
+      expect(r.bar).toBeDefined()
+      expect(r.tail).toBeUndefined()
     })
   })
 

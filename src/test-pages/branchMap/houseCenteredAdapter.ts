@@ -15,18 +15,23 @@
  * | nested workstream (`parent`)       | sub-workstream: a lane that forks from its parent's     |
  * |                                    | head and rejoins at its own `leads_to`, else its        |
  * |                                    | parent's                                                |
- * | now                                | the Now marker; open workstreams fork from it           |
+ * | now                                | the Now marker; an open workstream with no station it   |
+ * |                                    | waits on or is opened by forks from it                  |
  * | the fold                           | `chooseCenteredFold`'s answer, set on `data.fold`       |
  *
  * House's snapshot names a workstream's open tasks (`openTasks`) but only counts the finished
  * ones, so a lane carries its open tasks; the finished ones are not drawn. A closed workstream
- * forks from the latest closed station that opened it or that it waited on.
+ * forks from the latest closed station that opened it or that it waited on. An open one forks
+ * from the latest station, open or closed, that it waits on or that a gate opened it from (an
+ * open one, below Now, before a closed one), and from Now only when it has none. An active
+ * workstream with no task started or done (the snapshot's `tasks` counts) is `planned`.
  */
 import { chooseCenteredFold } from '../../utils/branchMap'
 import type {
   BranchMapData,
   BranchMapLine,
   BranchMapLineItem,
+  BranchMapLineStatus,
   BranchMapStation,
 } from '../../utils/branchMap'
 import type { HouseGate, HouseMilestone, HouseOrganizingSnapshot, HouseWorkstream } from '../fixtures/houseOrganizingTypes'
@@ -85,11 +90,25 @@ export function houseToCenteredBranchMap(snapshot: HouseOrganizingSnapshot, opti
       .sort((a, b) => (closedOn(nodes.get(a)!) ?? '').localeCompare(closedOn(nodes.get(b)!) ?? '') || a.localeCompare(b))
       .pop() ?? null
 
+  // Where an open workstream forks from: among the stations it waits on or is opened by, an open
+  // one (it sits below Now) before a closed one; of several open ones, the one that follows the
+  // others, else the first by ref. Closed ones go by date. Nothing to wait on: null, so Now.
+  const afterOf = (ref: string): readonly string[] => stations.find((st) => st.id === ref)?.after ?? []
+  const follows = (ref: string, earlier: string, seen = new Set<string>()): boolean =>
+    afterOf(ref).some((a) => a === earlier || (!seen.has(a) && (seen.add(a), follows(a, earlier, seen))))
+  const latestStation = (refs: readonly string[]) => {
+    const open = [...new Set(refs)].filter((r) => nodes.has(r) && isOpen(nodes.get(r)!)).sort()
+    const last = open.filter((r) => !open.some((o) => o !== r && follows(o, r)))
+    return last.pop() ?? latestClosed(refs)
+  }
+
   const streams = snapshot.workstreams.filter((w) => w.project === project)
   const byRef = new Map(streams.map((w) => [w.ref, w]))
   const lineId = (ref: string) => ref
+  const statusOf = (w: HouseWorkstream): BranchMapLineStatus =>
+    w.status === 'active' && w.tasks.done === 0 && w.tasks.inProgress === 0 && w.tasks.open > 0 ? 'planned' : WORKSTREAM_STATUS[w.status]
   const itemsOf = (w: HouseWorkstream): BranchMapLineItem[] => [
-    { kind: 'head', id: `${w.ref}#h`, label: w.name, status: WORKSTREAM_STATUS[w.status] },
+    { kind: 'head', id: `${w.ref}#h`, label: w.name, status: statusOf(w) },
     ...w.openTasks.map((name, i): BranchMapLineItem => ({
       kind: 'task',
       id: `${w.ref}#t${i + 1}`,
@@ -106,14 +125,14 @@ export function houseToCenteredBranchMap(snapshot: HouseOrganizingSnapshot, opti
     const own = w.leadsTo && nodes.has(w.leadsTo) ? w.leadsTo : null
     const to = own ?? (parent?.leadsTo && nodes.has(parent.leadsTo) ? parent.leadsTo : null)
     const closed = w.status === 'done' || w.status === 'dropped'
-    const from = parent ? itemsByRef.get(parent.ref)![0].id : closed ? latestClosed([...w.openedBy, ...w.dependsOn]) : nowId
+    const from = parent ? itemsByRef.get(parent.ref)![0].id : closed ? latestClosed([...w.openedBy, ...w.dependsOn]) : latestStation([...w.openedBy, ...w.dependsOn]) ?? nowId
     return {
       id: lineId(w.ref),
       group: info.id,
       label: w.name,
       from,
       to,
-      status: WORKSTREAM_STATUS[w.status],
+      status: statusOf(w),
       style: workstreamStyle(w),
       items,
       data: w,

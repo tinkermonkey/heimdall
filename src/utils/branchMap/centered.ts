@@ -242,7 +242,9 @@ export function layoutCenteredBranchMap(data: BranchMapData, rawOptions: Centere
     attach.set(line.id, from)
     if (from !== null) link(from, mine[0], 'fork', line.id)
     for (let i = 0; i + 1 < mine.length; i++) link(mine[i], mine[i + 1], 'lane', line.id)
-    if (line.to !== null) {
+    // A dropped line never delivers: it ends in its bar even when it names a destination, and the
+    // destination does not wait on it.
+    if (line.to !== null && line.status !== 'dropped') {
       const to = resolve(line.to, 'last')
       if (to === null) issue('dangling-reference', `Line ${line.id} ends at ${line.to}, which is not on the map; it is left open.`, [line.id, line.to])
       else if (draft.get(to)!.lane === line.id) issue('cycle', `Line ${line.id} ends on one of its own items; it is left open.`, [line.id, to])
@@ -279,7 +281,7 @@ export function layoutCenteredBranchMap(data: BranchMapData, rawOptions: Centere
   const spans: ColumnLane[] = lanesIn.map((line) => {
     const mine = nodesOf.get(line.id)!
     const from = attach.get(line.id) ?? null
-    const toId = line.to === null ? null : resolve(line.to, 'last')
+    const toId = line.to === null || line.status === 'dropped' ? null : resolve(line.to, 'last')
     const to = toId !== null && draft.get(toId)!.lane !== line.id ? toId : null
     const parent = from !== null ? draft.get(from)!.lane ?? undefined : undefined
     return {
@@ -306,7 +308,7 @@ export function layoutCenteredBranchMap(data: BranchMapData, rawOptions: Centere
     const x = cx + sign * (options.trunkHalfWidth + slot.column * slot.columnWidth + DOT_INSET)
     const textWidth = Math.max(MIN_TEXT_WIDTH, slot.columnWidth - DOT_INSET - TEXT_INSET - TEXT_PAD)
     const mine = nodesOf.get(span.id)!
-    const toId = line.to === null ? null : resolve(line.to, 'last')
+    const toId = line.to === null || line.status === 'dropped' ? null : resolve(line.to, 'last')
     return {
       id: span.id,
       line,

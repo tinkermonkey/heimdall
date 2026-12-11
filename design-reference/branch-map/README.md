@@ -105,7 +105,12 @@ Routing draws the lines from the placement alone.
   apart, so they do not run along the now rule.
 - **Runs.** A lane runs straight down its column with rounded corners.
 - **Ends.** A lane that delivers rejoins its station. An open lane ends in a short fading tail. A
-  dropped lane ends in a bar.
+  dropped lane ends in a bar, even when it names a destination: a dropped lane never delivers, so
+  it draws no join, adds no weight to the destination, and the destination does not wait on it.
+- **Line status.** `active` and `done` draw solid (done lighter), `set-aside` dotted grey,
+  `dropped` with its bar, and `planned`, work not started, in the lane's own colour, muted and
+  dashed, in step with a proposed milestone's dashed outline. A planned lane is laid out exactly
+  like an active one.
 - **Waits across lanes.** A wait is a dashed amber route from just below the station waited on,
   across in the row gap, down beside the waiting station and into it with an arrowhead, arriving
   from the side nearer the trunk.
@@ -154,16 +159,20 @@ per graph, not a global setting.
   station where lanes rejoin it, by the weight of each lane that rejoins; open lanes add nothing
   until they land. With history folded, the trunk leaves the folded plate already carrying the
   folded tasks.
-- **Elastic scale.** `width = min + (max − min) × weight ÷ maxWeight`, where `maxWeight` is the
-  largest weight anywhere on the map, usually the trunk at its end. The heaviest line always
-  draws at the maximum whatever the project's size, and a line with no tasks draws at the
-  minimum. The prototype uses 2 px and 18 px.
+- **Elastic scale, per map.** `width = min + (max − min) × (weight − minWeight) ÷ (maxWeight −
+  minWeight)`. `maxWeight` is the largest weight anywhere on the map, usually the trunk at its end,
+  and `minWeight` is the weight of the lightest lane (branch). So every map's trunk draws at the
+  maximum and its lightest branch at the minimum, whatever the project's size, and a one-task and
+  a ten-task workstream no longer look alike. A trunk piece lighter than the lightest lane (the
+  trunk before anything lands) draws at the minimum; when every line weighs the same they all
+  draw at the maximum; a map with no tasks draws everything at the minimum. The default range is
+  2 px and 18 px; a page passes its own, such as `lineWidth={{ max: 30 }}`.
 - **Marks grow with the line.** Task dots and workstream squares grow with the line under them
   so they stay visible on a thick line, and the dashes on planned and loose lines lengthen with
   the width.
 - **Planned trunk.** A trunk segment heading into a proposed release draws as a pale band at the
   width it will carry, with the planned dashes down its middle.
-- **Legend.** "Width = tasks carried, 0 to N".
+- **Legend.** "Width = tasks carried, `minWeight` to `maxWeight`".
 
 On Heimdall's data on 2026-12-09, `maxWeight` is 37 (the trunk into 0.20.0), and the trunk grows
 4, 10, 21, 26, 30 and 31 tasks as the branch map proof of concept, 0.16.2, 0.17.0, the DR gaps and
@@ -182,7 +191,9 @@ the scale is `centeredLineWidth` in `centeredWeights.ts`. A trunk piece into a p
 (`trunk.planned`) is drawn at the weight it will carry once the lanes headed for that station land,
 so the planned trunk into 0.20.0 is the heaviest line on the map. A sub-workstream's weight goes
 to its parent lane and, from there, to the trunk once; it is not counted twice. `scene.weights`
-holds the legend range, 0 to `maxWeight`, for the page to draw.
+holds the legend range, `minWeight` to `maxWeight`, with the width range, for the page to draw.
+`centeredLineWidth(weight, maxWeight, range, minWeight = 0)` takes the lightest lane's weight last
+so existing calls keep working.
 
 ### Drawing one House project
 
@@ -196,7 +207,8 @@ in `src/test-pages/branchMap/houseCenteredAdapter.ts`. It is the one place that 
 | a milestone, a gate | a `stop`, a `decision` on the trunk, ordered by what it waits on and the gates that open it |
 | a workstream | a lane: a head, then its open tasks, ending at its `leads_to` |
 | a nested workstream | a sub-workstream: forks from its parent's head, rejoins at its own `leads_to`, else its parent's |
-| now | the Now marker; open workstreams fork from it, closed ones from the latest closed station that opened them |
+| now | the Now marker; an open workstream forks from the latest station, open or closed, that it waits on or a gate opened it from (an open one below Now before a closed one), and from Now only when it has none; a closed one from the latest closed station that opened it |
+| a workstream with no task started or done | `planned`: the lane is drawn muted and dashed |
 | the fold | `chooseCenteredFold`'s answer, set on `data.fold` when the adapter is asked (`fold: true`) |
 
 House's snapshot names a workstream's open tasks but only counts the finished ones, so a lane draws
@@ -306,7 +318,7 @@ those names.
 | `project` | One tree: a column with its own trunk and line colour. Sub-projects (`part_of`) are rolled up into their top-level project. |
 | `milestone` (`proposed`, `active`, `reached`, `set_aside`, `dropped`; criteria met of total) | A round station. Reached is filled, proposed has a dashed outline, set aside is grey. |
 | `gate` (`open`, `decided`, …; question, decision) | A diamond station. Its `opens` edges are where new branches start. |
-| `workstream` (`delivery` or `exploration`; `active`, `set_aside`, `done`, `dropped`) | A branch from where it starts to its `leads_to` destination. Explorations are dashed, set-aside branches are dotted grey, and dropped branches end with a bar. |
+| `workstream` (`delivery` or `exploration`; `active`, `set_aside`, `done`, `dropped`) | A branch from where it starts to its `leads_to` destination. Explorations are dashed, set-aside branches are dotted grey, and dropped branches end with a bar. In the centered map an active workstream with no task started or done is `planned`: muted and dashed in its own colour. |
 | `task` (`in_workstream`; open, in progress, done) | Ticks along the branch. A task in progress is amber. |
 | `depends_on` across projects | A dashed arrow from the prerequisite station to the waiting one. |
 | `interface` (`provides`, `uses`, `delivers`) | A violet dotted arch from the provider's next delivering milestone to each user's trunk. |

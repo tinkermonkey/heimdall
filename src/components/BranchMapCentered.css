@@ -48,6 +48,12 @@
   opacity: 0.7;
 }
 
+/* Not started: the lane's own colour, muted and dashed, as a planned station's outline is dashed. */
+.branch-map-centered__lane--planned .branch-map-centered__stroke {
+  opacity: 0.55;
+  stroke-dasharray: 7 4;
+}
+
 .branch-map-centered__lane--set-aside .branch-map-centered__stroke {
   stroke: rgb(var(--canvas-fg-4));
   stroke-dasharray: 1 4;

@@ -141,7 +141,7 @@ export function BranchMapShowcase() {
       >
         <ul style={listStyle}>
           <li>A station is a stop (circle) or a decision (diamond), with a status: planned, active, done, set-aside or dropped. A done station with a date sits above the start marker, in date order; the rest sit below it in dependency order (after, line from and to, dependency links).</li>
-          <li>A line runs from a station, or from the group's start marker (from: null), to the station it delivers to, or to an open end (to: null). Dropped lines end with a bar; style is solid, dashed or dotted; marks draw ticks along its run.</li>
+          <li>A line runs from a station, or from the group's start marker (from: null), to the station it delivers to, or to an open end (to: null). A line's status is planned (not started: muted and dashed, laid out like active), active, done, set-aside or dropped. Dropped lines end with a bar and never deliver, even with a to; style is solid, dashed or dotted; marks draw ticks along its run.</li>
           <li>A dependency link is an arrow from the station waited on to the waiting one, and it orders ranks across groups. A provides link is a dotted arch from a provider station to another group's start. Both are routed around the labels in their way. Links are one Tab stop after the stations and lines; arrow keys move between them and Enter or Space selects.</li>
           <li>The trunk is the heaviest chain of stops, unless the group states one (group.trunk).</li>
         </ul>
@@ -168,8 +168,8 @@ export function BranchMapShowcase() {
           <PropRow name="renderTooltip" type="(item) => ReactNode" description="Hover detail in a floating box. Unset: native tooltips." />
           <PropRow name="startLabel" type="string" description="Text beside each group's start marker, such as NOW." />
           <PropRow name="maxLanes" type="number" def="8" description="Branch lanes per group before lines bundle." />
-          <PropRow name="width" type="'off' | 'weight' | 'tasks'" def="'off'" description="'weight' widens lines and the trunk by the square root of weight (columns layout). 'tasks' (centered layout) draws each line as wide as the tasks it carries, on a linear scale from lineWidth.min to lineWidth.max (2 and 18 px)." />
-          <PropRow name="lineWidth" type="{ min?: number; max?: number }" def="{ min: 2, max: 18 }" description="Centered layout with width='tasks': the narrowest and widest line, in px." />
+          <PropRow name="width" type="'off' | 'weight' | 'tasks'" def="'off'" description="'weight' widens lines and the trunk by the square root of weight (columns layout). 'tasks' (centered layout) draws each line as wide as the tasks it carries, on a linear scale per map, from the lightest lane (lineWidth.min) to the heaviest line (lineWidth.max)." />
+          <PropRow name="lineWidth" type="{ min?: number; max?: number }" def="{ min: 2, max: 18 }" description="Centered layout with width='tasks': the lightest lane and the heaviest line, in px. Pass the range that suits the page, such as { max: 30 }." />
           <PropRow name="maxLabelWidth" type="number" def="180" description="Labels wrap to two lines at this width, then end with an ellipsis." />
           <PropRow name="layout" type="'columns' | 'centered'" def="'columns'" description="'centered' draws one project down the middle of the page (see the centered layout above): foldHistory, defaultFoldHistory, onFoldHistoryChange, layoutOptions, and autoHeight on by default. Its callbacks get a BranchMapCenteredItem: a node (station or task) or a lane." />
           <PropRow name="rowGap, rankGap, laneGap, groupGap, minBranchRanks" type="number" description="Spacing. laneGap defaults to 24." />
@@ -290,7 +290,7 @@ function CenteredDemo() {
               </svg>
             }
           >
-            width = tasks carried, 0 to {weights.maxWeight}
+            width = tasks carried, {weights.minWeight} to {weights.maxWeight}
           </LegendItem>
         )}
       </div>
