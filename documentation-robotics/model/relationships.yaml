@@ -322,6 +322,11 @@
   layer: application
   category: structural
 - source: application.applicationcomponent.heimdall-ui-library-module
+  target: application.applicationfunction.orthogonal-placement-refinement
+  predicate: assigned-to
+  layer: application
+  category: structural
+- source: application.applicationcomponent.heimdall-ui-library-module
   target: application.applicationfunction.otlp-trace-adaptation
   predicate: assigned-to
   layer: application
@@ -1870,6 +1875,11 @@
   layer: application
   category: structural
 - source: application.applicationfunction.orthogonal-layout-algorithm
+  target: application.applicationfunction.orthogonal-placement-refinement
+  predicate: depends-on
+  layer: application
+  category: structural
+- source: application.applicationfunction.orthogonal-layout-algorithm
   target: application.applicationservice.graph-layout-engine-service
   predicate: realizes
   layer: application
@@ -1880,6 +1890,22 @@
   layer: application
   category: structural
 - source: application.applicationfunction.orthogonal-layout-algorithm
+  target: motivation.requirement.layout-output-is-deterministic-for-a-given-input
+  predicate: satisfies
+  layer: application
+  targetLayer: motivation
+  category: structural
+- source: application.applicationfunction.orthogonal-placement-refinement
+  target: application.dataobject.node-position-map
+  predicate: accesses
+  layer: application
+  category: structural
+- source: application.applicationfunction.orthogonal-placement-refinement
+  target: application.applicationservice.graph-layout-engine-service
+  predicate: realizes
+  layer: application
+  category: structural
+- source: application.applicationfunction.orthogonal-placement-refinement
   target: motivation.requirement.layout-output-is-deterministic-for-a-given-input
   predicate: satisfies
   layer: application
@@ -9474,6 +9500,12 @@
   category: structural
 - source: testing.testcasesketch.orthogonal-layout-never-routes-an-edge-through-another-node-or-over-another-edge
   target: application.applicationfunction.orthogonal-layout-algorithm
+  predicate: tests
+  layer: testing
+  targetLayer: application
+  category: structural
+- source: testing.testcasesketch.orthogonal-layout-placement-refinement-keeps-drawings-within-the-bars-and-bounds-per-layout-work
+  target: application.applicationfunction.orthogonal-placement-refinement
   predicate: tests
   layer: testing
   targetLayer: application

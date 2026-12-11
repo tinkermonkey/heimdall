@@ -1,0 +1,26 @@
+- sequence: 0
+  removedAt: 8
+  change:
+    type: add
+    elementId: application.applicationfunction.orthogonal-placement-refinement
+    layerName: application
+    after:
+      id: 6fbfd8c6-d7fe-43ab-9817-068e22923054
+      path: application.applicationfunction.orthogonal-placement-refinement
+      spec_node_id: application.applicationfunction
+      type: applicationfunction
+      layer_id: application
+      name: Orthogonal Placement Refinement
+      description: "refineGrid()/stressSeed() with drawingStats()/drawingLowerBound(): when the layered cold placement's drawing breaks a vision bar (mean bends > 1, max bends > 4, crossings > max(2, ceil(0.1·E))) and routed with no fallback, orthogonalLayout tries placements moved by a grid-route proxy score (the layered cells refined, and stress-majorization starts snapped to the grid) in proxy-score order, under one per-layout work budget of 4 x WORK_LIMIT spent by successive halving, and keeps the first that breaks no bar without raising max bends or crossings over a layered drawing within them (PR #522, issue #521). Drawings that meet the bars are unchanged."
+      source_reference:
+        provenance: manual
+        locations:
+          - file: src/utils/orthogonalRefine.ts
+            symbol: refineGrid
+      metadata:
+        created_at: 2026-12-11T01:47:58.200Z
+        updated_at: 2026-12-11T01:47:58.200Z
+        version: 1
+    timestamp: 2026-12-11T01:47:58.209Z
+  rewritten: true
+#

@@ -32483,3 +32483,21 @@ testing.testcasesketch.graph-canvas-on-toggle-collapse-a-leaf-node-reports-nothi
     created_at: 2026-12-04T17:51:12.635Z
     updated_at: 2026-12-04T17:51:12.635Z
     version: 1
+testing.testcasesketch.orthogonal-layout-placement-refinement-keeps-drawings-within-the-bars-and-bounds-per-layout-work:
+  id: ff73b830-94c2-4951-a031-2f11687ee20b
+  path: testing.testcasesketch.orthogonal-layout-placement-refinement-keeps-drawings-within-the-bars-and-bounds-per-layout-work
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: orthogonal layout placement refinement keeps drawings within the bars and bounds per-layout work
+  description: "src/utils/__tests__/orthogonalLayout.test.ts: per-layout work is 0 on hubs the lattice can't route (star-149, K2,74) and at most 4.25 x WORK_LIMIT with no fallback on stars of 8/12/20 leaves; a 150-node chain and an exemplar-shaped hub stay layered and identical to refine:false."
+  attributes:
+    status: automated
+  source_reference:
+    provenance: manual
+    locations:
+      - file: src/utils/__tests__/orthogonalLayout.test.ts
+  metadata:
+    created_at: 2026-12-11T01:48:11.071Z
+    updated_at: 2026-12-11T01:48:11.071Z
+    version: 1
