@@ -26,7 +26,8 @@ import { refineGrid, stressSeed, drawingStats, drawingLowerBound, crossingBar, M
  * those routes, length, fit to a 1280 x 800 view) drops; once from the layered cells and once from
  * a stress-majorization seed snapped to the grid (HOLA's untangle-then-snap). The three placements
  * are routed by the lattice router and the cleanly routed one with the lowest score of its real
- * routes wins, the layered one on a tie or when no candidate routes cleanly. Structural children stay
+ * routes wins, the layered one on a tie or when no candidate routes cleanly (see the cold placement
+ * below for when refinement runs at all). Structural children stay
  * below their parents. Only the cold placement is refined: sketches and pins work as before.
  *
  * Sketches and pins. Node x/y are a sketch when at least 70% of nodes have finite coordinates
@@ -94,8 +95,6 @@ export interface OrthogonalLayoutStats {
   busEdges: number
   /** Which router drew the edges: 'lattice' (exact, small graphs) or 'channel' (see orthogonalLayout). */
   router: 'lattice' | 'channel'
-  /** Which cold placement won (orthogonalRefine.ts): 'layered', 'refined', 'stress'; 'sketch' for a sketch. */
-  placement: 'layered' | 'refined' | 'stress' | 'sketch'
 }
 
 export interface OrthogonalLayoutResult {
@@ -220,6 +219,7 @@ export function orthogonalLayout(
   // Refinement is for graphs the lattice router takes (it is how the candidates are compared).
   const refine = options.refine !== false && !options.busTreeEdges && routable <= EXACT_ROUTE_MAX_EDGES
   placementWork = 0
+  placementKind = 'layered'
   let components = 0, isolates = 0, sketch = false
   let groups: Array<number | undefined> = edges.map(() => undefined)
   type Routed = { pitch: { w: number; h: number }; origin: Point; positions: Map<string, Point>; points: Point[][]; fallbacks: number; router: 'lattice' | 'channel' }
@@ -422,6 +422,7 @@ export function orthogonalLayout(
 
   const cols = n ? Math.max(...Array.from(col)) - Math.min(...Array.from(col)) + 1 : 0
   const rows = n ? Math.max(...Array.from(row)) - Math.min(...Array.from(row)) + 1 : 0
+  placementKind = sketch ? 'sketch' : (cold?.kind ?? 'layered')
   return {
     positions,
     routes: routes.points,
@@ -431,7 +432,7 @@ export function orthogonalLayout(
     stats: {
       components: components + (isolates ? 1 : 0), rows, cols,
       fallbackRoutes: routes.fallbacks, droppedEdges: dropped,
-      sketch, pinnedNodes: pinned.filter(Boolean).length, busEdges: groups.filter(g => g !== undefined).length, router: result.router, placement: sketch ? 'sketch' : (cold?.kind ?? 'layered'),
+      sketch, pinnedNodes: pinned.filter(Boolean).length, busEdges: groups.filter(g => g !== undefined).length, router: result.router,
     },
   }
 }
@@ -632,8 +633,11 @@ function placeComponents(
 }
 
 let placementWork = 0
+let placementKind: Placement['kind'] | 'sketch' = 'layered'
 /** Proxy work the last orthogonalLayout call's refinement spent (orthogonalRefine.ts); for tests and profiling. @internal */
 export function lastPlacementWork(): number { return placementWork }
+/** Which cold placement the last orthogonalLayout call kept ('sketch' for a sketch); for tests and profiling. @internal */
+export function lastPlacement(): Placement['kind'] | 'sketch' { return placementKind }
 
 /**
  * The refined variants of one component's cells (orthogonalRefine.ts): the refinement started from
@@ -679,9 +683,11 @@ function refineComponent(
   return { base, variants }
 }
 
-// Proxy work per layout, shared by every component and variant (review of prototype 2: at most
-// 2 x WORK_LIMIT; one candidate's moves may run past it).
-const REFINE_BUDGET = 1.75 * WORK_LIMIT
+// Proxy work per layout, shared by every component and start (one candidate move may run past it).
+// Review 2 asked for 2 x WORK_LIMIT; at that budget motivation-cross-layer keeps 7 crossings (bar 5).
+// Austin chose 4 x on 2026-12-11: about 70 ms more refinement on a 50-edge graph, and hubs the
+// lattice cannot route are not refined at all.
+const REFINE_BUDGET = 4 * WORK_LIMIT
 const REFINE_MAX_NODES = 150
 // Stress seeds at these occupancies (cells used / cells in the grid). One seed is fragile: a wide
 // card makes the grid tall and narrow, and the router may need a 5-bend detour on it; a roomier
