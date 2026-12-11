@@ -27,8 +27,12 @@ export type BranchMapStationKind = 'stop' | 'decision'
 
 export type BranchMapStationStatus = 'planned' | 'active' | 'done' | 'set-aside' | 'dropped'
 
-/** `dropped` ends with a bar (a dead end). */
-export type BranchMapLineStatus = 'active' | 'done' | 'set-aside' | 'dropped'
+/**
+ * `planned` is work not started: laid out like `active`, drawn muted and dashed, in step with a
+ * proposed (planned) station's dashed outline. `dropped` ends with a bar (a dead end) and never
+ * delivers, even with a `to`.
+ */
+export type BranchMapLineStatus = 'planned' | 'active' | 'done' | 'set-aside' | 'dropped'
 
 export type BranchMapLineStyle = 'solid' | 'dashed' | 'dotted'
 
@@ -707,21 +711,23 @@ export interface CenteredBranchMapRoutedWait {
 
 /** Options of `routeCenteredBranchMap`. */
 export interface CenteredBranchMapRouteOptions {
-  /** `tasks`: line width is the tasks a line carries (`centeredLineWidth`). Anything else: every lane one width. Default `off`. */
+  /** `tasks`: line width is the tasks a line carries, scaled per map from its lightest lane to its heaviest line (`centeredLineWidth`). Anything else: every lane one width. Default `off`. */
   width?: BranchMapWidthMode
-  /** Width of a line with no tasks, in px. Default `CENTERED_BRANCH_MAP_WIDTH.min`. */
+  /** Width of the lightest lane, in px. Default `CENTERED_BRANCH_MAP_WIDTH.min`. */
   minWidth?: number
   /** Width of the heaviest line, in px. Default `CENTERED_BRANCH_MAP_WIDTH.max`. */
   maxWidth?: number
 }
 
-/** The scale a scene drew its widths on; the page draws the legend ("Width = tasks carried, 0 to `maxWeight`") from it. */
+/** The scale a scene drew its widths on; the page draws the legend ("Width = tasks carried, `minWeight` to `maxWeight`") from it. */
 export interface CenteredBranchMapWeights {
   /** `tasks` when line widths are weights, else `off`. */
   mode: 'off' | 'tasks'
   minWidth: number
   maxWidth: number
-  /** Tasks on the heaviest line anywhere on the map: the legend runs from 0 to this. 0 with weights off. */
+  /** Tasks on the lightest lane (branch) on the map: it draws at `minWidth`. 0 with weights off. */
+  minWeight: number
+  /** Tasks on the heaviest line anywhere on the map (usually the trunk at its end): it draws at `maxWidth`. 0 with weights off. */
   maxWeight: number
 }
 

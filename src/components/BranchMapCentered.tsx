@@ -55,8 +55,8 @@ export interface BranchMapCenteredProps extends Omit<React.HTMLAttributes<HTMLDi
   onFoldHistoryChange?: (folded: boolean) => void
   /**
    * `'tasks'` draws each line as wide as the tasks it carries (see `routeCenteredBranchMap`), on one
-   * scale for the whole map; any other value draws every lane one width. Off by default, per graph.
-   * The page draws the legend, "Width = tasks carried, 0 to N", from `CenteredBranchMapScene.weights`.
+   * scale for the whole map, from its lightest lane to its heaviest line; any other value draws every lane one width. Off by default, per graph.
+   * The page draws the legend, "Width = tasks carried, min to max", from `CenteredBranchMapScene.weights`.
    */
   width?: BranchMapWidthMode
   /** The narrowest and widest line with `width="tasks"`, in px. Default 2 and 18. Memoize it. */
@@ -107,7 +107,7 @@ const PROGRESS_HEIGHT = 3
 /** Width of the dashes down the middle of a planned trunk band. */
 const PLANNED_DASH_WIDTH = 1.5
 
-/** Dashes of a dashed, dotted or set-aside lane grow with the line, so they read on a thick one (weights on). */
+/** Dashes of a dashed, dotted, planned or set-aside lane grow with the line, so they read on a thick one (weights on). */
 function laneDash(style: string | undefined, width: number): string | undefined {
   if (style === 'dashed') return `${r1(Math.max(7, width * 2.3))} ${r1(Math.max(4, width * 1.3))}`
   if (style === 'dotted') return `${r1(width)} ${r1(width * 1.5 + 1)}`
@@ -723,7 +723,7 @@ export const CenteredBranchMap = React.forwardRef<HTMLDivElement, BranchMapCente
                         <path key={`c${i}`} className="branch-map-centered__casing" d={seg.path} strokeWidth={seg.casing} />
                       ))}
                       {route.segments.map((seg, i) => (
-                        <path key={`s${i}`} className="branch-map-centered__stroke" d={seg.path} strokeWidth={seg.width} style={weighted ? { strokeDasharray: laneDash(line.status === 'set-aside' ? 'dotted' : line.style, seg.width) } : undefined} />
+                        <path key={`s${i}`} className="branch-map-centered__stroke" d={seg.path} strokeWidth={seg.width} style={weighted ? { strokeDasharray: laneDash(line.status === 'set-aside' ? 'dotted' : line.status === 'planned' ? 'dashed' : line.style, seg.width) } : undefined} />
                       ))}
                       {route.tail && <path className="branch-map-centered__tail" d={route.tail.path} strokeWidth={route.tail.width} stroke={`url(#${uid}-tail)`} />}
                       {route.bar && <line className="branch-map-centered__bar-end" x1={route.bar.x1} x2={route.bar.x2} y1={r1(route.bar.y)} y2={r1(route.bar.y)} />}

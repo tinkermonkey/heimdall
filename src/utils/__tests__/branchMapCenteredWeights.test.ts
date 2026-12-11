@@ -50,13 +50,25 @@ describe('centeredLineWidth', () => {
     expect(centeredLineWidth(9, 4)).toBe(CENTERED_BRANCH_MAP_WIDTH.max)
     expect(centeredLineWidth(-3, 4)).toBe(CENTERED_BRANCH_MAP_WIDTH.min)
   })
+
+  it('runs the range from the lightest lane to the heaviest line when given a minimum weight', () => {
+    expect(centeredLineWidth(1, 10, CENTERED_BRANCH_MAP_WIDTH, 1)).toBe(CENTERED_BRANCH_MAP_WIDTH.min)
+    expect(centeredLineWidth(10, 10, CENTERED_BRANCH_MAP_WIDTH, 1)).toBe(CENTERED_BRANCH_MAP_WIDTH.max)
+    expect(centeredLineWidth(5.5, 10, { min: 2, max: 30 }, 1)).toBe(16)
+    // Lighter than the lightest lane: the minimum, not below it.
+    expect(centeredLineWidth(0, 10, CENTERED_BRANCH_MAP_WIDTH, 1)).toBe(CENTERED_BRANCH_MAP_WIDTH.min)
+  })
+
+  it('draws every line at the maximum when they all weigh the same', () => {
+    expect(centeredLineWidth(4, 4, CENTERED_BRANCH_MAP_WIDTH, 4)).toBe(CENTERED_BRANCH_MAP_WIDTH.max)
+  })
 })
 
 describe('routeCenteredBranchMap with width: tasks', () => {
   it('leaves every width as it was with weights off, and says so on the scene', () => {
     const d = data({ ...spine(), lines: [line('a', 'landed', 'release', [head('h'), task('t1'), task('t2')])] })
     const off = routeCenteredBranchMap(layoutCenteredBranchMap(d))
-    expect(off.weights).toEqual({ mode: 'off', minWidth: CENTERED_BRANCH_MAP_WIDTH.min, maxWidth: CENTERED_BRANCH_MAP_WIDTH.max, maxWeight: 0 })
+    expect(off.weights).toEqual({ mode: 'off', minWidth: CENTERED_BRANCH_MAP_WIDTH.min, maxWidth: CENTERED_BRANCH_MAP_WIDTH.max, minWeight: 0, maxWeight: 0 })
     expect(off.routes[0].width).toBe(CENTERED_BRANCH_MAP_ROUTE.lane)
     expect(off.routes[0].segments).toHaveLength(1)
     expect(off.routes[0].segments[0].path).toBe(off.routes[0].path)
@@ -85,6 +97,46 @@ describe('routeCenteredBranchMap with width: tasks', () => {
     expect(route(s, 'empty').width).toBe(CENTERED_BRANCH_MAP_WIDTH.min)
     expect(trunk(s, 'now', 'release').width).toBe(CENTERED_BRANCH_MAP_WIDTH.max)
     expect(trunk(s, 'landed', 'now').width).toBe(CENTERED_BRANCH_MAP_WIDTH.min)
+  })
+
+  it('scales each map from its lightest lane to its heaviest line, so a 1-task and a 10-task workstream differ', () => {
+    const lanes = (n: number) =>
+      tasks()(
+        data({
+          ...spine(),
+          lines: [
+            line('big', 'landed', 'release', [head('b'), ...Array.from({ length: n }, (_, i) => task(`b${i}`))], { status: 'done' }),
+            line('small', 'landed', 'release', [head('s'), task('s0')], { column: 1, status: 'done' }),
+          ],
+        }),
+      )
+    const s = lanes(10)
+    expect(s.weights).toMatchObject({ minWeight: 1, maxWeight: 11 })
+    // The lightest lane at the minimum; the trunk (11 landed) at the maximum.
+    expect(route(s, 'small').width).toBe(CENTERED_BRANCH_MAP_WIDTH.min)
+    expect(route(s, 'big').width).toBeCloseTo(CENTERED_BRANCH_MAP_WIDTH.min + (CENTERED_BRANCH_MAP_WIDTH.max - CENTERED_BRANCH_MAP_WIDTH.min) * (9 / 10), 9)
+    expect(s.trunks.at(-1)!.width).toBe(CENTERED_BRANCH_MAP_WIDTH.max)
+    // A map of two small workstreams also spans the range, so the trunk and the lightest lane look the same on both.
+    const two = lanes(2)
+    expect(route(two, 'small').width).toBe(CENTERED_BRANCH_MAP_WIDTH.min)
+    expect(two.trunks.at(-1)!.width).toBe(CENTERED_BRANCH_MAP_WIDTH.max)
+    expect(route(two, 'big').width).toBeCloseTo(CENTERED_BRANCH_MAP_WIDTH.min + (CENTERED_BRANCH_MAP_WIDTH.max - CENTERED_BRANCH_MAP_WIDTH.min) * (1 / 2), 9)
+  })
+
+  it('draws the trunk at the maximum and the lightest branch at the minimum with a custom range', () => {
+    const s = tasks({ minWidth: 4, maxWidth: 30 })(
+      data({
+        ...spine(),
+        lines: [
+          line('a', 'landed', 'release', [head('a'), task('a1'), task('a2'), task('a3')], { status: 'done' }),
+          line('b', 'landed', 'release', [head('b'), task('b1')], { column: 1, status: 'done' }),
+        ],
+      }),
+    )
+    expect(route(s, 'b').width).toBe(4)
+    expect(route(s, 'a').width).toBeCloseTo(4 + 26 * (2 / 3), 9)
+    expect(s.trunks.at(-1)!.width).toBe(30)
+    expect(s.weights).toMatchObject({ minWidth: 4, maxWidth: 30, minWeight: 1, maxWeight: 4 })
   })
 
   it('takes the range from the options', () => {

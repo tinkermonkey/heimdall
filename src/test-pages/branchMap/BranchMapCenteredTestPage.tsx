@@ -57,7 +57,7 @@ export default function BranchMapCenteredTestPage() {
                 <path d={`M2,${legend.maxWidth / 2 + 1} H54`} stroke="currentColor" strokeWidth={legend.minWidth} />
                 <path d={`M30,${legend.maxWidth / 2 + 1} H54`} stroke="currentColor" strokeWidth={legend.maxWidth} />
               </svg>
-              Width = tasks carried, 0 to {legend.maxWeight}
+              Width = tasks carried, {legend.minWeight} to {legend.maxWeight}
             </span>
           )}
         </div>

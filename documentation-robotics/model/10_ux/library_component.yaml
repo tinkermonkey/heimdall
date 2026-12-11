@@ -1971,7 +1971,7 @@ ux.librarycomponent.detail-drawer:
   type: librarycomponent
   layer_id: ux
   name: DetailDrawer
-  description: Non-modal translucent panel that slides over the right edge of its nearest positioned ancestor, opening when `open` is true and collapsing to zero width otherwise.
+  description: "Non-modal translucent panel that slides over the right edge of its nearest positioned ancestor, opening when `open` is true and collapsing to zero width otherwise. A closed drawer is fully hidden whatever a consumer class adds: padding, border and shadow are dropped, pointer events are off, and visibility turns hidden once the 160ms width transition has run (opening shows it at once, keeping the width animation)."
   attributes:
     type: layout
     category: heimdall-graph
