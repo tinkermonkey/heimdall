@@ -1,0 +1,96 @@
+{
+  "version": 1,
+  "changesetId": "changeset-1797087152351-fsoxipqed",
+  "changesetName": "extract-f95b18f..8e0554b",
+  "gitHead": "8e0554b77e5f4660bb41c0f9ea630c7a322abfb9",
+  "since": "origin/main",
+  "layers": null,
+  "writtenAt": "2026-12-12T14:54:23.298Z",
+  "staged": [
+    {
+      "id": "testing.testcasesketch.bus-branches-398-cuts-at-a-shared-vertical-run-two-members-down-one-column-into-the-trunk",
+      "file": "src/utils/__tests__/orthogonalBus.test.ts",
+      "symbol": "busBranches (#398) > cuts at a shared vertical run (two members down one column into the trunk)",
+      "name": "busBranches (#398) > cuts at a shared vertical run (two members down one column into the trunk)",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.bus-branches-398-cuts-each-member-where-it-first-runs-along-a-sibling-from-its-far-end",
+      "file": "src/utils/__tests__/orthogonalBus.test.ts",
+      "symbol": "busBranches (#398) > cuts each member where it first runs along a sibling, from its far end",
+      "name": "busBranches (#398) > cuts each member where it first runs along a sibling, from its far end",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.bus-branches-398-does-not-cut-members-that-share-their-far-end-too-two-edges-between-one-pair",
+      "file": "src/utils/__tests__/orthogonalBus.test.ts",
+      "symbol": "busBranches (#398) > does not cut members that share their far end too (two edges between one pair)",
+      "name": "busBranches (#398) > does not cut members that share their far end too (two edges between one pair)",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.bus-branches-398-finds-the-far-end-when-the-hub-is-the-source",
+      "file": "src/utils/__tests__/orthogonalBus.test.ts",
+      "symbol": "busBranches (#398) > finds the far end when the hub is the source",
+      "name": "busBranches (#398) > finds the far end when the hub is the source",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.bus-branches-398-gives-every-member-of-a-real-hub-bus-a-branch-off-its-siblings",
+      "file": "src/utils/__tests__/orthogonalBus.test.ts",
+      "symbol": "busBranches (#398) > gives every member of a real hub bus a branch off its siblings",
+      "name": "busBranches (#398) > gives every member of a real hub bus a branch off its siblings",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.bus-branches-398-ignores-a-group-of-one",
+      "file": "src/utils/__tests__/orthogonalBus.test.ts",
+      "symbol": "busBranches (#398) > ignores a group of one",
+      "name": "busBranches (#398) > ignores a group of one",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.on-bus-branch-398-keeps-the-drawn-route-and-confines-label-anchors-and-sampling-to-the-branch",
+      "file": "src/utils/__tests__/orthogonalBus.test.ts",
+      "symbol": "onBusBranch (#398) > keeps the drawn route and confines label anchors and sampling to the branch",
+      "name": "onBusBranch (#398) > keeps the drawn route and confines label anchors and sampling to the branch",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.on-bus-branch-398-leaves-a-member-with-no-run-of-its-own-only-its-far-end",
+      "file": "src/utils/__tests__/orthogonalBus.test.ts",
+      "symbol": "onBusBranch (#398) > leaves a member with no run of its own only its far end",
+      "name": "onBusBranch (#398) > leaves a member with no run of its own only its far end",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "application.applicationfunction.bus-branches",
+      "file": "src/utils/orthogonalBus.ts",
+      "symbol": "busBranches",
+      "name": "busBranches",
+      "origin": {
+        "by": "agent"
+      }
+    }
+  ],
+  "updated": [],
+  "candidateDeletes": [],
+  "suggestedLinks": [],
+  "suggestedDeletes": []
+}
