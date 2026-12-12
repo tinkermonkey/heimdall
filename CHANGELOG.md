@@ -16,6 +16,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Fixed
 
+- **BranchMap: provides arches that find no free row stay apart (#457).** Arches that fall back to an arch over both ends used to share one row just under the headers and run on top of each other. Each now rises one step above any arch already over the same stretch.
 - **`GraphCanvas`: `fitView` and `zoomToFit()` frame the edge labels, not only the nodes (#520).** A label placed outside the outermost nodes could end at the viewport edge or past it after a fit. The fit now includes the boxes of the labels drawn at rest, as it does the decoration circles; a label hidden for lack of room doesn't count.
 - **ShellLayout: the canvas is the containing block for absolutely positioned page content (#488).** `.shell-layout__canvas` is now `position: relative`, so an absolutely positioned element in a page scrolls with the canvas instead of escaping to the initial containing block and scrolling the whole document under the shell.
 - **Escape closes only the topmost overlay (#472).** `Modal`, `ConfirmDialog` and `Drawer` share one stack, ordered by when they opened. A Modal or Drawer opened from inside a Drawer used to close both on one Escape press; now the inner one closes and the outer keeps its state.
