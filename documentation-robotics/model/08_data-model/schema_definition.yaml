@@ -305,7 +305,7 @@ data-model.schemadefinition.orthogonal-layout-options:
   type: schemadefinition
   layer_id: data-model
   name: OrthogonalLayoutOptions
-  description: "Tuning for orthogonalLayout: clearance, laneSpacing, lanes, bendPenalty, crossingPenalty, componentGap, orderingSweeps, isPageNode, busTreeEdges, scope (auto, cold, sketch)."
+  description: "Tuning for orthogonalLayout: clearance, laneSpacing, lanes, bendPenalty, crossingPenalty, componentGap, orderingSweeps, isPageNode, busTreeEdges, hubBuses (declare a bus group for a hub's crowded node side; default true), scope (auto, cold, sketch) and refine."
   attributes:
     title: OrthogonalLayoutOptions
     type: object
@@ -325,7 +325,7 @@ data-model.schemadefinition.orthogonal-layout-stats:
   type: schemadefinition
   layer_id: data-model
   name: OrthogonalLayoutStats
-  description: 'Diagnostics returned with an orthogonal layout, including router: "lattice" (exact, graphs up to 150 edges) or "channel" (orthogonalChannelRouter, larger graphs), plus fallback and pitch counts.'
+  description: 'Diagnostics returned with an orthogonal layout, including router: "lattice" (exact, graphs up to 150 edges) or "channel" (orthogonalChannelRouter, larger graphs), plus fallback and pitch counts, and busEdges (edges in a declared bus group, tree or hub).'
   attributes:
     title: OrthogonalLayoutStats
     type: object
@@ -345,7 +345,7 @@ data-model.schemadefinition.orthogonal-layout-result:
   type: schemadefinition
   layer_id: data-model
   name: OrthogonalLayoutResult
-  description: "Return shape of orthogonalLayout: positions, routes (one polyline per input edge, box boundary to box boundary), groups, cell pitch, origin and stats."
+  description: "Return shape of orthogonalLayout: positions, routes (one polyline per input edge, box boundary to box boundary), groups (the bus group per edge: tree buses and hub buses), cell pitch, origin and stats."
   attributes:
     title: OrthogonalLayoutResult
     type: object

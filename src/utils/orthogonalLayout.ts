@@ -2,6 +2,7 @@ import type { LayoutNode, LayoutEdge } from './graphLayout'
 import type { Point } from './graph'
 import { buildStructuralForest } from './graphHierarchy'
 import { routeChannels } from './orthogonalChannelRouter'
+import { declareHubBuses } from './orthogonalBus'
 import { refineGrid, stressSeed, drawingStats, crossingBar, MAX_BENDS_BAR, WORK_LIMIT } from './orthogonalRefine'
 
 /**
@@ -80,6 +81,11 @@ export interface OrthogonalLayoutOptions {
   scope?: 'auto' | 'cold' | 'sketch'
   /** Grid refinement of the cold placement (orthogonalRefine.ts); default true. Off with busTreeEdges. */
   refine?: boolean
+  /**
+   * Declare a bus group for a hub's crowded node side (orthogonalBus.ts): the edges of one direction
+   * meeting a side beyond `BUS_PORT_LIMIT` share one trunk and one port, reported in `groups`. Default true.
+   */
+  hubBuses?: boolean
 }
 
 export interface OrthogonalLayoutStats {
@@ -91,7 +97,7 @@ export interface OrthogonalLayoutStats {
   droppedEdges: number
   sketch: boolean
   pinnedNodes: number
-  /** Edges that share a bus trunk (busTreeEdges). */
+  /** Edges that share a bus trunk (busTreeEdges, hubBuses). */
   busEdges: number
   /** Which router drew the edges: 'lattice' (exact, small graphs) or 'channel' (see orthogonalLayout). */
   router: 'lattice' | 'channel'
@@ -101,7 +107,7 @@ export interface OrthogonalLayoutResult {
   positions: Map<string, Point>
   /** One polyline per input edge (same index), source box boundary to target box boundary. */
   routes: Point[][]
-  /** Bus group per edge index (undefined when the edge shares nothing); only with busTreeEdges. */
+  /** Bus group per edge index (undefined when the edge shares nothing): tree buses (busTreeEdges) and hub buses (hubBuses). */
   groups: Array<number | undefined>
   cell: { w: number; h: number }
   origin: Point
@@ -222,7 +228,7 @@ export function orthogonalLayout(
   placementKind = 'layered'
   let components = 0, isolates = 0, sketch = false
   let groups: Array<number | undefined> = edges.map(() => undefined)
-  type Routed = { pitch: { w: number; h: number }; origin: Point; positions: Map<string, Point>; points: Point[][]; fallbacks: number; router: 'lattice' | 'channel' }
+  type Routed = { pitch: { w: number; h: number }; origin: Point; positions: Map<string, Point>; points: Point[][]; fallbacks: number; router: 'lattice' | 'channel'; groups?: Array<number | undefined> | null }
   let result: Routed | null = null
   // At most three rounds: a channel-routed layout with pins or a sketch whose pitch widened past the
   // snap pitch is snapped again at the wider pitch, so pins land on their nearest cell of the grid
@@ -356,8 +362,27 @@ export function orthogonalLayout(
       })
       // The cold candidate's own routing (unpinned, base pitch, origin 0) is this one: reuse it.
       const reuse = !sketch && firstPin < 0 && round === 0 && cold?.routed && !options.busTreeEdges ? cold.routed : null
-      const lr = reuse ?? routeAll(sorted, center, edgeEnds, col, row, cw, ch, origin, edgeClass, groups, { clearance, laneSpacing, lanes, bendPenalty, crossingPenalty, capBends: refine })
-      lattice = { pitch: { w: cw, h: ch }, origin, positions, points: lr.points, fallbacks: lr.fallbacks, router: 'lattice' as const }
+      const routerOptions = { clearance, laneSpacing, lanes, bendPenalty, crossingPenalty, capBends: refine }
+      let lr = reuse ?? routeAll(sorted, center, edgeEnds, col, row, cw, ch, origin, edgeClass, groups, routerOptions)
+      // Hub buses: a node side with more edge ends than it keeps separate ports (orthogonalBus.ts) is
+      // routed again with those edges declared one group, ending on one shared port. Kept only when
+      // the lattice still routes every edge and the drawing is no worse; a drawing no side of which crowds is not routed again.
+      let hubGroups: Array<number | undefined> | null = null
+      if (options.hubBuses !== false && lr.fallbacks === 0) {
+        const boxes = sorted.map((nd, i) => ({ x: center[i].x, y: center[i].y, hw: nd.width / 2, hh: nd.height / 2 }))
+        const hubs = declareHubBuses(lr.points, edgeEnds, boxes, groups)
+        if (hubs) {
+          const again = routeAll(sorted, center, edgeEnds, col, row, cw, ch, origin, edgeClass, hubs.groups, { ...routerOptions, hubOf: hubs.hubOf })
+          // ... and only when it draws no worse: a trunk that adds crossings (or breaks a bar the
+          // first routing met) trades a crowded port for a tangled drawing, so that drawing stays.
+          if (again.fallbacks === 0) {
+            const before = drawingStats(lr.points, edgeEnds, col, row, cw, ch)
+            const after = drawingStats(again.points, edgeEnds, col, row, cw, ch)
+            if (after.crossings <= before.crossings && after.barsBroken <= before.barsBroken) { lr = again; hubGroups = hubs.groups }
+          }
+        }
+      }
+      lattice = { pitch: { w: cw, h: ch }, origin, positions, points: lr.points, fallbacks: lr.fallbacks, router: 'lattice' as const, groups: hubGroups }
     }
     if (lattice && lattice.fallbacks === 0) { result = lattice; break }
     const routing = routeChannels({
@@ -416,6 +441,8 @@ export function orthogonalLayout(
   result = result!
   const { positions, points } = result
   const routes = { points, fallbacks: result.fallbacks }
+  // Hub buses belong to the drawing that has them: only the lattice routing declares any.
+  if (result.router === 'lattice' && result.groups) groups = result.groups
 
   const cols = n ? Math.max(...Array.from(col)) - Math.min(...Array.from(col)) + 1 : 0
   const rows = n ? Math.max(...Array.from(row)) - Math.min(...Array.from(row)) + 1 : 0
@@ -1020,7 +1047,7 @@ function spacedPlacement(desired: number[], widths?: number[]): number[] {
 
 // ─── routing ──────────────────────────────────────────────────────────────────
 
-interface RouterOptions { clearance: number; laneSpacing: number; lanes: number; bendPenalty: number; crossingPenalty: number; stopOnFallback?: boolean; capBends?: boolean }
+interface RouterOptions { clearance: number; laneSpacing: number; lanes: number; bendPenalty: number; crossingPenalty: number; stopOnFallback?: boolean; capBends?: boolean; hubOf?: ReadonlyMap<number, number> }
 
 interface Box { x: number; y: number; hw: number; hh: number }
 
@@ -1137,6 +1164,11 @@ function routeAll(
   interface Commit { states: number[]; startSlot: Slot; endSlot: Slot; fallback: boolean }
   const commits: Array<Commit | null> = edgeEnds.map(() => null)
 
+  // The node whose port a bus group shares: a declared hub's, else the source (a tree bus's parent).
+  const hubEnd = (ei: number): number => {
+    const g = groups[ei]
+    return g === undefined ? -1 : (o.hubOf?.get(g) ?? edgeEnds[ei]![0])
+  }
   const applyUsage = (ei: number, c: Commit, sign: 1 | -1) => {
     const { states } = c
     for (let k = 1; k < states.length; k++) {
@@ -1152,10 +1184,13 @@ function routeAll(
     const goal = states[states.length - 1]
     const lastV = Math.floor(goal / 4)
     if (goal % 4 === 0 || goal % 4 === 2) throughH[lastV] += sign; else throughV[lastV] += sign
-    // A bus shares its parent-side slot; the child-side slot is the edge's own.
-    if (groups[ei] === undefined) c.startSlot.used = sign > 0
+    // A bus shares its hub-side slot (the parent's, for a tree bus); the other end's slot is the edge's own.
+    const hub = hubEnd(ei)
+    const [s, t] = edgeEnds[ei]!
+    if (hub !== s || groups[ei] === undefined) c.startSlot.used = sign > 0
     else if (sign > 0) c.startSlot.used = true
-    c.endSlot.used = sign > 0
+    if (hub !== t || groups[ei] === undefined) c.endSlot.used = sign > 0
+    else if (sign > 0) c.endSlot.used = true
   }
 
   const busSlot = new Map<number, Slot>()
@@ -1163,8 +1198,10 @@ function routeAll(
     const [s, t] = edgeEnds[ei]!
     const g = groups[ei]
     const shared = g !== undefined ? busSlot.get(g) : undefined
-    const sSlots = shared ? [shared] : slotsOf[s].filter(sl => !sl.used)
-    const tSlots = slotsOf[t].filter(sl => !sl.used)
+    const hub = hubEnd(ei)
+    const sSlots = shared && hub === s ? [shared] : slotsOf[s].filter(sl => !sl.used)
+    const tSlots = shared && hub === t ? [shared] : slotsOf[t].filter(sl => !sl.used)
+    const declared = g !== undefined && o.hubOf?.has(g) === true
     const myToken = tokenOf(ei)
     const crossingPenalty = edgeClass[ei] === 2 ? 2 * o.crossingPenalty : o.crossingPenalty
     const targetByVertex = new Map<number, Slot>()
@@ -1201,6 +1238,9 @@ function routeAll(
         if ((horizontal ? hBlocked[segKey] : vBlocked[segKey]) || (used >= 0 && used !== myToken)) continue
         const straight = nd === dir
         let cost = horizontal ? Math.abs(xs[nix] - xs[ix]) : Math.abs(ys[niy] - ys[iy])
+        // A declared bus is one trunk: following a segment its group already draws is cheap, so the
+        // members merge into it instead of running beside it on a lane of their own.
+        if (declared && used === myToken) cost *= 0.25
         if (!straight) cost += o.bendPenalty * bendScale
         // Passing straight through a vertex that another route crosses perpendicularly.
         if (straight && (horizontal ? throughV[v] : throughH[v])) cost += crossingPenalty
@@ -1236,7 +1276,7 @@ function routeAll(
     }
     commits[ei] = c
     applyUsage(ei, c, 1)
-    if (groups[ei] !== undefined && !busSlot.has(groups[ei]!)) busSlot.set(groups[ei]!, c.startSlot)
+    if (groups[ei] !== undefined && !busSlot.has(groups[ei]!)) busSlot.set(groups[ei]!, hubEnd(ei) === edgeEnds[ei]![1] ? c.endSlot : c.startSlot)
   }
 
   // Rip-up and re-route: an edge routed early committed to crossings before the routes it

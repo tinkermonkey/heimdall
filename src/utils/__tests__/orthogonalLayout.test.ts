@@ -432,7 +432,8 @@ describe('orthogonalLayout golden output', () => {
     const top = Array.from({ length: 13 }, (_, i) => `t${i}`), bot = Array.from({ length: 11 }, (_, i) => `b${i}`)
     const links = [[0, 7], [0, 5], [1, 3], [1, 9], [2, 0], [2, 10], [3, 6], [4, 9], [5, 4], [5, 0], [6, 10], [6, 5], [7, 1], [7, 9], [8, 7], [8, 0], [9, 0], [10, 5], [10, 3], [11, 5], [11, 4], [12, 10]]
     const edges: LayoutEdge[] = [...top.map(t => ({ source: 'hub', target: t })), ...links.map(([a, b]) => ({ source: top[a], target: bot[b] }))]
-    const r = orthogonalLayout(nodesOf(['hub', ...top, ...bot]), edges, { refine: false })
+    // hubBuses: false: this one pins the layering and the routing before hub buses (#443).
+    const r = orthogonalLayout(nodesOf(['hub', ...top, ...bot]), edges, { refine: false, hubBuses: false })
     expect(fingerprint(r)).toBe('8ba7cb03')
     expect([r.stats.rows, r.stats.cols]).toEqual([6, 9])
   })
@@ -683,7 +684,11 @@ describe('orthogonalLayout refined golden output', () => {
     const top = Array.from({ length: 13 }, (_, i) => `t${i}`), bot = Array.from({ length: 11 }, (_, i) => `b${i}`)
     const links = [[0, 7], [0, 5], [1, 3], [1, 9], [2, 0], [2, 10], [3, 6], [4, 9], [5, 4], [5, 0], [6, 10], [6, 5], [7, 1], [7, 9], [8, 7], [8, 0], [9, 0], [10, 5], [10, 3], [11, 5], [11, 4], [12, 10]]
     const edges: LayoutEdge[] = [...top.map(t => ({ source: 'hub', target: t })), ...links.map(([a, b]) => ({ source: top[a], target: bot[b] }))]
-    expect(fingerprint(orthogonalLayout(nodesOf(['hub', ...top, ...bot]), edges))).toBe('f9bb3ae7')
+    // Changed on purpose by hub buses (#443): the hub's 13 leaves share trunks instead of 13 ports.
+    const r = orthogonalLayout(nodesOf(['hub', ...top, ...bot]), edges)
+    expect(fingerprint(r)).toBe('43e23621')
+    expect(r.stats.fallbackRoutes).toBe(0)
+    expect(r.stats.busEdges).toBeGreaterThan(0)
   })
 })
 
@@ -717,5 +722,133 @@ describe('rowPairCrossings', () => {
       const bit = new Int32Array(nl + 1).fill(7) // stale scratch must not leak into the count
       expect(rowPairCrossings(upper, downFirst, downCount, Int32Array.from(flat), pos, nl, bit)).toBe(pairwise(links, pos))
     }
+  })
+})
+
+describe('orthogonalLayout hub buses (#443)', () => {
+  /** Overlap between segments of different edges outside one declared group. */
+  const overlapOutsideGroups = (routes: Point[][], groups: Array<number | undefined>) => {
+    const all: Array<{ e: number; v: boolean; at: number; lo: number; hi: number }> = []
+    routes.forEach((pl, e) => { for (const [a, b] of segs(pl)) { const v = Math.abs(a.x - b.x) < 0.5; all.push({ e, v, at: v ? a.x : a.y, lo: Math.min(v ? a.y : a.x, v ? b.y : b.x), hi: Math.max(v ? a.y : a.x, v ? b.y : b.x) }) } })
+    let n = 0
+    for (let i = 0; i < all.length; i++) for (let j = i + 1; j < all.length; j++) {
+      const s = all[i], t = all[j]
+      if (s.e === t.e || s.v !== t.v || Math.abs(s.at - t.at) > 0.5) continue
+      if (groups[s.e] !== undefined && groups[s.e] === groups[t.e]) continue
+      if (Math.min(s.hi, t.hi) - Math.max(s.lo, t.lo) > 0.5) n++
+    }
+    return n
+  }
+  // One hub that many nodes point at, the others a ring so the layout is not a plain star.
+  const fanIn = (k: number) => {
+    const leaves = Array.from({ length: k }, (_, i) => `s${i}`)
+    const ids = ['hub', ...leaves]
+    const edges: LayoutEdge[] = leaves.map(l => ({ source: l, target: 'hub' }))
+    return { ids, leaves, edges }
+  }
+
+  it('declares one group for the edges ending on a crowded side and ends them on one port', () => {
+    const { ids, edges } = fanIn(14)
+    const nodes = nodesOf(ids)
+    const r = orthogonalLayout(nodes, edges)
+    expect(r.stats.fallbackRoutes).toBe(0)
+    const grouped = r.groups.map((g, i) => [g, i] as const).filter(([g]) => g !== undefined)
+    expect(grouped.length).toBeGreaterThan(4)
+    expect(r.stats.busEdges).toBe(grouped.length)
+    // Every group member ends at the same point of the hub's side.
+    for (const g of new Set(grouped.map(([g]) => g))) {
+      const ends = grouped.filter(([x]) => x === g).map(([, i]) => r.routes[i][r.routes[i].length - 1])
+      expect(ends.every(p => Math.abs(p.x - ends[0].x) < 0.01 && Math.abs(p.y - ends[0].y) < 0.01)).toBe(true)
+    }
+    expect(overlapOutsideGroups(r.routes, r.groups)).toBe(0)
+    expect(r.routes.every(axisParallel)).toBe(true)
+    expect(throughNode(nodes, edges, r.positions, r.routes, 0)).toBe(0)
+  })
+
+  it('never lets members of a group share a port with an edge outside it', () => {
+    const { ids, edges } = fanIn(14)
+    const r = orthogonalLayout(nodesOf(ids), edges)
+    const hubEnds = r.routes.map(pl => pl[pl.length - 1])
+    r.groups.forEach((g, i) => r.groups.forEach((h, j) => {
+      if (i < j && (g === undefined) !== (h === undefined)) {
+        expect(Math.hypot(hubEnds[i].x - hubEnds[j].x, hubEnds[i].y - hubEnds[j].y)).toBeGreaterThan(0.5)
+      }
+    }))
+  })
+
+  it('leaves a hub within its port count exactly as routed, groups undefined', () => {
+    const { ids, edges } = fanIn(4)
+    const on = orthogonalLayout(nodesOf(ids), edges)
+    const off = orthogonalLayout(nodesOf(ids), edges, { hubBuses: false })
+    expect(on.groups.every(g => g === undefined)).toBe(true)
+    expect(on.stats.busEdges).toBe(0)
+    expect(JSON.stringify(on.routes)).toBe(JSON.stringify(off.routes))
+  })
+
+  it('declares nothing with hubBuses: false', () => {
+    const { ids, edges } = fanIn(14)
+    const r = orthogonalLayout(nodesOf(ids), edges, { hubBuses: false })
+    expect(r.groups.every(g => g === undefined)).toBe(true)
+    expect(r.stats.busEdges).toBe(0)
+  })
+
+  it('counts incoming and outgoing ends separately', () => {
+    // Three in and three out: no side has more than 4 ends of one direction.
+    const ins = ['i0', 'i1', 'i2'], outs = ['o0', 'o1', 'o2']
+    const edges: LayoutEdge[] = [...ins.map(i => ({ source: i, target: 'hub' })), ...outs.map(o => ({ source: 'hub', target: o }))]
+    const r = orthogonalLayout(nodesOf(['hub', ...ins, ...outs]), edges)
+    expect(r.groups.every(g => g === undefined)).toBe(true)
+  })
+
+  it('is deterministic and keeps a re-run on its own output', () => {
+    const { ids, edges } = fanIn(14)
+    const a = orthogonalLayout(nodesOf(ids), edges)
+    const b = orthogonalLayout(nodesOf(ids), edges)
+    expect(JSON.stringify([a.routes, a.groups])).toBe(JSON.stringify([b.routes, b.groups]))
+    const warm = orthogonalLayout(ids.map(id => ({ id, x: a.positions.get(id)!.x, y: a.positions.get(id)!.y, width: W, height: H })), edges)
+    ids.forEach(id => expect(warm.positions.get(id)).toEqual(a.positions.get(id)))
+  })
+
+  it('shares one trunk for an outgoing hub too', () => {
+    const outs = Array.from({ length: 12 }, (_, i) => `o${i}`)
+    const edges: LayoutEdge[] = outs.map(o => ({ source: 'hub', target: o }))
+    const r = orthogonalLayout(nodesOf(['hub', ...outs]), edges)
+    expect(r.stats.fallbackRoutes).toBe(0)
+    expect(r.stats.busEdges).toBeGreaterThan(0)
+    expect(overlapOutsideGroups(r.routes, r.groups)).toBe(0)
+    const starts = new Map<number, Set<string>>()
+    r.groups!.forEach((g, i) => {
+      if (g === undefined) return
+      const p = r.routes[i][0]
+      ;(starts.get(g) ?? starts.set(g, new Set()).get(g)!).add(`${p.x},${p.y}`)
+    })
+    expect(starts.size).toBeGreaterThan(0)
+    starts.forEach(s => expect(s.size).toBe(1))
+  })
+
+  it('never adds crossings over the drawing without hub buses', () => {
+    const cross = (routes: Array<Array<{ x: number; y: number }>>) => {
+      const segs = routes.flatMap((pl, e) => pl.slice(1).map((b, k) => ({ e, a: pl[k], b })))
+      let n = 0
+      for (const h of segs) for (const v of segs) {
+        if (h.e === v.e || Math.abs(h.a.y - h.b.y) > 0.5 || Math.abs(v.a.x - v.b.x) > 0.5) continue
+        if (v.a.x > Math.min(h.a.x, h.b.x) + 1e-9 && v.a.x < Math.max(h.a.x, h.b.x) - 1e-9 &&
+            h.a.y > Math.min(v.a.y, v.b.y) + 1e-9 && h.a.y < Math.max(v.a.y, v.b.y) - 1e-9) n++
+      }
+      return n
+    }
+    let seed = 7
+    const rnd = (k: number) => { seed = (seed * 1103515245 + 12345) & 0x7fffffff; return seed % k }
+    let withBuses = 0
+    for (let t = 0; t < 12; t++) {
+      const ids = Array.from({ length: 14 }, (_, i) => `n${i}`)
+      const edges: LayoutEdge[] = Array.from({ length: 12 }, (_, i) => ({ source: `n${1 + (i % 13)}`, target: 'n0' }))
+      for (let k = 0; k < 6; k++) { const a = 1 + rnd(13), b = 1 + rnd(13); if (a !== b) edges.push({ source: `n${a}`, target: `n${b}` }) }
+      const on = orthogonalLayout(nodesOf(ids), edges)
+      const off = orthogonalLayout(nodesOf(ids), edges, { hubBuses: false })
+      if (on.groups?.some(g => g !== undefined)) withBuses++
+      expect(cross(on.routes)).toBeLessThanOrEqual(cross(off.routes))
+    }
+    expect(withBuses).toBeGreaterThan(0)
   })
 })

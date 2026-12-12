@@ -322,6 +322,11 @@
   layer: application
   category: structural
 - source: application.applicationcomponent.heimdall-ui-library-module
+  target: application.applicationfunction.orthogonal-hub-bus-declaration
+  predicate: assigned-to
+  layer: application
+  category: structural
+- source: application.applicationcomponent.heimdall-ui-library-module
   target: application.applicationfunction.orthogonal-layout-algorithm
   predicate: assigned-to
   layer: application
@@ -1884,6 +1889,16 @@
   predicate: realizes
   layer: application
   category: structural
+- source: application.applicationfunction.orthogonal-hub-bus-declaration
+  target: application.dataobject.node-position-map
+  predicate: accesses
+  layer: application
+  category: structural
+- source: application.applicationfunction.orthogonal-hub-bus-declaration
+  target: application.applicationservice.graph-layout-engine-service
+  predicate: realizes
+  layer: application
+  category: structural
 - source: application.applicationfunction.orthogonal-layout-algorithm
   target: application.dataobject.node-position-map
   predicate: accesses
@@ -1903,6 +1918,11 @@
   category: structural
 - source: application.applicationfunction.orthogonal-layout-algorithm
   target: application.applicationfunction.orthogonal-channel-edge-routing
+  predicate: depends-on
+  layer: application
+  category: structural
+- source: application.applicationfunction.orthogonal-layout-algorithm
+  target: application.applicationfunction.orthogonal-hub-bus-declaration
   predicate: depends-on
   layer: application
   category: structural

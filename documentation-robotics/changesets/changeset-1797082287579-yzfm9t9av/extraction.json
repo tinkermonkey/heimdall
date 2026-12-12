@@ -1,0 +1,28 @@
+{
+  "version": 1,
+  "changesetId": "changeset-1797082287579-yzfm9t9av",
+  "changesetName": "extract-ce54a0a..0b9522a",
+  "gitHead": "0b9522ac60bb0ce3c457444cdbf03f13ef1bd2f3",
+  "since": "origin/main",
+  "layers": null,
+  "writtenAt": "2026-12-12T13:31:28.336Z",
+  "staged": [
+    {
+      "id": "application.applicationfunction.declare-hub-buses",
+      "file": "src/utils/orthogonalBus.ts",
+      "symbol": "declareHubBuses",
+      "name": "declareHubBuses",
+      "origin": {
+        "by": "agent"
+      }
+    }
+  ],
+  "updated": [],
+  "candidateDeletes": [],
+  "suggestedLinks": [
+    "application.applicationfunction.orthogonal-layout-algorithm::accesses::data-model.schemadefinition.layout-node",
+    "application.applicationfunction.orthogonal-layout-algorithm::depends-on::application.applicationfunction.declare-hub-buses",
+    "application.applicationfunction.orthogonal-layout-algorithm::depends-on::application.applicationfunction.structural-forest-construction"
+  ],
+  "suggestedDeletes": []
+}

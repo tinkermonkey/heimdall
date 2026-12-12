@@ -1,0 +1,14 @@
+id: changeset-1797082287579-yzfm9t9av
+name: extract-ce54a0a..0b9522a
+description: As-built record of the hub bus groups build (#443), to verify the plan orthogonal-hub-bus-groups-443
+created: 2026-12-12T13:31:27.641Z
+modified: 2026-12-12T13:33:33.845Z
+status: recorded
+baseSnapshot: v2:sha256:cd0ee653bfa6c0c172d884ecfd7ca78148f2caa3dc27c2f4cd4ca0b7a1accf7d
+origin:
+  kind: extract
+purpose: verification
+verifies: changeset-1797042586548-wiksvuy7x
+scope:
+  since: origin/main
+  codeCommit: 0b9522ac60bb0ce3c457444cdbf03f13ef1bd2f3

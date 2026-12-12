@@ -1,0 +1,20 @@
+id: changeset-1797042586548-wiksvuy7x
+name: orthogonal-hub-bus-groups-443
+description: |-
+  The orthogonal layout declares a bus group for a hub's crowded node side (#443): the edges of one direction that meet a side beyond four end on one shared port and draw one trunk, reported in `groups` so the layout loop's segment-overlap check exempts them. Aim: clear motivation-cross-layer's hub (five arrowheads 12-14 px apart into DR CLI Server Integration).
+
+  **In scope:**
+  - New `application.applicationfunction.orthogonal-hub-bus-declaration` (`declareHubBuses`, `src/utils/orthogonalBus.ts`): finds the sides that crowd in a routed drawing and declares one group per (node, side, direction).
+  - `application.applicationfunction.orthogonal-layout-algorithm`: routes again with the declared groups, lattice router only.
+  - `data-model.schemadefinition.orthogonal-layout-options`: new `hubBuses` (default true).
+  - `data-model.schemadefinition.orthogonal-layout-result` and `orthogonal-layout-stats`: `groups` and `busEdges` now cover hub buses too.
+  - `product.softwarecapability.orthogonal-graph-layout`: description mentions hub buses.
+
+  **Done when:** a drawing whose sides all stay within four ends is unchanged; a hub past four ends of one direction on a side ends them on one port; tests pin both; the channel router is unchanged.
+created: 2026-12-12T02:29:46.561Z
+modified: 2026-12-12T13:33:33.676Z
+status: committed
+baseSnapshot: v2:sha256:3b521eb0d6e2d44de1bdabc692db9a5e0fe63d07f51274cb4f72c9629d5fa999
+origin:
+  kind: plan
+purpose: plan

@@ -122,7 +122,7 @@ product.softwarecapability.orthogonal-graph-layout:
   type: softwarecapability
   layer_id: product
   name: Orthogonal Graph Layout
-  description: 'Shipped capability: grid-snapped layout with right-angle edge routes (orthogonalLayout, layout="orthogonal"): a lattice router for graphs up to 150 edges and a channel router for larger ones, so no route passes through a node.'
+  description: 'Shipped capability: grid-snapped layout with right-angle edge routes (orthogonalLayout, layout="orthogonal"): a lattice router for graphs up to 150 edges and a channel router for larger ones, so no route passes through a node. A hub whose node side would carry more than four edge ends of one direction draws them as one shared trunk into one port, declared as a bus group.'
   attributes:
     status: delivered
   metadata:
