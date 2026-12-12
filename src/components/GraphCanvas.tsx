@@ -27,7 +27,7 @@ import {
   type EdgeAnchor,
 } from "../utils/graph";
 import { routeNavigationEdge, routeNavigationEdges, polylineToRoutedEdge, onBusBranch, DEFAULT_TRACE_SPACING, type RoutedEdge } from "../utils/channelRouter";
-import { busBranches } from "../utils/orthogonalBus";
+import { busBranches, busBandHeads } from "../utils/orthogonalBus";
 import {
   forceLayout,
   clusteredForceLayout,
@@ -706,6 +706,7 @@ function GraphEdgeInternal({
           weight={weight}
           opacity={opacity}
           strokeDash={strokeDash}
+          bandHead={(result as { bandHead?: Point[] }).bandHead}
           onSelect={onSelect}
         />
       )}
@@ -2550,6 +2551,12 @@ export const GraphCanvas = React.forwardRef<HTMLDivElement, GraphCanvasProps>(
               engineEdges.forEach((e, i) => {
                 const r = routed.get(e.id), b = branches[i];
                 if (r && b) onBusBranch(r, b);
+              });
+              // A packed band crowding a short node side ends in one shared arrowhead (#546).
+              const heads = busBandHeads(result.routes, result.groups, nodeBoxes);
+              engineEdges.forEach((e, i) => {
+                const r = routed.get(e.id), h = heads[i];
+                if (r && h) r.bandHead = h;
               });
             }
             chooseLabelAnchors(withRoutes, nodeBoxes, edgeLabelMaxWidth);

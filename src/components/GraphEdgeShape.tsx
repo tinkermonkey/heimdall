@@ -1,5 +1,5 @@
 import React from 'react'
-import { edgeLabelLineOffset, edgeLabelSize, wrapEdgeLabel } from '../utils/graph'
+import { edgeLabelLineOffset, edgeLabelSize, wrapEdgeLabel, type Point } from '../utils/graph'
 import {
   DEFAULT_EDGE_MARKER_SIZE,
   DEFAULT_EDGE_STROKE_WIDTH,
@@ -36,6 +36,9 @@ export interface GraphEdgeShapeProps {
    *  responsible for the `selected` visual state (see its own `.graph-edge.selected` class) —
    *  this component doesn't need to know selection state itself, just where to send clicks. */
   onSelect?: (id: string) => void
+  /** A packed bus band's shared arrowhead (tip, then the base corners), drawn in place of this
+   *  edge's own marker (busBandHeads, #546). */
+  bandHead?: readonly Point[]
 }
 
 // Shared by GraphEdgeInternal and standalone GraphEdge to prevent drift.
@@ -52,6 +55,7 @@ export function GraphEdgeShape({
   strokeDash,
   detailedTestIds = false,
   onSelect,
+  bandHead,
 }: GraphEdgeShapeProps) {
   const markerId = `arrow-${id}`
   const markerRoseId = `arrow-rose-${id}`
@@ -132,10 +136,18 @@ export function GraphEdgeShape({
       <path
         className="graph-edge__line"
         d={d}
-        markerEnd={markerUrl}
+        markerEnd={bandHead ? undefined : markerUrl}
         style={Object.keys(lineStyle).length ? lineStyle : undefined}
         data-testid={detailedTestIds ? `graph-edge-line-${id}` : undefined}
       />
+      {bandHead && (
+        <path
+          className="graph-edge__band-head"
+          d={`M ${bandHead.map(p => `${p.x} ${p.y}`).join(' L ')} Z`}
+          fill={variant === 'hot' ? 'rgb(var(--accent-primary))' : variant === 'irrelevant' ? 'rgb(var(--status-rose))' : 'var(--graph-edge-strong, rgb(var(--graph-edge-marker)))'}
+          style={{ ...markerStyle, pointerEvents: 'none' }}
+        />
+      )}
 
       {label && labelSize && (
         <g

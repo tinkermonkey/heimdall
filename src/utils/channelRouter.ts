@@ -16,6 +16,9 @@ export interface RoutedEdge {
   /** Where this edge's label may sit, when that is only part of its route: a declared bus
    *  member's own branch (onBusBranch). Label placement samples this instead of `points`. */
   labelPath?: Point[]
+  /** The shared arrowhead of a packed bus band under pressure (busBandHeads, #546): its tip and
+   *  two base corners. An edge with one draws it in place of its own arrowhead. */
+  bandHead?: Point[]
 }
 
 /** Default spacing (px) between parallel segments when nudging overlapping edges apart */

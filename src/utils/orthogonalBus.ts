@@ -343,3 +343,63 @@ function clear(lead: readonly Point[], boxes: readonly BusLeadBox[], ends: [numb
   }
   return true
 }
+
+/**
+ * How much of a node side a packed bus band may fill before its arrowheads merge into a blob
+ * (heimdall #546; Austin, 2026-12-12, option A: measure the pressure on each side, and past the
+ * limit end the band in one shared arrowhead). Pressure is the band's span plus one arrowhead,
+ * over the side's length. The bottom of a wide hub (six leads, 15 px of band on a 170 px side,
+ * about 0.14) keeps one arrowhead per lead; five leads on a 20 px side (about 1.0) get one.
+ */
+export const BUS_HEAD_PRESSURE = 0.5
+
+/** A node box by its centre and full size, as GraphCanvas measures it. */
+export interface BusHeadBox { x: number; y: number; w: number; h: number }
+
+/**
+ * The shared arrowhead for each bus band that meets a node side under pressure (option A):
+ * per edge index, the head's three corners (tip on the side, then the two base corners), or
+ * undefined where the edge keeps its own arrowhead. A band is the members of one group whose
+ * routes end on the same side of the same box (`groups` from orthogonalLayout, `routes` drawn from
+ * source to target, so the end carries the arrowhead). `head` is the arrowhead's length and width
+ * in px (the default edge marker: 7 marker units of a 1.25 px stroke).
+ */
+export function busBandHeads(
+  routes: readonly (readonly Point[])[],
+  groups: ReadonlyArray<number | undefined>,
+  boxes: readonly BusHeadBox[],
+  head = 8.75,
+  limit = BUS_HEAD_PRESSURE,
+): Array<Point[] | undefined> {
+  const out: Array<Point[] | undefined> = routes.map(() => undefined)
+  const bands = new Map<string, { members: number[]; box: number; dx: number; dy: number }>()
+  routes.forEach((r, i) => {
+    const g = groups[i]
+    if (g === undefined || r.length < 2) return
+    const end = r[r.length - 1], prev = r[r.length - 2]
+    const dx = Math.sign(end.x - prev.x), dy = Math.sign(end.y - prev.y)
+    if ((dx === 0) === (dy === 0)) return
+    // The box whose side the route ends on, entering it along (dx, dy).
+    const box = boxes.findIndex(b => dx !== 0
+      ? Math.abs(end.x - (b.x - dx * b.w / 2)) < 0.75 && Math.abs(end.y - b.y) <= b.h / 2
+      : Math.abs(end.y - (b.y - dy * b.h / 2)) < 0.75 && Math.abs(end.x - b.x) <= b.w / 2)
+    if (box < 0) return
+    const key = `${g}:${box}:${dx}:${dy}`
+    const band = bands.get(key) ?? bands.set(key, { members: [], box, dx, dy }).get(key)!
+    band.members.push(i)
+  })
+  for (const { members, box, dx, dy } of bands.values()) {
+    if (members.length < 2) continue
+    const b = boxes[box]
+    const along = members.map(i => (dx !== 0 ? routes[i][routes[i].length - 1].y : routes[i][routes[i].length - 1].x))
+    const lo = Math.min(...along), hi = Math.max(...along)
+    const side = dx !== 0 ? b.h : b.w
+    if ((hi - lo + head) / side <= limit) continue
+    // The face the band meets, and the head drawn back from it against the direction of travel.
+    const face = dx !== 0 ? b.x - dx * b.w / 2 : b.y - dy * b.h / 2
+    const at = (t: number, s: number): Point => (dx !== 0 ? { x: face - dx * s, y: t } : { x: t, y: face - dy * s })
+    const tri = [at((lo + hi) / 2, 0), at(lo - head / 2, head), at(hi + head / 2, head)]
+    for (const i of members) out[i] = tri
+  }
+  return out
+}

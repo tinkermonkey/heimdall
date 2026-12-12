@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest'
-import { busBranches, busLeads, BUS_LEAD_GAP } from '../orthogonalBus'
+import { busBranches, busLeads, busBandHeads, BUS_LEAD_GAP } from '../orthogonalBus'
 import { orthogonalLayout } from '../orthogonalLayout'
 import { onBusBranch, polylineToRoutedEdge } from '../channelRouter'
 import { edgeLabelRequest } from '../graph'
@@ -202,5 +202,37 @@ describe('busLeads (#546)', () => {
       for (let k = 1; k < lead.length; k++) expect(lead[k].x === lead[k - 1].x || lead[k].y === lead[k - 1].y).toBe(true)
     }
     expect(r.stats.fallbackRoutes).toBe(0)
+  })
+})
+
+describe('busBandHeads (#546, spacing pressure)', () => {
+  // A hub 170 x 20 at the origin: leads arriving at its bottom side (wide) or its right side (short).
+  const hub = { x: 0, y: 0, w: 170, h: 20 }
+  const up = (x: number): Point[] => [P(x, 200), P(x, 10)]
+  const left = (y: number): Point[] => [P(300, y), P(85, y)]
+
+  it('keeps one arrowhead per lead where the band has room on the side', () => {
+    const routes = [-6, -3, 0, 3, 6, 9].map(up)
+    expect(busBandHeads(routes, routes.map(() => 0), [hub]).every(h => h === undefined)).toBe(true)
+  })
+
+  it('ends a band crowding a short side in one arrowhead as wide as the band', () => {
+    const routes = [-6, -3, 0, 3, 6].map(left)
+    const heads = busBandHeads(routes, routes.map(() => 0), [hub], 8)
+    expect(heads.every(h => h === heads[0])).toBe(true)
+    // Tip on the right side at the band's middle, base 8 px back, spanning the band plus half a head each way.
+    expect(heads[0]).toEqual([P(85, 0), P(93, -10), P(93, 10)])
+  })
+
+  it('leaves edges outside a group, and a lone member, with their own arrowheads', () => {
+    const routes = [left(-3), left(0), left(3)]
+    expect(busBandHeads(routes, [undefined, undefined, 1], [hub])).toEqual([undefined, undefined, undefined])
+  })
+
+  it('treats each side of the hub as its own band', () => {
+    const routes = [...[-3, 0, 3].map(left), ...[-3, 0].map(up)]
+    const heads = busBandHeads(routes, routes.map(() => 0), [hub])
+    expect(heads.slice(0, 3).every(h => h !== undefined)).toBe(true)
+    expect(heads.slice(3)).toEqual([undefined, undefined])
   })
 })
