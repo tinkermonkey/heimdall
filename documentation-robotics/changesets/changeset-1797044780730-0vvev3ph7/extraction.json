@@ -1,0 +1,26 @@
+{
+  "version": 1,
+  "changesetId": "changeset-1797044780730-0vvev3ph7",
+  "changesetName": "extract-91fef51..915167a",
+  "gitHead": "915167a71b95cc141cd9592f0cee41863b58f9fb",
+  "since": "origin/main",
+  "layers": null,
+  "writtenAt": "2026-12-12T03:06:36.449Z",
+  "staged": [
+    {
+      "id": "testing.testcasesketch.arch-row",
+      "file": "src/utils/__tests__/branchMapLinks.test.ts",
+      "symbol": "archRow",
+      "name": "archRow",
+      "origin": {
+        "by": "agent"
+      }
+    }
+  ],
+  "updated": [],
+  "candidateDeletes": [],
+  "suggestedLinks": [
+    "application.applicationservice.lane-layout::serves::application.applicationfunction.branch-map-routing"
+  ],
+  "suggestedDeletes": []
+}
