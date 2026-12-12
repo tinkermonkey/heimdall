@@ -1,0 +1,72 @@
+- type: add
+  elementId: testing.testcasesketch.arch-row-lifts-each-arch-over-a-shared-stretch-to-its-own-row
+  layerName: testing
+  after:
+    id: d3ede4f3-9c78-4e91-87fa-653a9359711c
+    path: testing.testcasesketch.arch-row-lifts-each-arch-over-a-shared-stretch-to-its-own-row
+    spec_node_id: testing.testcasesketch
+    type: testcasesketch
+    layer_id: testing
+    name: archRow lifts each arch over a shared stretch to its own row
+    description: Fallback provides arches over a shared stretch each get their own row; arches over separate stretches share one.
+    attributes:
+      status: automated
+      implementationFormat: automated
+    source_reference:
+      provenance: manual
+      locations:
+        - file: src/utils/__tests__/branchMapLinks.test.ts
+          symbol: archRow
+    metadata:
+      created_at: 2026-12-12T03:05:39.785Z
+      updated_at: 2026-12-12T03:05:39.785Z
+      version: 1
+  timestamp: 2026-12-12T03:05:39.798Z
+  sequenceNumber: 0
+#
+- type: update
+  elementId: application.applicationfunction.branch-map-routing
+  layerName: application
+  before:
+    id: 71bed825-1608-4b2e-90a8-4f8dd472aef6
+    path: application.applicationfunction.branch-map-routing
+    spec_node_id: application.applicationfunction
+    type: applicationfunction
+    layer_id: application
+    name: Branch Map Routing
+    description: "routeBranchMap(): from a BranchMapLayout only, each line's polyline (fork at 45 degrees, straight run along its lane, rejoin at 45 degrees, corners rounded with polylineCurve from laneLayout.ts) with its run for ticks, how it ends (join, station, open, dead), the trunk as straight segments with per-segment width when width is on (fork takes weight off, join gives it back, a dead end never returns it), and link curves (dependency arrows between stations, arches from a provider station to a group's start). Output is BranchMapScene."
+    source_reference: &a1
+      provenance: manual
+      locations:
+        - file: src/utils/branchMap/route.ts
+          symbol: routeBranchMap
+    metadata: &a2
+      created_at: 2026-11-25T17:41:12.936Z
+      updated_at: 2026-11-25T17:41:12.936Z
+      version: 1
+  after:
+    id: 71bed825-1608-4b2e-90a8-4f8dd472aef6
+    path: application.applicationfunction.branch-map-routing
+    spec_node_id: application.applicationfunction
+    type: applicationfunction
+    layer_id: application
+    name: Branch Map Routing
+    description: "routeBranchMap(): from a BranchMapLayout only, each line's polyline (fork at 45 degrees, straight run along its lane, rejoin at 45 degrees, corners rounded with polylineCurve from laneLayout.ts) with its run for ticks, how it ends (join, station, open, dead), the trunk as straight segments with per-segment width when width is on (fork takes weight off, join gives it back, a dead end never returns it), and link curves (dependency arrows between stations, arches from a provider station to a group's start; provides arches that find no clear route fall back to an arch over both ends, and archRow lifts each one a step above any arch already over a shared stretch so they stay apart). Output is BranchMapScene."
+    source_reference: *a1
+    metadata: *a2
+  timestamp: 2026-12-12T03:05:44.040Z
+  sequenceNumber: 1
+#
+- type: relationship-add
+  elementId: testing.testcasesketch.arch-row-lifts-each-arch-over-a-shared-stretch-to-its-own-row::tests::application.applicationfunction.branch-map-routing
+  layerName: testing
+  after:
+    source: testing.testcasesketch.arch-row-lifts-each-arch-over-a-shared-stretch-to-its-own-row
+    target: application.applicationfunction.branch-map-routing
+    predicate: tests
+    layer: testing
+    targetLayer: application
+    category: structural
+  timestamp: 2026-12-12T03:05:44.498Z
+  sequenceNumber: 2
+#

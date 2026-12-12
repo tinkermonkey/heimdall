@@ -2,6 +2,7 @@ import { describe, expect, it } from 'vitest'
 import { branchMapScene, layoutBranchMap, type BranchMapData, type BranchMapScene } from '../branchMap'
 import { BRANCH_MAP_META, branchMapGroupMeta, branchMapGroupOfId, branchMapGroupToggle, branchMapMetaWidth } from '../branchMap/header'
 import { LINK_CLEAR, linkName, orderLinks, routeLink, type LinkWorld } from '../branchMap/links'
+import { archRow } from '../branchMap/route'
 import { branchMapGateLink, branchMapNarrowGroups } from '../../test-pages/fixtures/branchMapCases'
 import { branchMapSample } from '../../test-pages/fixtures/branchMapSample'
 import { houseToBranchMap } from '../../test-pages/branchMap/houseBranchMapAdapter'
@@ -189,5 +190,27 @@ describe('link keyboard helpers', () => {
   it('names a link by its kind and ends, then its label', () => {
     expect(linkName('dependency', 'Ship', 'Build')).toBe('Depends on: Ship → Build')
     expect(linkName('provides', 'A start', 'B', 'v2')).toBe('Provides: A start → B, v2')
+  })
+})
+
+describe('archRow', () => {
+  it('puts the first arch its rise above the ends', () => {
+    expect(archRow([], 100, 10, 50)).toBe(74)
+  })
+
+  it('lifts each arch over a shared stretch to its own row', () => {
+    const taken: { y: number; x1: number; x2: number }[] = []
+    const rows = [0, 1, 2].map(() => {
+      const y = archRow(taken, 100, 10, 50)
+      taken.push({ y, x1: 10, x2: 50 })
+      return y
+    })
+    expect(new Set(rows).size).toBe(3)
+    expect(rows[0]).toBeGreaterThan(rows[1])
+    expect(rows[1]).toBeGreaterThan(rows[2])
+  })
+
+  it('leaves arches over separate stretches on the same row', () => {
+    expect(archRow([{ y: 74, x1: 10, x2: 50 }], 100, 60, 90)).toBe(74)
   })
 })

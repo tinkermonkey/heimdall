@@ -4454,6 +4454,12 @@
   layer: testing
   targetLayer: ux
   category: structural
+- source: testing.testcasesketch.arch-row-lifts-each-arch-over-a-shared-stretch-to-its-own-row
+  target: application.applicationfunction.branch-map-routing
+  predicate: tests
+  layer: testing
+  targetLayer: application
+  category: structural
 - source: testing.testcasesketch.aspect-ratio-elliptical-warp-a-na-n-aspect-ratio-e-g-from-an-unmeasured-0-0-container-is-treated-as-ef780c32
   target: application.applicationfunction.galaxy-aspect-ratio-resolution
   predicate: tests

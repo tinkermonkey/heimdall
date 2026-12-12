@@ -126,6 +126,23 @@ function dedupe(points: Point[]): Point[] {
 const r1 = (v: number) => Math.round(v * 10) / 10
 
 /** Down, across at `y`, down: a link's route where it finds no way clear of the labels. */
+/** Rows an arch rises above its ends, and the gap between arches that share a stretch, in px. */
+const ARCH_RISE = 26
+const ARCH_STEP = 10
+
+/**
+ * The row for a fallback arch over `[x1, x2]`: its own rise above `top`, lifted one step at a time
+ * clear of every arch already drawn over a shared stretch, so provides arches that find no free
+ * row stay apart instead of running on top of one another.
+ */
+export function archRow(taken: readonly { y: number; x1: number; x2: number }[], top: number, x1: number, x2: number): number {
+  const lo = Math.min(x1, x2)
+  const hi = Math.max(x1, x2)
+  let y = top - ARCH_RISE
+  while (taken.some((t) => Math.abs(t.y - y) < ARCH_STEP && t.x1 <= hi && lo <= t.x2)) y -= ARCH_STEP
+  return y
+}
+
 const stepBetween = (a: Point, b: Point, y: number): Point[] => [a, { x: a.x, y }, { x: b.x, y }, b]
 
 /** Routing: line, trunk and link geometry, read from the layout alone. */
@@ -218,6 +235,7 @@ export function routeBranchMap(layout: BranchMapLayout): BranchMapScene {
   const laneColumns = (g: BranchMapGroupLayout | undefined): number[] =>
     g ? Array.from({ length: g.lanes + 1 }, (_, i) => g.trunkX + i * opts.laneGap) : []
   const links: BranchMapRoutedLink[] = []
+  const arches: { y: number; x1: number; x2: number }[] = []
   for (const l of layout.links) {
     const a = endpoint(l.from, l.fromGroupStart)
     const b = endpoint(l.to, l.toGroupStart)
@@ -231,10 +249,16 @@ export function routeBranchMap(layout: BranchMapLayout): BranchMapScene {
     const p0 = { x: a.p.x, y: a.p.y + (leaveUp ? -a.r : a.r) }
     const p3 = { x: b.p.x, y: b.p.y + (arriveDown ? -b.r - (provides ? 0 : 2) : b.r + 2) }
     const columns = [...gutters, ...laneColumns(groupOfEnd(l.from, l.fromGroupStart)), ...laneColumns(groupOfEnd(l.to, l.toGroupStart))]
-    const route =
-      routeLink({ p: p0, dir: leaveUp ? 'up' : 'down' }, { p: p3, dir: arriveDown ? 'down' : 'up' }, { boxes, marks, columns }) ??
-      // No clear route: an arch over both ends, or a plain step at mid height.
-      stepBetween(p0, p3, provides ? Math.min(p0.y, p3.y) - 26 : (p0.y + p3.y) / 2)
+    let route = routeLink({ p: p0, dir: leaveUp ? 'up' : 'down' }, { p: p3, dir: arriveDown ? 'down' : 'up' }, { boxes, marks, columns })
+    if (!route) {
+      // No clear route: an arch over both ends (fanned out from the arches already there), or a
+      // plain step at mid height.
+      if (provides) {
+        const y = archRow(arches, Math.min(p0.y, p3.y), p0.x, p3.x)
+        arches.push({ y, x1: Math.min(p0.x, p3.x), x2: Math.max(p0.x, p3.x) })
+        route = stepBetween(p0, p3, y)
+      } else route = stepBetween(p0, p3, (p0.y + p3.y) / 2)
+    }
     const points = route.map((p) => ({ x: r1(p.x), y: r1(p.y) }))
     links.push({ ...l, points, path: polylineCurve(points, CORNER).d, mid: linkLabelPoint(points) })
   }

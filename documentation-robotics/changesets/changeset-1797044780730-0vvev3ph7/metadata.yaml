@@ -1,0 +1,14 @@
+id: changeset-1797044780730-0vvev3ph7
+name: extract-91fef51..915167a
+description: As-built record of the provides arch fan-out (#457), to verify the plan.
+created: 2026-12-12T03:06:20.745Z
+modified: 2026-12-12T03:06:56.078Z
+status: recorded
+baseSnapshot: v2:sha256:34e0995aa259a05562567fe9e6ebc8c831addc8b32e4dc52bb83b98ee1704b14
+origin:
+  kind: plan
+purpose: verification
+verifies: changeset-1797044735328-7rypc5q0u
+scope:
+  since: origin/main
+  codeCommit: 915167a71b95cc141cd9592f0cee41863b58f9fb
