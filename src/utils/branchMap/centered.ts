@@ -23,7 +23,7 @@
  */
 import { orderCenteredLanes, assignCenteredColumns, type ColumnLane } from './centeredColumns'
 import { placeCenteredRows } from './centeredRows'
-import { CENTERED_BRANCH_MAP_TEXT, centeredTaskRuns, wrapCenteredRuns } from './centeredText'
+import { CENTERED_BRANCH_MAP_TEXT, centeredTaskRuns, wrapCenteredNodeText } from './centeredText'
 import type {
   BranchMapData,
   BranchMapIssue,
@@ -361,7 +361,7 @@ export function layoutCenteredBranchMap(data: BranchMapData, rawOptions: Centere
   // ---- 5. heights and positions -------------------------------------------------------------
   // The lines the view draws: it breaks the same text with the same function.
   const textLines = (d: Draft, width: number, role: CenteredBranchMapTextRole) =>
-    wrapCenteredRuns(d.item?.kind === 'task' ? centeredTaskRuns(d.item) : [{ text: d.text, tone: 'label' }], width, role, measure).length
+    wrapCenteredNodeText(d.item, d.text, width, role, measure).length
   const heightOf = (d: Draft): number => {
     const t = CENTERED_BRANCH_MAP_TEXT
     if (d.kind === 'now') return CENTERED_BRANCH_MAP_PLATE.nowHeight

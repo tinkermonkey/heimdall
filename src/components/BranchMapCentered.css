@@ -392,3 +392,8 @@ body.dark-canvas .branch-map-centered__tone-next {
 .branch-map-centered__tone-wait {
   fill: rgb(var(--status-amber));
 }
+
+/* A head's wait text is not set in the head's weight. */
+.branch-map-centered__label--head .branch-map-centered__tone-wait {
+  font-weight: 400;
+}

@@ -14,6 +14,8 @@ export { centeredLineWidth, CENTERED_BRANCH_MAP_WIDTH } from './centeredWeights'
 export {
   wrapCenteredRuns,
   centeredTaskRuns,
+  centeredHeadRuns,
+  wrapCenteredNodeText,
   CENTERED_BRANCH_MAP_TEXT,
   type CenteredTextRun,
   type CenteredRunTone,

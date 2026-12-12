@@ -142,6 +142,18 @@ test.describe('BranchMap, centered layout', () => {
     await expect(map(page).locator('[data-line-id][aria-pressed="true"]')).toHaveCount(1)
   })
 
+  test('a head draws what its run waits on after its label, and its line says so', async ({ page }) => {
+    await open(page)
+    const head = map(page).locator('[data-head-id="organic-h0"]')
+    // The label keeps its own line; the wait starts a line of its own, in the wait tone.
+    await expect(head.locator('.branch-map-centered__label--head > tspan').first()).toHaveText('Organic outlier run')
+    const wait = head.locator('.branch-map-centered__tone-wait')
+    await expect(wait.first()).toBeVisible()
+    expect((await wait.allTextContents()).map((t) => t.trim()).join(' ')).toBe('waits for the layout loop survey')
+    await expect(line(page, 'Organic outlier run')).toHaveAccessibleName(/, waits for the layout loop survey$/)
+    await expect(head).toHaveScreenshot('centered-head-waits.png')
+  })
+
   test('hover shows the tooltip', async ({ page }) => {
     await open(page)
     await station(page, '0.19.0 — C4 for the viewer').hover()
