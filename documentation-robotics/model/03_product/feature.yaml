@@ -203,7 +203,7 @@ product.feature.fullscreen-canvas:
   type: feature
   layer_id: product
   name: Fullscreen Canvas
-  description: GraphToolbar toggles fullscreen on the canvas or on a caller-chosen container (fullscreenContainerRef), refitting the view after the change. Where the element Fullscreen API is missing (iPhone Safari) the same button maximizes the container over the page instead; Escape or the button leaves it.
+  description: "GraphToolbar toggles fullscreen on the canvas or on a caller-chosen container (fullscreenContainerRef), refitting the view after the change. Where the element Fullscreen API is missing (iPhone Safari) the same button maximizes the container over the page instead; the button leaves it, and so does Escape once nothing is open above it (a popover, Modal, ConfirmDialog or Drawer closes first, #541)."
   attributes:
     status: delivered
     priority: medium

@@ -10,7 +10,8 @@ description: |-
 
   **Done when:** one Escape closes only the topmost overlay over a maximized graph; the next leaves the maximized view.
 created: 2026-12-12T03:32:05.149Z
-status: staged
+modified: 2026-12-12T03:34:52.738Z
+status: committed
 baseSnapshot: v2:sha256:43b296c9f06a738932380518fef09b533f611aa4a23bce6de569b962c2348773
 origin:
   kind: plan
