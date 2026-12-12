@@ -91,9 +91,9 @@
     layer: testing
     targetLayer: application
     category: structural
+  timestamp: 2026-12-12T19:36:17.366Z
+  sequenceNumber: 4
   origin:
     by: agent
     suggestedBy: edge:CALLS
-  timestamp: 2026-12-12T19:36:17.366Z
-  sequenceNumber: 4
 #

@@ -10,7 +10,8 @@ description: |-
 
   **Done when:** every channel-router node sits on a reported grid line, re-running on the output gives the same grid, and the DR spec graph is much smaller.
 created: 2026-12-12T19:04:29.045Z
-status: staged
+modified: 2026-12-12T20:15:42.727Z
+status: committed
 baseSnapshot: v2:sha256:7c8ef41717cfa989e2ff1dfd82d9672cc36e698fd71e6cbbc945e6a272c99cd8
 origin:
   kind: plan

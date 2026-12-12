@@ -4895,6 +4895,12 @@
   layer: testing
   targetLayer: application
   category: structural
+- source: testing.testcasesketch.bus-branches-398-gives-every-member-of-a-real-hub-bus-a-branch-off-its-siblings
+  target: application.applicationfunction.orthogonal-layout-algorithm
+  predicate: tests
+  layer: testing
+  targetLayer: application
+  category: structural
 - source: testing.testcasesketch.bus-branches-398-ignores-a-group-of-one
   target: application.applicationfunction.bus-member-label-branches
   predicate: tests
@@ -9670,6 +9676,12 @@
   layer: testing
   targetLayer: application
   category: structural
+- source: testing.testcasesketch.orthogonal-layout-channel-router-graphs-the-lattice-router-cannot-route-sizes-each-row-and-column-43582540
+  target: application.applicationfunction.orthogonal-layout-algorithm
+  predicate: tests
+  layer: testing
+  targetLayer: application
+  category: structural
 - source: testing.testcasesketch.orthogonal-layout-channel-router-graphs-the-lattice-router-cannot-route-survives-a-one-node-drag-db1bbe53
   target: motivation.requirement.no-two-node-boxes-overlap-after-any-layout-engine-runs
   predicate: satisfies
@@ -9683,12 +9695,6 @@
   targetLayer: application
   category: structural
 - source: testing.testcasesketch.orthogonal-layout-channel-router-graphs-the-lattice-router-cannot-route-switches-to-the-channel-dd4c5c1b
-  target: application.applicationfunction.orthogonal-layout-algorithm
-  predicate: tests
-  layer: testing
-  targetLayer: application
-  category: structural
-- source: testing.testcasesketch.orthogonal-layout-channel-router-graphs-the-lattice-router-cannot-route-widens-the-uniform-pitch-to-d46978bf
   target: application.applicationfunction.orthogonal-layout-algorithm
   predicate: tests
   layer: testing
@@ -20272,17 +20278,17 @@
   layer: testing
   category: structural
 - source: testing.testcoveragetarget.orthogonal-layout-algorithm-and-routers
+  target: testing.testcasesketch.orthogonal-layout-channel-router-graphs-the-lattice-router-cannot-route-sizes-each-row-and-column-43582540
+  predicate: composes
+  layer: testing
+  category: structural
+- source: testing.testcoveragetarget.orthogonal-layout-algorithm-and-routers
   target: testing.testcasesketch.orthogonal-layout-channel-router-graphs-the-lattice-router-cannot-route-survives-a-one-node-drag-db1bbe53
   predicate: composes
   layer: testing
   category: structural
 - source: testing.testcoveragetarget.orthogonal-layout-algorithm-and-routers
   target: testing.testcasesketch.orthogonal-layout-channel-router-graphs-the-lattice-router-cannot-route-switches-to-the-channel-dd4c5c1b
-  predicate: composes
-  layer: testing
-  category: structural
-- source: testing.testcoveragetarget.orthogonal-layout-algorithm-and-routers
-  target: testing.testcasesketch.orthogonal-layout-channel-router-graphs-the-lattice-router-cannot-route-widens-the-uniform-pitch-to-d46978bf
   predicate: composes
   layer: testing
   category: structural
