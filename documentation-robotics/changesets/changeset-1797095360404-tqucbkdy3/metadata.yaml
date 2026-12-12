@@ -1,0 +1,18 @@
+id: changeset-1797095360404-tqucbkdy3
+name: branch-map-head-waits
+description: |-
+  A workstream's head on the centered branch map can say what it waits on outside the map, so House no longer writes "Waits on X" into the head's label (#519).
+
+  **In scope:**
+  - `data-model.schemadefinition.branch-map-line-item`: `BranchMapHeadItem` gains an optional `waits`.
+  - `application.applicationfunction.centered-branch-map-text-wrapping`: `wrapCenteredNodeText` gives a node's lines; a head's label and `waits for …` (wait tone) each start their own line. The layout's row heights and the view's drawn lines both use it.
+  - `application.applicationfunction.centered-branch-map-view`: draws those lines; the line's accessible name says what its heads wait for.
+
+  **Done when:** a head with `waits` draws the wait on its own line under its label in the wait tone, its row grows to fit, and its line's accessible name says what it waits for.
+created: 2026-12-12T17:09:20.422Z
+modified: 2026-12-12T17:26:52.900Z
+status: committed
+baseSnapshot: v2:sha256:8f4f4ca1a4112d20022e54402ac06a041b8a7be63d7054617cefa42088d4bd43
+origin:
+  kind: plan
+purpose: plan

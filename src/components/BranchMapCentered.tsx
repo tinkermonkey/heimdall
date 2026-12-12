@@ -4,7 +4,6 @@ import { bandPosition, inNoDrag, useBranchMapViewport, useCanvasMeasure } from '
 import { layerPaletteColor } from '../utils/layered/buildLayeredIndex'
 import {
   CENTERED_BRANCH_MAP_TEXT,
-  centeredTaskRuns,
   chooseCenteredFold,
   countDroppedWork,
   droppedWorkIds,
@@ -12,7 +11,7 @@ import {
   foldCenteredHistory,
   layoutCenteredBranchMap,
   routeCenteredBranchMap,
-  wrapCenteredRuns,
+  wrapCenteredNodeText,
 } from '../utils/branchMap'
 import type {
   BranchMapData,
@@ -373,8 +372,7 @@ export const CenteredBranchMap = React.forwardRef<HTMLDivElement, BranchMapCente
       for (const n of scene.nodes) {
         const role: CenteredBranchMapTextRole = n.kind === 'task' ? 'task' : n.kind === 'head' ? 'head' : n.onTrunk ? 'plate' : 'station'
         const width = n.onTrunk ? scene.options.plateWidth - PLATE_TEXT_PAD : (laneOf.get(n.lane ?? '')?.textWidth ?? n.box.width)
-        const runs: CenteredTextRun[] = n.item?.kind === 'task' ? centeredTaskRuns(n.item) : [{ text: n.text, tone: 'label' }]
-        out.set(n.id, wrapCenteredRuns(runs, n.kind === 'fold' ? scene.options.plateWidth - 24 : width, role, measure))
+        out.set(n.id, wrapCenteredNodeText(n.item, n.text, n.kind === 'fold' ? scene.options.plateWidth - 24 : width, role, measure))
       }
       return out
     }, [scene, measure])
@@ -534,7 +532,9 @@ export const CenteredBranchMap = React.forwardRef<HTMLDivElement, BranchMapCente
       if (item.kind === 'lane') {
         const l = item.lane.line
         const c = index.counts.get(item.id)
-        return `${l.label}, line, ${l.status}${item.route.end === 'dropped' ? ', dropped' : ''}${c && c.total ? `, ${c.done} of ${c.total} tasks done` : ''}`
+        // What its heads wait on, outside the map.
+        const waits = l.items?.flatMap((i) => (i.kind === 'head' && i.waits ? [`, waits for ${i.waits}`] : [])).join('') ?? ''
+        return `${l.label}, line, ${l.status}${item.route.end === 'dropped' ? ', dropped' : ''}${c && c.total ? `, ${c.done} of ${c.total} tasks done` : ''}${waits}`
       }
       const n = item.node
       if (n.station) return `${n.station.label}, ${n.station.kind}, ${n.station.status}${n.station.blocked ? ', blocked' : ''}${n.station.progress ? `, ${n.station.progress[0]} of ${n.station.progress[1]}` : ''}`

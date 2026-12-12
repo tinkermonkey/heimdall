@@ -196,6 +196,8 @@ export {
   withoutDroppedWork,
   wrapCenteredRuns,
   centeredTaskRuns,
+  centeredHeadRuns,
+  wrapCenteredNodeText,
   routeCenteredBranchMap,
   CENTERED_BRANCH_MAP_ROUTE,
   centeredLineWidth,

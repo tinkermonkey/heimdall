@@ -509,7 +509,7 @@ export const branchMapCenteredSample: BranchMapData = {
       to: null,
       status: 'active',
       items: [
-        { kind: 'head', id: 'organic-h0', label: 'Organic outlier run', status: 'active' },
+        { kind: 'head', id: 'organic-h0', label: 'Organic outlier run', status: 'active', waits: 'the layout loop survey' },
         { kind: 'task', id: 'organic-t1', label: 'Run /layout-loop on organic outlier placement', status: 'open', meta: 'loop #25', next: true },
         { kind: 'station', id: 'm-organic' },
         { kind: 'station', id: 'g-elk' },

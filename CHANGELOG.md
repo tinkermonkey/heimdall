@@ -12,6 +12,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - **`GraphCanvas`: the fullscreen button falls back to a maximized view where the Fullscreen API is missing (#464).** On iPhone Safari (no `requestFullscreen`, or `document.fullscreenEnabled` false) the button used to do nothing. It now fills the window with the canvas, or with the `fullscreenContainerRef` element, as a fixed full-viewport overlay above the page. The button or Escape leaves it, `isFullscreen` tracks it, and the fit on entry still runs. Where the API exists nothing changes.
 - **`extendBoundingBoxByRects` in `src/utils/graph.ts`.** Grows a bounding box to take in centre-anchored rectangles, as `extendBoundingBoxByCircles` does for circles.
 
+- **Centered `BranchMap`: a workstream's head can say what it waits on (#519).** `BranchMapHeadItem` gains an optional `waits`, drawn on a line of its own under the head's label as `waits for …` in the wait tone, and added to the line's accessible name. A caller no longer writes the wait into the label, which stays the workstream's name. `centeredHeadRuns` and `wrapCenteredNodeText` (the lines the layout counts and the view draws, for any node) are exported beside `centeredTaskRuns`.
 - **AppTitle: a `mark` prop for an app's own logo (#467).** A `ReactNode` drawn in the 28 px mark slot in place of the amber mark, collapsed or not; an `img` or `svg` child fills the slot. An app no longer needs a CSS override to swap the logo. `ShellLayout` and `Sidebar` pass it through `appTitle`.
 
 ### Fixed

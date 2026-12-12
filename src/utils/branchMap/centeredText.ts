@@ -34,6 +34,13 @@ export function centeredTaskRuns(item: Extract<BranchMapLineItem, { kind: 'task'
   return runs
 }
 
+/** A head's text in the pieces it is drawn in: label and what it waits on, each starting its own line. */
+export function centeredHeadRuns(item: Extract<BranchMapLineItem, { kind: 'head' }>): CenteredTextRun[] {
+  const runs: CenteredTextRun[] = [{ text: item.label, tone: 'label' }]
+  if (item.waits) runs.push({ text: `waits for ${item.waits}`, tone: 'wait' })
+  return runs
+}
+
 /**
  * Breaks `runs` into lines no wider than `width` at the type size of `role`: greedy, at spaces
  * (a word wider than the width stands alone), at most the role's `maxLines`, the last ending in an
@@ -86,4 +93,21 @@ export function wrapCenteredRuns(
     })
     return out
   })
+}
+
+/**
+ * The lines a node's label is drawn in, as the layout counts them and the view draws them. A task's
+ * pieces wrap together; a head's label and what it waits on each start a line of their own, so the
+ * wait never cuts the head's name short; anything else is `text`.
+ */
+export function wrapCenteredNodeText(
+  item: BranchMapLineItem | undefined,
+  text: string,
+  width: number,
+  role: CenteredBranchMapTextRole,
+  measure?: CenteredBranchMapMeasureText,
+): CenteredTextRun[][] {
+  if (item?.kind === 'task') return wrapCenteredRuns(centeredTaskRuns(item), width, role, measure)
+  if (item?.kind === 'head') return centeredHeadRuns(item).flatMap((run) => wrapCenteredRuns([run], width, role, measure))
+  return wrapCenteredRuns([{ text, tone: 'label' }], width, role, measure)
 }
