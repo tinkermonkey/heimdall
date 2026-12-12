@@ -144,74 +144,59 @@ describe('busLeads (#546)', () => {
   const ends: Array<[number, number]> = [[0, 1], [0, 2], [0, 3]]
   const hubOf = new Map([[0, 0]])
 
-  it('gives each member its own lane, in the order they leave, off one shared stub', () => {
-    const out = busLeads(trunk, [0, 0, 0], hubOf, boxes, ends, 10)
-    expect(out[1]).toEqual([P(0, 0), P(10, 0), P(10, -15), P(100, -15), P(100, -80), P(300, -80)])
+  const g = BUS_LEAD_GAP
+  const bendsOf = (r: Point[]) => Math.max(0, r.length - 2)
+
+  it('packs the members side by side, one line width apart, each meeting the hub on its own lane', () => {
+    const out = busLeads(trunk, [0, 0, 0], hubOf, boxes, ends)
+    // The member that runs straight on stays on the routed line; the others run beside it, on the
+    // side they turn off to, and peel off where they leave.
     expect(out[0]).toEqual([P(0, 0), P(200, 0)])
-    expect(out[2]).toEqual([P(0, 0), P(10, 0), P(10, 15), P(100, 15), P(100, 80), P(300, 80)])
+    expect(out[1]).toEqual([P(0, -g), P(100, -g), P(100, -80), P(300, -80)])
+    expect(out[2]).toEqual([P(0, g), P(100, g), P(100, 80), P(300, 80)])
+    // No lead gains a bend.
+    out.forEach((r, i) => expect(bendsOf(r)).toBe(bendsOf(trunk[i])))
   })
 
-  it('draws an incoming bus the same way, ending on the one port', () => {
+  it('draws an incoming bus the same way, each lead ending on the hub', () => {
     const rev = trunk.map(r => [...r].reverse())
-    const out = busLeads(rev, [0, 0, 0], hubOf, boxes, ends.map(([a, b]) => [b, a] as [number, number]), 10)
-    for (const r of out) expect(r[r.length - 1]).toEqual(P(0, 0))
-    expect(out[1]).toEqual([P(300, -80), P(100, -80), P(100, -15), P(10, -15), P(10, 0), P(0, 0)])
+    const out = busLeads(rev, [0, 0, 0], hubOf, boxes, ends.map(([a, b]) => [b, a] as [number, number]))
+    expect(out.map(r => r[r.length - 1])).toEqual([P(0, 0), P(0, -g), P(0, g)])
+    expect(out[1]).toEqual([P(300, -80), P(100, -80), P(100, -g), P(0, -g)])
   })
 
-  it('steps the leads off past a member that turns off near the port, so none crosses it', () => {
-    // A fourth member turns down 20 px from the port (inside the first two gaps): it leaves from
-    // the shared line as routed, and the other leads step aside only past it.
-    const early: Point[] = [P(0, 0), P(20, 0), P(20, 120), P(200, 120)]
-    const boxes4 = [...boxes, { x: 230, y: 120, hw: 30, hh: 10 }]
-    const out = busLeads([...trunk, early], [0, 0, 0, 0], hubOf, boxes4, [...ends, [0, 4]], 10)
-    expect(out[3]).toEqual(early)
-    expect(out[2][1]).toEqual(P(35, 0))
-    for (let i = 0; i < 4; i++) for (let j = i + 1; j < 4; j++) expect(crossings(out[i], out[j])).toBe(0)
+  it('orders the lanes so leads that peel off the same way never cross', () => {
+    // Two more members turn up, at 60 and 140: the earliest to leave runs outermost.
+    const more: Point[][] = [...trunk, [P(0, 0), P(60, 0), P(60, -120), P(300, -120)], [P(0, 0), P(140, 0), P(140, -40), P(300, -40)]]
+    const bx = [...boxes, { x: 330, y: -120, hw: 30, hh: 10 }, { x: 330, y: -40, hw: 30, hh: 10 }]
+    const out = busLeads(more, [0, 0, 0, 0, 0], hubOf, bx, [...ends, [0, 4], [0, 5]])
+    expect(out[3][0]).toEqual(P(0, -3 * g))
+    expect(out[1][0]).toEqual(P(0, -2 * g))
+    expect(out[4][0]).toEqual(P(0, -g))
+    for (let i = 0; i < out.length; i++) for (let j = i + 1; j < out.length; j++) expect(crossings(out[i], out[j])).toBe(0)
   })
 
-  it('narrows the ribbon to clear an edge outside it, and keeps the trunk when no gap clears it', () => {
-    // An edge 2 px off the 15 px lane: the ribbon falls back to 8 px leads.
-    const near = busLeads([...trunk, [P(20, 13), P(90, 13)]], [0, 0, 0, undefined], hubOf, boxes, [...ends, [1, 2]], 10)
-    expect(near[2]).toEqual([P(0, 0), P(10, 0), P(10, 8), P(100, 8), P(100, 80), P(300, 80)])
-    // Edges near every gap's lane (15, 11.25 and 8 px): the bus stays one trunk.
-    const blocked = busLeads([...trunk, [P(20, 13), P(90, 13)], [P(20, 9), P(90, 9)]], [0, 0, 0, undefined, undefined], hubOf, boxes, [...ends, [1, 2], [1, 2]], 10)
+  it('keeps the trunk when a lead would run along an edge outside the bus', () => {
+    const blocked = busLeads([...trunk, [P(20, g + 1), P(90, g + 1)]], [0, 0, 0, undefined], hubOf, boxes, [...ends, [1, 2]])
     expect(blocked.slice(0, 3)).toEqual(trunk)
   })
 
-  it('puts a lead with no bends to spare on the spine, and keeps the trunk when two have none', () => {
-    // Off a straight stub every lead but the spine steps aside with two bends.
-    const hub2 = { x: -50, y: 0, hw: 50, hh: 20 }
-    const zig = (y: number): Point[] => [P(0, 0), P(100, 0), P(100, y), P(150, y), P(150, y * 2), P(200, y * 2), P(200, y * 3)]
-    const ends2 = (n: number) => Array.from({ length: n }, (_, i) => [0, i + 1] as [number, number])
-    const tight = zig(-40) // four bends already
-    const easy = [P(0, 0), P(60, 0), P(60, 60), P(300, 60)]
-    const bx = [hub2, { x: 200, y: -130, hw: 30, hh: 10 }, { x: 330, y: 60, hw: 30, hh: 10 }]
-    const one = busLeads([tight, easy], [0, 0], new Map([[0, 0]]), bx, ends2(2), 10)
-    expect(one[0]).toEqual(tight)
-    expect(one[1]).not.toEqual(easy)
-    const two = [tight, zig(40)]
-    const bx2 = [hub2, { x: 200, y: -130, hw: 30, hh: 10 }, { x: 200, y: 130, hw: 30, hh: 10 }]
-    expect(busLeads(two, [0, 0], new Map([[0, 0]]), bx2, ends2(2), 10)).toEqual(two)
-  })
-
   it('leaves routes in no hub bus alone', () => {
-    expect(busLeads(trunk, [0, 0, 0], new Map(), boxes, ends, 10)).toEqual(trunk)
+    expect(busLeads(trunk, [0, 0, 0], new Map(), boxes, ends)).toEqual(trunk)
   })
 
-  it('draws a real hub bus as non-crossing leads that share only the stub', () => {
+  it('draws a real hub bus as packed, non-crossing leads that each end on the hub', () => {
     const leaves = Array.from({ length: 14 }, (_, i) => `s${i}`)
     const nodes = ['hub', ...leaves].map(id => ({ id, x: 0, y: 0, width: 120, height: 32 }))
     const edges: LayoutEdge[] = leaves.map(l => ({ source: l, target: 'hub' }))
     const r = orthogonalLayout(nodes, edges)
     const members = r.groups.flatMap((g, i) => (g === undefined ? [] : [i]))
     expect(members.length).toBeGreaterThan(4)
-    const port = r.routes[members[0]][r.routes[members[0]].length - 1]
     for (const i of members) {
       const lead = r.routes[i]
-      expect(lead[lead.length - 1]).toEqual(port)
       const siblings = members.filter(j => j !== i && r.groups[j] === r.groups[i]).map(j => r.routes[j])
-      // Overlap with siblings is the stub only (plus the crossbar where the leads part).
-      expect(sharedLength(lead, siblings)).toBeLessThanOrEqual(siblings.length * (10 + 4 * BUS_LEAD_GAP))
+      // Leads run beside each other, never on top of each other.
+      expect(sharedLength(lead, siblings)).toBe(0)
       for (const s of siblings) expect(crossings(lead, s)).toBe(0)
       // Each lead is orthogonal.
       for (let k = 1; k < lead.length; k++) expect(lead[k].x === lead[k - 1].x || lead[k].y === lead[k - 1].y).toBe(true)

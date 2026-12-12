@@ -445,10 +445,10 @@ export function orthogonalLayout(
   // Hub buses belong to the drawing that has them: only the lattice routing declares any.
   if (result.router === 'lattice' && result.groups) {
     groups = result.groups
-    // Each hub bus draws as side-by-side leads off its one port, not one collapsed trunk (#546).
+    // Each hub bus draws as packed side-by-side leads, each ending on the hub, not one collapsed trunk (#546).
     if (result.hubOf) {
       const boxes = sorted.map(nd => { const p = positions.get(nd.id)!; return { x: p.x, y: p.y, hw: nd.width / 2, hh: nd.height / 2 } })
-      points = busLeads(points, groups, result.hubOf, boxes, edgeEnds, clearance)
+      points = busLeads(points, groups, result.hubOf, boxes, edgeEnds)
     }
   }
   const routes = { points, fallbacks: result.fallbacks }

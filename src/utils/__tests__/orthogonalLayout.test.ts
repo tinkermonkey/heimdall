@@ -4,6 +4,7 @@ import { drawingScore, refineGrid, stressSeed, WORK_LIMIT } from '../orthogonalR
 import { lastPlacement, lastPlacementWork } from '../orthogonalLayout'
 import type { LayoutNode, LayoutEdge } from '../graphLayout'
 import type { Point } from '../graph'
+import { BUS_LEAD_GAP } from '../orthogonalBus'
 
 const W = 138
 const H = 30
@@ -687,7 +688,7 @@ describe('orthogonalLayout refined golden output', () => {
     // Changed on purpose by hub buses (#443): the hub's 13 leaves share trunks instead of 13 ports;
     // and by side-by-side leads (#546): the shared trunk draws as one lead per member.
     const r = orthogonalLayout(nodesOf(['hub', ...top, ...bot]), edges)
-    expect(fingerprint(r)).toBe('2d07d86d')
+    expect(fingerprint(r)).toBe('01092bcd')
     expect(r.stats.fallbackRoutes).toBe(0)
     expect(r.stats.busEdges).toBeGreaterThan(0)
   })
@@ -748,7 +749,15 @@ describe('orthogonalLayout hub buses (#443)', () => {
     return { ids, leaves, edges }
   }
 
-  it('declares one group for the edges ending on a crowded side and ends them on one port', () => {
+  // A bus's members meet the hub side by side (#546, option D): their ends lie on one line of
+  // the side, inside a band no wider than one lead gap per member.
+  const oneBand = (ends: Point[]) => {
+    const xs = ends.map(p => p.x), ys = ends.map(p => p.y)
+    const spanX = Math.max(...xs) - Math.min(...xs), spanY = Math.max(...ys) - Math.min(...ys)
+    return Math.min(spanX, spanY) < 0.01 && Math.max(spanX, spanY) <= (ends.length - 1) * BUS_LEAD_GAP + 0.01
+  }
+
+  it('declares one group for the edges ending on a crowded side and ends them side by side on it', () => {
     const { ids, edges } = fanIn(14)
     const nodes = nodesOf(ids)
     const r = orthogonalLayout(nodes, edges)
@@ -756,10 +765,9 @@ describe('orthogonalLayout hub buses (#443)', () => {
     const grouped = r.groups.map((g, i) => [g, i] as const).filter(([g]) => g !== undefined)
     expect(grouped.length).toBeGreaterThan(4)
     expect(r.stats.busEdges).toBe(grouped.length)
-    // Every group member ends at the same point of the hub's side.
+    // Every group's members end side by side on the hub's side.
     for (const g of new Set(grouped.map(([g]) => g))) {
-      const ends = grouped.filter(([x]) => x === g).map(([, i]) => r.routes[i][r.routes[i].length - 1])
-      expect(ends.every(p => Math.abs(p.x - ends[0].x) < 0.01 && Math.abs(p.y - ends[0].y) < 0.01)).toBe(true)
+      expect(oneBand(grouped.filter(([x]) => x === g).map(([, i]) => r.routes[i][r.routes[i].length - 1]))).toBe(true)
     }
     expect(overlapOutsideGroups(r.routes, r.groups)).toBe(0)
     expect(r.routes.every(axisParallel)).toBe(true)
@@ -810,21 +818,17 @@ describe('orthogonalLayout hub buses (#443)', () => {
     ids.forEach(id => expect(warm.positions.get(id)).toEqual(a.positions.get(id)))
   })
 
-  it('shares one trunk for an outgoing hub too', () => {
+  it("starts an outgoing hub's bus side by side too", () => {
     const outs = Array.from({ length: 12 }, (_, i) => `o${i}`)
     const edges: LayoutEdge[] = outs.map(o => ({ source: 'hub', target: o }))
     const r = orthogonalLayout(nodesOf(['hub', ...outs]), edges)
     expect(r.stats.fallbackRoutes).toBe(0)
     expect(r.stats.busEdges).toBeGreaterThan(0)
     expect(overlapOutsideGroups(r.routes, r.groups)).toBe(0)
-    const starts = new Map<number, Set<string>>()
-    r.groups!.forEach((g, i) => {
-      if (g === undefined) return
-      const p = r.routes[i][0]
-      ;(starts.get(g) ?? starts.set(g, new Set()).get(g)!).add(`${p.x},${p.y}`)
-    })
+    const starts = new Map<number, Point[]>()
+    r.groups!.forEach((g, i) => { if (g !== undefined) (starts.get(g) ?? starts.set(g, []).get(g)!).push(r.routes[i][0]) })
     expect(starts.size).toBeGreaterThan(0)
-    starts.forEach(s => expect(s.size).toBe(1))
+    starts.forEach(s => expect(oneBand(s)).toBe(true))
   })
 
   it('never adds crossings over the drawing without hub buses', () => {
