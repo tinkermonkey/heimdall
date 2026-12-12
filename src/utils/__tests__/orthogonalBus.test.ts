@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest'
-import { busBranches } from '../orthogonalBus'
+import { busBranches, busLeads, BUS_LEAD_WIDTH } from '../orthogonalBus'
 import { orthogonalLayout } from '../orthogonalLayout'
 import { onBusBranch, polylineToRoutedEdge } from '../channelRouter'
 import { edgeLabelRequest } from '../graph'
@@ -113,5 +113,79 @@ describe('onBusBranch (#398)', () => {
     const route = polylineToRoutedEdge([P(100, 0), P(0, 0)])!
     onBusBranch(route, [P(100, 0)])
     expect(route.labelAnchors!.every(p => p.x === 100 && p.y === 0)).toBe(true)
+  })
+})
+
+/** Proper crossings between two axis-parallel polylines (interiors cross; touching ends do not). */
+function crossings(a: readonly Point[], b: readonly Point[]): number {
+  let n = 0
+  for (let i = 1; i < a.length; i++) for (let j = 1; j < b.length; j++) {
+    const [p, q, c, d] = [a[i - 1], a[i], b[j - 1], b[j]]
+    const ah = Math.abs(p.y - q.y) < 1e-9, bh = Math.abs(c.y - d.y) < 1e-9
+    if (ah === bh) continue
+    const [h0, h1, v0, v1] = ah ? [p, q, c, d] : [c, d, p, q]
+    const x = v0.x, y = h0.y
+    if (x > Math.min(h0.x, h1.x) + 1e-6 && x < Math.max(h0.x, h1.x) - 1e-6 && y > Math.min(v0.y, v1.y) + 1e-6 && y < Math.max(v0.y, v1.y) - 1e-6) n++
+  }
+  return n
+}
+
+describe('busLeads (#546)', () => {
+  // A hub left of the origin with its port at (0, 0); three members leave it east along one trunk:
+  // one straight on, one turning up (left of travel) and one down (right) at x = 100.
+  const hub = { x: -50, y: 0, hw: 50, hh: 20 }
+  const far = [{ x: 230, y: 0, hw: 30, hh: 10 }, { x: 330, y: -80, hw: 30, hh: 10 }, { x: 330, y: 80, hw: 30, hh: 10 }]
+  const boxes = [hub, ...far]
+  const trunk: Point[][] = [
+    [P(0, 0), P(200, 0)],
+    [P(0, 0), P(100, 0), P(100, -80), P(300, -80)],
+    [P(0, 0), P(100, 0), P(100, 80), P(300, 80)],
+  ]
+  const ends: Array<[number, number]> = [[0, 1], [0, 2], [0, 3]]
+  const hubOf = new Map([[0, 0]])
+
+  it('gives each member its own lane, in the order they leave, off one shared stub', () => {
+    const out = busLeads(trunk, [0, 0, 0], hubOf, boxes, ends, 10)
+    expect(out[1]).toEqual([P(0, 0), P(10, 0), P(10, -4), P(100, -4), P(100, -80), P(300, -80)])
+    expect(out[0]).toEqual([P(0, 0), P(200, 0)])
+    expect(out[2]).toEqual([P(0, 0), P(10, 0), P(10, 4), P(100, 4), P(100, 80), P(300, 80)])
+  })
+
+  it('draws an incoming bus the same way, ending on the one port', () => {
+    const rev = trunk.map(r => [...r].reverse())
+    const out = busLeads(rev, [0, 0, 0], hubOf, boxes, ends.map(([a, b]) => [b, a] as [number, number]), 10)
+    for (const r of out) expect(r[r.length - 1]).toEqual(P(0, 0))
+    expect(out[1]).toEqual([P(300, -80), P(100, -80), P(100, -4), P(10, -4), P(10, 0), P(0, 0)])
+  })
+
+  it('leaves a bus whose leads would touch an edge outside it as its trunk', () => {
+    const other = [P(20, 3), P(90, 3)]
+    const out = busLeads([...trunk, other], [0, 0, 0, undefined], hubOf, boxes, [...ends, [1, 2]], 10)
+    expect(out.slice(0, 3)).toEqual(trunk)
+  })
+
+  it('leaves routes in no hub bus alone', () => {
+    expect(busLeads(trunk, [0, 0, 0], new Map(), boxes, ends, 10)).toEqual(trunk)
+  })
+
+  it('draws a real hub bus as non-crossing leads that share only the stub', () => {
+    const leaves = Array.from({ length: 14 }, (_, i) => `s${i}`)
+    const nodes = ['hub', ...leaves].map(id => ({ id, x: 0, y: 0, width: 120, height: 32 }))
+    const edges: LayoutEdge[] = leaves.map(l => ({ source: l, target: 'hub' }))
+    const r = orthogonalLayout(nodes, edges)
+    const members = r.groups.flatMap((g, i) => (g === undefined ? [] : [i]))
+    expect(members.length).toBeGreaterThan(4)
+    const port = r.routes[members[0]][r.routes[members[0]].length - 1]
+    for (const i of members) {
+      const lead = r.routes[i]
+      expect(lead[lead.length - 1]).toEqual(port)
+      const siblings = members.filter(j => j !== i && r.groups[j] === r.groups[i]).map(j => r.routes[j])
+      // Overlap with siblings is the stub only (plus the crossbar where the leads part).
+      expect(sharedLength(lead, siblings)).toBeLessThanOrEqual(siblings.length * (10 + BUS_LEAD_WIDTH))
+      for (const s of siblings) expect(crossings(lead, s)).toBe(0)
+      // Each lead is orthogonal.
+      for (let k = 1; k < lead.length; k++) expect(lead[k].x === lead[k - 1].x || lead[k].y === lead[k - 1].y).toBe(true)
+    }
+    expect(r.stats.fallbackRoutes).toBe(0)
   })
 })

@@ -2,7 +2,7 @@ import type { LayoutNode, LayoutEdge } from './graphLayout'
 import type { Point } from './graph'
 import { buildStructuralForest } from './graphHierarchy'
 import { routeChannels } from './orthogonalChannelRouter'
-import { declareHubBuses } from './orthogonalBus'
+import { declareHubBuses, busLeads } from './orthogonalBus'
 import { refineGrid, stressSeed, drawingStats, crossingBar, MAX_BENDS_BAR, WORK_LIMIT } from './orthogonalRefine'
 
 /**
@@ -228,7 +228,7 @@ export function orthogonalLayout(
   placementKind = 'layered'
   let components = 0, isolates = 0, sketch = false
   let groups: Array<number | undefined> = edges.map(() => undefined)
-  type Routed = { pitch: { w: number; h: number }; origin: Point; positions: Map<string, Point>; points: Point[][]; fallbacks: number; router: 'lattice' | 'channel'; groups?: Array<number | undefined> | null }
+  type Routed = { pitch: { w: number; h: number }; origin: Point; positions: Map<string, Point>; points: Point[][]; fallbacks: number; router: 'lattice' | 'channel'; groups?: Array<number | undefined> | null; hubOf?: ReadonlyMap<number, number> | null }
   let result: Routed | null = null
   // At most three rounds: a channel-routed layout with pins or a sketch whose pitch widened past the
   // snap pitch is snapped again at the wider pitch, so pins land on their nearest cell of the grid
@@ -368,6 +368,7 @@ export function orthogonalLayout(
       // routed again with those edges declared one group, ending on one shared port. Kept only when
       // the lattice still routes every edge and the drawing is no worse; a drawing no side of which crowds is not routed again.
       let hubGroups: Array<number | undefined> | null = null
+      let hubOf: ReadonlyMap<number, number> | null = null
       if (options.hubBuses !== false && lr.fallbacks === 0) {
         const boxes = sorted.map((nd, i) => ({ x: center[i].x, y: center[i].y, hw: nd.width / 2, hh: nd.height / 2 }))
         const hubs = declareHubBuses(lr.points, edgeEnds, boxes, groups)
@@ -378,11 +379,11 @@ export function orthogonalLayout(
           if (again.fallbacks === 0) {
             const before = drawingStats(lr.points, edgeEnds, col, row, cw, ch)
             const after = drawingStats(again.points, edgeEnds, col, row, cw, ch)
-            if (after.crossings <= before.crossings && after.barsBroken <= before.barsBroken) { lr = again; hubGroups = hubs.groups }
+            if (after.crossings <= before.crossings && after.barsBroken <= before.barsBroken) { lr = again; hubGroups = hubs.groups; hubOf = hubs.hubOf }
           }
         }
       }
-      lattice = { pitch: { w: cw, h: ch }, origin, positions, points: lr.points, fallbacks: lr.fallbacks, router: 'lattice' as const, groups: hubGroups }
+      lattice = { pitch: { w: cw, h: ch }, origin, positions, points: lr.points, fallbacks: lr.fallbacks, router: 'lattice' as const, groups: hubGroups, hubOf }
     }
     if (lattice && lattice.fallbacks === 0) { result = lattice; break }
     const routing = routeChannels({
@@ -439,10 +440,18 @@ export function orthogonalLayout(
     snapW = Math.max(snapW, Math.ceil(pw * grow)); snapH = Math.max(snapH, Math.ceil(ph * grow))
   }
   result = result!
-  const { positions, points } = result
-  const routes = { points, fallbacks: result.fallbacks }
+  const { positions } = result
+  let { points } = result
   // Hub buses belong to the drawing that has them: only the lattice routing declares any.
-  if (result.router === 'lattice' && result.groups) groups = result.groups
+  if (result.router === 'lattice' && result.groups) {
+    groups = result.groups
+    // Each hub bus draws as side-by-side leads off its one port, not one collapsed trunk (#546).
+    if (result.hubOf) {
+      const boxes = sorted.map(nd => { const p = positions.get(nd.id)!; return { x: p.x, y: p.y, hw: nd.width / 2, hh: nd.height / 2 } })
+      points = busLeads(points, groups, result.hubOf, boxes, edgeEnds, clearance)
+    }
+  }
+  const routes = { points, fallbacks: result.fallbacks }
 
   const cols = n ? Math.max(...Array.from(col)) - Math.min(...Array.from(col)) + 1 : 0
   const rows = n ? Math.max(...Array.from(row)) - Math.min(...Array.from(row)) + 1 : 0

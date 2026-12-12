@@ -82,13 +82,16 @@ export function declareHubBuses(
  * end (the end away from the shared port) up to the first point where it runs along another
  * member of its group; past that point the run is shared and a label there would read as the
  * trunk's. Members that also share their far end (two edges between the same pair) run as one
- * branch and do not cut each other. Returns, per edge index, the branch points from the far end
+ * branch and do not cut each other. `tolerance` is how far apart two parallel runs may lie and
+ * still be one shared run: wide enough for a bus drawn as side-by-side leads (busLeads, #546),
+ * which a collapsed trunk (leads 0 px apart) also meets. Returns, per edge index, the branch points from the far end
  * (undefined for an edge in no group, or a group of one). A branch of fewer than two points means
  * the member has no run of its own.
  */
 export function busBranches(
   routes: readonly (readonly Point[])[],
   groups: ReadonlyArray<number | undefined>,
+  tolerance: number = BUS_LEAD_TOLERANCE,
 ): Array<Point[] | undefined> {
   const eps = 0.5
   const same = (a: Point, b: Point) => Math.abs(a.x - b.x) < eps && Math.abs(a.y - b.y) < eps
@@ -118,7 +121,7 @@ export function busBranches(
         for (const o of cutters) {
           for (let m = 1; m < o.length; m++) {
             const c = o[m - 1], d = o[m]
-            if (horizontal ? (Math.abs(c.y - d.y) >= eps || Math.abs(c.y - a.y) >= eps) : (Math.abs(c.x - d.x) >= eps || Math.abs(c.x - a.x) >= eps)) continue
+            if (horizontal ? (Math.abs(c.y - d.y) >= eps || Math.abs(c.y - a.y) >= tolerance) : (Math.abs(c.x - d.x) >= eps || Math.abs(c.x - a.x) >= tolerance)) continue
             const olo = Math.max(lo, horizontal ? Math.min(c.x, d.x) : Math.min(c.y, d.y))
             const ohi = Math.min(hi, horizontal ? Math.max(c.x, d.x) : Math.max(c.y, d.y))
             if (ohi - olo <= eps) continue
@@ -136,4 +139,190 @@ export function busBranches(
     }
   }
   return out
+}
+
+/** Distance between neighbouring leads of a declared bus (heimdall #546), when the ribbon fits. */
+export const BUS_LEAD_GAP = 4
+/** Widest a bus ribbon may draw, outer lead to outer lead: under the lattice's 16 px lane pitch. */
+export const BUS_LEAD_WIDTH = 12
+/** The tolerance busBranches needs to see a ribbon's leads as one shared run. */
+export const BUS_LEAD_TOLERANCE = BUS_LEAD_WIDTH + 0.5
+
+type Dir = { x: number; y: number }
+interface Seg { a: Point; b: Point; d: Dir; len: number; at: number }
+
+function segmentsOf(pts: readonly Point[]): Seg[] {
+  const out: Seg[] = []
+  let at = 0
+  for (let k = 1; k < pts.length; k++) {
+    const a = pts[k - 1], b = pts[k]
+    const len = Math.abs(b.x - a.x) + Math.abs(b.y - a.y)
+    if (len < 1e-9) continue
+    out.push({ a, b, d: { x: Math.sign(b.x - a.x), y: Math.sign(b.y - a.y) }, len, at })
+    at += len
+  }
+  return out
+}
+
+/** Shared prefix of two routes from one point: its length and each route's turn where they part (-1 left, 0 straight, 1 right). */
+function sharedPrefix(a: Seg[], b: Seg[]): { len: number; ta: number; tb: number; identical: boolean } {
+  let ia = 0, ib = 0, ra = a[0]?.len ?? 0, rb = b[0]?.len ?? 0, len = 0
+  let last: Dir | null = null
+  while (ia < a.length && ib < b.length) {
+    const da = a[ia].d, db = b[ib].d
+    if (da.x !== db.x || da.y !== db.y) break
+    const step = Math.min(ra, rb)
+    len += step; ra -= step; rb -= step; last = da
+    if (ra < 1e-6) { ia++; ra = a[ia]?.len ?? 0 }
+    if (rb < 1e-6) { ib++; rb = b[ib]?.len ?? 0 }
+  }
+  if (ia >= a.length || ib >= b.length) return { len, ta: 0, tb: 0, identical: ia >= a.length && ib >= b.length }
+  // Screen coordinates (y down): cross(d0, d) < 0 is a left turn.
+  const turn = (d: Dir) => (last ? Math.sign(last.x * d.y - last.y * d.x) : 0)
+  return { len, ta: turn(a[ia].d), tb: turn(b[ib].d), identical: false }
+}
+
+export interface BusLeadBox { x: number; y: number; hw: number; hh: number }
+
+/**
+ * Draws each declared hub bus as side-by-side leads (heimdall #546; Austin, reviewing #443: a bus
+ * as "a collection of side by side leads rather than a fully collapse"). The router draws a bus
+ * as one trunk its members share from the hub's single port; here every member gets its own lane
+ * on each run it shares, `gap` apart and centred on the trunk, in the order the members leave it
+ * (a member that turns off to the left runs on the left, the earliest leaver outermost, so no two
+ * leads cross inside the ribbon). The first `stub` px off the port stays one shared line, so the
+ * bus still meets the hub at one port with one arrowhead; a member steps back onto its own routed
+ * line once its last sibling has left, so it fans out to its target on the lane the router gave
+ * it. Members with identical routes share a lane.
+ *
+ * A group whose leads would enter a node box or run within 3 px along an edge outside the group
+ * is tried again at half the gap, then left as its trunk. Tree buses (no hub) are left as routed.
+ */
+export function busLeads(
+  routes: readonly Point[][],
+  groups: ReadonlyArray<number | undefined>,
+  hubOf: ReadonlyMap<number, number>,
+  boxes: readonly BusLeadBox[],
+  edgeEnds: ReadonlyArray<[number, number] | null>,
+  stub: number,
+  gap: number = BUS_LEAD_GAP,
+  width: number = BUS_LEAD_WIDTH,
+): Point[][] {
+  const out = routes.map(r => r.map(p => ({ x: p.x, y: p.y })))
+  const members = new Map<number, number[]>()
+  groups.forEach((g, i) => { if (g !== undefined && hubOf.has(g) && (routes[i]?.length ?? 0) >= 2) (members.get(g) ?? members.set(g, []).get(g)!).push(i) })
+  for (const [g, list] of members) {
+    if (list.length < 2) continue
+    const hub = hubOf.get(g)!
+    // Orient every member from the hub's port outward.
+    const oriented = list.map(i => (edgeEnds[i]?.[0] === hub ? routes[i] : [...routes[i]].reverse()))
+    const P = oriented[0][0]
+    if (oriented.some(r => Math.abs(r[0].x - P.x) > 0.5 || Math.abs(r[0].y - P.y) > 0.5)) continue
+    const segs = oriented.map(segmentsOf)
+    const n = list.length
+    const shared: number[][] = list.map(() => new Array(n).fill(0))
+    const cmp: number[][] = list.map(() => new Array(n).fill(0))
+    const lane = list.map((_, i) => i)
+    for (let i = 0; i < n; i++) for (let j = i + 1; j < n; j++) {
+      const s = sharedPrefix(segs[i], segs[j])
+      shared[i][j] = shared[j][i] = s.len
+      cmp[i][j] = Math.sign(s.ta - s.tb); cmp[j][i] = -cmp[i][j]
+      if (s.identical) lane[j] = lane[i]
+    }
+    const lanes = new Set(lane).size
+    if (lanes < 2) continue
+    const others = routes.filter((_, i) => groups[i] !== g)
+    let g0 = Math.min(gap, width / (lanes - 1))
+    for (let attempt = 0; attempt < 2; attempt++, g0 /= 2) {
+      if (g0 < 1.5) break
+      const leads = oriented.map((_, m) => leadOf(m, segs[m], shared, cmp, lane, stub, g0))
+      const ok = leads.every((lead, m) => clear(lead, boxes, edgeEnds[list[m]]!, others))
+      if (!ok) continue
+      leads.forEach((lead, m) => { out[list[m]] = edgeEnds[list[m]]?.[0] === hub ? lead : lead.reverse() })
+      break
+    }
+  }
+  return out
+}
+
+function leadOf(m: number, segs: Seg[], shared: number[][], cmp: number[][], lane: number[], stub: number, gap: number): Point[] {
+  interface Piece { a: Point; b: Point; d: Dir; off: number }
+  const pieces: Piece[] = []
+  const mine = lane[m]
+  const at = (s: Seg, t: number): Point => ({ x: s.a.x + s.d.x * (t - s.at), y: s.a.y + s.d.y * (t - s.at) })
+  // Where the last distinct sibling leaves this member.
+  let alone = 0
+  shared[m].forEach((l, j) => { if (lane[j] !== mine) alone = Math.max(alone, l) })
+  segs.forEach((s, k) => {
+    const end = s.at + s.len
+    let from = s.at
+    if (k === 0) {
+      // The stub off the port is one line for the whole bus.
+      // (A first run barely longer than the stub is shared whole: the leads part at its corner.)
+      const cut = end - stub < 2 * gap ? end : stub
+      pieces.push({ a: s.a, b: at(s, cut), d: s.d, off: 0 })
+      if (end - cut < 0.5) return
+      from = cut
+    }
+    // Lanes still on this run where it starts, ordered left to right.
+    const seen = new Map<number, number>()
+    shared[m].forEach((l, j) => { if ((j === m || l > from + 1e-6) && !seen.has(lane[j])) seen.set(lane[j], j) })
+    const rank = [...seen.values()].filter(j => lane[j] !== mine && cmp[j][m] < 0).length
+    const off = ((seen.size - 1) / 2 - rank) * gap
+    if (off !== 0 && alone > from && end - alone > 2 * gap) {
+      pieces.push({ a: at(s, from), b: at(s, alone + gap), d: s.d, off })
+      pieces.push({ a: at(s, alone + gap), b: s.b, d: s.d, off: 0 })
+    } else pieces.push({ a: at(s, from), b: s.b, d: s.d, off: seen.size > 1 ? off : 0 })
+  })
+  // Left normal of a direction, screen coordinates.
+  const L = (d: Dir): Dir => ({ x: d.y, y: -d.x })
+  const shift = (p: Point, d: Dir, o: number): Point => { const l = L(d); return { x: p.x + l.x * o, y: p.y + l.y * o } }
+  const pts: Point[] = [{ ...pieces[0].a }]
+  for (let k = 0; k < pieces.length - 1; k++) {
+    const p = pieces[k], q = pieces[k + 1]
+    if (p.d.x === q.d.x && p.d.y === q.d.y) {
+      if (p.off !== q.off) { pts.push(shift(p.b, p.d, p.off), shift(p.b, p.d, q.off)) }
+    } else {
+      const lp = L(p.d), lq = L(q.d)
+      pts.push({ x: p.b.x + lp.x * p.off + lq.x * q.off, y: p.b.y + lp.y * p.off + lq.y * q.off })
+    }
+  }
+  const last = pieces[pieces.length - 1]
+  pts.push(shift(last.b, last.d, last.off))
+  return dedupe(pts)
+}
+
+function dedupe(pts: Point[]): Point[] {
+  const out: Point[] = []
+  for (const p of pts) {
+    const l = out[out.length - 1]
+    if (!l || Math.abs(l.x - p.x) > 1e-9 || Math.abs(l.y - p.y) > 1e-9) out.push(p)
+  }
+  return out
+}
+
+/** A lead is clear when it enters no node box and runs within 3 px along no edge outside its group. */
+function clear(lead: readonly Point[], boxes: readonly BusLeadBox[], ends: [number, number], others: readonly (readonly Point[])[]): boolean {
+  for (let k = 1; k < lead.length; k++) {
+    const a = lead[k - 1], b = lead[k]
+    const minX = Math.min(a.x, b.x), maxX = Math.max(a.x, b.x), minY = Math.min(a.y, b.y), maxY = Math.max(a.y, b.y)
+    for (let i = 0; i < boxes.length; i++) {
+      const bx = boxes[i]
+      // Its own end boxes: only the first and last segments touch them, at the port.
+      const pad = (i === ends[0] || i === ends[1]) ? 0.5 : -0.5
+      if (minX < bx.x + bx.hw - pad && maxX > bx.x - bx.hw + pad && minY < bx.y + bx.hh - pad && maxY > bx.y - bx.hh + pad) return false
+    }
+    const horizontal = Math.abs(a.y - b.y) < 1e-9
+    for (const o of others) for (let j = 1; j < o.length; j++) {
+      const c = o[j - 1], d = o[j]
+      const oh = Math.abs(c.y - d.y) < 1e-9
+      if (oh !== horizontal) continue
+      const dist = horizontal ? Math.abs(c.y - a.y) : Math.abs(c.x - a.x)
+      if (dist >= 3) continue
+      const lo = Math.max(horizontal ? minX : minY, horizontal ? Math.min(c.x, d.x) : Math.min(c.y, d.y))
+      const hi = Math.min(horizontal ? maxX : maxY, horizontal ? Math.max(c.x, d.x) : Math.max(c.y, d.y))
+      if (hi - lo > 0.5) return false
+    }
+  }
+  return true
 }

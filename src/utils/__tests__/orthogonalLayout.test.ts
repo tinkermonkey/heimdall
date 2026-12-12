@@ -684,9 +684,10 @@ describe('orthogonalLayout refined golden output', () => {
     const top = Array.from({ length: 13 }, (_, i) => `t${i}`), bot = Array.from({ length: 11 }, (_, i) => `b${i}`)
     const links = [[0, 7], [0, 5], [1, 3], [1, 9], [2, 0], [2, 10], [3, 6], [4, 9], [5, 4], [5, 0], [6, 10], [6, 5], [7, 1], [7, 9], [8, 7], [8, 0], [9, 0], [10, 5], [10, 3], [11, 5], [11, 4], [12, 10]]
     const edges: LayoutEdge[] = [...top.map(t => ({ source: 'hub', target: t })), ...links.map(([a, b]) => ({ source: top[a], target: bot[b] }))]
-    // Changed on purpose by hub buses (#443): the hub's 13 leaves share trunks instead of 13 ports.
+    // Changed on purpose by hub buses (#443): the hub's 13 leaves share trunks instead of 13 ports;
+    // and by side-by-side leads (#546): the shared trunk draws as one lead per member.
     const r = orthogonalLayout(nodesOf(['hub', ...top, ...bot]), edges)
-    expect(fingerprint(r)).toBe('43e23621')
+    expect(fingerprint(r)).toBe('e0c7ba4d')
     expect(r.stats.fallbackRoutes).toBe(0)
     expect(r.stats.busEdges).toBeGreaterThan(0)
   })
