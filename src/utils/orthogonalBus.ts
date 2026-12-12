@@ -142,11 +142,13 @@ export function busBranches(
 }
 
 /**
- * Distance between neighbouring leads of a declared bus (heimdall #546): one edge stroke (1.25 px)
- * between two strokes, so the leads read as one band of separate lines (Austin, 2026-12-12, choosing
- * prototype option D: "B with a separation of 1 line width between them").
+ * Distance between neighbouring leads of a declared bus (heimdall #546): about one edge stroke
+ * (1.25 px) of white between two strokes, so the leads read as one band of separate lines (Austin,
+ * 2026-12-12, choosing prototype option D: "B with a separation of 1 line width between them").
+ * Whole pixels, because edge paths are drawn at whole-pixel coordinates (pointsToPathString): a
+ * 2.5 px gap rounded to alternating 2 and 3 px gaps and the band looked uneven.
  */
-export const BUS_LEAD_GAP = 2.5
+export const BUS_LEAD_GAP = 3
 /** The tolerance busBranches needs to see a ribbon's neighbouring leads as one shared run. */
 export const BUS_LEAD_TOLERANCE = BUS_LEAD_GAP + 0.5
 
