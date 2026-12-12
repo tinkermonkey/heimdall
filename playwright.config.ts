@@ -3,6 +3,11 @@ import { defineConfig, devices } from '@playwright/test'
 const isCI = !!process.env.CI
 const useDocker = !!process.env.PLAYWRIGHT_DOCKER
 
+// The test server gets its own port (not Vite's default 5173) so a local run never reuses another
+// app that happens to hold 5173 and screenshots the wrong thing (#456).
+const PORT = 5199
+const BASE_URL = `http://localhost:${PORT}`
+
 export default defineConfig({
   testDir: './tests',
   outputDir: isCI ? '/tmp/test-results' : './test-results',
@@ -17,14 +22,14 @@ export default defineConfig({
     },
   },
   use: {
-    baseURL: 'http://localhost:5173',
+    baseURL: BASE_URL,
     trace: 'on-first-retry',
     screenshot: 'only-on-failure',
   },
 
   webServer: {
-    command: isCI ? 'bash scripts/ci-dev-server.sh' : 'npm run dev',
-    url: 'http://localhost:5173',
+    command: isCI ? `bash scripts/ci-dev-server.sh --port ${PORT} --strictPort` : `npm run dev -- --port ${PORT} --strictPort`,
+    url: BASE_URL,
     reuseExistingServer: !isCI,
     timeout: 60000,
     stdout: 'pipe',
@@ -46,8 +51,8 @@ export default defineConfig({
   // When enabled, runs the dev server in Docker for consistent asset serving; the browser runs on the host
   ...(useDocker && {
     webServer: {
-      command: 'docker run --rm -p 5173:5173 -v $(pwd):/workspace -w /workspace node:18 bash -c "npm install && npm run dev"',
-      url: 'http://localhost:5173',
+      command: `docker run --rm -p ${PORT}:${PORT} -v $(pwd):/workspace -w /workspace node:18 bash -c "npm install && npm run dev -- --port ${PORT} --strictPort"`,
+      url: BASE_URL,
       reuseExistingServer: false,
       timeout: 120000,
       env: { SHELL: '/bin/bash' },
