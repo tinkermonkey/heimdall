@@ -1,0 +1,14 @@
+id: changeset-1797042335801-5ss2cnarr
+name: extract-733da7d..041f7b2
+description: As-built record verifying topmost-overlay-escape-confirmdialog-props
+created: 2026-12-12T02:25:35.818Z
+modified: 2026-12-12T02:25:53.995Z
+status: recorded
+baseSnapshot: v2:sha256:044ff68c6d5081fbd65f9de54e652bad34e79140f8df6e301f7ff390393c9696
+origin:
+  kind: extract
+purpose: verification
+verifies: changeset-1797042271407-iszo79zhx
+scope:
+  since: origin/main
+  codeCommit: 041f7b2d2c501c23d218a2785ddf222885bf89b4

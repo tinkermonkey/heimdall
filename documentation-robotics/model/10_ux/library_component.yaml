@@ -627,7 +627,7 @@ ux.librarycomponent.confirm-dialog:
   type: librarycomponent
   layer_id: ux
   name: ConfirmDialog
-  description: Two-button confirmation built on `Modal`. Defaults to the `danger` variant.
+  description: Two-button confirmation built on `Modal`. Remaining props spread onto the dialog div through Modal (#473).
   attributes:
     type: feedback
     category: heimdall-overlays
