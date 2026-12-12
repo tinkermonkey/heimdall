@@ -31,7 +31,7 @@ application.applicationcomponent.test-page-host-app:
   type: applicationcomponent
   layer_id: application
   name: Test Page Host App
-  description: "The repo-root Vite dev app (index.html, src/main.tsx, src/App.tsx): renders one of 52 src/test-pages chosen by the ?example= (and ?test=) query parameter. Playwright's webServer starts it on :5173 and every visual spec navigates to it; the docs site imports the same test pages."
+  description: "The repo-root Vite dev app (index.html, src/main.tsx, src/App.tsx): renders one of 52 src/test-pages chosen by the ?example= (and ?test=) query parameter. Playwright's webServer starts it on its own port, :5199 (--strictPort, so a local run never reuses another app on 5173), and every visual spec navigates to it; the docs site imports the same test pages."
   attributes:
     type: internal
   source_reference:

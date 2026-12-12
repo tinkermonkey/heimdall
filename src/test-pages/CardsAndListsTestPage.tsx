@@ -4,6 +4,10 @@ import { AssetCard } from "../components/AssetCard";
 import { AssetGrid } from "../components/AssetGrid";
 import { LogStream } from "../components/LogStream";
 
+// Fixed clock for the LogStream fixtures: entries print HH:MM:SS, so a wall-clock base made every
+// regeneration of the baselines differ. Built from local components so the text is the same in any timezone.
+const LOG_NOW = new Date(2026, 0, 15, 9, 41, 30).getTime();
+
 export default function CardsAndListsTestPage() {
   const [selectedId, setSelectedId] = useState<string | null>(null);
 
@@ -581,32 +585,32 @@ export default function CardsAndListsTestPage() {
           <LogStream
             entries={[
               {
-                timestamp: new Date(Date.now() - 10000),
+                timestamp: new Date(LOG_NOW - 10000),
                 level: 'INFO',
                 message: 'Application started successfully',
               },
               {
-                timestamp: new Date(Date.now() - 8000),
+                timestamp: new Date(LOG_NOW - 8000),
                 level: 'DEBUG',
                 message: 'Loading configuration from environment variables',
               },
               {
-                timestamp: new Date(Date.now() - 6000),
+                timestamp: new Date(LOG_NOW - 6000),
                 level: 'INFO',
                 message: 'Database connection established',
               },
               {
-                timestamp: new Date(Date.now() - 4000),
+                timestamp: new Date(LOG_NOW - 4000),
                 level: 'WARN',
                 message: 'Slow query detected: SELECT * FROM users took 2500ms',
               },
               {
-                timestamp: new Date(Date.now() - 2000),
+                timestamp: new Date(LOG_NOW - 2000),
                 level: 'ERROR',
                 message: 'Failed to connect to cache server: ECONNREFUSED',
               },
               {
-                timestamp: new Date(),
+                timestamp: new Date(LOG_NOW),
                 level: 'INFO',
                 message: 'Retrying cache connection',
               },
@@ -634,47 +638,47 @@ export default function CardsAndListsTestPage() {
           <LogStream
             entries={[
               {
-                timestamp: new Date(Date.now() - 12000),
+                timestamp: new Date(LOG_NOW - 12000),
                 level: 'INFO',
                 op: 'SELECT',
                 target: 'users',
                 message: 'Query started for users table',
               },
               {
-                timestamp: new Date(Date.now() - 10000),
+                timestamp: new Date(LOG_NOW - 10000),
                 level: 'DEBUG',
                 op: 'SELECT',
                 target: 'users',
                 message: 'Executing: SELECT * FROM users WHERE id = ?',
               },
               {
-                timestamp: new Date(Date.now() - 8000),
+                timestamp: new Date(LOG_NOW - 8000),
                 level: 'INFO',
                 op: 'INSERT',
                 target: 'logs',
                 message: 'Log entry created',
               },
               {
-                timestamp: new Date(Date.now() - 6000),
+                timestamp: new Date(LOG_NOW - 6000),
                 level: 'WARN',
                 op: 'UPDATE',
                 target: 'sessions',
                 message: 'Session timeout approaching for user_123',
               },
               {
-                timestamp: new Date(Date.now() - 4000),
+                timestamp: new Date(LOG_NOW - 4000),
                 level: 'ERROR',
                 op: 'DELETE',
                 target: 'cache',
                 message: 'Failed to delete expired cache entries',
               },
               {
-                timestamp: new Date(Date.now() - 2000),
+                timestamp: new Date(LOG_NOW - 2000),
                 level: 'INFO',
                 message: 'Cache cleanup scheduled for next cycle',
               },
               {
-                timestamp: new Date(),
+                timestamp: new Date(LOG_NOW),
                 level: 'DEBUG',
                 op: 'SELECT',
                 target: 'metrics',
@@ -723,7 +727,7 @@ export default function CardsAndListsTestPage() {
         <div style={{ height: "250px", maxWidth: "800px" }}>
           <LogStream
             entries={Array.from({ length: 30 }, (_, i) => ({
-              timestamp: new Date(Date.now() - (30 - i) * 1000),
+              timestamp: new Date(LOG_NOW - (30 - i) * 1000),
               level: ['INFO', 'WARN', 'ERROR', 'DEBUG'][i % 4] as any,
               message: `Log entry number ${i + 1}`,
             }))}

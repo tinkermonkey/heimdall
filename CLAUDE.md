@@ -41,6 +41,8 @@ pgrep -fl "vite" 2>/dev/null
 
 If a server is already running, use its existing port rather than starting a new instance. Only start a new server if none is found.
 
+Playwright does not use that server: `playwright.config.ts` starts (or reuses) its own on port 5199 with `--strictPort`, so a local `npm test` never screenshots whatever else holds 5173.
+
 ## Repository Structure
 
 ```
