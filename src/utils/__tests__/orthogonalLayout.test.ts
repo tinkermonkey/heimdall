@@ -810,10 +810,19 @@ describe('orthogonalLayout hub buses (#443)', () => {
   })
 
   it('shares one trunk for an outgoing hub too', () => {
-    const outs = Array.from({ length: 7 }, (_, i) => `o${i}`)
+    const outs = Array.from({ length: 12 }, (_, i) => `o${i}`)
     const edges: LayoutEdge[] = outs.map(o => ({ source: 'hub', target: o }))
-    const r = orthogonalLayout(nodesOf(['hub', ...outs]), edges, { busTreeEdges: false })
+    const r = orthogonalLayout(nodesOf(['hub', ...outs]), edges)
     expect(r.stats.fallbackRoutes).toBe(0)
+    expect(r.stats.busEdges).toBeGreaterThan(0)
     expect(overlapOutsideGroups(r.routes, r.groups)).toBe(0)
+    const starts = new Map<number, Set<string>>()
+    r.groups!.forEach((g, i) => {
+      if (g === undefined) return
+      const p = r.routes[i][0]
+      ;(starts.get(g) ?? starts.set(g, new Set()).get(g)!).add(`${p.x},${p.y}`)
+    })
+    expect(starts.size).toBeGreaterThan(0)
+    starts.forEach(s => expect(s.size).toBe(1))
   })
 })
