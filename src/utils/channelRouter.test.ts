@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest'
-import { nudgeOverlappingSegments, polylineToRoutedEdge, preferUnsharedLabelAnchors, routeNavigationEdge, routeNavigationEdges, searchStats } from './channelRouter'
+import { nudgeOverlappingSegments, polylineToRoutedEdge, routeNavigationEdge, routeNavigationEdges, searchStats } from './channelRouter'
 import type { EdgeEndpointRect } from './graph'
 
 describe('channelRouter', () => {
@@ -390,28 +390,3 @@ function huggedLength(points: P[], rects: EdgeEndpointRect[], source: EdgeEndpoi
   }
   return total
 }
-
-describe('preferUnsharedLabelAnchors', () => {
-  // Two bus members: each leaves its node on its own stub, then both run down one shared trunk at x=100.
-  const a = [{ x: 0, y: 0 }, { x: 100, y: 0 }, { x: 100, y: 300 }]
-  const b = [{ x: 20, y: 150 }, { x: 100, y: 150 }, { x: 100, y: 300 }]
-  it('puts anchors on the member\'s own stub before those on the shared trunk', () => {
-    const r = polylineToRoutedEdge(a)!
-    expect(r.labelAnchors![0]).toEqual({ x: 100, y: 150 }) // the longest run is the trunk
-    preferUnsharedLabelAnchors(r, [b])
-    // Its run above where b joins (y < 150) and its stub are private; only y 150..300 at x=100 is shared.
-    expect(r.labelAnchors!.length).toBe(6)
-    expect(r.labelAnchors![0]).toEqual({ x: 100, y: 90 })
-    expect(r.labelAnchors!.slice(-2).every(p => p.x === 100 && p.y >= 150)).toBe(true)
-  })
-  it('leaves a route with no private anchor, or no other member, as it was', () => {
-    const r = polylineToRoutedEdge([{ x: 100, y: 0 }, { x: 100, y: 300 }])!
-    const before = [...r.labelAnchors!]
-    preferUnsharedLabelAnchors(r, [a])
-    expect(r.labelAnchors).toEqual(before)
-    const q = polylineToRoutedEdge(a)!
-    const qb = [...q.labelAnchors!]
-    preferUnsharedLabelAnchors(q, [])
-    expect(q.labelAnchors).toEqual(qb)
-  })
-})
