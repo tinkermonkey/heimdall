@@ -1009,7 +1009,7 @@ data-model.schemadefinition.branch-map-line-item:
   type: schemadefinition
   layer_id: data-model
   name: BranchMapLineItem
-  description: "What a line carries in the centered map, first to last: a task (label, open or done, next, meta, steps, waits, after), a head naming a run of tasks, or a station item pointing at a station the line reaches. Vocabulary-free."
+  description: "What a line carries in the centered map, first to last: a task (label, open or done, next, meta, steps, waits, after), a head naming a run of tasks (label, status, and an optional waits: what the run waits on outside the map, drawn on its own line under the label), or a station item pointing at a station the line reaches. Vocabulary-free."
   attributes:
     title: BranchMapLineItem
     type: object
@@ -1018,6 +1018,8 @@ data-model.schemadefinition.branch-map-line-item:
     locations:
       - file: src/utils/branchMap/types.ts
         symbol: BranchMapLineItem
+      - file: src/utils/branchMap/types.ts
+        symbol: BranchMapHeadItem
   metadata:
     created_at: 2026-12-09T17:41:51.344Z
     updated_at: 2026-12-09T17:41:51.344Z

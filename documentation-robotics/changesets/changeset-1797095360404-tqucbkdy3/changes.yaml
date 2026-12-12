@@ -193,3 +193,99 @@
   timestamp: 2026-12-12T17:23:01.413Z
   sequenceNumber: 4
 #
+- type: update
+  elementId: data-model.schemadefinition.branch-map-line-item
+  layerName: data-model
+  before:
+    id: 227d4fc0-1288-4c08-ad67-178e381c898c
+    path: data-model.schemadefinition.branch-map-line-item
+    spec_node_id: data-model.schemadefinition
+    type: schemadefinition
+    layer_id: data-model
+    name: BranchMapLineItem
+    description: "What a line carries in the centered map, first to last: a task (label, open or done, next, meta, steps, waits, after), a head naming a run of tasks (label, status, and an optional waits: what the run waits on outside the map, drawn after the label), or a station item pointing at a station the line reaches. Vocabulary-free."
+    attributes: &a1
+      title: BranchMapLineItem
+      type: object
+    source_reference: &a2
+      provenance: extracted
+      locations:
+        - file: src/utils/branchMap/types.ts
+          symbol: BranchMapLineItem
+        - file: src/utils/branchMap/types.ts
+          symbol: BranchMapHeadItem
+    metadata: &a3
+      created_at: 2026-12-09T17:41:51.344Z
+      updated_at: 2026-12-09T17:41:51.344Z
+      version: 1
+  after:
+    id: 227d4fc0-1288-4c08-ad67-178e381c898c
+    path: data-model.schemadefinition.branch-map-line-item
+    spec_node_id: data-model.schemadefinition
+    type: schemadefinition
+    layer_id: data-model
+    name: BranchMapLineItem
+    description: "What a line carries in the centered map, first to last: a task (label, open or done, next, meta, steps, waits, after), a head naming a run of tasks (label, status, and an optional waits: what the run waits on outside the map, drawn on its own line under the label), or a station item pointing at a station the line reaches. Vocabulary-free."
+    attributes: *a1
+    source_reference: *a2
+    metadata: *a3
+  timestamp: 2026-12-12T17:23:34.817Z
+  sequenceNumber: 5
+#
+- type: update
+  elementId: application.applicationfunction.centered-branch-map-view
+  layerName: application
+  before:
+    id: 4c1c15cd-7db2-407a-9cdd-420c7ec6024b
+    path: application.applicationfunction.centered-branch-map-view
+    spec_node_id: application.applicationfunction
+    type: applicationfunction
+    layer_id: application
+    name: Centered Branch Map View
+    description: 'CenteredBranchMap in src/components/BranchMapCentered.tsx: BranchMap with layout="centered". Hides dropped work when asked (showDropped, defaultShowDropped default true, onShowDroppedChange; withoutDroppedWork before the fold) and shows a "Hide/Show dropped (N)" control beside the fold''s when there is any. Folds history by default (foldCenteredHistory) with a control to show it all, lays out and routes the scene, and draws the now rule, trunk, waits, lanes, plates and task dots at page width with height following content. A head says its own done/total; a sub-workstream''s head says SUB-WORKSTREAM, and a parent head counts its subs ("1 SUB"). Reuses the toolbar, selection, hover, tooltips, keyboard and measureText; line width comes from each route''s pieces, uniform by default or with width="tasks" by the tasks a line carries (dots, head squares and dashes grow with the line; a planned trunk is a pale band with dashes down its middle); colours from tokens only.'
+    source_reference: &a1
+      provenance: manual
+      locations:
+        - file: src/components/BranchMapCentered.tsx
+          symbol: CenteredBranchMap
+    metadata: &a2
+      created_at: 2026-12-10T02:02:21.317Z
+      updated_at: 2026-12-10T02:02:21.317Z
+      version: 1
+  after:
+    id: 4c1c15cd-7db2-407a-9cdd-420c7ec6024b
+    path: application.applicationfunction.centered-branch-map-view
+    spec_node_id: application.applicationfunction
+    type: applicationfunction
+    layer_id: application
+    name: Centered Branch Map View
+    description: 'CenteredBranchMap in src/components/BranchMapCentered.tsx: BranchMap with layout="centered". Hides dropped work when asked (showDropped, defaultShowDropped default true, onShowDroppedChange; withoutDroppedWork before the fold) and shows a "Hide/Show dropped (N)" control beside the fold''s when there is any. Folds history by default (foldCenteredHistory) with a control to show it all, lays out and routes the scene, and draws the now rule, trunk, waits, lanes, plates and task dots at page width with height following content. Labels are drawn in the lines wrapCenteredNodeText gives, the ones the layout counted. A head says its own done/total; a head with waits draws "waits for …" in the wait tone on its own line under its label, and the line''s accessible name says so; a sub-workstream''s head says SUB-WORKSTREAM, and a parent head counts its subs ("1 SUB"). Reuses the toolbar, selection, hover, tooltips, keyboard and measureText; line width comes from each route''s pieces, uniform by default or with width="tasks" by the tasks a line carries (dots, head squares and dashes grow with the line; a planned trunk is a pale band with dashes down its middle); colours from tokens only.'
+    source_reference: *a1
+    metadata: *a2
+  timestamp: 2026-12-12T17:24:23.948Z
+  sequenceNumber: 6
+#
+- type: relationship-add
+  elementId: application.applicationfunction.centered-branch-map-view::depends-on::application.applicationfunction.centered-branch-map-text-wrapping
+  layerName: application
+  after:
+    source: application.applicationfunction.centered-branch-map-view
+    target: application.applicationfunction.centered-branch-map-text-wrapping
+    predicate: depends-on
+    layer: application
+    category: structural
+  timestamp: 2026-12-12T17:24:44.345Z
+  sequenceNumber: 7
+#
+- type: relationship-add
+  elementId: application.applicationfunction.centered-branch-map-placement::depends-on::application.applicationfunction.centered-branch-map-text-wrapping
+  layerName: application
+  after:
+    source: application.applicationfunction.centered-branch-map-placement
+    target: application.applicationfunction.centered-branch-map-text-wrapping
+    predicate: depends-on
+    layer: application
+    category: structural
+  timestamp: 2026-12-12T17:24:44.345Z
+  sequenceNumber: 8
+#

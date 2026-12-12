@@ -1023,6 +1023,11 @@
   layer: application
   category: structural
 - source: application.applicationfunction.centered-branch-map-placement
+  target: application.applicationfunction.centered-branch-map-text-wrapping
+  predicate: depends-on
+  layer: application
+  category: structural
+- source: application.applicationfunction.centered-branch-map-placement
   target: application.applicationservice.branch-map-layout
   predicate: realizes
   layer: application
@@ -1092,6 +1097,11 @@
   category: structural
 - source: application.applicationfunction.centered-branch-map-view
   target: application.applicationfunction.centered-branch-map-dropped-work
+  predicate: depends-on
+  layer: application
+  category: structural
+- source: application.applicationfunction.centered-branch-map-view
+  target: application.applicationfunction.centered-branch-map-text-wrapping
   predicate: depends-on
   layer: application
   category: structural
