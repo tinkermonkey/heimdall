@@ -4,6 +4,7 @@ import { Icon } from './Icon'
 import { SegmentedControl, type ChromeSurface } from './SegmentedControl'
 import { LayeredGraphContext, type LayeredGraphState } from '../hooks/useLayeredGraph'
 import { linkCategoryStyle } from '../utils/layered/emphasis'
+import { nodeClickSelection } from '../utils/layered/clickSelect'
 import { upperFirst } from '../utils/layered/labels'
 import type { PlaneLayoutMode, PredicateLabelMode } from '../utils/layered/types'
 import '../styles/utilities.css'
@@ -588,7 +589,7 @@ export interface BridgeNodeListProps extends React.HTMLAttributes<HTMLDivElement
 export const BridgeNodeList = React.forwardRef<HTMLDivElement, BridgeNodeListProps>(
   ({ graph, label: labelProp, limit = 6, emptyText: emptyTextProp, className, ...props }, ref) => {
     const g = useLayeredGraphProp(graph, 'BridgeNodeList')
-    const { index, filters, selectedId } = g
+    const { index, filters, selectedIds } = g
     const label = labelProp ?? `Bridge nodes · most cross-${index.layerNoun} links`
     const emptyText = emptyTextProp ?? `No cross-${index.layerNoun} links.`
     const bridges = useMemo(
@@ -604,7 +605,7 @@ export const BridgeNodeList = React.forwardRef<HTMLDivElement, BridgeNodeListPro
         {bridges.length === 0 && <li className="layered-list__empty">{emptyText}</li>}
         {bridges.map((n) => {
           const layer = index.layerById.get(n.layerId)!
-          const on = selectedId === n.id
+          const on = selectedIds.includes(n.id)
           return (
             <li key={n.id}>
               <button
@@ -612,7 +613,7 @@ export const BridgeNodeList = React.forwardRef<HTMLDivElement, BridgeNodeListPro
                 className={cx('layered-row', on && 'layered-row--on')}
                 aria-pressed={on}
                 aria-label={`${n.label}, ${layer.label} ${index.layerNoun}, ${n.crossDegree} cross-${index.layerNoun} links`}
-                onClick={() => g.select(n.id)}
+                onClick={(e) => g.setSelectedIds(nodeClickSelection(selectedIds, n.id, e.shiftKey))}
               >
                 <Dot color={layer.color} />
                 <span className="layered-row__name">{n.displayLabel}</span>

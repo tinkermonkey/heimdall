@@ -5,6 +5,7 @@ import { useControllable } from '../hooks/useControllable'
 import { useTweenChannels } from '../hooks/useTween'
 import { lineCurve, placeEdgeLabels, edgeLabelPriority, type EdgeLabelCandidate, type LabelBox } from '../utils/layered/edgeLabels'
 import { arrowHeadPoints, linkPredicateLabel, upperFirst } from '../utils/layered/labels'
+import { nodeClickSelection } from '../utils/layered/clickSelect'
 import { mixLayerPositions } from '../utils/layered/layout'
 import { reorder } from '../utils/layered/domOrder'
 import { batchLinks, pointsToPath, type BatchItem, type LinkBatch } from '../utils/layered/linkBatches'
@@ -42,7 +43,7 @@ import './LayerStack.css'
 
 /** Which direct manipulation the scene accepts. Every kind defaults to on. */
 export interface LayerStackInteractions {
-  /** Click a node to select it (again to clear), click the background to clear. */
+  /** Click a node to select it (again to clear), shift-click to add or remove it, click the background to clear. */
   select?: boolean
   /** Hovering a node shows its label and sets the graph's hovered node. */
   hover?: boolean
@@ -347,9 +348,13 @@ interface SceneElements {
   nodes: Map<string, Element>
   labels: Map<string, HTMLElement>
   titles: Map<string, HTMLElement>
-  drillColumn: Element | null
+  /** One drill-through column per selected node, by node id. */
+  drillColumns: Map<string, Element>
+  /** The rings, by `drillRingKey(nodeId, layerId)`. */
   drillRings: Map<string, Element>
 }
+
+const drillRingKey = (nodeId: string, layerId: string) => `${nodeId}\u0000${layerId}`
 
 function collectElements(root: HTMLElement): SceneElements | null {
   const group = (cls: string) => root.querySelector(`.${cls}`)
@@ -375,8 +380,8 @@ function collectElements(root: HTMLElement): SceneElements | null {
     nodes: byAttr('.layer-stack__node', 'data-node-id'),
     labels: byAttr<HTMLElement>('.layer-stack__label', 'data-node-id'),
     titles: byAttr<HTMLElement>('.layer-stack__title', 'data-layer-id'),
-    drillColumn: group('layer-stack__drill-column'),
-    drillRings: byAttr('.layer-stack__drill-ring', 'data-layer-id'),
+    drillColumns: byAttr('.layer-stack__drill-column', 'data-node-id'),
+    drillRings: new Map([...root.querySelectorAll('.layer-stack__drill-ring')].map((el) => [drillRingKey(el.getAttribute('data-node-id') ?? '', el.getAttribute('data-layer-id') ?? ''), el])),
   }
 }
 
@@ -495,7 +500,7 @@ export const LayerStack = React.forwardRef<LayerStackHandle, LayerStackProps>(
         : { ...graphOptions, nodes: nodes ?? EMPTY_NODES, edges: edges ?? EMPTY_EDGES, layering: layering ?? EMPTY_LAYERING },
     )
     const g = external ?? own
-    const { index, layout, filters, selectedId, hoveredId, focusedLayerId, planeLayout } = g
+    const { index, layout, filters, selectedId, selectedIds, hoveredId, focusedLayerId, planeLayout } = g
     const can = { ...ALL_INTERACTIONS, ...interactions }
     const nodeLabels: LayerStackNodeLabels = nodeLabelsProp ?? (g.nodeLabels !== false ? 'all' : 'reached')
 
@@ -1166,20 +1171,19 @@ export const LayerStack = React.forwardRef<LayerStackHandle, LayerStackProps>(
         }
       }
 
-      // Drill-through column for the selection.
-      const drill = (() => {
-        if (!selNode || !world.has(selNode.id) || visibleLayers.length < 2) return null
-        const w = world.get(selNode.id)!
+      // One drill-through column per selected node.
+      const drill = visibleLayers.length < 2 ? [] : selNodes.filter((n) => world.has(n.id)).map((n) => {
+        const w = world.get(n.id)!
         const ys = visibleLayers.map((l) => planeYOf(l.rank))
         const column = svgPoints([proj({ x: w.x, y: Math.max(...ys), z: w.z }), proj({ x: w.x, y: Math.min(...ys), z: w.z })])
         const rings = visibleLayers
-          .filter((l) => l.id !== selNode.layerId)
+          .filter((l) => l.id !== n.layerId)
           .map((l) => ({ id: l.id, points: svgPoints(ringPoints(w.x, planeYOf(l.rank), w.z, 14).map(proj)) }))
-        return { column, rings }
-      })()
+        return { id: n.id, column, rings }
+      })
 
       // Nodes, far first; the selection on top.
-      const nodeDraw = depthSort(visibleNodes, (n) => P.get(n.id)!.depth - (n.id === selectedId ? 1e6 : 0))
+      const nodeDraw = depthSort(visibleNodes, (n) => P.get(n.id)!.depth - (selectedSet.has(n.id) ? 1e6 : 0))
       return {
         P,
         world,
@@ -1199,7 +1203,9 @@ export const LayerStack = React.forwardRef<LayerStackHandle, LayerStackProps>(
       }
     }
     const projectRef = useRef(project)
-    const selNode = selectedId != null ? index.nodeById.get(selectedId) : undefined
+    const selNodes = selectedIds.map((id) => index.nodeById.get(id)).filter((n): n is NonNullable<typeof n> => n != null)
+    const selectedSet = new Set(selectedIds)
+    const selNode = selNodes[0]
     const scene = project()
     const planeOpacity = (layerId: string) => (focusedLayerId && layerId !== focusedLayerId ? 0.2 : 1)
 
@@ -1270,10 +1276,11 @@ export const LayerStack = React.forwardRef<LayerStackHandle, LayerStackProps>(
         setAttr(head, 'points', a.points ?? '')
         setStyle(head, 'display', a.points ? '' : 'none')
       }
-      if (s.drill && e.drillColumn) {
-        setAttr(e.drillColumn, 'points', s.drill.column)
-        for (const r of s.drill.rings) {
-          const ring = e.drillRings.get(r.id)
+      for (const d of s.drill) {
+        const column = e.drillColumns.get(d.id)
+        if (column) setAttr(column, 'points', d.column)
+        for (const r of d.rings) {
+          const ring = e.drillRings.get(drillRingKey(d.id, r.id))
           if (ring) setAttr(ring, 'points', r.points)
         }
       }
@@ -1362,9 +1369,10 @@ export const LayerStack = React.forwardRef<LayerStackHandle, LayerStackProps>(
     }
     /** The click that ends an orbit drag; keyboard activations (`detail` 0) are never swallowed. */
     const isDragClick = (e: React.MouseEvent) => suppressClick.current && e.detail !== 0
+    /** Click selects the node (again, alone, clears); shift-click adds it to the selection or removes it. */
     const toggleSelect = (e: React.MouseEvent, id: string) => {
       if (!can.select || isDragClick(e)) return
-      g.select(selectedId === id ? null : id)
+      g.setSelectedIds(nodeClickSelection(selectedIds, id, e.shiftKey))
     }
     const onBackgroundClick = (e: React.MouseEvent) => {
       if (!can.select || isDragClick(e)) return
@@ -1417,7 +1425,7 @@ export const LayerStack = React.forwardRef<LayerStackHandle, LayerStackProps>(
     }
     const label =
       ariaLabel ??
-      `${upperFirst(index.layerNoun)} stack: ${visibleLayers.length} ${index.layerNoun}s, ${visibleNodes.length} nodes, ${linkEm.length} links${selNode ? `; ${selNode.label} selected` : ''}`
+      `${upperFirst(index.layerNoun)} stack: ${visibleLayers.length} ${index.layerNoun}s, ${visibleNodes.length} nodes, ${linkEm.length} links${selNode ? `; ${selNodes.length > 1 ? `${selNodes.length} nodes selected, ${selNode.label} primary` : `${selNode.label} selected`}` : ''}`
 
     return (
       <div
@@ -1481,11 +1489,15 @@ export const LayerStack = React.forwardRef<LayerStackHandle, LayerStackProps>(
               ) : null,
             )}
           </g>
-          {scene.drill && (
+          {scene.drill.length > 0 && (
             <g className="layer-stack__drill">
-              <polyline className="layer-stack__drill-column" />
-              {scene.drill.rings.map((r) => (
-                <polyline key={r.id} className="layer-stack__drill-ring" data-layer-id={r.id} />
+              {scene.drill.map((d) => (
+                <g key={d.id} data-node-id={d.id}>
+                  <polyline className="layer-stack__drill-column" data-node-id={d.id} />
+                  {d.rings.map((r) => (
+                    <polyline key={r.id} className="layer-stack__drill-ring" data-node-id={d.id} data-layer-id={r.id} />
+                  ))}
+                </g>
               ))}
             </g>
           )}

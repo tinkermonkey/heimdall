@@ -8,6 +8,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
+- **Multi-select in the layered views (#417).** Shift-click adds a node to the selection, or removes it, in `LayerStack`, `HivePlot`, `AdjacencyMatrix` and `BridgeNodeList`; a plain click still selects one node. `LayerStack` draws a drill-through column per selected node, `AdjacencyMatrix` a crosshair per node, and `ReachInspector` an entry per selected node with a button to remove it. `useLayeredGraph` gains `reachBySelected`, each selected node's own reach beside the union in `reach`.
 - **`GraphCanvas`: the fullscreen button falls back to a maximized view where the Fullscreen API is missing (#464).** On iPhone Safari (no `requestFullscreen`, or `document.fullscreenEnabled` false) the button used to do nothing. It now fills the window with the canvas, or with the `fullscreenContainerRef` element, as a fixed full-viewport overlay above the page. The button or Escape leaves it, `isFullscreen` tracks it, and the fit on entry still runs. Where the API exists nothing changes.
 - **`extendBoundingBoxByRects` in `src/utils/graph.ts`.** Grows a bounding box to take in centre-anchored rectangles, as `extendBoundingBoxByCircles` does for circles.
 

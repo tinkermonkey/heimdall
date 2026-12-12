@@ -1719,7 +1719,7 @@ ux.librarycomponent.layer-stack:
   type: librarycomponent
   layer_id: ux
   name: LayerStack
-  description: "The layered graph as a 3D stack: one translucent plane per layer (with a grid and a clickable title showing node and link counts), nodes as layer-coloured discs sized by degree, intra-layer links on their plane and cross-layer links between planes."
+  description: "The layered graph as a 3D stack: one translucent plane per layer (with a grid and a clickable title showing node and link counts), nodes as layer-coloured discs sized by degree, intra-layer links on their plane and cross-layer links between planes. Click selects a node, shift-click adds or removes one, and each selected node gets its own drill-through column."
   attributes:
     type: display
     category: heimdall-graph
@@ -1887,7 +1887,7 @@ ux.librarycomponent.reach-inspector:
   type: librarycomponent
   layer_id: ux
   name: ReachInspector
-  description: "Inspector for the layered views' selection: the selected node's direct links split into cross-layer and intra-layer rows (direction, predicate, layer) and the nodes its reach followed, with hop and the node and predicate each came through; reads the enclosing LayeredGraphContext or a graph prop."
+  description: "Inspector for the layered views' selection: one entry per selected node (with a button to remove it from a multi-selection), each with the node's direct links split into cross-layer and intra-layer rows (direction, predicate, layer) and the nodes its own reach followed, with hop and the node and predicate each came through; reads the enclosing LayeredGraphContext or a graph prop."
   attributes:
     type: display
     category: heimdall-graph

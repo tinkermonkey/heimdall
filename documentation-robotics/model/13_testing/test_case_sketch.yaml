@@ -23056,24 +23056,6 @@ testing.testcasesketch.layer-stack-with-every-predicate-labelled-arrowheads-off-
     created_at: 2026-11-24T19:01:20.575Z
     updated_at: 2026-11-24T19:01:20.575Z
     version: 1
-testing.testcasesketch.layered-graph-chrome-a-multi-selection-reaches-the-union-and-the-inspector-shows-the-primary:
-  id: 7298767a-7808-498b-b342-89007a9d758c
-  path: testing.testcasesketch.layered-graph-chrome-a-multi-selection-reaches-the-union-and-the-inspector-shows-the-primary
-  spec_node_id: testing.testcasesketch
-  type: testcasesketch
-  layer_id: testing
-  name: Layered graph chrome > a multi-selection reaches the union, and the inspector shows the primary
-  attributes:
-    status: automated
-  source_reference:
-    provenance: extracted
-    locations:
-      - file: tests/layered-graph-chrome.spec.ts
-        symbol: Layered graph chrome > a multi-selection reaches the union, and the inspector shows the primary
-  metadata:
-    created_at: 2026-11-24T19:01:20.575Z
-    updated_at: 2026-11-24T19:01:20.575Z
-    version: 1
 testing.testcasesketch.layered-graph-chrome-bridge-node-list-selects-inspector-rows-navigate-and-clear:
   id: 45edcdbc-d858-47ae-906e-e9ed20013ac5
   path: testing.testcasesketch.layered-graph-chrome-bridge-node-list-selects-inspector-rows-navigate-and-clear
@@ -32628,4 +32610,148 @@ testing.testcasesketch.arch-row-lifts-each-arch-over-a-shared-stretch-to-its-own
   metadata:
     created_at: 2026-12-12T03:05:39.785Z
     updated_at: 2026-12-12T03:05:39.785Z
+    version: 1
+testing.testcasesketch.node-click-selection-a-click-on-the-only-selected-node-clears-on-one-of-several-it-keeps-just-that-7b8c2458:
+  id: b60bf097-1332-4fc7-800e-541bb6b00e02
+  path: testing.testcasesketch.node-click-selection-a-click-on-the-only-selected-node-clears-on-one-of-several-it-keeps-just-that-7b8c2458
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: nodeClickSelection > a click on the only selected node clears; on one of several it keeps just that node
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: src/utils/__tests__/clickSelect.test.ts
+        symbol: nodeClickSelection > a click on the only selected node clears; on one of several it keeps just that node
+  metadata:
+    created_at: 2026-12-12T02:56:56.074Z
+    updated_at: 2026-12-12T02:56:56.074Z
+    version: 1
+testing.testcasesketch.node-click-selection-a-click-selects-the-node-replacing-any-selection:
+  id: aa1998e3-5edf-490f-b9a9-b3e3cb9f86e5
+  path: testing.testcasesketch.node-click-selection-a-click-selects-the-node-replacing-any-selection
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: nodeClickSelection > a click selects the node, replacing any selection
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: src/utils/__tests__/clickSelect.test.ts
+        symbol: nodeClickSelection > a click selects the node, replacing any selection
+  metadata:
+    created_at: 2026-12-12T02:56:56.074Z
+    updated_at: 2026-12-12T02:56:56.074Z
+    version: 1
+testing.testcasesketch.node-click-selection-shift-click-adds-at-the-end-or-removes-a-selected-node:
+  id: e200a6f4-8228-4299-9993-43e99352112b
+  path: testing.testcasesketch.node-click-selection-shift-click-adds-at-the-end-or-removes-a-selected-node
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: nodeClickSelection > shift-click adds at the end, or removes a selected node
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: src/utils/__tests__/clickSelect.test.ts
+        symbol: nodeClickSelection > shift-click adds at the end, or removes a selected node
+  metadata:
+    created_at: 2026-12-12T02:56:56.075Z
+    updated_at: 2026-12-12T02:56:56.075Z
+    version: 1
+testing.testcasesketch.use-layered-graph-keeps-each-selected-nodes-own-reach-beside-the-union:
+  id: 8bb0d8d8-c186-4373-827d-49d9c24d0ec7
+  path: testing.testcasesketch.use-layered-graph-keeps-each-selected-nodes-own-reach-beside-the-union
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: useLayeredGraph > keeps each selected node's own reach beside the union
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: src/utils/__tests__/layered.test.ts
+        symbol: useLayeredGraph > keeps each selected node's own reach beside the union
+  metadata:
+    created_at: 2026-12-12T02:56:56.075Z
+    updated_at: 2026-12-12T02:56:56.075Z
+    version: 1
+testing.testcasesketch.adjacency-matrix-shift-click-on-a-header-adds-the-node-to-the-selection:
+  id: 9bf85557-8d6f-415b-ad59-ca3635d8ef9c
+  path: testing.testcasesketch.adjacency-matrix-shift-click-on-a-header-adds-the-node-to-the-selection
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: AdjacencyMatrix > shift-click on a header adds the node to the selection
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: tests/adjacency-matrix.spec.ts
+        symbol: AdjacencyMatrix > shift-click on a header adds the node to the selection
+  metadata:
+    created_at: 2026-12-12T02:56:56.075Z
+    updated_at: 2026-12-12T02:56:56.075Z
+    version: 1
+testing.testcasesketch.hive-plot-shift-click-adds-a-node-to-the-selection-and-removes-it-again:
+  id: cc760c72-2794-4a78-998f-f456ca310710
+  path: testing.testcasesketch.hive-plot-shift-click-adds-a-node-to-the-selection-and-removes-it-again
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: HivePlot > shift-click adds a node to the selection and removes it again
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: tests/hive-plot.spec.ts
+        symbol: HivePlot > shift-click adds a node to the selection and removes it again
+  metadata:
+    created_at: 2026-12-12T02:56:56.075Z
+    updated_at: 2026-12-12T02:56:56.075Z
+    version: 1
+testing.testcasesketch.layer-stack-shift-click-adds-a-node-to-the-selection-with-its-own-drill-through-column-and-removes-9efe0203:
+  id: b0814d37-6ca3-4f96-94bf-374f6e6c8699
+  path: testing.testcasesketch.layer-stack-shift-click-adds-a-node-to-the-selection-with-its-own-drill-through-column-and-removes-9efe0203
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: LayerStack > shift-click adds a node to the selection with its own drill-through column, and removes it again
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: tests/layer-stack.spec.ts
+        symbol: LayerStack > shift-click adds a node to the selection with its own drill-through column, and removes it again
+  metadata:
+    created_at: 2026-12-12T02:56:56.075Z
+    updated_at: 2026-12-12T02:56:56.075Z
+    version: 1
+testing.testcasesketch.layered-graph-chrome-a-multi-selection-reaches-the-union-and-the-inspector-has-an-entry-per-5813ffbb:
+  id: 382d347a-88e7-4aeb-81df-007c101cff52
+  path: testing.testcasesketch.layered-graph-chrome-a-multi-selection-reaches-the-union-and-the-inspector-has-an-entry-per-5813ffbb
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: Layered graph chrome > a multi-selection reaches the union, and the inspector has an entry per selected node
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: tests/layered-graph-chrome.spec.ts
+        symbol: Layered graph chrome > a multi-selection reaches the union, and the inspector has an entry per selected node
+  metadata:
+    created_at: 2026-12-12T02:56:56.075Z
+    updated_at: 2026-12-12T02:56:56.075Z
     version: 1

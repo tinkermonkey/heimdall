@@ -160,3 +160,16 @@ body:not(.dark-canvas) .reach-inspector__hop {
   font-family: var(--font-mono);
   font-size: 10.5px;
 }
+
+.reach-inspector__entry {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  min-width: 0;
+}
+
+.reach-inspector__entry + .reach-inspector__entry {
+  margin-top: 16px;
+  padding-top: 16px;
+  border-top: 1px solid rgb(var(--canvas-border));
+}

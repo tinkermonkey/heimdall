@@ -1,0 +1,411 @@
+- type: update
+  elementId: ux.librarycomponent.reach-inspector
+  layerName: ux
+  before:
+    id: 9e0d6027-5df1-4869-a111-72d2eafd9a3a
+    path: ux.librarycomponent.reach-inspector
+    spec_node_id: ux.librarycomponent
+    type: librarycomponent
+    layer_id: ux
+    name: ReachInspector
+    description: "Inspector for the layered views' selection: the selected node's direct links split into cross-layer and intra-layer rows (direction, predicate, layer) and the nodes its reach followed, with hop and the node and predicate each came through; reads the enclosing LayeredGraphContext or a graph prop."
+    attributes: &a1
+      type: display
+      category: heimdall-graph
+      label: ReachInspector
+    source_reference: &a2
+      provenance: extracted
+      locations:
+        - file: src/components/ReachInspector.tsx
+          symbol: ReachInspector
+    metadata: &a3
+      created_at: 2026-11-23T16:44:48.925Z
+      updated_at: 2026-11-23T16:44:48.925Z
+      version: 1
+  after:
+    id: 9e0d6027-5df1-4869-a111-72d2eafd9a3a
+    path: ux.librarycomponent.reach-inspector
+    spec_node_id: ux.librarycomponent
+    type: librarycomponent
+    layer_id: ux
+    name: ReachInspector
+    description: "Inspector for the layered views' selection: one entry per selected node (with a button to remove it from a multi-selection), each with the node's direct links split into cross-layer and intra-layer rows (direction, predicate, layer) and the nodes its own reach followed, with hop and the node and predicate each came through; reads the enclosing LayeredGraphContext or a graph prop."
+    attributes: *a1
+    source_reference: *a2
+    metadata: *a3
+  timestamp: 2026-12-12T02:54:44.119Z
+  sequenceNumber: 0
+#
+- type: update
+  elementId: ux.librarycomponent.layer-stack
+  layerName: ux
+  before:
+    id: f338b84d-c8c8-4d0d-9dfd-cbc8f6759d47
+    path: ux.librarycomponent.layer-stack
+    spec_node_id: ux.librarycomponent
+    type: librarycomponent
+    layer_id: ux
+    name: LayerStack
+    description: "The layered graph as a 3D stack: one translucent plane per layer (with a grid and a clickable title showing node and link counts), nodes as layer-coloured discs sized by degree, intra-layer links on their plane and cross-layer links between planes."
+    attributes: &a1
+      type: display
+      category: heimdall-graph
+      label: LayerStack
+    source_reference: &a2
+      provenance: extracted
+      locations:
+        - file: src/components/LayerStack.tsx
+          symbol: LayerStack
+    metadata: &a3
+      created_at: 2026-11-23T16:44:48.925Z
+      updated_at: 2026-11-23T16:44:48.925Z
+      version: 1
+  after:
+    id: f338b84d-c8c8-4d0d-9dfd-cbc8f6759d47
+    path: ux.librarycomponent.layer-stack
+    spec_node_id: ux.librarycomponent
+    type: librarycomponent
+    layer_id: ux
+    name: LayerStack
+    description: "The layered graph as a 3D stack: one translucent plane per layer (with a grid and a clickable title showing node and link counts), nodes as layer-coloured discs sized by degree, intra-layer links on their plane and cross-layer links between planes. Click selects a node, shift-click adds or removes one, and each selected node gets its own drill-through column."
+    attributes: *a1
+    source_reference: *a2
+    metadata: *a3
+  timestamp: 2026-12-12T02:54:44.131Z
+  sequenceNumber: 1
+#
+- type: update
+  elementId: ux.statepattern.layered-selection-and-reach
+  layerName: ux
+  before:
+    id: 43d252f2-ae69-42c6-a74e-f895de02955b
+    path: ux.statepattern.layered-selection-and-reach
+    spec_node_id: ux.statepattern
+    type: statepattern
+    layer_id: ux
+    name: Layered Selection and Reach
+    description: The layered views share one selection and its reach (followed across up to two layers, lit in the amber hop ramp), plus link-category filters, hidden and focused layers, predicate label mode and plane layout, held by useLayeredGraph and restorable from a snapshot.
+    source_reference: &a1
+      provenance: extracted
+      locations:
+        - file: src/hooks/useLayeredGraph.ts
+          symbol: useLayeredGraph
+    metadata: &a2
+      created_at: 2026-11-23T16:44:40.175Z
+      updated_at: 2026-11-23T16:44:40.175Z
+      version: 1
+  after:
+    id: 43d252f2-ae69-42c6-a74e-f895de02955b
+    path: ux.statepattern.layered-selection-and-reach
+    spec_node_id: ux.statepattern
+    type: statepattern
+    layer_id: ux
+    name: Layered Selection and Reach
+    description: The layered views share one selection, one node or several (shift-click adds or removes a node), and its reach (the union of each node's reach, each node's own reach kept in reachBySelected; followed across up to two layers, lit in the amber hop ramp), plus link-category filters, hidden and focused layers, predicate label mode and plane layout, held by useLayeredGraph and restorable from a snapshot.
+    source_reference: *a1
+    metadata: *a2
+  timestamp: 2026-12-12T02:54:44.143Z
+  sequenceNumber: 2
+#
+- type: add
+  elementId: application.applicationfunction.node-click-selection
+  layerName: application
+  after:
+    id: dd9d55f6-7cbc-4a7c-9f0e-7c837d951b20
+    path: application.applicationfunction.node-click-selection
+    spec_node_id: application.applicationfunction
+    type: applicationfunction
+    layer_id: application
+    name: Node Click Selection
+    description: "nodeClickSelection(): the selection a click on a node produces for every layered view. A plain click selects the node, or clears when it is the only selected node; shift-click adds the node at the end or removes it when selected."
+    source_reference:
+      provenance: manual
+      locations:
+        - file: src/utils/layered/clickSelect.ts
+          symbol: nodeClickSelection
+    metadata:
+      created_at: 2026-12-12T02:56:32.990Z
+      updated_at: 2026-12-12T02:56:32.990Z
+      version: 1
+  timestamp: 2026-12-12T02:56:33.014Z
+  sequenceNumber: 3
+#
+- type: add
+  elementId: testing.testcasesketch.node-click-selection-a-click-on-the-only-selected-node-clears-on-one-of-several-it-keeps-just-that-7b8c2458
+  layerName: testing
+  after:
+    id: b60bf097-1332-4fc7-800e-541bb6b00e02
+    path: testing.testcasesketch.node-click-selection-a-click-on-the-only-selected-node-clears-on-one-of-several-it-keeps-just-that-7b8c2458
+    spec_node_id: testing.testcasesketch
+    type: testcasesketch
+    layer_id: testing
+    name: nodeClickSelection > a click on the only selected node clears; on one of several it keeps just that node
+    attributes:
+      status: automated
+    source_reference:
+      provenance: extracted
+      locations:
+        - file: src/utils/__tests__/clickSelect.test.ts
+          symbol: nodeClickSelection > a click on the only selected node clears; on one of several it keeps just that node
+    metadata:
+      created_at: 2026-12-12T02:56:56.074Z
+      updated_at: 2026-12-12T02:56:56.074Z
+      version: 1
+  timestamp: 2026-12-12T02:56:56.095Z
+  sequenceNumber: 4
+#
+- type: add
+  elementId: testing.testcasesketch.node-click-selection-a-click-selects-the-node-replacing-any-selection
+  layerName: testing
+  after:
+    id: aa1998e3-5edf-490f-b9a9-b3e3cb9f86e5
+    path: testing.testcasesketch.node-click-selection-a-click-selects-the-node-replacing-any-selection
+    spec_node_id: testing.testcasesketch
+    type: testcasesketch
+    layer_id: testing
+    name: nodeClickSelection > a click selects the node, replacing any selection
+    attributes:
+      status: automated
+    source_reference:
+      provenance: extracted
+      locations:
+        - file: src/utils/__tests__/clickSelect.test.ts
+          symbol: nodeClickSelection > a click selects the node, replacing any selection
+    metadata:
+      created_at: 2026-12-12T02:56:56.074Z
+      updated_at: 2026-12-12T02:56:56.074Z
+      version: 1
+  timestamp: 2026-12-12T02:56:56.095Z
+  sequenceNumber: 5
+#
+- type: add
+  elementId: testing.testcasesketch.node-click-selection-shift-click-adds-at-the-end-or-removes-a-selected-node
+  layerName: testing
+  after:
+    id: e200a6f4-8228-4299-9993-43e99352112b
+    path: testing.testcasesketch.node-click-selection-shift-click-adds-at-the-end-or-removes-a-selected-node
+    spec_node_id: testing.testcasesketch
+    type: testcasesketch
+    layer_id: testing
+    name: nodeClickSelection > shift-click adds at the end, or removes a selected node
+    attributes:
+      status: automated
+    source_reference:
+      provenance: extracted
+      locations:
+        - file: src/utils/__tests__/clickSelect.test.ts
+          symbol: nodeClickSelection > shift-click adds at the end, or removes a selected node
+    metadata:
+      created_at: 2026-12-12T02:56:56.075Z
+      updated_at: 2026-12-12T02:56:56.075Z
+      version: 1
+  timestamp: 2026-12-12T02:56:56.095Z
+  sequenceNumber: 6
+#
+- type: add
+  elementId: testing.testcasesketch.use-layered-graph-keeps-each-selected-nodes-own-reach-beside-the-union
+  layerName: testing
+  after:
+    id: 8bb0d8d8-c186-4373-827d-49d9c24d0ec7
+    path: testing.testcasesketch.use-layered-graph-keeps-each-selected-nodes-own-reach-beside-the-union
+    spec_node_id: testing.testcasesketch
+    type: testcasesketch
+    layer_id: testing
+    name: useLayeredGraph > keeps each selected node's own reach beside the union
+    attributes:
+      status: automated
+    source_reference:
+      provenance: extracted
+      locations:
+        - file: src/utils/__tests__/layered.test.ts
+          symbol: useLayeredGraph > keeps each selected node's own reach beside the union
+    metadata:
+      created_at: 2026-12-12T02:56:56.075Z
+      updated_at: 2026-12-12T02:56:56.075Z
+      version: 1
+  timestamp: 2026-12-12T02:56:56.095Z
+  sequenceNumber: 7
+#
+- type: add
+  elementId: testing.testcasesketch.adjacency-matrix-shift-click-on-a-header-adds-the-node-to-the-selection
+  layerName: testing
+  after:
+    id: 9bf85557-8d6f-415b-ad59-ca3635d8ef9c
+    path: testing.testcasesketch.adjacency-matrix-shift-click-on-a-header-adds-the-node-to-the-selection
+    spec_node_id: testing.testcasesketch
+    type: testcasesketch
+    layer_id: testing
+    name: AdjacencyMatrix > shift-click on a header adds the node to the selection
+    attributes:
+      status: automated
+    source_reference:
+      provenance: extracted
+      locations:
+        - file: tests/adjacency-matrix.spec.ts
+          symbol: AdjacencyMatrix > shift-click on a header adds the node to the selection
+    metadata:
+      created_at: 2026-12-12T02:56:56.075Z
+      updated_at: 2026-12-12T02:56:56.075Z
+      version: 1
+  timestamp: 2026-12-12T02:56:56.095Z
+  sequenceNumber: 8
+#
+- type: add
+  elementId: testing.testcasesketch.hive-plot-shift-click-adds-a-node-to-the-selection-and-removes-it-again
+  layerName: testing
+  after:
+    id: cc760c72-2794-4a78-998f-f456ca310710
+    path: testing.testcasesketch.hive-plot-shift-click-adds-a-node-to-the-selection-and-removes-it-again
+    spec_node_id: testing.testcasesketch
+    type: testcasesketch
+    layer_id: testing
+    name: HivePlot > shift-click adds a node to the selection and removes it again
+    attributes:
+      status: automated
+    source_reference:
+      provenance: extracted
+      locations:
+        - file: tests/hive-plot.spec.ts
+          symbol: HivePlot > shift-click adds a node to the selection and removes it again
+    metadata:
+      created_at: 2026-12-12T02:56:56.075Z
+      updated_at: 2026-12-12T02:56:56.075Z
+      version: 1
+  timestamp: 2026-12-12T02:56:56.095Z
+  sequenceNumber: 9
+#
+- type: add
+  elementId: testing.testcasesketch.layer-stack-shift-click-adds-a-node-to-the-selection-with-its-own-drill-through-column-and-removes-9efe0203
+  layerName: testing
+  after:
+    id: b0814d37-6ca3-4f96-94bf-374f6e6c8699
+    path: testing.testcasesketch.layer-stack-shift-click-adds-a-node-to-the-selection-with-its-own-drill-through-column-and-removes-9efe0203
+    spec_node_id: testing.testcasesketch
+    type: testcasesketch
+    layer_id: testing
+    name: LayerStack > shift-click adds a node to the selection with its own drill-through column, and removes it again
+    attributes:
+      status: automated
+    source_reference:
+      provenance: extracted
+      locations:
+        - file: tests/layer-stack.spec.ts
+          symbol: LayerStack > shift-click adds a node to the selection with its own drill-through column, and removes it again
+    metadata:
+      created_at: 2026-12-12T02:56:56.075Z
+      updated_at: 2026-12-12T02:56:56.075Z
+      version: 1
+  timestamp: 2026-12-12T02:56:56.095Z
+  sequenceNumber: 10
+#
+- type: add
+  elementId: testing.testcasesketch.layered-graph-chrome-a-multi-selection-reaches-the-union-and-the-inspector-has-an-entry-per-5813ffbb
+  layerName: testing
+  after:
+    id: 382d347a-88e7-4aeb-81df-007c101cff52
+    path: testing.testcasesketch.layered-graph-chrome-a-multi-selection-reaches-the-union-and-the-inspector-has-an-entry-per-5813ffbb
+    spec_node_id: testing.testcasesketch
+    type: testcasesketch
+    layer_id: testing
+    name: Layered graph chrome > a multi-selection reaches the union, and the inspector has an entry per selected node
+    attributes:
+      status: automated
+    source_reference:
+      provenance: extracted
+      locations:
+        - file: tests/layered-graph-chrome.spec.ts
+          symbol: Layered graph chrome > a multi-selection reaches the union, and the inspector has an entry per selected node
+    metadata:
+      created_at: 2026-12-12T02:56:56.075Z
+      updated_at: 2026-12-12T02:56:56.075Z
+      version: 1
+  timestamp: 2026-12-12T02:56:56.095Z
+  sequenceNumber: 11
+#
+- type: relationship-add
+  elementId: testing.testcasesketch.node-click-selection-a-click-on-the-only-selected-node-clears-on-one-of-several-it-keeps-just-that-7b8c2458::tests::application.applicationfunction.node-click-selection
+  layerName: testing
+  after:
+    source: testing.testcasesketch.node-click-selection-a-click-on-the-only-selected-node-clears-on-one-of-several-it-keeps-just-that-7b8c2458
+    target: application.applicationfunction.node-click-selection
+    predicate: tests
+    layer: testing
+    targetLayer: application
+    category: structural
+  timestamp: 2026-12-12T02:56:56.095Z
+  sequenceNumber: 12
+#
+- type: relationship-add
+  elementId: testing.testcasesketch.node-click-selection-a-click-selects-the-node-replacing-any-selection::tests::application.applicationfunction.node-click-selection
+  layerName: testing
+  after:
+    source: testing.testcasesketch.node-click-selection-a-click-selects-the-node-replacing-any-selection
+    target: application.applicationfunction.node-click-selection
+    predicate: tests
+    layer: testing
+    targetLayer: application
+    category: structural
+  timestamp: 2026-12-12T02:56:56.095Z
+  sequenceNumber: 13
+#
+- type: relationship-add
+  elementId: testing.testcasesketch.node-click-selection-shift-click-adds-at-the-end-or-removes-a-selected-node::tests::application.applicationfunction.node-click-selection
+  layerName: testing
+  after:
+    source: testing.testcasesketch.node-click-selection-shift-click-adds-at-the-end-or-removes-a-selected-node
+    target: application.applicationfunction.node-click-selection
+    predicate: tests
+    layer: testing
+    targetLayer: application
+    category: structural
+  timestamp: 2026-12-12T02:56:56.095Z
+  sequenceNumber: 14
+#
+- type: relationship-add
+  elementId: testing.testcasesketch.use-layered-graph-keeps-each-selected-nodes-own-reach-beside-the-union::tests::application.applicationfunction.layered-graph-state
+  layerName: testing
+  after:
+    source: testing.testcasesketch.use-layered-graph-keeps-each-selected-nodes-own-reach-beside-the-union
+    target: application.applicationfunction.layered-graph-state
+    predicate: tests
+    layer: testing
+    targetLayer: application
+    category: structural
+  timestamp: 2026-12-12T02:56:56.095Z
+  sequenceNumber: 15
+#
+- type: delete
+  elementId: testing.testcasesketch.layered-graph-chrome-a-multi-selection-reaches-the-union-and-the-inspector-shows-the-primary
+  layerName: testing
+  before:
+    id: 7298767a-7808-498b-b342-89007a9d758c
+    path: testing.testcasesketch.layered-graph-chrome-a-multi-selection-reaches-the-union-and-the-inspector-shows-the-primary
+    spec_node_id: testing.testcasesketch
+    type: testcasesketch
+    layer_id: testing
+    name: Layered graph chrome > a multi-selection reaches the union, and the inspector shows the primary
+    attributes:
+      status: automated
+    source_reference:
+      provenance: extracted
+      locations:
+        - file: tests/layered-graph-chrome.spec.ts
+          symbol: Layered graph chrome > a multi-selection reaches the union, and the inspector shows the primary
+    metadata:
+      created_at: 2026-11-24T19:01:20.575Z
+      updated_at: 2026-11-24T19:01:20.575Z
+      version: 1
+  timestamp: 2026-12-12T02:57:03.312Z
+  sequenceNumber: 16
+#
+- type: relationship-delete
+  elementId: testing.testcoveragetarget.layered-graph-chrome::composes::testing.testcasesketch.layered-graph-chrome-a-multi-selection-reaches-the-union-and-the-inspector-shows-the-primary
+  layerName: testing
+  before:
+    source: testing.testcoveragetarget.layered-graph-chrome
+    target: testing.testcasesketch.layered-graph-chrome-a-multi-selection-reaches-the-union-and-the-inspector-shows-the-primary
+    predicate: composes
+    layer: testing
+  timestamp: 2026-12-12T02:57:03.326Z
+  sequenceNumber: 17
+#

@@ -1,0 +1,52 @@
+- type: relationship-add
+  elementId: testing.testcasesketch.adjacency-matrix-shift-click-on-a-header-adds-the-node-to-the-selection::tests::ux.librarycomponent.adjacency-matrix
+  layerName: testing
+  after:
+    source: testing.testcasesketch.adjacency-matrix-shift-click-on-a-header-adds-the-node-to-the-selection
+    target: ux.librarycomponent.adjacency-matrix
+    predicate: tests
+    layer: testing
+    targetLayer: ux
+    category: structural
+  timestamp: 2026-12-12T03:07:23.030Z
+  sequenceNumber: 0
+#
+- type: relationship-add
+  elementId: testing.testcasesketch.hive-plot-shift-click-adds-a-node-to-the-selection-and-removes-it-again::tests::ux.librarycomponent.hive-plot
+  layerName: testing
+  after:
+    source: testing.testcasesketch.hive-plot-shift-click-adds-a-node-to-the-selection-and-removes-it-again
+    target: ux.librarycomponent.hive-plot
+    predicate: tests
+    layer: testing
+    targetLayer: ux
+    category: structural
+  timestamp: 2026-12-12T03:07:23.030Z
+  sequenceNumber: 1
+#
+- type: relationship-add
+  elementId: testing.testcasesketch.layer-stack-shift-click-adds-a-node-to-the-selection-with-its-own-drill-through-column-and-removes-9efe0203::tests::ux.librarycomponent.layer-stack
+  layerName: testing
+  after:
+    source: testing.testcasesketch.layer-stack-shift-click-adds-a-node-to-the-selection-with-its-own-drill-through-column-and-removes-9efe0203
+    target: ux.librarycomponent.layer-stack
+    predicate: tests
+    layer: testing
+    targetLayer: ux
+    category: structural
+  timestamp: 2026-12-12T03:07:23.030Z
+  sequenceNumber: 2
+#
+- type: relationship-add
+  elementId: testing.testcasesketch.layered-graph-chrome-a-multi-selection-reaches-the-union-and-the-inspector-has-an-entry-per-5813ffbb::tests::ux.librarycomponent.reach-inspector
+  layerName: testing
+  after:
+    source: testing.testcasesketch.layered-graph-chrome-a-multi-selection-reaches-the-union-and-the-inspector-has-an-entry-per-5813ffbb
+    target: ux.librarycomponent.reach-inspector
+    predicate: tests
+    layer: testing
+    targetLayer: ux
+    category: structural
+  timestamp: 2026-12-12T03:07:23.030Z
+  sequenceNumber: 3
+#

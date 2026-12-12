@@ -146,6 +146,16 @@ describe('ReachInspector', () => {
           return createElement(LayeredGraphContext.Provider, { value: g }, createElement(ReachInspector))
         }),
       )
+    const multi = renderToStaticMarkup(
+      createElement(() => {
+        const g = useLayeredGraph({ nodes: drSpecNodes, edges: drSpecEdges, layering, layout: false, selectedIds: ['application.applicationcomponent', 'business.businessprocess'] })
+        return createElement(LayeredGraphContext.Provider, { value: g }, createElement(ReachInspector))
+      }),
+    )
+    expect(multi).toContain('2 selected')
+    expect(multi.match(/reach-inspector__title/g)).toHaveLength(2)
+    expect(multi).toContain('Remove ApplicationComponent from selection')
+    expect(multi).toContain('Remove BusinessProcess from selection')
     expect(page(null)).toContain('No node selected.')
     expect(page('application.applicationcomponent')).toContain('ApplicationComponent')
   })

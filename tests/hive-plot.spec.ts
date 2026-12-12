@@ -78,6 +78,18 @@ test.describe('HivePlot', () => {
     }
   })
 
+  test('shift-click adds a node to the selection and removes it again', async ({ page }) => {
+    await open(page)
+    await page.getByRole('button', { name: 'BusinessProcess, Business layer' }).click()
+    await page.getByRole('button', { name: 'BusinessInteraction, Business layer' }).click({ modifiers: ['Shift'] })
+    await expect(status(page)).toContainText('selected business.businessprocess')
+    await expect(page.getByRole('button', { name: 'BusinessProcess, Business layer, selected' })).toBeVisible()
+    await expect(page.getByRole('button', { name: 'BusinessInteraction, Business layer, selected' })).toBeVisible()
+    await page.getByRole('button', { name: 'BusinessInteraction, Business layer, selected' }).click({ modifiers: ['Shift'] })
+    await expect(page.getByRole('button', { name: 'BusinessInteraction, Business layer' })).toBeVisible()
+    await expect(page.getByRole('button', { name: 'BusinessProcess, Business layer, selected' })).toBeVisible()
+  })
+
   test('click selects, clicking again and Escape clear', async ({ page }) => {
     await open(page)
     const node = page.getByRole('button', { name: 'BusinessProcess, Business layer' })

@@ -75,6 +75,16 @@ test.describe('AdjacencyMatrix', () => {
     await expect(page.getByTestId('adjacency-matrix-selection')).toHaveText('no selection')
   })
 
+  test('shift-click on a header adds the node to the selection', async ({ page }) => {
+    await open(page)
+    await page.getByRole('button', { name: 'BusinessProcess, Business layer' }).click()
+    await page.getByRole('button', { name: 'BusinessInteraction, Business layer' }).click({ modifiers: ['Shift'] })
+    await expect(page.getByTestId('adjacency-matrix-selection')).toContainText('selected business.businessprocess')
+    await expect(page.getByRole('button', { name: 'BusinessProcess, Business layer, selected' })).toBeVisible()
+    await expect(page.getByRole('button', { name: 'BusinessInteraction, Business layer, selected' })).toBeVisible()
+    await expect(page.locator('.adjacency-matrix__band--selected')).toHaveCount(2)
+  })
+
   test('cell click selects the link source', async ({ page }) => {
     await open(page)
     await page.locator('.adjacency-matrix__cell').first().click()

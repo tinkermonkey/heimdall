@@ -4,6 +4,7 @@ import type { GraphEdge, GraphNodeData } from './GraphCanvas'
 import { GraphEdgeInspector } from './GraphEdgeInspector'
 import { Icon } from './Icon'
 import { LayeredGraphContext, useLayeredGraph, type LayeredGraphState, type UseLayeredGraphOptions } from '../hooks/useLayeredGraph'
+import { nodeClickSelection } from '../utils/layered/clickSelect'
 import { orderAcrossLayers, type NodeOrder } from '../utils/layered/layout'
 import { linkPredicateLabel, upperFirst } from '../utils/layered/labels'
 import { isLinkVisible } from '../utils/layered/filters'
@@ -156,7 +157,7 @@ export const AdjacencyMatrix = React.forwardRef<HTMLDivElement, AdjacencyMatrixP
         : { ...graphOptions, nodes: nodes ?? EMPTY_NODES, edges: edges ?? EMPTY_EDGES, layering: layering ?? EMPTY_LAYERING },
     )
     const g = external ?? own
-    const { index, filters, reach, layout, selectedId, linkEmphasis } = g
+    const { index, filters, reach, layout, selectedIds, linkEmphasis } = g
     const [hover, setHover] = useState<{ row: string; col: string } | null>(null)
 
     const effectiveOrder = order ?? (layout ? 'coupled-x' : 'degree')
@@ -234,7 +235,7 @@ export const AdjacencyMatrix = React.forwardRef<HTMLDivElement, AdjacencyMatrixP
       if (em.hop !== null) return em.followed ? 'adjacency-matrix__label--followed' : 'adjacency-matrix__label--reached'
       return reach.originId ? 'adjacency-matrix__label--dim' : ''
     }
-    const selIndex = selectedId != null ? at.get(selectedId) : undefined
+    const selIndexes = selectedIds.map((id) => at.get(id)).filter((i): i is number => i !== undefined)
     const selectedCell = selectedLinkId ? cells.find((cell) => cell.links.some((l) => l.id === selectedLinkId)) : undefined
     // The hovered cell's row and column, if both are still drawn (a filter may have hidden them since).
     const hoverRow = hover ? at.get(hover.row) : undefined
@@ -413,12 +414,12 @@ export const AdjacencyMatrix = React.forwardRef<HTMLDivElement, AdjacencyMatrixP
 
     const bands = (
       <>
-        {selIndex !== undefined && (
-          <g className="adjacency-matrix__band adjacency-matrix__band--selected">
+        {selIndexes.map((selIndex) => (
+          <g key={selIndex} className="adjacency-matrix__band adjacency-matrix__band--selected">
             <rect x={LW} y={TH + selIndex * cs} width={n * cs} height={cs} />
             <rect x={LW + selIndex * cs} y={TH} width={cs} height={n * cs} />
           </g>
-        )}
+        ))}
         {hoverRow !== undefined && hoverCol !== undefined && (
           <g className="adjacency-matrix__band adjacency-matrix__band--hover">
             <rect x={LW} y={TH + hoverRow * cs} width={n * cs} height={cs} />
@@ -432,7 +433,7 @@ export const AdjacencyMatrix = React.forwardRef<HTMLDivElement, AdjacencyMatrixP
       const node = index.nodeById.get(id)!
       const layer = index.layerById.get(node.layerId)!
       const cls = ['adjacency-matrix__label', nodeLabelClass(node)].filter(Boolean).join(' ')
-      const select = () => g.select(selectedId === id ? null : id)
+      const select = (additive = false) => g.setSelectedIds(nodeClickSelection(selectedIds, id, additive))
       return { node, layer, cls, select }
     }
     const rowHeader = (id: string, i: number) => {
@@ -446,9 +447,9 @@ export const AdjacencyMatrix = React.forwardRef<HTMLDivElement, AdjacencyMatrixP
             data-row={virtual ? i : undefined}
             role="button"
             tabIndex={0}
-            aria-label={`${node.label}, ${layer.label} ${index.layerNoun}${selectedId === id ? ', selected' : ''}`}
-            onClick={select}
-            onKeyDown={(e) => activateOnKey(e, select)}
+            aria-label={`${node.label}, ${layer.label} ${index.layerNoun}${selectedIds.includes(id) ? ', selected' : ''}`}
+            onClick={(e) => select(e.shiftKey)}
+            onKeyDown={(e) => activateOnKey(e, () => select(e.shiftKey))}
             onFocus={virtual ? () => setFocusedRowId(id) : undefined}
             onBlur={virtual ? () => setFocusedRowId(null) : undefined}
           >
@@ -467,7 +468,7 @@ export const AdjacencyMatrix = React.forwardRef<HTMLDivElement, AdjacencyMatrixP
       return {
         strip: <rect x={LW + i * cs + 1} y={TH - 6} width={cs - 2} height={3} style={{ fill: layer.color }} />,
         label: (
-          <g className="adjacency-matrix__header" data-col={virtual ? i : undefined} aria-hidden="true" onClick={select}>
+          <g className="adjacency-matrix__header" data-col={virtual ? i : undefined} aria-hidden="true" onClick={(e) => select(e.shiftKey)}>
             <text
               className={cls}
               transform={`translate(${LW + i * cs + cs * 0.65} ${TH - 10}) rotate(-60)`}

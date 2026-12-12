@@ -10,6 +10,7 @@ export {
   layerPairNodeIds,
 } from './filters'
 export { computeReach, reachPath } from './reach'
+export { nodeClickSelection } from './clickSelect'
 export {
   linkEmphasis,
   nodeEmphasis,

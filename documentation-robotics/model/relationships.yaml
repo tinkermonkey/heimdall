@@ -4358,6 +4358,12 @@
   layer: testing
   targetLayer: ux
   category: structural
+- source: testing.testcasesketch.adjacency-matrix-shift-click-on-a-header-adds-the-node-to-the-selection
+  target: ux.librarycomponent.adjacency-matrix
+  predicate: tests
+  layer: testing
+  targetLayer: ux
+  category: structural
 - source: testing.testcasesketch.adjacency-matrix-symmetric-clicking-a-cell-holding-both-directions-selects-its-drawn-link-source
   target: ux.librarycomponent.adjacency-matrix
   predicate: tests
@@ -6465,6 +6471,12 @@
   targetLayer: ux
   category: structural
 - source: testing.testcasesketch.hive-plot-nodes-without-an-axis-are-not-drawn-with-a-dev-warning
+  target: ux.librarycomponent.hive-plot
+  predicate: tests
+  layer: testing
+  targetLayer: ux
+  category: structural
+- source: testing.testcasesketch.hive-plot-shift-click-adds-a-node-to-the-selection-and-removes-it-again
   target: ux.librarycomponent.hive-plot
   predicate: tests
   layer: testing
@@ -8779,6 +8791,12 @@
   layer: testing
   targetLayer: ux
   category: structural
+- source: testing.testcasesketch.layer-stack-shift-click-adds-a-node-to-the-selection-with-its-own-drill-through-column-and-removes-9efe0203
+  target: ux.librarycomponent.layer-stack
+  predicate: tests
+  layer: testing
+  targetLayer: ux
+  category: structural
 - source: testing.testcasesketch.layer-stack-switching-focus-straight-to-another-layer-eases-the-planes-from-where-they-are
   target: ux.librarycomponent.layer-stack
   predicate: tests
@@ -8829,6 +8847,12 @@
   category: structural
 - source: testing.testcasesketch.layer-stack-with-every-predicate-labelled-arrowheads-off-the-reach-are-batched-too
   target: ux.librarycomponent.layer-stack
+  predicate: tests
+  layer: testing
+  targetLayer: ux
+  category: structural
+- source: testing.testcasesketch.layered-graph-chrome-a-multi-selection-reaches-the-union-and-the-inspector-has-an-entry-per-5813ffbb
+  target: ux.librarycomponent.reach-inspector
   predicate: tests
   layer: testing
   targetLayer: ux
@@ -9213,6 +9237,24 @@
   category: structural
 - source: testing.testcasesketch.next-pane-rail-mark-index-moves-one-mark-with-the-arrow-keys-and-stops-at-the-ends
   target: application.applicationfunction.pane-rail-marks
+  predicate: tests
+  layer: testing
+  targetLayer: application
+  category: structural
+- source: testing.testcasesketch.node-click-selection-a-click-on-the-only-selected-node-clears-on-one-of-several-it-keeps-just-that-7b8c2458
+  target: application.applicationfunction.node-click-selection
+  predicate: tests
+  layer: testing
+  targetLayer: application
+  category: structural
+- source: testing.testcasesketch.node-click-selection-a-click-selects-the-node-replacing-any-selection
+  target: application.applicationfunction.node-click-selection
+  predicate: tests
+  layer: testing
+  targetLayer: application
+  category: structural
+- source: testing.testcasesketch.node-click-selection-shift-click-adds-at-the-end-or-removes-a-selected-node
+  target: application.applicationfunction.node-click-selection
   predicate: tests
   layer: testing
   targetLayer: application
@@ -10466,6 +10508,12 @@
   targetLayer: application
   category: structural
 - source: testing.testcasesketch.use-layered-graph-drops-a-selection-that-is-not-in-the-graph-and-uses-defaults-when-uncontrolled
+  target: application.applicationfunction.layered-graph-state
+  predicate: tests
+  layer: testing
+  targetLayer: application
+  category: structural
+- source: testing.testcasesketch.use-layered-graph-keeps-each-selected-nodes-own-reach-beside-the-union
   target: application.applicationfunction.layered-graph-state
   predicate: tests
   layer: testing
@@ -18697,11 +18745,6 @@
   predicate: covers
   layer: testing
   targetLayer: ux
-  category: structural
-- source: testing.testcoveragetarget.layered-graph-chrome
-  target: testing.testcasesketch.layered-graph-chrome-a-multi-selection-reaches-the-union-and-the-inspector-shows-the-primary
-  predicate: composes
-  layer: testing
   category: structural
 - source: testing.testcoveragetarget.layered-graph-chrome
   target: testing.testcasesketch.layered-graph-chrome-bridge-node-list-selects-inspector-rows-navigate-and-clear

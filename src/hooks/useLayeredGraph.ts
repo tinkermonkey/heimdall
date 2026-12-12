@@ -65,8 +65,8 @@ export interface UseLayeredGraphOptions {
   onSelect?: (id: string | null) => void
   /**
    * Multi-select (controlled): every selected node instance, primary first. Takes precedence over
-   * `selectedId`. Reach is the union of each node's reach. The views select one node on click; a
-   * multi-selection comes from `setSelectedIds` / `toggleSelected` (or this prop) for now.
+   * `selectedId`. Reach is the union of each node's reach. Shift-click in the views adds a node or
+   * removes it; `setSelectedIds` / `toggleSelected` and this prop do the same from code.
    */
   selectedIds?: readonly string[]
   defaultSelectedIds?: readonly string[]
@@ -112,6 +112,8 @@ export interface LayeredGraphState {
   layoutPending: boolean
   /** The selection's reach at the current `follow`. */
   reach: ReachResult
+  /** Each selected node's own reach (the union in `reach` is every one of them), by node id. One entry with a single selection. */
+  reachBySelected: ReadonlyMap<string, ReachResult>
   /** The hovered node's direct links only (follow 0), for cheap hover previews. */
   hoverReach: ReachResult
   pairNodeIds: ReadonlySet<string>
@@ -278,6 +280,12 @@ export function useLayeredGraph(options: UseLayeredGraphOptions): LayeredGraphSt
     () => computeReach(index, selectedIds.length > 1 ? selectedIds : selectedId, { follow, followCategories: stableFollowCategories, filters }),
     [index, selectedIds, selectedId, follow, stableFollowCategories, filters],
   )
+  const reachBySelected = useMemo(() => {
+    const out = new Map<string, ReachResult>()
+    if (selectedIds.length === 1) out.set(selectedIds[0], reach)
+    else for (const id of selectedIds) out.set(id, computeReach(index, id, { follow, followCategories: stableFollowCategories, filters }))
+    return out
+  }, [index, selectedIds, reach, follow, stableFollowCategories, filters])
   const hoverReach = useMemo(() => computeReach(index, hoveredId, { follow: 0, filters }), [index, hoveredId, filters])
   const pairNodeIds = useMemo(() => layerPairNodeIds(index, filters.layerPair), [index, filters.layerPair])
 
@@ -372,7 +380,7 @@ export function useLayeredGraph(options: UseLayeredGraphOptions): LayeredGraphSt
   )
 
   return {
-    index, layout, layoutPending, reach, hoverReach, pairNodeIds,
+    index, layout, layoutPending, reach, reachBySelected, hoverReach, pairNodeIds,
     selectedId, selectedIds, hoveredId, follow, filters, predicateLabels, focusedLayerId, planeLayout, nodeLabels,
     select, setSelectedIds, toggleSelected, hover, setFollow, setFilters: setFiltersAction, toggleCategory, togglePredicate, toggleLayer,
     setShowIntra, setLayerPair, setPredicateLabels, focusLayer, setPlaneLayout, setNodeLabels,
