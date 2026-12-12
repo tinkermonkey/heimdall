@@ -144,4 +144,48 @@ test.describe('integration: fullscreen button without the Fullscreen API (#464)'
     await expect(enterBtn).toBeVisible()
     expect(await fills()).toBe(false)
   })
+
+  test('Escape closes a modal over the maximized view first, then leaves the maximized view (#541)', async ({
+    page,
+  }) => {
+    await page.goto('/?example=fullscreen-container-ref')
+    await page.waitForLoadState('networkidle')
+
+    const enterBtn = page.locator('[aria-label="Fullscreen"]')
+    const exitBtn = page.locator('[aria-label="Exit fullscreen"]')
+    const modal = page.getByTestId('over-graph-modal')
+
+    await enterBtn.click()
+    await expect(exitBtn).toBeVisible()
+    await page.getByTestId('open-modal').click()
+    await expect(modal).toBeVisible()
+
+    await page.keyboard.press('Escape')
+    await expect(modal).toBeHidden()
+    await expect(exitBtn).toBeVisible()
+
+    await page.keyboard.press('Escape')
+    await expect(enterBtn).toBeVisible()
+  })
+
+  test('Escape closes a node popover before it leaves the maximized view (#541)', async ({ page }) => {
+    await page.goto('/?example=fullscreen-container-ref')
+    await page.waitForLoadState('networkidle')
+
+    const enterBtn = page.locator('[aria-label="Fullscreen"]')
+    const exitBtn = page.locator('[aria-label="Exit fullscreen"]')
+    const popover = page.getByTestId('node-popover-content')
+
+    await enterBtn.click()
+    await expect(exitBtn).toBeVisible()
+    await page.locator('[data-testid="graph-node-c"]').click()
+    await expect(popover).toBeVisible()
+
+    await page.keyboard.press('Escape')
+    await expect(popover).toBeHidden()
+    await expect(exitBtn).toBeVisible()
+
+    await page.keyboard.press('Escape')
+    await expect(enterBtn).toBeVisible()
+  })
 })

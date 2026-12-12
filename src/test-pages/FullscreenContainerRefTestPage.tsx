@@ -1,5 +1,5 @@
 import { useRef, useState } from 'react'
-import { GraphCanvas, type GraphNodeData, type GraphEdgeData } from '../index'
+import { GraphCanvas, Modal, type GraphNodeData, type GraphEdgeData } from '../index'
 
 const NODES: GraphNodeData[] = [
   { id: 'a', label: 'Alpha', kind: 'C', domainColor: 'life' },
@@ -40,6 +40,7 @@ export default function FullscreenContainerRefTestPage() {
   const wrapperRef = useRef<HTMLDivElement>(null)
   const omitRef = new URLSearchParams(window.location.search).get('omitRef') === '1'
   const [controlStripGrown, setControlStripGrown] = useState(false)
+  const [modalOpen, setModalOpen] = useState(false)
 
   return (
     <div
@@ -55,12 +56,16 @@ export default function FullscreenContainerRefTestPage() {
         <button type="button" data-testid="grow-control-strip" onClick={() => setControlStripGrown(v => !v)}>
           {controlStripGrown ? 'shrink control strip' : 'grow control strip'}
         </button>
+        <button type="button" data-testid="open-modal" onClick={() => setModalOpen(true)}>
+          open modal
+        </button>
       </div>
       <div style={{ flex: 1, minHeight: 0, position: 'relative' }}>
         <GraphCanvas
           nodes={NODES}
           edges={EDGES}
           fullscreenContainerRef={omitRef ? undefined : wrapperRef}
+          nodePopover={(node) => <div data-testid="node-popover-content">{node.label}</div>}
           style={{ width: '100%', height: '100%' }}
         />
         <div
@@ -70,6 +75,9 @@ export default function FullscreenContainerRefTestPage() {
           detail drawer
         </div>
       </div>
+      <Modal isOpen={modalOpen} onClose={() => setModalOpen(false)} title="Over the graph" data-testid="over-graph-modal">
+        A dialog opened over the graph. Escape closes it before the maximized view.
+      </Modal>
     </div>
   )
 }
