@@ -14,6 +14,7 @@ import {
   computeFitViewport,
   edgeAccessibleName,
   extendBoundingBoxByCircles,
+  extendBoundingBoxByRects,
   edgeLabelSize,
   findClearLabelPosition,
   edgeLabelRequest,
@@ -1744,7 +1745,11 @@ export const GraphCanvas = React.forwardRef<HTMLDivElement, GraphCanvasProps>(
     // — kept in sync by the fullscreenchange listener below rather than just set inside
     // toggleFullscreen, so Esc and any other exit path (not just GraphToolbar's own button) update
     // it too.
-    const [isFullscreen, setIsFullscreen] = useState(false);
+    const [nativeFullscreen, setIsFullscreen] = useState(false);
+    // Where the element Fullscreen API is missing (iPhone Safari) the button maximizes the target
+    // over the page instead: fixed, full viewport. Escape or the same button leaves it.
+    const [maximized, setMaximized] = useState(false);
+    const isFullscreen = nativeFullscreen || maximized;
     // Set by the fullscreenchange listener the instant fullscreen is entered, consumed by the
     // containerSize-driven effect further down once the container's real post-transition
     // dimensions actually land (see that effect's own comment for why it can't just fit
@@ -2836,8 +2841,51 @@ export const GraphCanvas = React.forwardRef<HTMLDivElement, GraphCanvasProps>(
       };
     }, [fullscreenContainerRef]);
 
+    // The maximized fallback: pins the target over the page while `maximized`, restoring its own
+    // inline styles after, and leaves on Escape. Entry arms the same fit-on-enter as native
+    // fullscreen; the resize it causes lands through containerSize.
+    useEffect(() => {
+      if (!maximized) return;
+      const target = fullscreenContainerRef?.current ?? containerRef.current;
+      if (!target) return;
+      const saved = target.getAttribute("style");
+      Object.assign(target.style, {
+        position: "fixed",
+        inset: "0",
+        width: "100vw",
+        height: "100dvh",
+        zIndex: "2147483000",
+      });
+      target.setAttribute("data-graph-maximized", "");
+      pendingFullscreenFitRef.current = true;
+      const timeout = setTimeout(() => {
+        pendingFullscreenFitRef.current = false;
+      }, 500);
+      const onKey = (e: KeyboardEvent) => {
+        if (e.key === "Escape") setMaximized(false);
+      };
+      document.addEventListener("keydown", onKey);
+      return () => {
+        clearTimeout(timeout);
+        document.removeEventListener("keydown", onKey);
+        target.removeAttribute("data-graph-maximized");
+        if (saved === null) target.removeAttribute("style");
+        else target.setAttribute("style", saved);
+        pendingFullscreenFitRef.current = false;
+      };
+    }, [maximized, fullscreenContainerRef]);
+
     const toggleFullscreen = useCallback(() => {
       const target = fullscreenContainerRef?.current ?? containerRef.current;
+      if (maximized) {
+        setMaximized(false);
+        return;
+      }
+      if (!target) return;
+      if (typeof target.requestFullscreen !== "function" || document.fullscreenEnabled === false) {
+        setMaximized(true);
+        return;
+      }
       // Both calls return a Promise that rejects if the platform refuses (no permissions-policy
       // grant, target detached/mid-unmount, an ancestor is inside a restrictive iframe, ...) —
       // reachable in practice specifically because fullscreenContainerRef makes the target
@@ -2852,14 +2900,14 @@ export const GraphCanvas = React.forwardRef<HTMLDivElement, GraphCanvasProps>(
           console.warn("GraphCanvas: exitFullscreen() was rejected", err);
         });
       } else {
-        target?.requestFullscreen?.()?.catch((err: unknown) => {
+        target.requestFullscreen()?.catch((err: unknown) => {
           console.warn(
             "GraphCanvas: requestFullscreen() was rejected for the fullscreenContainerRef (or default root) target",
             err,
           );
         });
       }
-    }, [fullscreenContainerRef]);
+    }, [fullscreenContainerRef, maximized]);
 
     // layout="layer-lanes": lane positions and bands from the measured node sizes. Synchronous
     // (no engine run): it is cheap, and recomputes only when the index, layout, hidden layers,
@@ -2991,6 +3039,16 @@ export const GraphCanvas = React.forwardRef<HTMLDivElement, GraphCanvasProps>(
       return circles;
     }, [showClusterBoundaries, clusterBoundaries, showHierarchyRings, ringGeometry]);
 
+    // The boxes of the edge labels drawn at rest (a "no-room" label is hidden, so it is left out),
+    // written where the labels are placed (further down) and read by the fit paths, so
+    // fitView and zoomToFit() frame the labels as well as the nodes (#520).
+    const fitLabelBoxesRef = useRef<Array<{ x: number; y: number; width: number; height: number }>>([]);
+    const withFitDecorations = useCallback(
+      (bbox: BoundingBox): BoundingBox =>
+        extendBoundingBoxByRects(extendBoundingBoxByCircles(bbox, renderedDecorationCircles), fitLabelBoxesRef.current),
+      [renderedDecorationCircles],
+    );
+
     // Auto-center (or fit) the node bounding box once positions and dims are ready.
     // Runs once — re-centering on later prop changes would fight user pan/zoom.
     useEffect(() => {
@@ -3033,7 +3091,7 @@ export const GraphCanvas = React.forwardRef<HTMLDivElement, GraphCanvasProps>(
         afterProgrammaticMove(restore.silent ? null : { kind: "imperative" });
       } else if (fitView) {
         const fit = computeFitViewport(
-          extendBoundingBoxByCircles(bbox, renderedDecorationCircles),
+          withFitDecorations(bbox),
           containerSize.width,
           containerSize.height,
           fitPadding,
@@ -3068,7 +3126,7 @@ export const GraphCanvas = React.forwardRef<HTMLDivElement, GraphCanvasProps>(
       fitPadding,
       computeBoundingBox,
       computedLayout,
-      renderedDecorationCircles,
+      withFitDecorations,
       lanesLayoutPending,
     ]);
 
@@ -3236,7 +3294,10 @@ export const GraphCanvas = React.forwardRef<HTMLDivElement, GraphCanvasProps>(
           // Fresh `boundaries`, not renderedDecorationCircles (still last render's); galaxy has
           // no hierarchy rings.
           const fit = computeFitViewport(
-            showClusterBoundaries ? extendBoundingBoxByCircles(bbox, boundaries.values()) : bbox,
+            extendBoundingBoxByRects(
+              showClusterBoundaries ? extendBoundingBoxByCircles(bbox, boundaries.values()) : bbox,
+              fitLabelBoxesRef.current,
+            ),
             containerSize.width,
             containerSize.height,
             fitPadding,
@@ -3270,7 +3331,7 @@ export const GraphCanvas = React.forwardRef<HTMLDivElement, GraphCanvasProps>(
         const bbox = computeBoundingBox();
         if (!bbox || !containerSize) return;
         const fit = computeFitViewport(
-          extendBoundingBoxByCircles(bbox, renderedDecorationCircles),
+          withFitDecorations(bbox),
           containerSize.width,
           containerSize.height,
           padding ?? fitPadding,
@@ -3283,7 +3344,7 @@ export const GraphCanvas = React.forwardRef<HTMLDivElement, GraphCanvasProps>(
       },
       [
         computeBoundingBox,
-        renderedDecorationCircles,
+        withFitDecorations,
         containerSize,
         fitPadding,
         minZoom,
@@ -4020,8 +4081,15 @@ export const GraphCanvas = React.forwardRef<HTMLDivElement, GraphCanvasProps>(
     const restingLabelPlacement = useMemo(() => {
       const placed = placeLabelSet(restingLabelKey, restingPlacementRef.current, nodeDragging, { markNoRoom: true });
       restingPlacementRef.current = placed;
+      const boxes: Array<{ x: number; y: number; width: number; height: number }> = [];
+      for (const p of placed.values()) {
+        if (p.state || !p.label) continue;
+        const size = edgeLabelSize(p.label, edgeLabelMaxWidth);
+        boxes.push({ x: p.labelPos.x, y: p.labelPos.y, width: size.width, height: size.height });
+      }
+      fitLabelBoxesRef.current = boxes;
       return placed;
-    }, [restingLabelKey, nodeDragging, placeLabelSet]);
+    }, [restingLabelKey, nodeDragging, placeLabelSet, edgeLabelMaxWidth]);
 
     // The labels focus reveals, placed together against the drawn resting labels, which stay put:
     // a revealed label may overlap a resting one, but never moves it.

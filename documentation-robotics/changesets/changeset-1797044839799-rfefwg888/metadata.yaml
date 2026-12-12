@@ -1,0 +1,10 @@
+id: changeset-1797044839799-rfefwg888
+name: multi-select-test-links-417
+description: Link the four shift-click Playwright test sketches to the components they test (#417), so none is an orphan.
+created: 2026-12-12T03:07:19.817Z
+modified: 2026-12-12T03:08:19.948Z
+status: committed
+baseSnapshot: v2:sha256:5db9caf252b4b9c5ae065916f01bd9db90432d1de6a2a3179e57f85ce5961d26
+origin:
+  kind: plan
+purpose: plan

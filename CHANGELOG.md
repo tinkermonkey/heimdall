@@ -9,10 +9,14 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Added
 
 - **Multi-select in the layered views (#417).** Shift-click adds a node to the selection, or removes it, in `LayerStack`, `HivePlot`, `AdjacencyMatrix` and `BridgeNodeList`; a plain click still selects one node. `LayerStack` draws a drill-through column per selected node, `AdjacencyMatrix` a crosshair per node, and `ReachInspector` an entry per selected node with a button to remove it. `useLayeredGraph` gains `reachBySelected`, each selected node's own reach beside the union in `reach`.
+- **`GraphCanvas`: the fullscreen button falls back to a maximized view where the Fullscreen API is missing (#464).** On iPhone Safari (no `requestFullscreen`, or `document.fullscreenEnabled` false) the button used to do nothing. It now fills the window with the canvas, or with the `fullscreenContainerRef` element, as a fixed full-viewport overlay above the page. The button or Escape leaves it, `isFullscreen` tracks it, and the fit on entry still runs. Where the API exists nothing changes.
+- **`extendBoundingBoxByRects` in `src/utils/graph.ts`.** Grows a bounding box to take in centre-anchored rectangles, as `extendBoundingBoxByCircles` does for circles.
+
 - **AppTitle: a `mark` prop for an app's own logo (#467).** A `ReactNode` drawn in the 28 px mark slot in place of the amber mark, collapsed or not; an `img` or `svg` child fills the slot. An app no longer needs a CSS override to swap the logo. `ShellLayout` and `Sidebar` pass it through `appTitle`.
 
 ### Fixed
 
+- **`GraphCanvas`: `fitView` and `zoomToFit()` frame the edge labels, not only the nodes (#520).** A label placed outside the outermost nodes could end at the viewport edge or past it after a fit. The fit now includes the boxes of the labels drawn at rest, as it does the decoration circles; a label hidden for lack of room doesn't count.
 - **ShellLayout: the canvas is the containing block for absolutely positioned page content (#488).** `.shell-layout__canvas` is now `position: relative`, so an absolutely positioned element in a page scrolls with the canvas instead of escaping to the initial containing block and scrolling the whole document under the shell.
 - **Escape closes only the topmost overlay (#472).** `Modal`, `ConfirmDialog` and `Drawer` share one stack, ordered by when they opened. A Modal or Drawer opened from inside a Drawer used to close both on one Escape press; now the inner one closes and the outer keeps its state.
 - **ConfirmDialog passes remaining props to Modal (#473).** `data-testid`, `className`, `aria-*` and other div attributes now reach the dialog element, as they do on `Modal`.

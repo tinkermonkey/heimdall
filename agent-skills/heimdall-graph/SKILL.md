@@ -37,7 +37,7 @@ The edge data type is declared as `GraphEdge` in `GraphCanvas.tsx` but exported 
 | `onBackgroundClick` | `() => void` | — | Click on empty canvas, not after a pan drag. Clear selection here |
 | `renderNode` | `(node, selected, hierarchy?, props?) => ReactNode` | — | Custom node content. See [Custom node renderers](#custom-node-renderers) |
 | `renderEdge` | `(edge, geometry: EdgeGeometry) => ReactNode` | — | Custom SVG for an edge. See [Custom edge renderers](#custom-edge-renderers) |
-| `fitView` | `boolean` | `false` | Fit the whole graph in view on first layout, including any cluster boundaries and hierarchy rings shown |
+| `fitView` | `boolean` | `false` | Fit the whole graph in view on first layout, including any cluster boundaries, hierarchy rings and edge labels shown |
 | `fitPadding` | `number` | `40` | Padding (px) around the fitted bounding box |
 | `centerOnSelect` | `boolean` | `false` | Pan (keeping zoom) to center `selectedNodeId` when it changes. Use when selection can come from outside the canvas |
 | `minZoom` | `number` | `0.05` | Lower zoom bound |
@@ -46,7 +46,7 @@ The edge data type is declared as `GraphEdge` in `GraphCanvas.tsx` but exported 
 | `onNodeDragEnd` | `(nodeId, position: { x, y }) => void` | — | Fires after a real drag (past a 3 px threshold), not a click |
 | `showToolbar` | `boolean` | `true` | Built-in zoom / fit / lock / fullscreen toolbar |
 | `toolbarPosition` | `GraphToolbarPosition` | `'bottom-right'` | Any corner or edge center |
-| `fullscreenContainerRef` | `RefObject<HTMLElement \| null>` | — | Ancestor to fullscreen instead of the canvas root. Must contain the canvas |
+| `fullscreenContainerRef` | `RefObject<HTMLElement \| null>` | — | Ancestor to fullscreen instead of the canvas root. Must contain the canvas. Without the Fullscreen API (iPhone Safari) the button maximizes it over the page instead |
 | `onLayoutStateChange` | `(state: GraphLayoutState) => void` | — | `'computing'` while an engine layout runs, `'simulating'` while galaxy live simulation moves nodes, `'idle'` otherwise. Fires on changes only; also on the root as `data-layout-state`. An inline callback is fine |
 | `showLayoutIndicator` | `boolean` | `true` | "Laying out…" status chip (`role="status"`) while computing or simulating for longer than 150 ms. Top-right, or bottom-right when the toolbar is along the top. Set `false` to show your own |
 | `...divProps` | | | Remaining props spread onto the root `<div>` (after the canvas's own handlers) |
