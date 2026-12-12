@@ -28,7 +28,7 @@ test.describe('AppTitle mark prop and positioned ShellLayout canvas', () => {
   })
 
   test('the shell sidebar title uses the mark prop too', async ({ page }) => {
-    await expect(page.locator('.shell-layout .sidebar .app-title__mark--custom, .shell-layout .app-title__mark--custom').first()).toBeVisible()
+    await expect(page.locator('.shell-layout .app-title__mark--custom').first()).toBeVisible()
   })
 
   test('absolutely positioned page content stays inside the canvas', async ({ page }) => {
