@@ -203,7 +203,7 @@ Cell-grid placement with axis-parallel edge routes that never cross a node or sh
 - With `isPageNode`, a page's views fan out to its right in the same row. `isNavigationRoute` edges are routed last, around everything else.
 - `nodeMargin` has no effect.
 - Pass `showAllRelations` when `isStructuralEdge` is set: routing every edge is the point of this layout, and non-structural edges are otherwise hidden until hovered.
-- Limits (proof of concept): best on sparse, mostly-tree graphs of 15-60 nodes. No edge bundling or incremental routing; trunk sharing (`busTreeEdges`) is available from `orthogonalLayout()` only.
+- Limits (proof of concept): best on sparse, mostly-tree graphs of 15-60 nodes. No incremental routing. A hub whose node side would carry more than four edge ends of one direction (graphs of up to 150 edges) draws them as one trunk into one port, with one arrowhead; `orthogonalLayout()` reports the shared edges in `groups`, and `hubBuses: false` turns it off. Other edge bundling, and parent-to-children trunk sharing (`busTreeEdges`), are available from `orthogonalLayout()` only.
 
 #### `compound`
 

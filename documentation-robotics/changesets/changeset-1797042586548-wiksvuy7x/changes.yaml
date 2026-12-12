@@ -1,0 +1,245 @@
+- type: add
+  elementId: application.applicationfunction.orthogonal-hub-bus-declaration
+  layerName: application
+  after:
+    id: 8fc0c8ad-840d-4bf3-9eb7-d3a98f7f369a
+    path: application.applicationfunction.orthogonal-hub-bus-declaration
+    spec_node_id: application.applicationfunction
+    type: applicationfunction
+    layer_id: application
+    name: Orthogonal Hub Bus Declaration
+    description: "declareHubBuses(): after the lattice router has drawn a graph, finds every (node, side, direction) with more than BUS_PORT_LIMIT (4) edge ends and declares those edges one bus group, with the hub node recorded per group. orthogonalLayout then routes the graph again with the groups: the members end on the hub's single shared port and follow one trunk, which vision item 5 allows and the layout loop's segment-overlap check exempts. A drawing no side of which crowds is not routed again, so it is unchanged. Lattice router only; the channel router does not declare hub buses (PR for issue #443)."
+    source_reference:
+      provenance: manual
+      locations:
+        - file: src/utils/orthogonalBus.ts
+          symbol: declareHubBuses
+    metadata:
+      created_at: 2026-12-12T02:29:51.378Z
+      updated_at: 2026-12-12T02:29:51.378Z
+      version: 1
+  timestamp: 2026-12-12T02:29:51.387Z
+  sequenceNumber: 0
+#
+- type: relationship-add
+  elementId: application.applicationfunction.orthogonal-hub-bus-declaration::realizes::application.applicationservice.graph-layout-engine-service
+  layerName: application
+  after:
+    source: application.applicationfunction.orthogonal-hub-bus-declaration
+    target: application.applicationservice.graph-layout-engine-service
+    predicate: realizes
+    layer: application
+    category: structural
+  timestamp: 2026-12-12T02:29:51.387Z
+  sequenceNumber: 1
+#
+- type: relationship-add
+  elementId: application.applicationfunction.orthogonal-hub-bus-declaration::accesses::application.dataobject.node-position-map
+  layerName: application
+  after:
+    source: application.applicationfunction.orthogonal-hub-bus-declaration
+    target: application.dataobject.node-position-map
+    predicate: accesses
+    layer: application
+    category: structural
+  timestamp: 2026-12-12T02:29:51.387Z
+  sequenceNumber: 2
+#
+- type: relationship-add
+  elementId: application.applicationcomponent.heimdall-ui-library-module::assigned-to::application.applicationfunction.orthogonal-hub-bus-declaration
+  layerName: application
+  after:
+    source: application.applicationcomponent.heimdall-ui-library-module
+    target: application.applicationfunction.orthogonal-hub-bus-declaration
+    predicate: assigned-to
+    layer: application
+    category: structural
+  timestamp: 2026-12-12T02:29:51.387Z
+  sequenceNumber: 3
+#
+- type: relationship-add
+  elementId: application.applicationfunction.orthogonal-layout-algorithm::depends-on::application.applicationfunction.orthogonal-hub-bus-declaration
+  layerName: application
+  after:
+    source: application.applicationfunction.orthogonal-layout-algorithm
+    target: application.applicationfunction.orthogonal-hub-bus-declaration
+    predicate: depends-on
+    layer: application
+    category: structural
+  timestamp: 2026-12-12T02:29:51.387Z
+  sequenceNumber: 4
+#
+- type: update
+  elementId: data-model.schemadefinition.orthogonal-layout-options
+  layerName: data-model
+  before:
+    id: ebbd6888-6c07-4048-83be-61e5e213006e
+    path: data-model.schemadefinition.orthogonal-layout-options
+    spec_node_id: data-model.schemadefinition
+    type: schemadefinition
+    layer_id: data-model
+    name: OrthogonalLayoutOptions
+    description: "Tuning for orthogonalLayout: clearance, laneSpacing, lanes, bendPenalty, crossingPenalty, componentGap, orderingSweeps, isPageNode, busTreeEdges, scope (auto, cold, sketch)."
+    attributes: &a1
+      title: OrthogonalLayoutOptions
+      type: object
+    source_reference: &a2
+      provenance: extracted
+      locations:
+        - file: src/utils/orthogonalLayout.ts
+          symbol: OrthogonalLayoutOptions
+    metadata: &a3
+      created_at: 2026-11-23T16:44:40.174Z
+      updated_at: 2026-11-23T16:44:40.174Z
+      version: 1
+  after:
+    id: ebbd6888-6c07-4048-83be-61e5e213006e
+    path: data-model.schemadefinition.orthogonal-layout-options
+    spec_node_id: data-model.schemadefinition
+    type: schemadefinition
+    layer_id: data-model
+    name: OrthogonalLayoutOptions
+    description: "Tuning for orthogonalLayout: clearance, laneSpacing, lanes, bendPenalty, crossingPenalty, componentGap, orderingSweeps, isPageNode, busTreeEdges, hubBuses (declare a bus group for a hub's crowded node side; default true), scope (auto, cold, sketch) and refine."
+    attributes: *a1
+    source_reference: *a2
+    metadata: *a3
+  timestamp: 2026-12-12T02:30:00.199Z
+  sequenceNumber: 5
+#
+- type: update
+  elementId: data-model.schemadefinition.orthogonal-layout-result
+  layerName: data-model
+  before:
+    id: 175a0c5e-b44a-4e47-9906-bb00e0b9af75
+    path: data-model.schemadefinition.orthogonal-layout-result
+    spec_node_id: data-model.schemadefinition
+    type: schemadefinition
+    layer_id: data-model
+    name: OrthogonalLayoutResult
+    description: "Return shape of orthogonalLayout: positions, routes (one polyline per input edge, box boundary to box boundary), groups, cell pitch, origin and stats."
+    attributes: &a1
+      title: OrthogonalLayoutResult
+      type: object
+    source_reference: &a2
+      provenance: extracted
+      locations:
+        - file: src/utils/orthogonalLayout.ts
+          symbol: OrthogonalLayoutResult
+    metadata: &a3
+      created_at: 2026-11-23T16:44:40.174Z
+      updated_at: 2026-11-23T16:44:40.174Z
+      version: 1
+  after:
+    id: 175a0c5e-b44a-4e47-9906-bb00e0b9af75
+    path: data-model.schemadefinition.orthogonal-layout-result
+    spec_node_id: data-model.schemadefinition
+    type: schemadefinition
+    layer_id: data-model
+    name: OrthogonalLayoutResult
+    description: "Return shape of orthogonalLayout: positions, routes (one polyline per input edge, box boundary to box boundary), groups (the bus group per edge: tree buses and hub buses), cell pitch, origin and stats."
+    attributes: *a1
+    source_reference: *a2
+    metadata: *a3
+  timestamp: 2026-12-12T02:30:00.215Z
+  sequenceNumber: 6
+#
+- type: update
+  elementId: data-model.schemadefinition.orthogonal-layout-stats
+  layerName: data-model
+  before:
+    id: 429ea216-1d20-4e50-9678-951b5942bd79
+    path: data-model.schemadefinition.orthogonal-layout-stats
+    spec_node_id: data-model.schemadefinition
+    type: schemadefinition
+    layer_id: data-model
+    name: OrthogonalLayoutStats
+    description: 'Diagnostics returned with an orthogonal layout, including router: "lattice" (exact, graphs up to 150 edges) or "channel" (orthogonalChannelRouter, larger graphs), plus fallback and pitch counts.'
+    attributes: &a1
+      title: OrthogonalLayoutStats
+      type: object
+    source_reference: &a2
+      provenance: extracted
+      locations:
+        - file: src/utils/orthogonalLayout.ts
+          symbol: OrthogonalLayoutStats
+    metadata: &a3
+      created_at: 2026-11-23T16:44:40.174Z
+      updated_at: 2026-11-23T16:44:40.174Z
+      version: 1
+  after:
+    id: 429ea216-1d20-4e50-9678-951b5942bd79
+    path: data-model.schemadefinition.orthogonal-layout-stats
+    spec_node_id: data-model.schemadefinition
+    type: schemadefinition
+    layer_id: data-model
+    name: OrthogonalLayoutStats
+    description: 'Diagnostics returned with an orthogonal layout, including router: "lattice" (exact, graphs up to 150 edges) or "channel" (orthogonalChannelRouter, larger graphs), plus fallback and pitch counts, and busEdges (edges in a declared bus group, tree or hub).'
+    attributes: *a1
+    source_reference: *a2
+    metadata: *a3
+  timestamp: 2026-12-12T02:30:00.225Z
+  sequenceNumber: 7
+#
+- type: update
+  elementId: application.applicationfunction.orthogonal-layout-algorithm
+  layerName: application
+  before:
+    id: f447ebeb-34b0-44a5-b6fb-0e2bb5877f58
+    path: application.applicationfunction.orthogonal-layout-algorithm
+    spec_node_id: application.applicationfunction
+    type: applicationfunction
+    layer_id: application
+    name: Orthogonal Layout Algorithm
+    description: "orthogonalLayout(): places nodes on a grid with barycentric ordering sweeps and routes every edge as a right-angle polyline from box boundary to box boundary, with the exact lattice router up to 150 edges and the channel router beyond; supports pinned nodes, sketch scope and bus trees."
+    source_reference: &a1
+      provenance: extracted
+      locations:
+        - file: src/utils/orthogonalLayout.ts
+          symbol: orthogonalLayout
+    metadata: &a2
+      created_at: 2026-11-23T16:44:40.173Z
+      updated_at: 2026-11-23T16:44:40.173Z
+      version: 1
+  after:
+    id: f447ebeb-34b0-44a5-b6fb-0e2bb5877f58
+    path: application.applicationfunction.orthogonal-layout-algorithm
+    spec_node_id: application.applicationfunction
+    type: applicationfunction
+    layer_id: application
+    name: Orthogonal Layout Algorithm
+    description: "orthogonalLayout(): places nodes on a grid with barycentric ordering sweeps and routes every edge as a right-angle polyline from box boundary to box boundary, with the exact lattice router up to 150 edges and the channel router beyond; supports pinned nodes, sketch scope and bus trees. With the lattice router, a drawing in which a node side ends more than four edges of one direction is routed again with those edges declared one bus group per side (hubBuses, orthogonalBus.ts), each group ending on the hub's one shared port; the groups are returned in `groups` (PR for issue #443)."
+    source_reference: *a1
+    metadata: *a2
+  timestamp: 2026-12-12T02:30:00.231Z
+  sequenceNumber: 8
+#
+- type: update
+  elementId: product.softwarecapability.orthogonal-graph-layout
+  layerName: product
+  before:
+    id: 7c0c4903-6319-4cfe-9e2e-204732eac9ff
+    path: product.softwarecapability.orthogonal-graph-layout
+    spec_node_id: product.softwarecapability
+    type: softwarecapability
+    layer_id: product
+    name: Orthogonal Graph Layout
+    description: 'Shipped capability: grid-snapped layout with right-angle edge routes (orthogonalLayout, layout="orthogonal"): a lattice router for graphs up to 150 edges and a channel router for larger ones, so no route passes through a node.'
+    attributes: &a1
+      status: delivered
+    metadata: &a2
+      created_at: 2026-11-23T16:44:40.171Z
+      updated_at: 2026-11-23T16:44:40.171Z
+      version: 1
+  after:
+    id: 7c0c4903-6319-4cfe-9e2e-204732eac9ff
+    path: product.softwarecapability.orthogonal-graph-layout
+    spec_node_id: product.softwarecapability
+    type: softwarecapability
+    layer_id: product
+    name: Orthogonal Graph Layout
+    description: 'Shipped capability: grid-snapped layout with right-angle edge routes (orthogonalLayout, layout="orthogonal"): a lattice router for graphs up to 150 edges and a channel router for larger ones, so no route passes through a node. A hub whose node side would carry more than four edge ends of one direction draws them as one shared trunk into one port, declared as a bus group.'
+    attributes: *a1
+    metadata: *a2
+  timestamp: 2026-12-12T02:30:00.238Z
+  sequenceNumber: 9
+#

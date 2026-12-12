@@ -23,6 +23,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - **Escape closes only the topmost overlay (#472).** `Modal`, `ConfirmDialog` and `Drawer` share one stack, ordered by when they opened. A Modal or Drawer opened from inside a Drawer used to close both on one Escape press; now the inner one closes and the outer keeps its state.
 - **ConfirmDialog passes remaining props to Modal (#473).** `data-testid`, `className`, `aria-*` and other div attributes now reach the dialog element, as they do on `Modal`.
 
+### Changed
+
+- **`orthogonalLayout` draws a crowded hub as one trunk (#443).** When the lattice router (graphs of up to 150 edges) leaves a node side with more than four edge ends of one direction, those edges are routed again as one declared bus group: they end on the side's one shared port, with one arrowhead, and follow a shared trunk. A hub is the common case. A drawing no side of which crowds is unchanged. On motivation-cross-layer, DR CLI Server Integration's five arrowheads 12 to 14 px apart become one at the top and one at the bottom. The groups are returned in `groups` (as `busTreeEdges` already did) so a check can exempt the overlap, and `stats.busEdges` counts them. New option `hubBuses` (default `true`; `false` keeps the previous drawing). The channel router (above 150 edges) does not declare hub buses.
+
 ## [0.22.0]
 
 Fixes and additions for House 0.7.1's project map (#529 to #532), and the orthogonal placement refinement (#521). All additive except two appearance changes: the `DetailDrawer` surface is more opaque, and the Zoom to fit button is disabled where zoom in and out already are. A centered branch map with dropped work now shows a second control beside the fold's.
