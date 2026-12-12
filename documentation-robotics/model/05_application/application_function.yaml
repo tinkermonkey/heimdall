@@ -1504,3 +1504,20 @@ application.applicationfunction.centered-branch-map-dropped-work:
     created_at: 2026-12-11T16:33:20.885Z
     updated_at: 2026-12-11T16:33:20.885Z
     version: 1
+application.applicationfunction.overlay-escape-stack:
+  id: 6ea018ec-c499-433b-8be0-99ef8c357823
+  path: application.applicationfunction.overlay-escape-stack
+  spec_node_id: application.applicationfunction
+  type: applicationfunction
+  layer_id: application
+  name: Overlay Escape Stack
+  description: "useOverlayEscape(): one shared stack of open Modal, ConfirmDialog and Drawer overlays; Escape closes only the topmost (#472)."
+  source_reference:
+    provenance: manual
+    locations:
+      - file: src/hooks/useOverlayEscape.ts
+        symbol: useOverlayEscape
+  metadata:
+    created_at: 2026-12-12T02:24:43.166Z
+    updated_at: 2026-12-12T02:24:43.166Z
+    version: 1

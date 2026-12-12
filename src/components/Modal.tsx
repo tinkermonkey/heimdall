@@ -1,7 +1,8 @@
-import React, { useEffect, useRef, useImperativeHandle } from 'react'
+import React, { useRef, useImperativeHandle } from 'react'
 import { Icon } from './Icon'
 import { useFocusTrap } from '../hooks/useFocusTrap'
 import { useBodyOverflow } from '../hooks/useBodyOverflow'
+import { useOverlayEscape } from '../hooks/useOverlayEscape'
 import './Modal.css'
 
 export type ModalSize = 'sm' | 'md' | 'lg' | 'xl'
@@ -28,20 +29,7 @@ export const Modal = React.forwardRef<HTMLDivElement, ModalProps>(
     useFocusTrap(modalRef, isOpen)
     useBodyOverflow(isOpen)
 
-    useEffect(() => {
-      const handleEscape = (e: KeyboardEvent) => {
-        if (e.key === 'Escape' && isOpen) {
-          onClose()
-        }
-      }
-
-      if (isOpen) {
-        document.addEventListener('keydown', handleEscape)
-        return () => {
-          document.removeEventListener('keydown', handleEscape)
-        }
-      }
-    }, [isOpen, onClose])
+    useOverlayEscape(isOpen, onClose)
 
     const handleBackdropClick = (e: React.MouseEvent) => {
       if (e.target === backdropRef.current) {
