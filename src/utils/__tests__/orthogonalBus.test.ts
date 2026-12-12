@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest'
-import { busBranches, busLeads, BUS_LEAD_WIDTH } from '../orthogonalBus'
+import { busBranches, busLeads, BUS_LEAD_GAP } from '../orthogonalBus'
 import { orthogonalLayout } from '../orthogonalLayout'
 import { onBusBranch, polylineToRoutedEdge } from '../channelRouter'
 import { edgeLabelRequest } from '../graph'
@@ -146,22 +146,36 @@ describe('busLeads (#546)', () => {
 
   it('gives each member its own lane, in the order they leave, off one shared stub', () => {
     const out = busLeads(trunk, [0, 0, 0], hubOf, boxes, ends, 10)
-    expect(out[1]).toEqual([P(0, 0), P(10, 0), P(10, -4), P(100, -4), P(100, -80), P(300, -80)])
+    expect(out[1]).toEqual([P(0, 0), P(10, 0), P(10, -15), P(100, -15), P(100, -80), P(300, -80)])
     expect(out[0]).toEqual([P(0, 0), P(200, 0)])
-    expect(out[2]).toEqual([P(0, 0), P(10, 0), P(10, 4), P(100, 4), P(100, 80), P(300, 80)])
+    expect(out[2]).toEqual([P(0, 0), P(10, 0), P(10, 15), P(100, 15), P(100, 80), P(300, 80)])
   })
 
   it('draws an incoming bus the same way, ending on the one port', () => {
     const rev = trunk.map(r => [...r].reverse())
     const out = busLeads(rev, [0, 0, 0], hubOf, boxes, ends.map(([a, b]) => [b, a] as [number, number]), 10)
     for (const r of out) expect(r[r.length - 1]).toEqual(P(0, 0))
-    expect(out[1]).toEqual([P(300, -80), P(100, -80), P(100, -4), P(10, -4), P(10, 0), P(0, 0)])
+    expect(out[1]).toEqual([P(300, -80), P(100, -80), P(100, -15), P(10, -15), P(10, 0), P(0, 0)])
   })
 
-  it('leaves a bus whose leads would touch an edge outside it as its trunk', () => {
-    const other = [P(20, 3), P(90, 3)]
-    const out = busLeads([...trunk, other], [0, 0, 0, undefined], hubOf, boxes, [...ends, [1, 2]], 10)
-    expect(out.slice(0, 3)).toEqual(trunk)
+  it('steps the leads off past a member that turns off near the port, so none crosses it', () => {
+    // A fourth member turns down 20 px from the port (inside the first two gaps): it leaves from
+    // the shared line as routed, and the other leads step aside only past it.
+    const early: Point[] = [P(0, 0), P(20, 0), P(20, 120), P(200, 120)]
+    const boxes4 = [...boxes, { x: 230, y: 120, hw: 30, hh: 10 }]
+    const out = busLeads([...trunk, early], [0, 0, 0, 0], hubOf, boxes4, [...ends, [0, 4]], 10)
+    expect(out[3]).toEqual(early)
+    expect(out[2][1]).toEqual(P(35, 0))
+    for (let i = 0; i < 4; i++) for (let j = i + 1; j < 4; j++) expect(crossings(out[i], out[j])).toBe(0)
+  })
+
+  it('narrows the ribbon to clear an edge outside it, and keeps the trunk when no gap clears it', () => {
+    // An edge 2 px off the 15 px lane: the ribbon falls back to 8 px leads.
+    const near = busLeads([...trunk, [P(20, 13), P(90, 13)]], [0, 0, 0, undefined], hubOf, boxes, [...ends, [1, 2]], 10)
+    expect(near[2]).toEqual([P(0, 0), P(10, 0), P(10, 8), P(100, 8), P(100, 80), P(300, 80)])
+    // Edges near every gap's lane (15, 11.25 and 8 px): the bus stays one trunk.
+    const blocked = busLeads([...trunk, [P(20, 13), P(90, 13)], [P(20, 9), P(90, 9)]], [0, 0, 0, undefined, undefined], hubOf, boxes, [...ends, [1, 2], [1, 2]], 10)
+    expect(blocked.slice(0, 3)).toEqual(trunk)
   })
 
   it('puts a lead with no bends to spare on the spine, and keeps the trunk when two have none', () => {
@@ -197,7 +211,7 @@ describe('busLeads (#546)', () => {
       expect(lead[lead.length - 1]).toEqual(port)
       const siblings = members.filter(j => j !== i && r.groups[j] === r.groups[i]).map(j => r.routes[j])
       // Overlap with siblings is the stub only (plus the crossbar where the leads part).
-      expect(sharedLength(lead, siblings)).toBeLessThanOrEqual(siblings.length * (10 + BUS_LEAD_WIDTH))
+      expect(sharedLength(lead, siblings)).toBeLessThanOrEqual(siblings.length * (10 + 4 * BUS_LEAD_GAP))
       for (const s of siblings) expect(crossings(lead, s)).toBe(0)
       // Each lead is orthogonal.
       for (let k = 1; k < lead.length; k++) expect(lead[k].x === lead[k - 1].x || lead[k].y === lead[k - 1].y).toBe(true)

@@ -141,12 +141,17 @@ export function busBranches(
   return out
 }
 
-/** Distance between neighbouring leads of a declared bus (heimdall #546), when the ribbon fits. */
-export const BUS_LEAD_GAP = 4
-/** Widest a bus ribbon may draw, outer lead to outer lead: under the lattice's 16 px lane pitch. */
-export const BUS_LEAD_WIDTH = 15
-/** The tolerance busBranches needs to see a ribbon's leads as one shared run. */
-export const BUS_LEAD_TOLERANCE = BUS_LEAD_WIDTH + 0.5
+/**
+ * Distance between neighbouring leads of a declared bus (heimdall #546), when the ribbon fits: a
+ * lattice track apart, less a pixel so busBranches never mistakes two routes on neighbouring
+ * 16 px tracks for one ribbon. At fit-to-view (about 0.45 zoom on a real model) 4 px leads
+ * merged into one strand; 15 px leads read as separate lines.
+ */
+export const BUS_LEAD_GAP = 15
+/** Narrowest gap a ribbon may fall back to before the bus stays one trunk (vision item 5's 8 px). */
+export const BUS_LEAD_MIN_GAP = 8
+/** The tolerance busBranches needs to see a ribbon's neighbouring leads as one shared run. */
+export const BUS_LEAD_TOLERANCE = BUS_LEAD_GAP + 0.5
 // Most bends a lead may draw with (vision item 2's bound, the router's own cap).
 const MAX_LEAD_BENDS = 4
 
@@ -190,15 +195,16 @@ export interface BusLeadBox { x: number; y: number; hw: number; hh: number }
  * Draws each declared hub bus as side-by-side leads (heimdall #546; Austin, reviewing #443: a bus
  * as "a collection of side by side leads rather than a fully collapse"). The router draws a bus
  * as one trunk its members share from the hub's single port; here every member gets its own lane
- * on each run it shares, `gap` apart and centred on the trunk, in the order the members leave it
- * (a member that turns off to the left runs on the left, the earliest leaver outermost, so no two
- * leads cross inside the ribbon). The first `stub` px off the port stays one shared line, so the
- * bus still meets the hub at one port with one arrowhead; a member steps back onto its own routed
- * line once its last sibling has left, so it fans out to its target on the lane the router gave
- * it. Members with identical routes share a lane.
+ * on each run it shares, `gap` apart, in the order the members leave it (a member that turns off
+ * to the left runs on the left, the earliest leaver outermost, so no two leads cross inside the
+ * ribbon). On each run one lane, the spine, stays on the routed line: the member that runs
+ * straight on furthest, so an edge that goes straight through draws exactly as routed. The first
+ * `stub` px off the port stays one shared line, so the bus still meets the hub at one port with
+ * one arrowhead; the other members join it with a short step across (two bends each). Members
+ * with identical routes share a lane.
  *
- * A group whose leads would come within 2 px of a node box or run within 4 px along an edge outside the group
- * is tried again with a narrower gap (down to 2 px), then left as its trunk; so is one whose
+ * A group whose leads would come within 2 px of a node box, run within 4 px along an edge outside
+ * the group, or cross an outside edge its routed line did not cross is tried again with a narrower gap (down to 8 px), then left as its trunk; so is one whose
  * leads would need more than 4 bends. Tree buses (no hub) are left as routed.
  */
 export function busLeads(
@@ -209,7 +215,6 @@ export function busLeads(
   edgeEnds: ReadonlyArray<[number, number] | null>,
   stub: number,
   gap: number = BUS_LEAD_GAP,
-  width: number = BUS_LEAD_WIDTH,
 ): Point[][] {
   const out = routes.map(r => r.map(p => ({ x: p.x, y: p.y })))
   const members = new Map<number, number[]>()
@@ -235,14 +240,27 @@ export function busLeads(
     const lanes = new Set(lane).size
     if (lanes < 2) continue
     const others = routes.filter((_, i) => groups[i] !== g)
-    // The widest gap that fits, then narrower ones, down to 2 px (a 1.25 px stroke still shows a gap).
-    const widest = Math.min(gap, width / (lanes - 1))
-    for (const g0 of [...new Set([widest, widest * 0.75, 2])].filter(g => g >= 2 && g <= widest)) {
-      const leads = oriented.map((_, m) => leadOf(m, segs, shared, cmp, lane, stub, g0, oriented.map(r => r.length - 2)))
+    // The full gap, then narrower ones down to 8 px; narrower than that the leads merge into one
+    // strand at fit-to-view, and the bus is clearer as its trunk.
+    for (const g0 of [...new Set([gap, gap * 0.75, BUS_LEAD_MIN_GAP])].filter(g => g >= BUS_LEAD_MIN_GAP && g <= gap)) {
+      // Where the leads step off the shared line: past the stub, and past every member that turns
+      // off within two gaps of it (that member leaves from the shared line as routed, and no lead
+      // steps across its path).
+      let step = stub
+      for (let moved = true; moved;) {
+        moved = false
+        for (const sg of segs) {
+          const end = sg[0].len
+          if (end > step - 1e-6 && end < step + 2 * g0) { step = end + g0; moved = true }
+        }
+      }
+      const leads = oriented.map((_, m) => leadOf(m, segs, shared, cmp, lane, step, g0, oriented.map(r => r.length - 2)))
       // Vision item 2: no edge over 4 bends. A lead that would need more (two for the step off the
       // shared stub) leaves the whole bus as its trunk, so the lanes stay in order.
+      // Nor may a lead cross an edge, in the bus or outside it, more often than its routed line did.
       const ok = leads.every((lead, m) => clear(lead, boxes, edgeEnds[list[m]]!, others)
-        && lead.length - 2 <= Math.max(MAX_LEAD_BENDS, oriented[m].length - 2))
+        && lead.length - 2 <= Math.max(MAX_LEAD_BENDS, oriented[m].length - 2)
+        && crossings(lead, [...others, ...leads.filter((_, k) => k !== m)]) <= crossings(oriented[m], [...others, ...oriented.filter((_, k) => k !== m)]))
       if (!ok) continue
       leads.forEach((lead, m) => { out[list[m]] = edgeEnds[list[m]]?.[0] === hub ? lead : lead.reverse() })
       break
@@ -267,9 +285,8 @@ function leadOf(m: number, all: Seg[][], shared: number[][], cmp: number[][], la
     const end = s.at + s.len
     let from = s.at
     if (k === 0) {
-      // The stub off the port is one line for the whole bus.
-      // (A first run barely longer than the stub is shared whole: the leads part at its corner.)
-      const cut = end - stub < 2 * gap ? end : stub
+      // The stub off the port is one line for the whole bus (`stub` is where the leads step off it).
+      const cut = Math.min(end, stub)
       pieces.push({ a: s.a, b: at(s, cut), d: s.d, off: 0 })
       if (end - cut < 0.5) return
       from = cut
@@ -321,6 +338,18 @@ function dedupe(pts: Point[]): Point[] {
     if (!l || Math.abs(l.x - p.x) > 1e-9 || Math.abs(l.y - p.y) > 1e-9) out.push(p)
   }
   return out
+}
+
+/** Proper crossings between a route and a set of others (axis-parallel segments; touching is not crossing). */
+function crossings(route: readonly Point[], others: readonly (readonly Point[])[]): number {
+  let n = 0
+  for (let k = 1; k < route.length; k++) for (const o of others) for (let j = 1; j < o.length; j++) {
+    const [h, v] = Math.abs(route[k - 1].y - route[k].y) < 1e-9 ? [[route[k - 1], route[k]], [o[j - 1], o[j]]] : [[o[j - 1], o[j]], [route[k - 1], route[k]]]
+    if (Math.abs(h[0].y - h[1].y) > 1e-9 || Math.abs(v[0].x - v[1].x) > 1e-9) continue
+    if (v[0].x > Math.min(h[0].x, h[1].x) + 1e-9 && v[0].x < Math.max(h[0].x, h[1].x) - 1e-9
+      && h[0].y > Math.min(v[0].y, v[1].y) + 1e-9 && h[0].y < Math.max(v[0].y, v[1].y) - 1e-9) n++
+  }
+  return n
 }
 
 /** A lead is clear when its ends meet their boxes' sides, it stays 2 px off every other node box and runs within 4 px along no edge outside its group. */
