@@ -54,6 +54,29 @@ export function polylineToRoutedEdge(points: readonly Point[]): RoutedEdge | nul
   return { d, mid, angle, points: pts, isPolyline: true, labelAnchors }
 }
 
+/**
+ * Reorders a bus member's label anchors so those on a run no other member of its group draws come
+ * first (its own stub into the shared trunk), the anchors on the shared trunk last. A group's
+ * members overlap on the trunk by design; a label printed there stacks with its siblings' labels
+ * on one line and reads as the trunk's. `others` are the polylines of the group's other members.
+ * Stable within each part; a route with no private anchor keeps its order.
+ */
+export function preferUnsharedLabelAnchors(route: RoutedEdge, others: readonly (readonly Point[])[]): void {
+  const anchors = route.labelAnchors
+  if (!anchors || anchors.length < 2 || others.length === 0) return
+  const eps = 0.5
+  const shared = (a: Point) => others.some(pts => pts.some((q, i) => {
+    if (i === 0) return false
+    const p = pts[i - 1]
+    if (Math.abs(p.x - q.x) < eps) return Math.abs(a.x - p.x) < eps && a.y >= Math.min(p.y, q.y) - eps && a.y <= Math.max(p.y, q.y) + eps
+    if (Math.abs(p.y - q.y) < eps) return Math.abs(a.y - p.y) < eps && a.x >= Math.min(p.x, q.x) - eps && a.x <= Math.max(p.x, q.x) + eps
+    return false
+  }))
+  const own = anchors.filter(a => !shared(a))
+  if (own.length === 0 || own.length === anchors.length) return
+  route.labelAnchors = [...own, ...anchors.filter(a => shared(a))]
+}
+
 export function routeNavigationEdge(
   source: EdgeEndpointRect,
   target: EdgeEndpointRect,

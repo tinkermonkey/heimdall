@@ -825,4 +825,30 @@ describe('orthogonalLayout hub buses (#443)', () => {
     expect(starts.size).toBeGreaterThan(0)
     starts.forEach(s => expect(s.size).toBe(1))
   })
+
+  it('never adds crossings over the drawing without hub buses', () => {
+    const cross = (routes: Array<Array<{ x: number; y: number }>>) => {
+      const segs = routes.flatMap((pl, e) => pl.slice(1).map((b, k) => ({ e, a: pl[k], b })))
+      let n = 0
+      for (const h of segs) for (const v of segs) {
+        if (h.e === v.e || Math.abs(h.a.y - h.b.y) > 0.5 || Math.abs(v.a.x - v.b.x) > 0.5) continue
+        if (v.a.x > Math.min(h.a.x, h.b.x) + 1e-9 && v.a.x < Math.max(h.a.x, h.b.x) - 1e-9 &&
+            h.a.y > Math.min(v.a.y, v.b.y) + 1e-9 && h.a.y < Math.max(v.a.y, v.b.y) - 1e-9) n++
+      }
+      return n
+    }
+    let seed = 7
+    const rnd = (k: number) => { seed = (seed * 1103515245 + 12345) & 0x7fffffff; return seed % k }
+    let withBuses = 0
+    for (let t = 0; t < 12; t++) {
+      const ids = Array.from({ length: 14 }, (_, i) => `n${i}`)
+      const edges: LayoutEdge[] = Array.from({ length: 12 }, (_, i) => ({ source: `n${1 + (i % 13)}`, target: 'n0' }))
+      for (let k = 0; k < 6; k++) { const a = 1 + rnd(13), b = 1 + rnd(13); if (a !== b) edges.push({ source: `n${a}`, target: `n${b}` }) }
+      const on = orthogonalLayout(nodesOf(ids), edges)
+      const off = orthogonalLayout(nodesOf(ids), edges, { hubBuses: false })
+      if (on.groups?.some(g => g !== undefined)) withBuses++
+      expect(cross(on.routes)).toBeLessThanOrEqual(cross(off.routes))
+    }
+    expect(withBuses).toBeGreaterThan(0)
+  })
 })

@@ -366,14 +366,20 @@ export function orthogonalLayout(
       let lr = reuse ?? routeAll(sorted, center, edgeEnds, col, row, cw, ch, origin, edgeClass, groups, routerOptions)
       // Hub buses: a node side with more edge ends than it keeps separate ports (orthogonalBus.ts) is
       // routed again with those edges declared one group, ending on one shared port. Kept only when
-      // the lattice still routes every edge; a drawing no side of which crowds is not routed again.
+      // the lattice still routes every edge and the drawing is no worse; a drawing no side of which crowds is not routed again.
       let hubGroups: Array<number | undefined> | null = null
       if (options.hubBuses !== false && lr.fallbacks === 0) {
         const boxes = sorted.map((nd, i) => ({ x: center[i].x, y: center[i].y, hw: nd.width / 2, hh: nd.height / 2 }))
         const hubs = declareHubBuses(lr.points, edgeEnds, boxes, groups)
         if (hubs) {
           const again = routeAll(sorted, center, edgeEnds, col, row, cw, ch, origin, edgeClass, hubs.groups, { ...routerOptions, hubOf: hubs.hubOf })
-          if (again.fallbacks === 0) { lr = again; hubGroups = hubs.groups }
+          // ... and only when it draws no worse: a trunk that adds crossings (or breaks a bar the
+          // first routing met) trades a crowded port for a tangled drawing, so that drawing stays.
+          if (again.fallbacks === 0) {
+            const before = drawingStats(lr.points, edgeEnds, col, row, cw, ch)
+            const after = drawingStats(again.points, edgeEnds, col, row, cw, ch)
+            if (after.crossings <= before.crossings && after.barsBroken <= before.barsBroken) { lr = again; hubGroups = hubs.groups }
+          }
         }
       }
       lattice = { pitch: { w: cw, h: ch }, origin, positions, points: lr.points, fallbacks: lr.fallbacks, router: 'lattice' as const, groups: hubGroups }

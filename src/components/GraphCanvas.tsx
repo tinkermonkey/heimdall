@@ -26,7 +26,7 @@ import {
   type Point,
   type EdgeAnchor,
 } from "../utils/graph";
-import { routeNavigationEdge, routeNavigationEdges, polylineToRoutedEdge, DEFAULT_TRACE_SPACING, type RoutedEdge } from "../utils/channelRouter";
+import { routeNavigationEdge, routeNavigationEdges, polylineToRoutedEdge, preferUnsharedLabelAnchors, DEFAULT_TRACE_SPACING, type RoutedEdge } from "../utils/channelRouter";
 import {
   forceLayout,
   clusteredForceLayout,
@@ -2543,6 +2543,18 @@ export const GraphCanvas = React.forwardRef<HTMLDivElement, GraphCanvasProps>(
               withRoutes.push({ edge: e, route: r });
               routed.set(e.id, r);
             });
+            // A declared bus group's members share a trunk: each labels its own stub, not the trunk.
+            if (result.groups) {
+              const members = new Map<number, number[]>();
+              result.groups.forEach((g, i) => { if (g !== undefined) (members.get(g) ?? members.set(g, []).get(g)!).push(i); });
+              members.forEach((idx) => {
+                if (idx.length < 2) return;
+                for (const i of idx) {
+                  const r = routed.get(engineEdges[i].id);
+                  if (r) preferUnsharedLabelAnchors(r, idx.filter((j) => j !== i).map((j) => result.routes[j] ?? []));
+                }
+              });
+            }
             chooseLabelAnchors(withRoutes, nodeBoxes, edgeLabelMaxWidth);
             routes = routed;
           } else if (layout === "force-clustered") {
