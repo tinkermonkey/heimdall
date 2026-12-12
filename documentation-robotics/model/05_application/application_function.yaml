@@ -260,7 +260,7 @@ application.applicationfunction.orthogonal-layout-algorithm:
   type: applicationfunction
   layer_id: application
   name: Orthogonal Layout Algorithm
-  description: "orthogonalLayout(): places nodes on a grid with barycentric ordering sweeps and routes every edge as a right-angle polyline from box boundary to box boundary, with the exact lattice router up to 150 edges and the channel router beyond; supports pinned nodes, sketch scope and bus trees."
+  description: "orthogonalLayout(): places nodes on a grid with barycentric ordering sweeps and routes every edge as a right-angle polyline from box boundary to box boundary, with the exact lattice router up to 150 edges and the channel router beyond; supports pinned nodes, sketch scope and bus trees. With the lattice router, a drawing in which a node side ends more than four edges of one direction is routed again with those edges declared one bus group per side (hubBuses, orthogonalBus.ts), each group ending on the hub's one shared port; the groups are returned in `groups` (PR for issue #443)."
   source_reference:
     provenance: extracted
     locations:
@@ -1554,4 +1554,21 @@ application.applicationfunction.node-click-selection:
   metadata:
     created_at: 2026-12-12T02:56:32.990Z
     updated_at: 2026-12-12T02:56:32.990Z
+    version: 1
+application.applicationfunction.orthogonal-hub-bus-declaration:
+  id: 8fc0c8ad-840d-4bf3-9eb7-d3a98f7f369a
+  path: application.applicationfunction.orthogonal-hub-bus-declaration
+  spec_node_id: application.applicationfunction
+  type: applicationfunction
+  layer_id: application
+  name: Orthogonal Hub Bus Declaration
+  description: "declareHubBuses(): after the lattice router has drawn a graph, finds every (node, side, direction) with more than BUS_PORT_LIMIT (4) edge ends and declares those edges one bus group, with the hub node recorded per group. orthogonalLayout then routes the graph again with the groups: the members end on the hub's single shared port and follow one trunk, which vision item 5 allows and the layout loop's segment-overlap check exempts. A drawing no side of which crowds is not routed again, so it is unchanged. Lattice router only; the channel router does not declare hub buses (PR for issue #443)."
+  source_reference:
+    provenance: manual
+    locations:
+      - file: src/utils/orthogonalBus.ts
+        symbol: declareHubBuses
+  metadata:
+    created_at: 2026-12-12T02:29:51.378Z
+    updated_at: 2026-12-12T02:29:51.378Z
     version: 1

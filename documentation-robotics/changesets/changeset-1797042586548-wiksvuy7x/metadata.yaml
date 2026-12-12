@@ -12,7 +12,8 @@ description: |-
 
   **Done when:** a drawing whose sides all stay within four ends is unchanged; a hub past four ends of one direction on a side ends them on one port; tests pin both; the channel router is unchanged.
 created: 2026-12-12T02:29:46.561Z
-status: staged
+modified: 2026-12-12T13:33:33.676Z
+status: committed
 baseSnapshot: v2:sha256:3b521eb0d6e2d44de1bdabc692db9a5e0fe63d07f51274cb4f72c9629d5fa999
 origin:
   kind: plan

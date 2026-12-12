@@ -1,0 +1,26 @@
+- type: add
+  elementId: application.applicationfunction.declare-hub-buses
+  layerName: application
+  after:
+    id: 3fe48d60-7590-4d01-954b-a6220836cf26
+    path: application.applicationfunction.declare-hub-buses
+    spec_node_id: application.applicationfunction
+    type: applicationfunction
+    layer_id: application
+    name: declareHubBuses
+    description: "The hub buses a drawing needs: every (node, side, direction) with more than `limit` edge ends becomes one group. An edge that qualifies at both its ends joins the larger group (ties: lower node index, side, then incoming before outgoing) and counts once. Edges already in a gro..."
+    source_reference:
+      provenance: extracted
+      locations:
+        - file: src/utils/orthogonalBus.ts
+          symbol: declareHubBuses
+    metadata:
+      created_at: 2026-12-12T13:31:25.231Z
+      updated_at: 2026-12-12T13:31:25.231Z
+      version: 1
+  timestamp: 2026-12-12T13:31:27.651Z
+  sequenceNumber: 0
+  origin:
+    by: agent
+    rule: project:decide-card-0
+#
