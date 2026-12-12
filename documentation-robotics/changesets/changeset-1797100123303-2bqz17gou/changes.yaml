@@ -1,0 +1,26 @@
+- type: add
+  elementId: application.applicationfunction.bus-leads
+  layerName: application
+  after:
+    id: 222449cc-12b9-4c60-941c-e7ac131da250
+    path: application.applicationfunction.bus-leads
+    spec_node_id: application.applicationfunction
+    type: applicationfunction
+    layer_id: application
+    name: busLeads
+    description: 'Draws each declared hub bus as side-by-side leads (heimdall #546; Austin, reviewing #443: a bus as "a collection of side by side leads rather than a fully collapse"; prototype option D). The router draws a bus as one trunk its members share from the hub''s port; here every memb...'
+    source_reference:
+      provenance: extracted
+      locations:
+        - file: src/utils/orthogonalBus.ts
+          symbol: busLeads
+    metadata:
+      created_at: 2026-12-12T18:29:03.381Z
+      updated_at: 2026-12-12T18:29:03.381Z
+      version: 1
+  timestamp: 2026-12-12T18:29:04.742Z
+  sequenceNumber: 0
+  origin:
+    by: agent
+    rule: project:decide-card-0
+#

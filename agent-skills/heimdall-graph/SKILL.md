@@ -795,6 +795,7 @@ import { GraphEdgeShape } from '@tinkermonkey/heimdall-ui'
 | `strokeDash` | `number \| [number, number]` | — | Dash pattern |
 | `onSelect` | `(id: string) => void` | — | Click handler on the hit stroke and label |
 | `detailedTestIds` | `boolean` | `false` | Adds `data-testid`s to line, hit stroke and label |
+| `bandHead` | `readonly Point[]` | — | A filled arrowhead polygon shared by a crowded bus band (#546, from `busBandHeads`). Set: drawn in place of the marker arrowhead |
 
 ### Usage
 

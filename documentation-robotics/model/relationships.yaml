@@ -132,6 +132,11 @@
   layer: application
   category: structural
 - source: application.applicationcomponent.heimdall-ui-library-module
+  target: application.applicationfunction.bus-side-by-side-leads
+  predicate: assigned-to
+  layer: application
+  category: structural
+- source: application.applicationcomponent.heimdall-ui-library-module
   target: application.applicationfunction.canvas-pointer-handling
   predicate: assigned-to
   layer: application
@@ -925,11 +930,26 @@
   layer: application
   category: structural
 - source: application.applicationfunction.bus-member-label-branches
+  target: application.applicationfunction.bus-side-by-side-leads
+  predicate: depends-on
+  layer: application
+  category: structural
+- source: application.applicationfunction.bus-member-label-branches
   target: application.applicationfunction.orthogonal-hub-bus-declaration
   predicate: depends-on
   layer: application
   category: structural
 - source: application.applicationfunction.bus-member-label-branches
+  target: application.applicationservice.graph-layout-engine-service
+  predicate: realizes
+  layer: application
+  category: structural
+- source: application.applicationfunction.bus-side-by-side-leads
+  target: application.applicationfunction.orthogonal-hub-bus-declaration
+  predicate: depends-on
+  layer: application
+  category: structural
+- source: application.applicationfunction.bus-side-by-side-leads
   target: application.applicationservice.graph-layout-engine-service
   predicate: realizes
   layer: application
@@ -1945,6 +1965,11 @@
   predicate: accesses
   layer: application
   targetLayer: data-model
+  category: structural
+- source: application.applicationfunction.orthogonal-layout-algorithm
+  target: application.applicationfunction.bus-side-by-side-leads
+  predicate: depends-on
+  layer: application
   category: structural
 - source: application.applicationfunction.orthogonal-layout-algorithm
   target: application.applicationfunction.orthogonal-channel-edge-routing

@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest'
-import { busBranches } from '../orthogonalBus'
+import { busBranches, busLeads, busBandHeads, BUS_LEAD_GAP, BUS_LEAD_MIN_GAP } from '../orthogonalBus'
 import { orthogonalLayout } from '../orthogonalLayout'
 import { onBusBranch, polylineToRoutedEdge } from '../channelRouter'
 import { edgeLabelRequest } from '../graph'
@@ -113,5 +113,137 @@ describe('onBusBranch (#398)', () => {
     const route = polylineToRoutedEdge([P(100, 0), P(0, 0)])!
     onBusBranch(route, [P(100, 0)])
     expect(route.labelAnchors!.every(p => p.x === 100 && p.y === 0)).toBe(true)
+  })
+})
+
+/** Proper crossings between two axis-parallel polylines (interiors cross; touching ends do not). */
+function crossings(a: readonly Point[], b: readonly Point[]): number {
+  let n = 0
+  for (let i = 1; i < a.length; i++) for (let j = 1; j < b.length; j++) {
+    const [p, q, c, d] = [a[i - 1], a[i], b[j - 1], b[j]]
+    const ah = Math.abs(p.y - q.y) < 1e-9, bh = Math.abs(c.y - d.y) < 1e-9
+    if (ah === bh) continue
+    const [h0, h1, v0, v1] = ah ? [p, q, c, d] : [c, d, p, q]
+    const x = v0.x, y = h0.y
+    if (x > Math.min(h0.x, h1.x) + 1e-6 && x < Math.max(h0.x, h1.x) - 1e-6 && y > Math.min(v0.y, v1.y) + 1e-6 && y < Math.max(v0.y, v1.y) - 1e-6) n++
+  }
+  return n
+}
+
+describe('busLeads (#546)', () => {
+  // A hub left of the origin with its port at (0, 0); three members leave it east along one trunk:
+  // one straight on, one turning up (left of travel) and one down (right) at x = 100.
+  const hub = { x: -50, y: 0, hw: 50, hh: 20 }
+  const far = [{ x: 230, y: 0, hw: 30, hh: 10 }, { x: 330, y: -80, hw: 30, hh: 10 }, { x: 330, y: 80, hw: 30, hh: 10 }]
+  const boxes = [hub, ...far]
+  const trunk: Point[][] = [
+    [P(0, 0), P(200, 0)],
+    [P(0, 0), P(100, 0), P(100, -80), P(300, -80)],
+    [P(0, 0), P(100, 0), P(100, 80), P(300, 80)],
+  ]
+  const ends: Array<[number, number]> = [[0, 1], [0, 2], [0, 3]]
+  const hubOf = new Map([[0, 0]])
+
+  const g = BUS_LEAD_GAP
+  const bendsOf = (r: Point[]) => Math.max(0, r.length - 2)
+
+  it('packs the members side by side, one line width apart, each meeting the hub on its own lane', () => {
+    const out = busLeads(trunk, [0, 0, 0], hubOf, boxes, ends)
+    // The member that runs straight on stays on the routed line; the others run beside it, on the
+    // side they turn off to, and peel off where they leave.
+    expect(out[0]).toEqual([P(0, 0), P(200, 0)])
+    expect(out[1]).toEqual([P(0, -g), P(100, -g), P(100, -80), P(300, -80)])
+    expect(out[2]).toEqual([P(0, g), P(100, g), P(100, 80), P(300, 80)])
+    // No lead gains a bend.
+    out.forEach((r, i) => expect(bendsOf(r)).toBe(bendsOf(trunk[i])))
+  })
+
+  it('draws an incoming bus the same way, each lead ending on the hub', () => {
+    const rev = trunk.map(r => [...r].reverse())
+    const out = busLeads(rev, [0, 0, 0], hubOf, boxes, ends.map(([a, b]) => [b, a] as [number, number]))
+    expect(out.map(r => r[r.length - 1])).toEqual([P(0, 0), P(0, -g), P(0, g)])
+    expect(out[1]).toEqual([P(300, -80), P(100, -80), P(100, -g), P(0, -g)])
+  })
+
+  it('orders the lanes so leads that peel off the same way never cross', () => {
+    // Two more members turn up, at 60 and 140: the earliest to leave runs outermost.
+    const more: Point[][] = [...trunk, [P(0, 0), P(60, 0), P(60, -120), P(300, -120)], [P(0, 0), P(140, 0), P(140, -40), P(300, -40)]]
+    const bx = [...boxes, { x: 330, y: -120, hw: 30, hh: 10 }, { x: 330, y: -40, hw: 30, hh: 10 }]
+    const out = busLeads(more, [0, 0, 0, 0, 0], hubOf, bx, [...ends, [0, 4], [0, 5]])
+    expect(out[3][0]).toEqual(P(0, -3 * g))
+    expect(out[1][0]).toEqual(P(0, -2 * g))
+    expect(out[4][0]).toEqual(P(0, -g))
+    for (let i = 0; i < out.length; i++) for (let j = i + 1; j < out.length; j++) expect(crossings(out[i], out[j])).toBe(0)
+  })
+
+  it('packs tighter under pressure before keeping the trunk', () => {
+    // A hub only 16 px tall: three leads turning up need 3 * 3 = 9 px above the spine, more than
+    // its side allows (6 px: 2 px inside each corner); 2 px apart they need 6 and fit.
+    const short = { x: -50, y: 0, hw: 50, hh: 8 }
+    const ups: Point[][] = [[P(0, 0), P(200, 0)], ...[60, 100, 140].map(x => [P(0, 0), P(x, 0), P(x, -80)])]
+    const bx = [short, { x: 230, y: 0, hw: 30, hh: 10 }, ...[60, 100, 140].map(x => ({ x, y: -90, hw: 15, hh: 10 }))]
+    const out = busLeads(ups, [0, 0, 0, 0], hubOf, bx, [[0, 1], [0, 2], [0, 3], [0, 4]])
+    // The earliest to turn off runs outermost.
+    expect(out.slice(1).map(r => r[0].y)).toEqual([-3 * BUS_LEAD_MIN_GAP, -2 * BUS_LEAD_MIN_GAP, -BUS_LEAD_MIN_GAP])
+  })
+
+  it('keeps the trunk when a lead would run along an edge outside the bus', () => {
+    const blocked = busLeads([...trunk, [P(20, g + 1), P(90, g + 1)]], [0, 0, 0, undefined], hubOf, boxes, [...ends, [1, 2]])
+    expect(blocked.slice(0, 3)).toEqual(trunk)
+  })
+
+  it('leaves routes in no hub bus alone', () => {
+    expect(busLeads(trunk, [0, 0, 0], new Map(), boxes, ends)).toEqual(trunk)
+  })
+
+  it('draws a real hub bus as packed, non-crossing leads that each end on the hub', () => {
+    const leaves = Array.from({ length: 14 }, (_, i) => `s${i}`)
+    const nodes = ['hub', ...leaves].map(id => ({ id, x: 0, y: 0, width: 120, height: 32 }))
+    const edges: LayoutEdge[] = leaves.map(l => ({ source: l, target: 'hub' }))
+    const r = orthogonalLayout(nodes, edges)
+    const members = r.groups.flatMap((g, i) => (g === undefined ? [] : [i]))
+    expect(members.length).toBeGreaterThan(4)
+    for (const i of members) {
+      const lead = r.routes[i]
+      const siblings = members.filter(j => j !== i && r.groups[j] === r.groups[i]).map(j => r.routes[j])
+      // Leads run beside each other, never on top of each other.
+      expect(sharedLength(lead, siblings)).toBe(0)
+      for (const s of siblings) expect(crossings(lead, s)).toBe(0)
+      // Each lead is orthogonal.
+      for (let k = 1; k < lead.length; k++) expect(lead[k].x === lead[k - 1].x || lead[k].y === lead[k - 1].y).toBe(true)
+    }
+    expect(r.stats.fallbackRoutes).toBe(0)
+  })
+})
+
+describe('busBandHeads (#546, spacing pressure)', () => {
+  // A hub 170 x 20 at the origin: leads arriving at its bottom side (wide) or its right side (short).
+  const hub = { x: 0, y: 0, w: 170, h: 20 }
+  const up = (x: number): Point[] => [P(x, 200), P(x, 10)]
+  const left = (y: number): Point[] => [P(300, y), P(85, y)]
+
+  it('keeps one arrowhead per lead where the band has room on the side', () => {
+    const routes = [-6, -3, 0, 3, 6, 9].map(up)
+    expect(busBandHeads(routes, routes.map(() => 0), [hub]).every(h => h === undefined)).toBe(true)
+  })
+
+  it('ends a band crowding a short side in one arrowhead as wide as the band', () => {
+    const routes = [-6, -3, 0, 3, 6].map(left)
+    const heads = busBandHeads(routes, routes.map(() => 0), [hub], 8)
+    expect(heads.every(h => h === heads[0])).toBe(true)
+    // Tip on the right side at the band's middle, base 8 px back, spanning the band plus half a head each way.
+    expect(heads[0]).toEqual([P(85, 0), P(93, -10), P(93, 10)])
+  })
+
+  it('leaves edges outside a group, and a lone member, with their own arrowheads', () => {
+    const routes = [left(-3), left(0), left(3)]
+    expect(busBandHeads(routes, [undefined, undefined, 1], [hub])).toEqual([undefined, undefined, undefined])
+  })
+
+  it('treats each side of the hub as its own band', () => {
+    const routes = [...[-3, 0, 3].map(left), ...[-3, 0].map(up)]
+    const heads = busBandHeads(routes, routes.map(() => 0), [hub])
+    expect(heads.slice(0, 3).every(h => h !== undefined)).toBe(true)
+    expect(heads.slice(3)).toEqual([undefined, undefined])
   })
 })
