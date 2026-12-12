@@ -4,6 +4,7 @@ import { describe, expect, it } from 'vitest'
 import { createElement as h } from 'react'
 import { renderToString } from 'react-dom/server'
 import { ShellLayout } from '../ShellLayout'
+import { AppTitle } from '../AppTitle'
 import { NavItem } from '../NavItem'
 import { Sidebar } from '../Sidebar'
 import { QuickAccessTile } from '../QuickAccessTile'
@@ -108,5 +109,18 @@ describe('dateUtils', () => {
   it('isToday takes a fixed today (a date; dateUtils.test.ts covers timezones)', () => {
     expect(isToday(new Date(2026, 0, 5), '2026-01-05')).toBe(true)
     expect(isToday(new Date(2026, 0, 5), '2026-01-06')).toBe(false)
+  })
+})
+
+describe('AppTitle mark', () => {
+  it('draws the amber mark by default and the caller\'s mark when given (#467)', () => {
+    const plain = renderToString(h(AppTitle, { title: 'App' }))
+    expect(plain).toContain('app-title__mark')
+    expect(plain).not.toContain('app-title__mark--custom')
+    const custom = renderToString(h(AppTitle, { title: 'App', mark: h('img', { src: '/logo.svg', alt: '' }) }))
+    expect(custom).toContain('app-title__mark--custom')
+    expect(custom).toContain('/logo.svg')
+    const collapsed = renderToString(h(AppTitle, { title: 'App', collapsed: true, mark: h('b', null, 'X') }))
+    expect(collapsed).toContain('<b>X</b>')
   })
 })
