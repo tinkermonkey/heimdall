@@ -149,6 +149,12 @@ export function busBranches(
  * 2.5 px gap rounded to alternating 2 and 3 px gaps and the band looked uneven.
  */
 export const BUS_LEAD_GAP = 3
+/**
+ * The tightest a band may pack under spacing pressure before it stays one trunk: whole pixels, and
+ * a strand of white between 1.25 px strokes. A band this tight usually crowds its side enough to
+ * end in one shared arrowhead (busBandHeads).
+ */
+export const BUS_LEAD_MIN_GAP = 2
 /** The tolerance busBranches needs to see a ribbon's neighbouring leads as one shared run. */
 export const BUS_LEAD_TOLERANCE = BUS_LEAD_GAP + 0.5
 
@@ -201,7 +207,7 @@ export interface BusLeadBox { x: number; y: number; hw: number; hh: number }
  *
  * A group whose leads would come within 2 px of a node box, run within 4 px along an edge outside
  * the group, cross an edge more often than its routed line did, or end off its boxes' sides is
- * left as its trunk. Tree buses (no hub) are left as routed.
+ * left as its trunk (after one try packed BUS_LEAD_MIN_GAP apart). Tree buses (no hub) are left as routed.
  */
 export function busLeads(
   routes: readonly Point[][],
@@ -234,12 +240,17 @@ export function busLeads(
     }
     if (new Set(lane).size < 2) continue
     const others = routes.filter((_, i) => groups[i] !== g)
-    const leads = oriented.map((_, m) => leadOf(m, segs, shared, cmp, lane, gap))
-    // A lead may not cross an edge, in the bus or outside it, more often than its routed line did.
-    const ok = leads.every((lead, m) => clear(lead, boxes, edgeEnds[list[m]]!, others)
-      && crossings(lead, [...others, ...leads.filter((_, k) => k !== m)]) <= crossings(oriented[m], [...others, ...oriented.filter((_, k) => k !== m)]))
-    if (!ok) continue
-    leads.forEach((lead, m) => { out[list[m]] = edgeEnds[list[m]]?.[0] === hub ? lead : lead.reverse() })
+    // Under spacing pressure (a short side, a near edge) the band packs tighter before it gives up
+    // and stays a trunk (Austin, 2026-12-12: a "maximum spacing pressure" before collapsing).
+    for (const g0 of [...new Set([gap, BUS_LEAD_MIN_GAP])].filter(x => x <= gap)) {
+      const leads = oriented.map((_, m) => leadOf(m, segs, shared, cmp, lane, g0))
+      // A lead may not cross an edge, in the bus or outside it, more often than its routed line did.
+      const ok = leads.every((lead, m) => clear(lead, boxes, edgeEnds[list[m]]!, others)
+        && crossings(lead, [...others, ...leads.filter((_, k) => k !== m)]) <= crossings(oriented[m], [...others, ...oriented.filter((_, k) => k !== m)]))
+      if (!ok) continue
+      leads.forEach((lead, m) => { out[list[m]] = edgeEnds[list[m]]?.[0] === hub ? lead : lead.reverse() })
+      break
+    }
   }
   return out
 }

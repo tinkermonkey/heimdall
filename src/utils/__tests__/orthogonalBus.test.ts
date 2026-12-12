@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest'
-import { busBranches, busLeads, busBandHeads, BUS_LEAD_GAP } from '../orthogonalBus'
+import { busBranches, busLeads, busBandHeads, BUS_LEAD_GAP, BUS_LEAD_MIN_GAP } from '../orthogonalBus'
 import { orthogonalLayout } from '../orthogonalLayout'
 import { onBusBranch, polylineToRoutedEdge } from '../channelRouter'
 import { edgeLabelRequest } from '../graph'
@@ -174,6 +174,17 @@ describe('busLeads (#546)', () => {
     expect(out[1][0]).toEqual(P(0, -2 * g))
     expect(out[4][0]).toEqual(P(0, -g))
     for (let i = 0; i < out.length; i++) for (let j = i + 1; j < out.length; j++) expect(crossings(out[i], out[j])).toBe(0)
+  })
+
+  it('packs tighter under pressure before keeping the trunk', () => {
+    // A hub only 16 px tall: three leads turning up need 3 * 3 = 9 px above the spine, more than
+    // its side allows (6 px: 2 px inside each corner); 2 px apart they need 6 and fit.
+    const short = { x: -50, y: 0, hw: 50, hh: 8 }
+    const ups: Point[][] = [[P(0, 0), P(200, 0)], ...[60, 100, 140].map(x => [P(0, 0), P(x, 0), P(x, -80)])]
+    const bx = [short, { x: 230, y: 0, hw: 30, hh: 10 }, ...[60, 100, 140].map(x => ({ x, y: -90, hw: 15, hh: 10 }))]
+    const out = busLeads(ups, [0, 0, 0, 0], hubOf, bx, [[0, 1], [0, 2], [0, 3], [0, 4]])
+    // The earliest to turn off runs outermost.
+    expect(out.slice(1).map(r => r[0].y)).toEqual([-3 * BUS_LEAD_MIN_GAP, -2 * BUS_LEAD_MIN_GAP, -BUS_LEAD_MIN_GAP])
   })
 
   it('keeps the trunk when a lead would run along an edge outside the bus', () => {
