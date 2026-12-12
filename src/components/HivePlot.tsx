@@ -2,6 +2,7 @@ import React, { useContext, useEffect, useMemo, useRef, useState } from 'react'
 import type { GraphEdge, GraphNodeData } from './GraphCanvas'
 import type { Point } from '../utils/graph'
 import { LayeredGraphContext, useLayeredGraph, type LayeredGraphState, type UseLayeredGraphOptions } from '../hooks/useLayeredGraph'
+import { nodeClickSelection } from '../utils/layered/clickSelect'
 import { rankWithinLayers, type NodeOrder } from '../utils/layered/layout'
 import { arrowHeadPoints, linkPredicateLabel } from '../utils/layered/labels'
 import { edgeLabelPriority, placeEdgeLabels, quadCurve, type EdgeCurve, type LabelBox } from '../utils/layered/edgeLabels'
@@ -166,7 +167,7 @@ export const HivePlot = React.forwardRef<HTMLDivElement, HivePlotProps>(
         : { layout: false, ...graphOptions, nodes: nodes ?? EMPTY_NODES, edges: edges ?? EMPTY_EDGES, layering: layering ?? EMPTY_LAYERING },
     )
     const g = external ?? own
-    const { index, filters, reach, selectedId, linkEmphasis, nodeEmphasis } = g
+    const { index, filters, reach, selectedId, selectedIds, linkEmphasis, nodeEmphasis } = g
     const axisLabels = axisLabelsProp ?? (g.nodeLabels !== false ? 1 : 0)
     const canSelect = interactions?.select !== false
     const canHover = interactions?.hover !== false
@@ -422,8 +423,9 @@ export const HivePlot = React.forwardRef<HTMLDivElement, HivePlotProps>(
       return placeEdgeLabels(candidates, { obstacles }).map((p) => ({ ...p, em: byId.get(p.id)!.em }))
     }, [drawn, labels, index])
 
-    const toggle = (id: string) => {
-      if (canSelect) g.select(selectedId === id ? null : id)
+    /** Selects the node (again, alone, clears); `additive` (shift) adds or removes it instead. */
+    const toggle = (id: string, additive = false) => {
+      if (canSelect) g.setSelectedIds(nodeClickSelection(selectedIds, id, additive))
     }
     const setHover = (id: string | null) => {
       if (!canHover) return
@@ -443,7 +445,7 @@ export const HivePlot = React.forwardRef<HTMLDivElement, HivePlotProps>(
         case 'Enter':
         case ' ':
           e.preventDefault()
-          toggle(node.id)
+          toggle(node.id, e.shiftKey)
           return
         case 'ArrowUp':
           e.preventDefault()
@@ -593,7 +595,7 @@ export const HivePlot = React.forwardRef<HTMLDivElement, HivePlotProps>(
                   key={node.id + ':' + copy}
                   className="hive-plot__node hive-plot__node--twin"
                   opacity={em.opacity}
-                  onClick={() => toggle(node.id)}
+                  onClick={(e) => toggle(node.id, e.shiftKey)}
                   onMouseEnter={() => setHover(node.id)}
                   onMouseLeave={() => setHover(null)}
                   aria-hidden="true"
@@ -617,7 +619,7 @@ export const HivePlot = React.forwardRef<HTMLDivElement, HivePlotProps>(
                 tabIndex={tabStop === node.id ? 0 : -1}
                 aria-pressed={em.selected}
                 aria-label={`${node.label}, ${layer.label} ${index.layerNoun}${byLayer ? '' : `, ${meta.title} axis`}${em.selected ? ', selected' : ''}`}
-                onClick={() => toggle(node.id)}
+                onClick={(e) => toggle(node.id, e.shiftKey)}
                 onFocus={() => setFocusId(node.id)}
                 onKeyDown={(e) => onNodeKey(e, node)}
                 onMouseEnter={() => setHover(node.id)}

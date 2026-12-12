@@ -181,6 +181,7 @@ const STATE_VALUES: Entry[] = [
   { name: 'index', signature: 'LayeredIndex', description: 'Layers, node instances, bundled links, lookups, layer pairs, categories, predicate codes and issues.' },
   { name: 'layout', signature: 'LayerLayoutResult | null', description: 'In-layer positions (independent and coupled). null with layout: false, and until the first asynchronous layout lands; then the last landed one while a newer run is pending.' },
   { name: 'layoutPending', signature: 'boolean', description: 'True while an asynchronous layout runs.' },
+  { name: 'reachBySelected', signature: 'ReadonlyMap<string, ReachResult>', description: 'Each selected node\'s own reach, by node id (reach is their union). ReachInspector reads it for one entry per selected node.' },
   { name: 'reach', signature: 'ReachResult', description: 'The selection\'s reach at the current follow depth: hop per node and link, via, maxHop.' },
   { name: 'hoverReach', signature: 'ReachResult', description: 'The hovered node\'s direct links only (follow 0), for cheap hover previews.' },
   { name: 'pairNodeIds', signature: 'ReadonlySet<string>', description: 'Nodes at either end of the cross-layer links of the filtered layer pair; empty with no pair.' },

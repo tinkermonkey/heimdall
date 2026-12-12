@@ -320,7 +320,7 @@ export function LayeredGraphsShowcase() {
         <ul style={{ margin: 0, paddingLeft: 18, fontSize: 12, color: fg2, lineHeight: 1.8 }}>
           <li>selectedId and onSelect are the single-select path and work as before. Controlling only selectedId keeps the selection to one node; selectedIds, when set, takes precedence.</li>
           <li>onSelect reports the primary: on every select and restore, and from the other selection and filter actions when the visible primary changes. onSelectedIdsChange reports every write of the ids.</li>
-          <li>The views still select one node per click (no shift-click yet) and draw the primary's drill-through and inspector. A multi-selection comes from setSelectedIds, toggleSelected or the selectedIds prop; the other selected nodes light up through the reach.</li>
+          <li>Click selects one node; shift-click adds a node to the selection, or removes it, in LayerStack, HivePlot, AdjacencyMatrix and BridgeNodeList. LayerStack draws a drill-through column per selected node and ReachInspector lists an entry per selected node, each with its own reach. Code can do the same with setSelectedIds, toggleSelected or the selectedIds prop.</li>
         </ul>
         <Code>{MULTI_SELECT_CODE}</Code>
       </ShowcaseSection>

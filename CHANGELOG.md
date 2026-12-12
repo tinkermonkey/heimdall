@@ -8,6 +8,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
+- **Multi-select in the layered views (#417).** Shift-click adds a node to the selection, or removes it, in `LayerStack`, `HivePlot`, `AdjacencyMatrix` and `BridgeNodeList`; a plain click still selects one node. `LayerStack` draws a drill-through column per selected node, `AdjacencyMatrix` a crosshair per node, and `ReachInspector` an entry per selected node with a button to remove it. `useLayeredGraph` gains `reachBySelected`, each selected node's own reach beside the union in `reach`.
 - **AppTitle: a `mark` prop for an app's own logo (#467).** A `ReactNode` drawn in the 28 px mark slot in place of the amber mark, collapsed or not; an `img` or `svg` child fills the slot. An app no longer needs a CSS override to swap the logo. `ShellLayout` and `Sidebar` pass it through `appTitle`.
 
 ### Fixed

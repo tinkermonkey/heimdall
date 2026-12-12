@@ -142,6 +142,25 @@ test.describe('LayerStack', () => {
     await expect(selection(page)).toHaveText('no selection')
   })
 
+  test('shift-click adds a node to the selection with its own drill-through column, and removes it again', async ({ page }) => {
+    await open(page)
+    const disc = (id: string) => page.locator(`.layer-stack__node[data-node-id="${id}"] .layer-stack__disc`)
+    const other = 'business.businessprocess'
+    await disc(ORIGIN).click({ force: true })
+    await expect(page.locator('.layer-stack__drill-column')).toHaveCount(1)
+    await disc(other).click({ force: true, modifiers: ['Shift'] })
+    await expect(selection(page)).toContainText(`selected ${ORIGIN}`)
+    await expect(page.locator('.layer-stack__drill-column')).toHaveCount(2)
+    await expect(page.locator('.layer-stack__drill-ring')).toHaveCount(4)
+    await disc(other).click({ force: true, modifiers: ['Shift'] })
+    await expect(page.locator('.layer-stack__drill-column')).toHaveCount(1)
+    // A plain click on one of several keeps just that node.
+    await disc(other).click({ force: true, modifiers: ['Shift'] })
+    await disc(other).click({ force: true })
+    await expect(selection(page)).toContainText(`selected ${other}`)
+    await expect(page.locator('.layer-stack__drill-column')).toHaveCount(1)
+  })
+
   test('the plane title focuses its layer; clicking again exits', async ({ page }) => {
     await open(page)
     await page.getByRole('button', { name: /^Focus Technology layer/ }).click()

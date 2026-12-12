@@ -286,6 +286,18 @@ describe('useLayeredGraph', () => {
     expect(g.linkEmphasis(g.index.links[0]).visible).toBe(true)
   })
 
+  it('keeps each selected node\'s own reach beside the union', () => {
+    const a = 'application.applicationcomponent'
+    const b = 'business.businessprocess'
+    const g = render({ nodes: drSpecNodes, edges: drSpecEdges, layering, selectedIds: [a, b], follow: 1, layout: false })
+    expect([...g.reachBySelected.keys()]).toEqual([a, b])
+    expect(g.reachBySelected.get(a)!.originId).toBe(a)
+    expect(g.reachBySelected.get(b)!.originId).toBe(b)
+    const solo = render({ nodes: drSpecNodes, edges: drSpecEdges, layering, selectedId: a, follow: 1, layout: false })
+    expect(solo.reachBySelected.get(a)).toBe(solo.reach)
+    expect(render({ nodes: drSpecNodes, edges: drSpecEdges, layering, layout: false }).reachBySelected.size).toBe(0)
+  })
+
   it('treats a selection on a hidden layer as no selection', () => {
     const g = render({
       nodes: drSpecNodes, edges: drSpecEdges, layering, layout: false,
