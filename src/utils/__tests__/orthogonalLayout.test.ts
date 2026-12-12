@@ -334,17 +334,22 @@ describe('orthogonalLayout channel router (graphs the lattice router cannot rout
   })
 
   it('keeps every cell when re-run on its own widened output, as a sketch or with every node pinned', () => {
-    const { nodes, edges } = hubGraph(160, 200, 7)
-    const first = orthogonalLayout(nodes, edges)
-    expect(new Set(first.grid.y.slice(1).map((y, i) => y - first.grid.y[i])).size).toBeGreaterThan(1) // rectilinear
-    const fromOutput = (pinned: boolean) => nodes.map(nd => ({ ...nd, ...first.positions.get(nd.id)!, pinned }))
-    for (const pinned of [false, true]) {
-      const again = orthogonalLayout(fromOutput(pinned), edges)
-      expect(again.grid).toEqual(first.grid)
-      for (const [id, p] of first.positions) expect(again.positions.get(id)).toEqual(p)
-      expect(again.routes).toEqual(first.routes)
+    const { nodes: even, edges } = hubGraph(160, 200, 7)
+    // Odd sizes too: their half widths are fractional, and the grid's whole-pixel rounding must
+    // still keep every minimum gap, or the re-run pushes cells apart (found in review of #444).
+    const odd = even.map((nd, i) => ({ ...nd, width: 61 + (i * 37) % 160, height: 21 + (i * 13) % 50 }))
+    for (const nodes of [even, odd]) {
+      const first = orthogonalLayout(nodes, edges)
+      expect(new Set(first.grid.y.slice(1).map((y, i) => y - first.grid.y[i])).size).toBeGreaterThan(1) // rectilinear
+      const fromOutput = (pinned: boolean) => nodes.map(nd => ({ ...nd, ...first.positions.get(nd.id)!, pinned }))
+      for (const pinned of [false, true]) {
+        const again = orthogonalLayout(fromOutput(pinned), edges)
+        expect(again.grid).toEqual(first.grid)
+        for (const [id, p] of first.positions) expect(again.positions.get(id)).toEqual(p)
+        expect(again.routes).toEqual(first.routes)
+      }
     }
-  }, 30_000)
+  }, 60_000)
 
   it('holds pins taken from its own widened output exactly', () => {
     const { nodes, edges } = hubGraph(160, 200, 7)

@@ -655,7 +655,7 @@ function gridAxis(lo: number, half: number[], chan: number[], snap: Axis | null,
   const D = new Array<number>(m).fill(0)
   for (let k = 1; k < m; k++) D[k] = D[k - 1] + half[k - 1] + chan[k] + half[k]
   let at: number[]
-  if (!snap) at = D
+  if (!snap) at = D.slice()
   else {
     // at[k] = y[k] + D[k] with y non-decreasing, minimising sum w (at - snap)^2.
     const blocks: Array<{ w: number; wt: number; n: number }> = []
