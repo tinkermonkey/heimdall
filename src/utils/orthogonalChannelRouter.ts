@@ -16,9 +16,10 @@ import type { Point } from './graph'
  * Port lines are fixed (`portX` per column, `portY` per row), so the search treats them as hard
  * capacity: a tile carries at most as many routes along a row or column as there are lines, and a
  * node side at most as many as its own ports. Channel tracks are not fixed: a channel holds as many
- * tracks as the routes through it need, at a soft cost past `lanes`, and the caller sizes the cell
- * pitch from the busiest channel (`tracksV`, `tracksH`). So a route never has to cross a node or
- * share a line for want of room, and the search never exhausts the plane looking for a free lane.
+ * tracks as the routes through it need, at a soft cost past `lanes`, and the caller sizes each
+ * channel from its own track count (`channelTracksV`, `channelTracksH`: a rectilinear grid, as
+ * yFiles' partition grid; #444). So a route never has to cross a node or share a line for want of
+ * room, and the search never exhausts the plane looking for a free lane.
  *
  * Assignment is interval coloring per line family (one channel, or one row's or column's port
  * lines): two runs whose tile spans overlap get different lines. Within a family, runs are ranked
@@ -57,16 +58,36 @@ export interface ChannelRouting {
   /** Most tracks any vertical / horizontal channel needs. */
   tracksV: number
   tracksH: number
+  /** The first cell column and row the grid spans (the lowest `col` and `row`). */
+  minCol: number
+  minRow: number
+  /**
+   * Tracks each channel needs (0 when nothing runs along it): `channelTracksV[k]` is the vertical
+   * channel just left of cell column `minCol + k` (k = 0 .. columns, the last one right of the last
+   * column); `channelTracksH[k]` the horizontal channel just above cell row `minRow + k`.
+   */
+  channelTracksV: Int32Array
+  channelTracksH: Int32Array
+  /**
+   * Per cell column (row), the farthest port line from its centre that a route along it uses, in
+   * px (0 when none does): with the column's widest node, what its cells must leave room for.
+   */
+  lineReachX: Float64Array
+  lineReachY: Float64Array
   /** Edge indices that got no route (no free port or line); the caller draws a fallback. */
   failed: number[]
-  /** Polylines (port to port) for the routed edges at this pitch; [] for failed or unrouted edges. */
-  geometry(origin: Point, cw: number, ch: number): Point[][]
+  /**
+   * Polylines (port to port) for the routed edges; [] for failed or unrouted edges. `tileX[t]` is
+   * the x of tile column t: odd t the centre of cell column `minCol + (t - 1) / 2`, even t the
+   * middle of the channel left of it (t = 0) or between its neighbours; `tileY` likewise.
+   */
+  geometry(tileX: ArrayLike<number>, tileY: ArrayLike<number>): Point[][]
 }
 
 const DX = [1, 0, -1, 0]
 const DY = [0, 1, 0, -1]
-// A route that would make its channel the busiest yet (so widen the uniform pitch) pays this share of
-// a bend per route over the current busiest: a free neighboring channel is preferred, a bend is not
+// A route that would make its channel the busiest yet pays this share of a bend per route over the
+// current busiest (with one uniform pitch, which that widened; #444 keeps the pricing): a free neighboring channel is preferred, a bend is not
 // traded for it. 0.5 measured best of 0 / 0.5 / 1 on the Stage 1/2 and Stage 3 fixtures.
 const CONGESTION = 0.5
 // Refinement tries at most this many lines on each side of a run's current one.
@@ -105,7 +126,7 @@ interface Run {
 export function routeChannels(inp: ChannelRouteInput): ChannelRouting {
   const n = inp.col.length
   const E = inp.edgeEnds.length
-  const empty: ChannelRouting = { tracksV: 0, tracksH: 0, failed: [], geometry: () => inp.edgeEnds.map(() => []) }
+  const empty: ChannelRouting = { tracksV: 0, tracksH: 0, minCol: 0, minRow: 0, channelTracksV: new Int32Array(1), channelTracksH: new Int32Array(1), lineReachX: new Float64Array(0), lineReachY: new Float64Array(0), failed: [], geometry: () => inp.edgeEnds.map(() => []) }
   if (n === 0) return empty
   let minCol = Infinity, maxCol = -Infinity, minRow = Infinity, maxRow = -Infinity
   for (let i = 0; i < n; i++) {
@@ -235,8 +256,9 @@ export function routeChannels(inp: ChannelRouteInput): ChannelRouting {
         else if (v !== sT) cost += crossPen * (horizontal ? thruV[v] : thruH[v])
         // Congestion past `lanes` in a channel (port-line capacity is hard, above).
         if (nv !== tT && (horizontal ? capH(nv) : capV(nv)) === Infinity && !(g !== undefined && groupTiles.get(g)?.has(nv * 2 + (horizontal ? 0 : 1)))) {
-          // The pitch is uniform, so only a route that would make this channel the busiest yet
-          // widens the drawing; below that a channel's extra track is free.
+          // Only a route that would make some channel the busiest yet pays: below that a channel's
+          // extra track is free, as when the pitch was uniform, so the routes are the same as then
+          // and each channel is then sized to its own tracks (#444).
           const u = horizontal ? useH[nv] : useV[nv]
           const cap = Math.max(inp.lanes, horizontal ? busiestH : busiestV)
           if (u >= cap) cost += CONGESTION * inp.bendPenalty * (u - cap + 1)
@@ -384,6 +406,8 @@ export function routeChannels(inp: ChannelRouteInput): ChannelRouting {
   }
 
   let tracksV = 0, tracksH = 0
+  // Per channel (an even tile column or row, k = tile / 2), the tracks it needs.
+  const channelTracksV = new Int32Array((TX + 1) / 2), channelTracksH = new Int32Array((TY + 1) / 2)
   const famKeys = [...families.keys()].sort((p, q) => p - q)
   for (const key of famKeys) {
     const runs = families.get(key)!
@@ -459,7 +483,7 @@ export function routeChannels(inp: ChannelRouteInput): ChannelRouting {
       }
       let need = 0
       for (let k2 = 0; k2 <= c; k2++) need = Math.max(need, hi[k2] - lo[k2] + 1)
-      if (horizontal) tracksH = Math.max(tracksH, need); else tracksV = Math.max(tracksV, need)
+      if (horizontal) { tracksH = Math.max(tracksH, need); channelTracksH[fam / 2] = need } else { tracksV = Math.max(tracksV, need); channelTracksV[fam / 2] = need }
     } else {
       // Port lines: a fixed set, and a run ending on a node side may use only that side's lines,
       // which are the band of lines around the centre that fits the side. The bands are nested, so
@@ -619,20 +643,30 @@ export function routeChannels(inp: ChannelRouteInput): ChannelRouting {
     if (!improved) break
   }
 
-  const geometry = (origin: Point, cw: number, ch: number): Point[][] => {
-    const colX = (tx: number) => origin.x + (minCol + (tx - 1) / 2) * cw // odd tx: cell centre; even: channel middle
-    const rowY = (ty: number) => origin.y + (minRow + (ty - 1) / 2) * ch
+  // How far from its centre each cell column (row) carries a route along a port line.
+  const lineReachX = new Float64Array((TX - 1) / 2), lineReachY = new Float64Array((TY - 1) / 2)
+  for (const runs of runsOf) {
+    if (!runs || failedSet.has(runs[0].edge)) continue
+    for (const r of runs) {
+      if (r.fam % 2 === 0 || r.line < 0) continue
+      const k = (r.fam - 1) / 2
+      if (r.horizontal) lineReachY[k] = Math.max(lineReachY[k], Math.abs(inp.portY[r.line]))
+      else lineReachX[k] = Math.max(lineReachX[k], Math.abs(inp.portX[r.line]))
+    }
+  }
+
+  const geometry = (tileX: ArrayLike<number>, tileY: ArrayLike<number>): Point[][] => {
     const coord = (r: Run) => {
       const odd = r.fam % 2 === 1
-      if (r.horizontal) return rowY(r.fam) + (odd ? inp.portY[r.line] : r.line * s)
-      return colX(r.fam) + (odd ? inp.portX[r.line] : r.line * s)
+      if (r.horizontal) return tileY[r.fam] + (odd ? inp.portY[r.line] : r.line * s)
+      return tileX[r.fam] + (odd ? inp.portX[r.line] : r.line * s)
     }
     return inp.edgeEnds.map((ends, ei) => {
       const runs = runsOf[ei]
       if (!ends || !runs || failedSet.has(ei)) return []
       const [src, dst] = ends
-      const nodeX = (i: number) => origin.x + inp.col[i] * cw
-      const nodeY = (i: number) => origin.y + inp.row[i] * ch
+      const nodeX = (i: number) => tileX[2 * (inp.col[i] - minCol) + 1]
+      const nodeY = (i: number) => tileY[2 * (inp.row[i] - minRow) + 1]
       const st = paths[ei]!.states
       const d0 = st[0] & 3, dl = st[st.length - 1] & 3
       const pts: Point[] = []
@@ -652,7 +686,7 @@ export function routeChannels(inp: ChannelRouteInput): ChannelRouting {
       return pts
     })
   }
-  return { tracksV, tracksH, failed: [...failedSet].sort((p, q) => p - q), geometry }
+  return { tracksV, tracksH, minCol, minRow, channelTracksV, channelTracksH, lineReachX, lineReachY, failed: [...failedSet].sort((p, q) => p - q), geometry }
 }
 
 /** Binary min-heap of A* states keyed by (f, -g, state): deterministic for equal f. */

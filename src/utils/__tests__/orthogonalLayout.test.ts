@@ -262,15 +262,24 @@ describe('orthogonalLayout channel router (graphs the lattice router cannot rout
     expect(boxOverlaps(nodes, r.positions)).toBe(0)
   })
 
-  it('widens the uniform pitch to the busiest channel and keeps every anchor on it', () => {
+  it('sizes each row and column to its own busiest channel and keeps every anchor on that grid (#444)', () => {
     const { nodes, edges } = hubGraph(160, 200, 7)
     const r = orthogonalLayout(nodes, edges)
-    expect(r.cell.w).toBeGreaterThanOrEqual(W + 20 + 4 * 16)
-    expect(r.cell.h).toBeGreaterThan(H + 20 + 4 * 16) // this graph needs more than 4 horizontal tracks
-    for (const p of r.positions.values()) {
-      expect(Math.abs((p.x - r.origin.x) / r.cell.w - Math.round((p.x - r.origin.x) / r.cell.w))).toBeLessThan(1e-9)
-      expect(Math.abs((p.y - r.origin.y) / r.cell.h - Math.round((p.y - r.origin.y) / r.cell.h))).toBeLessThan(1e-9)
-    }
+    const gaps = (v: number[]) => v.slice(1).map((x, i) => x - v[i])
+    // Rows: as far apart as a node plus clearance and the channel between them (at least 4 tracks);
+    // this graph needs more than 4 tracks in some horizontal channels and no more in others.
+    const rowGaps = gaps(r.grid.y)
+    for (const g of rowGaps) expect(g).toBeGreaterThanOrEqual(H + 20 + 4 * 16)
+    expect(Math.max(...rowGaps)).toBeGreaterThan(H + 20 + 4 * 16)
+    expect(Math.min(...rowGaps)).toBe(H + 20 + 4 * 16)
+    for (const g of gaps(r.grid.x)) expect(g).toBeGreaterThanOrEqual(W + 20 + 4 * 16)
+    for (const v of [r.grid.x, r.grid.y]) for (const g of gaps(v)) expect(g).toBeGreaterThan(0)
+    // Every anchor on a grid line, and every line carries a node.
+    const xs = new Set(r.grid.x), ys = new Set(r.grid.y)
+    for (const p of r.positions.values()) { expect(xs.has(p.x)).toBe(true); expect(ys.has(p.y)).toBe(true) }
+    const px = new Set([...r.positions.values()].map(p => p.x)), py = new Set([...r.positions.values()].map(p => p.y))
+    expect(r.grid.x.every(x => px.has(x))).toBe(true)
+    expect(r.grid.y.every(y => py.has(y))).toBe(true)
   })
 
   it('is deterministic on the channel path', () => {
@@ -327,14 +336,15 @@ describe('orthogonalLayout channel router (graphs the lattice router cannot rout
   it('keeps every cell when re-run on its own widened output, as a sketch or with every node pinned', () => {
     const { nodes, edges } = hubGraph(160, 200, 7)
     const first = orthogonalLayout(nodes, edges)
-    expect(first.cell.h).toBeGreaterThan(H + 20 + 4 * 16)
+    expect(new Set(first.grid.y.slice(1).map((y, i) => y - first.grid.y[i])).size).toBeGreaterThan(1) // rectilinear
     const fromOutput = (pinned: boolean) => nodes.map(nd => ({ ...nd, ...first.positions.get(nd.id)!, pinned }))
     for (const pinned of [false, true]) {
       const again = orthogonalLayout(fromOutput(pinned), edges)
-      expect(again.cell).toEqual(first.cell)
+      expect(again.grid).toEqual(first.grid)
       for (const [id, p] of first.positions) expect(again.positions.get(id)).toEqual(p)
+      expect(again.routes).toEqual(first.routes)
     }
-  })
+  }, 30_000)
 
   it('holds pins taken from its own widened output exactly', () => {
     const { nodes, edges } = hubGraph(160, 200, 7)
@@ -342,7 +352,7 @@ describe('orthogonalLayout channel router (graphs the lattice router cannot rout
     const pins = new Set(['n003', 'n050', 'n101', 'n150'])
     const again = orthogonalLayout(nodes.map(nd => (pins.has(nd.id) ? { ...nd, ...first.positions.get(nd.id)!, pinned: true } : { ...nd, x: NaN, y: NaN })), edges)
     for (const id of pins) expect(again.positions.get(id)).toEqual(first.positions.get(id))
-  })
+  }, 30_000)
 
   it('survives a one-node drag with every node pinned (GraphCanvas): nothing else moves, nothing overlaps', () => {
     const { nodes, edges } = hubGraph(160, 200, 7)
@@ -353,11 +363,15 @@ describe('orthogonalLayout channel router (graphs the lattice router cannot rout
       const r = orthogonalLayout(fed, edges)
       expect(boxOverlaps(nodes, r.positions)).toBe(0)
       expect(throughNode(nodes, edges, r.positions, r.routes, 10)).toBe(0)
-      // Only the dragged node, and at most one node whose cell it landed on, may move.
-      const moved = nodes.filter(nd => nd.id !== fed[10].id && (r.positions.get(nd.id)!.x !== first.positions.get(nd.id)!.x || r.positions.get(nd.id)!.y !== first.positions.get(nd.id)!.y))
+      // Only the dragged node, and at most one node whose cell it landed on, may change cell (#444:
+      // a channel the move adds a track to widens, so the rows or columns past it shift with it).
+      const cellOf = (res: typeof first, id: string) => { const p = res.positions.get(id)!; return [res.grid.x.indexOf(p.x), res.grid.y.indexOf(p.y)].join() }
+      const moved = nodes.filter(nd => nd.id !== fed[10].id && cellOf(r, nd.id) !== cellOf(first, nd.id))
       expect(moved.length).toBeLessThanOrEqual(1)
+      // A small drag that stays in its cell moves nothing else at all.
+      if (Math.abs(dx) < 50 && Math.abs(dy) < 30) for (const nd of nodes) if (nd.id !== fed[10].id) expect(r.positions.get(nd.id)).toEqual(first.positions.get(nd.id))
     }
-  })
+  }, 30_000)
 
   it('never puts two pinned nodes on one cell, and holds every uncontested pin within half a cell', () => {
     const { nodes, edges } = hubGraph(160, 200, 7)
@@ -368,14 +382,17 @@ describe('orthogonalLayout channel router (graphs the lattice router cannot rout
       while (pins.size < count) pins.set(nodes[Math.floor(rnd() * nodes.length)].id, { x: Math.round(rnd() * 12000), y: Math.round(rnd() * 9000) })
       const r = orthogonalLayout(nodes.map(nd => (pins.has(nd.id) ? { ...nd, ...pins.get(nd.id)!, pinned: true } : { ...nd, x: NaN, y: NaN })), edges)
       expect(boxOverlaps(nodes, r.positions)).toBe(0)
-      const cellOf = (p: Point) => `${Math.round((p.x - r.origin.x) / r.cell.w)},${Math.round((p.y - r.origin.y) / r.cell.h)}`
+      // On the drawn (rectilinear) grid: the nearest line, and half the wider gap beside a line.
+      const nearest = (v: number, lines: number[]) => lines.reduce((b, x, i) => (Math.abs(x - v) < Math.abs(lines[b] - v) ? i : b), 0)
+      const halfGap = (i: number, lines: number[]) => Math.max(i > 0 ? lines[i] - lines[i - 1] : 0, i + 1 < lines.length ? lines[i + 1] - lines[i] : 0) / 2
+      const cellOf = (p: Point) => `${nearest(p.x, r.grid.x)},${nearest(p.y, r.grid.y)}`
       const wanted = new Map<string, number>()
       for (const p of pins.values()) wanted.set(cellOf(p), (wanted.get(cellOf(p)) ?? 0) + 1)
       for (const [id, p] of pins) {
         if (wanted.get(cellOf(p))! > 1) continue // contested: one of them must take a neighbour
         const q = r.positions.get(id)!
-        expect(Math.abs(q.x - p.x)).toBeLessThanOrEqual(r.cell.w / 2 + 0.5)
-        expect(Math.abs(q.y - p.y)).toBeLessThanOrEqual(r.cell.h / 2 + 0.5)
+        expect(Math.abs(q.x - p.x)).toBeLessThanOrEqual(halfGap(r.grid.x.indexOf(q.x), r.grid.x) + 0.5)
+        expect(Math.abs(q.y - p.y)).toBeLessThanOrEqual(halfGap(r.grid.y.indexOf(q.y), r.grid.y) + 0.5)
       }
     }
   }, 30_000)
