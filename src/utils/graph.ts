@@ -562,17 +562,19 @@ function segmentCrossesBox(ax: number, ay: number, bx: number, by: number, x0: n
 export function edgeLabelRequest(
   id: string,
   label: string,
-  route: { points: readonly Point[]; isPolyline?: boolean; labelAnchors?: readonly Point[] },
+  route: { points: readonly Point[]; isPolyline?: boolean; labelAnchors?: readonly Point[]; labelPath?: readonly Point[] },
   maxWidth?: number,
 ): EdgeLabelRequest {
-  const sampleAt = edgePathSampler(route.points, route.isPolyline)
+  // A bus member's label stays on its own branch (labelPath), never on the shared trunk (#398).
+  const line = route.labelPath ?? route.points
+  const sampleAt = edgePathSampler(line, route.isPolyline)
   return {
     id,
     size: edgeLabelSize(label, maxWidth),
     candidates: [...(route.labelAnchors ?? []), ...EDGE_LABEL_TS.map(sampleAt)],
     fallback: sampleAt(0.5),
     alternatives: EDGE_LABEL_REPAIR_TS.map(sampleAt),
-    ...(route.isPolyline && { path: route.points }),
+    ...(route.isPolyline && { path: line }),
   }
 }
 

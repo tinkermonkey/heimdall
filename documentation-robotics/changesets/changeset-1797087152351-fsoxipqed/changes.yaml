@@ -1,0 +1,338 @@
+- type: add
+  elementId: testing.testcasesketch.bus-branches-398-cuts-at-a-shared-vertical-run-two-members-down-one-column-into-the-trunk
+  layerName: testing
+  after:
+    id: e0c8fffd-72b4-48ca-b2b3-418d42fbd9d8
+    path: testing.testcasesketch.bus-branches-398-cuts-at-a-shared-vertical-run-two-members-down-one-column-into-the-trunk
+    spec_node_id: testing.testcasesketch
+    type: testcasesketch
+    layer_id: testing
+    name: busBranches (#398) > cuts at a shared vertical run (two members down one column into the trunk)
+    attributes:
+      status: automated
+    source_reference:
+      provenance: extracted
+      locations:
+        - file: src/utils/__tests__/orthogonalBus.test.ts
+          symbol: busBranches (#398) > cuts at a shared vertical run (two members down one column into the trunk)
+    metadata:
+      created_at: 2026-12-12T14:53:02.384Z
+      updated_at: 2026-12-12T14:53:02.384Z
+      version: 1
+  timestamp: 2026-12-12T14:53:03.842Z
+  sequenceNumber: 0
+  origin:
+    by: agent
+    rule: project:testcasesketch-testcase-in-src-utils-tests-orthogonalbus-tes
+#
+- type: add
+  elementId: testing.testcasesketch.bus-branches-398-cuts-each-member-where-it-first-runs-along-a-sibling-from-its-far-end
+  layerName: testing
+  after:
+    id: 1ef81442-e000-4e2b-af45-343a0970f180
+    path: testing.testcasesketch.bus-branches-398-cuts-each-member-where-it-first-runs-along-a-sibling-from-its-far-end
+    spec_node_id: testing.testcasesketch
+    type: testcasesketch
+    layer_id: testing
+    name: busBranches (#398) > cuts each member where it first runs along a sibling, from its far end
+    attributes:
+      status: automated
+    source_reference:
+      provenance: extracted
+      locations:
+        - file: src/utils/__tests__/orthogonalBus.test.ts
+          symbol: busBranches (#398) > cuts each member where it first runs along a sibling, from its far end
+    metadata:
+      created_at: 2026-12-12T14:53:02.384Z
+      updated_at: 2026-12-12T14:53:02.384Z
+      version: 1
+  timestamp: 2026-12-12T14:53:03.842Z
+  sequenceNumber: 1
+  origin:
+    by: agent
+    rule: project:testcasesketch-testcase-in-src-utils-tests-orthogonalbus-tes
+#
+- type: add
+  elementId: testing.testcasesketch.bus-branches-398-does-not-cut-members-that-share-their-far-end-too-two-edges-between-one-pair
+  layerName: testing
+  after:
+    id: 668b0753-e9bf-4956-8e6c-1b9933192819
+    path: testing.testcasesketch.bus-branches-398-does-not-cut-members-that-share-their-far-end-too-two-edges-between-one-pair
+    spec_node_id: testing.testcasesketch
+    type: testcasesketch
+    layer_id: testing
+    name: busBranches (#398) > does not cut members that share their far end too (two edges between one pair)
+    attributes:
+      status: automated
+    source_reference:
+      provenance: extracted
+      locations:
+        - file: src/utils/__tests__/orthogonalBus.test.ts
+          symbol: busBranches (#398) > does not cut members that share their far end too (two edges between one pair)
+    metadata:
+      created_at: 2026-12-12T14:53:02.384Z
+      updated_at: 2026-12-12T14:53:02.384Z
+      version: 1
+  timestamp: 2026-12-12T14:53:03.842Z
+  sequenceNumber: 2
+  origin:
+    by: agent
+    rule: project:testcasesketch-testcase-in-src-utils-tests-orthogonalbus-tes
+#
+- type: add
+  elementId: testing.testcasesketch.bus-branches-398-finds-the-far-end-when-the-hub-is-the-source
+  layerName: testing
+  after:
+    id: 31812a21-d581-49d4-a8ed-65bea70e4abf
+    path: testing.testcasesketch.bus-branches-398-finds-the-far-end-when-the-hub-is-the-source
+    spec_node_id: testing.testcasesketch
+    type: testcasesketch
+    layer_id: testing
+    name: busBranches (#398) > finds the far end when the hub is the source
+    attributes:
+      status: automated
+    source_reference:
+      provenance: extracted
+      locations:
+        - file: src/utils/__tests__/orthogonalBus.test.ts
+          symbol: busBranches (#398) > finds the far end when the hub is the source
+    metadata:
+      created_at: 2026-12-12T14:53:02.384Z
+      updated_at: 2026-12-12T14:53:02.384Z
+      version: 1
+  timestamp: 2026-12-12T14:53:03.842Z
+  sequenceNumber: 3
+  origin:
+    by: agent
+    rule: project:testcasesketch-testcase-in-src-utils-tests-orthogonalbus-tes
+#
+- type: add
+  elementId: testing.testcasesketch.bus-branches-398-gives-every-member-of-a-real-hub-bus-a-branch-off-its-siblings
+  layerName: testing
+  after:
+    id: eba84361-dd81-478a-9fd7-6f008615fcac
+    path: testing.testcasesketch.bus-branches-398-gives-every-member-of-a-real-hub-bus-a-branch-off-its-siblings
+    spec_node_id: testing.testcasesketch
+    type: testcasesketch
+    layer_id: testing
+    name: busBranches (#398) > gives every member of a real hub bus a branch off its siblings
+    attributes:
+      status: automated
+    source_reference:
+      provenance: extracted
+      locations:
+        - file: src/utils/__tests__/orthogonalBus.test.ts
+          symbol: busBranches (#398) > gives every member of a real hub bus a branch off its siblings
+    metadata:
+      created_at: 2026-12-12T14:53:02.384Z
+      updated_at: 2026-12-12T14:53:02.384Z
+      version: 1
+  timestamp: 2026-12-12T14:53:03.842Z
+  sequenceNumber: 4
+  origin:
+    by: agent
+    rule: project:testcasesketch-testcase-in-src-utils-tests-orthogonalbus-tes
+#
+- type: add
+  elementId: testing.testcasesketch.bus-branches-398-ignores-a-group-of-one
+  layerName: testing
+  after:
+    id: a707adcc-f439-488b-8df9-4cc71f01a673
+    path: testing.testcasesketch.bus-branches-398-ignores-a-group-of-one
+    spec_node_id: testing.testcasesketch
+    type: testcasesketch
+    layer_id: testing
+    name: busBranches (#398) > ignores a group of one
+    attributes:
+      status: automated
+    source_reference:
+      provenance: extracted
+      locations:
+        - file: src/utils/__tests__/orthogonalBus.test.ts
+          symbol: busBranches (#398) > ignores a group of one
+    metadata:
+      created_at: 2026-12-12T14:53:02.384Z
+      updated_at: 2026-12-12T14:53:02.384Z
+      version: 1
+  timestamp: 2026-12-12T14:53:03.842Z
+  sequenceNumber: 5
+  origin:
+    by: agent
+    rule: project:testcasesketch-testcase-in-src-utils-tests-orthogonalbus-tes
+#
+- type: add
+  elementId: testing.testcasesketch.on-bus-branch-398-keeps-the-drawn-route-and-confines-label-anchors-and-sampling-to-the-branch
+  layerName: testing
+  after:
+    id: 8a0673e0-f030-4a45-ac55-8608691bc3e0
+    path: testing.testcasesketch.on-bus-branch-398-keeps-the-drawn-route-and-confines-label-anchors-and-sampling-to-the-branch
+    spec_node_id: testing.testcasesketch
+    type: testcasesketch
+    layer_id: testing
+    name: onBusBranch (#398) > keeps the drawn route and confines label anchors and sampling to the branch
+    attributes:
+      status: automated
+    source_reference:
+      provenance: extracted
+      locations:
+        - file: src/utils/__tests__/orthogonalBus.test.ts
+          symbol: onBusBranch (#398) > keeps the drawn route and confines label anchors and sampling to the branch
+    metadata:
+      created_at: 2026-12-12T14:53:02.384Z
+      updated_at: 2026-12-12T14:53:02.384Z
+      version: 1
+  timestamp: 2026-12-12T14:53:03.842Z
+  sequenceNumber: 6
+  origin:
+    by: agent
+    rule: project:testcasesketch-testcase-in-src-utils-tests-orthogonalbus-tes
+#
+- type: add
+  elementId: testing.testcasesketch.on-bus-branch-398-leaves-a-member-with-no-run-of-its-own-only-its-far-end
+  layerName: testing
+  after:
+    id: dc98de25-03a0-4843-b5b3-bde0979b1974
+    path: testing.testcasesketch.on-bus-branch-398-leaves-a-member-with-no-run-of-its-own-only-its-far-end
+    spec_node_id: testing.testcasesketch
+    type: testcasesketch
+    layer_id: testing
+    name: onBusBranch (#398) > leaves a member with no run of its own only its far end
+    attributes:
+      status: automated
+    source_reference:
+      provenance: extracted
+      locations:
+        - file: src/utils/__tests__/orthogonalBus.test.ts
+          symbol: onBusBranch (#398) > leaves a member with no run of its own only its far end
+    metadata:
+      created_at: 2026-12-12T14:53:02.384Z
+      updated_at: 2026-12-12T14:53:02.384Z
+      version: 1
+  timestamp: 2026-12-12T14:53:03.842Z
+  sequenceNumber: 7
+  origin:
+    by: agent
+    rule: project:testcasesketch-testcase-in-src-utils-tests-orthogonalbus-tes
+#
+- type: add
+  elementId: application.applicationfunction.bus-branches
+  layerName: application
+  after:
+    id: a6b8eb78-d818-42a6-99c1-15e1bc4a242a
+    path: application.applicationfunction.bus-branches
+    spec_node_id: application.applicationfunction
+    type: applicationfunction
+    layer_id: application
+    name: busBranches
+    description: "Each bus member's own branch, for its label (heimdall #398; Austin, 2026-12-10: labels go on the branches only, the shared trunk carries none). A member's branch is its route from its far end (the end away from the shared port) up to the first point where it runs along another..."
+    source_reference:
+      provenance: extracted
+      locations:
+        - file: src/utils/orthogonalBus.ts
+          symbol: busBranches
+    metadata:
+      created_at: 2026-12-12T14:53:02.384Z
+      updated_at: 2026-12-12T14:53:02.384Z
+      version: 1
+  timestamp: 2026-12-12T14:53:03.842Z
+  sequenceNumber: 8
+  origin:
+    by: agent
+    rule: project:decide-card-0
+#
+- type: relationship-add
+  elementId: testing.testcasesketch.bus-branches-398-cuts-at-a-shared-vertical-run-two-members-down-one-column-into-the-trunk::tests::application.applicationfunction.bus-branches
+  layerName: testing
+  after:
+    source: testing.testcasesketch.bus-branches-398-cuts-at-a-shared-vertical-run-two-members-down-one-column-into-the-trunk
+    target: application.applicationfunction.bus-branches
+    predicate: tests
+    layer: testing
+    targetLayer: application
+    category: structural
+  timestamp: 2026-12-12T14:54:22.883Z
+  sequenceNumber: 9
+  origin:
+    by: agent
+    suggestedBy: edge:CALLS
+#
+- type: relationship-add
+  elementId: testing.testcasesketch.bus-branches-398-cuts-each-member-where-it-first-runs-along-a-sibling-from-its-far-end::tests::application.applicationfunction.bus-branches
+  layerName: testing
+  after:
+    source: testing.testcasesketch.bus-branches-398-cuts-each-member-where-it-first-runs-along-a-sibling-from-its-far-end
+    target: application.applicationfunction.bus-branches
+    predicate: tests
+    layer: testing
+    targetLayer: application
+    category: structural
+  timestamp: 2026-12-12T14:54:22.883Z
+  sequenceNumber: 10
+  origin:
+    by: agent
+    suggestedBy: edge:CALLS
+#
+- type: relationship-add
+  elementId: testing.testcasesketch.bus-branches-398-does-not-cut-members-that-share-their-far-end-too-two-edges-between-one-pair::tests::application.applicationfunction.bus-branches
+  layerName: testing
+  after:
+    source: testing.testcasesketch.bus-branches-398-does-not-cut-members-that-share-their-far-end-too-two-edges-between-one-pair
+    target: application.applicationfunction.bus-branches
+    predicate: tests
+    layer: testing
+    targetLayer: application
+    category: structural
+  timestamp: 2026-12-12T14:54:22.883Z
+  sequenceNumber: 11
+  origin:
+    by: agent
+    suggestedBy: edge:CALLS
+#
+- type: relationship-add
+  elementId: testing.testcasesketch.bus-branches-398-finds-the-far-end-when-the-hub-is-the-source::tests::application.applicationfunction.bus-branches
+  layerName: testing
+  after:
+    source: testing.testcasesketch.bus-branches-398-finds-the-far-end-when-the-hub-is-the-source
+    target: application.applicationfunction.bus-branches
+    predicate: tests
+    layer: testing
+    targetLayer: application
+    category: structural
+  timestamp: 2026-12-12T14:54:22.883Z
+  sequenceNumber: 12
+  origin:
+    by: agent
+    suggestedBy: edge:CALLS
+#
+- type: relationship-add
+  elementId: testing.testcasesketch.bus-branches-398-gives-every-member-of-a-real-hub-bus-a-branch-off-its-siblings::tests::application.applicationfunction.bus-branches
+  layerName: testing
+  after:
+    source: testing.testcasesketch.bus-branches-398-gives-every-member-of-a-real-hub-bus-a-branch-off-its-siblings
+    target: application.applicationfunction.bus-branches
+    predicate: tests
+    layer: testing
+    targetLayer: application
+    category: structural
+  timestamp: 2026-12-12T14:54:22.883Z
+  sequenceNumber: 13
+  origin:
+    by: agent
+    suggestedBy: edge:CALLS
+#
+- type: relationship-add
+  elementId: testing.testcasesketch.bus-branches-398-ignores-a-group-of-one::tests::application.applicationfunction.bus-branches
+  layerName: testing
+  after:
+    source: testing.testcasesketch.bus-branches-398-ignores-a-group-of-one
+    target: application.applicationfunction.bus-branches
+    predicate: tests
+    layer: testing
+    targetLayer: application
+    category: structural
+  timestamp: 2026-12-12T14:54:22.883Z
+  sequenceNumber: 14
+  origin:
+    by: agent
+    suggestedBy: edge:CALLS
+#

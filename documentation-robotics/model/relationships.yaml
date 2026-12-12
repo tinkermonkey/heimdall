@@ -127,6 +127,11 @@
   layer: application
   category: structural
 - source: application.applicationcomponent.heimdall-ui-library-module
+  target: application.applicationfunction.bus-member-label-branches
+  predicate: assigned-to
+  layer: application
+  category: structural
+- source: application.applicationcomponent.heimdall-ui-library-module
   target: application.applicationfunction.canvas-pointer-handling
   predicate: assigned-to
   layer: application
@@ -919,6 +924,16 @@
   predicate: realizes
   layer: application
   category: structural
+- source: application.applicationfunction.bus-member-label-branches
+  target: application.applicationfunction.orthogonal-hub-bus-declaration
+  predicate: depends-on
+  layer: application
+  category: structural
+- source: application.applicationfunction.bus-member-label-branches
+  target: application.applicationservice.graph-layout-engine-service
+  predicate: realizes
+  layer: application
+  category: structural
 - source: application.applicationfunction.canvas-pointer-handling
   target: application.applicationservice.interactive-graph-rendering
   predicate: realizes
@@ -1561,6 +1576,11 @@
   predicate: accesses
   layer: application
   targetLayer: data-model
+  category: structural
+- source: application.applicationfunction.joint-edge-label-placement
+  target: application.applicationfunction.bus-member-label-branches
+  predicate: depends-on
+  layer: application
   category: structural
 - source: application.applicationfunction.joint-edge-label-placement
   target: application.applicationfunction.edge-label-clear-position-search
@@ -4806,6 +4826,42 @@
   category: structural
 - source: testing.testcasesketch.bundled-intra-links-vertical-several-columns-per-lane-no-bundled-path-crosses-a-node
   target: application.applicationservice.lane-layout
+  predicate: tests
+  layer: testing
+  targetLayer: application
+  category: structural
+- source: testing.testcasesketch.bus-branches-398-cuts-at-a-shared-vertical-run-two-members-down-one-column-into-the-trunk
+  target: application.applicationfunction.bus-member-label-branches
+  predicate: tests
+  layer: testing
+  targetLayer: application
+  category: structural
+- source: testing.testcasesketch.bus-branches-398-cuts-each-member-where-it-first-runs-along-a-sibling-from-its-far-end
+  target: application.applicationfunction.bus-member-label-branches
+  predicate: tests
+  layer: testing
+  targetLayer: application
+  category: structural
+- source: testing.testcasesketch.bus-branches-398-does-not-cut-members-that-share-their-far-end-too-two-edges-between-one-pair
+  target: application.applicationfunction.bus-member-label-branches
+  predicate: tests
+  layer: testing
+  targetLayer: application
+  category: structural
+- source: testing.testcasesketch.bus-branches-398-finds-the-far-end-when-the-hub-is-the-source
+  target: application.applicationfunction.bus-member-label-branches
+  predicate: tests
+  layer: testing
+  targetLayer: application
+  category: structural
+- source: testing.testcasesketch.bus-branches-398-gives-every-member-of-a-real-hub-bus-a-branch-off-its-siblings
+  target: application.applicationfunction.bus-member-label-branches
+  predicate: tests
+  layer: testing
+  targetLayer: application
+  category: structural
+- source: testing.testcasesketch.bus-branches-398-ignores-a-group-of-one
+  target: application.applicationfunction.bus-member-label-branches
   predicate: tests
   layer: testing
   targetLayer: application
@@ -9305,6 +9361,18 @@
   category: structural
 - source: testing.testcasesketch.nudge-overlapping-segments-does-not-move-a-segment-onto-another-routes-line
   target: application.applicationfunction.navigation-edge-orthogonal-routing
+  predicate: tests
+  layer: testing
+  targetLayer: application
+  category: structural
+- source: testing.testcasesketch.on-bus-branch-398-keeps-the-drawn-route-and-confines-label-anchors-and-sampling-to-the-branch
+  target: application.applicationfunction.bus-member-label-branches
+  predicate: tests
+  layer: testing
+  targetLayer: application
+  category: structural
+- source: testing.testcasesketch.on-bus-branch-398-leaves-a-member-with-no-run-of-its-own-only-its-far-end
+  target: application.applicationfunction.bus-member-label-branches
   predicate: tests
   layer: testing
   targetLayer: application
