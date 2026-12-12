@@ -1,0 +1,16 @@
+id: changeset-1797043662638-mdtd84x6q
+name: fit-labels-and-maximized-fullscreen-520-464
+description: |-
+  Fit to view frames the visible edge labels, and the fullscreen button falls back to a maximized view where the Fullscreen API is missing (#520, #464).
+
+  **In scope:**
+  - `product.feature.fullscreen-canvas`: description covers the maximized fallback (fixed overlay, Escape or the button leaves, fit on enter).
+  - New `product.feature.fit-view-frames-edge-labels`, realized by `application.applicationservice.interactive-graph-rendering`.
+
+  **Done when:** fitView and zoomToFit() include resting edge-label boxes; without `requestFullscreen` the button maximizes the target and `isFullscreen` tracks it.
+created: 2026-12-12T02:47:42.651Z
+status: staged
+baseSnapshot: v2:sha256:02dde3e5fde16009a2ddbfadf39772b47a29164be50cce265de85cdb3cc8a3e5
+origin:
+  kind: plan
+purpose: plan
