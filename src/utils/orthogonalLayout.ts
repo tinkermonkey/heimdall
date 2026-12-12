@@ -1,7 +1,7 @@
 import type { LayoutNode, LayoutEdge } from './graphLayout'
 import type { Point } from './graph'
 import { buildStructuralForest } from './graphHierarchy'
-import { routeChannels } from './orthogonalChannelRouter'
+import { routeChannels, type ChannelRouting } from './orthogonalChannelRouter'
 import { declareHubBuses, busLeads } from './orthogonalBus'
 import { refineGrid, stressSeed, drawingStats, crossingBar, MAX_BENDS_BAR, WORK_LIMIT } from './orthogonalRefine'
 
@@ -109,7 +109,14 @@ export interface OrthogonalLayoutResult {
   routes: Point[][]
   /** Bus group per edge index (undefined when the edge shares nothing): tree buses (busTreeEdges) and hub buses (hubBuses). */
   groups: Array<number | undefined>
+  /** The base cell pitch: the largest node plus clearance and `lanes` lanes. The lattice router's grid is uniform at it. */
   cell: { w: number; h: number }
+  /**
+   * The grid every anchor sits on: the x of each column and the y of each row, first to last,
+   * ascending (#444). Uniform at `cell` when the lattice router drew the edges; rectilinear when the
+   * channel router did, each column and row as wide as its own nodes and busiest channel need.
+   */
+  grid: { x: number[]; y: number[] }
   origin: Point
   stats: OrthogonalLayoutStats
 }
@@ -215,10 +222,13 @@ export function orthogonalLayout(
   // Round 0 snaps at the base pitch whenever the lattice router may take the graph (it only routes
   // at the base pitch, as on main); the inferred grid is used when it cannot.
   const latticeFirst = routable <= EXACT_ROUTE_MAX_EDGES && (inferredW > cw || inferredH > ch)
-  let snapW = latticeFirst ? cw : inferredW
-  let snapH = latticeFirst ? ch : inferredH
+  let sx: Axis = uniformAxis(latticeFirst ? cw : inferredW)
+  let sy: Axis = uniformAxis(latticeFirst ? ch : inferredH)
 
-  let cold: { col: Int32Array; row: Int32Array; components: number; isolates: number; kind: Placement['kind']; routed: { points: Point[][]; fallbacks: number } | null } | null = null
+  type Cold = { col: Int32Array; row: Int32Array; components: number; isolates: number; kind: Placement['kind']; routed: { points: Point[][]; fallbacks: number } | null }
+  let cold = null as Cold | null
+  // Read through a call: TypeScript does not see the closure below assign it.
+  const coldNow = (): Cold | null => cold
   // Input edges per node pair (parallel and bidirectional edges), for the refinement's weights.
   const pairCount = new Map<string, number>()
   for (const e of edgeEnds) if (e) { const k = e[0] < e[1] ? `${e[0]}|${e[1]}` : `${e[1]}|${e[0]}`; pairCount.set(k, (pairCount.get(k) ?? 0) + 1) }
@@ -228,17 +238,159 @@ export function orthogonalLayout(
   placementKind = 'layered'
   let components = 0, isolates = 0, sketch = false
   let groups: Array<number | undefined> = edges.map(() => undefined)
-  type Routed = { pitch: { w: number; h: number }; origin: Point; positions: Map<string, Point>; points: Point[][]; fallbacks: number; router: 'lattice' | 'channel'; groups?: Array<number | undefined> | null; hubOf?: ReadonlyMap<number, number> | null }
+  // The cold placement (positions ignored but pins), computed once on first use.
+  const coldPlacement = () => {
+    if (cold) return cold
+    const st = placeComponents(n, adj, componentGap, sweeps, forest, index, pageOf, sorted, refine ? { cw, ch, pairCount } : null)
+    // The layered placement is routed first (lattice router, base pitch, unpinned). Refinement
+    // exists to fix a drawing that breaks one of the vision's bars (items 2-3, drawingStats): a
+    // layered drawing that breaks none is kept as it is, and so is one the lattice cannot route
+    // cleanly (a hub over the lattice's port capacity: every candidate falls back there too).
+    // Otherwise the refined candidates, cheapest proxy score first, are routed the same way. A
+    // candidate with a fallback is out; of the rest the one breaking fewest bars wins, then the
+    // lowest drawingScore, provided it is no worse than the layered drawing on max bends and
+    // crossings; the layered placement on a tie.
+    // The layered drawing is routed in full (fallbacks included): when it is kept, the routing
+    // below reuses it, so a graph the lattice cannot route pays for one lattice attempt, as before.
+    const routeTrial = (p: Placement, stopOnFallback: boolean) => {
+      const center = sorted.map((_, i) => ({ x: p.col[i] * cw, y: p.row[i] * ch }))
+      return routeAll(sorted, center, edgeEnds, p.col, p.row, cw, ch, { x: 0, y: 0 }, edgeClass, edges.map(() => undefined), { clearance, laneSpacing, lanes, bendPenalty, crossingPenalty, stopOnFallback, capBends: true })
+    }
+    const layered = st.placements[0]
+    let pick: { p: Placement; routed: { points: Point[][]; fallbacks: number } | null; score: number; over: number } = { p: layered, routed: null, score: Infinity, over: Infinity }
+    if (st.refineVariants) {
+      const lr0 = routeTrial(layered, false)
+      pick.routed = lr0
+      if (lr0.fallbacks === 0) {
+        const s0 = drawingStats(lr0.points, edgeEnds, layered.col, layered.row, cw, ch)
+        pick = { p: layered, routed: lr0, score: s0.score, over: s0.barsBroken }
+        if (s0.barsBroken > 0) {
+          for (const p of st.refineVariants()) {
+            const lr = routeTrial(p, true)
+            if (lr.fallbacks > 0) continue
+            const s = drawingStats(lr.points, edgeEnds, p.col, p.row, cw, ch)
+            if (s.maxBends > s0.maxBends && s0.maxBends <= MAX_BENDS_BAR) continue
+            if (s.crossings > s0.crossings && s0.crossings <= crossingBar(s0.drawn)) continue
+            if (s.barsBroken < pick.over || (s.barsBroken === pick.over && s.score < pick.score - 1e-9)) pick = { p, routed: lr, score: s.score, over: s.barsBroken }
+            // Cheapest proxy first: the first candidate that breaks no bar is taken (review of prototype 2:
+            // each further trial is a full lattice routing, and the later ones rarely win).
+            if (pick.over === 0 && pick.p !== layered) break
+          }
+        }
+      }
+    }
+    cold = { col: pick.p.col, row: pick.p.row, components: st.components, isolates: st.isolates, kind: pick.p.kind, routed: pick.routed }
+    return cold
+  }
+  // Bus groups: a parent's structural edges to children in the row directly below.
+  const treeBusGroups = (_c: Int32Array, r: Int32Array): Array<number | undefined> => {
+    const out: Array<number | undefined> = edges.map(() => undefined)
+    if (!options.busTreeEdges) return out
+    const byParent = new Map<number, number[]>()
+    edges.forEach((e, i) => {
+      const ends = edgeEnds[i]
+      if (!ends || !e.structural) return
+      const [a, b] = ends
+      if (r[b] === r[a] + 1) byParent.set(a, [...(byParent.get(a) ?? []), i])
+    })
+    let g = 0
+    for (const [, members] of [...byParent.entries()].sort((x, y) => x[0] - y[0])) {
+      if (members.length < 2) continue
+      for (const i of members) out[i] = g
+      g++
+    }
+    return out
+  }
+  // Route order: structural edges, then relational, then navigation routes; longest first within
+  // a class (Manhattan distance at the base pitch), ties by edge index. Bus members route together.
+  const routeOrder = (c: Int32Array, r: Int32Array, g: Array<number | undefined>): number[] =>
+    edgeEnds.map((e, i) => ({ i, cls: edgeClass[i], d: e ? Math.abs(c[e[0]] - c[e[1]]) * cw + Math.abs(r[e[0]] - r[e[1]]) * ch : -1 }))
+      .filter(x => x.d >= 0)
+      .sort((a, b) => a.cls - b.cls || (g[a.i] ?? -1) - (g[b.i] ?? -1) || b.d - a.d || a.i - b.i)
+      .map(x => x.i)
+  const channelRoute = (c: Int32Array, r: Int32Array, g: Array<number | undefined>, order: number[]): ChannelRouting => routeChannels({
+    col: c, row: r, hw: sorted.map(nd => nd.width / 2), hh: sorted.map(nd => nd.height / 2),
+    edgeEnds, order, edgeClass, groups: g, maxW, maxH, clearance, laneSpacing, lanes,
+    portX: portOffsets(maxW / 2, PORT_PITCH, Infinity), portY: portOffsets(maxH / 2, PORT_PITCH, Infinity),
+    bendPenalty, crossingPenalty,
+  })
+  // How much each cell's place on the snap axis counts: a cell holding anchored nodes 1 each, the
+  // first pin's (which sits exactly on its pin) far more, any other a token amount (it follows).
+  const weights = (m: number, cells: number[], heavy: number) => {
+    const w = new Array<number>(m).fill(1e-3)
+    for (const k of cells) w[k] += 1
+    if (heavy >= 0) w[heavy] += 1e6
+    return w
+  }
+  // The rectilinear grid a channel routing draws on (#444): each column as wide as its widest node
+  // (or farthest used port line) plus clearance, each channel as wide as its own tracks, and no
+  // narrower than the snap axes put them when the input is anchored (pins or a sketch).
+  const rectGrid = (routing: ChannelRouting, c: Int32Array, r: Int32Array, snapX: Axis | null, snapY: Axis | null, anchors: number[] = [], heavy = -1) => {
+    const m = routing.channelTracksV.length - 1, q = routing.channelTracksH.length - 1
+    const halfX = Array.from(routing.lineReachX), halfY = Array.from(routing.lineReachY)
+    for (let i = 0; i < n; i++) {
+      const k = c[i] - routing.minCol, j = r[i] - routing.minRow
+      halfX[k] = Math.max(halfX[k], sorted[i].width / 2); halfY[j] = Math.max(halfY[j], sorted[i].height / 2)
+    }
+    const chanX = Array.from(routing.channelTracksV, t => Math.max(lanes, t) * laneSpacing)
+    const chanY = Array.from(routing.channelTracksH, t => Math.max(lanes, t) * laneSpacing)
+    return {
+      minCol: routing.minCol, minRow: routing.minRow,
+      x: gridAxis(routing.minCol, halfX.slice(0, m).map(h => h + clearance), chanX, snapX, weights(m, anchors.map(i => c[i] - routing.minCol), heavy >= 0 ? c[heavy] - routing.minCol : -1), heavy >= 0 ? c[heavy] - routing.minCol : -1),
+      y: gridAxis(routing.minRow, halfY.slice(0, q).map(h => h + clearance), chanY, snapY, weights(q, anchors.map(i => r[i] - routing.minRow), heavy >= 0 ? r[heavy] - routing.minRow : -1), heavy >= 0 ? r[heavy] - routing.minRow : -1),
+    }
+  }
+  // The grid the cold placement draws on when the channel router takes it, as snap axes: input that
+  // sits on it (this engine's own output, re-run as a sketch or pinned) keeps every cell.
+  let coldAxes: { x: Axis; y: Axis; tracksV: number; tracksH: number } | null = null
+  const coldGrid = () => {
+    if (coldAxes) return coldAxes
+    const cp = coldPlacement()
+    const g = treeBusGroups(cp.col, cp.row)
+    const routing = channelRoute(cp.col, cp.row, g, routeOrder(cp.col, cp.row, g))
+    const grid = rectGrid(routing, cp.col, cp.row, null, null)
+    coldAxes = { x: tableAxis(grid.minCol, grid.x.at, cw), y: tableAxis(grid.minRow, grid.y.at, ch), tracksV: routing.tracksV, tracksH: routing.tracksH }
+    return coldAxes
+  }
+  // At least 90% of the given nodes sit on the axes' lines (within 0.5 px), as uniformPitch: a
+  // dragged node or two off the grid does not hide it.
+  const onAxes = (g: { x: Axis; y: Axis }, nds: readonly LayoutNode[]) => {
+    const on = (a: Axis, v: number) => Math.abs(a.pos(a.index(v)) - v) <= 0.5
+    return nds.length > 0 && nds.filter(nd => on(g.x, nd.x) && on(g.y, nd.y)).length >= 0.9 * nds.length
+  }
+  // The uniform grid at pitch (pw, ph), on the router's cells (a sketch or pins it does not fit).
+  const uniformGrid = (routing: ChannelRouting, pw: number, ph: number) => {
+    const m = routing.channelTracksV.length - 1, q = routing.channelTracksH.length - 1
+    const axis = (lo: number, k: number, p: number) => {
+      const at = Array.from({ length: k }, (_, j) => (lo + j) * p)
+      const tile = Array.from({ length: 2 * k + 1 }, (_, t) => (lo + (t - 1) / 2) * p)
+      return { at, tile }
+    }
+    return { minCol: routing.minCol, minRow: routing.minRow, x: axis(routing.minCol, m, pw), y: axis(routing.minRow, q, ph) }
+  }
+  let rectSnap = false
+  // A sketch on no uniform grid may be this engine's own rectilinear output: snap it to the cold
+  // grid when the positioned nodes sit on it (distinct positions only: a stack of nodes at one
+  // point is not a sketch, and is not worth a cold routing).
+  if (sketchLike && !latticeFirst && routable > 0 && (uniformPitch(posOf('x')) === null || uniformPitch(posOf('y')) === null)) {
+    const at = new Set(sorted.filter((_, i) => positioned[i]).map(nd => `${nd.x},${nd.y}`))
+    if (at.size === positionedCount) {
+      const g = coldGrid()
+      if (onAxes(g, sorted.filter((_, i) => positioned[i]))) { sx = g.x; sy = g.y; rectSnap = true }
+    }
+  }
+  type Routed = { pitch: { w: number; h: number }; origin: Point; positions: Map<string, Point>; points: Point[][]; fallbacks: number; router: 'lattice' | 'channel'; groups?: Array<number | undefined> | null; hubOf?: ReadonlyMap<number, number> | null; lines?: { x: number[]; y: number[] } }
   let result: Routed | null = null
   // At most three rounds: a channel-routed layout with pins or a sketch whose pitch widened past the
   // snap pitch is snapped again at the wider pitch, so pins land on their nearest cell of the grid
   // they are drawn on (the first pin exactly), not on a cell of a narrower grid scaled up.
+  let lastCells = ''
   for (let round = 0; round < MAX_SNAP_ROUNDS; round++) {
     // Origin: the first pinned node sits exactly on its pin; otherwise (0, 0).
     const origin: Point = firstPin >= 0
-      ? { x: sorted[firstPin].x - Math.round(sorted[firstPin].x / snapW) * snapW, y: sorted[firstPin].y - Math.round(sorted[firstPin].y / snapH) * snapH }
+      ? { x: sorted[firstPin].x - sx.pos(sx.index(sorted[firstPin].x)), y: sorted[firstPin].y - sy.pos(sy.index(sorted[firstPin].y)) }
       : { x: 0, y: 0 }
-    const snap = (i: number): [number, number] => [Math.round((sorted[i].x - origin.x) / snapW), Math.round((sorted[i].y - origin.y) / snapH)]
+    const snap = (i: number): [number, number] => [sx.index(sorted[i].x - origin.x), sy.index(sorted[i].y - origin.y)]
     sketch = scope === 'sketch'
     if (scope === 'auto' && n > 0 && positionedCount >= 2 && positionedCount >= 0.7 * n) {
       const cells = new Set<string>()
@@ -250,49 +402,9 @@ export function orthogonalLayout(
       ;({ components, isolates } = placeSketch(n, adj, sorted, positioned, pinned, snap, col, row))
     } else {
       // Cold placement does not depend on the pitch: computed once, pins re-applied each round.
-      if (!cold) {
-        const st = placeComponents(n, adj, componentGap, sweeps, forest, index, pageOf, sorted, refine ? { cw, ch, pairCount } : null)
-        // The layered placement is routed first (lattice router, base pitch, unpinned). Refinement
-        // exists to fix a drawing that breaks one of the vision's bars (items 2-3, drawingStats): a
-        // layered drawing that breaks none is kept as it is, and so is one the lattice cannot route
-        // cleanly (a hub over the lattice's port capacity: every candidate falls back there too).
-        // Otherwise the refined candidates, cheapest proxy score first, are routed the same way. A
-        // candidate with a fallback is out; of the rest the one breaking fewest bars wins, then the
-        // lowest drawingScore, provided it is no worse than the layered drawing on max bends and
-        // crossings; the layered placement on a tie.
-        // The layered drawing is routed in full (fallbacks included): when it is kept, the routing
-        // below reuses it, so a graph the lattice cannot route pays for one lattice attempt, as before.
-        const routeTrial = (p: Placement, stopOnFallback: boolean) => {
-          const center = sorted.map((_, i) => ({ x: p.col[i] * cw, y: p.row[i] * ch }))
-          return routeAll(sorted, center, edgeEnds, p.col, p.row, cw, ch, { x: 0, y: 0 }, edgeClass, groups, { clearance, laneSpacing, lanes, bendPenalty, crossingPenalty, stopOnFallback, capBends: true })
-        }
-        const layered = st.placements[0]
-        let pick: { p: Placement; routed: { points: Point[][]; fallbacks: number } | null; score: number; over: number } = { p: layered, routed: null, score: Infinity, over: Infinity }
-        if (st.refineVariants) {
-          const lr0 = routeTrial(layered, false)
-          pick.routed = lr0
-          if (lr0.fallbacks === 0) {
-            const s0 = drawingStats(lr0.points, edgeEnds, layered.col, layered.row, cw, ch)
-            pick = { p: layered, routed: lr0, score: s0.score, over: s0.barsBroken }
-            if (s0.barsBroken > 0) {
-              for (const p of st.refineVariants()) {
-                const lr = routeTrial(p, true)
-                if (lr.fallbacks > 0) continue
-                const s = drawingStats(lr.points, edgeEnds, p.col, p.row, cw, ch)
-                if (s.maxBends > s0.maxBends && s0.maxBends <= MAX_BENDS_BAR) continue
-                if (s.crossings > s0.crossings && s0.crossings <= crossingBar(s0.drawn)) continue
-                if (s.barsBroken < pick.over || (s.barsBroken === pick.over && s.score < pick.score - 1e-9)) pick = { p, routed: lr, score: s.score, over: s.barsBroken }
-                // Cheapest proxy first: the first candidate that breaks no bar is taken (review of prototype 2:
-                // each further trial is a full lattice routing, and the later ones rarely win).
-                if (pick.over === 0 && pick.p !== layered) break
-              }
-            }
-          }
-        }
-        cold = { col: pick.p.col, row: pick.p.row, components: st.components, isolates: st.isolates, kind: pick.p.kind, routed: pick.routed }
-      }
-      col.set(cold.col); row.set(cold.row)
-      components = cold.components; isolates = cold.isolates
+      const cp = coldPlacement()
+      col.set(cp.col); row.set(cp.row)
+      components = cp.components; isolates = cp.isolates
       // Pins override cold placement: move each pinned node to its own cell, evicting whatever the
       // layering put there to the nearest free cell (deterministic, in id order).
       const occupied = new Map<string, number>()
@@ -320,29 +432,12 @@ export function orthogonalLayout(
       }
     }
 
-    // Bus groups: a parent's structural edges to children in the row directly below.
-    groups = edges.map(() => undefined)
-    if (options.busTreeEdges) {
-      const byParent = new Map<number, number[]>()
-      edges.forEach((e, i) => {
-        const ends = edgeEnds[i]
-        if (!ends || !e.structural) return
-        const [a, b] = ends
-        if (row[b] === row[a] + 1) byParent.set(a, [...(byParent.get(a) ?? []), i])
-      })
-      let g = 0
-      for (const [, members] of [...byParent.entries()].sort((x, y) => x[0] - y[0])) {
-        if (members.length < 2) continue
-        for (const i of members) groups[i] = g
-        g++
-      }
-    }
-    // Route order: structural edges, then relational, then navigation routes; longest first within
-    // a class (Manhattan distance at the base pitch), ties by edge index. Bus members route together.
-    const order = edgeEnds.map((e, i) => ({ i, cls: edgeClass[i], d: e ? Math.abs(col[e[0]] - col[e[1]]) * cw + Math.abs(row[e[0]] - row[e[1]]) * ch : -1 }))
-      .filter(x => x.d >= 0)
-      .sort((a, b) => a.cls - b.cls || (groups[a.i] ?? -1) - (groups[b.i] ?? -1) || b.d - a.d || a.i - b.i)
-      .map(x => x.i)
+    // The nodes the input anchors to their snapped cell: a sketch's positioned nodes, and pins that
+    // got the cell they snap to (a contested pin may have had to take a neighbouring one).
+    const anchorsHere = [...Array(n).keys()].filter(i => (sketch ? positioned[i] : pinned[i]) && (() => { const [c, r] = snap(i); return col[i] === c && row[i] === r })())
+
+    groups = treeBusGroups(col, row)
+    const order = routeOrder(col, row, groups)
 
     // Two routers. Up to EXACT_ROUTE_MAX_EDGES edges, on the base pitch, the lattice router: edges
     // one at a time by A* over exact lane and port lines, each seeing every route before it, so it
@@ -353,7 +448,7 @@ export function orthogonalLayout(
     // to the tracks its busiest channel needs; the result with fewer fallbacks is kept, the lattice's
     // on a tie (fallbacks are what break the hard checks; crossings are a quality bar).
     let lattice: Routed | null = null
-    if (routable <= EXACT_ROUTE_MAX_EDGES && snapW === cw && snapH === ch) {
+    if (routable <= EXACT_ROUTE_MAX_EDGES && sx.pitch === cw && sy.pitch === ch) {
       const positions = new Map<string, Point>()
       const center: Point[] = sorted.map((nd, i) => {
         const p = { x: origin.x + col[i] * cw, y: origin.y + row[i] * ch }
@@ -361,7 +456,8 @@ export function orthogonalLayout(
         return p
       })
       // The cold candidate's own routing (unpinned, base pitch, origin 0) is this one: reuse it.
-      const reuse = !sketch && firstPin < 0 && round === 0 && cold?.routed && !options.busTreeEdges ? cold.routed : null
+      const coldRouted = coldNow()?.routed
+      const reuse = !sketch && firstPin < 0 && round === 0 && coldRouted && !options.busTreeEdges ? coldRouted : null
       const routerOptions = { clearance, laneSpacing, lanes, bendPenalty, crossingPenalty, capBends: refine }
       let lr = reuse ?? routeAll(sorted, center, edgeEnds, col, row, cw, ch, origin, edgeClass, groups, routerOptions)
       // Hub buses: a node side with more edge ends than it keeps separate ports (orthogonalBus.ts) is
@@ -386,58 +482,72 @@ export function orthogonalLayout(
       lattice = { pitch: { w: cw, h: ch }, origin, positions, points: lr.points, fallbacks: lr.fallbacks, router: 'lattice' as const, groups: hubGroups, hubOf }
     }
     if (lattice && lattice.fallbacks === 0) { result = lattice; break }
-    const routing = routeChannels({
-      col, row, hw: sorted.map(nd => nd.width / 2), hh: sorted.map(nd => nd.height / 2),
-      edgeEnds, order, edgeClass, groups, maxW, maxH, clearance, laneSpacing, lanes,
-      portX: portOffsets(maxW / 2, PORT_PITCH, Infinity), portY: portOffsets(maxH / 2, PORT_PITCH, Infinity),
-      bendPenalty, crossingPenalty,
-    })
-    // The pitch: the snap pitch, widened when a channel needs more tracks than it leaves room for.
-    // Uniform, so every anchor stays on one grid (D3); the first pin still sits exactly on its pin.
-    const pw = Math.max(snapW, maxW + 2 * clearance + Math.max(lanes, routing.tracksV) * laneSpacing)
-    const ph = Math.max(snapH, maxH + 2 * clearance + Math.max(lanes, routing.tracksH) * laneSpacing)
-    const o2: Point = firstPin >= 0 ? { x: sorted[firstPin].x - col[firstPin] * pw, y: sorted[firstPin].y - row[firstPin] * ph } : { x: 0, y: 0 }
+    // The grid (#444). A cold layout, and anchored input (pins, a sketch) that sits on the cold
+    // layout's own grid (this engine's output, re-run), draw on a rectilinear grid: each column and
+    // row sized to its own nodes and channels, anchored cells kept as near their snapped places as
+    // that allows. Other anchored input (a sketch of its own, pins set anywhere) keeps the uniform
+    // grid it snapped to, widened to the busiest channel, as before: pins hold best on even spacing.
+    const anchored = firstPin >= 0 || sketch
+    const rect = !anchored || rectSnap
+    const routing = channelRoute(col, row, groups, order)
+    const pw = Math.max(sx.pitch ?? cw, maxW + 2 * clearance + Math.max(lanes, routing.tracksV) * laneSpacing)
+    const ph = Math.max(sy.pitch ?? ch, maxH + 2 * clearance + Math.max(lanes, routing.tracksH) * laneSpacing)
+    const grid = rect
+      ? rectGrid(routing, col, row, anchored ? sx : null, anchored ? sy : null, anchorsHere, firstPin)
+      : uniformGrid(routing, pw, ph)
+    const ax = (i: number) => grid.x.at[col[i] - grid.minCol], ay = (i: number) => grid.y.at[row[i] - grid.minRow]
+    // The first pin sits exactly on its pin.
+    const o2: Point = firstPin >= 0 ? { x: sorted[firstPin].x - ax(firstPin), y: sorted[firstPin].y - ay(firstPin) } : { x: 0, y: 0 }
     const positions = new Map<string, Point>()
     const boxes: Box[] = sorted.map((nd, i) => {
-      const p = { x: o2.x + col[i] * pw, y: o2.y + row[i] * ph }
+      const p = { x: o2.x + ax(i), y: o2.y + ay(i) }
       positions.set(nd.id, p)
       return { x: p.x, y: p.y, hw: nd.width / 2, hh: nd.height / 2 }
     })
-    const points = routing.geometry(o2, pw, ph).map(mergeCollinear)
+    const points = routing.geometry(grid.x.tile.map(v => v + o2.x), grid.y.tile.map(v => v + o2.y)).map(mergeCollinear)
     // An edge with no route (no free port or port line on an end) gets a direct L; counted in stats.
     for (const ei of routing.failed) { const [s0, t0] = edgeEnds[ei]!; points[ei] = fallbackRoute(boxes[s0], boxes[t0]) }
     // Dropped edges (self-loops, unknown endpoints) get a degenerate but finite two-point route.
     edgeEnds.forEach((e, i) => { if (!e) points[i] = [{ x: 0, y: 0 }, { x: 0, y: 0 }] })
-    const channel: Routed = { pitch: { w: pw, h: ph }, origin: o2, positions, points, fallbacks: routing.failed.length, router: 'channel' }
+    const lines = { x: grid.x.at.map(v => v + o2.x), y: grid.y.at.map(v => v + o2.y) }
+    const channel: Routed = { pitch: { w: cw, h: ch }, origin: o2, positions, points, fallbacks: routing.failed.length, router: 'channel', lines }
     result = lattice && lattice.fallbacks <= channel.fallbacks ? lattice : channel
-    const anchored = firstPin >= 0 || sketch
     if (result.router === 'lattice' || !anchored || round === MAX_SNAP_ROUNDS - 1) break
     if (latticeFirst && round === 0) {
       // The lattice could not route it at the base pitch: snap at the input's own grid.
-      snapW = inferredW; snapH = inferredH
+      sx = uniformAxis(inferredW); sy = uniformAxis(inferredH)
       continue
     }
-    if (round === 0 && !sketch && cold) {
-      // Pins on a cold layout: snap them at the pitch the layout gets without them, so a pin taken
+    const snapW = sx.pitch ?? cw, snapH = sy.pitch ?? ch
+    if (round === 0 && !sketch && coldNow()) {
+      // Pins on a cold layout: snap them on the grid the layout gets without them, so a pin taken
       // from that layout (GraphCanvas pins every node it has coordinates for) lands on its own
-      // cell, and any other pin within half a cell of it.
-      const free = routeChannels({
-        col: cold.col, row: cold.row, hw: sorted.map(nd => nd.width / 2), hh: sorted.map(nd => nd.height / 2),
-        edgeEnds, order, edgeClass, groups, maxW, maxH, clearance, laneSpacing, lanes,
-        portX: portOffsets(maxW / 2, PORT_PITCH, Infinity), portY: portOffsets(maxH / 2, PORT_PITCH, Infinity),
-        bendPenalty, crossingPenalty,
-      })
+      // cell, and any other pin within half a cell of it. Pins that sit on its rectilinear grid
+      // snap to it; others to the uniform pitch its busiest channel needs.
+      const free = coldGrid()
+      if (onAxes(free, firstPin >= 0 ? sorted.filter((_, i) => pinned[i]) : [])) { sx = free.x; sy = free.y; rectSnap = true; continue }
       const fw = Math.max(snapW, maxW + 2 * clearance + Math.max(lanes, free.tracksV) * laneSpacing)
       const fh = Math.max(snapH, maxH + 2 * clearance + Math.max(lanes, free.tracksH) * laneSpacing)
       if (fw === snapW && fh === snapH && pw <= snapW && ph <= snapH) break
-      snapW = fw; snapH = fh
+      sx = uniformAxis(fw); sy = uniformAxis(fh)
       continue
     }
-    if (pw <= snapW && ph <= snapH) break
-    // The snap pitch only grows, and from the third round on geometrically (a quarter a round), so
-    // the rounds converge: the pitch a layout needs is bounded, the snap pitch is not.
-    const grow = round >= 2 ? 1.25 : 1
-    snapW = Math.max(snapW, Math.ceil(pw * grow)); snapH = Math.max(snapH, Math.ceil(ph * grow))
+    if (!rect) {
+      // Uniform: snapped again at the wider pitch until it fits. The snap pitch only grows, and from
+      // the third round on geometrically (a quarter a round), so the rounds converge.
+      if (pw <= snapW && ph <= snapH) break
+      const grow = round >= 2 ? 1.25 : 1
+      sx = uniformAxis(Math.max(snapW, Math.ceil(pw * grow))); sy = uniformAxis(Math.max(snapH, Math.ceil(ph * grow)))
+      continue
+    }
+    // Rectilinear: snapped again on the grid it is drawn on until every anchored node's nearest
+    // cell of that grid is its own, or a round keeps the cells it had (the next would draw the same).
+    const nearestLine = (ls: number[], v: number) => { let b = 0; for (let k = 1; k < ls.length; k++) if (Math.abs(ls[k] - v) < Math.abs(ls[b] - v)) b = k; return b }
+    const holds = anchorsHere.every(i => nearestLine(lines.x, sorted[i].x) === col[i] - grid.minCol && nearestLine(lines.y, sorted[i].y) === row[i] - grid.minRow)
+    const cellsKey = Array.from(col).join() + '|' + Array.from(row).join()
+    if (holds || cellsKey === lastCells) break
+    lastCells = cellsKey
+    sx = tableAxis(grid.minCol, grid.x.at, cw); sy = tableAxis(grid.minRow, grid.y.at, ch)
   }
   result = result!
   const { positions } = result
@@ -452,15 +562,26 @@ export function orthogonalLayout(
     }
   }
   const routes = { points, fallbacks: result.fallbacks }
+  // The grid lines every anchor sits on: the lattice's uniform pitch, or the channel router's rectilinear grid.
+  let grid = result.lines
+  if (!grid) {
+    const span = (v: Int32Array, p: number, o: number) => {
+      if (!n) return []
+      const lo = Math.min(...Array.from(v)), hi = Math.max(...Array.from(v))
+      return Array.from({ length: hi - lo + 1 }, (_, k) => o + (lo + k) * p)
+    }
+    grid = { x: span(col, result.pitch.w, result.origin.x), y: span(row, result.pitch.h, result.origin.y) }
+  }
 
   const cols = n ? Math.max(...Array.from(col)) - Math.min(...Array.from(col)) + 1 : 0
   const rows = n ? Math.max(...Array.from(row)) - Math.min(...Array.from(row)) + 1 : 0
-  placementKind = sketch ? 'sketch' : (cold?.kind ?? 'layered')
+  placementKind = sketch ? 'sketch' : (coldNow()?.kind ?? 'layered')
   return {
     positions,
     routes: routes.points,
     groups,
     cell: result.pitch,
+    grid,
     origin: result.origin,
     stats: {
       components: components + (isolates ? 1 : 0), rows, cols,
@@ -492,6 +613,88 @@ function uniformPitch(values: number[]): number | null {
     if (on >= 0.9 * values.length) found = g
   }
   return found
+}
+
+/** One axis of a snap grid: cell index i sits at pos(i); index(v) is the cell nearest v. `pitch` when uniform. */
+interface Axis { pos(i: number): number; index(v: number): number; pitch?: number }
+
+function uniformAxis(p: number): Axis {
+  return { pitch: p, pos: i => i * p, index: v => Math.round(v / p) }
+}
+
+/** A rectilinear axis: cells lo .. lo + at.length - 1 at `at` (ascending), `base` apart beyond them. */
+function tableAxis(lo: number, at: readonly number[], base: number): Axis {
+  const m = at.length, hi = lo + m - 1
+  const pos = (i: number) => (i < lo ? at[0] - (lo - i) * base : i > hi ? at[m - 1] + (i - hi) * base : at[i - lo])
+  const index = (v: number) => {
+    if (v <= at[0]) return lo - Math.round((at[0] - v) / base)
+    if (v >= at[m - 1]) return hi + Math.round((v - at[m - 1]) / base)
+    let a = 0, b = m - 1 // at[a] <= v < at[b]
+    while (b - a > 1) { const c = (a + b) >> 1; if (at[c] <= v) a = c; else b = c }
+    return lo + (v - at[a] <= at[b] - v ? a : b)
+  }
+  return { pos, index }
+}
+
+/**
+ * One axis of the rectilinear grid (#444; vision item 11 as amended 2026-11-17, yFiles' partition
+ * grid). Cell k (index lo + k) reaches `half[k]` from its anchor each side (its widest node or
+ * farthest used port line, plus clearance); channel k, just before cell k (k = cells: after the
+ * last), is `chan[k]` wide. Neighbouring cells sit as close as their halves and the channel between
+ * them allow. With `snap` (anchored input) the cells sit as near where the snap axis puts them as
+ * those gaps allow. With pins (`hold`, the first pin's cell, which stays put) every other cell
+ * stays too, unless a gap between it and the held cell needs more room: then it, and the cells past
+ * it, are pushed away from the held cell by what the gap lacks, so a drag moves no pin back and
+ * none that has room. A sketch has no held cell: its cells sit nearest for the heaviest `weight`
+ * (the cells holding sketched nodes), least-squares under minimum gaps, solved exactly by isotonic
+ * regression (pool adjacent violators), so a channel that needs more room moves the cells around it
+ * as little as it can, and not at all where an emptier stretch has room to spare. Returns the cell anchors (`at`, relative to
+ * `snap`'s origin, or from 0) and every tile's coordinate (`tile`: cells at odd tiles, channel
+ * middles at even ones).
+ */
+function gridAxis(lo: number, half: number[], chan: number[], snap: Axis | null, weight?: number[], hold = -1): { at: number[]; tile: number[] } {
+  const m = half.length
+  // Cumulative minimum offsets: cell k is at least D[k] past cell 0.
+  const D = new Array<number>(m).fill(0)
+  for (let k = 1; k < m; k++) D[k] = D[k - 1] + half[k - 1] + chan[k] + half[k]
+  let at: number[]
+  if (!snap) at = D.slice()
+  else if (hold >= 0 && hold < m) {
+    // Pins: cell `hold` (the first pin's) stays, and every other cell stays where the snap axis puts
+    // it unless a gap needs more room, which pushes it, and only it and the cells past it, away
+    // from the held cell by what that gap lacks.
+    // Whole-pixel gaps, as the rounding below keeps them, so a cell that needs no room stays put.
+    const gap = (k: number) => Math.ceil(D[k] - D[k - 1] - 1e-9)
+    at = Array.from({ length: m }, (_, k) => snap.pos(lo + k))
+    for (let k = hold + 1; k < m; k++) at[k] = Math.max(at[k], at[k - 1] + gap(k))
+    for (let k = hold - 1; k >= 0; k--) at[k] = Math.min(at[k], at[k + 1] - gap(k + 1))
+  } else {
+    // at[k] = y[k] + D[k] with y non-decreasing, minimising sum w (at - snap)^2.
+    const blocks: Array<{ w: number; wt: number; n: number }> = []
+    for (let k = 0; k < m; k++) {
+      const w = weight?.[k] ?? 1
+      blocks.push({ w, wt: w * (snap.pos(lo + k) - D[k]), n: 1 })
+      while (blocks.length > 1) {
+        const top = blocks[blocks.length - 1], prev = blocks[blocks.length - 2]
+        if (prev.wt * top.w <= top.wt * prev.w) break
+        prev.w += top.w; prev.wt += top.wt; prev.n += top.n
+        blocks.pop()
+      }
+    }
+    at = []
+    for (const bl of blocks) for (let j = 0; j < bl.n; j++) at.push(bl.wt / bl.w + D[at.length])
+  }
+  const tile = new Array<number>(2 * m + 1)
+  if (m === 0) { tile[0] = 0; return { at, tile } }
+  // Whole pixels, keeping every minimum gap (the pooled means are fractional).
+  for (let k = 0; k < m; k++) at[k] = k === 0 ? Math.round(at[0]) : Math.max(Math.round(at[k]), Math.ceil(at[k - 1] + D[k] - D[k - 1] - 1e-9))
+  tile[0] = at[0] - half[0] - chan[0] / 2
+  for (let k = 0; k < m; k++) {
+    tile[2 * k + 1] = at[k]
+    if (k + 1 < m) tile[2 * k + 2] = (at[k] + half[k] + at[k + 1] - half[k + 1]) / 2
+  }
+  tile[2 * m] = at[m - 1] + half[m - 1] + chan[m] / 2
+  return { at, tile }
 }
 
 /** Port-line offsets from a cell centre: 0, then +-step, +-2step ... up to `max` each side, 3 px inside `half`. */

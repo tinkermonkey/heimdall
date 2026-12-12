@@ -345,7 +345,7 @@ data-model.schemadefinition.orthogonal-layout-result:
   type: schemadefinition
   layer_id: data-model
   name: OrthogonalLayoutResult
-  description: "Return shape of orthogonalLayout: positions, routes (one polyline per input edge, box boundary to box boundary), groups (the bus group per edge: tree buses and hub buses), cell pitch, origin and stats."
+  description: "Return shape of orthogonalLayout: positions, routes (one polyline per input edge, box boundary to box boundary), groups (the bus group per edge: tree buses and hub buses), grid (the x and y lines node centres sit on, sized per row and column with the channel router, #444), cell (the base pitch), origin and stats."
   attributes:
     title: OrthogonalLayoutResult
     type: object

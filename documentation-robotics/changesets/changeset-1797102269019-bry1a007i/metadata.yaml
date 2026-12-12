@@ -1,0 +1,18 @@
+id: changeset-1797102269019-bry1a007i
+name: 444-per-channel-pitch
+description: |-
+  Orthogonal layout sizes each row and column of its grid to the busiest channel beside it, instead of one uniform pitch from the busiest channel anywhere (#444). The DR spec structural graph draws 9,684 x 3,020 px instead of 9,684 x 7,226.
+
+  **In scope:**
+  - `application.applicationfunction.orthogonal-channel-edge-routing`: records each channel's own track count and each cell row/column's port reach, and turns tile coordinates into geometry.
+  - `application.applicationfunction.orthogonal-layout-algorithm`: channel-router layouts (cold, and sketch input already on that grid) place nodes on a rectilinear grid whose rows and columns are sized per channel; the lattice router and anchored input off that grid keep the uniform pitch.
+  - `data-model.schemadefinition.orthogonal-layout-result`: new `grid` field, the x and y lines nodes are centred on; `cell` is the base pitch.
+
+  **Done when:** every channel-router node sits on a reported grid line, re-running on the output gives the same grid, and the DR spec graph is much smaller.
+created: 2026-12-12T19:04:29.045Z
+modified: 2026-12-12T20:15:42.727Z
+status: committed
+baseSnapshot: v2:sha256:7c8ef41717cfa989e2ff1dfd82d9672cc36e698fd71e6cbbc945e6a272c99cd8
+origin:
+  kind: plan
+purpose: plan
