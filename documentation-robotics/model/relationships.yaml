@@ -337,6 +337,11 @@
   layer: application
   category: structural
 - source: application.applicationcomponent.heimdall-ui-library-module
+  target: application.applicationfunction.overlay-escape-stack
+  predicate: assigned-to
+  layer: application
+  category: structural
+- source: application.applicationcomponent.heimdall-ui-library-module
   target: application.applicationfunction.pan-and-zoom-viewport-control
   predicate: assigned-to
   layer: application
@@ -1962,6 +1967,11 @@
   category: structural
 - source: application.applicationfunction.otlp-trace-adaptation
   target: application.applicationservice.otlp-trace-adapter
+  predicate: realizes
+  layer: application
+  category: structural
+- source: application.applicationfunction.overlay-escape-stack
+  target: application.applicationservice.overlay-components
   predicate: realizes
   layer: application
   category: structural

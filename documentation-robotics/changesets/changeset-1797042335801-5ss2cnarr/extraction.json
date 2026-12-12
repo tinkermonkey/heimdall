@@ -1,0 +1,24 @@
+{
+  "version": 1,
+  "changesetId": "changeset-1797042335801-5ss2cnarr",
+  "changesetName": "extract-733da7d..041f7b2",
+  "gitHead": "041f7b2d2c501c23d218a2785ddf222885bf89b4",
+  "since": "origin/main",
+  "layers": null,
+  "writtenAt": "2026-12-12T02:25:36.313Z",
+  "staged": [
+    {
+      "id": "application.applicationfunction.use-overlay-escape",
+      "file": "src/hooks/useOverlayEscape.ts",
+      "symbol": "useOverlayEscape",
+      "name": "useOverlayEscape",
+      "origin": {
+        "by": "agent"
+      }
+    }
+  ],
+  "updated": [],
+  "candidateDeletes": [],
+  "suggestedLinks": [],
+  "suggestedDeletes": []
+}

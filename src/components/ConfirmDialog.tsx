@@ -5,7 +5,8 @@ import './ConfirmDialog.css'
 
 export type ConfirmDialogVariant = 'primary' | 'danger'
 
-export interface ConfirmDialogProps {
+export interface ConfirmDialogProps
+  extends Omit<React.HTMLAttributes<HTMLDivElement>, 'title' | 'children'> {
   isOpen: boolean
   onClose: () => void
   onConfirm: () => void
@@ -29,6 +30,7 @@ export const ConfirmDialog = React.forwardRef<HTMLDivElement, ConfirmDialogProps
       confirmLabel = 'Confirm',
       cancelLabel = 'Cancel',
       variant = 'danger',
+      ...props
     },
     ref
   ) => {
@@ -39,6 +41,7 @@ export const ConfirmDialog = React.forwardRef<HTMLDivElement, ConfirmDialogProps
         onClose={onClose}
         title={title}
         subtitle={subtitle}
+        {...props}
       >
         <div className="confirm-dialog__message">{message}</div>
         <div className="confirm-dialog__footer">

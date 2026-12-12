@@ -1,0 +1,85 @@
+- type: update
+  elementId: ux.librarycomponent.confirm-dialog
+  layerName: ux
+  before:
+    id: b23f9737-7663-4e3e-938a-e33b5cf931d6
+    path: ux.librarycomponent.confirm-dialog
+    spec_node_id: ux.librarycomponent
+    type: librarycomponent
+    layer_id: ux
+    name: ConfirmDialog
+    description: Two-button confirmation built on `Modal`. Defaults to the `danger` variant.
+    attributes: &a1
+      type: feedback
+      category: heimdall-overlays
+      label: ConfirmDialog
+    source_reference: &a2
+      provenance: extracted
+      locations:
+        - file: src/components/ConfirmDialog.tsx
+          symbol: ConfirmDialog
+    metadata: &a3
+      created_at: 2026-11-23T16:44:48.924Z
+      updated_at: 2026-11-23T16:44:48.924Z
+      version: 1
+  after:
+    id: b23f9737-7663-4e3e-938a-e33b5cf931d6
+    path: ux.librarycomponent.confirm-dialog
+    spec_node_id: ux.librarycomponent
+    type: librarycomponent
+    layer_id: ux
+    name: ConfirmDialog
+    description: Two-button confirmation built on `Modal`. Remaining props spread onto the dialog div through Modal (#473).
+    attributes: *a1
+    source_reference: *a2
+    metadata: *a3
+  timestamp: 2026-12-12T02:24:40.246Z
+  sequenceNumber: 0
+#
+- type: add
+  elementId: application.applicationfunction.overlay-escape-stack
+  layerName: application
+  after:
+    id: 6ea018ec-c499-433b-8be0-99ef8c357823
+    path: application.applicationfunction.overlay-escape-stack
+    spec_node_id: application.applicationfunction
+    type: applicationfunction
+    layer_id: application
+    name: Overlay Escape Stack
+    description: "useOverlayEscape(): one shared stack of open Modal, ConfirmDialog and Drawer overlays; Escape closes only the topmost (#472)."
+    metadata:
+      created_at: 2026-12-12T02:24:43.166Z
+      updated_at: 2026-12-12T02:24:43.166Z
+      version: 1
+    source_reference:
+      provenance: manual
+      locations:
+        - file: src/hooks/useOverlayEscape.ts
+          symbol: useOverlayEscape
+  timestamp: 2026-12-12T02:24:43.180Z
+  sequenceNumber: 1
+#
+- type: relationship-add
+  elementId: application.applicationfunction.overlay-escape-stack::realizes::application.applicationservice.overlay-components
+  layerName: application
+  after:
+    source: application.applicationfunction.overlay-escape-stack
+    target: application.applicationservice.overlay-components
+    predicate: realizes
+    layer: application
+    category: structural
+  timestamp: 2026-12-12T02:24:43.180Z
+  sequenceNumber: 2
+#
+- type: relationship-add
+  elementId: application.applicationcomponent.heimdall-ui-library-module::assigned-to::application.applicationfunction.overlay-escape-stack
+  layerName: application
+  after:
+    source: application.applicationcomponent.heimdall-ui-library-module
+    target: application.applicationfunction.overlay-escape-stack
+    predicate: assigned-to
+    layer: application
+    category: structural
+  timestamp: 2026-12-12T02:24:43.180Z
+  sequenceNumber: 3
+#
