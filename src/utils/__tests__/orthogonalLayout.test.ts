@@ -687,7 +687,7 @@ describe('orthogonalLayout refined golden output', () => {
     // Changed on purpose by hub buses (#443): the hub's 13 leaves share trunks instead of 13 ports;
     // and by side-by-side leads (#546): the shared trunk draws as one lead per member.
     const r = orthogonalLayout(nodesOf(['hub', ...top, ...bot]), edges)
-    expect(fingerprint(r)).toBe('e0c7ba4d')
+    expect(fingerprint(r)).toBe('dccea633')
     expect(r.stats.fallbackRoutes).toBe(0)
     expect(r.stats.busEdges).toBeGreaterThan(0)
   })

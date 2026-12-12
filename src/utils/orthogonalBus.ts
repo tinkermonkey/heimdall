@@ -144,9 +144,11 @@ export function busBranches(
 /** Distance between neighbouring leads of a declared bus (heimdall #546), when the ribbon fits. */
 export const BUS_LEAD_GAP = 4
 /** Widest a bus ribbon may draw, outer lead to outer lead: under the lattice's 16 px lane pitch. */
-export const BUS_LEAD_WIDTH = 12
+export const BUS_LEAD_WIDTH = 15
 /** The tolerance busBranches needs to see a ribbon's leads as one shared run. */
 export const BUS_LEAD_TOLERANCE = BUS_LEAD_WIDTH + 0.5
+// Most bends a lead may draw with (vision item 2's bound, the router's own cap).
+const MAX_LEAD_BENDS = 4
 
 type Dir = { x: number; y: number }
 interface Seg { a: Point; b: Point; d: Dir; len: number; at: number }
@@ -195,8 +197,9 @@ export interface BusLeadBox { x: number; y: number; hw: number; hh: number }
  * line once its last sibling has left, so it fans out to its target on the lane the router gave
  * it. Members with identical routes share a lane.
  *
- * A group whose leads would enter a node box or run within 3 px along an edge outside the group
- * is tried again at half the gap, then left as its trunk. Tree buses (no hub) are left as routed.
+ * A group whose leads would come within 2 px of a node box or run within 4 px along an edge outside the group
+ * is tried again with a narrower gap (down to 2 px), then left as its trunk; so is one whose
+ * leads would need more than 4 bends. Tree buses (no hub) are left as routed.
  */
 export function busLeads(
   routes: readonly Point[][],
@@ -232,11 +235,14 @@ export function busLeads(
     const lanes = new Set(lane).size
     if (lanes < 2) continue
     const others = routes.filter((_, i) => groups[i] !== g)
-    let g0 = Math.min(gap, width / (lanes - 1))
-    for (let attempt = 0; attempt < 2; attempt++, g0 /= 2) {
-      if (g0 < 1.5) break
-      const leads = oriented.map((_, m) => leadOf(m, segs[m], shared, cmp, lane, stub, g0))
-      const ok = leads.every((lead, m) => clear(lead, boxes, edgeEnds[list[m]]!, others))
+    // The widest gap that fits, then narrower ones, down to 2 px (a 1.25 px stroke still shows a gap).
+    const widest = Math.min(gap, width / (lanes - 1))
+    for (const g0 of [...new Set([widest, widest * 0.75, 2])].filter(g => g >= 2 && g <= widest)) {
+      const leads = oriented.map((_, m) => leadOf(m, segs, shared, cmp, lane, stub, g0, oriented.map(r => r.length - 2)))
+      // Vision item 2: no edge over 4 bends. A lead that would need more (two for the step off the
+      // shared stub) leaves the whole bus as its trunk, so the lanes stay in order.
+      const ok = leads.every((lead, m) => clear(lead, boxes, edgeEnds[list[m]]!, others)
+        && lead.length - 2 <= Math.max(MAX_LEAD_BENDS, oriented[m].length - 2))
       if (!ok) continue
       leads.forEach((lead, m) => { out[list[m]] = edgeEnds[list[m]]?.[0] === hub ? lead : lead.reverse() })
       break
@@ -245,14 +251,18 @@ export function busLeads(
   return out
 }
 
-function leadOf(m: number, segs: Seg[], shared: number[][], cmp: number[][], lane: number[], stub: number, gap: number): Point[] {
+function leadOf(m: number, all: Seg[][], shared: number[][], cmp: number[][], lane: number[], stub: number, gap: number, bends: readonly number[]): Point[] {
   interface Piece { a: Point; b: Point; d: Dir; off: number }
+  const segs = all[m]
   const pieces: Piece[] = []
   const mine = lane[m]
   const at = (s: Seg, t: number): Point => ({ x: s.a.x + s.d.x * (t - s.at), y: s.a.y + s.d.y * (t - s.at) })
-  // Where the last distinct sibling leaves this member.
-  let alone = 0
-  shared[m].forEach((l, j) => { if (lane[j] !== mine) alone = Math.max(alone, l) })
+  // How far member j runs straight on from arc length t (its segment through t; members on one run
+  // share it up to there, so the segment is the same run).
+  const straightFrom = (j: number, t: number): number => {
+    const s = all[j].find(x => x.at <= t + 1e-6 && x.at + x.len > t + 1e-6)
+    return s ? s.at + s.len - t : 0
+  }
   segs.forEach((s, k) => {
     const end = s.at + s.len
     let from = s.at
@@ -264,15 +274,27 @@ function leadOf(m: number, segs: Seg[], shared: number[][], cmp: number[][], lan
       if (end - cut < 0.5) return
       from = cut
     }
-    // Lanes still on this run where it starts, ordered left to right.
-    const seen = new Map<number, number>()
-    shared[m].forEach((l, j) => { if ((j === m || l > from + 1e-6) && !seen.has(lane[j])) seen.set(lane[j], j) })
-    const rank = [...seen.values()].filter(j => lane[j] !== mine && cmp[j][m] < 0).length
-    const off = ((seen.size - 1) / 2 - rank) * gap
-    if (off !== 0 && alone > from && end - alone > 2 * gap) {
-      pieces.push({ a: at(s, from), b: at(s, alone + gap), d: s.d, off })
-      pieces.push({ a: at(s, alone + gap), b: s.b, d: s.d, off: 0 })
-    } else pieces.push({ a: at(s, from), b: s.b, d: s.d, off: seen.size > 1 ? off : 0 })
+    // The lanes on this run where it starts, left to right (one member per lane).
+    const byLane = new Map<number, number>()
+    shared[m].forEach((l, j) => { if ((j === m || l > from + 1e-6) && !byLane.has(lane[j])) byLane.set(lane[j], j) })
+    if (!byLane.has(mine)) byLane.set(mine, m)
+    if (byLane.size < 2) { pieces.push({ a: at(s, from), b: s.b, d: s.d, off: 0 }); return }
+    const order = [...byLane.values()].sort((a, b) => cmp[a][b] || a - b)
+    // The spine stays on the routed line: the lane that runs straight on furthest (ties: nearest
+    // the middle, then leftmost), so the edge that goes straight through draws exactly as routed.
+    // Off a straight stub every other lane steps aside with two bends, so there a lead that
+    // has no bends to spare (vision item 2: at most 4) takes the spine first.
+    const forked = k === 0
+    const tight = (j: number) => (forked && bends[j] + 2 > MAX_LEAD_BENDS ? 1 : 0)
+    const mid = (order.length - 1) / 2
+    let spine = 0
+    order.forEach((j, r) => {
+      const t = tight(j) - tight(order[spine])
+      const d = straightFrom(j, from) - straightFrom(order[spine], from)
+      if (t > 0 || (t === 0 && (d > 1e-6 || (Math.abs(d) <= 1e-6 && Math.abs(r - mid) < Math.abs(spine - mid))))) spine = r
+    })
+    const rank = order.findIndex(j => lane[j] === mine)
+    pieces.push({ a: at(s, from), b: s.b, d: s.d, off: (spine - rank) * gap })
   })
   // Left normal of a direction, screen coordinates.
   const L = (d: Dir): Dir => ({ x: d.y, y: -d.x })
@@ -301,15 +323,20 @@ function dedupe(pts: Point[]): Point[] {
   return out
 }
 
-/** A lead is clear when it enters no node box and runs within 3 px along no edge outside its group. */
+/** A lead is clear when its ends meet their boxes' sides, it stays 2 px off every other node box and runs within 4 px along no edge outside its group. */
 function clear(lead: readonly Point[], boxes: readonly BusLeadBox[], ends: [number, number], others: readonly (readonly Point[])[]): boolean {
+  // Its far end, moved along the target's side with its lane, must still meet that side.
+  const onSide = (p: Point, b: BusLeadBox) => (Math.abs(Math.abs(p.x - b.x) - b.hw) < 0.5 && Math.abs(p.y - b.y) <= b.hh - 2)
+    || (Math.abs(Math.abs(p.y - b.y) - b.hh) < 0.5 && Math.abs(p.x - b.x) <= b.hw - 2)
+  const first = lead[0], last = lead[lead.length - 1]
+  if (!(onSide(first, boxes[ends[0]]) || onSide(first, boxes[ends[1]])) || !(onSide(last, boxes[ends[0]]) || onSide(last, boxes[ends[1]]))) return false
   for (let k = 1; k < lead.length; k++) {
     const a = lead[k - 1], b = lead[k]
     const minX = Math.min(a.x, b.x), maxX = Math.max(a.x, b.x), minY = Math.min(a.y, b.y), maxY = Math.max(a.y, b.y)
     for (let i = 0; i < boxes.length; i++) {
       const bx = boxes[i]
       // Its own end boxes: only the first and last segments touch them, at the port.
-      const pad = (i === ends[0] || i === ends[1]) ? 0.5 : -0.5
+      const pad = (i === ends[0] || i === ends[1]) ? 0.5 : -2
       if (minX < bx.x + bx.hw - pad && maxX > bx.x - bx.hw + pad && minY < bx.y + bx.hh - pad && maxY > bx.y - bx.hh + pad) return false
     }
     const horizontal = Math.abs(a.y - b.y) < 1e-9
@@ -318,7 +345,7 @@ function clear(lead: readonly Point[], boxes: readonly BusLeadBox[], ends: [numb
       const oh = Math.abs(c.y - d.y) < 1e-9
       if (oh !== horizontal) continue
       const dist = horizontal ? Math.abs(c.y - a.y) : Math.abs(c.x - a.x)
-      if (dist >= 3) continue
+      if (dist >= 4) continue
       const lo = Math.max(horizontal ? minX : minY, horizontal ? Math.min(c.x, d.x) : Math.min(c.y, d.y))
       const hi = Math.min(horizontal ? maxX : maxY, horizontal ? Math.max(c.x, d.x) : Math.max(c.y, d.y))
       if (hi - lo > 0.5) return false
