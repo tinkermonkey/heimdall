@@ -9169,6 +9169,24 @@
   layer: testing
   targetLayer: application
   category: structural
+- source: testing.testcasesketch.node-click-selection-a-click-on-the-only-selected-node-clears-on-one-of-several-it-keeps-just-that-7b8c2458
+  target: application.applicationfunction.node-click-selection
+  predicate: tests
+  layer: testing
+  targetLayer: application
+  category: structural
+- source: testing.testcasesketch.node-click-selection-a-click-selects-the-node-replacing-any-selection
+  target: application.applicationfunction.node-click-selection
+  predicate: tests
+  layer: testing
+  targetLayer: application
+  category: structural
+- source: testing.testcasesketch.node-click-selection-shift-click-adds-at-the-end-or-removes-a-selected-node
+  target: application.applicationfunction.node-click-selection
+  predicate: tests
+  layer: testing
+  targetLayer: application
+  category: structural
 - source: testing.testcasesketch.nudge-overlapping-segments-does-not-move-a-segment-onto-another-routes-line
   target: motivation.requirement.no-two-node-boxes-overlap-after-any-layout-engine-runs
   predicate: satisfies
@@ -10418,6 +10436,12 @@
   targetLayer: application
   category: structural
 - source: testing.testcasesketch.use-layered-graph-drops-a-selection-that-is-not-in-the-graph-and-uses-defaults-when-uncontrolled
+  target: application.applicationfunction.layered-graph-state
+  predicate: tests
+  layer: testing
+  targetLayer: application
+  category: structural
+- source: testing.testcasesketch.use-layered-graph-keeps-each-selected-nodes-own-reach-beside-the-union
   target: application.applicationfunction.layered-graph-state
   predicate: tests
   layer: testing
@@ -18649,11 +18673,6 @@
   predicate: covers
   layer: testing
   targetLayer: ux
-  category: structural
-- source: testing.testcoveragetarget.layered-graph-chrome
-  target: testing.testcasesketch.layered-graph-chrome-a-multi-selection-reaches-the-union-and-the-inspector-shows-the-primary
-  predicate: composes
-  layer: testing
   category: structural
 - source: testing.testcoveragetarget.layered-graph-chrome
   target: testing.testcasesketch.layered-graph-chrome-bridge-node-list-selects-inspector-rows-navigate-and-clear

@@ -1521,3 +1521,20 @@ application.applicationfunction.overlay-escape-stack:
     created_at: 2026-12-12T02:24:43.166Z
     updated_at: 2026-12-12T02:24:43.166Z
     version: 1
+application.applicationfunction.node-click-selection:
+  id: dd9d55f6-7cbc-4a7c-9f0e-7c837d951b20
+  path: application.applicationfunction.node-click-selection
+  spec_node_id: application.applicationfunction
+  type: applicationfunction
+  layer_id: application
+  name: Node Click Selection
+  description: "nodeClickSelection(): the selection a click on a node produces for every layered view. A plain click selects the node, or clears when it is the only selected node; shift-click adds the node at the end or removes it when selected."
+  source_reference:
+    provenance: manual
+    locations:
+      - file: src/utils/layered/clickSelect.ts
+        symbol: nodeClickSelection
+  metadata:
+    created_at: 2026-12-12T02:56:32.990Z
+    updated_at: 2026-12-12T02:56:32.990Z
+    version: 1

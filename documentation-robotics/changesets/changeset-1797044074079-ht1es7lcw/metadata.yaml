@@ -1,0 +1,15 @@
+id: changeset-1797044074079-ht1es7lcw
+name: multi-select-layered-views-417
+description: |-
+  Shift-click adds or removes a node in the layered views; LayerStack draws a drill-through column per selected node; ReachInspector has an entry per selected node (#417).
+
+  **In scope:** `ux.librarycomponent.reach-inspector`, LayerStack, HivePlot, AdjacencyMatrix, BridgeNodeList; `useLayeredGraph` gains `reachBySelected`; a pure `nodeClickSelection` helper.
+
+  **Done when:** shift-click works in every layered view, LayerStack draws a column per selected node, ReachInspector lists an entry per selected node, and tests cover it.
+created: 2026-12-12T02:54:34.095Z
+modified: 2026-12-12T02:58:05.748Z
+status: committed
+baseSnapshot: v2:sha256:2c2e0caccf7ee14bc759ad3c4d23630b747386ea44baba0873e92b63a8725be2
+origin:
+  kind: plan
+purpose: plan

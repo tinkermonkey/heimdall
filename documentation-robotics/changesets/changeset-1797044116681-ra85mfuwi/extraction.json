@@ -1,0 +1,113 @@
+{
+  "version": 1,
+  "changesetId": "changeset-1797044116681-ra85mfuwi",
+  "changesetName": "extract-329bf55..3de9747",
+  "gitHead": "3de97475eb4a814251de75cebda88b9c1dd6f39d",
+  "since": "origin/main",
+  "layers": null,
+  "writtenAt": "2026-12-12T02:56:22.419Z",
+  "staged": [
+    {
+      "id": "application.applicationfunction.node-click-selection",
+      "file": "src/utils/layered/clickSelect.ts",
+      "symbol": "nodeClickSelection",
+      "name": "nodeClickSelection",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.node-click-selection-a-click-on-the-only-selected-node-clears-on-one-of-several-it-keeps-just-that-7b8c2458",
+      "file": "src/utils/__tests__/clickSelect.test.ts",
+      "symbol": "nodeClickSelection > a click on the only selected node clears; on one of several it keeps just that node",
+      "name": "nodeClickSelection > a click on the only selected node clears; on one of several it keeps just that node",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.node-click-selection-a-click-selects-the-node-replacing-any-selection",
+      "file": "src/utils/__tests__/clickSelect.test.ts",
+      "symbol": "nodeClickSelection > a click selects the node, replacing any selection",
+      "name": "nodeClickSelection > a click selects the node, replacing any selection",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.node-click-selection-shift-click-adds-at-the-end-or-removes-a-selected-node",
+      "file": "src/utils/__tests__/clickSelect.test.ts",
+      "symbol": "nodeClickSelection > shift-click adds at the end, or removes a selected node",
+      "name": "nodeClickSelection > shift-click adds at the end, or removes a selected node",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.use-layered-graph-keeps-each-selected-nodes-own-reach-beside-the-union",
+      "file": "src/utils/__tests__/layered.test.ts",
+      "symbol": "useLayeredGraph > keeps each selected node's own reach beside the union",
+      "name": "useLayeredGraph > keeps each selected node's own reach beside the union",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.adjacency-matrix-shift-click-on-a-header-adds-the-node-to-the-selection",
+      "file": "tests/adjacency-matrix.spec.ts",
+      "symbol": "AdjacencyMatrix > shift-click on a header adds the node to the selection",
+      "name": "AdjacencyMatrix > shift-click on a header adds the node to the selection",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.hive-plot-shift-click-adds-a-node-to-the-selection-and-removes-it-again",
+      "file": "tests/hive-plot.spec.ts",
+      "symbol": "HivePlot > shift-click adds a node to the selection and removes it again",
+      "name": "HivePlot > shift-click adds a node to the selection and removes it again",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.layer-stack-shift-click-adds-a-node-to-the-selection-with-its-own-drill-through-column-and-removes-9efe0203",
+      "file": "tests/layer-stack.spec.ts",
+      "symbol": "LayerStack > shift-click adds a node to the selection with its own drill-through column, and removes it again",
+      "name": "LayerStack > shift-click adds a node to the selection with its own drill-through column, and removes it again",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.layered-graph-chrome-a-multi-selection-reaches-the-union-and-the-inspector-has-an-entry-per-5813ffbb",
+      "file": "tests/layered-graph-chrome.spec.ts",
+      "symbol": "Layered graph chrome > a multi-selection reaches the union, and the inspector has an entry per selected node",
+      "name": "Layered graph chrome > a multi-selection reaches the union, and the inspector has an entry per selected node",
+      "origin": {
+        "by": "agent"
+      }
+    }
+  ],
+  "updated": [],
+  "candidateDeletes": [
+    "testing.testcasesketch.layered-graph-chrome-a-multi-selection-reaches-the-union-and-the-inspector-shows-the-primary"
+  ],
+  "suggestedLinks": [
+    "application.applicationfunction.layered-graph-state::accesses::data-model.schemadefinition.layered-graph-snapshot",
+    "application.applicationfunction.layered-graph-state::accesses::data-model.schemadefinition.layered-graph-state",
+    "application.applicationfunction.layered-graph-state::accesses::data-model.schemadefinition.link-filter-state",
+    "application.applicationfunction.layered-graph-state::accesses::data-model.schemadefinition.reach-result",
+    "application.applicationfunction.layered-graph-state::depends-on::application.applicationfunction.async-layer-layout",
+    "application.applicationfunction.layered-graph-state::depends-on::application.applicationfunction.controlled-or-uncontrolled-state",
+    "application.applicationfunction.layered-graph-state::depends-on::application.applicationfunction.layer-plane-layout",
+    "application.applicationfunction.layered-graph-state::depends-on::application.applicationfunction.layered-graph-index-construction",
+    "application.applicationfunction.layered-graph-state::depends-on::application.applicationfunction.layered-link-filtering-and-emphasis",
+    "application.applicationfunction.layered-graph-state::depends-on::application.applicationfunction.layered-reach-computation",
+    "application.applicationfunction.layered-graph-state-resolution::accesses::data-model.schemadefinition.layered-graph-state",
+    "application.applicationfunction.reach-relationship-listing::accesses::data-model.schemadefinition.layered-graph-state"
+  ],
+  "suggestedDeletes": [
+    "testing.testcasesketch.layered-graph-chrome-a-multi-selection-reaches-the-union-and-the-inspector-shows-the-primary"
+  ]
+}

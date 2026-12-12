@@ -1,0 +1,14 @@
+id: changeset-1797044116681-ra85mfuwi
+name: extract-329bf55..3de9747
+description: "As-built record of the changes since origin/main for #417 (verification of multi-select-layered-views-417)."
+created: 2026-12-12T02:55:16.697Z
+modified: 2026-12-12T02:58:05.990Z
+status: recorded
+baseSnapshot: v2:sha256:2c2e0caccf7ee14bc759ad3c4d23630b747386ea44baba0873e92b63a8725be2
+origin:
+  kind: plan
+purpose: verification
+verifies: changeset-1797044074079-ht1es7lcw
+scope:
+  since: origin/main
+  codeCommit: 3de97475eb4a814251de75cebda88b9c1dd6f39d

@@ -1,0 +1,306 @@
+- type: add
+  elementId: application.applicationfunction.node-click-selection
+  layerName: application
+  after:
+    id: 13b33f4d-203b-47b8-8cc7-926d0b5233f2
+    path: application.applicationfunction.node-click-selection
+    spec_node_id: application.applicationfunction
+    type: applicationfunction
+    layer_id: application
+    name: nodeClickSelection
+    description: The selection a click on a node produces, primary first. A plain click selects the node, or clears when it is already the only selected node; an additive click (shift) adds the node at the end, or removes it when selected.
+    source_reference:
+      provenance: extracted
+      locations:
+        - file: src/utils/layered/clickSelect.ts
+          symbol: nodeClickSelection
+    metadata:
+      created_at: 2026-12-12T02:55:43.641Z
+      updated_at: 2026-12-12T02:55:43.641Z
+      version: 1
+  timestamp: 2026-12-12T02:55:44.928Z
+  sequenceNumber: 0
+  origin:
+    by: agent
+    rule: project:decide-card-12
+#
+- type: add
+  elementId: testing.testcasesketch.node-click-selection-a-click-on-the-only-selected-node-clears-on-one-of-several-it-keeps-just-that-7b8c2458
+  layerName: testing
+  after:
+    id: 4e01f579-6351-44a8-aad9-83e404c69dde
+    path: testing.testcasesketch.node-click-selection-a-click-on-the-only-selected-node-clears-on-one-of-several-it-keeps-just-that-7b8c2458
+    spec_node_id: testing.testcasesketch
+    type: testcasesketch
+    layer_id: testing
+    name: nodeClickSelection > a click on the only selected node clears; on one of several it keeps just that node
+    attributes:
+      status: automated
+    source_reference:
+      provenance: extracted
+      locations:
+        - file: src/utils/__tests__/clickSelect.test.ts
+          symbol: nodeClickSelection > a click on the only selected node clears; on one of several it keeps just that node
+    metadata:
+      created_at: 2026-12-12T02:56:00.169Z
+      updated_at: 2026-12-12T02:56:00.169Z
+      version: 1
+  timestamp: 2026-12-12T02:56:01.487Z
+  sequenceNumber: 1
+  origin:
+    by: agent
+    rule: project:testcasesketch
+#
+- type: add
+  elementId: testing.testcasesketch.node-click-selection-a-click-selects-the-node-replacing-any-selection
+  layerName: testing
+  after:
+    id: 43795181-7e33-4f23-8b4e-f4c6872ec45d
+    path: testing.testcasesketch.node-click-selection-a-click-selects-the-node-replacing-any-selection
+    spec_node_id: testing.testcasesketch
+    type: testcasesketch
+    layer_id: testing
+    name: nodeClickSelection > a click selects the node, replacing any selection
+    attributes:
+      status: automated
+    source_reference:
+      provenance: extracted
+      locations:
+        - file: src/utils/__tests__/clickSelect.test.ts
+          symbol: nodeClickSelection > a click selects the node, replacing any selection
+    metadata:
+      created_at: 2026-12-12T02:56:00.169Z
+      updated_at: 2026-12-12T02:56:00.169Z
+      version: 1
+  timestamp: 2026-12-12T02:56:01.487Z
+  sequenceNumber: 2
+  origin:
+    by: agent
+    rule: project:testcasesketch
+#
+- type: add
+  elementId: testing.testcasesketch.node-click-selection-shift-click-adds-at-the-end-or-removes-a-selected-node
+  layerName: testing
+  after:
+    id: e1c7e31d-94f8-49a4-a680-803f4c77fac2
+    path: testing.testcasesketch.node-click-selection-shift-click-adds-at-the-end-or-removes-a-selected-node
+    spec_node_id: testing.testcasesketch
+    type: testcasesketch
+    layer_id: testing
+    name: nodeClickSelection > shift-click adds at the end, or removes a selected node
+    attributes:
+      status: automated
+    source_reference:
+      provenance: extracted
+      locations:
+        - file: src/utils/__tests__/clickSelect.test.ts
+          symbol: nodeClickSelection > shift-click adds at the end, or removes a selected node
+    metadata:
+      created_at: 2026-12-12T02:56:00.169Z
+      updated_at: 2026-12-12T02:56:00.169Z
+      version: 1
+  timestamp: 2026-12-12T02:56:01.487Z
+  sequenceNumber: 3
+  origin:
+    by: agent
+    rule: project:testcasesketch
+#
+- type: add
+  elementId: testing.testcasesketch.use-layered-graph-keeps-each-selected-nodes-own-reach-beside-the-union
+  layerName: testing
+  after:
+    id: cb647883-d60e-4cbe-b314-69afff8ef204
+    path: testing.testcasesketch.use-layered-graph-keeps-each-selected-nodes-own-reach-beside-the-union
+    spec_node_id: testing.testcasesketch
+    type: testcasesketch
+    layer_id: testing
+    name: useLayeredGraph > keeps each selected node's own reach beside the union
+    attributes:
+      status: automated
+    source_reference:
+      provenance: extracted
+      locations:
+        - file: src/utils/__tests__/layered.test.ts
+          symbol: useLayeredGraph > keeps each selected node's own reach beside the union
+    metadata:
+      created_at: 2026-12-12T02:56:00.169Z
+      updated_at: 2026-12-12T02:56:00.169Z
+      version: 1
+  timestamp: 2026-12-12T02:56:01.487Z
+  sequenceNumber: 4
+  origin:
+    by: agent
+    rule: project:testcasesketch
+#
+- type: add
+  elementId: testing.testcasesketch.adjacency-matrix-shift-click-on-a-header-adds-the-node-to-the-selection
+  layerName: testing
+  after:
+    id: ea046c12-fef5-4a75-9768-f979ebb91ac8
+    path: testing.testcasesketch.adjacency-matrix-shift-click-on-a-header-adds-the-node-to-the-selection
+    spec_node_id: testing.testcasesketch
+    type: testcasesketch
+    layer_id: testing
+    name: AdjacencyMatrix > shift-click on a header adds the node to the selection
+    attributes:
+      status: automated
+    source_reference:
+      provenance: extracted
+      locations:
+        - file: tests/adjacency-matrix.spec.ts
+          symbol: AdjacencyMatrix > shift-click on a header adds the node to the selection
+    metadata:
+      created_at: 2026-12-12T02:56:00.169Z
+      updated_at: 2026-12-12T02:56:00.169Z
+      version: 1
+  timestamp: 2026-12-12T02:56:01.487Z
+  sequenceNumber: 5
+  origin:
+    by: agent
+    rule: project:testcasesketch
+#
+- type: add
+  elementId: testing.testcasesketch.hive-plot-shift-click-adds-a-node-to-the-selection-and-removes-it-again
+  layerName: testing
+  after:
+    id: 72571f78-d9f2-432d-b17e-0eec37c2f295
+    path: testing.testcasesketch.hive-plot-shift-click-adds-a-node-to-the-selection-and-removes-it-again
+    spec_node_id: testing.testcasesketch
+    type: testcasesketch
+    layer_id: testing
+    name: HivePlot > shift-click adds a node to the selection and removes it again
+    attributes:
+      status: automated
+    source_reference:
+      provenance: extracted
+      locations:
+        - file: tests/hive-plot.spec.ts
+          symbol: HivePlot > shift-click adds a node to the selection and removes it again
+    metadata:
+      created_at: 2026-12-12T02:56:00.169Z
+      updated_at: 2026-12-12T02:56:00.169Z
+      version: 1
+  timestamp: 2026-12-12T02:56:01.487Z
+  sequenceNumber: 6
+  origin:
+    by: agent
+    rule: project:testcasesketch
+#
+- type: add
+  elementId: testing.testcasesketch.layer-stack-shift-click-adds-a-node-to-the-selection-with-its-own-drill-through-column-and-removes-9efe0203
+  layerName: testing
+  after:
+    id: a51d5445-410d-4e71-919e-655b276b37a8
+    path: testing.testcasesketch.layer-stack-shift-click-adds-a-node-to-the-selection-with-its-own-drill-through-column-and-removes-9efe0203
+    spec_node_id: testing.testcasesketch
+    type: testcasesketch
+    layer_id: testing
+    name: LayerStack > shift-click adds a node to the selection with its own drill-through column, and removes it again
+    attributes:
+      status: automated
+    source_reference:
+      provenance: extracted
+      locations:
+        - file: tests/layer-stack.spec.ts
+          symbol: LayerStack > shift-click adds a node to the selection with its own drill-through column, and removes it again
+    metadata:
+      created_at: 2026-12-12T02:56:00.169Z
+      updated_at: 2026-12-12T02:56:00.169Z
+      version: 1
+  timestamp: 2026-12-12T02:56:01.487Z
+  sequenceNumber: 7
+  origin:
+    by: agent
+    rule: project:testcasesketch
+#
+- type: add
+  elementId: testing.testcasesketch.layered-graph-chrome-a-multi-selection-reaches-the-union-and-the-inspector-has-an-entry-per-5813ffbb
+  layerName: testing
+  after:
+    id: bf843a90-2c17-4895-bcac-84c6eccc4705
+    path: testing.testcasesketch.layered-graph-chrome-a-multi-selection-reaches-the-union-and-the-inspector-has-an-entry-per-5813ffbb
+    spec_node_id: testing.testcasesketch
+    type: testcasesketch
+    layer_id: testing
+    name: Layered graph chrome > a multi-selection reaches the union, and the inspector has an entry per selected node
+    attributes:
+      status: automated
+    source_reference:
+      provenance: extracted
+      locations:
+        - file: tests/layered-graph-chrome.spec.ts
+          symbol: Layered graph chrome > a multi-selection reaches the union, and the inspector has an entry per selected node
+    metadata:
+      created_at: 2026-12-12T02:56:00.169Z
+      updated_at: 2026-12-12T02:56:00.169Z
+      version: 1
+  timestamp: 2026-12-12T02:56:01.487Z
+  sequenceNumber: 8
+  origin:
+    by: agent
+    rule: project:testcasesketch
+#
+- type: relationship-add
+  elementId: testing.testcasesketch.node-click-selection-a-click-on-the-only-selected-node-clears-on-one-of-several-it-keeps-just-that-7b8c2458::tests::application.applicationfunction.node-click-selection
+  layerName: testing
+  after:
+    source: testing.testcasesketch.node-click-selection-a-click-on-the-only-selected-node-clears-on-one-of-several-it-keeps-just-that-7b8c2458
+    target: application.applicationfunction.node-click-selection
+    predicate: tests
+    layer: testing
+    targetLayer: application
+    category: structural
+  timestamp: 2026-12-12T02:56:21.988Z
+  sequenceNumber: 9
+  origin:
+    by: agent
+    suggestedBy: edge:CALLS
+#
+- type: relationship-add
+  elementId: testing.testcasesketch.node-click-selection-a-click-selects-the-node-replacing-any-selection::tests::application.applicationfunction.node-click-selection
+  layerName: testing
+  after:
+    source: testing.testcasesketch.node-click-selection-a-click-selects-the-node-replacing-any-selection
+    target: application.applicationfunction.node-click-selection
+    predicate: tests
+    layer: testing
+    targetLayer: application
+    category: structural
+  timestamp: 2026-12-12T02:56:21.988Z
+  sequenceNumber: 10
+  origin:
+    by: agent
+    suggestedBy: edge:CALLS
+#
+- type: relationship-add
+  elementId: testing.testcasesketch.node-click-selection-shift-click-adds-at-the-end-or-removes-a-selected-node::tests::application.applicationfunction.node-click-selection
+  layerName: testing
+  after:
+    source: testing.testcasesketch.node-click-selection-shift-click-adds-at-the-end-or-removes-a-selected-node
+    target: application.applicationfunction.node-click-selection
+    predicate: tests
+    layer: testing
+    targetLayer: application
+    category: structural
+  timestamp: 2026-12-12T02:56:21.988Z
+  sequenceNumber: 11
+  origin:
+    by: agent
+    suggestedBy: edge:CALLS
+#
+- type: relationship-add
+  elementId: testing.testcasesketch.use-layered-graph-keeps-each-selected-nodes-own-reach-beside-the-union::tests::application.applicationfunction.layered-graph-state
+  layerName: testing
+  after:
+    source: testing.testcasesketch.use-layered-graph-keeps-each-selected-nodes-own-reach-beside-the-union
+    target: application.applicationfunction.layered-graph-state
+    predicate: tests
+    layer: testing
+    targetLayer: application
+    category: structural
+  timestamp: 2026-12-12T02:56:21.988Z
+  sequenceNumber: 12
+  origin:
+    by: agent
+    suggestedBy: edge:CALLS
+#

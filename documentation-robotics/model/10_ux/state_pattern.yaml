@@ -62,7 +62,7 @@ ux.statepattern.layered-selection-and-reach:
   type: statepattern
   layer_id: ux
   name: Layered Selection and Reach
-  description: The layered views share one selection and its reach (followed across up to two layers, lit in the amber hop ramp), plus link-category filters, hidden and focused layers, predicate label mode and plane layout, held by useLayeredGraph and restorable from a snapshot.
+  description: The layered views share one selection, one node or several (shift-click adds or removes a node), and its reach (the union of each node's reach, each node's own reach kept in reachBySelected; followed across up to two layers, lit in the amber hop ramp), plus link-category filters, hidden and focused layers, predicate label mode and plane layout, held by useLayeredGraph and restorable from a snapshot.
   source_reference:
     provenance: extracted
     locations:
