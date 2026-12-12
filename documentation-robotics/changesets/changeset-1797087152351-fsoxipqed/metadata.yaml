@@ -1,0 +1,14 @@
+id: changeset-1797087152351-fsoxipqed
+name: extract-f95b18f..8e0554b
+description: "As-built record of #398 (labels on bus branches) since main, to verify the bus-branch-labels-398 plan."
+created: 2026-12-12T14:52:32.369Z
+modified: 2026-12-12T15:02:43.885Z
+status: recorded
+baseSnapshot: v2:sha256:ba12eeed16e31d26fee98121b057aa712fe2a7995911e8f80f747fa018bc7ff4
+origin:
+  kind: extract
+purpose: verification
+verifies: changeset-1797084409740-milf4950x
+scope:
+  since: origin/main
+  codeCommit: 8e0554b77e5f4660bb41c0f9ea630c7a322abfb9

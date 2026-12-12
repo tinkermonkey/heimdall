@@ -1,0 +1,17 @@
+id: changeset-1797084409740-milf4950x
+name: bus-branch-labels-398
+description: |-
+  Edge labels on a declared bus group sit on each member's own branch, never on the shared trunk (#398; Austin, 2026-12-10). Builds on the hub bus groups of #443.
+
+  **In scope:**
+  - New `application.applicationfunction.bus-member-label-branches`: `busBranches()` in `src/utils/orthogonalBus.ts` cuts each group member's route where it first runs along a sibling, from its far end; `onBusBranch()` in `src/utils/channelRouter.ts` confines the route's label anchors and sampling to that branch (`RoutedEdge.labelPath`).
+  - `application.applicationfunction.joint-edge-label-placement` and `edge-label-clear-position-search` read `labelPath` when a route has one, so the existing per-edge placer places these labels and `label-label-overlap` / `label-node-overlap` cover them unchanged. A label with no room on its branch is hidden at rest (the existing no-room rule).
+
+  **Done when:** the bus-group fixtures show every branch label clear of nodes and other labels, no label on a trunk, and orthogonal Stage 1 no worse.
+created: 2026-12-12T14:06:49.756Z
+modified: 2026-12-12T15:02:43.840Z
+status: committed
+baseSnapshot: v2:sha256:ba12eeed16e31d26fee98121b057aa712fe2a7995911e8f80f747fa018bc7ff4
+origin:
+  kind: plan
+purpose: plan

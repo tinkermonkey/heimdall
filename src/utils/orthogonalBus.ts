@@ -75,3 +75,65 @@ export function declareHubBuses(
   }
   return hubOf.size ? { groups, hubOf } : null
 }
+
+/**
+ * Each bus member's own branch, for its label (heimdall #398; Austin, 2026-12-10: labels go on
+ * the branches only, the shared trunk carries none). A member's branch is its route from its far
+ * end (the end away from the shared port) up to the first point where it runs along another
+ * member of its group; past that point the run is shared and a label there would read as the
+ * trunk's. Members that also share their far end (two edges between the same pair) run as one
+ * branch and do not cut each other. Returns, per edge index, the branch points from the far end
+ * (undefined for an edge in no group, or a group of one). A branch of fewer than two points means
+ * the member has no run of its own.
+ */
+export function busBranches(
+  routes: readonly (readonly Point[])[],
+  groups: ReadonlyArray<number | undefined>,
+): Array<Point[] | undefined> {
+  const eps = 0.5
+  const same = (a: Point, b: Point) => Math.abs(a.x - b.x) < eps && Math.abs(a.y - b.y) < eps
+  const members = new Map<number, number[]>()
+  groups.forEach((g, i) => { if (g !== undefined && (routes[i]?.length ?? 0) >= 2) (members.get(g) ?? members.set(g, []).get(g)!).push(i) })
+  const out: Array<Point[] | undefined> = routes.map(() => undefined)
+  for (const list of members.values()) {
+    if (list.length < 2) continue
+    for (const i of list) {
+      const pts = routes[i]
+      const first = pts[0], last = pts[pts.length - 1]
+      const others = list.filter(j => j !== i).map(j => routes[j])
+      // The shared end is the port, the end most siblings also end at; walk from the other end.
+      const meets = (p: Point) => others.filter(o => same(o[0], p) || same(o[o.length - 1], p)).length
+      const walk = meets(first) > meets(last) ? [...pts].reverse() : [...pts]
+      const far = walk[0]
+      const cutters = others.filter(o => !same(o[0], far) && !same(o[o.length - 1], far))
+      const branch: Point[] = [{ x: far.x, y: far.y }]
+      let cut = false
+      for (let k = 1; k < walk.length && !cut; k++) {
+        const a = walk[k - 1], b = walk[k]
+        const horizontal = Math.abs(a.y - b.y) < eps
+        const lo = horizontal ? Math.min(a.x, b.x) : Math.min(a.y, b.y)
+        const hi = horizontal ? Math.max(a.x, b.x) : Math.max(a.y, b.y)
+        const forward = horizontal ? b.x >= a.x : b.y >= a.y
+        let best = Infinity // distance from a to where the shared run begins
+        for (const o of cutters) {
+          for (let m = 1; m < o.length; m++) {
+            const c = o[m - 1], d = o[m]
+            if (horizontal ? (Math.abs(c.y - d.y) >= eps || Math.abs(c.y - a.y) >= eps) : (Math.abs(c.x - d.x) >= eps || Math.abs(c.x - a.x) >= eps)) continue
+            const olo = Math.max(lo, horizontal ? Math.min(c.x, d.x) : Math.min(c.y, d.y))
+            const ohi = Math.min(hi, horizontal ? Math.max(c.x, d.x) : Math.max(c.y, d.y))
+            if (ohi - olo <= eps) continue
+            best = Math.min(best, forward ? olo - (horizontal ? a.x : a.y) : (horizontal ? a.x : a.y) - ohi)
+          }
+        }
+        if (best === Infinity) { branch.push({ x: b.x, y: b.y }); continue }
+        cut = true
+        if (best > eps) {
+          const s = forward ? best : -best
+          branch.push(horizontal ? { x: a.x + s, y: a.y } : { x: a.x, y: a.y + s })
+        }
+      }
+      out[i] = branch
+    }
+  }
+  return out
+}

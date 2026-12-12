@@ -26,7 +26,8 @@ import {
   type Point,
   type EdgeAnchor,
 } from "../utils/graph";
-import { routeNavigationEdge, routeNavigationEdges, polylineToRoutedEdge, DEFAULT_TRACE_SPACING, type RoutedEdge } from "../utils/channelRouter";
+import { routeNavigationEdge, routeNavigationEdges, polylineToRoutedEdge, onBusBranch, DEFAULT_TRACE_SPACING, type RoutedEdge } from "../utils/channelRouter";
+import { busBranches } from "../utils/orthogonalBus";
 import {
   forceLayout,
   clusteredForceLayout,
@@ -550,7 +551,7 @@ function GraphEdgeInternal({
         const clearAnchor = (preRoutedEdge.labelAnchors ?? []).find((p) =>
           nodeRects.every((o) => Math.abs(p.x - o.x) >= halfW + o.width / 2 || Math.abs(p.y - o.y) >= halfH + o.height / 2),
         );
-        labelPos = clearAnchor ?? findClearLabelPosition(preRoutedEdge.points, size, nodeRects, EDGE_LABEL_MARGIN, preRoutedEdge.isPolyline);
+        labelPos = clearAnchor ?? findClearLabelPosition(preRoutedEdge.labelPath ?? preRoutedEdge.points, size, nodeRects, EDGE_LABEL_MARGIN, preRoutedEdge.isPolyline);
       }
       return { ...preRoutedEdge, labelPos };
     }
@@ -2543,6 +2544,14 @@ export const GraphCanvas = React.forwardRef<HTMLDivElement, GraphCanvasProps>(
               withRoutes.push({ edge: e, route: r });
               routed.set(e.id, r);
             });
+            // A declared bus group's members share a trunk; each label sits on its own branch (#398).
+            if (result.groups) {
+              const branches = busBranches(result.routes, result.groups);
+              engineEdges.forEach((e, i) => {
+                const r = routed.get(e.id), b = branches[i];
+                if (r && b) onBusBranch(r, b);
+              });
+            }
             chooseLabelAnchors(withRoutes, nodeBoxes, edgeLabelMaxWidth);
             routes = routed;
           } else if (layout === "force-clustered") {

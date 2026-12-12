@@ -13,6 +13,9 @@ export interface RoutedEdge {
    *  (polylineToRoutedEdge). A renderer tries these before sampling the path by parameter, which
    *  lands on a bend corner for an L-shaped route. */
   labelAnchors?: Point[]
+  /** Where this edge's label may sit, when that is only part of its route: a declared bus
+   *  member's own branch (onBusBranch). Label placement samples this instead of `points`. */
+  labelPath?: Point[]
 }
 
 /** Default spacing (px) between parallel segments when nudging overlapping edges apart */
@@ -45,13 +48,30 @@ export function polylineToRoutedEdge(points: readonly Point[]): RoutedEdge | nul
   // longest segment first (ties by segment order), so a label sits on a straight run instead of a
   // corner and a renderer has alternatives when two labels would collide; `mid` (tooltips,
   // popovers) is the longest segment's midpoint.
-  const labelAnchors = pts.slice(1)
-    .map((p, i) => ({ len: Math.abs(p.x - pts[i].x) + Math.abs(p.y - pts[i].y), a: pts[i], b: p, i }))
-    .sort((a, b) => b.len - a.len || a.i - b.i)
-    .flatMap(s => [0.5, 0.3, 0.7].map(t => ({ x: s.a.x + (s.b.x - s.a.x) * t, y: s.a.y + (s.b.y - s.a.y) * t })))
+  const labelAnchors = segmentAnchors(pts)
   const mid = labelAnchors[0]
   const angle = Math.atan2(pts[pts.length - 1].y - pts[pts.length - 2].y, pts[pts.length - 1].x - pts[pts.length - 2].x)
   return { d, mid, angle, points: pts, isPolyline: true, labelAnchors }
+}
+
+function segmentAnchors(pts: readonly Point[]): Point[] {
+  return pts.slice(1)
+    .map((p, i) => ({ len: Math.abs(p.x - pts[i].x) + Math.abs(p.y - pts[i].y), a: pts[i], b: p, i }))
+    .sort((a, b) => b.len - a.len || a.i - b.i)
+    .flatMap(s => [0.5, 0.3, 0.7].map(t => ({ x: s.a.x + (s.b.x - s.a.x) * t, y: s.a.y + (s.b.y - s.a.y) * t })))
+}
+
+/**
+ * Confines a declared bus member's label to its own branch (heimdall #398; the trunk carries no
+ * label): the anchors become the branch's segment anchors and `labelPath` the branch, which label
+ * placement samples instead of the whole route. `branch` is from busBranches; a branch with no
+ * length leaves the label only the far end, where it is clear of nothing and so hidden at rest.
+ */
+export function onBusBranch(route: RoutedEdge, branch: readonly Point[]): void {
+  const end = branch[0] ?? route.points[0]
+  const pts = branch.length >= 2 ? branch.map(p => ({ x: p.x, y: p.y })) : [{ ...end }, { ...end }]
+  route.labelPath = pts
+  route.labelAnchors = segmentAnchors(pts)
 }
 
 export function routeNavigationEdge(

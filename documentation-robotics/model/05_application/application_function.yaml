@@ -1572,3 +1572,24 @@ application.applicationfunction.orthogonal-hub-bus-declaration:
     created_at: 2026-12-12T02:29:51.378Z
     updated_at: 2026-12-12T02:29:51.378Z
     version: 1
+application.applicationfunction.bus-member-label-branches:
+  id: be74c408-c411-45fe-b8ec-dcb5b91d671b
+  path: application.applicationfunction.bus-member-label-branches
+  spec_node_id: application.applicationfunction
+  type: applicationfunction
+  layer_id: application
+  name: Bus Member Label Branches
+  description: "busBranches() finds each declared bus member's own branch: its route from its far end (away from the shared port) up to the first point where it runs along another member of its group. onBusBranch() confines that route's label anchors and sampling to the branch (RoutedEdge.labelPath), so the per-edge label placer never puts a member's label on the shared trunk (Austin, 2026-12-10: labels on the branches only). A label with no room on its branch is hidden at rest by the existing no-room rule. GraphCanvas applies it to the orthogonal layout's groups (PR for issue #398)."
+  source_reference:
+    provenance: manual
+    locations:
+      - file: src/utils/orthogonalBus.ts
+        symbol: busBranches
+      - file: src/utils/channelRouter.ts
+        symbol: onBusBranch
+      - file: src/components/GraphCanvas.tsx
+        symbol: GraphCanvas
+  metadata:
+    created_at: 2026-12-12T14:06:54.901Z
+    updated_at: 2026-12-12T14:06:54.901Z
+    version: 1
