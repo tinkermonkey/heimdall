@@ -359,24 +359,54 @@ describe('orthogonalLayout channel router (graphs the lattice router cannot rout
     for (const id of pins) expect(again.positions.get(id)).toEqual(first.positions.get(id))
   }, 30_000)
 
-  it('survives a one-node drag with every node pinned (GraphCanvas): nothing else moves, nothing overlaps', () => {
-    const { nodes, edges } = hubGraph(160, 200, 7)
-    const first = orthogonalLayout(nodes, edges)
-    for (const [dx, dy] of [[37, 23], [5, 0], [140, 60], [300, -200]]) {
-      const fed = nodes.map(nd => ({ ...nd, ...first.positions.get(nd.id)!, pinned: true }))
-      fed[10] = { ...fed[10], x: fed[10].x + dx, y: fed[10].y + dy }
-      const r = orthogonalLayout(fed, edges)
-      expect(boxOverlaps(nodes, r.positions)).toBe(0)
-      expect(throughNode(nodes, edges, r.positions, r.routes, 10)).toBe(0)
-      // Only the dragged node, and at most one node whose cell it landed on, may change cell (#444:
-      // a channel the move adds a track to widens, so the rows or columns past it shift with it).
-      const cellOf = (res: typeof first, id: string) => { const p = res.positions.get(id)!; return [res.grid.x.indexOf(p.x), res.grid.y.indexOf(p.y)].join() }
-      const moved = nodes.filter(nd => nd.id !== fed[10].id && cellOf(r, nd.id) !== cellOf(first, nd.id))
-      expect(moved.length).toBeLessThanOrEqual(1)
-      // A small drag that stays in its cell moves nothing else at all.
-      if (Math.abs(dx) < 50 && Math.abs(dy) < 30) for (const nd of nodes) if (nd.id !== fed[10].id) expect(r.positions.get(nd.id)).toEqual(first.positions.get(nd.id))
+  it('survives a one-node drag with every node pinned (GraphCanvas): other pins move only where a gap needs room, nothing overlaps', () => {
+    const { nodes: even, edges: evenEdges } = hubGraph(160, 200, 7)
+    // Odd sizes (fractional halves), each card at least as big as the even one so every edge routes.
+    const odd = even.map((nd, i) => ({ ...nd, width: 139 + 2 * ((i * 7) % 30), height: 31 + 2 * ((i * 5) % 15) }))
+    // Mixed sizes (61-220 x 21-70), the graph its own: where the drag moved most pins (review of #444).
+    let seed = 7
+    const rnd = () => { seed = (Math.imul(seed, 1664525) + 1013904223) >>> 0; return seed / 2 ** 32 }
+    const mixed = even.map(nd => ({ ...nd, width: 61 + Math.floor(rnd() * 160), height: 21 + Math.floor(rnd() * 50) }))
+    const mixedEdges: LayoutEdge[] = mixed.slice(1).map((nd, i) => ({ source: mixed[Math.floor(rnd() * (i + 1) * rnd())].id, target: nd.id }))
+    const seen = new Set(mixedEdges.map(e => `${e.source}|${e.target}`))
+    while (mixedEdges.length < 359) {
+      const a = mixed[Math.floor(rnd() * rnd() * 160)].id, b = mixed[Math.floor(rnd() * 160)].id
+      if (a === b || seen.has(`${a}|${b}`) || seen.has(`${b}|${a}`)) continue
+      seen.add(`${a}|${b}`); mixedEdges.push({ source: a, target: b })
     }
-  }, 30_000)
+    for (const nodes of [even, odd, mixed]) {
+      const edges = nodes === mixed ? mixedEdges : evenEdges
+      const first = orthogonalLayout(nodes, edges)
+      for (const [dx, dy] of [[37, 23], [5, 0], [140, 60], [300, -200], [300, 157]]) {
+        const fed = nodes.map(nd => ({ ...nd, ...first.positions.get(nd.id)!, pinned: true }))
+        fed[10] = { ...fed[10], x: fed[10].x + dx, y: fed[10].y + dy }
+        const r = orthogonalLayout(fed, edges)
+        expect(boxOverlaps(nodes, r.positions)).toBe(0)
+        if (nodes !== mixed) expect(throughNode(nodes, edges, r.positions, r.routes, 10)).toBe(0)
+        // Only the dragged node, and at most one node whose cell it landed on, may change cell (#444:
+        // a channel the move adds a track to widens, so the rows or columns past it shift with it).
+        const cellOf = (res: typeof first, id: string) => { const p = res.positions.get(id)!; return [res.grid.x.indexOf(p.x), res.grid.y.indexOf(p.y)].join() }
+        const moved = nodes.filter(nd => nd.id !== fed[10].id && cellOf(r, nd.id) !== cellOf(first, nd.id))
+        expect(moved.length).toBeLessThanOrEqual(1)
+        // The other pins hold: a pin moves only when a gap between it and the first pin (held exactly)
+        // needs more room, and then away from the first pin, never back toward it, as a least-squares
+        // fit would (review of #444). Even sizes: by whole tracks only.
+        const kept = nodes.filter(nd => nd.id !== fed[10].id && !moved.includes(nd))
+        const firstPin = fed.find(nd => nd.pinned)!
+        for (const axis of ['x', 'y'] as const) {
+          const at = (nd: LayoutNode) => first.positions.get(nd.id)![axis], pin = first.positions.get(firstPin.id)![axis]
+          const shift = (nd: LayoutNode) => r.positions.get(nd.id)![axis] - at(nd)
+          for (const nd of kept) {
+            if (at(nd) > pin) expect(shift(nd)).toBeGreaterThanOrEqual(0)
+            if (at(nd) < pin) expect(shift(nd)).toBeLessThanOrEqual(0)
+            if (nodes === even) expect(Math.abs(shift(nd)) % 16).toBe(0)
+          }
+        }
+        // A small drag that stays in its cell moves nothing else at all.
+        if (Math.abs(dx) < 50 && Math.abs(dy) < 30) for (const nd of nodes) if (nd.id !== fed[10].id) expect(r.positions.get(nd.id)).toEqual(first.positions.get(nd.id))
+      }
+    }
+  }, 60_000)
 
   it('never puts two pinned nodes on one cell, and holds every uncontested pin within half a cell', () => {
     const { nodes, edges } = hubGraph(160, 200, 7)

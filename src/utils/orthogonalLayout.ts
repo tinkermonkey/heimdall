@@ -336,8 +336,8 @@ export function orthogonalLayout(
     const chanY = Array.from(routing.channelTracksH, t => Math.max(lanes, t) * laneSpacing)
     return {
       minCol: routing.minCol, minRow: routing.minRow,
-      x: gridAxis(routing.minCol, halfX.slice(0, m).map(h => h + clearance), chanX, snapX, weights(m, anchors.map(i => c[i] - routing.minCol), heavy >= 0 ? c[heavy] - routing.minCol : -1)),
-      y: gridAxis(routing.minRow, halfY.slice(0, q).map(h => h + clearance), chanY, snapY, weights(q, anchors.map(i => r[i] - routing.minRow), heavy >= 0 ? r[heavy] - routing.minRow : -1)),
+      x: gridAxis(routing.minCol, halfX.slice(0, m).map(h => h + clearance), chanX, snapX, weights(m, anchors.map(i => c[i] - routing.minCol), heavy >= 0 ? c[heavy] - routing.minCol : -1), heavy >= 0 ? c[heavy] - routing.minCol : -1),
+      y: gridAxis(routing.minRow, halfY.slice(0, q).map(h => h + clearance), chanY, snapY, weights(q, anchors.map(i => r[i] - routing.minRow), heavy >= 0 ? r[heavy] - routing.minRow : -1), heavy >= 0 ? r[heavy] - routing.minRow : -1),
     }
   }
   // The grid the cold placement draws on when the channel router takes it, as snap axes: input that
@@ -642,21 +642,33 @@ function tableAxis(lo: number, at: readonly number[], base: number): Axis {
  * farthest used port line, plus clearance); channel k, just before cell k (k = cells: after the
  * last), is `chan[k]` wide. Neighbouring cells sit as close as their halves and the channel between
  * them allow. With `snap` (anchored input) the cells sit as near where the snap axis puts them as
- * those gaps allow, nearest for the heaviest `weight` (the cells holding pins or sketched nodes):
- * least-squares under minimum gaps, solved exactly by isotonic regression (pool adjacent
- * violators), so a channel that needs more room moves the cells around it as little as it can, and
- * not at all where an emptier stretch has room to spare. Returns the cell anchors (`at`, relative to
+ * those gaps allow. With pins (`hold`, the first pin's cell, which stays put) every other cell
+ * stays too, unless a gap between it and the held cell needs more room: then it, and the cells past
+ * it, are pushed away from the held cell by what the gap lacks, so a drag moves no pin back and
+ * none that has room. A sketch has no held cell: its cells sit nearest for the heaviest `weight`
+ * (the cells holding sketched nodes), least-squares under minimum gaps, solved exactly by isotonic
+ * regression (pool adjacent violators), so a channel that needs more room moves the cells around it
+ * as little as it can, and not at all where an emptier stretch has room to spare. Returns the cell anchors (`at`, relative to
  * `snap`'s origin, or from 0) and every tile's coordinate (`tile`: cells at odd tiles, channel
  * middles at even ones).
  */
-function gridAxis(lo: number, half: number[], chan: number[], snap: Axis | null, weight?: number[]): { at: number[]; tile: number[] } {
+function gridAxis(lo: number, half: number[], chan: number[], snap: Axis | null, weight?: number[], hold = -1): { at: number[]; tile: number[] } {
   const m = half.length
   // Cumulative minimum offsets: cell k is at least D[k] past cell 0.
   const D = new Array<number>(m).fill(0)
   for (let k = 1; k < m; k++) D[k] = D[k - 1] + half[k - 1] + chan[k] + half[k]
   let at: number[]
   if (!snap) at = D.slice()
-  else {
+  else if (hold >= 0 && hold < m) {
+    // Pins: cell `hold` (the first pin's) stays, and every other cell stays where the snap axis puts
+    // it unless a gap needs more room, which pushes it, and only it and the cells past it, away
+    // from the held cell by what that gap lacks.
+    // Whole-pixel gaps, as the rounding below keeps them, so a cell that needs no room stays put.
+    const gap = (k: number) => Math.ceil(D[k] - D[k - 1] - 1e-9)
+    at = Array.from({ length: m }, (_, k) => snap.pos(lo + k))
+    for (let k = hold + 1; k < m; k++) at[k] = Math.max(at[k], at[k - 1] + gap(k))
+    for (let k = hold - 1; k >= 0; k--) at[k] = Math.min(at[k], at[k + 1] - gap(k + 1))
+  } else {
     // at[k] = y[k] + D[k] with y non-decreasing, minimising sum w (at - snap)^2.
     const blocks: Array<{ w: number; wt: number; n: number }> = []
     for (let k = 0; k < m; k++) {
