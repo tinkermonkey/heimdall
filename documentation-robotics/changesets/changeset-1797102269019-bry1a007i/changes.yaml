@@ -243,3 +243,36 @@
   timestamp: 2026-12-12T19:39:45.542Z
   sequenceNumber: 10
 #
+- type: update
+  elementId: application.applicationfunction.orthogonal-layout-algorithm
+  layerName: application
+  before:
+    id: f447ebeb-34b0-44a5-b6fb-0e2bb5877f58
+    path: application.applicationfunction.orthogonal-layout-algorithm
+    spec_node_id: application.applicationfunction
+    type: applicationfunction
+    layer_id: application
+    name: Orthogonal Layout Algorithm
+    description: "orthogonalLayout(): places nodes on a grid with barycentric ordering sweeps and routes every edge as a right-angle polyline from box boundary to box boundary, with the exact lattice router up to 150 edges and the channel router beyond; supports pinned nodes, sketch scope and bus trees. With the lattice router, a drawing in which a node side ends more than four edges of one direction is routed again with those edges declared one bus group per side (hubBuses, orthogonalBus.ts), each group ending on the hub's one shared port; the groups are returned in `groups` (PR for issue #443). With the channel router, a cold layout (and anchored input, a sketch or pins, that already sits on that layout's grid) sits on a rectilinear grid: each row and column is as wide as its own nodes, port lines and busiest neighbouring channel need, not the busiest channel anywhere; the lines are returned in `grid` (#444). The lattice router and anchored input off that grid keep one uniform pitch."
+    source_reference: &a1
+      provenance: extracted
+      locations:
+        - file: src/utils/orthogonalLayout.ts
+          symbol: orthogonalLayout
+    metadata: &a2
+      created_at: 2026-11-23T16:44:40.173Z
+      updated_at: 2026-11-23T16:44:40.173Z
+      version: 1
+  after:
+    id: f447ebeb-34b0-44a5-b6fb-0e2bb5877f58
+    path: application.applicationfunction.orthogonal-layout-algorithm
+    spec_node_id: application.applicationfunction
+    type: applicationfunction
+    layer_id: application
+    name: Orthogonal Layout Algorithm
+    description: "orthogonalLayout(): places nodes on a grid with barycentric ordering sweeps and routes every edge as a right-angle polyline from box boundary to box boundary, with the exact lattice router up to 150 edges and the channel router beyond; supports pinned nodes, sketch scope and bus trees. With the lattice router, a drawing in which a node side ends more than four edges of one direction is routed again with those edges declared one bus group per side (hubBuses, orthogonalBus.ts), each group ending on the hub's one shared port; the groups are returned in `groups` (PR for issue #443). With the channel router, a cold layout (and anchored input, a sketch or pins, that already sits on that layout's grid) sits on a rectilinear grid: each row and column is as wide as its own nodes, port lines and busiest neighbouring channel need, not the busiest channel anywhere; the lines are returned in `grid` (#444). On that grid, pins hold: the first pin's cell stays, and another pin moves only when a gap between it and the first pin needs more room, pushed away by what the gap lacks; a sketch's cells sit as near their sketched places as the gaps allow (least squares). The lattice router and anchored input off that grid keep one uniform pitch."
+    source_reference: *a1
+    metadata: *a2
+  timestamp: 2026-12-12T19:56:22.529Z
+  sequenceNumber: 11
+#
