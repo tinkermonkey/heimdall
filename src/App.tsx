@@ -48,6 +48,7 @@ import HivePlotTestPage from './test-pages/HivePlotTestPage'
 import GalaxyLayoutLab from './test-pages/GalaxyLayoutLab'
 import CenterOnSelectTestPage from './test-pages/CenterOnSelectTestPage'
 import DetailDrawerTestPage from './test-pages/DetailDrawerTestPage'
+import FitLabelsTestPage from './test-pages/FitLabelsTestPage'
 import FullscreenContainerRefTestPage from './test-pages/FullscreenContainerRefTestPage'
 import InspectorPanelTestPage from './test-pages/InspectorPanelTestPage'
 import FilterDropdownTestPage from './test-pages/FilterDropdownTestPage'
@@ -257,6 +258,9 @@ export default function App() {
 
   if (exampleParam === 'detail-drawer') {
     return <DetailDrawerTestPage />
+  }
+  if (exampleParam === 'fit-labels') {
+    return <FitLabelsTestPage />
   }
   if (exampleParam === 'fullscreen-container-ref') {
     return <FullscreenContainerRefTestPage />

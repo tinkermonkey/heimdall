@@ -32501,3 +32501,111 @@ testing.testcasesketch.orthogonal-layout-placement-refinement-keeps-drawings-wit
     created_at: 2026-12-11T01:48:11.071Z
     updated_at: 2026-12-11T01:48:11.071Z
     version: 1
+testing.testcasesketch.extend-bounding-box-by-rects-grows-to-take-in-a-centre-anchored-rect-past-the-box:
+  id: 6693f01e-18b3-43b9-81be-0f81602b5015
+  path: testing.testcasesketch.extend-bounding-box-by-rects-grows-to-take-in-a-centre-anchored-rect-past-the-box
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: extendBoundingBoxByRects > grows to take in a centre-anchored rect past the box
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: src/utils/__tests__/extendBoundingBoxByRects.test.ts
+        symbol: extendBoundingBoxByRects > grows to take in a centre-anchored rect past the box
+  metadata:
+    created_at: 2026-12-12T02:49:04.654Z
+    updated_at: 2026-12-12T02:49:04.654Z
+    version: 1
+testing.testcasesketch.extend-bounding-box-by-rects-returns-the-same-box-for-rects-inside-it-or-none:
+  id: 1b5d1844-12f5-49e8-a904-ac95ebdd5221
+  path: testing.testcasesketch.extend-bounding-box-by-rects-returns-the-same-box-for-rects-inside-it-or-none
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: extendBoundingBoxByRects > returns the same box for rects inside it or none
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: src/utils/__tests__/extendBoundingBoxByRects.test.ts
+        symbol: extendBoundingBoxByRects > returns the same box for rects inside it or none
+  metadata:
+    created_at: 2026-12-12T02:49:04.654Z
+    updated_at: 2026-12-12T02:49:04.654Z
+    version: 1
+testing.testcasesketch.extend-bounding-box-by-rects-skips-non-finite-rects:
+  id: 478de10d-1ff0-4045-8d76-545855ba297c
+  path: testing.testcasesketch.extend-bounding-box-by-rects-skips-non-finite-rects
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: extendBoundingBoxByRects > skips non-finite rects
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: src/utils/__tests__/extendBoundingBoxByRects.test.ts
+        symbol: extendBoundingBoxByRects > skips non-finite rects
+  metadata:
+    created_at: 2026-12-12T02:49:04.654Z
+    updated_at: 2026-12-12T02:49:04.654Z
+    version: 1
+testing.testcasesketch.integration-fullscreen-button-without-the-fullscreen-api-464-maximizes-the-canvas-over-the-window-f6245984:
+  id: b201306d-0e59-4eb1-8ec3-e6f1beac1f85
+  path: testing.testcasesketch.integration-fullscreen-button-without-the-fullscreen-api-464-maximizes-the-canvas-over-the-window-f6245984
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: "integration: fullscreen button without the Fullscreen API (#464) > maximizes the canvas over the window, refits, and leaves on the button or Escape"
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: tests/fullscreen-container-ref.spec.ts
+        symbol: "integration: fullscreen button without the Fullscreen API (#464) > maximizes the canvas over the window, refits, and leaves on the button or Escape"
+  metadata:
+    created_at: 2026-12-12T02:49:04.655Z
+    updated_at: 2026-12-12T02:49:04.655Z
+    version: 1
+testing.testcasesketch.integration-fit-frames-edge-labels-520-mount-fit-keeps-a-label-wider-than-the-nodes-in-frame:
+  id: 65bc13c1-33d5-4b01-bf1a-ba3d9536f5d1
+  path: testing.testcasesketch.integration-fit-frames-edge-labels-520-mount-fit-keeps-a-label-wider-than-the-nodes-in-frame
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: "integration: fit frames edge labels (#520) > mount fit keeps a label wider than the nodes in frame"
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: tests/graph-fit-labels.spec.ts
+        symbol: "integration: fit frames edge labels (#520) > mount fit keeps a label wider than the nodes in frame"
+  metadata:
+    created_at: 2026-12-12T02:49:04.655Z
+    updated_at: 2026-12-12T02:49:04.655Z
+    version: 1
+testing.testcasesketch.integration-fit-frames-edge-labels-520-toolbar-zoom-to-fit-keeps-the-label-in-frame:
+  id: deb27ef4-2c98-4dd6-a0e7-ec3809af57ed
+  path: testing.testcasesketch.integration-fit-frames-edge-labels-520-toolbar-zoom-to-fit-keeps-the-label-in-frame
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: "integration: fit frames edge labels (#520) > toolbar zoom-to-fit keeps the label in frame"
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: tests/graph-fit-labels.spec.ts
+        symbol: "integration: fit frames edge labels (#520) > toolbar zoom-to-fit keeps the label in frame"
+  metadata:
+    created_at: 2026-12-12T02:49:04.655Z
+    updated_at: 2026-12-12T02:49:04.655Z
+    version: 1

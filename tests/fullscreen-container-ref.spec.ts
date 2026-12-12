@@ -107,3 +107,41 @@ test.describe('integration: GraphCanvas fullscreenContainerRef', () => {
     await expect(page.locator('[aria-label="Fullscreen"]')).toBeVisible()
   })
 })
+
+test.describe('integration: fullscreen button without the Fullscreen API (#464)', () => {
+  test.beforeEach(async ({ page }) => {
+    // iPhone Safari has no element Fullscreen API.
+    await page.addInitScript(() => {
+      // @ts-expect-error removing a DOM method for the test
+      delete Element.prototype.requestFullscreen
+    })
+    await page.goto('/?example=fullscreen-container-ref&omitRef=1')
+    await page.waitForLoadState('networkidle')
+  })
+
+  test('maximizes the canvas over the window, refits, and leaves on the button or Escape', async ({ page }) => {
+    const canvas = page.locator('.graph-canvas')
+    const enterBtn = page.locator('[aria-label="Fullscreen"]')
+    const exitBtn = page.locator('[aria-label="Exit fullscreen"]')
+    const fills = () =>
+      canvas.evaluate((el) => {
+        const r = el.getBoundingClientRect()
+        return r.left === 0 && r.top === 0 && r.width === window.innerWidth && r.height === window.innerHeight
+      })
+
+    expect(await fills()).toBe(false)
+    await enterBtn.click()
+    await expect(exitBtn).toBeVisible()
+    expect(await fills()).toBe(true)
+
+    await exitBtn.click()
+    await expect(enterBtn).toBeVisible()
+    expect(await fills()).toBe(false)
+
+    await enterBtn.click()
+    await expect(exitBtn).toBeVisible()
+    await page.keyboard.press('Escape')
+    await expect(enterBtn).toBeVisible()
+    expect(await fills()).toBe(false)
+  })
+})

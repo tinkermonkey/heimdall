@@ -1521,3 +1521,20 @@ application.applicationfunction.overlay-escape-stack:
     created_at: 2026-12-12T02:24:43.166Z
     updated_at: 2026-12-12T02:24:43.166Z
     version: 1
+application.applicationfunction.extend-bounding-box-by-rects:
+  id: 59aa29f0-40d0-499e-a379-da5e2d5f5080
+  path: application.applicationfunction.extend-bounding-box-by-rects
+  spec_node_id: application.applicationfunction
+  type: applicationfunction
+  layer_id: application
+  name: extendBoundingBoxByRects
+  description: Grows a bounding box to take in centre-anchored rectangles (edge-label boxes); the fit paths use it so fitView and zoomToFit() frame resting labels.
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: src/utils/graph.ts
+        symbol: extendBoundingBoxByRects
+  metadata:
+    created_at: 2026-12-12T02:49:04.654Z
+    updated_at: 2026-12-12T02:49:04.654Z
+    version: 1

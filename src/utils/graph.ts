@@ -73,6 +73,27 @@ export function extendBoundingBoxByCircles(
   return grew ? { minX, maxX, minY, maxY } : bbox
 }
 
+/**
+ * Grows `bbox` to take in centre-anchored rectangles (edge-label boxes: x/y is the centre).
+ * Returns `bbox` itself when no rectangle is finite.
+ */
+export function extendBoundingBoxByRects(
+  bbox: BoundingBox,
+  rects: Iterable<{ x: number; y: number; width: number; height: number }>
+): BoundingBox {
+  let { minX, maxX, minY, maxY } = bbox
+  let grew = false
+  for (const r of rects) {
+    if (![r.x, r.y, r.width, r.height].every(Number.isFinite)) continue
+    minX = Math.min(minX, r.x - r.width / 2)
+    maxX = Math.max(maxX, r.x + r.width / 2)
+    minY = Math.min(minY, r.y - r.height / 2)
+    maxY = Math.max(maxY, r.y + r.height / 2)
+    grew = true
+  }
+  return grew ? { minX, maxX, minY, maxY } : bbox
+}
+
 export interface FitViewportResult {
   zoom: number
   panX: number
