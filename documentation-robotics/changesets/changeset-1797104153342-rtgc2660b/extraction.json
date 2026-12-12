@@ -1,0 +1,29 @@
+{
+  "version": 1,
+  "changesetId": "changeset-1797104153342-rtgc2660b",
+  "changesetName": "extract-b39cc70..e239424",
+  "gitHead": "e239424845e50dcf6bf8443908fc93c69f680d67",
+  "since": "b39cc70",
+  "layers": null,
+  "writtenAt": "2026-12-12T19:36:17.851Z",
+  "staged": [
+    {
+      "id": "testing.testcasesketch.orthogonal-layout-channel-router-graphs-the-lattice-router-cannot-route-sizes-each-row-and-column-43582540",
+      "file": "src/utils/__tests__/orthogonalLayout.test.ts",
+      "symbol": "orthogonalLayout channel router (graphs the lattice router cannot route) > sizes each row and column to its own busiest channel and keeps every anchor on that grid (#444)",
+      "name": "orthogonalLayout channel router (graphs the lattice router cannot route) > sizes each row and column to its own busiest channel and keeps every anchor on that grid (#444)",
+      "origin": {
+        "by": "agent"
+      }
+    }
+  ],
+  "updated": [],
+  "candidateDeletes": [
+    "testing.testcasesketch.orthogonal-layout-channel-router-graphs-the-lattice-router-cannot-route-widens-the-uniform-pitch-to-d46978bf"
+  ],
+  "suggestedLinks": [
+    "application.applicationfunction.orthogonal-layout-algorithm::accesses::data-model.schemadefinition.layout-node",
+    "application.applicationfunction.orthogonal-layout-algorithm::depends-on::application.applicationfunction.structural-forest-construction"
+  ],
+  "suggestedDeletes": []
+}

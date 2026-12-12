@@ -1,0 +1,13 @@
+id: changeset-1797104153342-rtgc2660b
+name: extract-b39cc70..e239424
+description: "As-built record of #444 (rows and columns sized per channel) since main b39cc70, to verify the 444-per-channel-pitch plan."
+created: 2026-12-12T19:35:53.358Z
+status: staged
+baseSnapshot: v2:sha256:7c8ef41717cfa989e2ff1dfd82d9672cc36e698fd71e6cbbc945e6a272c99cd8
+origin:
+  kind: extract
+purpose: verification
+verifies: changeset-1797102269019-bry1a007i
+scope:
+  since: b39cc70
+  codeCommit: e239424845e50dcf6bf8443908fc93c69f680d67
