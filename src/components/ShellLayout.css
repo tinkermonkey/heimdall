@@ -36,6 +36,8 @@ body.dark-canvas .shell-layout__content {
 .shell-layout__canvas {
   flex: 1;
   overflow: auto;
+  /* Containing block for a page's absolutely positioned content, so it scrolls with the canvas and never the document. */
+  position: relative;
   background: rgb(var(--canvas-bg));
   padding: 22px 26px 32px;
   border-top-left-radius: 8px;

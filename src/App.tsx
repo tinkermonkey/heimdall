@@ -14,6 +14,7 @@ import PrimitivesTestPage from './test-pages/PrimitivesTestPage'
 import DataDisplayTestPage from './test-pages/DataDisplayTestPage'
 import HierarchyComponentTestPage from './test-pages/HierarchyComponentTestPage'
 import ShellFrameworkTestPage from './test-pages/ShellFrameworkTestPage'
+import AppTitleMarkTestPage from './test-pages/AppTitleMarkTestPage'
 import OverlayComponentsTestPage from './test-pages/OverlayComponentsTestPage'
 import AdvancedOverlayComponentsTestPage from './test-pages/AdvancedOverlayComponentsTestPage'
 import FoundationTestPage from './test-pages/FoundationTestPage'
@@ -125,6 +126,10 @@ export default function App() {
 
   if (exampleParam === 'shell-framework') {
     return <ShellFrameworkTestPage />
+  }
+
+  if (exampleParam === 'app-title-mark') {
+    return <AppTitleMarkTestPage />
   }
 
   if (exampleParam === 'overlays') {

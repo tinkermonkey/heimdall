@@ -6,6 +6,14 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added
+
+- **AppTitle: a `mark` prop for an app's own logo (#467).** A `ReactNode` drawn in the 28 px mark slot in place of the amber mark, collapsed or not; an `img` or `svg` child fills the slot. An app no longer needs a CSS override to swap the logo. `ShellLayout` and `Sidebar` pass it through `appTitle`.
+
+### Fixed
+
+- **ShellLayout: the canvas is the containing block for absolutely positioned page content (#488).** `.shell-layout__canvas` is now `position: relative`, so an absolutely positioned element in a page scrolls with the canvas instead of escaping to the initial containing block and scrolling the whole document under the shell.
+
 ## [0.22.0]
 
 Fixes and additions for House 0.7.1's project map (#529 to #532), and the orthogonal placement refinement (#521). All additive except two appearance changes: the `DetailDrawer` surface is more opaque, and the Zoom to fit button is disabled where zoom in and out already are. A centered branch map with dropped work now shows a second control beside the fold's.

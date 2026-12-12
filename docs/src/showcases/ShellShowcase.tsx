@@ -61,7 +61,7 @@ export function TitlebarShowcase() {
 export function AppTitleShowcase() {
   return (
     <div>
-      <PageHeader name="AppTitle" description="Brand mark and app name at the top of the sidebar column. Amber gradient logo square, app name, and optional version tag." />
+      <PageHeader name="AppTitle" description="Brand mark and app name at the top of the sidebar column. Amber gradient logo square (or the app's own via mark), app name, and optional version tag." />
       <ShowcaseSection label="Expanded">
         <div style={{ border: `1px solid ${border}`, borderRadius: 8, overflow: 'hidden', maxWidth: 256, width: '100%' }}>
           <AppTitle title="Heimdall" version="v0.1.0" />
@@ -70,6 +70,11 @@ export function AppTitleShowcase() {
       <ShowcaseSection label="Collapsed (icon only)">
         <div style={{ border: `1px solid ${border}`, borderRadius: 8, overflow: 'hidden', width: 64 }}>
           <AppTitle title="Heimdall" version="v0.1.0" collapsed />
+        </div>
+      </ShowcaseSection>
+      <ShowcaseSection label="Custom mark" description="mark replaces the amber mark with the app's own logo, expanded or collapsed.">
+        <div style={{ border: `1px solid ${border}`, borderRadius: 8, overflow: 'hidden', maxWidth: 256, width: '100%' }}>
+          <AppTitle title="Heimdall" version="v0.1.0" mark={<Icon name="star" size={20} style={{ color: 'rgb(var(--accent-primary))' }} />} />
         </div>
       </ShowcaseSection>
       <ShowcaseSection label="With trailing action (e.g. collapse toggle)" description="The action slot hosts a control in the brand row — pair with Sidebar showCollapseToggle={false}.">
@@ -105,6 +110,7 @@ export function AppTitleShowcase() {
           <PropRow name="title" type="string" description="Application name displayed next to the mark" />
           <PropRow name="version" type="string" description="Version string rendered in mono below the title" />
           <PropRow name="collapsed" type="boolean" def="false" description="Collapsed state — hides the text, shows mark only" />
+          <PropRow name="mark" type="ReactNode" description="The app's own logo, drawn in the 28 px mark slot in place of the amber mark. An img or svg child fills the slot." />
           <PropRow name="action" type="ReactNode" description="Trailing slot in the brand row — e.g. a sidebar collapse toggle" />
           <PropRow name="aria-label" type="string" description="Accessible label for the banner region. Defaults to title + version." />
         </PropsTable>
