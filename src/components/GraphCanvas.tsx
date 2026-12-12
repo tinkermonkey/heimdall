@@ -53,6 +53,7 @@ import {
 import { visibleNavigationEdgeIds } from "../utils/uxNavEdgeVisibility";
 import { usePanZoom } from "../hooks/usePanZoom";
 import { useGalaxySimulation } from "../hooks/useGalaxySimulation";
+import { useOverlayEscape } from "../hooks/useOverlayEscape";
 import {
   GraphCanvasContext,
   GraphToolbarActionsContext,
@@ -2842,8 +2843,8 @@ export const GraphCanvas = React.forwardRef<HTMLDivElement, GraphCanvasProps>(
     }, [fullscreenContainerRef]);
 
     // The maximized fallback: pins the target over the page while `maximized`, restoring its own
-    // inline styles after, and leaves on Escape. Entry arms the same fit-on-enter as native
-    // fullscreen; the resize it causes lands through containerSize.
+    // inline styles after. Entry arms the same fit-on-enter as native fullscreen; the resize it
+    // causes lands through containerSize. Leaving on Escape is the overlay stack's job (below).
     useEffect(() => {
       if (!maximized) return;
       const target = fullscreenContainerRef?.current ?? containerRef.current;
@@ -2861,19 +2862,19 @@ export const GraphCanvas = React.forwardRef<HTMLDivElement, GraphCanvasProps>(
       const timeout = setTimeout(() => {
         pendingFullscreenFitRef.current = false;
       }, 500);
-      const onKey = (e: KeyboardEvent) => {
-        if (e.key === "Escape") setMaximized(false);
-      };
-      document.addEventListener("keydown", onKey);
       return () => {
         clearTimeout(timeout);
-        document.removeEventListener("keydown", onKey);
         target.removeAttribute("data-graph-maximized");
         if (saved === null) target.removeAttribute("style");
         else target.setAttribute("style", saved);
         pendingFullscreenFitRef.current = false;
       };
     }, [maximized, fullscreenContainerRef]);
+
+    // Escape leaves the maximized view only when nothing sits above it: a Modal, ConfirmDialog or
+    // Drawer opened over the graph is higher on the shared stack and closes first. The canvas's own
+    // popover/selection Escape (handleCanvasKeyDown) stops the event before it reaches the stack.
+    useOverlayEscape(maximized, () => setMaximized(false));
 
     const toggleFullscreen = useCallback(() => {
       const target = fullscreenContainerRef?.current ?? containerRef.current;
@@ -4457,11 +4458,13 @@ export const GraphCanvas = React.forwardRef<HTMLDivElement, GraphCanvasProps>(
       (e: React.KeyboardEvent<HTMLDivElement>) => {
         if (e.key === "Escape" && popoverTarget) {
           e.preventDefault();
+          e.stopPropagation();
           closePopover();
           return;
         }
         if (e.key === "Escape" && lanesSelect && lanesSelectedId) {
           e.preventDefault();
+          e.stopPropagation();
           lanesSelect(null);
           return;
         }

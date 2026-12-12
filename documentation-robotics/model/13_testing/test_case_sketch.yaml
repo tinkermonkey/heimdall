@@ -32755,3 +32755,39 @@ testing.testcasesketch.layered-graph-chrome-a-multi-selection-reaches-the-union-
     created_at: 2026-12-12T02:56:56.075Z
     updated_at: 2026-12-12T02:56:56.075Z
     version: 1
+testing.testcasesketch.integration-fullscreen-button-without-the-fullscreen-api-464-escape-closes-a-modal-over-the-31b9bcbd:
+  id: 549e20bb-2093-48b9-8fe7-4eceb32fbb76
+  path: testing.testcasesketch.integration-fullscreen-button-without-the-fullscreen-api-464-escape-closes-a-modal-over-the-31b9bcbd
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: "integration: fullscreen button without the Fullscreen API (#464) > Escape closes a modal over the maximized view first, then leaves the maximized view (#541)"
+  attributes:
+    status: automated
+  source_reference:
+    provenance: manual
+    locations:
+      - file: tests/fullscreen-container-ref.spec.ts
+        symbol: "integration: fullscreen button without the Fullscreen API (#464) > Escape closes a modal over the maximized view first, then leaves the maximized view (#541)"
+  metadata:
+    created_at: 2026-12-12T03:32:19.187Z
+    updated_at: 2026-12-12T03:32:19.187Z
+    version: 1
+testing.testcasesketch.integration-fullscreen-button-without-the-fullscreen-api-464-escape-closes-a-node-popover-before-it-06e2906a:
+  id: 82bd2e01-8eb5-4ce0-b304-af04fd307964
+  path: testing.testcasesketch.integration-fullscreen-button-without-the-fullscreen-api-464-escape-closes-a-node-popover-before-it-06e2906a
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: "integration: fullscreen button without the Fullscreen API (#464) > Escape closes a node popover before it leaves the maximized view (#541)"
+  attributes:
+    status: automated
+  source_reference:
+    provenance: manual
+    locations:
+      - file: tests/fullscreen-container-ref.spec.ts
+        symbol: "integration: fullscreen button without the Fullscreen API (#464) > Escape closes a node popover before it leaves the maximized view (#541)"
+  metadata:
+    created_at: 2026-12-12T03:32:19.188Z
+    updated_at: 2026-12-12T03:32:19.188Z
+    version: 1

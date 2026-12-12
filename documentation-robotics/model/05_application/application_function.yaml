@@ -1511,7 +1511,7 @@ application.applicationfunction.overlay-escape-stack:
   type: applicationfunction
   layer_id: application
   name: Overlay Escape Stack
-  description: "useOverlayEscape(): one shared stack of open Modal, ConfirmDialog and Drawer overlays; Escape closes only the topmost (#472)."
+  description: "useOverlayEscape(): one shared stack of open Modal, ConfirmDialog and Drawer overlays, and GraphCanvas's maximized view; Escape closes only the topmost (#472, #541)."
   source_reference:
     provenance: manual
     locations:
