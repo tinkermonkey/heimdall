@@ -1,0 +1,15 @@
+id: changeset-1797042246643-fvzg4znop
+name: apptitle-mark-shell-canvas
+description: |-
+  AppTitle gets a `mark` prop (ReactNode drawn in the 28 px slot in place of the amber mark) for #467; ShellLayout's canvas becomes the containing block for absolutely positioned page content (`position: relative`) for #488.
+
+  **In scope:** `ux.librarycomponent.app-title`, `ux.librarycomponent.shell-layout` (descriptions).
+
+  **Done when:** an app can pass its own logo without a CSS override, and an absolutely positioned element in a page stays inside the canvas scroll.
+created: 2026-12-12T02:24:06.663Z
+modified: 2026-12-12T02:28:18.215Z
+status: committed
+baseSnapshot: v2:sha256:3b521eb0d6e2d44de1bdabc692db9a5e0fe63d07f51274cb4f72c9629d5fa999
+origin:
+  kind: plan
+purpose: plan

@@ -522,7 +522,7 @@ ux.librarycomponent.app-title:
   type: librarycomponent
   layer_id: ux
   name: AppTitle
-  description: Brand row with the amber mark, application name, optional version tag, and an optional trailing action; sits at the top of the sidebar column.
+  description: Brand row with a mark (the amber one, or the app's own via the `mark` prop, a ReactNode drawn in the 28 px slot), application name, optional version tag, and an optional trailing action; sits at the top of the sidebar column.
   attributes:
     type: display
     category: heimdall-shell
@@ -585,7 +585,7 @@ ux.librarycomponent.shell-layout:
   type: librarycomponent
   layer_id: ux
   name: ShellLayout
-  description: "Full-viewport IDE chrome: optional Titlebar on top, Sidebar (with AppTitle) on the left, Topbar above a scrolling canvas `<main>`, optional Statusbar at the bottom, and a drawer-based sidebar below a mobile breakpoint."
+  description: "Full-viewport IDE chrome: optional Titlebar on top, Sidebar (with AppTitle) on the left, Topbar above a scrolling canvas `<main>` (the containing block for a page's absolutely positioned content, so the document never scrolls under the shell), optional Statusbar at the bottom, and a drawer-based sidebar below a mobile breakpoint."
   attributes:
     type: layout
     category: heimdall-shell

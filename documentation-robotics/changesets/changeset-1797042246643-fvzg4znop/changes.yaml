@@ -1,0 +1,138 @@
+- type: update
+  elementId: ux.librarycomponent.app-title
+  layerName: ux
+  before:
+    id: 92e5fa58-ac8c-4fab-a094-ca27e4efa321
+    path: ux.librarycomponent.app-title
+    spec_node_id: ux.librarycomponent
+    type: librarycomponent
+    layer_id: ux
+    name: AppTitle
+    description: Brand row with the amber mark, application name, optional version tag, and an optional trailing action; sits at the top of the sidebar column.
+    attributes: &a1
+      type: display
+      category: heimdall-shell
+      label: AppTitle
+    source_reference: &a2
+      provenance: extracted
+      locations:
+        - file: src/components/AppTitle.tsx
+          symbol: AppTitle
+    metadata: &a3
+      created_at: 2026-11-23T16:44:48.924Z
+      updated_at: 2026-11-23T16:44:48.924Z
+      version: 1
+  after:
+    id: 92e5fa58-ac8c-4fab-a094-ca27e4efa321
+    path: ux.librarycomponent.app-title
+    spec_node_id: ux.librarycomponent
+    type: librarycomponent
+    layer_id: ux
+    name: AppTitle
+    description: Brand row with a mark (the amber one, or the app's own via the `mark` prop, a ReactNode drawn in the 28 px slot), application name, optional version tag, and an optional trailing action; sits at the top of the sidebar column.
+    attributes: *a1
+    source_reference: *a2
+    metadata: *a3
+  timestamp: 2026-12-12T02:24:09.978Z
+  sequenceNumber: 0
+#
+- type: update
+  elementId: ux.librarycomponent.shell-layout
+  layerName: ux
+  before:
+    id: fb66b6e7-7a8f-4199-9489-8a99043fce5b
+    path: ux.librarycomponent.shell-layout
+    spec_node_id: ux.librarycomponent
+    type: librarycomponent
+    layer_id: ux
+    name: ShellLayout
+    description: "Full-viewport IDE chrome: optional Titlebar on top, Sidebar (with AppTitle) on the left, Topbar above a scrolling canvas `<main>`, optional Statusbar at the bottom, and a drawer-based sidebar below a mobile breakpoint."
+    attributes: &a1
+      type: layout
+      category: heimdall-shell
+      label: ShellLayout
+    source_reference: &a2
+      provenance: extracted
+      locations:
+        - file: src/components/ShellLayout.tsx
+          symbol: ShellLayout
+    metadata: &a3
+      created_at: 2026-11-23T16:44:48.924Z
+      updated_at: 2026-11-23T16:44:48.924Z
+      version: 1
+  after:
+    id: fb66b6e7-7a8f-4199-9489-8a99043fce5b
+    path: ux.librarycomponent.shell-layout
+    spec_node_id: ux.librarycomponent
+    type: librarycomponent
+    layer_id: ux
+    name: ShellLayout
+    description: "Full-viewport IDE chrome: optional Titlebar on top, Sidebar (with AppTitle) on the left, Topbar above a scrolling canvas `<main>` (the containing block for a page's absolutely positioned content, so the document never scrolls under the shell), optional Statusbar at the bottom, and a drawer-based sidebar below a mobile breakpoint."
+    attributes: *a1
+    source_reference: *a2
+    metadata: *a3
+  timestamp: 2026-12-12T02:24:09.988Z
+  sequenceNumber: 1
+#
+- type: add
+  elementId: testing.testcoveragetarget.app-title-mark
+  layerName: testing
+  after:
+    id: e86ed976-e803-42a1-8eaf-3c400b7d05ee
+    path: testing.testcoveragetarget.app-title-mark
+    spec_node_id: testing.testcoveragetarget
+    type: testcoveragetarget
+    layer_id: testing
+    name: App Title Mark
+    description: "Playwright spec tests/app-title-mark.spec.ts: AppTitle's mark prop replaces the amber mark and fits the 28 px slot, and ShellLayout's canvas is the containing block for absolutely positioned page content. Server rendering of the mark is covered in src/components/__tests__/serverRender.test.ts."
+    attributes:
+      targetType: ui-component
+    source_reference:
+      provenance: manual
+      locations:
+        - file: tests/app-title-mark.spec.ts
+    metadata:
+      created_at: 2026-12-12T02:27:10.071Z
+      updated_at: 2026-12-12T02:27:10.071Z
+      version: 1
+  timestamp: 2026-12-12T02:27:10.083Z
+  sequenceNumber: 2
+#
+- type: relationship-add
+  elementId: testing.testcoveragetarget.app-title-mark::covers::ux.librarycomponent.app-title
+  layerName: testing
+  after:
+    source: testing.testcoveragetarget.app-title-mark
+    target: ux.librarycomponent.app-title
+    predicate: covers
+    layer: testing
+    targetLayer: ux
+    category: structural
+  timestamp: 2026-12-12T02:27:10.083Z
+  sequenceNumber: 3
+#
+- type: relationship-add
+  elementId: testing.testcoveragetarget.app-title-mark::covers::ux.librarycomponent.shell-layout
+  layerName: testing
+  after:
+    source: testing.testcoveragetarget.app-title-mark
+    target: ux.librarycomponent.shell-layout
+    predicate: covers
+    layer: testing
+    targetLayer: ux
+    category: structural
+  timestamp: 2026-12-12T02:27:10.083Z
+  sequenceNumber: 4
+#
+- type: relationship-add
+  elementId: testing.testcoveragemodel.heimdall-ui-test-coverage::composes::testing.testcoveragetarget.app-title-mark
+  layerName: testing
+  after:
+    source: testing.testcoveragemodel.heimdall-ui-test-coverage
+    target: testing.testcoveragetarget.app-title-mark
+    predicate: composes
+    layer: testing
+    category: structural
+  timestamp: 2026-12-12T02:27:10.083Z
+  sequenceNumber: 5
+#

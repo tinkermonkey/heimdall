@@ -2014,3 +2014,21 @@ testing.testcoveragetarget.centered-branch-map-dropped-work-tests:
     created_at: 2026-12-11T16:33:32.561Z
     updated_at: 2026-12-11T16:33:32.561Z
     version: 1
+testing.testcoveragetarget.app-title-mark:
+  id: e86ed976-e803-42a1-8eaf-3c400b7d05ee
+  path: testing.testcoveragetarget.app-title-mark
+  spec_node_id: testing.testcoveragetarget
+  type: testcoveragetarget
+  layer_id: testing
+  name: App Title Mark
+  description: "Playwright spec tests/app-title-mark.spec.ts: AppTitle's mark prop replaces the amber mark and fits the 28 px slot, and ShellLayout's canvas is the containing block for absolutely positioned page content. Server rendering of the mark is covered in src/components/__tests__/serverRender.test.ts."
+  attributes:
+    targetType: ui-component
+  source_reference:
+    provenance: manual
+    locations:
+      - file: tests/app-title-mark.spec.ts
+  metadata:
+    created_at: 2026-12-12T02:27:10.071Z
+    updated_at: 2026-12-12T02:27:10.071Z
+    version: 1

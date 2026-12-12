@@ -1,0 +1,14 @@
+id: changeset-1797042459922-ujmn1tr04
+name: extract-590ed07..d4a394d
+description: As-built record of the AppTitle mark prop and ShellLayout canvas fix, to verify the apptitle-mark-shell-canvas plan.
+created: 2026-12-12T02:27:39.946Z
+modified: 2026-12-12T02:28:18.259Z
+status: recorded
+baseSnapshot: v2:sha256:3b521eb0d6e2d44de1bdabc692db9a5e0fe63d07f51274cb4f72c9629d5fa999
+origin:
+  kind: extract
+purpose: verification
+verifies: changeset-1797042246643-fvzg4znop
+scope:
+  since: origin/main
+  codeCommit: d4a394d90d2afd3711af88691114d2cae05d2bcb
