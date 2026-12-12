@@ -11306,6 +11306,11 @@
   layer: testing
   category: structural
 - source: testing.testcoveragemodel.heimdall-ui-test-coverage
+  target: testing.testcoveragetarget.app-title-mark
+  predicate: composes
+  layer: testing
+  category: structural
+- source: testing.testcoveragemodel.heimdall-ui-test-coverage
   target: testing.testcoveragetarget.avatar
   predicate: composes
   layer: testing
@@ -12075,6 +12080,18 @@
   category: structural
 - source: testing.testcoveragetarget.advanced-overlays
   target: ux.librarycomponent.tooltip
+  predicate: covers
+  layer: testing
+  targetLayer: ux
+  category: structural
+- source: testing.testcoveragetarget.app-title-mark
+  target: ux.librarycomponent.app-title
+  predicate: covers
+  layer: testing
+  targetLayer: ux
+  category: structural
+- source: testing.testcoveragetarget.app-title-mark
+  target: ux.librarycomponent.shell-layout
   predicate: covers
   layer: testing
   targetLayer: ux

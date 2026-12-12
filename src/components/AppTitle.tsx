@@ -5,12 +5,17 @@ export interface AppTitleProps extends React.HTMLAttributes<HTMLDivElement> {
   title: string
   version?: string
   collapsed?: boolean
+  /**
+   * The app's own logo, drawn in the 28 px mark slot in place of the amber mark.
+   * Sized to the slot by CSS; the slot is decorative (`aria-hidden`), so `title` names the app.
+   */
+  mark?: React.ReactNode
   /** Trailing slot in the brand row — e.g. a sidebar collapse toggle. */
   action?: React.ReactNode
 }
 
 export const AppTitle = React.forwardRef<HTMLDivElement, AppTitleProps>(
-  ({ title, version, collapsed = false, action, className = '', 'aria-label': ariaLabel, ...props }, ref) => {
+  ({ title, version, collapsed = false, mark, action, className = '', 'aria-label': ariaLabel, ...props }, ref) => {
     const classNames = [
       'app-title',
       collapsed && 'app-title--collapsed',
@@ -23,7 +28,12 @@ export const AppTitle = React.forwardRef<HTMLDivElement, AppTitleProps>(
 
     return (
       <div ref={ref} className={classNames} aria-label={computedLabel} role="banner" {...props}>
-        <div className="app-title__mark" aria-hidden="true" />
+        <div
+          className={mark != null ? 'app-title__mark app-title__mark--custom' : 'app-title__mark'}
+          aria-hidden="true"
+        >
+          {mark}
+        </div>
         {!collapsed && (
           <div className="app-title__text">
             <div className="app-title__name">{title}</div>

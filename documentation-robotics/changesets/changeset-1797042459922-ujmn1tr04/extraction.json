@@ -1,0 +1,14 @@
+{
+  "version": 1,
+  "changesetId": "changeset-1797042459922-ujmn1tr04",
+  "changesetName": "extract-590ed07..d4a394d",
+  "gitHead": "d4a394d90d2afd3711af88691114d2cae05d2bcb",
+  "since": "origin/main",
+  "layers": null,
+  "writtenAt": "2026-12-12T02:27:40.422Z",
+  "staged": [],
+  "updated": [],
+  "candidateDeletes": [],
+  "suggestedLinks": [],
+  "suggestedDeletes": []
+}

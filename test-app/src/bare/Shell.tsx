@@ -29,6 +29,11 @@ export function BareAppTitle() {
           <AppTitle title="Heimdall" version="v0.1.0" collapsed />
         </div>
       </AxisRow>
+      <AxisRow label="custom mark" align="stretch">
+        <div style={{ width: 256, background: 'rgb(var(--shell-bg))', padding: 12 }}>
+          <AppTitle title="Heimdall" version="v0.1.0" mark={<Icon name="star" size={20} />} />
+        </div>
+      </AxisRow>
       <AxisRow label="with action" align="stretch">
         <div style={{ width: 256, background: 'rgb(var(--shell-bg))', padding: 12 }}>
           <AppTitle

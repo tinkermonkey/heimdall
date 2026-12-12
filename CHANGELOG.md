@@ -6,8 +6,13 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added
+
+- **AppTitle: a `mark` prop for an app's own logo (#467).** A `ReactNode` drawn in the 28 px mark slot in place of the amber mark, collapsed or not; an `img` or `svg` child fills the slot. An app no longer needs a CSS override to swap the logo. `ShellLayout` and `Sidebar` pass it through `appTitle`.
+
 ### Fixed
 
+- **ShellLayout: the canvas is the containing block for absolutely positioned page content (#488).** `.shell-layout__canvas` is now `position: relative`, so an absolutely positioned element in a page scrolls with the canvas instead of escaping to the initial containing block and scrolling the whole document under the shell.
 - **Escape closes only the topmost overlay (#472).** `Modal`, `ConfirmDialog` and `Drawer` share one stack, ordered by when they opened. A Modal or Drawer opened from inside a Drawer used to close both on one Escape press; now the inner one closes and the outer keeps its state.
 - **ConfirmDialog passes remaining props to Modal (#473).** `data-testid`, `className`, `aria-*` and other div attributes now reach the dialog element, as they do on `Modal`.
 
