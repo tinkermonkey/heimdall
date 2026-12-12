@@ -1,0 +1,33 @@
+{
+  "version": 1,
+  "changesetId": "changeset-1797046430529-ab0egty2y",
+  "changesetName": "extract-3830be7..5e26605",
+  "gitHead": "5e26605fb14251a453c67ec109df530f923170c7",
+  "since": "origin/main",
+  "layers": null,
+  "writtenAt": "2026-12-12T03:33:51.002Z",
+  "staged": [
+    {
+      "id": "testing.testcasesketch.integration-fullscreen-button-without-the-fullscreen-api-464-escape-closes-a-modal-over-the-31b9bcbd",
+      "file": "tests/fullscreen-container-ref.spec.ts",
+      "symbol": "integration: fullscreen button without the Fullscreen API (#464) > Escape closes a modal over the maximized view first, then leaves the maximized view (#541)",
+      "name": "integration: fullscreen button without the Fullscreen API (#464) > Escape closes a modal over the maximized view first, then leaves the maximized view (#541)",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.integration-fullscreen-button-without-the-fullscreen-api-464-escape-closes-a-node-popover-before-it-06e2906a",
+      "file": "tests/fullscreen-container-ref.spec.ts",
+      "symbol": "integration: fullscreen button without the Fullscreen API (#464) > Escape closes a node popover before it leaves the maximized view (#541)",
+      "name": "integration: fullscreen button without the Fullscreen API (#464) > Escape closes a node popover before it leaves the maximized view (#541)",
+      "origin": {
+        "by": "agent"
+      }
+    }
+  ],
+  "updated": [],
+  "candidateDeletes": [],
+  "suggestedLinks": [],
+  "suggestedDeletes": []
+}

@@ -1,0 +1,13 @@
+id: changeset-1797046430529-ab0egty2y
+name: extract-3830be7..5e26605
+description: As-built record of the Escape over a maximized graph fix (#541), to verify escape-maximized-overlay-stack-541.
+created: 2026-12-12T03:33:50.549Z
+status: staged
+baseSnapshot: v2:sha256:43b296c9f06a738932380518fef09b533f611aa4a23bce6de569b962c2348773
+origin:
+  kind: extract
+purpose: verification
+verifies: changeset-1797046325133-81st5l3rk
+scope:
+  since: origin/main
+  codeCommit: 5e26605fb14251a453c67ec109df530f923170c7

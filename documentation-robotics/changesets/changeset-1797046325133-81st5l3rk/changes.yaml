@@ -1,0 +1,156 @@
+- type: update
+  elementId: application.applicationfunction.overlay-escape-stack
+  layerName: application
+  before:
+    id: 6ea018ec-c499-433b-8be0-99ef8c357823
+    path: application.applicationfunction.overlay-escape-stack
+    spec_node_id: application.applicationfunction
+    type: applicationfunction
+    layer_id: application
+    name: Overlay Escape Stack
+    description: "useOverlayEscape(): one shared stack of open Modal, ConfirmDialog and Drawer overlays; Escape closes only the topmost (#472)."
+    source_reference: &a1
+      provenance: manual
+      locations:
+        - file: src/hooks/useOverlayEscape.ts
+          symbol: useOverlayEscape
+    metadata: &a2
+      created_at: 2026-12-12T02:24:43.166Z
+      updated_at: 2026-12-12T02:24:43.166Z
+      version: 1
+  after:
+    id: 6ea018ec-c499-433b-8be0-99ef8c357823
+    path: application.applicationfunction.overlay-escape-stack
+    spec_node_id: application.applicationfunction
+    type: applicationfunction
+    layer_id: application
+    name: Overlay Escape Stack
+    description: "useOverlayEscape(): one shared stack of open Modal, ConfirmDialog and Drawer overlays, and GraphCanvas's maximized view; Escape closes only the topmost (#472, #541)."
+    source_reference: *a1
+    metadata: *a2
+  timestamp: 2026-12-12T03:32:08.098Z
+  sequenceNumber: 0
+#
+- type: add
+  elementId: testing.testcasesketch.integration-fullscreen-button-without-the-fullscreen-api-464-escape-closes-a-modal-over-the-31b9bcbd
+  layerName: testing
+  after:
+    id: 549e20bb-2093-48b9-8fe7-4eceb32fbb76
+    path: testing.testcasesketch.integration-fullscreen-button-without-the-fullscreen-api-464-escape-closes-a-modal-over-the-31b9bcbd
+    spec_node_id: testing.testcasesketch
+    type: testcasesketch
+    layer_id: testing
+    name: "integration: fullscreen button without the Fullscreen API (#464) > Escape closes a modal over the maximized view first, then leaves the maximized view (#541)"
+    attributes:
+      status: automated
+    source_reference:
+      provenance: manual
+      locations:
+        - file: tests/fullscreen-container-ref.spec.ts
+          symbol: "integration: fullscreen button without the Fullscreen API (#464) > Escape closes a modal over the maximized view first, then leaves the maximized view (#541)"
+    metadata:
+      created_at: 2026-12-12T03:32:19.187Z
+      updated_at: 2026-12-12T03:32:19.187Z
+      version: 1
+  timestamp: 2026-12-12T03:32:19.221Z
+  sequenceNumber: 1
+#
+- type: add
+  elementId: testing.testcasesketch.integration-fullscreen-button-without-the-fullscreen-api-464-escape-closes-a-node-popover-before-it-06e2906a
+  layerName: testing
+  after:
+    id: 82bd2e01-8eb5-4ce0-b304-af04fd307964
+    path: testing.testcasesketch.integration-fullscreen-button-without-the-fullscreen-api-464-escape-closes-a-node-popover-before-it-06e2906a
+    spec_node_id: testing.testcasesketch
+    type: testcasesketch
+    layer_id: testing
+    name: "integration: fullscreen button without the Fullscreen API (#464) > Escape closes a node popover before it leaves the maximized view (#541)"
+    attributes:
+      status: automated
+    source_reference:
+      provenance: manual
+      locations:
+        - file: tests/fullscreen-container-ref.spec.ts
+          symbol: "integration: fullscreen button without the Fullscreen API (#464) > Escape closes a node popover before it leaves the maximized view (#541)"
+    metadata:
+      created_at: 2026-12-12T03:32:19.188Z
+      updated_at: 2026-12-12T03:32:19.188Z
+      version: 1
+  timestamp: 2026-12-12T03:32:19.221Z
+  sequenceNumber: 2
+#
+- type: update
+  elementId: product.feature.fullscreen-canvas
+  layerName: product
+  before:
+    id: 7774152b-f870-45d0-8581-4d2feff6803e
+    path: product.feature.fullscreen-canvas
+    spec_node_id: product.feature
+    type: feature
+    layer_id: product
+    name: Fullscreen Canvas
+    description: GraphToolbar toggles fullscreen on the canvas or on a caller-chosen container (fullscreenContainerRef), refitting the view after the change. Where the element Fullscreen API is missing (iPhone Safari) the same button maximizes the container over the page instead; Escape or the button leaves it.
+    attributes: &a1
+      status: delivered
+      priority: medium
+    source_reference: &a2
+      provenance: extracted
+      locations:
+        - file: src/components/GraphToolbar.tsx
+    metadata: &a3
+      created_at: 2026-11-24T19:01:20.529Z
+      updated_at: 2026-11-24T19:01:20.529Z
+      version: 1
+  after:
+    id: 7774152b-f870-45d0-8581-4d2feff6803e
+    path: product.feature.fullscreen-canvas
+    spec_node_id: product.feature
+    type: feature
+    layer_id: product
+    name: Fullscreen Canvas
+    description: "GraphToolbar toggles fullscreen on the canvas or on a caller-chosen container (fullscreenContainerRef), refitting the view after the change. Where the element Fullscreen API is missing (iPhone Safari) the same button maximizes the container over the page instead; the button leaves it, and so does Escape once nothing is open above it (a popover, Modal, ConfirmDialog or Drawer closes first, #541)."
+    attributes: *a1
+    source_reference: *a2
+    metadata: *a3
+  timestamp: 2026-12-12T03:32:20.124Z
+  sequenceNumber: 3
+#
+- type: relationship-add
+  elementId: testing.testcasesketch.integration-fullscreen-button-without-the-fullscreen-api-464-escape-closes-a-modal-over-the-31b9bcbd::tests::product.feature.fullscreen-canvas
+  layerName: testing
+  after:
+    source: testing.testcasesketch.integration-fullscreen-button-without-the-fullscreen-api-464-escape-closes-a-modal-over-the-31b9bcbd
+    target: product.feature.fullscreen-canvas
+    predicate: tests
+    layer: testing
+    targetLayer: product
+    category: structural
+  timestamp: 2026-12-12T03:32:23.024Z
+  sequenceNumber: 4
+#
+- type: relationship-add
+  elementId: testing.testcasesketch.integration-fullscreen-button-without-the-fullscreen-api-464-escape-closes-a-node-popover-before-it-06e2906a::tests::product.feature.fullscreen-canvas
+  layerName: testing
+  after:
+    source: testing.testcasesketch.integration-fullscreen-button-without-the-fullscreen-api-464-escape-closes-a-node-popover-before-it-06e2906a
+    target: product.feature.fullscreen-canvas
+    predicate: tests
+    layer: testing
+    targetLayer: product
+    category: structural
+  timestamp: 2026-12-12T03:32:23.024Z
+  sequenceNumber: 5
+#
+- type: relationship-add
+  elementId: testing.testcasesketch.integration-fullscreen-button-without-the-fullscreen-api-464-escape-closes-a-modal-over-the-31b9bcbd::tests::application.applicationfunction.overlay-escape-stack
+  layerName: testing
+  after:
+    source: testing.testcasesketch.integration-fullscreen-button-without-the-fullscreen-api-464-escape-closes-a-modal-over-the-31b9bcbd
+    target: application.applicationfunction.overlay-escape-stack
+    predicate: tests
+    layer: testing
+    targetLayer: application
+    category: structural
+  timestamp: 2026-12-12T03:32:23.024Z
+  sequenceNumber: 6
+#

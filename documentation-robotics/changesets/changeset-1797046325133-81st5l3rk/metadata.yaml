@@ -1,0 +1,17 @@
+id: changeset-1797046325133-81st5l3rk
+name: escape-maximized-overlay-stack-541
+description: |-
+  The maximized graph view (#464 fallback) joins the shared overlay Escape stack (#472), so Escape closes a Modal, ConfirmDialog, Drawer or the canvas popover/selection before it leaves the maximized view (#541).
+
+  **In scope:**
+  - `application.applicationfunction.overlay-escape-stack`: now also used by `GraphCanvas` for the maximized view, not only Modal, ConfirmDialog and Drawer.
+  - `product.feature.fullscreen-canvas`: Escape leaves the maximized fallback only when nothing is open above it.
+  - Test sketches in `tests/fullscreen-container-ref.spec.ts` for modal-over-maximized and popover-over-maximized.
+
+  **Done when:** one Escape closes only the topmost overlay over a maximized graph; the next leaves the maximized view.
+created: 2026-12-12T03:32:05.149Z
+status: staged
+baseSnapshot: v2:sha256:43b296c9f06a738932380518fef09b533f611aa4a23bce6de569b962c2348773
+origin:
+  kind: plan
+purpose: plan
