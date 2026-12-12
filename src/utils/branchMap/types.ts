@@ -184,7 +184,8 @@ export interface BranchMapHeadItem {
   status: BranchMapLineStatus
   /**
    * Text for what the run waits on outside the map (another project's milestone, a task), drawn
-   * after the label as a task's `waits` is. Something on the map is better drawn as a link.
+   * as `waits for …` in the wait tone on a line of its own under the label, so the label stays the
+   * run's name. Something on the map is better drawn as a link.
    */
   waits?: string
   data?: unknown
