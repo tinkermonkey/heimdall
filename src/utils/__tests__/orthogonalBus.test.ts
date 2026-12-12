@@ -164,6 +164,22 @@ describe('busLeads (#546)', () => {
     expect(out.slice(0, 3)).toEqual(trunk)
   })
 
+  it('puts a lead with no bends to spare on the spine, and keeps the trunk when two have none', () => {
+    // Off a straight stub every lead but the spine steps aside with two bends.
+    const hub2 = { x: -50, y: 0, hw: 50, hh: 20 }
+    const zig = (y: number): Point[] => [P(0, 0), P(100, 0), P(100, y), P(150, y), P(150, y * 2), P(200, y * 2), P(200, y * 3)]
+    const ends2 = (n: number) => Array.from({ length: n }, (_, i) => [0, i + 1] as [number, number])
+    const tight = zig(-40) // four bends already
+    const easy = [P(0, 0), P(60, 0), P(60, 60), P(300, 60)]
+    const bx = [hub2, { x: 200, y: -130, hw: 30, hh: 10 }, { x: 330, y: 60, hw: 30, hh: 10 }]
+    const one = busLeads([tight, easy], [0, 0], new Map([[0, 0]]), bx, ends2(2), 10)
+    expect(one[0]).toEqual(tight)
+    expect(one[1]).not.toEqual(easy)
+    const two = [tight, zig(40)]
+    const bx2 = [hub2, { x: 200, y: -130, hw: 30, hh: 10 }, { x: 200, y: 130, hw: 30, hh: 10 }]
+    expect(busLeads(two, [0, 0], new Map([[0, 0]]), bx2, ends2(2), 10)).toEqual(two)
+  })
+
   it('leaves routes in no hub bus alone', () => {
     expect(busLeads(trunk, [0, 0, 0], new Map(), boxes, ends, 10)).toEqual(trunk)
   })
