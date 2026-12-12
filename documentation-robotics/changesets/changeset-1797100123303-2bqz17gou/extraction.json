@@ -1,0 +1,34 @@
+{
+  "version": 1,
+  "changesetId": "changeset-1797100123303-2bqz17gou",
+  "changesetName": "extract-31538a8..6e1b920",
+  "gitHead": "6e1b92084a8dc0ad6fa7e36ef264378ec392f36c",
+  "since": "31538a8",
+  "layers": null,
+  "writtenAt": "2026-12-12T18:29:05.162Z",
+  "staged": [
+    {
+      "id": "application.applicationfunction.bus-leads",
+      "file": "src/utils/orthogonalBus.ts",
+      "symbol": "busLeads",
+      "name": "busLeads",
+      "origin": {
+        "by": "agent"
+      }
+    }
+  ],
+  "updated": [],
+  "candidateDeletes": [],
+  "suggestedLinks": [
+    "application.applicationfunction.orthogonal-layout-algorithm::accesses::data-model.schemadefinition.layout-node",
+    "application.applicationfunction.orthogonal-layout-algorithm::depends-on::application.applicationfunction.bus-leads",
+    "application.applicationfunction.orthogonal-layout-algorithm::depends-on::application.applicationfunction.structural-forest-construction",
+    "testing.testcasesketch.bus-branches-398-cuts-at-a-shared-vertical-run-two-members-down-one-column-into-the-trunk::tests::application.applicationservice.trace-viewer-model",
+    "testing.testcasesketch.bus-branches-398-cuts-each-member-where-it-first-runs-along-a-sibling-from-its-far-end::tests::application.applicationservice.trace-viewer-model",
+    "testing.testcasesketch.bus-branches-398-does-not-cut-members-that-share-their-far-end-too-two-edges-between-one-pair::tests::application.applicationservice.trace-viewer-model",
+    "testing.testcasesketch.bus-branches-398-finds-the-far-end-when-the-hub-is-the-source::tests::application.applicationservice.trace-viewer-model",
+    "testing.testcasesketch.bus-branches-398-gives-every-member-of-a-real-hub-bus-a-branch-off-its-siblings::tests::application.applicationfunction.orthogonal-layout-algorithm",
+    "testing.testcasesketch.bus-branches-398-ignores-a-group-of-one::tests::application.applicationservice.trace-viewer-model"
+  ],
+  "suggestedDeletes": []
+}

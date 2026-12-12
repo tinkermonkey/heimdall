@@ -1,0 +1,132 @@
+- sequence: 0
+  removedAt: 7
+  change:
+    type: add
+    elementId: application.applicationfunction.bus-side-by-side-leads
+    layerName: application
+    after:
+      id: 645d4f1d-fac3-4bd4-9186-5575bc365dad
+      path: application.applicationfunction.bus-side-by-side-leads
+      spec_node_id: application.applicationfunction
+      type: applicationfunction
+      layer_id: application
+      name: Bus Side-by-Side Leads
+      description: "busLeads() draws each declared hub bus as side-by-side leads instead of one collapsed trunk (heimdall #546; Austin, reviewing #443: a bus as a collection of side by side leads). Every member gets its own lane on each run it shares with siblings, BUS_LEAD_GAP (4 px) apart and at most BUS_LEAD_WIDTH (12 px) wide, centred on the routed trunk and ordered by the side each member leaves to (left-turners left, the earliest outermost), so no two leads cross inside the ribbon. The stub off the hub port stays one shared line, so the bus still meets the hub at one port with one arrowhead; a member steps back onto its routed line once its last sibling has left, so it fans out to its target on the lane the router gave it. Members with identical routes share a lane. A group whose leads would enter a node box or run within 3 px along an edge outside the group is tried again at half the gap, then left as its trunk. orthogonalLayout applies it to the lattice drawing's hub buses; tree buses are left as routed."
+      source_reference:
+        provenance: manual
+        locations:
+          - file: src/utils/orthogonalBus.ts
+            symbol: busLeads
+      metadata:
+        created_at: 2026-12-12T15:40:07.194Z
+        updated_at: 2026-12-12T15:40:07.194Z
+        version: 1
+    timestamp: 2026-12-12T15:40:07.203Z
+  rewritten: true
+#
+- sequence: 0
+  removedAt: 8
+  change:
+    type: add
+    elementId: application.applicationfunction.bus-side-by-side-leads
+    layerName: application
+    after:
+      id: 645d4f1d-fac3-4bd4-9186-5575bc365dad
+      path: application.applicationfunction.bus-side-by-side-leads
+      spec_node_id: application.applicationfunction
+      type: applicationfunction
+      layer_id: application
+      name: Bus Side-by-Side Leads
+      description: "busLeads() draws each declared hub bus as side-by-side leads instead of one collapsed trunk (heimdall #546; Austin, reviewing #443: a bus as a collection of side by side leads). Every member gets its own lane on each run it shares with siblings, ordered by the side it leaves to (left-turners left, the earliest outermost), so no two leads cross inside the ribbon. On each run the lane that continues straight furthest is the spine and stays on the routed line; the others sit BUS_LEAD_GAP (4 px) apart beside it, narrower when the bundle would pass BUS_LEAD_WIDTH (15 px), down to 2 px. The stub off the hub port stays one shared line, so the bus still meets the hub at one port with one arrowhead; off a straight stub the other leads step aside with two bends, and a lead with no bends to spare is preferred as the spine there. A member keeps its lane until its next corner, then runs alone on its routed line; its far end may move along its target side by its lane offset. Members with identical routes share a lane. A bus whose leads would leave a box side, come within 2 px of another node, run within 4 px along an edge outside it, or need more than 4 bends is tried at a narrower gap, then left as its trunk. orthogonalLayout applies it to the lattice drawing's hub buses; tree buses are left as routed."
+      source_reference:
+        provenance: manual
+        locations:
+          - file: src/utils/orthogonalBus.ts
+            symbol: busLeads
+      metadata:
+        created_at: 2026-12-12T15:40:07.194Z
+        updated_at: 2026-12-12T15:40:07.194Z
+        version: 1
+    timestamp: 2026-12-12T15:47:30.506Z
+  rewritten: true
+#
+- sequence: 0
+  removedAt: 9
+  change:
+    type: add
+    elementId: application.applicationfunction.bus-side-by-side-leads
+    layerName: application
+    after:
+      id: 645d4f1d-fac3-4bd4-9186-5575bc365dad
+      path: application.applicationfunction.bus-side-by-side-leads
+      spec_node_id: application.applicationfunction
+      type: applicationfunction
+      layer_id: application
+      name: Bus Side-by-Side Leads
+      description: "Draws each declared hub bus as side-by-side leads sharing the hub's single port (heimdall #546). Leads sit 15 px apart (one lattice track less a pixel), falling back to 11.25 then 8 px, else the bus stays its collapsed trunk. Lanes are ordered by where members turn off (metro-line ordering) so no two leads cross; the lane that runs straight furthest (the spine) stays on the routed line; the others step off the shared stub at one common point, past any member that turns off near the port, with two bends each. Guarded: every lead meets its boxes' sides, stays 2 px off other nodes, runs within 4 px of no outside edge, crosses no edge more often than its routed line, and has at most 4 bends."
+      source_reference:
+        provenance: manual
+        locations:
+          - file: src/utils/orthogonalBus.ts
+            symbol: busLeads
+      metadata:
+        created_at: 2026-12-12T15:40:07.194Z
+        updated_at: 2026-12-12T15:40:07.194Z
+        version: 1
+    timestamp: 2026-12-12T16:05:12.813Z
+  rewritten: true
+#
+- sequence: 0
+  removedAt: 10
+  change:
+    type: add
+    elementId: application.applicationfunction.bus-side-by-side-leads
+    layerName: application
+    after:
+      id: 645d4f1d-fac3-4bd4-9186-5575bc365dad
+      path: application.applicationfunction.bus-side-by-side-leads
+      spec_node_id: application.applicationfunction
+      type: applicationfunction
+      layer_id: application
+      name: Bus Side-by-Side Leads
+      description: "Draws each declared hub bus as packed side-by-side leads (heimdall #546, Austin's prototype option D). Each member runs on its own lane, BUS_LEAD_GAP (2.5 px, one edge stroke of white) from its neighbour, from the hub's side to where it peels off, and ends on the hub with its own arrowhead; a lead keeps its routed bends and gains none. Lanes are ordered by where members turn off (metro-line ordering) so no two leads cross; the lane that runs straight furthest (the spine) stays on the routed line. Guarded: every lead meets its boxes' sides, stays 2 px off other nodes, runs within 4 px of no outside edge, and crosses no edge more often than its routed line; otherwise the bus stays its collapsed trunk."
+      source_reference:
+        provenance: manual
+        locations:
+          - file: src/utils/orthogonalBus.ts
+            symbol: busLeads
+      metadata:
+        created_at: 2026-12-12T15:40:07.194Z
+        updated_at: 2026-12-12T15:40:07.194Z
+        version: 1
+    timestamp: 2026-12-12T16:57:38.951Z
+  rewritten: true
+#
+- sequence: 0
+  removedAt: 11
+  change:
+    type: add
+    elementId: application.applicationfunction.bus-side-by-side-leads
+    layerName: application
+    after:
+      id: 645d4f1d-fac3-4bd4-9186-5575bc365dad
+      path: application.applicationfunction.bus-side-by-side-leads
+      spec_node_id: application.applicationfunction
+      type: applicationfunction
+      layer_id: application
+      name: Bus Side-by-Side Leads
+      description: "Draws each declared hub bus as packed side-by-side leads (heimdall #546, Austin's prototype option D). Each member runs on its own lane, BUS_LEAD_GAP (3 px, whole pixels so the band draws evenly) from its neighbour, from the hub's side to where it peels off, and ends on the hub; a lead keeps its routed bends and gains none. Under spacing pressure a band packs to BUS_LEAD_MIN_GAP (2 px) before it stays a trunk. busBandHeads measures each node side's pressure (band span plus one arrowhead over the side's length) and, past BUS_HEAD_PRESSURE (0.5), gives the band one shared arrowhead as wide as the band (Austin's option A), drawn by GraphEdgeShape from RoutedEdge.bandHead. Lanes are ordered by where members turn off (metro-line ordering) so no two leads cross; the lane that runs straight furthest (the spine) stays on the routed line. Guarded: every lead meets its boxes' sides, stays 2 px off other nodes, runs within 4 px of no outside edge, and crosses no edge more often than its routed line."
+      source_reference:
+        provenance: manual
+        locations:
+          - file: src/utils/orthogonalBus.ts
+            symbol: busLeads
+          - file: src/utils/orthogonalBus.ts
+            symbol: busBandHeads
+      metadata:
+        created_at: 2026-12-12T15:40:07.194Z
+        updated_at: 2026-12-12T15:40:07.194Z
+        version: 1
+    timestamp: 2026-12-12T17:47:21.830Z
+  rewritten: true
+#

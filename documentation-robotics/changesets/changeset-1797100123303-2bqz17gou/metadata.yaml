@@ -1,0 +1,14 @@
+id: changeset-1797100123303-2bqz17gou
+name: extract-31538a8..6e1b920
+description: "As-built record of heimdall #546 (packed bus leads, band heads) for verifying plan bus-side-by-side-leads-546."
+created: 2026-12-12T18:28:43.318Z
+modified: 2026-12-12T18:29:57.834Z
+status: recorded
+baseSnapshot: v2:sha256:8f4f4ca1a4112d20022e54402ac06a041b8a7be63d7054617cefa42088d4bd43
+origin:
+  kind: extract
+purpose: verification
+verifies: changeset-1797090000599-wvqfjjm5i
+scope:
+  since: 31538a8
+  codeCommit: 6e1b92084a8dc0ad6fa7e36ef264378ec392f36c

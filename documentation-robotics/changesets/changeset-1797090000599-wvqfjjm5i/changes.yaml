@@ -1,0 +1,124 @@
+- type: add
+  elementId: application.applicationfunction.bus-side-by-side-leads
+  layerName: application
+  after:
+    id: 645d4f1d-fac3-4bd4-9186-5575bc365dad
+    path: application.applicationfunction.bus-side-by-side-leads
+    spec_node_id: application.applicationfunction
+    type: applicationfunction
+    layer_id: application
+    name: Bus Side-by-Side Leads
+    description: "Draws each declared hub bus as packed side-by-side leads (heimdall #546, Austin's prototype option D). Each member runs on its own lane, BUS_LEAD_GAP (3 px, whole pixels so the band draws evenly) from its neighbour, from the hub's side to where it peels off, and ends on the hub; a lead keeps its routed bends and gains none. Under spacing pressure a band packs to BUS_LEAD_MIN_GAP (2 px) before it stays a trunk. busBandHeads measures each node side's pressure (band span plus one arrowhead over the side's length) and, past BUS_HEAD_PRESSURE (0.5), gives the band one shared arrowhead as wide as the band (Austin's option A), drawn by GraphEdgeShape from RoutedEdge.bandHead. Lanes are ordered by where members turn off (metro-line ordering) so no two leads cross; the lane that runs straight furthest (the spine) stays on the routed line. Guarded: every lead meets its boxes' sides, stays 2 px off other nodes, runs within 4 px of no outside edge, and crosses no edge more often than its routed line."
+    source_reference:
+      provenance: manual
+      locations:
+        - file: src/utils/orthogonalBus.ts
+          symbol: busLeads
+        - file: src/utils/orthogonalBus.ts
+          symbol: busBandHeads
+        - file: src/components/GraphEdgeShape.tsx
+          symbol: GraphEdgeShape
+    metadata:
+      created_at: 2026-12-12T15:40:07.194Z
+      updated_at: 2026-12-12T15:40:07.194Z
+      version: 1
+  timestamp: 2026-12-12T18:29:24.226Z
+  sequenceNumber: 0
+#
+- type: relationship-add
+  elementId: application.applicationfunction.bus-side-by-side-leads::depends-on::application.applicationfunction.orthogonal-hub-bus-declaration
+  layerName: application
+  after:
+    source: application.applicationfunction.bus-side-by-side-leads
+    target: application.applicationfunction.orthogonal-hub-bus-declaration
+    predicate: depends-on
+    layer: application
+    category: structural
+  timestamp: 2026-12-12T15:40:07.203Z
+  sequenceNumber: 1
+#
+- type: relationship-add
+  elementId: application.applicationfunction.bus-side-by-side-leads::realizes::application.applicationservice.graph-layout-engine-service
+  layerName: application
+  after:
+    source: application.applicationfunction.bus-side-by-side-leads
+    target: application.applicationservice.graph-layout-engine-service
+    predicate: realizes
+    layer: application
+    category: structural
+  timestamp: 2026-12-12T15:40:07.203Z
+  sequenceNumber: 2
+#
+- type: relationship-add
+  elementId: application.applicationcomponent.heimdall-ui-library-module::assigned-to::application.applicationfunction.bus-side-by-side-leads
+  layerName: application
+  after:
+    source: application.applicationcomponent.heimdall-ui-library-module
+    target: application.applicationfunction.bus-side-by-side-leads
+    predicate: assigned-to
+    layer: application
+    category: structural
+  timestamp: 2026-12-12T15:40:07.203Z
+  sequenceNumber: 3
+#
+- type: relationship-add
+  elementId: application.applicationfunction.orthogonal-layout-algorithm::depends-on::application.applicationfunction.bus-side-by-side-leads
+  layerName: application
+  after:
+    source: application.applicationfunction.orthogonal-layout-algorithm
+    target: application.applicationfunction.bus-side-by-side-leads
+    predicate: depends-on
+    layer: application
+    category: structural
+  timestamp: 2026-12-12T15:40:07.203Z
+  sequenceNumber: 4
+#
+- type: relationship-add
+  elementId: application.applicationfunction.bus-member-label-branches::depends-on::application.applicationfunction.bus-side-by-side-leads
+  layerName: application
+  after:
+    source: application.applicationfunction.bus-member-label-branches
+    target: application.applicationfunction.bus-side-by-side-leads
+    predicate: depends-on
+    layer: application
+    category: structural
+  timestamp: 2026-12-12T15:40:07.203Z
+  sequenceNumber: 5
+#
+- type: update
+  elementId: application.applicationfunction.bus-member-label-branches
+  layerName: application
+  before:
+    id: be74c408-c411-45fe-b8ec-dcb5b91d671b
+    path: application.applicationfunction.bus-member-label-branches
+    spec_node_id: application.applicationfunction
+    type: applicationfunction
+    layer_id: application
+    name: Bus Member Label Branches
+    description: "busBranches() finds each declared bus member's own branch: its route from its far end (away from the shared port) up to the first point where it runs along another member of its group. onBusBranch() confines that route's label anchors and sampling to the branch (RoutedEdge.labelPath), so the per-edge label placer never puts a member's label on the shared trunk (Austin, 2026-12-10: labels on the branches only). A label with no room on its branch is hidden at rest by the existing no-room rule. GraphCanvas applies it to the orthogonal layout's groups (PR for issue #398)."
+    source_reference: &a1
+      provenance: manual
+      locations:
+        - file: src/utils/orthogonalBus.ts
+          symbol: busBranches
+        - file: src/utils/channelRouter.ts
+          symbol: onBusBranch
+        - file: src/components/GraphCanvas.tsx
+          symbol: GraphCanvas
+    metadata: &a2
+      created_at: 2026-12-12T14:06:54.901Z
+      updated_at: 2026-12-12T14:06:54.901Z
+      version: 1
+  after:
+    id: be74c408-c411-45fe-b8ec-dcb5b91d671b
+    path: application.applicationfunction.bus-member-label-branches
+    spec_node_id: application.applicationfunction
+    type: applicationfunction
+    layer_id: application
+    name: Bus Member Label Branches
+    description: "busBranches() finds each declared bus member's own branch: its route from its far end (away from the shared port) up to the first point where it runs along another member of its group, within a tolerance (default BUS_LEAD_TOLERANCE) wide enough that a bus drawn as side-by-side leads (busLeads, #546) still counts as one shared run. onBusBranch() confines that route's label anchors and sampling to the branch (RoutedEdge.labelPath), so the per-edge label placer never puts a member's label on the shared trunk (Austin, 2026-12-10: labels on the branches only). A label with no room on its branch is hidden at rest by the existing no-room rule. GraphCanvas applies it to the orthogonal layout's groups (PR for issue #398)."
+    source_reference: *a1
+    metadata: *a2
+  timestamp: 2026-12-12T15:40:10.612Z
+  sequenceNumber: 6
+#

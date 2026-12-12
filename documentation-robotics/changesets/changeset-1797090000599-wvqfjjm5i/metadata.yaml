@@ -1,0 +1,17 @@
+id: changeset-1797090000599-wvqfjjm5i
+name: bus-side-by-side-leads-546
+description: |-
+  Draw a declared hub bus (#443) as packed side-by-side leads, each running from its own lane on the hub's side to where it peels off, not one collapsed trunk (heimdall #546; Austin: a bus as "a collection of side by side leads rather than a fully collapse"; prototype option D, chosen 2026-12-12: "B with a separation of 1 line width between them"; spacing pressure option A, chosen 2026-12-12).
+
+  **In scope:** `application.applicationfunction.bus-side-by-side-leads` (`busLeads` and `busBandHeads` in `src/utils/orthogonalBus.ts`, applied by `orthogonalLayout` and `GraphCanvas`, drawn by `GraphEdgeShape`); `application.applicationfunction.bus-member-label-branches` (`busBranches` tolerance follows the lead gap).
+
+  **Design:** leads 3 px apart (whole pixels, so the band draws evenly), 2 px under pressure before the bus stays a trunk; each lead ends on the hub with its own arrowhead unless the band crowds its side (band span plus one arrowhead over the side's length above 0.5), where the band ends in one shared arrowhead; no lead gains a bend; lanes ordered by where members turn off, so no two leads cross; the spine stays on the routed line; guarded against nodes, near outside edges, extra crossings and ends off a side.
+
+  **Done when:** the layout loop's Stage 1 hard checks pass on real/motivation-cross-layer with no new crossings or overlaps and no calibration, Austin has ruled on the changed demos and the remaining judge critical, and the model records both functions with their source references.
+created: 2026-12-12T15:40:00.618Z
+modified: 2026-12-12T18:29:57.792Z
+status: committed
+baseSnapshot: v2:sha256:8f4f4ca1a4112d20022e54402ac06a041b8a7be63d7054617cefa42088d4bd43
+origin:
+  kind: plan
+purpose: plan
