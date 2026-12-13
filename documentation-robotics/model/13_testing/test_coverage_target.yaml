@@ -77,26 +77,6 @@ testing.testcoveragetarget.radial-tree-layout-algorithm:
     created_at: 2026-09-18T14:40:55.071Z
     updated_at: 2026-09-18T14:40:55.071Z
     version: 1
-testing.testcoveragetarget.navigation-edge-channel-routing:
-  id: b244be19-f490-4dac-aae5-30dd6e9fec72
-  path: testing.testcoveragetarget.navigation-edge-channel-routing
-  spec_node_id: testing.testcoveragetarget
-  type: testcoveragetarget
-  layer_id: testing
-  name: Navigation Edge Channel Routing
-  description: "Unit coverage for routeNavigationEdge/routeNavigationEdges: obstacle avoidance and multi-edge nudge-apart routing."
-  attributes:
-    targetType: ui-component
-    priority: medium
-  source_reference:
-    provenance: extracted
-    locations:
-      - file: src/utils/channelRouter.test.ts
-        symbol: channelRouter
-  metadata:
-    created_at: 2026-09-18T14:40:55.376Z
-    updated_at: 2026-09-18T14:40:55.376Z
-    version: 1
 testing.testcoveragetarget.graph-edge-geometry-utilities:
   id: 119b7fa7-3bd9-4397-9774-c8e8b2bb34ff
   path: testing.testcoveragetarget.graph-edge-geometry-utilities
@@ -228,25 +208,6 @@ testing.testcoveragetarget.graph-canvas-center-on-select:
     provenance: extracted
     locations:
       - file: tests/center-on-select.spec.ts
-  metadata:
-    created_at: 2026-11-23T16:46:06.884Z
-    updated_at: 2026-11-23T16:46:06.884Z
-    version: 1
-testing.testcoveragetarget.navigation-edge-channel-routing-browser:
-  id: 8d03521c-288d-4b0d-b5c3-b56d9e06019c
-  path: testing.testcoveragetarget.navigation-edge-channel-routing-browser
-  spec_node_id: testing.testcoveragetarget
-  type: testcoveragetarget
-  layer_id: testing
-  name: Navigation Edge Channel Routing (Browser)
-  description: Playwright spec tests/channelRouter.spec.ts.
-  attributes:
-    targetType: application-component
-    priority: medium
-  source_reference:
-    provenance: extracted
-    locations:
-      - file: tests/channelRouter.spec.ts
   metadata:
     created_at: 2026-11-23T16:46:06.884Z
     updated_at: 2026-11-23T16:46:06.884Z
@@ -1083,63 +1044,6 @@ testing.testcoveragetarget.trace-viewer:
     provenance: extracted
     locations:
       - file: tests/trace-viewer.spec.ts
-  metadata:
-    created_at: 2026-11-23T16:46:06.885Z
-    updated_at: 2026-11-23T16:46:06.885Z
-    version: 1
-testing.testcoveragetarget.ux-navigation-layout-browser:
-  id: 68269e67-c08e-461e-b510-439993b787e4
-  path: testing.testcoveragetarget.ux-navigation-layout-browser
-  spec_node_id: testing.testcoveragetarget
-  type: testcoveragetarget
-  layer_id: testing
-  name: UX Navigation Layout (Browser)
-  description: Playwright spec tests/ux-navigation-layout.spec.ts.
-  attributes:
-    targetType: ui-component
-    priority: medium
-  source_reference:
-    provenance: extracted
-    locations:
-      - file: tests/ux-navigation-layout.spec.ts
-  metadata:
-    created_at: 2026-11-23T16:46:06.885Z
-    updated_at: 2026-11-23T16:46:06.885Z
-    version: 1
-testing.testcoveragetarget.ux-navigation-edge-visibility:
-  id: afbde54b-bec8-45d3-9796-0c06290a4111
-  path: testing.testcoveragetarget.ux-navigation-edge-visibility
-  spec_node_id: testing.testcoveragetarget
-  type: testcoveragetarget
-  layer_id: testing
-  name: UX Navigation Edge Visibility
-  description: Playwright spec tests/uxNavEdgeVisibility.spec.ts.
-  attributes:
-    targetType: application-component
-    priority: medium
-  source_reference:
-    provenance: extracted
-    locations:
-      - file: tests/uxNavEdgeVisibility.spec.ts
-  metadata:
-    created_at: 2026-11-23T16:46:06.885Z
-    updated_at: 2026-11-23T16:46:06.885Z
-    version: 1
-testing.testcoveragetarget.ux-navigation-layout-algorithm:
-  id: 10281884-451e-4a07-bcdb-246268bea1f1
-  path: testing.testcoveragetarget.ux-navigation-layout-algorithm
-  spec_node_id: testing.testcoveragetarget
-  type: testcoveragetarget
-  layer_id: testing
-  name: UX Navigation Layout Algorithm
-  description: Playwright spec tests/uxNavLayout.spec.ts.
-  attributes:
-    targetType: application-component
-    priority: medium
-  source_reference:
-    provenance: extracted
-    locations:
-      - file: tests/uxNavLayout.spec.ts
   metadata:
     created_at: 2026-11-23T16:46:06.885Z
     updated_at: 2026-11-23T16:46:06.885Z
@@ -2049,4 +1953,41 @@ testing.testcoveragetarget.orthogonal-layout-class-and-fit-extents:
   metadata:
     created_at: 2026-12-13T03:25:00.040Z
     updated_at: 2026-12-13T03:25:00.040Z
+    version: 1
+testing.testcoveragetarget.graph-canvas-layout-engine-and-edge-reveal:
+  id: d10fd26b-d8cb-4fd3-bca1-10fb9f7147a8
+  path: testing.testcoveragetarget.graph-canvas-layout-engine-and-edge-reveal
+  spec_node_id: testing.testcoveragetarget
+  type: testcoveragetarget
+  layer_id: testing
+  name: Graph Canvas Layout Engine and Edge Reveal
+  description: Unit and Playwright coverage of the layoutEngine, revealEdges and labelOnlyInFocus props and pageRouteReveal.
+  attributes:
+    targetType: ui-component
+  source_reference:
+    provenance: manual
+    locations:
+      - file: tests/layout-engine.spec.ts
+      - file: src/utils/__tests__/edgeReveal.test.ts
+  metadata:
+    created_at: 2026-12-13T03:44:51.174Z
+    updated_at: 2026-12-13T03:44:51.174Z
+    version: 1
+testing.testcoveragetarget.ux-navigation-acceptance-on-the-orthogonal-engine:
+  id: e1183a06-398b-476e-9d4b-78ebaaf6f67e
+  path: testing.testcoveragetarget.ux-navigation-acceptance-on-the-orthogonal-engine
+  spec_node_id: testing.testcoveragetarget
+  type: testcoveragetarget
+  layer_id: testing
+  name: UX Navigation Acceptance on the Orthogonal Engine
+  description: The layout-loop ux-navigation Stage 1 and Stage 3 checks run on an OrthogonalLayout subclass.
+  attributes:
+    targetType: library
+  source_reference:
+    provenance: manual
+    locations:
+      - file: src/utils/__tests__/navMapAcceptance.test.ts
+  metadata:
+    created_at: 2026-12-13T03:44:51.174Z
+    updated_at: 2026-12-13T03:44:51.174Z
     version: 1

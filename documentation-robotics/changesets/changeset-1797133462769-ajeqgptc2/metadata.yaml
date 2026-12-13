@@ -1,0 +1,20 @@
+id: changeset-1797133462769-ajeqgptc2
+name: graphcanvas-layout-engine-419
+description: |-
+  GraphCanvas draws through a caller's OrthogonalLayout instance, and the old ux-navigation layout goes (#419).
+
+  **In scope:**
+  - `ux.librarycomponent.graph-canvas-ux`: new props `layoutEngine` (an `OrthogonalLayout` instance the canvas calls with its measured node sizes; busy state, hover and fit unchanged), `revealEdges` (one reveal rule: ids of hidden edges to draw for the focus) and `labelOnlyInFocus` (edges whose label shows only in focus). `layout="ux-navigation"` and the `isNavigationRoute` prop are removed.
+  - `application.applicationservice.orthogonal-layout`: used by the canvas through `layoutEngine`; its protected `isNavigationRoute` member stays.
+  - New service `graph-edge-reveal`: `pageRouteReveal(options)` makes a `revealEdges` of the old rule (hover or selection shows a page's routes; a collapsed page also its views' routes), replacing `visibleNavigationEdgeIds`.
+  - Removed: `uxNavLayout` (and its capability, function and service), `visibleNavigationEdgeIds`, the navigation-route branch of `channelRouter` (`routeNavigationEdge`, `routeNavigationEdges`).
+  - Tests: the layout-loop ux-navigation Stage 1 and Stage 3 checks run on an `OrthogonalLayout` subclass; Playwright spec for the engine and reveal hooks.
+
+  **Out of scope:** the router internals (#554 port slots), the release (#555), the viewer's NavMapLayout.
+created: 2026-12-13T03:44:22.784Z
+modified: 2026-12-13T03:57:36.029Z
+status: committed
+baseSnapshot: v2:sha256:63cf58fa15cc07e7a0d67dfa8ea84ab49519af1650bfe7e3846b0c81e3395b44
+origin:
+  kind: plan
+purpose: plan

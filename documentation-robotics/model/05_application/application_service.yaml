@@ -523,7 +523,7 @@ application.applicationservice.orthogonal-layout:
   type: applicationservice
   layer_id: application
   name: Orthogonal Layout
-  description: "Exported from the package entry point (src/index.ts) out of src/utils/orthogonalLayout.ts: the OrthogonalLayout class (subclass it; override isPageNode, isStructural, isNavigationRoute, defaultOptions) and orthogonalLayout(), its thin function wrapper. Options include viewWrap, which wraps a page's view fan after N cells."
+  description: "Exported from the package entry point (src/index.ts) out of src/utils/orthogonalLayout.ts: the OrthogonalLayout class (subclass it; override isPageNode, isStructural, isNavigationRoute, defaultOptions; GraphCanvas draws through an instance passed as layoutEngine) and orthogonalLayout(), its thin function wrapper. Options include viewWrap, which wraps a page's view fan after N cells."
   attributes:
     serviceType: synchronous
   source_reference:
@@ -533,25 +533,6 @@ application.applicationservice.orthogonal-layout:
         symbol: orthogonalLayout
       - file: src/utils/orthogonalLayout.ts
         symbol: OrthogonalLayout
-  metadata:
-    created_at: 2026-11-24T19:01:20.528Z
-    updated_at: 2026-11-24T19:01:20.528Z
-    version: 1
-application.applicationservice.ux-navigation-layout:
-  id: c6317f29-c0be-413a-8840-6fbf8d1c0655
-  path: application.applicationservice.ux-navigation-layout
-  spec_node_id: application.applicationservice
-  type: applicationservice
-  layer_id: application
-  name: UX Navigation Layout
-  description: "Exported from the package entry point (src/index.ts) out of src/utils/uxNavLayout.ts: uxNavLayout."
-  attributes:
-    serviceType: synchronous
-  source_reference:
-    provenance: manual
-    locations:
-      - file: src/utils/uxNavLayout.ts
-        symbol: uxNavLayout
   metadata:
     created_at: 2026-11-24T19:01:20.528Z
     updated_at: 2026-11-24T19:01:20.528Z
@@ -571,25 +552,6 @@ application.applicationservice.radial-tree-layout:
     locations:
       - file: src/utils/radialTreeLayout.ts
         symbol: radialTreeLayout
-  metadata:
-    created_at: 2026-11-24T19:01:20.528Z
-    updated_at: 2026-11-24T19:01:20.528Z
-    version: 1
-application.applicationservice.ux-navigation-edge-visibility:
-  id: dd96c6f1-4b11-4371-aa1c-81de67f0c065
-  path: application.applicationservice.ux-navigation-edge-visibility
-  spec_node_id: application.applicationservice
-  type: applicationservice
-  layer_id: application
-  name: UX Navigation Edge Visibility
-  description: "Exported from the package entry point (src/index.ts) out of src/utils/uxNavEdgeVisibility.ts: visibleNavigationEdgeIds."
-  attributes:
-    serviceType: synchronous
-  source_reference:
-    provenance: manual
-    locations:
-      - file: src/utils/uxNavEdgeVisibility.ts
-        symbol: visibleNavigationEdgeIds
   metadata:
     created_at: 2026-11-24T19:01:20.528Z
     updated_at: 2026-11-24T19:01:20.528Z
@@ -858,4 +820,23 @@ application.applicationservice.compound-layout:
   metadata:
     created_at: 2026-12-04T17:44:22.687Z
     updated_at: 2026-12-04T17:44:22.687Z
+    version: 1
+application.applicationservice.graph-edge-reveal:
+  id: ae6a930b-e130-4ca9-80c3-99f302aeb682
+  path: application.applicationservice.graph-edge-reveal
+  spec_node_id: application.applicationservice
+  type: applicationservice
+  layer_id: application
+  name: Graph Edge Reveal
+  description: "Exported from the package entry point: pageRouteReveal(options) makes a GraphCanvas revealEdges hook of the page-route rule (hover or selection of a page or view shows its routes; a collapsed page also its views' routes), and the EdgeRevealContext and RevealEdges types."
+  attributes:
+    serviceType: synchronous
+  source_reference:
+    provenance: manual
+    locations:
+      - file: src/utils/edgeReveal.ts
+        symbol: pageRouteReveal
+  metadata:
+    created_at: 2026-12-13T03:44:40.493Z
+    updated_at: 2026-12-13T03:44:40.493Z
     version: 1

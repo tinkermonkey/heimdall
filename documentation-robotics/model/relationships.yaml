@@ -317,11 +317,6 @@
   layer: application
   category: structural
 - source: application.applicationcomponent.heimdall-ui-library-module
-  target: application.applicationfunction.navigation-edge-orthogonal-routing
-  predicate: assigned-to
-  layer: application
-  category: structural
-- source: application.applicationcomponent.heimdall-ui-library-module
   target: application.applicationfunction.node-pointer-handling
   predicate: assigned-to
   layer: application
@@ -422,11 +417,6 @@
   layer: application
   category: structural
 - source: application.applicationcomponent.heimdall-ui-library-module
-  target: application.applicationfunction.ux-navigation-tree-layout-algorithm
-  predicate: assigned-to
-  layer: application
-  category: structural
-- source: application.applicationcomponent.heimdall-ui-library-module
   target: application.applicationfunction.virtualized-list-windowing
   predicate: assigned-to
   layer: application
@@ -513,6 +503,11 @@
   category: structural
 - source: application.applicationcomponent.heimdall-ui-library-module
   target: application.applicationservice.graph-canvas-context-hook
+  predicate: realizes
+  layer: application
+  category: structural
+- source: application.applicationcomponent.heimdall-ui-library-module
+  target: application.applicationservice.graph-edge-reveal
   predicate: realizes
   layer: application
   category: structural
@@ -648,16 +643,6 @@
   category: structural
 - source: application.applicationcomponent.heimdall-ui-library-module
   target: application.applicationservice.tween-animation-hooks
-  predicate: realizes
-  layer: application
-  category: structural
-- source: application.applicationcomponent.heimdall-ui-library-module
-  target: application.applicationservice.ux-navigation-edge-visibility
-  predicate: realizes
-  layer: application
-  category: structural
-- source: application.applicationcomponent.heimdall-ui-library-module
-  target: application.applicationservice.ux-navigation-layout
   predicate: realizes
   layer: application
   category: structural
@@ -1628,11 +1613,6 @@
   layer: application
   category: structural
 - source: application.applicationfunction.lane-layout-and-gutter-routing
-  target: application.applicationfunction.navigation-edge-orthogonal-routing
-  predicate: depends-on
-  layer: application
-  category: structural
-- source: application.applicationfunction.lane-layout-and-gutter-routing
   target: application.applicationservice.graph-layout-engine-service
   predicate: realizes
   layer: application
@@ -1852,17 +1832,6 @@
   layer: application
   targetLayer: motivation
   category: structural
-- source: application.applicationfunction.navigation-edge-orthogonal-routing
-  target: application.applicationservice.graph-layout-engine-service
-  predicate: realizes
-  layer: application
-  category: structural
-- source: application.applicationfunction.navigation-edge-orthogonal-routing
-  target: motivation.requirement.navigation-routing-stays-within-its-time-budget
-  predicate: satisfies
-  layer: application
-  targetLayer: motivation
-  category: structural
 - source: application.applicationfunction.node-overlap-separation-pass
   target: data-model.schemadefinition.layout-node
   predicate: accesses
@@ -2050,6 +2019,11 @@
   predicate: realizes
   layer: application
   category: structural
+- source: application.applicationfunction.page-route-reveal-rule
+  target: application.applicationservice.graph-edge-reveal
+  predicate: realizes
+  layer: application
+  category: structural
 - source: application.applicationfunction.painter-depth-reordering
   target: application.applicationservice.layered-graph-visualization
   predicate: realizes
@@ -2196,32 +2170,6 @@
   target: application.applicationservice.tween-animation-hooks
   predicate: realizes
   layer: application
-  category: structural
-- source: application.applicationfunction.ux-navigation-tree-layout-algorithm
-  target: application.applicationfunction.structural-forest-construction
-  predicate: depends-on
-  layer: application
-  category: structural
-- source: application.applicationfunction.ux-navigation-tree-layout-algorithm
-  target: application.applicationservice.graph-layout-engine-service
-  predicate: realizes
-  layer: application
-  category: structural
-- source: application.applicationfunction.ux-navigation-tree-layout-algorithm
-  target: application.applicationservice.ux-navigation-edge-visibility
-  predicate: realizes
-  layer: application
-  category: structural
-- source: application.applicationfunction.ux-navigation-tree-layout-algorithm
-  target: application.applicationservice.ux-navigation-layout
-  predicate: realizes
-  layer: application
-  category: structural
-- source: application.applicationfunction.ux-navigation-tree-layout-algorithm
-  target: business.businessfunction.automatic-node-layout-computation
-  predicate: realizes
-  layer: application
-  targetLayer: business
   category: structural
 - source: application.applicationfunction.virtualized-list-windowing
   target: application.applicationservice.observability-view-components
@@ -2388,6 +2336,12 @@
   layer: application
   targetLayer: product
   category: structural
+- source: application.applicationservice.graph-edge-reveal
+  target: product.softwarecapability.orthogonal-graph-layout
+  predicate: realizes
+  layer: application
+  targetLayer: product
+  category: structural
 - source: application.applicationservice.graph-layout-engine-service
   target: application.dataobject.node-position-map
   predicate: accesses
@@ -2449,12 +2403,6 @@
   category: structural
 - source: application.applicationservice.graph-layout-engine-service
   target: product.softwarecapability.radial-tree-layout
-  predicate: realizes
-  layer: application
-  targetLayer: product
-  category: structural
-- source: application.applicationservice.graph-layout-engine-service
-  target: product.softwarecapability.ux-navigation-tree-layout
   predicate: realizes
   layer: application
   targetLayer: product
@@ -2698,18 +2646,6 @@
   category: structural
 - source: application.applicationservice.tween-animation-hooks
   target: product.softwarecapability.layered-graph-visualization
-  predicate: realizes
-  layer: application
-  targetLayer: product
-  category: structural
-- source: application.applicationservice.ux-navigation-edge-visibility
-  target: product.softwarecapability.ux-navigation-tree-layout
-  predicate: realizes
-  layer: application
-  targetLayer: product
-  category: structural
-- source: application.applicationservice.ux-navigation-layout
-  target: product.softwarecapability.ux-navigation-tree-layout
   predicate: realizes
   layer: application
   targetLayer: product
@@ -3193,11 +3129,6 @@
   category: structural
 - source: motivation.requirement.motion-honours-reduced-motion-preference
   target: motivation.goal.usable-by-every-end-user
-  predicate: realizes
-  layer: motivation
-  category: structural
-- source: motivation.requirement.navigation-routing-stays-within-its-time-budget
-  target: motivation.goal.layout-algorithms-that-scale-to-large-dense-and-pathological-graphs
   predicate: realizes
   layer: motivation
   category: structural
@@ -3815,18 +3746,6 @@
   layer: product
   targetLayer: motivation
   category: structural
-- source: product.softwarecapability.ux-navigation-tree-layout
-  target: business.businessfunction.automatic-node-layout-computation
-  predicate: realizes
-  layer: product
-  targetLayer: business
-  category: structural
-- source: product.softwarecapability.ux-navigation-tree-layout
-  target: motivation.goal.readable-layout-for-structurally-complex-graphs
-  predicate: supports
-  layer: product
-  targetLayer: motivation
-  category: structural
 - source: security.countermeasure.markdown-rendered-without-raw-html
   target: security.threat.script-injection-through-rendered-markdown
   predicate: mitigates
@@ -4060,11 +3979,6 @@
   category: structural
 - source: technology.technologyfunction.automated-test-execution
   target: technology.artifact.playwright-test-runner
-  predicate: accesses
-  layer: technology
-  category: structural
-- source: technology.technologyfunction.automated-test-execution
-  target: technology.artifact.router-benchmark-script
   predicate: accesses
   layer: technology
   category: structural
@@ -4927,204 +4841,6 @@
   category: structural
 - source: testing.testcasesketch.camera-helpers-wrap-angle-and-nearest-yaw-turn-the-short-way
   target: application.applicationfunction.layer-stack-3d-projection
-  predicate: tests
-  layer: testing
-  targetLayer: application
-  category: structural
-- source: testing.testcasesketch.channel-router-batch-cost-400-boxes-and-400-routes-route-in-well-under-1-5-s-of-cpu-time
-  target: application.applicationfunction.navigation-edge-orthogonal-routing
-  predicate: tests
-  layer: testing
-  targetLayer: application
-  category: structural
-- source: testing.testcasesketch.channel-router-edge-cases-large-rectangles
-  target: application.applicationfunction.navigation-edge-orthogonal-routing
-  predicate: tests
-  layer: testing
-  targetLayer: application
-  category: structural
-- source: testing.testcasesketch.channel-router-edge-cases-small-rectangles
-  target: application.applicationfunction.navigation-edge-orthogonal-routing
-  predicate: tests
-  layer: testing
-  targetLayer: application
-  category: structural
-- source: testing.testcasesketch.channel-router-edge-cases-source-and-target-at-same-location
-  target: application.applicationfunction.navigation-edge-orthogonal-routing
-  predicate: tests
-  layer: testing
-  targetLayer: application
-  category: structural
-- source: testing.testcasesketch.channel-router-edge-cases-very-large-offset-between-source-and-target
-  target: application.applicationfunction.navigation-edge-orthogonal-routing
-  predicate: tests
-  layer: testing
-  targetLayer: application
-  category: structural
-- source: testing.testcasesketch.channel-router-edge-cases-zero-size-boxes-still-get-an-orthogonal-route
-  target: application.applicationfunction.navigation-edge-orthogonal-routing
-  predicate: tests
-  layer: testing
-  targetLayer: application
-  category: structural
-- source: testing.testcasesketch.channel-router-heimdall-test-page-rendered-boxes-2026-11-04-dashboard-settings-stays-inside-the-6de777f8
-  target: application.applicationfunction.navigation-edge-orthogonal-routing
-  predicate: tests
-  layer: testing
-  targetLayer: application
-  category: structural
-- source: testing.testcasesketch.channel-router-heimdall-test-page-rendered-boxes-2026-11-04-every-route-arrives-perpendicular-to-74fc7d43
-  target: application.applicationfunction.navigation-edge-orthogonal-routing
-  predicate: tests
-  layer: testing
-  targetLayer: application
-  category: structural
-- source: testing.testcasesketch.channel-router-path-string-format-path-coordinates-are-integers
-  target: application.applicationfunction.navigation-edge-orthogonal-routing
-  predicate: tests
-  layer: testing
-  targetLayer: application
-  category: structural
-- source: testing.testcasesketch.channel-router-path-string-format-svg-path-string-starts-with-m-and-uses-l-commands
-  target: application.applicationfunction.navigation-edge-orthogonal-routing
-  predicate: tests
-  layer: testing
-  targetLayer: application
-  category: structural
-- source: testing.testcasesketch.channel-router-route-navigation-edge-avoids-obstacles-by-routing-around-them
-  target: application.applicationfunction.navigation-edge-orthogonal-routing
-  predicate: tests
-  layer: testing
-  targetLayer: application
-  category: structural
-- source: testing.testcasesketch.channel-router-route-navigation-edge-computes-midpoint-and-angle-for-label-placement
-  target: application.applicationfunction.navigation-edge-orthogonal-routing
-  predicate: tests
-  layer: testing
-  targetLayer: application
-  category: structural
-- source: testing.testcasesketch.channel-router-route-navigation-edge-creates-orthogonal-paths-with-no-obstacles
-  target: application.applicationfunction.navigation-edge-orthogonal-routing
-  predicate: tests
-  layer: testing
-  targetLayer: application
-  category: structural
-- source: testing.testcasesketch.channel-router-route-navigation-edge-creates-path-from-source-to-target-without-obstacles
-  target: application.applicationfunction.navigation-edge-orthogonal-routing
-  predicate: tests
-  layer: testing
-  targetLayer: application
-  category: structural
-- source: testing.testcasesketch.channel-router-route-navigation-edge-handles-target-directly-above-source
-  target: application.applicationfunction.navigation-edge-orthogonal-routing
-  predicate: tests
-  layer: testing
-  targetLayer: application
-  category: structural
-- source: testing.testcasesketch.channel-router-route-navigation-edge-handles-target-directly-below-source
-  target: application.applicationfunction.navigation-edge-orthogonal-routing
-  predicate: tests
-  layer: testing
-  targetLayer: application
-  category: structural
-- source: testing.testcasesketch.channel-router-route-navigation-edge-handles-target-to-the-left-of-source
-  target: application.applicationfunction.navigation-edge-orthogonal-routing
-  predicate: tests
-  layer: testing
-  targetLayer: application
-  category: structural
-- source: testing.testcasesketch.channel-router-route-navigation-edge-maintains-orthogonality-without-obstacles
-  target: application.applicationfunction.navigation-edge-orthogonal-routing
-  predicate: tests
-  layer: testing
-  targetLayer: application
-  category: structural
-- source: testing.testcasesketch.channel-router-route-navigation-edge-path-is-orthogonal-only-horizontal-and-vertical-segments
-  target: application.applicationfunction.navigation-edge-orthogonal-routing
-  predicate: tests
-  layer: testing
-  targetLayer: application
-  category: structural
-- source: testing.testcasesketch.channel-router-route-navigation-edge-route-starts-at-source-exit-point-and-ends-at-target-entry-6bd9ffa1
-  target: application.applicationfunction.navigation-edge-orthogonal-routing
-  predicate: tests
-  layer: testing
-  targetLayer: application
-  category: structural
-- source: testing.testcasesketch.channel-router-route-navigation-edges-applies-nudge-pass-to-spread-overlapping-segments
-  target: motivation.requirement.no-two-node-boxes-overlap-after-any-layout-engine-runs
-  predicate: satisfies
-  layer: testing
-  targetLayer: motivation
-  category: structural
-- source: testing.testcasesketch.channel-router-route-navigation-edges-applies-nudge-pass-to-spread-overlapping-segments
-  target: application.applicationfunction.navigation-edge-orthogonal-routing
-  predicate: tests
-  layer: testing
-  targetLayer: application
-  category: structural
-- source: testing.testcasesketch.channel-router-route-navigation-edges-considers-all-obstacles-when-routing
-  target: application.applicationfunction.navigation-edge-orthogonal-routing
-  predicate: tests
-  layer: testing
-  targetLayer: application
-  category: structural
-- source: testing.testcasesketch.channel-router-route-navigation-edges-each-routed-edge-has-valid-path-data
-  target: application.applicationfunction.navigation-edge-orthogonal-routing
-  predicate: tests
-  layer: testing
-  targetLayer: application
-  category: structural
-- source: testing.testcasesketch.channel-router-route-navigation-edges-generates-valid-svg-path-strings
-  target: application.applicationfunction.navigation-edge-orthogonal-routing
-  predicate: tests
-  layer: testing
-  targetLayer: application
-  category: structural
-- source: testing.testcasesketch.channel-router-route-navigation-edges-handles-empty-edge-list
-  target: application.applicationfunction.navigation-edge-orthogonal-routing
-  predicate: tests
-  layer: testing
-  targetLayer: application
-  category: structural
-- source: testing.testcasesketch.channel-router-route-navigation-edges-handles-single-edge
-  target: application.applicationfunction.navigation-edge-orthogonal-routing
-  predicate: tests
-  layer: testing
-  targetLayer: application
-  category: structural
-- source: testing.testcasesketch.channel-router-route-navigation-edges-nudges-overlapping-segments-while-maintaining-orthogonality
-  target: motivation.requirement.no-two-node-boxes-overlap-after-any-layout-engine-runs
-  predicate: satisfies
-  layer: testing
-  targetLayer: motivation
-  category: structural
-- source: testing.testcasesketch.channel-router-route-navigation-edges-nudges-overlapping-segments-while-maintaining-orthogonality
-  target: application.applicationfunction.navigation-edge-orthogonal-routing
-  predicate: tests
-  layer: testing
-  targetLayer: application
-  category: structural
-- source: testing.testcasesketch.channel-router-route-navigation-edges-respects-custom-trace-spacing
-  target: application.applicationfunction.navigation-edge-orthogonal-routing
-  predicate: tests
-  layer: testing
-  targetLayer: application
-  category: structural
-- source: testing.testcasesketch.channel-router-route-navigation-edges-routes-multiple-edges-without-breaking-polylines
-  target: application.applicationfunction.navigation-edge-orthogonal-routing
-  predicate: tests
-  layer: testing
-  targetLayer: application
-  category: structural
-- source: testing.testcasesketch.channel-router-route-navigation-edges-routes-multiple-edges-without-obstacles
-  target: application.applicationfunction.navigation-edge-orthogonal-routing
-  predicate: tests
-  layer: testing
-  targetLayer: application
-  category: structural
-- source: testing.testcasesketch.channel-router-route-navigation-edges-routes-single-edge-with-specified-trace-spacing
-  target: application.applicationfunction.navigation-edge-orthogonal-routing
   predicate: tests
   layer: testing
   targetLayer: application
@@ -9394,18 +9110,6 @@
   layer: testing
   targetLayer: application
   category: structural
-- source: testing.testcasesketch.nudge-overlapping-segments-does-not-move-a-segment-onto-another-routes-line
-  target: motivation.requirement.no-two-node-boxes-overlap-after-any-layout-engine-runs
-  predicate: satisfies
-  layer: testing
-  targetLayer: motivation
-  category: structural
-- source: testing.testcasesketch.nudge-overlapping-segments-does-not-move-a-segment-onto-another-routes-line
-  target: application.applicationfunction.navigation-edge-orthogonal-routing
-  predicate: tests
-  layer: testing
-  targetLayer: application
-  category: structural
 - source: testing.testcasesketch.on-bus-branch-398-keeps-the-drawn-route-and-confines-label-anchors-and-sampling-to-the-branch
   target: application.applicationfunction.bus-member-label-branches
   predicate: tests
@@ -10000,54 +9704,6 @@
   layer: testing
   targetLayer: application
   category: structural
-- source: testing.testcasesketch.polyline-to-routed-edge-anchors-the-label-on-the-longest-straight-segment-never-on-a-bend-corner
-  target: application.applicationfunction.navigation-edge-orthogonal-routing
-  predicate: tests
-  layer: testing
-  targetLayer: application
-  category: structural
-- source: testing.testcasesketch.polyline-to-routed-edge-blocked-routes-does-not-search-for-routes-between-close-diagonal-neighbours
-  target: application.applicationfunction.navigation-edge-orthogonal-routing
-  predicate: tests
-  layer: testing
-  targetLayer: application
-  category: structural
-- source: testing.testcasesketch.polyline-to-routed-edge-blocked-routes-finds-the-middle-of-a-narrow-gap-that-another-rows-box-edge-44913c5f
-  target: application.applicationfunction.navigation-edge-orthogonal-routing
-  predicate: tests
-  layer: testing
-  targetLayer: application
-  category: structural
-- source: testing.testcasesketch.polyline-to-routed-edge-blocked-routes-gives-up-quickly-on-a-target-no-route-can-reach
-  target: application.applicationfunction.navigation-edge-orthogonal-routing
-  predicate: tests
-  layer: testing
-  targetLayer: application
-  category: structural
-- source: testing.testcasesketch.polyline-to-routed-edge-blocked-routes-leaves-a-wide-box-off-centre-straight-down-through-a-gap
-  target: application.applicationfunction.navigation-edge-orthogonal-routing
-  predicate: tests
-  layer: testing
-  targetLayer: application
-  category: structural
-- source: testing.testcasesketch.polyline-to-routed-edge-blocked-routes-searches-for-a-shorter-route-when-the-cheapest-clear-shape-7dbaf1fe
-  target: application.applicationfunction.navigation-edge-orthogonal-routing
-  predicate: tests
-  layer: testing
-  targetLayer: application
-  category: structural
-- source: testing.testcasesketch.polyline-to-routed-edge-blocked-routes-searches-the-whole-drawing-when-the-window-round-the-two-94f33105
-  target: application.applicationfunction.navigation-edge-orthogonal-routing
-  predicate: tests
-  layer: testing
-  targetLayer: application
-  category: structural
-- source: testing.testcasesketch.polyline-to-routed-edge-blocked-routes-steps-through-staggered-row-gaps-instead-of-crossing-a-box
-  target: application.applicationfunction.navigation-edge-orthogonal-routing
-  predicate: tests
-  layer: testing
-  targetLayer: application
-  category: structural
 - source: testing.testcasesketch.prune-samples-keeps-the-sample-before-the-window-so-release-velocity-is-unchanged
   target: application.applicationfunction.pan-inertia-glide
   predicate: tests
@@ -10480,12 +10136,6 @@
   layer: testing
   targetLayer: application
   category: structural
-- source: testing.testcasesketch.route-navigation-edge-avoids-obstacles
-  target: application.applicationfunction.navigation-edge-orthogonal-routing
-  predicate: tests
-  layer: testing
-  targetLayer: application
-  category: structural
 - source: testing.testcasesketch.row-pair-crossings-matches-the-pairwise-count-on-random-rows-shared-ends-included
   target: application.applicationfunction.orthogonal-layout-algorithm
   predicate: tests
@@ -10792,234 +10442,6 @@
   layer: testing
   targetLayer: application
   category: structural
-- source: testing.testcasesketch.ux-nav-layout-handles-complex-multi-parent-view-scenario
-  target: application.applicationfunction.ux-navigation-tree-layout-algorithm
-  predicate: tests
-  layer: testing
-  targetLayer: application
-  category: structural
-- source: testing.testcasesketch.ux-nav-layout-handles-custom-dimensions
-  target: application.applicationfunction.ux-navigation-tree-layout-algorithm
-  predicate: tests
-  layer: testing
-  targetLayer: application
-  category: structural
-- source: testing.testcasesketch.ux-nav-layout-handles-deeply-nested-page-hierarchies
-  target: application.applicationfunction.ux-navigation-tree-layout-algorithm
-  predicate: tests
-  layer: testing
-  targetLayer: application
-  category: structural
-- source: testing.testcasesketch.ux-nav-layout-handles-mixed-tree-structures-with-multiple-levels-and-views
-  target: application.applicationfunction.ux-navigation-tree-layout-algorithm
-  predicate: tests
-  layer: testing
-  targetLayer: application
-  category: structural
-- source: testing.testcasesketch.ux-nav-layout-handles-second-parent-fan-with-shared-and-unique-views-no-phantom-gap
-  target: application.applicationfunction.ux-navigation-tree-layout-algorithm
-  predicate: tests
-  layer: testing
-  targetLayer: application
-  category: structural
-- source: testing.testcasesketch.ux-nav-layout-positions-a-page-disconnected-view-instead-of-leaving-it-unpositioned
-  target: application.applicationfunction.ux-navigation-tree-layout-algorithm
-  predicate: tests
-  layer: testing
-  targetLayer: application
-  category: structural
-- source: testing.testcasesketch.ux-nav-layout-positions-all-nodes-without-gaps
-  target: application.applicationfunction.ux-navigation-tree-layout-algorithm
-  predicate: tests
-  layer: testing
-  targetLayer: application
-  category: structural
-- source: testing.testcasesketch.ux-nav-layout-positions-independent-page-trees-with-spacing
-  target: application.applicationfunction.ux-navigation-tree-layout-algorithm
-  predicate: tests
-  layer: testing
-  targetLayer: application
-  category: structural
-- source: testing.testcasesketch.ux-nav-layout-positions-multi-level-page-tree-pages-with-child-pages
-  target: application.applicationfunction.ux-navigation-tree-layout-algorithm
-  predicate: tests
-  layer: testing
-  targetLayer: application
-  category: structural
-- source: testing.testcasesketch.ux-nav-layout-positions-multiple-views-as-horizontal-fan
-  target: application.applicationfunction.ux-navigation-tree-layout-algorithm
-  predicate: tests
-  layer: testing
-  targetLayer: application
-  category: structural
-- source: testing.testcasesketch.ux-nav-layout-positions-reused-views-under-multiple-parent-pages
-  target: application.applicationfunction.ux-navigation-tree-layout-algorithm
-  predicate: tests
-  layer: testing
-  targetLayer: application
-  category: structural
-- source: testing.testcasesketch.ux-nav-layout-positions-single-page-node
-  target: application.applicationfunction.ux-navigation-tree-layout-algorithm
-  predicate: tests
-  layer: testing
-  targetLayer: application
-  category: structural
-- source: testing.testcasesketch.ux-nav-layout-positions-single-view-node-relative-to-page-parent
-  target: application.applicationfunction.ux-navigation-tree-layout-algorithm
-  predicate: tests
-  layer: testing
-  targetLayer: application
-  category: structural
-- source: testing.testcasesketch.ux-nav-layout-respects-custom-row-spacing-option
-  target: application.applicationfunction.ux-navigation-tree-layout-algorithm
-  predicate: tests
-  layer: testing
-  targetLayer: application
-  category: structural
-- source: testing.testcasesketch.ux-nav-layout-respects-custom-view-fan-gap-option
-  target: application.applicationfunction.ux-navigation-tree-layout-algorithm
-  predicate: tests
-  layer: testing
-  targetLayer: application
-  category: structural
-- source: testing.testcasesketch.ux-nav-layout-respects-custom-view-spacing-option
-  target: application.applicationfunction.ux-navigation-tree-layout-algorithm
-  predicate: tests
-  layer: testing
-  targetLayer: application
-  category: structural
-- source: testing.testcasesketch.ux-nav-layout-respects-trunk-spacing-for-independent-trees
-  target: application.applicationfunction.ux-navigation-tree-layout-algorithm
-  predicate: tests
-  layer: testing
-  targetLayer: application
-  category: structural
-- source: testing.testcasesketch.ux-nav-layout-returns-empty-map-for-empty-nodes
-  target: application.applicationfunction.ux-navigation-tree-layout-algorithm
-  predicate: tests
-  layer: testing
-  targetLayer: application
-  category: structural
-- source: testing.testcasesketch.ux-nav-layout-two-page-disconnected-views-do-not-overlap-each-other
-  target: motivation.requirement.no-two-node-boxes-overlap-after-any-layout-engine-runs
-  predicate: satisfies
-  layer: testing
-  targetLayer: motivation
-  category: structural
-- source: testing.testcasesketch.ux-nav-layout-two-page-disconnected-views-do-not-overlap-each-other
-  target: application.applicationfunction.ux-navigation-tree-layout-algorithm
-  predicate: tests
-  layer: testing
-  targetLayer: application
-  category: structural
-- source: testing.testcasesketch.ux-nav-layout-uses-default-dimensions-for-nodes-without-custom-dims
-  target: application.applicationfunction.ux-navigation-tree-layout-algorithm
-  predicate: tests
-  layer: testing
-  targetLayer: application
-  category: structural
-- source: testing.testcasesketch.ux-nav-layout-view-targeted-only-by-another-views-structural-edge-still-gets-a-position
-  target: application.applicationfunction.ux-navigation-tree-layout-algorithm
-  predicate: tests
-  layer: testing
-  targetLayer: application
-  category: structural
-- source: testing.testcasesketch.ux-nav-layout-view-wider-than-2x-view-fan-gap-does-not-overlap-its-parent-page
-  target: motivation.requirement.no-two-node-boxes-overlap-after-any-layout-engine-runs
-  predicate: satisfies
-  layer: testing
-  targetLayer: motivation
-  category: structural
-- source: testing.testcasesketch.ux-nav-layout-view-wider-than-2x-view-fan-gap-does-not-overlap-its-parent-page
-  target: application.applicationfunction.ux-navigation-tree-layout-algorithm
-  predicate: tests
-  layer: testing
-  targetLayer: application
-  category: structural
-- source: testing.testcasesketch.visible-navigation-edge-ids-collapsed-page-with-multiple-views-includes-all-child-views
-  target: application.applicationfunction.structural-forest-construction
-  predicate: tests
-  layer: testing
-  targetLayer: application
-  category: structural
-- source: testing.testcasesketch.visible-navigation-edge-ids-collapsed-page-with-multiple-views-includes-all-child-views
-  target: application.applicationservice.ux-navigation-edge-visibility
-  predicate: tests
-  layer: testing
-  targetLayer: application
-  category: structural
-- source: testing.testcasesketch.visible-navigation-edge-ids-hovering-a-collapsed-page-shows-routes-from-page-and-child-views
-  target: application.applicationfunction.structural-forest-construction
-  predicate: tests
-  layer: testing
-  targetLayer: application
-  category: structural
-- source: testing.testcasesketch.visible-navigation-edge-ids-hovering-a-collapsed-page-shows-routes-from-page-and-child-views
-  target: application.applicationservice.ux-navigation-edge-visibility
-  predicate: tests
-  layer: testing
-  targetLayer: application
-  category: structural
-- source: testing.testcasesketch.visible-navigation-edge-ids-hovering-a-node-that-is-the-target-of-an-edge-shows-edges-where-hovered-22422714
-  target: application.applicationfunction.structural-forest-construction
-  predicate: tests
-  layer: testing
-  targetLayer: application
-  category: structural
-- source: testing.testcasesketch.visible-navigation-edge-ids-hovering-a-node-that-is-the-target-of-an-edge-shows-edges-where-hovered-22422714
-  target: application.applicationservice.ux-navigation-edge-visibility
-  predicate: tests
-  layer: testing
-  targetLayer: application
-  category: structural
-- source: testing.testcasesketch.visible-navigation-edge-ids-hovering-a-view-shows-only-that-view-routes
-  target: application.applicationfunction.structural-forest-construction
-  predicate: tests
-  layer: testing
-  targetLayer: application
-  category: structural
-- source: testing.testcasesketch.visible-navigation-edge-ids-hovering-a-view-shows-only-that-view-routes
-  target: application.applicationservice.ux-navigation-edge-visibility
-  predicate: tests
-  layer: testing
-  targetLayer: application
-  category: structural
-- source: testing.testcasesketch.visible-navigation-edge-ids-hovering-an-expanded-page-shows-only-page-routes-not-child-view-routes
-  target: application.applicationfunction.structural-forest-construction
-  predicate: tests
-  layer: testing
-  targetLayer: application
-  category: structural
-- source: testing.testcasesketch.visible-navigation-edge-ids-hovering-an-expanded-page-shows-only-page-routes-not-child-view-routes
-  target: application.applicationservice.ux-navigation-edge-visibility
-  predicate: tests
-  layer: testing
-  targetLayer: application
-  category: structural
-- source: testing.testcasesketch.visible-navigation-edge-ids-no-hover-no-navigation-routes-are-visible
-  target: application.applicationfunction.structural-forest-construction
-  predicate: tests
-  layer: testing
-  targetLayer: application
-  category: structural
-- source: testing.testcasesketch.visible-navigation-edge-ids-no-hover-no-navigation-routes-are-visible
-  target: application.applicationservice.ux-navigation-edge-visibility
-  predicate: tests
-  layer: testing
-  targetLayer: application
-  category: structural
-- source: testing.testcasesketch.visible-navigation-edge-ids-only-edges-matching-is-navigation-route-predicate-are-considered
-  target: application.applicationfunction.structural-forest-construction
-  predicate: tests
-  layer: testing
-  targetLayer: application
-  category: structural
-- source: testing.testcasesketch.visible-navigation-edge-ids-only-edges-matching-is-navigation-route-predicate-are-considered
-  target: application.applicationservice.ux-navigation-edge-visibility
-  predicate: tests
-  layer: testing
-  targetLayer: application
-  category: structural
 - source: testing.testcasesketch.yield-to-paint-never-runs-once-cancelled-at-any-stage
   target: application.applicationfunction.yield-to-paint
   predicate: tests
@@ -11239,6 +10661,11 @@
   layer: testing
   category: structural
 - source: testing.testcoveragemodel.heimdall-graph-layout-test-coverage
+  target: testing.testcoveragetarget.graph-canvas-layout-engine-and-edge-reveal
+  predicate: composes
+  layer: testing
+  category: structural
+- source: testing.testcoveragemodel.heimdall-graph-layout-test-coverage
   target: testing.testcoveragetarget.graph-canvas-node-measurement
   predicate: composes
   layer: testing
@@ -11374,16 +10801,6 @@
   layer: testing
   category: structural
 - source: testing.testcoveragemodel.heimdall-graph-layout-test-coverage
-  target: testing.testcoveragetarget.navigation-edge-channel-routing
-  predicate: composes
-  layer: testing
-  category: structural
-- source: testing.testcoveragemodel.heimdall-graph-layout-test-coverage
-  target: testing.testcoveragetarget.navigation-edge-channel-routing-browser
-  predicate: composes
-  layer: testing
-  category: structural
-- source: testing.testcoveragemodel.heimdall-graph-layout-test-coverage
   target: testing.testcoveragetarget.organic-layout-algorithm
   predicate: composes
   layer: testing
@@ -11484,17 +10901,7 @@
   layer: testing
   category: structural
 - source: testing.testcoveragemodel.heimdall-graph-layout-test-coverage
-  target: testing.testcoveragetarget.ux-navigation-edge-visibility
-  predicate: composes
-  layer: testing
-  category: structural
-- source: testing.testcoveragemodel.heimdall-graph-layout-test-coverage
-  target: testing.testcoveragetarget.ux-navigation-layout-algorithm
-  predicate: composes
-  layer: testing
-  category: structural
-- source: testing.testcoveragemodel.heimdall-graph-layout-test-coverage
-  target: testing.testcoveragetarget.ux-navigation-layout-browser
+  target: testing.testcoveragetarget.ux-navigation-acceptance-on-the-orthogonal-engine
   predicate: composes
   layer: testing
   category: structural
@@ -11844,11 +11251,6 @@
   layer: testing
   category: structural
 - source: testing.testcoveragemodel.heimdall-ui-test-coverage
-  target: testing.testcoveragetarget.navigation-edge-channel-routing-browser
-  predicate: composes
-  layer: testing
-  category: structural
-- source: testing.testcoveragemodel.heimdall-ui-test-coverage
   target: testing.testcoveragetarget.organic-layout-algorithm
   predicate: composes
   layer: testing
@@ -11950,21 +11352,6 @@
   category: structural
 - source: testing.testcoveragemodel.heimdall-ui-test-coverage
   target: testing.testcoveragetarget.trace-viewer
-  predicate: composes
-  layer: testing
-  category: structural
-- source: testing.testcoveragemodel.heimdall-ui-test-coverage
-  target: testing.testcoveragetarget.ux-navigation-edge-visibility
-  predicate: composes
-  layer: testing
-  category: structural
-- source: testing.testcoveragemodel.heimdall-ui-test-coverage
-  target: testing.testcoveragetarget.ux-navigation-layout-algorithm
-  predicate: composes
-  layer: testing
-  category: structural
-- source: testing.testcoveragemodel.heimdall-ui-test-coverage
-  target: testing.testcoveragetarget.ux-navigation-layout-browser
   predicate: composes
   layer: testing
   category: structural
@@ -16191,6 +15578,18 @@
   layer: testing
   targetLayer: ux
   category: structural
+- source: testing.testcoveragetarget.graph-canvas-layout-engine-and-edge-reveal
+  target: application.applicationservice.graph-edge-reveal
+  predicate: covers
+  layer: testing
+  targetLayer: application
+  category: structural
+- source: testing.testcoveragetarget.graph-canvas-layout-engine-and-edge-reveal
+  target: ux.librarycomponent.graph-canvas-ux
+  predicate: covers
+  layer: testing
+  targetLayer: ux
+  category: structural
 - source: testing.testcoveragetarget.graph-canvas-node-measurement
   target: testing.testcasesketch.graph-canvas-node-measurement-331-a-custom-nodes-margins-stay-inside-its-foreign-object
   predicate: composes
@@ -19851,228 +19250,6 @@
   layer: testing
   targetLayer: ux
   category: structural
-- source: testing.testcoveragetarget.navigation-edge-channel-routing
-  target: testing.coveragerequirement.routing-with-and-without-obstacles
-  predicate: composes
-  layer: testing
-  category: structural
-- source: testing.testcoveragetarget.navigation-edge-channel-routing
-  target: testing.testcasesketch.channel-router-route-navigation-edge-creates-orthogonal-paths-with-no-obstacles
-  predicate: composes
-  layer: testing
-  category: structural
-- source: testing.testcoveragetarget.navigation-edge-channel-routing
-  target: testing.testcasesketch.channel-router-route-navigation-edge-maintains-orthogonality-without-obstacles
-  predicate: composes
-  layer: testing
-  category: structural
-- source: testing.testcoveragetarget.navigation-edge-channel-routing
-  target: testing.testcasesketch.channel-router-route-navigation-edges-generates-valid-svg-path-strings
-  predicate: composes
-  layer: testing
-  category: structural
-- source: testing.testcoveragetarget.navigation-edge-channel-routing
-  target: testing.testcasesketch.channel-router-route-navigation-edges-nudges-overlapping-segments-while-maintaining-orthogonality
-  predicate: composes
-  layer: testing
-  category: structural
-- source: testing.testcoveragetarget.navigation-edge-channel-routing
-  target: testing.testcasesketch.channel-router-route-navigation-edges-routes-multiple-edges-without-breaking-polylines
-  predicate: composes
-  layer: testing
-  category: structural
-- source: testing.testcoveragetarget.navigation-edge-channel-routing
-  target: testing.testcasesketch.channel-router-route-navigation-edges-routes-single-edge-with-specified-trace-spacing
-  predicate: composes
-  layer: testing
-  category: structural
-- source: testing.testcoveragetarget.navigation-edge-channel-routing
-  target: testing.testcasesketch.nudge-overlapping-segments-does-not-move-a-segment-onto-another-routes-line
-  predicate: composes
-  layer: testing
-  category: structural
-- source: testing.testcoveragetarget.navigation-edge-channel-routing
-  target: testing.testcasesketch.polyline-to-routed-edge-anchors-the-label-on-the-longest-straight-segment-never-on-a-bend-corner
-  predicate: composes
-  layer: testing
-  category: structural
-- source: testing.testcoveragetarget.navigation-edge-channel-routing
-  target: testing.testcasesketch.polyline-to-routed-edge-blocked-routes-does-not-search-for-routes-between-close-diagonal-neighbours
-  predicate: composes
-  layer: testing
-  category: structural
-- source: testing.testcoveragetarget.navigation-edge-channel-routing
-  target: testing.testcasesketch.polyline-to-routed-edge-blocked-routes-finds-the-middle-of-a-narrow-gap-that-another-rows-box-edge-44913c5f
-  predicate: composes
-  layer: testing
-  category: structural
-- source: testing.testcoveragetarget.navigation-edge-channel-routing
-  target: testing.testcasesketch.polyline-to-routed-edge-blocked-routes-gives-up-quickly-on-a-target-no-route-can-reach
-  predicate: composes
-  layer: testing
-  category: structural
-- source: testing.testcoveragetarget.navigation-edge-channel-routing
-  target: testing.testcasesketch.polyline-to-routed-edge-blocked-routes-leaves-a-wide-box-off-centre-straight-down-through-a-gap
-  predicate: composes
-  layer: testing
-  category: structural
-- source: testing.testcoveragetarget.navigation-edge-channel-routing
-  target: testing.testcasesketch.polyline-to-routed-edge-blocked-routes-searches-for-a-shorter-route-when-the-cheapest-clear-shape-7dbaf1fe
-  predicate: composes
-  layer: testing
-  category: structural
-- source: testing.testcoveragetarget.navigation-edge-channel-routing
-  target: testing.testcasesketch.polyline-to-routed-edge-blocked-routes-searches-the-whole-drawing-when-the-window-round-the-two-94f33105
-  predicate: composes
-  layer: testing
-  category: structural
-- source: testing.testcoveragetarget.navigation-edge-channel-routing
-  target: testing.testcasesketch.polyline-to-routed-edge-blocked-routes-steps-through-staggered-row-gaps-instead-of-crossing-a-box
-  predicate: composes
-  layer: testing
-  category: structural
-- source: testing.testcoveragetarget.navigation-edge-channel-routing
-  target: testing.testcasesketch.route-navigation-edge-avoids-obstacles
-  predicate: composes
-  layer: testing
-  category: structural
-- source: testing.testcoveragetarget.navigation-edge-channel-routing
-  target: ux.librarycomponent.graph-canvas-ux
-  predicate: covers
-  layer: testing
-  targetLayer: ux
-  category: structural
-- source: testing.testcoveragetarget.navigation-edge-channel-routing-browser
-  target: testing.testcasesketch.channel-router-batch-cost-400-boxes-and-400-routes-route-in-well-under-1-5-s-of-cpu-time
-  predicate: composes
-  layer: testing
-  category: structural
-- source: testing.testcoveragetarget.navigation-edge-channel-routing-browser
-  target: testing.testcasesketch.channel-router-edge-cases-large-rectangles
-  predicate: composes
-  layer: testing
-  category: structural
-- source: testing.testcoveragetarget.navigation-edge-channel-routing-browser
-  target: testing.testcasesketch.channel-router-edge-cases-small-rectangles
-  predicate: composes
-  layer: testing
-  category: structural
-- source: testing.testcoveragetarget.navigation-edge-channel-routing-browser
-  target: testing.testcasesketch.channel-router-edge-cases-source-and-target-at-same-location
-  predicate: composes
-  layer: testing
-  category: structural
-- source: testing.testcoveragetarget.navigation-edge-channel-routing-browser
-  target: testing.testcasesketch.channel-router-edge-cases-very-large-offset-between-source-and-target
-  predicate: composes
-  layer: testing
-  category: structural
-- source: testing.testcoveragetarget.navigation-edge-channel-routing-browser
-  target: testing.testcasesketch.channel-router-edge-cases-zero-size-boxes-still-get-an-orthogonal-route
-  predicate: composes
-  layer: testing
-  category: structural
-- source: testing.testcoveragetarget.navigation-edge-channel-routing-browser
-  target: testing.testcasesketch.channel-router-heimdall-test-page-rendered-boxes-2026-11-04-dashboard-settings-stays-inside-the-6de777f8
-  predicate: composes
-  layer: testing
-  category: structural
-- source: testing.testcoveragetarget.navigation-edge-channel-routing-browser
-  target: testing.testcasesketch.channel-router-heimdall-test-page-rendered-boxes-2026-11-04-every-route-arrives-perpendicular-to-74fc7d43
-  predicate: composes
-  layer: testing
-  category: structural
-- source: testing.testcoveragetarget.navigation-edge-channel-routing-browser
-  target: testing.testcasesketch.channel-router-path-string-format-path-coordinates-are-integers
-  predicate: composes
-  layer: testing
-  category: structural
-- source: testing.testcoveragetarget.navigation-edge-channel-routing-browser
-  target: testing.testcasesketch.channel-router-path-string-format-svg-path-string-starts-with-m-and-uses-l-commands
-  predicate: composes
-  layer: testing
-  category: structural
-- source: testing.testcoveragetarget.navigation-edge-channel-routing-browser
-  target: testing.testcasesketch.channel-router-route-navigation-edge-avoids-obstacles-by-routing-around-them
-  predicate: composes
-  layer: testing
-  category: structural
-- source: testing.testcoveragetarget.navigation-edge-channel-routing-browser
-  target: testing.testcasesketch.channel-router-route-navigation-edge-computes-midpoint-and-angle-for-label-placement
-  predicate: composes
-  layer: testing
-  category: structural
-- source: testing.testcoveragetarget.navigation-edge-channel-routing-browser
-  target: testing.testcasesketch.channel-router-route-navigation-edge-creates-path-from-source-to-target-without-obstacles
-  predicate: composes
-  layer: testing
-  category: structural
-- source: testing.testcoveragetarget.navigation-edge-channel-routing-browser
-  target: testing.testcasesketch.channel-router-route-navigation-edge-handles-target-directly-above-source
-  predicate: composes
-  layer: testing
-  category: structural
-- source: testing.testcoveragetarget.navigation-edge-channel-routing-browser
-  target: testing.testcasesketch.channel-router-route-navigation-edge-handles-target-directly-below-source
-  predicate: composes
-  layer: testing
-  category: structural
-- source: testing.testcoveragetarget.navigation-edge-channel-routing-browser
-  target: testing.testcasesketch.channel-router-route-navigation-edge-handles-target-to-the-left-of-source
-  predicate: composes
-  layer: testing
-  category: structural
-- source: testing.testcoveragetarget.navigation-edge-channel-routing-browser
-  target: testing.testcasesketch.channel-router-route-navigation-edge-path-is-orthogonal-only-horizontal-and-vertical-segments
-  predicate: composes
-  layer: testing
-  category: structural
-- source: testing.testcoveragetarget.navigation-edge-channel-routing-browser
-  target: testing.testcasesketch.channel-router-route-navigation-edge-route-starts-at-source-exit-point-and-ends-at-target-entry-6bd9ffa1
-  predicate: composes
-  layer: testing
-  category: structural
-- source: testing.testcoveragetarget.navigation-edge-channel-routing-browser
-  target: testing.testcasesketch.channel-router-route-navigation-edges-applies-nudge-pass-to-spread-overlapping-segments
-  predicate: composes
-  layer: testing
-  category: structural
-- source: testing.testcoveragetarget.navigation-edge-channel-routing-browser
-  target: testing.testcasesketch.channel-router-route-navigation-edges-considers-all-obstacles-when-routing
-  predicate: composes
-  layer: testing
-  category: structural
-- source: testing.testcoveragetarget.navigation-edge-channel-routing-browser
-  target: testing.testcasesketch.channel-router-route-navigation-edges-each-routed-edge-has-valid-path-data
-  predicate: composes
-  layer: testing
-  category: structural
-- source: testing.testcoveragetarget.navigation-edge-channel-routing-browser
-  target: testing.testcasesketch.channel-router-route-navigation-edges-handles-empty-edge-list
-  predicate: composes
-  layer: testing
-  category: structural
-- source: testing.testcoveragetarget.navigation-edge-channel-routing-browser
-  target: testing.testcasesketch.channel-router-route-navigation-edges-handles-single-edge
-  predicate: composes
-  layer: testing
-  category: structural
-- source: testing.testcoveragetarget.navigation-edge-channel-routing-browser
-  target: testing.testcasesketch.channel-router-route-navigation-edges-respects-custom-trace-spacing
-  predicate: composes
-  layer: testing
-  category: structural
-- source: testing.testcoveragetarget.navigation-edge-channel-routing-browser
-  target: testing.testcasesketch.channel-router-route-navigation-edges-routes-multiple-edges-without-obstacles
-  predicate: composes
-  layer: testing
-  category: structural
-- source: testing.testcoveragetarget.navigation-edge-channel-routing-browser
-  target: ux.librarycomponent.graph-canvas-ux
-  predicate: covers
-  layer: testing
-  targetLayer: ux
-  category: structural
 - source: testing.testcoveragetarget.organic-layout-algorithm
   target: testing.testcasesketch.organic-layout-anchors-a-component-onto-two-pins-and-keeps-the-other-components-clear-of-it
   predicate: composes
@@ -22531,229 +21708,13 @@
   layer: testing
   targetLayer: ux
   category: structural
-- source: testing.testcoveragetarget.ux-navigation-edge-visibility
-  target: testing.testcasesketch.visible-navigation-edge-ids-collapsed-page-with-multiple-views-includes-all-child-views
-  predicate: composes
-  layer: testing
-  category: structural
-- source: testing.testcoveragetarget.ux-navigation-edge-visibility
-  target: testing.testcasesketch.visible-navigation-edge-ids-hovering-a-collapsed-page-shows-routes-from-page-and-child-views
-  predicate: composes
-  layer: testing
-  category: structural
-- source: testing.testcoveragetarget.ux-navigation-edge-visibility
-  target: testing.testcasesketch.visible-navigation-edge-ids-hovering-a-node-that-is-the-target-of-an-edge-shows-edges-where-hovered-22422714
-  predicate: composes
-  layer: testing
-  category: structural
-- source: testing.testcoveragetarget.ux-navigation-edge-visibility
-  target: testing.testcasesketch.visible-navigation-edge-ids-hovering-a-view-shows-only-that-view-routes
-  predicate: composes
-  layer: testing
-  category: structural
-- source: testing.testcoveragetarget.ux-navigation-edge-visibility
-  target: testing.testcasesketch.visible-navigation-edge-ids-hovering-an-expanded-page-shows-only-page-routes-not-child-view-routes
-  predicate: composes
-  layer: testing
-  category: structural
-- source: testing.testcoveragetarget.ux-navigation-edge-visibility
-  target: testing.testcasesketch.visible-navigation-edge-ids-no-hover-no-navigation-routes-are-visible
-  predicate: composes
-  layer: testing
-  category: structural
-- source: testing.testcoveragetarget.ux-navigation-edge-visibility
-  target: testing.testcasesketch.visible-navigation-edge-ids-only-edges-matching-is-navigation-route-predicate-are-considered
-  predicate: composes
-  layer: testing
-  category: structural
-- source: testing.testcoveragetarget.ux-navigation-edge-visibility
-  target: application.applicationservice.structural-hierarchy
+- source: testing.testcoveragetarget.ux-navigation-acceptance-on-the-orthogonal-engine
+  target: application.applicationservice.orthogonal-layout
   predicate: covers
   layer: testing
   targetLayer: application
   category: structural
-- source: testing.testcoveragetarget.ux-navigation-edge-visibility
-  target: application.applicationservice.ux-navigation-edge-visibility
-  predicate: covers
-  layer: testing
-  targetLayer: application
-  category: structural
-- source: testing.testcoveragetarget.ux-navigation-edge-visibility
-  target: ux.librarycomponent.graph-canvas-ux
-  predicate: covers
-  layer: testing
-  targetLayer: ux
-  category: structural
-- source: testing.testcoveragetarget.ux-navigation-layout-algorithm
-  target: testing.testcasesketch.ux-nav-layout-handles-complex-multi-parent-view-scenario
-  predicate: composes
-  layer: testing
-  category: structural
-- source: testing.testcoveragetarget.ux-navigation-layout-algorithm
-  target: testing.testcasesketch.ux-nav-layout-handles-custom-dimensions
-  predicate: composes
-  layer: testing
-  category: structural
-- source: testing.testcoveragetarget.ux-navigation-layout-algorithm
-  target: testing.testcasesketch.ux-nav-layout-handles-deeply-nested-page-hierarchies
-  predicate: composes
-  layer: testing
-  category: structural
-- source: testing.testcoveragetarget.ux-navigation-layout-algorithm
-  target: testing.testcasesketch.ux-nav-layout-handles-mixed-tree-structures-with-multiple-levels-and-views
-  predicate: composes
-  layer: testing
-  category: structural
-- source: testing.testcoveragetarget.ux-navigation-layout-algorithm
-  target: testing.testcasesketch.ux-nav-layout-handles-second-parent-fan-with-shared-and-unique-views-no-phantom-gap
-  predicate: composes
-  layer: testing
-  category: structural
-- source: testing.testcoveragetarget.ux-navigation-layout-algorithm
-  target: testing.testcasesketch.ux-nav-layout-positions-a-page-disconnected-view-instead-of-leaving-it-unpositioned
-  predicate: composes
-  layer: testing
-  category: structural
-- source: testing.testcoveragetarget.ux-navigation-layout-algorithm
-  target: testing.testcasesketch.ux-nav-layout-positions-all-nodes-without-gaps
-  predicate: composes
-  layer: testing
-  category: structural
-- source: testing.testcoveragetarget.ux-navigation-layout-algorithm
-  target: testing.testcasesketch.ux-nav-layout-positions-independent-page-trees-with-spacing
-  predicate: composes
-  layer: testing
-  category: structural
-- source: testing.testcoveragetarget.ux-navigation-layout-algorithm
-  target: testing.testcasesketch.ux-nav-layout-positions-multi-level-page-tree-pages-with-child-pages
-  predicate: composes
-  layer: testing
-  category: structural
-- source: testing.testcoveragetarget.ux-navigation-layout-algorithm
-  target: testing.testcasesketch.ux-nav-layout-positions-multiple-views-as-horizontal-fan
-  predicate: composes
-  layer: testing
-  category: structural
-- source: testing.testcoveragetarget.ux-navigation-layout-algorithm
-  target: testing.testcasesketch.ux-nav-layout-positions-reused-views-under-multiple-parent-pages
-  predicate: composes
-  layer: testing
-  category: structural
-- source: testing.testcoveragetarget.ux-navigation-layout-algorithm
-  target: testing.testcasesketch.ux-nav-layout-positions-single-page-node
-  predicate: composes
-  layer: testing
-  category: structural
-- source: testing.testcoveragetarget.ux-navigation-layout-algorithm
-  target: testing.testcasesketch.ux-nav-layout-positions-single-view-node-relative-to-page-parent
-  predicate: composes
-  layer: testing
-  category: structural
-- source: testing.testcoveragetarget.ux-navigation-layout-algorithm
-  target: testing.testcasesketch.ux-nav-layout-respects-custom-row-spacing-option
-  predicate: composes
-  layer: testing
-  category: structural
-- source: testing.testcoveragetarget.ux-navigation-layout-algorithm
-  target: testing.testcasesketch.ux-nav-layout-respects-custom-view-fan-gap-option
-  predicate: composes
-  layer: testing
-  category: structural
-- source: testing.testcoveragetarget.ux-navigation-layout-algorithm
-  target: testing.testcasesketch.ux-nav-layout-respects-custom-view-spacing-option
-  predicate: composes
-  layer: testing
-  category: structural
-- source: testing.testcoveragetarget.ux-navigation-layout-algorithm
-  target: testing.testcasesketch.ux-nav-layout-respects-trunk-spacing-for-independent-trees
-  predicate: composes
-  layer: testing
-  category: structural
-- source: testing.testcoveragetarget.ux-navigation-layout-algorithm
-  target: testing.testcasesketch.ux-nav-layout-returns-empty-map-for-empty-nodes
-  predicate: composes
-  layer: testing
-  category: structural
-- source: testing.testcoveragetarget.ux-navigation-layout-algorithm
-  target: testing.testcasesketch.ux-nav-layout-two-page-disconnected-views-do-not-overlap-each-other
-  predicate: composes
-  layer: testing
-  category: structural
-- source: testing.testcoveragetarget.ux-navigation-layout-algorithm
-  target: testing.testcasesketch.ux-nav-layout-uses-default-dimensions-for-nodes-without-custom-dims
-  predicate: composes
-  layer: testing
-  category: structural
-- source: testing.testcoveragetarget.ux-navigation-layout-algorithm
-  target: testing.testcasesketch.ux-nav-layout-view-targeted-only-by-another-views-structural-edge-still-gets-a-position
-  predicate: composes
-  layer: testing
-  category: structural
-- source: testing.testcoveragetarget.ux-navigation-layout-algorithm
-  target: testing.testcasesketch.ux-nav-layout-view-wider-than-2x-view-fan-gap-does-not-overlap-its-parent-page
-  predicate: composes
-  layer: testing
-  category: structural
-- source: testing.testcoveragetarget.ux-navigation-layout-algorithm
-  target: application.applicationservice.graph-layout-engine-service
-  predicate: covers
-  layer: testing
-  targetLayer: application
-  category: structural
-- source: testing.testcoveragetarget.ux-navigation-layout-algorithm
-  target: application.applicationservice.ux-navigation-layout
-  predicate: covers
-  layer: testing
-  targetLayer: application
-  category: structural
-- source: testing.testcoveragetarget.ux-navigation-layout-algorithm
-  target: ux.librarycomponent.graph-canvas-ux
-  predicate: covers
-  layer: testing
-  targetLayer: ux
-  category: structural
-- source: testing.testcoveragetarget.ux-navigation-layout-browser
-  target: testing.testcasesketch.integration-ux-navigation-layout-dark-canvas-mode
-  predicate: composes
-  layer: testing
-  category: structural
-- source: testing.testcoveragetarget.ux-navigation-layout-browser
-  target: testing.testcasesketch.integration-ux-navigation-layout-default-state-with-curved-edges
-  predicate: composes
-  layer: testing
-  category: structural
-- source: testing.testcoveragetarget.ux-navigation-layout-browser
-  target: testing.testcasesketch.integration-ux-navigation-layout-edge-style-toggle-functionality
-  predicate: composes
-  layer: testing
-  category: structural
-- source: testing.testcoveragetarget.ux-navigation-layout-browser
-  target: testing.testcasesketch.integration-ux-navigation-layout-multiple-page-trees-layout
-  predicate: composes
-  layer: testing
-  category: structural
-- source: testing.testcoveragetarget.ux-navigation-layout-browser
-  target: testing.testcasesketch.integration-ux-navigation-layout-page-tree-structure-renders-correctly
-  predicate: composes
-  layer: testing
-  category: structural
-- source: testing.testcoveragetarget.ux-navigation-layout-browser
-  target: testing.testcasesketch.integration-ux-navigation-layout-straight-edges-layout
-  predicate: composes
-  layer: testing
-  category: structural
-- source: testing.testcoveragetarget.ux-navigation-layout-browser
-  target: testing.testcasesketch.integration-ux-navigation-layout-view-fan-layout
-  predicate: composes
-  layer: testing
-  category: structural
-- source: testing.testcoveragetarget.ux-navigation-layout-browser
-  target: application.applicationservice.graph-layout-engine-service
-  predicate: covers
-  layer: testing
-  targetLayer: application
-  category: structural
-- source: testing.testcoveragetarget.ux-navigation-layout-browser
+- source: testing.testcoveragetarget.ux-navigation-acceptance-on-the-orthogonal-engine
   target: ux.librarycomponent.graph-canvas-ux
   predicate: covers
   layer: testing
