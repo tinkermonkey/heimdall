@@ -831,7 +831,7 @@ application.applicationfunction.dropdown-menu-keyboard-navigation:
   type: applicationfunction
   layer_id: application
   name: Dropdown Menu Keyboard Navigation
-  description: "useDropdownMenu(): open state, active item and keyboard navigation shared by Select, FilterDropdown, EntityPicker and RowMenu."
+  description: "useDropdownMenu(): open state, active item and keyboard navigation shared by Select, FilterDropdown, EntityPicker and RowMenu. A panel holding a [data-dropdown-search] input (FilterDropdown's searchable mode) keeps focus on that input when it opens; ArrowDown, ArrowUp and Tab move between the input and the items (ArrowDown from no focused item lands on the first, ArrowUp on the last), and Home and End are left to the input's caret."
   source_reference:
     provenance: extracted
     locations:
@@ -1600,4 +1600,21 @@ application.applicationfunction.page-route-reveal-rule:
   metadata:
     created_at: 2026-12-13T03:44:55.317Z
     updated_at: 2026-12-13T03:44:55.317Z
+    version: 1
+application.applicationfunction.filter-dropdown-search-matching:
+  id: 93a0aad8-21e1-4725-9579-860c2ab20944
+  path: application.applicationfunction.filter-dropdown-search-matching
+  spec_node_id: application.applicationfunction
+  type: applicationfunction
+  layer_id: application
+  name: FilterDropdown Search Matching
+  description: "matchesQuery(query, label, value): a case-insensitive substring match on the text of an option's label (read out of the ReactNode by nodeText), falling back to its value; a blank query matches everything. FilterDropdown uses it to hide the options a search rules out."
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: src/components/filterDropdownSearch.ts
+        symbol: matchesQuery
+  metadata:
+    created_at: 2026-12-13T14:31:39.145Z
+    updated_at: 2026-12-13T14:31:39.145Z
     version: 1
