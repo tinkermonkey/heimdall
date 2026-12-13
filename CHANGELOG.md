@@ -6,6 +6,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Changed
+
+- **The orthogonal layout lays out every node side's edge ends by one rule, inbound and outbound together (#550).** The router picked each end's port on its own, so one side could show a packed bus band beside loosely spaced ends, or ends bunched toward a corner. After routing, each side's ends are now spaced one pitch apart (16 px, or 8 px when the side is too short), ordered so that a route turning off first sits on the side it turns to, and centred on the side, or placed around a straight edge that already fixes one of them. A bus band stays one unit with its own 3 px packing. An end moves only by sliding its first segment along the side, so no route gains a bend. A placement that would add a crossing, an overlap, a close parallel run or a route nearer a node, or put an end in line with one on the node's opposite side (two edges reading as one line through the node), is refused; the set then tries the nearest placement off centre, in 4 px steps, and a side with none keeps its ends as routed. Lattice-routed drawings (up to 150 edges) change appearance; `sidePorts: false` keeps the routed ports.
+
 ## [0.24.1]
 
 A patch release cut on its own so Context Studio can pin it: `FilterDropdown` gets opt-in type-to-filter search, and `FilterBar` names its search input. Both are additive; nothing changes for a caller that does not use them.
