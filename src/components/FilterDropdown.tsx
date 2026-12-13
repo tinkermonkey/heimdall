@@ -4,6 +4,7 @@ import React, {
   useCallback,
   useContext,
   useEffect,
+  useId,
   useRef,
   useState,
 } from 'react'
@@ -12,6 +13,7 @@ import { Icon } from './Icon'
 import { useDropdownMenu } from '../hooks/useDropdownMenu'
 import { useDropdownPortal, type UseDropdownPortalReturn } from '../hooks/useDropdownPortal'
 import type { DropdownPlacement } from './dropdownPlacement'
+import { matchesQuery, useIsomorphicLayoutEffect } from './filterDropdownSearch'
 
 interface FilterDropdownContextValue {
   isOpen: boolean
@@ -24,6 +26,13 @@ interface FilterDropdownContextValue {
   triggerRef: React.RefObject<HTMLButtonElement>
   panelRef: React.RefObject<HTMLDivElement>
   floating: UseDropdownPortalReturn
+  searchable: boolean
+  query: string
+  setQuery: (query: string) => void
+  searchPlaceholder: string
+  searchAriaLabel: string
+  emptyMessage: string
+  labelId: string
 }
 
 const FilterDropdownContext = createContext<FilterDropdownContextValue | undefined>(undefined)
@@ -49,11 +58,39 @@ export interface FilterDropdownProps {
    *  scrolling / overflow-hidden ancestors can't clip it. The panel flips when
    *  there's no room. Default `true`; `false` renders it in place. */
   portal?: boolean
+  /** Put a search input at the top of the panel that filters the options by
+   *  label as you type. Options that don't match are hidden but keep their
+   *  selection; the query clears when the panel closes. Default `false`. */
+  searchable?: boolean
+  /** Placeholder of the search input. */
+  searchPlaceholder?: string
+  /** Accessible name of the search input. */
+  searchAriaLabel?: string
+  /** Shown in the panel when no option matches the query. */
+  emptyMessage?: string
 }
 
 const FilterDropdownComponent = React.forwardRef<HTMLDivElement, FilterDropdownProps>(
-  ({ mode = 'checkbox', children, onChange, className = '', defaultValue, value, placement = 'bottom-start', portal = true }, ref) => {
+  (
+    {
+      mode = 'checkbox',
+      children,
+      onChange,
+      className = '',
+      defaultValue,
+      value,
+      placement = 'bottom-start',
+      portal = true,
+      searchable = false,
+      searchPlaceholder = 'Search...',
+      searchAriaLabel = 'Search options',
+      emptyMessage = 'No options match.',
+    },
+    ref
+  ) => {
     const [isOpen, setIsOpen] = useState(false)
+    const [query, setQuery] = useState('')
+    const labelId = useId()
     const isControlled = value !== undefined
     const [internalValues, setInternalValues] = useState<Set<string>>(new Set(defaultValue ?? []))
     const selectedValues = isControlled ? new Set(value) : internalValues
@@ -62,6 +99,11 @@ const FilterDropdownComponent = React.forwardRef<HTMLDivElement, FilterDropdownP
     const rootRef = useRef<HTMLDivElement>(null)
 
     const handleClose = useCallback(() => setIsOpen(false), [])
+
+    // A search starts fresh each time the panel opens.
+    useEffect(() => {
+      if (!isOpen) setQuery('')
+    }, [isOpen])
 
     const { focusedValue, setFocusedValue } = useDropdownMenu({
       triggerRef,
@@ -106,6 +148,13 @@ const FilterDropdownComponent = React.forwardRef<HTMLDivElement, FilterDropdownP
       triggerRef,
       panelRef,
       floating,
+      searchable,
+      query,
+      setQuery,
+      searchPlaceholder,
+      searchAriaLabel,
+      emptyMessage,
+      labelId,
     }
 
     return (
@@ -133,7 +182,7 @@ export interface FilterDropdownTriggerProps extends React.ButtonHTMLAttributes<H
 }
 
 function FilterDropdownTrigger({ label, summary, ...props }: FilterDropdownTriggerProps) {
-  const { isOpen, onOpenChange, triggerRef, mode } = useFilterDropdown()
+  const { isOpen, onOpenChange, triggerRef, mode, searchable, labelId } = useFilterDropdown()
 
   return (
     <button
@@ -142,10 +191,10 @@ function FilterDropdownTrigger({ label, summary, ...props }: FilterDropdownTrigg
       {...props}
       className="filter-dropdown__trigger"
       onClick={() => onOpenChange(!isOpen)}
-      aria-haspopup={mode === 'radio' ? 'dialog' : 'listbox'}
+      aria-haspopup={searchable || mode === 'radio' ? 'dialog' : 'listbox'}
       aria-expanded={isOpen}
     >
-      <span className="filter-dropdown__label">{label}</span>
+      <span id={labelId} className="filter-dropdown__label">{label}</span>
       <span className="filter-dropdown__summary">{summary}</span>
       <Icon
         name="chevronDown"
@@ -161,20 +210,82 @@ export interface FilterDropdownPanelProps extends React.HTMLAttributes<HTMLDivEl
 }
 
 function FilterDropdownPanel({ children, className = '', style, ...restProps }: FilterDropdownPanelProps) {
-  const { isOpen, mode, panelRef, floating } = useFilterDropdown()
+  const {
+    isOpen,
+    mode,
+    panelRef,
+    floating,
+    searchable,
+    query,
+    setQuery,
+    setFocusedValue,
+    searchPlaceholder,
+    searchAriaLabel,
+    emptyMessage,
+    labelId,
+  } = useFilterDropdown()
+  const searchRef = useRef<HTMLInputElement>(null)
+  const [noMatches, setNoMatches] = useState(false)
+
+  // The search input takes focus as the panel opens.
+  useEffect(() => {
+    if (searchable && isOpen) searchRef.current?.focus({ preventScroll: true })
+  }, [searchable, isOpen])
+
+  // Options that don't match render nothing, so a query with no option left in
+  // the panel is the empty state.
+  useIsomorphicLayoutEffect(() => {
+    const filtering = searchable && query.trim() !== ''
+    setNoMatches(filtering && panelRef.current?.querySelector('[data-dropdown-item]') == null)
+  })
+
+  const listProps = {
+    role: mode === 'checkbox' ? 'listbox' : 'radiogroup',
+    'aria-multiselectable': mode === 'checkbox' ? true : undefined,
+  } as const
 
   return floating.renderPanel(
     <div
       ref={panelRef}
       className={`dropdown-panel ${floating.className} filter-dropdown__panel ${className}`.trim()}
-      role={mode === 'checkbox' ? 'listbox' : 'radiogroup'}
-      aria-multiselectable={mode === 'checkbox' ? true : undefined}
+      {...(searchable ? { role: 'dialog', 'aria-labelledby': labelId } : listProps)}
       hidden={!isOpen}
       style={isOpen ? style : undefined}
       {...restProps}
       {...floating.panelProps}
     >
-      {children}
+      {searchable ? (
+        <>
+          <div className="filter-dropdown__search" role="search">
+            <Icon name="search" size={14} className="filter-dropdown__search-icon" />
+            <input
+              ref={searchRef}
+              type="text"
+              aria-label={searchAriaLabel}
+              placeholder={searchPlaceholder}
+              value={query}
+              onChange={(e) => {
+                setQuery(e.target.value)
+                setFocusedValue(null)
+              }}
+              className="filter-dropdown__search-input"
+              data-dropdown-search=""
+              autoComplete="off"
+              spellCheck={false}
+            />
+          </div>
+          <div className="filter-dropdown__options" hidden={noMatches} {...listProps}>
+            {children}
+          </div>
+          {noMatches && (
+            <div className="filter-dropdown__empty" role="status">
+              {emptyMessage}
+            </div>
+          )}
+        </>
+      ) : (
+        children
+      )}
     </div>
   )
 }
@@ -185,12 +296,29 @@ export interface FilterDropdownSectionProps {
 }
 
 function FilterDropdownSection({ title, children }: FilterDropdownSectionProps) {
+  const { searchable, query } = useFilterDropdown()
+  const sectionRef = useRef<HTMLDivElement>(null)
+  const [empty, setEmpty] = useState(false)
+
+  // A section whose options were all filtered out hides, title and all.
+  useIsomorphicLayoutEffect(() => {
+    const filtering = searchable && query.trim() !== ''
+    setEmpty(filtering && sectionRef.current?.querySelector('[data-dropdown-item]') == null)
+  })
+
   return (
-    <div className="dropdown-section">
+    <div ref={sectionRef} className="dropdown-section" hidden={empty}>
       {title && <div className="dropdown-section-title">{title}</div>}
       <div className="filter-dropdown__section-content">{children}</div>
     </div>
   )
+}
+
+/** Whether an option shows for the panel's search query (always, unless the
+ *  dropdown is `searchable` and the query rules it out). */
+function useMatchesSearch(label: ReactNode, value: string): boolean {
+  const { searchable, query } = useFilterDropdown()
+  return !searchable || matchesQuery(query, label, value)
 }
 
 export interface FilterDropdownCheckboxProps {
@@ -205,10 +333,13 @@ function FilterDropdownCheckbox({ value, label, description }: FilterDropdownChe
 
   const isSelected = selectedValues.has(value)
   const isFocused = focusedValue === value
+  const matchesSearch = useMatchesSearch(label, value)
 
   useEffect(() => {
     if (isFocused) rowRef.current?.focus()
   }, [isFocused])
+
+  if (!matchesSearch) return null
 
   return (
     <button
@@ -257,10 +388,13 @@ function FilterDropdownRadio({ value, label, description }: FilterDropdownRadioP
 
   const isSelected = selectedValues.has(value)
   const isFocused = focusedValue === value
+  const matchesSearch = useMatchesSearch(label, value)
 
   useEffect(() => {
     if (isFocused) rowRef.current?.focus()
   }, [isFocused])
+
+  if (!matchesSearch) return null
 
   return (
     <button

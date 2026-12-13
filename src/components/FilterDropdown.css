@@ -85,3 +85,79 @@
   display: flex;
   flex-direction: column;
 }
+
+/* ============================================================================
+   Search — an opt-in input pinned to the top of the panel. Looks like
+   FilterBar's search at the dropdown's density.
+   ============================================================================ */
+
+.dropdown-section[hidden],
+.filter-dropdown__options[hidden] {
+  display: none;
+}
+
+.filter-dropdown__search {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  margin-top: -4px;
+  padding: 8px 8px 6px;
+  background-color: rgb(var(--canvas-card));
+  border-bottom: 1px solid rgb(var(--canvas-border));
+}
+
+.filter-dropdown__search-icon {
+  position: absolute;
+  left: 18px;
+  color: rgb(var(--canvas-fg-3));
+  pointer-events: none;
+}
+
+.filter-dropdown__search-input {
+  width: 100%;
+  height: 28px;
+  padding: 4px 10px 4px 28px;
+  background-color: rgb(var(--canvas-bg-2));
+  border: 1px solid rgb(var(--canvas-border));
+  border-radius: var(--radius-sm);
+  font-family: var(--font-sans);
+  font-size: 13px;
+  color: rgb(var(--canvas-fg-1));
+  transition: background-color 80ms ease-out, border-color 80ms ease-out;
+  outline: none;
+}
+
+.filter-dropdown__search-input::placeholder {
+  color: rgb(var(--canvas-fg-3));
+}
+
+.filter-dropdown__search-input:focus-visible {
+  background-color: rgb(var(--canvas-bg));
+  border-color: rgb(var(--accent-primary));
+  box-shadow: var(--focus-ring);
+}
+
+.filter-dropdown__options {
+  padding-top: 4px;
+}
+
+/* The divider goes between sections that show, not after a hidden one. */
+.filter-dropdown__options > .dropdown-section + .dropdown-section {
+  border-top: 0;
+  margin-top: 0;
+  padding-top: 0;
+}
+
+.filter-dropdown__options > .dropdown-section:not([hidden]) ~ .dropdown-section:not([hidden]) {
+  border-top: 1px solid rgb(var(--canvas-border));
+  margin-top: 4px;
+  padding-top: 4px;
+}
+
+.filter-dropdown__empty {
+  padding: 10px 12px;
+  font-size: 13px;
+  color: rgb(var(--canvas-fg-3));
+}
