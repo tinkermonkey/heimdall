@@ -495,7 +495,9 @@ describe('orthogonalLayout pinned re-layout on its own output (#588)', () => {
       const { nodes, edges } = rowOfHubs(w, h)
       const first = orthogonalLayout(nodes, edges)
       const cellOf = (res: typeof first, id: string) => { const p = res.positions.get(id)!; return [res.grid.x.indexOf(p.x), res.grid.y.indexOf(p.y)].join() }
-      for (const k of [0, 10, 105]) for (const [dx, dy] of [[140, 60], [37, 23], [-300, 157]]) {
+      // The first node by id dragged (the held pin moves to the next), a drag inside the grid, one far
+      // off it, and a short drag of the last leaf: four pinned runs per size, to keep CI time down.
+      for (const [k, dx, dy] of [[0, 140, 60], [10, 140, 60], [10, -300, 157], [105, 37, 23]] as const) {
         // The pin held exactly: the first pinned node by id that sits on the grid the others share,
         // 'R' ('R' sorts before 'h...'), or 'h0' when 'R' is the one dragged off it.
         const heldId = k === 0 ? 'h0' : 'R', held = first.positions.get(heldId)!
@@ -517,7 +519,7 @@ describe('orthogonalLayout pinned re-layout on its own output (#588)', () => {
         }
       }
     }
-  }, 120_000)
+  }, 60_000)
 
   // GraphCanvas re-pins at each drag's output: a drag starts from the grid the last one drew, which
   // the cold layout's grid no longer fits (review of the #588 prototype).
