@@ -15,6 +15,7 @@ import {
   edgeAccessibleName,
   extendBoundingBoxByCircles,
   extendBoundingBoxByRects,
+  extendBoundingBoxByPoints,
   edgeLabelSize,
   findClearLabelPosition,
   edgeLabelRequest,
@@ -3062,8 +3063,15 @@ export const GraphCanvas = React.forwardRef<HTMLDivElement, GraphCanvasProps>(
     const fitLabelBoxesRef = useRef<Array<{ x: number; y: number; width: number; height: number }>>([]);
     const withFitDecorations = useCallback(
       (bbox: BoundingBox): BoundingBox =>
-        extendBoundingBoxByRects(extendBoundingBoxByCircles(bbox, renderedDecorationCircles), fitLabelBoxesRef.current),
-      [renderedDecorationCircles],
+        extendBoundingBoxByRects(
+          extendBoundingBoxByPoints(
+            extendBoundingBoxByCircles(bbox, renderedDecorationCircles),
+            // A trunk or a bend can run outside the outermost node; the fit frames the routes too.
+            Array.from(computedRoutes.values()).flatMap((r) => r.points),
+          ),
+          fitLabelBoxesRef.current,
+        ),
+      [renderedDecorationCircles, computedRoutes],
     );
 
     // Auto-center (or fit) the node bounding box once positions and dims are ready.

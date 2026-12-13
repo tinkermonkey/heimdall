@@ -1,6 +1,6 @@
 ---
 name: heimdall-graph
-description: Heimdall component guide for Graph: GraphCanvas (layout modes, popovers, tooltips, custom node and edge renderers), GraphNode, GraphNodeCard, GraphEdge, GraphEdgeShape, GraphToolbar, GraphCollapseControl, GraphInspector, GraphEdgeInspector, DetailDrawer, TopologyNode, HierarchyRow, HierarchyTree, LayeredGraphContext, LayerStack, AdjacencyMatrix, HivePlot, BranchMap, FollowControl, PredicateLabelControl, PlaneLayoutControl, LinkCategoryFilter, LayerList, LayerPairList, BridgeNodeList, ReachInspector, LayeredGraphExplorer, ViewSwitcher, CameraControls, plus useGraphCanvas, usePanZoom, useLayeredGraph, the headless layout engines, the edge geometry utilities and the layered graph framework
+description: Heimdall component guide for Graph: GraphCanvas (layout modes, popovers, tooltips, custom node and edge renderers), GraphNode, GraphNodeCard, GraphEdge, GraphEdgeShape, GraphToolbar, GraphCollapseControl, GraphInspector, GraphEdgeInspector, DetailDrawer, TopologyNode, HierarchyRow, HierarchyTree, LayeredGraphContext, LayerStack, AdjacencyMatrix, HivePlot, BranchMap, FollowControl, PredicateLabelControl, PlaneLayoutControl, LinkCategoryFilter, LayerList, LayerPairList, BridgeNodeList, ReachInspector, LayeredGraphExplorer, ViewSwitcher, CameraControls, OrthogonalLayout (the class behind orthogonalLayout(), for subclassing), plus useGraphCanvas, usePanZoom, useLayeredGraph, the headless layout engines, the edge geometry utilities and the layered graph framework
 ---
 
 Import all components from `@tinkermonkey/heimdall-ui`. Import the CSS once at your app entry point:
@@ -1444,7 +1444,8 @@ Nodes are `LayoutNode`: `{ id, x, y, width, height, pinned? }`. `width`/`height`
 Options:
 
 - **`OrganicLayoutOptions`**: `preferredEdgeLength` (160), `minimumNodeDistance` (24), `compactness` 0-1 (0.5), `componentSpacing` (40), `maxIterations` (300), `tolerance` (1e-4), `scope` (`'auto' | 'all' | 'affected'`), `affectedIds`. An edge `label` is the label box `{ width, height, offset? }`, reserved between its endpoints. Re-running on its own output is a no-op; after changing the graph, name the nodes to re-settle in `affectedIds` or pass `scope: 'all'`.
-- **`OrthogonalLayoutOptions`**: `clearance` (10), `laneSpacing` (16), `lanes` (4), `bendPenalty`, `crossingPenalty`, `componentGap` (1 cell), `orderingSweeps` (6), `isPageNode: (id) => boolean`, `busTreeEdges` (false), `scope` (`'auto' | 'cold' | 'sketch'`). `routes[i]` is the polyline for `edges[i]`, from source box boundary to target box boundary. `grid` is `{ x, y }`, the column and row lines node centres sit on: uniform at `cell` pitch for graphs the lattice router lays out, and sized per row and column, each to its own nodes and busiest channel, for larger graphs.
+
+- **`OrthogonalLayoutOptions`**: `clearance` (10), `laneSpacing` (16), `lanes` (4), `bendPenalty`, `crossingPenalty`, `componentGap` (1 cell), `orderingSweeps` (6), `isPageNode: (id) => boolean`, `busTreeEdges` (false), `scope` (`'auto' | 'cold' | 'sketch'`), `viewWrap` (0: a page's view fan wraps after this many cells onto extra lines of the page's row band; 0 keeps one line). `routes[i]` is the polyline for `edges[i]`, from source box boundary to target box boundary. `grid` is `{ x, y }`, the column and row lines node centres sit on: uniform at `cell` pitch for graphs the lattice router lays out, and sized per row and column, each to its own nodes and busiest channel, for larger graphs.
 - **`CompoundLayoutOptions`**: `collapsed` (`Set` of group ids drawn as one node), `direction` (`'down' | 'right'`), `padding` (20), `headerHeight` (28), `nodeGap` (32), `layerGap` (64), `maxPerLayer` (6). `width`/`height` is a leaf's box, and the smallest an open group may be. `positions` holds leaf and collapsed-group centres; `groups` is each open group's `{ id, x, y, width, height, depth }` (centre); `routes[i]` is the polyline for `edges[i]`, empty when it has none.
 - **`RadialTreeLayoutOptions`**: `ringSpacing` (80), `nodeSeparationGap` (12), `trunkPadding` (6). Build `forest` with `buildStructuralForest(allNodeIds, edges)` over the full node list, so collapsed nodes keep their slots.
 - **`UxNavLayoutOptions`**: `rowSpacing` (80), `columnSpacing` (60), `viewFanGap` (40), `viewSpacing` (20), `trunkSpacing` (120), `maxRowWidth` (1024). A view with several parent pages appears once per parent, keyed `viewId:parentId`.
@@ -1466,6 +1467,31 @@ const forcePositions = forceLayout(seeded, edges.map(e => ({ source: e.sourceId,
 ```
 
 ---
+
+
+## OrthogonalLayout
+
+The class behind `orthogonalLayout()`: `new OrthogonalLayout(options).layout(nodes, edges)` returns the same `{ positions, routes, groups, grid, cell, origin, stats }`. Subclass it to give the engine your own node and edge types and your own classification, without a `GraphCanvas` callback:
+
+```ts
+class NavMapLayout extends OrthogonalLayout<NavMapNode, NavMapEdge> {
+  protected defaultOptions() { return { viewWrap: 4 } }
+  protected isPageNode(n: NavMapNode) { return n.kind === 'page' }
+  protected isStructural(e: NavMapEdge) { return e.kind === 'contains' }
+  protected isNavigationRoute(e: NavMapEdge) { return e.kind === 'route' }
+}
+```
+
+| Member | Default |
+|---|---|
+| `isPageNode(node)` | the `isPageNode` option, by node id; else every node is a page |
+| `isStructural(edge)` | `edge.structural` |
+| `isNavigationRoute(edge)` | `edge.navigationRoute` |
+| `defaultOptions()` | `{}`; options given to the constructor win, `resolveOptions()` returns the merge |
+
+- The engine reads only the `LayoutNode` and `OrthogonalLayoutEdge` fields; a subclass's nodes and edges carry anything else. `layout()` is pure and deterministic, the instance holds no state between calls.
+- `viewWrap: N` wraps a page's view fan after N cells onto extra lines of the page's row band, under the same columns; 0 (default) keeps one line.
+- Fit-to-view in `GraphCanvas` (`fitView`, `zoomToFit()`) frames every route's vertices as well as the nodes.
 
 ## Hierarchy and clustering utilities
 

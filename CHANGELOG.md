@@ -6,6 +6,14 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added
+
+- **`OrthogonalLayout` is exported as a class, and `viewWrap` wraps a long view fan (#553, part of #419).** `orthogonalLayout()` is now a thin wrapper over `new OrthogonalLayout(options).layout(nodes, edges)`, so existing callers and drawings are unchanged. A subclass, with its own node and edge types, overrides `isPageNode(node)`, `isStructural(edge)`, `isNavigationRoute(edge)` and `defaultOptions()` (constructor options win); the defaults are what the function always did. The new `viewWrap` option wraps a page's view fan after that many cells onto extra lines of the page's row band, under the same columns; the default 0 keeps one line. `OrthogonalLayout` and `OrthogonalLayoutEdge` join the barrel beside the options and result types.
+
+### Fixed
+
+- **`GraphCanvas`: `fitView` and `zoomToFit()` frame the routed edges, not only the nodes (#553).** A trunk or bend that ran outside the outermost node could be cut off by a fit. The fit now includes every route's vertices, as it does the labels and decoration circles.
+
 ## [0.23.0]
 
 The orthogonal layout's grid and bus work, and fixes. A crowded hub's edges become a declared bus drawn as side-by-side leads, with each label on its own branch (#443, #546, #398), and rows and columns are sized to their own busiest channel, so the DR spec graph draws 9,684 x 3,020 px instead of 9,684 x 7,226 (#444). Orthogonal drawings change appearance; `hubBuses: false` keeps the old hub routing. Also multi-select in the layered views (#417), an AppTitle `mark` (#467), a BranchMap head `waits` tag (#519), and fixes to Escape and overlays, fit-to-view with labels, iPhone fullscreen, ShellLayout positioning and BranchMap arches. Nothing is removed. Visual tests now run on port 5199.
