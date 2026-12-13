@@ -392,6 +392,9 @@ function runOrthogonalLayout(
   // still cannot hold is routed over it (overflow), around every node, rather than drawn as a direct
   // L through them. A routing with every edge routed is the first one, unchanged. Only the routing
   // kept has its lines refined: the trials need only which routes fail and the sides they meet.
+  // The rounds infer each end's side from a drawing and route again, at the cost of up to five
+  // routings; a port step that assigns sides before routing (#587) replaces them, keeping the
+  // router's hub buses and overflow routes.
   const unrouted = (rt: ChannelRouting) => rt.failed.length + rt.overflow.length
   // The last routing, by its cells, groups and order: pinned input routes the cold layout's cells
   // twice (coldGrid, then the layout on that grid), and the second is the first's result.
