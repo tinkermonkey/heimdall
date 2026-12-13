@@ -1,0 +1,16 @@
+id: changeset-1797132291637-btc8uynuq
+name: orthogonal-layout-class-553
+description: |-
+  OrthogonalLayout is exported as a class that a caller subclasses (isPageNode, isStructural, isNavigationRoute, defaultOptions), orthogonalLayout() stays a thin wrapper, a new viewWrap option wraps a long view fan, and GraphCanvas fit-to-view frames route vertices (#553, part of #419).
+
+  Built before it was planned in this changeset (the session started from the issue's design); this records the intended model change and is verified against the code afterwards.
+
+  In scope: application.applicationservice.orthogonal-layout (now also the OrthogonalLayout class and viewWrap); new testcoveragetarget for src/utils/__tests__/orthogonalLayoutClass.test.ts.
+  Out of scope: port-slot sharing (#554), GraphCanvas layoutEngine/revealEdges/labelOnlyInFocus and the ux-navigation removal (#419), the version bump (#555).
+created: 2026-12-13T03:24:51.649Z
+modified: 2026-12-13T03:30:56.713Z
+status: committed
+baseSnapshot: v2:sha256:41f14bf748402e742e5c85901de2fd054f40e44432e29f00ae654becde9dbaa1
+origin:
+  kind: plan
+purpose: plan

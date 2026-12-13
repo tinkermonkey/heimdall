@@ -1,0 +1,14 @@
+id: changeset-1797132347950-4zse2psd3
+name: extract-667b23e..af974f6
+description: "As-built record of #553 since origin/main, to verify orthogonal-layout-class-553."
+created: 2026-12-13T03:25:47.966Z
+modified: 2026-12-13T03:30:56.811Z
+status: recorded
+baseSnapshot: v2:sha256:41f14bf748402e742e5c85901de2fd054f40e44432e29f00ae654becde9dbaa1
+origin:
+  kind: plan
+purpose: verification
+verifies: changeset-1797132291637-btc8uynuq
+scope:
+  since: origin/main
+  codeCommit: af974f6dc6bd03c16b6fc58db033262a71d2dd2e

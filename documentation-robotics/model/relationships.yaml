@@ -11404,6 +11404,11 @@
   layer: testing
   category: structural
 - source: testing.testcoveragemodel.heimdall-graph-layout-test-coverage
+  target: testing.testcoveragetarget.orthogonal-layout-class-and-fit-extents
+  predicate: composes
+  layer: testing
+  category: structural
+- source: testing.testcoveragemodel.heimdall-graph-layout-test-coverage
   target: testing.testcoveragetarget.overlay-components
   predicate: composes
   layer: testing
@@ -11860,6 +11865,11 @@
   category: structural
 - source: testing.testcoveragemodel.heimdall-ui-test-coverage
   target: testing.testcoveragetarget.orthogonal-layout-browser
+  predicate: composes
+  layer: testing
+  category: structural
+- source: testing.testcoveragemodel.heimdall-ui-test-coverage
+  target: testing.testcoveragetarget.orthogonal-layout-class-and-fit-extents
   predicate: composes
   layer: testing
   category: structural
@@ -20416,6 +20426,24 @@
   targetLayer: application
   category: structural
 - source: testing.testcoveragetarget.orthogonal-layout-browser
+  target: ux.librarycomponent.graph-canvas-ux
+  predicate: covers
+  layer: testing
+  targetLayer: ux
+  category: structural
+- source: testing.testcoveragetarget.orthogonal-layout-class-and-fit-extents
+  target: application.applicationservice.graph-layout-engine-service
+  predicate: covers
+  layer: testing
+  targetLayer: application
+  category: structural
+- source: testing.testcoveragetarget.orthogonal-layout-class-and-fit-extents
+  target: application.applicationservice.orthogonal-layout
+  predicate: covers
+  layer: testing
+  targetLayer: application
+  category: structural
+- source: testing.testcoveragetarget.orthogonal-layout-class-and-fit-extents
   target: ux.librarycomponent.graph-canvas-ux
   predicate: covers
   layer: testing
