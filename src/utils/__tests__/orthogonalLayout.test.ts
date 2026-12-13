@@ -518,6 +518,53 @@ describe('orthogonalLayout pinned re-layout on its own output (#588)', () => {
       }
     }
   }, 120_000)
+
+  // GraphCanvas re-pins at each drag's output: a drag starts from the grid the last one drew, which
+  // the cold layout's grid no longer fits (review of the #588 prototype).
+  it('holds every other pin through a chain of drags, each pinned at the last one\'s output', () => {
+    const { nodes, edges } = rowOfHubs(138, 30)
+    let prev = orthogonalLayout(nodes, edges)
+    const cellOf = (res: typeof prev, id: string) => { const p = res.positions.get(id)!; return [res.grid.x.indexOf(p.x), res.grid.y.indexOf(p.y)].join() }
+    for (const [k, dx, dy] of [[10, 140, 60], [40, -200, 90], [25, 60, -130]] as const) {
+      const pin = nodes.map(nd => ({ ...nd, ...prev.positions.get(nd.id)!, pinned: true }))
+      // Pinned where the last drag left it, nothing moves.
+      const still = orthogonalLayout(pin, edges)
+      for (const [id, p] of prev.positions) expect(still.positions.get(id)).toEqual(p)
+      pin[k] = { ...pin[k], x: pin[k].x + dx, y: pin[k].y + dy }
+      const r = orthogonalLayout(pin, edges)
+      expect(boxOverlaps(nodes, r.positions)).toBe(0)
+      expect(r.positions.get('R')).toEqual(prev.positions.get('R'))
+      const moved = nodes.filter(nd => nd.id !== pin[k].id && cellOf(r, nd.id) !== cellOf(prev, nd.id) && (r.positions.get(nd.id)!.x !== prev.positions.get(nd.id)!.x || r.positions.get(nd.id)!.y !== prev.positions.get(nd.id)!.y))
+      expect(moved.length).toBeLessThanOrEqual(1)
+      prev = r
+    }
+  }, 120_000)
+
+  it('keeps every node when the pinned layout is moved as a whole, by any offset', () => {
+    const { nodes, edges } = rowOfHubs(48, 20)
+    const first = orthogonalLayout(nodes, edges)
+    for (const off of [0.5001, 37.25, -61.5]) {
+      const r = orthogonalLayout(nodes.map(nd => { const p = first.positions.get(nd.id)!; return { ...nd, x: p.x + off, y: p.y + off, pinned: true } }), edges)
+      for (const [id, p] of first.positions) {
+        const q = r.positions.get(id)!
+        expect(q.x).toBeCloseTo(p.x + off, 6)
+        expect(q.y).toBeCloseTo(p.y + off, 6)
+      }
+    }
+  }, 60_000)
+
+  // A pin dropped on another's cell takes the free cell nearest where it was dropped (here its own
+  // cell, just vacated, 122 px off), not the first free cell by column and row (the hub row above).
+  it('puts a pin dropped on an occupied cell in the free cell nearest the drop', () => {
+    const { nodes, edges } = rowOfHubs(138, 30)
+    const first = orthogonalLayout(nodes, edges)
+    const k = nodes.findIndex(nd => nd.id === 'h2l5'), onto = first.positions.get('h2l4')!
+    const fed = nodes.map(nd => ({ ...nd, ...first.positions.get(nd.id)!, pinned: true }))
+    fed[k] = { ...fed[k], x: onto.x + 100, y: onto.y }
+    const r = orthogonalLayout(fed, edges)
+    expect(r.positions.get('h2l4')).toEqual(first.positions.get('h2l4'))
+    expect(r.positions.get('h2l5')).toEqual(first.positions.get('h2l5'))
+  }, 60_000)
 })
 
 describe('orthogonalLayout golden output', () => {
