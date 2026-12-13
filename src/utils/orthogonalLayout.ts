@@ -15,7 +15,7 @@ import { refineGrid, stressSeed, drawingStats, crossingBar, MAX_BENDS_BAR, WORK_
  * ordered by barycenter sweeps and an exact permutation search (rows of up to 8 nodes), columns
  * assigned by least-squares placement so groups center on their desired column. With
  * `isPageNode`, a page's view children form a fan of cells to its right in the same row
- * (ux-navigation's shape). Components sit on shelves, isolates in a wrapped block beneath. Every
+ * (ux-navigation's shape; `viewWrap` wraps a long fan onto extra lines of that row band). Components sit on shelves, isolates in a wrapped block beneath. Every
  * node owns a cell, so zero overlap is a property of the occupancy map; anchors are cell centers
  * at `origin + (col·cw, row·ch)`.
  *
@@ -606,9 +606,9 @@ function runOrthogonalLayout(
  * ```ts
  * class NavMapLayout extends OrthogonalLayout<NavMapNode, NavMapEdge> {
  *   protected defaultOptions() { return { viewWrap: 4, busTreeEdges: false } }
- *   isPageNode(n: NavMapNode) { return n.kind === 'page' }
- *   isStructural(e: NavMapEdge) { return e.kind === 'contains' }
- *   isNavigationRoute(e: NavMapEdge) { return e.kind === 'route' }
+ *   protected isPageNode(n: NavMapNode) { return n.kind === 'page' }
+ *   protected isStructural(e: NavMapEdge) { return e.kind === 'contains' }
+ *   protected isNavigationRoute(e: NavMapEdge) { return e.kind === 'route' }
  * }
  * ```
  *
