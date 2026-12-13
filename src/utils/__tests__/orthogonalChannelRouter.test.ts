@@ -39,3 +39,36 @@ describe('routeChannels deferred line refinement (#563)', () => {
     expect(later.geometry(tileX, tileY)).toEqual(now.geometry(tileX, tileY))
   })
 })
+
+describe('routeChannels hub buses and overflow routes (#563)', () => {
+  // A hub in the middle of a 5 x 5 grid of 48 x 20 cards (5 ports a side across, 1 down), every other node an edge into it:
+  // 24 ends for 12 ports.
+  const k = 5, n = k * k, hub = 12
+  const ports = (half: number) => { const o: number[] = []; for (let x = -Math.floor((half - 3) / 8) * 8; x <= half - 3; x += 8) o.push(x); return o }
+  const edgeEnds: Array<[number, number]> = [...Array(n).keys()].filter(i => i !== hub).map(i => [i, hub])
+  const input = (over: Partial<ChannelRouteInput> = {}): ChannelRouteInput => ({
+    col: Int32Array.from({ length: n }, (_, i) => i % k), row: Int32Array.from({ length: n }, (_, i) => Math.floor(i / k)),
+    hw: Array(n).fill(24), hh: Array(n).fill(10), edgeEnds, order: edgeEnds.map((_, i) => i),
+    edgeClass: edgeEnds.map(() => 0), groups: edgeEnds.map(() => undefined),
+    maxW: 48, maxH: 20, clearance: 10, laneSpacing: 16, lanes: 4, portX: ports(24), portY: ports(10),
+    bendPenalty: 158, crossingPenalty: 474, ...over,
+  })
+
+  it('leaves ends past a side\'s ports unrouted, and routes them over capacity with overflow: true, never in both lists', () => {
+    const strict = routeChannels(input())
+    expect(strict.failed.length).toBeGreaterThan(0)
+    expect(strict.overflow).toEqual([])
+    const over = routeChannels(input({ overflow: true }))
+    expect(over.overflow.length).toBeGreaterThan(0)
+    expect(over.failed.length).toBeLessThan(strict.failed.length)
+    const failed = new Set(over.failed)
+    expect(over.overflow.some(ei => failed.has(ei))).toBe(false)
+  })
+
+  it('routes every edge when they are declared one bus on their hub (hubOf)', () => {
+    const groups = edgeEnds.map(() => 0)
+    const r = routeChannels(input({ groups, hubOf: new Map([[0, hub]]) }))
+    expect(r.failed).toEqual([])
+    expect(r.overflow).toEqual([])
+  })
+})

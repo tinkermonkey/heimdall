@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest'
-import { orthogonalLayout, rowPairCrossings, type OrthogonalLayoutEdge } from '../orthogonalLayout'
+import { orthogonalLayout, keepLattice, rowPairCrossings, type OrthogonalLayoutEdge } from '../orthogonalLayout'
 import { drawingScore, refineGrid, stressSeed, WORK_LIMIT } from '../orthogonalRefine'
 import { lastPlacement, lastPlacementWork } from '../orthogonalLayout'
 import type { LayoutNode, LayoutEdge } from '../graphLayout'
@@ -1335,4 +1335,16 @@ describe('orthogonalLayout channel router capacity (#563)', () => {
     expect(b.routes).toEqual(a.routes)
     expect(b.groups).toEqual(a.groups)
   }, 30_000)
+})
+
+describe('keepLattice: which drawing a graph the lattice could not route in full keeps (#563)', () => {
+  it('keeps the one with fewer unrouted edges', () => {
+    expect(keepLattice(1, 2, 0)).toBe(true)
+    expect(keepLattice(2, 1, 1)).toBe(false)
+  })
+  it('on a tie keeps the lattice, unless fewer of the channel\'s are direct Ls', () => {
+    expect(keepLattice(2, 2, 2)).toBe(true) // both draw 2 direct Ls: nothing gained
+    expect(keepLattice(2, 2, 1)).toBe(false) // one of the channel's goes around the nodes
+    expect(keepLattice(2, 2, 0)).toBe(false)
+  })
 })

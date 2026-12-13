@@ -166,6 +166,14 @@ const INSERTION_MAX = 64
 const PORT_PITCH = 8
 // The lattice router routes graphs up to this many edges (see the routing section of orthogonalLayout).
 const EXACT_ROUTE_MAX_EDGES = 150
+/**
+ * Which drawing a graph the lattice could not route in full keeps: the one with fewer unrouted edges, and on a tie
+ * the lattice's, unless fewer of the channel's are direct Ls (`channelFailed`; the rest are overflow routes, which go
+ * around the nodes). Every lattice fallback is a direct L.
+ */
+export function keepLattice(latticeFallbacks: number, channelUnrouted: number, channelFailed: number): boolean {
+  return latticeFallbacks < channelUnrouted || (latticeFallbacks === channelUnrouted && channelFailed >= latticeFallbacks)
+}
 // Bus rounds on the channel router (#563): the crowded sides, then the nodes whose edges still fail.
 const CHANNEL_BUS_ROUNDS = 3
 // Placement + routing rounds for pinned or sketched input whose pitch widens (see the routing section).
@@ -647,8 +655,9 @@ function runOrthogonalLayout(
     // larger or denser graph it runs out, searches the whole lattice before giving up, and draws a
     // direct L through whatever is in the way. When it leaves any edge on such a fallback, and above
     // the bound, the channel router (orthogonalChannelRouter.ts) routes the graph, widening the pitch
-    // to the tracks its busiest channel needs; the result with fewer fallbacks is kept, the lattice's
-    // on a tie (fallbacks are what break the hard checks; crossings are a quality bar).
+    // to the tracks its busiest channel needs; the result with fewer fallbacks is kept (fallbacks are
+    // what break the hard checks; crossings are a quality bar). On a tie the lattice's, unless the
+    // channel draws fewer of its fallbacks as direct Ls: its overflow routes go around the nodes.
     let lattice: Routed | null = null
     if (routable <= EXACT_ROUTE_MAX_EDGES && sx.pitch === cw && sy.pitch === ch) {
       const positions = new Map<string, Point>()
@@ -718,8 +727,7 @@ function runOrthogonalLayout(
     const lines = { x: grid.x.at.map(v => v + o2.x), y: grid.y.at.map(v => v + o2.y) }
     const channel: Routed = { pitch: { w: cw, h: ch }, origin: o2, positions, points, fallbacks: unrouted(routing), router: 'channel', lines, groups: channelGroups, hubOf: channelHubOf }
     const lat = lattice ?? latticeTried
-    // On a tie the channel drawing: its unrouted edges go around the nodes, the lattice's are direct Ls.
-    result = lat && lat.fallbacks < channel.fallbacks ? lat : channel
+    result = lat && keepLattice(lat.fallbacks, channel.fallbacks, routing.failed.length) ? lat : channel
     if (result.router === 'lattice' || !anchored || round === MAX_SNAP_ROUNDS - 1) break
     // Rectilinear (anchored input on the cold grid or its own): drawn. The cells it snapped to are
     // the cells it keeps, and the grid holds them: the held pin's cell exactly, and another only

@@ -64,6 +64,13 @@ describe('busBranches (#398)', () => {
     expect(busBranches(out, [1, 1, 1, 1])[3]![0]).toEqual(P(0, 20))
   })
 
+  it('guesses as before when the ends are short or missing for a group', () => {
+    const out = [...routes.slice(0, 3).map(r => [...r].reverse()), [P(0, 20), P(0, 200)]]
+    const guessed = busBranches(out, [1, 1, 1, 1])
+    expect(busBranches(out, [1, 1, 1, 1], undefined, [['h', 'a'], ['h', 'b']])).toEqual(guessed)
+    expect(busBranches(out, [1, 1, 1, 1], undefined, [['h', 'a'], null, ['h', 'c'], ['h', 'd']])).toEqual(guessed)
+  })
+
   it('cuts at a shared vertical run (two members down one column into the trunk)', () => {
     const r: Point[][] = [
       [P(50, -100), P(100, -100), P(100, 0), P(0, 0)],
