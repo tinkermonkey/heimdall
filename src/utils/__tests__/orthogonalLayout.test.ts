@@ -567,6 +567,76 @@ describe('orthogonalLayout pinned re-layout on its own output (#588)', () => {
     expect(r.positions.get('h2l4')).toEqual(first.positions.get('h2l4'))
     expect(r.positions.get('h2l5')).toEqual(first.positions.get('h2l5'))
   }, 60_000)
+
+  // The other pins keep their cells: the order of the rows and columns they sit in (a row or column
+  // only the dragged node sat in may go), and move only away from the held pin.
+  function holdsAround(first: ReturnType<typeof orthogonalLayout>, r: ReturnType<typeof orthogonalLayout>, dragged: string, heldId: string) {
+    const held = first.positions.get(heldId)!
+    expect(r.positions.get(heldId)).toEqual(held)
+    const others = [...first.positions.keys()].filter(id => id !== dragged)
+    for (const axis of ['x', 'y'] as const) {
+      const rank = (res: typeof first) => { const lines = [...new Set(others.map(id => res.positions.get(id)![axis]))].sort((a, b) => a - b); return (id: string) => lines.indexOf(res.positions.get(id)![axis]) }
+      const before = rank(first), after = rank(r)
+      for (const id of others) {
+        expect(after(id)).toBe(before(id))
+        const at = first.positions.get(id)![axis], shift = r.positions.get(id)![axis] - at
+        if (at > held[axis]) expect(shift).toBeGreaterThanOrEqual(0)
+        if (at < held[axis]) expect(shift).toBeLessThanOrEqual(0)
+      }
+    }
+  }
+
+  // The first node by id dropped off the grid onto the held pin's cell: the held pin keeps it and the
+  // dropped node takes another (review of the #588 fix: in id order the held pin gave way, and every
+  // node slid with it).
+  it('keeps the held pin\'s cell when the first node by id is dropped onto it', () => {
+    for (const [w, h] of sizes) {
+      const { nodes, edges } = rowOfHubs(w, h)
+      const first = orthogonalLayout(nodes, edges)
+      const onto = first.positions.get('h0')!
+      const r = orthogonalLayout(nodes.map(nd => ({ ...nd, ...first.positions.get(nd.id)!, pinned: true, ...(nd.id === 'R' ? { x: onto.x + 30, y: onto.y + 10 } : {}) })), edges)
+      expect(boxOverlaps(nodes, r.positions)).toBe(0)
+      holdsAround(first, r, 'R', 'h0')
+    }
+  }, 60_000)
+
+  // A channel-routed layout whose nodes are nearly all one row shares one offset from the base
+  // lattice's lines too; it is not on the lattice, and keeps every node.
+  it('keeps every node of a channel-routed star pinned at its own output', () => {
+    const ids = ['c', ...Array.from({ length: 30 }, (_, i) => `l${String(i).padStart(3, '0')}`)]
+    const nodes = nodesOf(ids, 138, 30), edges = ids.slice(1).map(t => ({ source: 'c', target: t }))
+    const first = orthogonalLayout(nodes, edges)
+    expect(first.stats.router).toBe('channel')
+    const again = orthogonalLayout(nodes.map(nd => ({ ...nd, ...first.positions.get(nd.id)!, pinned: true })), edges)
+    for (const [id, p] of first.positions) expect(again.positions.get(id)).toEqual(p)
+  }, 30_000)
+
+  // A lattice-routed graph (62 nodes, 95 edges) whose drag leaves cells the lattice cannot route: the
+  // channel router draws it at the lattice's own lines and the pins hold, where it used to widen a
+  // uniform pitch under every node (59 of 61 pins changed cell).
+  it('holds every other pin when a drag leaves a lattice layout the lattice cannot route', () => {
+    let x = (21 * 7919) >>> 0
+    const rnd = () => { x = (Math.imul(x, 1664525) + 1013904223) >>> 0; return x / 2 ** 32 }
+    const n = 15 + Math.floor(rnd() * 70), extra = Math.floor(rnd() * n * (rnd() < 0.3 ? 2.5 : 0.8))
+    x = 21 >>> 0
+    const ids = Array.from({ length: n }, (_, i) => `n${String(i).padStart(3, '0')}`)
+    const edges: OrthogonalLayoutEdge[] = ids.slice(1).map((id, i) => ({ source: ids[Math.floor(rnd() * (i + 1) * rnd())], target: id }))
+    const seen = new Set(edges.map(e => `${e.source}|${e.target}`))
+    while (edges.length < n - 1 + extra) {
+      const a = ids[Math.floor(rnd() * rnd() * n)], b = ids[Math.floor(rnd() * n)]
+      if (a === b || seen.has(`${a}|${b}`) || seen.has(`${b}|${a}`)) continue
+      seen.add(`${a}|${b}`); edges.push({ source: a, target: b })
+    }
+    expect([n, edges.length]).toEqual([62, 95])
+    const nodes = nodesOf(ids, 138, 30)
+    const first = orthogonalLayout(nodes, edges)
+    expect(first.stats.router).toBe('lattice')
+    const at = first.positions.get('n003')!
+    const r = orthogonalLayout(nodes.map(nd => ({ ...nd, ...first.positions.get(nd.id)!, pinned: true, ...(nd.id === 'n003' ? { x: at.x - 103, y: at.y + 277 } : {}) })), edges)
+    expect(r.stats.router).toBe('channel')
+    expect(boxOverlaps(nodes, r.positions)).toBe(0)
+    holdsAround(first, r, 'n003', 'n000')
+  }, 60_000)
 })
 
 describe('orthogonalLayout golden output', () => {
