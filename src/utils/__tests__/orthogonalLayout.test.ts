@@ -735,7 +735,7 @@ describe('orthogonalLayout refined golden output', () => {
     // Changed on purpose by the side port rule (#550): each node side's ends are spaced and centred
     // as one set (the routing before it is unchanged: 5fc510dc with sidePorts: false).
     expect(fingerprint(orthogonalLayout(nodes, edges, { sidePorts: false }))).toBe('5fc510dc')
-    expect(fingerprint(orthogonalLayout(nodes, edges))).toBe('48a3596c')
+    expect(fingerprint(orthogonalLayout(nodes, edges))).toBe('3a2c2aca')
   })
   it('keeps the refined layout of a hub with leaves and cycles', () => {
     const top = Array.from({ length: 13 }, (_, i) => `t${i}`), bot = Array.from({ length: 11 }, (_, i) => `b${i}`)
@@ -746,7 +746,7 @@ describe('orthogonalLayout refined golden output', () => {
     // port rule (#550): each node side's ends are spaced and centred as one set (f8a66465 without it).
     expect(fingerprint(orthogonalLayout(nodesOf(['hub', ...top, ...bot]), edges, { sidePorts: false }))).toBe('f8a66465')
     const r = orthogonalLayout(nodesOf(['hub', ...top, ...bot]), edges)
-    expect(fingerprint(r)).toBe('986d3c73')
+    expect(fingerprint(r)).toBe('4725ee9d')
     expect(r.stats.fallbackRoutes).toBe(0)
     expect(r.stats.busEdges).toBeGreaterThan(0)
   })

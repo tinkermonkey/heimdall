@@ -158,6 +158,19 @@ describe('sidePorts (#550)', () => {
     expect(out[1]).toEqual([P(8, 185), P(8, 15)])
   })
 
+  it('never puts an end in line with an end on the opposite side of its node', () => {
+    // The top end sits at the centre; centring the bottom end there too would draw the two edges as
+    // one line through the card, so the bottom end takes the nearest placement 8 px clear: -8.
+    const boxes = [card(0, 0), card(-300, -100), card(300, 100)]
+    const routes = [
+      [P(0, -15), P(0, -100), P(-231, -100)],
+      [P(-40, 15), P(-40, 100), P(231, 100)],
+    ]
+    const out = sidePorts(routes, [[0, 1], [0, 2]], boxes, [undefined, undefined])
+    expect(out[0]).toEqual(routes[0])
+    expect(out[1]).toEqual([P(-8, 15), P(-8, 100), P(231, 100)])
+  })
+
   it('places a side\'s set around an end a straight edge has already fixed', () => {
     // A straight edge between two hubs fixes its end on the hub laid out second; the others space from it.
     const boxes = [card(0, 0), card(32, 300), card(-300, 100), card(300, 400)]

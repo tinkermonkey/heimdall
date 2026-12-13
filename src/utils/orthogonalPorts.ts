@@ -22,8 +22,9 @@ import type { Point } from './graph'
  *
  * An end moves by sliding its route's first segment along the side, so no route gains a bend. A
  * placement is refused when it would add a crossing, bring a route nearer a node, overlap or run
- * closer alongside another edge, shorten a segment past 8 px, or slide a straight edge's far end
- * nearer the other ends on its side than 16 px (or the gap it had). The set is then tried off
+ * closer alongside another edge, shorten a segment past 8 px, slide a straight edge's far end
+ * nearer the other ends on its side than 16 px (or the gap it had), or put an end in line with an
+ * end on the opposite side of its node (two edges that read as one line drawn through the node). The set is then tried off
  * centre, 4 px at a time, nearest first; a side with no acceptable placement keeps its ends as routed.
  */
 
@@ -107,6 +108,7 @@ export function sidePorts(
   const out: Point[][] = routes.map(r => r.map(p => ({ x: p.x, y: p.y })))
   // Every end on a box side, keyed by box and side.
   const bySide = new Map<number, End[]>()
+  const endsOfEdge = new Map<number, End[]>()
   edgeEnds.forEach((e, i) => {
     const r = out[i]
     if (!e || r.length < 2) return
@@ -122,7 +124,10 @@ export function sidePorts(
       const along = side === 1 || side === 3 ? p.x : p.y
       const key = box * 4 + side
       const list = bySide.get(key) ?? bySide.set(key, []).get(key)!
-      list.push({ edge: i, start, box, side, along, unit: -1 })
+      const end: End = { edge: i, start, box, side, along, unit: -1 }
+      list.push(end)
+      const mine = endsOfEdge.get(i) ?? endsOfEdge.set(i, []).get(i)!
+      mine.push(end)
     }
   })
   // Sides with the most ends first; then box and side order.
@@ -205,6 +210,7 @@ export function sidePorts(
       if (delta.every(d => Math.abs(d) < EPS)) break
       const moved = trySlides(out, order, delta, side, edgeEnds, boxes, groups, bySide)
       if (!moved || !acceptable(out, moved.trial, moved.edges, edgeEnds, boxes, groups, clearance)) continue
+      if (inLine(moved.trial, moved.edges, endsOfEdge, bySide) > inLine(out, moved.edges, endsOfEdge, bySide)) continue
       for (const i of moved.edges) out[i] = moved.trial[i]
       break
     }
@@ -276,6 +282,27 @@ function trySlides(
     if (gap(trial) < Math.min(SIDE_PORT_PITCH, gap(out)) - 0.5) return null
   }
   return { trial, edges }
+}
+
+/**
+ * Ends of `edges` that sit in line with an end on the opposite side of their node, closer than
+ * `SIDE_PORT_MIN_PITCH` along it: two such edges read as one line drawn through the node.
+ */
+function inLine(
+  routes: readonly (readonly Point[])[],
+  edges: readonly number[],
+  endsOfEdge: ReadonlyMap<number, End[]>,
+  bySide: ReadonlyMap<number, End[]>,
+): number {
+  const at = (e: End) => { const r = routes[e.edge], p = e.start ? r[0] : r[r.length - 1]; return e.side === 1 || e.side === 3 ? p.x : p.y }
+  let n = 0
+  for (const i of edges) {
+    for (const e of endsOfEdge.get(i) ?? []) {
+      const opposite = bySide.get(e.box * 4 + ((e.side + 2) % 4)) ?? []
+      if (opposite.some(o => o.edge !== e.edge && Math.abs(at(o) - at(e)) < SIDE_PORT_MIN_PITCH - EPS)) n++
+    }
+  }
+  return n
 }
 
 interface Seg { a: Point; b: Point; h: boolean; lo: number; hi: number; at: number }
