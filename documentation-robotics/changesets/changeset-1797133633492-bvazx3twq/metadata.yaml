@@ -1,0 +1,17 @@
+id: changeset-1797133633492-bvazx3twq
+name: shared-port-slots-554
+description: |-
+  The orthogonal router reserves port slots on a node boundary across edge classes (tree, fan, relational, route) so they never share a slot (#554, part of #419).
+
+  **In scope:**
+  - `application.applicationfunction.orthogonal-hub-bus-declaration`: declareHubBuses takes a slot class per edge and declares one bus per class on a crowded side, never one bus mixing classes.
+  - `application.applicationfunction.orthogonal-layout-algorithm`: computes the slot class per edge (tree, fan, relational, route).
+
+  **Done when:** no hub bus mixes classes, no two ends of different classes share a port, tests cover slot allocation across classes and determinism.
+created: 2026-12-13T03:47:13.509Z
+modified: 2026-12-13T03:53:50.598Z
+status: committed
+baseSnapshot: v2:sha256:63cf58fa15cc07e7a0d67dfa8ea84ab49519af1650bfe7e3846b0c81e3395b44
+origin:
+  kind: plan
+purpose: plan

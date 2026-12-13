@@ -1,0 +1,291 @@
+- type: add
+  elementId: testing.testcasesketch.declare-hub-buses-port-slots-across-classes-554-declares-nothing-when-every-class-alone-is-a-single-fcd28c7e
+  layerName: testing
+  after:
+    id: 0553c41f-7c46-49e4-ae3f-2a5fbef9f8bb
+    path: testing.testcasesketch.declare-hub-buses-port-slots-across-classes-554-declares-nothing-when-every-class-alone-is-a-single-fcd28c7e
+    spec_node_id: testing.testcasesketch
+    type: testcasesketch
+    layer_id: testing
+    name: declareHubBuses port slots across classes (#554) > declares nothing when every class alone is a single end
+    attributes:
+      status: automated
+    source_reference:
+      provenance: extracted
+      locations:
+        - file: src/utils/__tests__/orthogonalBus.test.ts
+          symbol: declareHubBuses port slots across classes (#554) > declares nothing when every class alone is a single end
+    metadata:
+      created_at: 2026-12-13T03:52:26.716Z
+      updated_at: 2026-12-13T03:52:26.716Z
+      version: 1
+  timestamp: 2026-12-13T03:52:28.247Z
+  sequenceNumber: 0
+  origin:
+    by: agent
+    rule: project:testcasesketch
+#
+- type: add
+  elementId: testing.testcasesketch.declare-hub-buses-port-slots-across-classes-554-declares-one-group-for-a-crowded-side-when-no-class-46f2550f
+  layerName: testing
+  after:
+    id: 797a39c3-47da-4b58-8138-0e6d14d85860
+    path: testing.testcasesketch.declare-hub-buses-port-slots-across-classes-554-declares-one-group-for-a-crowded-side-when-no-class-46f2550f
+    spec_node_id: testing.testcasesketch
+    type: testcasesketch
+    layer_id: testing
+    name: declareHubBuses port slots across classes (#554) > declares one group for a crowded side when no class is given
+    attributes:
+      status: automated
+    source_reference:
+      provenance: extracted
+      locations:
+        - file: src/utils/__tests__/orthogonalBus.test.ts
+          symbol: declareHubBuses port slots across classes (#554) > declares one group for a crowded side when no class is given
+    metadata:
+      created_at: 2026-12-13T03:52:26.716Z
+      updated_at: 2026-12-13T03:52:26.716Z
+      version: 1
+  timestamp: 2026-12-13T03:52:28.247Z
+  sequenceNumber: 1
+  origin:
+    by: agent
+    rule: project:testcasesketch
+#
+- type: add
+  elementId: testing.testcasesketch.declare-hub-buses-port-slots-across-classes-554-declares-one-group-per-class-and-leaves-a-class-1c514265
+  layerName: testing
+  after:
+    id: 99b78518-e5fe-4465-90f9-973b0216be09
+    path: testing.testcasesketch.declare-hub-buses-port-slots-across-classes-554-declares-one-group-per-class-and-leaves-a-class-1c514265
+    spec_node_id: testing.testcasesketch
+    type: testcasesketch
+    layer_id: testing
+    name: declareHubBuses port slots across classes (#554) > declares one group per class, and leaves a class with one end on its own port
+    attributes:
+      status: automated
+    source_reference:
+      provenance: extracted
+      locations:
+        - file: src/utils/__tests__/orthogonalBus.test.ts
+          symbol: declareHubBuses port slots across classes (#554) > declares one group per class, and leaves a class with one end on its own port
+    metadata:
+      created_at: 2026-12-13T03:52:26.716Z
+      updated_at: 2026-12-13T03:52:26.716Z
+      version: 1
+  timestamp: 2026-12-13T03:52:28.247Z
+  sequenceNumber: 2
+  origin:
+    by: agent
+    rule: project:testcasesketch
+#
+- type: add
+  elementId: testing.testcasesketch.orthogonal-layout-port-slots-across-edge-classes-554-is-deterministic-the-same-input-draws-the-same-85feb1fd
+  layerName: testing
+  after:
+    id: 26d5adb5-5e67-4599-8203-265f27ddf2b4
+    path: testing.testcasesketch.orthogonal-layout-port-slots-across-edge-classes-554-is-deterministic-the-same-input-draws-the-same-85feb1fd
+    spec_node_id: testing.testcasesketch
+    type: testcasesketch
+    layer_id: testing
+    name: "orthogonalLayout port slots across edge classes (#554) > is deterministic: the same input draws the same slots and groups"
+    attributes:
+      status: automated
+    source_reference:
+      provenance: extracted
+      locations:
+        - file: src/utils/__tests__/orthogonalLayout.test.ts
+          symbol: "orthogonalLayout port slots across edge classes (#554) > is deterministic: the same input draws the same slots and groups"
+    metadata:
+      created_at: 2026-12-13T03:52:26.716Z
+      updated_at: 2026-12-13T03:52:26.716Z
+      version: 1
+  timestamp: 2026-12-13T03:52:28.247Z
+  sequenceNumber: 3
+  origin:
+    by: agent
+    rule: project:testcasesketch
+#
+- type: add
+  elementId: testing.testcasesketch.orthogonal-layout-port-slots-across-edge-classes-554-keeps-tree-fan-and-route-ends-on-distinct-port-8832cec9
+  layerName: testing
+  after:
+    id: a64cbd3e-5409-4b12-a545-ed1cdbacaf28
+    path: testing.testcasesketch.orthogonal-layout-port-slots-across-edge-classes-554-keeps-tree-fan-and-route-ends-on-distinct-port-8832cec9
+    spec_node_id: testing.testcasesketch
+    type: testcasesketch
+    layer_id: testing
+    name: orthogonalLayout port slots across edge classes (#554) > keeps tree, fan and route ends on distinct port slots of a node side
+    attributes:
+      status: automated
+    source_reference:
+      provenance: extracted
+      locations:
+        - file: src/utils/__tests__/orthogonalLayout.test.ts
+          symbol: orthogonalLayout port slots across edge classes (#554) > keeps tree, fan and route ends on distinct port slots of a node side
+    metadata:
+      created_at: 2026-12-13T03:52:26.716Z
+      updated_at: 2026-12-13T03:52:26.716Z
+      version: 1
+  timestamp: 2026-12-13T03:52:28.247Z
+  sequenceNumber: 4
+  origin:
+    by: agent
+    rule: project:testcasesketch
+#
+- type: add
+  elementId: testing.testcasesketch.orthogonal-layout-port-slots-across-edge-classes-554-leaves-a-side-that-holds-one-class-exactly-as-1395c196
+  layerName: testing
+  after:
+    id: 6b546b09-4d4a-4093-8ccc-cb79e978b136
+    path: testing.testcasesketch.orthogonal-layout-port-slots-across-edge-classes-554-leaves-a-side-that-holds-one-class-exactly-as-1395c196
+    spec_node_id: testing.testcasesketch
+    type: testcasesketch
+    layer_id: testing
+    name: orthogonalLayout port slots across edge classes (#554) > leaves a side that holds one class exactly as one bus (declareHubBuses without classes)
+    attributes:
+      status: automated
+    source_reference:
+      provenance: extracted
+      locations:
+        - file: src/utils/__tests__/orthogonalLayout.test.ts
+          symbol: orthogonalLayout port slots across edge classes (#554) > leaves a side that holds one class exactly as one bus (declareHubBuses without classes)
+    metadata:
+      created_at: 2026-12-13T03:52:26.716Z
+      updated_at: 2026-12-13T03:52:26.716Z
+      version: 1
+  timestamp: 2026-12-13T03:52:28.247Z
+  sequenceNumber: 5
+  origin:
+    by: agent
+    rule: project:testcasesketch
+#
+- type: add
+  elementId: testing.testcasesketch.orthogonal-layout-port-slots-across-edge-classes-554-never-declares-one-bus-across-edge-classes-a-42ec08a8
+  layerName: testing
+  after:
+    id: 97aadc37-600d-4c04-8c88-8e947e96273d
+    path: testing.testcasesketch.orthogonal-layout-port-slots-across-edge-classes-554-never-declares-one-bus-across-edge-classes-a-42ec08a8
+    spec_node_id: testing.testcasesketch
+    type: testcasesketch
+    layer_id: testing
+    name: "orthogonalLayout port slots across edge classes (#554) > never declares one bus across edge classes: a crowded side gets a bus per class"
+    attributes:
+      status: automated
+    source_reference:
+      provenance: extracted
+      locations:
+        - file: src/utils/__tests__/orthogonalLayout.test.ts
+          symbol: "orthogonalLayout port slots across edge classes (#554) > never declares one bus across edge classes: a crowded side gets a bus per class"
+    metadata:
+      created_at: 2026-12-13T03:52:26.716Z
+      updated_at: 2026-12-13T03:52:26.716Z
+      version: 1
+  timestamp: 2026-12-13T03:52:28.247Z
+  sequenceNumber: 6
+  origin:
+    by: agent
+    rule: project:testcasesketch
+#
+- type: add
+  elementId: testing.testcasesketch.orthogonal-layout-port-slots-across-edge-classes-554-shares-no-slot-across-classes-on-random-page-93879e36
+  layerName: testing
+  after:
+    id: 880ebd1a-351d-4c7a-9d9a-a3290158f435
+    path: testing.testcasesketch.orthogonal-layout-port-slots-across-edge-classes-554-shares-no-slot-across-classes-on-random-page-93879e36
+    spec_node_id: testing.testcasesketch
+    type: testcasesketch
+    layer_id: testing
+    name: orthogonalLayout port slots across edge classes (#554) > shares no slot across classes on random page / view / route graphs, with and without wrapping or tree buses
+    attributes:
+      status: automated
+    source_reference:
+      provenance: extracted
+      locations:
+        - file: src/utils/__tests__/orthogonalLayout.test.ts
+          symbol: orthogonalLayout port slots across edge classes (#554) > shares no slot across classes on random page / view / route graphs, with and without wrapping or tree buses
+    metadata:
+      created_at: 2026-12-13T03:52:26.716Z
+      updated_at: 2026-12-13T03:52:26.716Z
+      version: 1
+  timestamp: 2026-12-13T03:52:28.247Z
+  sequenceNumber: 7
+  origin:
+    by: agent
+    rule: project:testcasesketch
+#
+- type: add
+  elementId: testing.testcasesketch.orthogonal-layout-port-slots-across-edge-classes-554-still-shares-one-port-within-a-class-on-a-64afddb6
+  layerName: testing
+  after:
+    id: 83f2fc77-d812-413e-81e1-92c1094414f2
+    path: testing.testcasesketch.orthogonal-layout-port-slots-across-edge-classes-554-still-shares-one-port-within-a-class-on-a-64afddb6
+    spec_node_id: testing.testcasesketch
+    type: testcasesketch
+    layer_id: testing
+    name: orthogonalLayout port slots across edge classes (#554) > still shares one port within a class on a crowded side (the bus is kept)
+    attributes:
+      status: automated
+    source_reference:
+      provenance: extracted
+      locations:
+        - file: src/utils/__tests__/orthogonalLayout.test.ts
+          symbol: orthogonalLayout port slots across edge classes (#554) > still shares one port within a class on a crowded side (the bus is kept)
+    metadata:
+      created_at: 2026-12-13T03:52:26.716Z
+      updated_at: 2026-12-13T03:52:26.716Z
+      version: 1
+  timestamp: 2026-12-13T03:52:28.247Z
+  sequenceNumber: 8
+  origin:
+    by: agent
+    rule: project:testcasesketch
+#
+- type: relationship-add
+  elementId: testing.testcasesketch.declare-hub-buses-port-slots-across-classes-554-declares-nothing-when-every-class-alone-is-a-single-fcd28c7e::tests::application.applicationfunction.orthogonal-hub-bus-declaration
+  layerName: testing
+  after:
+    source: testing.testcasesketch.declare-hub-buses-port-slots-across-classes-554-declares-nothing-when-every-class-alone-is-a-single-fcd28c7e
+    target: application.applicationfunction.orthogonal-hub-bus-declaration
+    predicate: tests
+    layer: testing
+    targetLayer: application
+    category: structural
+  timestamp: 2026-12-13T03:52:51.286Z
+  sequenceNumber: 9
+  origin:
+    by: agent
+    suggestedBy: edge:CALLS
+#
+- type: relationship-add
+  elementId: testing.testcasesketch.declare-hub-buses-port-slots-across-classes-554-declares-one-group-for-a-crowded-side-when-no-class-46f2550f::tests::application.applicationfunction.orthogonal-hub-bus-declaration
+  layerName: testing
+  after:
+    source: testing.testcasesketch.declare-hub-buses-port-slots-across-classes-554-declares-one-group-for-a-crowded-side-when-no-class-46f2550f
+    target: application.applicationfunction.orthogonal-hub-bus-declaration
+    predicate: tests
+    layer: testing
+    targetLayer: application
+    category: structural
+  timestamp: 2026-12-13T03:52:51.286Z
+  sequenceNumber: 10
+  origin:
+    by: agent
+    suggestedBy: edge:CALLS
+#
+- type: relationship-add
+  elementId: testing.testcasesketch.declare-hub-buses-port-slots-across-classes-554-declares-one-group-per-class-and-leaves-a-class-1c514265::tests::application.applicationfunction.orthogonal-hub-bus-declaration
+  layerName: testing
+  after:
+    source: testing.testcasesketch.declare-hub-buses-port-slots-across-classes-554-declares-one-group-per-class-and-leaves-a-class-1c514265
+    target: application.applicationfunction.orthogonal-hub-bus-declaration
+    predicate: tests
+    layer: testing
+    targetLayer: application
+    category: structural
+  timestamp: 2026-12-13T03:52:51.286Z
+  sequenceNumber: 11
+  origin:
+    by: agent
+    suggestedBy: edge:CALLS
+#
