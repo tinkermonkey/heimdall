@@ -1,0 +1,15 @@
+id: changeset-1797182552971-ndwsitsth
+name: close-model-gaps-pr-590
+description: |-
+  Model gaps found in the fresh DR review of heimdall PR #590 (#563). codebase_verify reports two `tests` links the code has and the model lacks: the #554 port-slot tests call `orthogonalLayout()` directly (src/utils/__tests__/orthogonalLayout.test.ts lines 957, 972), like their siblings already linked.
+
+  **In scope:** `tests` from `testing.testcasesketch.orthogonal-layout-port-slots-across-edge-classes-554-never-declares-one-bus-across-edge-classes-a-42ec08a8` and `...-still-shares-one-port-within-a-class-on-a-64afddb6` to `application.applicationfunction.orthogonal-layout-algorithm`.
+
+  **Done when:** codebase_verify's testing layer lists neither link as in_graph_only.
+created: 2026-12-13T17:22:32.989Z
+modified: 2026-12-13T22:44:42.759Z
+status: committed
+baseSnapshot: v2:sha256:a655856da956c79c1f25ff6c89a8a4d6ec61b3c3155476a21303ae2a727bf173
+origin:
+  kind: plan
+purpose: plan

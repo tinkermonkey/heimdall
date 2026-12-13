@@ -1923,6 +1923,12 @@
   predicate: realizes
   layer: application
   category: structural
+- source: application.applicationfunction.orthogonal-channel-edge-routing
+  target: motivation.requirement.orthogonal-routes-clear-nodes-and-other-routes-on-large-graphs
+  predicate: satisfies
+  layer: application
+  targetLayer: motivation
+  category: structural
 - source: application.applicationfunction.orthogonal-hub-bus-declaration
   target: application.dataobject.node-position-map
   predicate: accesses
@@ -2004,6 +2010,12 @@
   category: structural
 - source: application.applicationfunction.orthogonal-layout-algorithm
   target: motivation.requirement.orthogonal-pinned-re-layout-keeps-every-cell
+  predicate: satisfies
+  layer: application
+  targetLayer: motivation
+  category: structural
+- source: application.applicationfunction.orthogonal-layout-algorithm
+  target: motivation.requirement.orthogonal-routes-clear-nodes-and-other-routes-on-large-graphs
   predicate: satisfies
   layer: application
   targetLayer: motivation
@@ -3201,6 +3213,11 @@
   category: structural
 - source: motivation.requirement.orthogonal-pinned-re-layout-keeps-every-cell
   target: motivation.principle.deterministic-reproducible-layout-output
+  predicate: realizes
+  layer: motivation
+  category: structural
+- source: motivation.requirement.orthogonal-routes-clear-nodes-and-other-routes-on-large-graphs
+  target: motivation.goal.readable-layout-for-structurally-complex-graphs
   predicate: realizes
   layer: motivation
   category: structural
@@ -4924,7 +4941,19 @@
   layer: testing
   targetLayer: application
   category: structural
+- source: testing.testcasesketch.bus-branches-398-guesses-as-before-when-the-ends-are-short-or-missing-for-a-group
+  target: application.applicationfunction.bus-member-label-branches
+  predicate: tests
+  layer: testing
+  targetLayer: application
+  category: structural
 - source: testing.testcasesketch.bus-branches-398-ignores-a-group-of-one
+  target: application.applicationfunction.bus-member-label-branches
+  predicate: tests
+  layer: testing
+  targetLayer: application
+  category: structural
+- source: testing.testcasesketch.bus-branches-398-walks-a-member-that-leaves-its-hub-alone-on-a-side-of-its-own-from-its-far-end-8636b7ec
   target: application.applicationfunction.bus-member-label-branches
   predicate: tests
   layer: testing
@@ -8674,6 +8703,18 @@
   layer: testing
   targetLayer: application
   category: structural
+- source: testing.testcasesketch.keep-lattice-which-drawing-a-graph-the-lattice-could-not-route-in-full-keeps-563-keeps-the-one-with-2c9f532f
+  target: application.applicationfunction.orthogonal-layout-algorithm
+  predicate: tests
+  layer: testing
+  targetLayer: application
+  category: structural
+- source: testing.testcasesketch.keep-lattice-which-drawing-a-graph-the-lattice-could-not-route-in-full-keeps-563-on-a-tie-keeps-the-7ef53928
+  target: application.applicationfunction.orthogonal-layout-algorithm
+  predicate: tests
+  layer: testing
+  targetLayer: application
+  category: structural
 - source: testing.testcasesketch.lane-keyboard-navigation-crosses-lanes-to-the-nearest-linked-node-else-the-nearest-node-preferring-5bb4dd3f
   target: application.applicationservice.lane-layout
   predicate: tests
@@ -9639,6 +9680,60 @@
   layer: testing
   targetLayer: application
   category: structural
+- source: testing.testcasesketch.orthogonal-layout-channel-router-capacity-563-buses-a-hub-with-more-edges-than-ports-instead-of-6f33fb28
+  target: motivation.requirement.orthogonal-routes-clear-nodes-and-other-routes-on-large-graphs
+  predicate: satisfies
+  layer: testing
+  targetLayer: motivation
+  category: structural
+- source: testing.testcasesketch.orthogonal-layout-channel-router-capacity-563-buses-a-hub-with-more-edges-than-ports-instead-of-6f33fb28
+  target: application.applicationfunction.orthogonal-layout-algorithm
+  predicate: tests
+  layer: testing
+  targetLayer: application
+  category: structural
+- source: testing.testcasesketch.orthogonal-layout-channel-router-capacity-563-is-deterministic-with-buses-and-overflow-routes
+  target: motivation.requirement.layout-output-is-deterministic-for-a-given-input
+  predicate: satisfies
+  layer: testing
+  targetLayer: motivation
+  category: structural
+- source: testing.testcasesketch.orthogonal-layout-channel-router-capacity-563-is-deterministic-with-buses-and-overflow-routes
+  target: application.applicationfunction.orthogonal-layout-algorithm
+  predicate: tests
+  layer: testing
+  targetLayer: application
+  category: structural
+- source: testing.testcasesketch.orthogonal-layout-channel-router-capacity-563-keeps-a-channel-routing-that-routes-every-edge-as-it-9ff1e9fc
+  target: application.applicationfunction.orthogonal-layout-algorithm
+  predicate: tests
+  layer: testing
+  targetLayer: application
+  category: structural
+- source: testing.testcasesketch.orthogonal-layout-channel-router-capacity-563-keeps-routes-clear-of-nodes-on-48-x-20-cards-where-a-f63af102
+  target: motivation.requirement.orthogonal-routes-clear-nodes-and-other-routes-on-large-graphs
+  predicate: satisfies
+  layer: testing
+  targetLayer: motivation
+  category: structural
+- source: testing.testcasesketch.orthogonal-layout-channel-router-capacity-563-keeps-routes-clear-of-nodes-on-48-x-20-cards-where-a-f63af102
+  target: application.applicationfunction.orthogonal-layout-algorithm
+  predicate: tests
+  layer: testing
+  targetLayer: application
+  category: structural
+- source: testing.testcasesketch.orthogonal-layout-channel-router-capacity-563-routes-what-no-capacity-holds-around-the-nodes-never-1856ab2e
+  target: motivation.requirement.orthogonal-routes-clear-nodes-and-other-routes-on-large-graphs
+  predicate: satisfies
+  layer: testing
+  targetLayer: motivation
+  category: structural
+- source: testing.testcasesketch.orthogonal-layout-channel-router-capacity-563-routes-what-no-capacity-holds-around-the-nodes-never-1856ab2e
+  target: application.applicationfunction.orthogonal-layout-algorithm
+  predicate: tests
+  layer: testing
+  targetLayer: application
+  category: structural
 - source: testing.testcasesketch.orthogonal-layout-channel-router-graphs-the-lattice-router-cannot-route-gives-a-hub-more-edges-than-c8f2845b
   target: application.applicationfunction.orthogonal-layout-algorithm
   predicate: tests
@@ -9975,6 +10070,12 @@
   layer: testing
   targetLayer: application
   category: structural
+- source: testing.testcasesketch.orthogonal-layout-port-slots-across-edge-classes-554-never-declares-one-bus-across-edge-classes-a-42ec08a8
+  target: application.applicationfunction.orthogonal-layout-algorithm
+  predicate: tests
+  layer: testing
+  targetLayer: application
+  category: structural
 - source: testing.testcasesketch.orthogonal-layout-port-slots-across-edge-classes-554-shares-no-slot-across-classes-on-random-page-93879e36
   target: application.applicationfunction.orthogonal-layout-algorithm
   predicate: tests
@@ -9983,6 +10084,12 @@
   category: structural
 - source: testing.testcasesketch.orthogonal-layout-port-slots-across-edge-classes-554-still-shares-one-port-within-a-class-on-a-64afddb6
   target: application.applicationfunction.orthogonal-hub-bus-declaration
+  predicate: tests
+  layer: testing
+  targetLayer: application
+  category: structural
+- source: testing.testcasesketch.orthogonal-layout-port-slots-across-edge-classes-554-still-shares-one-port-within-a-class-on-a-64afddb6
+  target: application.applicationfunction.orthogonal-layout-algorithm
   predicate: tests
   layer: testing
   targetLayer: application
@@ -10517,6 +10624,24 @@
   category: structural
 - source: testing.testcasesketch.route-branch-map-with-width-by-weight-a-fork-takes-weight-off-the-trunk-a-join-gives-it-back-and-a-0e3ca7f8
   target: application.applicationfunction.branch-map-routing
+  predicate: tests
+  layer: testing
+  targetLayer: application
+  category: structural
+- source: testing.testcasesketch.route-channels-deferred-line-refinement-563-refines-a-routing-made-with-refine-false-to-exactly-the-bb6fd8c2
+  target: application.applicationfunction.orthogonal-channel-edge-routing
+  predicate: tests
+  layer: testing
+  targetLayer: application
+  category: structural
+- source: testing.testcasesketch.route-channels-hub-buses-and-overflow-routes-563-leaves-ends-past-a-sides-ports-unrouted-and-routes-a38fbe01
+  target: application.applicationfunction.orthogonal-channel-edge-routing
+  predicate: tests
+  layer: testing
+  targetLayer: application
+  category: structural
+- source: testing.testcasesketch.route-channels-hub-buses-and-overflow-routes-563-routes-every-edge-when-they-are-declared-one-bus-0d9f800f
+  target: application.applicationfunction.orthogonal-channel-edge-routing
   predicate: tests
   layer: testing
   targetLayer: application
@@ -11402,6 +11527,11 @@
   category: structural
 - source: testing.testcoveragemodel.heimdall-graph-layout-test-coverage
   target: testing.testcoveragetarget.organic-layout-browser
+  predicate: composes
+  layer: testing
+  category: structural
+- source: testing.testcoveragemodel.heimdall-graph-layout-test-coverage
+  target: testing.testcoveragetarget.orthogonal-channel-router
   predicate: composes
   layer: testing
   category: structural
@@ -20148,6 +20278,42 @@
   predicate: covers
   layer: testing
   targetLayer: ux
+  category: structural
+- source: testing.testcoveragetarget.orthogonal-channel-router
+  target: testing.testcasesketch.route-channels-deferred-line-refinement-563-refines-a-routing-made-with-refine-false-to-exactly-the-bb6fd8c2
+  predicate: composes
+  layer: testing
+  category: structural
+- source: testing.testcoveragetarget.orthogonal-channel-router
+  target: application.applicationservice.graph-layout-engine-service
+  predicate: covers
+  layer: testing
+  targetLayer: application
+  category: structural
+- source: testing.testcoveragetarget.orthogonal-layout-algorithm-and-routers
+  target: testing.testcasesketch.orthogonal-layout-channel-router-capacity-563-buses-a-hub-with-more-edges-than-ports-instead-of-6f33fb28
+  predicate: composes
+  layer: testing
+  category: structural
+- source: testing.testcoveragetarget.orthogonal-layout-algorithm-and-routers
+  target: testing.testcasesketch.orthogonal-layout-channel-router-capacity-563-is-deterministic-with-buses-and-overflow-routes
+  predicate: composes
+  layer: testing
+  category: structural
+- source: testing.testcoveragetarget.orthogonal-layout-algorithm-and-routers
+  target: testing.testcasesketch.orthogonal-layout-channel-router-capacity-563-keeps-a-channel-routing-that-routes-every-edge-as-it-9ff1e9fc
+  predicate: composes
+  layer: testing
+  category: structural
+- source: testing.testcoveragetarget.orthogonal-layout-algorithm-and-routers
+  target: testing.testcasesketch.orthogonal-layout-channel-router-capacity-563-keeps-routes-clear-of-nodes-on-48-x-20-cards-where-a-f63af102
+  predicate: composes
+  layer: testing
+  category: structural
+- source: testing.testcoveragetarget.orthogonal-layout-algorithm-and-routers
+  target: testing.testcasesketch.orthogonal-layout-channel-router-capacity-563-routes-what-no-capacity-holds-around-the-nodes-never-1856ab2e
+  predicate: composes
+  layer: testing
   category: structural
 - source: testing.testcoveragetarget.orthogonal-layout-algorithm-and-routers
   target: testing.testcasesketch.orthogonal-layout-channel-router-graphs-the-lattice-router-cannot-route-gives-a-hub-more-edges-than-c8f2845b

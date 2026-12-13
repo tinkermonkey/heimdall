@@ -1,0 +1,97 @@
+{
+  "version": 1,
+  "changesetId": "changeset-1797182425828-zj2wz7xpb",
+  "changesetName": "review-extract-590",
+  "gitHead": "e0dcb2a53e5f93e8d44c86af45cf420e855c77ca",
+  "since": "ddad5fc",
+  "layers": null,
+  "writtenAt": "2026-12-13T17:20:43.423Z",
+  "staged": [
+    {
+      "id": "testing.testcasesketch.bus-branches-398-walks-a-member-that-leaves-its-hub-alone-on-a-side-of-its-own-from-its-far-end-8636b7ec",
+      "file": "src/utils/__tests__/orthogonalBus.test.ts",
+      "symbol": "busBranches (#398) > walks a member that leaves its hub alone, on a side of its own, from its far end when given the ends (#563)",
+      "name": "busBranches (#398) > walks a member that leaves its hub alone, on a side of its own, from its far end when given the ends (#563)",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.route-channels-deferred-line-refinement-563-refines-a-routing-made-with-refine-false-to-exactly-the-bb6fd8c2",
+      "file": "src/utils/__tests__/orthogonalChannelRouter.test.ts",
+      "symbol": "routeChannels deferred line refinement (#563) > refines a routing made with refine: false to exactly the routing refined at once",
+      "name": "routeChannels deferred line refinement (#563) > refines a routing made with refine: false to exactly the routing refined at once",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.orthogonal-layout-channel-router-capacity-563-buses-a-hub-with-more-edges-than-ports-instead-of-6f33fb28",
+      "file": "src/utils/__tests__/orthogonalLayout.test.ts",
+      "symbol": "orthogonalLayout channel router capacity (#563) > buses a hub with more edges than ports instead of drawing them through the leaves, hub as source or target",
+      "name": "orthogonalLayout channel router capacity (#563) > buses a hub with more edges than ports instead of drawing them through the leaves, hub as source or target",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.orthogonal-layout-channel-router-capacity-563-is-deterministic-with-buses-and-overflow-routes",
+      "file": "src/utils/__tests__/orthogonalLayout.test.ts",
+      "symbol": "orthogonalLayout channel router capacity (#563) > is deterministic with buses and overflow routes",
+      "name": "orthogonalLayout channel router capacity (#563) > is deterministic with buses and overflow routes",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.orthogonal-layout-channel-router-capacity-563-keeps-a-channel-routing-that-routes-every-edge-as-it-9ff1e9fc",
+      "file": "src/utils/__tests__/orthogonalLayout.test.ts",
+      "symbol": "orthogonalLayout channel router capacity (#563) > keeps a channel routing that routes every edge as it was: no bus declared",
+      "name": "orthogonalLayout channel router capacity (#563) > keeps a channel routing that routes every edge as it was: no bus declared",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.orthogonal-layout-channel-router-capacity-563-keeps-routes-clear-of-nodes-on-48-x-20-cards-where-a-f63af102",
+      "file": "src/utils/__tests__/orthogonalLayout.test.ts",
+      "symbol": "orthogonalLayout channel router capacity (#563) > keeps routes clear of nodes on 48 x 20 cards, where a hub has 12 ports",
+      "name": "orthogonalLayout channel router capacity (#563) > keeps routes clear of nodes on 48 x 20 cards, where a hub has 12 ports",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.orthogonal-layout-channel-router-capacity-563-routes-what-no-capacity-holds-around-the-nodes-never-1856ab2e",
+      "file": "src/utils/__tests__/orthogonalLayout.test.ts",
+      "symbol": "orthogonalLayout channel router capacity (#563) > routes what no capacity holds around the nodes, never through them (hubBuses: false)",
+      "name": "orthogonalLayout channel router capacity (#563) > routes what no capacity holds around the nodes, never through them (hubBuses: false)",
+      "origin": {
+        "by": "agent"
+      }
+    }
+  ],
+  "updated": [],
+  "candidateDeletes": [
+    "testing.testcasesketch.orthogonal-layout-channel-router-graphs-the-lattice-router-cannot-route-survives-a-one-node-drag-db1bbe53"
+  ],
+  "suggestedLinks": [
+    "application.applicationfunction.layered-graph-index-construction::accesses::data-model.schemadefinition.graph-edge-data-shape",
+    "application.applicationfunction.layered-graph-index-construction::accesses::data-model.schemadefinition.graph-node-data",
+    "application.applicationfunction.orthogonal-layout-algorithm::accesses::data-model.schemadefinition.layout-node",
+    "application.applicationfunction.orthogonal-layout-algorithm::depends-on::application.applicationfunction.structural-forest-construction",
+    "application.applicationservice.orthogonal-layout::serves::application.applicationfunction.orthogonal-layout-algorithm",
+    "testing.testcasesketch.bus-branches-398-walks-a-member-that-leaves-its-hub-alone-on-a-side-of-its-own-from-its-far-end-8636b7ec::tests::application.applicationfunction.bus-member-label-branches",
+    "testing.testcasesketch.orthogonal-layout-channel-router-capacity-563-buses-a-hub-with-more-edges-than-ports-instead-of-6f33fb28::tests::application.applicationfunction.orthogonal-layout-algorithm",
+    "testing.testcasesketch.orthogonal-layout-channel-router-capacity-563-is-deterministic-with-buses-and-overflow-routes::tests::application.applicationfunction.orthogonal-layout-algorithm",
+    "testing.testcasesketch.orthogonal-layout-channel-router-capacity-563-keeps-a-channel-routing-that-routes-every-edge-as-it-9ff1e9fc::tests::application.applicationfunction.orthogonal-layout-algorithm",
+    "testing.testcasesketch.orthogonal-layout-channel-router-capacity-563-keeps-routes-clear-of-nodes-on-48-x-20-cards-where-a-f63af102::tests::application.applicationfunction.orthogonal-layout-algorithm",
+    "testing.testcasesketch.orthogonal-layout-channel-router-capacity-563-routes-what-no-capacity-holds-around-the-nodes-never-1856ab2e::tests::application.applicationfunction.orthogonal-layout-algorithm",
+    "testing.testcasesketch.orthogonal-layout-port-slots-across-edge-classes-554-never-declares-one-bus-across-edge-classes-a-42ec08a8::tests::application.applicationfunction.orthogonal-layout-algorithm",
+    "testing.testcasesketch.orthogonal-layout-port-slots-across-edge-classes-554-still-shares-one-port-within-a-class-on-a-64afddb6::tests::application.applicationfunction.orthogonal-layout-algorithm",
+    "testing.testcasesketch.route-channels-deferred-line-refinement-563-refines-a-routing-made-with-refine-false-to-exactly-the-bb6fd8c2::tests::application.applicationfunction.orthogonal-channel-edge-routing"
+  ],
+  "suggestedDeletes": [
+    "testing.testcasesketch.orthogonal-layout-channel-router-graphs-the-lattice-router-cannot-route-survives-a-one-node-drag-db1bbe53"
+  ]
+}
