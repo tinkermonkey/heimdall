@@ -641,6 +641,59 @@ describe('orthogonalLayout pinned re-layout on its own output (#588)', () => {
     expect(boxOverlaps(nodes, r.positions)).toBe(0)
     holdsAround(first, r, 'n003', 'n000')
   }, 60_000)
+  // A lattice drawing is on the lattice at any offset: moved as a whole, or drawn around one pin a
+  // caller placed and then pinned at that output (GraphCanvas's next re-layout). Read at offset 0 only,
+  // it went to the channel router and, on larger graphs, most nodes moved (review of #591).
+  it('keeps a lattice layout on the lattice when it is pinned at an offset', () => {
+    for (const [n, extra, seed] of [[40, 10, 2], [50, 15, 3]] as const) {
+      const { nodes, edges } = hubGraph(n, extra, seed)
+      const first = orthogonalLayout(nodes, edges)
+      expect(first.stats.router).toBe('lattice')
+      for (const off of [37.25, -61, 500.5]) {
+        const r = orthogonalLayout(nodes.map(nd => { const p = first.positions.get(nd.id)!; return { ...nd, x: p.x + off, y: p.y + off, pinned: true } }), edges)
+        expect(r.stats.router).toBe('lattice')
+        expect(r.stats.anchorGrid).toBe('lattice')
+        for (const [id, p] of first.positions) {
+          expect(r.positions.get(id)!.x).toBeCloseTo(p.x + off, 6)
+          expect(r.positions.get(id)!.y).toBeCloseTo(p.y + off, 6)
+        }
+      }
+      const one = orthogonalLayout(nodes.map((nd, i) => (i === 3 ? { ...nd, x: 1234.5, y: 77, pinned: true } : nd)), edges)
+      const again = orthogonalLayout(nodes.map(nd => ({ ...nd, ...one.positions.get(nd.id)!, pinned: true })), edges)
+      expect(again.stats.router).toBe(one.stats.router)
+      expect(again.positions).toEqual(one.positions)
+      expect(again.routes).toEqual(one.routes)
+    }
+  }, 60_000)
+
+  // scope 'sketch' places pins through the sketch path, which ordered a contested cell's pins by id
+  // alone: the first node by id dropped onto the held pin's cell took it (review of #591).
+  it('keeps the held pin\'s cell under scope \'sketch\' when the first node by id is dropped onto it', () => {
+    const { nodes, edges } = rowOfHubs(138, 30)
+    const first = orthogonalLayout(nodes, edges)
+    const onto = first.positions.get('h0')!
+    const r = orthogonalLayout(nodes.map(nd => ({ ...nd, ...first.positions.get(nd.id)!, pinned: true, ...(nd.id === 'R' ? { x: onto.x + 30, y: onto.y + 10 } : {}) })), edges, { scope: 'sketch' })
+    expect(boxOverlaps(nodes, r.positions)).toBe(0)
+    holdsAround(first, r, 'R', 'h0')
+    expect(r.stats.heldPin).toBe('h0')
+  }, 60_000)
+
+  it('reports the grid anchored input was read on and the held pin', () => {
+    const { nodes, edges } = rowOfHubs(138, 30)
+    const first = orthogonalLayout(nodes, edges)
+    expect(first.stats.anchorGrid).toBeUndefined()
+    expect(first.stats.heldPin).toBeUndefined()
+    const pinnedAt = (res: typeof first) => nodes.map(nd => ({ ...nd, ...res.positions.get(nd.id)!, pinned: true }))
+    const again = orthogonalLayout(pinnedAt(first), edges)
+    expect([again.stats.anchorGrid, again.stats.heldPin]).toEqual(['cold', 'R'])
+    const fed = pinnedAt(first)
+    fed[10] = { ...fed[10], x: fed[10].x + 140, y: fed[10].y + 60 }
+    const dragged = orthogonalLayout(fed, edges)
+    // The drag's output sits on the grid it drew, not the cold one.
+    expect(orthogonalLayout(pinnedAt(dragged), edges).stats.anchorGrid).toBe('own')
+    const scattered = orthogonalLayout(nodes.map((nd, i) => ({ ...nd, x: (i * 7919) % 3001, y: (i * 104729) % 1999, pinned: true })), edges)
+    expect(scattered.stats.anchorGrid).toBe('uniform')
+  }, 60_000)
 })
 
 describe('orthogonalLayout golden output', () => {
