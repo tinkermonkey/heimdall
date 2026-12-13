@@ -1152,7 +1152,7 @@ ux.librarycomponent.filter-bar:
   type: librarycomponent
   layer_id: ux
   name: FilterBar
-  description: Search input with optional inline controls, a "Showing X of Y" caption, and a row of removable filter chips.
+  description: Search input with optional inline controls, a "Showing X of Y" caption, and a row of removable filter chips. The search input takes its accessible name from searchAriaLabel (default "Search"); other props land on the root div.
   attributes:
     type: input
     category: heimdall-page-patterns

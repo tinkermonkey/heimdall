@@ -143,6 +143,7 @@ export function FilterBarShowcase() {
           <PropRow name="onFilterRemove" type="(id: string) => void" description="Called when a chip's × is clicked" />
           <PropRow name="onClearAll" type="() => void" description="Called when 'Clear all' is clicked (visible when chips exist); also resets the search input when uncontrolled" />
           <PropRow name="searchPlaceholder" type="string" def="'Search...'" description="Placeholder text for the search field" />
+          <PropRow name="searchAriaLabel" type="string" def="'Search'" description="Accessible name of the search input; aria-label and other remaining props go to the root div" />
           <PropRow name="showingCount" type="number" description="Shown-item count for the 'Showing X of Y' caption (requires totalCount)" />
           <PropRow name="totalCount" type="number" description="Total-item count for the caption (requires showingCount)" />
           <PropRow name="children" type="ReactNode" description="Optional inline controls like SegmentedControl or FilterDropdown" />

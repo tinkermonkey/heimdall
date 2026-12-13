@@ -31727,3 +31727,23 @@ testing.testcasesketch.orthogonal-layout-port-slots-across-edge-classes-554-stil
     created_at: 2026-12-13T03:53:23.312Z
     updated_at: 2026-12-13T03:53:23.312Z
     version: 1
+testing.testcasesketch.filter-bar-names-the-search-input-from-search-aria-label:
+  id: 1f1bb97c-a42f-47f3-9e81-782b70db22c4
+  path: testing.testcasesketch.filter-bar-names-the-search-input-from-search-aria-label
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: FilterBar > names the search input from searchAriaLabel
+  description: The search input is named Search by default and by searchAriaLabel when given; aria-label and other props still go to the root div, not the input.
+  attributes:
+    status: automated
+    implementationFormat: automated
+  source_reference:
+    provenance: manual
+    locations:
+      - file: src/components/__tests__/FilterBar.test.ts
+        symbol: FilterBar > names the search input from searchAriaLabel
+  metadata:
+    created_at: 2026-12-13T13:55:42.041Z
+    updated_at: 2026-12-13T13:55:42.041Z
+    version: 1

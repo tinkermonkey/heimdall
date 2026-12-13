@@ -1,0 +1,15 @@
+id: changeset-1797169956372-tqlgnbozu
+name: filterbar-search-label
+description: |-
+  Plan for #561: FilterBar names its search input.
+
+  FilterBar hard-codes aria-label="Search" on its input, and an aria-label passed as a prop lands on the wrapper div, which has no role. Add a searchAriaLabel prop (default "Search") applied to the input; every other prop keeps landing on the wrapper. Export nothing new beyond the existing FilterBarProps; add a unit test (src/components/__tests__/FilterBar.test.ts), update the heimdall-page-patterns skill and the CHANGELOG (minor: new prop).
+
+  **Done when** the input carries searchAriaLabel, a test proves the default, the override and that aria-label still goes to the wrapper, and the model's FilterBar description and a test sketch say so. Also mirrors the Heimdall House milestones into product.milestone (house-projects:dr-milestones).
+created: 2026-12-13T13:52:36.400Z
+modified: 2026-12-13T13:56:01.319Z
+status: committed
+baseSnapshot: v2:sha256:99d633bdd235f131a7d494f759ea02b3cc23f39f54f8df989780a6390336f416
+origin:
+  kind: cli
+purpose: plan
