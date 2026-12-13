@@ -463,6 +463,239 @@ describe('orthogonalLayout channel router (graphs the lattice router cannot rout
   }, 30_000)
 })
 
+describe('orthogonalLayout pinned re-layout on its own output (#588)', () => {
+  // #588's graph: a root over a row of 5 hubs, 20 leaves each, and every third leaf also linked from
+  // the hub before it. 106 nodes and 133 edges: under the lattice router's bound, but the lattice
+  // falls back, so the channel router draws it, on a rectilinear grid.
+  function rowOfHubs(w: number, h: number): { nodes: LayoutNode[]; edges: OrthogonalLayoutEdge[] } {
+    const ids = ['R'], edges: OrthogonalLayoutEdge[] = []
+    for (let i = 0; i < 5; i++) { ids.push(`h${i}`); edges.push({ source: 'R', target: `h${i}`, structural: true }) }
+    for (let i = 0; i < 5; i++) for (let j = 0; j < 20; j++) { ids.push(`h${i}l${j}`); edges.push({ source: `h${i}`, target: `h${i}l${j}`, structural: true }) }
+    for (let i = 0; i < 4; i++) for (let j = 0; j < 20; j += 3) edges.push({ source: `h${i}`, target: `h${i + 1}l${j}` })
+    return { nodes: nodesOf(ids, w, h), edges }
+  }
+  const sizes = [[48, 20], [138, 30]] as const
+
+  it('keeps every node of a channel-routed graph under 150 edges, at 48 x 20 and 138 x 30', () => {
+    for (const [w, h] of sizes) {
+      const { nodes, edges } = rowOfHubs(w, h)
+      expect(edges.length).toBe(133)
+      const first = orthogonalLayout(nodes, edges)
+      expect(first.stats.router).toBe('channel')
+      // GraphCanvas pins every node it has coordinates for on any re-layout.
+      const again = orthogonalLayout(nodes.map(nd => ({ ...nd, ...first.positions.get(nd.id)!, pinned: true })), edges)
+      for (const [id, p] of first.positions) expect(again.positions.get(id)).toEqual(p)
+      expect(again.grid).toEqual(first.grid)
+      expect(again.routes).toEqual(first.routes)
+    }
+  }, 30_000)
+
+  it('holds every other pin through a one-node drag, moving pins only away from the held pin', () => {
+    for (const [w, h] of sizes) {
+      const { nodes, edges } = rowOfHubs(w, h)
+      const first = orthogonalLayout(nodes, edges)
+      const cellOf = (res: typeof first, id: string) => { const p = res.positions.get(id)!; return [res.grid.x.indexOf(p.x), res.grid.y.indexOf(p.y)].join() }
+      // The first node by id dragged (the held pin moves to the next), a drag inside the grid, one far
+      // off it, and a short drag of the last leaf: four pinned runs per size, to keep CI time down.
+      for (const [k, dx, dy] of [[0, 140, 60], [10, 140, 60], [10, -300, 157], [105, 37, 23]] as const) {
+        // The pin held exactly: the first pinned node by id that sits on the grid the others share,
+        // 'R' ('R' sorts before 'h...'), or 'h0' when 'R' is the one dragged off it.
+        const heldId = k === 0 ? 'h0' : 'R', held = first.positions.get(heldId)!
+        const fed = nodes.map(nd => ({ ...nd, ...first.positions.get(nd.id)!, pinned: true }))
+        fed[k] = { ...fed[k], x: fed[k].x + dx, y: fed[k].y + dy }
+        const r = orthogonalLayout(fed, edges)
+        expect(boxOverlaps(nodes, r.positions)).toBe(0)
+        expect(r.positions.get(heldId)).toEqual(held)
+        const others = nodes.filter(nd => nd.id !== fed[k].id)
+        // At most the node whose cell the dragged one landed on changes cell; a node that did not move kept its cell.
+        const unmoved = (id: string) => { const a = first.positions.get(id)!, b = r.positions.get(id)!; return a.x === b.x && a.y === b.y }
+        const displaced = others.filter(nd => !unmoved(nd.id) && cellOf(r, nd.id) !== cellOf(first, nd.id))
+        expect(displaced.length).toBeLessThanOrEqual(1)
+        // Every pin that kept its cell moves, if at all, away from the held pin.
+        for (const nd of others) if (!displaced.includes(nd)) for (const axis of ['x', 'y'] as const) {
+          const at = first.positions.get(nd.id)![axis], shift = r.positions.get(nd.id)![axis] - at
+          if (at > held[axis]) expect(shift).toBeGreaterThanOrEqual(0)
+          if (at < held[axis]) expect(shift).toBeLessThanOrEqual(0)
+        }
+      }
+    }
+  }, 60_000)
+
+  // GraphCanvas re-pins at each drag's output: a drag starts from the grid the last one drew, which
+  // the cold layout's grid no longer fits (review of the #588 prototype).
+  it('holds every other pin through a chain of drags, each pinned at the last one\'s output', () => {
+    const { nodes, edges } = rowOfHubs(138, 30)
+    let prev = orthogonalLayout(nodes, edges)
+    const cellOf = (res: typeof prev, id: string) => { const p = res.positions.get(id)!; return [res.grid.x.indexOf(p.x), res.grid.y.indexOf(p.y)].join() }
+    for (const [k, dx, dy] of [[10, 140, 60], [40, -200, 90], [25, 60, -130]] as const) {
+      const pin = nodes.map(nd => ({ ...nd, ...prev.positions.get(nd.id)!, pinned: true }))
+      // Pinned where the last drag left it, nothing moves.
+      const still = orthogonalLayout(pin, edges)
+      for (const [id, p] of prev.positions) expect(still.positions.get(id)).toEqual(p)
+      pin[k] = { ...pin[k], x: pin[k].x + dx, y: pin[k].y + dy }
+      const r = orthogonalLayout(pin, edges)
+      expect(boxOverlaps(nodes, r.positions)).toBe(0)
+      expect(r.positions.get('R')).toEqual(prev.positions.get('R'))
+      const moved = nodes.filter(nd => nd.id !== pin[k].id && cellOf(r, nd.id) !== cellOf(prev, nd.id) && (r.positions.get(nd.id)!.x !== prev.positions.get(nd.id)!.x || r.positions.get(nd.id)!.y !== prev.positions.get(nd.id)!.y))
+      expect(moved.length).toBeLessThanOrEqual(1)
+      prev = r
+    }
+  }, 120_000)
+
+  // Offsets past half a row gap too (a node's nearest line is then not its own), on #588's graph and
+  // on a star whose hub and one leaf sit in rows of their own.
+  it('keeps every node when the pinned layout is moved as a whole, by any offset', () => {
+    const star = ['c', ...Array.from({ length: 30 }, (_, i) => `l${String(i).padStart(3, '0')}`)]
+    for (const { nodes, edges } of [rowOfHubs(48, 20), { nodes: nodesOf(star, 138, 30), edges: star.slice(1).map(t => ({ source: 'c', target: t })) }]) {
+      const first = orthogonalLayout(nodes, edges)
+      for (const off of [0.5001, 37.25, -61.5, 1000.5, -250_000]) {
+        const r = orthogonalLayout(nodes.map(nd => { const p = first.positions.get(nd.id)!; return { ...nd, x: p.x + off, y: p.y + off, pinned: true } }), edges)
+        for (const [id, p] of first.positions) {
+          const q = r.positions.get(id)!
+          expect(q.x).toBeCloseTo(p.x + off, 6)
+          expect(q.y).toBeCloseTo(p.y + off, 6)
+        }
+      }
+    }
+  }, 60_000)
+
+  // A pin dropped on another's cell takes the free cell nearest where it was dropped (here its own
+  // cell, just vacated, 122 px off), not the first free cell by column and row (the hub row above).
+  it('puts a pin dropped on an occupied cell in the free cell nearest the drop', () => {
+    const { nodes, edges } = rowOfHubs(138, 30)
+    const first = orthogonalLayout(nodes, edges)
+    const k = nodes.findIndex(nd => nd.id === 'h2l5'), onto = first.positions.get('h2l4')!
+    const fed = nodes.map(nd => ({ ...nd, ...first.positions.get(nd.id)!, pinned: true }))
+    fed[k] = { ...fed[k], x: onto.x + 100, y: onto.y }
+    const r = orthogonalLayout(fed, edges)
+    expect(r.positions.get('h2l4')).toEqual(first.positions.get('h2l4'))
+    expect(r.positions.get('h2l5')).toEqual(first.positions.get('h2l5'))
+  }, 60_000)
+
+  // The other pins keep their cells: the order of the rows and columns they sit in (a row or column
+  // only the dragged node sat in may go), and move only away from the held pin.
+  function holdsAround(first: ReturnType<typeof orthogonalLayout>, r: ReturnType<typeof orthogonalLayout>, dragged: string, heldId: string) {
+    const held = first.positions.get(heldId)!
+    expect(r.positions.get(heldId)).toEqual(held)
+    const others = [...first.positions.keys()].filter(id => id !== dragged)
+    for (const axis of ['x', 'y'] as const) {
+      const rank = (res: typeof first) => { const lines = [...new Set(others.map(id => res.positions.get(id)![axis]))].sort((a, b) => a - b); return (id: string) => lines.indexOf(res.positions.get(id)![axis]) }
+      const before = rank(first), after = rank(r)
+      for (const id of others) {
+        expect(after(id)).toBe(before(id))
+        const at = first.positions.get(id)![axis], shift = r.positions.get(id)![axis] - at
+        if (at > held[axis]) expect(shift).toBeGreaterThanOrEqual(0)
+        if (at < held[axis]) expect(shift).toBeLessThanOrEqual(0)
+      }
+    }
+  }
+
+  // The first node by id dropped off the grid onto the held pin's cell: the held pin keeps it and the
+  // dropped node takes another (review of the #588 fix: in id order the held pin gave way, and every
+  // node slid with it).
+  it('keeps the held pin\'s cell when the first node by id is dropped onto it', () => {
+    for (const [w, h] of sizes) {
+      const { nodes, edges } = rowOfHubs(w, h)
+      const first = orthogonalLayout(nodes, edges)
+      const onto = first.positions.get('h0')!
+      const r = orthogonalLayout(nodes.map(nd => ({ ...nd, ...first.positions.get(nd.id)!, pinned: true, ...(nd.id === 'R' ? { x: onto.x + 30, y: onto.y + 10 } : {}) })), edges)
+      expect(boxOverlaps(nodes, r.positions)).toBe(0)
+      holdsAround(first, r, 'R', 'h0')
+    }
+  }, 60_000)
+
+  // A channel-routed layout whose nodes are nearly all one row shares one offset from the base
+  // lattice's lines too; it is not on the lattice, and keeps every node.
+  it('keeps every node of a channel-routed star pinned at its own output', () => {
+    const ids = ['c', ...Array.from({ length: 30 }, (_, i) => `l${String(i).padStart(3, '0')}`)]
+    const nodes = nodesOf(ids, 138, 30), edges = ids.slice(1).map(t => ({ source: 'c', target: t }))
+    const first = orthogonalLayout(nodes, edges)
+    expect(first.stats.router).toBe('channel')
+    const again = orthogonalLayout(nodes.map(nd => ({ ...nd, ...first.positions.get(nd.id)!, pinned: true })), edges)
+    for (const [id, p] of first.positions) expect(again.positions.get(id)).toEqual(p)
+  }, 30_000)
+
+  // A lattice-routed graph (62 nodes, 95 edges) whose drag leaves cells the lattice cannot route: the
+  // channel router draws it at the lattice's own lines and the pins hold, where it used to widen a
+  // uniform pitch under every node (59 of 61 pins changed cell).
+  it('holds every other pin when a drag leaves a lattice layout the lattice cannot route', () => {
+    let x = (21 * 7919) >>> 0
+    const rnd = () => { x = (Math.imul(x, 1664525) + 1013904223) >>> 0; return x / 2 ** 32 }
+    const n = 15 + Math.floor(rnd() * 70), extra = Math.floor(rnd() * n * (rnd() < 0.3 ? 2.5 : 0.8))
+    x = 21 >>> 0
+    const ids = Array.from({ length: n }, (_, i) => `n${String(i).padStart(3, '0')}`)
+    const edges: OrthogonalLayoutEdge[] = ids.slice(1).map((id, i) => ({ source: ids[Math.floor(rnd() * (i + 1) * rnd())], target: id }))
+    const seen = new Set(edges.map(e => `${e.source}|${e.target}`))
+    while (edges.length < n - 1 + extra) {
+      const a = ids[Math.floor(rnd() * rnd() * n)], b = ids[Math.floor(rnd() * n)]
+      if (a === b || seen.has(`${a}|${b}`) || seen.has(`${b}|${a}`)) continue
+      seen.add(`${a}|${b}`); edges.push({ source: a, target: b })
+    }
+    expect([n, edges.length]).toEqual([62, 95])
+    const nodes = nodesOf(ids, 138, 30)
+    const first = orthogonalLayout(nodes, edges)
+    expect(first.stats.router).toBe('lattice')
+    const at = first.positions.get('n003')!
+    const r = orthogonalLayout(nodes.map(nd => ({ ...nd, ...first.positions.get(nd.id)!, pinned: true, ...(nd.id === 'n003' ? { x: at.x - 103, y: at.y + 277 } : {}) })), edges)
+    expect(r.stats.router).toBe('channel')
+    expect(boxOverlaps(nodes, r.positions)).toBe(0)
+    holdsAround(first, r, 'n003', 'n000')
+  }, 60_000)
+  // A lattice drawing is on the lattice at any offset: moved as a whole, or drawn around one pin a
+  // caller placed and then pinned at that output (GraphCanvas's next re-layout). Read at offset 0 only,
+  // it went to the channel router and, on larger graphs, most nodes moved (review of #591).
+  it('keeps a lattice layout on the lattice when it is pinned at an offset', () => {
+    for (const [n, extra, seed] of [[40, 10, 2], [50, 15, 3]] as const) {
+      const { nodes, edges } = hubGraph(n, extra, seed)
+      const first = orthogonalLayout(nodes, edges)
+      expect(first.stats.router).toBe('lattice')
+      for (const off of [37.25, -61, 500.5]) {
+        const r = orthogonalLayout(nodes.map(nd => { const p = first.positions.get(nd.id)!; return { ...nd, x: p.x + off, y: p.y + off, pinned: true } }), edges)
+        expect(r.stats.router).toBe('lattice')
+        expect(r.stats.anchorGrid).toBe('lattice')
+        for (const [id, p] of first.positions) {
+          expect(r.positions.get(id)!.x).toBeCloseTo(p.x + off, 6)
+          expect(r.positions.get(id)!.y).toBeCloseTo(p.y + off, 6)
+        }
+      }
+      const one = orthogonalLayout(nodes.map((nd, i) => (i === 3 ? { ...nd, x: 1234.5, y: 77, pinned: true } : nd)), edges)
+      const again = orthogonalLayout(nodes.map(nd => ({ ...nd, ...one.positions.get(nd.id)!, pinned: true })), edges)
+      expect(again.stats.router).toBe(one.stats.router)
+      expect(again.positions).toEqual(one.positions)
+      expect(again.routes).toEqual(one.routes)
+    }
+  }, 60_000)
+
+  // scope 'sketch' places pins through the sketch path, which ordered a contested cell's pins by id
+  // alone: the first node by id dropped onto the held pin's cell took it (review of #591).
+  it('keeps the held pin\'s cell under scope \'sketch\' when the first node by id is dropped onto it', () => {
+    const { nodes, edges } = rowOfHubs(138, 30)
+    const first = orthogonalLayout(nodes, edges)
+    const onto = first.positions.get('h0')!
+    const r = orthogonalLayout(nodes.map(nd => ({ ...nd, ...first.positions.get(nd.id)!, pinned: true, ...(nd.id === 'R' ? { x: onto.x + 30, y: onto.y + 10 } : {}) })), edges, { scope: 'sketch' })
+    expect(boxOverlaps(nodes, r.positions)).toBe(0)
+    holdsAround(first, r, 'R', 'h0')
+    expect(r.stats.heldPin).toBe('h0')
+  }, 60_000)
+
+  it('reports the grid anchored input was read on and the held pin', () => {
+    const { nodes, edges } = rowOfHubs(138, 30)
+    const first = orthogonalLayout(nodes, edges)
+    expect(first.stats.anchorGrid).toBeUndefined()
+    expect(first.stats.heldPin).toBeUndefined()
+    const pinnedAt = (res: typeof first) => nodes.map(nd => ({ ...nd, ...res.positions.get(nd.id)!, pinned: true }))
+    const again = orthogonalLayout(pinnedAt(first), edges)
+    expect([again.stats.anchorGrid, again.stats.heldPin]).toEqual(['cold', 'R'])
+    const fed = pinnedAt(first)
+    fed[10] = { ...fed[10], x: fed[10].x + 140, y: fed[10].y + 60 }
+    const dragged = orthogonalLayout(fed, edges)
+    // The drag's output sits on the grid it drew, not the cold one.
+    expect(orthogonalLayout(pinnedAt(dragged), edges).stats.anchorGrid).toBe('own')
+    const scattered = orthogonalLayout(nodes.map((nd, i) => ({ ...nd, x: (i * 7919) % 3001, y: (i * 104729) % 1999, pinned: true })), edges)
+    expect(scattered.stats.anchorGrid).toBe('uniform')
+  }, 60_000)
+})
+
 describe('orthogonalLayout golden output', () => {
   // FNV-1a over the serialized positions and routes: any change to placement or routing changes
   // it. The first three are main's layered output before the speed-ups (80ba9ed), with the grid

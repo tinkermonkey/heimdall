@@ -1,0 +1,91 @@
+{
+  "version": 1,
+  "changesetId": "changeset-1797186958758-cxcle6id1",
+  "changesetName": "pinned-drags-hold-588-as-built",
+  "gitHead": "5d0b72ab743fcf00ca1f8c8d5c166c5b3c9b7fd1",
+  "since": "ddad5fc",
+  "layers": null,
+  "writtenAt": "2026-12-13T20:17:20.739Z",
+  "staged": [
+    {
+      "id": "testing.testcasesketch.orthogonal-layout-pinned-re-layout-on-its-own-output-588-holds-every-other-pin-through-a-one-node-c5b349ce",
+      "file": "src/utils/__tests__/orthogonalLayout.test.ts",
+      "symbol": "orthogonalLayout pinned re-layout on its own output (#588) > holds every other pin through a one-node drag, moving pins only away from the held pin",
+      "name": "orthogonalLayout pinned re-layout on its own output (#588) > holds every other pin through a one-node drag, moving pins only away from the held pin",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.orthogonal-layout-pinned-re-layout-on-its-own-output-588-keeps-every-node-of-a-channel-routed-graph-d20f7556",
+      "file": "src/utils/__tests__/orthogonalLayout.test.ts",
+      "symbol": "orthogonalLayout pinned re-layout on its own output (#588) > keeps every node of a channel-routed graph under 150 edges, at 48 x 20 and 138 x 30",
+      "name": "orthogonalLayout pinned re-layout on its own output (#588) > keeps every node of a channel-routed graph under 150 edges, at 48 x 20 and 138 x 30",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.orthogonal-layout-pinned-re-layout-on-its-own-output-588-holds-every-other-pin-through-a-chain-of-28fb5be8",
+      "file": "src/utils/__tests__/orthogonalLayout.test.ts",
+      "symbol": "orthogonalLayout pinned re-layout on its own output (#588) > holds every other pin through a chain of drags, each pinned at the last one's output",
+      "name": "orthogonalLayout pinned re-layout on its own output (#588) > holds every other pin through a chain of drags, each pinned at the last one's output",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.orthogonal-layout-pinned-re-layout-on-its-own-output-588-keeps-every-node-when-the-pinned-layout-is-f25e40c9",
+      "file": "src/utils/__tests__/orthogonalLayout.test.ts",
+      "symbol": "orthogonalLayout pinned re-layout on its own output (#588) > keeps every node when the pinned layout is moved as a whole, by any offset",
+      "name": "orthogonalLayout pinned re-layout on its own output (#588) > keeps every node when the pinned layout is moved as a whole, by any offset",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.orthogonal-layout-pinned-re-layout-on-its-own-output-588-puts-a-pin-dropped-on-an-occupied-cell-in-0e6d97fc",
+      "file": "src/utils/__tests__/orthogonalLayout.test.ts",
+      "symbol": "orthogonalLayout pinned re-layout on its own output (#588) > puts a pin dropped on an occupied cell in the free cell nearest the drop",
+      "name": "orthogonalLayout pinned re-layout on its own output (#588) > puts a pin dropped on an occupied cell in the free cell nearest the drop",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.orthogonal-layout-pinned-re-layout-on-its-own-output-588-holds-every-other-pin-when-a-drag-leaves-a-cde85066",
+      "file": "src/utils/__tests__/orthogonalLayout.test.ts",
+      "symbol": "orthogonalLayout pinned re-layout on its own output (#588) > holds every other pin when a drag leaves a lattice layout the lattice cannot route",
+      "name": "orthogonalLayout pinned re-layout on its own output (#588) > holds every other pin when a drag leaves a lattice layout the lattice cannot route",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.orthogonal-layout-pinned-re-layout-on-its-own-output-588-keeps-every-node-of-a-channel-routed-star-57a6305b",
+      "file": "src/utils/__tests__/orthogonalLayout.test.ts",
+      "symbol": "orthogonalLayout pinned re-layout on its own output (#588) > keeps every node of a channel-routed star pinned at its own output",
+      "name": "orthogonalLayout pinned re-layout on its own output (#588) > keeps every node of a channel-routed star pinned at its own output",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.orthogonal-layout-pinned-re-layout-on-its-own-output-588-keeps-the-held-pins-cell-when-the-first-e6122147",
+      "file": "src/utils/__tests__/orthogonalLayout.test.ts",
+      "symbol": "orthogonalLayout pinned re-layout on its own output (#588) > keeps the held pin's cell when the first node by id is dropped onto it",
+      "name": "orthogonalLayout pinned re-layout on its own output (#588) > keeps the held pin's cell when the first node by id is dropped onto it",
+      "origin": {
+        "by": "agent"
+      }
+    }
+  ],
+  "updated": [],
+  "candidateDeletes": [
+    "testing.testcasesketch.orthogonal-layout-channel-router-graphs-the-lattice-router-cannot-route-survives-a-one-node-drag-db1bbe53"
+  ],
+  "suggestedLinks": [],
+  "suggestedDeletes": [
+    "testing.testcasesketch.orthogonal-layout-channel-router-graphs-the-lattice-router-cannot-route-survives-a-one-node-drag-db1bbe53"
+  ]
+}

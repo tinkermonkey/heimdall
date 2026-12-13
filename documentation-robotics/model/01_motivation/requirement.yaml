@@ -383,3 +383,20 @@ motivation.requirement.graph-layout-and-edge-routing-are-separate-headless-stage
     created_at: 2026-11-25T17:41:12.931Z
     updated_at: 2026-11-25T17:41:12.931Z
     version: 1
+motivation.requirement.orthogonal-pinned-re-layout-keeps-every-cell:
+  id: ece39090-875b-4643-b2fc-9995d17ff897
+  path: motivation.requirement.orthogonal-pinned-re-layout-keeps-every-cell
+  spec_node_id: motivation.requirement
+  type: requirement
+  layer_id: motivation
+  name: Orthogonal Pinned Re-Layout Keeps Every Cell
+  description: "An orthogonal layout pinned at its own output keeps every node where it was (the #444 rule; heimdall #588 found graphs where it did not), and so does one moved as a whole by any offset. With every node pinned and one dragged (what GraphCanvas does on any drag), the held pin keeps its place and every other node keeps its cell (at most one, the node whose cell the dragged one lands on, may change), and a pin moves only where a gap between it and the held pin needs more room, away from the held pin. The held pin is the first pinned node by id among the pins on the most common grid offset whose cell no other of them takes: a pin dropped off the grid is never held, nor is a pin that shares its grid point with another, so dropping a node onto the held pin's cell leaves the held pin in place. This holds through a chain of drags, each re-run pinned at the last one's output, and when a drag leaves a lattice layout the lattice cannot route; a pin dropped on an occupied cell takes the free cell nearest the drop (by ring of cells, then pixel distance), and the pin already there keeps it."
+  attributes:
+    requirementType: functional
+    priority: high
+    obligation: must
+    documentation: Verified by heimdall's orthogonalLayout unit tests (re-run on own output, one-node drag) and by the layout loop's pinned-drag-held check, which reads every Stage 3 fixture at every card profile.
+  metadata:
+    created_at: 2026-12-13T18:20:21.248Z
+    updated_at: 2026-12-13T18:20:21.248Z
+    version: 1

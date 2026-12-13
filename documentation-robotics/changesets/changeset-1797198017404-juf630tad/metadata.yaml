@@ -1,0 +1,14 @@
+id: changeset-1797198017404-juf630tad
+name: close-model-gaps-pr-591-as-built
+description: "As-built record of the PR #591 review fixes (59c8f8b..HEAD), verifying close-model-gaps-pr-591."
+created: 2026-12-13T21:40:17.423Z
+modified: 2026-12-13T21:42:27.956Z
+status: recorded
+baseSnapshot: v2:sha256:f00fba965d3707f0374d008fe247e8a336f20b5b8c901a8ee7ebe34aa2976d4c
+origin:
+  kind: extract
+purpose: verification
+verifies: changeset-1797197240835-fgw9bos6f
+scope:
+  since: 59c8f8b
+  codeCommit: 93f2146d0f5b963fb9bace9918b377765619d2db

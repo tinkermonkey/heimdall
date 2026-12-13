@@ -1,0 +1,42 @@
+{
+  "version": 1,
+  "changesetId": "changeset-1797198017404-juf630tad",
+  "changesetName": "close-model-gaps-pr-591-as-built",
+  "gitHead": "93f2146d0f5b963fb9bace9918b377765619d2db",
+  "since": "59c8f8b",
+  "layers": null,
+  "writtenAt": "2026-12-13T21:40:49.535Z",
+  "staged": [
+    {
+      "id": "testing.testcasesketch.orthogonal-layout-pinned-re-layout-on-its-own-output-588-keeps-a-lattice-layout-on-the-lattice-when-15c07d89",
+      "file": "src/utils/__tests__/orthogonalLayout.test.ts",
+      "symbol": "orthogonalLayout pinned re-layout on its own output (#588) > keeps a lattice layout on the lattice when it is pinned at an offset",
+      "name": "orthogonalLayout pinned re-layout on its own output (#588) > keeps a lattice layout on the lattice when it is pinned at an offset",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.orthogonal-layout-pinned-re-layout-on-its-own-output-588-keeps-the-held-pins-cell-under-scope-b51c83f9",
+      "file": "src/utils/__tests__/orthogonalLayout.test.ts",
+      "symbol": "orthogonalLayout pinned re-layout on its own output (#588) > keeps the held pin's cell under scope 'sketch' when the first node by id is dropped onto it",
+      "name": "orthogonalLayout pinned re-layout on its own output (#588) > keeps the held pin's cell under scope 'sketch' when the first node by id is dropped onto it",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.orthogonal-layout-pinned-re-layout-on-its-own-output-588-reports-the-grid-anchored-input-was-read-f9aaf34b",
+      "file": "src/utils/__tests__/orthogonalLayout.test.ts",
+      "symbol": "orthogonalLayout pinned re-layout on its own output (#588) > reports the grid anchored input was read on and the held pin",
+      "name": "orthogonalLayout pinned re-layout on its own output (#588) > reports the grid anchored input was read on and the held pin",
+      "origin": {
+        "by": "agent"
+      }
+    }
+  ],
+  "updated": [],
+  "candidateDeletes": [],
+  "suggestedLinks": [],
+  "suggestedDeletes": []
+}

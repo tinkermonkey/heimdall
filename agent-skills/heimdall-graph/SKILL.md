@@ -204,6 +204,10 @@ Cell-grid placement with axis-parallel edge routes that never cross a node or sh
 - With `isPageNode`, a page's views fan out to its right in the same row. With a `layoutEngine` whose `isNavigationRoute` says so, route edges are routed last, around everything else. An app-screen map (pages, views, routes) is this layout with a `layoutEngine`, `revealEdges` and `labelOnlyInFocus`.
 - `nodeMargin` has no effect.
 - Pass `showAllRelations` when `isStructuralEdge` is set: routing every edge is the point of this layout, and non-structural edges are otherwise hidden until hovered.
+- Dragging a node re-runs the layout with every node pinned:
+  - The dropped node snaps to the nearest free cell.
+  - Every other node keeps its cell. It moves only to give the routes room: away from one pin held in place (the first node by id that is not dragged and does not share a cell), and only by what a widened gap needs.
+  - A re-run with nothing dragged moves no node.
 - Limits (proof of concept): best on sparse, mostly-tree graphs of 15-60 nodes. No incremental routing. A hub whose node side would carry more than four edge ends of one direction (graphs of up to 150 edges) draws them as one bus of side-by-side leads, one bus per edge class (a tree edge, a page's view fan edge, a relational edge and a navigation route never share a port); `orthogonalLayout()` reports the shared edges in `groups`, and `hubBuses: false` turns it off. Every node side's edge ends, inbound and outbound together, are spaced one pitch apart (16 px, or 8 px when they don't fit at 16), ordered to avoid crossings near the side and centred, or set off centre when centring would add a crossing or touch a node; a bus band keeps its own packing, and `sidePorts: false` keeps the ports as routed. A shared edge's label sits on its own branch, never on the trunk; a branch too short for it hides the label until the edge or an end is hovered or selected. Other edge bundling, and parent-to-children trunk sharing (`busTreeEdges`), are available from `orthogonalLayout()` only.
 
 #### `compound`

@@ -1,0 +1,14 @@
+id: changeset-1797186958758-cxcle6id1
+name: pinned-drags-hold-588-as-built
+description: "As-built verification record for pinned-drags-hold-588 (#588): what the branch changed since ddad5fc."
+created: 2026-12-13T18:35:58.788Z
+modified: 2026-12-13T21:20:47.439Z
+status: recorded
+baseSnapshot: v2:sha256:a655856da956c79c1f25ff6c89a8a4d6ec61b3c3155476a21303ae2a727bf173
+origin:
+  kind: extract
+purpose: verification
+verifies: changeset-1797186007048-rin6yiqe2
+scope:
+  since: ddad5fc
+  codeCommit: 32ab31e1e791a0c9381f40474e0312e16e689ab3
