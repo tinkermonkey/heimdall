@@ -105,6 +105,28 @@ test.describe('integration: FilterDropdown search', () => {
     await expect(search(page)).toBeFocused()
   })
 
+  test('hovering an option does not pull focus out of the input mid-word', async ({ page }) => {
+    await checkbox(page).locator('.filter-dropdown__trigger').click()
+    await page.keyboard.type('da')
+    await options(page).first().hover()
+    await page.keyboard.type('ta')
+    await expect(search(page)).toBeFocused()
+    await expect(search(page)).toHaveValue('data')
+    await expect(options(page)).toHaveCount(2)
+  })
+
+  test('keyboard: Tab and ArrowDown still leave the input after an option was clicked and the input clicked again', async ({ page }) => {
+    await checkbox(page).locator('.filter-dropdown__trigger').click()
+    await search(page).fill('security')
+    await options(page).first().click()
+    await search(page).click()
+    await page.keyboard.press('Tab')
+    await expect(page.locator('.filter-dropdown__panel:not([hidden]) [data-dropdown-item="security"]')).toBeFocused()
+    await search(page).click()
+    await page.keyboard.press('ArrowDown')
+    await expect(page.locator('.filter-dropdown__panel:not([hidden]) [data-dropdown-item="security"]')).toBeFocused()
+  })
+
   test('radio mode: filters, selects a match and closes', async ({ page }) => {
     const radio = page.getByTestId('radio-search')
     await radio.locator('.filter-dropdown__trigger').click()

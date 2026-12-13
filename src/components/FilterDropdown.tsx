@@ -264,6 +264,7 @@ function FilterDropdownPanel({ children, className = '', style, ...restProps }: 
               aria-label={searchAriaLabel}
               placeholder={searchPlaceholder}
               value={query}
+              onFocus={() => setFocusedValue(null)}
               onChange={(e) => {
                 setQuery(e.target.value)
                 setFocusedValue(null)
@@ -328,7 +329,7 @@ export interface FilterDropdownCheckboxProps {
 }
 
 function FilterDropdownCheckbox({ value, label, description }: FilterDropdownCheckboxProps) {
-  const { selectedValues, onValueChange, focusedValue, setFocusedValue, mode } = useFilterDropdown()
+  const { selectedValues, onValueChange, focusedValue, setFocusedValue, mode, searchable } = useFilterDropdown()
   const rowRef = useRef<HTMLButtonElement>(null)
 
   const isSelected = selectedValues.has(value)
@@ -350,7 +351,10 @@ function FilterDropdownCheckbox({ value, label, description }: FilterDropdownChe
       tabIndex={isFocused ? 0 : -1}
       data-dropdown-item={value}
       onClick={() => onValueChange(value, !isSelected)}
-      onMouseEnter={() => setFocusedValue(value)}
+      // Hover moves focus to the row, which would pull it out of the search
+      // input mid-word; a searchable panel leaves hover to CSS and follows focus.
+      onMouseEnter={() => !searchable && setFocusedValue(value)}
+      onFocus={() => searchable && setFocusedValue(value)}
       className={[
         'dropdown-item',
         isFocused && 'dropdown-item--focused',
@@ -383,7 +387,7 @@ export interface FilterDropdownRadioProps {
 }
 
 function FilterDropdownRadio({ value, label, description }: FilterDropdownRadioProps) {
-  const { selectedValues, onValueChange, focusedValue, setFocusedValue } = useFilterDropdown()
+  const { selectedValues, onValueChange, focusedValue, setFocusedValue, searchable } = useFilterDropdown()
   const rowRef = useRef<HTMLButtonElement>(null)
 
   const isSelected = selectedValues.has(value)
@@ -405,7 +409,10 @@ function FilterDropdownRadio({ value, label, description }: FilterDropdownRadioP
       tabIndex={isFocused ? 0 : -1}
       data-dropdown-item={value}
       onClick={() => onValueChange(value, true)}
-      onMouseEnter={() => setFocusedValue(value)}
+      // Hover moves focus to the row, which would pull it out of the search
+      // input mid-word; a searchable panel leaves hover to CSS and follows focus.
+      onMouseEnter={() => !searchable && setFocusedValue(value)}
+      onFocus={() => searchable && setFocusedValue(value)}
       className={[
         'dropdown-item',
         isFocused && 'dropdown-item--focused',
