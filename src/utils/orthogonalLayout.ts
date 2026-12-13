@@ -410,10 +410,11 @@ function runOrthogonalLayout(
   }
   type Routed = { pitch: { w: number; h: number }; origin: Point; positions: Map<string, Point>; points: Point[][]; fallbacks: number; router: 'lattice' | 'channel'; groups?: Array<number | undefined> | null; hubOf?: ReadonlyMap<number, number> | null; lines?: { x: number[]; y: number[] } }
   let result: Routed | null = null
-  // At most three rounds: a channel-routed layout with pins or a sketch whose pitch widened past the
-  // snap pitch is snapped again at the wider pitch, so pins land on their nearest cell of the grid
-  // they are drawn on (the first pin exactly), not on a cell of a narrower grid scaled up.
-  let lastCells = ''
+  // Snap rounds. Anchored input on the cold layout's rectilinear grid is drawn on the cells it snaps
+  // to there, in one round (#588). Anchored input off that grid on a channel-routed layout whose
+  // pitch widened past the snap pitch is snapped again at the wider pitch, so pins land on their
+  // nearest cell of the grid they are drawn on (the first pin exactly), not on a cell of a narrower
+  // grid scaled up.
   for (let round = 0; round < MAX_SNAP_ROUNDS; round++) {
     // Origin: the first pinned node sits exactly on its pin; otherwise (0, 0).
     const origin: Point = firstPin >= 0
@@ -543,7 +544,12 @@ function runOrthogonalLayout(
     result = lattice && lattice.fallbacks <= channel.fallbacks ? lattice : channel
     if (result.router === 'lattice' || !anchored || round === MAX_SNAP_ROUNDS - 1) break
     if (latticeFirst && round === 0) {
-      // The lattice could not route it at the base pitch: snap at the input's own grid.
+      // The lattice could not route it at the base pitch. Input on the rectilinear grid the channel
+      // router gives it cold (this engine's own output, re-run pinned or as a sketch) snaps to that
+      // grid and keeps every cell (#588: snapped at the base pitch, then at its inferred uniform
+      // pitch, a pinned re-run moved 105 of 106 nodes); other input snaps at its own uniform grid.
+      const free = coldGrid()
+      if (onAxes(free, sorted.filter((_, i) => (sketch ? positioned[i] : pinned[i])))) { sx = free.x; sy = free.y; rectSnap = true; continue }
       sx = uniformAxis(inferredW); sy = uniformAxis(inferredH)
       continue
     }
@@ -569,14 +575,13 @@ function runOrthogonalLayout(
       sx = uniformAxis(Math.max(snapW, Math.ceil(pw * grow))); sy = uniformAxis(Math.max(snapH, Math.ceil(ph * grow)))
       continue
     }
-    // Rectilinear: snapped again on the grid it is drawn on until every anchored node's nearest
-    // cell of that grid is its own, or a round keeps the cells it had (the next would draw the same).
-    const nearestLine = (ls: number[], v: number) => { let b = 0; for (let k = 1; k < ls.length; k++) if (Math.abs(ls[k] - v) < Math.abs(ls[b] - v)) b = k; return b }
-    const holds = anchorsHere.every(i => nearestLine(lines.x, sorted[i].x) === col[i] - grid.minCol && nearestLine(lines.y, sorted[i].y) === row[i] - grid.minRow)
-    const cellsKey = Array.from(col).join() + '|' + Array.from(row).join()
-    if (holds || cellsKey === lastCells) break
-    lastCells = cellsKey
-    sx = tableAxis(grid.minCol, grid.x.at, cw); sy = tableAxis(grid.minRow, grid.y.at, ch)
+    // Rectilinear (anchored input on the cold layout's grid): drawn. The cells it snapped to on that
+    // grid are the cells it keeps, and the grid holds them: the first pin's cell exactly, and another
+    // only pushed away from it where a gap needs more room (gridAxis). Snapping the pins again on the
+    // grid just drawn moved them to other cells whenever a channel changed width (a drag adds or
+    // drops tracks), and the next round's routing changed the widths again: the rounds never settled
+    // and a one-node drag moved 160 of 192 pins on the DR spec graph (#588).
+    break
   }
   result = result!
   const { positions } = result

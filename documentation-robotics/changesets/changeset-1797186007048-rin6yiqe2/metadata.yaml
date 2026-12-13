@@ -1,0 +1,17 @@
+id: changeset-1797186007048-rin6yiqe2
+name: pinned-drags-hold-588
+description: |-
+  Fix heimdall #588: an orthogonal layout pinned at its own output keeps every node, and a one-node drag with every node pinned (what GraphCanvas does) holds every other pin. Anchored input that sits on the cold layout's rectilinear grid is drawn on that grid's snapped cells in one pass, at any edge count, instead of being re-snapped round after round on the grid each round draws.
+
+  **In scope:**
+  - `application.applicationfunction.orthogonal-layout-algorithm` (`src/utils/orthogonalLayout.ts`, the snap loop): graphs of up to 150 edges whose cold layout fell to the channel router snap on the cold grid too; the rectilinear anchored path stops after the round that snaps on it.
+  - A requirement for the #444 rule: a pinned re-layout keeps every cell, and a drag moves other pins only away from the held pin where a gap needs room.
+  - Unit tests in `src/utils/__tests__/orthogonalLayout.test.ts`: the #588 repro (5 hubs x 20 leaves, 133 edges) at 48 x 20 and 138 x 30, pinned with nothing dragged and with one node dragged.
+
+  **Done when:** the #588 repro moves no node; `pinned-drag-held` on spec/all improves from 160 on the layout loop's Stage 3; no hard check regresses.
+created: 2026-12-13T18:20:07.065Z
+status: staged
+baseSnapshot: v2:sha256:a655856da956c79c1f25ff6c89a8a4d6ec61b3c3155476a21303ae2a727bf173
+origin:
+  kind: plan
+purpose: plan
