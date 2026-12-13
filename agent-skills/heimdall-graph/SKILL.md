@@ -1,6 +1,6 @@
 ---
 name: heimdall-graph
-description: Heimdall component guide for Graph: GraphCanvas (layout modes, popovers, tooltips, custom node and edge renderers), GraphNode, GraphNodeCard, GraphEdge, GraphEdgeShape, GraphToolbar, GraphCollapseControl, GraphInspector, GraphEdgeInspector, DetailDrawer, TopologyNode, HierarchyRow, HierarchyTree, LayeredGraphContext, LayerStack, AdjacencyMatrix, HivePlot, BranchMap, FollowControl, PredicateLabelControl, PlaneLayoutControl, LinkCategoryFilter, LayerList, LayerPairList, BridgeNodeList, ReachInspector, LayeredGraphExplorer, ViewSwitcher, CameraControls, OrthogonalLayout (the class behind orthogonalLayout(), for subclassing), plus useGraphCanvas, usePanZoom, useLayeredGraph, the headless layout engines, the edge geometry utilities and the layered graph framework
+description: Heimdall component guide for Graph: GraphCanvas (layout modes, popovers, tooltips, custom node and edge renderers), GraphNode, GraphNodeCard, GraphEdge, GraphEdgeShape, GraphToolbar, GraphCollapseControl, GraphInspector, GraphEdgeInspector, DetailDrawer, TopologyNode, HierarchyRow, HierarchyTree, LayeredGraphContext, LayerStack, AdjacencyMatrix, HivePlot, BranchMap, FollowControl, PredicateLabelControl, PlaneLayoutControl, LinkCategoryFilter, LayerList, LayerPairList, BridgeNodeList, ReachInspector, LayeredGraphExplorer, ViewSwitcher, CameraControls, OrthogonalLayout (the class behind orthogonalLayout(), for subclassing, and GraphCanvas layoutEngine), pageRouteReveal (the page-route revealEdges rule), plus useGraphCanvas, usePanZoom, useLayeredGraph, the headless layout engines, the edge geometry utilities and the layered graph framework
 ---
 
 Import all components from `@tinkermonkey/heimdall-ui`. Import the CSS once at your app entry point:
@@ -27,7 +27,7 @@ The edge data type is declared as `GraphEdge` in `GraphCanvas.tsx` but exported 
 | ---- | ---- | ------- | ----------- |
 | `nodes` | `GraphNodeData[]` | required | Nodes to render. Optional under `layout="layer-lanes"` with a `layeredGraph` prop or a `LayeredGraphContext` |
 | `edges` | `GraphEdgeData[]` | `[]` | Edges to render. Under `layer-lanes` with shared state, only adds each link's source edge fields (for `edgeTooltip`, `renderEdge`) |
-| `layout` | `'manual' \| 'force' \| 'organic' \| 'orthogonal' \| 'galaxy' \| 'force-clustered' \| 'radial-tree' \| 'ux-navigation' \| 'layer-lanes' \| 'compound'` | `'manual'` | Layout engine. See [Choosing a layout](#choosing-a-layout) |
+| `layout` | `'manual' \| 'force' \| 'organic' \| 'orthogonal' \| 'galaxy' \| 'force-clustered' \| 'radial-tree' \| 'layer-lanes' \| 'compound'` | `'manual'` | Layout engine. See [Choosing a layout](#choosing-a-layout) |
 | `selectedNodeId` | `string` | — | Controlled selected node ID |
 | `onNodeSelect` | `(nodeId: string) => void` | — | Called when a node is clicked or activated with Enter/Space |
 | `selectedEdgeId` | `string` | — | Controlled selected edge ID; drawn in the accent color |
@@ -55,7 +55,7 @@ The edge data type is declared as `GraphEdge` in `GraphCanvas.tsx` but exported 
 
 | Prop | Type | Default | Read by | Description |
 | ---- | ---- | ------- | ------- | ----------- |
-| `isStructuralEdge` | `(edge) => boolean` | — | all | `true` = parent/child edge (source is the parent). Builds the hierarchy for `galaxy`, `radial-tree`, `ux-navigation`, `orthogonal` rows, and collapse. When set, non-structural edges are hidden under every layout until an endpoint is hovered or selected |
+| `isStructuralEdge` | `(edge) => boolean` | — | all | `true` = parent/child edge (source is the parent). Builds the hierarchy for `galaxy`, `radial-tree`, `orthogonal` rows, and collapse. When set, non-structural edges are hidden under every layout until an endpoint is hovered or selected |
 | `showAllRelations` | `boolean` | `false` | all | With `isStructuralEdge` set, draw every non-structural edge instead of hiding it |
 | `structuralEdgeCurvature` | `number` | `0.22` | all | Curvature of structural edges without their own `curvature`. `0` = straight |
 | `collapsedNodeIds` | `ReadonlySet<string>` | — | all | Nodes whose structural descendants are hidden. Controlled |
@@ -71,8 +71,10 @@ The edge data type is declared as `GraphEdge` in `GraphCanvas.tsx` but exported 
 | `onGroupKeyDown` | `(groupId: string, event: React.KeyboardEvent<SVGElement>) => void` | — | `compound` | A key other than Enter/Space on a focused group strip. `event.preventDefault()` marks it handled, so the canvas doesn't also pan on an arrow key |
 | `groupsRef` | `React.Ref<GraphGroupsHandle>` | — | `compound` | Receives `{ focusGroup(id) }`, which focuses a group's strip from outside the canvas. Also `focusGroup` on `useGraphCanvas()` |
 | `edgeLabelMaxWidth` | `number` | — | all | Wrap edge labels to this outer width in px (padding included). A long label breaks after a space or `- _ / . :` and the pill grows taller, not wider; label placement, collision avoidance and the layouts that reserve room for labels (`organic`) use the wrapped size. Unset: labels stay on one line |
-| `isPageNode` | `(node) => boolean` | — | `ux-navigation`, `orthogonal` | `true` = page, `false` = view. Omitted = every node is a page |
-| `isNavigationRoute` | `(edge) => boolean` | — | `ux-navigation`, `orthogonal` | Marks user-flow route edges. Omitted = no routes |
+| `isPageNode` | `(node) => boolean` | — | `orthogonal` | `true` = page, `false` = view. Omitted = every node is a page. With `layoutEngine`, the engine's `isPageNode` decides |
+| `layoutEngine` | `OrthogonalLayout` | — | `orthogonal` | Draws through this engine (an `OrthogonalLayout` or a subclass); implies `layout="orthogonal"`. See [Layout engine, reveal and focus labels](#layout-engine-reveal-and-focus-labels) |
+| `revealEdges` | `(ctx: EdgeRevealContext) => Iterable<string>` | — | all | Ids of edges to draw for the hovered or selected focus, beside the structural ones and those touching the focus. `pageRouteReveal(options)` is the page-route rule |
+| `labelOnlyInFocus` | `(edge) => boolean` | — | all | `true` = the edge's label is drawn only while the edge or a node it touches is hovered or selected |
 
 **Layered lanes** (`layout="layer-lanes"` only; see [`layer-lanes`](#layer-lanes))
 
@@ -172,7 +174,6 @@ Viewport types, all in world coordinates (the space node `x`/`y` live in), so th
 | `galaxy` | Weighted hierarchy: budgets, headcount, package sizes | `isStructuralEdge`, `weight` | Stable |
 | `force-clustered` | Graphs with real community structure | — | Stable |
 | `radial-tree` | Strict trees or forests, up to about 35 nodes per trunk | `isStructuralEdge` | Stable |
-| `ux-navigation` | App screen maps: pages, views, navigation routes | `isStructuralEdge`, `isPageNode`, `isNavigationRoute` | Stable |
 | `compound` | Nested graphs: groups holding nodes and other groups, edges across the boundaries (C4, architecture diagrams) | `parentId` on child nodes | Proof of concept |
 | `layer-lanes` | Layered graphs (a layering attribute on every node): how layers connect | `layering` or a `LayeredGraphContext` | Proof of concept |
 
@@ -197,10 +198,10 @@ General graphs: stress majorization with guaranteed zero overlap and a minimum g
 
 #### `orthogonal`
 
-Cell-grid placement with axis-parallel edge routes that never cross a node or share a segment. Successor to `ux-navigation`. The routes replace the bezier paths; an edge touching a node being dragged falls back to a live bezier.
+Cell-grid placement with axis-parallel edge routes that never cross a node or share a segment. The routes replace the bezier paths; an edge touching a node being dragged falls back to a live bezier.
 
 - With `isStructuralEdge`, rows follow the structural forest. Without it, rows come from the BFS layering with the fewest crossings.
-- With `isPageNode`, a page's views fan out to its right in the same row. `isNavigationRoute` edges are routed last, around everything else.
+- With `isPageNode`, a page's views fan out to its right in the same row. With a `layoutEngine` whose `isNavigationRoute` says so, route edges are routed last, around everything else. An app-screen map (pages, views, routes) is this layout with a `layoutEngine`, `revealEdges` and `labelOnlyInFocus`.
 - `nodeMargin` has no effect.
 - Pass `showAllRelations` when `isStructuralEdge` is set: routing every edge is the point of this layout, and non-structural edges are otherwise hidden until hovered.
 - Limits (proof of concept): best on sparse, mostly-tree graphs of 15-60 nodes. No incremental routing. A hub whose node side would carry more than four edge ends of one direction (graphs of up to 150 edges) draws them as one trunk into one port, with one arrowhead; `orthogonalLayout()` reports the shared edges in `groups`, and `hubBuses: false` turns it off. A shared edge's label sits on its own branch, never on the trunk; a branch too short for it hides the label until the edge or an end is hovered or selected. Other edge bundling, and parent-to-children trunk sharing (`busTreeEdges`), are available from `orthogonalLayout()` only.
@@ -242,16 +243,6 @@ One structural tree per trunk, root at the centre and each depth on its own ring
 - The layout is computed from the fully expanded tree, so collapsing a node hides its descendants without moving any other node.
 - Limits: labels stay readable up to about 35 nodes per trunk. Forests get one set of rings per trunk.
 
-#### `ux-navigation`
-
-Page trees top to bottom with view fans to the side; navigation routes appear on hover.
-
-- `isStructuralEdge` is required: under this layout an omitted classifier means no edge is structural, so every node lands in one flat row and every edge is hidden until hovered.
-- `isPageNode`: without it every node is a page, so there are no view fans.
-- `isNavigationRoute`: route edges stay hidden until a page or view touching them is hovered. Which routes show depends on whether the hovered node is a collapsed page, an expanded page or a view (see `visibleNavigationEdgeIds`).
-- Structural and route labels show only when the edge is in focus.
-
-
 #### `layer-lanes`
 
 A layered graph as swimlanes: one lane per layer (a layer-coloured band with an uppercase title and node count), nodes as monospace boxes packed into rows in the framework's lane order (their position in the coupled in-layer solve, so linked nodes line up and cross-layer links mostly run straight). Links within a layer are arcs above their row; links between layers are curves across the gap. Links take the layered framework's emphasis (category colour and dash, the amber reach ramp around the selection, dimming), with arrowheads and predicate pills per `predicateLabels`, placed along the curves with `placeEdgeLabels` and dropped where they would overlap.
@@ -285,7 +276,7 @@ const graph = useLayeredGraph({ nodes, edges, layering })
 ```
 ### Hierarchy and collapse
 
-`collapsedNodeIds` + `onToggleCollapse` work under every layout. The hierarchy comes from `isStructuralEdge` (every edge counts as structural when it is omitted, except under `ux-navigation`). Hovering a node with children shows a `GraphCollapseControl` at its right edge; the default `GraphNode` also draws its own toggle and accepts Shift+Enter.
+`collapsedNodeIds` + `onToggleCollapse` work under every layout. The hierarchy comes from `isStructuralEdge` (every edge counts as structural when it is omitted). Hovering a node with children shows a `GraphCollapseControl` at its right edge; the default `GraphNode` also draws its own toggle and accepts Shift+Enter.
 
 ```tsx
 const [collapsed, setCollapsed] = useState<Set<string>>(() => new Set())
@@ -482,15 +473,24 @@ interface ScreenLink extends GraphEdgeData { role: 'child' | 'route' }
 
 const isChild = (e: GraphEdgeData) => (e as ScreenLink).role === 'child'
 const isRoute = (e: GraphEdgeData) => (e as ScreenLink).role === 'route'
-const isPage = (n: GraphNodeData) => (n as ScreenNode).isPage
+
+// The engine classifies pages and routes; revealEdges shows a hovered page's routes.
+class ScreenLayout extends OrthogonalLayout<GraphEngineNode, GraphEngineEdge> {
+  protected isPageNode(n: GraphEngineNode) { return (n as unknown as ScreenNode).isPage }
+  protected isStructural(e: GraphEngineEdge) { return isChild(e) }
+  protected isNavigationRoute(e: GraphEngineEdge) { return isRoute(e) }
+}
+const screenLayout = new ScreenLayout()
+const screenIds = new Set(screens.filter(n => n.isPage).map(n => n.id))
+const revealRoutes = pageRouteReveal({ isPageNode: (id) => screenIds.has(id), isRoute })
 
 <GraphCanvas
   nodes={screens}
   edges={links}
-  layout="ux-navigation"
+  layoutEngine={screenLayout}
   isStructuralEdge={isChild}
-  isPageNode={isPage}
-  isNavigationRoute={isRoute}
+  revealEdges={revealRoutes}
+  labelOnlyInFocus={isRoute}
   fitView
   style={{ width: '100%', height: 600 }}
 />
@@ -1418,7 +1418,6 @@ import {
   orthogonalLayout,
   compoundLayout,
   radialTreeLayout,
-  uxNavLayout,
   galaxyLayout,
   forceLayout,
   clusteredForceLayout,
@@ -1426,7 +1425,7 @@ import {
 } from '@tinkermonkey/heimdall-ui'
 ```
 
-Nodes are `LayoutNode`: `{ id, x, y, width, height, pinned? }`. `width`/`height` are the rendered box size. Pass `x: NaN, y: NaN` for a node with no position yet (except `forceLayout`, below). `organicLayout`, `orthogonalLayout`, `galaxyLayout`, `forceLayout` and `clusteredForceLayout` hold a node with `pinned: true` and finite `x`/`y`; `radialTreeLayout` and `uxNavLayout` ignore input positions.
+Nodes are `LayoutNode`: `{ id, x, y, width, height, pinned? }`. `width`/`height` are the rendered box size. Pass `x: NaN, y: NaN` for a node with no position yet (except `forceLayout`, below). `organicLayout`, `orthogonalLayout`, `galaxyLayout`, `forceLayout` and `clusteredForceLayout` hold a node with `pinned: true` and finite `x`/`y`; `radialTreeLayout` ignores input positions.
 
 | Function | Signature | Returns |
 | -------- | --------- | ------- |
@@ -1434,7 +1433,6 @@ Nodes are `LayoutNode`: `{ id, x, y, width, height, pinned? }`. `width`/`height`
 | `orthogonalLayout` | `(nodes, edges: { source, target, structural?, navigationRoute? }[], options?: OrthogonalLayoutOptions)` | `{ positions, routes, groups, grid, cell, origin, stats }` |
 | `compoundLayout` | `(nodes: { id, parentId?, width, height }[], edges: { source, target }[], options?: CompoundLayoutOptions)` | `{ positions, groups, routes }` |
 | `radialTreeLayout` | `(nodes, edges: HierarchyEdge[], dims, forest: StructuralForest, options?: RadialTreeLayoutOptions)` | `{ positions, trunkBoundaries, ringGeometry }` |
-| `uxNavLayout` | `(nodes, edges: HierarchyEdge[], dims, isPageNode: (node) => boolean, options?: UxNavLayoutOptions)` | `Map<id, { x, y }>` |
 | `galaxyLayout` | `(nodes: GalaxyLayoutNode[], edges: GalaxyLayoutEdge[], options?: GalaxyLayoutOptions)` | `Map<id, { x, y }>` |
 | `forceLayout` | `(nodes, edges: { source, target }[], options?: ForceLayoutOptions)` | `Map<id, { x, y }>` |
 | `clusteredForceLayout` | `(nodes, edges: { source, target }[], options?: ClusteredLayoutOptions)` | `{ positions, clusterBoundaries }` |
@@ -1471,7 +1469,7 @@ const forcePositions = forceLayout(seeded, edges.map(e => ({ source: e.sourceId,
 
 ## OrthogonalLayout
 
-The class behind `orthogonalLayout()`: `new OrthogonalLayout(options).layout(nodes, edges)` returns the same `{ positions, routes, groups, grid, cell, origin, stats }`. Subclass it to give the engine your own node and edge types and your own classification, without a `GraphCanvas` callback:
+The class behind `orthogonalLayout()`: `new OrthogonalLayout(options).layout(nodes, edges)` returns the same `{ positions, routes, groups, grid, cell, origin, stats }`. Subclass it to give the engine your own node and edge types and your own classification; pass the instance to `GraphCanvas` as `layoutEngine`:
 
 ```ts
 class NavMapLayout extends OrthogonalLayout<NavMapNode, NavMapEdge> {
@@ -1493,19 +1491,40 @@ class NavMapLayout extends OrthogonalLayout<NavMapNode, NavMapEdge> {
 - `viewWrap: N` wraps a page's view fan after N cells onto extra lines of the page's row band, under the same columns; 0 (default) keeps one line.
 - Fit-to-view in `GraphCanvas` (`fitView`, `zoomToFit()`) frames every route's vertices as well as the nodes.
 
+### Layout engine, reveal and focus labels
+
+`layoutEngine` hands `GraphCanvas` an `OrthogonalLayout` instance to draw through. The canvas calls `layoutEngine.layout(nodes, edges)` with its measured node sizes, and keeps its busy state (`onLayoutStateChange`, the Laying out chip), hover, drag and fit. Each node the engine receives is your own `GraphNodeData` plus `x`, `y` (`NaN` when unplaced), `width`, `height` and `pinned`; each edge is your own `GraphEdgeData` plus `source`, `target` (its ids) and, when `isStructuralEdge` is set, `structural`. So a subclass reads your fields (`node.kind`, `edge.role`) directly. Pass one instance for as long as its options are the same (`useMemo` or module scope): a new instance lays the graph out again. Keep `isStructuralEdge` in step with the subclass's `isStructural`, since the canvas uses it for hiding and collapse.
+
+`revealEdges` is the one rule for which hidden edges show for the current focus. It receives `{ edges, nodes, hoveredNodeId, selectedNodeId, hoveredEdgeId, selectedEdgeId, forest, collapsedNodeIds }` and returns edge ids; edges touching the hovered or selected node show regardless. `pageRouteReveal({ isPageNode, isRoute })` is the page-route rule: a page's routes, and a collapsed page's views' routes too. `labelOnlyInFocus(edge)` marks edges whose label stays out of the drawing until the edge or a node it touches is hovered or selected.
+
+```tsx
+const engine = useMemo(() => new ScreenLayout(), [])
+const reveal = useMemo(() => pageRouteReveal({ isPageNode: id => pageIds.has(id), isRoute }), [pageIds])
+
+<GraphCanvas
+  nodes={screens}
+  edges={links}
+  layoutEngine={engine}
+  isStructuralEdge={isChild}
+  revealEdges={reveal}
+  labelOnlyInFocus={isRoute}
+  fitView
+/>
+```
+
 ## Hierarchy and clustering utilities
 
 | Function | Signature | Returns |
 | -------- | --------- | ------- |
 | `buildStructuralForest` | `(nodeIds: string[], edges: HierarchyEdge[])` | `{ parentOf, childrenOf, roots }` |
 | `structuralDescendants` | `(id: string, childrenOf: Map<string, string[]>)` | `Set<string>` of all descendants, excluding `id` |
-| `visibleNavigationEdgeIds` | `(edges: GraphEdgeData[], hoveredNodeId, isPageNode: (id) => boolean, isNavigationRoute: (edge) => boolean, forest, collapsedNodeIds?)` | `Set<string>` of route edge IDs to show |
+| `pageRouteReveal` | `({ isPageNode: (id) => boolean, isRoute: (edge) => boolean })` | a `revealEdges` function: the ids of the routes to show |
 | `louvainCluster` | `(nodeIds: string[], edges: { source, target, weight? }[], options?: { maxLevels?, maxLocalPasses? })` | `ClusterTreeNode` dendrogram |
 | `packClusters` | `(tree: ClusterTreeNode, { radiusOf, padding? })` | `Map<id, { x, y, r }>` |
 | `boundingCirclesByGroup` | `(nodes: LayoutNode[], positions, leafToGroup: Map<id, groupId>, radiusOf: (id) => number, anchorToHead = false)` | `Map<groupId, { x, y, r }>` |
 
 - `buildStructuralForest` uses only `structural: true` edges. A child with several structural parents keeps the first in edge order; cycles are broken by promoting one node to a root; edges to unknown IDs are skipped.
-- `visibleNavigationEdgeIds` applies the `ux-navigation` hover rules: nothing without a hover; a view shows its own routes; an expanded page shows its own; a collapsed page adds its child views' routes. Note `isPageNode` takes a node **ID** here.
+- `pageRouteReveal` applies the page-route rules to the hovered and the selected node: nothing without a focus; a view shows its own routes; an expanded page shows its own; a collapsed page adds its child views' routes. Note `isPageNode` takes a node **ID** here.
 - `louvainCluster` is deterministic (defaults `maxLevels` 10, `maxLocalPasses` 100). The root ID is `'cluster-root'`; `root.children` are the top-level clusters and leaves are your node IDs. With no edges, the root's children are the leaves.
 - `packClusters` packs that tree into nested circles (d3 pack, `padding` default 6). Leaves are keyed by node ID, clusters by their synthetic ID.
 - `boundingCirclesByGroup` draws a simple enclosing circle per group from final positions: centered on the members' centroid, or on the group head's own position with `anchorToHead`. Nodes missing from `leafToGroup` are skipped.

@@ -1,7 +1,8 @@
 import { useCallback, useMemo, useState } from 'react'
-import { GraphCanvas } from '../components/GraphCanvas'
+import { GraphCanvas, type GraphEngineEdge, type GraphEngineNode, type GraphNodeData } from '../components/GraphCanvas'
 import GraphNode from '../components/GraphNode'
-import type { GraphNodeData } from '../components/GraphCanvas'
+import { OrthogonalLayout } from '../utils/orthogonalLayout'
+import { pageRouteReveal } from '../utils/edgeReveal'
 
 interface NodeData extends GraphNodeData {
   kind?: string
@@ -14,7 +15,6 @@ interface EdgeData {
   targetId: string
   label?: string
   structural?: boolean
-  curvature?: number
 }
 
 // Two independent page trees with multiple views per page and navigation routes
@@ -67,14 +67,14 @@ const UX_NAV_EDGES: EdgeData[] = [
   { id: 'view_rel7', sourceId: 'page1_child2', targetId: 'view3_2', structural: true },
 
   // Navigation routes from pages
-  { id: 'nav_page1', sourceId: 'page1', targetId: 'page2', structural: false },
-  { id: 'nav_view1', sourceId: 'view1_1', targetId: 'page2', structural: false },
-  { id: 'nav_view2', sourceId: 'view1_2', targetId: 'page2_child1', structural: false },
+  { id: 'nav_page1', sourceId: 'page1', targetId: 'page2', structural: false, label: 'to page2' },
+  { id: 'nav_view1', sourceId: 'view1_1', targetId: 'page2', structural: false, label: 'to page2' },
+  { id: 'nav_view2', sourceId: 'view1_2', targetId: 'page2_child1', structural: false, label: 'to page2_child1' },
 
   // Navigation routes from Tree 1 child pages
-  { id: 'nav_page1_child1', sourceId: 'page1_child1', targetId: 'page2_child2', structural: false },
-  { id: 'nav_view3', sourceId: 'view2_1', targetId: 'page2', structural: false },
-  { id: 'nav_page1_child2', sourceId: 'page1_child2', targetId: 'page2_child1', structural: false },
+  { id: 'nav_page1_child1', sourceId: 'page1_child1', targetId: 'page2_child2', structural: false, label: 'to page2_child2' },
+  { id: 'nav_view3', sourceId: 'view2_1', targetId: 'page2', structural: false, label: 'to page2' },
+  { id: 'nav_page1_child2', sourceId: 'page1_child2', targetId: 'page2_child1', structural: false, label: 'to page2_child1' },
 
   // Tree 2 structural edges
   { id: 'struct3', sourceId: 'page2', targetId: 'page2_child1', structural: true },
@@ -88,28 +88,45 @@ const UX_NAV_EDGES: EdgeData[] = [
   { id: 'view_rel11', sourceId: 'page2_child1', targetId: 'view5_2', structural: true },
 
   // Navigation routes from Tree 2
-  { id: 'nav_page2', sourceId: 'page2', targetId: 'page1', structural: false },
-  { id: 'nav_view4', sourceId: 'view4_1', targetId: 'page1_child1', structural: false },
+  { id: 'nav_page2', sourceId: 'page2', targetId: 'page1', structural: false, label: 'to page1' },
+  { id: 'nav_view4', sourceId: 'view4_1', targetId: 'page1_child1', structural: false, label: 'to page1_child1' },
 
   // Multi-parent shared view
   { id: 'shared_view_page1', sourceId: 'page1', targetId: 'sharedView', structural: true },
   { id: 'shared_view_page2', sourceId: 'page2', targetId: 'sharedView', structural: true },
 ]
 
-export default function UxNavigationTestPage() {
+
+const isRoute = (edge: { structural?: boolean }) => !edge.structural
+// Module-level: GraphCanvas lays out again when a classifier's identity changes.
+const isStructuralEdge = (edge: { id: string }) => !!(edge as EdgeData).structural
+
+// A layout engine as a caller (the viewer's navigation map) writes one: a subclass that says what a
+// page is and which edges are routes; the engine keeps the semantics and the canvas keeps the rest.
+class PageMapLayout extends OrthogonalLayout<GraphEngineNode, GraphEngineEdge> {
+  protected defaultOptions() { return { viewWrap: 2 } }
+  protected isPageNode(node: GraphEngineNode) { return (node as unknown as NodeData).kind === 'P' }
+  protected isNavigationRoute(edge: GraphEngineEdge) { return isRoute(edge as unknown as EdgeData) }
+}
+
+export default function LayoutEngineTestPage() {
   const [selectedNodeId, setSelectedNodeId] = useState<string | undefined>()
   const [hoveredNodeId, setHoveredNodeId] = useState<string | undefined>()
   const [collapsedNodeIds, setCollapsedNodeIds] = useState<Set<string>>(() => new Set())
-  const [edgeCurvature, setEdgeCurvature] = useState<'curved' | 'straight'>('curved')
+  const [layoutState, setLayoutState] = useState('idle')
 
-  const handleNodeSelect = useCallback((id: string) => {
-    setSelectedNodeId(id)
-  }, [])
+  const engine = useMemo(() => new PageMapLayout(), [])
+  const revealEdges = useMemo(
+    () => pageRouteReveal({
+      isPageNode: (id) => UX_NAV_NODES.find((n) => n.id === id)?.kind === 'P',
+      isRoute: (edge) => isRoute(edge as unknown as EdgeData),
+    }),
+    [],
+  )
+  const labelOnlyInFocus = useCallback((edge: { id: string }) => isRoute(UX_NAV_EDGES.find((e) => e.id === edge.id) ?? {}), [])
 
-  const handleBackgroundClick = useCallback(() => {
-    setSelectedNodeId(undefined)
-  }, [])
-
+  const handleNodeSelect = useCallback((id: string) => setSelectedNodeId(id), [])
+  const handleBackgroundClick = useCallback(() => setSelectedNodeId(undefined), [])
   const handleToggleCollapse = useCallback((id: string) => {
     setCollapsedNodeIds(prev => {
       const next = new Set(prev)
@@ -129,78 +146,32 @@ export default function UxNavigationTestPage() {
     />
   ), [handleNodeSelect])
 
-  const edgesWithCurvature: EdgeData[] = useMemo(() =>
-    UX_NAV_EDGES.map(edge => ({
-      ...edge,
-      curvature: edgeCurvature === 'curved' ? 0.3 : 0,
-    })),
-    [edgeCurvature]
-  )
-
   return (
     <div
-      data-testid="ux-navigation-test-page"
+      data-testid="layout-engine-test-page"
       style={{ display: 'flex', flexDirection: 'column', height: '100vh', padding: '16px' }}
     >
       <div style={{ marginBottom: '12px' }}>
-        <h1 style={{ marginBottom: '8px', fontSize: '20px', fontWeight: 600 }}>UX Navigation Layout</h1>
-        <div style={{ display: 'flex', gap: '8px', alignItems: 'center' }}>
-          <button
-            type="button"
-            data-testid="edge-style-curved"
-            onClick={() => setEdgeCurvature('curved')}
-            style={{
-              padding: '6px 12px',
-              background: edgeCurvature === 'curved' ? 'var(--accent-primary, #fbbf24)' : '#ccc',
-              border: 'none',
-              borderRadius: '4px',
-              cursor: 'pointer',
-              fontSize: '12px',
-              fontWeight: edgeCurvature === 'curved' ? 600 : 400,
-            }}
-          >
-            Curved Edges
-          </button>
-          <button
-            type="button"
-            data-testid="edge-style-straight"
-            onClick={() => setEdgeCurvature('straight')}
-            style={{
-              padding: '6px 12px',
-              background: edgeCurvature === 'straight' ? 'var(--accent-primary, #fbbf24)' : '#ccc',
-              border: 'none',
-              borderRadius: '4px',
-              cursor: 'pointer',
-              fontSize: '12px',
-              fontWeight: edgeCurvature === 'straight' ? 600 : 400,
-            }}
-          >
-            Straight Edges
-          </button>
-          {hoveredNodeId && (
-            <div style={{ marginLeft: '12px', fontSize: '12px', color: 'var(--canvas-fg, #1a1d24)' }}>
-              Hovering: <strong>{hoveredNodeId}</strong>
-            </div>
-          )}
+        <h1 style={{ marginBottom: '8px', fontSize: '20px', fontWeight: 600 }}>Layout engine: a page map</h1>
+        <div style={{ fontSize: '12px', color: 'var(--canvas-fg, #1a1d24)' }}>
+          <span data-testid="layout-state">{layoutState}</span>
+          {hoveredNodeId && <span style={{ marginLeft: '12px' }}>Hovering: <strong>{hoveredNodeId}</strong></span>}
         </div>
       </div>
 
       <GraphCanvas
-        key="ux-nav-canvas"
-        data-testid="ux-nav-canvas"
+        data-testid="layout-engine-canvas"
         nodes={UX_NAV_NODES}
-        edges={edgesWithCurvature as any}
-        layout="ux-navigation"
-        isPageNode={(node) => (node as NodeData).kind === 'P'}
-        // Without this GraphCanvas treats no edge as structural for ux-navigation (its default
-        // is layout !== 'ux-navigation'), so every node became its own one-node tree and the
-        // page never showed a tree or a fan (the snapshots were of that degenerate render).
-        isStructuralEdge={(edge) => !!(edge as EdgeData).structural}
-        isNavigationRoute={(edge) => !(edge as EdgeData).structural}
+        edges={UX_NAV_EDGES}
+        layoutEngine={engine}
+        isStructuralEdge={isStructuralEdge}
+        revealEdges={revealEdges}
+        labelOnlyInFocus={labelOnlyInFocus}
         selectedNodeId={selectedNodeId}
         onNodeSelect={handleNodeSelect}
         onNodeHover={setHoveredNodeId}
         onBackgroundClick={handleBackgroundClick}
+        onLayoutStateChange={setLayoutState}
         collapsedNodeIds={collapsedNodeIds}
         onToggleCollapse={handleToggleCollapse}
         draggable={false}

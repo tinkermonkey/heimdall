@@ -27,14 +27,15 @@ import {
   type Point,
   type EdgeAnchor,
 } from "../utils/graph";
-import { routeNavigationEdge, routeNavigationEdges, polylineToRoutedEdge, onBusBranch, DEFAULT_TRACE_SPACING, type RoutedEdge } from "../utils/channelRouter";
+import { polylineToRoutedEdge, onBusBranch, type RoutedEdge } from "../utils/channelRouter";
 import { busBranches, busBandHeads } from "../utils/orthogonalBus";
 import {
   forceLayout,
   clusteredForceLayout,
 } from "../utils/graphLayout";
 import { organicLayout } from "../utils/organicLayout";
-import { orthogonalLayout } from "../utils/orthogonalLayout";
+import { orthogonalLayout, type OrthogonalLayout, type OrthogonalLayoutEdge } from "../utils/orthogonalLayout";
+import type { LayoutNode } from "../utils/graphLayout";
 import { compoundLayout, resolveCompoundParents } from "../utils/compoundLayout";
 import {
   galaxyLayout,
@@ -44,7 +45,6 @@ import {
   GALAXY_UNWEIGHTED_MIN_RADIUS,
   type GalaxyLayoutNode,
 } from "../utils/galaxyLayout";
-import { uxNavLayout } from "../utils/uxNavLayout";
 import { yieldToPaint } from "../utils/yieldToPaint";
 import { radialTreeLayout, type RingGeometry } from "../utils/radialTreeLayout";
 import {
@@ -52,7 +52,7 @@ import {
   structuralDescendants,
   galaxyGroupMap,
 } from "../utils/graphHierarchy";
-import { visibleNavigationEdgeIds } from "../utils/uxNavEdgeVisibility";
+import type { RevealEdges } from "../utils/edgeReveal";
 import { usePanZoom } from "../hooks/usePanZoom";
 import { useGalaxySimulation } from "../hooks/useGalaxySimulation";
 import { useOverlayEscape } from "../hooks/useOverlayEscape";
@@ -124,7 +124,6 @@ const isEngineLayout = (layout: GraphCanvasProps["layout"]): boolean =>
   layout === "orthogonal" ||
   layout === "galaxy" ||
   layout === "force-clustered" ||
-  layout === "ux-navigation" ||
   layout === "radial-tree" ||
   layout === "compound";
 
@@ -173,6 +172,12 @@ export interface GraphNodeData {
 
 /** A node or edge attribute value; arrays hold multi-valued attributes. */
 export type GraphAttributeValue = string | number | boolean | null;
+
+/** A node as `layoutEngine` receives it: the caller's `GraphNodeData` plus the canvas's placement fields. */
+export type GraphEngineNode = GraphNodeData & LayoutNode;
+
+/** An edge as `layoutEngine` receives it: the caller's `GraphEdge` plus the engine's `source`, `target` and classification. */
+export type GraphEngineEdge = GraphEdge & OrthogonalLayoutEdge;
 
 export interface GraphEdge {
   id: string;
@@ -342,14 +347,13 @@ function galaxyDiscGroups(
 function safeIsStructuralEdge(
   isStructuralEdge: ((edge: GraphEdge) => boolean) | undefined,
   edge: GraphEdge,
-  layout?: string,
 ): boolean {
-  if (!isStructuralEdge) return layout !== "ux-navigation";
+  if (!isStructuralEdge) return true;
   try {
     return isStructuralEdge(edge);
   } catch (error) {
     console.error("Error in isStructuralEdge callback:", error);
-    return layout !== "ux-navigation";
+    return true;
   }
 }
 
@@ -363,19 +367,6 @@ function safeIsPageNode(
   } catch (error) {
     console.error("Error in isPageNode callback:", error);
     return true;
-  }
-}
-
-function safeIsNavigationRoute(
-  isNavigationRoute: ((edge: GraphEdge) => boolean) | undefined,
-  edge: GraphEdge,
-): boolean {
-  if (!isNavigationRoute) return false;
-  try {
-    return isNavigationRoute(edge);
-  } catch (error) {
-    console.error("Error in isNavigationRoute callback:", error);
-    return false;
   }
 }
 
@@ -396,7 +387,6 @@ type InternalEdgeProps = GraphEdge & {
   popoverOpen?: boolean;
   popoverPanelId?: string;
   tooltipId?: string;
-  isNavigationRoute?: boolean;
   preRoutedEdge?: RoutedEdge;
   /** This edge's route and where GraphCanvas's joint placement put its label
    *  (placeEdgeLabelsJointly), when it placed one. */
@@ -416,28 +406,19 @@ interface EdgeRouteInput {
   sourceAnchor?: EdgeAnchor;
   targetAnchor?: EdgeAnchor;
   curvature?: number;
-  isNavigationRoute?: boolean;
   preRoutedEdge?: RoutedEdge;
 }
 
-/** The drawn path of one edge: the pre-routed route, a navigation polyline, or a bezier. Shared by
+/** The drawn path of one edge: the pre-routed route or a bezier. Shared by
  *  GraphEdgeInternal (to draw it) and the joint label placement (to put labels on it). */
 function edgeRouteGeometry(
   e: EdgeRouteInput,
   getNodeRect: (id: string) => EdgeEndpointRect | null,
-  nodeRects: readonly EdgeEndpointRect[],
 ): (ReturnType<typeof computeEdgePath> & { isPolyline?: boolean }) | RoutedEdge | null {
   if (e.preRoutedEdge) return e.preRoutedEdge;
   const src = getNodeRect(e.sourceId);
   const tgt = getNodeRect(e.targetId);
   if (!src || !tgt) return null;
-  if (e.isNavigationRoute) {
-    const obstacleRects = nodeRects.filter(
-      (r) => !(r.x === src.x && r.y === src.y && r.width === src.width && r.height === src.height) &&
-             !(r.x === tgt.x && r.y === tgt.y && r.width === tgt.width && r.height === tgt.height)
-    );
-    return routeNavigationEdge(src, tgt, obstacleRects);
-  }
   return computeEdgePath(src, tgt, { sourceAnchor: e.sourceAnchor, targetAnchor: e.targetAnchor, curvature: e.curvature });
 }
 
@@ -459,19 +440,26 @@ function samePoints(a: readonly Point[], b: readonly Point[]): boolean {
   return a.length === b.length && a.every((p, i) => p.x === b[i].x && p.y === b[i].y);
 }
 
-/** Whether an edge's label shows only while the edge or an endpoint is in focus.
- *  Galaxy: a structural edge is an orbit link — the geometry already says "contains" — and labels
- *  on every orbit link buried the bodies (the original charts draw none).
- *  ux-navigation: the same rule for structural edges — a page -> view fan edge is viewFanGap
- *  (40 px) long and page -> child-page edges are the tree; fan position and depth already say
- *  "contains" — and for navigation routes when showAllRelations draws them all at once: a label
- *  on every route collides with the next route's and with the boxes it passes
- *  (heimdall-layout-loop judge, 2026-10-26: critical occlusion on the showcase and test-page data
- *  for both). A route revealed by hovering an endpoint is in focus and keeps its label, as does
- *  any edge that is hovered or selected. */
-function labelOnlyInFocus(layout: string | undefined, routing: { structural: boolean; navigationRoute: boolean }): boolean {
-  return (layout === "galaxy" && routing.structural) ||
-    (layout === "ux-navigation" && (routing.structural || routing.navigationRoute));
+/** Whether an edge's label shows only while the edge or an endpoint is in focus. The caller's
+ *  `labelOnlyInFocus` predicate decides (a page -> view fan edge, a route drawn with all the others:
+ *  a label on every one collides with the next edge's and with the boxes it passes; an edge revealed
+ *  by hovering an endpoint is in focus and keeps its label, as does any edge that is hovered or
+ *  selected). Galaxy: a structural edge is an orbit link — the geometry already says "contains" —
+ *  and labels on every orbit link buried the bodies (the original charts draw none). */
+function labelHiddenOutOfFocus(
+  layout: string | undefined,
+  structural: boolean,
+  edge: GraphEdge,
+  predicate: ((edge: GraphEdge) => boolean) | undefined,
+): boolean {
+  if (layout === "galaxy" && structural) return true;
+  if (!predicate) return false;
+  try {
+    return predicate(edge);
+  } catch (error) {
+    console.error("Error in labelOnlyInFocus callback:", error);
+    return false;
+  }
 }
 
 /** Layout hints for a labelled edge under layout="organic": the label's footprint padded by the
@@ -529,7 +517,6 @@ function GraphEdgeInternal({
   popoverOpen,
   popoverPanelId,
   tooltipId,
-  isNavigationRoute = false,
   preRoutedEdge,
   placedLabel,
   labelHidden,
@@ -561,18 +548,11 @@ function GraphEdgeInternal({
     const tgt = getNodeRect(targetId);
     if (!src || !tgt) return null;
 
-    const obstacleRects = nodeRects.filter(
-      (r) => !(r.x === src.x && r.y === src.y && r.width === src.width && r.height === src.height) &&
-             !(r.x === tgt.x && r.y === tgt.y && r.width === tgt.width && r.height === tgt.height)
-    );
-
-    const path = isNavigationRoute
-      ? routeNavigationEdge(src, tgt, obstacleRects)
-      : computeEdgePath(src, tgt, {
-          sourceAnchor,
-          targetAnchor,
-          curvature,
-        });
+    const path = computeEdgePath(src, tgt, {
+      sourceAnchor,
+      targetAnchor,
+      curvature,
+    });
 
     const labelPos = label
       ? findClearLabelPosition(
@@ -596,7 +576,6 @@ function GraphEdgeInternal({
     sourceAnchor,
     targetAnchor,
     curvature,
-    isNavigationRoute,
   ]);
 
   if (!result) return null;
@@ -604,7 +583,6 @@ function GraphEdgeInternal({
   const classNames = [
     "graph-edge",
     variant !== "default" && `graph-edge--${variant}`,
-    isNavigationRoute && "graph-edge--navigation",
     selected && "selected",
   ]
     .filter(Boolean)
@@ -1115,9 +1093,7 @@ export interface GraphCanvasProps extends Omit<
    *  distribution, by design. Nodes with x and y are pinned under any of these layouts.
    *  'galaxy', 'force-clustered', and 'radial-tree' all draw boundary circles per top-level group
    *  (see showClusterBoundaries) — one per root subtree for 'galaxy' and 'radial-tree', one per
-   *  top-level Louvain cluster for 'force-clustered'. 'ux-navigation' arranges page nodes as
-   *  independent top-to-bottom trees with view nodes positioned as horizontal fans attached to
-   *  their parent pages (see isPageNode). 'radial-tree' arranges each structural tree as a
+   *  top-level Louvain cluster for 'force-clustered'. 'radial-tree' arranges each structural tree as a
    *  centered radial hierarchy with descendants on depth rings, and multiple trunks packed without
    *  overlap. 'layer-lanes' draws a layered graph as swimlanes, one lane per layer (see
    *  layering / layeredGraph and laneOptions): nodes packed into rows in the framework's lane
@@ -1130,7 +1106,7 @@ export interface GraphCanvasProps extends Omit<
    *  orthogonal polylines that cross a group's border only where an endpoint is inside it (see
    *  utils/compoundLayout.ts). A group in `collapsedNodeIds` is drawn as a single node. Nodes are
    *  not draggable under it. See `showGroups`, `compoundDirection` and `onGroupRects`. */
-  layout?: "manual" | "force" | "organic" | "orthogonal" | "galaxy" | "force-clustered" | "ux-navigation" | "radial-tree" | "layer-lanes" | "compound";
+  layout?: "manual" | "force" | "organic" | "orthogonal" | "galaxy" | "force-clustered" | "radial-tree" | "layer-lanes" | "compound";
   /**
    * layout="layer-lanes" only. Shared layered state from `useLayeredGraph`, so selection,
    * follow, filters and predicate-label mode are shared with other views (AdjacencyMatrix,
@@ -1247,20 +1223,39 @@ export interface GraphCanvasProps extends Omit<
    */
   structuralEdgeCurvature?: number;
   /**
-   * Classifies a node as a page (returns true) or view (returns false) for ux-navigation layout.
-   * Only meaningful with layout="ux-navigation". Page nodes are positioned in the top-to-bottom
-   * tree hierarchy; view nodes are positioned as horizontal fans attached to their parent pages.
-   * When omitted with ux-navigation layout, all nodes are treated as pages.
+   * Classifies a node as a page (returns true) or view (returns false) for layout="orthogonal": pages
+   * form the layered tree, a page's non-page structural children fan to its right in the same row.
+   * When omitted, every node is a page. With `layoutEngine`, the engine's own `isPageNode` decides.
    */
   isPageNode?: (node: GraphNodeData) => boolean;
   /**
-   * Classifies an edge as a navigation route for ux-navigation layout.
-   * Only meaningful with layout="ux-navigation". Navigation route edges are hidden by default
-   * and only become visible when hovering a page or view node, with the visible set depending
-   * on whether the hovered node is a collapsed page, expanded page, or view.
-   * When omitted, no edges are treated as navigation routes.
+   * Draws through this layout engine instead of the built-in orthogonal one: an `OrthogonalLayout`
+   * (or a subclass of it, which supplies the node and edge classification and the options). Implies
+   * layout="orthogonal", whatever `layout` says. The canvas calls `layoutEngine.layout(nodes, edges)`
+   * with its measured node sizes and keeps its busy state, hover, drag and fit. Each node passed to
+   * the engine is the `GraphNodeData` with `x`, `y` (NaN when unplaced), `width`, `height` and
+   * `pinned` set; each edge is the `GraphEdge` with `source` and `target` (its ids) and, when
+   * `isStructuralEdge` is given, `structural`. The engine is pure: keep one instance for as long as
+   * its options are the same (`useMemo`), because a new instance lays the graph out again.
+   * `isStructuralEdge` still decides which edges are hidden until focus and what collapse hides, so
+   * it should agree with the engine's `isStructural`.
    */
-  isNavigationRoute?: (edge: GraphEdge) => boolean;
+  layoutEngine?: OrthogonalLayout<GraphEngineNode, GraphEngineEdge>;
+  /**
+   * Edges to draw for the current focus, besides the structural ones and those touching the hovered
+   * or selected node (see `isStructuralEdge`, `showAllRelations`): the ids it returns are shown
+   * until the focus moves. The one reveal rule, whatever the layout. `pageRouteReveal` is the page
+   * route rule (a page's routes, and a collapsed page's views' routes too). Keep the function
+   * stable between renders (`useMemo`); it is called when the focus, the edges or the collapsed
+   * set change.
+   */
+  revealEdges?: RevealEdges;
+  /**
+   * Edges whose label is drawn only while the edge, or a node it touches, is hovered or selected
+   * (an edge shown only by `revealEdges` keeps no label until then either). At rest the label is
+   * not drawn, so a graph of many labelled routes stays readable.
+   */
+  labelOnlyInFocus?: (edge: GraphEdge) => boolean;
   /** When isStructuralEdge is set, renders every non-structural edge instead of hiding it (see
    *  isStructuralEdge). Default false. No effect without isStructuralEdge. */
   showAllRelations?: boolean;
@@ -1434,7 +1429,10 @@ export const GraphCanvas = React.forwardRef<HTMLDivElement, GraphCanvasProps>(
       centerOnSelect = false,
       renderNode,
       renderEdge,
-      layout = "manual",
+      layout: layoutProp = "manual",
+      layoutEngine,
+      revealEdges,
+      labelOnlyInFocus,
       nodeMargin,
       showClusterBoundaries: showClusterBoundariesProp,
       showGroups = true,
@@ -1448,7 +1446,6 @@ export const GraphCanvas = React.forwardRef<HTMLDivElement, GraphCanvasProps>(
       isStructuralEdge,
       structuralEdgeCurvature = DEFAULT_QUADRATIC_CURVATURE,
       isPageNode,
-      isNavigationRoute,
       showAllRelations = false,
       collapsedNodeIds,
       onToggleCollapse,
@@ -1482,6 +1479,8 @@ export const GraphCanvas = React.forwardRef<HTMLDivElement, GraphCanvasProps>(
     },
     ref,
   ) => {
+    // A layout engine draws through the orthogonal path, whatever `layout` says.
+    const layout: NonNullable<GraphCanvasProps["layout"]> = layoutEngine ? "orthogonal" : layoutProp;
     // layout="layer-lanes": the layered state (shared via prop or context, else built here from
     // nodes/edges/layering). Its index's node instances and visible bundled links become the
     // nodes and edges everything below measures, positions, hovers and tooltips; its selection
@@ -1794,7 +1793,7 @@ export const GraphCanvas = React.forwardRef<HTMLDivElement, GraphCanvasProps>(
       const hierarchyEdges = edges.map((e) => ({
         source: e.sourceId,
         target: e.targetId,
-        structural: safeIsStructuralEdge(isStructuralEdge, e, layout),
+        structural: safeIsStructuralEdge(isStructuralEdge, e),
       }));
       return buildStructuralForest(
         nodes.map((n) => n.id),
@@ -1859,25 +1858,19 @@ export const GraphCanvas = React.forwardRef<HTMLDivElement, GraphCanvasProps>(
       return hidden;
     }, [collapsedNodeIds, forest]);
 
-    // Navigation route visibility for ux-navigation layout: compute which navigation-route
-    // edges should be visible based on the currently hovered node, its expansion state, and
-    // whether it's a page or view.
-    const visibleNavigationRouteIds = useMemo(() => {
-      if (layout !== "ux-navigation" || !isNavigationRoute) return new Set<string>();
-      const nodeMap = new Map(nodes.map(n => [n.id, n]));
-      const pageNodePredicate = (nodeId: string) => {
-        const node = nodeMap.get(nodeId);
-        return node ? safeIsPageNode(isPageNode, node) : false;
-      };
-      return visibleNavigationEdgeIds(
-        edges,
-        hoveredNodeId,
-        pageNodePredicate,
-        (edge) => safeIsNavigationRoute(isNavigationRoute, edge),
-        forest,
-        collapsedNodeIds,
-      );
-    }, [layout, isNavigationRoute, edges, hoveredNodeId, forest, collapsedNodeIds, isPageNode, nodes]);
+    // The edges the caller's reveal rule draws for the focus (hover and selection). One rule for
+    // every layout: nothing here knows about pages or routes.
+    const revealedEdgeIds = useMemo(() => {
+      if (!revealEdges || (!hoveredNodeId && !selectedNodeId && !hoveredEdgeId && !selectedEdgeId)) return new Set<string>();
+      try {
+        return new Set(
+          revealEdges({ edges: edges ?? [], nodes, hoveredNodeId, selectedNodeId, hoveredEdgeId, selectedEdgeId, forest, collapsedNodeIds }),
+        );
+      } catch (error) {
+        console.error("Error in revealEdges callback:", error);
+        return new Set<string>();
+      }
+    }, [revealEdges, edges, nodes, hoveredNodeId, selectedNodeId, hoveredEdgeId, selectedEdgeId, forest, collapsedNodeIds]);
 
     // The layout effect only needs to know whether groups get a toggle (it widens the label strip),
     // not the callback itself: an inline onToggleCollapse is new every render and must not relayout.
@@ -2510,10 +2503,12 @@ export const GraphCanvas = React.forwardRef<HTMLDivElement, GraphCanvasProps>(
               (e) => visibleIds.has(e.sourceId) && visibleIds.has(e.targetId),
             );
             // Nodes without explicit coordinates get NaN so a first render is a cold grid placement;
-            // explicit coordinates pin the node to the cell under them. Structural / navigation-route
-            // classification flows through the same callbacks ux-navigation uses, so a page/view graph
-            // lays out as a page tree with view fans (isPageNode) and user-flow routes route last.
+            // explicit coordinates pin the node to the cell under them. With a layoutEngine the
+            // engine classifies (pages, structural edges, navigation routes) from the caller's own
+            // node and edge data, which it receives whole; without one, isPageNode and
+            // isStructuralEdge classify, so a page/view graph lays out as a page tree with view fans.
             const orthogonalNodes = visibleNodes.map((n) => ({
+              ...n,
               id: n.id,
               x: n.x ?? NaN,
               y: n.y ?? NaN,
@@ -2522,18 +2517,21 @@ export const GraphCanvas = React.forwardRef<HTMLDivElement, GraphCanvasProps>(
               pinned: n.x !== undefined && n.y !== undefined,
             }));
             const nodeById = new Map(nodes.map((n) => [n.id, n]));
-            const result = orthogonalLayout(
-              orthogonalNodes,
-              engineEdges.map((e) => ({
-                source: e.sourceId,
-                target: e.targetId,
-                structural: isStructuralEdge ? safeIsStructuralEdge(isStructuralEdge, e, layout) : undefined,
-                navigationRoute: isNavigationRoute ? safeIsNavigationRoute(isNavigationRoute, e) : undefined,
-              })),
-              isPageNode
-                ? { isPageNode: (id) => { const full = nodeById.get(id); return full ? safeIsPageNode(isPageNode, full) : true; } }
-                : {},
-            );
+            const orthogonalEdges = engineEdges.map((e) => ({
+              ...e,
+              source: e.sourceId,
+              target: e.targetId,
+              ...(isStructuralEdge && { structural: safeIsStructuralEdge(isStructuralEdge, e) }),
+            }));
+            const result = layoutEngine
+              ? layoutEngine.layout(orthogonalNodes, orthogonalEdges)
+              : orthogonalLayout(
+                  orthogonalNodes,
+                  orthogonalEdges,
+                  isPageNode
+                    ? { isPageNode: (id) => { const full = nodeById.get(id); return full ? safeIsPageNode(isPageNode, full) : true; } }
+                    : {},
+                );
             // Labels: each route offers anchors on its straight segments (longest first); take the
             // first that keeps this label clear of the labels already placed.
             const routed = new Map<string, RoutedEdge>();
@@ -2570,27 +2568,11 @@ export const GraphCanvas = React.forwardRef<HTMLDivElement, GraphCanvasProps>(
             const result = clusteredForceLayout(layoutNodes, layoutEdges, { nodeMargin });
             positions = result.positions;
             boundaries = result.clusterBoundaries;
-          } else if (layout === "ux-navigation") {
-            const layoutEdges = (edges ?? []).map((e) => ({
-              source: e.sourceId,
-              target: e.targetId,
-              structural: safeIsStructuralEdge(isStructuralEdge, e, layout),
-            }));
-            const nodeMap = new Map(nodes.map(n => [n.id, n]));
-            positions = uxNavLayout(
-              layoutNodes,
-              layoutEdges,
-              dims,
-              (node) => {
-                const fullNode = nodeMap.get(node.id);
-                return fullNode ? safeIsPageNode(isPageNode, fullNode) : true;
-              },
-            );
           } else if (layout === "radial-tree") {
             const layoutEdges = (edges ?? []).map((e) => ({
               source: e.sourceId,
               target: e.targetId,
-              structural: safeIsStructuralEdge(isStructuralEdge, e, layout),
+              structural: safeIsStructuralEdge(isStructuralEdge, e),
             }));
             const result = radialTreeLayout(
               layoutNodes,
@@ -2605,7 +2587,7 @@ export const GraphCanvas = React.forwardRef<HTMLDivElement, GraphCanvasProps>(
             const layoutEdges = (edges ?? []).map((e) => ({
               source: e.sourceId,
               target: e.targetId,
-              structural: safeIsStructuralEdge(isStructuralEdge, e, layout),
+              structural: safeIsStructuralEdge(isStructuralEdge, e),
             }));
             positions = galaxyLayout(
               layoutNodes.map((n) => ({ ...n, ...galaxyNodeExtras(n.id) })),
@@ -2657,7 +2639,7 @@ export const GraphCanvas = React.forwardRef<HTMLDivElement, GraphCanvasProps>(
       nodeMargin,
       isStructuralEdge,
       isPageNode,
-      isNavigationRoute,
+      layoutEngine,
       forest,
       nodes,
       collapsedNodeIds,
@@ -2722,7 +2704,7 @@ export const GraphCanvas = React.forwardRef<HTMLDivElement, GraphCanvasProps>(
       return (edges ?? []).map((e) => ({
         source: e.sourceId,
         target: e.targetId,
-        structural: safeIsStructuralEdge(isStructuralEdge, e, layout),
+        structural: safeIsStructuralEdge(isStructuralEdge, e),
       }));
     }, [liveActive, edges, isStructuralEdge, layout]);
 
@@ -3090,7 +3072,7 @@ export const GraphCanvas = React.forwardRef<HTMLDivElement, GraphCanvasProps>(
       if (didCenterRef.current) return;
       if (!containerSize || dims.size === 0 || visibleNodes.length === 0)
         return;
-      // 'manual' has no engine layout to wait on. 'force'/'organic'/'galaxy'/'force-clustered'/'ux-navigation'/'radial-tree'
+      // 'manual' has no engine layout to wait on. 'force'/'organic'/'galaxy'/'force-clustered'/'radial-tree'
       // all compute positions asynchronously (see the engine-layout effect above) — without waiting
       // for them here too, this could run with computedPositions still empty, every node falling
       // back to {x:0,y:0}, and fit/center on that degenerate single-point box instead of the real layout.
@@ -3100,7 +3082,6 @@ export const GraphCanvas = React.forwardRef<HTMLDivElement, GraphCanvasProps>(
           layout === "orthogonal" ||
           layout === "galaxy" ||
           layout === "force-clustered" ||
-          layout === "ux-navigation" ||
           layout === "radial-tree" ||
           layout === "compound") &&
         (computedPositions.size === 0 || computedLayout !== layout)
@@ -3925,58 +3906,20 @@ export const GraphCanvas = React.forwardRef<HTMLDivElement, GraphCanvasProps>(
       return out;
     }, [layout, computedRoutes, dragPositions, edges]);
 
-    const navigationEdgeRoutes = useMemo(() => {
-      if (layout !== "ux-navigation" || !isNavigationRoute) return new Map<string, any>();
-
-      // Filter edges to get only navigation routes
-      const navEdges = edges.filter((edge) => {
-        try {
-          return isNavigationRoute(edge);
-        } catch {
-          return false;
-        }
-      });
-
-      if (navEdges.length === 0) return new Map<string, any>();
-
-      const edgesWithRects = navEdges
-        .map((edge) => {
-          const src = getNodeRect(edge.sourceId);
-          const tgt = getNodeRect(edge.targetId);
-          if (!src || !tgt) return null;
-          return { id: edge.id, source: src, target: tgt };
-        })
-        .filter((e): e is NonNullable<typeof e> => e !== null);
-
-      if (edgesWithRects.length === 0) return new Map<string, any>();
-
-      // Every node box is an obstacle; the router drops each route's OWN two endpoints when it
-      // routes that route (channelRouter ROUTER_CONTRACT_VERSION 2). Removing every route's
-      // endpoints up front, as this did before, let a route run straight through a node that
-      // happened to be the endpoint of some other route.
-      // Navigation edges route over structural edges, not around them.
-      return routeNavigationEdges(edgesWithRects, nodeRects, DEFAULT_TRACE_SPACING);
-    }, [layout, isNavigationRoute, edges, getNodeRect, nodeRects, isStructuralEdge, structuralEdgeCurvature]);
-
-    // How an edge routes, independent of focus: whether it is structural, a navigation route, its
+    // How an edge routes, independent of focus: whether it is structural, its
     // curvature and its pre-computed route. Read by the edge loop and the label placement.
     const edgeRoutingInputs = useCallback(
       (edge: GraphEdge) => {
         // Only isStructuralEdge callers opt into hiding — without it every edge
         // is treated as structural, so this never changes existing behavior.
-        const structural = safeIsStructuralEdge(isStructuralEdge, edge, layout);
-        // Navigation routes only meaningful with ux-navigation layout
-        const navigationRoute = layout === "ux-navigation"
-          ? safeIsNavigationRoute(isNavigationRoute, edge)
-          : false;
+        const structural = safeIsStructuralEdge(isStructuralEdge, edge);
         return {
           structural,
-          navigationRoute,
           curvature: edge.curvature ?? (structural ? structuralEdgeCurvature : undefined),
-          preRoutedEdge: navigationEdgeRoutes.get(edge.id) ?? effectiveRoutes.get(edge.id),
+          preRoutedEdge: effectiveRoutes.get(edge.id),
         };
       },
-      [isStructuralEdge, isNavigationRoute, layout, structuralEdgeCurvature, navigationEdgeRoutes, effectiveRoutes],
+      [isStructuralEdge, structuralEdgeCurvature, effectiveRoutes],
     );
 
     // How each edge is drawn right now: absent when it is hidden (non-structural and out of focus,
@@ -3994,10 +3937,10 @@ export const GraphCanvas = React.forwardRef<HTMLDivElement, GraphCanvasProps>(
           edge.sourceId === selectedNodeId ||
           edge.targetId === selectedNodeId ||
           edge.id === selectedEdgeId;
-        // Check if this is a visible navigation route (ux-navigation layout only)
-        const isVisibleNavigationRoute = visibleNavigationRouteIds.has(edge.id);
+        // Drawn out of focus because the caller's reveal rule says so
+        const isRevealed = revealedEdgeIds.has(edge.id);
         const hidden =
-          !routing.structural && !showAllRelations && !touchesFocus && !isVisibleNavigationRoute;
+          !routing.structural && !showAllRelations && !touchesFocus && !isRevealed;
         // Not rendered at all rather than dimmed to a low opacity — line, marker, and
         // label alike disappear, and it isn't clickable while hidden either.
         if (hidden) continue;
@@ -4007,14 +3950,14 @@ export const GraphCanvas = React.forwardRef<HTMLDivElement, GraphCanvasProps>(
         if (layout === "compound" && !computedRoutes.has(edge.id)) continue;
         drawn.set(edge.id, {
           ...routing,
-          label: labelOnlyInFocus(layout, routing) && !touchesFocus ? undefined : edge.label,
+          label: labelHiddenOutOfFocus(layout, routing.structural, edge, labelOnlyInFocus) && !touchesFocus ? undefined : edge.label,
           focus: touchesFocus,
         });
       }
       return drawn;
     }, [
       lanesMode, edges, edgeRoutingInputs, hoveredNodeId, hoveredEdgeId, selectedNodeId, selectedEdgeId,
-      visibleNavigationRouteIds, showAllRelations, unplacedNodeIds, layout, computedRoutes,
+      revealedEdgeIds, showAllRelations, unplacedNodeIds, layout, computedRoutes, labelOnlyInFocus,
     ]);
 
     // The edges whose label is drawn at rest (nothing hovered or selected), as a key. It does not
@@ -4026,13 +3969,13 @@ export const GraphCanvas = React.forwardRef<HTMLDivElement, GraphCanvasProps>(
       for (const edge of edges ?? []) {
         if (!edge.label) continue;
         const routing = edgeRoutingInputs(edge);
-        if (!routing.structural && !showAllRelations && !visibleNavigationRouteIds.has(edge.id)) continue;
+        if (!routing.structural && !showAllRelations && !revealedEdgeIds.has(edge.id)) continue;
         if (unplacedNodeIds.has(edge.sourceId) || unplacedNodeIds.has(edge.targetId)) continue;
-        if (labelOnlyInFocus(layout, routing)) continue;
+        if (labelHiddenOutOfFocus(layout, routing.structural, edge, labelOnlyInFocus)) continue;
         ids.push(edge.id);
       }
       return ids.join("\u0000");
-    }, [lanesMode, edges, edgeRoutingInputs, showAllRelations, visibleNavigationRouteIds, unplacedNodeIds, layout]);
+    }, [lanesMode, edges, edgeRoutingInputs, showAllRelations, revealedEdgeIds, unplacedNodeIds, layout, labelOnlyInFocus]);
 
     // The labels drawn only because something is in focus (focus-only labels, edges shown only in
     // focus), as a key: placed against the resting labels, never moving them.
@@ -4073,11 +4016,9 @@ export const GraphCanvas = React.forwardRef<HTMLDivElement, GraphCanvasProps>(
               sourceAnchor: edge.sourceAnchor,
               targetAnchor: edge.targetAnchor,
               curvature: routing.curvature,
-              isNavigationRoute: routing.navigationRoute,
               preRoutedEdge: routing.preRoutedEdge,
             },
             getNodeRect,
-            nodeRects,
           );
           if (!route) continue;
           if (dragging) {
@@ -4857,7 +4798,7 @@ export const GraphCanvas = React.forwardRef<HTMLDivElement, GraphCanvasProps>(
                 {edges?.map((edge) => {
                   const st = drawnEdges.get(edge.id);
                   if (!st) return null;
-                  const { navigationRoute, label: edgeLabel, curvature: edgeCurvature } = st;
+                  const { label: edgeLabel, curvature: edgeCurvature } = st;
                   const isPopoverOpen = activePopoverEdgeId === edge.id;
                   const tooltipId = tooltipTarget?.type === 'edge' && tooltipTarget.edgeId === edge.id ? tooltipTarget.tooltipId : undefined;
                   const placedLabel = edgeLabel
@@ -4896,8 +4837,7 @@ export const GraphCanvas = React.forwardRef<HTMLDivElement, GraphCanvasProps>(
                       popoverOpen={isPopoverOpen}
                       popoverPanelId={isPopoverOpen ? `popover-edge-${edge.id}` : undefined}
                       tooltipId={tooltipId}
-                      isNavigationRoute={navigationRoute}
-                      preRoutedEdge={st.preRoutedEdge}
+                                            preRoutedEdge={st.preRoutedEdge}
                       placedLabel={placedLabel}
                       labelHidden={labelHidden}
                     />

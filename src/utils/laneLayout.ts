@@ -537,8 +537,8 @@ function curvesOf(entries: Iterable<[string, Point[]]>): Pick<LaneGutterRoutes, 
  *   Tracks are `GUTTER_TRACK` apart until a gutter passes `GUTTER_SPAN`, then tighten down to
  *   `MIN_GAP_STEP`.
  *
- * A dedicated router rather than `routeNavigationEdges`: that one searches a lattice around
- * obstacles per route, while lane gutters are a fixed corridor where only track order matters.
+ * A dedicated router rather than a general obstacle-avoiding one: lane gutters are a fixed
+ * corridor where only track order matters.
  * Pure. To re-route a drag without moving other routes' tracks, use `retraceLaneGutters`.
  */
 export function routeLaneGutters(

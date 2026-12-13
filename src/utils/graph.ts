@@ -574,8 +574,7 @@ function segmentCrossesBox(ax: number, ay: number, bx: number, by: number, x0: n
 /** One edge's label request for placeEdgeLabelsJointly, from its drawn route (GraphCanvas). Its
  *  first choice is exactly what this edge would pick alone: a pre-routed edge's anchors
  *  (orthogonal: straight-segment midpoints, longest first), then findClearLabelPosition's samples,
- *  falling back to the midpoint. Only a polyline route (straight segments: orthogonal,
- *  ux-navigation) carries its line as `path`, so only polyline edges form parallel tracks and get
+ *  falling back to the midpoint. Only a polyline route (straight segments: orthogonal) carries its line as `path`, so only polyline edges form parallel tracks and get
  *  outside offsets; a bezier's label stays on its curve (Austin, 2026-11-18: converging curves at
  *  an organic hub are not parallel tracks). */
 export function edgeLabelRequest(

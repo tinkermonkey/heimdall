@@ -10,7 +10,7 @@ import { KARATE_NODES, KARATE_EDGES, FLARE_NODES, FLARE_EDGES } from './openData
 export interface DemoNode extends GraphNodeData {
   title?: string
   domain?: string
-  /** ux-navigation / orthogonal: page (true) or view (false). */
+  /** orthogonal with a page-map layoutEngine: page (true) or view (false). */
   isPage?: boolean
 }
 
@@ -23,7 +23,7 @@ export interface DemoEdge extends GraphEdgeData {
   predicate: string
 }
 
-export type LayoutKey = 'galaxy' | 'organic' | 'orthogonal' | 'radial-tree' | 'force-clustered' | 'force' | 'ux-navigation'
+export type LayoutKey = 'galaxy' | 'organic' | 'orthogonal' | 'radial-tree' | 'force-clustered' | 'force'
 
 export type DatasetKey = 'ontology' | 'services' | 'budget' | 'mesh' | 'modules' | 'flare' | 'karate' | 'pages'
 
@@ -223,8 +223,8 @@ const MODULE_EDGES: DemoEdge[] = (() => {
   return edges
 })()
 
-// ─── App pages: page trees with view fans (ux-navigation) ──────────────────
-// Same graph as the ux-navigation test page: two page trees, views fanned off their pages, a view
+// ─── App pages: page trees with view fans (orthogonal, through a layoutEngine) ──
+// Same graph as the layout-engine test page: two page trees, views fanned off their pages, a view
 // shared by two pages, and navigation routes between pages and views.
 
 const PAGE_NODES: DemoNode[] = [
@@ -352,7 +352,7 @@ export const LAYOUT_INFO: Record<LayoutKey, LayoutInfo> = {
   },
   orthogonal: {
     label: 'Orthogonal',
-    summary: 'Cell-grid placement with axis-parallel edge routes that never cross a node or share a segment. Successor to ux-navigation.',
+    summary: 'Cell-grid placement with axis-parallel edge routes that never cross a node or share a segment. Pages, views and routes too, through a layoutEngine subclass.',
     caveat: 'Proof of concept: best on sparse, mostly-tree graphs of 15-60 nodes. No edge bundling or incremental mode yet.',
     recommended: 'modules',
   },
@@ -374,12 +374,6 @@ export const LAYOUT_INFO: Record<LayoutKey, LayoutInfo> = {
     caveat: 'Kept for compatibility. Organic gives lower stress and no overlaps on the same data.',
     recommended: 'karate',
   },
-  'ux-navigation': {
-    label: 'UX navigation',
-    summary: 'Page trees top to bottom with view fans to the side; navigation routes appear on hover.',
-    caveat: 'Needs structural edges from each page to its children; without them every node lands in one flat row. Without isPageNode every node is a page, so there are no view fans.',
-    recommended: 'pages',
-  },
 }
 
-export const LAYOUT_ORDER: LayoutKey[] = ['galaxy', 'organic', 'orthogonal', 'radial-tree', 'force-clustered', 'force', 'ux-navigation']
+export const LAYOUT_ORDER: LayoutKey[] = ['galaxy', 'organic', 'orthogonal', 'radial-tree', 'force-clustered', 'force']

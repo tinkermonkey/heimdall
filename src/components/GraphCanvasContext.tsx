@@ -122,7 +122,7 @@ export interface GraphCanvasContextValue {
   /** The canvas's own `layout` prop, exposed read-only — GraphToolbar uses this to conditionally
    *  show controls that are only meaningful for one engine (e.g. its live-simulation button,
    *  galaxy-only). Not settable through context; change the `layout` prop on GraphCanvas itself. */
-  layout: 'manual' | 'force' | 'organic' | 'orthogonal' | 'galaxy' | 'force-clustered' | 'ux-navigation' | 'radial-tree' | 'layer-lanes' | 'compound'
+  layout: 'manual' | 'force' | 'organic' | 'orthogonal' | 'galaxy' | 'force-clustered' | 'radial-tree' | 'layer-lanes' | 'compound'
   /** Whether GraphCanvas is running galaxy layout as a continuous, draggable elastic simulation
    *  instead of a one-shot computed-then-frozen layout. Meaningful only when layout="galaxy" — no
    *  effect otherwise. Read/set by GraphToolbar's live-simulation button. */

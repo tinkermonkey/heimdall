@@ -9,7 +9,11 @@ import {
   Button,
   TabBar,
   DetailDrawer,
+  OrthogonalLayout,
+  pageRouteReveal,
   type GraphCanvasProps,
+  type GraphEngineEdge,
+  type GraphEngineNode,
   type GraphNodeData,
   type GraphEdgeData,
   type GraphNodeHierarchyMeta,
@@ -42,10 +46,27 @@ const mono = 'var(--font-mono, "JetBrains Mono", monospace)'
 
 const isStructural = (edge: GraphEdgeData) => (edge as DemoEdge).role === 'structural'
 const isRoute = (edge: GraphEdgeData) => (edge as DemoEdge).role === 'route'
-const isPage = (node: GraphNodeData) => !!(node as DemoNode).isPage
+
+// A page map (pages, their views, routes between them) draws through a layout engine: an
+// OrthogonalLayout subclass that says which nodes are pages and which edges are routes. The routes
+// stay hidden until a page or view they touch is hovered or selected, then show with their labels
+// (revealEdges, labelOnlyInFocus).
+class PageMapLayout extends OrthogonalLayout<GraphEngineNode, GraphEngineEdge> {
+  protected defaultOptions() { return { viewWrap: 4 } }
+  protected isPageNode(node: GraphEngineNode) { return !!(node as unknown as DemoNode).isPage }
+  protected isStructural(edge: GraphEngineEdge) { return (edge as unknown as DemoEdge).role === 'structural' }
+  protected isNavigationRoute(edge: GraphEngineEdge) { return (edge as unknown as DemoEdge).role === 'route' }
+}
+const PAGE_MAP_ENGINE = new PageMapLayout()
+const PAGE_IDS = new Set(DATASETS.pages.nodes.filter(n => n.isPage).map(n => n.id))
+const revealRoutes = pageRouteReveal({
+  isPageNode: id => PAGE_IDS.has(id),
+  isRoute: edge => isRoute(edge),
+})
+
+const isPageMap = (layout: LayoutKey, dataset: Dataset) => layout === 'orthogonal' && dataset.nodes.some(n => n.isPage)
 
 function datasetProps(layout: LayoutKey, dataset: Dataset): Partial<GraphCanvasProps> {
-  const usesPages = layout === 'ux-navigation' || layout === 'orthogonal'
   const hierarchical = hasHierarchy(dataset)
   return {
     // Only datasets with a hierarchy get a structural classifier: with one set, every other edge
@@ -54,8 +75,9 @@ function datasetProps(layout: LayoutKey, dataset: Dataset): Partial<GraphCanvasP
     // Without a classifier every edge counts as structural, so a flat graph would grow collapse
     // chevrons that hide arbitrary neighbours. Collapse is only offered on real hierarchies.
     ...(hierarchical ? {} : { onToggleCollapse: undefined, collapsedNodeIds: undefined }),
-    isPageNode: usesPages && dataset.nodes.some(n => n.isPage) ? isPage : undefined,
-    isNavigationRoute: usesPages && dataset.edges.some(e => e.role === 'route') ? isRoute : undefined,
+    ...(isPageMap(layout, dataset)
+      ? { layoutEngine: PAGE_MAP_ENGINE, revealEdges: revealRoutes, labelOnlyInFocus: isRoute }
+      : {}),
   }
 }
 
@@ -68,7 +90,6 @@ const GALLERY_OPTIONS: Record<LayoutKey, Partial<GraphCanvasProps>> = {
   'radial-tree': { showHierarchyRings: true, showClusterBoundaries: false },
   'force-clustered': {},
   force: {},
-  'ux-navigation': {},
 }
 
 // ─── Gallery ───────────────────────────────────────────────────────────────
@@ -282,17 +303,17 @@ export function GraphLayoutsShowcase() {
       }
     : undefined
 
-  // Only meaningful when there are relational edges for isStructuralEdge to hide. Orthogonal always
-  // draws them (routing every edge is its point); ux-navigation reveals routes on hover instead.
+  // Only meaningful when there are relational edges for isStructuralEdge to hide. Orthogonal draws
+  // them all (routing every edge is its point), except a page map's routes, which it reveals on hover.
   const showRelationsControl = hasHierarchy(dataset)
-    && layout !== 'ux-navigation' && layout !== 'orthogonal'
+    && layout !== 'orthogonal'
     && dataset.edges.some(e => e.role === 'relational')
 
   return (
     <div>
       <PageHeader
         name="Graph Layouts"
-        description="GraphCanvas has seven automatic layout engines, each built for a different shape of graph: galaxy for weighted hierarchies, organic for general graphs, orthogonal for mostly-tree diagrams with routed edges, radial-tree for a single deep tree, force-clustered for graphs with community structure, force for arbitrary graphs, and ux-navigation for page/view screen maps. Every engine sizes its layout from real rendered node size, so swapping node rendering needs no retuning."
+        description="GraphCanvas has six automatic layout engines, each built for a different shape of graph: galaxy for weighted hierarchies, organic for general graphs, orthogonal for mostly-tree diagrams with routed edges (and, through a layoutEngine, page/view screen maps), radial-tree for a single deep tree, force-clustered for graphs with community structure, and force for arbitrary graphs. Every engine sizes its layout from real rendered node size, so swapping node rendering needs no retuning."
       />
       <ShowcaseSection
         label="Layout gallery"
@@ -430,7 +451,7 @@ export function GraphLayoutsShowcase() {
                 showClusterBoundaries={effectiveBoundaries}
                 showHierarchyRings={layout === 'radial-tree' && showRings}
                 structuralEdgeCurvature={edgeStyle === 'straight' ? 0 : undefined}
-                showAllRelations={(showRelationsControl && showAllRelations) || layout === 'orthogonal'}
+                showAllRelations={(showRelationsControl && showAllRelations) || (layout === 'orthogonal' && !isPageMap(layout, dataset))}
                 draggable={draggable}
                 fitView
                 fitPadding={40}

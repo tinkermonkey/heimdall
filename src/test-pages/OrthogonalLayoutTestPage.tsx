@@ -1,5 +1,6 @@
 import { useState } from 'react'
-import { GraphCanvas, type GraphNodeData, type GraphEdge } from '../components/GraphCanvas'
+import { GraphCanvas, type GraphNodeData, type GraphEdge, type GraphEngineEdge, type GraphEngineNode } from '../components/GraphCanvas'
+import { OrthogonalLayout } from '../utils/orthogonalLayout'
 
 // A mostly-tree graph with a few cycles and a bidirectional pair: the shape orthogonal is
 // specified against (heimdall-layout-loop/design-material/orthogonal/vision-statement.md).
@@ -36,6 +37,13 @@ const STRUCTURAL = new Set(EDGES.filter((e) => {
     (e.sourceId.startsWith('page_') && t.startsWith('view_'))
 }).map((e) => e.id))
 
+// The page tree with view fans and the two user-flow routes, as an engine a caller subclasses.
+class PageFlowLayout extends OrthogonalLayout<GraphEngineNode, GraphEngineEdge> {
+  protected isPageNode(n: GraphEngineNode) { return !n.id.startsWith('view_') }
+  protected isNavigationRoute(e: GraphEngineEdge) { return NAV_IDS.has(e.id) }
+}
+const ENGINE = new PageFlowLayout()
+
 export default function OrthogonalLayoutTestPage() {
   const [selectedId, setSelectedId] = useState<string | undefined>(undefined)
   return (
@@ -44,11 +52,11 @@ export default function OrthogonalLayoutTestPage() {
         data-testid="orthogonal-layout-caption"
         style={{ padding: '8px 12px', fontSize: 12, borderBottom: '1px solid var(--canvas-border, #d8dde5)' }}
       >
-        layout=&quot;orthogonal&quot; · {NODES.length} nodes · {EDGES.length} edges · page tree with view fans, relational edges, 2 navigation routes
+        layout=&quot;orthogonal&quot; via layoutEngine · {NODES.length} nodes · {EDGES.length} edges · page tree with view fans, relational edges, 2 navigation routes
       </div>
       <GraphCanvas
         data-testid="orthogonal-canvas"
-        layout="orthogonal"
+        layoutEngine={ENGINE}
         nodes={NODES}
         edges={EDGES}
         fitView
@@ -56,8 +64,6 @@ export default function OrthogonalLayoutTestPage() {
         selectedNodeId={selectedId}
         onNodeSelect={setSelectedId}
         isStructuralEdge={(e) => STRUCTURAL.has(e.id)}
-        isNavigationRoute={(e) => NAV_IDS.has(e.id)}
-        isPageNode={(n) => !n.id.startsWith('view_')}
         showAllRelations
         style={{ flex: 1, minHeight: 0 }}
       />
