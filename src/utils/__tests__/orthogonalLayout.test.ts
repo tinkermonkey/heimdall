@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest'
-import { orthogonalLayout, rowPairCrossings } from '../orthogonalLayout'
+import { orthogonalLayout, rowPairCrossings, type OrthogonalLayoutEdge } from '../orthogonalLayout'
 import { drawingScore, refineGrid, stressSeed, WORK_LIMIT } from '../orthogonalRefine'
 import { lastPlacement, lastPlacementWork } from '../orthogonalLayout'
 import type { LayoutNode, LayoutEdge } from '../graphLayout'
@@ -907,5 +907,117 @@ describe('orthogonalLayout hub buses (#443)', () => {
       expect(cross(on.routes)).toBeLessThanOrEqual(cross(off.routes))
     }
     expect(withBuses).toBeGreaterThan(0)
+  })
+})
+
+describe('orthogonalLayout port slots across edge classes (#554)', () => {
+  type Slot = { node: string; side: 'T' | 'B' | 'L' | 'R'; at: number; edge: number }
+  /** The port each route end occupies: its node, the side it meets and its coordinate along that side. */
+  function slotsOf(nodes: LayoutNode[], edges: LayoutEdge[], r: ReturnType<typeof orthogonalLayout>): Slot[] {
+    const out: Slot[] = []
+    r.routes.forEach((pl, edge) => {
+      if (pl.length < 2) return
+      for (const [p, id] of [[pl[0], edges[edge].source], [pl[pl.length - 1], edges[edge].target]] as const) {
+        const c = r.positions.get(id)!, nd = nodes.find(n => n.id === id)!
+        const dx = p.x - c.x, dy = p.y - c.y
+        if (Math.abs(Math.abs(dy) - nd.height / 2) < 0.6) out.push({ node: id, side: dy < 0 ? 'T' : 'B', at: p.x, edge })
+        else out.push({ node: id, side: dx < 0 ? 'L' : 'R', at: p.y, edge })
+      }
+    })
+    return out
+  }
+  /** Port slots two different edge classes share on one node side (a slot is 8 px; the same point is the same slot). */
+  function sharedAcrossClasses(slots: Slot[], classOf: (edge: number) => string): number {
+    let n = 0
+    for (let i = 0; i < slots.length; i++) for (let j = i + 1; j < slots.length; j++) {
+      const a = slots[i], b = slots[j]
+      if (a.node === b.node && a.side === b.side && a.edge !== b.edge && classOf(a.edge) !== classOf(b.edge) && Math.abs(a.at - b.at) < 0.5) n++
+    }
+    return n
+  }
+
+  /** A hub page with three child pages (tree) and four routes leaving it: a side crowds, and the base engine drew one bus of tree and route ends. */
+  function hubGraph() {
+    const ids = ['h', 'c0', 'c1', 'c2', 'g0', 'g1', 'g2']
+    const edges: OrthogonalLayoutEdge[] = [
+      ...['c0', 'c1', 'c2'].map(c => ({ source: 'h', target: c, structural: true })),
+      ...['0', '1', '2'].map(k => ({ source: `c${k}`, target: `g${k}`, structural: true })),
+      ...['g0', 'g1', 'g2', 'g0'].map(g => ({ source: 'h', target: g, navigationRoute: true })),
+    ]
+    const classOf = (e: number) => (edges[e].navigationRoute ? 'route' : edges[e].target.startsWith('v') ? 'fan' : 'tree')
+    return { nodes: nodesOf(ids), edges, classOf, opts: { isPageNode: (id: string) => !id.startsWith('v') } }
+  }
+
+  it('never declares one bus across edge classes: a crowded side gets a bus per class', () => {
+    const { nodes, edges, classOf, opts } = hubGraph()
+    const r = orthogonalLayout(nodes, edges, opts)
+    expect(r.stats.fallbackRoutes).toBe(0)
+    const classesOf = new Map<number, Set<string>>()
+    r.groups.forEach((g, i) => { if (g !== undefined) (classesOf.get(g) ?? classesOf.set(g, new Set()).get(g)!).add(classOf(i)) })
+    for (const classes of classesOf.values()) expect(classes.size).toBe(1)
+  })
+
+  it('keeps tree, fan and route ends on distinct port slots of a node side', () => {
+    const { nodes, edges, classOf, opts } = hubGraph()
+    const r = orthogonalLayout(nodes, edges, opts)
+    expect(sharedAcrossClasses(slotsOf(nodes, edges, r), classOf)).toBe(0)
+  })
+
+  it('still shares one port within a class on a crowded side (the bus is kept)', () => {
+    const { nodes, edges, opts } = hubGraph()
+    const r = orthogonalLayout(nodes, edges, opts)
+    expect(r.stats.busEdges).toBeGreaterThan(0)
+    // Only edges of one group share a slot of a side.
+    const slots = slotsOf(nodes, edges, r)
+    for (let i = 0; i < slots.length; i++) for (let j = i + 1; j < slots.length; j++) {
+      const a = slots[i], b = slots[j]
+      if (a.node === b.node && a.side === b.side && a.edge !== b.edge && Math.abs(a.at - b.at) < 0.5) {
+        expect(r.groups[a.edge]).toBeDefined()
+        expect(r.groups[a.edge]).toBe(r.groups[b.edge])
+      }
+    }
+  })
+
+  it('shares no slot across classes on random page / view / route graphs, with and without wrapping or tree buses', () => {
+    let seed = 11
+    const rnd = (k: number) => { seed = (seed * 1103515245 + 12345) & 0x7fffffff; return seed % k }
+    for (let t = 0; t < 14; t++) {
+      const ids: string[] = []
+      const edges: OrthogonalLayoutEdge[] = []
+      const pages = 4 + rnd(8)
+      for (let p = 0; p < pages; p++) {
+        ids.push(`p${p}`)
+        if (p) edges.push({ source: `p${rnd(p)}`, target: `p${p}`, structural: true })
+        for (let v = rnd(4); v > 0; v--) { ids.push(`v${p}_${v}`); edges.push({ source: `p${p}`, target: `v${p}_${v}`, structural: true }) }
+      }
+      for (let k = pages + rnd(pages); k > 0; k--) {
+        const a = ids[rnd(ids.length)], b = rnd(2) ? ids[rnd(Math.min(3, ids.length))] : ids[rnd(ids.length)]
+        if (a !== b) edges.push({ source: a, target: b, navigationRoute: true })
+      }
+      const classOf = (e: number) => (edges[e].navigationRoute ? 'route' : edges[e].target.startsWith('v') ? 'fan' : 'tree')
+      const nodes = nodesOf(ids)
+      for (const extra of [{}, { viewWrap: 3 }, { busTreeEdges: true }]) {
+        const r = orthogonalLayout(nodes, edges, { isPageNode: id => id[0] === 'p', ...extra })
+        expect(sharedAcrossClasses(slotsOf(nodes, edges, r), classOf)).toBe(0)
+      }
+    }
+  })
+
+  it('is deterministic: the same input draws the same slots and groups', () => {
+    const { nodes, edges, opts } = hubGraph()
+    const a = orthogonalLayout(nodes, edges, opts), b = orthogonalLayout(nodes, edges, opts)
+    expect(b.routes).toEqual(a.routes)
+    expect(b.groups).toEqual(a.groups)
+    expect(slotsOf(nodes, edges, b)).toEqual(slotsOf(nodes, edges, a))
+  })
+
+  it('leaves a side that holds one class exactly as one bus (declareHubBuses without classes)', () => {
+    const { ids, edges } = (() => {
+      const leaves = Array.from({ length: 14 }, (_, i) => `s${i}`)
+      return { ids: ['hub', ...leaves], edges: leaves.map(l => ({ source: l, target: 'hub' })) as LayoutEdge[] }
+    })()
+    const r = orthogonalLayout(nodesOf(ids), edges)
+    expect(new Set(r.groups.filter(g => g !== undefined)).size).toBeGreaterThan(0)
+    expect(r.stats.fallbackRoutes).toBe(0)
   })
 })

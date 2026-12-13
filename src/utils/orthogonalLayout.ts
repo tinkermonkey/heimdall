@@ -211,6 +211,14 @@ function runOrthogonalLayout(
   const scope = options.scope ?? 'auto'
   const positionedCount = positioned.filter(Boolean).length
   const edgeClass = edges.map(e => (e.navigationRoute ? 2 : e.structural ? 0 : 1))
+  // The class an edge's port slot belongs to (#554): tree, fan (a page's structural edge to a view),
+  // relational, route. A node side's slots are reserved across all four, so a bus never mixes them.
+  const slotClass = edges.map((e, i) => {
+    if (e.navigationRoute) return 3
+    if (!e.structural) return 2
+    const ends = edgeEnds[i]
+    return ends && pageOf(ends[0]) && !pageOf(ends[1]) ? 1 : 0
+  })
   const bendPenalty = options.bendPenalty ?? Math.max(cw, ch)
   const crossingPenalty = options.crossingPenalty ?? 3 * Math.max(cw, ch)
   const routable = edgeEnds.filter(Boolean).length
@@ -481,7 +489,7 @@ function runOrthogonalLayout(
       let hubOf: ReadonlyMap<number, number> | null = null
       if (options.hubBuses !== false && lr.fallbacks === 0) {
         const boxes = sorted.map((nd, i) => ({ x: center[i].x, y: center[i].y, hw: nd.width / 2, hh: nd.height / 2 }))
-        const hubs = declareHubBuses(lr.points, edgeEnds, boxes, groups)
+        const hubs = declareHubBuses(lr.points, edgeEnds, boxes, groups, undefined, slotClass)
         if (hubs) {
           const again = routeAll(sorted, center, edgeEnds, col, row, cw, ch, origin, edgeClass, hubs.groups, { ...routerOptions, hubOf: hubs.hubOf })
           // ... and only when it draws no worse: a trunk that adds crossings (or breaks a bar the

@@ -1,0 +1,432 @@
+- type: update
+  elementId: application.applicationfunction.orthogonal-hub-bus-declaration
+  layerName: application
+  before:
+    id: 8fc0c8ad-840d-4bf3-9eb7-d3a98f7f369a
+    path: application.applicationfunction.orthogonal-hub-bus-declaration
+    spec_node_id: application.applicationfunction
+    type: applicationfunction
+    layer_id: application
+    name: Orthogonal Hub Bus Declaration
+    description: "declareHubBuses(): after the lattice router has drawn a graph, finds every (node, side, direction) with more than BUS_PORT_LIMIT (4) edge ends and declares those edges one bus group, with the hub node recorded per group. orthogonalLayout then routes the graph again with the groups: the members end on the hub's single shared port and follow one trunk, which vision item 5 allows and the layout loop's segment-overlap check exempts. A drawing no side of which crowds is not routed again, so it is unchanged. Lattice router only; the channel router does not declare hub buses (PR for issue #443)."
+    source_reference: &a1
+      provenance: manual
+      locations:
+        - file: src/utils/orthogonalBus.ts
+          symbol: declareHubBuses
+    metadata: &a2
+      created_at: 2026-12-12T02:29:51.378Z
+      updated_at: 2026-12-12T02:29:51.378Z
+      version: 1
+  after:
+    id: 8fc0c8ad-840d-4bf3-9eb7-d3a98f7f369a
+    path: application.applicationfunction.orthogonal-hub-bus-declaration
+    spec_node_id: application.applicationfunction
+    type: applicationfunction
+    layer_id: application
+    name: Orthogonal Hub Bus Declaration
+    description: "declareHubBuses(): after the lattice router has drawn a graph, finds every (node, side, direction) with more than BUS_PORT_LIMIT (4) edge ends and declares one bus group per slot class (tree, fan, relational, route) on it, so a bus never mixes edge classes and no port is shared across them (#554). A class with a single end on a crowded side keeps its own port."
+    source_reference: *a1
+    metadata: *a2
+  timestamp: 2026-12-13T03:47:18.327Z
+  sequenceNumber: 0
+#
+- type: update
+  elementId: application.applicationfunction.orthogonal-layout-algorithm
+  layerName: application
+  before:
+    id: f447ebeb-34b0-44a5-b6fb-0e2bb5877f58
+    path: application.applicationfunction.orthogonal-layout-algorithm
+    spec_node_id: application.applicationfunction
+    type: applicationfunction
+    layer_id: application
+    name: Orthogonal Layout Algorithm
+    description: "orthogonalLayout(): places nodes on a grid with barycentric ordering sweeps and routes every edge as a right-angle polyline from box boundary to box boundary, with the exact lattice router up to 150 edges and the channel router beyond; supports pinned nodes, sketch scope and bus trees. With the lattice router, a drawing in which a node side ends more than four edges of one direction is routed again with those edges declared one bus group per side (hubBuses, orthogonalBus.ts), each group ending on the hub's one shared port; the groups are returned in `groups` (PR for issue #443). With the channel router, a cold layout (and anchored input, a sketch or pins, that already sits on that layout's grid) sits on a rectilinear grid: each row and column is as wide as its own nodes, port lines and busiest neighbouring channel need, not the busiest channel anywhere; the lines are returned in `grid` (#444). On that grid, pins hold: the first pin's cell stays, and another pin moves only when a gap between it and the first pin needs more room, pushed away by what the gap lacks; a sketch's cells sit as near their sketched places as the gaps allow (least squares). The lattice router and anchored input off that grid keep one uniform pitch."
+    source_reference: &a1
+      provenance: extracted
+      locations:
+        - file: src/utils/orthogonalLayout.ts
+          symbol: orthogonalLayout
+    metadata: &a2
+      created_at: 2026-11-23T16:44:40.173Z
+      updated_at: 2026-11-23T16:44:40.173Z
+      version: 1
+  after:
+    id: f447ebeb-34b0-44a5-b6fb-0e2bb5877f58
+    path: application.applicationfunction.orthogonal-layout-algorithm
+    spec_node_id: application.applicationfunction
+    type: applicationfunction
+    layer_id: application
+    name: Orthogonal Layout Algorithm
+    description: Also computes each edge's slot class (tree, fan, relational, route) and hands it to hub bus declaration, so port slots on a node boundary are reserved across classes (#554).
+    source_reference: *a1
+    metadata: *a2
+  timestamp: 2026-12-13T03:47:18.338Z
+  sequenceNumber: 1
+#
+- type: update
+  elementId: application.applicationfunction.orthogonal-layout-algorithm
+  layerName: application
+  before:
+    id: f447ebeb-34b0-44a5-b6fb-0e2bb5877f58
+    path: application.applicationfunction.orthogonal-layout-algorithm
+    spec_node_id: application.applicationfunction
+    type: applicationfunction
+    layer_id: application
+    name: Orthogonal Layout Algorithm
+    description: Also computes each edge's slot class (tree, fan, relational, route) and hands it to hub bus declaration, so port slots on a node boundary are reserved across classes (#554).
+    source_reference: &a1
+      provenance: extracted
+      locations:
+        - file: src/utils/orthogonalLayout.ts
+          symbol: orthogonalLayout
+    metadata: &a2
+      created_at: 2026-11-23T16:44:40.173Z
+      updated_at: 2026-11-23T16:44:40.173Z
+      version: 1
+  after:
+    id: f447ebeb-34b0-44a5-b6fb-0e2bb5877f58
+    path: application.applicationfunction.orthogonal-layout-algorithm
+    spec_node_id: application.applicationfunction
+    type: applicationfunction
+    layer_id: application
+    name: Orthogonal Layout Algorithm
+    description: "orthogonalLayout(): places nodes on a grid with barycentric ordering sweeps and routes every edge as a right-angle polyline from box boundary to box boundary, with the exact lattice router up to 150 edges and the channel router beyond; supports pinned nodes, sketch scope and bus trees. With the lattice router, a drawing in which a node side ends more than four edges of one direction is routed again with those edges declared one bus group per side and edge class (hubBuses, orthogonalBus.ts), each group ending on the hub's one shared port; the classes are tree, fan (a page's structural edge to a view), relational and route, and port slots on a node boundary are reserved across them, so no bus mixes classes and no port is shared between classes (#554); the groups are returned in `groups` (PR for issue #443). With the channel router, a cold layout (and anchored input, a sketch or pins, that already sits on that layout's grid) sits on a rectilinear grid: each row and column is as wide as its own nodes, port lines and busiest neighbouring channel need, not the busiest channel anywhere; the lines are returned in `grid` (#444). On that grid, pins hold: the first pin's cell stays, and another pin moves only when a gap between it and the first pin needs more room, pushed away by what the gap lacks; a sketch's cells sit as near their sketched places as the gaps allow (least squares). The lattice router and anchored input off that grid keep one uniform pitch."
+    source_reference: *a1
+    metadata: *a2
+  timestamp: 2026-12-13T03:47:32.256Z
+  sequenceNumber: 2
+#
+- type: add
+  elementId: testing.testcasesketch.declare-hub-buses-port-slots-across-classes-554-declares-nothing-when-every-class-alone-is-a-single-fcd28c7e
+  layerName: testing
+  after:
+    id: 2be9c8f6-cf6b-4423-bdc4-1462bab410fd
+    path: testing.testcasesketch.declare-hub-buses-port-slots-across-classes-554-declares-nothing-when-every-class-alone-is-a-single-fcd28c7e
+    spec_node_id: testing.testcasesketch
+    type: testcasesketch
+    layer_id: testing
+    name: declareHubBuses port slots across classes (#554) > declares nothing when every class alone is a single end
+    attributes:
+      status: automated
+    source_reference:
+      provenance: extracted
+      locations:
+        - file: src/utils/__tests__/orthogonalBus.test.ts
+          symbol: declareHubBuses port slots across classes (#554) > declares nothing when every class alone is a single end
+    metadata:
+      created_at: 2026-12-13T03:53:23.311Z
+      updated_at: 2026-12-13T03:53:23.311Z
+      version: 1
+  timestamp: 2026-12-13T03:53:23.327Z
+  sequenceNumber: 3
+#
+- type: add
+  elementId: testing.testcasesketch.declare-hub-buses-port-slots-across-classes-554-declares-one-group-for-a-crowded-side-when-no-class-46f2550f
+  layerName: testing
+  after:
+    id: ce5c826d-a4c0-4928-9f94-045a3e50eddf
+    path: testing.testcasesketch.declare-hub-buses-port-slots-across-classes-554-declares-one-group-for-a-crowded-side-when-no-class-46f2550f
+    spec_node_id: testing.testcasesketch
+    type: testcasesketch
+    layer_id: testing
+    name: declareHubBuses port slots across classes (#554) > declares one group for a crowded side when no class is given
+    attributes:
+      status: automated
+    source_reference:
+      provenance: extracted
+      locations:
+        - file: src/utils/__tests__/orthogonalBus.test.ts
+          symbol: declareHubBuses port slots across classes (#554) > declares one group for a crowded side when no class is given
+    metadata:
+      created_at: 2026-12-13T03:53:23.311Z
+      updated_at: 2026-12-13T03:53:23.311Z
+      version: 1
+  timestamp: 2026-12-13T03:53:23.327Z
+  sequenceNumber: 4
+#
+- type: add
+  elementId: testing.testcasesketch.declare-hub-buses-port-slots-across-classes-554-declares-one-group-per-class-and-leaves-a-class-1c514265
+  layerName: testing
+  after:
+    id: a3c63994-83c3-485c-87d3-3780087377d1
+    path: testing.testcasesketch.declare-hub-buses-port-slots-across-classes-554-declares-one-group-per-class-and-leaves-a-class-1c514265
+    spec_node_id: testing.testcasesketch
+    type: testcasesketch
+    layer_id: testing
+    name: declareHubBuses port slots across classes (#554) > declares one group per class, and leaves a class with one end on its own port
+    attributes:
+      status: automated
+    source_reference:
+      provenance: extracted
+      locations:
+        - file: src/utils/__tests__/orthogonalBus.test.ts
+          symbol: declareHubBuses port slots across classes (#554) > declares one group per class, and leaves a class with one end on its own port
+    metadata:
+      created_at: 2026-12-13T03:53:23.311Z
+      updated_at: 2026-12-13T03:53:23.311Z
+      version: 1
+  timestamp: 2026-12-13T03:53:23.327Z
+  sequenceNumber: 5
+#
+- type: add
+  elementId: testing.testcasesketch.orthogonal-layout-port-slots-across-edge-classes-554-is-deterministic-the-same-input-draws-the-same-85feb1fd
+  layerName: testing
+  after:
+    id: 437d311f-f8e4-4553-b7a5-da29f737c0d5
+    path: testing.testcasesketch.orthogonal-layout-port-slots-across-edge-classes-554-is-deterministic-the-same-input-draws-the-same-85feb1fd
+    spec_node_id: testing.testcasesketch
+    type: testcasesketch
+    layer_id: testing
+    name: "orthogonalLayout port slots across edge classes (#554) > is deterministic: the same input draws the same slots and groups"
+    attributes:
+      status: automated
+    source_reference:
+      provenance: extracted
+      locations:
+        - file: src/utils/__tests__/orthogonalLayout.test.ts
+          symbol: "orthogonalLayout port slots across edge classes (#554) > is deterministic: the same input draws the same slots and groups"
+    metadata:
+      created_at: 2026-12-13T03:53:23.311Z
+      updated_at: 2026-12-13T03:53:23.311Z
+      version: 1
+  timestamp: 2026-12-13T03:53:23.327Z
+  sequenceNumber: 6
+#
+- type: add
+  elementId: testing.testcasesketch.orthogonal-layout-port-slots-across-edge-classes-554-keeps-tree-fan-and-route-ends-on-distinct-port-8832cec9
+  layerName: testing
+  after:
+    id: 54ce7c35-f274-4449-874d-47343845434a
+    path: testing.testcasesketch.orthogonal-layout-port-slots-across-edge-classes-554-keeps-tree-fan-and-route-ends-on-distinct-port-8832cec9
+    spec_node_id: testing.testcasesketch
+    type: testcasesketch
+    layer_id: testing
+    name: orthogonalLayout port slots across edge classes (#554) > keeps tree, fan and route ends on distinct port slots of a node side
+    attributes:
+      status: automated
+    source_reference:
+      provenance: extracted
+      locations:
+        - file: src/utils/__tests__/orthogonalLayout.test.ts
+          symbol: orthogonalLayout port slots across edge classes (#554) > keeps tree, fan and route ends on distinct port slots of a node side
+    metadata:
+      created_at: 2026-12-13T03:53:23.311Z
+      updated_at: 2026-12-13T03:53:23.311Z
+      version: 1
+  timestamp: 2026-12-13T03:53:23.327Z
+  sequenceNumber: 7
+#
+- type: add
+  elementId: testing.testcasesketch.orthogonal-layout-port-slots-across-edge-classes-554-leaves-a-side-that-holds-one-class-exactly-as-1395c196
+  layerName: testing
+  after:
+    id: 2e1a5a18-8efe-46b2-9870-dec57b86b26c
+    path: testing.testcasesketch.orthogonal-layout-port-slots-across-edge-classes-554-leaves-a-side-that-holds-one-class-exactly-as-1395c196
+    spec_node_id: testing.testcasesketch
+    type: testcasesketch
+    layer_id: testing
+    name: orthogonalLayout port slots across edge classes (#554) > leaves a side that holds one class exactly as one bus (declareHubBuses without classes)
+    attributes:
+      status: automated
+    source_reference:
+      provenance: extracted
+      locations:
+        - file: src/utils/__tests__/orthogonalLayout.test.ts
+          symbol: orthogonalLayout port slots across edge classes (#554) > leaves a side that holds one class exactly as one bus (declareHubBuses without classes)
+    metadata:
+      created_at: 2026-12-13T03:53:23.311Z
+      updated_at: 2026-12-13T03:53:23.311Z
+      version: 1
+  timestamp: 2026-12-13T03:53:23.327Z
+  sequenceNumber: 8
+#
+- type: add
+  elementId: testing.testcasesketch.orthogonal-layout-port-slots-across-edge-classes-554-never-declares-one-bus-across-edge-classes-a-42ec08a8
+  layerName: testing
+  after:
+    id: d329c7da-d1df-4152-a319-4cf0c5aad01e
+    path: testing.testcasesketch.orthogonal-layout-port-slots-across-edge-classes-554-never-declares-one-bus-across-edge-classes-a-42ec08a8
+    spec_node_id: testing.testcasesketch
+    type: testcasesketch
+    layer_id: testing
+    name: "orthogonalLayout port slots across edge classes (#554) > never declares one bus across edge classes: a crowded side gets a bus per class"
+    attributes:
+      status: automated
+    source_reference:
+      provenance: extracted
+      locations:
+        - file: src/utils/__tests__/orthogonalLayout.test.ts
+          symbol: "orthogonalLayout port slots across edge classes (#554) > never declares one bus across edge classes: a crowded side gets a bus per class"
+    metadata:
+      created_at: 2026-12-13T03:53:23.311Z
+      updated_at: 2026-12-13T03:53:23.311Z
+      version: 1
+  timestamp: 2026-12-13T03:53:23.327Z
+  sequenceNumber: 9
+#
+- type: add
+  elementId: testing.testcasesketch.orthogonal-layout-port-slots-across-edge-classes-554-shares-no-slot-across-classes-on-random-page-93879e36
+  layerName: testing
+  after:
+    id: c01a9956-309d-4530-8f3e-bd433def09d8
+    path: testing.testcasesketch.orthogonal-layout-port-slots-across-edge-classes-554-shares-no-slot-across-classes-on-random-page-93879e36
+    spec_node_id: testing.testcasesketch
+    type: testcasesketch
+    layer_id: testing
+    name: orthogonalLayout port slots across edge classes (#554) > shares no slot across classes on random page / view / route graphs, with and without wrapping or tree buses
+    attributes:
+      status: automated
+    source_reference:
+      provenance: extracted
+      locations:
+        - file: src/utils/__tests__/orthogonalLayout.test.ts
+          symbol: orthogonalLayout port slots across edge classes (#554) > shares no slot across classes on random page / view / route graphs, with and without wrapping or tree buses
+    metadata:
+      created_at: 2026-12-13T03:53:23.312Z
+      updated_at: 2026-12-13T03:53:23.312Z
+      version: 1
+  timestamp: 2026-12-13T03:53:23.327Z
+  sequenceNumber: 10
+#
+- type: add
+  elementId: testing.testcasesketch.orthogonal-layout-port-slots-across-edge-classes-554-still-shares-one-port-within-a-class-on-a-64afddb6
+  layerName: testing
+  after:
+    id: 76f1b3c6-92e8-45e1-98c0-51872ab6e016
+    path: testing.testcasesketch.orthogonal-layout-port-slots-across-edge-classes-554-still-shares-one-port-within-a-class-on-a-64afddb6
+    spec_node_id: testing.testcasesketch
+    type: testcasesketch
+    layer_id: testing
+    name: orthogonalLayout port slots across edge classes (#554) > still shares one port within a class on a crowded side (the bus is kept)
+    attributes:
+      status: automated
+    source_reference:
+      provenance: extracted
+      locations:
+        - file: src/utils/__tests__/orthogonalLayout.test.ts
+          symbol: orthogonalLayout port slots across edge classes (#554) > still shares one port within a class on a crowded side (the bus is kept)
+    metadata:
+      created_at: 2026-12-13T03:53:23.312Z
+      updated_at: 2026-12-13T03:53:23.312Z
+      version: 1
+  timestamp: 2026-12-13T03:53:23.327Z
+  sequenceNumber: 11
+#
+- type: relationship-add
+  elementId: testing.testcasesketch.declare-hub-buses-port-slots-across-classes-554-declares-nothing-when-every-class-alone-is-a-single-fcd28c7e::tests::application.applicationfunction.orthogonal-hub-bus-declaration
+  layerName: testing
+  after:
+    source: testing.testcasesketch.declare-hub-buses-port-slots-across-classes-554-declares-nothing-when-every-class-alone-is-a-single-fcd28c7e
+    target: application.applicationfunction.orthogonal-hub-bus-declaration
+    predicate: tests
+    layer: testing
+    targetLayer: application
+    category: structural
+  timestamp: 2026-12-13T03:53:23.327Z
+  sequenceNumber: 12
+#
+- type: relationship-add
+  elementId: testing.testcasesketch.declare-hub-buses-port-slots-across-classes-554-declares-one-group-for-a-crowded-side-when-no-class-46f2550f::tests::application.applicationfunction.orthogonal-hub-bus-declaration
+  layerName: testing
+  after:
+    source: testing.testcasesketch.declare-hub-buses-port-slots-across-classes-554-declares-one-group-for-a-crowded-side-when-no-class-46f2550f
+    target: application.applicationfunction.orthogonal-hub-bus-declaration
+    predicate: tests
+    layer: testing
+    targetLayer: application
+    category: structural
+  timestamp: 2026-12-13T03:53:23.327Z
+  sequenceNumber: 13
+#
+- type: relationship-add
+  elementId: testing.testcasesketch.declare-hub-buses-port-slots-across-classes-554-declares-one-group-per-class-and-leaves-a-class-1c514265::tests::application.applicationfunction.orthogonal-hub-bus-declaration
+  layerName: testing
+  after:
+    source: testing.testcasesketch.declare-hub-buses-port-slots-across-classes-554-declares-one-group-per-class-and-leaves-a-class-1c514265
+    target: application.applicationfunction.orthogonal-hub-bus-declaration
+    predicate: tests
+    layer: testing
+    targetLayer: application
+    category: structural
+  timestamp: 2026-12-13T03:53:23.327Z
+  sequenceNumber: 14
+#
+- type: relationship-add
+  elementId: testing.testcasesketch.orthogonal-layout-port-slots-across-edge-classes-554-is-deterministic-the-same-input-draws-the-same-85feb1fd::tests::application.applicationfunction.orthogonal-layout-algorithm
+  layerName: testing
+  after:
+    source: testing.testcasesketch.orthogonal-layout-port-slots-across-edge-classes-554-is-deterministic-the-same-input-draws-the-same-85feb1fd
+    target: application.applicationfunction.orthogonal-layout-algorithm
+    predicate: tests
+    layer: testing
+    targetLayer: application
+    category: structural
+  timestamp: 2026-12-13T03:53:23.327Z
+  sequenceNumber: 15
+#
+- type: relationship-add
+  elementId: testing.testcasesketch.orthogonal-layout-port-slots-across-edge-classes-554-keeps-tree-fan-and-route-ends-on-distinct-port-8832cec9::tests::application.applicationfunction.orthogonal-layout-algorithm
+  layerName: testing
+  after:
+    source: testing.testcasesketch.orthogonal-layout-port-slots-across-edge-classes-554-keeps-tree-fan-and-route-ends-on-distinct-port-8832cec9
+    target: application.applicationfunction.orthogonal-layout-algorithm
+    predicate: tests
+    layer: testing
+    targetLayer: application
+    category: structural
+  timestamp: 2026-12-13T03:53:23.327Z
+  sequenceNumber: 16
+#
+- type: relationship-add
+  elementId: testing.testcasesketch.orthogonal-layout-port-slots-across-edge-classes-554-leaves-a-side-that-holds-one-class-exactly-as-1395c196::tests::application.applicationfunction.orthogonal-layout-algorithm
+  layerName: testing
+  after:
+    source: testing.testcasesketch.orthogonal-layout-port-slots-across-edge-classes-554-leaves-a-side-that-holds-one-class-exactly-as-1395c196
+    target: application.applicationfunction.orthogonal-layout-algorithm
+    predicate: tests
+    layer: testing
+    targetLayer: application
+    category: structural
+  timestamp: 2026-12-13T03:53:23.327Z
+  sequenceNumber: 17
+#
+- type: relationship-add
+  elementId: testing.testcasesketch.orthogonal-layout-port-slots-across-edge-classes-554-never-declares-one-bus-across-edge-classes-a-42ec08a8::tests::application.applicationfunction.orthogonal-hub-bus-declaration
+  layerName: testing
+  after:
+    source: testing.testcasesketch.orthogonal-layout-port-slots-across-edge-classes-554-never-declares-one-bus-across-edge-classes-a-42ec08a8
+    target: application.applicationfunction.orthogonal-hub-bus-declaration
+    predicate: tests
+    layer: testing
+    targetLayer: application
+    category: structural
+  timestamp: 2026-12-13T03:53:23.327Z
+  sequenceNumber: 18
+#
+- type: relationship-add
+  elementId: testing.testcasesketch.orthogonal-layout-port-slots-across-edge-classes-554-shares-no-slot-across-classes-on-random-page-93879e36::tests::application.applicationfunction.orthogonal-layout-algorithm
+  layerName: testing
+  after:
+    source: testing.testcasesketch.orthogonal-layout-port-slots-across-edge-classes-554-shares-no-slot-across-classes-on-random-page-93879e36
+    target: application.applicationfunction.orthogonal-layout-algorithm
+    predicate: tests
+    layer: testing
+    targetLayer: application
+    category: structural
+  timestamp: 2026-12-13T03:53:23.327Z
+  sequenceNumber: 19
+#
+- type: relationship-add
+  elementId: testing.testcasesketch.orthogonal-layout-port-slots-across-edge-classes-554-still-shares-one-port-within-a-class-on-a-64afddb6::tests::application.applicationfunction.orthogonal-hub-bus-declaration
+  layerName: testing
+  after:
+    source: testing.testcasesketch.orthogonal-layout-port-slots-across-edge-classes-554-still-shares-one-port-within-a-class-on-a-64afddb6
+    target: application.applicationfunction.orthogonal-hub-bus-declaration
+    predicate: tests
+    layer: testing
+    targetLayer: application
+    category: structural
+  timestamp: 2026-12-13T03:53:23.327Z
+  sequenceNumber: 20
+#

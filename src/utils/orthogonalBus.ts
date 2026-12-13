@@ -38,9 +38,14 @@ function sideOf(p: Point, b: HubBusBox): number {
 
 /**
  * The hub buses a drawing needs: every (node, side, direction) with more than `limit` edge ends
- * becomes one group. An edge that qualifies at both its ends joins the larger group (ties: lower
- * node index, side, then incoming before outgoing) and counts once. Edges already in a group
- * (the tree buses of `busTreeEdges`) keep it. Returns null when no side crowds.
+ * crowds, and its ends become buses. An edge that qualifies at both its ends joins the larger
+ * group (ties: lower node index, side, then incoming before outgoing) and counts once. Edges
+ * already in a group (the tree buses of `busTreeEdges`) keep it. Returns null when no side crowds.
+ *
+ * Port slots are reserved across edge classes (#554): with `classOf` (a slot class per edge: tree,
+ * fan, route ...) a crowded side gets one bus per class, never one bus across classes, so a tree
+ * edge, a fan edge and a route never end on one shared port. A class with a single end on the side
+ * keeps its own port. Without `classOf` every edge is one class, as before.
  */
 export function declareHubBuses(
   routes: readonly Point[][],
@@ -48,6 +53,7 @@ export function declareHubBuses(
   boxes: readonly HubBusBox[],
   existing: ReadonlyArray<number | undefined>,
   limit: number = BUS_PORT_LIMIT,
+  classOf?: ReadonlyArray<number>,
 ): HubBuses | null {
   // key = ((node * 4 + side) * 2 + role); role 0 = the edge ends here (target), 1 = starts here (source).
   const ends = new Map<number, number[]>()
@@ -69,9 +75,16 @@ export function declareHubBuses(
   for (const [key, list] of candidates) {
     const members = list.filter(i => groups[i] === undefined)
     if (members.length <= limit) continue
-    for (const i of members) groups[i] = next
-    hubOf.set(next, Math.floor(key / 8))
-    next++
+    // One bus per edge class (ascending), so no port is shared across classes.
+    const byClass = new Map<number, number[]>()
+    for (const i of members) { const c = classOf?.[i] ?? 0; (byClass.get(c) ?? byClass.set(c, []).get(c)!).push(i) }
+    for (const c of [...byClass.keys()].sort((a, b) => a - b)) {
+      const of = byClass.get(c)!
+      if (of.length < 2) continue
+      for (const i of of) groups[i] = next
+      hubOf.set(next, Math.floor(key / 8))
+      next++
+    }
   }
   return hubOf.size ? { groups, hubOf } : null
 }

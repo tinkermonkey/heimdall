@@ -5435,6 +5435,24 @@
   layer: testing
   targetLayer: application
   category: structural
+- source: testing.testcasesketch.declare-hub-buses-port-slots-across-classes-554-declares-nothing-when-every-class-alone-is-a-single-fcd28c7e
+  target: application.applicationfunction.orthogonal-hub-bus-declaration
+  predicate: tests
+  layer: testing
+  targetLayer: application
+  category: structural
+- source: testing.testcasesketch.declare-hub-buses-port-slots-across-classes-554-declares-one-group-for-a-crowded-side-when-no-class-46f2550f
+  target: application.applicationfunction.orthogonal-hub-bus-declaration
+  predicate: tests
+  layer: testing
+  targetLayer: application
+  category: structural
+- source: testing.testcasesketch.declare-hub-buses-port-slots-across-classes-554-declares-one-group-per-class-and-leaves-a-class-1c514265
+  target: application.applicationfunction.orthogonal-hub-bus-declaration
+  predicate: tests
+  layer: testing
+  targetLayer: application
+  category: structural
 - source: testing.testcasesketch.extend-bounding-box-by-rects-grows-to-take-in-a-centre-anchored-rect-past-the-box
   target: application.applicationfunction.extend-bounding-box-by-rects
   predicate: tests
@@ -9792,6 +9810,42 @@
   category: structural
 - source: testing.testcasesketch.orthogonal-layout-places-every-node-on-the-reported-cell-grid-with-no-overlaps
   target: application.applicationfunction.orthogonal-layout-algorithm
+  predicate: tests
+  layer: testing
+  targetLayer: application
+  category: structural
+- source: testing.testcasesketch.orthogonal-layout-port-slots-across-edge-classes-554-is-deterministic-the-same-input-draws-the-same-85feb1fd
+  target: application.applicationfunction.orthogonal-layout-algorithm
+  predicate: tests
+  layer: testing
+  targetLayer: application
+  category: structural
+- source: testing.testcasesketch.orthogonal-layout-port-slots-across-edge-classes-554-keeps-tree-fan-and-route-ends-on-distinct-port-8832cec9
+  target: application.applicationfunction.orthogonal-layout-algorithm
+  predicate: tests
+  layer: testing
+  targetLayer: application
+  category: structural
+- source: testing.testcasesketch.orthogonal-layout-port-slots-across-edge-classes-554-leaves-a-side-that-holds-one-class-exactly-as-1395c196
+  target: application.applicationfunction.orthogonal-layout-algorithm
+  predicate: tests
+  layer: testing
+  targetLayer: application
+  category: structural
+- source: testing.testcasesketch.orthogonal-layout-port-slots-across-edge-classes-554-never-declares-one-bus-across-edge-classes-a-42ec08a8
+  target: application.applicationfunction.orthogonal-hub-bus-declaration
+  predicate: tests
+  layer: testing
+  targetLayer: application
+  category: structural
+- source: testing.testcasesketch.orthogonal-layout-port-slots-across-edge-classes-554-shares-no-slot-across-classes-on-random-page-93879e36
+  target: application.applicationfunction.orthogonal-layout-algorithm
+  predicate: tests
+  layer: testing
+  targetLayer: application
+  category: structural
+- source: testing.testcasesketch.orthogonal-layout-port-slots-across-edge-classes-554-still-shares-one-port-within-a-class-on-a-64afddb6
+  target: application.applicationfunction.orthogonal-hub-bus-declaration
   predicate: tests
   layer: testing
   targetLayer: application

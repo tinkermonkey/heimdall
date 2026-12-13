@@ -1,0 +1,14 @@
+id: changeset-1797133904211-2c3jcli1l
+name: extract-366b036..a17a42e
+description: "As-built record of #554 (port slots across edge classes) to verify the shared-port-slots-554 plan."
+created: 2026-12-13T03:51:44.225Z
+modified: 2026-12-13T03:53:50.647Z
+status: recorded
+baseSnapshot: v2:sha256:63cf58fa15cc07e7a0d67dfa8ea84ab49519af1650bfe7e3846b0c81e3395b44
+origin:
+  kind: extract
+purpose: verification
+verifies: changeset-1797133633492-bvazx3twq
+scope:
+  since: 366b036
+  codeCommit: a17a42ec089c758ecfbc06f8c5c3107c6b752bfe

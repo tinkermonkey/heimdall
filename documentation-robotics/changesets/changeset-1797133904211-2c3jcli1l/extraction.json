@@ -1,0 +1,103 @@
+{
+  "version": 1,
+  "changesetId": "changeset-1797133904211-2c3jcli1l",
+  "changesetName": "extract-366b036..a17a42e",
+  "gitHead": "a17a42ec089c758ecfbc06f8c5c3107c6b752bfe",
+  "since": "366b036",
+  "layers": null,
+  "writtenAt": "2026-12-13T03:52:51.783Z",
+  "staged": [
+    {
+      "id": "testing.testcasesketch.declare-hub-buses-port-slots-across-classes-554-declares-nothing-when-every-class-alone-is-a-single-fcd28c7e",
+      "file": "src/utils/__tests__/orthogonalBus.test.ts",
+      "symbol": "declareHubBuses port slots across classes (#554) > declares nothing when every class alone is a single end",
+      "name": "declareHubBuses port slots across classes (#554) > declares nothing when every class alone is a single end",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.declare-hub-buses-port-slots-across-classes-554-declares-one-group-for-a-crowded-side-when-no-class-46f2550f",
+      "file": "src/utils/__tests__/orthogonalBus.test.ts",
+      "symbol": "declareHubBuses port slots across classes (#554) > declares one group for a crowded side when no class is given",
+      "name": "declareHubBuses port slots across classes (#554) > declares one group for a crowded side when no class is given",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.declare-hub-buses-port-slots-across-classes-554-declares-one-group-per-class-and-leaves-a-class-1c514265",
+      "file": "src/utils/__tests__/orthogonalBus.test.ts",
+      "symbol": "declareHubBuses port slots across classes (#554) > declares one group per class, and leaves a class with one end on its own port",
+      "name": "declareHubBuses port slots across classes (#554) > declares one group per class, and leaves a class with one end on its own port",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.orthogonal-layout-port-slots-across-edge-classes-554-is-deterministic-the-same-input-draws-the-same-85feb1fd",
+      "file": "src/utils/__tests__/orthogonalLayout.test.ts",
+      "symbol": "orthogonalLayout port slots across edge classes (#554) > is deterministic: the same input draws the same slots and groups",
+      "name": "orthogonalLayout port slots across edge classes (#554) > is deterministic: the same input draws the same slots and groups",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.orthogonal-layout-port-slots-across-edge-classes-554-keeps-tree-fan-and-route-ends-on-distinct-port-8832cec9",
+      "file": "src/utils/__tests__/orthogonalLayout.test.ts",
+      "symbol": "orthogonalLayout port slots across edge classes (#554) > keeps tree, fan and route ends on distinct port slots of a node side",
+      "name": "orthogonalLayout port slots across edge classes (#554) > keeps tree, fan and route ends on distinct port slots of a node side",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.orthogonal-layout-port-slots-across-edge-classes-554-leaves-a-side-that-holds-one-class-exactly-as-1395c196",
+      "file": "src/utils/__tests__/orthogonalLayout.test.ts",
+      "symbol": "orthogonalLayout port slots across edge classes (#554) > leaves a side that holds one class exactly as one bus (declareHubBuses without classes)",
+      "name": "orthogonalLayout port slots across edge classes (#554) > leaves a side that holds one class exactly as one bus (declareHubBuses without classes)",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.orthogonal-layout-port-slots-across-edge-classes-554-never-declares-one-bus-across-edge-classes-a-42ec08a8",
+      "file": "src/utils/__tests__/orthogonalLayout.test.ts",
+      "symbol": "orthogonalLayout port slots across edge classes (#554) > never declares one bus across edge classes: a crowded side gets a bus per class",
+      "name": "orthogonalLayout port slots across edge classes (#554) > never declares one bus across edge classes: a crowded side gets a bus per class",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.orthogonal-layout-port-slots-across-edge-classes-554-shares-no-slot-across-classes-on-random-page-93879e36",
+      "file": "src/utils/__tests__/orthogonalLayout.test.ts",
+      "symbol": "orthogonalLayout port slots across edge classes (#554) > shares no slot across classes on random page / view / route graphs, with and without wrapping or tree buses",
+      "name": "orthogonalLayout port slots across edge classes (#554) > shares no slot across classes on random page / view / route graphs, with and without wrapping or tree buses",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.orthogonal-layout-port-slots-across-edge-classes-554-still-shares-one-port-within-a-class-on-a-64afddb6",
+      "file": "src/utils/__tests__/orthogonalLayout.test.ts",
+      "symbol": "orthogonalLayout port slots across edge classes (#554) > still shares one port within a class on a crowded side (the bus is kept)",
+      "name": "orthogonalLayout port slots across edge classes (#554) > still shares one port within a class on a crowded side (the bus is kept)",
+      "origin": {
+        "by": "agent"
+      }
+    }
+  ],
+  "updated": [],
+  "candidateDeletes": [
+    "testing.testcasesketch.orthogonal-layout-channel-router-graphs-the-lattice-router-cannot-route-survives-a-one-node-drag-db1bbe53"
+  ],
+  "suggestedLinks": [
+    "application.applicationfunction.orthogonal-layout-algorithm::accesses::data-model.schemadefinition.layout-node",
+    "application.applicationfunction.orthogonal-layout-algorithm::depends-on::application.applicationfunction.structural-forest-construction"
+  ],
+  "suggestedDeletes": [
+    "testing.testcasesketch.orthogonal-layout-channel-router-graphs-the-lattice-router-cannot-route-survives-a-one-node-drag-db1bbe53"
+  ]
+}

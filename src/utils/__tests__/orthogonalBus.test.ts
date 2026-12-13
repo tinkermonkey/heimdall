@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest'
-import { busBranches, busLeads, busBandHeads, BUS_LEAD_GAP, BUS_LEAD_MIN_GAP } from '../orthogonalBus'
+import { busBranches, busLeads, busBandHeads, declareHubBuses, BUS_LEAD_GAP, BUS_LEAD_MIN_GAP } from '../orthogonalBus'
 import { orthogonalLayout } from '../orthogonalLayout'
 import { onBusBranch, polylineToRoutedEdge } from '../channelRouter'
 import { edgeLabelRequest } from '../graph'
@@ -245,5 +245,33 @@ describe('busBandHeads (#546, spacing pressure)', () => {
     const heads = busBandHeads(routes, routes.map(() => 0), [hub])
     expect(heads.slice(0, 3).every(h => h !== undefined)).toBe(true)
     expect(heads.slice(3)).toEqual([undefined, undefined])
+  })
+})
+
+describe('declareHubBuses port slots across classes (#554)', () => {
+  // Six edges leave one box's right side (node 0) toward six boxes; the box is 100 x 20 at the origin.
+  const boxes = [{ x: 0, y: 0, hw: 50, hh: 10 }, ...Array.from({ length: 6 }, (_, i) => ({ x: 300, y: -100 + i * 40, hw: 50, hh: 10 }))]
+  const routes = Array.from({ length: 6 }, (_, i) => [P(50, -8 + i * 3), P(250, -100 + i * 40)])
+  const ends = routes.map((_, i): [number, number] => [0, i + 1])
+  const none = routes.map(() => undefined)
+
+  it('declares one group for a crowded side when no class is given', () => {
+    const r = declareHubBuses(routes, ends, boxes, none)!
+    expect(new Set(r.groups.filter(g => g !== undefined)).size).toBe(1)
+  })
+
+  it('declares one group per class, and leaves a class with one end on its own port', () => {
+    // Classes: three tree (0), two route (3), one fan (1).
+    const r = declareHubBuses(routes, ends, boxes, none, undefined, [0, 0, 0, 3, 3, 1])!
+    expect(r.groups.slice(0, 3).every(g => g === r.groups[0] && g !== undefined)).toBe(true)
+    expect(r.groups[3]).toBe(r.groups[4])
+    expect(r.groups[3]).not.toBe(r.groups[0])
+    expect(r.groups[3]).toBeDefined()
+    expect(r.groups[5]).toBeUndefined()
+    expect(r.hubOf.size).toBe(2)
+  })
+
+  it('declares nothing when every class alone is a single end', () => {
+    expect(declareHubBuses(routes, ends, boxes, none, undefined, [0, 1, 2, 3, 4, 5])).toBeNull()
   })
 })
