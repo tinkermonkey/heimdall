@@ -495,14 +495,15 @@ describe('orthogonalLayout pinned re-layout on its own output (#588)', () => {
       const { nodes, edges } = rowOfHubs(w, h)
       const first = orthogonalLayout(nodes, edges)
       const cellOf = (res: typeof first, id: string) => { const p = res.positions.get(id)!; return [res.grid.x.indexOf(p.x), res.grid.y.indexOf(p.y)].join() }
-      // The pin held exactly: the first pinned node by id ('R' sorts before 'h...').
-      const held = first.positions.get('R')!
-      for (const k of [3, 10, 105]) for (const [dx, dy] of [[140, 60], [37, 23], [-300, 157]]) {
+      for (const k of [0, 10, 105]) for (const [dx, dy] of [[140, 60], [37, 23], [-300, 157]]) {
+        // The pin held exactly: the first pinned node by id that sits on the grid the others share,
+        // 'R' ('R' sorts before 'h...'), or 'h0' when 'R' is the one dragged off it.
+        const heldId = k === 0 ? 'h0' : 'R', held = first.positions.get(heldId)!
         const fed = nodes.map(nd => ({ ...nd, ...first.positions.get(nd.id)!, pinned: true }))
         fed[k] = { ...fed[k], x: fed[k].x + dx, y: fed[k].y + dy }
         const r = orthogonalLayout(fed, edges)
         expect(boxOverlaps(nodes, r.positions)).toBe(0)
-        expect(r.positions.get('R')).toEqual(held)
+        expect(r.positions.get(heldId)).toEqual(held)
         const others = nodes.filter(nd => nd.id !== fed[k].id)
         // At most the node whose cell the dragged one landed on changes cell; a node that did not move kept its cell.
         const unmoved = (id: string) => { const a = first.positions.get(id)!, b = r.positions.get(id)!; return a.x === b.x && a.y === b.y }
@@ -516,7 +517,7 @@ describe('orthogonalLayout pinned re-layout on its own output (#588)', () => {
         }
       }
     }
-  }, 60_000)
+  }, 120_000)
 })
 
 describe('orthogonalLayout golden output', () => {

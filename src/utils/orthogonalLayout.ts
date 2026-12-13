@@ -36,8 +36,9 @@ import { refineGrid, stressSeed, drawingStats, crossingBar, MAX_BENDS_BAR, WORK_
  * and they snap to distinct cells: those nodes keep their cells, and nodes without coordinates
  * take the free cell nearest their neighbors' centroid, so a re-run on the engine's own output
  * keeps every cell. A pinned node (`pinned: true`, finite x/y) holds its cell under any start;
- * the origin is chosen so the first pinned node (by id) sits exactly on its pin, other pins snap
- * to the nearest cell (the grid cannot honor two arbitrary pins exactly). Routes are always
+ * the origin is chosen so one pin sits exactly on its pin, other pins snap to the nearest cell
+ * (the grid cannot honor two arbitrary pins exactly). The held pin is the first by id among the
+ * pins that share the most common grid origin, so a dragged pin snaps and the others stay (#588). Routes are always
  * recomputed from the cells (no incremental routing yet).
  *
  * Routing (lattice). The cell pitch leaves a channel of `lanes` routing lanes between
@@ -344,7 +345,7 @@ function runOrthogonalLayout(
     bendPenalty, crossingPenalty,
   })
   // How much each cell's place on the snap axis counts: a cell holding anchored nodes 1 each, the
-  // first pin's (which sits exactly on its pin) far more, any other a token amount (it follows).
+  // held pin's (which sits exactly on its pin) far more, any other a token amount (it follows).
   const weights = (m: number, cells: number[], heavy: number) => {
     const w = new Array<number>(m).fill(1e-3)
     for (const k of cells) w[k] += 1
@@ -410,15 +411,31 @@ function runOrthogonalLayout(
   }
   type Routed = { pitch: { w: number; h: number }; origin: Point; positions: Map<string, Point>; points: Point[][]; fallbacks: number; router: 'lattice' | 'channel'; groups?: Array<number | undefined> | null; hubOf?: ReadonlyMap<number, number> | null; lines?: { x: number[]; y: number[] } }
   let result: Routed | null = null
+  // The held pin (#588): it sits exactly on its pin and the grid is drawn around it. It is the pin
+  // whose grid origin the most pins share, the first by id among them: a drag moves one pin off the
+  // grid every other pin sits on, so the others hold and the dragged one snaps to its nearest cell.
+  // Holding the first pin by id instead re-anchored the grid on that pin when it was the one dragged,
+  // and every other node slid by the drag's offset from the grid.
+  const heldPin = (ax: Axis, ay: Axis): number => {
+    if (firstPin < 0) return -1
+    const key = (i: number) => `${Math.round(sorted[i].x - ax.pos(ax.index(sorted[i].x)))},${Math.round(sorted[i].y - ay.pos(ay.index(sorted[i].y)))}`
+    const count = new Map<string, number>()
+    let most = 0
+    for (let i = 0; i < n; i++) if (pinned[i]) { const k = key(i), c = (count.get(k) ?? 0) + 1; count.set(k, c); most = Math.max(most, c) }
+    for (let i = 0; i < n; i++) if (pinned[i] && count.get(key(i)) === most) return i
+    return firstPin
+  }
+  let held = firstPin
   // Snap rounds. Anchored input on the cold layout's rectilinear grid is drawn on the cells it snaps
   // to there, in one round (#588). Anchored input off that grid on a channel-routed layout whose
   // pitch widened past the snap pitch is snapped again at the wider pitch, so pins land on their
-  // nearest cell of the grid they are drawn on (the first pin exactly), not on a cell of a narrower
+  // nearest cell of the grid they are drawn on (the held pin exactly), not on a cell of a narrower
   // grid scaled up.
   for (let round = 0; round < MAX_SNAP_ROUNDS; round++) {
-    // Origin: the first pinned node sits exactly on its pin; otherwise (0, 0).
-    const origin: Point = firstPin >= 0
-      ? { x: sorted[firstPin].x - sx.pos(sx.index(sorted[firstPin].x)), y: sorted[firstPin].y - sy.pos(sy.index(sorted[firstPin].y)) }
+    // Origin: the held pin sits exactly on its pin; otherwise (0, 0).
+    held = heldPin(sx, sy)
+    const origin: Point = held >= 0
+      ? { x: sorted[held].x - sx.pos(sx.index(sorted[held].x)), y: sorted[held].y - sy.pos(sy.index(sorted[held].y)) }
       : { x: 0, y: 0 }
     const snap = (i: number): [number, number] => [sx.index(sorted[i].x - origin.x), sy.index(sorted[i].y - origin.y)]
     sketch = scope === 'sketch'
@@ -523,11 +540,11 @@ function runOrthogonalLayout(
     const pw = Math.max(sx.pitch ?? cw, maxW + 2 * clearance + Math.max(lanes, routing.tracksV) * laneSpacing)
     const ph = Math.max(sy.pitch ?? ch, maxH + 2 * clearance + Math.max(lanes, routing.tracksH) * laneSpacing)
     const grid = rect
-      ? rectGrid(routing, col, row, anchored ? sx : null, anchored ? sy : null, anchorsHere, firstPin)
+      ? rectGrid(routing, col, row, anchored ? sx : null, anchored ? sy : null, anchorsHere, held)
       : uniformGrid(routing, pw, ph)
     const ax = (i: number) => grid.x.at[col[i] - grid.minCol], ay = (i: number) => grid.y.at[row[i] - grid.minRow]
-    // The first pin sits exactly on its pin.
-    const o2: Point = firstPin >= 0 ? { x: sorted[firstPin].x - ax(firstPin), y: sorted[firstPin].y - ay(firstPin) } : { x: 0, y: 0 }
+    // The held pin sits exactly on its pin.
+    const o2: Point = held >= 0 ? { x: sorted[held].x - ax(held), y: sorted[held].y - ay(held) } : { x: 0, y: 0 }
     const positions = new Map<string, Point>()
     const boxes: Box[] = sorted.map((nd, i) => {
       const p = { x: o2.x + ax(i), y: o2.y + ay(i) }
@@ -576,7 +593,7 @@ function runOrthogonalLayout(
       continue
     }
     // Rectilinear (anchored input on the cold layout's grid): drawn. The cells it snapped to on that
-    // grid are the cells it keeps, and the grid holds them: the first pin's cell exactly, and another
+    // grid are the cells it keeps, and the grid holds them: the held pin's cell exactly, and another
     // only pushed away from it where a gap needs more room (gridAxis). Snapping the pins again on the
     // grid just drawn moved them to other cells whenever a channel changed width (a drag adds or
     // drops tracks), and the next round's routing changed the widths again: the rounds never settled
@@ -756,7 +773,7 @@ function tableAxis(lo: number, at: readonly number[], base: number): Axis {
  * farthest used port line, plus clearance); channel k, just before cell k (k = cells: after the
  * last), is `chan[k]` wide. Neighbouring cells sit as close as their halves and the channel between
  * them allow. With `snap` (anchored input) the cells sit as near where the snap axis puts them as
- * those gaps allow. With pins (`hold`, the first pin's cell, which stays put) every other cell
+ * those gaps allow. With pins (`hold`, the held pin's cell, which stays put) every other cell
  * stays too, unless a gap between it and the held cell needs more room: then it, and the cells past
  * it, are pushed away from the held cell by what the gap lacks, so a drag moves no pin back and
  * none that has room. A sketch has no held cell: its cells sit nearest for the heaviest `weight`
@@ -774,7 +791,7 @@ function gridAxis(lo: number, half: number[], chan: number[], snap: Axis | null,
   let at: number[]
   if (!snap) at = D.slice()
   else if (hold >= 0 && hold < m) {
-    // Pins: cell `hold` (the first pin's) stays, and every other cell stays where the snap axis puts
+    // Pins: cell `hold` (the held pin's) stays, and every other cell stays where the snap axis puts
     // it unless a gap needs more room, which pushes it, and only it and the cells past it, away
     // from the held cell by what that gap lacks.
     // Whole-pixel gaps, as the rounding below keeps them, so a cell that needs no room stays put.
