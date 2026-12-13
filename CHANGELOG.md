@@ -6,6 +6,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.24.1]
+
+A patch release cut on its own so Context Studio can pin it: `FilterDropdown` gets opt-in type-to-filter search, and `FilterBar` names its search input. Both are additive; nothing changes for a caller that does not use them.
+
 ### Added
 
 - **`FilterDropdown`: opt-in `searchable` input filters the options as you type (#566).** A list too long to scroll can set `searchable` (with `searchPlaceholder`, `searchAriaLabel` and `emptyMessage`) to put a search input at the top of the panel, styled like `FilterBar`'s. Typing narrows the `Checkbox` and `Radio` options by label (case-insensitive substring; a label with no text falls back to `value`), a section with nothing left hides, and the panel says `emptyMessage` when nothing matches. Options filtered out keep their selection, and the query clears when the panel closes. The input takes focus on open; ArrowDown or Tab moves into the matches and ArrowUp returns to the input, while Home and End stay with the input's caret. A searchable panel is a `dialog` named by the trigger's label with the `listbox` or `radiogroup` inside it, and the trigger's `aria-haspopup` becomes `dialog`. Without `searchable` nothing changes. `useDropdownMenu` skips focusing the first item on open when the panel holds a `data-dropdown-search` input, and ArrowDown or ArrowUp from no focused item now lands on the first or last item.
