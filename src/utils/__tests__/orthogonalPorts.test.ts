@@ -96,25 +96,53 @@ describe('sidePorts (#550)', () => {
     expect(crossings(out)).toBe(0)
   })
 
-  it('keeps a side as routed when its new ports would touch a node', () => {
-    // Centring this end would run its long first run through the node below the hub.
+  it('tries the set off centre, nearest first, when the centred port would touch a node', () => {
+    // Centring this end would run its long first run through the node below the hub (x -30..30,
+    // 10 px clearance): -40 is the nearest clear placement, tried before +40.
     const boxes = [card(0, 0), card(300, 300), card(0, 150, 60, 30)]
     const routes = [[P(48, 15), P(48, 300), P(231, 300)]]
+    const out = sidePorts(routes, [[0, 1]], boxes, [undefined])
+    expect(out[0]).toEqual([P(-40, 15), P(-40, 300), P(231, 300)])
+  })
+
+  it('tries the set off centre when the centred port would add a crossing', () => {
+    // Another edge runs along y = 40 to x = 10, then down: centred at 0 the end would cross it twice,
+    // and within 8 px of its vertical it would run too close. +20 is the nearest clear placement.
+    const boxes = [card(0, 0), card(300, 100), card(-300, 40), card(-300, 200)]
+    const routes = [
+      [P(48, 15), P(48, 100), P(231, 100)],
+      [P(-231, 40), P(10, 40), P(10, 200), P(-231, 200)],
+    ]
+    const before = crossings(routes)
+    const out = sidePorts(routes, [[0, 1], [2, 3]], boxes, [undefined, undefined])
+    expect(crossings(out)).toBe(before)
+    expect(out[0]).toEqual([P(20, 15), P(20, 100), P(231, 100)])
+  })
+
+  it('keeps a side as routed when no placement is acceptable', () => {
+    // Two nodes below the hub leave only x 49..51 clear of their 10 px clearance; the placements
+    // tried (whole 4 px steps from the centre) all touch one of them, so the end stays at 50.
+    const boxes = [card(0, 0), card(300, 300), card(-13.5, 150, 105, 30), card(65, 150, 8, 30)]
+    const routes = [[P(50, 15), P(50, 300), P(231, 300)]]
     const out = sidePorts(routes, [[0, 1]], boxes, [undefined])
     expect(out[0]).toEqual(routes[0])
   })
 
-  it('keeps a side as routed when its new ports would add a crossing', () => {
-    // Centring the end at 48 would carry its first run across another edge's horizontal at y = 40.
-    const boxes = [card(0, 0), card(300, 100), card(-300, 40), card(30, 40, 20, 20)]
+  it('spaces a side around where a busier side has just slid a shared straight edge', () => {
+    // Hub 0's bottom (two ends) is laid out first and slides the straight edge to hub 1 from x 40 to 8.
+    // Hub 1's top (the straight edge and one more end) must be spaced from the edge's new end, 8,
+    // not from where it was routed, 40.
+    const boxes = [card(0, 0), card(0, 300), card(-300, 100), card(-300, 250)]
     const routes = [
-      [P(48, 15), P(48, 100), P(231, 100)],
-      [P(-231, 40), P(20, 40)],
+      [P(40, 15), P(40, 285)],                       // straight, hub 0 bottom -> hub 1 top
+      [P(-40, 15), P(-40, 100), P(-231, 100)],       // hub 0 bottom, turns left
+      [P(-231, 250), P(-56, 250), P(-56, 285)],      // into hub 1's top from the left
     ]
-    const before = crossings(routes)
-    const out = sidePorts(routes, [[0, 1], [2, 3]], boxes, [undefined, undefined])
-    expect(crossings(out)).toBeLessThanOrEqual(before)
-    expect(out[0]).toEqual(routes[0])
+    const out = sidePorts(routes, [[0, 1], [0, 2], [3, 1]], boxes, [undefined, undefined, undefined])
+    expect(out[0]).toEqual([P(8, 15), P(8, 285)])
+    expect(out[1][0]).toEqual(P(-8, 15))
+    // Hub 1's top: the edge from the left sits one pitch left of the fixed straight end.
+    expect(out[2][out[2].length - 1]).toEqual(P(-8, 285))
   })
 
   it('places a side\'s set around an end a straight edge has already fixed', () => {

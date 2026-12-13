@@ -10,18 +10,21 @@ import type { Point } from './graph'
  * `sidePorts()` lays out every end on a side, inbound and outbound together, by one rule:
  *
  * 1. **One spacing scale.** Neighbouring ends sit `SIDE_PORT_PITCH` (16 px, the lattice's lane
- *    pitch) apart, or `SIDE_PORT_MIN_PITCH` (8 px, vision item 8's minimum) when the side is too
- *    short to hold them at 16: the same shape as the #546 band rule (3 px, 2 px under pressure).
+ *    pitch) apart, or `SIDE_PORT_MIN_PITCH` (8 px, vision item 8's minimum) only when the set does
+ *    not fit on the side at 16: the same shape as the #546 band rule (3 px, 2 px under pressure).
  * 2. **An order that avoids crossings near the side.** Ends are ordered by where their routes turn
  *    off: of two routes leaving a side, the one that turns first sits on the side it turns to.
  * 3. **The band rules for a bus.** The ends of one declared group on a side (a #546 band of leads)
  *    are one unit of the set and keep their own packing.
  * 4. **Centred**, unless a straight edge (one segment, port to port) already fixes an end, which
- *    the set is then placed around.
+ *    the set is then placed around. Sides are laid out busiest first, so a straight edge a busier
+ *    side has placed is fixed at its other end.
  *
  * An end moves by sliding its route's first segment along the side, so no route gains a bend. A
- * side whose new ports would add a crossing, bring a route nearer a node, overlap or run closer
- * alongside another edge, or shorten a segment past 8 px keeps its ends as routed.
+ * placement is refused when it would add a crossing, bring a route nearer a node, overlap or run
+ * closer alongside another edge, shorten a segment past 8 px, or slide a straight edge's far end
+ * nearer the other ends on its side than 16 px (or the gap it had). The set is then tried off
+ * centre, 4 px at a time, nearest first; a side with no acceptable placement keeps its ends as routed.
  */
 
 /** Distance between neighbouring ends on a node side: the lattice's lane pitch. */
@@ -30,6 +33,8 @@ export const SIDE_PORT_PITCH = 16
 export const SIDE_PORT_MIN_PITCH = 8
 /** How far an end stays from its side's corners (as the routers' port lines). */
 const CORNER_MARGIN = 3
+/** How far apart the off-centre placements are tried when the centred one is refused. */
+const SHIFT_STEP = 4
 
 export interface SidePortBox { x: number; y: number; hw: number; hh: number }
 
@@ -124,12 +129,18 @@ export function sidePorts(
   const keys = [...bySide.keys()].sort((a, b) => bySide.get(b)!.length - bySide.get(a)!.length || a - b)
   // Straight edges an earlier side has placed: their ends here are fixed.
   const fixedEdge = new Set<number>()
+  // Where an end sits along its side now (an earlier side may have slid a straight edge it shares).
+  const alongNow = (routes: readonly (readonly Point[])[], e: End) => {
+    const r = routes[e.edge], p = e.start ? r[0] : r[r.length - 1]
+    return e.side === 1 || e.side === 3 ? p.x : p.y
+  }
   for (const key of keys) {
     const ends = bySide.get(key)!
     const box = Math.floor(key / 4), side = key % 4
     const b = boxes[box]
     const half = (side === 1 || side === 3 ? b.hw : b.hh) - CORNER_MARGIN
     const centre = side === 1 || side === 3 ? b.x : b.y
+    for (const e of ends) e.along = alongNow(out, e)
     // Units: the ends of one group form one unit (a band keeps its packing); every other end is its own.
     interface Unit { ends: End[]; lo: number; hi: number; fixed: boolean }
     const units: Unit[] = []
@@ -163,49 +174,38 @@ export function sidePorts(
       while (k > 0 && cmpUnits(u, order[k - 1]) < 0) k--
       order.splice(k, 0, u)
     }
-    // Positions: the set at one pitch, centred or placed around a fixed unit.
-    const place = (pitch: number): number[] | null => {
-      const width = order.map(u => u.hi - u.lo)
-      const span = width.reduce((s, w) => s + w, 0) + pitch * (order.length - 1)
-      if (span > 2 * half + EPS) return null
-      const rel: number[] = [] // each unit's low end, relative to the set's low end
-      let at = 0
-      width.forEach(w => { rel.push(at); at += w + pitch })
-      let lo = centre - span / 2
-      const fixed = order.map((u, k) => (u.fixed ? k : -1)).filter(k => k >= 0)
+    // One pitch for the side: 16 px, or 8 px when the set cannot fit at 16.
+    const width = order.map(u => u.hi - u.lo)
+    const spanAt = (pitch: number) => width.reduce((s, w) => s + w, 0) + pitch * (order.length - 1)
+    const pitch = spanAt(SIDE_PORT_PITCH) <= 2 * half + EPS ? SIDE_PORT_PITCH : SIDE_PORT_MIN_PITCH
+    const span = spanAt(pitch)
+    if (span > 2 * half + EPS) continue
+    const rel: number[] = [] // each unit's low end, relative to the set's low end
+    let acc = 0
+    for (const w of width) { rel.push(acc); acc += w + pitch }
+    // The set's low end: centred (shifted by `shift`), or placed around a fixed unit.
+    const fixed = order.map((u, k) => (u.fixed ? k : -1)).filter(k => k >= 0)
+    const lowEnd = (shift: number): number | null => {
+      let lo = centre - span / 2 + shift
       if (fixed.length) {
         lo = order[fixed[0]].lo - rel[fixed[0]]
         if (fixed.some(k => Math.abs(lo + rel[k] - order[k].lo) > 0.5)) return null
       }
-      if (lo < centre - half - EPS || lo + span > centre + half + EPS) return null
-      return rel.map(r => lo + r)
+      return lo < centre - half - EPS || lo + span > centre + half + EPS ? null : lo
     }
-    for (const pitch of [SIDE_PORT_PITCH, SIDE_PORT_MIN_PITCH]) {
-      const at = place(pitch)
-      if (!at) continue
+    // Centred first; if the guard refuses, the same set shifted off centre, nearest first (a fixed
+    // unit pins the set, so it has one placement).
+    const shifts = [0]
+    if (!fixed.length) for (let d = SHIFT_STEP; d <= 2 * half; d += SHIFT_STEP) shifts.push(-d, d)
+    for (const shift of shifts) {
+      const lo = lowEnd(shift)
+      if (lo === null) continue
       // Whole pixels, as edge paths are drawn (pointsToPathString), so the set draws evenly.
-      const delta = order.map((u, k) => Math.round(at[k]) - u.lo)
+      const delta = order.map((u, k) => Math.round(lo + rel[k]) - u.lo)
       if (delta.every(d => Math.abs(d) < EPS)) break
-      const trial = out.map(r => r)
-      const moved = new Set<number>()
-      let ok = true
-      order.forEach((u, k) => {
-        if (!ok || Math.abs(delta[k]) < EPS) return
-        for (const e of u.ends) {
-          const r = slide(trial[e.edge], e.start, side, delta[k])
-          // A straight edge moves its other end too: it must stay on its own side, off the corners.
-          const far = r && r.length === 2 ? edgeEnds[e.edge]![e.start ? 1 : 0] : -1
-          const onSide = far < 0 || (() => { const fb = boxes[far], p = e.start ? r![1] : r![0]; return side === 1 || side === 3 ? Math.abs(p.x - fb.x) <= fb.hw - CORNER_MARGIN + EPS : Math.abs(p.y - fb.y) <= fb.hh - CORNER_MARGIN + EPS })()
-          if (!r || !onSide) { ok = false; return }
-          trial[e.edge] = r
-          moved.add(e.edge)
-        }
-      })
-      if (!ok || !acceptable(out, trial, [...moved], edgeEnds, boxes, groups, clearance)) continue
-      for (const i of moved) {
-        out[i] = trial[i]
-        if (out[i].length === 2) fixedEdge.add(i)
-      }
+      const moved = trySlides(out, order, delta, side, edgeEnds, boxes, groups, bySide)
+      if (!moved || !acceptable(out, moved.trial, moved.edges, edgeEnds, boxes, groups, clearance)) continue
+      for (const i of moved.edges) out[i] = moved.trial[i]
       break
     }
     // Straight edges on this side are fixed for the side at their other end.
@@ -230,6 +230,47 @@ function slide(route: readonly Point[], start: boolean, side: number, d: number)
   }
   for (let m = 0; m <= k; m++) { if (horizontalSide) pts[m].x += d; else pts[m].y += d }
   return start ? pts : pts.reverse()
+}
+
+/**
+ * Slides every end of each unit `delta[k]` along `side`. Null when a slide is refused: a run's next
+ * segment would turn round or shrink, or a straight edge's far end would leave its side or come
+ * nearer that side's other ends than min(16 px, the gap it had).
+ */
+function trySlides(
+  out: readonly Point[][],
+  order: readonly { ends: End[] }[],
+  delta: readonly number[],
+  side: number,
+  edgeEnds: ReadonlyArray<[number, number] | null>,
+  boxes: readonly SidePortBox[],
+  groups: ReadonlyArray<number | undefined>,
+  bySide: ReadonlyMap<number, End[]>,
+): { trial: Point[][]; edges: number[] } | null {
+  const trial = out.map(r => r)
+  const edges: number[] = []
+  const horizontalSide = side === 1 || side === 3
+  for (let k = 0; k < order.length; k++) {
+    if (Math.abs(delta[k]) < EPS) continue
+    for (const e of order[k].ends) {
+      const r = slide(trial[e.edge], e.start, side, delta[k])
+      if (!r) return null
+      if (r.length === 2) {
+        // A straight edge moves its other end too: it stays on its own side, off the corners, and
+        // keeps its distance from the other ends there.
+        const far = edgeEnds[e.edge]![e.start ? 1 : 0], fb = boxes[far]
+        const q = e.start ? r[1] : r[0]
+        if (horizontalSide ? Math.abs(q.x - fb.x) > fb.hw - CORNER_MARGIN + EPS : Math.abs(q.y - fb.y) > fb.hh - CORNER_MARGIN + EPS) return null
+        const at = (route: readonly Point[], start: boolean) => { const p = start ? route[0] : route[route.length - 1]; return horizontalSide ? p.x : p.y }
+        const others = (bySide.get(far * 4 + ((side + 2) % 4)) ?? []).filter(o => o.edge !== e.edge && !(groups[o.edge] !== undefined && groups[o.edge] === groups[e.edge]))
+        const gap = (pos: number) => Math.min(Infinity, ...others.map(o => Math.abs(at(trial[o.edge], o.start) - pos)))
+        if (gap(at(r, !e.start)) < Math.min(SIDE_PORT_PITCH, gap(at(out[e.edge], !e.start))) - 0.5) return null
+      }
+      trial[e.edge] = r
+      edges.push(e.edge)
+    }
+  }
+  return { trial, edges }
 }
 
 interface Seg { a: Point; b: Point; h: boolean; lo: number; hi: number; at: number }
