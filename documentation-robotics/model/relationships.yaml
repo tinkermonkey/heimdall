@@ -9837,6 +9837,18 @@
   layer: testing
   targetLayer: application
   category: structural
+- source: testing.testcasesketch.orthogonal-layout-pinned-re-layout-on-its-own-output-588-keeps-a-lattice-layout-on-the-lattice-when-15c07d89
+  target: motivation.requirement.orthogonal-pinned-re-layout-keeps-every-cell
+  predicate: satisfies
+  layer: testing
+  targetLayer: motivation
+  category: structural
+- source: testing.testcasesketch.orthogonal-layout-pinned-re-layout-on-its-own-output-588-keeps-a-lattice-layout-on-the-lattice-when-15c07d89
+  target: application.applicationfunction.orthogonal-layout-algorithm
+  predicate: tests
+  layer: testing
+  targetLayer: application
+  category: structural
 - source: testing.testcasesketch.orthogonal-layout-pinned-re-layout-on-its-own-output-588-keeps-every-node-of-a-channel-routed-graph-d20f7556
   target: motivation.requirement.orthogonal-pinned-re-layout-keeps-every-cell
   predicate: satisfies
@@ -9873,6 +9885,18 @@
   layer: testing
   targetLayer: application
   category: structural
+- source: testing.testcasesketch.orthogonal-layout-pinned-re-layout-on-its-own-output-588-keeps-the-held-pins-cell-under-scope-b51c83f9
+  target: motivation.requirement.orthogonal-pinned-re-layout-keeps-every-cell
+  predicate: satisfies
+  layer: testing
+  targetLayer: motivation
+  category: structural
+- source: testing.testcasesketch.orthogonal-layout-pinned-re-layout-on-its-own-output-588-keeps-the-held-pins-cell-under-scope-b51c83f9
+  target: application.applicationfunction.orthogonal-layout-algorithm
+  predicate: tests
+  layer: testing
+  targetLayer: application
+  category: structural
 - source: testing.testcasesketch.orthogonal-layout-pinned-re-layout-on-its-own-output-588-keeps-the-held-pins-cell-when-the-first-e6122147
   target: motivation.requirement.orthogonal-pinned-re-layout-keeps-every-cell
   predicate: satisfies
@@ -9896,6 +9920,18 @@
   predicate: tests
   layer: testing
   targetLayer: application
+  category: structural
+- source: testing.testcasesketch.orthogonal-layout-pinned-re-layout-on-its-own-output-588-reports-the-grid-anchored-input-was-read-f9aaf34b
+  target: application.applicationfunction.orthogonal-layout-algorithm
+  predicate: tests
+  layer: testing
+  targetLayer: application
+  category: structural
+- source: testing.testcasesketch.orthogonal-layout-pinned-re-layout-on-its-own-output-588-reports-the-grid-anchored-input-was-read-f9aaf34b
+  target: data-model.schemadefinition.orthogonal-layout-stats
+  predicate: tests
+  layer: testing
+  targetLayer: data-model
   category: structural
 - source: testing.testcasesketch.orthogonal-layout-placement-refinement-keeps-drawings-within-the-bars-and-bounds-per-layout-work
   target: application.applicationfunction.orthogonal-placement-refinement

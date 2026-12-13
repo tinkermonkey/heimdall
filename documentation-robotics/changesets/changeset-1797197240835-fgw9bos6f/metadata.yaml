@@ -1,0 +1,19 @@
+id: changeset-1797197240835-fgw9bos6f
+name: close-model-gaps-pr-591
+description: |-
+  Close the gaps the review of PR #591 (heimdall #588) found, in the model and the code.
+
+  **In scope:**
+  - `application.applicationfunction.orthogonal-layout-algorithm`: lattice input is read at any offset. Input on both the lattice and the cold grid is drawn on the cold grid when the lattice cannot route it. On-grid pins claim contested cells under scope 'sketch' too. The description gains the thresholds and fallbacks the code has.
+  - `data-model.schemadefinition.orthogonal-layout-stats`: `anchorGrid` and `heldPin`.
+  - `motivation.requirement.orthogonal-pinned-re-layout-keeps-every-cell`: says correctly which pin is held.
+  - Test sketches: descriptions for d20f7556 and c5b349ce; f25e40c9 names both graphs and the large offsets; three new sketches for lattice offsets, scope 'sketch' and the stats.
+
+  **Done when:** the code at the PR's head does what each description says, and the plan verifies against an as-built record of 59c8f8b..HEAD.
+created: 2026-12-13T21:27:20.856Z
+modified: 2026-12-13T21:42:27.801Z
+status: committed
+baseSnapshot: v2:sha256:f00fba965d3707f0374d008fe247e8a336f20b5b8c901a8ee7ebe34aa2976d4c
+origin:
+  kind: plan
+purpose: plan

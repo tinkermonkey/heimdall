@@ -325,7 +325,7 @@ data-model.schemadefinition.orthogonal-layout-stats:
   type: schemadefinition
   layer_id: data-model
   name: OrthogonalLayoutStats
-  description: 'Diagnostics returned with an orthogonal layout, including router: "lattice" (exact, graphs up to 150 edges) or "channel" (orthogonalChannelRouter, larger graphs), plus fallback and pitch counts, and busEdges (edges in a declared bus group, tree or hub).'
+  description: 'Diagnostics returned with an orthogonal layout, including router: "lattice" (exact, graphs up to 150 edges) or "channel" (orthogonalChannelRouter, larger graphs), plus fallback and pitch counts, busEdges (edges in a declared bus group, tree or hub), and for anchored input (pins or a sketch, #588) anchorGrid, the grid it was read on (''lattice'', ''cold'', ''own'' or ''uniform''), and heldPin, the id of the pin the grid is drawn around.'
   attributes:
     title: OrthogonalLayoutStats
     type: object
