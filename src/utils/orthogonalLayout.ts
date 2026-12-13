@@ -3,6 +3,7 @@ import type { Point } from './graph'
 import { buildStructuralForest } from './graphHierarchy'
 import { routeChannels, type ChannelRouting } from './orthogonalChannelRouter'
 import { declareHubBuses, busLeads } from './orthogonalBus'
+import { sidePorts } from './orthogonalPorts'
 import { refineGrid, stressSeed, drawingStats, crossingBar, MAX_BENDS_BAR, WORK_LIMIT } from './orthogonalRefine'
 
 /**
@@ -91,6 +92,12 @@ export interface OrthogonalLayoutOptions {
    * meeting a side beyond `BUS_PORT_LIMIT` share one trunk and one port, reported in `groups`. Default true.
    */
   hubBuses?: boolean
+  /**
+   * Lay out every node side's edge ends by one rule, inbound and outbound together (orthogonalPorts.ts):
+   * one spacing scale, an order that avoids crossings near the side, a bus band kept as one unit. Lattice
+   * router only. Default true.
+   */
+  sidePorts?: boolean
 }
 
 export interface OrthogonalLayoutStats {
@@ -574,14 +581,16 @@ function runOrthogonalLayout(
   result = result!
   const { positions } = result
   let { points } = result
-  // Hub buses belong to the drawing that has them: only the lattice routing declares any.
-  if (result.router === 'lattice' && result.groups) {
-    groups = result.groups
-    // Each hub bus draws as packed side-by-side leads, each ending on the hub, not one collapsed trunk (#546).
-    if (result.hubOf) {
-      const boxes = sorted.map(nd => { const p = positions.get(nd.id)!; return { x: p.x, y: p.y, hw: nd.width / 2, hh: nd.height / 2 } })
-      points = busLeads(points, groups, result.hubOf, boxes, edgeEnds)
+  if (result.router === 'lattice') {
+    const boxes = sorted.map(nd => { const p = positions.get(nd.id)!; return { x: p.x, y: p.y, hw: nd.width / 2, hh: nd.height / 2 } })
+    // Hub buses belong to the drawing that has them: only the lattice routing declares any.
+    if (result.groups) {
+      groups = result.groups
+      // Each hub bus draws as packed side-by-side leads, each ending on the hub, not one collapsed trunk (#546).
+      if (result.hubOf) points = busLeads(points, groups, result.hubOf, boxes, edgeEnds)
     }
+    // Every node side's ends laid out by one rule, inbound and outbound together (#550).
+    if (options.sidePorts !== false) points = sidePorts(points, edgeEnds, boxes, groups, { clearance })
   }
   const routes = { points, fallbacks: result.fallbacks }
   // The grid lines every anchor sits on: the lattice's uniform pitch, or the channel router's rectilinear grid.

@@ -466,7 +466,8 @@ describe('orthogonalLayout channel router (graphs the lattice router cannot rout
 describe('orthogonalLayout golden output', () => {
   // FNV-1a over the serialized positions and routes: any change to placement or routing changes
   // it. The first three are main's layered output before the speed-ups (80ba9ed), with the grid
-  // refinement off (`refine: false`), so they keep pinning the layering itself; the refined ones
+  // refinement off (`refine: false`) and the side port rule off (`sidePorts: false`, #550), so they
+  // keep pinning the layering and the routing itself; the refined ones
   // below are the default output since the placement run (2026-11-06). Update them only for an
   // intended layout change, and say so in the commit.
   const fingerprint = (r: { positions: Map<string, Point>; routes: Point[][] }) => {
@@ -477,7 +478,7 @@ describe('orthogonalLayout golden output', () => {
   }
   it('keeps the tree layout', () => {
     const { nodes, edges } = tree()
-    const r = orthogonalLayout(nodes, edges, { refine: false })
+    const r = orthogonalLayout(nodes, edges, { refine: false, sidePorts: false })
     expect(fingerprint(r)).toBe('5fc510dc')
     expect([r.stats.rows, r.stats.cols]).toEqual([4, 5])
   })
@@ -486,13 +487,13 @@ describe('orthogonalLayout golden output', () => {
     const links = [[0, 7], [0, 5], [1, 3], [1, 9], [2, 0], [2, 10], [3, 6], [4, 9], [5, 4], [5, 0], [6, 10], [6, 5], [7, 1], [7, 9], [8, 7], [8, 0], [9, 0], [10, 5], [10, 3], [11, 5], [11, 4], [12, 10]]
     const edges: LayoutEdge[] = [...top.map(t => ({ source: 'hub', target: t })), ...links.map(([a, b]) => ({ source: top[a], target: bot[b] }))]
     // hubBuses: false: this one pins the layering and the routing before hub buses (#443).
-    const r = orthogonalLayout(nodesOf(['hub', ...top, ...bot]), edges, { refine: false, hubBuses: false })
+    const r = orthogonalLayout(nodesOf(['hub', ...top, ...bot]), edges, { refine: false, hubBuses: false, sidePorts: false })
     expect(fingerprint(r)).toBe('8ba7cb03')
     expect([r.stats.rows, r.stats.cols]).toEqual([6, 9])
   })
   it('keeps a layout with more than 64 root candidates (the cap decides which are ordered)', () => {
     const ids = Array.from({ length: 82 }, (_, i) => `c${String(i).padStart(2, '0')}`)
-    const r = orthogonalLayout(nodesOf(ids), [...chain(ids), { source: 'c47', target: 'c33' }], { refine: false })
+    const r = orthogonalLayout(nodesOf(ids), [...chain(ids), { source: 'c47', target: 'c33' }], { refine: false, sidePorts: false })
     expect(fingerprint(r)).toBe('1a285006')
     expect([r.stats.rows, r.stats.cols]).toEqual([42, 2])
   })
@@ -718,7 +719,7 @@ describe('orthogonalLayout grid refinement bounds (review of prototype 1)', () =
     const ids = ['a', 'b', 'c', 'd', 'e', 'f', 'g', 'h', 'i', 'j', 'k', 'x', 'y']
     const edges = [['a', 'b'], ['a', 'c'], ['a', 'd'], ['b', 'e'], ['c', 'e'], ['f', 'g'], ['f', 'h'], ['f', 'i'], ['g', 'j'], ['i', 'k'], ['k', 'j']].map(([source, target]) => ({ source, target }))
     // edae847's output (before the refinement existed) on the same input.
-    expect(fingerprint(orthogonalLayout(nodesOf(ids), edges, { refine: false }))).toBe('e444ed60')
+    expect(fingerprint(orthogonalLayout(nodesOf(ids), edges, { refine: false, sidePorts: false }))).toBe('e444ed60')
   })
 })
 
@@ -731,16 +732,21 @@ describe('orthogonalLayout refined golden output', () => {
   }
   it('keeps the refined tree layout', () => {
     const { nodes, edges } = tree()
-    expect(fingerprint(orthogonalLayout(nodes, edges))).toBe('5fc510dc')
+    // Changed on purpose by the side port rule (#550): each node side's ends are spaced and centred
+    // as one set (the routing before it is unchanged: 5fc510dc with sidePorts: false).
+    expect(fingerprint(orthogonalLayout(nodes, edges, { sidePorts: false }))).toBe('5fc510dc')
+    expect(fingerprint(orthogonalLayout(nodes, edges))).toBe('48a3596c')
   })
   it('keeps the refined layout of a hub with leaves and cycles', () => {
     const top = Array.from({ length: 13 }, (_, i) => `t${i}`), bot = Array.from({ length: 11 }, (_, i) => `b${i}`)
     const links = [[0, 7], [0, 5], [1, 3], [1, 9], [2, 0], [2, 10], [3, 6], [4, 9], [5, 4], [5, 0], [6, 10], [6, 5], [7, 1], [7, 9], [8, 7], [8, 0], [9, 0], [10, 5], [10, 3], [11, 5], [11, 4], [12, 10]]
     const edges: LayoutEdge[] = [...top.map(t => ({ source: 'hub', target: t })), ...links.map(([a, b]) => ({ source: top[a], target: bot[b] }))]
     // Changed on purpose by hub buses (#443): the hub's 13 leaves share trunks instead of 13 ports;
-    // and by side-by-side leads (#546): the shared trunk draws as one lead per member.
+    // by side-by-side leads (#546): the shared trunk draws as one lead per member; and by the side
+    // port rule (#550): each node side's ends are spaced and centred as one set (f8a66465 without it).
+    expect(fingerprint(orthogonalLayout(nodesOf(['hub', ...top, ...bot]), edges, { sidePorts: false }))).toBe('f8a66465')
     const r = orthogonalLayout(nodesOf(['hub', ...top, ...bot]), edges)
-    expect(fingerprint(r)).toBe('f8a66465')
+    expect(fingerprint(r)).toBe('986d3c73')
     expect(r.stats.fallbackRoutes).toBe(0)
     expect(r.stats.busEdges).toBeGreaterThan(0)
   })

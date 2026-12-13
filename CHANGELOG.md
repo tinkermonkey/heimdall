@@ -6,6 +6,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Changed
+
+- **The orthogonal layout lays out every node side's edge ends by one rule, inbound and outbound together (#550).** The router picked each end's port on its own, so one side could show a packed bus band beside loosely spaced ends, or ends bunched toward a corner. After routing, each side's ends are now spaced one pitch apart (16 px, or 8 px when the side is too short), ordered so that a route turning off first sits on the side it turns to, and centred on the side, or placed around a straight edge that already fixes one of them. A bus band stays one unit with its own 3 px packing. An end moves only by sliding its first segment along the side, so no route gains a bend; a side whose new ports would add a crossing, an overlap, a close parallel run or a route nearer a node keeps its ends as routed. Lattice-routed drawings (up to 150 edges) change appearance; `sidePorts: false` keeps the routed ports.
+
 ## [0.24.0]
 
 The navigation layout engine. The orthogonal layout is now a class a viewer subclasses, `GraphCanvas` draws through it with `layoutEngine`, and the old `ux-navigation` layout is removed, so page maps are drawn by the orthogonal layout. **Breaking:** `layout="ux-navigation"`, `uxNavLayout()`, `UxNavLayoutOptions`, `visibleNavigationEdgeIds()`, the `isNavigationRoute` prop and the `bench:router` script are gone (see Changed for the migration). New: `OrthogonalLayout` with `viewWrap`, `layoutEngine`, `revealEdges`, `labelOnlyInFocus` and `pageRouteReveal`. Also port slots shared by edge class, and a fit-to-view that includes routes.
