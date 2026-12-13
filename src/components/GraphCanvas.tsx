@@ -15,6 +15,7 @@ import {
   edgeAccessibleName,
   extendBoundingBoxByCircles,
   extendBoundingBoxByRects,
+  extendBoundingBoxByPoints,
   edgeLabelSize,
   findClearLabelPosition,
   edgeLabelRequest,
@@ -3060,10 +3061,27 @@ export const GraphCanvas = React.forwardRef<HTMLDivElement, GraphCanvasProps>(
     // written where the labels are placed (further down) and read by the fit paths, so
     // fitView and zoomToFit() frame the labels as well as the nodes (#520).
     const fitLabelBoxesRef = useRef<Array<{ x: number; y: number; width: number; height: number }>>([]);
+    // The vertices of the routes actually drawn: an edge with an endpoint being dragged has none (it
+    // falls back to a live bezier, as in effectiveRoutes below), so its stale route is not framed.
+    const routeFitPoints = useMemo(() => {
+      const pts: Array<{ x: number; y: number }> = [];
+      for (const e of edges ?? []) {
+        const r = computedRoutes.get(e.id);
+        if (r && !dragPositions.has(e.sourceId) && !dragPositions.has(e.targetId)) pts.push(...r.points);
+      }
+      return pts;
+    }, [computedRoutes, dragPositions, edges]);
     const withFitDecorations = useCallback(
       (bbox: BoundingBox): BoundingBox =>
-        extendBoundingBoxByRects(extendBoundingBoxByCircles(bbox, renderedDecorationCircles), fitLabelBoxesRef.current),
-      [renderedDecorationCircles],
+        extendBoundingBoxByRects(
+          extendBoundingBoxByPoints(
+            extendBoundingBoxByCircles(bbox, renderedDecorationCircles),
+            // A trunk or a bend can run outside the outermost node; the fit frames the routes too.
+            routeFitPoints,
+          ),
+          fitLabelBoxesRef.current,
+        ),
+      [renderedDecorationCircles, routeFitPoints],
     );
 
     // Auto-center (or fit) the node bounding box once positions and dims are ready.

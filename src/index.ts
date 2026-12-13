@@ -346,7 +346,7 @@ export {
 export { galaxyLayout, type GalaxyLayoutNode, type GalaxyLayoutEdge, type GalaxyLayoutOptions } from './utils/galaxyLayout'
 export { organicLayout, type OrganicLayoutOptions, type OrganicLayoutResult, type OrganicLayoutStats } from './utils/organicLayout'
 export { compoundLayout, type CompoundNode, type CompoundEdge, type CompoundLayoutOptions, type CompoundLayoutResult, type CompoundGroupRect } from './utils/compoundLayout'
-export { orthogonalLayout, type OrthogonalLayoutOptions, type OrthogonalLayoutResult, type OrthogonalLayoutStats } from './utils/orthogonalLayout'
+export { orthogonalLayout, OrthogonalLayout, type OrthogonalLayoutEdge, type OrthogonalLayoutOptions, type OrthogonalLayoutResult, type OrthogonalLayoutStats } from './utils/orthogonalLayout'
 export { uxNavLayout, type UxNavLayoutOptions } from './utils/uxNavLayout'
 export { radialTreeLayout, type RadialTreeLayoutOptions, type RadialTreeLayoutResult, type RingGeometry } from './utils/radialTreeLayout'
 export { visibleNavigationEdgeIds } from './utils/uxNavEdgeVisibility'

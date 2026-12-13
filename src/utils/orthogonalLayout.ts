@@ -15,7 +15,7 @@ import { refineGrid, stressSeed, drawingStats, crossingBar, MAX_BENDS_BAR, WORK_
  * ordered by barycenter sweeps and an exact permutation search (rows of up to 8 nodes), columns
  * assigned by least-squares placement so groups center on their desired column. With
  * `isPageNode`, a page's view children form a fan of cells to its right in the same row
- * (ux-navigation's shape). Components sit on shelves, isolates in a wrapped block beneath. Every
+ * (ux-navigation's shape; `viewWrap` wraps a long fan onto extra lines of that row band). Components sit on shelves, isolates in a wrapped block beneath. Every
  * node owns a cell, so zero overlap is a property of the occupancy map; anchors are cell centers
  * at `origin + (col·cw, row·ch)`.
  *
@@ -75,6 +75,11 @@ export interface OrthogonalLayoutOptions {
   orderingSweeps?: number
   /** ux-navigation hook: pages form the tree, a page's non-page structural children fan to its right. */
   isPageNode?: (id: string) => boolean
+  /**
+   * A page's view fan wraps after this many cells: the rest continue on extra lines of the page's row
+   * band, under the same columns. Default 0 (no wrap, one line however long the fan).
+   */
+  viewWrap?: number
   /** Let a parent's structural edges to the row below share one trunk (reported in `groups`). Default false. */
   busTreeEdges?: boolean
   /** 'auto' (sketch when the positions qualify, else cold), 'cold' (ignore positions except pins), 'sketch' (force). */
@@ -152,16 +157,17 @@ const DIRS = [
   { dx: 0, dy: -1 }, // 3 up
 ]
 
-export function orthogonalLayout(
+function runOrthogonalLayout(
   nodes: readonly LayoutNode[],
   edges: readonly OrthogonalLayoutEdge[],
-  options: OrthogonalLayoutOptions = {},
+  options: OrthogonalLayoutOptions,
 ): OrthogonalLayoutResult {
   const clearance = options.clearance ?? 10
   const laneSpacing = options.laneSpacing ?? 16
   const lanes = Math.max(1, Math.floor(options.lanes ?? 4))
   const componentGap = Math.max(0, Math.floor(options.componentGap ?? 1))
   const sweeps = options.orderingSweeps ?? 6
+  const viewWrap = Math.max(0, Math.floor(options.viewWrap ?? 0))
 
   // ─── normalize ─────────────────────────────────────────────────────────────
   const sorted = [...nodes].sort((a, b) => (a.id < b.id ? -1 : a.id > b.id ? 1 : 0))
@@ -241,7 +247,7 @@ export function orthogonalLayout(
   // The cold placement (positions ignored but pins), computed once on first use.
   const coldPlacement = () => {
     if (cold) return cold
-    const st = placeComponents(n, adj, componentGap, sweeps, forest, index, pageOf, sorted, refine ? { cw, ch, pairCount } : null)
+    const st = placeComponents(n, adj, componentGap, sweeps, forest, index, pageOf, sorted, viewWrap, refine ? { cw, ch, pairCount } : null)
     // The layered placement is routed first (lattice router, base pitch, unpinned). Refinement
     // exists to fix a drawing that breaks one of the vision's bars (items 2-3, drawingStats): a
     // layered drawing that breaks none is kept as it is, and so is one the lattice cannot route
@@ -291,8 +297,16 @@ export function orthogonalLayout(
       const ends = edgeEnds[i]
       if (!ends || !e.structural) return
       const [a, b] = ends
-      if (r[b] === r[a] + 1) byParent.set(a, [...(byParent.get(a) ?? []), i])
+      // With viewWrap a layer's band may be several rows tall, so the row below is the parent's
+      // nearest page child's row (a wrapped view on the next line is not a child of the next layer).
+      if (viewWrap > 0 ? pageOf(b) && r[b] > r[a] : r[b] === r[a] + 1) byParent.set(a, [...(byParent.get(a) ?? []), i])
     })
+    if (viewWrap > 0) {
+      for (const [a, members] of byParent) {
+        const top = Math.min(...members.map(i => r[edgeEnds[i]![1]]))
+        byParent.set(a, members.filter(i => r[edgeEnds[i]![1]] === top))
+      }
+    }
     let g = 0
     for (const [, members] of [...byParent.entries()].sort((x, y) => x[0] - y[0])) {
       if (members.length < 2) continue
@@ -592,6 +606,84 @@ export function orthogonalLayout(
 }
 
 /**
+ * The orthogonal layout as a class, so a caller can specialise it by subclassing. The engine keeps the
+ * semantics (a page is an anchor that takes a grid cell and forms the layered tree, its non-page
+ * structural children fan to its right; structural edges are the tree; navigation routes route last);
+ * a subclass supplies what counts as which, and the numbers:
+ *
+ * ```ts
+ * class NavMapLayout extends OrthogonalLayout<NavMapNode, NavMapEdge> {
+ *   protected defaultOptions() { return { viewWrap: 4, busTreeEdges: false } }
+ *   protected isPageNode(n: NavMapNode) { return n.kind === 'page' }
+ *   protected isStructural(e: NavMapEdge) { return e.kind === 'contains' }
+ *   protected isNavigationRoute(e: NavMapEdge) { return e.kind === 'route' }
+ * }
+ * ```
+ *
+ * Every default below is what `orthogonalLayout()` always did, which is a thin wrapper over this class.
+ * Nodes and edges carry whatever else the subclass needs; the engine reads only `LayoutNode` and
+ * `LayoutEdge` fields. `layout()` is pure and deterministic: the instance holds no state between calls.
+ */
+export class OrthogonalLayout<N extends LayoutNode = LayoutNode, E extends OrthogonalLayoutEdge = OrthogonalLayoutEdge> {
+  /** The options this instance was built with (they win over `defaultOptions()`). */
+  readonly options: OrthogonalLayoutOptions
+
+  constructor(options: OrthogonalLayoutOptions = {}) {
+    this.options = options
+  }
+
+  /** A subclass's own numbers and switches (`viewWrap`, `lanes`, `scope`, ...); constructor options override them. */
+  protected defaultOptions(): OrthogonalLayoutOptions {
+    return {}
+  }
+
+  /** Whether `node` is a page: an anchor in the layered tree, whose non-page structural children fan to its right. Default: the `isPageNode` option by id, else every node. */
+  protected isPageNode(node: N): boolean {
+    const fromOptions = this.resolveOptions().isPageNode
+    return fromOptions ? fromOptions(node.id) : true
+  }
+
+  /** Whether `edge` is a parent -> child tree edge (shapes the layering; may share a trunk with `busTreeEdges`). Default: `edge.structural`. */
+  protected isStructural(edge: E): boolean {
+    return Boolean(edge.structural)
+  }
+
+  /** Whether `edge` is a user-flow route (routed last, with a higher crossing penalty). Default: `edge.navigationRoute`. */
+  protected isNavigationRoute(edge: E): boolean {
+    return Boolean(edge.navigationRoute)
+  }
+
+  /** The options in force: `defaultOptions()` under the constructor's. */
+  resolveOptions(): OrthogonalLayoutOptions {
+    return { ...this.defaultOptions(), ...this.options }
+  }
+
+  /** Places and routes the graph. Routes come back index-aligned with `edges`. */
+  layout(nodes: readonly N[], edges: readonly E[]): OrthogonalLayoutResult {
+    const byId = new Map<string, N>()
+    for (const nd of nodes) byId.set(nd.id, nd)
+    const classified = edges.map(e => ({
+      source: e.source,
+      target: e.target,
+      structural: this.isStructural(e),
+      navigationRoute: this.isNavigationRoute(e),
+    }))
+    const options = this.resolveOptions()
+    const isPageNode = (id: string) => { const nd = byId.get(id); return nd ? this.isPageNode(nd) : true }
+    return runOrthogonalLayout(nodes, classified, { ...options, isPageNode })
+  }
+}
+
+/** Lays out a graph with the default `OrthogonalLayout`; the same as `new OrthogonalLayout(options).layout(nodes, edges)`. */
+export function orthogonalLayout(
+  nodes: readonly LayoutNode[],
+  edges: readonly OrthogonalLayoutEdge[],
+  options: OrthogonalLayoutOptions = {},
+): OrthogonalLayoutResult {
+  return new OrthogonalLayout(options).layout(nodes, edges)
+}
+
+/**
  * The pitch of a uniform grid at least 90% of the values sit on (within 0.5 px), or null. Candidate
  * pitches are the 8 smallest gaps between neighbouring distinct values; a dragged node or two off the
  * grid does not hide it.
@@ -776,7 +868,7 @@ interface Placement { col: Int32Array; row: Int32Array; kind: 'layered' | 'refin
 function placeComponents(
   n: number, adj: number[][], gap: number, sweeps: number,
   forest: Forest | null, index: Map<string, number>, pageOf: (i: number) => boolean, nodes: readonly LayoutNode[],
-  refine: { cw: number; ch: number; pairCount: Map<string, number> } | null,
+  viewWrap: number, refine: { cw: number; ch: number; pairCount: Map<string, number> } | null,
 ): { placements: Placement[]; refineVariants: (() => Placement[]) | null; components: number; isolates: number } {
   const compOf = new Int32Array(n).fill(-1)
   const comps: number[][] = []
@@ -802,7 +894,7 @@ function placeComponents(
   type Local = { col: Map<number, number>; row: Map<number, number> }
   const layered: Local[] = [], refinable: boolean[] = []
   for (const m of connected) {
-    const local = layoutComponent(m, adj, sweeps, forest, index, pageOf, nodes)
+    const local = layoutComponent(m, adj, sweeps, forest, index, pageOf, nodes, viewWrap)
     layered.push(local)
     let ok = false
     if (refine && !local.fanned && m.length <= REFINE_MAX_NODES) {
@@ -934,6 +1026,7 @@ const REFINE_MAX_DENSITY = 2
 function layoutComponent(
   members: number[], adj: number[][], sweeps: number,
   forest: Forest | null, index: Map<string, number>, pageOf: (i: number) => boolean, nodes: readonly LayoutNode[],
+  viewWrap = 0,
 ): { col: Map<number, number>; row: Map<number, number>; fanned: boolean } {
   // Views (non-pages with a structural page parent) fan to the right of their page in its row:
   // they leave the layering and become extra cells of width on the page.
@@ -1036,7 +1129,10 @@ function layoutComponent(
 
   // Column assignment: priority method, top down then bottom up, integer columns, in-order.
   const colOf = new Map<number, number>()
-  const widthOf = (g: number) => 1 + (fanOf.get(g)?.length ?? 0)
+  // A fan longer than `viewWrap` cells wraps: the page's width is its first line, the rest sit on
+  // extra lines of the page's row band (below), so a long fan does not stretch the layer.
+  const lineLen = (g: number) => { const m = fanOf.get(g)?.length ?? 0; return viewWrap > 0 ? Math.min(m, viewWrap) : m }
+  const widthOf = (g: number) => 1 + lineLen(g)
   { let c0 = 0; for (const g of layers[0]) { colOf.set(g, c0); c0 += widthOf(g) } }
   const assign = (r: number, other: number) => {
     const want = layers[r].map(g => {
@@ -1053,14 +1149,18 @@ function layoutComponent(
   for (let r = 1; r < rows; r++) assign(r, r - 1)
 
   // Fan cells: each view sits in the cell(s) right of its page, same row.
-  for (const [page, views] of fanOf) views.forEach((v, k) => colOf.set(v, colOf.get(page)! + 1 + k))
+  const wrapAt = (g: number) => Math.max(1, lineLen(g))
+  for (const [page, views] of fanOf) views.forEach((v, k) => colOf.set(v, colOf.get(page)! + 1 + (k % wrapAt(page))))
+  // Row bands: a layer is as many grid rows tall as its longest wrapped fan has lines.
+  const lines = layers.map(layer => Math.max(1, ...layer.map(g => Math.ceil((fanOf.get(g)?.length ?? 0) / wrapAt(g)))))
+  const bandTop = lines.map((_, r) => lines.slice(0, r).reduce((a, b) => a + b, 0))
   // Normalize to column 0 and compact empty columns.
   const used = [...new Set(colOf.values())].sort((a, b) => a - b)
   const remap = new Map(used.map((c, i) => [c, i]))
   const col = new Map<number, number>()
   const row = new Map<number, number>()
-  for (const g of core) { col.set(g, remap.get(colOf.get(g)!)!); row.set(g, depth.get(g)!) }
-  for (const [page, views] of fanOf) for (const v of views) { col.set(v, remap.get(colOf.get(v)!)!); row.set(v, depth.get(page)!) }
+  for (const g of core) { col.set(g, remap.get(colOf.get(g)!)!); row.set(g, bandTop[depth.get(g)!]) }
+  for (const [page, views] of fanOf) views.forEach((v, k) => { col.set(v, remap.get(colOf.get(v)!)!); row.set(v, bandTop[depth.get(page)!] + Math.floor(k / wrapAt(page))) })
   return { col, row, fanned: fanned.size > 0 }
 }
 

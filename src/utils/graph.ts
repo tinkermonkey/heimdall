@@ -94,6 +94,25 @@ export function extendBoundingBoxByRects(
   return grew ? { minX, maxX, minY, maxY } : bbox
 }
 
+/**
+ * Grows a bounding box to take in points (the vertices of routed edges). A route's bends can sit
+ * outside every node, so a fit that frames the nodes alone cuts a trunk off. Non-finite points are
+ * skipped; returns `bbox` itself when no point is finite.
+ */
+export function extendBoundingBoxByPoints(bbox: BoundingBox, points: Iterable<Point>): BoundingBox {
+  let { minX, maxX, minY, maxY } = bbox
+  let grew = false
+  for (const p of points) {
+    if (!Number.isFinite(p.x) || !Number.isFinite(p.y)) continue
+    minX = Math.min(minX, p.x)
+    maxX = Math.max(maxX, p.x)
+    minY = Math.min(minY, p.y)
+    maxY = Math.max(maxY, p.y)
+    grew = true
+  }
+  return grew ? { minX, maxX, minY, maxY } : bbox
+}
+
 export interface FitViewportResult {
   zoom: number
   panX: number

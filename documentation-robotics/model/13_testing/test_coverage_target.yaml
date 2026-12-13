@@ -2032,3 +2032,21 @@ testing.testcoveragetarget.app-title-mark:
     created_at: 2026-12-12T02:27:10.071Z
     updated_at: 2026-12-12T02:27:10.071Z
     version: 1
+testing.testcoveragetarget.orthogonal-layout-class-and-fit-extents:
+  id: d8383fc0-6e21-463c-8c5b-64880b7fb39f
+  path: testing.testcoveragetarget.orthogonal-layout-class-and-fit-extents
+  spec_node_id: testing.testcoveragetarget
+  type: testcoveragetarget
+  layer_id: testing
+  name: OrthogonalLayout Class and Fit Extents
+  description: "Vitest unit test src/utils/__tests__/orthogonalLayoutClass.test.ts: the class and its wrapper, subclass overrides, viewWrap, extendBoundingBoxByPoints."
+  attributes:
+    targetType: library
+  source_reference:
+    provenance: manual
+    locations:
+      - file: src/utils/__tests__/orthogonalLayoutClass.test.ts
+  metadata:
+    created_at: 2026-12-13T03:25:00.040Z
+    updated_at: 2026-12-13T03:25:00.040Z
+    version: 1

@@ -1,0 +1,18 @@
+{
+  "version": 1,
+  "changesetId": "changeset-1797132347950-4zse2psd3",
+  "changesetName": "extract-667b23e..af974f6",
+  "gitHead": "af974f6dc6bd03c16b6fc58db033262a71d2dd2e",
+  "since": "origin/main",
+  "layers": null,
+  "writtenAt": "2026-12-13T03:26:09.501Z",
+  "staged": [],
+  "updated": [],
+  "candidateDeletes": [],
+  "suggestedLinks": [
+    "application.applicationfunction.orthogonal-layout-algorithm::accesses::data-model.schemadefinition.layout-node",
+    "application.applicationfunction.orthogonal-layout-algorithm::depends-on::application.applicationfunction.structural-forest-construction",
+    "application.applicationservice.orthogonal-layout::serves::application.applicationfunction.orthogonal-layout-algorithm"
+  ],
+  "suggestedDeletes": []
+}
