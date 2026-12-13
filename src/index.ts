@@ -148,6 +148,8 @@ export {
   useGraphCanvas,
   type GraphNodeData,
   type GraphEdge as GraphEdgeData,
+  type GraphEngineNode,
+  type GraphEngineEdge,
   type GraphCanvasProps,
   type BaseGraphNodeComponentProps,
   type GraphNodeHierarchyMeta,
@@ -347,9 +349,8 @@ export { galaxyLayout, type GalaxyLayoutNode, type GalaxyLayoutEdge, type Galaxy
 export { organicLayout, type OrganicLayoutOptions, type OrganicLayoutResult, type OrganicLayoutStats } from './utils/organicLayout'
 export { compoundLayout, type CompoundNode, type CompoundEdge, type CompoundLayoutOptions, type CompoundLayoutResult, type CompoundGroupRect } from './utils/compoundLayout'
 export { orthogonalLayout, OrthogonalLayout, type OrthogonalLayoutEdge, type OrthogonalLayoutOptions, type OrthogonalLayoutResult, type OrthogonalLayoutStats } from './utils/orthogonalLayout'
-export { uxNavLayout, type UxNavLayoutOptions } from './utils/uxNavLayout'
 export { radialTreeLayout, type RadialTreeLayoutOptions, type RadialTreeLayoutResult, type RingGeometry } from './utils/radialTreeLayout'
-export { visibleNavigationEdgeIds } from './utils/uxNavEdgeVisibility'
+export { pageRouteReveal, type EdgeRevealContext, type RevealEdges, type PageRouteRevealOptions } from './utils/edgeReveal'
 export { buildStructuralForest, structuralDescendants, type HierarchyEdge, type StructuralForest } from './utils/graphHierarchy'
 export { louvainCluster, type ClusterEdge, type ClusterTreeNode, type LouvainOptions } from './utils/graphClustering'
 export { packClusters, type PackedCircle, type PackOptions } from './utils/graphPacking'

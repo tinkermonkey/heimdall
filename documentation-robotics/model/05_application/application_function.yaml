@@ -83,23 +83,6 @@ application.applicationfunction.galaxy-aspect-ratio-resolution:
     created_at: 2026-09-18T14:35:00.314Z
     updated_at: 2026-09-18T14:35:00.314Z
     version: 1
-application.applicationfunction.ux-navigation-tree-layout-algorithm:
-  id: 21b6627e-7da6-4816-ad57-7b9b0c88c865
-  path: application.applicationfunction.ux-navigation-tree-layout-algorithm
-  spec_node_id: application.applicationfunction
-  type: applicationfunction
-  layer_id: application
-  name: UX Navigation Tree Layout Algorithm
-  description: "uxNavLayout(): positions page nodes as independent top-down d3.tree() hierarchies and view nodes as horizontal fans attached to their parent pages, handling multi-parent views and orphan views."
-  source_reference:
-    provenance: extracted
-    locations:
-      - file: src/utils/uxNavLayout.ts
-        symbol: uxNavLayout
-  metadata:
-    created_at: 2026-09-18T14:35:00.628Z
-    updated_at: 2026-09-18T14:35:00.628Z
-    version: 1
 application.applicationfunction.radial-tree-layout-algorithm:
   id: 87966d3e-54e7-40da-9143-45f651cba8bc
   path: application.applicationfunction.radial-tree-layout-algorithm
@@ -184,23 +167,6 @@ application.applicationfunction.node-overlap-separation-pass:
   metadata:
     created_at: 2026-09-18T14:35:02.268Z
     updated_at: 2026-09-18T14:35:02.268Z
-    version: 1
-application.applicationfunction.navigation-edge-orthogonal-routing:
-  id: cef57710-27c1-400e-91ab-2c93c9da299d
-  path: application.applicationfunction.navigation-edge-orthogonal-routing
-  spec_node_id: application.applicationfunction
-  type: applicationfunction
-  layer_id: application
-  name: Navigation Edge Orthogonal Routing
-  description: "routeNavigationEdge/routeNavigationEdges(): builds obstacle-avoiding orthogonal (right-angle) paths for ux-navigation route edges, with a nudge pass spreading overlapping parallel segments."
-  source_reference:
-    provenance: extracted
-    locations:
-      - file: src/utils/channelRouter.ts
-        symbol: routeNavigationEdges
-  metadata:
-    created_at: 2026-09-18T14:35:02.640Z
-    updated_at: 2026-09-18T14:35:02.640Z
     version: 1
 application.applicationfunction.bezier-edge-path-computation:
   id: 7aaf6989-0a17-460d-8e1f-24842a0e2f06
@@ -1617,4 +1583,21 @@ application.applicationfunction.bus-side-by-side-leads:
   metadata:
     created_at: 2026-12-12T15:40:07.194Z
     updated_at: 2026-12-12T15:40:07.194Z
+    version: 1
+application.applicationfunction.page-route-reveal-rule:
+  id: 0b1dfdad-453c-4387-97b7-241439e3bf43
+  path: application.applicationfunction.page-route-reveal-rule
+  spec_node_id: application.applicationfunction
+  type: applicationfunction
+  layer_id: application
+  name: Page Route Reveal Rule
+  description: "pageRouteReveal(): the edges to reveal for the focused node: its own routes, and for a collapsed page also its child views' routes."
+  source_reference:
+    provenance: manual
+    locations:
+      - file: src/utils/edgeReveal.ts
+        symbol: pageRouteReveal
+  metadata:
+    created_at: 2026-12-13T03:44:55.317Z
+    updated_at: 2026-12-13T03:44:55.317Z
     version: 1

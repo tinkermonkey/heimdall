@@ -5,7 +5,7 @@ ux.librarycomponent.graph-canvas-ux:
   type: librarycomponent
   layer_id: ux
   name: GraphCanvas (UX)
-  description: 'Interactive graph canvas: pan/zoom viewport with history, selectable, hoverable and draggable nodes and edges, jointly placed edge labels, tooltips and popovers, toolbar, and progressive-disclosure collapse controls, over nine layouts. Under layout="compound" a group''s label strip is a keyboard target (role=button, aria-pressed, focus ring, Enter/Space select) with optional roving-focus hooks: groupTabStopId, onGroupFocus, onGroupKeyDown, groupsRef and focusGroup.'
+  description: 'Interactive graph canvas: pan/zoom viewport with history, selectable, hoverable and draggable nodes and edges, jointly placed edge labels, tooltips and popovers, toolbar, and progressive-disclosure collapse controls, over nine layouts, or over a caller''s OrthogonalLayout instance (layoutEngine, which implies layout="orthogonal"). One reveal rule for hidden edges: revealEdges names the edges to draw for the focus and labelOnlyInFocus the edges whose label shows only in focus. Under layout="compound" a group''s label strip is a keyboard target (role=button, aria-pressed, focus ring, Enter/Space select) with optional roving-focus hooks: groupTabStopId, onGroupFocus, onGroupKeyDown, groupsRef and focusGroup.'
   attributes:
     type: display
   source_reference:

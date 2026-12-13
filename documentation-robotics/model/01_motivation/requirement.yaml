@@ -255,26 +255,6 @@ motivation.requirement.motion-honours-reduced-motion-preference:
     created_at: 2026-11-24T19:01:20.527Z
     updated_at: 2026-11-24T19:01:20.527Z
     version: 1
-motivation.requirement.navigation-routing-stays-within-its-time-budget:
-  id: 130c58e7-65eb-43da-aea6-ddd5d50f70d8
-  path: motivation.requirement.navigation-routing-stays-within-its-time-budget
-  spec_node_id: motivation.requirement
-  type: requirement
-  layer_id: motivation
-  name: Navigation Routing Stays Within Its Time Budget
-  description: routeNavigationEdges reruns on every re-measure and drag, so its median batch time must stay under 20/40/100/250 ms for 50/100/200/400 boxes with as many edges (bench:router --check). Not run in CI.
-  attributes:
-    requirementType: quality
-    priority: medium
-  source_reference:
-    provenance: extracted
-    locations:
-      - file: scripts/bench-router.mjs
-        symbol: BUDGET
-  metadata:
-    created_at: 2026-11-24T19:01:20.527Z
-    updated_at: 2026-11-24T19:01:20.527Z
-    version: 1
 motivation.requirement.live-galaxy-drag-stays-interactive:
   id: ca6e0d10-d925-415c-aa3c-686001f6226b
   path: motivation.requirement.live-galaxy-drag-stays-interactive

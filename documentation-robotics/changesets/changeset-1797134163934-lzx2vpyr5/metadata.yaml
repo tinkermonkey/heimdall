@@ -1,0 +1,14 @@
+id: changeset-1797134163934-lzx2vpyr5
+name: extract-366b036..958afcb
+description: "As-built record of #419: GraphCanvas layoutEngine, revealEdges and labelOnlyInFocus; ux-navigation layout and its router removed."
+created: 2026-12-13T03:56:03.951Z
+modified: 2026-12-13T03:57:36.106Z
+status: recorded
+baseSnapshot: v2:sha256:63cf58fa15cc07e7a0d67dfa8ea84ab49519af1650bfe7e3846b0c81e3395b44
+origin:
+  kind: extract
+purpose: verification
+verifies: changeset-1797133462769-ajeqgptc2
+scope:
+  since: origin/main
+  codeCommit: 958afcb7d89ce6ef442844c06415c24770741daf

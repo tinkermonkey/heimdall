@@ -65,7 +65,7 @@ import DiffViewerTestPage from './test-pages/DiffViewerTestPage'
 import VersionTimelineTestPage from './test-pages/VersionTimelineTestPage'
 import TraceViewerTestPage from './test-pages/TraceViewerTestPage'
 import SemanticTokensTestPage from './test-pages/SemanticTokensTestPage'
-import UxNavigationTestPage from './test-pages/UxNavigationTestPage'
+import LayoutEngineTestPage from './test-pages/LayoutEngineTestPage'
 import RadialTreeTestPage from './test-pages/RadialTreeTestPage'
 import LineChartDataToggleTestPage from './test-pages/LineChartDataToggleTestPage'
 import GraphCallbacksTestPage from './test-pages/GraphCallbacksTestPage'
@@ -352,8 +352,8 @@ export default function App() {
     return <SemanticTokensTestPage />
   }
 
-  if (exampleParam === 'ux-navigation') {
-    return <UxNavigationTestPage />
+  if (exampleParam === 'layout-engine') {
+    return <LayoutEngineTestPage />
   }
 
   if (exampleParam === 'radial-tree-test') {
