@@ -1,0 +1,14 @@
+id: changeset-1797182052871-zeun58qem
+name: extract-ddad5fc..67d74f5
+description: "As-built record of heimdall #563 (commit 67d74f5 since ddad5fc), to verify plan orthogonal-routes-clear-nodes-563."
+created: 2026-12-13T17:14:12.937Z
+modified: 2026-12-13T22:44:38.641Z
+status: recorded
+baseSnapshot: v2:sha256:a655856da956c79c1f25ff6c89a8a4d6ec61b3c3155476a21303ae2a727bf173
+origin:
+  kind: extract
+purpose: verification
+verifies: changeset-1797180027832-e4egq39xa
+scope:
+  since: ddad5fc
+  codeCommit: 67d74f571c39aa10637ba1f77959ccb9944b7ffa

@@ -1,0 +1,14 @@
+id: changeset-1797200501567-i0ybzt21f
+name: extract-48ee8f0..18db8e1
+description: "As-built record of heimdall PR #590 (#563) after its rebase on main 48ee8f0 (#588): verifies the plan orthogonal-routes-clear-nodes-563. Never landed."
+created: 2026-12-13T22:21:41.582Z
+modified: 2026-12-13T22:44:38.646Z
+status: recorded
+baseSnapshot: v2:sha256:862613cb646ff1b674df62595e7fe14e531c11cd253394874dcb920d323126cc
+origin:
+  kind: extract
+purpose: verification
+verifies: changeset-1797180027832-e4egq39xa
+scope:
+  since: 48ee8f0
+  codeCommit: 18db8e1a72945c2739a2548753c2e65d62d0f32e

@@ -51,6 +51,26 @@ describe('busBranches (#398)', () => {
     expect(b[1]).toEqual([P(300, -80), P(100, -80), P(100, 0)])
   })
 
+  it('walks a member that leaves its hub alone, on a side of its own, from its far end when given the ends (#563)', () => {
+    // Hub h as source: three members share the right-hand port at (0, 0); the fourth leaves by the
+    // bottom side on a port of its own, so no sibling marks which of its ends is the hub's.
+    const out = [...routes.slice(0, 3).map(r => [...r].reverse()), [P(0, 20), P(0, 200)]]
+    const ends = [['h', 'a'], ['h', 'b'], ['h', 'c'], ['h', 'd']] as const
+    const b = busBranches(out, [1, 1, 1, 1], undefined, ends)
+    expect(b[3]).toEqual([P(0, 200), P(0, 20)])
+    expect(b[0]).toEqual([P(200, 0), P(100, 0)])
+    expect(b[1]).toEqual([P(300, -80), P(100, -80), P(100, 0)])
+    // Without the ends the lone member is walked from its hub end, as before.
+    expect(busBranches(out, [1, 1, 1, 1])[3]![0]).toEqual(P(0, 20))
+  })
+
+  it('guesses as before when the ends are short or missing for a group', () => {
+    const out = [...routes.slice(0, 3).map(r => [...r].reverse()), [P(0, 20), P(0, 200)]]
+    const guessed = busBranches(out, [1, 1, 1, 1])
+    expect(busBranches(out, [1, 1, 1, 1], undefined, [['h', 'a'], ['h', 'b']])).toEqual(guessed)
+    expect(busBranches(out, [1, 1, 1, 1], undefined, [['h', 'a'], null, ['h', 'c'], ['h', 'd']])).toEqual(guessed)
+  })
+
   it('cuts at a shared vertical run (two members down one column into the trunk)', () => {
     const r: Point[][] = [
       [P(50, -100), P(100, -100), P(100, 0), P(0, 0)],

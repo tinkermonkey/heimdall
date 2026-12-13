@@ -400,3 +400,20 @@ motivation.requirement.orthogonal-pinned-re-layout-keeps-every-cell:
     created_at: 2026-12-13T18:20:21.248Z
     updated_at: 2026-12-13T18:20:21.248Z
     version: 1
+motivation.requirement.orthogonal-routes-clear-nodes-and-other-routes-on-large-graphs:
+  id: 1bac38dd-30ef-43c0-87f8-9970756b0739
+  path: motivation.requirement.orthogonal-routes-clear-nodes-and-other-routes-on-large-graphs
+  spec_node_id: motivation.requirement
+  type: requirement
+  layer_id: motivation
+  name: Orthogonal Routes Clear Nodes and Other Routes on Large Graphs
+  description: "No orthogonal route passes through a node box other than its own ends, and no two routes share a segment outside one declared bus group, on graphs the channel router takes (above 150 edges) as on the lattice's (heimdall #563). A hub with more edges than ports is drawn as buses; an edge no capacity holds is routed over it, around every node, never as a straight line through them."
+  attributes:
+    requirementType: quality
+    priority: high
+    obligation: must
+    documentation: Verified by the layout loop's Stage 3 checks edge-through-node (10 px clearance) and segment-overlap (bus groups exempt) on spec/all and pathological/star, and by the orthogonalLayout channel router capacity (#563) unit tests.
+  metadata:
+    created_at: 2026-12-13T16:56:26.336Z
+    updated_at: 2026-12-13T16:56:26.336Z
+    version: 1

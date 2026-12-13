@@ -32776,3 +32776,219 @@ testing.testcasesketch.orthogonal-layout-pinned-re-layout-on-its-own-output-588-
     created_at: 2026-12-13T21:39:27.878Z
     updated_at: 2026-12-13T21:39:27.878Z
     version: 1
+testing.testcasesketch.orthogonal-layout-channel-router-capacity-563-buses-a-hub-with-more-edges-than-ports-instead-of-6f33fb28:
+  id: 0f94bdb3-31da-4106-962a-21857de86fc6
+  path: testing.testcasesketch.orthogonal-layout-channel-router-capacity-563-buses-a-hub-with-more-edges-than-ports-instead-of-6f33fb28
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: orthogonalLayout channel router capacity (#563) > buses a hub with more edges than ports instead of drawing them through the leaves, hub as source or target
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: src/utils/__tests__/orthogonalLayout.test.ts
+        symbol: orthogonalLayout channel router capacity (#563) > buses a hub with more edges than ports instead of drawing them through the leaves, hub as source or target
+  metadata:
+    created_at: 2026-12-13T16:56:26.336Z
+    updated_at: 2026-12-13T16:56:26.336Z
+    version: 1
+testing.testcasesketch.orthogonal-layout-channel-router-capacity-563-routes-what-no-capacity-holds-around-the-nodes-never-1856ab2e:
+  id: 28947e54-e769-4362-be32-847f412ad1b4
+  path: testing.testcasesketch.orthogonal-layout-channel-router-capacity-563-routes-what-no-capacity-holds-around-the-nodes-never-1856ab2e
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: "orthogonalLayout channel router capacity (#563) > routes what no capacity holds around the nodes, never through them (hubBuses: false)"
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: src/utils/__tests__/orthogonalLayout.test.ts
+        symbol: "orthogonalLayout channel router capacity (#563) > routes what no capacity holds around the nodes, never through them (hubBuses: false)"
+  metadata:
+    created_at: 2026-12-13T16:56:26.337Z
+    updated_at: 2026-12-13T16:56:26.337Z
+    version: 1
+testing.testcasesketch.orthogonal-layout-channel-router-capacity-563-keeps-a-channel-routing-that-routes-every-edge-as-it-9ff1e9fc:
+  id: 8e138f39-63c1-4f32-8c5f-b94b417f57af
+  path: testing.testcasesketch.orthogonal-layout-channel-router-capacity-563-keeps-a-channel-routing-that-routes-every-edge-as-it-9ff1e9fc
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: "orthogonalLayout channel router capacity (#563) > keeps a channel routing that routes every edge as it was: no bus declared"
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: src/utils/__tests__/orthogonalLayout.test.ts
+        symbol: "orthogonalLayout channel router capacity (#563) > keeps a channel routing that routes every edge as it was: no bus declared"
+  metadata:
+    created_at: 2026-12-13T16:56:26.337Z
+    updated_at: 2026-12-13T16:56:26.337Z
+    version: 1
+testing.testcasesketch.orthogonal-layout-channel-router-capacity-563-keeps-routes-clear-of-nodes-on-48-x-20-cards-where-a-f63af102:
+  id: 5c58a41c-6c79-4409-a142-f204a51cbf7a
+  path: testing.testcasesketch.orthogonal-layout-channel-router-capacity-563-keeps-routes-clear-of-nodes-on-48-x-20-cards-where-a-f63af102
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: orthogonalLayout channel router capacity (#563) > keeps routes clear of nodes on 48 x 20 cards, where a hub has 12 ports
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: src/utils/__tests__/orthogonalLayout.test.ts
+        symbol: orthogonalLayout channel router capacity (#563) > keeps routes clear of nodes on 48 x 20 cards, where a hub has 12 ports
+  metadata:
+    created_at: 2026-12-13T16:56:26.337Z
+    updated_at: 2026-12-13T16:56:26.337Z
+    version: 1
+testing.testcasesketch.orthogonal-layout-channel-router-capacity-563-is-deterministic-with-buses-and-overflow-routes:
+  id: 37a0f0ee-901e-4cf2-9278-29740fcac317
+  path: testing.testcasesketch.orthogonal-layout-channel-router-capacity-563-is-deterministic-with-buses-and-overflow-routes
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: orthogonalLayout channel router capacity (#563) > is deterministic with buses and overflow routes
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: src/utils/__tests__/orthogonalLayout.test.ts
+        symbol: orthogonalLayout channel router capacity (#563) > is deterministic with buses and overflow routes
+  metadata:
+    created_at: 2026-12-13T16:56:26.337Z
+    updated_at: 2026-12-13T16:56:26.337Z
+    version: 1
+testing.testcasesketch.route-channels-deferred-line-refinement-563-refines-a-routing-made-with-refine-false-to-exactly-the-bb6fd8c2:
+  id: 986032dd-5f05-4bc8-a1b2-dee76681db75
+  path: testing.testcasesketch.route-channels-deferred-line-refinement-563-refines-a-routing-made-with-refine-false-to-exactly-the-bb6fd8c2
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: "routeChannels deferred line refinement (#563) > refines a routing made with refine: false to exactly the routing refined at once"
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: src/utils/__tests__/orthogonalChannelRouter.test.ts
+        symbol: "routeChannels deferred line refinement (#563) > refines a routing made with refine: false to exactly the routing refined at once"
+  metadata:
+    created_at: 2026-12-13T16:56:26.337Z
+    updated_at: 2026-12-13T16:56:26.337Z
+    version: 1
+testing.testcasesketch.bus-branches-398-walks-a-member-that-leaves-its-hub-alone-on-a-side-of-its-own-from-its-far-end-8636b7ec:
+  id: 8e40c9a5-fac2-4d22-ae65-4115b49c6591
+  path: testing.testcasesketch.bus-branches-398-walks-a-member-that-leaves-its-hub-alone-on-a-side-of-its-own-from-its-far-end-8636b7ec
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: busBranches (#398) > walks a member that leaves its hub alone, on a side of its own, from its far end when given the ends (#563)
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: src/utils/__tests__/orthogonalBus.test.ts
+        symbol: busBranches (#398) > walks a member that leaves its hub alone, on a side of its own, from its far end when given the ends (#563)
+  metadata:
+    created_at: 2026-12-13T17:06:56.011Z
+    updated_at: 2026-12-13T17:06:56.011Z
+    version: 1
+testing.testcasesketch.bus-branches-398-guesses-as-before-when-the-ends-are-short-or-missing-for-a-group:
+  id: 8ad77f6e-c4e7-4515-ad45-349560a450b4
+  path: testing.testcasesketch.bus-branches-398-guesses-as-before-when-the-ends-are-short-or-missing-for-a-group
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: busBranches (#398) > guesses as before when the ends are short or missing for a group
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: src/utils/__tests__/orthogonalBus.test.ts
+        symbol: busBranches (#398) > guesses as before when the ends are short or missing for a group
+  metadata:
+    created_at: 2026-12-13T22:22:29.102Z
+    updated_at: 2026-12-13T22:22:29.102Z
+    version: 1
+testing.testcasesketch.route-channels-hub-buses-and-overflow-routes-563-leaves-ends-past-a-sides-ports-unrouted-and-routes-a38fbe01:
+  id: 3be6d066-46d3-4064-b2f6-4cb7a4c4ff5a
+  path: testing.testcasesketch.route-channels-hub-buses-and-overflow-routes-563-leaves-ends-past-a-sides-ports-unrouted-and-routes-a38fbe01
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: "routeChannels hub buses and overflow routes (#563) > leaves ends past a side's ports unrouted, and routes them over capacity with overflow: true, never in both lists"
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: src/utils/__tests__/orthogonalChannelRouter.test.ts
+        symbol: "routeChannels hub buses and overflow routes (#563) > leaves ends past a side's ports unrouted, and routes them over capacity with overflow: true, never in both lists"
+  metadata:
+    created_at: 2026-12-13T22:22:29.103Z
+    updated_at: 2026-12-13T22:22:29.103Z
+    version: 1
+testing.testcasesketch.route-channels-hub-buses-and-overflow-routes-563-routes-every-edge-when-they-are-declared-one-bus-0d9f800f:
+  id: c8b4f921-b740-4d2e-8ee9-bf9fcdeb18c8
+  path: testing.testcasesketch.route-channels-hub-buses-and-overflow-routes-563-routes-every-edge-when-they-are-declared-one-bus-0d9f800f
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: routeChannels hub buses and overflow routes (#563) > routes every edge when they are declared one bus on their hub (hubOf)
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: src/utils/__tests__/orthogonalChannelRouter.test.ts
+        symbol: routeChannels hub buses and overflow routes (#563) > routes every edge when they are declared one bus on their hub (hubOf)
+  metadata:
+    created_at: 2026-12-13T22:22:29.103Z
+    updated_at: 2026-12-13T22:22:29.103Z
+    version: 1
+testing.testcasesketch.keep-lattice-which-drawing-a-graph-the-lattice-could-not-route-in-full-keeps-563-keeps-the-one-with-2c9f532f:
+  id: 71008669-0778-436b-9c73-58e065dd8c0a
+  path: testing.testcasesketch.keep-lattice-which-drawing-a-graph-the-lattice-could-not-route-in-full-keeps-563-keeps-the-one-with-2c9f532f
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: "keepLattice: which drawing a graph the lattice could not route in full keeps (#563) > keeps the one with fewer unrouted edges"
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: src/utils/__tests__/orthogonalLayout.test.ts
+        symbol: "keepLattice: which drawing a graph the lattice could not route in full keeps (#563) > keeps the one with fewer unrouted edges"
+  metadata:
+    created_at: 2026-12-13T22:22:29.103Z
+    updated_at: 2026-12-13T22:22:29.103Z
+    version: 1
+testing.testcasesketch.keep-lattice-which-drawing-a-graph-the-lattice-could-not-route-in-full-keeps-563-on-a-tie-keeps-the-7ef53928:
+  id: ae0de96d-ca90-4906-9465-205b31afe314
+  path: testing.testcasesketch.keep-lattice-which-drawing-a-graph-the-lattice-could-not-route-in-full-keeps-563-on-a-tie-keeps-the-7ef53928
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: "keepLattice: which drawing a graph the lattice could not route in full keeps (#563) > on a tie keeps the lattice, unless fewer of the channel's are direct Ls"
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: src/utils/__tests__/orthogonalLayout.test.ts
+        symbol: "keepLattice: which drawing a graph the lattice could not route in full keeps (#563) > on a tie keeps the lattice, unless fewer of the channel's are direct Ls"
+  metadata:
+    created_at: 2026-12-13T22:22:29.103Z
+    updated_at: 2026-12-13T22:22:29.103Z
+    version: 1

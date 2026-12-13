@@ -1,0 +1,29 @@
+id: changeset-1797180027832-e4egq39xa
+name: orthogonal-routes-clear-nodes-563
+description: |-
+  Orthogonal routes on graphs above 150 edges (the channel router) clear nodes and each other. Before this change, an edge the router could not fit in its hard port capacity was drawn as a straight L from centre to centre, through nodes and over other edges: 119 edges on spec/all and 360 on a 360-leaf star (heimdall #563).
+
+  **In scope:**
+  - **A. Hub buses in the router.** `routeChannels` accepts `hubOf`. A group's members share one port on each side of their hub, with the hub as source or target, counted once per group and side. Tree buses get the same accounting.
+  - **B. Bus rounds.** `channelRouting` in `orthogonalLayout.ts`: when edges fail, up to three rounds declare hub buses (`declareHubBuses`, limit 1 at starved nodes) and route again. A round is kept only when fewer edges fail.
+  - **C. Overflow routes.** `routeChannels({ overflow: true })` routes over capacity with node cells closed, in place of the direct L. These routes still count in `stats.fallbackRoutes`.
+  - **D. Time.**
+    - Trial routings skip line refinement (`refine: false`, then `refine()`).
+    - A search whose source is closed in stops once a bounded (tile, axis) flood proves it.
+    - A routing is reused for the same cells, groups and order within one layout.
+    - `keepLattice`: on a tie in unrouted edges the lattice's drawing is kept, unless fewer of the channel's are direct Ls.
+  - **E. Bus label branches.** `busBranches` takes each edge's end ids, so a member alone on a hub side is walked from its far end. GraphCanvas passes them.
+
+  **Done when:**
+  - spec/all and star pass Stage 3 edge-through-node and segment-overlap at the harness's card profiles (#57).
+  - `pinned-drag-held` does not regress on any Stage 3 fixture against main with #588.
+  - The layout and ship gates pass, with no docs demo changed.
+
+  Part B is expected to be replaced by #587's single port step; parts A and C are what #587 builds on.
+created: 2026-12-13T16:40:27.859Z
+modified: 2026-12-13T22:44:38.591Z
+status: committed
+baseSnapshot: v2:sha256:862613cb646ff1b674df62595e7fe14e531c11cd253394874dcb920d323126cc
+origin:
+  kind: plan
+purpose: plan
