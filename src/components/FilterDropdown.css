@@ -116,7 +116,11 @@
 }
 
 .filter-dropdown__search-input {
-  width: 100%;
+  /* Fills the panel without sizing it: a zero basis keeps the input's own
+     width (font-dependent, so OS-dependent) out of the panel's. */
+  flex: 1;
+  width: 0;
+  min-width: 0;
   height: 28px;
   padding: 4px 10px 4px 28px;
   background-color: rgb(var(--canvas-bg-2));
