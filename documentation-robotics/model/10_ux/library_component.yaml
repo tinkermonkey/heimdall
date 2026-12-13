@@ -669,7 +669,7 @@ ux.librarycomponent.filter-dropdown:
   type: librarycomponent
   layer_id: ux
   name: FilterDropdown
-  description: "Compound dropdown for filter bars: a trigger with an eyebrow label and summary, and a panel of checkbox (multi) or radio (single) options. The opt-in searchable prop adds a search input at the top of the panel that filters the options by label as you type: sections with no match hide, an empty message shows when nothing matches, options filtered out keep their selection, the input takes focus on open, and the query clears on close. A searchable panel is a dialog holding the listbox or radiogroup."
+  description: "Compound dropdown for filter bars: a trigger with an eyebrow label and summary, and a panel of checkbox (multi) or radio (single) options. The opt-in searchable prop (with searchPlaceholder, searchAriaLabel and emptyMessage) adds a search input at the top of the panel that filters the options by label as you type: sections with no match hide, the empty message shows when nothing matches, options filtered out keep their selection, the input takes focus on open and keeps it while the mouse moves over options, and the query clears on close. A searchable panel is a dialog holding the listbox or radiogroup."
   attributes:
     type: input
     category: heimdall-inputs
