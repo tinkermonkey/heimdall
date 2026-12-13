@@ -16,6 +16,8 @@ export interface FilterBarProps extends React.HTMLAttributes<HTMLDivElement> {
   onFilterRemove?: (filterId: string) => void
   onClearAll?: () => void
   searchPlaceholder?: string
+  /** Accessible name of the search input. Other `aria-*` props land on the root div. */
+  searchAriaLabel?: string
   children?: React.ReactNode
   showingCount?: number
   totalCount?: number
@@ -31,6 +33,7 @@ export const FilterBar = React.forwardRef<HTMLDivElement, FilterBarProps>(
       onFilterRemove,
       onClearAll,
       searchPlaceholder = 'Search...',
+      searchAriaLabel = 'Search',
       children,
       showingCount,
       totalCount,
@@ -65,7 +68,7 @@ export const FilterBar = React.forwardRef<HTMLDivElement, FilterBarProps>(
             <Icon name="search" size={16} className="filter-bar__search-icon" />
             <input
               type="text"
-              aria-label="Search"
+              aria-label={searchAriaLabel}
               placeholder={searchPlaceholder}
               value={searchValue}
               onChange={handleSearchChange}

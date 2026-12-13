@@ -6,6 +6,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added
+
+- **`FilterBar`: `searchAriaLabel` names the search input (#561).** The input's accessible name was fixed at `"Search"`, and an `aria-label` passed to `FilterBar` landed on the root div, which has no role, so a page with more than one search could not tell them apart. `searchAriaLabel` (default `"Search"`) is applied to the input; every other prop still goes to the root div. Nothing changes for a caller that does not pass it.
+
 ## [0.24.0]
 
 The navigation layout engine. The orthogonal layout is now a class a viewer subclasses, `GraphCanvas` draws through it with `layoutEngine`, and the old `ux-navigation` layout is removed, so page maps are drawn by the orthogonal layout. **Breaking:** `layout="ux-navigation"`, `uxNavLayout()`, `UxNavLayoutOptions`, `visibleNavigationEdgeIds()`, the `isNavigationRoute` prop and the `bench:router` script are gone (see Changed for the migration). New: `OrthogonalLayout` with `viewWrap`, `layoutEngine`, `revealEdges`, `labelOnlyInFocus` and `pageRouteReveal`. Also port slots shared by edge class, and a fit-to-view that includes routes.
