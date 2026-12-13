@@ -388,15 +388,30 @@ function runOrthogonalLayout(
   // The offset from their nearest lines (to a pixel) that the most of the given nodes share, and the
   // first of them by id at it: input moved as a whole (an offset or panned drawing) is still on the
   // grid, at that offset; a dragged node is off it.
-  const offKey = (o: Point) => `${Math.round(o.x)},${Math.round(o.y)}`
+  // The offset, per axis, at which the most of the given nodes sit on the axis's lines (within 0.5 px):
+  // each node's offset from its nearest line, and, on a rectilinear axis, the lowest two node positions
+  // set on each of its lines, so a shift of the whole by more than half a gap is read too (a node's
+  // nearest line is then not its own). The first candidate wins a tie: the first node's own offset.
+  const onLine = (a: Axis, v: number) => Math.abs(a.pos(a.index(v)) - v) <= 0.5
+  const axisOffset = (a: Axis, vals: readonly number[]): number => {
+    const cands = vals.map(v => v - a.pos(a.index(v)))
+    if (a.lines) for (const v of [...new Set(vals)].sort((p, q) => p - q).slice(0, 2)) for (const l of a.lines) cands.push(v - l)
+    const seen = new Set<number>()
+    let best = 0, most = -1
+    for (const o of cands) {
+      const k = Math.round(o)
+      if (seen.has(k)) continue
+      seen.add(k)
+      const c = vals.filter(v => onLine(a, v - o)).length
+      if (c > most) { most = c; best = o }
+    }
+    return best
+  }
   const commonOffset = (ax: Axis, ay: Axis, idx: readonly number[]): { i: number; o: Point } | null => {
-    const off = (i: number): Point => ({ x: sorted[i].x - ax.pos(ax.index(sorted[i].x)), y: sorted[i].y - ay.pos(ay.index(sorted[i].y)) })
-    const key = offKey
-    const count = new Map<string, number>()
-    let most = 0
-    for (const i of idx) { const k = key(off(i)), c = (count.get(k) ?? 0) + 1; count.set(k, c); most = Math.max(most, c) }
-    for (const i of idx) { const o = off(i); if (count.get(key(o)) === most) return { i, o } }
-    return null
+    if (!idx.length) return null
+    const o = { x: axisOffset(ax, idx.map(i => sorted[i].x)), y: axisOffset(ay, idx.map(i => sorted[i].y)) }
+    const i = idx.find(k => onLine(ax, sorted[k].x - o.x) && onLine(ay, sorted[k].y - o.y))
+    return i === undefined ? null : { i, o }
   }
   // At least 90% of the given nodes sit on the axes' lines (within 0.5 px) at their common offset, as
   // uniformPitch: a dragged node or two off the grid does not hide it, nor does a shift of the whole.
@@ -406,8 +421,7 @@ function runOrthogonalLayout(
   const onAxes = (g: { x: Axis; y: Axis }, idx: readonly number[], atOrigin = false) => {
     const c = atOrigin ? { o: { x: 0, y: 0 } } : commonOffset(g.x, g.y, idx)
     if (!c) return false
-    const on = (a: Axis, v: number) => Math.abs(a.pos(a.index(v)) - v) <= 0.5
-    return idx.filter(i => on(g.x, sorted[i].x - c.o.x) && on(g.y, sorted[i].y - c.o.y)).length >= 0.9 * idx.length
+    return idx.filter(i => onLine(g.x, sorted[i].x - c.o.x) && onLine(g.y, sorted[i].y - c.o.y)).length >= 0.9 * idx.length
   }
   // The input's own grid: the lines its anchored nodes sit on. A layout re-pinned at a drag's output
   // sits on the grid that drag drew, not the cold one (#588). A node alone in both its row and its
@@ -476,15 +490,18 @@ function runOrthogonalLayout(
   // Of the pins at that offset, one that shares its cell with another of them (a node dropped exactly
   // onto another's place) is not held: the held pin's cell is never contested by a pin on the grid,
   // so it keeps it (#588 review). A pin dropped off the grid onto its cell gives way (pinOrder).
-  const heldPin = (ax: Axis, ay: Axis): number => {
-    if (firstPin < 0) return -1
+  // The held pin and the snap's origin, the offset it sits at (its own offset from its nearest line
+  // when no pins share one).
+  const heldPin = (ax: Axis, ay: Axis): { i: number; o: Point } => {
+    const own = (i: number) => ({ i, o: { x: sorted[i].x - ax.pos(ax.index(sorted[i].x)), y: sorted[i].y - ay.pos(ay.index(sorted[i].y)) } })
+    if (firstPin < 0) return { i: -1, o: { x: 0, y: 0 } }
     const c = commonOffset(ax, ay, pinIdx)
-    if (!c) return firstPin
-    const at = pinIdx.filter(i => offKey({ x: sorted[i].x - ax.pos(ax.index(sorted[i].x)), y: sorted[i].y - ay.pos(ay.index(sorted[i].y)) }) === offKey(c.o))
+    if (!c) return own(firstPin)
+    const at = pinIdx.filter(i => onLine(ax, sorted[i].x - c.o.x) && onLine(ay, sorted[i].y - c.o.y))
     const cellOf = (i: number) => `${ax.index(sorted[i].x - c.o.x)},${ay.index(sorted[i].y - c.o.y)}`
     const cells = new Map<string, number>()
     for (const i of at) cells.set(cellOf(i), (cells.get(cellOf(i)) ?? 0) + 1)
-    return at.find(i => cells.get(cellOf(i)) === 1) ?? c.i
+    return { i: at.find(i => cells.get(cellOf(i)) === 1) ?? c.i, o: c.o }
   }
   let held = firstPin
   // Snap rounds. Anchored input on a rectilinear grid (decided above) is drawn on the cells it snaps
@@ -494,10 +511,9 @@ function runOrthogonalLayout(
   // scaled up.
   for (let round = 0; round < MAX_SNAP_ROUNDS; round++) {
     // Origin: the held pin sits exactly on its pin; otherwise (0, 0).
-    held = heldPin(sx, sy)
-    const origin: Point = held >= 0
-      ? { x: sorted[held].x - sx.pos(sx.index(sorted[held].x)), y: sorted[held].y - sy.pos(sy.index(sorted[held].y)) }
-      : { x: 0, y: 0 }
+    const h = heldPin(sx, sy)
+    held = h.i
+    const origin: Point = h.o
     const snap = (i: number): [number, number] => [sx.index(sorted[i].x - origin.x), sy.index(sorted[i].y - origin.y)]
     // How far cell (c, r) is from where node i is pinned: a contested pin takes the free cell nearest it.
     const pinDist = (i: number, c: number, r: number) => Math.hypot(sx.pos(c) + origin.x - sorted[i].x, sy.pos(r) + origin.y - sorted[i].y)
@@ -804,7 +820,7 @@ function uniformPitch(values: number[]): number | null {
 }
 
 /** One axis of a snap grid: cell index i sits at pos(i); index(v) is the cell nearest v. `pitch` when uniform. */
-interface Axis { pos(i: number): number; index(v: number): number; pitch?: number }
+interface Axis { pos(i: number): number; index(v: number): number; pitch?: number; lines?: readonly number[] }
 
 function uniformAxis(p: number): Axis {
   return { pitch: p, pos: i => i * p, index: v => Math.round(v / p) }
@@ -821,7 +837,7 @@ function tableAxis(lo: number, at: readonly number[], base: number): Axis {
     while (b - a > 1) { const c = (a + b) >> 1; if (at[c] <= v) a = c; else b = c }
     return lo + (v - at[a] <= at[b] - v ? a : b)
   }
-  return { pos, index }
+  return { pos, index, lines: at }
 }
 
 /**

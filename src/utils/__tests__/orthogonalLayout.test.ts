@@ -542,15 +542,19 @@ describe('orthogonalLayout pinned re-layout on its own output (#588)', () => {
     }
   }, 120_000)
 
+  // Offsets past half a row gap too (a node's nearest line is then not its own), on #588's graph and
+  // on a star whose hub and one leaf sit in rows of their own.
   it('keeps every node when the pinned layout is moved as a whole, by any offset', () => {
-    const { nodes, edges } = rowOfHubs(48, 20)
-    const first = orthogonalLayout(nodes, edges)
-    for (const off of [0.5001, 37.25, -61.5]) {
-      const r = orthogonalLayout(nodes.map(nd => { const p = first.positions.get(nd.id)!; return { ...nd, x: p.x + off, y: p.y + off, pinned: true } }), edges)
-      for (const [id, p] of first.positions) {
-        const q = r.positions.get(id)!
-        expect(q.x).toBeCloseTo(p.x + off, 6)
-        expect(q.y).toBeCloseTo(p.y + off, 6)
+    const star = ['c', ...Array.from({ length: 30 }, (_, i) => `l${String(i).padStart(3, '0')}`)]
+    for (const { nodes, edges } of [rowOfHubs(48, 20), { nodes: nodesOf(star, 138, 30), edges: star.slice(1).map(t => ({ source: 'c', target: t })) }]) {
+      const first = orthogonalLayout(nodes, edges)
+      for (const off of [0.5001, 37.25, -61.5, 1000.5, -250_000]) {
+        const r = orthogonalLayout(nodes.map(nd => { const p = first.positions.get(nd.id)!; return { ...nd, x: p.x + off, y: p.y + off, pinned: true } }), edges)
+        for (const [id, p] of first.positions) {
+          const q = r.positions.get(id)!
+          expect(q.x).toBeCloseTo(p.x + off, 6)
+          expect(q.y).toBeCloseTo(p.y + off, 6)
+        }
       }
     }
   }, 60_000)
