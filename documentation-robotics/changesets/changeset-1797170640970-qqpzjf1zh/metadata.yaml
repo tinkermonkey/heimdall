@@ -1,0 +1,10 @@
+id: changeset-1797170640970-qqpzjf1zh
+name: side-port-rule-550
+description: "Plan for heimdall #550: one port-assignment rule per orthogonal node side, inbound and outbound together."
+created: 2026-12-13T14:04:00.983Z
+modified: 2026-12-13T15:43:39.341Z
+status: committed
+baseSnapshot: v2:sha256:99d633bdd235f131a7d494f759ea02b3cc23f39f54f8df989780a6390336f416
+origin:
+  kind: plan
+purpose: plan

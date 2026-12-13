@@ -305,7 +305,7 @@ data-model.schemadefinition.orthogonal-layout-options:
   type: schemadefinition
   layer_id: data-model
   name: OrthogonalLayoutOptions
-  description: "Tuning for orthogonalLayout: clearance, laneSpacing, lanes, bendPenalty, crossingPenalty, componentGap, orderingSweeps, isPageNode, busTreeEdges, hubBuses (declare a bus group for a hub's crowded node side; default true), scope (auto, cold, sketch) and refine."
+  description: "Tuning for orthogonalLayout: clearance, laneSpacing, lanes, bendPenalty, crossingPenalty, componentGap, orderingSweeps, isPageNode, viewWrap (wrap a page's view fan after that many cells; default 0), busTreeEdges, hubBuses (declare a bus group for a hub's crowded node side; default true), sidePorts (lay out every node side's edge ends by one rule; default true), scope (auto, cold, sketch) and refine."
   attributes:
     title: OrthogonalLayoutOptions
     type: object

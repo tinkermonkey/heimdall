@@ -347,6 +347,11 @@
   layer: application
   category: structural
 - source: application.applicationcomponent.heimdall-ui-library-module
+  target: application.applicationfunction.orthogonal-side-port-rule
+  predicate: assigned-to
+  layer: application
+  category: structural
+- source: application.applicationcomponent.heimdall-ui-library-module
   target: application.applicationfunction.otlp-trace-adaptation
   predicate: assigned-to
   layer: application
@@ -1966,6 +1971,11 @@
   layer: application
   category: structural
 - source: application.applicationfunction.orthogonal-layout-algorithm
+  target: application.applicationfunction.orthogonal-side-port-rule
+  predicate: depends-on
+  layer: application
+  category: structural
+- source: application.applicationfunction.orthogonal-layout-algorithm
   target: application.applicationservice.graph-layout-engine-service
   predicate: realizes
   layer: application
@@ -1996,6 +2006,21 @@
   predicate: satisfies
   layer: application
   targetLayer: motivation
+  category: structural
+- source: application.applicationfunction.orthogonal-side-port-rule
+  target: application.dataobject.node-position-map
+  predicate: accesses
+  layer: application
+  category: structural
+- source: application.applicationfunction.orthogonal-side-port-rule
+  target: application.applicationfunction.bus-side-by-side-leads
+  predicate: depends-on
+  layer: application
+  category: structural
+- source: application.applicationfunction.orthogonal-side-port-rule
+  target: application.applicationservice.graph-layout-engine-service
+  predicate: realizes
+  layer: application
   category: structural
 - source: application.applicationfunction.otlp-trace-adaptation
   target: data-model.schemadefinition.otlp-traces-data
@@ -9804,6 +9829,42 @@
   layer: testing
   targetLayer: application
   category: structural
+- source: testing.testcasesketch.orthogonal-layout-side-port-rule-550-leaves-the-drawing-as-routed-with-side-ports-false
+  target: application.applicationfunction.orthogonal-layout-algorithm
+  predicate: tests
+  layer: testing
+  targetLayer: application
+  category: structural
+- source: testing.testcasesketch.orthogonal-layout-side-port-rule-550-leaves-the-drawing-as-routed-with-side-ports-false
+  target: application.applicationfunction.orthogonal-side-port-rule
+  predicate: tests
+  layer: testing
+  targetLayer: application
+  category: structural
+- source: testing.testcasesketch.orthogonal-layout-side-port-rule-550-never-adds-a-bend-or-a-crossing-and-is-deterministic
+  target: application.applicationfunction.orthogonal-layout-algorithm
+  predicate: tests
+  layer: testing
+  targetLayer: application
+  category: structural
+- source: testing.testcasesketch.orthogonal-layout-side-port-rule-550-never-adds-a-bend-or-a-crossing-and-is-deterministic
+  target: application.applicationfunction.orthogonal-side-port-rule
+  predicate: tests
+  layer: testing
+  targetLayer: application
+  category: structural
+- source: testing.testcasesketch.orthogonal-layout-side-port-rule-550-spaces-the-ends-of-every-side-it-lays-out-on-one-pitch
+  target: application.applicationfunction.orthogonal-layout-algorithm
+  predicate: tests
+  layer: testing
+  targetLayer: application
+  category: structural
+- source: testing.testcasesketch.orthogonal-layout-side-port-rule-550-spaces-the-ends-of-every-side-it-lays-out-on-one-pitch
+  target: application.applicationfunction.orthogonal-side-port-rule
+  predicate: tests
+  layer: testing
+  targetLayer: application
+  category: structural
 - source: testing.testcasesketch.orthogonal-layout-sizes-cells-from-the-largest-node-and-honors-mixed-node-sizes
   target: application.applicationfunction.orthogonal-layout-algorithm
   predicate: tests
@@ -10448,6 +10509,78 @@
   category: structural
 - source: testing.testcasesketch.separation-job-matches-the-plain-separation-pass-loop-bit-for-bit-s-label
   target: application.applicationfunction.node-overlap-separation-pass
+  predicate: tests
+  layer: testing
+  targetLayer: application
+  category: structural
+- source: testing.testcasesketch.side-ports-550-centres-a-bidirectional-pair-of-straight-edges-which-move-together
+  target: application.applicationfunction.orthogonal-side-port-rule
+  predicate: tests
+  layer: testing
+  targetLayer: application
+  category: structural
+- source: testing.testcasesketch.side-ports-550-does-not-move-an-end-into-line-with-an-end-on-the-opposite-side-of-its-node
+  target: application.applicationfunction.orthogonal-side-port-rule
+  predicate: tests
+  layer: testing
+  targetLayer: application
+  category: structural
+- source: testing.testcasesketch.side-ports-550-keeps-a-bus-band-packed-as-one-unit-of-the-sides-set
+  target: application.applicationfunction.orthogonal-side-port-rule
+  predicate: tests
+  layer: testing
+  targetLayer: application
+  category: structural
+- source: testing.testcasesketch.side-ports-550-keeps-a-side-as-routed-when-no-placement-is-acceptable
+  target: application.applicationfunction.orthogonal-side-port-rule
+  predicate: tests
+  layer: testing
+  targetLayer: application
+  category: structural
+- source: testing.testcasesketch.side-ports-550-lays-out-the-busiest-side-first-sliding-a-straight-edge-whole
+  target: application.applicationfunction.orthogonal-side-port-rule
+  predicate: tests
+  layer: testing
+  targetLayer: application
+  category: structural
+- source: testing.testcasesketch.side-ports-550-orders-a-sides-ends-so-none-cross-near-the-side
+  target: application.applicationfunction.orthogonal-side-port-rule
+  predicate: tests
+  layer: testing
+  targetLayer: application
+  category: structural
+- source: testing.testcasesketch.side-ports-550-spaces-a-side-around-where-a-busier-side-has-just-slid-a-shared-straight-edge
+  target: application.applicationfunction.orthogonal-side-port-rule
+  predicate: tests
+  layer: testing
+  targetLayer: application
+  category: structural
+- source: testing.testcasesketch.side-ports-550-spaces-every-end-on-a-node-side-on-one-pitch-centred-in-an-order-that-keeps-them-d70002dc
+  target: application.applicationfunction.orthogonal-side-port-rule
+  predicate: tests
+  layer: testing
+  targetLayer: application
+  category: structural
+- source: testing.testcasesketch.side-ports-550-steps-the-pitch-down-to-8-px-on-a-side-too-short-for-16
+  target: application.applicationfunction.orthogonal-side-port-rule
+  predicate: tests
+  layer: testing
+  targetLayer: application
+  category: structural
+- source: testing.testcasesketch.side-ports-550-treats-inbound-and-outbound-ends-alike
+  target: application.applicationfunction.orthogonal-side-port-rule
+  predicate: tests
+  layer: testing
+  targetLayer: application
+  category: structural
+- source: testing.testcasesketch.side-ports-550-tries-the-set-off-centre-nearest-first-when-the-centred-port-would-touch-a-node
+  target: application.applicationfunction.orthogonal-side-port-rule
+  predicate: tests
+  layer: testing
+  targetLayer: application
+  category: structural
+- source: testing.testcasesketch.side-ports-550-tries-the-set-off-centre-when-the-centred-port-would-add-a-crossing
+  target: application.applicationfunction.orthogonal-side-port-rule
   predicate: tests
   layer: testing
   targetLayer: application
@@ -11112,6 +11245,11 @@
   layer: testing
   category: structural
 - source: testing.testcoveragemodel.heimdall-graph-layout-test-coverage
+  target: testing.testcoveragetarget.orthogonal-side-port-rule
+  predicate: composes
+  layer: testing
+  category: structural
+- source: testing.testcoveragemodel.heimdall-graph-layout-test-coverage
   target: testing.testcoveragetarget.overlay-components
   predicate: composes
   layer: testing
@@ -11558,6 +11696,11 @@
   category: structural
 - source: testing.testcoveragemodel.heimdall-ui-test-coverage
   target: testing.testcoveragetarget.orthogonal-layout-class-and-fit-extents
+  predicate: composes
+  layer: testing
+  category: structural
+- source: testing.testcoveragemodel.heimdall-ui-test-coverage
+  target: testing.testcoveragetarget.orthogonal-side-port-rule
   predicate: composes
   layer: testing
   category: structural
@@ -20041,6 +20184,93 @@
   predicate: covers
   layer: testing
   targetLayer: ux
+  category: structural
+- source: testing.testcoveragetarget.orthogonal-side-port-rule
+  target: testing.testcasesketch.orthogonal-layout-side-port-rule-550-leaves-the-drawing-as-routed-with-side-ports-false
+  predicate: composes
+  layer: testing
+  category: structural
+- source: testing.testcoveragetarget.orthogonal-side-port-rule
+  target: testing.testcasesketch.orthogonal-layout-side-port-rule-550-never-adds-a-bend-or-a-crossing-and-is-deterministic
+  predicate: composes
+  layer: testing
+  category: structural
+- source: testing.testcoveragetarget.orthogonal-side-port-rule
+  target: testing.testcasesketch.orthogonal-layout-side-port-rule-550-spaces-the-ends-of-every-side-it-lays-out-on-one-pitch
+  predicate: composes
+  layer: testing
+  category: structural
+- source: testing.testcoveragetarget.orthogonal-side-port-rule
+  target: testing.testcasesketch.side-ports-550-centres-a-bidirectional-pair-of-straight-edges-which-move-together
+  predicate: composes
+  layer: testing
+  category: structural
+- source: testing.testcoveragetarget.orthogonal-side-port-rule
+  target: testing.testcasesketch.side-ports-550-does-not-move-an-end-into-line-with-an-end-on-the-opposite-side-of-its-node
+  predicate: composes
+  layer: testing
+  category: structural
+- source: testing.testcoveragetarget.orthogonal-side-port-rule
+  target: testing.testcasesketch.side-ports-550-keeps-a-bus-band-packed-as-one-unit-of-the-sides-set
+  predicate: composes
+  layer: testing
+  category: structural
+- source: testing.testcoveragetarget.orthogonal-side-port-rule
+  target: testing.testcasesketch.side-ports-550-keeps-a-side-as-routed-when-no-placement-is-acceptable
+  predicate: composes
+  layer: testing
+  category: structural
+- source: testing.testcoveragetarget.orthogonal-side-port-rule
+  target: testing.testcasesketch.side-ports-550-lays-out-the-busiest-side-first-sliding-a-straight-edge-whole
+  predicate: composes
+  layer: testing
+  category: structural
+- source: testing.testcoveragetarget.orthogonal-side-port-rule
+  target: testing.testcasesketch.side-ports-550-orders-a-sides-ends-so-none-cross-near-the-side
+  predicate: composes
+  layer: testing
+  category: structural
+- source: testing.testcoveragetarget.orthogonal-side-port-rule
+  target: testing.testcasesketch.side-ports-550-spaces-a-side-around-where-a-busier-side-has-just-slid-a-shared-straight-edge
+  predicate: composes
+  layer: testing
+  category: structural
+- source: testing.testcoveragetarget.orthogonal-side-port-rule
+  target: testing.testcasesketch.side-ports-550-spaces-every-end-on-a-node-side-on-one-pitch-centred-in-an-order-that-keeps-them-d70002dc
+  predicate: composes
+  layer: testing
+  category: structural
+- source: testing.testcoveragetarget.orthogonal-side-port-rule
+  target: testing.testcasesketch.side-ports-550-steps-the-pitch-down-to-8-px-on-a-side-too-short-for-16
+  predicate: composes
+  layer: testing
+  category: structural
+- source: testing.testcoveragetarget.orthogonal-side-port-rule
+  target: testing.testcasesketch.side-ports-550-treats-inbound-and-outbound-ends-alike
+  predicate: composes
+  layer: testing
+  category: structural
+- source: testing.testcoveragetarget.orthogonal-side-port-rule
+  target: testing.testcasesketch.side-ports-550-tries-the-set-off-centre-nearest-first-when-the-centred-port-would-touch-a-node
+  predicate: composes
+  layer: testing
+  category: structural
+- source: testing.testcoveragetarget.orthogonal-side-port-rule
+  target: testing.testcasesketch.side-ports-550-tries-the-set-off-centre-when-the-centred-port-would-add-a-crossing
+  predicate: composes
+  layer: testing
+  category: structural
+- source: testing.testcoveragetarget.orthogonal-side-port-rule
+  target: application.applicationfunction.orthogonal-side-port-rule
+  predicate: covers
+  layer: testing
+  targetLayer: application
+  category: structural
+- source: testing.testcoveragetarget.orthogonal-side-port-rule
+  target: application.applicationservice.graph-layout-engine-service
+  predicate: covers
+  layer: testing
+  targetLayer: application
   category: structural
 - source: testing.testcoveragetarget.overlay-components
   target: testing.testcasesketch.integration-overlay-components-confirm-dialog-component-should-call-on-confirm-and-close-when-48fdbec5

@@ -32267,3 +32267,303 @@ testing.testcasesketch.integration-filter-dropdown-search-dark-canvas-visual-sna
     created_at: 2026-12-13T14:30:21.664Z
     updated_at: 2026-12-13T14:30:21.664Z
     version: 1
+testing.testcasesketch.side-ports-550-spaces-every-end-on-a-node-side-on-one-pitch-centred-in-an-order-that-keeps-them-d70002dc:
+  id: 96160460-f09f-4322-9a84-11a34218b56a
+  path: testing.testcasesketch.side-ports-550-spaces-every-end-on-a-node-side-on-one-pitch-centred-in-an-order-that-keeps-them-d70002dc
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: sidePorts (#550) > spaces every end on a node side on one pitch, centred, in an order that keeps them apart
+  description: "A hub's bottom side with three ends bunched off centre (one turning left, one straight down, one turning right): they end up 16 px apart and centred (-16, 0, 16), the straight edge slides whole so its far end moves with it, no route gains a bend and each far end stays where it was (#550)."
+  attributes:
+    status: automated
+    implementationFormat: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: src/utils/__tests__/orthogonalPorts.test.ts
+        symbol: sidePorts (#550) > spaces every end on a node side on one pitch, centred, in an order that keeps them apart
+  metadata:
+    created_at: 2026-12-13T15:09:45.187Z
+    updated_at: 2026-12-13T15:09:45.187Z
+    version: 1
+testing.testcasesketch.side-ports-550-treats-inbound-and-outbound-ends-alike:
+  id: 8360148d-ee0b-46b3-b33a-06eb0a8cf1ce
+  path: testing.testcasesketch.side-ports-550-treats-inbound-and-outbound-ends-alike
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: sidePorts (#550) > treats inbound and outbound ends alike
+  description: "One edge leaving a hub's bottom and one arriving on it are spaced as one set: -8 and +8 (#550)."
+  attributes:
+    status: automated
+    implementationFormat: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: src/utils/__tests__/orthogonalPorts.test.ts
+        symbol: sidePorts (#550) > treats inbound and outbound ends alike
+  metadata:
+    created_at: 2026-12-13T15:09:45.188Z
+    updated_at: 2026-12-13T15:09:45.188Z
+    version: 1
+testing.testcasesketch.side-ports-550-tries-the-set-off-centre-nearest-first-when-the-centred-port-would-touch-a-node:
+  id: cb9f5258-f87c-4051-9f69-38a6f3adae4c
+  path: testing.testcasesketch.side-ports-550-tries-the-set-off-centre-nearest-first-when-the-centred-port-would-touch-a-node
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: sidePorts (#550) > tries the set off centre, nearest first, when the centred port would touch a node
+  description: "Centring the one end would run its first run within the 10 px clearance of the node below the hub: the set is tried off centre in 4 px steps and takes -40, the nearest clear placement, before +40 (#550)."
+  attributes:
+    status: automated
+    implementationFormat: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: src/utils/__tests__/orthogonalPorts.test.ts
+        symbol: sidePorts (#550) > tries the set off centre, nearest first, when the centred port would touch a node
+  metadata:
+    created_at: 2026-12-13T15:09:45.188Z
+    updated_at: 2026-12-13T15:09:45.188Z
+    version: 1
+testing.testcasesketch.side-ports-550-tries-the-set-off-centre-when-the-centred-port-would-add-a-crossing:
+  id: fc10b621-a1cb-43c6-b7ec-ec97e8d42778
+  path: testing.testcasesketch.side-ports-550-tries-the-set-off-centre-when-the-centred-port-would-add-a-crossing
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: sidePorts (#550) > tries the set off centre when the centred port would add a crossing
+  description: "Centred, the end would cross another edge twice and run within 8 px of its vertical: the set takes +20, the nearest placement that keeps the crossing count (#550)."
+  attributes:
+    status: automated
+    implementationFormat: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: src/utils/__tests__/orthogonalPorts.test.ts
+        symbol: sidePorts (#550) > tries the set off centre when the centred port would add a crossing
+  metadata:
+    created_at: 2026-12-13T15:09:45.188Z
+    updated_at: 2026-12-13T15:09:45.188Z
+    version: 1
+testing.testcasesketch.side-ports-550-spaces-a-side-around-where-a-busier-side-has-just-slid-a-shared-straight-edge:
+  id: 22940a19-9f04-4a7d-9885-d7137d28c18d
+  path: testing.testcasesketch.side-ports-550-spaces-a-side-around-where-a-busier-side-has-just-slid-a-shared-straight-edge
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: sidePorts (#550) > spaces a side around where a busier side has just slid a shared straight edge
+  description: Hub 0's bottom (two ends, laid out first) slides a straight edge to hub 1 from x 40 to 8; hub 1's top is then spaced from the edge's new end (its other end lands at -8), not from where it was routed (#550).
+  attributes:
+    status: automated
+    implementationFormat: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: src/utils/__tests__/orthogonalPorts.test.ts
+        symbol: sidePorts (#550) > spaces a side around where a busier side has just slid a shared straight edge
+  metadata:
+    created_at: 2026-12-13T15:09:45.188Z
+    updated_at: 2026-12-13T15:09:45.188Z
+    version: 1
+testing.testcasesketch.side-ports-550-centres-a-bidirectional-pair-of-straight-edges-which-move-together:
+  id: baebb836-58d6-4925-88a2-106ce396a63c
+  path: testing.testcasesketch.side-ports-550-centres-a-bidirectional-pair-of-straight-edges-which-move-together
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: sidePorts (#550) > centres a bidirectional pair of straight edges, which move together
+  description: "Two straight edges between the same pair of sides, routed at -16 and 0, both move +8 and sit at -8 and +8 on both cards: the far-side gap is checked once the whole set has moved (#550)."
+  attributes:
+    status: automated
+    implementationFormat: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: src/utils/__tests__/orthogonalPorts.test.ts
+        symbol: sidePorts (#550) > centres a bidirectional pair of straight edges, which move together
+  metadata:
+    created_at: 2026-12-13T15:09:45.188Z
+    updated_at: 2026-12-13T15:09:45.188Z
+    version: 1
+testing.testcasesketch.orthogonal-layout-side-port-rule-550-spaces-the-ends-of-every-side-it-lays-out-on-one-pitch:
+  id: e46ac649-158d-4914-887e-9ed90497992a
+  path: testing.testcasesketch.orthogonal-layout-side-port-rule-550-spaces-the-ends-of-every-side-it-lays-out-on-one-pitch
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: orthogonalLayout side port rule (#550) > spaces the ends of every side it lays out on one pitch
+  description: On a hub graph with leaves, cross links and a declared bus, every node side the rule lays out (not kept as routed by the guard) has one gap between neighbouring units, 16 or 8 px, a bus band counting as one unit; at least one side is laid out (#550).
+  attributes:
+    status: automated
+    implementationFormat: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: src/utils/__tests__/orthogonalPorts.test.ts
+        symbol: orthogonalLayout side port rule (#550) > spaces the ends of every side it lays out on one pitch
+  metadata:
+    created_at: 2026-12-13T15:09:45.188Z
+    updated_at: 2026-12-13T15:09:45.188Z
+    version: 1
+testing.testcasesketch.orthogonal-layout-side-port-rule-550-leaves-the-drawing-as-routed-with-side-ports-false:
+  id: 1b4dbfc5-213c-4721-8bea-33c19c564507
+  path: testing.testcasesketch.orthogonal-layout-side-port-rule-550-leaves-the-drawing-as-routed-with-side-ports-false
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: "orthogonalLayout side port rule (#550) > leaves the drawing as routed with sidePorts: false"
+  description: "orthogonalLayout with sidePorts: false returns routes different from the default, so the option turns the pass off (#550)."
+  attributes:
+    status: automated
+    implementationFormat: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: src/utils/__tests__/orthogonalPorts.test.ts
+        symbol: "orthogonalLayout side port rule (#550) > leaves the drawing as routed with sidePorts: false"
+  metadata:
+    created_at: 2026-12-13T15:09:45.188Z
+    updated_at: 2026-12-13T15:09:45.188Z
+    version: 1
+testing.testcasesketch.side-ports-550-steps-the-pitch-down-to-8-px-on-a-side-too-short-for-16:
+  id: 1c923f9e-6f77-4c43-b836-6509277d8cab
+  path: testing.testcasesketch.side-ports-550-steps-the-pitch-down-to-8-px-on-a-side-too-short-for-16
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: sidePorts (#550) > steps the pitch down to 8 px on a side too short for 16
+  description: "A 30 px side holds two ends 16 px apart (3 px inside each corner) at -8 and +8, but not three: three ends sit 8 px apart (-8, 0, 8), stepping down only because the set cannot fit at 16 (#550)."
+  attributes:
+    status: automated
+    implementationFormat: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: src/utils/__tests__/orthogonalPorts.test.ts
+        symbol: sidePorts (#550) > steps the pitch down to 8 px on a side too short for 16
+  metadata:
+    created_at: 2026-12-13T14:04:12.775Z
+    updated_at: 2026-12-13T15:10:04.848Z
+    version: 1
+testing.testcasesketch.side-ports-550-orders-a-sides-ends-so-none-cross-near-the-side:
+  id: 4ad5d624-2873-4daf-90de-c2ef756d96fb
+  path: testing.testcasesketch.side-ports-550-orders-a-sides-ends-so-none-cross-near-the-side
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: sidePorts (#550) > orders a side's ends so none cross near the side
+  description: "Two ends routed so they cross (the right-hand one turns left first, the left-hand one turns right later): ordered by where their routes first turn they sit at -8 and +8 and no longer cross (#550)."
+  attributes:
+    status: automated
+    implementationFormat: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: src/utils/__tests__/orthogonalPorts.test.ts
+        symbol: sidePorts (#550) > orders a side's ends so none cross near the side
+  metadata:
+    created_at: 2026-12-13T14:04:12.775Z
+    updated_at: 2026-12-13T15:10:04.952Z
+    version: 1
+testing.testcasesketch.side-ports-550-keeps-a-bus-band-packed-as-one-unit-of-the-sides-set:
+  id: 797689de-7ab8-4a33-84e8-ffaa3fba0768
+  path: testing.testcasesketch.side-ports-550-keeps-a-bus-band-packed-as-one-unit-of-the-sides-set
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: sidePorts (#550) > keeps a bus band packed as one unit of the side's set
+  description: "A side holding a declared bus band of three leads 3 px apart and an outbound end 45 px away: the band moves as one unit keeping its 3 px packing, the other end sits one pitch (16 px) beyond it, the set is centred and nothing crosses (#550, #546)."
+  attributes:
+    status: automated
+    implementationFormat: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: src/utils/__tests__/orthogonalPorts.test.ts
+        symbol: sidePorts (#550) > keeps a bus band packed as one unit of the side's set
+  metadata:
+    created_at: 2026-12-13T14:04:12.775Z
+    updated_at: 2026-12-13T15:10:05.058Z
+    version: 1
+testing.testcasesketch.side-ports-550-keeps-a-side-as-routed-when-no-placement-is-acceptable:
+  id: 786226b6-1ae2-404e-b16e-774f392382bf
+  path: testing.testcasesketch.side-ports-550-keeps-a-side-as-routed-when-no-placement-is-acceptable
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: sidePorts (#550) > keeps a side as routed when no placement is acceptable
+  description: Two nodes below the hub leave only x 49..51 clear of their 10 px clearance; every placement tried (centred, then 4 px steps off centre) touches one of them, so the side keeps its end as routed (#550).
+  attributes:
+    status: automated
+    implementationFormat: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: src/utils/__tests__/orthogonalPorts.test.ts
+        symbol: sidePorts (#550) > keeps a side as routed when no placement is acceptable
+  metadata:
+    created_at: 2026-12-13T14:04:12.775Z
+    updated_at: 2026-12-13T15:10:05.167Z
+    version: 1
+testing.testcasesketch.orthogonal-layout-side-port-rule-550-never-adds-a-bend-or-a-crossing-and-is-deterministic:
+  id: c008b193-0de2-405e-8395-f4731ecad77a
+  path: testing.testcasesketch.orthogonal-layout-side-port-rule-550-never-adds-a-bend-or-a-crossing-and-is-deterministic
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: orthogonalLayout side port rule (#550) > never adds a bend or a crossing, and is deterministic
+  description: "On a hub graph with leaves, cross links and a declared bus, orthogonalLayout with the rule (the default) has the same bend count per route as with sidePorts: false, no more crossings, and identical routes on a second run (#550)."
+  attributes:
+    status: automated
+    implementationFormat: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: src/utils/__tests__/orthogonalPorts.test.ts
+        symbol: orthogonalLayout side port rule (#550) > never adds a bend or a crossing, and is deterministic
+  metadata:
+    created_at: 2026-12-13T14:04:12.775Z
+    updated_at: 2026-12-13T15:10:05.280Z
+    version: 1
+testing.testcasesketch.side-ports-550-lays-out-the-busiest-side-first-sliding-a-straight-edge-whole:
+  id: 1d815899-3ac7-42da-965c-d76681422dfe
+  path: testing.testcasesketch.side-ports-550-lays-out-the-busiest-side-first-sliding-a-straight-edge-whole
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: sidePorts (#550) > lays out the busiest side first, sliding a straight edge whole
+  description: "A straight edge between two hubs: the busier side (hub 0's bottom, two ends) is laid out first and centred, the end turning left at -8 and the straight edge moving whole to x 8, its far end on hub 1's top following it. Placing a side's set around such a fixed end is asserted by 'spaces a side around where a busier side has just slid a shared straight edge' (#550)."
+  attributes:
+    status: automated
+    implementationFormat: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: src/utils/__tests__/orthogonalPorts.test.ts
+        symbol: sidePorts (#550) > lays out the busiest side first, sliding a straight edge whole
+  metadata:
+    created_at: 2026-12-13T15:09:45.188Z
+    updated_at: 2026-12-13T15:23:59.175Z
+    version: 1
+testing.testcasesketch.side-ports-550-does-not-move-an-end-into-line-with-an-end-on-the-opposite-side-of-its-node:
+  id: ed68c533-e54a-4ed5-b21b-8d8599048823
+  path: testing.testcasesketch.side-ports-550-does-not-move-an-end-into-line-with-an-end-on-the-opposite-side-of-its-node
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: sidePorts (#550) > does not move an end into line with an end on the opposite side of its node
+  description: A card's top end sits at the centre; centring the bottom end there too would read as one line drawn through the card, so the bottom end takes the nearest placement 8 px clear, -8 (#550).
+  attributes:
+    status: automated
+    implementationFormat: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: src/utils/__tests__/orthogonalPorts.test.ts
+        symbol: sidePorts (#550) > does not move an end into line with an end on the opposite side of its node
+  metadata:
+    created_at: 2026-12-13T15:09:45.188Z
+    updated_at: 2026-12-13T15:23:59.805Z
+    version: 1
