@@ -12,6 +12,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Fixed
 
+- **The orthogonal layout never ends tree, fan and route edges on one shared port (#554, part of #419).** A node side crowded with more than four ends of one direction used to become one bus whatever the edges were, so a parent's tree edges and its navigation routes (or a page's view fan) ended on a single port. Port slots are now reserved across edge classes: a crowded side gets one bus per class (tree, fan, relational, route), and a class with one end there keeps its own port. A side that holds one class is drawn as before, and `declareHubBuses` takes an optional slot class per edge (without it every edge is one class). Only drawings that mix classes on a crowded side change; no visual baseline does.
+
 - **`GraphCanvas`: `fitView` and `zoomToFit()` frame the routed edges, not only the nodes (#553).** A trunk or bend that ran outside the outermost node could be cut off by a fit. The fit now includes every route's vertices, as it does the labels and decoration circles.
 
 ## [0.23.0]
