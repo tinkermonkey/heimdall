@@ -113,6 +113,19 @@ describe('viewWrap', () => {
   })
 })
 
+describe('viewWrap with busTreeEdges', () => {
+  it('buses a page to its child pages across the wrapped band, never the wrapped views', () => {
+    const ids = ['p1', 'p2', 'p3', ...Array.from({ length: 6 }, (_, i) => `v0${i}`)]
+    const edges: OrthogonalLayoutEdge[] = [
+      { source: 'p1', target: 'p2', structural: true }, { source: 'p1', target: 'p3', structural: true },
+      ...ids.filter(id => id.startsWith('v')).map(id => ({ source: 'p1', target: id, structural: true })),
+    ]
+    const r = orthogonalLayout(ids.map(nodeOf), edges, { isPageNode: pageOnly, viewWrap: 4, busTreeEdges: true })
+    const grouped = edges.map((e, i) => [e.target, r.groups[i]] as const).filter(([, g]) => g !== undefined).map(([t]) => t)
+    expect(grouped.sort()).toEqual(['p2', 'p3'])
+  })
+})
+
 describe('extendBoundingBoxByPoints', () => {
   const bbox = { minX: 0, maxX: 100, minY: 0, maxY: 50 }
   it('grows to take in route vertices on every side', () => {

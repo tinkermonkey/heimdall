@@ -297,8 +297,16 @@ function runOrthogonalLayout(
       const ends = edgeEnds[i]
       if (!ends || !e.structural) return
       const [a, b] = ends
-      if (r[b] === r[a] + 1) byParent.set(a, [...(byParent.get(a) ?? []), i])
+      // With viewWrap a layer's band may be several rows tall, so the row below is the parent's
+      // nearest page child's row (a wrapped view on the next line is not a child of the next layer).
+      if (viewWrap > 0 ? pageOf(b) && r[b] > r[a] : r[b] === r[a] + 1) byParent.set(a, [...(byParent.get(a) ?? []), i])
     })
+    if (viewWrap > 0) {
+      for (const [a, members] of byParent) {
+        const top = Math.min(...members.map(i => r[edgeEnds[i]![1]]))
+        byParent.set(a, members.filter(i => r[edgeEnds[i]![1]] === top))
+      }
+    }
     let g = 0
     for (const [, members] of [...byParent.entries()].sort((x, y) => x[0] - y[0])) {
       if (members.length < 2) continue
@@ -660,8 +668,9 @@ export class OrthogonalLayout<N extends LayoutNode = LayoutNode, E extends Ortho
       structural: this.isStructural(e),
       navigationRoute: this.isNavigationRoute(e),
     }))
+    const options = this.resolveOptions()
     const isPageNode = (id: string) => { const nd = byId.get(id); return nd ? this.isPageNode(nd) : true }
-    return runOrthogonalLayout(nodes, classified, { ...this.resolveOptions(), isPageNode })
+    return runOrthogonalLayout(nodes, classified, { ...options, isPageNode })
   }
 }
 
