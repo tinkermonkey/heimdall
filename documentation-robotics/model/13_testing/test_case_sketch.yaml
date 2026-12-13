@@ -31747,3 +31747,129 @@ testing.testcasesketch.filter-bar-names-the-search-input-from-search-aria-label:
     created_at: 2026-12-13T13:55:42.041Z
     updated_at: 2026-12-13T13:55:42.041Z
     version: 1
+testing.testcasesketch.filter-dropdown-search-matcher-matches-a-case-insensitive-substring-of-the-label:
+  id: 24c01b33-14d9-450a-a0c3-53e44f86fbd3
+  path: testing.testcasesketch.filter-dropdown-search-matcher-matches-a-case-insensitive-substring-of-the-label
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: FilterDropdown search matcher > matches a case-insensitive substring of the label
+  description: An option shows for a search query when its label's text, or its value when the label has none, contains the query; a blank query shows everything.
+  attributes:
+    status: automated
+    implementationFormat: automated
+  source_reference:
+    provenance: manual
+    locations:
+      - file: src/components/__tests__/FilterDropdown.test.ts
+        symbol: FilterDropdown search matcher > matches a case-insensitive substring of the label
+  metadata:
+    created_at: 2026-12-13T14:20:13.384Z
+    updated_at: 2026-12-13T14:20:13.384Z
+    version: 1
+testing.testcasesketch.filter-dropdown-searchable-renders-a-named-search-input-and-a-dialog-panel:
+  id: ed6ee4fc-c01a-4ef7-a543-1a82a06b8908
+  path: testing.testcasesketch.filter-dropdown-searchable-renders-a-named-search-input-and-a-dialog-panel
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: FilterDropdown searchable > renders a named search input at the top of the panel
+  description: A searchable dropdown renders a search input named by searchAriaLabel above the options, makes the panel a dialog named by the trigger holding the listbox, and sets aria-haspopup to dialog; without searchable nothing changes.
+  attributes:
+    status: automated
+    implementationFormat: automated
+  source_reference:
+    provenance: manual
+    locations:
+      - file: src/components/__tests__/FilterDropdown.test.ts
+        symbol: FilterDropdown searchable > renders a named search input and a dialog panel
+      - file: src/components/__tests__/FilterDropdown.test.ts
+        symbol: FilterDropdown searchable > renders a named search input at the top of the panel
+  metadata:
+    created_at: 2026-12-13T14:20:14.638Z
+    updated_at: 2026-12-13T14:20:14.638Z
+    version: 1
+testing.testcasesketch.integration-filter-dropdown-search-typing-filters-the-options-by-label-and-a-section-with-no-match-bb814539:
+  id: b7eceaf6-6c04-4718-a939-e18378b82a16
+  path: testing.testcasesketch.integration-filter-dropdown-search-typing-filters-the-options-by-label-and-a-section-with-no-match-bb814539
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: "integration: FilterDropdown search > typing filters the options by label, case-insensitively"
+  description: Typing narrows the options case-insensitively, and a section left with none hides with its title.
+  attributes:
+    status: automated
+    implementationFormat: automated
+  source_reference:
+    provenance: manual
+    locations:
+      - file: tests/filter-dropdown-search.spec.ts
+        symbol: "integration: FilterDropdown search > typing filters the options by label, and a section with no match hides"
+      - file: tests/filter-dropdown-search.spec.ts
+        symbol: "integration: FilterDropdown search > typing filters the options by label, case-insensitively"
+  metadata:
+    created_at: 2026-12-13T14:20:15.843Z
+    updated_at: 2026-12-13T14:20:15.843Z
+    version: 1
+testing.testcasesketch.integration-filter-dropdown-search-shows-an-empty-state-when-nothing-matches:
+  id: fbb5bf01-834f-40e4-b0e8-2c1fd91b98e9
+  path: testing.testcasesketch.integration-filter-dropdown-search-shows-an-empty-state-when-nothing-matches
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: "integration: FilterDropdown search > shows an empty state when nothing matches"
+  description: A query that matches nothing shows the empty message; clearing it brings every option back.
+  attributes:
+    status: automated
+    implementationFormat: automated
+  source_reference:
+    provenance: manual
+    locations:
+      - file: tests/filter-dropdown-search.spec.ts
+        symbol: "integration: FilterDropdown search > shows an empty state when nothing matches"
+  metadata:
+    created_at: 2026-12-13T14:20:16.788Z
+    updated_at: 2026-12-13T14:20:16.788Z
+    version: 1
+testing.testcasesketch.integration-filter-dropdown-search-selections-made-out-of-view-are-kept:
+  id: 1ae52d8c-376d-4383-b96c-c3020d9c0cd7
+  path: testing.testcasesketch.integration-filter-dropdown-search-selections-made-out-of-view-are-kept
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: "integration: FilterDropdown search > selections made out of view are kept"
+  description: An option selected before it is filtered out stays selected, counts in the summary and onChange, and is checked again when the query clears.
+  attributes:
+    status: automated
+    implementationFormat: automated
+  source_reference:
+    provenance: manual
+    locations:
+      - file: tests/filter-dropdown-search.spec.ts
+        symbol: "integration: FilterDropdown search > selections made out of view are kept"
+  metadata:
+    created_at: 2026-12-13T14:20:17.533Z
+    updated_at: 2026-12-13T14:20:17.533Z
+    version: 1
+testing.testcasesketch.integration-filter-dropdown-search-keyboard-moves-between-the-input-and-the-options:
+  id: 835c11ad-26b3-4854-bd79-bdcfb298284b
+  path: testing.testcasesketch.integration-filter-dropdown-search-keyboard-moves-between-the-input-and-the-options
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: "integration: FilterDropdown search > keyboard: ArrowDown moves from the input to the first match, ArrowUp from it back"
+  description: The input takes focus on open; ArrowDown and Tab move into the matches, ArrowUp from the first returns to the input, Home and End move the caret, Escape closes and returns focus to the trigger.
+  attributes:
+    status: automated
+    implementationFormat: automated
+  source_reference:
+    provenance: manual
+    locations:
+      - file: tests/filter-dropdown-search.spec.ts
+        symbol: "integration: FilterDropdown search > keyboard moves between the input and the options"
+      - file: tests/filter-dropdown-search.spec.ts
+        symbol: "integration: FilterDropdown search > keyboard: ArrowDown moves from the input to the first match, ArrowUp from it back"
+  metadata:
+    created_at: 2026-12-13T14:20:18.481Z
+    updated_at: 2026-12-13T14:20:18.481Z
+    version: 1

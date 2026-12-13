@@ -5223,6 +5223,18 @@
   layer: testing
   targetLayer: ux
   category: structural
+- source: testing.testcasesketch.filter-dropdown-search-matcher-matches-a-case-insensitive-substring-of-the-label
+  target: ux.librarycomponent.filter-dropdown
+  predicate: tests
+  layer: testing
+  targetLayer: ux
+  category: structural
+- source: testing.testcasesketch.filter-dropdown-searchable-renders-a-named-search-input-and-a-dialog-panel
+  target: ux.librarycomponent.filter-dropdown
+  predicate: tests
+  layer: testing
+  targetLayer: ux
+  category: structural
 - source: testing.testcasesketch.find-clear-label-position-clears-an-obstacle-sitting-on-the-midpoint-of-a-cubic-anchored-edge
   target: application.applicationfunction.edge-label-clear-position-search
   predicate: tests
@@ -6898,6 +6910,30 @@
   targetLayer: ux
   category: structural
 - source: testing.testcasesketch.integration-filter-dropdown-component-visual-snapshot-of-radio-mode
+  target: ux.librarycomponent.filter-dropdown
+  predicate: tests
+  layer: testing
+  targetLayer: ux
+  category: structural
+- source: testing.testcasesketch.integration-filter-dropdown-search-keyboard-moves-between-the-input-and-the-options
+  target: ux.librarycomponent.filter-dropdown
+  predicate: tests
+  layer: testing
+  targetLayer: ux
+  category: structural
+- source: testing.testcasesketch.integration-filter-dropdown-search-selections-made-out-of-view-are-kept
+  target: ux.librarycomponent.filter-dropdown
+  predicate: tests
+  layer: testing
+  targetLayer: ux
+  category: structural
+- source: testing.testcasesketch.integration-filter-dropdown-search-shows-an-empty-state-when-nothing-matches
+  target: ux.librarycomponent.filter-dropdown
+  predicate: tests
+  layer: testing
+  targetLayer: ux
+  category: structural
+- source: testing.testcasesketch.integration-filter-dropdown-search-typing-filters-the-options-by-label-and-a-section-with-no-match-bb814539
   target: ux.librarycomponent.filter-dropdown
   predicate: tests
   layer: testing
@@ -14038,6 +14074,16 @@
   targetLayer: ux
   category: structural
 - source: testing.testcoveragetarget.filter-dropdown
+  target: testing.testcasesketch.filter-dropdown-search-matcher-matches-a-case-insensitive-substring-of-the-label
+  predicate: composes
+  layer: testing
+  category: structural
+- source: testing.testcoveragetarget.filter-dropdown
+  target: testing.testcasesketch.filter-dropdown-searchable-renders-a-named-search-input-and-a-dialog-panel
+  predicate: composes
+  layer: testing
+  category: structural
+- source: testing.testcoveragetarget.filter-dropdown
   target: testing.testcasesketch.integration-filter-dropdown-component-checkbox-mode-display-updates-selected-count-in-trigger-536ed848
   predicate: composes
   layer: testing
@@ -14149,6 +14195,26 @@
   category: structural
 - source: testing.testcoveragetarget.filter-dropdown
   target: testing.testcasesketch.integration-filter-dropdown-component-visual-snapshot-of-radio-mode
+  predicate: composes
+  layer: testing
+  category: structural
+- source: testing.testcoveragetarget.filter-dropdown
+  target: testing.testcasesketch.integration-filter-dropdown-search-keyboard-moves-between-the-input-and-the-options
+  predicate: composes
+  layer: testing
+  category: structural
+- source: testing.testcoveragetarget.filter-dropdown
+  target: testing.testcasesketch.integration-filter-dropdown-search-selections-made-out-of-view-are-kept
+  predicate: composes
+  layer: testing
+  category: structural
+- source: testing.testcoveragetarget.filter-dropdown
+  target: testing.testcasesketch.integration-filter-dropdown-search-shows-an-empty-state-when-nothing-matches
+  predicate: composes
+  layer: testing
+  category: structural
+- source: testing.testcoveragetarget.filter-dropdown
+  target: testing.testcasesketch.integration-filter-dropdown-search-typing-filters-the-options-by-label-and-a-section-with-no-match-bb814539
   predicate: composes
   layer: testing
   category: structural
