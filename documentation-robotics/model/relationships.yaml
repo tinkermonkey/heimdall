@@ -1939,6 +1939,12 @@
   layer: application
   category: structural
 - source: application.applicationfunction.orthogonal-layout-algorithm
+  target: data-model.schemadefinition.layout-node
+  predicate: accesses
+  layer: application
+  targetLayer: data-model
+  category: structural
+- source: application.applicationfunction.orthogonal-layout-algorithm
   target: data-model.schemadefinition.orthogonal-layout-options
   predicate: accesses
   layer: application
@@ -1976,6 +1982,11 @@
   layer: application
   category: structural
 - source: application.applicationfunction.orthogonal-layout-algorithm
+  target: application.applicationfunction.structural-forest-construction
+  predicate: depends-on
+  layer: application
+  category: structural
+- source: application.applicationfunction.orthogonal-layout-algorithm
   target: application.applicationservice.graph-layout-engine-service
   predicate: realizes
   layer: application
@@ -1987,6 +1998,12 @@
   category: structural
 - source: application.applicationfunction.orthogonal-layout-algorithm
   target: motivation.requirement.layout-output-is-deterministic-for-a-given-input
+  predicate: satisfies
+  layer: application
+  targetLayer: motivation
+  category: structural
+- source: application.applicationfunction.orthogonal-layout-algorithm
+  target: motivation.requirement.orthogonal-pinned-re-layout-keeps-every-cell
   predicate: satisfies
   layer: application
   targetLayer: motivation
@@ -3177,6 +3194,16 @@
   predicate: realizes
   layer: motivation
   category: structural
+- source: motivation.requirement.orthogonal-pinned-re-layout-keeps-every-cell
+  target: motivation.goal.readable-layout-for-structurally-complex-graphs
+  predicate: realizes
+  layer: motivation
+  category: structural
+- source: motivation.requirement.orthogonal-pinned-re-layout-keeps-every-cell
+  target: motivation.principle.deterministic-reproducible-layout-output
+  predicate: realizes
+  layer: motivation
+  category: structural
 - source: motivation.requirement.package-loads-as-plain-esm-in-node-ssr-and-test-runners
   target: motivation.goal.low-friction-adoption-in-any-react-toolchain
   predicate: realizes
@@ -3244,6 +3271,11 @@
   category: structural
 - source: motivation.stakeholder.end-user-of-an-embedding-application
   target: motivation.requirement.branch-map-labels-sit-beside-their-stations-without-overlap
+  predicate: associated-with
+  layer: motivation
+  category: structural
+- source: motivation.stakeholder.end-user-of-an-embedding-application
+  target: motivation.requirement.orthogonal-pinned-re-layout-keeps-every-cell
   predicate: associated-with
   layer: motivation
   category: structural
@@ -3485,6 +3517,12 @@
   predicate: precedes
   layer: product
   category: structural
+- source: product.milestone.n-0-25-0-node-side-port-rule-and-page-map-routing-heimdall
+  target: motivation.requirement.orthogonal-pinned-re-layout-keeps-every-cell
+  predicate: satisfies
+  layer: product
+  targetLayer: motivation
+  category: structural
 - source: product.milestone.orthogonal-grid-and-bus-trunks
   target: product.milestone.n-0-23-0-orthogonal-grid-and-bus-trunks
   predicate: precedes
@@ -3720,6 +3758,12 @@
   predicate: realizes
   layer: product
   targetLayer: business
+  category: structural
+- source: product.softwarecapability.orthogonal-graph-layout
+  target: motivation.requirement.orthogonal-pinned-re-layout-keeps-every-cell
+  predicate: satisfies
+  layer: product
+  targetLayer: motivation
   category: structural
 - source: product.softwarecapability.orthogonal-graph-layout
   target: motivation.goal.readable-layout-for-structurally-complex-graphs
@@ -9752,6 +9796,102 @@
   targetLayer: application
   category: structural
 - source: testing.testcasesketch.orthogonal-layout-never-routes-an-edge-through-another-node-or-over-another-edge
+  target: application.applicationfunction.orthogonal-layout-algorithm
+  predicate: tests
+  layer: testing
+  targetLayer: application
+  category: structural
+- source: testing.testcasesketch.orthogonal-layout-pinned-re-layout-on-its-own-output-588-holds-every-other-pin-through-a-chain-of-28fb5be8
+  target: motivation.requirement.orthogonal-pinned-re-layout-keeps-every-cell
+  predicate: satisfies
+  layer: testing
+  targetLayer: motivation
+  category: structural
+- source: testing.testcasesketch.orthogonal-layout-pinned-re-layout-on-its-own-output-588-holds-every-other-pin-through-a-chain-of-28fb5be8
+  target: application.applicationfunction.orthogonal-layout-algorithm
+  predicate: tests
+  layer: testing
+  targetLayer: application
+  category: structural
+- source: testing.testcasesketch.orthogonal-layout-pinned-re-layout-on-its-own-output-588-holds-every-other-pin-through-a-one-node-c5b349ce
+  target: motivation.requirement.orthogonal-pinned-re-layout-keeps-every-cell
+  predicate: satisfies
+  layer: testing
+  targetLayer: motivation
+  category: structural
+- source: testing.testcasesketch.orthogonal-layout-pinned-re-layout-on-its-own-output-588-holds-every-other-pin-through-a-one-node-c5b349ce
+  target: application.applicationfunction.orthogonal-layout-algorithm
+  predicate: tests
+  layer: testing
+  targetLayer: application
+  category: structural
+- source: testing.testcasesketch.orthogonal-layout-pinned-re-layout-on-its-own-output-588-holds-every-other-pin-when-a-drag-leaves-a-cde85066
+  target: motivation.requirement.orthogonal-pinned-re-layout-keeps-every-cell
+  predicate: satisfies
+  layer: testing
+  targetLayer: motivation
+  category: structural
+- source: testing.testcasesketch.orthogonal-layout-pinned-re-layout-on-its-own-output-588-holds-every-other-pin-when-a-drag-leaves-a-cde85066
+  target: application.applicationfunction.orthogonal-layout-algorithm
+  predicate: tests
+  layer: testing
+  targetLayer: application
+  category: structural
+- source: testing.testcasesketch.orthogonal-layout-pinned-re-layout-on-its-own-output-588-keeps-every-node-of-a-channel-routed-graph-d20f7556
+  target: motivation.requirement.orthogonal-pinned-re-layout-keeps-every-cell
+  predicate: satisfies
+  layer: testing
+  targetLayer: motivation
+  category: structural
+- source: testing.testcasesketch.orthogonal-layout-pinned-re-layout-on-its-own-output-588-keeps-every-node-of-a-channel-routed-graph-d20f7556
+  target: application.applicationfunction.orthogonal-layout-algorithm
+  predicate: tests
+  layer: testing
+  targetLayer: application
+  category: structural
+- source: testing.testcasesketch.orthogonal-layout-pinned-re-layout-on-its-own-output-588-keeps-every-node-of-a-channel-routed-star-57a6305b
+  target: motivation.requirement.orthogonal-pinned-re-layout-keeps-every-cell
+  predicate: satisfies
+  layer: testing
+  targetLayer: motivation
+  category: structural
+- source: testing.testcasesketch.orthogonal-layout-pinned-re-layout-on-its-own-output-588-keeps-every-node-of-a-channel-routed-star-57a6305b
+  target: application.applicationfunction.orthogonal-layout-algorithm
+  predicate: tests
+  layer: testing
+  targetLayer: application
+  category: structural
+- source: testing.testcasesketch.orthogonal-layout-pinned-re-layout-on-its-own-output-588-keeps-every-node-when-the-pinned-layout-is-f25e40c9
+  target: motivation.requirement.orthogonal-pinned-re-layout-keeps-every-cell
+  predicate: satisfies
+  layer: testing
+  targetLayer: motivation
+  category: structural
+- source: testing.testcasesketch.orthogonal-layout-pinned-re-layout-on-its-own-output-588-keeps-every-node-when-the-pinned-layout-is-f25e40c9
+  target: application.applicationfunction.orthogonal-layout-algorithm
+  predicate: tests
+  layer: testing
+  targetLayer: application
+  category: structural
+- source: testing.testcasesketch.orthogonal-layout-pinned-re-layout-on-its-own-output-588-keeps-the-held-pins-cell-when-the-first-e6122147
+  target: motivation.requirement.orthogonal-pinned-re-layout-keeps-every-cell
+  predicate: satisfies
+  layer: testing
+  targetLayer: motivation
+  category: structural
+- source: testing.testcasesketch.orthogonal-layout-pinned-re-layout-on-its-own-output-588-keeps-the-held-pins-cell-when-the-first-e6122147
+  target: application.applicationfunction.orthogonal-layout-algorithm
+  predicate: tests
+  layer: testing
+  targetLayer: application
+  category: structural
+- source: testing.testcasesketch.orthogonal-layout-pinned-re-layout-on-its-own-output-588-puts-a-pin-dropped-on-an-occupied-cell-in-0e6d97fc
+  target: motivation.requirement.orthogonal-pinned-re-layout-keeps-every-cell
+  predicate: satisfies
+  layer: testing
+  targetLayer: motivation
+  category: structural
+- source: testing.testcasesketch.orthogonal-layout-pinned-re-layout-on-its-own-output-588-puts-a-pin-dropped-on-an-occupied-cell-in-0e6d97fc
   target: application.applicationfunction.orthogonal-layout-algorithm
   predicate: tests
   layer: testing
@@ -20100,6 +20240,46 @@
   category: structural
 - source: testing.testcoveragetarget.orthogonal-layout-algorithm-and-routers
   target: testing.testcasesketch.orthogonal-layout-never-routes-an-edge-through-another-node-or-over-another-edge
+  predicate: composes
+  layer: testing
+  category: structural
+- source: testing.testcoveragetarget.orthogonal-layout-algorithm-and-routers
+  target: testing.testcasesketch.orthogonal-layout-pinned-re-layout-on-its-own-output-588-holds-every-other-pin-through-a-chain-of-28fb5be8
+  predicate: composes
+  layer: testing
+  category: structural
+- source: testing.testcoveragetarget.orthogonal-layout-algorithm-and-routers
+  target: testing.testcasesketch.orthogonal-layout-pinned-re-layout-on-its-own-output-588-holds-every-other-pin-through-a-one-node-c5b349ce
+  predicate: composes
+  layer: testing
+  category: structural
+- source: testing.testcoveragetarget.orthogonal-layout-algorithm-and-routers
+  target: testing.testcasesketch.orthogonal-layout-pinned-re-layout-on-its-own-output-588-holds-every-other-pin-when-a-drag-leaves-a-cde85066
+  predicate: composes
+  layer: testing
+  category: structural
+- source: testing.testcoveragetarget.orthogonal-layout-algorithm-and-routers
+  target: testing.testcasesketch.orthogonal-layout-pinned-re-layout-on-its-own-output-588-keeps-every-node-of-a-channel-routed-graph-d20f7556
+  predicate: composes
+  layer: testing
+  category: structural
+- source: testing.testcoveragetarget.orthogonal-layout-algorithm-and-routers
+  target: testing.testcasesketch.orthogonal-layout-pinned-re-layout-on-its-own-output-588-keeps-every-node-of-a-channel-routed-star-57a6305b
+  predicate: composes
+  layer: testing
+  category: structural
+- source: testing.testcoveragetarget.orthogonal-layout-algorithm-and-routers
+  target: testing.testcasesketch.orthogonal-layout-pinned-re-layout-on-its-own-output-588-keeps-every-node-when-the-pinned-layout-is-f25e40c9
+  predicate: composes
+  layer: testing
+  category: structural
+- source: testing.testcoveragetarget.orthogonal-layout-algorithm-and-routers
+  target: testing.testcasesketch.orthogonal-layout-pinned-re-layout-on-its-own-output-588-keeps-the-held-pins-cell-when-the-first-e6122147
+  predicate: composes
+  layer: testing
+  category: structural
+- source: testing.testcoveragetarget.orthogonal-layout-algorithm-and-routers
+  target: testing.testcasesketch.orthogonal-layout-pinned-re-layout-on-its-own-output-588-puts-a-pin-dropped-on-an-occupied-cell-in-0e6d97fc
   predicate: composes
   layer: testing
   category: structural
