@@ -1,0 +1,9 @@
+id: changeset-1797172161042-dog6i3d5s
+name: filterdropdown-search-model-gaps
+description: "Close the model gaps the review of PR 584 found: the six FilterDropdown search sketches carry stale source symbols, 18 of the new tests (now 20) have no test sketch (one sketch per test is the repo convention), the new helper file filterDropdownSearch.ts has no application function (dropdownPlacement.ts has one), and the dropdown-menu-keyboard-navigation description predates the search-input behaviour. **Done when** every test in FilterDropdown.test.ts and filter-dropdown-search.spec.ts has a sketch whose symbol is its title, and the helper and hook elements say what the code does."
+created: 2026-12-13T14:29:21.091Z
+status: committed
+baseSnapshot: v2:sha256:edc561147c55a699d5d9a47175dd581bcec56a4ce57b6426789f6b5ebc160123
+origin:
+  kind: cli
+purpose: plan

@@ -1,0 +1,87 @@
+- sequence: 2
+  removedAt: 7
+  change:
+    type: add
+    elementId: testing.testcasesketch.filter-dropdown-searchable-renders-a-named-search-input-and-a-dialog-panel
+    layerName: testing
+    after:
+      id: ed6ee4fc-c01a-4ef7-a543-1a82a06b8908
+      path: testing.testcasesketch.filter-dropdown-searchable-renders-a-named-search-input-and-a-dialog-panel
+      spec_node_id: testing.testcasesketch
+      type: testcasesketch
+      layer_id: testing
+      name: FilterDropdown searchable > renders a named search input and a dialog panel
+      description: A searchable dropdown renders a search input named by searchAriaLabel above the options, makes the panel a dialog named by the trigger holding the listbox, and sets aria-haspopup to dialog; without searchable nothing changes.
+      attributes:
+        status: automated
+        implementationFormat: automated
+      source_reference:
+        provenance: manual
+        locations:
+          - file: src/components/__tests__/FilterDropdown.test.ts
+            symbol: FilterDropdown searchable > renders a named search input and a dialog panel
+      metadata:
+        created_at: 2026-12-13T14:20:14.638Z
+        updated_at: 2026-12-13T14:20:14.638Z
+        version: 1
+    timestamp: 2026-12-13T14:20:14.680Z
+  rewritten: true
+#
+- sequence: 3
+  removedAt: 8
+  change:
+    type: add
+    elementId: testing.testcasesketch.integration-filter-dropdown-search-typing-filters-the-options-by-label-and-a-section-with-no-match-bb814539
+    layerName: testing
+    after:
+      id: b7eceaf6-6c04-4718-a939-e18378b82a16
+      path: testing.testcasesketch.integration-filter-dropdown-search-typing-filters-the-options-by-label-and-a-section-with-no-match-bb814539
+      spec_node_id: testing.testcasesketch
+      type: testcasesketch
+      layer_id: testing
+      name: "integration: FilterDropdown search > typing filters the options by label, and a section with no match hides"
+      description: Typing narrows the options case-insensitively, and a section left with none hides with its title.
+      attributes:
+        status: automated
+        implementationFormat: automated
+      source_reference:
+        provenance: manual
+        locations:
+          - file: tests/filter-dropdown-search.spec.ts
+            symbol: "integration: FilterDropdown search > typing filters the options by label, and a section with no match hides"
+      metadata:
+        created_at: 2026-12-13T14:20:15.843Z
+        updated_at: 2026-12-13T14:20:15.843Z
+        version: 1
+    timestamp: 2026-12-13T14:20:15.878Z
+  rewritten: true
+#
+- sequence: 6
+  removedAt: 9
+  change:
+    type: add
+    elementId: testing.testcasesketch.integration-filter-dropdown-search-keyboard-moves-between-the-input-and-the-options
+    layerName: testing
+    after:
+      id: 835c11ad-26b3-4854-bd79-bdcfb298284b
+      path: testing.testcasesketch.integration-filter-dropdown-search-keyboard-moves-between-the-input-and-the-options
+      spec_node_id: testing.testcasesketch
+      type: testcasesketch
+      layer_id: testing
+      name: "integration: FilterDropdown search > keyboard moves between the input and the options"
+      description: The input takes focus on open; ArrowDown and Tab move into the matches, ArrowUp from the first returns to the input, Home and End move the caret, Escape closes and returns focus to the trigger.
+      attributes:
+        status: automated
+        implementationFormat: automated
+      source_reference:
+        provenance: manual
+        locations:
+          - file: tests/filter-dropdown-search.spec.ts
+            symbol: "integration: FilterDropdown search > keyboard moves between the input and the options"
+      metadata:
+        created_at: 2026-12-13T14:20:18.481Z
+        updated_at: 2026-12-13T14:20:18.481Z
+        version: 1
+    timestamp: 2026-12-13T14:20:18.523Z
+  rewritten: true
+#

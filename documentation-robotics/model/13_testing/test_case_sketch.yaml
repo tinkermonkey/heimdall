@@ -31727,3 +31727,543 @@ testing.testcasesketch.orthogonal-layout-port-slots-across-edge-classes-554-stil
     created_at: 2026-12-13T03:53:23.312Z
     updated_at: 2026-12-13T03:53:23.312Z
     version: 1
+testing.testcasesketch.filter-bar-names-the-search-input-from-search-aria-label:
+  id: 1f1bb97c-a42f-47f3-9e81-782b70db22c4
+  path: testing.testcasesketch.filter-bar-names-the-search-input-from-search-aria-label
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: FilterBar > names the search input from searchAriaLabel
+  description: The search input is named Search by default and by searchAriaLabel when given; aria-label and other props still go to the root div, not the input.
+  attributes:
+    status: automated
+    implementationFormat: automated
+  source_reference:
+    provenance: manual
+    locations:
+      - file: src/components/__tests__/FilterBar.test.ts
+        symbol: FilterBar > names the search input from searchAriaLabel
+  metadata:
+    created_at: 2026-12-13T13:55:42.041Z
+    updated_at: 2026-12-13T13:55:42.041Z
+    version: 1
+testing.testcasesketch.filter-dropdown-search-matcher-matches-a-case-insensitive-substring-of-the-label:
+  id: 24c01b33-14d9-450a-a0c3-53e44f86fbd3
+  path: testing.testcasesketch.filter-dropdown-search-matcher-matches-a-case-insensitive-substring-of-the-label
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: FilterDropdown search matcher > matches a case-insensitive substring of the label
+  description: An option shows for a search query when its label's text, or its value when the label has none, contains the query; a blank query shows everything.
+  attributes:
+    status: automated
+    implementationFormat: automated
+  source_reference:
+    provenance: manual
+    locations:
+      - file: src/components/__tests__/FilterDropdown.test.ts
+        symbol: FilterDropdown search matcher > matches a case-insensitive substring of the label
+  metadata:
+    created_at: 2026-12-13T14:20:13.384Z
+    updated_at: 2026-12-13T14:20:13.384Z
+    version: 1
+testing.testcasesketch.filter-dropdown-searchable-renders-a-named-search-input-and-a-dialog-panel:
+  id: ed6ee4fc-c01a-4ef7-a543-1a82a06b8908
+  path: testing.testcasesketch.filter-dropdown-searchable-renders-a-named-search-input-and-a-dialog-panel
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: FilterDropdown searchable > renders a named search input at the top of the panel
+  description: A searchable dropdown renders a search input named by searchAriaLabel above the options, makes the panel a dialog named by the trigger holding the listbox, and sets aria-haspopup to dialog; without searchable nothing changes.
+  attributes:
+    status: automated
+    implementationFormat: automated
+  source_reference:
+    provenance: manual
+    locations:
+      - file: src/components/__tests__/FilterDropdown.test.ts
+        symbol: FilterDropdown searchable > renders a named search input at the top of the panel
+  metadata:
+    created_at: 2026-12-13T14:20:14.638Z
+    updated_at: 2026-12-13T14:20:14.638Z
+    version: 1
+testing.testcasesketch.integration-filter-dropdown-search-typing-filters-the-options-by-label-and-a-section-with-no-match-bb814539:
+  id: b7eceaf6-6c04-4718-a939-e18378b82a16
+  path: testing.testcasesketch.integration-filter-dropdown-search-typing-filters-the-options-by-label-and-a-section-with-no-match-bb814539
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: "integration: FilterDropdown search > typing filters the options by label, case-insensitively"
+  description: Typing narrows the options case-insensitively, and a section left with none hides with its title.
+  attributes:
+    status: automated
+    implementationFormat: automated
+  source_reference:
+    provenance: manual
+    locations:
+      - file: tests/filter-dropdown-search.spec.ts
+        symbol: "integration: FilterDropdown search > typing filters the options by label, case-insensitively"
+  metadata:
+    created_at: 2026-12-13T14:20:15.843Z
+    updated_at: 2026-12-13T14:20:15.843Z
+    version: 1
+testing.testcasesketch.integration-filter-dropdown-search-shows-an-empty-state-when-nothing-matches:
+  id: fbb5bf01-834f-40e4-b0e8-2c1fd91b98e9
+  path: testing.testcasesketch.integration-filter-dropdown-search-shows-an-empty-state-when-nothing-matches
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: "integration: FilterDropdown search > shows an empty state when nothing matches"
+  description: A query that matches nothing shows the empty message; clearing it brings every option back.
+  attributes:
+    status: automated
+    implementationFormat: automated
+  source_reference:
+    provenance: manual
+    locations:
+      - file: tests/filter-dropdown-search.spec.ts
+        symbol: "integration: FilterDropdown search > shows an empty state when nothing matches"
+  metadata:
+    created_at: 2026-12-13T14:20:16.788Z
+    updated_at: 2026-12-13T14:20:16.788Z
+    version: 1
+testing.testcasesketch.integration-filter-dropdown-search-selections-made-out-of-view-are-kept:
+  id: 1ae52d8c-376d-4383-b96c-c3020d9c0cd7
+  path: testing.testcasesketch.integration-filter-dropdown-search-selections-made-out-of-view-are-kept
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: "integration: FilterDropdown search > selections made out of view are kept"
+  description: An option selected before it is filtered out stays selected, counts in the summary and onChange, and is checked again when the query clears.
+  attributes:
+    status: automated
+    implementationFormat: automated
+  source_reference:
+    provenance: manual
+    locations:
+      - file: tests/filter-dropdown-search.spec.ts
+        symbol: "integration: FilterDropdown search > selections made out of view are kept"
+  metadata:
+    created_at: 2026-12-13T14:20:17.533Z
+    updated_at: 2026-12-13T14:20:17.533Z
+    version: 1
+testing.testcasesketch.integration-filter-dropdown-search-keyboard-moves-between-the-input-and-the-options:
+  id: 835c11ad-26b3-4854-bd79-bdcfb298284b
+  path: testing.testcasesketch.integration-filter-dropdown-search-keyboard-moves-between-the-input-and-the-options
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: "integration: FilterDropdown search > keyboard: ArrowDown moves from the input to the first match, ArrowUp from it back"
+  description: The input takes focus on open; ArrowDown and Tab move into the matches, ArrowUp from the first returns to the input, Home and End move the caret, Escape closes and returns focus to the trigger.
+  attributes:
+    status: automated
+    implementationFormat: automated
+  source_reference:
+    provenance: manual
+    locations:
+      - file: tests/filter-dropdown-search.spec.ts
+        symbol: "integration: FilterDropdown search > keyboard: ArrowDown moves from the input to the first match, ArrowUp from it back"
+  metadata:
+    created_at: 2026-12-13T14:20:18.481Z
+    updated_at: 2026-12-13T14:20:18.481Z
+    version: 1
+testing.testcasesketch.filter-dropdown-search-matcher-reads-the-text-out-of-a-react-node-label:
+  id: ec7ee254-cffc-4676-828f-1aa0bd1b9edc
+  path: testing.testcasesketch.filter-dropdown-search-matcher-reads-the-text-out-of-a-react-node-label
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: FilterDropdown search matcher > reads the text out of a ReactNode label
+  description: "Unit test: Reads the text out of a ReactNode label."
+  attributes:
+    status: automated
+    implementationFormat: automated
+  source_reference:
+    provenance: manual
+    locations:
+      - file: src/components/__tests__/FilterDropdown.test.ts
+        symbol: FilterDropdown search matcher > reads the text out of a ReactNode label
+  metadata:
+    created_at: 2026-12-13T14:29:58.915Z
+    updated_at: 2026-12-13T14:29:58.915Z
+    version: 1
+testing.testcasesketch.filter-dropdown-search-matcher-matches-everything-for-a-blank-query:
+  id: 85fe1bc0-52c6-40f0-8b8c-f8011d49487a
+  path: testing.testcasesketch.filter-dropdown-search-matcher-matches-everything-for-a-blank-query
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: FilterDropdown search matcher > matches everything for a blank query
+  description: "Unit test: Matches everything for a blank query."
+  attributes:
+    status: automated
+    implementationFormat: automated
+  source_reference:
+    provenance: manual
+    locations:
+      - file: src/components/__tests__/FilterDropdown.test.ts
+        symbol: FilterDropdown search matcher > matches everything for a blank query
+  metadata:
+    created_at: 2026-12-13T14:30:00.223Z
+    updated_at: 2026-12-13T14:30:00.223Z
+    version: 1
+testing.testcasesketch.filter-dropdown-search-matcher-matches-the-label-not-the-value:
+  id: 36706d08-f474-4c77-9023-6d9b9baac53a
+  path: testing.testcasesketch.filter-dropdown-search-matcher-matches-the-label-not-the-value
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: FilterDropdown search matcher > matches the label, not the value
+  description: "Unit test: Matches the label, not the value."
+  attributes:
+    status: automated
+    implementationFormat: automated
+  source_reference:
+    provenance: manual
+    locations:
+      - file: src/components/__tests__/FilterDropdown.test.ts
+        symbol: FilterDropdown search matcher > matches the label, not the value
+  metadata:
+    created_at: 2026-12-13T14:30:02.280Z
+    updated_at: 2026-12-13T14:30:02.280Z
+    version: 1
+testing.testcasesketch.filter-dropdown-search-matcher-falls-back-to-the-value-when-the-label-has-no-text:
+  id: 709d0331-8d59-4ff7-ba36-b316671d6840
+  path: testing.testcasesketch.filter-dropdown-search-matcher-falls-back-to-the-value-when-the-label-has-no-text
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: FilterDropdown search matcher > falls back to the value when the label has no text
+  description: "Unit test: Falls back to the value when the label has no text."
+  attributes:
+    status: automated
+    implementationFormat: automated
+  source_reference:
+    provenance: manual
+    locations:
+      - file: src/components/__tests__/FilterDropdown.test.ts
+        symbol: FilterDropdown search matcher > falls back to the value when the label has no text
+  metadata:
+    created_at: 2026-12-13T14:30:03.619Z
+    updated_at: 2026-12-13T14:30:03.619Z
+    version: 1
+testing.testcasesketch.filter-dropdown-searchable-has-no-search-input-by-default-and-the-panel-stays-a-listbox:
+  id: 6d22aa4a-5c37-41ea-9ef7-b8d724dc1c4c
+  path: testing.testcasesketch.filter-dropdown-searchable-has-no-search-input-by-default-and-the-panel-stays-a-listbox
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: FilterDropdown searchable > has no search input by default, and the panel stays a listbox
+  description: "Unit test: Has no search input by default, and the panel stays a listbox."
+  attributes:
+    status: automated
+    implementationFormat: automated
+  source_reference:
+    provenance: manual
+    locations:
+      - file: src/components/__tests__/FilterDropdown.test.ts
+        symbol: FilterDropdown searchable > has no search input by default, and the panel stays a listbox
+  metadata:
+    created_at: 2026-12-13T14:30:05.644Z
+    updated_at: 2026-12-13T14:30:05.644Z
+    version: 1
+testing.testcasesketch.filter-dropdown-searchable-takes-the-input-label-and-placeholder-from-props:
+  id: 1ac35b8a-fbeb-4951-af9d-9212f4bacc47
+  path: testing.testcasesketch.filter-dropdown-searchable-takes-the-input-label-and-placeholder-from-props
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: FilterDropdown searchable > takes the input label and placeholder from props
+  description: "Unit test: Takes the input label and placeholder from props."
+  attributes:
+    status: automated
+    implementationFormat: automated
+  source_reference:
+    provenance: manual
+    locations:
+      - file: src/components/__tests__/FilterDropdown.test.ts
+        symbol: FilterDropdown searchable > takes the input label and placeholder from props
+  metadata:
+    created_at: 2026-12-13T14:30:07.411Z
+    updated_at: 2026-12-13T14:30:07.411Z
+    version: 1
+testing.testcasesketch.filter-dropdown-searchable-makes-the-panel-a-dialog-named-by-the-trigger-with-the-listbox-inside-1bba50f3:
+  id: 79407717-6ef1-4dbb-941b-987a37760b80
+  path: testing.testcasesketch.filter-dropdown-searchable-makes-the-panel-a-dialog-named-by-the-trigger-with-the-listbox-inside-1bba50f3
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: FilterDropdown searchable > makes the panel a dialog named by the trigger, with the listbox inside, since an input cannot sit in a listbox
+  description: "Unit test: Makes the panel a dialog named by the trigger, with the listbox inside, since an input cannot sit in a listbox."
+  attributes:
+    status: automated
+    implementationFormat: automated
+  source_reference:
+    provenance: manual
+    locations:
+      - file: src/components/__tests__/FilterDropdown.test.ts
+        symbol: FilterDropdown searchable > makes the panel a dialog named by the trigger, with the listbox inside, since an input cannot sit in a listbox
+  metadata:
+    created_at: 2026-12-13T14:30:09.425Z
+    updated_at: 2026-12-13T14:30:09.425Z
+    version: 1
+testing.testcasesketch.filter-dropdown-searchable-renders-every-option-and-the-selection-before-anything-is-typed:
+  id: c9c3aefa-4d4c-4305-9b50-effdba756eae
+  path: testing.testcasesketch.filter-dropdown-searchable-renders-every-option-and-the-selection-before-anything-is-typed
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: FilterDropdown searchable > renders every option and the selection before anything is typed
+  description: "Unit test: Renders every option and the selection before anything is typed."
+  attributes:
+    status: automated
+    implementationFormat: automated
+  source_reference:
+    provenance: manual
+    locations:
+      - file: src/components/__tests__/FilterDropdown.test.ts
+        symbol: FilterDropdown searchable > renders every option and the selection before anything is typed
+  metadata:
+    created_at: 2026-12-13T14:30:10.181Z
+    updated_at: 2026-12-13T14:30:10.181Z
+    version: 1
+testing.testcasesketch.integration-filter-dropdown-search-focuses-the-search-input-when-the-panel-opens:
+  id: 9d7361cb-4b0a-4af3-9b4b-e24c9eecef6d
+  path: testing.testcasesketch.integration-filter-dropdown-search-focuses-the-search-input-when-the-panel-opens
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: "integration: FilterDropdown search > focuses the search input when the panel opens"
+  description: "Playwright test: Focuses the search input when the panel opens."
+  attributes:
+    status: automated
+    implementationFormat: automated
+  source_reference:
+    provenance: manual
+    locations:
+      - file: tests/filter-dropdown-search.spec.ts
+        symbol: "integration: FilterDropdown search > focuses the search input when the panel opens"
+  metadata:
+    created_at: 2026-12-13T14:30:11.512Z
+    updated_at: 2026-12-13T14:30:11.512Z
+    version: 1
+testing.testcasesketch.integration-filter-dropdown-search-a-section-with-no-matching-option-hides-title-and-all:
+  id: 97560a96-6560-4c01-9508-0fcd2589c2d2
+  path: testing.testcasesketch.integration-filter-dropdown-search-a-section-with-no-matching-option-hides-title-and-all
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: "integration: FilterDropdown search > a section with no matching option hides, title and all"
+  description: "Playwright test: A section with no matching option hides, title and all."
+  attributes:
+    status: automated
+    implementationFormat: automated
+  source_reference:
+    provenance: manual
+    locations:
+      - file: tests/filter-dropdown-search.spec.ts
+        symbol: "integration: FilterDropdown search > a section with no matching option hides, title and all"
+  metadata:
+    created_at: 2026-12-13T14:30:12.543Z
+    updated_at: 2026-12-13T14:30:12.543Z
+    version: 1
+testing.testcasesketch.integration-filter-dropdown-search-the-query-clears-when-the-panel-closes:
+  id: 52705f66-032c-4f1e-83d3-47b740c09bce
+  path: testing.testcasesketch.integration-filter-dropdown-search-the-query-clears-when-the-panel-closes
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: "integration: FilterDropdown search > the query clears when the panel closes"
+  description: "Playwright test: The query clears when the panel closes."
+  attributes:
+    status: automated
+    implementationFormat: automated
+  source_reference:
+    provenance: manual
+    locations:
+      - file: tests/filter-dropdown-search.spec.ts
+        symbol: "integration: FilterDropdown search > the query clears when the panel closes"
+  metadata:
+    created_at: 2026-12-13T14:30:13.264Z
+    updated_at: 2026-12-13T14:30:13.264Z
+    version: 1
+testing.testcasesketch.integration-filter-dropdown-search-keyboard-tab-goes-from-the-input-into-the-options-space-toggles-40cf6707:
+  id: 77290af6-0249-45a1-88c6-0fec8f111465
+  path: testing.testcasesketch.integration-filter-dropdown-search-keyboard-tab-goes-from-the-input-into-the-options-space-toggles-40cf6707
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: "integration: FilterDropdown search > keyboard: Tab goes from the input into the options, Space toggles, Escape returns focus to the trigger"
+  description: "Playwright test: Keyboard: Tab goes from the input into the options, Space toggles, Escape returns focus to the trigger."
+  attributes:
+    status: automated
+    implementationFormat: automated
+  source_reference:
+    provenance: manual
+    locations:
+      - file: tests/filter-dropdown-search.spec.ts
+        symbol: "integration: FilterDropdown search > keyboard: Tab goes from the input into the options, Space toggles, Escape returns focus to the trigger"
+  metadata:
+    created_at: 2026-12-13T14:30:14.201Z
+    updated_at: 2026-12-13T14:30:14.201Z
+    version: 1
+testing.testcasesketch.integration-filter-dropdown-search-keyboard-home-and-end-move-the-caret-in-the-input-not-the-focus:
+  id: 9ad79c40-c13b-46dc-8b86-0469ac5c6b6d
+  path: testing.testcasesketch.integration-filter-dropdown-search-keyboard-home-and-end-move-the-caret-in-the-input-not-the-focus
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: "integration: FilterDropdown search > keyboard: Home and End move the caret in the input, not the focus"
+  description: "Playwright test: Keyboard: Home and End move the caret in the input, not the focus."
+  attributes:
+    status: automated
+    implementationFormat: automated
+  source_reference:
+    provenance: manual
+    locations:
+      - file: tests/filter-dropdown-search.spec.ts
+        symbol: "integration: FilterDropdown search > keyboard: Home and End move the caret in the input, not the focus"
+  metadata:
+    created_at: 2026-12-13T14:30:14.879Z
+    updated_at: 2026-12-13T14:30:14.879Z
+    version: 1
+testing.testcasesketch.integration-filter-dropdown-search-hovering-an-option-does-not-pull-focus-out-of-the-input-mid-word:
+  id: 0ae4e21f-ed06-4168-b88f-6d8b8187f48c
+  path: testing.testcasesketch.integration-filter-dropdown-search-hovering-an-option-does-not-pull-focus-out-of-the-input-mid-word
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: "integration: FilterDropdown search > hovering an option does not pull focus out of the input mid-word"
+  description: "Playwright test: Hovering an option does not pull focus out of the input mid-word."
+  attributes:
+    status: automated
+    implementationFormat: automated
+  source_reference:
+    provenance: manual
+    locations:
+      - file: tests/filter-dropdown-search.spec.ts
+        symbol: "integration: FilterDropdown search > hovering an option does not pull focus out of the input mid-word"
+  metadata:
+    created_at: 2026-12-13T14:30:15.546Z
+    updated_at: 2026-12-13T14:30:15.546Z
+    version: 1
+testing.testcasesketch.integration-filter-dropdown-search-keyboard-tab-and-arrow-down-still-leave-the-input-after-an-c8985cf7:
+  id: 2e12a7f3-1ffa-4e03-a6d1-4a8b9a9dd80d
+  path: testing.testcasesketch.integration-filter-dropdown-search-keyboard-tab-and-arrow-down-still-leave-the-input-after-an-c8985cf7
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: "integration: FilterDropdown search > keyboard: Tab and ArrowDown still leave the input after an option was clicked and the input clicked again"
+  description: "Playwright test: Keyboard: Tab and ArrowDown still leave the input after an option was clicked and the input clicked again."
+  attributes:
+    status: automated
+    implementationFormat: automated
+  source_reference:
+    provenance: manual
+    locations:
+      - file: tests/filter-dropdown-search.spec.ts
+        symbol: "integration: FilterDropdown search > keyboard: Tab and ArrowDown still leave the input after an option was clicked and the input clicked again"
+  metadata:
+    created_at: 2026-12-13T14:30:16.406Z
+    updated_at: 2026-12-13T14:30:16.406Z
+    version: 1
+testing.testcasesketch.integration-filter-dropdown-search-radio-mode-filters-selects-a-match-and-closes:
+  id: 0d41d690-b48e-4e9a-9510-064b6c857e6e
+  path: testing.testcasesketch.integration-filter-dropdown-search-radio-mode-filters-selects-a-match-and-closes
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: "integration: FilterDropdown search > radio mode: filters, selects a match and closes"
+  description: "Playwright test: Radio mode: filters, selects a match and closes."
+  attributes:
+    status: automated
+    implementationFormat: automated
+  source_reference:
+    provenance: manual
+    locations:
+      - file: tests/filter-dropdown-search.spec.ts
+        symbol: "integration: FilterDropdown search > radio mode: filters, selects a match and closes"
+  metadata:
+    created_at: 2026-12-13T14:30:17.245Z
+    updated_at: 2026-12-13T14:30:17.245Z
+    version: 1
+testing.testcasesketch.integration-filter-dropdown-search-exposes-a-dialog-holding-a-named-search-and-a-listbox:
+  id: 7d5cd4cb-3478-414f-9c06-75227e535329
+  path: testing.testcasesketch.integration-filter-dropdown-search-exposes-a-dialog-holding-a-named-search-and-a-listbox
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: "integration: FilterDropdown search > exposes a dialog holding a named search and a listbox"
+  description: "Playwright test: Exposes a dialog holding a named search and a listbox."
+  attributes:
+    status: automated
+    implementationFormat: automated
+  source_reference:
+    provenance: manual
+    locations:
+      - file: tests/filter-dropdown-search.spec.ts
+        symbol: "integration: FilterDropdown search > exposes a dialog holding a named search and a listbox"
+  metadata:
+    created_at: 2026-12-13T14:30:17.901Z
+    updated_at: 2026-12-13T14:30:17.901Z
+    version: 1
+testing.testcasesketch.integration-filter-dropdown-search-visual-snapshot-of-the-search-panel-with-a-query:
+  id: 989ae637-e8e7-450a-b7ea-9b01a8ff01a9
+  path: testing.testcasesketch.integration-filter-dropdown-search-visual-snapshot-of-the-search-panel-with-a-query
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: "integration: FilterDropdown search > visual snapshot of the search panel with a query"
+  description: "Playwright test: Visual snapshot of the search panel with a query."
+  attributes:
+    status: automated
+    implementationFormat: automated
+  source_reference:
+    provenance: manual
+    locations:
+      - file: tests/filter-dropdown-search.spec.ts
+        symbol: "integration: FilterDropdown search > visual snapshot of the search panel with a query"
+  metadata:
+    created_at: 2026-12-13T14:30:18.999Z
+    updated_at: 2026-12-13T14:30:18.999Z
+    version: 1
+testing.testcasesketch.integration-filter-dropdown-search-visual-snapshot-of-the-empty-state:
+  id: 311d70ac-218b-41a4-a97b-c2ebf0fc5086
+  path: testing.testcasesketch.integration-filter-dropdown-search-visual-snapshot-of-the-empty-state
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: "integration: FilterDropdown search > visual snapshot of the empty state"
+  description: "Playwright test: Visual snapshot of the empty state."
+  attributes:
+    status: automated
+    implementationFormat: automated
+  source_reference:
+    provenance: manual
+    locations:
+      - file: tests/filter-dropdown-search.spec.ts
+        symbol: "integration: FilterDropdown search > visual snapshot of the empty state"
+  metadata:
+    created_at: 2026-12-13T14:30:20.298Z
+    updated_at: 2026-12-13T14:30:20.298Z
+    version: 1
+testing.testcasesketch.integration-filter-dropdown-search-dark-canvas-visual-snapshot-of-the-search-panel-dark:
+  id: afe588de-540f-4390-9f20-9a7059f2122f
+  path: testing.testcasesketch.integration-filter-dropdown-search-dark-canvas-visual-snapshot-of-the-search-panel-dark
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: "integration: FilterDropdown search > dark canvas > visual snapshot of the search panel - dark"
+  description: "Playwright test: Dark canvas > visual snapshot of the search panel - dark."
+  attributes:
+    status: automated
+    implementationFormat: automated
+  source_reference:
+    provenance: manual
+    locations:
+      - file: tests/filter-dropdown-search.spec.ts
+        symbol: "integration: FilterDropdown search > dark canvas > visual snapshot of the search panel - dark"
+  metadata:
+    created_at: 2026-12-13T14:30:21.664Z
+    updated_at: 2026-12-13T14:30:21.664Z
+    version: 1

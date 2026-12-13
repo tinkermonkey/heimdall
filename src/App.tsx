@@ -52,6 +52,7 @@ import FitLabelsTestPage from './test-pages/FitLabelsTestPage'
 import FullscreenContainerRefTestPage from './test-pages/FullscreenContainerRefTestPage'
 import InspectorPanelTestPage from './test-pages/InspectorPanelTestPage'
 import FilterDropdownTestPage from './test-pages/FilterDropdownTestPage'
+import FilterDropdownSearchTestPage from './test-pages/FilterDropdownSearchTestPage'
 import DropdownPortalTestPage from './test-pages/DropdownPortalTestPage'
 import TabBarTestPage from './test-pages/TabBarTestPage'
 import AvatarTestPage from './test-pages/AvatarTestPage'
@@ -272,6 +273,10 @@ export default function App() {
 
   if (exampleParam === 'filter-dropdown') {
     return <FilterDropdownTestPage />
+  }
+
+  if (exampleParam === 'filter-dropdown-search') {
+    return <FilterDropdownSearchTestPage />
   }
 
   if (exampleParam === 'dropdown-portal') {

@@ -232,6 +232,11 @@
   layer: application
   category: structural
 - source: application.applicationcomponent.heimdall-ui-library-module
+  target: application.applicationfunction.filter-dropdown-search-matching
+  predicate: assigned-to
+  layer: application
+  category: structural
+- source: application.applicationcomponent.heimdall-ui-library-module
   target: application.applicationfunction.fixed-clock-date-formatting
   predicate: assigned-to
   layer: application
@@ -1300,6 +1305,11 @@
   category: structural
 - source: application.applicationfunction.explorer-snapshot-sanitizing
   target: application.applicationservice.layered-graph-explorer-snapshot
+  predicate: realizes
+  layer: application
+  category: structural
+- source: application.applicationfunction.filter-dropdown-search-matching
+  target: application.applicationservice.form-input-components
   predicate: realizes
   layer: application
   category: structural
@@ -3425,6 +3435,36 @@
   predicate: serves
   layer: product
   category: structural
+- source: product.milestone.centered-branch-map-for-one-project
+  target: product.milestone.n-0-20-0-centered-branch-map
+  predicate: precedes
+  layer: product
+  category: structural
+- source: product.milestone.compound-layout-and-card-node
+  target: product.milestone.n-0-19-0-c4-for-the-viewer
+  predicate: precedes
+  layer: product
+  category: structural
+- source: product.milestone.dr-model-gaps-closed
+  target: product.milestone.n-0-19-0-c4-for-the-viewer
+  predicate: precedes
+  layer: product
+  category: structural
+- source: product.milestone.n-0-19-0-c4-for-the-viewer
+  target: product.milestone.n-0-23-0-orthogonal-grid-and-bus-trunks
+  predicate: precedes
+  layer: product
+  category: structural
+- source: product.milestone.n-0-24-0-navigation-layout-engine-heimdall
+  target: product.milestone.n-0-25-0-node-side-port-rule-and-page-map-routing-heimdall
+  predicate: precedes
+  layer: product
+  category: structural
+- source: product.milestone.orthogonal-grid-and-bus-trunks
+  target: product.milestone.n-0-23-0-orthogonal-grid-and-bus-trunks
+  predicate: precedes
+  layer: product
+  category: structural
 - source: product.persona.application-developer-embedding-a-graph-view
   target: motivation.stakeholder.embedding-application-developer-npm-consumer
   predicate: references
@@ -5187,6 +5227,102 @@
   layer: testing
   targetLayer: application
   category: structural
+- source: testing.testcasesketch.filter-bar-names-the-search-input-from-search-aria-label
+  target: ux.librarycomponent.filter-bar
+  predicate: tests
+  layer: testing
+  targetLayer: ux
+  category: structural
+- source: testing.testcasesketch.filter-dropdown-search-matcher-falls-back-to-the-value-when-the-label-has-no-text
+  target: application.applicationfunction.filter-dropdown-search-matching
+  predicate: tests
+  layer: testing
+  targetLayer: application
+  category: structural
+- source: testing.testcasesketch.filter-dropdown-search-matcher-falls-back-to-the-value-when-the-label-has-no-text
+  target: ux.librarycomponent.filter-dropdown
+  predicate: tests
+  layer: testing
+  targetLayer: ux
+  category: structural
+- source: testing.testcasesketch.filter-dropdown-search-matcher-matches-a-case-insensitive-substring-of-the-label
+  target: application.applicationfunction.filter-dropdown-search-matching
+  predicate: tests
+  layer: testing
+  targetLayer: application
+  category: structural
+- source: testing.testcasesketch.filter-dropdown-search-matcher-matches-a-case-insensitive-substring-of-the-label
+  target: ux.librarycomponent.filter-dropdown
+  predicate: tests
+  layer: testing
+  targetLayer: ux
+  category: structural
+- source: testing.testcasesketch.filter-dropdown-search-matcher-matches-everything-for-a-blank-query
+  target: application.applicationfunction.filter-dropdown-search-matching
+  predicate: tests
+  layer: testing
+  targetLayer: application
+  category: structural
+- source: testing.testcasesketch.filter-dropdown-search-matcher-matches-everything-for-a-blank-query
+  target: ux.librarycomponent.filter-dropdown
+  predicate: tests
+  layer: testing
+  targetLayer: ux
+  category: structural
+- source: testing.testcasesketch.filter-dropdown-search-matcher-matches-the-label-not-the-value
+  target: application.applicationfunction.filter-dropdown-search-matching
+  predicate: tests
+  layer: testing
+  targetLayer: application
+  category: structural
+- source: testing.testcasesketch.filter-dropdown-search-matcher-matches-the-label-not-the-value
+  target: ux.librarycomponent.filter-dropdown
+  predicate: tests
+  layer: testing
+  targetLayer: ux
+  category: structural
+- source: testing.testcasesketch.filter-dropdown-search-matcher-reads-the-text-out-of-a-react-node-label
+  target: application.applicationfunction.filter-dropdown-search-matching
+  predicate: tests
+  layer: testing
+  targetLayer: application
+  category: structural
+- source: testing.testcasesketch.filter-dropdown-search-matcher-reads-the-text-out-of-a-react-node-label
+  target: ux.librarycomponent.filter-dropdown
+  predicate: tests
+  layer: testing
+  targetLayer: ux
+  category: structural
+- source: testing.testcasesketch.filter-dropdown-searchable-has-no-search-input-by-default-and-the-panel-stays-a-listbox
+  target: ux.librarycomponent.filter-dropdown
+  predicate: tests
+  layer: testing
+  targetLayer: ux
+  category: structural
+- source: testing.testcasesketch.filter-dropdown-searchable-makes-the-panel-a-dialog-named-by-the-trigger-with-the-listbox-inside-1bba50f3
+  target: ux.librarycomponent.filter-dropdown
+  predicate: tests
+  layer: testing
+  targetLayer: ux
+  category: structural
+- source: testing.testcasesketch.filter-dropdown-searchable-renders-a-named-search-input-and-a-dialog-panel
+  target: ux.librarycomponent.filter-dropdown
+  predicate: tests
+  layer: testing
+  targetLayer: ux
+  category: structural
+- source: testing.testcasesketch.filter-dropdown-searchable-renders-every-option-and-the-selection-before-anything-is-typed
+  target: ux.librarycomponent.filter-dropdown
+  predicate: tests
+  layer: testing
+  targetLayer: ux
+  category: structural
+- source: testing.testcasesketch.filter-dropdown-searchable-takes-the-input-label-and-placeholder-from-props
+  target: ux.librarycomponent.filter-dropdown
+  predicate: tests
+  layer: testing
+  targetLayer: ux
+  category: structural
 - source: testing.testcasesketch.find-clear-label-position-clears-an-obstacle-sitting-on-the-midpoint-of-a-cubic-anchored-edge
   target: application.applicationfunction.edge-label-clear-position-search
   predicate: tests
@@ -6862,6 +6998,102 @@
   targetLayer: ux
   category: structural
 - source: testing.testcasesketch.integration-filter-dropdown-component-visual-snapshot-of-radio-mode
+  target: ux.librarycomponent.filter-dropdown
+  predicate: tests
+  layer: testing
+  targetLayer: ux
+  category: structural
+- source: testing.testcasesketch.integration-filter-dropdown-search-a-section-with-no-matching-option-hides-title-and-all
+  target: ux.librarycomponent.filter-dropdown
+  predicate: tests
+  layer: testing
+  targetLayer: ux
+  category: structural
+- source: testing.testcasesketch.integration-filter-dropdown-search-dark-canvas-visual-snapshot-of-the-search-panel-dark
+  target: ux.librarycomponent.filter-dropdown
+  predicate: tests
+  layer: testing
+  targetLayer: ux
+  category: structural
+- source: testing.testcasesketch.integration-filter-dropdown-search-exposes-a-dialog-holding-a-named-search-and-a-listbox
+  target: ux.librarycomponent.filter-dropdown
+  predicate: tests
+  layer: testing
+  targetLayer: ux
+  category: structural
+- source: testing.testcasesketch.integration-filter-dropdown-search-focuses-the-search-input-when-the-panel-opens
+  target: ux.librarycomponent.filter-dropdown
+  predicate: tests
+  layer: testing
+  targetLayer: ux
+  category: structural
+- source: testing.testcasesketch.integration-filter-dropdown-search-hovering-an-option-does-not-pull-focus-out-of-the-input-mid-word
+  target: ux.librarycomponent.filter-dropdown
+  predicate: tests
+  layer: testing
+  targetLayer: ux
+  category: structural
+- source: testing.testcasesketch.integration-filter-dropdown-search-keyboard-home-and-end-move-the-caret-in-the-input-not-the-focus
+  target: ux.librarycomponent.filter-dropdown
+  predicate: tests
+  layer: testing
+  targetLayer: ux
+  category: structural
+- source: testing.testcasesketch.integration-filter-dropdown-search-keyboard-moves-between-the-input-and-the-options
+  target: ux.librarycomponent.filter-dropdown
+  predicate: tests
+  layer: testing
+  targetLayer: ux
+  category: structural
+- source: testing.testcasesketch.integration-filter-dropdown-search-keyboard-tab-and-arrow-down-still-leave-the-input-after-an-c8985cf7
+  target: ux.librarycomponent.filter-dropdown
+  predicate: tests
+  layer: testing
+  targetLayer: ux
+  category: structural
+- source: testing.testcasesketch.integration-filter-dropdown-search-keyboard-tab-goes-from-the-input-into-the-options-space-toggles-40cf6707
+  target: ux.librarycomponent.filter-dropdown
+  predicate: tests
+  layer: testing
+  targetLayer: ux
+  category: structural
+- source: testing.testcasesketch.integration-filter-dropdown-search-radio-mode-filters-selects-a-match-and-closes
+  target: ux.librarycomponent.filter-dropdown
+  predicate: tests
+  layer: testing
+  targetLayer: ux
+  category: structural
+- source: testing.testcasesketch.integration-filter-dropdown-search-selections-made-out-of-view-are-kept
+  target: ux.librarycomponent.filter-dropdown
+  predicate: tests
+  layer: testing
+  targetLayer: ux
+  category: structural
+- source: testing.testcasesketch.integration-filter-dropdown-search-shows-an-empty-state-when-nothing-matches
+  target: ux.librarycomponent.filter-dropdown
+  predicate: tests
+  layer: testing
+  targetLayer: ux
+  category: structural
+- source: testing.testcasesketch.integration-filter-dropdown-search-the-query-clears-when-the-panel-closes
+  target: ux.librarycomponent.filter-dropdown
+  predicate: tests
+  layer: testing
+  targetLayer: ux
+  category: structural
+- source: testing.testcasesketch.integration-filter-dropdown-search-typing-filters-the-options-by-label-and-a-section-with-no-match-bb814539
+  target: ux.librarycomponent.filter-dropdown
+  predicate: tests
+  layer: testing
+  targetLayer: ux
+  category: structural
+- source: testing.testcasesketch.integration-filter-dropdown-search-visual-snapshot-of-the-empty-state
+  target: ux.librarycomponent.filter-dropdown
+  predicate: tests
+  layer: testing
+  targetLayer: ux
+  category: structural
+- source: testing.testcasesketch.integration-filter-dropdown-search-visual-snapshot-of-the-search-panel-with-a-query
   target: ux.librarycomponent.filter-dropdown
   predicate: tests
   layer: testing
@@ -14002,6 +14234,56 @@
   targetLayer: ux
   category: structural
 - source: testing.testcoveragetarget.filter-dropdown
+  target: testing.testcasesketch.filter-dropdown-search-matcher-falls-back-to-the-value-when-the-label-has-no-text
+  predicate: composes
+  layer: testing
+  category: structural
+- source: testing.testcoveragetarget.filter-dropdown
+  target: testing.testcasesketch.filter-dropdown-search-matcher-matches-a-case-insensitive-substring-of-the-label
+  predicate: composes
+  layer: testing
+  category: structural
+- source: testing.testcoveragetarget.filter-dropdown
+  target: testing.testcasesketch.filter-dropdown-search-matcher-matches-everything-for-a-blank-query
+  predicate: composes
+  layer: testing
+  category: structural
+- source: testing.testcoveragetarget.filter-dropdown
+  target: testing.testcasesketch.filter-dropdown-search-matcher-matches-the-label-not-the-value
+  predicate: composes
+  layer: testing
+  category: structural
+- source: testing.testcoveragetarget.filter-dropdown
+  target: testing.testcasesketch.filter-dropdown-search-matcher-reads-the-text-out-of-a-react-node-label
+  predicate: composes
+  layer: testing
+  category: structural
+- source: testing.testcoveragetarget.filter-dropdown
+  target: testing.testcasesketch.filter-dropdown-searchable-has-no-search-input-by-default-and-the-panel-stays-a-listbox
+  predicate: composes
+  layer: testing
+  category: structural
+- source: testing.testcoveragetarget.filter-dropdown
+  target: testing.testcasesketch.filter-dropdown-searchable-makes-the-panel-a-dialog-named-by-the-trigger-with-the-listbox-inside-1bba50f3
+  predicate: composes
+  layer: testing
+  category: structural
+- source: testing.testcoveragetarget.filter-dropdown
+  target: testing.testcasesketch.filter-dropdown-searchable-renders-a-named-search-input-and-a-dialog-panel
+  predicate: composes
+  layer: testing
+  category: structural
+- source: testing.testcoveragetarget.filter-dropdown
+  target: testing.testcasesketch.filter-dropdown-searchable-renders-every-option-and-the-selection-before-anything-is-typed
+  predicate: composes
+  layer: testing
+  category: structural
+- source: testing.testcoveragetarget.filter-dropdown
+  target: testing.testcasesketch.filter-dropdown-searchable-takes-the-input-label-and-placeholder-from-props
+  predicate: composes
+  layer: testing
+  category: structural
+- source: testing.testcoveragetarget.filter-dropdown
   target: testing.testcasesketch.integration-filter-dropdown-component-checkbox-mode-display-updates-selected-count-in-trigger-536ed848
   predicate: composes
   layer: testing
@@ -14113,6 +14395,86 @@
   category: structural
 - source: testing.testcoveragetarget.filter-dropdown
   target: testing.testcasesketch.integration-filter-dropdown-component-visual-snapshot-of-radio-mode
+  predicate: composes
+  layer: testing
+  category: structural
+- source: testing.testcoveragetarget.filter-dropdown
+  target: testing.testcasesketch.integration-filter-dropdown-search-a-section-with-no-matching-option-hides-title-and-all
+  predicate: composes
+  layer: testing
+  category: structural
+- source: testing.testcoveragetarget.filter-dropdown
+  target: testing.testcasesketch.integration-filter-dropdown-search-dark-canvas-visual-snapshot-of-the-search-panel-dark
+  predicate: composes
+  layer: testing
+  category: structural
+- source: testing.testcoveragetarget.filter-dropdown
+  target: testing.testcasesketch.integration-filter-dropdown-search-exposes-a-dialog-holding-a-named-search-and-a-listbox
+  predicate: composes
+  layer: testing
+  category: structural
+- source: testing.testcoveragetarget.filter-dropdown
+  target: testing.testcasesketch.integration-filter-dropdown-search-focuses-the-search-input-when-the-panel-opens
+  predicate: composes
+  layer: testing
+  category: structural
+- source: testing.testcoveragetarget.filter-dropdown
+  target: testing.testcasesketch.integration-filter-dropdown-search-hovering-an-option-does-not-pull-focus-out-of-the-input-mid-word
+  predicate: composes
+  layer: testing
+  category: structural
+- source: testing.testcoveragetarget.filter-dropdown
+  target: testing.testcasesketch.integration-filter-dropdown-search-keyboard-home-and-end-move-the-caret-in-the-input-not-the-focus
+  predicate: composes
+  layer: testing
+  category: structural
+- source: testing.testcoveragetarget.filter-dropdown
+  target: testing.testcasesketch.integration-filter-dropdown-search-keyboard-moves-between-the-input-and-the-options
+  predicate: composes
+  layer: testing
+  category: structural
+- source: testing.testcoveragetarget.filter-dropdown
+  target: testing.testcasesketch.integration-filter-dropdown-search-keyboard-tab-and-arrow-down-still-leave-the-input-after-an-c8985cf7
+  predicate: composes
+  layer: testing
+  category: structural
+- source: testing.testcoveragetarget.filter-dropdown
+  target: testing.testcasesketch.integration-filter-dropdown-search-keyboard-tab-goes-from-the-input-into-the-options-space-toggles-40cf6707
+  predicate: composes
+  layer: testing
+  category: structural
+- source: testing.testcoveragetarget.filter-dropdown
+  target: testing.testcasesketch.integration-filter-dropdown-search-radio-mode-filters-selects-a-match-and-closes
+  predicate: composes
+  layer: testing
+  category: structural
+- source: testing.testcoveragetarget.filter-dropdown
+  target: testing.testcasesketch.integration-filter-dropdown-search-selections-made-out-of-view-are-kept
+  predicate: composes
+  layer: testing
+  category: structural
+- source: testing.testcoveragetarget.filter-dropdown
+  target: testing.testcasesketch.integration-filter-dropdown-search-shows-an-empty-state-when-nothing-matches
+  predicate: composes
+  layer: testing
+  category: structural
+- source: testing.testcoveragetarget.filter-dropdown
+  target: testing.testcasesketch.integration-filter-dropdown-search-the-query-clears-when-the-panel-closes
+  predicate: composes
+  layer: testing
+  category: structural
+- source: testing.testcoveragetarget.filter-dropdown
+  target: testing.testcasesketch.integration-filter-dropdown-search-typing-filters-the-options-by-label-and-a-section-with-no-match-bb814539
+  predicate: composes
+  layer: testing
+  category: structural
+- source: testing.testcoveragetarget.filter-dropdown
+  target: testing.testcasesketch.integration-filter-dropdown-search-visual-snapshot-of-the-empty-state
+  predicate: composes
+  layer: testing
+  category: structural
+- source: testing.testcoveragetarget.filter-dropdown
+  target: testing.testcasesketch.integration-filter-dropdown-search-visual-snapshot-of-the-search-panel-with-a-query
   predicate: composes
   layer: testing
   category: structural
@@ -19930,6 +20292,11 @@
   predicate: covers
   layer: testing
   targetLayer: ux
+  category: structural
+- source: testing.testcoveragetarget.page-pattern-components
+  target: testing.testcasesketch.filter-bar-names-the-search-input-from-search-aria-label
+  predicate: composes
+  layer: testing
   category: structural
 - source: testing.testcoveragetarget.page-pattern-components
   target: testing.testcasesketch.integration-page-pattern-components-activity-timeline-displays-empty-state-when-no-events

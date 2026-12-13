@@ -1,0 +1,15 @@
+id: changeset-1797171270961-6azi6rsug
+name: filterdropdown-search
+description: |-
+  Plan for #566: FilterDropdown gets opt-in type-to-filter search.
+
+  Context Studio's Layers and Classes selectors (tinkermonkey/context-studio#1318) list too many options to scroll. Add a `searchable` prop on FilterDropdown (with searchPlaceholder, searchAriaLabel, emptyMessage): a search input at the top of the panel, following FilterBar's look (search icon, role=search, aria-label). Typing filters Checkbox/Radio options by label (case-insensitive substring; label text taken from the ReactNode, falling back to value); sections left with no options hide; an empty state shows when nothing matches. Selection lives on the root, so options filtered out stay selected. Keyboard: the input takes focus when the panel opens; ArrowDown/Up move into the options (useDropdownMenu gains an opt-out of focusing the first item on open, and a null-focus ArrowDown goes to the first item; Home/End stay with the input's caret). The query resets on close. When searchable the panel is a dialog with the listbox/radiogroup inside it (a text input can't sit inside a listbox). Unit tests for the matcher and server render, Playwright tests for typing, selection kept, empty state and keyboard; a showcase story, test-app example, the heimdall-inputs skill and the CHANGELOG (patch release 0.24.1).
+
+  **Done when** the model's FilterDropdown description says so and test sketches cover the new behaviours.
+created: 2026-12-13T14:14:31.110Z
+modified: 2026-12-13T14:25:45.524Z
+status: committed
+baseSnapshot: v2:sha256:d2ed946a37dd6a665fd76bd4a3f448473ec0b303a50fc1d64aa10862d4c219f2
+origin:
+  kind: cli
+purpose: plan

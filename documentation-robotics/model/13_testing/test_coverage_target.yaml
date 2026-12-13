@@ -352,7 +352,7 @@ testing.testcoveragetarget.filter-dropdown:
   type: testcoveragetarget
   layer_id: testing
   name: FilterDropdown
-  description: Playwright spec tests/filter-dropdown.spec.ts.
+  description: Playwright specs tests/filter-dropdown.spec.ts and tests/filter-dropdown-search.spec.ts, and the unit test src/components/__tests__/FilterDropdown.test.ts.
   attributes:
     targetType: ui-component
     priority: medium

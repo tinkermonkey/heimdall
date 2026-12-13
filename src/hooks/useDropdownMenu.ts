@@ -15,6 +15,7 @@ export interface UseDropdownMenuReturn {
 }
 
 const DEFAULT_ITEM_SELECTOR = '[data-dropdown-item]:not([data-disabled])'
+const SEARCH_SELECTOR = '[data-dropdown-search]'
 
 export function useDropdownMenu({
   triggerRef,
@@ -39,14 +40,18 @@ export function useDropdownMenu({
   useEffect(() => {
     if (isOpen && !wasOpenRef.current) {
       wasOpenRef.current = true
-      const items = getItems()
-      setFocusedValue((prev) => (prev && items.includes(prev) ? prev : items[0] ?? null))
+      // A panel with a search input (data-dropdown-search) focuses that, not
+      // its first item.
+      if (!panelRef.current?.querySelector(SEARCH_SELECTOR)) {
+        const items = getItems()
+        setFocusedValue((prev) => (prev && items.includes(prev) ? prev : items[0] ?? null))
+      }
     } else if (!isOpen && wasOpenRef.current) {
       wasOpenRef.current = false
       setFocusedValue(null)
       if (restoreFocus) triggerRef.current?.focus()
     }
-  }, [isOpen, getItems, restoreFocus, triggerRef])
+  }, [isOpen, getItems, restoreFocus, triggerRef, panelRef])
 
   // Outside click + document-level Escape.
   useEffect(() => {
@@ -91,35 +96,58 @@ export function useDropdownMenu({
       // If focusedValue doesn't match any item, use the first item
       if (currentIndex < 0) currentIndex = 0
       const lastIndex = items.length - 1
-      const targetIsItem = (e.target as HTMLElement | null)?.hasAttribute('data-dropdown-item')
+      const target = e.target as HTMLElement | null
+      const targetIsItem = target?.hasAttribute('data-dropdown-item')
+      const targetIsSearch = target?.hasAttribute('data-dropdown-search')
+      const search = panel?.querySelector<HTMLElement>(SEARCH_SELECTOR)
+      // Nothing focused yet (focus is on the search input): the first or last item.
+      const fromNothing = focusedValue === null
+
+      // Back from the first item to the search input.
+      const backToSearch = () => {
+        if (!search || !targetIsItem || currentIndex !== 0) return false
+        setFocusedValue(null)
+        search.focus()
+        return true
+      }
 
       switch (e.key) {
         case 'ArrowDown': {
           e.preventDefault()
-          const next = currentIndex < lastIndex ? currentIndex + 1 : 0
+          const next = fromNothing ? 0 : currentIndex < lastIndex ? currentIndex + 1 : 0
           setFocusedValue(items[next])
           break
         }
         case 'ArrowUp': {
           e.preventDefault()
-          const next = currentIndex > 0 ? currentIndex - 1 : lastIndex
+          if (backToSearch()) break
+          const next = fromNothing ? lastIndex : currentIndex > 0 ? currentIndex - 1 : lastIndex
           setFocusedValue(items[next])
           break
         }
         case 'Tab': {
+          if (targetIsSearch && !e.shiftKey) {
+            e.preventDefault()
+            setFocusedValue(items[0])
+            break
+          }
           if (!targetIsItem) return
           e.preventDefault()
+          if (e.shiftKey && backToSearch()) break
           const delta = e.shiftKey ? -1 : 1
           const next = (currentIndex + delta + items.length) % items.length
           setFocusedValue(items[next])
           break
         }
         case 'Home': {
+          // In the search input, Home and End move the caret.
+          if (targetIsSearch) return
           e.preventDefault()
           setFocusedValue(items[0])
           break
         }
         case 'End': {
+          if (targetIsSearch) return
           e.preventDefault()
           setFocusedValue(items[lastIndex])
           break

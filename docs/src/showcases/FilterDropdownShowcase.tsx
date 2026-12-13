@@ -27,6 +27,7 @@ if (!containsAcrossPortals(containerRef.current, event.target as Node)) close()`
 export function FilterDropdownShowcase() {
   const [checkedDomains, setCheckedDomains] = useState<string[]>(['life', 'physics'])
   const [selectedNode, setSelectedNode] = useState<string>('graph')
+  const [layers, setLayers] = useState<string[]>(['api'])
 
   return (
     <div>
@@ -81,6 +82,27 @@ export function FilterDropdownShowcase() {
         </FilterDropdown>
       </ShowcaseSection>
 
+      <ShowcaseSection
+        label="Search"
+        description="searchable puts a search input at the top of the panel. Typing filters the options by label (case-insensitive substring); a section with nothing left hides; when nothing matches the panel says so. The input takes focus when the panel opens, ArrowDown moves into the matches and ArrowUp back to the input. Options filtered out keep their selection, and the query clears when the panel closes."
+      >
+        <FilterDropdown searchable searchAriaLabel="Search layers" searchPlaceholder="Search layers..." defaultValue={['api']} onChange={setLayers}>
+          <FilterDropdown.Trigger label="Layers" summary={layers.length > 0 ? `${layers.length} selected` : 'All'} />
+          <FilterDropdown.Panel>
+            <FilterDropdown.Section title="MODEL">
+              {['motivation', 'business', 'security', 'application', 'technology', 'api'].map((l) => (
+                <FilterDropdown.Checkbox key={l} value={l} label={l} />
+              ))}
+            </FilterDropdown.Section>
+            <FilterDropdown.Section title="VIEWS">
+              {['data-model', 'datastore', 'ux', 'navigation', 'apm', 'testing'].map((l) => (
+                <FilterDropdown.Checkbox key={l} value={l} label={l} />
+              ))}
+            </FilterDropdown.Section>
+          </FilterDropdown.Panel>
+        </FilterDropdown>
+      </ShowcaseSection>
+
       <DropdownPortalSection panelClass=".filter-dropdown__panel" example="<FilterDropdown portal={false}>…</FilterDropdown>" />
 
       <ShowcaseSection label="Props">
@@ -91,6 +113,10 @@ export function FilterDropdownShowcase() {
           <PropRow name="onChange" type="(selectedValues: string[]) => void" description="Called when selection changes." />
           <PropRow name="className" type="string" description="Additional class on the root element." />
           <PropRow name="portal" type="boolean" def="true" description="Render the panel in a portal on document.body (position: fixed) so scrolling or overflow: hidden ancestors can't clip it. false renders it in place." />
+          <PropRow name="searchable" type="boolean" def="false" description="Put a search input at the top of the panel that filters Checkbox and Radio options by label. Filtered-out options keep their selection; the query clears on close." />
+          <PropRow name="searchPlaceholder" type="string" def="'Search...'" description="Placeholder of the search input." />
+          <PropRow name="searchAriaLabel" type="string" def="'Search options'" description="Accessible name of the search input." />
+          <PropRow name="emptyMessage" type="string" def="'No options match.'" description="Shown in the panel when no option matches the query." />
           <PropRow name="label (Trigger)" type="string" description="Monospace uppercase eyebrow label on the trigger button." />
           <PropRow name="summary (Trigger)" type="ReactNode" description="Main text shown in the trigger button." />
           <PropRow name="title (Section)" type="string" description="Monospace uppercase section header." />
