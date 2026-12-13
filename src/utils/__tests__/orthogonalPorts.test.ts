@@ -145,6 +145,19 @@ describe('sidePorts (#550)', () => {
     expect(out[2][out[2].length - 1]).toEqual(P(-8, 285))
   })
 
+  it('centres a bidirectional pair of straight edges, which move together', () => {
+    // Two straight edges between the same two sides, routed at -16 and 0: centring moves both by +8,
+    // so neither crowds the other at the far side, and the pair sits at -8 and +8 on both cards.
+    const boxes = [card(0, 0), card(0, 200)]
+    const routes = [
+      [P(-16, 15), P(-16, 185)],
+      [P(0, 185), P(0, 15)],
+    ]
+    const out = sidePorts(routes, [[0, 1], [1, 0]], boxes, [undefined, undefined])
+    expect(out[0]).toEqual([P(-8, 15), P(-8, 185)])
+    expect(out[1]).toEqual([P(8, 185), P(8, 15)])
+  })
+
   it('places a side\'s set around an end a straight edge has already fixed', () => {
     // A straight edge between two hubs fixes its end on the hub laid out second; the others space from it.
     const boxes = [card(0, 0), card(32, 300), card(-300, 100), card(300, 400)]

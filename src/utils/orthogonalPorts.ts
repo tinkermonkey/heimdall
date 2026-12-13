@@ -249,6 +249,7 @@ function trySlides(
 ): { trial: Point[][]; edges: number[] } | null {
   const trial = out.map(r => r)
   const edges: number[] = []
+  const straight: End[] = []
   const horizontalSide = side === 1 || side === 3
   for (let k = 0; k < order.length; k++) {
     if (Math.abs(delta[k]) < EPS) continue
@@ -256,19 +257,23 @@ function trySlides(
       const r = slide(trial[e.edge], e.start, side, delta[k])
       if (!r) return null
       if (r.length === 2) {
-        // A straight edge moves its other end too: it stays on its own side, off the corners, and
-        // keeps its distance from the other ends there.
-        const far = edgeEnds[e.edge]![e.start ? 1 : 0], fb = boxes[far]
-        const q = e.start ? r[1] : r[0]
+        // A straight edge moves its other end too: it stays on its own side, off the corners.
+        const fb = boxes[edgeEnds[e.edge]![e.start ? 1 : 0]], q = e.start ? r[1] : r[0]
         if (horizontalSide ? Math.abs(q.x - fb.x) > fb.hw - CORNER_MARGIN + EPS : Math.abs(q.y - fb.y) > fb.hh - CORNER_MARGIN + EPS) return null
-        const at = (route: readonly Point[], start: boolean) => { const p = start ? route[0] : route[route.length - 1]; return horizontalSide ? p.x : p.y }
-        const others = (bySide.get(far * 4 + ((side + 2) % 4)) ?? []).filter(o => o.edge !== e.edge && !(groups[o.edge] !== undefined && groups[o.edge] === groups[e.edge]))
-        const gap = (pos: number) => Math.min(Infinity, ...others.map(o => Math.abs(at(trial[o.edge], o.start) - pos)))
-        if (gap(at(r, !e.start)) < Math.min(SIDE_PORT_PITCH, gap(at(out[e.edge], !e.start))) - 0.5) return null
+        straight.push(e)
       }
       trial[e.edge] = r
       edges.push(e.edge)
     }
+  }
+  // ...and keeps its distance from the other ends there, measured once every end of this side has
+  // moved (two straight edges between the same pair of sides move together).
+  const at = (route: readonly Point[], start: boolean) => { const p = start ? route[0] : route[route.length - 1]; return horizontalSide ? p.x : p.y }
+  for (const e of straight) {
+    const far = edgeEnds[e.edge]![e.start ? 1 : 0]
+    const others = (bySide.get(far * 4 + ((side + 2) % 4)) ?? []).filter(o => o.edge !== e.edge && !(groups[o.edge] !== undefined && groups[o.edge] === groups[e.edge]))
+    const gap = (routes: readonly (readonly Point[])[]) => Math.min(Infinity, ...others.map(o => Math.abs(at(routes[o.edge], o.start) - at(routes[e.edge], !e.start))))
+    if (gap(trial) < Math.min(SIDE_PORT_PITCH, gap(out)) - 0.5) return null
   }
   return { trial, edges }
 }
