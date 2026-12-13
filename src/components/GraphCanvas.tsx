@@ -2546,7 +2546,7 @@ export const GraphCanvas = React.forwardRef<HTMLDivElement, GraphCanvasProps>(
             });
             // A declared bus group's members share a trunk; each label sits on its own branch (#398).
             if (result.groups) {
-              const branches = busBranches(result.routes, result.groups);
+              const branches = busBranches(result.routes, result.groups, undefined, engineEdges.map((e) => [e.sourceId, e.targetId] as const));
               engineEdges.forEach((e, i) => {
                 const r = routed.get(e.id), b = branches[i];
                 if (r && b) onBusBranch(r, b);

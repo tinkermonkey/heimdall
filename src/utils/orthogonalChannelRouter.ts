@@ -42,6 +42,20 @@ export interface ChannelRouteInput {
   edgeClass: number[]
   /** Bus group per edge: members may share lines with each other. */
   groups: Array<number | undefined>
+  /**
+   * Group id -> the node whose port its members share (a hub bus, orthogonalBus.ts). A group not
+   * listed is a tree bus: its members share their source's port (the parent's).
+   */
+  hubOf?: ReadonlyMap<number, number>
+  /** Route edges that find no path within capacity over it (`overflow`) instead of leaving them failed. */
+  overflow?: boolean
+  /**
+   * Run the crossing refinement of the line assignment now (default true). With false it runs when
+   * `refine()` is called: a trial routing that only counts failures and the sides routes meet skips
+   * it, the work most of a large routing's time goes to (#563). Refinement moves runs between lines
+   * of their own channel or port lines only, so it changes neither tracks nor sides.
+   */
+  refine?: boolean
   maxW: number
   maxH: number
   clearance: number
@@ -74,14 +88,22 @@ export interface ChannelRouting {
    */
   lineReachX: Float64Array
   lineReachY: Float64Array
-  /** Edge indices that got no route (no free port or line); the caller draws a fallback. */
+  /** Edge indices that got no route at all (no path even over capacity); the caller draws a fallback. */
   failed: number[]
+  /**
+   * Edge indices routed over capacity (#563): no path fit the port lines and node sides left, so
+   * each took the path that overuses the fewest, around every node, sharing a line or a port with
+   * another route where it had to. Drawn, but counted with `failed` as edges the capacity could not hold.
+   */
+  overflow: number[]
   /**
    * Polylines (port to port) for the routed edges; [] for failed or unrouted edges. `tileX[t]` is
    * the x of tile column t: odd t the centre of cell column `minCol + (t - 1) / 2`, even t the
    * middle of the channel left of it (t = 0) or between its neighbours; `tileY` likewise.
    */
   geometry(tileX: ArrayLike<number>, tileY: ArrayLike<number>): Point[][]
+  /** Run the line refinement of a routing made with `refine: false`, in place (no-op once run). */
+  refine(): void
 }
 
 const DX = [1, 0, -1, 0]
@@ -94,10 +116,18 @@ const CONGESTION = 0.5
 const REFINE_REACH = 8
 // Refinement evaluates at most this many moves per run in all.
 const REFINE_BUDGET = 60
+// An overflow route's relaxed search: each port line or node side taken past its capacity costs this
+// many bends, so it takes room from other routes only where no free path exists.
+const OVERUSE = 50
 // Vision item 2's bar on bends per edge, and the extra cost (in bends) of each bend past it.
 const MAX_BENDS = 4
 const EXCESS_BEND = 3
 const BEND_BUCKETS = MAX_BENDS + 2
+// A search past ENCLOSURE_CHECK closed states asks whether its source is closed in (closedIn,
+// below), flooding at most ENCLOSURE_TILES states; both counted, not timed, so routes stay
+// deterministic. Searches that succeed rarely get that far (spec/all's 99th percentile: 858).
+const ENCLOSURE_CHECK = 1000
+const ENCLOSURE_TILES = 8192
 
 interface End { port: boolean; sign: number; node: number; pos: number }
 interface Run {
@@ -105,6 +135,8 @@ interface Run {
   horizontal: boolean
   /** Tile row (horizontal) or tile column (vertical) the run lies in. */
   fam: number
+  /** An overflow route's run: placed after the others, on a line it may share. */
+  over: boolean
   /** Inclusive tile span along the run's axis, endpoint cells excluded. */
   lo: number
   hi: number
@@ -126,7 +158,7 @@ interface Run {
 export function routeChannels(inp: ChannelRouteInput): ChannelRouting {
   const n = inp.col.length
   const E = inp.edgeEnds.length
-  const empty: ChannelRouting = { tracksV: 0, tracksH: 0, minCol: 0, minRow: 0, channelTracksV: new Int32Array(1), channelTracksH: new Int32Array(1), lineReachX: new Float64Array(0), lineReachY: new Float64Array(0), failed: [], geometry: () => inp.edgeEnds.map(() => []) }
+  const empty: ChannelRouting = { tracksV: 0, tracksH: 0, minCol: 0, minRow: 0, channelTracksV: new Int32Array(1), channelTracksH: new Int32Array(1), lineReachX: new Float64Array(0), lineReachY: new Float64Array(0), failed: [], overflow: [], geometry: () => inp.edgeEnds.map(() => []), refine: () => {} }
   if (n === 0) return empty
   let minCol = Infinity, maxCol = -Infinity, minRow = Infinity, maxRow = -Infinity
   for (let i = 0; i < n; i++) {
@@ -188,10 +220,18 @@ export function routeChannels(inp: ChannelRouteInput): ChannelRouting {
   const groupTiles = new Map<number, Set<number>>()
   // Most routes over one channel tile so far, per axis (the pitch is set by the busiest channel).
   let busiestH = 0, busiestV = 0
-  const groupSide = new Map<number, number>()
+  // Per bus group, how many of its members end on each side of its hub (node * 4 + side): the
+  // first member there takes one of the side's ports, the others share it.
+  const groupSides = new Map<number, Map<number, number>>()
+  // The node whose port edge `ei`'s group shares: its hub, or for a tree bus its source.
+  const hubEnd = (ei: number): number => {
+    const g = inp.groups[ei]
+    if (g === undefined) return -1
+    return inp.hubOf?.get(g) ?? inp.edgeEnds[ei]![0]
+  }
 
   const sideFree = (node: number, side: number, g: number | undefined) => {
-    if (g !== undefined && groupSide.get(g) === node * 4 + side) return true
+    if (g !== undefined && (groupSides.get(g)?.get(node * 4 + side) ?? 0) > 0) return true
     return sideUse[node * 4 + side] < sideCap[node * 4 + side]
   }
   const room = (t: number, horizontal: boolean, g: number | undefined) => {
@@ -212,9 +252,57 @@ export function routeChannels(inp: ChannelRouteInput): ChannelRouting {
   type Path = { states: number[] }
   const paths: Array<Path | null> = inp.edgeEnds.map(() => null)
 
-  const search = (ei: number): Path | null => {
+  // Closed-in sources (#563): an edge whose source is walled in by full port lines and node sides
+  // fails only after its search has closed every state it can reach, most of the grid, the bulk of a
+  // crowded routing's time. A flood over (tile, axis) states from the source, with the search's
+  // capacity checks (side, port-line room, turn room) but no direction, bend or cost, reaches every
+  // tile the search can reach, and more; when it closes without reaching the target, the search
+  // cannot either. It gives up (false) past ENCLOSURE_TILES states, and the search goes on.
+  const floodSeen = new Int32Array(NT * 2), floodQueue = new Int32Array(NT * 2)
+  let floodStamp = 0
+  const closedIn = (ei: number): boolean => {
+    const [src, dst] = inp.edgeEnds[ei]!
+    const g = inp.groups[ei], hub = hubEnd(ei)
+    const sT = tileOf[src], tT = tileOf[dst]
+    const gs = hub === src ? g : undefined, gd = hub === dst ? g : undefined
+    floodStamp++
+    let head = 0, tail = 0
+    // Enter tile nv moving nd; true when that reaches the target.
+    const enter = (nv: number, nd: number): boolean => {
+      if (nv === tT) return sideFree(dst, (nd + 2) % 4, gd)
+      if (occ[nv] >= 0 || !room(nv, nd % 2 === 0, g)) return false
+      const ns = nv * 2 + (nd % 2)
+      if (floodSeen[ns] !== floodStamp) { floodSeen[ns] = floodStamp; floodQueue[tail++] = ns }
+      return false
+    }
+    const step = (v: number, nd: number) => {
+      const nx = (v % TX) + DX[nd], ny = ((v / TX) | 0) + DY[nd]
+      return nx < 0 || ny < 0 || nx >= TX || ny >= TY ? -1 : ny * TX + nx
+    }
+    for (let d = 0; d < 4; d++) {
+      const nv = step(sT, d)
+      if (nv >= 0 && sideFree(src, d, gs) && enter(nv, d)) return false
+    }
+    while (head < tail) {
+      if (tail > ENCLOSURE_TILES) return false
+      const st = floodQueue[head++]
+      const v = st >> 1, axis = st & 1
+      for (let nd = 0; nd < 4; nd++) {
+        if (nd % 2 !== axis && !room(v, nd % 2 === 0, g)) continue // a turn needs room both ways
+        const nv = step(v, nd)
+        if (nv >= 0 && enter(nv, nd)) return false
+      }
+    }
+    return true
+  }
+
+  // `relaxed`: port lines and node sides past their capacity cost OVERUSE each instead of being
+  // closed (node cells stay closed), so the path found is the one needing the least room taken
+  // from other routes (an overflow route, below).
+  const search = (ei: number, relaxed = false): Path | null => {
     const [src, dst] = inp.edgeEnds[ei]!
     const g = inp.groups[ei]
+    const hub = hubEnd(ei)
     const sT = tileOf[src], tT = tileOf[dst]
     if (sT === tT) return null // two nodes on one cell: never routed (the caller keeps cells distinct)
     const crossPen = inp.edgeClass[ei] === 2 ? 2 * inp.crossingPenalty : inp.crossingPenalty
@@ -223,16 +311,18 @@ export function routeChannels(inp: ChannelRouteInput): ChannelRouting {
     stamp++
     heap.clear()
     for (let d = 0; d < 4; d++) {
-      if (!sideFree(src, d, g)) continue
+      let g0 = 0
+      if (!sideFree(src, d, hub === src ? g : undefined)) { if (!relaxed) continue; g0 = OVERUSE * inp.bendPenalty }
       const st = (sT * 4 + d) * BEND_BUCKETS
-      seen[st] = stamp; gScore[st] = 0; cameFrom[st] = -1
-      heap.push(h(sT), 0, st)
+      seen[st] = stamp; gScore[st] = g0; cameFrom[st] = -1
+      heap.push(g0 + h(sT), g0, st)
     }
-    let goal = -1
+    let goal = -1, closed = 0
     while (heap.size) {
       const st = heap.pop()
       if (done[st] === stamp) continue
       done[st] = stamp
+      if (++closed === ENCLOSURE_CHECK && !relaxed && closedIn(ei)) return null
       const td = (st / BEND_BUCKETS) | 0, bends = st % BEND_BUCKETS
       const v = td >> 2, dir = td & 3
       if (v === tT) { goal = st; break }
@@ -244,10 +334,13 @@ export function routeChannels(inp: ChannelRouteInput): ChannelRouting {
         const nv = ny * TX + nx
         const horizontal = nd % 2 === 0
         const turn = nd !== dir
-        if (nv === tT) { if (!sideFree(dst, (nd + 2) % 4, undefined)) continue }
-        else if (occ[nv] >= 0 || !room(nv, horizontal, g)) continue
-        if (turn && v !== sT && !room(v, horizontal, g)) continue
+        let over = 0
+        if (nv === tT) { if (!sideFree(dst, (nd + 2) % 4, hub === dst ? g : undefined)) { if (!relaxed) continue; over++ } }
+        else if (occ[nv] >= 0) continue
+        else if (!room(nv, horizontal, g)) { if (!relaxed) continue; over++ }
+        if (turn && v !== sT && !room(v, horizontal, g)) { if (!relaxed) continue; over++ }
         let cost = horizontal ? Math.abs(cx[nx] - cx[tx]) : Math.abs(cy[ny] - cy[ty])
+        cost += over * OVERUSE * inp.bendPenalty
         // Crossings: passing straight through a tile crosses every route that passes straight
         // through it the other way. Routes that turn in it cross or not by line order, which the
         // assignment below decides (pricing them here measured worse: more detours and bends).
@@ -298,10 +391,18 @@ export function routeChannels(inp: ChannelRouteInput): ChannelRouting {
       if (nd !== d) use(t, nd % 2 === 0)
       else if (d % 2 === 0) thruH[t] += sign; else thruV[t] += sign
     }
-    const s0 = src * 4 + (st[0] & 3)
-    if (g === undefined) sideUse[s0] += sign
-    else if (!groupSide.has(g)) { groupSide.set(g, s0); sideUse[s0] += sign }
-    sideUse[dst * 4 + (((st[st.length - 1] & 3) + 2) % 4)] += sign
+    // Node sides: a bus shares its hub's side (one port for the group); every other end takes a port.
+    const hub = hubEnd(ei)
+    const end = (node: number, key: number) => {
+      if (node !== hub) { sideUse[key] += sign; return }
+      const on = groupSides.get(g!) ?? groupSides.set(g!, new Map()).get(g!)!
+      const before = on.get(key) ?? 0
+      on.set(key, before + sign)
+      if (before === 0 && sign > 0) sideUse[key] += 1
+      else if (before === 1 && sign < 0) sideUse[key] -= 1
+    }
+    end(src, src * 4 + (st[0] & 3))
+    end(dst, dst * 4 + (((st[st.length - 1] & 3) + 2) % 4))
   }
   const crossingsOf = (p: Path): number => {
     let c = 0
@@ -339,6 +440,22 @@ export function routeChannels(inp: ChannelRouteInput): ChannelRouting {
     if (!changed) break
   }
 
+  // Overflow routes (#563): an edge still without a path takes the one that overuses the fewest port
+  // lines and node sides (relaxed search), around every node, after every other route; its runs take
+  // their lines last and share one only where none is free. Counted as overflow, not routed.
+  const overflow: number[] = []
+  const noPath: number[] = []
+  for (const ei of failed) {
+    const p = inp.overflow ? search(ei, true) : null
+    if (!p) { noPath.push(ei); continue }
+    paths[ei] = p
+    apply(ei, p, 1)
+    overflow.push(ei)
+  }
+  const overflowSet = new Set(overflow)
+  failed.length = 0
+  failed.push(...noPath)
+
   // ─── runs ──────────────────────────────────────────────────────────────────
   const runsOf: Array<Run[] | null> = inp.edgeEnds.map(() => null)
   const families = new Map<number, Run[]>()
@@ -373,7 +490,7 @@ export function routeChannels(inp: ChannelRouteInput): ChannelRouting {
       const startEnd: End = { port: k === 1, sign: startSign, node: k === 1 ? src : -1, pos: from }
       const finishEnd: End = { port: j === st.length - 1, sign: finishSign, node: j === st.length - 1 ? dst : -1, pos: to }
       const [lo, hi, a, b] = from <= to ? [from, to, startEnd, finishEnd] : [to, from, finishEnd, startEnd]
-      const run: Run = { edge: ei, horizontal, fam, lo, hi, a, b, line: 0, k: runs.length, cmin: 0, cmax: 0, c: 0, p0: NaN, p1: NaN }
+      const run: Run = { edge: ei, over: overflowSet.has(ei), horizontal, fam, lo, hi, a, b, line: 0, k: runs.length, cmin: 0, cmax: 0, c: 0, p0: NaN, p1: NaN }
       runs.push(run)
       const key = famKey(horizontal, fam)
       ;(families.get(key) ?? families.set(key, []).get(key)!).push(run)
@@ -496,7 +613,7 @@ export function routeChannels(inp: ChannelRouteInput): ChannelRouting {
       const centre = (lines - 1) / 2
       const allowedOf = runs.map(r => allowedLines(r))
       const width = allowedOf.map(ok => ok.filter(Boolean).length)
-      const sweep = runs.map((_, i) => i).sort((p, q) => runs[p].lo - runs[q].lo || width[p] - width[q] || runs[p].edge - runs[q].edge)
+      const sweep = runs.map((_, i) => i).sort((p, q) => Number(runs[p].over) - Number(runs[q].over) || runs[p].lo - runs[q].lo || width[p] - width[q] || runs[p].edge - runs[q].edge)
       for (const i of sweep) {
         const r = runs[i]
         const ok = allowedOf[i]
@@ -515,6 +632,16 @@ export function routeChannels(inp: ChannelRouteInput): ChannelRouting {
             if (!ok[k2] || taken[k2]) continue
             const d = Math.abs(k2 - centre), bd = best < 0 ? -1 : Math.abs(best - centre)
             if (best < 0 || d > bd + 1e-9 || (Math.abs(d - bd) < 1e-9 && (towardLow ? k2 < best : k2 > best))) best = k2
+          }
+        }
+        if (best < 0 && r.over) {
+          // An overflow run with no free line shares the allowed line it overlaps least.
+          let least = Infinity
+          for (let k2 = 0; k2 < lines; k2++) {
+            if (!ok[k2]) continue
+            let shared = 0
+            for (const j of placed) if (runs[j].line === k2 && overlaps(r, runs[j])) shared += Math.min(r.hi, runs[j].hi) - Math.max(r.lo, runs[j].lo) + 1
+            if (shared < least) { least = shared; best = k2 }
           }
         }
         if (best < 0) { failed.push(r.edge); r.line = -1 } else r.line = best
@@ -597,63 +724,74 @@ export function routeChannels(inp: ChannelRouteInput): ChannelRouting {
     }
     return set
   }
-  // Work bound: at most REFINE_BUDGET evaluated moves per run, counted (not timed), so the result
-  // stays deterministic; spec/all's 1,393 edges otherwise spend seconds here.
-  let work = 0
-  const totalRuns = runsOf.reduce((a, r) => a + (r?.length ?? 0), 0)
-  refine: for (let pass = 0; pass < 3; pass++) {
-    let improved = false
-    for (const key of famKeys) {
-      // Every drawn run occupies its line; bus members stay where they are (their mates share them).
-      const occupants = families.get(key)!.filter(r => !failedSet.has(r.edge))
-      const runs = occupants.filter(r => inp.groups[r.edge] === undefined)
-      const fixed = (key >> 1) % 2 === 1
-      for (const p of runs) {
-        // A run whose neighbourhood crosses nothing has nothing to gain.
-        if (crossingsWith(neighbourhood([p])) === 0) continue
-        const candidates: number[] = []
-        if (fixed) { const ok = allowedLines(p); ok.forEach((v, k2) => { if (v && k2 !== p.line) candidates.push(k2) }) }
-        else for (let l = p.cmin; l <= p.cmax + 1e-9; l++) if (Math.abs(l - p.line) > 1e-9) candidates.push(l)
-        // Nearest lines first, at most REFINE_REACH on each side (a 70-track channel otherwise tries 70).
-        candidates.sort((u, w) => Math.abs(u - p.line) - Math.abs(w - p.line) || u - w)
-        candidates.splice(2 * REFINE_REACH)
-        for (const L of candidates) {
-          // Who is on line L over p's span? At most one run, which then takes p's line.
-          const on = occupants.filter(r => r !== p && Math.abs(r.line - L) < 1e-9 && overlaps(r, p))
-          if (on.length > 1 || (on[0] && inp.groups[on[0].edge] !== undefined)) continue
-          const q = on[0]
-          if (q) {
-            if (fixed && !allowedLines(q)[p.line]) continue
-            if (occupants.some(r => r !== q && r !== p && Math.abs(r.line - p.line) < 1e-9 && overlaps(r, q))) continue
-            if (!fixed && (p.line < q.cmin - 1e-9 || p.line > q.cmax + 1e-9)) continue
-          }
-          const moved = q ? [p, q] : [p]
-          const set = neighbourhood(moved)
-          const before = crossingsWith(set)
-          const pl = p.line
-          p.line = L; p.c = coordOf(p); if (q) { q.line = pl; q.c = coordOf(q) }
-          const after = crossingsWith(set)
-          const kept = after < before
-          if (!kept) { p.line = pl; p.c = coordOf(p); if (q) { q.line = L; q.c = coordOf(q) } }
-          if (++work > REFINE_BUDGET * totalRuns) break refine
-          if (kept) { improved = true; break }
-        }
+  const lineReachX = new Float64Array((TX - 1) / 2), lineReachY = new Float64Array((TY - 1) / 2)
+  const reach = () => {
+    lineReachX.fill(0); lineReachY.fill(0)
+    for (const runs of runsOf) {
+      if (!runs || failedSet.has(runs[0].edge)) continue
+      for (const r of runs) {
+        if (r.fam % 2 === 0 || r.line < 0) continue
+        const k = (r.fam - 1) / 2
+        if (r.horizontal) lineReachY[k] = Math.max(lineReachY[k], Math.abs(inp.portY[r.line]))
+        else lineReachX[k] = Math.max(lineReachX[k], Math.abs(inp.portX[r.line]))
       }
     }
-    if (!improved) break
+  }
+  // The refinement, now or (`refine: false`) when the caller asks for it, once.
+  let refined = false
+  const refine = () => {
+    if (refined) return
+    refined = true
+    // Work bound: at most REFINE_BUDGET evaluated moves per run, counted (not timed), so the result
+    // stays deterministic; spec/all's 1,393 edges otherwise spend seconds here.
+    let work = 0
+    const totalRuns = runsOf.reduce((a, r) => a + (r?.length ?? 0), 0)
+    passes: for (let pass = 0; pass < 3; pass++) {
+      let improved = false
+      for (const key of famKeys) {
+        // Every drawn run occupies its line; bus members stay where they are (their mates share them).
+        const occupants = families.get(key)!.filter(r => !failedSet.has(r.edge))
+        const runs = occupants.filter(r => inp.groups[r.edge] === undefined)
+        const fixed = (key >> 1) % 2 === 1
+        for (const p of runs) {
+          // A run whose neighbourhood crosses nothing has nothing to gain.
+          if (crossingsWith(neighbourhood([p])) === 0) continue
+          const candidates: number[] = []
+          if (fixed) { const ok = allowedLines(p); ok.forEach((v, k2) => { if (v && k2 !== p.line) candidates.push(k2) }) }
+          else for (let l = p.cmin; l <= p.cmax + 1e-9; l++) if (Math.abs(l - p.line) > 1e-9) candidates.push(l)
+          // Nearest lines first, at most REFINE_REACH on each side (a 70-track channel otherwise tries 70).
+          candidates.sort((u, w) => Math.abs(u - p.line) - Math.abs(w - p.line) || u - w)
+          candidates.splice(2 * REFINE_REACH)
+          for (const L of candidates) {
+            // Who is on line L over p's span? At most one run, which then takes p's line.
+            const on = occupants.filter(r => r !== p && Math.abs(r.line - L) < 1e-9 && overlaps(r, p))
+            if (on.length > 1 || (on[0] && inp.groups[on[0].edge] !== undefined)) continue
+            const q = on[0]
+            if (q) {
+              if (fixed && !allowedLines(q)[p.line]) continue
+              if (occupants.some(r => r !== q && r !== p && Math.abs(r.line - p.line) < 1e-9 && overlaps(r, q))) continue
+              if (!fixed && (p.line < q.cmin - 1e-9 || p.line > q.cmax + 1e-9)) continue
+            }
+            const moved = q ? [p, q] : [p]
+            const set = neighbourhood(moved)
+            const before = crossingsWith(set)
+            const pl = p.line
+            p.line = L; p.c = coordOf(p); if (q) { q.line = pl; q.c = coordOf(q) }
+            const after = crossingsWith(set)
+            const kept = after < before
+            if (!kept) { p.line = pl; p.c = coordOf(p); if (q) { q.line = L; q.c = coordOf(q) } }
+            if (++work > REFINE_BUDGET * totalRuns) break passes
+            if (kept) { improved = true; break }
+          }
+        }
+      }
+      if (!improved) break
+    }
+    reach()
   }
 
-  // How far from its centre each cell column (row) carries a route along a port line.
-  const lineReachX = new Float64Array((TX - 1) / 2), lineReachY = new Float64Array((TY - 1) / 2)
-  for (const runs of runsOf) {
-    if (!runs || failedSet.has(runs[0].edge)) continue
-    for (const r of runs) {
-      if (r.fam % 2 === 0 || r.line < 0) continue
-      const k = (r.fam - 1) / 2
-      if (r.horizontal) lineReachY[k] = Math.max(lineReachY[k], Math.abs(inp.portY[r.line]))
-      else lineReachX[k] = Math.max(lineReachX[k], Math.abs(inp.portX[r.line]))
-    }
-  }
+  if (inp.refine === false) reach()
+  else refine()
 
   const geometry = (tileX: ArrayLike<number>, tileY: ArrayLike<number>): Point[][] => {
     const coord = (r: Run) => {
@@ -686,7 +824,7 @@ export function routeChannels(inp: ChannelRouteInput): ChannelRouting {
       return pts
     })
   }
-  return { tracksV, tracksH, minCol, minRow, channelTracksV, channelTracksH, lineReachX, lineReachY, failed: [...failedSet].sort((p, q) => p - q), geometry }
+  return { tracksV, tracksH, minCol, minRow, channelTracksV, channelTracksH, lineReachX, lineReachY, failed: [...failedSet].sort((p, q) => p - q), overflow: overflow.filter(ei => !failedSet.has(ei)), geometry, refine }
 }
 
 /** Binary min-heap of A* states keyed by (f, -g, state): deterministic for equal f. */

@@ -52,9 +52,10 @@ export function declareHubBuses(
   edgeEnds: ReadonlyArray<[number, number] | null>,
   boxes: readonly HubBusBox[],
   existing: ReadonlyArray<number | undefined>,
-  limit: number = BUS_PORT_LIMIT,
+  limit: number | ((node: number) => number) = BUS_PORT_LIMIT,
   classOf?: ReadonlyArray<number>,
 ): HubBuses | null {
+  const limitOf = typeof limit === 'number' ? () => limit : limit
   // key = ((node * 4 + side) * 2 + role); role 0 = the edge ends here (target), 1 = starts here (source).
   const ends = new Map<number, number[]>()
   edgeEnds.forEach((e, i) => {
@@ -65,7 +66,7 @@ export function declareHubBuses(
     const tk = ((t * 4 + sideOf(pts[pts.length - 1], boxes[t])) * 2)
     for (const k of [sk, tk]) { const l = ends.get(k); if (l) l.push(i); else ends.set(k, [i]) }
   })
-  const candidates = [...ends.entries()].filter(([, l]) => l.length > limit)
+  const candidates = [...ends.entries()].filter(([k, l]) => l.length > limitOf(Math.floor(k / 8)))
     .sort((a, b) => b[1].length - a[1].length || a[0] - b[0])
   if (!candidates.length) return null
   const groups = [...existing]
@@ -74,7 +75,7 @@ export function declareHubBuses(
   for (const g of existing) if (g !== undefined && g >= next) next = g + 1
   for (const [key, list] of candidates) {
     const members = list.filter(i => groups[i] === undefined)
-    if (members.length <= limit) continue
+    if (members.length <= limitOf(Math.floor(key / 8))) continue
     // One bus per edge class (ascending), so no port is shared across classes.
     const byClass = new Map<number, number[]>()
     for (const i of members) { const c = classOf?.[i] ?? 0; (byClass.get(c) ?? byClass.set(c, []).get(c)!).push(i) }
@@ -100,11 +101,17 @@ export function declareHubBuses(
  * which a collapsed trunk (leads 0 px apart) also meets. Returns, per edge index, the branch points from the far end
  * (undefined for an edge in no group, or a group of one). A branch of fewer than two points means
  * the member has no run of its own.
+ *
+ * `ends` (each edge's source and target ids, index-aligned with `routes`) names the shared end
+ * outright: the node every member of a group has (a hub bus's hub, a tree bus's parent). Without
+ * it the shared end is guessed as the end most siblings also end at, which fails for a member
+ * that meets its hub alone on a side of its own, as the channel router's buses can (#563).
  */
 export function busBranches(
   routes: readonly (readonly Point[])[],
   groups: ReadonlyArray<number | undefined>,
   tolerance: number = BUS_LEAD_TOLERANCE,
+  ends?: ReadonlyArray<readonly [string, string] | null | undefined>,
 ): Array<Point[] | undefined> {
   const eps = 0.5
   const same = (a: Point, b: Point) => Math.abs(a.x - b.x) < eps && Math.abs(a.y - b.y) < eps
@@ -113,13 +120,21 @@ export function busBranches(
   const out: Array<Point[] | undefined> = routes.map(() => undefined)
   for (const list of members.values()) {
     if (list.length < 2) continue
+    // The node every member ends at, when exactly one is (members between one pair share both).
+    let hub: string | undefined
+    if (ends && list.every(i => ends[i])) {
+      const common = [...new Set(ends[list[0]]!)].filter(id => list.every(i => ends[i]!.includes(id)))
+      if (common.length === 1) hub = common[0]
+    }
     for (const i of list) {
       const pts = routes[i]
       const first = pts[0], last = pts[pts.length - 1]
       const others = list.filter(j => j !== i).map(j => routes[j])
-      // The shared end is the port, the end most siblings also end at; walk from the other end.
+      // The shared end is the port; walk from the other end. Known from `ends`, else the end most
+      // siblings also end at.
       const meets = (p: Point) => others.filter(o => same(o[0], p) || same(o[o.length - 1], p)).length
-      const walk = meets(first) > meets(last) ? [...pts].reverse() : [...pts]
+      const sharedFirst = hub !== undefined ? ends![i]![0] === hub : meets(first) > meets(last)
+      const walk = sharedFirst ? [...pts].reverse() : [...pts]
       const far = walk[0]
       const cutters = others.filter(o => !same(o[0], far) && !same(o[o.length - 1], far))
       const branch: Point[] = [{ x: far.x, y: far.y }]

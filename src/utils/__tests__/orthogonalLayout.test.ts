@@ -1260,3 +1260,79 @@ describe('orthogonalLayout port slots across edge classes (#554)', () => {
     expect(r.stats.fallbackRoutes).toBe(0)
   })
 })
+
+describe('orthogonalLayout channel router capacity (#563)', () => {
+  /** Shared segments between edges outside one declared group (bus members may share their trunk). */
+  const sharedOutsideGroups = (routes: Point[][], groups: Array<number | undefined>) => {
+    let n = 0
+    for (let i = 0; i < routes.length; i++) for (let j = i + 1; j < routes.length; j++) {
+      if (groups[i] !== undefined && groups[i] === groups[j]) continue
+      n += sharedSegments([routes[i], routes[j]])
+    }
+    return n
+  }
+  // A star past the lattice's 150 edges: the hub has 40 ports at 138 x 30 for 200 edges.
+  const star = (k: number, inbound: boolean) => {
+    const leaves = Array.from({ length: k }, (_, i) => `l${String(i).padStart(3, '0')}`)
+    const nodes = nodesOf(['hub', ...leaves])
+    const edges: LayoutEdge[] = leaves.map(l => (inbound ? { source: l, target: 'hub' } : { source: 'hub', target: l }))
+    return { nodes, edges }
+  }
+
+  it('buses a hub with more edges than ports instead of drawing them through the leaves, hub as source or target', () => {
+    for (const inbound of [false, true]) {
+      const { nodes, edges } = star(200, inbound)
+      const r = orthogonalLayout(nodes, edges)
+      expect(r.stats.router).toBe('channel')
+      expect(r.stats.fallbackRoutes).toBe(0)
+      expect(r.stats.busEdges).toBeGreaterThan(0)
+      expect(throughNode(nodes, edges, r.positions, r.routes, 10)).toBe(0)
+      expect(sharedOutsideGroups(r.routes, r.groups)).toBe(0)
+      // A bus takes one port on each side of the hub it meets: its members there end (or start) at one point.
+      const hub = r.positions.get('hub')!
+      const sideOf = (p: Point) => (Math.abs(Math.abs(p.x - hub.x) - W / 2) < 0.5 ? (p.x > hub.x ? 'right' : 'left') : (p.y > hub.y ? 'bottom' : 'top'))
+      for (const g of new Set(r.groups.filter(x => x !== undefined))) {
+        const at = r.routes.flatMap((pl, i) => (r.groups[i] === g ? [inbound ? pl[pl.length - 1] : pl[0]] : []))
+        const sides = new Set(at.map(sideOf))
+        expect(new Set(at.map(p => `${p.x},${p.y}`)).size).toBe(sides.size)
+      }
+    }
+  }, 30_000)
+
+  it('routes what no capacity holds around the nodes, never through them (hubBuses: false)', () => {
+    const { nodes, edges } = star(200, false)
+    const r = orthogonalLayout(nodes, edges, { hubBuses: false })
+    expect(r.stats.router).toBe('channel')
+    // Over capacity: counted, and drawn around every node.
+    expect(r.stats.fallbackRoutes).toBeGreaterThan(0)
+    expect(r.stats.busEdges).toBe(0)
+    expect(r.routes.every(axisParallel)).toBe(true)
+    expect(throughNode(nodes, edges, r.positions, r.routes, 10)).toBe(0)
+  }, 30_000)
+
+  it('keeps a channel routing that routes every edge as it was: no bus declared', () => {
+    const { nodes, edges } = hubGraph(160, 200, 7)
+    const a = orthogonalLayout(nodes, edges), b = orthogonalLayout(nodes, edges, { hubBuses: false })
+    expect(a.stats.fallbackRoutes).toBe(0)
+    expect(a.groups.every(g => g === undefined)).toBe(true)
+    expect(a.routes).toEqual(b.routes)
+  })
+
+  it('keeps routes clear of nodes on 48 x 20 cards, where a hub has 12 ports', () => {
+    const { nodes, edges } = hubGraph(160, 260, 5)
+    const narrow = nodes.map(nd => ({ ...nd, width: 48, height: 20 }))
+    const r = orthogonalLayout(narrow, edges)
+    expect(r.stats.router).toBe('channel')
+    expect(throughNode(narrow, edges, r.positions, r.routes, 10)).toBe(0)
+    // Only a route over capacity (counted as a fallback) may share a line with another.
+    if (sharedOutsideGroups(r.routes, r.groups) > 0) expect(r.stats.fallbackRoutes).toBeGreaterThan(0)
+  }, 30_000)
+
+  it('is deterministic with buses and overflow routes', () => {
+    const { nodes, edges } = hubGraph(160, 260, 5)
+    const narrow = nodes.map(nd => ({ ...nd, width: 48, height: 20 }))
+    const a = orthogonalLayout(narrow, edges), b = orthogonalLayout(narrow, edges)
+    expect(b.routes).toEqual(a.routes)
+    expect(b.groups).toEqual(a.groups)
+  }, 30_000)
+})
