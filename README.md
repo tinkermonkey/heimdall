@@ -22,7 +22,7 @@ import '@tinkermonkey/heimdall-ui/fonts'
 ## Example
 
 ```tsx
-import { Button, StatGrid, StatTile } from '@tinkermonkey/heimdall-ui'
+import { Button, Icon, StatGrid, StatTile } from '@tinkermonkey/heimdall-ui'
 
 export function Overview() {
   return (
@@ -32,7 +32,7 @@ export function Overview() {
         <StatTile label="Errors" value={3} color="rose" />
         <StatTile label="P99 latency" value="182 ms" color="cyan" />
       </StatGrid>
-      <Button variant="primary" icon="plus">New service</Button>
+      <Button variant="primary"><Icon name="plus" size={14} /> New service</Button>
     </>
   )
 }
