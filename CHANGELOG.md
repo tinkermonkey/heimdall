@@ -6,6 +6,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.24.0]
+
+The navigation layout engine. The orthogonal layout is now a class a viewer subclasses, `GraphCanvas` draws through it with `layoutEngine`, and the old `ux-navigation` layout is removed, so page maps are drawn by the orthogonal layout. **Breaking:** `layout="ux-navigation"`, `uxNavLayout()`, `UxNavLayoutOptions`, `visibleNavigationEdgeIds()`, the `isNavigationRoute` prop and the `bench:router` script are gone (see Changed for the migration). New: `OrthogonalLayout` with `viewWrap`, `layoutEngine`, `revealEdges`, `labelOnlyInFocus` and `pageRouteReveal`. Also port slots shared by edge class, and a fit-to-view that includes routes.
+
 ### Added
 
 - **`OrthogonalLayout` is exported as a class, and `viewWrap` wraps a long view fan (#553, part of #419).** `orthogonalLayout()` is now a thin wrapper over `new OrthogonalLayout(options).layout(nodes, edges)`, so existing callers and drawings are unchanged. A subclass, with its own node and edge types, overrides `isPageNode(node)`, `isStructural(edge)`, `isNavigationRoute(edge)` and `defaultOptions()` (constructor options win); the defaults are what the function always did. The new `viewWrap` option wraps a page's view fan after that many cells onto extra lines of the page's row band, under the same columns; the default 0 keeps one line. `OrthogonalLayout` and `OrthogonalLayoutEdge` join the barrel beside the options and result types.
@@ -13,7 +17,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Changed
 
-- **BREAKING: the `ux-navigation` layout is removed; page maps draw on the orthogonal layout through `GraphCanvas`'s new `layoutEngine` (#419).** Removed: `layout="ux-navigation"`, the `uxNavLayout()` function and `UxNavLayoutOptions`, `visibleNavigationEdgeIds()`, the `isNavigationRoute` prop (its class member `OrthogonalLayout.isNavigationRoute` stays, and is where a route is classified now), the channel router's `routeNavigationEdge()` and `routeNavigationEdges()`, and the `graph-edge--navigation` class. `?example=ux-navigation` in the test app is now `?example=layout-engine`. To migrate, subclass `OrthogonalLayout` with `isPageNode`, `isStructural` and `isNavigationRoute`, pass an instance as `layoutEngine`, and pass `revealEdges={pageRouteReveal({ isPageNode, isRoute })}` with `labelOnlyInFocus` for the hover-only routes and their labels (see the heimdall-graph skill). A page's view fans keep their place, on the engine's grid in place of a fixed 40 px gap.
+- **BREAKING: the `ux-navigation` layout is removed; page maps draw on the orthogonal layout through `GraphCanvas`'s new `layoutEngine` (#419).** Removed: `layout="ux-navigation"`, the `uxNavLayout()` function and `UxNavLayoutOptions`, `visibleNavigationEdgeIds()`, the `isNavigationRoute` prop (its class member `OrthogonalLayout.isNavigationRoute` stays, and is where a route is classified now), the channel router's `routeNavigationEdge()` and `routeNavigationEdges()`, and the `graph-edge--navigation` class, and the `bench:router` script. `?example=ux-navigation` in the test app is now `?example=layout-engine`. To migrate, subclass `OrthogonalLayout` with `isPageNode`, `isStructural` and `isNavigationRoute`, pass an instance as `layoutEngine`, and pass `revealEdges={pageRouteReveal({ isPageNode, isRoute })}` with `labelOnlyInFocus` for the hover-only routes and their labels (see the heimdall-graph skill). A page's view fans keep their place, on the engine's grid in place of a fixed 40 px gap.
 
 ### Fixed
 
