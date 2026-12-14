@@ -127,6 +127,24 @@ describe('planPorts (#587) buses', () => {
     expect(new Set(p.ports.map(pp => `${pp![0].side}:${pp![0].offset}`)).size).toBe(6)
   })
 
+  it('buses the sides holding ends the router could not reach (busEnds), one port per direction and class', () => {
+    // Six relational leaves under a hub that holds them all: no bus, until the router reports two of its
+    // ends unreached; then that side's ends of one direction and class share one port.
+    const cells: Array<[number, number]> = [[2, 0], ...leaves(6)]
+    const edges: Array<[number, number]> = leaves(6).map((_, i) => [0, i + 1])
+    const slotClass = edges.map(() => 2)
+    expect(plan(cells, edges, { slotClass }).groups.every(g => g === undefined)).toBe(true)
+    const p = plan(cells, edges, { slotClass, busEnds: new Set([1 * 2 + 1, 4 * 2 + 1]) })
+    const hubSide = p.ports[1]![0].side
+    const bused = p.ports.flatMap((pp, ei) => (pp![0].side === hubSide ? [ei] : []))
+    expect(bused.length).toBeGreaterThan(1)
+    expect(new Set(bused.map(ei => p.groups[ei])).size).toBe(1)
+    expect(p.groups[bused[0]]).not.toBeUndefined()
+    expect(new Set(bused.map(ei => p.ports[ei]![0].offset)).size).toBe(1)
+    // With buses: false the plan is left as it was.
+    expect(plan(cells, edges, { slotClass, buses: false, busEnds: new Set([3]) }).groups.every(g => g === undefined)).toBe(true)
+  })
+
   it('declares no bus with buses: false, counting what the full hub cannot hold instead', () => {
     const cells: Array<[number, number]> = Array.from({ length: 13 }, (_, i) => [i, i])
     const edges: Array<[number, number]> = Array.from({ length: 12 }, (_, i) => [0, i + 1])

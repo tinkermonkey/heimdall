@@ -36,7 +36,9 @@
  *    of one direction and class): a side that cannot hold its ends once ends have turned round its corners
  *    buses them, one port per side, direction (in or out) and slot class (#554: tree, fan, relational,
  *    route). Groups given in (`busTreeEdges`' tree buses) keep theirs. A bus shares the hub's port only:
- *    each member keeps its own side at its other end.
+ *    each member keeps its own side at its other end. The same holds for a side whose ends the router
+ *    could not reach from their own ports (`busEnds`): the layout plans again with that side bused (#590,
+ *    "bus rather than cross a node"), so the router never moves an end off its plan to draw an edge.
  * 3. **Capacity.** A side has a port line every `PORT_LINE_STEP` (8 px) from its middle, `CORNER_MARGIN`
  *    (3 px) in from each corner; a bus keeps room for its band of leads (`busLeads`, #546). A side that
  *    cannot hold its units (lone ends and buses) sends the unit at an end of its order round the corner,
@@ -100,6 +102,12 @@ export interface PortPlanInput {
   buses?: boolean
   /** Lanes in each gap between rows or columns (the router's `lanes`). Default 4. */
   lanes?: number
+  /**
+   * Edge ends (edge * 2, + 1 for the source end) the router could not reach from their own ports: once
+   * capacity is settled (step 3), each side holding one buses its lone ends as a full side does, so the
+   * router reaches them on one port (#590, "bus rather than cross a node").
+   */
+  busEnds?: ReadonlySet<number>
 }
 
 export interface PortPlan {
@@ -382,7 +390,7 @@ export function planPorts(input: PortPlanInput): PortPlan {
 
   // ─── 2. buses ───────────────────────────────────────────────────────────────
   // Declared only by capacity (step 3), when a side cannot hold its ends (Austin, 2026-12-14: #443's trigger
-  // of more than 4 ends goes). A bus's members keep their own sides at their other ends (their Ls): a bus
+  // of more than 4 ends goes), or cannot be reached on its own ports (`busEnds`, after step 3). A bus's members keep their own sides at their other ends (their Ls): a bus
   // only shares the hub's port.
   const declare = (members: number[], hub: number) => {
     const g = nextGroup++
@@ -527,6 +535,10 @@ export function planPorts(input: PortPlanInput): PortPlan {
       }
     }
     if (!moved) break
+  }
+  if (buses && input.busEnds) {
+    const unreached = input.busEnds
+    for (const [k, list] of [...sideEnds].sort((a, b) => a[0] - b[0])) if (list.some(e => unreached.has(e.edge * 2 + e.role))) busSides(1, k)
   }
 
   // ─── 5. spacing ─────────────────────────────────────────────────────────────

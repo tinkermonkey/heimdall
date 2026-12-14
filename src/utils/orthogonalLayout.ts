@@ -305,14 +305,26 @@ function runOrthogonalLayout(
   const routable = edgeEnds.filter(Boolean).length
   // Every lattice drawing routes from one port plan (#587, orthogonalPorts.ts): each end's side and port,
   // decided before routing from cells, boxes and classes, with the buses it declares.
-  const portPlan = (c: Int32Array, r: Int32Array, center: Point[], g: Array<number | undefined>): PortPlan => planPorts({
+  const portPlan = (c: Int32Array, r: Int32Array, center: Point[], g: Array<number | undefined>, busEnds?: ReadonlySet<number>): PortPlan => planPorts({
     boxes: sorted.map((nd, i) => ({ x: center[i].x, y: center[i].y, hw: nd.width / 2, hh: nd.height / 2 })),
-    col: c, row: r, edgeEnds, slotClass, groups: g, buses: options.hubBuses !== false, lanes,
+    col: c, row: r, edgeEnds, slotClass, groups: g, buses: options.hubBuses !== false, lanes, busEnds,
   })
   type LatticeRouted = { points: Point[][]; fallbacks: number; exceptions: number; offPlan?: number; groups: Array<number | undefined>; hubOf: ReadonlyMap<number, number> }
   const latticeRoute = (center: Point[], c: Int32Array, r: Int32Array, origin: Point, g: Array<number | undefined>, ro: RouterOptions): LatticeRouted => {
-    const plan = portPlan(c, r, center, g)
-    const lr = routeAll(sorted, center, edgeEnds, c, r, cw, ch, origin, edgeClass, plan.groups, { ...ro, hubOf: plan.hubOf, ports: plan })
+    let plan = portPlan(c, r, center, g)
+    let lr = routeAll(sorted, center, edgeEnds, c, r, cw, ch, origin, edgeClass, plan.groups, { ...ro, hubOf: plan.hubOf, ports: plan })
+    // An edge the router cannot reach from its planned ports: the plan is made again with its sides bused,
+    // as a full side's are (#590, "bus rather than cross a node"), and kept when fewer edges leave it.
+    const busEnds = new Set<number>()
+    for (let round = 0; round < 2 && options.hubBuses !== false && lr.unreached.length; round++) {
+      const before = busEnds.size
+      for (const ei of lr.unreached) { busEnds.add(ei * 2); busEnds.add(ei * 2 + 1) }
+      if (busEnds.size === before) break
+      const plan2 = portPlan(c, r, center, g, busEnds)
+      const lr2 = routeAll(sorted, center, edgeEnds, c, r, cw, ch, origin, edgeClass, plan2.groups, { ...ro, hubOf: plan2.hubOf, ports: plan2 })
+      if (lr2.fallbacks + lr2.exceptions >= lr.fallbacks + lr.exceptions) break
+      plan = plan2; lr = lr2
+    }
     return { ...lr, groups: plan.groups, hubOf: plan.hubOf }
   }
 
@@ -1346,10 +1358,10 @@ function routeAll(
   edgeClass: number[],
   groups: Array<number | undefined>,
   o: RouterOptions,
-): { points: Point[][]; fallbacks: number; exceptions: number; offPlan?: number } {
+): { points: Point[][]; fallbacks: number; exceptions: number; offPlan?: number; unreached: number[] } {
   const n = nodes.length
   const points: Point[][] = edgeEnds.map(() => [])
-  if (n === 0) return { points, fallbacks: 0, exceptions: 0 }
+  if (n === 0) return { points, fallbacks: 0, exceptions: 0, unreached: [] }
   const boxes: Box[] = nodes.map((nd, i) => ({ x: center[i].x, y: center[i].y, hw: nd.width / 2, hh: nd.height / 2 }))
   const inflated: Box[] = boxes.map(b => ({ x: b.x, y: b.y, hw: b.hw + o.clearance, hh: b.hh + o.clearance }))
 
@@ -1475,6 +1487,7 @@ function routeAll(
   // exception, counted, never the whole drawing's fallback (#587 review). Its reservations are released.
   const freed = new Uint8Array(edgeEnds.length)
   let exceptions = 0, offPlan = 0
+  const unreached: number[] = [] // edges with no route from their planned ports
   const free = (ei: number) => {
     freed[ei] = 1
     exceptions++
@@ -1628,14 +1641,15 @@ function routeAll(
     let c = routeOne(ei)
     if (!c && planned[ei] && !freed[ei]) {
       // A refined trial is abandoned on its first exception, as on a fallback.
-      if (o.stopOnFallback) return { points, fallbacks: fallbacks + 1, exceptions: exceptions + 1 }
+      unreached.push(ei)
+      if (o.stopOnFallback) return { points, fallbacks: fallbacks + 1, exceptions: exceptions + 1, unreached }
       free(ei)
       c = routeOne(ei)
     }
     if (!c) {
       fallbacks++
       // A trial that is abandoned on its first fallback (a refined placement) needs no more routes.
-      if (o.stopOnFallback) return { points, fallbacks, exceptions }
+      if (o.stopOnFallback) return { points, fallbacks, exceptions, unreached }
       const [s, t] = edgeEnds[ei]!; points[ei] = fallbackRoute(boxes[s], boxes[t]); continue
     }
     commits[ei] = c
@@ -1698,7 +1712,7 @@ function routeAll(
 
   // Dropped edges (self-loops, unknown endpoints) get a degenerate but finite two-point route.
   edgeEnds.forEach((e, i) => { if (!e) points[i] = [{ x: 0, y: 0 }, { x: 0, y: 0 }] })
-  return { points, fallbacks, exceptions, offPlan }
+  return { points, fallbacks, exceptions, offPlan, unreached }
 }
 
 function fallbackRoute(a: Box, b: Box): Point[] {

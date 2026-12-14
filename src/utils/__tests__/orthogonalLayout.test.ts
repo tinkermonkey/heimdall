@@ -632,9 +632,9 @@ describe('orthogonalLayout pinned re-layout on its own output (#588)', () => {
   // channel router draws it at the lattice's own lines and the pins hold, where it used to widen a
   // uniform pitch under every node (59 of 61 pins changed cell).
   it('holds every other pin when a drag leaves a lattice layout the lattice cannot route', () => {
-    // hubGraph(40, 16, 5) (#587: the graph this test used before, 62 nodes and 95 edges, now goes to the
-    // channel router cold).
-    const g = hubGraph(40, 16, 5), ids = g.nodes.map(nd => nd.id), edges = g.edges
+    // hubGraph(40, 16, 11) (#587: the graph this test used before, 62 nodes and 95 edges, now goes to the
+    // channel router cold, and hubGraph(40, 16, 5)'s drag stays on the lattice once its unreached ends bus).
+    const g = hubGraph(40, 16, 11), ids = g.nodes.map(nd => nd.id), edges = g.edges
     expect([ids.length, edges.length]).toEqual([40, 55])
     const nodes = nodesOf(ids, 138, 30)
     const first = orthogonalLayout(nodes, edges)
@@ -644,6 +644,34 @@ describe('orthogonalLayout pinned re-layout on its own output (#588)', () => {
     expect(r.stats.router).toBe('channel')
     expect(boxOverlaps(nodes, r.positions)).toBe(0)
     holdsAround(first, r, 'n003', 'n000')
+  }, 60_000)
+  // #587: the row of hubs at 48 x 20 is drawn on the lattice now (its hubs bused, being too small for their
+  // ends). Base drew it on the channel router cold. A drag of the root left two ends the lattice could not
+  // reach from their ports, which sent it to the channel router: a row gap grew a whole pitch and 102 pins
+  // moved. Those ends now bus, and the drag stays on the lattice.
+  it('holds every other pin when the root of the lattice-drawn row of hubs is dragged', () => {
+    const { nodes, edges } = rowOfHubs(48, 20)
+    const first = orthogonalLayout(nodes, edges)
+    expect(first.stats.router).toBe('lattice')
+    const fed = nodes.map(nd => ({ ...nd, ...first.positions.get(nd.id)!, pinned: true }))
+    fed[0] = { ...fed[0], x: fed[0].x + 140, y: fed[0].y + 60 }
+    const r = orthogonalLayout(fed, edges)
+    expect(r.stats.router).toBe('lattice')
+    expect(boxOverlaps(nodes, r.positions)).toBe(0)
+    holdsAround(first, r, 'R', 'h0')
+    // #600's bound: no gap between two lines of held nodes grows by a whole cell pitch.
+    const growth: number[] = []
+    for (const [axis, pitch] of [['x', first.cell.w], ['y', first.cell.h]] as const) {
+      const lines = new Map<number, number[]>()
+      for (const [id, p] of first.positions) if (id !== 'R') lines.set(p[axis], [...(lines.get(p[axis]) ?? []), r.positions.get(id)![axis]])
+      const keys = [...lines.keys()].sort((u, v) => u - v)
+      for (let j = 1; j < keys.length; j++) {
+        const u = lines.get(keys[j - 1])!, v = lines.get(keys[j])!
+        if (new Set(u).size > 1 || new Set(v).size > 1) continue
+        growth.push((v[0] - u[0] - (keys[j] - keys[j - 1])) / pitch)
+      }
+    }
+    for (const g of growth) expect(g).toBeLessThan(1)
   }, 60_000)
   // A lattice drawing is on the lattice at any offset: moved as a whole, or drawn around one pin a
   // caller placed and then pinned at that output (GraphCanvas's next re-layout). Read at offset 0 only,
