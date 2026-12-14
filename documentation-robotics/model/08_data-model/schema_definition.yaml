@@ -305,7 +305,7 @@ data-model.schemadefinition.orthogonal-layout-options:
   type: schemadefinition
   layer_id: data-model
   name: OrthogonalLayoutOptions
-  description: "Tuning for orthogonalLayout: clearance, laneSpacing, lanes, bendPenalty, crossingPenalty, componentGap, orderingSweeps, isPageNode, viewWrap (wrap a page's view fan after that many cells; default 0), busTreeEdges, hubBuses (declare a bus group for a hub's crowded node side; default true), sidePorts (lay out every node side's edge ends by one rule; default true), scope (auto, cold, sketch) and refine."
+  description: "Tuning for orthogonalLayout: clearance, laneSpacing, lanes, bendPenalty, crossingPenalty, componentGap, orderingSweeps, isPageNode, viewWrap (wrap a page's view fan after that many cells; default 0), busTreeEdges, hubBuses (declare bus groups; default true: on the lattice the port plan buses a node side only when its node cannot hold its ends or the router cannot reach them from their own ports, #587; on the channel router a side past BUS_PORT_LIMIT when a routing leaves edges unrouted, #563), sidePorts (deprecated since #587, no effect), scope (auto, cold, sketch) and refine."
   attributes:
     title: OrthogonalLayoutOptions
     type: object
@@ -325,7 +325,7 @@ data-model.schemadefinition.orthogonal-layout-stats:
   type: schemadefinition
   layer_id: data-model
   name: OrthogonalLayoutStats
-  description: 'Diagnostics returned with an orthogonal layout, including router: "lattice" (exact, graphs up to 150 edges) or "channel" (orthogonalChannelRouter, larger graphs), plus fallbackRoutes (edges no router could fit in its capacity: a direct L on the lattice, a route over capacity around the nodes on the channel path, #563; 0 is the goal), pitch counts, busEdges (edges in a declared bus group, tree or hub), and for anchored input (pins or a sketch, #588) anchorGrid, the grid it was read on (''lattice'', ''cold'', ''own'' or ''uniform''), and heldPin, the id of the pin the grid is drawn around.'
+  description: 'Diagnostics returned with an orthogonal layout, including router: "lattice" (exact, graphs up to 150 edges) or "channel" (orthogonalChannelRouter, larger graphs), plus fallbackRoutes (edges no router could fit in its capacity: a direct L on the lattice, a route over capacity around the nodes on the channel path, #563; 0 is the goal), portExceptions (lattice only, #587: edges not routed from their planned ports and routed from a free port instead, including those taken off plan to stay within the bend bar; 0 is the goal), pitch counts, busEdges (edges in a declared bus group, tree or hub), and for anchored input (pins or a sketch, #588) anchorGrid, the grid it was read on (''lattice'', ''cold'', ''own'' or ''uniform''), and heldPin, the id of the pin the grid is drawn around.'
   attributes:
     title: OrthogonalLayoutStats
     type: object

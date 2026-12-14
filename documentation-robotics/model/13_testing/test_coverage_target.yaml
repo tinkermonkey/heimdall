@@ -1991,33 +1991,6 @@ testing.testcoveragetarget.ux-navigation-acceptance-on-the-orthogonal-engine:
     created_at: 2026-12-13T03:44:51.174Z
     updated_at: 2026-12-13T03:44:51.174Z
     version: 1
-testing.testcoveragetarget.orthogonal-side-port-rule:
-  id: 035fbdf6-f29b-4e3c-858b-1c5646192931
-  path: testing.testcoveragetarget.orthogonal-side-port-rule
-  spec_node_id: testing.testcoveragetarget
-  type: testcoveragetarget
-  layer_id: testing
-  name: Orthogonal Side Port Rule
-  description: "Vitest unit test src/utils/__tests__/orthogonalPorts.test.ts (#550): sidePorts() on hand-built node sides and routes (describe 'sidePorts (#550)', 12 tests: one pitch, centred; inbound and outbound alike; the 8 px step only when the set does not fit; ordering by first turn; a bus band as one unit; the off-centre fallback for a node or a crossing; a side kept as routed; straight edges fixed or slid by a busier side; a bidirectional straight pair; no end in line with one on the opposite side), and orthogonalLayout's side port pass on a hub graph (describe 'orthogonalLayout side port rule (#550)', 3 tests: no added bend or crossing and deterministic, one pitch per laid-out side, sidePorts: false)."
-  attributes:
-    targetType: application-component
-    priority: high
-  source_reference:
-    provenance: extracted
-    locations:
-      - file: src/utils/__tests__/orthogonalPorts.test.ts
-  accepted_gaps:
-    - direction: outgoing
-      predicate: covers
-      other_spec_node_id: ux.librarycomponent
-      reason: orthogonalPorts.test.ts unit-tests sidePorts(), a pure geometry pass on hand-built sides and routes; it renders no component. GraphCanvas's drawing of the result is covered through the Orthogonal Layout Algorithm and Routers and Orthogonal Layout (Browser) targets.
-      decided_by: agent
-      decided_at: 2026-12-13T14:05:31.522Z
-      changeset: changeset-1797170640970-qqpzjf1zh
-  metadata:
-    created_at: 2026-12-13T14:05:17.919Z
-    updated_at: 2026-12-13T14:05:17.919Z
-    version: 1
 testing.testcoveragetarget.orthogonal-channel-router:
   id: d3f0684c-ea58-4bb7-b15d-582bb0cdb50a
   path: testing.testcoveragetarget.orthogonal-channel-router
@@ -2036,4 +2009,31 @@ testing.testcoveragetarget.orthogonal-channel-router:
   metadata:
     created_at: 2026-12-13T16:56:26.337Z
     updated_at: 2026-12-13T16:56:26.337Z
+    version: 1
+testing.testcoveragetarget.orthogonal-port-plan:
+  id: 12b5da8b-55d6-44a9-a776-68bd206b01fc
+  path: testing.testcoveragetarget.orthogonal-port-plan
+  spec_node_id: testing.testcoveragetarget
+  type: testcoveragetarget
+  layer_id: testing
+  name: Orthogonal Port Plan
+  description: "Vitest unit test src/utils/__tests__/orthogonalPorts.test.ts (#587): planPorts() on hand-built grids (describe 'planPorts (#587) sides': rule B's sides with an edge's L picked by crossings, Us over or under a row, detours through gaps, tree edges, null ends; 'buses': a bus only where a node cannot hold its ends, or on the sides holding ends the router could not reach (busEnds), none with buses: false; 'order and spacing': 16 px round the middle, 8 px when 16 does not fit, order by turn, the outermost unit round the corner, determinism; 'invariants' on random graphs), and orthogonalLayout routing every lattice edge from its planned ports with no two ends of different buses closer than 8 px."
+  attributes:
+    targetType: application-component
+    priority: high
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: src/utils/__tests__/orthogonalPorts.test.ts
+  accepted_gaps:
+    - direction: outgoing
+      predicate: covers
+      other_spec_node_id: ux.librarycomponent
+      reason: orthogonalPorts.test.ts unit-tests planPorts(), a pure step on hand-built grids, and orthogonalLayout's routes from its ports; it renders no component. GraphCanvas's drawing of the result is covered through the Orthogonal Layout Algorithm and Routers and Orthogonal Layout (Browser) targets.
+      decided_by: agent
+      decided_at: 2026-12-14T21:28:53.025Z
+      changeset: changeset-1797278705801-iseaovx9m
+  metadata:
+    created_at: 2026-12-13T14:05:17.919Z
+    updated_at: 2026-12-14T20:05:55.044Z
     version: 1

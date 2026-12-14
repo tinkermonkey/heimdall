@@ -59,7 +59,9 @@ describe('orthogonalLayout pinned drags hold every other node (#596, #597, #600)
   // #596: with viewWrap, a drag above the grid's top row took the sketch path and moved other nodes
   // when a channel gained a track; a drag inside the grid did the same.
   it('moves no other node when a node is dragged above the grid with viewWrap (#596)', () => {
-    const { nodes, edges } = hubGraph(60, 40, 1, 48, 20)
+    // 60 nodes, 119 edges: one the channel router draws (#587: the lattice routes the sparser graph this
+    // test used before).
+    const { nodes, edges } = hubGraph(60, 60, 1, 48, 20)
     const e2 = edges.map((e, i) => ({ ...e, structural: i < nodes.length - 1 }))
     const opt = { viewWrap: 4, isPageNode: (id: string) => id < 'n020' }
     const cold = orthogonalLayout(nodes, e2, opt)
@@ -88,7 +90,9 @@ describe('orthogonalLayout pinned drags hold every other node (#596, #597, #600)
   // on a 114 px pitch, 53 nodes moving up to 400 px. Held channels now pack their extra tracks first:
   // no gap between two lines of held nodes grows by a whole cell pitch.
   it('widens no gap by a whole cell pitch when a drag sends a lattice drawing to the channel router (#600)', () => {
-    const { nodes, edges } = hubGraph(62, 34, 21, 138, 30)
+    // #587: the graph this test used before (hubGraph(62, 34, 21)) goes to the channel router cold now, and
+    // hubGraph(40, 16, 5)'s drag stays on the lattice once its unreached ends bus.
+    const { nodes, edges } = hubGraph(40, 16, 11, 138, 30)
     const cold = orthogonalLayout(nodes, edges)
     expect(cold.stats.router).toBe('lattice')
     const dragged = nodes[3].id

@@ -3,7 +3,7 @@ import type { Point } from './graph'
 import { buildStructuralForest } from './graphHierarchy'
 import { routeChannels, type ChannelRouting } from './orthogonalChannelRouter'
 import { declareHubBuses, busLeads, BUS_PORT_LIMIT } from './orthogonalBus'
-import { sidePorts, portLineStep } from './orthogonalPorts'
+import { planPorts, portLineStep, type PortPlan } from './orthogonalPorts'
 import { refineGrid, stressSeed, drawingStats, crossingBar, MAX_BENDS_BAR, WORK_LIMIT } from './orthogonalRefine'
 import { AnchorSnap, gridAxis, packedChannels, placeSketch, tableAxis, uniformAxis, uniformPitch, type AnchorGridKind, type Axis } from './orthogonalSnap'
 
@@ -93,14 +93,15 @@ export interface OrthogonalLayoutOptions {
   /** Grid refinement of the cold placement (orthogonalRefine.ts); default true. Off with busTreeEdges. */
   refine?: boolean
   /**
-   * Declare a bus group for a hub's crowded node side (orthogonalBus.ts): the edges of one direction
-   * meeting a side beyond `BUS_PORT_LIMIT` share one trunk and one port, reported in `groups`. Default true.
+   * Declare bus groups for a full node, reported in `groups`. Default true. On the lattice (up to 150
+   * edges) the port plan buses a side only when its node cannot hold its ends: one port per side, direction
+   * and class (orthogonalPorts.ts, #587). On the channel router, edges of one direction meeting a side beyond
+   * `BUS_PORT_LIMIT` share one trunk and one port when a routing leaves edges unrouted (orthogonalBus.ts).
    */
   hubBuses?: boolean
   /**
-   * Lay out every node side's edge ends by one rule, inbound and outbound together (orthogonalPorts.ts):
-   * one spacing scale, an order that avoids crossings near the side, a bus band kept as one unit. Lattice
-   * router only. Default true.
+   * @deprecated No effect since #587: every lattice drawing's ports come from one port step before routing
+   * (`planPorts`, orthogonalPorts.ts), which replaced the #550 post-pass this switched off.
    */
   sidePorts?: boolean
 }
@@ -116,6 +117,11 @@ export interface OrthogonalLayoutStats {
   pinnedNodes: number
   /** Edges that share a bus trunk (busTreeEdges, hubBuses). */
   busEdges: number
+  /**
+   * Lattice edges that could not be routed from their planned ports and were routed from any free port
+   * instead (#587): the port rule's exceptions. 0 is the goal; the channel router does not report it.
+   */
+  portExceptions?: number
   /** Which router drew the edges: 'lattice' (exact, small graphs) or 'channel' (see orthogonalLayout). */
   router: 'lattice' | 'channel'
   /**
@@ -297,6 +303,32 @@ function runOrthogonalLayout(
   const bendPenalty = options.bendPenalty ?? Math.max(cw, ch)
   const crossingPenalty = options.crossingPenalty ?? 3 * Math.max(cw, ch)
   const routable = edgeEnds.filter(Boolean).length
+  // Every lattice drawing routes from one port plan (#587, orthogonalPorts.ts): each end's side and port,
+  // decided before routing from cells, boxes and classes, with the buses it declares.
+  const portPlan = (c: Int32Array, r: Int32Array, center: Point[], g: Array<number | undefined>, busEnds?: ReadonlySet<number>): PortPlan => planPorts({
+    boxes: sorted.map((nd, i) => ({ x: center[i].x, y: center[i].y, hw: nd.width / 2, hh: nd.height / 2 })),
+    col: c, row: r, edgeEnds, slotClass, groups: g, buses: options.hubBuses !== false, lanes, busEnds,
+  })
+  type LatticeRouted = { points: Point[][]; fallbacks: number; exceptions: number; offPlan?: number; groups: Array<number | undefined>; hubOf: ReadonlyMap<number, number> }
+  const latticeRoute = (center: Point[], c: Int32Array, r: Int32Array, origin: Point, g: Array<number | undefined>, ro: RouterOptions): LatticeRouted => {
+    let plan = portPlan(c, r, center, g)
+    let lr = routeAll(sorted, center, edgeEnds, c, r, cw, ch, origin, edgeClass, plan.groups, { ...ro, hubOf: plan.hubOf, ports: plan })
+    // An edge the router cannot reach from its planned ports: the plan is made again with its sides bused,
+    // as a full side's are (#590, "bus rather than cross a node"), and kept when fewer edges leave it.
+    const busEnds = new Set<number>()
+    for (let round = 0; round < 2 && options.hubBuses !== false && lr.unreached.length; round++) {
+      const before = busEnds.size
+      for (const ei of lr.unreached) { busEnds.add(ei * 2); busEnds.add(ei * 2 + 1) }
+      if (busEnds.size === before) break
+      const plan2 = portPlan(c, r, center, g, busEnds)
+      // No side had two such ends to bus: the plan is the same, and so would its routing be.
+      if (plan2.groups.every((x, i) => x === plan.groups[i])) break
+      const lr2 = routeAll(sorted, center, edgeEnds, c, r, cw, ch, origin, edgeClass, plan2.groups, { ...ro, hubOf: plan2.hubOf, ports: plan2 })
+      if (lr2.fallbacks + lr2.exceptions >= lr.fallbacks + lr.exceptions) break
+      plan = plan2; lr = lr2
+    }
+    return { ...lr, groups: plan.groups, hubOf: plan.hubOf }
+  }
 
   // The pitch input positions are snapped at. Normally the base pitch; when the positioned nodes
   // already sit on a coarser uniform grid (this engine's own output after the channel router
@@ -314,7 +346,7 @@ function runOrthogonalLayout(
   let sx: Axis = uniformAxis(latticeFirst ? cw : inferredW)
   let sy: Axis = uniformAxis(latticeFirst ? ch : inferredH)
 
-  type Cold = { col: Int32Array; row: Int32Array; components: number; isolates: number; kind: Placement['kind']; routed: { points: Point[][]; fallbacks: number } | null }
+  type Cold = { col: Int32Array; row: Int32Array; components: number; isolates: number; kind: Placement['kind']; routed: LatticeRouted | null }
   let cold = null as Cold | null
   // Read through a call: TypeScript does not see the closure below assign it.
   const coldNow = (): Cold | null => cold
@@ -331,40 +363,40 @@ function runOrthogonalLayout(
   const coldPlacement = () => {
     if (cold) return cold
     const st = placeComponents(n, adj, componentGap, sweeps, forest, index, pageOf, sorted, viewWrap, refine ? { cw, ch, pairCount } : null)
-    // The layered placement is routed first (lattice router, base pitch, unpinned). Refinement
-    // exists to fix a drawing that breaks one of the vision's bars (items 2-3, drawingStats): a
-    // layered drawing that breaks none is kept as it is, and so is one the lattice cannot route
-    // cleanly (a hub over the lattice's port capacity: every candidate falls back there too).
-    // Otherwise the refined candidates, cheapest proxy score first, are routed the same way. A
+    // The layered placement is routed first (lattice router, base pitch, unpinned). A layered drawing
+    // the lattice cannot route cleanly is kept as it is (a hub over the lattice's port capacity: every
+    // candidate falls back there too). Otherwise the refined candidates, cheapest proxy score first, are
+    // routed the same way, whether or not the layered drawing breaks a vision bar (#587: with ports
+    // planned before routing, layered drawings pass the bars more often while a refined placement still
+    // draws them with far fewer bends; Austin, 2026-12-14: "always try refinement for now", provisional). A
     // candidate with a fallback is out; of the rest the one breaking fewest bars wins, then the
     // lowest drawingScore, provided it is no worse than the layered drawing on max bends and
     // crossings; the layered placement on a tie.
     // The layered drawing is routed in full (fallbacks included): when it is kept, the routing
-    // below reuses it, so a graph the lattice cannot route pays for one lattice attempt, as before.
+    // below reuses it, so a graph the lattice cannot route pays for one lattice attempt (with its bus
+    // re-plans, up to three routings).
     const routeTrial = (p: Placement, stopOnFallback: boolean) => {
       const center = sorted.map((_, i) => ({ x: p.col[i] * cw, y: p.row[i] * ch }))
-      return routeAll(sorted, center, edgeEnds, p.col, p.row, cw, ch, { x: 0, y: 0 }, edgeClass, edges.map(() => undefined), { clearance, laneSpacing, lanes, bendPenalty, crossingPenalty, stopOnFallback, capBends: true })
+      return latticeRoute(center, p.col, p.row, { x: 0, y: 0 }, edges.map(() => undefined), { clearance, laneSpacing, lanes, bendPenalty, crossingPenalty, stopOnFallback, capBends: true })
     }
     const layered = st.placements[0]
-    let pick: { p: Placement; routed: { points: Point[][]; fallbacks: number } | null; score: number; over: number } = { p: layered, routed: null, score: Infinity, over: Infinity }
+    let pick: { p: Placement; routed: LatticeRouted | null; score: number; over: number } = { p: layered, routed: null, score: Infinity, over: Infinity }
     if (st.refineVariants) {
       const lr0 = routeTrial(layered, false)
       pick.routed = lr0
-      if (lr0.fallbacks === 0) {
+      if (lr0.fallbacks + lr0.exceptions === 0) {
         const s0 = drawingStats(lr0.points, edgeEnds, layered.col, layered.row, cw, ch)
         pick = { p: layered, routed: lr0, score: s0.score, over: s0.barsBroken }
-        if (s0.barsBroken > 0) {
-          for (const p of st.refineVariants()) {
-            const lr = routeTrial(p, true)
-            if (lr.fallbacks > 0) continue
-            const s = drawingStats(lr.points, edgeEnds, p.col, p.row, cw, ch)
-            if (s.maxBends > s0.maxBends && s0.maxBends <= MAX_BENDS_BAR) continue
-            if (s.crossings > s0.crossings && s0.crossings <= crossingBar(s0.drawn)) continue
-            if (s.barsBroken < pick.over || (s.barsBroken === pick.over && s.score < pick.score - 1e-9)) pick = { p, routed: lr, score: s.score, over: s.barsBroken }
-            // Cheapest proxy first: the first candidate that breaks no bar is taken (review of prototype 2:
-            // each further trial is a full lattice routing, and the later ones rarely win).
-            if (pick.over === 0 && pick.p !== layered) break
-          }
+        for (const p of st.refineVariants()) {
+          const lr = routeTrial(p, true)
+          if (lr.fallbacks + lr.exceptions > 0) continue
+          const s = drawingStats(lr.points, edgeEnds, p.col, p.row, cw, ch)
+          if (s.maxBends > s0.maxBends && s0.maxBends <= MAX_BENDS_BAR) continue
+          if (s.crossings > s0.crossings && s0.crossings <= crossingBar(s0.drawn)) continue
+          if (s.barsBroken < pick.over || (s.barsBroken === pick.over && s.score < pick.score - 1e-9)) pick = { p, routed: lr, score: s.score, over: s.barsBroken }
+          // Cheapest proxy first: the first candidate that breaks no bar is taken (review of prototype 2:
+          // each further trial is a full lattice routing, and the later ones rarely win).
+          if (pick.over === 0 && pick.p !== layered) break
         }
       }
     }
@@ -535,7 +567,7 @@ function runOrthogonalLayout(
   let anchorGrid: AnchorGridKind | undefined = decision.anchorGrid
   let rectSnap = false
   if (decision.grid) { sx = decision.grid.x; sy = decision.grid.y; rectSnap = true }
-  type Routed = { pitch: { w: number; h: number }; origin: Point; positions: Map<string, Point>; points: Point[][]; fallbacks: number; router: 'lattice' | 'channel'; groups?: Array<number | undefined> | null; hubOf?: ReadonlyMap<number, number> | null; lines?: { x: number[]; y: number[] } }
+  type Routed = { pitch: { w: number; h: number }; origin: Point; positions: Map<string, Point>; points: Point[][]; fallbacks: number; exceptions?: number; offPlan?: number; router: 'lattice' | 'channel'; groups?: Array<number | undefined> | null; hubOf?: ReadonlyMap<number, number> | null; lines?: { x: number[]; y: number[] } }
   let result: Routed | null = null
   let held = firstPin
   // Snap rounds. Anchored input on a rectilinear grid (decided above) is drawn on the cells it snaps
@@ -602,29 +634,14 @@ function runOrthogonalLayout(
       const coldRouted = coldNow()?.routed
       const reuse = !sketch && firstPin < 0 && round === 0 && coldRouted && !options.busTreeEdges ? coldRouted : null
       const routerOptions = { clearance, laneSpacing, lanes, bendPenalty, crossingPenalty, capBends: refine }
-      let lr = reuse ?? routeAll(sorted, center, edgeEnds, col, row, cw, ch, origin, edgeClass, groups, routerOptions)
-      // Hub buses: a node side with more edge ends than it keeps separate ports (orthogonalBus.ts) is
-      // routed again with those edges declared one group, ending on one shared port. Kept only when
-      // the lattice still routes every edge and the drawing is no worse; a drawing no side of which crowds is not routed again.
-      let hubGroups: Array<number | undefined> | null = null
-      let hubOf: ReadonlyMap<number, number> | null = null
-      if (options.hubBuses !== false && lr.fallbacks === 0) {
-        const boxes = sorted.map((nd, i) => ({ x: center[i].x, y: center[i].y, hw: nd.width / 2, hh: nd.height / 2 }))
-        const hubs = declareHubBuses(lr.points, edgeEnds, boxes, groups, undefined, slotClass)
-        if (hubs) {
-          const again = routeAll(sorted, center, edgeEnds, col, row, cw, ch, origin, edgeClass, hubs.groups, { ...routerOptions, hubOf: hubs.hubOf })
-          // ... and only when it draws no worse: a trunk that adds crossings (or breaks a bar the
-          // first routing met) trades a crowded port for a tangled drawing, so that drawing stays.
-          if (again.fallbacks === 0) {
-            const before = drawingStats(lr.points, edgeEnds, col, row, cw, ch)
-            const after = drawingStats(again.points, edgeEnds, col, row, cw, ch)
-            if (after.crossings <= before.crossings && after.barsBroken <= before.barsBroken) { lr = again; hubGroups = hubs.groups; hubOf = hubs.hubOf }
-          }
-        }
-      }
-      lattice = { pitch: { w: cw, h: ch }, origin, positions, points: lr.points, fallbacks: lr.fallbacks, router: 'lattice' as const, groups: hubGroups, hubOf }
+      // Ports, buses and routes from one plan (#587): the hub buses a crowded side needs are declared
+      // before routing, not inferred from a first drawing and routed again.
+      const lr = reuse ?? latticeRoute(center, col, row, origin, groups, routerOptions)
+      lattice = { pitch: { w: cw, h: ch }, origin, positions, points: lr.points, fallbacks: lr.fallbacks, exceptions: lr.exceptions, offPlan: lr.offPlan, router: 'lattice' as const, groups: lr.groups, hubOf: lr.hubOf }
     }
-    if (lattice && lattice.fallbacks === 0) { result = lattice; break }
+    // An edge drawn off its planned ports (an exception) counts as a fallback here: the channel router is
+    // tried, and the lattice drawing kept only when the channel's is no better (#587 review 2).
+    if (lattice && lattice.fallbacks + (lattice.exceptions ?? 0) === 0) { result = lattice; break }
     if (lattice && onLattice && round === 0) {
       const cg = coldGrid()
       if (anchorSnap.onAxes(cg, anchors)) { latticeTried = lattice; sx = cg.x; sy = cg.y; rectSnap = true; anchorGrid = 'cold'; continue }
@@ -659,7 +676,7 @@ function runOrthogonalLayout(
     const lines = { x: grid.x.at.map(v => v + o2.x), y: grid.y.at.map(v => v + o2.y) }
     const channel: Routed = { pitch: { w: cw, h: ch }, origin: o2, positions, points, fallbacks: unrouted(routing), router: 'channel', lines, groups: channelGroups, hubOf: channelHubOf }
     const lat = lattice ?? latticeTried
-    result = lat && keepLattice(lat.fallbacks, channel.fallbacks, routing.failed.length) ? lat : channel
+    result = lat && keepLattice(lat.fallbacks + (lat.exceptions ?? 0), channel.fallbacks, routing.failed.length) ? lat : channel
     if (result.router === 'lattice' || !anchored || round === MAX_SNAP_ROUNDS - 1) break
     // Rectilinear (anchored input on the cold grid or its own): drawn. The cells it snapped to are
     // the cells it keeps, and the grid holds them: the held pin's cell exactly, and another only
@@ -703,8 +720,6 @@ function runOrthogonalLayout(
       // Each hub bus draws as packed side-by-side leads, each ending on the hub, not one collapsed trunk (#546).
       if (result.hubOf) points = busLeads(points, groups, result.hubOf, boxes, edgeEnds)
     }
-    // Every node side's ends laid out by one rule, inbound and outbound together (#550).
-    if (options.sidePorts !== false) points = sidePorts(points, edgeEnds, boxes, groups, { clearance })
   }
   const routes = { points, fallbacks: result.fallbacks }
   // The grid lines every anchor sits on: the lattice's uniform pitch, or the channel router's rectilinear grid.
@@ -732,6 +747,7 @@ function runOrthogonalLayout(
       components: components + (isolates ? 1 : 0), rows, cols,
       fallbackRoutes: routes.fallbacks, droppedEdges: dropped,
       sketch, pinnedNodes: pinned.filter(Boolean).length, busEdges: groups.filter(g => g !== undefined).length, router: result.router,
+      ...(result.router === 'lattice' ? { portExceptions: (result.exceptions ?? 0) + (result.offPlan ?? 0) } : {}),
       ...(anchorGrid && (firstPin >= 0 || sketch) ? { anchorGrid } : {}), ...(held >= 0 ? { heldPin: sorted[held].id } : {}),
     },
   }
@@ -1327,7 +1343,7 @@ function spacedPlacement(desired: number[], widths?: number[]): number[] {
 
 // ─── routing ──────────────────────────────────────────────────────────────────
 
-interface RouterOptions { clearance: number; laneSpacing: number; lanes: number; bendPenalty: number; crossingPenalty: number; stopOnFallback?: boolean; capBends?: boolean; hubOf?: ReadonlyMap<number, number> }
+interface RouterOptions { clearance: number; laneSpacing: number; lanes: number; bendPenalty: number; crossingPenalty: number; stopOnFallback?: boolean; capBends?: boolean; hubOf?: ReadonlyMap<number, number>; ports?: PortPlan }
 
 interface Box { x: number; y: number; hw: number; hh: number }
 
@@ -1343,10 +1359,10 @@ function routeAll(
   edgeClass: number[],
   groups: Array<number | undefined>,
   o: RouterOptions,
-): { points: Point[][]; fallbacks: number } {
+): { points: Point[][]; fallbacks: number; exceptions: number; offPlan?: number; unreached: number[] } {
   const n = nodes.length
   const points: Point[][] = edgeEnds.map(() => [])
-  if (n === 0) return { points, fallbacks: 0 }
+  if (n === 0) return { points, fallbacks: 0, exceptions: 0, unreached: [] }
   const boxes: Box[] = nodes.map((nd, i) => ({ x: center[i].x, y: center[i].y, hw: nd.width / 2, hh: nd.height / 2 }))
   const inflated: Box[] = boxes.map(b => ({ x: b.x, y: b.y, hw: b.hw + o.clearance, hh: b.hh + o.clearance }))
 
@@ -1369,6 +1385,14 @@ function routeAll(
   for (let r = minRow - 1; r <= maxRow; r++) for (const off of laneOffsets) ysSet.add(origin.y + r * ch + ch / 2 + off)
   for (let c = minCol; c <= maxCol; c++) for (const off of portX) xsSet.add(origin.x + c * cw + off)
   for (let r = minRow; r <= maxRow; r++) for (const off of portY) ysSet.add(origin.y + r * ch + off)
+  // The planned ports' own lines (#587): each end's port is a lattice line through its node.
+  if (o.ports) o.ports.ports.forEach((pp, ei) => {
+    if (!pp) return
+    pp.forEach((p, k) => {
+      const b = boxes[edgeEnds[ei]![k]]
+      if (p.side === 1 || p.side === 3) xsSet.add(b.x + p.offset); else ysSet.add(b.y + p.offset)
+    })
+  })
   const xs = [...xsSet].sort((a, b) => a - b)
   const ys = [...ysSet].sort((a, b) => a - b)
   const xIndex = new Map(xs.map((v, i) => [v, i]))
@@ -1424,6 +1448,57 @@ function routeAll(
     return out
   })
 
+  // The planned ports (#587) as slots: one per end, one per bus at its hub (the members share it).
+  const slotAt = (i: number, side: 0 | 1 | 2 | 3, off: number): Slot => {
+    const b = boxes[i], ib = inflated[i]
+    if (side === 1 || side === 3) {
+      const x = b.x + off, ix = xIndex.get(x)!
+      const y = side === 3 ? ys[upperBound(ys, ib.y - ib.hh) - 1] : ys[lowerBound(ys, ib.y + ib.hh)]
+      return { side, port: { x, y: side === 3 ? b.y - b.hh : b.y + b.hh }, vertex: vid(ix, yIndex.get(y)!), used: false }
+    }
+    const y = b.y + off, iy = yIndex.get(y)!
+    const x = side === 2 ? xs[upperBound(xs, ib.x - ib.hw) - 1] : xs[lowerBound(xs, ib.x + ib.hw)]
+    return { side, port: { x: side === 2 ? b.x - b.hw : b.x + b.hw, y }, vertex: vid(xIndex.get(x)!, iy), used: false }
+  }
+  const planned: Array<[Slot, Slot] | null> = edgeEnds.map(() => null)
+  if (o.ports) {
+    const shared = new Map<number, Slot>()
+    o.ports.ports.forEach((pp, ei) => {
+      if (!pp || !edgeEnds[ei]) return
+      const [s, t] = edgeEnds[ei]!
+      const g = groups[ei]
+      const hub = g === undefined ? -1 : (o.hubOf?.get(g) ?? s)
+      const one = (k: 0 | 1, node: number) => {
+        if (g === undefined || hub !== node) return slotAt(node, pp[k].side, pp[k].offset)
+        return shared.get(g) ?? shared.set(g, slotAt(node, pp[k].side, pp[k].offset)).get(g)!
+      }
+      planned[ei] = [one(0, s), one(1, t)]
+    })
+  }
+  // Each planned port's stub vertex is its edge's (its bus's, for a shared port): no other route passes
+  // through it, so no route runs across a port it does not own or takes a later edge's way in (#587).
+  // Another route may still pass straight through it along the lane, across the stub (a crossing, costed
+  // as one); it may not turn there or run in along the stub (#587 review 2: a lane cut at every port).
+  const reserved = new Int32Array(W * H).fill(-1)
+  const reservedAcross = new Uint8Array(W * H) // 1: the stub is vertical, a pass runs horizontally; 0: vertically
+  planned.forEach((pl, ei) => {
+    if (pl) for (const sl of pl) if (reserved[sl.vertex] < 0) { reserved[sl.vertex] = tokenOf(ei); reservedAcross[sl.vertex] = sl.side === 1 || sl.side === 3 ? 1 : 0 }
+  })
+  // An edge with no route from its planned ports is routed from any free port instead: the plan's
+  // exception, counted, never the whole drawing's fallback (#587 review). Its reservations are released.
+  const freed = new Uint8Array(edgeEnds.length)
+  let exceptions = 0, offPlan = 0
+  const unreached: number[] = [] // edges with no route from their planned ports
+  const free = (ei: number) => {
+    freed[ei] = 1
+    exceptions++
+    const [s, t] = edgeEnds[ei]!, g = groups[ei], hub = hubEnd(ei)
+    planned[ei]!.forEach((sl, k) => {
+      if (g !== undefined && hub === (k === 0 ? s : t)) return
+      if (reserved[sl.vertex] === tokenOf(ei)) reserved[sl.vertex] = -1
+    })
+  }
+
   // Route order: structural edges, then relational, then navigation routes; longest Manhattan
   // distance first within a class, ties by edge index. Bus members route right after their first.
   const order = edgeEnds.map((e, i) => ({ i, cls: edgeClass[i], d: e ? Math.abs(center[e[0]].x - center[e[1]].x) + Math.abs(center[e[0]].y - center[e[1]].y) : -1 }))
@@ -1435,9 +1510,11 @@ function routeAll(
   const heap = new MinHeap()
   // Per-search state, reset by generation stamp instead of clearing the whole lattice per edge.
   // The arrays live for one routeAll call, so `gen` counts its searches and never nears 2^32.
-  const gScore = new Float64Array(W * H * 4)
-  const cameFrom = new Int32Array(W * H * 4)
-  const seenGen = new Uint32Array(W * H * 4), closedGen = new Uint32Array(W * H * 4)
+  // One more state past the lattice's: the goal, reached from the target's stub vertex (#587).
+  const GOAL = W * H * 4
+  const gScore = new Float64Array(GOAL + 1)
+  const cameFrom = new Int32Array(GOAL + 1)
+  const seenGen = new Uint32Array(GOAL + 1), closedGen = new Uint32Array(GOAL + 1)
   let gen = 0
   const gOf = (st: number) => (seenGen[st] === gen ? gScore[st] : Infinity)
   // What each routed edge occupies, so it can be ripped up and re-routed.
@@ -1473,16 +1550,24 @@ function routeAll(
     else if (sign > 0) c.endSlot.used = true
   }
 
+  // A bus's port is its planned one (#587 review): a member freed before any other is routed still ends on it.
   const busSlot = new Map<number, Slot>()
+  planned.forEach((pl, ei) => {
+    const g = groups[ei]
+    if (pl && g !== undefined && !busSlot.has(g)) busSlot.set(g, hubEnd(ei) === edgeEnds[ei]![1] ? pl[1] : pl[0])
+  })
   const routeOne = (ei: number): Commit | null => {
     const [s, t] = edgeEnds[ei]!
     const g = groups[ei]
     const shared = g !== undefined ? busSlot.get(g) : undefined
     const hub = hubEnd(ei)
-    const sSlots = shared && hub === s ? [shared] : slotsOf[s].filter(sl => !sl.used)
-    const tSlots = shared && hub === t ? [shared] : slotsOf[t].filter(sl => !sl.used)
-    const declared = g !== undefined && o.hubOf?.has(g) === true
+    // A planned edge leaves and enters by its own ports only: the router never moves an end (#587).
+    const plan = freed[ei] ? null : planned[ei]
     const myToken = tokenOf(ei)
+    const open = (sl: Slot) => !sl.used && (reserved[sl.vertex] < 0 || reserved[sl.vertex] === myToken)
+    const sSlots = plan ? [plan[0]] : shared && hub === s ? [shared] : slotsOf[s].filter(open)
+    const tSlots = plan ? [plan[1]] : shared && hub === t ? [shared] : slotsOf[t].filter(open)
+    const declared = g !== undefined && o.hubOf?.has(g) === true
     const crossingPenalty = edgeClass[ei] === 2 ? 2 * o.crossingPenalty : o.crossingPenalty
     const targetByVertex = new Map<number, Slot>()
     for (const sl of tSlots) targetByVertex.set(sl.vertex, sl)
@@ -1503,21 +1588,34 @@ function routeAll(
       const state = heap.pop()
       if (closedGen[state] === gen) continue
       closedGen[state] = gen
+      if (state === GOAL) { goal = cameFrom[GOAL]; break }
       const v = Math.floor(state / 4), dir = state % 4
       const tslot = targetByVertex.get(v)
-      // Arriving at a target stub vertex heading toward the box (the stub direction is the side's inward normal).
-      if (tslot && dir === ((tslot.side + 2) % 4)) { goal = state; break }
+      // At a target stub vertex: the stub runs in along the side's inward normal, so arriving any other way
+      // turns there (one bend). Arriving straight in is free. A planned port is reached either way, rather
+      // than by overshooting the lane and coming back in straight (#587).
+      if (tslot) {
+        const inward = (tslot.side + 2) % 4
+        const gGoal = gScore[state] + (dir === inward ? 0 : o.bendPenalty * bendScale)
+        if (dir !== tslot.side && gGoal < gOf(GOAL)) { gScore[GOAL] = gGoal; seenGen[GOAL] = gen; cameFrom[GOAL] = state; heap.push(gGoal, gGoal, GOAL) }
+      }
       const ix = v % W, iy = Math.floor(v / W)
+      const passing = reserved[v] >= 0 && reserved[v] !== myToken && !targetByVertex.has(v) && cameFrom[state] !== -1
       for (let nd = 0; nd < 4; nd++) {
         if (nd === (dir + 2) % 4) continue // no U-turns
+        if (passing && nd !== dir) continue // straight through another edge's stub vertex
         const nix = ix + DIRS[nd].dx, niy = iy + DIRS[nd].dy
         if (nix < 0 || niy < 0 || nix >= W || niy >= H) continue
         const segKey = nd === 0 ? vid(ix, iy) : nd === 2 ? vid(nix, iy) : nd === 1 ? vid(ix, iy) : vid(ix, niy)
         const horizontal = nd === 0 || nd === 2
         const used = horizontal ? hUsed[segKey] : vUsed[segKey]
         if ((horizontal ? hBlocked[segKey] : vBlocked[segKey]) || (used >= 0 && used !== myToken)) continue
+        const nv = vid(nix, niy)
+        const across = reserved[nv] >= 0 && reserved[nv] !== myToken && !targetByVertex.has(nv)
+        if (across && horizontal !== (reservedAcross[nv] === 1)) continue
         const straight = nd === dir
         let cost = horizontal ? Math.abs(xs[nix] - xs[ix]) : Math.abs(ys[niy] - ys[iy])
+        if (across) cost += crossingPenalty
         // A declared bus is one trunk: following a segment its group already draws is cheap, so the
         // members merge into it instead of running beside it on a lane of their own.
         if (declared && used === myToken) cost *= 0.25
@@ -1526,7 +1624,6 @@ function routeAll(
         if (straight && (horizontal ? throughV[v] : throughH[v])) cost += crossingPenalty
         // Turning on a vertex with through-traffic makes a T-junction; cheap but not free.
         if (!straight && (throughV[v] || throughH[v])) cost += o.bendPenalty / 2
-        const nv = vid(nix, niy)
         const ns = nv * 4 + nd
         const g = gScore[state] + cost
         if (g < gOf(ns)) { gScore[ns] = g; seenGen[ns] = gen; cameFrom[ns] = state; heap.push(g + heuristic(nv), g, ns) }
@@ -1547,11 +1644,20 @@ function routeAll(
   }
 
   for (const { i: ei } of order) {
-    const c = routeOne(ei)
+    let c = routeOne(ei)
+    if (!c && planned[ei] && !freed[ei]) {
+      // A refined trial is abandoned on its first exception, as on a fallback.
+      unreached.push(ei)
+      if (o.stopOnFallback) return { points, fallbacks: fallbacks + 1, exceptions: exceptions + 1, unreached }
+      free(ei)
+      c = routeOne(ei)
+    }
     if (!c) {
       fallbacks++
+      // Freed and still unrouted: one edge, counted as the fallback it is drawn as, not also as an exception.
+      if (freed[ei]) exceptions--
       // A trial that is abandoned on its first fallback (a refined placement) needs no more routes.
-      if (o.stopOnFallback) return { points, fallbacks }
+      if (o.stopOnFallback) return { points, fallbacks, exceptions, unreached }
       const [s, t] = edgeEnds[ei]!; points[ei] = fallbackRoute(boxes[s], boxes[t]); continue
     }
     commits[ei] = c
@@ -1595,7 +1701,17 @@ function routeAll(
     if (!o.capBends || !c || groups[ei] !== undefined || pathOf(c).length - 2 <= 4) continue
     applyUsage(ei, c, -1)
     bendScale = 4
-    const alt = routeOne(ei)
+    let alt = routeOne(ei)
+    // Still over the bar from its planned ports (a detour whose gap is full): from any free port instead,
+    // kept only within the bar, and counted as the plan's exception (`offPlan`, not a routing failure).
+    if ((!alt || pathOf(alt).length - 2 > 4) && planned[ei] && !freed[ei]) {
+      const held = planned[ei]!.map(sl => reserved[sl.vertex])
+      free(ei)
+      exceptions--
+      const off = routeOne(ei)
+      if (off && pathOf(off).length - 2 <= 4) { alt = off; offPlan++ }
+      else { freed[ei] = 0; planned[ei]!.forEach((sl, k) => { reserved[sl.vertex] = held[k] }) }
+    }
     bendScale = 1
     if (alt && pathOf(alt).length - 2 <= 4) { commits[ei] = alt; applyUsage(ei, alt, 1) }
     else applyUsage(ei, c, 1)
@@ -1604,7 +1720,7 @@ function routeAll(
 
   // Dropped edges (self-loops, unknown endpoints) get a degenerate but finite two-point route.
   edgeEnds.forEach((e, i) => { if (!e) points[i] = [{ x: 0, y: 0 }, { x: 0, y: 0 }] })
-  return { points, fallbacks }
+  return { points, fallbacks, exceptions, offPlan, unreached }
 }
 
 function fallbackRoute(a: Box, b: Box): Point[] {

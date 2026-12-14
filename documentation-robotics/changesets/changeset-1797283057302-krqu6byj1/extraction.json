@@ -1,0 +1,339 @@
+{
+  "version": 1,
+  "changesetId": "changeset-1797283057302-krqu6byj1",
+  "changesetName": "extract-587-lattice-as-built",
+  "gitHead": "13c2ccc398166309fc04b984309c78be4efad40a",
+  "since": "0ac601b",
+  "layers": null,
+  "writtenAt": "2026-12-14T21:21:58.202Z",
+  "staged": [
+    {
+      "id": "testing.testcasesketch.bus-leads-546-draws-a-real-hub-bus-as-packed-non-crossing-leads-that-each-end-on-the-hub",
+      "file": "src/utils/__tests__/orthogonalBus.test.ts",
+      "symbol": "busLeads (#546) > draws a real hub bus as packed, non-crossing leads that each end on the hub",
+      "name": "busLeads (#546) > draws a real hub bus as packed, non-crossing leads that each end on the hub",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.orthogonal-layout-grid-refinement-bounds-review-of-prototype-1-keeps-a-whole-layouts-refinement-535d612f",
+      "file": "src/utils/__tests__/orthogonalLayout.test.ts",
+      "symbol": "orthogonalLayout grid refinement bounds (review of prototype 1) > keeps a whole layout's refinement work within its per-layout budget (4 x WORK_LIMIT)",
+      "name": "orthogonalLayout grid refinement bounds (review of prototype 1) > keeps a whole layout's refinement work within its per-layout budget (4 x WORK_LIMIT)",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.orthogonal-layout-grid-refinement-bounds-review-of-prototype-1-leaves-a-150-node-chain-on-its-78eb9929",
+      "file": "src/utils/__tests__/orthogonalLayout.test.ts",
+      "symbol": "orthogonalLayout grid refinement bounds (review of prototype 1) > leaves a 150-node chain on its layered placement: no refined candidate draws it better",
+      "name": "orthogonalLayout grid refinement bounds (review of prototype 1) > leaves a 150-node chain on its layered placement: no refined candidate draws it better",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.orthogonal-layout-grid-refinement-bounds-review-of-prototype-1-refines-a-drawing-that-breaks-no-bar-26cf29e1",
+      "file": "src/utils/__tests__/orthogonalLayout.test.ts",
+      "symbol": "orthogonalLayout grid refinement bounds (review of prototype 1) > refines a drawing that breaks no bar too, keeping a refined one only when it is no worse (the exemplar's hub with parallel edges)",
+      "name": "orthogonalLayout grid refinement bounds (review of prototype 1) > refines a drawing that breaks no bar too, keeping a refined one only when it is no worse (the exemplar's hub with parallel edges)",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.orthogonal-layout-grid-refinement-bounds-review-of-prototype-1-reproduces-the-base-placement-440408d9",
+      "file": "src/utils/__tests__/orthogonalLayout.test.ts",
+      "symbol": "orthogonalLayout grid refinement bounds (review of prototype 1) > reproduces the base placement exactly with refine: false on a graph of two components",
+      "name": "orthogonalLayout grid refinement bounds (review of prototype 1) > reproduces the base placement exactly with refine: false on a graph of two components",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.orthogonal-layout-hub-buses-443-declares-one-group-for-the-edges-ending-on-a-crowded-side-and-ends-48106222",
+      "file": "src/utils/__tests__/orthogonalLayout.test.ts",
+      "symbol": "orthogonalLayout hub buses (#443) > declares one group for the edges ending on a crowded side and ends them side by side on it",
+      "name": "orthogonalLayout hub buses (#443) > declares one group for the edges ending on a crowded side and ends them side by side on it",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.orthogonal-layout-hub-buses-443-never-adds-crossings-over-the-drawing-without-hub-buses",
+      "file": "src/utils/__tests__/orthogonalLayout.test.ts",
+      "symbol": "orthogonalLayout hub buses (#443) > never adds crossings over the drawing without hub buses",
+      "name": "orthogonalLayout hub buses (#443) > never adds crossings over the drawing without hub buses",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.orthogonal-layout-hub-buses-443-starts-an-outgoing-hubs-bus-side-by-side-too",
+      "file": "src/utils/__tests__/orthogonalLayout.test.ts",
+      "symbol": "orthogonalLayout hub buses (#443) > starts an outgoing hub's bus side by side too",
+      "name": "orthogonalLayout hub buses (#443) > starts an outgoing hub's bus side by side too",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.orthogonal-layout-pinned-re-layout-on-its-own-output-588-holds-every-other-pin-when-the-root-of-the-e500a48a",
+      "file": "src/utils/__tests__/orthogonalLayout.test.ts",
+      "symbol": "orthogonalLayout pinned re-layout on its own output (#588) > holds every other pin when the root of the lattice-drawn row of hubs is dragged",
+      "name": "orthogonalLayout pinned re-layout on its own output (#588) > holds every other pin when the root of the lattice-drawn row of hubs is dragged",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.orthogonal-layout-pinned-re-layout-on-its-own-output-588-keeps-every-node-of-a-star-pinned-at-its-33abd8be",
+      "file": "src/utils/__tests__/orthogonalLayout.test.ts",
+      "symbol": "orthogonalLayout pinned re-layout on its own output (#588) > keeps every node of a star pinned at its own output",
+      "name": "orthogonalLayout pinned re-layout on its own output (#588) > keeps every node of a star pinned at its own output",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.orthogonal-layout-refined-golden-output-keeps-the-refined-layout-of-a-hub-with-leaves-and-cycles",
+      "file": "src/utils/__tests__/orthogonalLayout.test.ts",
+      "symbol": "orthogonalLayout refined golden output > keeps the refined layout of a hub with leaves and cycles",
+      "name": "orthogonalLayout refined golden output > keeps the refined layout of a hub with leaves and cycles",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.orthogonal-layout-refined-golden-output-keeps-the-refined-tree-layout",
+      "file": "src/utils/__tests__/orthogonalLayout.test.ts",
+      "symbol": "orthogonalLayout refined golden output > keeps the refined tree layout",
+      "name": "orthogonalLayout refined golden output > keeps the refined tree layout",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.orthogonal-layout-routes-from-the-planned-ports-587-ends-every-lattice-route-on-its-nodes-side-no-a3db5ce1",
+      "file": "src/utils/__tests__/orthogonalPorts.test.ts",
+      "symbol": "orthogonalLayout routes from the planned ports (#587) > ends every lattice route on its node's side, no two ends of different buses closer than 8 px (${g.name})",
+      "name": "orthogonalLayout routes from the planned ports (#587) > ends every lattice route on its node's side, no two ends of different buses closer than 8 px (${g.name})",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.plan-ports-587-buses-buses-a-side-only-when-its-node-cannot-hold-its-ends-one-port-per-side-f1050a0d",
+      "file": "src/utils/__tests__/orthogonalPorts.test.ts",
+      "symbol": "planPorts (#587) buses > buses a side only when its node cannot hold its ends: one port per side, direction and class",
+      "name": "planPorts (#587) buses > buses a side only when its node cannot hold its ends: one port per side, direction and class",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.plan-ports-587-buses-buses-the-sides-holding-ends-the-router-could-not-reach-bus-ends-one-port-per-9f642a94",
+      "file": "src/utils/__tests__/orthogonalPorts.test.ts",
+      "symbol": "planPorts (#587) buses > buses the sides holding ends the router could not reach (busEnds), one port per direction and class",
+      "name": "planPorts (#587) buses > buses the sides holding ends the router could not reach (busEnds), one port per direction and class",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.plan-ports-587-buses-declares-no-bus-on-a-side-that-holds-its-ends-554-classes-kept-apart",
+      "file": "src/utils/__tests__/orthogonalPorts.test.ts",
+      "symbol": "planPorts (#587) buses > declares no bus on a side that holds its ends (#554 classes kept apart)",
+      "name": "planPorts (#587) buses > declares no bus on a side that holds its ends (#554 classes kept apart)",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.plan-ports-587-buses-declares-no-bus-with-buses-false-counting-what-the-full-hub-cannot-hold-instead",
+      "file": "src/utils/__tests__/orthogonalPorts.test.ts",
+      "symbol": "planPorts (#587) buses > declares no bus with buses: false, counting what the full hub cannot hold instead",
+      "name": "planPorts (#587) buses > declares no bus with buses: false, counting what the full hub cannot hold instead",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.plan-ports-587-invariants-holds-on-trials-random-graphs-at-w-x-h",
+      "file": "src/utils/__tests__/orthogonalPorts.test.ts",
+      "symbol": "planPorts (#587) invariants > holds on ${trials} random graphs at ${w} x ${h}",
+      "name": "planPorts (#587) invariants > holds on ${trials} random graphs at ${w} x ${h}",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.plan-ports-587-order-and-spacing-is-deterministic",
+      "file": "src/utils/__tests__/orthogonalPorts.test.ts",
+      "symbol": "planPorts (#587) order and spacing > is deterministic",
+      "name": "planPorts (#587) order and spacing > is deterministic",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.plan-ports-587-order-and-spacing-orders-leads-turning-both-ways-those-turning-left-first-then-those-bdbff855",
+      "file": "src/utils/__tests__/orthogonalPorts.test.ts",
+      "symbol": "planPorts (#587) order and spacing > orders leads turning both ways: those turning left first, then those turning right",
+      "name": "planPorts (#587) order and spacing > orders leads turning both ways: those turning left first, then those turning right",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.plan-ports-587-order-and-spacing-sends-the-outermost-unit-round-the-corner-when-a-side-has-more-69632fe0",
+      "file": "src/utils/__tests__/orthogonalPorts.test.ts",
+      "symbol": "planPorts (#587) order and spacing > sends the outermost unit round the corner when a side has more units than lines",
+      "name": "planPorts (#587) order and spacing > sends the outermost unit round the corner when a side has more units than lines",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.plan-ports-587-order-and-spacing-spaces-a-side-16-px-apart-around-its-middle-the-lead-that-turns-0d3be68a",
+      "file": "src/utils/__tests__/orthogonalPorts.test.ts",
+      "symbol": "planPorts (#587) order and spacing > spaces a side 16 px apart around its middle, the lead that turns nearest outermost",
+      "name": "planPorts (#587) order and spacing > spaces a side 16 px apart around its middle, the lead that turns nearest outermost",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.plan-ports-587-order-and-spacing-steps-down-to-8-px-when-16-does-not-fit-on-the-sides-8-px-lines-fee348b1",
+      "file": "src/utils/__tests__/orthogonalPorts.test.ts",
+      "symbol": "planPorts (#587) order and spacing > steps down to 8 px when 16 does not fit, on the side’s 8 px lines, ends distinct",
+      "name": "planPorts (#587) order and spacing > steps down to 8 px when 16 does not fit, on the side’s 8 px lines, ends distinct",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.plan-ports-587-sides-draws-a-detour-through-a-gap-its-legs-reach-without-passing-a-node",
+      "file": "src/utils/__tests__/orthogonalPorts.test.ts",
+      "symbol": "planPorts (#587) sides > draws a detour through a gap its legs reach without passing a node",
+      "name": "planPorts (#587) sides > draws a detour through a gap its legs reach without passing a node",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.plan-ports-587-sides-draws-a-diagonal-edge-as-an-l-out-of-the-source-toward-the-target-row-into-the-448adbb8",
+      "file": "src/utils/__tests__/orthogonalPorts.test.ts",
+      "symbol": "planPorts (#587) sides > draws a diagonal edge as an L: out of the source toward the target row, into the target side facing it",
+      "name": "planPorts (#587) sides > draws a diagonal edge as an L: out of the source toward the target row, into the target side facing it",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.plan-ports-587-sides-nests-two-us-over-a-row-instead-of-crossing-them-or-puts-one-under",
+      "file": "src/utils/__tests__/orthogonalPorts.test.ts",
+      "symbol": "planPorts (#587) sides > nests two Us over a row instead of crossing them, or puts one under",
+      "name": "planPorts (#587) sides > nests two Us over a row instead of crossing them, or puts one under",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.plan-ports-587-sides-puts-a-same-row-edge-on-the-facing-sides-one-offset-at-both-ends-so-it-stays-0804ea1d",
+      "file": "src/utils/__tests__/orthogonalPorts.test.ts",
+      "symbol": "planPorts (#587) sides > puts a same-row edge on the facing sides, one offset at both ends, so it stays straight",
+      "name": "planPorts (#587) sides > puts a same-row edge on the facing sides, one offset at both ends, so it stays straight",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.plan-ports-587-sides-runs-a-tree-edge-as-the-same-l-the-parents-bottom-the-childs-side-facing-it",
+      "file": "src/utils/__tests__/orthogonalPorts.test.ts",
+      "symbol": "planPorts (#587) sides > runs a tree edge as the same L: the parent's bottom, the child's side facing it",
+      "name": "planPorts (#587) sides > runs a tree edge as the same L: the parent's bottom, the child's side facing it",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.plan-ports-587-sides-sends-a-u-under-its-row-when-over-it-would-cross-a-lead",
+      "file": "src/utils/__tests__/orthogonalPorts.test.ts",
+      "symbol": "planPorts (#587) sides > sends a U under its row when over it would cross a lead",
+      "name": "planPorts (#587) sides > sends a U under its row when over it would cross a lead",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.plan-ports-587-sides-skips-an-edge-not-drawn-null-ends",
+      "file": "src/utils/__tests__/orthogonalPorts.test.ts",
+      "symbol": "planPorts (#587) sides > skips an edge not drawn (null ends)",
+      "name": "planPorts (#587) sides > skips an edge not drawn (null ends)",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.plan-ports-587-sides-takes-a-same-row-edge-over-the-row-when-a-node-stands-between-a-u-and-a-same-d2183a5e",
+      "file": "src/utils/__tests__/orthogonalPorts.test.ts",
+      "symbol": "planPorts (#587) sides > takes a same-row edge over the row when a node stands between (a U), and a same-column one beside it",
+      "name": "planPorts (#587) sides > takes a same-row edge over the row when a node stands between (a U), and a same-column one beside it",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.plan-ports-587-sides-takes-the-other-l-when-a-node-stands-on-the-first-and-a-z-when-nodes-stand-on-de8273ff",
+      "file": "src/utils/__tests__/orthogonalPorts.test.ts",
+      "symbol": "planPorts (#587) sides > takes the other L when a node stands on the first, and a Z when nodes stand on both",
+      "name": "planPorts (#587) sides > takes the other L when a node stands on the first, and a Z when nodes stand on both",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.plan-ports-587-sides-takes-the-other-l-when-rule-bs-would-cross-a-planned-leg-and-it-would-not-rule-518d2ad0",
+      "file": "src/utils/__tests__/orthogonalPorts.test.ts",
+      "symbol": "planPorts (#587) sides > takes the other L when rule B's would cross a planned leg and it would not (rule B amended)",
+      "name": "planPorts (#587) sides > takes the other L when rule B's would cross a planned leg and it would not (rule B amended)",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "application.applicationfunction.plan-ports",
+      "file": "src/utils/orthogonalPorts.ts",
+      "symbol": "planPorts",
+      "name": "planPorts",
+      "origin": {
+        "by": "agent"
+      }
+    }
+  ],
+  "updated": [],
+  "candidateDeletes": [
+    "application.applicationfunction.orthogonal-side-port-rule",
+    "testing.testcasesketch.orthogonal-layout-pinned-re-layout-on-its-own-output-588-keeps-every-node-of-a-channel-routed-star-57a6305b",
+    "testing.testcasesketch.orthogonal-layout-side-port-rule-550-leaves-the-drawing-as-routed-with-side-ports-false",
+    "testing.testcasesketch.orthogonal-layout-side-port-rule-550-never-adds-a-bend-or-a-crossing-and-is-deterministic",
+    "testing.testcasesketch.orthogonal-layout-side-port-rule-550-spaces-the-ends-of-every-side-it-lays-out-on-one-pitch",
+    "testing.testcasesketch.side-ports-550-centres-a-bidirectional-pair-of-straight-edges-which-move-together",
+    "testing.testcasesketch.side-ports-550-does-not-move-an-end-into-line-with-an-end-on-the-opposite-side-of-its-node",
+    "testing.testcasesketch.side-ports-550-keeps-a-bus-band-packed-as-one-unit-of-the-sides-set",
+    "testing.testcasesketch.side-ports-550-keeps-a-side-as-routed-when-no-placement-is-acceptable",
+    "testing.testcasesketch.side-ports-550-lays-out-the-busiest-side-first-sliding-a-straight-edge-whole",
+    "testing.testcasesketch.side-ports-550-orders-a-sides-ends-so-none-cross-near-the-side",
+    "testing.testcasesketch.side-ports-550-spaces-a-side-around-where-a-busier-side-has-just-slid-a-shared-straight-edge",
+    "testing.testcasesketch.side-ports-550-spaces-every-end-on-a-node-side-on-one-pitch-centred-in-an-order-that-keeps-them-d70002dc",
+    "testing.testcasesketch.side-ports-550-steps-the-pitch-down-to-8-px-on-a-side-too-short-for-16",
+    "testing.testcasesketch.side-ports-550-treats-inbound-and-outbound-ends-alike",
+    "testing.testcasesketch.side-ports-550-tries-the-set-off-centre-nearest-first-when-the-centred-port-would-touch-a-node",
+    "testing.testcasesketch.side-ports-550-tries-the-set-off-centre-when-the-centred-port-would-add-a-crossing"
+  ],
+  "suggestedLinks": [],
+  "suggestedDeletes": []
+}

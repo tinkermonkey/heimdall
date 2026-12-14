@@ -1,248 +1,279 @@
 import { describe, it, expect } from 'vitest'
-import { sidePorts, SIDE_PORT_PITCH, SIDE_PORT_MIN_PITCH } from '../orthogonalPorts'
+import { planPorts, portLines, type PortPlanInput } from '../orthogonalPorts'
 import { orthogonalLayout } from '../orthogonalLayout'
-import type { LayoutEdge, LayoutNode } from '../graphLayout'
 import type { Point } from '../graph'
 
-const P = (x: number, y: number): Point => ({ x, y })
-const card = (x: number, y: number, w = 138, h = 30) => ({ x, y, hw: w / 2, hh: h / 2 })
-
-/** Proper crossings between distinct routes (axis-parallel segments; touching is not crossing). */
-function crossings(routes: readonly (readonly Point[])[]): number {
-  let n = 0
-  for (let i = 0; i < routes.length; i++) for (let j = i + 1; j < routes.length; j++) {
-    for (let a = 1; a < routes[i].length; a++) for (let b = 1; b < routes[j].length; b++) {
-      const s = [routes[i][a - 1], routes[i][a]], t = [routes[j][b - 1], routes[j][b]]
-      const sh = Math.abs(s[0].y - s[1].y) < 1e-9, th = Math.abs(t[0].y - t[1].y) < 1e-9
-      if (sh === th) continue
-      const [h, v] = sh ? [s, t] : [t, s]
-      if (v[0].x > Math.min(h[0].x, h[1].x) && v[0].x < Math.max(h[0].x, h[1].x) && h[0].y > Math.min(v[0].y, v[1].y) && h[0].y < Math.max(v[0].y, v[1].y)) n++
-    }
-  }
-  return n
+// Cells at a 230 x 114 pitch (a 138 x 30 card's lattice cell), boxes centred on them.
+function grid(cells: Array<[number, number]>, size: [number, number] = [138, 30]) {
+  const col = cells.map(c => c[0]), row = cells.map(c => c[1])
+  const boxes = cells.map(([c, r]) => ({ x: c * 230, y: r * 114, hw: size[0] / 2, hh: size[1] / 2 }))
+  return { col, row, boxes }
 }
-const bends = (r: readonly Point[]) => r.length - 2
+function plan(cells: Array<[number, number]>, edges: Array<[number, number]>, extra: Partial<PortPlanInput> = {}, size?: [number, number]) {
+  return planPorts({ ...grid(cells, size), edgeEnds: edges, slotClass: edges.map(() => 2), ...extra })
+}
+const RIGHT = 0, BOTTOM = 1, LEFT = 2, TOP = 3
 
-describe('sidePorts (#550)', () => {
-  it('spaces every end on a node side on one pitch, centred, in an order that keeps them apart', () => {
-    // A hub's bottom with three ends bunched off centre: one turning left, one straight down, one turning right.
-    const boxes = [card(0, 0), card(-300, 100), card(16, 300), card(300, 100)]
-    const routes = [
-      [P(-48, 15), P(-48, 100), P(-231, 100)],
-      [P(16, 15), P(16, 285)],
-      [P(48, 15), P(48, 100), P(231, 100)],
-    ]
-    const ends: Array<[number, number]> = [[0, 1], [0, 2], [0, 3]]
-    const out = sidePorts(routes, ends, boxes, [undefined, undefined, undefined])
-    expect(out.map(r => r[0].x)).toEqual([-SIDE_PORT_PITCH, 0, SIDE_PORT_PITCH])
-    // The straight edge slides whole, so its far end moves along its own side with it.
-    expect(out[1]).toEqual([P(0, 15), P(0, 285)])
-    // No bend added, and each route still ends where it did on its far box.
-    expect(out.map(bends)).toEqual(routes.map(bends))
-    expect(out[0].at(-1)).toEqual(P(-231, 100))
-    expect(out[2].at(-1)).toEqual(P(231, 100))
+describe('planPorts (#587) sides', () => {
+  it('puts a same-row edge on the facing sides, one offset at both ends, so it stays straight', () => {
+    const p = plan([[0, 0], [1, 0]], [[0, 1]])
+    expect(p.ports[0]![0].side).toBe(RIGHT)
+    expect(p.ports[0]![1].side).toBe(LEFT)
+    expect(p.ports[0]![0].offset).toBe(p.ports[0]![1].offset)
   })
 
-  it('treats inbound and outbound ends alike', () => {
-    const boxes = [card(0, 0), card(-300, 100), card(300, 100)]
-    // One edge leaves the hub's bottom, one arrives on it (drawn source to target).
-    const routes = [
-      [P(-48, 15), P(-48, 100), P(-231, 100)],
-      [P(231, 100), P(32, 100), P(32, 15)],
-    ]
-    const out = sidePorts(routes, [[0, 1], [2, 0]], boxes, [undefined, undefined])
-    expect([out[0][0].x, out[1].at(-1)!.x]).toEqual([-8, 8])
+  it('takes a same-row edge over the row when a node stands between (a U), and a same-column one beside it', () => {
+    const row = plan([[0, 0], [1, 0], [2, 0]], [[0, 2]])
+    expect(row.ports[0]!.map(q => q.side)).toEqual([TOP, TOP])
+    const col = plan([[0, 0], [0, 1], [0, 2]], [[0, 2]])
+    expect(col.ports[0]!.map(q => q.side)).toEqual([LEFT, LEFT])
   })
 
-  it('steps the pitch down to 8 px on a side too short for 16', () => {
-    // A 30 px side holds two ends 16 px apart (3 px inside each corner) but not three.
-    const two = sidePorts(
-      [[P(69, 0), P(150, 0), P(150, -200), P(231, -200)], [P(69, 8), P(120, 8), P(120, 200), P(231, 200)]],
-      [[0, 1], [0, 2]], [card(0, 0), card(300, -200), card(300, 200)], [undefined, undefined])
-    expect(two.map(r => r[0].y)).toEqual([-8, 8])
-    const three = sidePorts(
-      [[P(69, -8), P(150, -8), P(150, -200), P(231, -200)], [P(69, 0), P(231, 0)], [P(69, 12), P(120, 12), P(120, 200), P(231, 200)]],
-      [[0, 1], [0, 2], [0, 3]], [card(0, 0), card(300, -200), card(300, 0), card(300, 200)], [undefined, undefined, undefined])
-    expect(three.map(r => r[0].y)).toEqual([-SIDE_PORT_MIN_PITCH, 0, SIDE_PORT_MIN_PITCH])
+  it('takes the other L when rule B\'s would cross a planned leg and it would not (rule B amended)', () => {
+    // 0 (1, 0) -> 1 (3, 2): rule B's L runs down column 1, across the straight edge 2 (0, 1) - 3 (2, 1).
+    const p = plan([[1, 0], [3, 2], [0, 1], [2, 1]], [[0, 1], [2, 3]])
+    expect(p.ports[0]!.map(q => q.side)).toEqual([RIGHT, TOP])
+    // Without that edge, rule B's L.
+    const q = plan([[1, 0], [3, 2], [0, 1], [2, 1]], [[0, 1]])
+    expect(q.ports[0]!.map(r => r.side)).toEqual([BOTTOM, LEFT])
   })
 
-  it('orders a side\'s ends so none cross near the side', () => {
-    // The right-hand end turns left first and the left-hand one turns right later: as routed they cross.
-    const boxes = [card(0, 0), card(-300, 35), card(300, 55)]
-    const routes = [
-      [P(40, 15), P(40, 35), P(-231, 35)],
-      [P(-40, 15), P(-40, 55), P(231, 55)],
-    ]
-    expect(crossings(routes)).toBe(1)
-    const out = sidePorts(routes, [[0, 1], [0, 2]], boxes, [undefined, undefined])
-    expect(out.map(r => r[0].x)).toEqual([-8, 8])
-    expect(crossings(out)).toBe(0)
+  it('sends a U under its row when over it would cross a lead', () => {
+    // A straight edge from above into the middle node: a U over the row would cross it.
+    const p = plan([[0, 1], [1, 1], [2, 1], [1, 0]], [[0, 2], [3, 1]])
+    expect(p.ports[0]!.map(q => q.side)).toEqual([BOTTOM, BOTTOM])
   })
 
-  it('keeps a bus band packed as one unit of the side\'s set', () => {
-    // A band of three leads 3 px apart (one group) and an outbound end 45 px away from it.
-    const boxes = [card(0, 0), card(-400, 60), card(-400, 120), card(-400, 180), card(400, 45)]
-    const routes = [
-      [P(-331, 60), P(-3, 60), P(-3, 15)],
-      [P(-331, 120), P(0, 120), P(0, 15)],
-      [P(-331, 180), P(3, 180), P(3, 15)],
-      [P(48, 15), P(48, 45), P(331, 45)],
-    ]
-    const out = sidePorts(routes, [[1, 0], [2, 0], [3, 0], [0, 4]], boxes, [7, 7, 7, undefined])
-    const xs = [out[0].at(-1)!.x, out[1].at(-1)!.x, out[2].at(-1)!.x, out[3][0].x]
-    // The band keeps its 3 px packing; the other end sits one pitch beyond it; the set is centred.
-    expect([xs[1] - xs[0], xs[2] - xs[1], xs[3] - xs[2]]).toEqual([3, 3, SIDE_PORT_PITCH])
-    expect(Math.abs((xs[0] + xs[3]) / 2)).toBeLessThanOrEqual(0.5)
-    expect(crossings(out)).toBe(0)
+  it('nests two Us over a row instead of crossing them, or puts one under', () => {
+    // 0-2 and 1-3 interleave over the row: one goes over, the other under.
+    const p = plan([[0, 0], [1, 0], [2, 0], [3, 0]], [[0, 2], [1, 3]])
+    expect(new Set([p.ports[0]![0].side, p.ports[1]![0].side])).toEqual(new Set([TOP, BOTTOM]))
   })
 
-  it('tries the set off centre, nearest first, when the centred port would touch a node', () => {
-    // Centring this end would run its long first run through the node below the hub (x -30..30,
-    // 10 px clearance): -40 is the nearest clear placement, tried before +40.
-    const boxes = [card(0, 0), card(300, 300), card(0, 150, 60, 30)]
-    const routes = [[P(48, 15), P(48, 300), P(231, 300)]]
-    const out = sidePorts(routes, [[0, 1]], boxes, [undefined])
-    expect(out[0]).toEqual([P(-40, 15), P(-40, 300), P(231, 300)])
+  it('draws a detour through a gap its legs reach without passing a node', () => {
+    // Both Ls of 0 -> 1 are blocked, by the nodes at their corners, (0, 2) and (2, 0); the node at (1, 1)
+    // sits in the middle. The edge is drawn as a Z (or U) through a gap instead: its two ends leave and
+    // enter on parallel sides, never as either L.
+    const p = plan([[0, 0], [2, 2], [0, 2], [2, 0], [1, 1]], [[0, 1]])
+    const [a, b] = p.ports[0]!
+    expect([a.side, b.side]).not.toEqual([BOTTOM, LEFT])
+    expect([a.side, b.side]).not.toEqual([RIGHT, TOP])
+    expect(a.side === b.side || (a.side + 2) % 4 === b.side).toBe(true)
   })
 
-  it('tries the set off centre when the centred port would add a crossing', () => {
-    // Another edge runs along y = 40 to x = 10, then down: centred at 0 the end would cross it twice,
-    // and within 8 px of its vertical it would run too close. +20 is the nearest clear placement.
-    const boxes = [card(0, 0), card(300, 100), card(-300, 40), card(-300, 200)]
-    const routes = [
-      [P(48, 15), P(48, 100), P(231, 100)],
-      [P(-231, 40), P(10, 40), P(10, 200), P(-231, 200)],
-    ]
-    const before = crossings(routes)
-    const out = sidePorts(routes, [[0, 1], [2, 3]], boxes, [undefined, undefined])
-    expect(crossings(out)).toBe(before)
-    expect(out[0]).toEqual([P(20, 15), P(20, 100), P(231, 100)])
+  it('draws a diagonal edge as an L: out of the source toward the target row, into the target side facing it', () => {
+    const down = plan([[0, 0], [2, 2]], [[0, 1]])
+    expect(down.ports[0]!.map(q => q.side)).toEqual([BOTTOM, LEFT])
+    const up = plan([[2, 2], [0, 0]], [[0, 1]])
+    expect(up.ports[0]!.map(q => q.side)).toEqual([TOP, RIGHT])
   })
 
-  it('keeps a side as routed when no placement is acceptable', () => {
-    // Two nodes below the hub leave only x 49..51 clear of their 10 px clearance; the placements
-    // tried (whole 4 px steps from the centre) all touch one of them, so the end stays at 50.
-    const boxes = [card(0, 0), card(300, 300), card(-13.5, 150, 105, 30), card(65, 150, 8, 30)]
-    const routes = [[P(50, 15), P(50, 300), P(231, 300)]]
-    const out = sidePorts(routes, [[0, 1]], boxes, [undefined])
-    expect(out[0]).toEqual(routes[0])
+  it('takes the other L when a node stands on the first, and a Z when nodes stand on both', () => {
+    // A node at the first L's corner (source column, target row).
+    const other = plan([[0, 0], [2, 2], [0, 2]], [[0, 1]])
+    expect(other.ports[0]!.map(q => q.side)).toEqual([RIGHT, TOP])
+    // And one at the second L's corner (target column, source row).
+    const z = plan([[0, 0], [2, 2], [0, 2], [2, 0]], [[0, 1]])
+    expect(z.ports[0]!.map(q => q.side)).toEqual([BOTTOM, TOP])
   })
 
-  it('spaces a side around where a busier side has just slid a shared straight edge', () => {
-    // Hub 0's bottom (two ends) is laid out first and slides the straight edge to hub 1 from x 40 to 8.
-    // Hub 1's top (the straight edge and one more end) must be spaced from the edge's new end, 8,
-    // not from where it was routed, 40.
-    const boxes = [card(0, 0), card(0, 300), card(-300, 100), card(-300, 250)]
-    const routes = [
-      [P(40, 15), P(40, 285)],                       // straight, hub 0 bottom -> hub 1 top
-      [P(-40, 15), P(-40, 100), P(-231, 100)],       // hub 0 bottom, turns left
-      [P(-231, 250), P(-56, 250), P(-56, 285)],      // into hub 1's top from the left
-    ]
-    const out = sidePorts(routes, [[0, 1], [0, 2], [3, 1]], boxes, [undefined, undefined, undefined])
-    expect(out[0]).toEqual([P(8, 15), P(8, 285)])
-    expect(out[1][0]).toEqual(P(-8, 15))
-    // Hub 1's top: the edge from the left sits one pitch left of the fixed straight end.
-    expect(out[2][out[2].length - 1]).toEqual(P(-8, 285))
+  it("runs a tree edge as the same L: the parent's bottom, the child's side facing it", () => {
+    const p = plan([[1, 0], [0, 1], [2, 1]], [[0, 1], [0, 2]], { slotClass: [0, 0] })
+    expect(p.ports[0]!.map(q => q.side)).toEqual([BOTTOM, RIGHT])
+    expect(p.ports[1]!.map(q => q.side)).toEqual([BOTTOM, LEFT])
   })
 
-  it('centres a bidirectional pair of straight edges, which move together', () => {
-    // Two straight edges between the same two sides, routed at -16 and 0: centring moves both by +8,
-    // so neither crowds the other at the far side, and the pair sits at -8 and +8 on both cards.
-    const boxes = [card(0, 0), card(0, 200)]
-    const routes = [
-      [P(-16, 15), P(-16, 185)],
-      [P(0, 185), P(0, 15)],
-    ]
-    const out = sidePorts(routes, [[0, 1], [1, 0]], boxes, [undefined, undefined])
-    expect(out[0]).toEqual([P(-8, 15), P(-8, 185)])
-    expect(out[1]).toEqual([P(8, 185), P(8, 15)])
-  })
-
-  it('does not move an end into line with an end on the opposite side of its node', () => {
-    // The top end sits at the centre; centring the bottom end there too would draw the two edges as
-    // one line through the card, so the bottom end takes the nearest placement 8 px clear: -8.
-    const boxes = [card(0, 0), card(-300, -100), card(300, 100)]
-    const routes = [
-      [P(0, -15), P(0, -100), P(-231, -100)],
-      [P(-40, 15), P(-40, 100), P(231, 100)],
-    ]
-    const out = sidePorts(routes, [[0, 1], [0, 2]], boxes, [undefined, undefined])
-    expect(out[0]).toEqual(routes[0])
-    expect(out[1]).toEqual([P(-8, 15), P(-8, 100), P(231, 100)])
-  })
-
-  it('lays out the busiest side first, sliding a straight edge whole', () => {
-    // A straight edge between two hubs moves with the busier side's set; its far end, alone on hub 1's
-    // top, follows it (placing a set around such a fixed end is the test above).
-    const boxes = [card(0, 0), card(32, 300), card(-300, 100), card(300, 400)]
-    const routes = [
-      [P(32, 15), P(32, 285)],                        // straight, hub 0 bottom -> hub 1 top
-      [P(-16, 15), P(-16, 100), P(-231, 100)],         // hub 0 bottom, turns left
-      [P(48, 315), P(48, 400), P(231, 400)],           // hub 1 bottom: a side of its own
-    ]
-    const out = sidePorts(routes, [[0, 1], [0, 2], [1, 3]], boxes, [undefined, undefined, undefined])
-    // Hub 0's bottom (two ends, the busiest side) is laid out first and centred: the straight edge moves whole.
-    expect(out[1][0].x).toBe(-8)
-    expect(out[0]).toEqual([P(8, 15), P(8, 285)])
+  it('skips an edge not drawn (null ends)', () => {
+    const p = planPorts({ ...grid([[0, 0]]), edgeEnds: [null], slotClass: [2] })
+    expect(p.ports[0]).toBeNull()
   })
 })
 
-describe('orthogonalLayout side port rule (#550)', () => {
-  const nodesOf = (ids: string[]): LayoutNode[] => ids.map(id => ({ id, x: NaN, y: NaN, width: 138, height: 30 }))
-  // A hub with leaves and cross links: several crowded sides, straight edges and a declared bus.
-  const graph = () => {
-    const top = Array.from({ length: 9 }, (_, i) => `t${i}`), bot = Array.from({ length: 7 }, (_, i) => `b${i}`)
-    const links = [[0, 6], [0, 5], [1, 3], [2, 0], [3, 6], [4, 2], [5, 4], [6, 1], [7, 1], [8, 0], [8, 3]]
-    const edges: LayoutEdge[] = [...top.map(t => ({ source: 'hub', target: t })), ...links.map(([a, b]) => ({ source: top[a], target: bot[b] })), { source: 'b0', target: 'hub' }, { source: 'b1', target: 'hub' }]
-    return { nodes: nodesOf(['hub', ...top, ...bot]), edges }
+describe('planPorts (#587) buses', () => {
+  // A hub at (2, 0) with leaves in the row below, all entering its bottom side (columns 2 straight, the
+  // rest through the L's other branch would differ: the leaves sit in its column band via tree edges).
+  const leaves = (k: number): Array<[number, number]> => Array.from({ length: k }, (_, i) => [i, 1])
+
+  it('buses a side only when its node cannot hold its ends: one port per side, direction and class', () => {
+    // Austin, 2026-12-14: no bus while the ends fit (#443's trigger of more than 4 ends is gone). A 48 x 20 hub
+    // with children down a diagonal: every L leaves its bottom, which has 5 lines, its left and right 1 each.
+    const diag = (k: number) => {
+      const cells: Array<[number, number]> = Array.from({ length: k + 1 }, (_, i) => [i, i])
+      const edges: Array<[number, number]> = Array.from({ length: k }, (_, i) => [0, i + 1])
+      return plan(cells, edges, { slotClass: edges.map(() => 0) }, [48, 20])
+    }
+    expect(diag(5).groups.every(g => g === undefined)).toBe(true)
+    const p = diag(12)
+    const bused = p.groups.flatMap((g, ei) => (g === undefined ? [] : [ei]))
+    expect(bused.length).toBeGreaterThan(0)
+    for (const ei of bused) expect(p.hubOf.get(p.groups[ei]!)).toBe(0)
+    // One port per side, direction and class: every member of a group leaves the hub at one point, and no two
+    // groups share a side.
+    const portOf = new Map<number, string>()
+    for (const ei of bused) {
+      const at = `${p.ports[ei]![0].side}:${p.ports[ei]![0].offset}`
+      expect(portOf.get(p.groups[ei]!) ?? at).toBe(at)
+      portOf.set(p.groups[ei]!, at)
+    }
+    const sidesOf = [...portOf.values()].map(v => v.split(':')[0])
+    expect(new Set(sidesOf).size).toBe(sidesOf.length)
+    // Members keep their own sides at their other ends.
+    for (const ei of bused) expect(p.ports[ei]![1].side).not.toBe(BOTTOM)
+  })
+
+  it('declares no bus on a side that holds its ends (#554 classes kept apart)', () => {
+    const cells: Array<[number, number]> = [[2, 0], ...leaves(6)]
+    const edges: Array<[number, number]> = leaves(6).map((_, i) => [0, i + 1])
+    const p = plan(cells, edges, { slotClass: [0, 0, 0, 2, 2, 2] })
+    expect(p.groups.every(g => g === undefined)).toBe(true)
+    expect(new Set(p.ports.map(pp => `${pp![0].side}:${pp![0].offset}`)).size).toBe(6)
+  })
+
+  it('buses the sides holding ends the router could not reach (busEnds), one port per direction and class', () => {
+    // Six relational leaves under a hub that holds them all: no bus, until the router reports two of its
+    // ends unreached; then that side's ends of one direction and class share one port.
+    const cells: Array<[number, number]> = [[2, 0], ...leaves(6)]
+    const edges: Array<[number, number]> = leaves(6).map((_, i) => [0, i + 1])
+    const slotClass = edges.map(() => 2)
+    expect(plan(cells, edges, { slotClass }).groups.every(g => g === undefined)).toBe(true)
+    const p = plan(cells, edges, { slotClass, busEnds: new Set([1 * 2 + 1, 4 * 2 + 1]) })
+    const hubSide = p.ports[1]![0].side
+    const bused = p.ports.flatMap((pp, ei) => (pp![0].side === hubSide ? [ei] : []))
+    expect(bused.length).toBeGreaterThan(1)
+    expect(new Set(bused.map(ei => p.groups[ei])).size).toBe(1)
+    expect(p.groups[bused[0]]).not.toBeUndefined()
+    expect(new Set(bused.map(ei => p.ports[ei]![0].offset)).size).toBe(1)
+    // With buses: false the plan is left as it was.
+    expect(plan(cells, edges, { slotClass, buses: false, busEnds: new Set([3]) }).groups.every(g => g === undefined)).toBe(true)
+  })
+
+  it('declares no bus with buses: false, counting what the full hub cannot hold instead', () => {
+    const cells: Array<[number, number]> = Array.from({ length: 13 }, (_, i) => [i, i])
+    const edges: Array<[number, number]> = Array.from({ length: 12 }, (_, i) => [0, i + 1])
+    const p = plan(cells, edges, { slotClass: edges.map(() => 0), buses: false }, [48, 20])
+    expect(p.groups.every(g => g === undefined)).toBe(true)
+    expect(p.stacked).toBeGreaterThan(0)
+  })
+})
+
+describe('planPorts (#587) order and spacing', () => {
+  it('spaces a side 16 px apart around its middle, the lead that turns nearest outermost', () => {
+    // Three leads leave the bottom and turn right, at rows 1, 2 and 3: the nearest turn sits furthest right.
+    const p = plan([[0, 0], [1, 1], [2, 2], [3, 3]], [[0, 1], [0, 2], [0, 3]])
+    expect(p.ports.map(pp => pp![0].offset)).toEqual([16, 0, -16])
+  })
+
+  it('orders leads turning both ways: those turning left first, then those turning right', () => {
+    const p = plan([[2, 0], [1, 1], [3, 1], [0, 2], [4, 2]], [[0, 1], [0, 2], [0, 3], [0, 4]])
+    const off = p.ports.map(pp => pp![0].offset)
+    // Left turns, the nearer (row 1, edge 0) outermost; then right turns, the nearer (edge 1) outermost.
+    expect(off[0]).toBeLessThan(off[2])
+    expect(off[2]).toBeLessThan(off[3])
+    expect(off[3]).toBeLessThan(off[1])
+  })
+
+  it('steps down to 8 px when 16 does not fit, on the side’s 8 px lines, ends distinct', () => {
+    // A 48 px card: lines at 0, ±8, ±16; four ends do not fit at 16.
+    const p = plan([[0, 0], [1, 1], [2, 2], [3, 3], [4, 4]], [[0, 1], [0, 2], [0, 3], [0, 4]], { slotClass: [0, 0, 0, 0] }, [48, 20])
+    const offs = p.ports.map(pp => pp![0].offset).sort((a, b) => a - b)
+    expect(new Set(offs).size).toBe(4)
+    for (let i = 1; i < offs.length; i++) expect(offs[i] - offs[i - 1]).toBe(8)
+    for (const o of offs) expect(portLines(24)).toContain(o)
+  })
+
+  it('sends the outermost unit round the corner when a side has more units than lines', () => {
+    // A 20 px tall card has one line on its left side; two ends of different classes arrive there.
+    const cells: Array<[number, number]> = [[2, 2], [0, 0], [0, 4]]
+    const edges: Array<[number, number]> = [[1, 0], [2, 0]]
+    const p = plan(cells, edges, { slotClass: [2, 3] }, [48, 20])
+    expect(p.turned).toBe(1)
+    const ends = p.ports.map(pp => pp![1])
+    expect(ends[0].side === ends[1].side && ends[0].offset === ends[1].offset).toBe(false)
+  })
+
+  it('is deterministic', () => {
+    const cells: Array<[number, number]> = [[0, 0], [1, 0], [2, 1], [0, 2], [3, 2]]
+    const edges: Array<[number, number]> = [[0, 1], [0, 2], [1, 2], [2, 3], [4, 0], [3, 1]]
+    expect(JSON.stringify(plan(cells, edges))).toBe(JSON.stringify(plan(cells, edges)))
+  })
+})
+
+describe('orthogonalLayout routes from the planned ports (#587)', () => {
+  // Side of a box an end lies on, or -1.
+  const sideOf = (p: Point, b: { x: number; y: number; width: number; height: number }) => {
+    if (Math.abs(p.x - (b.x + b.width / 2)) < 0.5) return RIGHT
+    if (Math.abs(p.y - (b.y + b.height / 2)) < 0.5) return BOTTOM
+    if (Math.abs(p.x - (b.x - b.width / 2)) < 0.5) return LEFT
+    if (Math.abs(p.y - (b.y - b.height / 2)) < 0.5) return TOP
+    return -1
   }
-  const sideSets = (r: ReturnType<typeof orthogonalLayout>, nodes: LayoutNode[], edges: LayoutEdge[]) => {
-    const sides = new Map<string, Array<{ along: number; g: number | undefined }>>()
-    r.routes.forEach((pts, i) => {
-      for (const [id, p, q] of [[edges[i].source, pts[0], pts[1]], [edges[i].target, pts.at(-1)!, pts.at(-2)!]] as const) {
-        const c = r.positions.get(id)!
-        const side = Math.abs(p.x - q.x) > Math.abs(p.y - q.y) ? (q.x > p.x ? 'R' : 'L') : (q.y > p.y ? 'B' : 'T')
-        const k = id + side
-        ;(sides.get(k) ?? sides.set(k, []).get(k)!).push({ along: side === 'R' || side === 'L' ? p.y - c.y : p.x - c.x, g: r.groups[i] })
+  const graphs: Array<{ name: string; nodes: number; edges: Array<[number, number]>; size: [number, number] }> = [
+    { name: 'hub with 9 leaves', nodes: 10, edges: Array.from({ length: 9 }, (_, i) => [0, i + 1] as [number, number]), size: [138, 30] },
+    { name: 'ring of 8', nodes: 8, edges: Array.from({ length: 8 }, (_, i) => [i, (i + 1) % 8] as [number, number]), size: [138, 30] },
+    { name: 'mixed, narrow cards', nodes: 12, edges: [[0, 1], [0, 2], [0, 3], [1, 4], [2, 5], [3, 6], [4, 7], [5, 8], [6, 9], [7, 10], [8, 11], [0, 11], [1, 9], [2, 10]], size: [48, 20] },
+  ]
+  for (const g of graphs) {
+    it(`ends every lattice route on its node's side, no two ends of different buses closer than 8 px (${g.name})`, () => {
+      const nodes = Array.from({ length: g.nodes }, (_, i) => ({ id: `n${i}`, x: 0, y: 0, width: g.size[0], height: g.size[1] }))
+      const edges = g.edges.map(([s, t]) => ({ source: `n${s}`, target: `n${t}` }))
+      const r = orthogonalLayout(nodes, edges)
+      expect(r.stats.router).toBe('lattice')
+      expect(r.stats.portExceptions).toBe(0)
+      const ends = new Map<string, Array<{ at: number; group: number | undefined; edge: number }>>()
+      r.routes.forEach((pts, i) => {
+        for (const [p, id] of [[pts[0], edges[i].source], [pts[pts.length - 1], edges[i].target]] as const) {
+          const c = r.positions.get(id)!
+          const side = sideOf(p, { ...c, width: g.size[0], height: g.size[1] })
+          expect(side).toBeGreaterThanOrEqual(0)
+          const k = `${id}:${side}`
+          const list = ends.get(k) ?? ends.set(k, []).get(k)!
+          list.push({ at: side === BOTTOM || side === TOP ? p.x : p.y, group: r.groups[i], edge: i })
+        }
+      })
+      for (const list of ends.values()) {
+        list.sort((a, b) => a.at - b.at)
+        for (let i = 1; i < list.length; i++) {
+          const a = list[i - 1], b = list[i]
+          if (a.group !== undefined && a.group === b.group) continue
+          if (a.edge === b.edge) continue
+          expect(b.at - a.at).toBeGreaterThanOrEqual(7.5)
+        }
       }
     })
-    void nodes
-    return sides
   }
+})
 
-  it('never adds a bend or a crossing, and is deterministic', () => {
-    const { nodes, edges } = graph()
-    const on = orthogonalLayout(nodes, edges)
-    const off = orthogonalLayout(nodes, edges, { sidePorts: false })
-    expect(on.routes.map(bends)).toEqual(off.routes.map(bends))
-    expect(crossings(on.routes)).toBeLessThanOrEqual(crossings(off.routes))
-    expect(orthogonalLayout(nodes, edges).routes).toEqual(on.routes)
-  })
-
-  it('spaces the ends of every side it lays out on one pitch', () => {
-    const { nodes, edges } = graph()
-    const r = orthogonalLayout(nodes, edges)
-    const off = sideSets(orthogonalLayout(nodes, edges, { sidePorts: false }), nodes, edges)
-    let laidOut = 0
-    for (const [k, ends] of sideSets(r, nodes, edges)) {
-      const units: number[][] = []
-      const byGroup = new Map<number, number[]>()
-      for (const e of [...ends].sort((a, b) => a.along - b.along)) {
-        const u = e.g !== undefined ? byGroup.get(e.g) : undefined
-        if (u) u.push(e.along); else { const n = [e.along]; units.push(n); if (e.g !== undefined) byGroup.set(e.g, n) }
+describe('planPorts (#587) invariants', () => {
+  // Seeded random graphs on a 4 x 4 grid: no two units of a side share a port, no end sits past its side's
+  // corner margin, and a side only stacks when the plan reports it (`stacked`, a node too full).
+  for (const [w, h, trials] of [[138, 30, 600], [48, 20, 600]] as const) {
+    it(`holds on ${trials} random graphs at ${w} x ${h}`, () => {
+      let seed = 7
+      const rnd = () => ((seed = (seed * 1103515245 + 12345) & 0x7fffffff) / 0x7fffffff)
+      let unreported = 0, past = 0, stackedAtFull = 0
+      for (let k = 0; k < trials; k++) {
+        const n = 4 + Math.floor(rnd() * 10), used = new Set<string>(), cells: Array<[number, number]> = []
+        while (cells.length < n) { const c = Math.floor(rnd() * 4), r = Math.floor(rnd() * 4); if (!used.has(`${c},${r}`)) { used.add(`${c},${r}`); cells.push([c, r]) } }
+        const m = Math.floor(rnd() * n * 3), edges: Array<[number, number]> = [], cls: number[] = []
+        for (let i = 0; i < m; i++) { const s = Math.floor(rnd() * n); let d = Math.floor(rnd() * n); if (d === s) d = (d + 1) % n; edges.push([s, d]); cls.push(Math.floor(rnd() * 4)) }
+        const boxes = cells.map(([c, r]) => ({ x: c * 200, y: r * 120, hw: w / 2, hh: h / 2 }))
+        const p = planPorts({ boxes, col: cells.map(c => c[0]), row: cells.map(c => c[1]), edgeEnds: edges, slotClass: cls })
+        const units = new Map<number, Map<string, number>>()
+        p.ports.forEach((pp, ei) => pp!.forEach((q, end) => {
+          const node = edges[ei][end], b = boxes[node]
+          if (Math.abs(q.offset) > (q.side === 1 || q.side === 3 ? b.hw : b.hh) - 3 + 1e-9) past++
+          const g = p.groups[ei], shared = g !== undefined && (p.hubOf.get(g) ?? edges[ei][0]) === node
+          const key = node * 4 + q.side
+          ;(units.get(key) ?? units.set(key, new Map()).get(key)!).set(shared ? `g${g}` : `e${ei}:${end}`, q.offset)
+        }))
+        let shared = 0
+        for (const u of units.values()) shared += u.size - new Set(u.values()).size
+        if (shared && !p.stacked) unreported++
+        if (shared) stackedAtFull++
       }
-      if (units.length < 2) continue
-      const gaps = units.slice(1).map((u, i) => Math.round(u[0] - units[i].at(-1)!))
-      if (JSON.stringify(ends) === JSON.stringify(off.get(k))) continue // kept as routed by the guard
-      laidOut++
-      expect(new Set(gaps).size, k).toBe(1)
-      expect([SIDE_PORT_PITCH, SIDE_PORT_MIN_PITCH]).toContain(gaps[0])
-    }
-    expect(laidOut).toBeGreaterThan(0)
-  })
-
-  it('leaves the drawing as routed with sidePorts: false', () => {
-    const { nodes, edges } = graph()
-    expect(orthogonalLayout(nodes, edges, { sidePorts: false }).routes).not.toEqual(orthogonalLayout(nodes, edges).routes)
-  })
+      expect(past).toBe(0)
+      expect(unreported).toBe(0)
+      if (w === 138) expect(stackedAtFull).toBe(0)
+    })
+  }
 })
