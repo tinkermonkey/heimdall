@@ -337,6 +337,11 @@
   layer: application
   category: structural
 - source: application.applicationcomponent.heimdall-ui-library-module
+  target: application.applicationfunction.orthogonal-drawn-grid-handback
+  predicate: assigned-to
+  layer: application
+  category: structural
+- source: application.applicationcomponent.heimdall-ui-library-module
   target: application.applicationfunction.orthogonal-hub-bus-declaration
   predicate: assigned-to
   layer: application
@@ -1956,6 +1961,28 @@
   layer: application
   targetLayer: motivation
   category: structural
+- source: application.applicationfunction.orthogonal-drawn-grid-handback
+  target: application.dataobject.node-position-map
+  predicate: accesses
+  layer: application
+  category: structural
+- source: application.applicationfunction.orthogonal-drawn-grid-handback
+  target: data-model.schemadefinition.orthogonal-layout-result
+  predicate: accesses
+  layer: application
+  targetLayer: data-model
+  category: structural
+- source: application.applicationfunction.orthogonal-drawn-grid-handback
+  target: application.applicationservice.interactive-graph-rendering
+  predicate: realizes
+  layer: application
+  category: structural
+- source: application.applicationfunction.orthogonal-drawn-grid-handback
+  target: motivation.requirement.orthogonal-pinned-re-layout-keeps-every-cell
+  predicate: satisfies
+  layer: application
+  targetLayer: motivation
+  category: structural
 - source: application.applicationfunction.orthogonal-hub-bus-declaration
   target: application.dataobject.node-position-map
   predicate: accesses
@@ -2295,6 +2322,16 @@
   category: structural
 - source: application.applicationprocess.graph-render-and-layout-recomputation-pipeline
   target: application.applicationfunction.force-directed-layout-algorithm
+  predicate: depends-on
+  layer: application
+  category: structural
+- source: application.applicationprocess.graph-render-and-layout-recomputation-pipeline
+  target: application.applicationfunction.orthogonal-drawn-grid-handback
+  predicate: depends-on
+  layer: application
+  category: structural
+- source: application.applicationprocess.graph-render-and-layout-recomputation-pipeline
+  target: application.applicationfunction.orthogonal-layout-algorithm
   predicate: depends-on
   layer: application
   category: structural
@@ -3055,6 +3092,11 @@
   category: structural
 - source: data-model.schemadefinition.orthogonal-layout-options
   target: data-model.schemadefinition.layout-node
+  predicate: references
+  layer: data-model
+  category: structural
+- source: data-model.schemadefinition.orthogonal-layout-options
+  target: data-model.schemadefinition.orthogonal-layout-result
   predicate: references
   layer: data-model
   category: structural
@@ -4621,6 +4663,66 @@
   layer: testing
   targetLayer: application
   category: structural
+- source: testing.testcasesketch.anchor-snap-reading-pins-on-the-drawn-grid-606-ignores-a-drawn-grid-with-an-empty-unsorted-or-non-5bc71970
+  target: motivation.requirement.orthogonal-pinned-re-layout-keeps-every-cell
+  predicate: satisfies
+  layer: testing
+  targetLayer: motivation
+  category: structural
+- source: testing.testcasesketch.anchor-snap-reading-pins-on-the-drawn-grid-606-ignores-a-drawn-grid-with-an-empty-unsorted-or-non-5bc71970
+  target: application.applicationfunction.orthogonal-anchor-snap-stage
+  predicate: tests
+  layer: testing
+  targetLayer: application
+  category: structural
+- source: testing.testcasesketch.anchor-snap-reading-pins-on-the-drawn-grid-606-reads-a-node-alone-in-its-row-and-column-on-the-e6b83ad1
+  target: motivation.requirement.orthogonal-pinned-re-layout-keeps-every-cell
+  predicate: satisfies
+  layer: testing
+  targetLayer: motivation
+  category: structural
+- source: testing.testcasesketch.anchor-snap-reading-pins-on-the-drawn-grid-606-reads-a-node-alone-in-its-row-and-column-on-the-e6b83ad1
+  target: application.applicationfunction.orthogonal-anchor-snap-stage
+  predicate: tests
+  layer: testing
+  targetLayer: application
+  category: structural
+- source: testing.testcasesketch.anchor-snap-reading-pins-on-the-drawn-grid-606-reads-a-pin-off-the-drawn-grid-a-drag-as-without-it
+  target: motivation.requirement.orthogonal-pinned-re-layout-keeps-every-cell
+  predicate: satisfies
+  layer: testing
+  targetLayer: motivation
+  category: structural
+- source: testing.testcasesketch.anchor-snap-reading-pins-on-the-drawn-grid-606-reads-a-pin-off-the-drawn-grid-a-drag-as-without-it
+  target: application.applicationfunction.orthogonal-anchor-snap-stage
+  predicate: tests
+  layer: testing
+  targetLayer: application
+  category: structural
+- source: testing.testcasesketch.anchor-snap-reading-pins-on-the-drawn-grid-606-reads-pins-all-on-the-drawn-grid-on-it-the-emptied-f764f777
+  target: motivation.requirement.orthogonal-pinned-re-layout-keeps-every-cell
+  predicate: satisfies
+  layer: testing
+  targetLayer: motivation
+  category: structural
+- source: testing.testcasesketch.anchor-snap-reading-pins-on-the-drawn-grid-606-reads-pins-all-on-the-drawn-grid-on-it-the-emptied-f764f777
+  target: application.applicationfunction.orthogonal-anchor-snap-stage
+  predicate: tests
+  layer: testing
+  targetLayer: application
+  category: structural
+- source: testing.testcasesketch.anchor-snap-reading-pins-on-the-drawn-grid-606-reads-pins-as-without-the-drawn-grid-when-a-node-is-123c2247
+  target: motivation.requirement.orthogonal-pinned-re-layout-keeps-every-cell
+  predicate: satisfies
+  layer: testing
+  targetLayer: motivation
+  category: structural
+- source: testing.testcasesketch.anchor-snap-reading-pins-on-the-drawn-grid-606-reads-pins-as-without-the-drawn-grid-when-a-node-is-123c2247
+  target: application.applicationfunction.orthogonal-anchor-snap-stage
+  predicate: tests
+  layer: testing
+  targetLayer: application
+  category: structural
 - source: testing.testcasesketch.arch-row-lifts-each-arch-over-a-shared-stretch-to-its-own-row
   target: application.applicationfunction.branch-map-routing
   predicate: tests
@@ -5355,6 +5457,24 @@
   category: structural
 - source: testing.testcasesketch.declare-hub-buses-port-slots-across-classes-554-declares-one-group-per-class-and-leaves-a-class-1c514265
   target: application.applicationfunction.orthogonal-hub-bus-declaration
+  predicate: tests
+  layer: testing
+  targetLayer: application
+  category: structural
+- source: testing.testcasesketch.drawn-grid-for-passes-none-after-a-resize-the-grid-is-another-cell-sizes
+  target: application.applicationfunction.orthogonal-drawn-grid-handback
+  predicate: tests
+  layer: testing
+  targetLayer: application
+  category: structural
+- source: testing.testcasesketch.drawn-grid-for-passes-none-for-a-drag-a-node-added-or-removed-an-unpinned-node-another-engine-or-no-23c1f618
+  target: application.applicationfunction.orthogonal-drawn-grid-handback
+  predicate: tests
+  layer: testing
+  targetLayer: application
+  category: structural
+- source: testing.testcasesketch.drawn-grid-for-passes-the-grid-back-when-every-node-is-pinned-where-the-run-put-it-at-the-same-sizes
+  target: application.applicationfunction.orthogonal-drawn-grid-handback
   predicate: tests
   layer: testing
   targetLayer: application
@@ -7485,6 +7605,18 @@
   category: structural
 - source: testing.testcasesketch.integration-graph-canvas-components-hover-state-cleanup-on-edge-hover-fires-with-undefined-when-a-b8d380eb
   target: application.applicationfunction.edge-pointer-handling
+  predicate: tests
+  layer: testing
+  targetLayer: application
+  category: structural
+- source: testing.testcasesketch.integration-graph-canvas-layout-engine-passes-the-engine-the-grid-it-drew-on-a-still-re-run-and-86bf3862
+  target: motivation.requirement.orthogonal-pinned-re-layout-keeps-every-cell
+  predicate: satisfies
+  layer: testing
+  targetLayer: motivation
+  category: structural
+- source: testing.testcasesketch.integration-graph-canvas-layout-engine-passes-the-engine-the-grid-it-drew-on-a-still-re-run-and-86bf3862
+  target: application.applicationfunction.orthogonal-drawn-grid-handback
   predicate: tests
   layer: testing
   targetLayer: application
@@ -10280,6 +10412,66 @@
   category: structural
 - source: testing.testcasesketch.orthogonal-layout-port-slots-across-edge-classes-554-still-shares-one-port-within-a-class-on-a-64afddb6
   target: application.applicationfunction.orthogonal-layout-algorithm
+  predicate: tests
+  layer: testing
+  targetLayer: application
+  category: structural
+- source: testing.testcasesketch.orthogonal-layout-re-run-given-the-grid-it-drew-606-ignores-a-drawn-grid-given-to-the-orthogonal-f4c21c50
+  target: motivation.requirement.orthogonal-pinned-re-layout-keeps-every-cell
+  predicate: satisfies
+  layer: testing
+  targetLayer: motivation
+  category: structural
+- source: testing.testcasesketch.orthogonal-layout-re-run-given-the-grid-it-drew-606-ignores-a-drawn-grid-given-to-the-orthogonal-f4c21c50
+  target: application.applicationservice.orthogonal-layout
+  predicate: tests
+  layer: testing
+  targetLayer: application
+  category: structural
+- source: testing.testcasesketch.orthogonal-layout-re-run-given-the-grid-it-drew-606-keeps-every-node-on-a-still-re-run-after-a-drag-b39d0395
+  target: motivation.requirement.orthogonal-pinned-re-layout-keeps-every-cell
+  predicate: satisfies
+  layer: testing
+  targetLayer: motivation
+  category: structural
+- source: testing.testcasesketch.orthogonal-layout-re-run-given-the-grid-it-drew-606-keeps-every-node-on-a-still-re-run-after-a-drag-b39d0395
+  target: application.applicationfunction.orthogonal-anchor-snap-stage
+  predicate: tests
+  layer: testing
+  targetLayer: application
+  category: structural
+- source: testing.testcasesketch.orthogonal-layout-re-run-given-the-grid-it-drew-606-keeps-every-node-on-a-still-re-run-after-a-drag-c7f31b17
+  target: motivation.requirement.orthogonal-pinned-re-layout-keeps-every-cell
+  predicate: satisfies
+  layer: testing
+  targetLayer: motivation
+  category: structural
+- source: testing.testcasesketch.orthogonal-layout-re-run-given-the-grid-it-drew-606-keeps-every-node-on-a-still-re-run-after-a-drag-c7f31b17
+  target: application.applicationfunction.orthogonal-anchor-snap-stage
+  predicate: tests
+  layer: testing
+  targetLayer: application
+  category: structural
+- source: testing.testcasesketch.orthogonal-layout-re-run-given-the-grid-it-drew-606-reads-a-drag-as-it-would-without-the-drawn-grid
+  target: motivation.requirement.orthogonal-pinned-re-layout-keeps-every-cell
+  predicate: satisfies
+  layer: testing
+  targetLayer: motivation
+  category: structural
+- source: testing.testcasesketch.orthogonal-layout-re-run-given-the-grid-it-drew-606-reads-a-drag-as-it-would-without-the-drawn-grid
+  target: application.applicationfunction.orthogonal-anchor-snap-stage
+  predicate: tests
+  layer: testing
+  targetLayer: application
+  category: structural
+- source: testing.testcasesketch.orthogonal-layout-re-run-given-the-grid-it-drew-606-reads-the-drawn-grid-given-to-orthogonal-layout-b5855986
+  target: motivation.requirement.orthogonal-pinned-re-layout-keeps-every-cell
+  predicate: satisfies
+  layer: testing
+  targetLayer: motivation
+  category: structural
+- source: testing.testcasesketch.orthogonal-layout-re-run-given-the-grid-it-drew-606-reads-the-drawn-grid-given-to-orthogonal-layout-b5855986
+  target: application.applicationservice.orthogonal-layout
   predicate: tests
   layer: testing
   targetLayer: application
@@ -16674,6 +16866,11 @@
   predicate: covers
   layer: testing
   targetLayer: ux
+  category: structural
+- source: testing.testcoveragetarget.graph-canvas-layout-engine-and-edge-reveal
+  target: testing.testcasesketch.integration-graph-canvas-layout-engine-passes-the-engine-the-grid-it-drew-on-a-still-re-run-and-86bf3862
+  predicate: composes
+  layer: testing
   category: structural
 - source: testing.testcoveragetarget.graph-canvas-layout-engine-and-edge-reveal
   target: application.applicationservice.graph-edge-reveal

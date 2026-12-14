@@ -15,8 +15,9 @@ description: |-
 
   **Done when:** both fixtures' chains (and business-intra narrow) re-run with no node moving; the 60-seed fuzz and the 1,008 real-fixture drags do not regress; `pinned-drag-held` and `pinned-drag-gap` stay 0 on every Stage 3 drag; no hard check regresses.
 created: 2026-12-14T20:16:47.814Z
-status: staged
-baseSnapshot: v2:sha256:3c81a11bbe351609ff54b3a28ef63c22b783905998c4e7d3636e2e562801e0ec
+modified: 2026-12-14T22:57:25.180Z
+status: committed
+baseSnapshot: v2:sha256:35bdd78f58bd8dcbc7238ee7f7c594905cc79d08b06e719dee17dbb471976998
 origin:
   kind: plan
 purpose: plan

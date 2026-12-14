@@ -523,7 +523,7 @@ application.applicationservice.orthogonal-layout:
   type: applicationservice
   layer_id: application
   name: Orthogonal Layout
-  description: "Exported from the package entry point (src/index.ts) out of src/utils/orthogonalLayout.ts: the OrthogonalLayout class (subclass it; override isPageNode, isStructural, isNavigationRoute, defaultOptions; GraphCanvas draws through an instance passed as layoutEngine) and orthogonalLayout(), its thin function wrapper. Options include viewWrap, which wraps a page's view fan after N cells."
+  description: "Exported from the package entry point (src/index.ts) out of src/utils/orthogonalLayout.ts: the OrthogonalLayout class (subclass it; override isPageNode, isStructural, isNavigationRoute, defaultOptions; GraphCanvas draws through an instance passed as layoutEngine) and orthogonalLayout(), its thin function wrapper. Options include viewWrap, which wraps a page's view fan after N cells, and drawnGrid, the grid a previous run drew; OrthogonalLayout.layout takes it as an optional third argument (#606)."
   attributes:
     serviceType: synchronous
   source_reference:
