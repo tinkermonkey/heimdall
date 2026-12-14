@@ -29,6 +29,15 @@ describe('planPorts (#587) sides', () => {
     expect(col.ports[0]!.map(q => q.side)).toEqual([LEFT, LEFT])
   })
 
+  it('takes the other L when rule B\'s would cross a planned leg and it would not (rule B amended)', () => {
+    // 0 (1, 0) -> 1 (3, 2): rule B's L runs down column 1, across the straight edge 2 (0, 1) - 3 (2, 1).
+    const p = plan([[1, 0], [3, 2], [0, 1], [2, 1]], [[0, 1], [2, 3]])
+    expect(p.ports[0]!.map(q => q.side)).toEqual([RIGHT, TOP])
+    // Without that edge, rule B's L.
+    const q = plan([[1, 0], [3, 2], [0, 1], [2, 1]], [[0, 1]])
+    expect(q.ports[0]!.map(r => r.side)).toEqual([BOTTOM, LEFT])
+  })
+
   it('sends a U under its row when over it would cross a lead', () => {
     // A straight edge from above into the middle node: a U over the row would cross it.
     const p = plan([[0, 1], [1, 1], [2, 1], [1, 0]], [[0, 2], [3, 1]])

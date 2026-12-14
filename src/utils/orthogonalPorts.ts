@@ -16,10 +16,13 @@
  *
  * 1. **Shape and sides** (Austin's rule B, 2026-12-14).
  *    - Same row or column, nothing between: straight, the sides facing each other.
- *    - Otherwise an L: the source leaves by its top or bottom toward the target's row, and the target is
- *      entered from its left or right side facing the source. Where a node stands on that L's legs, the
- *      other L: the source leaves by its side toward the target's column, and the target is entered from
- *      its top or bottom.
+ *    - Otherwise an L, of its two: (1) the source leaves by its top or bottom toward the target's row, and
+ *      the target is entered from its left or right side facing the source; (2) the source leaves by its
+ *      side toward the target's column, and the target is entered from its top or bottom. Where a node
+ *      stands on one L's legs, the other. Where both are clear, the one whose legs cross fewer legs already
+ *      planned (straight edges and the Ls with one choice, then these, narrowest first), (1) on a tie
+ *      (Austin's rule B, amended 2026-12-14: "let the planner pick between an edge's two Ls based on the
+ *      number of crossings it makes").
  *    - A **detour** otherwise: a U (same row or column, a node between) or a Z (nodes on both Ls). It runs
  *      out of its ends into one gap between rows (both ends on tops or bottoms) or between columns (on
  *      left or right sides), along it, and in. Of the gaps its legs reach without passing a node it takes
@@ -204,6 +207,8 @@ export function planPorts(input: PortPlanInput): PortPlan {
 
   // ─── 1. shape and sides ─────────────────────────────────────────────────────
   const shape: Shape[] = edgeEnds.map(() => 'L')
+  // An L both of whose shapes are clear of nodes: its L is chosen by crossings below.
+  const either: boolean[] = edgeEnds.map(() => false)
   // A detour's gap: between rows (`row`, a row index + 0.5) or columns.
   const gapOf: Array<{ row: boolean; at: number } | undefined> = edgeEnds.map(() => undefined)
   const sides: Array<[PortSide, PortSide] | null> = edgeEnds.map((e, ei) => {
@@ -221,8 +226,11 @@ export function planPorts(input: PortPlanInput): PortPlan {
       shape[ei] = 'straight'
       return [sideToward(0, dr), sideToward(0, -dr)]
     }
-    if (!onRun(byCol.get(col[s]), row[s], row[t]) && !onRun(byRow.get(row[t]), col[t], col[s])) return [sideToward(0, dr), sideToward(-dc, 0)]
-    if (!onRun(byRow.get(row[s]), col[s], col[t]) && !onRun(byCol.get(col[t]), row[t], row[s])) return [sideToward(dc, 0), sideToward(0, -dr)]
+    const l1 = !onRun(byCol.get(col[s]), row[s], row[t]) && !onRun(byRow.get(row[t]), col[t], col[s])
+    const l2 = !onRun(byRow.get(row[s]), col[s], col[t]) && !onRun(byCol.get(col[t]), row[t], row[s])
+    if (l1 && l2) either[ei] = true
+    if (l1) return [sideToward(0, dr), sideToward(-dc, 0)]
+    if (l2) return [sideToward(dc, 0), sideToward(0, -dr)]
     // Both Ls blocked: a detour, its gap chosen below.
     shape[ei] = 'Z'
     return [sideToward(0, dr), sideToward(0, -dr)]
@@ -245,6 +253,7 @@ export function planPorts(input: PortPlanInput): PortPlan {
       const sd = sides[ei]
       if (!e || !sd) return
       if (shape[ei] === 'U' || shape[ei] === 'Z') { detours.push(ei); return }
+      if (either[ei]) return
       const [s, t] = e
       if (shape[ei] === 'straight') { if (col[s] === col[t]) leg(vLegs, col[s], row[s], row[t]); else leg(hLegs, row[s], col[s], col[t]); return }
       if (sd[0] === 1 || sd[0] === 3) { leg(vLegs, col[s], row[s], row[t]); leg(hLegs, row[t], col[s], col[t]) }
@@ -263,7 +272,28 @@ export function planPorts(input: PortPlanInput): PortPlan {
     const lanes = input.lanes ?? 4
     const full = (runs: Array<[number, number]> | undefined, a: number, b: number) => (overlap(runs, a, b) >= lanes ? lanes : 0)
     const extent = (ei: number) => { const [s, t] = edgeEnds[ei]!; return Math.abs(col[t] - col[s]) + Math.abs(row[t] - row[s]) }
+    // An L that could go either way (Austin, 2026-12-14, amending rule B: "let the planner pick between an
+    // edge's two Ls based on the number of crossings it makes"): the one whose legs cross fewer legs already
+    // planned, rule B's (out by the top or bottom) on a tie. Narrowest first.
+    const flexible = edgeEnds.map((_, ei) => ei).filter(ei => either[ei]).sort((a, b) => extent(a) - extent(b) || a - b)
+    const est = new Map<number, [number, number]>()
+    for (const ei of flexible) {
+      const [s, t] = edgeEnds[ei]!
+      const rlo = Math.min(row[s], row[t]), rhi = Math.max(row[s], row[t]), clo = Math.min(col[s], col[t]), chi = Math.max(col[s], col[t])
+      // L1: down (up) the source's column, along the target's row; L2: along the source's row, down the target's column.
+      const x1 = crossV(col[s], rlo, rhi) + crossH(row[t], clo, chi)
+      const x2 = crossH(row[s], clo, chi) + crossV(col[t], rlo, rhi)
+      const dc = col[t] - col[s], dr = row[t] - row[s]
+      est.set(ei, [x1, x2])
+      if (x2 < x1) {
+        sides[ei] = [sideToward(dc, 0), sideToward(0, -dr)]
+        leg(hLegs, row[s], col[s], col[t]); leg(vLegs, col[t], row[s], row[t])
+      } else {
+        leg(vLegs, col[s], row[s], row[t]); leg(hLegs, row[t], col[s], col[t])
+      }
+    }
     detours.sort((a, b) => extent(a) - extent(b) || a - b)
+    const nV0 = vLegs.length, nH0 = hLegs.length
     for (const ei of detours) {
       const [s, t] = edgeEnds[ei]!
       type Cand = { key: number[]; apply: () => void }
@@ -303,6 +333,20 @@ export function planPorts(input: PortPlanInput): PortPlan {
       cands[0].apply()
       const sd = sides[ei]!
       shape[ei] = sd[0] === sd[1] ? 'U' : 'Z'
+    }
+    // The detours' legs and runs in the gaps were not there when the Ls were chosen: an L that crosses fewer
+    // of them the other way, all counted, takes the other L.
+    const since = (list: Leg[], from: number) => list.slice(from)
+    const crossOf = (vs: Leg[], hs: Leg[], vAt: number, vLo: number, vHi: number, hAt: number, hLo: number, hHi: number) =>
+      hs.filter(h => h.lo < vAt && vAt < h.hi && vLo < h.at && h.at < vHi).length + vs.filter(v => v.lo < hAt && hAt < v.hi && hLo < v.at && v.at < hHi).length
+    const dv = since(vLegs, nV0), dh = since(hLegs, nH0)
+    for (const ei of flexible) {
+      const [s, t] = edgeEnds[ei]!, [x1, x2] = est.get(ei)!
+      const rlo = Math.min(row[s], row[t]), rhi = Math.max(row[s], row[t]), clo = Math.min(col[s], col[t]), chi = Math.max(col[s], col[t])
+      const y1 = x1 + crossOf(dv, dh, col[s], rlo, rhi, row[t], clo, chi)
+      const y2 = x2 + crossOf(dv, dh, col[t], rlo, rhi, row[s], clo, chi)
+      const dc = col[t] - col[s], dr = row[t] - row[s]
+      sides[ei] = y2 < y1 ? [sideToward(dc, 0), sideToward(0, -dr)] : [sideToward(0, dr), sideToward(-dc, 0)]
     }
   }
 
