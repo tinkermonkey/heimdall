@@ -1,0 +1,123 @@
+{
+  "version": 1,
+  "changesetId": "changeset-1797286513639-p9ipltu0f",
+  "changesetName": "orthogonal-still-reruns-drawn-grid-606-as-built",
+  "gitHead": "a6e23551522c7ec562eb31482e151e09dbcb2153",
+  "since": "origin/main",
+  "layers": null,
+  "writtenAt": "2026-12-14T22:16:09.605Z",
+  "staged": [
+    {
+      "id": "testing.testcasesketch.drawn-grid-for-passes-none-after-a-resize-the-grid-is-another-cell-sizes",
+      "file": "src/utils/__tests__/orthogonalDrawnGrid.test.ts",
+      "symbol": "drawnGridFor > passes none after a resize: the grid is another cell size's",
+      "name": "drawnGridFor > passes none after a resize: the grid is another cell size's",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.drawn-grid-for-passes-none-for-a-drag-a-node-added-or-removed-an-unpinned-node-another-engine-or-no-23c1f618",
+      "file": "src/utils/__tests__/orthogonalDrawnGrid.test.ts",
+      "symbol": "drawnGridFor > passes none for a drag, a node added or removed, an unpinned node, another engine or no record",
+      "name": "drawnGridFor > passes none for a drag, a node added or removed, an unpinned node, another engine or no record",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.drawn-grid-for-passes-the-grid-back-when-every-node-is-pinned-where-the-run-put-it-at-the-same-sizes",
+      "file": "src/utils/__tests__/orthogonalDrawnGrid.test.ts",
+      "symbol": "drawnGridFor > passes the grid back when every node is pinned where the run put it, at the same sizes",
+      "name": "drawnGridFor > passes the grid back when every node is pinned where the run put it, at the same sizes",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.anchor-snap-reading-pins-on-the-drawn-grid-606-ignores-a-drawn-grid-with-an-empty-unsorted-or-non-5bc71970",
+      "file": "src/utils/__tests__/orthogonalSnap.test.ts",
+      "symbol": "AnchorSnap reading pins on the drawn grid (#606) > ignores a drawn grid with an empty, unsorted or non-finite axis, and the own-grid retry",
+      "name": "AnchorSnap reading pins on the drawn grid (#606) > ignores a drawn grid with an empty, unsorted or non-finite axis, and the own-grid retry",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.anchor-snap-reading-pins-on-the-drawn-grid-606-reads-a-node-alone-in-its-row-and-column-on-the-e6b83ad1",
+      "file": "src/utils/__tests__/orthogonalSnap.test.ts",
+      "symbol": "AnchorSnap reading pins on the drawn grid (#606) > reads a node alone in its row and column on the drawn grid, its lines kept",
+      "name": "AnchorSnap reading pins on the drawn grid (#606) > reads a node alone in its row and column on the drawn grid, its lines kept",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.anchor-snap-reading-pins-on-the-drawn-grid-606-reads-a-pin-off-the-drawn-grid-a-drag-as-without-it",
+      "file": "src/utils/__tests__/orthogonalSnap.test.ts",
+      "symbol": "AnchorSnap reading pins on the drawn grid (#606) > reads a pin off the drawn grid (a drag) as without it",
+      "name": "AnchorSnap reading pins on the drawn grid (#606) > reads a pin off the drawn grid (a drag) as without it",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.anchor-snap-reading-pins-on-the-drawn-grid-606-reads-pins-all-on-the-drawn-grid-on-it-the-emptied-f764f777",
+      "file": "src/utils/__tests__/orthogonalSnap.test.ts",
+      "symbol": "AnchorSnap reading pins on the drawn grid (#606) > reads pins all on the drawn grid on it, the emptied line kept",
+      "name": "AnchorSnap reading pins on the drawn grid (#606) > reads pins all on the drawn grid on it, the emptied line kept",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.anchor-snap-reading-pins-on-the-drawn-grid-606-reads-pins-as-without-the-drawn-grid-when-a-node-is-123c2247",
+      "file": "src/utils/__tests__/orthogonalSnap.test.ts",
+      "symbol": "AnchorSnap reading pins on the drawn grid (#606) > reads pins as without the drawn grid when a node is not pinned",
+      "name": "AnchorSnap reading pins on the drawn grid (#606) > reads pins as without the drawn grid when a node is not pinned",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.orthogonal-layout-re-run-given-the-grid-it-drew-606-keeps-every-node-on-a-still-re-run-after-a-drag-b39d0395",
+      "file": "src/utils/__tests__/orthogonalSnap.test.ts",
+      "symbol": "orthogonalLayout re-run given the grid it drew (#606) > keeps every node on a still re-run after a drag empties a column (spec data-model, labelled cards)",
+      "name": "orthogonalLayout re-run given the grid it drew (#606) > keeps every node on a still re-run after a drag empties a column (spec data-model, labelled cards)",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.orthogonal-layout-re-run-given-the-grid-it-drew-606-keeps-every-node-on-a-still-re-run-after-a-drag-c7f31b17",
+      "file": "src/utils/__tests__/orthogonalSnap.test.ts",
+      "symbol": "orthogonalLayout re-run given the grid it drew (#606) > keeps every node on a still re-run after a drag empties a row (Les Misérables, narrow cards)",
+      "name": "orthogonalLayout re-run given the grid it drew (#606) > keeps every node on a still re-run after a drag empties a row (Les Misérables, narrow cards)",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.orthogonal-layout-re-run-given-the-grid-it-drew-606-reads-a-drag-as-it-would-without-the-drawn-grid",
+      "file": "src/utils/__tests__/orthogonalSnap.test.ts",
+      "symbol": "orthogonalLayout re-run given the grid it drew (#606) > reads a drag as it would without the drawn grid",
+      "name": "orthogonalLayout re-run given the grid it drew (#606) > reads a drag as it would without the drawn grid",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "application.applicationfunction.orthogonal-drawn-grid-handback",
+      "file": "src/utils/orthogonalDrawnGrid.ts",
+      "symbol": "drawnGridFor",
+      "name": "Orthogonal Drawn Grid Handback",
+      "origin": {
+        "by": "agent"
+      }
+    }
+  ],
+  "updated": [],
+  "candidateDeletes": [],
+  "suggestedLinks": [],
+  "suggestedDeletes": []
+}

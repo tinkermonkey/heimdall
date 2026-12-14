@@ -1,0 +1,13 @@
+id: changeset-1797286513639-p9ipltu0f
+name: orthogonal-still-reruns-drawn-grid-606-as-built
+description: "As-built verification record of heimdall #606 (drawn grid handback for still re-runs), extracted since main c7773ee."
+created: 2026-12-14T22:15:13.666Z
+status: staged
+baseSnapshot: v2:sha256:35bdd78f58bd8dcbc7238ee7f7c594905cc79d08b06e719dee17dbb471976998
+origin:
+  kind: extract
+purpose: verification
+verifies: changeset-1797279407491-pza3smlng
+scope:
+  since: origin/main
+  codeCommit: a6e23551522c7ec562eb31482e151e09dbcb2153
