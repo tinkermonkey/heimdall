@@ -1,5 +1,6 @@
 import type { LayoutNode } from './graphLayout'
 import type { Point } from './graph'
+import { portLineStep } from './orthogonalPorts'
 
 /**
  * The orthogonal layout's anchor snap stage (#605, moved out of orthogonalLayout.ts): how anchored
@@ -141,11 +142,6 @@ export function gridAxis(lo: number, half: number[], chan: number[], snap: Axis 
   return { at, tile, scale }
 }
 
-/** The spacing of the port lines on a node's vertical sides: half the lane spacing, at least 8 px. */
-export function portLineStep(laneSpacing: number): number {
-  return Math.max(8, Math.round(laneSpacing / 2))
-}
-
 /**
  * The narrowest each channel of a held grid may be before it pushes a pin (#596, #597, #600), for
  * `gridAxis`'s `minChan`: a channel needing more tracks than `lanes` packs them as close as the port
@@ -170,7 +166,7 @@ export function nearestFreeCell(c: number, r: number, occupied: Map<string, numb
 
 /** Sketch placement: positioned nodes keep their snapped cells; new nodes take the free cell nearest their neighbors. */
 export function placeSketch(
-  n: number, adj: number[][], nodes: readonly LayoutNode[], positioned: boolean[], pinned: boolean[],
+  n: number, adj: number[][], positioned: boolean[], pinned: boolean[],
   snap: (i: number) => [number, number], col: Int32Array, row: Int32Array,
   dist?: (i: number, c: number, r: number) => number, offGrid: (i: number) => number = () => 0,
 ): { components: number; isolates: number } {
@@ -201,7 +197,6 @@ export function placeSketch(
     }
     if (occupied.has(`${c},${r}`)) [c, r] = nearestFreeCell(c, r, occupied)
     col[i] = c; row[i] = r; occupied.set(`${c},${r}`, i)
-    void nodes
   }
   // Component count for stats only.
   const seen = new Uint8Array(n)
@@ -417,10 +412,12 @@ export class AnchorSnap {
       const onCold = this.onAxes(cg, anchors)
       const fitsCold = onCold && (!pinsOwn || this.droppedOnly(cg, lined))
       let g = (force === 'own' && pinsOwn) || !(fitsCold || !pinsOwn) ? this.ownGrid(anchors) : cg
-      if (g !== cg && onCold && !this.onAxes(g, anchors)) g = cg
+      // The own grid was tried and did not fit: the layout's own-grid retry would draw the same (PR #619 review).
+      const ownRejected = g !== cg && onCold && !this.onAxes(g, anchors)
+      if (ownRejected) g = cg
       if (this.onAxes(g, anchors)) {
         grid = g; anchorGrid = g === cg ? 'cold' : 'own'
-        const off = g === cg && pinsOwn && !force ? this.offLines(cg, lined) : null
+        const off = g === cg && pinsOwn && !force && !ownRejected ? this.offLines(cg, lined) : null
         if (off?.length === 1 && this.onOneAxis(cg, lined, off[0])) offPin = off[0]
       }
     }

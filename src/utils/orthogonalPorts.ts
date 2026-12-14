@@ -32,6 +32,11 @@ import type { Point } from './graph'
 export const SIDE_PORT_PITCH = 16
 /** The pitch on a side too short to hold its ends 16 px apart: vision item 8's minimum port spacing. */
 export const SIDE_PORT_MIN_PITCH = 8
+
+/** The spacing of the port lines on a node's vertical sides: half the lane spacing, at least `SIDE_PORT_MIN_PITCH`. */
+export function portLineStep(laneSpacing: number): number {
+  return Math.max(SIDE_PORT_MIN_PITCH, Math.round(laneSpacing / 2))
+}
 /** How far an end stays from its side's corners (as the routers' port lines). */
 const CORNER_MARGIN = 3
 /** How far apart the off-centre placements are tried when the centred one is refused. */

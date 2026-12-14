@@ -3,9 +3,9 @@ import type { Point } from './graph'
 import { buildStructuralForest } from './graphHierarchy'
 import { routeChannels, type ChannelRouting } from './orthogonalChannelRouter'
 import { declareHubBuses, busLeads, BUS_PORT_LIMIT } from './orthogonalBus'
-import { sidePorts } from './orthogonalPorts'
+import { sidePorts, portLineStep } from './orthogonalPorts'
 import { refineGrid, stressSeed, drawingStats, crossingBar, MAX_BENDS_BAR, WORK_LIMIT } from './orthogonalRefine'
-import { AnchorSnap, gridAxis, packedChannels, portLineStep, placeSketch, tableAxis, uniformAxis, uniformPitch, type Axis } from './orthogonalSnap'
+import { AnchorSnap, gridAxis, packedChannels, placeSketch, tableAxis, uniformAxis, uniformPitch, type AnchorGridKind, type Axis } from './orthogonalSnap'
 
 /**
  * Orthogonal layout — phase-1 engine described in
@@ -123,7 +123,13 @@ export interface OrthogonalLayoutStats {
    * any offset), 'cold' (the cold layout's rectilinear grid), 'own' (the lines the pins themselves sit
    * on: a drag's output) or 'uniform' (no grid: snapped at a uniform pitch). Absent for a cold layout.
    */
-  anchorGrid?: 'lattice' | 'cold' | 'own' | 'uniform'
+  anchorGrid?: AnchorGridKind
+  /**
+   * Which run was kept when the layout read the pins twice (#597 review): one pin sat off the cold
+   * grid on one axis only and the cold read moved another pin, so the pins' own lines were tried too.
+   * 'cold' or 'own': the run kept (the one that moved fewer pins). Absent when the layout ran once.
+   */
+  anchorRetry?: 'cold' | 'own'
   /** The pin kept at its given position (to half a pixel), the grid drawn around it (#588). Absent with no pins. */
   heldPin?: string
 }
@@ -187,19 +193,48 @@ const DIRS = [
   { dx: 0, dy: -1 }, // 3 up
 ]
 
-/**
- * How one run reads anchored input (#597 review): `force: 'own'` reads pins on their own grid; the run
- * sets `offPin` to the id of the one pin it read off the cold grid on one axis only, when it chose the
- * cold grid for them (AnchorGridDecision.offPin).
- */
-interface AnchorTrial { force?: 'own'; offPin?: string }
+/** Whether the engine holds `nd` where it is: `pinned` with a finite position. */
+const isPinned = (nd: LayoutNode) => Boolean(nd.pinned) && Number.isFinite(nd.x) && Number.isFinite(nd.y)
 
+/**
+ * Lays out the graph, reading anchored input twice when one read cannot tell (#597 review). One pin off
+ * the cold grid on one axis only is either a node dropped onto a line or a pin a drag's gap pushed
+ * along it: the cold grid suits the first, the pins' own lines the second. When the cold read moves
+ * another pin, the own grid is tried too, and the run that moves fewer pins wins (ties: cold).
+ */
+function layoutAnchored(
+  nodes: readonly LayoutNode[],
+  edges: readonly OrthogonalLayoutEdge[],
+  options: OrthogonalLayoutOptions,
+): OrthogonalLayoutResult {
+  const cold = runOrthogonalLayout(nodes, edges, options)
+  if (cold.offPin === undefined) return cold.result
+  const offPin = cold.offPin
+  const moved = (r: OrthogonalLayoutResult) => nodes.filter(nd => {
+    const p = r.positions.get(nd.id)
+    return nd.id !== offPin && isPinned(nd) && !!p && (Math.abs(p.x - nd.x) > 0.5 || Math.abs(p.y - nd.y) > 0.5)
+  }).length
+  const movedCold = moved(cold.result)
+  if (movedCold === 0) return cold.result
+  const coldKind = placementKind, coldWork = placementWork
+  const own = runOrthogonalLayout(nodes, edges, options, 'own').result
+  const kept = moved(own) < movedCold ? own : cold.result
+  // lastPlacement() and lastPlacementWork() describe the run kept.
+  if (kept !== own) { placementKind = coldKind; placementWork = coldWork }
+  return { ...kept, stats: { ...kept.stats, anchorRetry: kept === own ? 'own' : 'cold' } }
+}
+
+/**
+ * One run of the engine. `force: 'own'` reads pins on their own grid. `offPin` is the id of the one pin
+ * the run read off the cold grid on one axis only, when it chose the cold grid for them
+ * (AnchorGridDecision.offPin): `layoutAnchored` then decides whether to try the own grid.
+ */
 function runOrthogonalLayout(
   nodes: readonly LayoutNode[],
   edges: readonly OrthogonalLayoutEdge[],
   options: OrthogonalLayoutOptions,
-  trial: AnchorTrial = {},
-): OrthogonalLayoutResult {
+  force?: 'own',
+): { result: OrthogonalLayoutResult; offPin?: string } {
   const clearance = options.clearance ?? 10
   const laneSpacing = options.laneSpacing ?? 16
   const lanes = Math.max(1, Math.floor(options.lanes ?? 4))
@@ -243,7 +278,7 @@ function runOrthogonalLayout(
 
   // ─── placement + routing ───────────────────────────────────────────────────
   const col = new Int32Array(n), row = new Int32Array(n)
-  const pinned = sorted.map(nd => Boolean(nd.pinned) && Number.isFinite(nd.x) && Number.isFinite(nd.y))
+  const pinned = sorted.map(isPinned)
   const positioned = sorted.map(nd => Number.isFinite(nd.x) && Number.isFinite(nd.y))
   // The anchor snap stage (orthogonalSnap.ts, #605): which grid anchored input sits on, the held pin, contested pins.
   const anchorSnap = new AnchorSnap(sorted, pinned, { cell: { w: cw, h: ch }, clearance, lanes, laneSpacing })
@@ -491,14 +526,13 @@ function runOrthogonalLayout(
   // to that grid and is drawn on it in one round (rectSnap). Input on no grid snaps at a uniform pitch.
   const anchors = [...Array(n).keys()].filter(i => (firstPin >= 0 ? pinned[i] : sketchLike && positioned[i]))
   const uniformSketch = firstPin < 0 && uniformPitch(posOf('x')) !== null && uniformPitch(posOf('y')) !== null
-  const decision = anchorSnap.decideGrid(anchors, uniformSketch, routable, EXACT_ROUTE_MAX_EDGES, coldGrid, trial.force)
-  if (decision.offPin !== undefined) trial.offPin = sorted[decision.offPin].id
+  const decision = anchorSnap.decideGrid(anchors, uniformSketch, routable, EXACT_ROUTE_MAX_EDGES, coldGrid, force)
   const onLattice = decision.onLattice
   // Pins on the base lattice (the lattice router's own output, re-run): if a drag leaves a cell set
   // the lattice cannot route, the channel router draws them on the rectilinear grid at the lattice's
   // lines, holding their cells, instead of widening a uniform pitch under every node (#588 review).
   const latticeInput = onLattice && firstPin >= 0
-  let anchorGrid: OrthogonalLayoutStats['anchorGrid'] = decision.anchorGrid
+  let anchorGrid: AnchorGridKind | undefined = decision.anchorGrid
   let rectSnap = false
   if (decision.grid) { sx = decision.grid.x; sy = decision.grid.y; rectSnap = true }
   type Routed = { pitch: { w: number; h: number }; origin: Point; positions: Map<string, Point>; points: Point[][]; fallbacks: number; router: 'lattice' | 'channel'; groups?: Array<number | undefined> | null; hubOf?: ReadonlyMap<number, number> | null; lines?: { x: number[]; y: number[] } }
@@ -530,7 +564,7 @@ function runOrthogonalLayout(
     // 1 for a node off the grid at the origin (more than 0.5 px from its nearest cell): a dropped node.
     const offGrid = (i: number) => (Math.abs(sx.pos(sx.index(sorted[i].x - origin.x)) + origin.x - sorted[i].x) > 0.5 || Math.abs(sy.pos(sy.index(sorted[i].y - origin.y)) + origin.y - sorted[i].y) > 0.5 ? 1 : 0)
     if (sketch) {
-      ;({ components, isolates } = placeSketch(n, adj, sorted, positioned, pinned, snap, col, row, pinDist, offGrid))
+      ;({ components, isolates } = placeSketch(n, adj, positioned, pinned, snap, col, row, pinDist, offGrid))
     } else {
       // Cold placement does not depend on the pitch: computed once, pins re-applied each round.
       const cp = coldPlacement()
@@ -687,7 +721,7 @@ function runOrthogonalLayout(
   const cols = n ? Math.max(...Array.from(col)) - Math.min(...Array.from(col)) + 1 : 0
   const rows = n ? Math.max(...Array.from(row)) - Math.min(...Array.from(row)) + 1 : 0
   placementKind = sketch ? 'sketch' : (coldNow()?.kind ?? 'layered')
-  return {
+  const laidOut: OrthogonalLayoutResult = {
     positions,
     routes: routes.points,
     groups,
@@ -701,6 +735,7 @@ function runOrthogonalLayout(
       ...(anchorGrid && (firstPin >= 0 || sketch) ? { anchorGrid } : {}), ...(held >= 0 ? { heldPin: sorted[held].id } : {}),
     },
   }
+  return decision.offPin === undefined ? { result: laidOut } : { result: laidOut, offPin: sorted[decision.offPin].id }
 }
 
 /**
@@ -768,21 +803,7 @@ export class OrthogonalLayout<N extends LayoutNode = LayoutNode, E extends Ortho
     }))
     const options = this.resolveOptions()
     const isPageNode = (id: string) => { const nd = byId.get(id); return nd ? this.isPageNode(nd) : true }
-    const run = { ...options, isPageNode }
-    // One pin off the cold grid on one axis only is either a node dropped onto a line or a pin a drag's
-    // gap pushed along it: the cold grid suits the first, the pins' own lines the second (#597 review).
-    // When the cold read moves another pin, the own grid is tried too, and the run that moves fewer wins.
-    const trial: AnchorTrial = {}
-    const cold = runOrthogonalLayout(nodes, classified, run, trial)
-    if (trial.offPin === undefined) return cold
-    const others = (r: OrthogonalLayoutResult) => nodes.filter(nd => {
-      const p = r.positions.get(nd.id)
-      return nd.pinned && nd.id !== trial.offPin && Number.isFinite(nd.x) && Number.isFinite(nd.y) && !!p && (Math.abs(p.x - nd.x) > 0.5 || Math.abs(p.y - nd.y) > 0.5)
-    }).length
-    const movedCold = others(cold)
-    if (movedCold === 0) return cold
-    const own = runOrthogonalLayout(nodes, classified, run, { force: 'own' })
-    return others(own) < movedCold ? own : cold
+    return layoutAnchored(nodes, classified, { ...options, isPageNode })
   }
 }
 
@@ -806,7 +827,6 @@ function safeBool(fn: (id: string) => boolean, id: string): boolean {
   try { return Boolean(fn(id)) } catch { return true }
 }
 
-// ─── placement ─────────────────────────────────────────────────────────────
 // ─── placement ────────────────────────────────────────────────────────────────
 
 type Forest = ReturnType<typeof buildStructuralForest>
