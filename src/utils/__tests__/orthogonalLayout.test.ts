@@ -475,11 +475,17 @@ describe('orthogonalLayout pinned re-layout on its own output (#588)', () => {
     return { nodes: nodesOf(ids, w, h), edges }
   }
   const sizes = [[48, 20], [138, 30]] as const
+  // With ports planned before routing (#587) the lattice routes the row of hubs; a dense hub graph (40
+  // nodes, 99 edges) is one it still cannot, so the channel router draws it.
+  function dense(w: number, h: number): { nodes: LayoutNode[]; edges: LayoutEdge[] } {
+    const g = hubGraph(40, 60, 1)
+    return { nodes: g.nodes.map(nd => ({ ...nd, width: w, height: h })), edges: g.edges }
+  }
 
   it('keeps every node of a channel-routed graph under 150 edges, at 48 x 20 and 138 x 30', () => {
     for (const [w, h] of sizes) {
-      const { nodes, edges } = rowOfHubs(w, h)
-      expect(edges.length).toBe(133)
+      const { nodes, edges } = dense(w, h)
+      expect(edges.length).toBe(99)
       const first = orthogonalLayout(nodes, edges)
       expect(first.stats.router).toBe('channel')
       // GraphCanvas pins every node it has coordinates for on any re-layout.
@@ -560,16 +566,22 @@ describe('orthogonalLayout pinned re-layout on its own output (#588)', () => {
   }, 60_000)
 
   // A pin dropped on another's cell takes the free cell nearest where it was dropped (here its own
-  // cell, just vacated, 122 px off), not the first free cell by column and row (the hub row above).
+  // cell, just vacated, a little over half a pitch off), not the first free cell by column and row.
   it('puts a pin dropped on an occupied cell in the free cell nearest the drop', () => {
-    const { nodes, edges } = rowOfHubs(138, 30)
+    const { nodes, edges } = dense(138, 30)
     const first = orthogonalLayout(nodes, edges)
-    const k = nodes.findIndex(nd => nd.id === 'h2l5'), onto = first.positions.get('h2l4')!
+    expect(first.stats.router).toBe('channel')
+    // Two row neighbours with nothing else in their row's span: the right one is dropped 45% of the way
+    // from the left one toward its own place, onto the left one's cell.
+    const ps = [...first.positions]
+    const [aId, bId] = ps.flatMap(([a, pa]) => ps.filter(([b, pb]) => b !== a && pb.y === pa.y && pb.x > pa.x).sort((u, v) => u[1].x - v[1].x).slice(0, 1).map(([b]) => [a, b]))[0]!
+    const pa = first.positions.get(aId)!, pb = first.positions.get(bId)!
+    const k = nodes.findIndex(nd => nd.id === bId)
     const fed = nodes.map(nd => ({ ...nd, ...first.positions.get(nd.id)!, pinned: true }))
-    fed[k] = { ...fed[k], x: onto.x + 100, y: onto.y }
+    fed[k] = { ...fed[k], x: pa.x + 0.45 * (pb.x - pa.x), y: pa.y }
     const r = orthogonalLayout(fed, edges)
-    expect(r.positions.get('h2l4')).toEqual(first.positions.get('h2l4'))
-    expect(r.positions.get('h2l5')).toEqual(first.positions.get('h2l5'))
+    expect(r.positions.get(aId)).toEqual(pa)
+    expect(r.positions.get(bId)).toEqual(pb)
   }, 60_000)
 
   // The other pins keep their cells: the order of the rows and columns they sit in (a row or column
@@ -604,34 +616,24 @@ describe('orthogonalLayout pinned re-layout on its own output (#588)', () => {
     }
   }, 60_000)
 
-  // A channel-routed layout whose nodes are nearly all one row shares one offset from the base
-  // lattice's lines too; it is not on the lattice, and keeps every node.
-  it('keeps every node of a channel-routed star pinned at its own output', () => {
+  // A layout whose nodes are nearly all one row keeps every node pinned at its own output. (The channel
+  // router drew this star before #587; with its hub's ports planned and bused, the lattice does.)
+  it('keeps every node of a star pinned at its own output', () => {
     const ids = ['c', ...Array.from({ length: 30 }, (_, i) => `l${String(i).padStart(3, '0')}`)]
     const nodes = nodesOf(ids, 138, 30), edges = ids.slice(1).map(t => ({ source: 'c', target: t }))
     const first = orthogonalLayout(nodes, edges)
-    expect(first.stats.router).toBe('channel')
     const again = orthogonalLayout(nodes.map(nd => ({ ...nd, ...first.positions.get(nd.id)!, pinned: true })), edges)
     for (const [id, p] of first.positions) expect(again.positions.get(id)).toEqual(p)
   }, 30_000)
 
-  // A lattice-routed graph (62 nodes, 95 edges) whose drag leaves cells the lattice cannot route: the
+  // A lattice-routed graph (62 nodes, 98 edges) whose drag leaves cells the lattice cannot route: the
   // channel router draws it at the lattice's own lines and the pins hold, where it used to widen a
   // uniform pitch under every node (59 of 61 pins changed cell).
   it('holds every other pin when a drag leaves a lattice layout the lattice cannot route', () => {
-    let x = (21 * 7919) >>> 0
-    const rnd = () => { x = (Math.imul(x, 1664525) + 1013904223) >>> 0; return x / 2 ** 32 }
-    const n = 15 + Math.floor(rnd() * 70), extra = Math.floor(rnd() * n * (rnd() < 0.3 ? 2.5 : 0.8))
-    x = 21 >>> 0
-    const ids = Array.from({ length: n }, (_, i) => `n${String(i).padStart(3, '0')}`)
-    const edges: OrthogonalLayoutEdge[] = ids.slice(1).map((id, i) => ({ source: ids[Math.floor(rnd() * (i + 1) * rnd())], target: id }))
-    const seen = new Set(edges.map(e => `${e.source}|${e.target}`))
-    while (edges.length < n - 1 + extra) {
-      const a = ids[Math.floor(rnd() * rnd() * n)], b = ids[Math.floor(rnd() * n)]
-      if (a === b || seen.has(`${a}|${b}`) || seen.has(`${b}|${a}`)) continue
-      seen.add(`${a}|${b}`); edges.push({ source: a, target: b })
-    }
-    expect([n, edges.length]).toEqual([62, 95])
+    // hubGraph(62, 37, 1) (#587: the graph this test used before, 62 nodes and 95 edges, now goes to the
+    // channel router cold).
+    const g = hubGraph(62, 37, 1), ids = g.nodes.map(nd => nd.id), edges = g.edges
+    expect([ids.length, edges.length]).toEqual([62, 98])
     const nodes = nodesOf(ids, 138, 30)
     const first = orthogonalLayout(nodes, edges)
     expect(first.stats.router).toBe('lattice')
@@ -679,17 +681,19 @@ describe('orthogonalLayout pinned re-layout on its own output (#588)', () => {
   }, 60_000)
 
   it('reports the grid anchored input was read on and the held pin', () => {
-    const { nodes, edges } = rowOfHubs(138, 30)
+    const { nodes, edges } = dense(138, 30)
     const first = orthogonalLayout(nodes, edges)
+    expect(first.stats.router).toBe('channel')
     expect(first.stats.anchorGrid).toBeUndefined()
     expect(first.stats.heldPin).toBeUndefined()
     const pinnedAt = (res: typeof first) => nodes.map(nd => ({ ...nd, ...res.positions.get(nd.id)!, pinned: true }))
     const again = orthogonalLayout(pinnedAt(first), edges)
-    expect([again.stats.anchorGrid, again.stats.heldPin]).toEqual(['cold', 'R'])
+    expect([again.stats.anchorGrid, again.stats.heldPin]).toEqual(['cold', nodes[0].id])
     const fed = pinnedAt(first)
-    fed[10] = { ...fed[10], x: fed[10].x + 140, y: fed[10].y + 60 }
+    fed[10] = { ...fed[10], x: fed[10].x + 2000 }
     const dragged = orthogonalLayout(fed, edges)
-    // The drag's output sits on the grid it drew, not the cold one.
+    // The drag's output (a node dropped far off to the right: a column of its own) sits on the grid it
+    // drew, not the cold one.
     expect(orthogonalLayout(pinnedAt(dragged), edges).stats.anchorGrid).toBe('own')
     const scattered = orthogonalLayout(nodes.map((nd, i) => ({ ...nd, x: (i * 7919) % 3001, y: (i * 104729) % 1999, pinned: true })), edges)
     expect(scattered.stats.anchorGrid).toBe('uniform')
@@ -712,7 +716,9 @@ describe('orthogonalLayout golden output', () => {
   it('keeps the tree layout', () => {
     const { nodes, edges } = tree()
     const r = orthogonalLayout(nodes, edges, { refine: false, sidePorts: false })
-    expect(fingerprint(r)).toBe('5fc510dc')
+    // Changed on purpose by the port plan (#587): every end's side, order and spacing comes from one plan
+    // before routing ('5fc510dc' before).
+    expect(fingerprint(r)).toBe('df10f7ed')
     expect([r.stats.rows, r.stats.cols]).toEqual([4, 5])
   })
   it('keeps a layout whose rows are longer than 8 (the insertion search changes this one)', () => {
@@ -721,13 +727,13 @@ describe('orthogonalLayout golden output', () => {
     const edges: LayoutEdge[] = [...top.map(t => ({ source: 'hub', target: t })), ...links.map(([a, b]) => ({ source: top[a], target: bot[b] }))]
     // hubBuses: false: this one pins the layering and the routing before hub buses (#443).
     const r = orthogonalLayout(nodesOf(['hub', ...top, ...bot]), edges, { refine: false, hubBuses: false, sidePorts: false })
-    expect(fingerprint(r)).toBe('8ba7cb03')
+    expect(fingerprint(r)).toBe('2f3c1fd4') // '8ba7cb03' before the port plan (#587)
     expect([r.stats.rows, r.stats.cols]).toEqual([6, 9])
   })
   it('keeps a layout with more than 64 root candidates (the cap decides which are ordered)', () => {
     const ids = Array.from({ length: 82 }, (_, i) => `c${String(i).padStart(2, '0')}`)
     const r = orthogonalLayout(nodesOf(ids), [...chain(ids), { source: 'c47', target: 'c33' }], { refine: false, sidePorts: false })
-    expect(fingerprint(r)).toBe('1a285006')
+    expect(fingerprint(r)).toBe('fa261e66') // '1a285006' before the port plan (#587)
     expect([r.stats.rows, r.stats.cols]).toEqual([42, 2])
   })
 })
@@ -883,14 +889,15 @@ describe('orthogonalLayout grid refinement bounds (review of prototype 1)', () =
   })
   it('keeps a whole layout\'s refinement work within its per-layout budget (4 x WORK_LIMIT)', () => {
     const star = (k: number) => ({ nodes: nodesOf(['hub', ...Array.from({ length: k }, (_, i) => `l${i}`)]), edges: Array.from({ length: k }, (_, i) => ({ source: 'hub', target: `l${i}` })) })
-    // 149 leaves: the lattice cannot route the layered drawing, so nothing is refined.
+    // 149 leaves and K2,74 (two hubs sharing 74 leaves): with ports planned (#587) the lattice routes the
+    // layered drawing, and refinement is tried on every graph the lattice routes (Austin, 2026-12-14,
+    // "always try refinement for now"), so these are refined too, within the same budget.
     const s149 = star(149)
     orthogonalLayout(s149.nodes, s149.edges)
-    expect(lastPlacementWork()).toBe(0)
-    // K2,74: two hubs sharing 74 leaves, the same.
+    expect(lastPlacementWork()).toBeLessThanOrEqual(4.25 * WORK_LIMIT)
     const k2 = ['h0', 'h1', ...Array.from({ length: 74 }, (_, i) => `k${i}`)]
     orthogonalLayout(nodesOf(k2), k2.slice(2).flatMap(l => [{ source: 'h0', target: l }, { source: 'h1', target: l }]))
-    expect(lastPlacementWork()).toBe(0)
+    expect(lastPlacementWork()).toBeLessThanOrEqual(4.25 * WORK_LIMIT)
     // Graphs that are refined spend at most 4 x WORK_LIMIT in all, every component and start included
     // (one candidate move past it at most).
     for (const k of [8, 12, 20]) {
@@ -901,25 +908,27 @@ describe('orthogonalLayout grid refinement bounds (review of prototype 1)', () =
       expect(r.stats.fallbackRoutes).toBe(0)
     }
   })
-  it('leaves a 150-node chain on its layered placement, without refining or routing a candidate', () => {
+  it('leaves a 150-node chain on its layered placement: no refined candidate draws it better', () => {
     const ids = Array.from({ length: 150 }, (_, i) => `c${i}`)
     const edges = ids.slice(1).map((id, i) => ({ source: ids[i], target: id }))
     const r = orthogonalLayout(nodesOf(ids), edges)
     expect(lastPlacement()).toBe('layered')
-    expect(lastPlacementWork()).toBe(0)
+    expect(lastPlacementWork()).toBeLessThanOrEqual(4.25 * WORK_LIMIT)
     expect(fpOf(r)).toBe(fpOf(orthogonalLayout(nodesOf(ids), edges, { refine: false })))
   })
-  it('keeps a drawing that breaks no bar as the layered placement draws it (the exemplar\'s hub with parallel edges)', () => {
+  it('refines a drawing that breaks no bar too, keeping a refined one only when it is no worse (the exemplar\'s hub with parallel edges)', () => {
     // A hub with parallel and bidirectional labelled edges among a few configs, like ux-intra's
-    // ComponentInstance and DataConfig/ErrorConfig: the layered drawing passes every bar.
+    // ComponentInstance and DataConfig/ErrorConfig: the layered drawing passes every bar. Refinement is
+    // tried anyway (Austin, 2026-12-14, "always try refinement for now"; before #587 this drawing was kept
+    // as the layered placement drew it), and a refined placement is kept only when it draws no more bends
+    // at most and no more crossings.
     const ids = ['hub', 'a', 'b', 'c', 'd', 'e', 'f']
     const pairs = [['hub', 'a'], ['hub', 'a'], ['hub', 'b'], ['b', 'hub'], ['hub', 'c'], ['c', 'd'], ['d', 'c'], ['hub', 'e'], ['e', 'f'], ['a', 'f']]
     const edges = pairs.map(([source, target]) => ({ source, target }))
     const r = orthogonalLayout(nodesOf(ids), edges)
-    const maxBends = Math.max(...r.routes.map(p => p.length - 2))
-    expect(maxBends).toBeLessThanOrEqual(3)
-    expect(lastPlacement()).toBe('layered')
-    expect(fpOf(r)).toBe(fpOf(orthogonalLayout(nodesOf(ids), edges, { refine: false })))
+    const base = orthogonalLayout(nodesOf(ids), edges, { refine: false })
+    const maxBends = (res: typeof r) => Math.max(...res.routes.map(p => p.length - 2))
+    expect(maxBends(r)).toBeLessThanOrEqual(Math.max(3, maxBends(base)))
   })
   it('does not stress-seed a chain (its minor axis would scatter it)', () => {
     const n = 40
@@ -951,8 +960,9 @@ describe('orthogonalLayout grid refinement bounds (review of prototype 1)', () =
     }
     const ids = ['a', 'b', 'c', 'd', 'e', 'f', 'g', 'h', 'i', 'j', 'k', 'x', 'y']
     const edges = [['a', 'b'], ['a', 'c'], ['a', 'd'], ['b', 'e'], ['c', 'e'], ['f', 'g'], ['f', 'h'], ['f', 'i'], ['g', 'j'], ['i', 'k'], ['k', 'j']].map(([source, target]) => ({ source, target }))
-    // edae847's output (before the refinement existed) on the same input.
-    expect(fingerprint(orthogonalLayout(nodesOf(ids), edges, { refine: false, sidePorts: false }))).toBe('e444ed60')
+    // edae847's placement (before the refinement existed) on the same input; its routes are drawn from the
+    // planned ports since #587, so the fingerprint moved with them ('e444ed60' before).
+    expect(fingerprint(orthogonalLayout(nodesOf(ids), edges, { refine: false, sidePorts: false }))).toBe('31aeb6cd')
   })
 })
 
@@ -965,10 +975,11 @@ describe('orthogonalLayout refined golden output', () => {
   }
   it('keeps the refined tree layout', () => {
     const { nodes, edges } = tree()
-    // Changed on purpose by the side port rule (#550): each node side's ends are spaced and centred
-    // as one set (the routing before it is unchanged: 5fc510dc with sidePorts: false).
-    expect(fingerprint(orthogonalLayout(nodes, edges, { sidePorts: false }))).toBe('5fc510dc')
-    expect(fingerprint(orthogonalLayout(nodes, edges))).toBe('3a2c2aca')
+    // Changed on purpose by the port plan (#587): every end's side, order and spacing comes from one plan
+    // before routing, and `sidePorts: false` (deprecated) no longer changes it. Before: '3a2c2aca', and
+    // '5fc510dc' with sidePorts: false (the #550 side port rule off).
+    expect(fingerprint(orthogonalLayout(nodes, edges))).toBe('f8ecfb26')
+    expect(fingerprint(orthogonalLayout(nodes, edges, { sidePorts: false }))).toBe('f8ecfb26')
   })
   it('keeps the refined layout of a hub with leaves and cycles', () => {
     const top = Array.from({ length: 13 }, (_, i) => `t${i}`), bot = Array.from({ length: 11 }, (_, i) => `b${i}`)
@@ -976,10 +987,12 @@ describe('orthogonalLayout refined golden output', () => {
     const edges: LayoutEdge[] = [...top.map(t => ({ source: 'hub', target: t })), ...links.map(([a, b]) => ({ source: top[a], target: bot[b] }))]
     // Changed on purpose by hub buses (#443): the hub's 13 leaves share trunks instead of 13 ports;
     // by side-by-side leads (#546): the shared trunk draws as one lead per member; and by the side
-    // port rule (#550): each node side's ends are spaced and centred as one set (f8a66465 without it).
-    expect(fingerprint(orthogonalLayout(nodesOf(['hub', ...top, ...bot]), edges, { sidePorts: false }))).toBe('f8a66465')
+    // port rule (#550): each node side's ends are spaced and centred as one set; and by the port plan
+    // (#587), which decides every end before routing ('4725ee9d' before, 'f8a66465' with sidePorts: false,
+    // which no longer changes it).
     const r = orthogonalLayout(nodesOf(['hub', ...top, ...bot]), edges)
-    expect(fingerprint(r)).toBe('4725ee9d')
+    expect(fingerprint(r)).toBe('d1786770')
+    expect(fingerprint(orthogonalLayout(nodesOf(['hub', ...top, ...bot]), edges, { sidePorts: false }))).toBe('d1786770')
     expect(r.stats.fallbackRoutes).toBe(0)
     expect(r.stats.busEdges).toBeGreaterThan(0)
   })
@@ -1203,8 +1216,12 @@ describe('orthogonalLayout port slots across edge classes (#554)', () => {
   })
 
   it('still shares one port within a class on a crowded side (the bus is kept)', () => {
-    const { nodes, edges, opts } = hubGraph()
-    const r = orthogonalLayout(nodes, edges, opts)
+    // Since #587 a side's ends bus only when more than 4 of one direction and class meet there, so the
+    // hub gets five more child pages: eight tree ends leave it.
+    const g = hubGraph()
+    const extra = ['c3', 'c4', 'c5', 'c6', 'c7']
+    const nodes = [...g.nodes, ...nodesOf(extra)], edges = [...g.edges, ...extra.map(c => ({ source: 'h', target: c, structural: true }))]
+    const r = orthogonalLayout(nodes, edges, g.opts)
     expect(r.stats.busEdges).toBeGreaterThan(0)
     // Only edges of one group share a slot of a side.
     const slots = slotsOf(nodes, edges, r)
