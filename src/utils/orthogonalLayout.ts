@@ -111,7 +111,10 @@ export interface OrthogonalLayoutOptions {
    * pins are not on the base lattice, and each sits on the grid's lines; otherwise ignored (a drag, a cold
    * layout, a grid with an empty or unsorted axis). Pass it only with the same nodes at the same sizes as
    * the run that drew it: after a resize its lines are another cell's, and the run reads them anyway.
-   * GraphCanvas passes it back on exactly those terms.
+   * GraphCanvas passes it back on exactly those terms. It belongs to one run: `orthogonalLayout()` reads
+   * it here, and `OrthogonalLayout.layout` takes it as its third argument; one given to the
+   * `OrthogonalLayout` constructor (or `defaultOptions()`) is ignored, so a kept engine can't carry a
+   * stale grid into a later run.
    */
   drawnGrid?: OrthogonalLayoutResult['grid']
 }
@@ -833,17 +836,19 @@ export class OrthogonalLayout<N extends LayoutNode = LayoutNode, E extends Ortho
     }))
     const options = this.resolveOptions()
     const isPageNode = (id: string) => { const nd = byId.get(id); return nd ? this.isPageNode(nd) : true }
-    return layoutAnchored(nodes, classified, { ...options, isPageNode, ...(drawnGrid ? { drawnGrid } : {}) })
+    // The drawn grid is this run's argument only: a constructor's would outlive the run that drew it.
+    return layoutAnchored(nodes, classified, { ...options, isPageNode, drawnGrid })
   }
 }
 
-/** Lays out a graph with the default `OrthogonalLayout`; the same as `new OrthogonalLayout(options).layout(nodes, edges)`. */
+/** Lays out a graph with the default `OrthogonalLayout`; the same as `new OrthogonalLayout(options).layout(nodes, edges, options.drawnGrid)`. */
 export function orthogonalLayout(
   nodes: readonly LayoutNode[],
   edges: readonly OrthogonalLayoutEdge[],
   options: OrthogonalLayoutOptions = {},
 ): OrthogonalLayoutResult {
-  return new OrthogonalLayout(options).layout(nodes, edges)
+  const { drawnGrid, ...engineOptions } = options
+  return new OrthogonalLayout(engineOptions).layout(nodes, edges, drawnGrid)
 }
 
 /** Port-line offsets from a cell centre: 0, then +-step, +-2step ... up to `max` each side, 3 px inside `half`. */

@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest'
-import { orthogonalLayout, type OrthogonalLayoutEdge, type OrthogonalLayoutResult } from '../orthogonalLayout'
+import { OrthogonalLayout, orthogonalLayout, type OrthogonalLayoutEdge, type OrthogonalLayoutResult } from '../orthogonalLayout'
 import { AnchorSnap, gridAxis, tableAxis } from '../orthogonalSnap'
 import type { LayoutNode } from '../graphLayout'
 import dataModelLabelled from './fixtures/still-rerun-data-model-cross-labelled.json'
@@ -245,7 +245,7 @@ function replay(f: ChainFixture, passGrid: boolean) {
     runs.push(run(repin(prev).map(p => (p.id !== id ? p : to ? { ...p, ...to } : { ...p, x: p.x + (a as number), y: p.y + (b as number) })), prev))
   }
   const last = runs[runs.length - 1]
-  return { runs, last, still: run(repin(last), last) }
+  return { runs, last, still: run(repin(last), last), edges, repin }
 }
 
 describe('orthogonalLayout re-run given the grid it drew (#606)', () => {
@@ -272,6 +272,22 @@ describe('orthogonalLayout re-run given the grid it drew (#606)', () => {
       expect(given.runs[i].stats.anchorGrid).not.toBe('drawn')
       expect([...given.runs[i].positions]).toEqual([...without.runs[i].positions])
     }
+  }, 30_000)
+
+  // OrthogonalLayout.layout takes it as its third argument, the way GraphCanvas hands it to a layoutEngine.
+  it('reads the drawn grid given to OrthogonalLayout.layout', () => {
+    const { last, edges, repin } = replay(dataModelLabelled as ChainFixture, false)
+    const still = new OrthogonalLayout().layout(repin(last), edges, last.grid)
+    expect(moved(last, still)).toEqual([])
+    expect(still.stats.anchorGrid).toBe('drawn')
+  }, 30_000)
+
+  // A drawn grid belongs to one run: one given to the constructor would outlive it (a kept engine after a
+  // resize reads another cell's lines), so it is ignored.
+  it('ignores a drawn grid given to the OrthogonalLayout constructor', () => {
+    const { last, edges, repin } = replay(dataModelLabelled as ChainFixture, false)
+    const still = new OrthogonalLayout({ drawnGrid: last.grid }).layout(repin(last), edges)
+    expect(still.stats.anchorGrid).not.toBe('drawn')
   }, 30_000)
 })
 
