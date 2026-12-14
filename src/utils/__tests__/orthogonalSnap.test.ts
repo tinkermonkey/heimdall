@@ -91,7 +91,7 @@ describe('orthogonalLayout pinned drags hold every other node (#596, #597, #600)
   // no gap between two lines of held nodes grows by a whole cell pitch.
   it('widens no gap by a whole cell pitch when a drag sends a lattice drawing to the channel router (#600)', () => {
     // #587: the graph this test used before (hubGraph(62, 34, 21)) goes to the channel router cold now.
-    const { nodes, edges } = hubGraph(62, 37, 1, 138, 30)
+    const { nodes, edges } = hubGraph(40, 16, 5, 138, 30)
     const cold = orthogonalLayout(nodes, edges)
     expect(cold.stats.router).toBe('lattice')
     const dragged = nodes[3].id

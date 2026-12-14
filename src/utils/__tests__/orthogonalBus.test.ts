@@ -99,8 +99,9 @@ describe('busBranches (#398)', () => {
   })
 
   it('gives every member of a real hub bus a branch off its siblings', () => {
-    const leaves = Array.from({ length: 14 }, (_, i) => `s${i}`)
-    const nodes = ['hub', ...leaves].map(id => ({ id, x: 0, y: 0, width: 120, height: 32 }))
+    // A 48 x 20 hub that cannot hold 20 ends, so they bus (#587: a side buses only when its node is full).
+    const leaves = Array.from({ length: 20 }, (_, i) => `s${i}`)
+    const nodes = ['hub', ...leaves].map(id => ({ id, x: 0, y: 0, width: 48, height: 20 }))
     const edges: LayoutEdge[] = leaves.map(l => ({ source: l, target: 'hub' }))
     const r = orthogonalLayout(nodes, edges)
     const b = busBranches(r.routes, r.groups)
@@ -217,8 +218,9 @@ describe('busLeads (#546)', () => {
   })
 
   it('draws a real hub bus as packed, non-crossing leads that each end on the hub', () => {
-    const leaves = Array.from({ length: 14 }, (_, i) => `s${i}`)
-    const nodes = ['hub', ...leaves].map(id => ({ id, x: 0, y: 0, width: 120, height: 32 }))
+    // A 48 x 20 hub that cannot hold 20 ends, so they bus (#587: a side buses only when its node is full).
+    const leaves = Array.from({ length: 20 }, (_, i) => `s${i}`)
+    const nodes = ['hub', ...leaves].map(id => ({ id, x: 0, y: 0, width: 48, height: 20 }))
     const edges: LayoutEdge[] = leaves.map(l => ({ source: l, target: 'hub' }))
     const r = orthogonalLayout(nodes, edges)
     const members = r.groups.flatMap((g, i) => (g === undefined ? [] : [i]))

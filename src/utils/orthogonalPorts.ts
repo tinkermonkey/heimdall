@@ -8,9 +8,9 @@
  *
  * > An edge is drawn as the simplest shape its cells allow: straight, one L, a U round what stands
  * > between, or a Z. Each end sits on the side its shape leaves by, and the ends on a side are spread
- * > evenly around its middle in the order their leads turn away, so the leads do not cross. Many edges of
- * > one kind on a side share one port as a bus; a side that still cannot hold its ends sends them round
- * > the corner, and buses them only when its node is full.
+ * > evenly around its middle in the order their leads turn away, so the leads do not cross. A side that
+ * > cannot hold its ends sends some round the corner, and only when its node is full do ends of one kind
+ * > share one port as a bus.
  *
  * In full, in the order it is applied:
  *
@@ -32,16 +32,18 @@
  *      counting as one more crossing; then the nearer gap; then the less crowded; then the first (top,
  *      left). Where no gap qualifies the edge keeps the Z from its source's bottom (top) to its target's
  *      top (bottom), and the router finds its way.
- * 2. **Bus.** On a side, more than 4 ends of one direction (in or out) and one slot class (#554: tree,
- *    fan, relational, route) form one bus with one port (#443). Groups given in (`busTreeEdges`' tree
- *    buses) keep theirs. A bus shares the hub's port only: each member keeps its own side at its other end.
+ * 2. **Bus.** Only for capacity (step 3; Austin, 2026-12-14, replacing #443's trigger of more than 4 ends
+ *    of one direction and class): a side that cannot hold its ends once ends have turned round its corners
+ *    buses them, one port per side, direction (in or out) and slot class (#554: tree, fan, relational,
+ *    route). Groups given in (`busTreeEdges`' tree buses) keep theirs. A bus shares the hub's port only:
+ *    each member keeps its own side at its other end.
  * 3. **Capacity.** A side has a port line every `PORT_LINE_STEP` (8 px) from its middle, `CORNER_MARGIN`
  *    (3 px) in from each corner; a bus keeps room for its band of leads (`busLeads`, #546). A side that
  *    cannot hold its units (lone ends and buses) sends the unit at an end of its order round the corner,
  *    to the neighbouring side it turns toward, while that side has room. When none has, the side's lone
  *    ends are bused by direction and class (one port per side, direction and class, #590) and the rest
- *    go round the corner as before. What a full node still cannot hold is counted (`stacked`), never
- *    dropped.
+ *    go round the corner as before; while it is still full, its neighbouring sides bus theirs too, to
+ *    take its ends. What a full node still cannot hold is counted (`stacked`), never dropped.
  * 4. **Order.** Along a side the units are ordered by where their leads turn: those turning toward the
  *    start of the side first, the nearest turn outermost; then straight leads; then those turning toward
  *    the end, the nearest turn outermost. Of two Us the narrower turns nearer, so Us nest; a unit that
@@ -66,8 +68,6 @@ export const SIDE_PORT_MIN_PITCH = 8
 export const PORT_LINE_STEP = 8
 /** How far an end stays from its side's corners. */
 export const CORNER_MARGIN = 3
-/** Most edge ends of one direction and class a side keeps as separate ports before they share one (#443). */
-const BUS_LIMIT = 4
 /** A bus band's lead gap (busLeads, #546): the room a bus of k members keeps beside its port. */
 const BAND_GAP = 3
 
@@ -381,14 +381,16 @@ export function planPorts(input: PortPlanInput): PortPlan {
   const isShared = (end: End) => groups[end.edge] !== undefined && hubEnd(end.edge) === end.node && (end.role === 1) === (edgeEnds[end.edge]![0] === end.node)
 
   // ─── 2. buses ───────────────────────────────────────────────────────────────
-  // A bus's members keep their own sides at their other ends (their Ls): a bus only shares the hub's port.
+  // Declared only by capacity (step 3), when a side cannot hold its ends (Austin, 2026-12-14: #443's trigger
+  // of more than 4 ends goes). A bus's members keep their own sides at their other ends (their Ls): a bus
+  // only shares the hub's port.
   const declare = (members: number[], hub: number) => {
     const g = nextGroup++
     for (const ei of members) groups[ei] = g
     hubOf.set(g, hub)
   }
-  // Buses of `limit`+1 or more lone ends of one direction and class on a side; the largest first, an edge
-  // that qualifies at both its ends joining the larger.
+  // Buses of `limit`+1 or more lone ends of one direction and class on a side (step 3 asks for 2 or more on a
+  // side that is full); the largest first, an edge that qualifies at both its ends joining the larger.
   const busSides = (limit: number, only?: number): boolean => {
     const cands: Array<{ k: number; members: number[] }> = []
     for (const [k, list] of sideEnds) {
@@ -409,7 +411,6 @@ export function planPorts(input: PortPlanInput): PortPlan {
     }
     return any
   }
-  if (buses) busSides(BUS_LIMIT)
 
   // ─── 3. capacity, 4. order ──────────────────────────────────────────────────
   const turnedEnds = new Map<number, PortSide>() // edge * 2 + role -> the side the end turned from
@@ -518,6 +519,12 @@ export function planPorts(input: PortPlanInput): PortPlan {
       if (fits(k) || !buses) continue
       if (busSides(1, k)) moved = true
       if (turnOut(k)) moved = true
+      // Still full: its neighbouring sides bus their own ends to make room, and it turns round onto them.
+      const node = Math.floor(k / 4), side = k % 4
+      for (const nb of (side === 1 || side === 3 ? [2, 0] : [3, 1])) {
+        if (fits(k)) break
+        if (busSides(1, node * 4 + nb)) { moved = true; if (turnOut(k)) moved = true }
+      }
     }
     if (!moved) break
   }

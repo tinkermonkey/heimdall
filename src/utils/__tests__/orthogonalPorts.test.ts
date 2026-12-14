@@ -92,21 +92,34 @@ describe('planPorts (#587) buses', () => {
   // rest through the L's other branch would differ: the leaves sit in its column band via tree edges).
   const leaves = (k: number): Array<[number, number]> => Array.from({ length: k }, (_, i) => [i, 1])
 
-  it('makes more than 4 ends of one direction and class on a side one bus; members off to the side keep their Ls', () => {
-    // Five children down a diagonal: every L leaves the parent's bottom.
-    const cells: Array<[number, number]> = [[0, 0], [1, 1], [2, 2], [3, 3], [4, 4], [5, 5]]
-    const edges: Array<[number, number]> = [1, 2, 3, 4, 5].map(i => [0, i])
-    const p = plan(cells, edges, { slotClass: edges.map(() => 0) })
-    const g = p.groups[0]
-    expect(g).toBeDefined()
-    expect(new Set(p.groups)).toEqual(new Set([g]))
-    expect(p.hubOf.get(g!)).toBe(0)
-    expect(new Set(p.ports.map(pp => `${pp![0].side}:${pp![0].offset}`))).toEqual(new Set([`${BOTTOM}:0`]))
-    for (const pp of p.ports) expect(pp![1].side).toBe(LEFT)
+  it('buses a side only when its node cannot hold its ends: one port per side, direction and class', () => {
+    // Austin, 2026-12-14: no bus while the ends fit (#443's trigger of more than 4 ends is gone). A 48 x 20 hub
+    // with children down a diagonal: every L leaves its bottom, which has 5 lines, its left and right 1 each.
+    const diag = (k: number) => {
+      const cells: Array<[number, number]> = Array.from({ length: k + 1 }, (_, i) => [i, i])
+      const edges: Array<[number, number]> = Array.from({ length: k }, (_, i) => [0, i + 1])
+      return plan(cells, edges, { slotClass: edges.map(() => 0) }, [48, 20])
+    }
+    expect(diag(5).groups.every(g => g === undefined)).toBe(true)
+    const p = diag(12)
+    const bused = p.groups.flatMap((g, ei) => (g === undefined ? [] : [ei]))
+    expect(bused.length).toBeGreaterThan(0)
+    for (const ei of bused) expect(p.hubOf.get(p.groups[ei]!)).toBe(0)
+    // One port per side, direction and class: every member of a group leaves the hub at one point, and no two
+    // groups share a side.
+    const portOf = new Map<number, string>()
+    for (const ei of bused) {
+      const at = `${p.ports[ei]![0].side}:${p.ports[ei]![0].offset}`
+      expect(portOf.get(p.groups[ei]!) ?? at).toBe(at)
+      portOf.set(p.groups[ei]!, at)
+    }
+    const sidesOf = [...portOf.values()].map(v => v.split(':')[0])
+    expect(new Set(sidesOf).size).toBe(sidesOf.length)
+    // Members keep their own sides at their other ends.
+    for (const ei of bused) expect(p.ports[ei]![1].side).not.toBe(BOTTOM)
   })
 
-
-  it('never puts two slot classes on one bus (#554), and keeps 4 or fewer ends separate', () => {
+  it('declares no bus on a side that holds its ends (#554 classes kept apart)', () => {
     const cells: Array<[number, number]> = [[2, 0], ...leaves(6)]
     const edges: Array<[number, number]> = leaves(6).map((_, i) => [0, i + 1])
     const p = plan(cells, edges, { slotClass: [0, 0, 0, 2, 2, 2] })
@@ -114,11 +127,12 @@ describe('planPorts (#587) buses', () => {
     expect(new Set(p.ports.map(pp => `${pp![0].side}:${pp![0].offset}`)).size).toBe(6)
   })
 
-  it('declares no bus with buses: false', () => {
-    const cells: Array<[number, number]> = [[2, 0], ...leaves(5)]
-    const edges: Array<[number, number]> = leaves(5).map((_, i) => [0, i + 1])
-    const p = plan(cells, edges, { slotClass: edges.map(() => 0), buses: false })
+  it('declares no bus with buses: false, counting what the full hub cannot hold instead', () => {
+    const cells: Array<[number, number]> = Array.from({ length: 13 }, (_, i) => [i, i])
+    const edges: Array<[number, number]> = Array.from({ length: 12 }, (_, i) => [0, i + 1])
+    const p = plan(cells, edges, { slotClass: edges.map(() => 0), buses: false }, [48, 20])
     expect(p.groups.every(g => g === undefined)).toBe(true)
+    expect(p.stacked).toBeGreaterThan(0)
   })
 })
 

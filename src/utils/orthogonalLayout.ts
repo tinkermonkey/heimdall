@@ -93,8 +93,10 @@ export interface OrthogonalLayoutOptions {
   /** Grid refinement of the cold placement (orthogonalRefine.ts); default true. Off with busTreeEdges. */
   refine?: boolean
   /**
-   * Declare a bus group for a hub's crowded node side (orthogonalBus.ts): the edges of one direction
-   * meeting a side beyond `BUS_PORT_LIMIT` share one trunk and one port, reported in `groups`. Default true.
+   * Declare bus groups for a full node, reported in `groups`. Default true. On the lattice (up to 150
+   * edges) the port plan buses a side only when its node cannot hold its ends: one port per side, direction
+   * and class (orthogonalPorts.ts, #587). On the channel router, edges of one direction meeting a side beyond
+   * `BUS_PORT_LIMIT` share one trunk and one port when a routing leaves edges unrouted (orthogonalBus.ts).
    */
   hubBuses?: boolean
   /**

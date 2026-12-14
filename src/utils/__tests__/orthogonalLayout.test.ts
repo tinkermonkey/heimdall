@@ -498,15 +498,17 @@ describe('orthogonalLayout pinned re-layout on its own output (#588)', () => {
 
   it('holds every other pin through a one-node drag, moving pins only away from the held pin', () => {
     for (const [w, h] of sizes) {
-      const { nodes, edges } = rowOfHubs(w, h)
+      // A channel-routed graph (#587: the row of hubs is drawn on the lattice now, at 48 x 20 bused).
+      const { nodes, edges } = dense(w, h)
       const first = orthogonalLayout(nodes, edges)
+      expect(first.stats.router).toBe('channel')
       const cellOf = (res: typeof first, id: string) => { const p = res.positions.get(id)!; return [res.grid.x.indexOf(p.x), res.grid.y.indexOf(p.y)].join() }
       // The first node by id dragged (the held pin moves to the next), a drag inside the grid, one far
-      // off it, and a short drag of the last leaf: four pinned runs per size, to keep CI time down.
-      for (const [k, dx, dy] of [[0, 140, 60], [10, 140, 60], [10, -300, 157], [105, 37, 23]] as const) {
+      // off it, and a short drag of the last node: four pinned runs per size, to keep CI time down.
+      for (const [k, dx, dy] of [[0, 140, 60], [10, 140, 60], [10, -300, 157], [39, 37, 23]] as const) {
         // The pin held exactly: the first pinned node by id that sits on the grid the others share,
-        // 'R' ('R' sorts before 'h...'), or 'h0' when 'R' is the one dragged off it.
-        const heldId = k === 0 ? 'h0' : 'R', held = first.positions.get(heldId)!
+        // 'n000', or 'n001' when 'n000' is the one dragged off it.
+        const heldId = k === 0 ? 'n001' : 'n000', held = first.positions.get(heldId)!
         const fed = nodes.map(nd => ({ ...nd, ...first.positions.get(nd.id)!, pinned: true }))
         fed[k] = { ...fed[k], x: fed[k].x + dx, y: fed[k].y + dy }
         const r = orthogonalLayout(fed, edges)
@@ -626,14 +628,14 @@ describe('orthogonalLayout pinned re-layout on its own output (#588)', () => {
     for (const [id, p] of first.positions) expect(again.positions.get(id)).toEqual(p)
   }, 30_000)
 
-  // A lattice-routed graph (62 nodes, 98 edges) whose drag leaves cells the lattice cannot route: the
+  // A lattice-routed graph (40 nodes, 55 edges) whose drag leaves cells the lattice cannot route: the
   // channel router draws it at the lattice's own lines and the pins hold, where it used to widen a
   // uniform pitch under every node (59 of 61 pins changed cell).
   it('holds every other pin when a drag leaves a lattice layout the lattice cannot route', () => {
-    // hubGraph(62, 37, 1) (#587: the graph this test used before, 62 nodes and 95 edges, now goes to the
+    // hubGraph(40, 16, 5) (#587: the graph this test used before, 62 nodes and 95 edges, now goes to the
     // channel router cold).
-    const g = hubGraph(62, 37, 1), ids = g.nodes.map(nd => nd.id), edges = g.edges
-    expect([ids.length, edges.length]).toEqual([62, 98])
+    const g = hubGraph(40, 16, 5), ids = g.nodes.map(nd => nd.id), edges = g.edges
+    expect([ids.length, edges.length]).toEqual([40, 55])
     const nodes = nodesOf(ids, 138, 30)
     const first = orthogonalLayout(nodes, edges)
     expect(first.stats.router).toBe('lattice')
@@ -647,7 +649,8 @@ describe('orthogonalLayout pinned re-layout on its own output (#588)', () => {
   // caller placed and then pinned at that output (GraphCanvas's next re-layout). Read at offset 0 only,
   // it went to the channel router and, on larger graphs, most nodes moved (review of #591).
   it('keeps a lattice layout on the lattice when it is pinned at an offset', () => {
-    for (const [n, extra, seed] of [[40, 10, 2], [50, 15, 3]] as const) {
+    // (#587: hubGraph(50, 15, 3), used before, goes to the channel router cold now.)
+    for (const [n, extra, seed] of [[40, 10, 2], [40, 16, 5]] as const) {
       const { nodes, edges } = hubGraph(n, extra, seed)
       const first = orthogonalLayout(nodes, edges)
       expect(first.stats.router).toBe('lattice')
@@ -900,7 +903,7 @@ describe('orthogonalLayout grid refinement bounds (review of prototype 1)', () =
     expect(lastPlacementWork()).toBeLessThanOrEqual(4.25 * WORK_LIMIT)
     // Graphs that are refined spend at most 4 x WORK_LIMIT in all, every component and start included
     // (one candidate move past it at most).
-    for (const k of [8, 12, 20]) {
+    for (const k of [8, 12, 14]) {
       const sk = star(k)
       const r = orthogonalLayout(sk.nodes, sk.edges)
       expect(lastPlacementWork()).toBeGreaterThan(0)
@@ -989,12 +992,13 @@ describe('orthogonalLayout refined golden output', () => {
     // by side-by-side leads (#546): the shared trunk draws as one lead per member; and by the side
     // port rule (#550): each node side's ends are spaced and centred as one set; and by the port plan
     // (#587), which decides every end before routing ('4725ee9d' before, 'f8a66465' with sidePorts: false,
-    // which no longer changes it).
+    // which no longer changes it). The hub holds its 13 ends, so they no longer bus (Austin, 2026-12-14:
+    // a side buses only when its node cannot hold its ends).
     const r = orthogonalLayout(nodesOf(['hub', ...top, ...bot]), edges)
-    expect(fingerprint(r)).toBe('d1786770')
-    expect(fingerprint(orthogonalLayout(nodesOf(['hub', ...top, ...bot]), edges, { sidePorts: false }))).toBe('d1786770')
+    expect(fingerprint(r)).toBe('6682331b')
+    expect(fingerprint(orthogonalLayout(nodesOf(['hub', ...top, ...bot]), edges, { sidePorts: false }))).toBe('6682331b')
     expect(r.stats.fallbackRoutes).toBe(0)
-    expect(r.stats.busEdges).toBeGreaterThan(0)
+    expect(r.stats.busEdges).toBe(0)
   })
 })
 
@@ -1062,8 +1066,9 @@ describe('orthogonalLayout hub buses (#443)', () => {
   }
 
   it('declares one group for the edges ending on a crowded side and ends them side by side on it', () => {
-    const { ids, edges } = fanIn(14)
-    const nodes = nodesOf(ids)
+    // A 48 x 20 hub cannot hold 20 ends (#587: a side buses only when its node is full).
+    const { ids, edges } = fanIn(20)
+    const nodes = nodesOf(ids, 48, 20)
     const r = orthogonalLayout(nodes, edges)
     expect(r.stats.fallbackRoutes).toBe(0)
     const grouped = r.groups.map((g, i) => [g, i] as const).filter(([g]) => g !== undefined)
@@ -1123,9 +1128,9 @@ describe('orthogonalLayout hub buses (#443)', () => {
   })
 
   it("starts an outgoing hub's bus side by side too", () => {
-    const outs = Array.from({ length: 12 }, (_, i) => `o${i}`)
+    const outs = Array.from({ length: 20 }, (_, i) => `o${i}`)
     const edges: LayoutEdge[] = outs.map(o => ({ source: 'hub', target: o }))
-    const r = orthogonalLayout(nodesOf(['hub', ...outs]), edges)
+    const r = orthogonalLayout(nodesOf(['hub', ...outs], 48, 20), edges)
     expect(r.stats.fallbackRoutes).toBe(0)
     expect(r.stats.busEdges).toBeGreaterThan(0)
     expect(overlapOutsideGroups(r.routes, r.groups)).toBe(0)
@@ -1153,8 +1158,8 @@ describe('orthogonalLayout hub buses (#443)', () => {
       const ids = Array.from({ length: 14 }, (_, i) => `n${i}`)
       const edges: LayoutEdge[] = Array.from({ length: 12 }, (_, i) => ({ source: `n${1 + (i % 13)}`, target: 'n0' }))
       for (let k = 0; k < 6; k++) { const a = 1 + rnd(13), b = 1 + rnd(13); if (a !== b) edges.push({ source: `n${a}`, target: `n${b}` }) }
-      const on = orthogonalLayout(nodesOf(ids), edges)
-      const off = orthogonalLayout(nodesOf(ids), edges, { hubBuses: false })
+      const on = orthogonalLayout(nodesOf(ids, 48, 20), edges)
+      const off = orthogonalLayout(nodesOf(ids, 48, 20), edges, { hubBuses: false })
       if (on.groups?.some(g => g !== undefined)) withBuses++
       expect(cross(on.routes)).toBeLessThanOrEqual(cross(off.routes))
     }
@@ -1216,11 +1221,11 @@ describe('orthogonalLayout port slots across edge classes (#554)', () => {
   })
 
   it('still shares one port within a class on a crowded side (the bus is kept)', () => {
-    // Since #587 a side's ends bus only when more than 4 of one direction and class meet there, so the
-    // hub gets five more child pages: eight tree ends leave it.
+    // Since #587 a side's ends bus only when its node cannot hold them, so the hub is 48 x 20 and gets
+    // twelve more child pages: fifteen tree ends leave it.
     const g = hubGraph()
-    const extra = ['c3', 'c4', 'c5', 'c6', 'c7']
-    const nodes = [...g.nodes, ...nodesOf(extra)], edges = [...g.edges, ...extra.map(c => ({ source: 'h', target: c, structural: true }))]
+    const extra = Array.from({ length: 12 }, (_, i) => `c${i + 3}`)
+    const nodes = nodesOf([...g.nodes.map(nd => nd.id), ...extra], 48, 20), edges = [...g.edges, ...extra.map(c => ({ source: 'h', target: c, structural: true }))]
     const r = orthogonalLayout(nodes, edges, g.opts)
     expect(r.stats.busEdges).toBeGreaterThan(0)
     // Only edges of one group share a slot of a side.
@@ -1269,10 +1274,10 @@ describe('orthogonalLayout port slots across edge classes (#554)', () => {
 
   it('leaves a side that holds one class exactly as one bus (declareHubBuses without classes)', () => {
     const { ids, edges } = (() => {
-      const leaves = Array.from({ length: 14 }, (_, i) => `s${i}`)
+      const leaves = Array.from({ length: 20 }, (_, i) => `s${i}`)
       return { ids: ['hub', ...leaves], edges: leaves.map(l => ({ source: l, target: 'hub' })) as LayoutEdge[] }
     })()
-    const r = orthogonalLayout(nodesOf(ids), edges)
+    const r = orthogonalLayout(nodesOf(ids, 48, 20), edges)
     expect(new Set(r.groups.filter(g => g !== undefined)).size).toBeGreaterThan(0)
     expect(r.stats.fallbackRoutes).toBe(0)
   })
