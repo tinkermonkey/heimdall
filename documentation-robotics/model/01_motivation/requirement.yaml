@@ -424,3 +424,20 @@ motivation.requirement.orthogonal-routes-clear-nodes-and-other-routes-on-large-g
     created_at: 2026-12-13T16:56:26.336Z
     updated_at: 2026-12-13T16:56:26.336Z
     version: 1
+motivation.requirement.orthogonal-edge-ends-follow-one-port-rule:
+  id: c952bbbd-8108-4b8a-8acc-3a5e80db9fd8
+  path: motivation.requirement.orthogonal-edge-ends-follow-one-port-rule
+  spec_node_id: motivation.requirement
+  type: requirement
+  layer_id: motivation
+  name: Orthogonal Edge Ends Follow One Port Rule
+  description: "Every edge end of an orthogonal layout takes its side of its node, its order along that side and its spacing from one rule a reader can state, inbound and outbound ends together, decided before routing; the router routes from those ports and never moves an end (heimdall #587; Austin, reviewing #550: attachment points still looked random, with no system that applied to every node). Routes never pass through nodes or stack on ports: a bus is declared only where a node cannot hold its ends or the router cannot reach them from their own ports, rather than cross a node (#590; Austin, 2026-12-14)."
+  attributes:
+    requirementType: quality
+    priority: high
+    obligation: must
+    documentation: "The rule (Austin's rule B, amended 2026-12-14): an edge takes the simplest shape its cells allow: straight; an L out of the source's top or bottom and into the target's facing side, or the other L where a node blocks it or it crosses fewer planned legs; else a U or Z through the gap whose legs cross fewest. A side that cannot hold its ends turns some round its corners; ends of one direction and class share one port as a bus only when the node is full, or when the lattice cannot reach them from their own ports, in which case the plan is made again with those sides bused and kept when fewer edges leave it (Austin, 2026-12-14: option b and 'Yes, add it', replacing #443's trigger of more than 4 ends). Ends are ordered by where their leads turn and spaced 16 px apart (8 px when 16 does not fit) around the side's middle. Verified by src/utils/__tests__/orthogonalPorts.test.ts and the layout loop's port checks (stacked-ports hard, port-order and port-spacing soft). Part 1 (lattice path, up to 150 edges) in 0.25.0; part 2 (the channel router) follows."
+  metadata:
+    created_at: 2026-12-14T20:05:38.449Z
+    updated_at: 2026-12-14T20:05:38.449Z
+    version: 1

@@ -1,0 +1,19 @@
+id: changeset-1797278705801-iseaovx9m
+name: 587-one-port-rule-lattice
+description: |-
+  One port step decides every orthogonal edge end's side, order and spacing before routing (heimdall #587, part 1: the lattice path, graphs of up to 150 edges). It replaces #550's side port post-pass.
+
+  **In scope:**
+  - `application.applicationfunction.orthogonal-side-port-rule` becomes the port plan (`planPorts`, `src/utils/orthogonalPorts.ts`), with the rule as Austin ruled it: rule B, amended to pick an edge's L by crossings.
+  - `application.applicationfunction.orthogonal-layout-algorithm`: the lattice routes from the planned ports and never moves an end; refinement is tried on every lattice-routed graph (provisional).
+  - A requirement for the rule, scheduled for milestone 0.25.0.
+  - The #550 test sketches whose tests are gone are removed; the #587 tests are recorded by the as-built extraction.
+
+  **Done when:** the model names `planPorts` as the step that decides every lattice end, the requirement traces to 0.25.0, and no element describes the removed `sidePorts` pass as current.
+created: 2026-12-14T20:05:05.818Z
+modified: 2026-12-14T21:41:00.511Z
+status: committed
+baseSnapshot: v2:sha256:3c81a11bbe351609ff54b3a28ef63c22b783905998c4e7d3636e2e562801e0ec
+origin:
+  kind: plan
+purpose: plan

@@ -1,0 +1,14 @@
+id: changeset-1797283057302-krqu6byj1
+name: extract-587-lattice-as-built
+description: "As-built record of heimdall #587 PR A (the lattice path's port plan), since 0ac601b, verifying the plan 587-one-port-rule-lattice."
+created: 2026-12-14T21:17:37.321Z
+modified: 2026-12-14T21:41:00.594Z
+status: recorded
+baseSnapshot: v2:sha256:3c81a11bbe351609ff54b3a28ef63c22b783905998c4e7d3636e2e562801e0ec
+origin:
+  kind: extract
+purpose: verification
+verifies: changeset-1797278705801-iseaovx9m
+scope:
+  since: 0ac601b
+  codeCommit: 13c2ccc398166309fc04b984309c78be4efad40a
