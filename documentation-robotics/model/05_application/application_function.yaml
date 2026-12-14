@@ -209,7 +209,16 @@ application.applicationfunction.orthogonal-channel-edge-routing:
   type: applicationfunction
   layer_id: application
   name: Orthogonal Channel Edge Routing
-  description: 'routeChannels(): routes orthogonal edges over a grid of cell, channel and junction tiles in two stages (path search with port-line capacity, then interval-colouring line assignment), so no route crosses a node; used by orthogonalLayout above 150 edges (PR #394). OrthogonalLayoutStats.router reports "channel". The routing records each channel''s own track count (channelTracksV/H) and how far each cell row and column''s port lines reach (lineReachX/Y), and geometry() turns it into coordinates for any tile positions, so the layout can size every row and column to its own busiest channel (#444). It accepts hub buses (hubOf, #563): a group''s members share one port on each side of their hub, hub as source or target, counted once per group and side, and a tree bus''s members likewise share their parent''s port on each side they leave by. With overflow: true an edge that finds no path within capacity is searched again with full sides and port lines priced (OVERUSE) instead of closed and node cells still closed, so it goes around every node; such edges are reported in overflow, and failed keeps the edges with no path at all, or with a path but no free line in line assignment. With refine: false the crossing refinement of the line assignment waits for refine(), so a trial routing skips it; a search past ENCLOSURE_CHECK closed states stops when a bounded flood from its source (closedIn) proves the target unreachable.'
+  description: |-
+    routeChannels(): routes orthogonal edges over a grid of cell, channel and junction tiles in two stages: path search with port-line capacity, then interval-colouring line assignment. No route crosses a node. orthogonalLayout uses it above 150 edges (PR #394), and OrthogonalLayoutStats.router reports "channel".
+
+    The routing records each channel's own track count (channelTracksV/H) and how far each cell row and column's port lines reach (lineReachX/Y). geometry() turns it into coordinates for any tile positions, so the layout can size every row and column to its own busiest channel (#444). geometry() also takes a per-tile track scale (scaleX/scaleY): a channel a held grid packed is drawn with its tracks closer (#596, #600).
+
+    It accepts hub buses (hubOf, #563): a group's members share one port on each side of their hub, whether the hub is source or target, counted once per group and side. A tree bus's members likewise share their parent's port on each side they leave by.
+
+    With overflow: true, an edge that finds no path within capacity is searched again with full sides and port lines priced (OVERUSE) instead of closed; node cells stay closed, so it goes around every node. Such edges are reported in overflow. failed keeps the edges with no path at all, or with a path but no free line in line assignment.
+
+    With refine: false, the crossing refinement of the line assignment waits for refine(), so a trial routing skips it. A search past ENCLOSURE_CHECK closed states stops when a bounded flood from its source (closedIn) proves the target unreachable.
   source_reference:
     provenance: extracted
     locations:
@@ -1634,4 +1643,35 @@ application.applicationfunction.orthogonal-side-port-rule:
   metadata:
     created_at: 2026-12-13T14:04:01.452Z
     updated_at: 2026-12-13T14:04:01.452Z
+    version: 1
+application.applicationfunction.orthogonal-anchor-snap-stage:
+  id: 12eb205e-4edd-4aad-85f5-474b56701178
+  path: application.applicationfunction.orthogonal-anchor-snap-stage
+  spec_node_id: application.applicationfunction
+  type: applicationfunction
+  layer_id: application
+  name: Orthogonal Anchor Snap Stage
+  description: |-
+    src/utils/orthogonalSnap.ts (heimdall #605): the orthogonal layout's anchor snap stage, moved out of orthogonalLayout.ts with identical output. It reads anchored input (pins, or a sketch's positioned nodes) at the offset most of them share (axisOffset, commonOffset, onAxes).
+
+    Which grid the anchors sit on: the base lattice at any offset, the cold layout's rectilinear grid, the anchors' own lines after a drag (ownGrid), or none (a uniform pitch).
+    - Pins on nearly every node are read on the cold grid only when at most one of the lined pins is off it, and that one is inside the cold grid's outer lines: the node just dropped (droppedOnly, lined).
+    - Pins a drag pushed off the cold grid keep their place on their own lines (#597).
+    - A single pin off the cold grid on one axis only is flagged (offPin). The layout then tries the own grid too and keeps the run that moves fewer pins.
+    - Pins the own grid does not fit stay on the cold grid when they fit it.
+    - Re-pinned output the cold grid fits exactly is read on it, even when the lattice fits all but a pin or two.
+
+    The held pin is the first by id among the pins at that offset whose cell no other of them takes.
+
+    Contested pins: uncontested first, then a pin on the grid before one dropped off it. A displaced pin gets the free cell nearest its drop (nearestFreeCell).
+
+    The snap axes (uniformAxis, tableAxis, uniformPitch) and the rectilinear axis solver (gridAxis). gridAxis keeps the held pin's cell and pushes another cell only away from it, where a gap needs more room (#444). On a held grid, a channel first packs its extra tracks as close as a node side's port lines before it pushes: packedChannels, portLineStep, gridAxis minChan. gridAxis also returns each channel tile's track scale for the router's geometry (#596, #600).
+  source_reference:
+    provenance: manual
+    locations:
+      - file: src/utils/orthogonalSnap.ts
+        symbol: AnchorSnap
+  metadata:
+    created_at: 2026-12-14T12:27:52.605Z
+    updated_at: 2026-12-14T12:27:52.605Z
     version: 1

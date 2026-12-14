@@ -332,6 +332,11 @@
   layer: application
   category: structural
 - source: application.applicationcomponent.heimdall-ui-library-module
+  target: application.applicationfunction.orthogonal-anchor-snap-stage
+  predicate: assigned-to
+  layer: application
+  category: structural
+- source: application.applicationcomponent.heimdall-ui-library-module
   target: application.applicationfunction.orthogonal-hub-bus-declaration
   predicate: assigned-to
   layer: application
@@ -1918,6 +1923,28 @@
   layer: application
   targetLayer: motivation
   category: structural
+- source: application.applicationfunction.orthogonal-anchor-snap-stage
+  target: application.dataobject.node-position-map
+  predicate: accesses
+  layer: application
+  category: structural
+- source: application.applicationfunction.orthogonal-anchor-snap-stage
+  target: data-model.schemadefinition.layout-node
+  predicate: accesses
+  layer: application
+  targetLayer: data-model
+  category: structural
+- source: application.applicationfunction.orthogonal-anchor-snap-stage
+  target: application.applicationservice.graph-layout-engine-service
+  predicate: realizes
+  layer: application
+  category: structural
+- source: application.applicationfunction.orthogonal-anchor-snap-stage
+  target: motivation.requirement.orthogonal-pinned-re-layout-keeps-every-cell
+  predicate: satisfies
+  layer: application
+  targetLayer: motivation
+  category: structural
 - source: application.applicationfunction.orthogonal-channel-edge-routing
   target: application.applicationservice.graph-layout-engine-service
   predicate: realizes
@@ -1964,6 +1991,11 @@
   category: structural
 - source: application.applicationfunction.orthogonal-layout-algorithm
   target: application.applicationfunction.bus-side-by-side-leads
+  predicate: depends-on
+  layer: application
+  category: structural
+- source: application.applicationfunction.orthogonal-layout-algorithm
+  target: application.applicationfunction.orthogonal-anchor-snap-stage
   predicate: depends-on
   layer: application
   category: structural
@@ -4575,6 +4607,18 @@
   layer: testing
   targetLayer: ux
   category: structural
+- source: testing.testcasesketch.anchor-snap-reading-a-drags-output-597-leaves-out-of-its-lines-a-node-alone-in-both-its-row-and-its-12dd6295
+  target: application.applicationfunction.orthogonal-anchor-snap-stage
+  predicate: tests
+  layer: testing
+  targetLayer: application
+  category: structural
+- source: testing.testcasesketch.anchor-snap-reading-a-drags-output-597-reads-one-pin-off-the-cold-grid-inside-its-outer-lines-as-02a19ece
+  target: application.applicationfunction.orthogonal-anchor-snap-stage
+  predicate: tests
+  layer: testing
+  targetLayer: application
+  category: structural
 - source: testing.testcasesketch.arch-row-lifts-each-arch-over-a-shared-stretch-to-its-own-row
   target: application.applicationfunction.branch-map-routing
   predicate: tests
@@ -6359,6 +6403,24 @@
   category: structural
 - source: testing.testcasesketch.graph-utilities-integration-rect-edge-point-bezier-path-creates-valid-paths-between-two-rectangles
   target: application.applicationservice.edge-geometry
+  predicate: tests
+  layer: testing
+  targetLayer: application
+  category: structural
+- source: testing.testcasesketch.grid-axis-with-pins-a-channel-packs-its-tracks-before-it-pushes-a-cell-596-keeps-every-cell-where-a-56b69a28
+  target: application.applicationfunction.orthogonal-anchor-snap-stage
+  predicate: tests
+  layer: testing
+  targetLayer: application
+  category: structural
+- source: testing.testcasesketch.grid-axis-with-pins-a-channel-packs-its-tracks-before-it-pushes-a-cell-596-packs-nothing-without-b9e42e4f
+  target: application.applicationfunction.orthogonal-anchor-snap-stage
+  predicate: tests
+  layer: testing
+  targetLayer: application
+  category: structural
+- source: testing.testcasesketch.grid-axis-with-pins-a-channel-packs-its-tracks-before-it-pushes-a-cell-596-pushes-the-cells-past-a-d02f64d4
+  target: application.applicationfunction.orthogonal-anchor-snap-stage
   predicate: tests
   layer: testing
   targetLayer: application
@@ -9891,6 +9953,42 @@
   targetLayer: application
   category: structural
 - source: testing.testcasesketch.orthogonal-layout-never-routes-an-edge-through-another-node-or-over-another-edge
+  target: application.applicationfunction.orthogonal-layout-algorithm
+  predicate: tests
+  layer: testing
+  targetLayer: application
+  category: structural
+- source: testing.testcasesketch.orthogonal-layout-pinned-drags-hold-every-other-node-596-597-600-keeps-a-small-graph-on-the-cold-6325bede
+  target: application.applicationfunction.orthogonal-layout-algorithm
+  predicate: tests
+  layer: testing
+  targetLayer: application
+  category: structural
+- source: testing.testcasesketch.orthogonal-layout-pinned-drags-hold-every-other-node-596-597-600-keeps-every-node-on-a-still-re-run-7179f64b
+  target: application.applicationfunction.orthogonal-layout-algorithm
+  predicate: tests
+  layer: testing
+  targetLayer: application
+  category: structural
+- source: testing.testcasesketch.orthogonal-layout-pinned-drags-hold-every-other-node-596-597-600-keeps-every-node-on-a-still-re-run-8e81740a
+  target: application.applicationfunction.orthogonal-layout-algorithm
+  predicate: tests
+  layer: testing
+  targetLayer: application
+  category: structural
+- source: testing.testcasesketch.orthogonal-layout-pinned-drags-hold-every-other-node-596-597-600-moves-no-other-node-when-a-node-is-ea7faa91
+  target: application.applicationfunction.orthogonal-layout-algorithm
+  predicate: tests
+  layer: testing
+  targetLayer: application
+  category: structural
+- source: testing.testcasesketch.orthogonal-layout-pinned-drags-hold-every-other-node-596-597-600-reads-a-drags-output-on-the-cold-654544cc
+  target: application.applicationfunction.orthogonal-layout-algorithm
+  predicate: tests
+  layer: testing
+  targetLayer: application
+  category: structural
+- source: testing.testcasesketch.orthogonal-layout-pinned-drags-hold-every-other-node-596-597-600-widens-no-gap-by-a-whole-cell-28babd06
   target: application.applicationfunction.orthogonal-layout-algorithm
   predicate: tests
   layer: testing

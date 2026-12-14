@@ -19,7 +19,8 @@ description: |-
   - Each of #596, #597 and #600 has a unit test that fails without its fix.
   - `pinned-drag-held` and `pinned-drag-gap` stay within their bars on every Stage 3 fixture.
 created: 2026-12-14T12:27:45.349Z
-status: staged
+modified: 2026-12-14T15:31:24.332Z
+status: committed
 baseSnapshot: v2:sha256:6415f6cbb5fc406c8589c77238cd472d285e4e90e2c73f7558237e5694928616
 origin:
   kind: plan
