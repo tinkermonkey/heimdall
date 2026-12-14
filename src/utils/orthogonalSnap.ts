@@ -141,6 +141,11 @@ export function gridAxis(lo: number, half: number[], chan: number[], snap: Axis 
   return { at, tile, scale }
 }
 
+/** The spacing of the port lines on a node's vertical sides: half the lane spacing, at least 8 px. */
+export function portLineStep(laneSpacing: number): number {
+  return Math.max(8, Math.round(laneSpacing / 2))
+}
+
 /**
  * The narrowest each channel of a held grid may be before it pushes a pin (#596, #597, #600), for
  * `gridAxis`'s `minChan`: a channel needing more tracks than `lanes` packs them as close as the port
@@ -148,7 +153,7 @@ export function gridAxis(lo: number, half: number[], chan: number[], snap: Axis 
  * tracks a cold layout gives every channel. `tracks[k]`: the tracks channel k needs.
  */
 export function packedChannels(tracks: ArrayLike<number>, lanes: number, laneSpacing: number): number[] {
-  const packed = Math.min(laneSpacing, Math.max(8, Math.round(laneSpacing / 2)))
+  const packed = Math.min(laneSpacing, portLineStep(laneSpacing))
   return Array.from(tracks, t => (t > lanes ? Math.max(lanes * laneSpacing, t * packed) : Math.max(lanes, t) * laneSpacing))
 }
 
@@ -229,6 +234,12 @@ export interface AnchorGridDecision {
   /** The anchors sit on the base lattice (at their common offset): left to the lattice router. */
   onLattice: boolean
   anchorGrid: AnchorGridKind | undefined
+  /**
+   * The cold grid was read with one lined pin off it on one axis only (index in the layout's order):
+   * a node dropped onto a line and a pin a drag's gap pushed along one look alike. The layout tries the
+   * pins' own grid too when the cold read moves another pin (#597 review).
+   */
+  offPin?: number
 }
 
 /**
@@ -308,8 +319,23 @@ export class AnchorSnap {
     const c = this.commonOffset(g.x, g.y, idx)
     if (!c) return false
     const within = (a: Axis, v: number) => this.onLine(a, v) || !a.lines?.length || (v >= a.lines[0] && v <= a.lines[a.lines.length - 1])
-    const off = idx.filter(i => !(this.onLine(g.x, sorted[i].x - c.o.x) && this.onLine(g.y, sorted[i].y - c.o.y)))
-    return off.length === 0 || (off.length === 1 && within(g.x, sorted[off[0]].x - c.o.x) && within(g.y, sorted[off[0]].y - c.o.y))
+    const off = this.offLines(g, idx)
+    return !!off && (off.length === 0 || (off.length === 1 && within(g.x, sorted[off[0]].x - c.o.x) && within(g.y, sorted[off[0]].y - c.o.y)))
+  }
+
+  /** The given nodes off the axes' lines at their common offset (null: no common offset). */
+  offLines(g: SnapGrid, idx: readonly number[]): number[] | null {
+    const sorted = this.nodes
+    const c = this.commonOffset(g.x, g.y, idx)
+    if (!c) return null
+    return idx.filter(i => !(this.onLine(g.x, sorted[i].x - c.o.x) && this.onLine(g.y, sorted[i].y - c.o.y)))
+  }
+
+  /** Whether node i sits on a line of exactly one of the axes at the common offset of idx. */
+  private onOneAxis(g: SnapGrid, idx: readonly number[], i: number): boolean {
+    const c = this.commonOffset(g.x, g.y, idx)
+    if (!c) return false
+    return this.onLine(g.x, this.nodes[i].x - c.o.x) !== this.onLine(g.y, this.nodes[i].y - c.o.y)
   }
 
   /**
@@ -363,13 +389,14 @@ export class AnchorSnap {
    * `routable`: the edges a router draws; `latticeMax`: the most the lattice router takes. `coldGrid`:
    * the cold layout's rectilinear grid as snap axes, computed on first use.
    */
-  decideGrid(anchors: readonly number[], uniformSketch: boolean, routable: number, latticeMax: number, coldGrid: () => SnapGrid): AnchorGridDecision {
+  decideGrid(anchors: readonly number[], uniformSketch: boolean, routable: number, latticeMax: number, coldGrid: () => SnapGrid, force?: 'own'): AnchorGridDecision {
     const sorted = this.nodes
     const { cell } = this.opt
     const gridded = anchors.length >= 2 && routable > 0 && !uniformSketch && new Set(anchors.map(i => `${sorted[i].x},${sorted[i].y}`)).size >= 0.9 * anchors.length
     const onLattice = gridded && routable <= latticeMax && this.onAxes({ x: uniformAxis(cell.w), y: uniformAxis(cell.h) }, anchors)
     let anchorGrid: AnchorGridKind | undefined = anchors.length ? (onLattice ? 'lattice' : 'uniform') : undefined
     let grid: SnapGrid | null = null
+    let offPin: number | undefined
     if (gridded && !onLattice) {
       // The cold grid first: it has the empty cells a dropped node may take, and its channels. The own
       // grid, which has neither, only for pins the cold grid does not fit (a drag's output).
@@ -378,12 +405,22 @@ export class AnchorSnap {
       // at most one of those on a line of the drawing is off it, inside its outer lines: the node just
       // dropped. A pin a drag's gap pushed off it (several, or one beyond its outer lines, where the cold
       // grid has only its base pitch) keeps its place only on the pins' own lines (#597).
+      // A pin pushed along one axis sits like a node dropped onto a line; that case is flagged (offPin)
+      // for the layout to try both. Pins the own grid does not fit (it merged two lines) stay on the
+      // cold grid if they fit it, never the uniform pitch.
       const pinsOwn = this.firstPin >= 0 && anchors.length >= 0.9 * sorted.length
-      const fitsCold = this.onAxes(cg, anchors) && (!pinsOwn || this.droppedOnly(cg, this.lined(anchors)))
-      const g = fitsCold || !pinsOwn ? cg : this.ownGrid(anchors)
-      if (this.onAxes(g, anchors)) { grid = g; anchorGrid = g === cg ? 'cold' : 'own' }
+      const onCold = this.onAxes(cg, anchors)
+      const lined = pinsOwn ? this.lined(anchors) : anchors
+      const fitsCold = onCold && (!pinsOwn || this.droppedOnly(cg, lined))
+      let g = (force === 'own' && pinsOwn) || !(fitsCold || !pinsOwn) ? this.ownGrid(anchors) : cg
+      if (g !== cg && onCold && !this.onAxes(g, anchors)) g = cg
+      if (this.onAxes(g, anchors)) {
+        grid = g; anchorGrid = g === cg ? 'cold' : 'own'
+        const off = g === cg && pinsOwn && !force ? this.offLines(cg, lined) : null
+        if (off?.length === 1 && this.onOneAxis(cg, lined, off[0])) offPin = off[0]
+      }
     }
-    return { grid, onLattice, anchorGrid }
+    return { grid, onLattice, anchorGrid, ...(offPin !== undefined ? { offPin } : {}) }
   }
 
   /**

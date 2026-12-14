@@ -5,7 +5,7 @@ import { routeChannels, type ChannelRouting } from './orthogonalChannelRouter'
 import { declareHubBuses, busLeads, BUS_PORT_LIMIT } from './orthogonalBus'
 import { sidePorts } from './orthogonalPorts'
 import { refineGrid, stressSeed, drawingStats, crossingBar, MAX_BENDS_BAR, WORK_LIMIT } from './orthogonalRefine'
-import { AnchorSnap, gridAxis, packedChannels, placeSketch, tableAxis, uniformAxis, uniformPitch, type Axis } from './orthogonalSnap'
+import { AnchorSnap, gridAxis, packedChannels, portLineStep, placeSketch, tableAxis, uniformAxis, uniformPitch, type Axis } from './orthogonalSnap'
 
 /**
  * Orthogonal layout — phase-1 engine described in
@@ -187,10 +187,18 @@ const DIRS = [
   { dx: 0, dy: -1 }, // 3 up
 ]
 
+/**
+ * How one run reads anchored input (#597 review): `force: 'own'` reads pins on their own grid; the run
+ * sets `offPin` to the id of the one pin it read off the cold grid on one axis only, when it chose the
+ * cold grid for them (AnchorGridDecision.offPin).
+ */
+interface AnchorTrial { force?: 'own'; offPin?: string }
+
 function runOrthogonalLayout(
   nodes: readonly LayoutNode[],
   edges: readonly OrthogonalLayoutEdge[],
   options: OrthogonalLayoutOptions,
+  trial: AnchorTrial = {},
 ): OrthogonalLayoutResult {
   const clearance = options.clearance ?? 10
   const laneSpacing = options.laneSpacing ?? 16
@@ -470,7 +478,7 @@ function runOrthogonalLayout(
     const axis = (lo: number, k: number, p: number) => {
       const at = Array.from({ length: k }, (_, j) => (lo + j) * p)
       const tile = Array.from({ length: 2 * k + 1 }, (_, t) => (lo + (t - 1) / 2) * p)
-      return { at, tile, scale: undefined }
+      return { at, tile, scale: tile.map(() => 1) }
     }
     return { minCol: routing.minCol, minRow: routing.minRow, x: axis(routing.minCol, m, pw), y: axis(routing.minRow, q, ph) }
   }
@@ -483,7 +491,8 @@ function runOrthogonalLayout(
   // to that grid and is drawn on it in one round (rectSnap). Input on no grid snaps at a uniform pitch.
   const anchors = [...Array(n).keys()].filter(i => (firstPin >= 0 ? pinned[i] : sketchLike && positioned[i]))
   const uniformSketch = firstPin < 0 && uniformPitch(posOf('x')) !== null && uniformPitch(posOf('y')) !== null
-  const decision = anchorSnap.decideGrid(anchors, uniformSketch, routable, EXACT_ROUTE_MAX_EDGES, coldGrid)
+  const decision = anchorSnap.decideGrid(anchors, uniformSketch, routable, EXACT_ROUTE_MAX_EDGES, coldGrid, trial.force)
+  if (decision.offPin !== undefined) trial.offPin = sorted[decision.offPin].id
   const onLattice = decision.onLattice
   // Pins on the base lattice (the lattice router's own output, re-run): if a drag leaves a cell set
   // the lattice cannot route, the channel router draws them on the rectilinear grid at the lattice's
@@ -759,7 +768,21 @@ export class OrthogonalLayout<N extends LayoutNode = LayoutNode, E extends Ortho
     }))
     const options = this.resolveOptions()
     const isPageNode = (id: string) => { const nd = byId.get(id); return nd ? this.isPageNode(nd) : true }
-    return runOrthogonalLayout(nodes, classified, { ...options, isPageNode })
+    const run = { ...options, isPageNode }
+    // One pin off the cold grid on one axis only is either a node dropped onto a line or a pin a drag's
+    // gap pushed along it: the cold grid suits the first, the pins' own lines the second (#597 review).
+    // When the cold read moves another pin, the own grid is tried too, and the run that moves fewer wins.
+    const trial: AnchorTrial = {}
+    const cold = runOrthogonalLayout(nodes, classified, run, trial)
+    if (trial.offPin === undefined) return cold
+    const others = (r: OrthogonalLayoutResult) => nodes.filter(nd => {
+      const p = r.positions.get(nd.id)
+      return nd.pinned && nd.id !== trial.offPin && Number.isFinite(nd.x) && Number.isFinite(nd.y) && !!p && (Math.abs(p.x - nd.x) > 0.5 || Math.abs(p.y - nd.y) > 0.5)
+    }).length
+    const movedCold = others(cold)
+    if (movedCold === 0) return cold
+    const own = runOrthogonalLayout(nodes, classified, run, { force: 'own' })
+    return others(own) < movedCold ? own : cold
   }
 }
 
@@ -1319,7 +1342,7 @@ function routeAll(
   }
   const maxHW = Math.max(...boxes.map(b => b.hw)), maxHH = Math.max(...boxes.map(b => b.hh))
   const portX = portOffsets(maxHW, o.laneSpacing, 3)
-  const portY = portOffsets(maxHH, Math.max(8, Math.round(o.laneSpacing / 2)), 3)
+  const portY = portOffsets(maxHH, portLineStep(o.laneSpacing), 3)
 
   const xsSet = new Set<number>(), ysSet = new Set<number>()
   for (let c = minCol - 1; c <= maxCol; c++) for (const off of laneOffsets) xsSet.add(origin.x + c * cw + cw / 2 + off)

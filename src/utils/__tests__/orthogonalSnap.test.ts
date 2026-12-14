@@ -1,6 +1,6 @@
 import { describe, it, expect } from 'vitest'
 import { orthogonalLayout, type OrthogonalLayoutEdge, type OrthogonalLayoutResult } from '../orthogonalLayout'
-import { gridAxis, tableAxis } from '../orthogonalSnap'
+import { AnchorSnap, gridAxis, tableAxis } from '../orthogonalSnap'
 import type { LayoutNode } from '../graphLayout'
 
 // Seeded sparse graphs with hubs (the layout loop's probe generator, as in orthogonalLayout.test.ts).
@@ -106,4 +106,91 @@ describe('orthogonalLayout pinned drags hold every other node (#596, #597, #600)
       }
     }
   }, 30_000)
+
+  // The layout loop's drag fuzz graphs (probes/fuzz.mjs): a hub graph of 12-121 nodes; every fifth seed
+  // from 3 on with viewWrap and the tree edges structural, mixed card sizes.
+  function fuzzGraph(s: number): { nodes: LayoutNode[]; edges: OrthogonalLayoutEdge[]; opt: { viewWrap?: number; isPageNode?: (id: string) => boolean } } {
+    let x = (s * 104729) >>> 0
+    const r = () => { x = (Math.imul(x, 1664525) + 1013904223) >>> 0; return x / 2 ** 32 }
+    const n = 12 + Math.floor(r() * 110)
+    const g = hubGraph(n, Math.floor(r() * n * (r() < 0.3 ? 2.5 : 0.9)), s, 48, 20)
+    const kind = s % 5
+    const W = [48, 100.5, 138, 201, 63.5], H = [20, 24.5, 30, 41, 17.5]
+    if (kind === 3) {
+      const ids = g.nodes.map(nd => nd.id)
+      return {
+        nodes: g.nodes.map(nd => ({ ...nd, width: W[Math.floor(r() * 5)], height: H[Math.floor(r() * 5)] })),
+        edges: g.edges.map((e, i) => ({ ...e, structural: i < n - 1 })),
+        opt: { viewWrap: 4, isPageNode: (id: string) => id < ids[Math.floor(n / 3)] },
+      }
+    }
+    return { ...g, opt: {} }
+  }
+  // The #596 review's corner drops: the least connected node X beyond the bottom-right corner, then the
+  // most connected H into the bottom row beside X's column. Returns both outputs and the second input.
+  function cornerDrops(s: number) {
+    const { nodes, edges, opt } = fuzzGraph(s)
+    const deg = new Map(nodes.map(nd => [nd.id, 0]))
+    for (const e of edges) { deg.set(e.source, deg.get(e.source)! + 1); deg.set(e.target, deg.get(e.target)! + 1) }
+    const byDeg = nodes.map(nd => nd.id).sort((a, b) => deg.get(b)! - deg.get(a)! || (a < b ? -1 : 1))
+    const H = byDeg[0], X = byDeg[byDeg.length - 1]
+    const cold = orthogonalLayout(nodes, edges, opt)
+    const xs = [...cold.positions.values()].map(p => p.x), ys = [...cold.positions.values()].map(p => p.y)
+    const maxX = Math.max(...xs), maxY = Math.max(...ys)
+    const pin1 = nodes.map(nd => ({ ...nd, ...cold.positions.get(nd.id)!, pinned: true, ...(nd.id === X ? { x: maxX + 1.3 * cold.cell.w, y: maxY + 1.4 * cold.cell.h } : {}) }))
+    const r1 = orthogonalLayout(pin1, edges, opt)
+    const x1 = r1.positions.get(X)!
+    const pin2 = nodes.map(nd => ({ ...nd, ...r1.positions.get(nd.id)!, pinned: true, ...(nd.id === H ? { x: x1.x - 0.5 * cold.cell.w, y: maxY + 10 } : {}) }))
+    const r2 = orthogonalLayout(pin2, edges, opt)
+    return { nodes, edges, opt, H, r1, r2, pin2 }
+  }
+
+  // #597 review: packing left one single-node row pushed along one axis (n066, 442 -> 474). A pin off the
+  // cold grid on one axis only looks like a node dropped onto a line; read on the cold grid, the re-run
+  // snapped it back and moved 28 nodes. The layout now tries the pins' own lines too and keeps the run
+  // that moves fewer.
+  it('keeps every node on a still re-run after a drag pushed one pin along one axis', () => {
+    const { nodes, edges, opt, r2 } = cornerDrops(28)
+    const still = orthogonalLayout(nodes.map(nd => ({ ...nd, ...r2.positions.get(nd.id)!, pinned: true })), edges, opt)
+    expect(moved(r2, still)).toEqual([])
+  }, 30_000)
+
+  // #597 review: on a small graph every node counts as lined, so the own grid can merge two rows and fit
+  // too few pins; the layout then fell to the uniform pitch and moved 16 of 17 nodes, the held pin too.
+  // Pins the own grid does not fit stay on the cold grid when they fit it.
+  it('keeps a small graph on the cold grid when its own grid does not fit the pins', () => {
+    const { H, r1, r2, pin2 } = cornerDrops(15)
+    expect(r2.stats.anchorGrid).not.toBe('uniform')
+    const held = pin2.filter(nd => nd.id !== H).map(nd => nd.id).sort()[0]
+    expect(r2.positions.get(held)).toEqual(r1.positions.get(held))
+    expect(moved(r1, r2, H).length).toBeLessThanOrEqual(2)
+  }, 30_000)
+})
+
+describe('AnchorSnap reading a drag\'s output (#597)', () => {
+  const opt = { cell: { w: 200, h: 100 }, clearance: 10, lanes: 4, laneSpacing: 16 }
+  const at = (id: string, x: number, y: number): LayoutNode => ({ id, x, y, width: 48, height: 20, pinned: true })
+  // A 4 x 3 grid at x 0..600, y 0..200, every cell filled.
+  const full = () => [0, 200, 400, 600].flatMap((x, i) => [0, 100, 200].map((y, j) => at(`n${i}${j}`, x, y)))
+  const cold = { x: tableAxis(0, [0, 200, 400, 600], 200), y: tableAxis(0, [0, 100, 200], 100) }
+  const snapOf = (nodes: LayoutNode[]) => new AnchorSnap(nodes, nodes.map(() => true), opt)
+
+  it('leaves out of its lines a node alone in both its row and its column, when such nodes are few', () => {
+    const nodes = [...full(), at('z', 900, 350)]
+    const snap = snapOf(nodes)
+    const idx = nodes.map((_, i) => i)
+    expect(snap.lined(idx)).toEqual(idx.slice(0, -1))
+    // Two alone in thirteen are more than a tenth: every node counts.
+    const two = [...full().slice(0, 11), at('y', 1100, 450), at('z', 900, 350)]
+    expect(snapOf(two).lined(two.map((_, i) => i))).toEqual(two.map((_, i) => i))
+  })
+
+  it('reads one pin off the cold grid inside its outer lines as the node just dropped, and no more', () => {
+    const idx = full().map((_, i) => i)
+    const drop = (x: number, y: number) => snapOf(full().map((nd, i) => (i === 4 ? { ...nd, x, y } : nd)))
+    expect(drop(250, 130).droppedOnly(cold, idx)).toBe(true)
+    expect(drop(250, 330).droppedOnly(cold, idx)).toBe(false)
+    const two = snapOf(full().map((nd, i) => (i === 4 ? { ...nd, x: 250, y: 130 } : i === 7 ? { ...nd, x: 450, y: 30 } : nd)))
+    expect(two.droppedOnly(cold, idx)).toBe(false)
+  })
 })
