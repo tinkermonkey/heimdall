@@ -51,11 +51,13 @@ describe('planPorts (#587) sides', () => {
   })
 
   it('draws a detour through a gap its legs reach without passing a node', () => {
-    // Both Ls of 0 -> 1 are blocked (nodes at (0, 2) and (2, 0)); a Z through the gap between rows 0 and 1
-    // or 1 and 2 reaches column 2 only past (2, 0)... the column gap between 1 and 2 is clear.
+    // Both Ls of 0 -> 1 are blocked, by the nodes at their corners, (0, 2) and (2, 0); the node at (1, 1)
+    // sits in the middle. The edge is drawn as a Z (or U) through a gap instead: its two ends leave and
+    // enter on parallel sides, never as either L.
     const p = plan([[0, 0], [2, 2], [0, 2], [2, 0], [1, 1]], [[0, 1]])
     const [a, b] = p.ports[0]!
-    expect([a.side, b.side]).not.toContain(undefined)
+    expect([a.side, b.side]).not.toEqual([BOTTOM, LEFT])
+    expect([a.side, b.side]).not.toEqual([RIGHT, TOP])
     expect(a.side === b.side || (a.side + 2) % 4 === b.side).toBe(true)
   })
 
@@ -216,6 +218,7 @@ describe('orthogonalLayout routes from the planned ports (#587)', () => {
       const edges = g.edges.map(([s, t]) => ({ source: `n${s}`, target: `n${t}` }))
       const r = orthogonalLayout(nodes, edges)
       expect(r.stats.router).toBe('lattice')
+      expect(r.stats.portExceptions).toBe(0)
       const ends = new Map<string, Array<{ at: number; group: number | undefined; edge: number }>>()
       r.routes.forEach((pts, i) => {
         for (const [p, id] of [[pts[0], edges[i].source], [pts[pts.length - 1], edges[i].target]] as const) {

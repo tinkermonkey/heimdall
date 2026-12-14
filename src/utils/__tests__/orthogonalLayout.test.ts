@@ -931,7 +931,7 @@ describe('orthogonalLayout grid refinement bounds (review of prototype 1)', () =
     expect(lastPlacementWork()).toBeLessThanOrEqual(4.25 * WORK_LIMIT)
     // Graphs that are refined spend at most 4 x WORK_LIMIT in all, every component and start included
     // (one candidate move past it at most).
-    for (const k of [8, 12, 14]) {
+    for (const k of [8, 12, 20]) {
       const sk = star(k)
       const r = orthogonalLayout(sk.nodes, sk.edges)
       expect(lastPlacementWork()).toBeGreaterThan(0)
@@ -957,9 +957,23 @@ describe('orthogonalLayout grid refinement bounds (review of prototype 1)', () =
     const pairs = [['hub', 'a'], ['hub', 'a'], ['hub', 'b'], ['b', 'hub'], ['hub', 'c'], ['c', 'd'], ['d', 'c'], ['hub', 'e'], ['e', 'f'], ['a', 'f']]
     const edges = pairs.map(([source, target]) => ({ source, target }))
     const r = orthogonalLayout(nodesOf(ids), edges)
+    expect(lastPlacementWork()).toBeGreaterThan(0)
     const base = orthogonalLayout(nodesOf(ids), edges, { refine: false })
     const maxBends = (res: typeof r) => Math.max(...res.routes.map(p => p.length - 2))
     expect(maxBends(r)).toBeLessThanOrEqual(Math.max(3, maxBends(base)))
+    // Proper crossings of a horizontal and a vertical segment of two different routes.
+    const crossings = (res: typeof r) => {
+      const segs = res.routes.flatMap((p, e) => p.slice(1).map((q, i) => ({ e, a: p[i], b: q })))
+      const h = segs.filter(s => Math.abs(s.a.y - s.b.y) < 0.5), v = segs.filter(s => Math.abs(s.a.x - s.b.x) < 0.5 && Math.abs(s.a.y - s.b.y) >= 0.5)
+      let n = 0
+      for (const x of h) for (const y of v) {
+        if (x.e === y.e) continue
+        const [x0, x1] = [Math.min(x.a.x, x.b.x), Math.max(x.a.x, x.b.x)], [y0, y1] = [Math.min(y.a.y, y.b.y), Math.max(y.a.y, y.b.y)]
+        if (y.a.x > x0 + 0.5 && y.a.x < x1 - 0.5 && x.a.y > y0 + 0.5 && x.a.y < y1 - 0.5) n++
+      }
+      return n
+    }
+    expect(crossings(r)).toBeLessThanOrEqual(crossings(base))
   })
   it('does not stress-seed a chain (its minor axis would scatter it)', () => {
     const n = 40
