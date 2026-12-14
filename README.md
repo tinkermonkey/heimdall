@@ -1,45 +1,61 @@
-# Heimdall UI Design System
+# Heimdall UI
 
-Production component library for the Heimdall design system. Built with React 18, TypeScript, Tailwind CSS, and self-hosted fonts.
+Heimdall UI (`@tinkermonkey/heimdall-ui`) is the production component library for the Heimdall design system: React and TypeScript components for dense, tool-style applications, drawn as an always-dark shell around a light or dark working canvas. It is for developers, and the coding agents working with them, who build React apps in that style, such as the Documentation Robotics viewer and Context Studio.
 
-**Live component showcase:** https://tinkermonkey.github.io/heimdall/
+**Every component, live:** the component showcase at https://tinkermonkey.github.io/heimdall/ (built from `docs/` on every push to `main`).
 
-## Phase 1: Foundation & Core Components
-
-This phase establishes the token system, build infrastructure, and core component library.
-
-### ✅ Completed
-
-- Vite + React 18 + TypeScript + Tailwind CSS build pipeline
-- CSS custom property token system (light canvas default mode)
-- Cyan accent tokens (brand primary color)
-- Self-hosted Inter and JetBrains Mono fonts (local file declarations)
-- Tailwind theme extending with CSS variable references
-- Playwright testing infrastructure with animation freezing utilities
-- Base test utilities for font loading, dark-canvas toggle, and token validation
-- 28 UI components across 7 categories (primitives, forms, data display, shell, navigation, dialogs, containers)
-- Comprehensive test suite (5 spec files covering foundations, primitives, data display, shell, and overlays)
-
-### Getting Started
+## Install
 
 ```bash
-# Install dependencies
-npm install
-
-# Development server
-npm run dev
-
-# Build for production
-npm run build
-
-# Run tests
-npm test
-
-# Run tests with UI
-npm run test:ui
+npm install @tinkermonkey/heimdall-ui
 ```
 
-### Agent skills
+React 18 or 19 (`react` and `react-dom`) is a peer dependency. The package declares Node `^20.19.0 || >=22.12.0`.
+
+Import the stylesheet and the fonts once at the app entry:
+
+```ts
+import '@tinkermonkey/heimdall-ui/css'
+import '@tinkermonkey/heimdall-ui/fonts'
+```
+
+## Example
+
+```tsx
+import { Button, Icon, StatGrid, StatTile } from '@tinkermonkey/heimdall-ui'
+
+export function Overview() {
+  return (
+    <>
+      <StatGrid columns={3}>
+        <StatTile label="Services" value={42} color="emerald" />
+        <StatTile label="Errors" value={3} color="rose" />
+        <StatTile label="P99 latency" value="182 ms" color="cyan" />
+      </StatGrid>
+      <Button variant="primary"><Icon name="plus" size={14} /> New service</Button>
+    </>
+  )
+}
+```
+
+This renders a row of three stat tiles, each with a colored bar on its left edge and a mono uppercase label over the value, then a primary button with a plus icon. The canvas is light by default; add the `dark-canvas` class to `<body>` to switch every canvas color to its dark value:
+
+```ts
+document.body.classList.add('dark-canvas')
+```
+
+## What ships
+
+More than 100 components and their TypeScript prop types, all exported from the package root. The [agent skills](#agent-skills) table below lists them by category. Alongside the components:
+
+- **Graph views.** `GraphCanvas` with nine layouts (`manual`, `force`, `organic`, `orthogonal`, `galaxy`, `force-clustered`, `radial-tree`, `layer-lanes`, `compound`), the headless layout engines behind them, and a family of layered-graph views (`LayerStack`, `AdjacencyMatrix`, `HivePlot`, `LayeredGraphExplorer`) over one shared model.
+- **Design tokens** as CSS custom properties, in `src/tokens/tokens.css`. See [Design tokens](#design-tokens).
+- **Fonts:** Inter and JetBrains Mono, self-hosted. See [Font files](#font-files).
+- **Agent skills** for coding agents. See [Agent skills](#agent-skills).
+
+The published CSS is plain CSS, one stylesheet per component module, built on the tokens. Tailwind CSS is used only by this repo's own dev app (`src/index.css`); consumers do not need it.
+
+## Agent skills
 
 The package ships `agent-skills/`: Claude Code skills that document every exported component (props with defaults, usage examples, gotchas) for coding agents building on Heimdall. Link them into a consumer project's `.claude/skills/` so they update with the package:
 
@@ -55,88 +71,56 @@ mkdir -p .claude/skills && for d in node_modules/@tinkermonkey/heimdall-ui/agent
 | `heimdall-navigation` | NavItem, Sidebar, Topbar, TabBar |
 | `heimdall-shell` | AppTitle, Titlebar, Statusbar, ShellLayout |
 | `heimdall-overlays` | Modal, ConfirmDialog, Toast, Tooltip, Popover, CommandPalette, WorkspaceSwitcherDialog, Drawer |
-| `heimdall-layout` | Panel, SplitPane, `useMediaQuery` |
+| `heimdall-layout` | Panel, SplitPane, PaneRail, `useMediaQuery` |
 | `heimdall-charts` | ChartWrapper, Sparkline, LineChart, BarChart, BarV, BarH, StackedBar, Donut, Heatmap, StatusTimeline, ProgressBar, MetricRow |
 | `heimdall-page-patterns` | PageHeader, FilterBar, ActivityTimeline, AlertStrip, QuickAccessGrid, QuickAccessTile, ConfigTile, PipelineCard, FormCallout, RowMenu |
 | `heimdall-chat` | ChatMessage, ToolBlock, ThinkingBlock, ChatDivider, ChatSuggestions, ChatComposer, ChatContainer, ChatMarkdownContent |
-| `heimdall-graph` | GraphCanvas and its parts, the headless layout engines, HierarchyTree, DetailDrawer, the layered graph views (LayerStack, AdjacencyMatrix, HivePlot, LayeredGraphExplorer), BranchMap |
+| `heimdall-graph` | GraphCanvas and its parts, the headless layout engines (including the `OrthogonalLayout` class), HierarchyTree, DetailDrawer, the layered graph views (LayerStack, AdjacencyMatrix, HivePlot, LayeredGraphExplorer) and their controls, BranchMap |
 | `heimdall-observability` | TraceViewer (with OTLP and X-Ray adapters), LogStream, DiffViewer, HashSetDiff, SideBySideDiff, VersionTimeline, LineageRail |
 | `heimdall-planning` | Calendar, MiniCalendar, KanbanBoard |
 
 `npm run check:skills` fails when an exported component or utility has no skill coverage, or when a props table names a prop the code doesn't have or leaves one out. The category list lives in `.claude/commands/refine-component-skills.md`.
 
-### Project Structure
+## Design tokens
 
-```
-src/
-├── components/                # 28 UI components
-│   ├── Icon.tsx              # Icon renderer
-│   ├── Button.tsx            # Button component
-│   ├── Modal.tsx             # Modal dialog
-│   └── [24 more components]
-├── test-pages/               # Test page implementations
-├── tokens/
-│   └── tokens.css             # Design tokens as CSS custom properties
-├── index.css                  # Main stylesheet (tokens + Tailwind)
-├── index.ts                   # Barrel export (28 components)
-├── main.tsx                   # Vite entry point
-└── App.tsx                    # Root component
+### Two surfaces
 
-public/fonts/                  # Self-hosted fonts, copied to dist/fonts/ by the build
-├── fonts.css                  # @font-face declarations ("@tinkermonkey/heimdall-ui/fonts")
-├── inter/                     # Inter .woff2 files + OFL.txt
-└── jetbrains-mono/            # JetBrains Mono .woff2 files + OFL.txt
+Every screen is built from two surfaces:
 
-tests/
-├── foundation.spec.ts         # Token system validation tests
-├── primitives.spec.ts         # Primitive components tests
-├── data-display.spec.ts       # Data display components tests
-├── shell-framework.spec.ts    # Shell framework tests
-├── overlay-components.spec.ts # Overlay components tests
-├── overlay-advanced.spec.ts   # Advanced overlay tests
-└── utils/
-    └── test-helpers.ts        # Test utilities
+- **Shell:** always dark slate navy (`--shell-bg`, `#0f1729`), for the chrome around the work.
+- **Canvas:** light by default (`--canvas-bg`, `#ffffff`), dark (`#0b1426`) under `body.dark-canvas`.
 
-tailwind.config.ts             # Tailwind theme extending CSS variables
-playwright.config.ts           # Playwright testing configuration
-postcss.config.js              # PostCSS + Tailwind + Autoprefixer
-vite.config.ts                 # Vite build configuration
-```
+Components read the tokens, so they need no conditional rendering for either canvas mode. Dark canvas overrides every `--canvas-*` token explicitly rather than inverting colors.
 
-### Design Token Reference
+### Accent and status colors
 
-#### Two-Surface Architecture
-
-Every screen has exactly two surfaces:
-
-- **Shell**: Always dark (`#0B0F14`)
-- **Canvas**: Light default (`#FFFFFF`)
-
-Token variables automatically resolve based on surface context. No component-level conditional rendering needed.
-
-#### Accent Color (Cyan)
+Color tokens are space-separated RGB triplets, read as `rgb(var(--token))`. Amber is the accent:
 
 ```css
---accent-primary:       #22d3ee   /* bright, active states */
---accent-primary-hover: #06b6d4   /* hover state */
---accent-primary-deep:  #0e7ea3   /* deep/CTA */
+--accent-primary:       251 191 36;   /* #fbbf24, active states */
+--accent-primary-hover: 245 158 11;   /* #f59e0b, hover */
+--accent-primary-deep:  180 83 9;     /* #b45309, CTA and links on a light canvas */
 ```
 
-#### Semantic Status Colors
+Semantic status colors:
 
 ```css
---status-ok:       #22c55e   /* emerald, ok/running */
---status-warn:     #eab308   /* amber, warn/degraded */
---status-error:    #ef4444   /* rose, error/failed */
---status-emerald:  #10b981
---status-amber:    #f59e0b
---status-rose:     #f43f5e
---status-violet:   #8b5cf6
+--status-ok:      34 197 94;    /* #22c55e, ok / running */
+--status-warn:    234 179 8;    /* #eab308, warn / degraded */
+--status-error:   239 68 68;    /* #ef4444, error / failed */
+--status-emerald: 16 185 129;   /* #10b981 */
+--status-amber:   245 158 11;   /* #f59e0b */
+--status-rose:    244 63 94;    /* #f43f5e */
+--status-cyan:    34 211 238;   /* #22d3ee */
+--status-violet:  139 92 246;   /* #8b5cf6 */
+--status-neutral: 107 114 128;  /* #6b7280 */
 ```
 
-### Font Files
+`src/tokens/tokens.css` holds the full set: shell and canvas ramps, radius, spacing, type, shadows, and the chart and trace palettes.
 
-Inter (300–900) and JetBrains Mono (400–600) ship with the package as `.woff2` files. Import the stylesheet once at the app entry, next to the main one:
+## Font files
+
+Inter (300–900, by Rasmus Andersson) and JetBrains Mono (400–600, by JetBrains) ship with the package as `.woff2` files. Import the stylesheet once at the app entry, next to the main one:
 
 ```tsx
 import '@tinkermonkey/heimdall-ui/css'
@@ -149,7 +133,7 @@ In this repo the files live in `public/fonts/`: the dev server serves them at `/
 
 Both fonts are licensed under the SIL Open Font License 1.1. Each font directory carries its licence as `OFL.txt` (`dist/fonts/inter/OFL.txt`, `dist/fonts/jetbrains-mono/OFL.txt`), and the OFL requires it to travel with the font files. An app that redistributes the `.woff2` files outside its bundled build output should ship the licence with them.
 
-### Build Output
+## Build output
 
 The library builds to ES modules with TypeScript types, one module per source file, so an app's
 bundler keeps only the components it imports (`import { Button }` bundles to under 0.4 KB of
@@ -167,7 +151,7 @@ dist/
 └── css/Button.css           # One sheet per component module ("…/css/Button")
 ```
 
-### Stylesheets
+## Stylesheets
 
 Import the full stylesheet once at the app entry. This is the default and covers every component:
 
@@ -197,7 +181,7 @@ import '@tinkermonkey/heimdall-ui/css/Sidebar'
   page with base + all component sheets in several orders and fails if any element's computed
   style differs from `/css`.
 
-### Theming
+## Theming
 
 A team that mirrors this repo with its own brand colors keeps every difference in one file,
 `src/tokens/theme.css`. It is empty upstream (a header comment and an example), so merging a
@@ -256,30 +240,46 @@ in any other repository, since they check this palette's baselines; the `Visual 
 summary job treats the skipped shards as passing, so branch protection stays green. A pull
 request from a GitHub fork runs in this repo's context and is unaffected.
 
-### Testing
-
-Tests validate:
-
-- Light canvas tokens applied by default
-- Cyan accent color (brand primary)
-- Semantic status colors
-- Radius and spacing scale
-- Animation freezing for consistent screenshots
-- Font loading and dark-canvas class application
-
-Run tests:
+## Developing
 
 ```bash
-npm test              # Headless mode
-npm run test:ui       # Interactive UI
+npm install          # also builds dist/ (the prepare script)
+npm run dev          # Vite dev app: the test pages, chosen with ?example=<page>
+npm run build        # build the package into dist/
+npm run lint         # ESLint over src/, docs/src/ and scripts/
+npm run test:unit    # Vitest unit tests (watch mode; add -- --run for one pass)
+npm test             # Playwright visual regression suite
+npm run test:ui      # the same suite in Playwright's UI
 ```
 
-## Upcoming Work
+The component showcase is its own Vite app in `docs/`, built against this repo's source:
 
-Future phases will expand the design system with:
+```bash
+cd docs && npm install && npm run dev
+```
 
-- Advanced layout components
-- Data visualization components
-- Enhanced accessibility features
-- Visual regression testing refinements
-- Storybook documentation
+`test-app/` is a small consumer app that installs the package from the repo root (`file:..`).
+
+### Testing
+
+- **Unit tests** (Vitest, `npm run test:unit`, `src/**/*.test.{ts,tsx}`) cover the layout engines, edge geometry, the check scripts and other logic under `src/`.
+- **Visual regression tests** (Playwright, `npm test`) screenshot the dev app's test pages and compare them with the baselines in `tests/*.spec.ts-snapshots/`. The suite is large, and baselines are per operating system (`-darwin.png` locally, `-linux.png` in CI); `CLAUDE.md` explains how to regenerate the linux baselines with the `Update Visual Snapshots` workflow.
+- **Checks:** `check:skills` (agent-skill coverage), `check:colors` (no color or font literals outside the tokens), `check:package` (after a build, every export points at a published file) and `check:sheets` (the opt-in stylesheets don't depend on load order; not run in CI).
+
+CI (`.github/workflows/ci.yml`) runs the type check, lint, unit tests, the checks and the build on every pull request, then the visual regression suite.
+
+## Documentation
+
+- [Component showcase](https://tinkermonkey.github.io/heimdall/): every component, live, from `main`.
+- [`agent-skills/`](agent-skills/): props, defaults and usage for every exported component.
+- [CHANGELOG.md](CHANGELOG.md): what changed in each release.
+- [RELEASE.md](RELEASE.md): how a release is cut and published to npm.
+- [`design-reference/`](design-reference/): design prototypes and the design notes behind some components.
+
+## Contributing
+
+Report a bug or ask for a component in [GitHub issues](https://github.com/tinkermonkey/heimdall/issues). To send a change, open a pull request against `main`; CI must pass, and a change that alters what a component looks like updates its visual baselines in the same pull request. `CLAUDE.md` holds the conventions every change follows: tokens rather than color literals, the icon system, the voice of UI text, and how the visual tests run.
+
+## License
+
+MIT; see [LICENSE](LICENSE). Inter and JetBrains Mono are licensed under the SIL Open Font License 1.1.

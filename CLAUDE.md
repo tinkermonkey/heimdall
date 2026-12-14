@@ -6,7 +6,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 A design system repository:
 
-**Production component library** — repo root (`src/`, `package.json`), published as `@tinkermonkey/heimdall-ui`, built with Vite + TypeScript + Tailwind CSS 3.
+**Production component library** — repo root (`src/`, `package.json`), published as `@tinkermonkey/heimdall-ui`, built with Vite + TypeScript. Component styles are plain CSS over the design tokens; Tailwind CSS 3 is used only by the dev app (`src/index.css`).
 
 ## Scratch Files
 
@@ -28,7 +28,7 @@ npm run build
 npm test
 ```
 
-**PR CI** (`.github/workflows/ci.yml`, on PRs to `main` and pushes to `main`): `Checks` runs `tsc --noEmit`, `npm run lint`, `npm run test:unit -- --run` (Vitest, `src/**/*.test.ts` only), `check:skills`, `check:colors`, `build` + `check:package`, then `npm ci` + `npm run build` in `docs/` and `test-app/`. `Visual regression` runs the full Playwright suite with `CI=true` sharded across 4 runners (each still 1 worker, 2 retries, checking `-linux.png` baselines); it is skipped only when every changed file is under `docs/`, `test-app/`, `design-reference/`, `agent-skills/`, `.claude/`, `documentation-robotics/` or is Markdown. On failure, download the `playwright-report-shard-N` artifact. A newer push to the PR cancels the older run.
+**PR CI** (`.github/workflows/ci.yml`, on PRs to `main` and pushes to `main`): `Checks` runs `tsc --noEmit`, `npm run lint`, `npm run test:unit -- --run` (Vitest, `src/**/*.test.{ts,tsx}` only), `check:skills`, `check:colors`, `build` + `check:package`, then `npm ci` + `npm run build` in `docs/` and `test-app/`. `Visual regression` runs the full Playwright suite with `CI=true` sharded across 4 runners (each still 1 worker, 2 retries, checking `-linux.png` baselines); it is skipped only when every changed file is under `docs/`, `test-app/`, `design-reference/`, `agent-skills/`, `.claude/`, `documentation-robotics/` or is Markdown. On failure, download the `playwright-report-shard-N` artifact. A newer push to the PR cancels the older run.
 
 **Before starting any dev server**, check whether one is already running to avoid accumulating orphaned processes:
 
@@ -50,20 +50,26 @@ Playwright does not use that server: `playwright.config.ts` starts (or reuses) i
   src/
     components/                # All components (each has .tsx + .css)
     tokens/tokens.css          # CSS custom properties (design tokens)
-    index.css                  # Global base styles + font imports
+    index.css                  # Dev app stylesheet: tokens + Tailwind base/utilities (not published)
     index.ts                   # Public API barrel export
-    hooks/                     # useBodyOverflow, useFocusTrap
+    hooks/                     # Shared hooks (useFocusTrap, usePanZoom, useLayeredGraph, ...)
+    utils/                     # Headless layout engines, edge routing, trace adapters
     test-pages/                # Per-category test pages for Playwright
-  tailwind.config.ts           # Tailwind theme wired to CSS custom properties
+  tailwind.config.ts           # Tailwind theme wired to CSS custom properties (dev app only)
   tests/                       # Playwright visual regression tests
+  scripts/                     # check:skills, check:colors, check:package, check:sheets, font setup
+  agent-skills/                # Published component skills for coding agents (one per category)
 
 design-reference/              # Design reference documentation
-docs/                          # Vite + React docs app (showcase pages)
+docs/                          # Vite + React docs app (showcase pages, deployed to GitHub Pages)
+test-app/                      # Small consumer app that installs the package from the repo root
 ```
 
 ## Production Component Library
 
 ### Component Inventory
+
+A sample by category. The full list (more than 100 components) is the barrel in `src/index.ts`; the README's agent skills table and `agent-skills/` group every component by category.
 
 **Primitives:** `Icon`, `Button`, `Chip`, `Badge` / `StatusBadge`
 
@@ -77,19 +83,21 @@ docs/                          # Vite + React docs app (showcase pages)
 
 **Overlays:** `Modal`, `ConfirmDialog`, `Toast`, `CommandPalette`
 
+**Also:** charts, page patterns, chat, graph views (`GraphCanvas` and its layouts, the layered-graph views, `BranchMap`), observability (`TraceViewer`, `LogStream`, diffs) and planning (`Calendar`, `KanbanBoard`).
+
 All components are exported from `src/index.ts` with their TypeScript prop types.
 
 ### Tech Stack
 
-- React 18 + TypeScript
-- Tailwind CSS 3 — theme is fully wired to CSS custom properties (see `tailwind.config.ts`)
+- React + TypeScript (peer dependency `react`/`react-dom` `^18 || ^19`; developed and tested against React 18)
+- Plain CSS per component, reading the tokens; Tailwind CSS 3 only in the dev app, with its theme wired to the same CSS custom properties (see `tailwind.config.ts`)
 - Vite build + `vite-plugin-dts` for type declarations
-- Playwright for visual regression tests
+- Playwright for visual regression tests, Vitest for unit tests
 - Fonts bundled locally in `public/fonts/` (Inter + JetBrains Mono)
 
 ### CSS Architecture
 
-Tokens live in `src/tokens/tokens.css` as CSS custom properties. Tailwind's theme maps every color, radius, shadow, font, spacing, and font-size token to those properties, so Tailwind utility classes automatically respect the two-surface system.
+Tokens live in `src/tokens/tokens.css` as CSS custom properties. Tailwind's theme (dev app only) maps every color, radius, shadow, font, spacing, and font-size token to those properties, so Tailwind utility classes there automatically respect the two-surface system.
 
 Dark canvas is toggled by adding `dark-canvas` class to `<body>` — the token file overrides all `--canvas-*` variables under `.dark-canvas`. Never use `filter()` or `invert()`.
 
