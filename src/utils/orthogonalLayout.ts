@@ -321,6 +321,8 @@ function runOrthogonalLayout(
       for (const ei of lr.unreached) { busEnds.add(ei * 2); busEnds.add(ei * 2 + 1) }
       if (busEnds.size === before) break
       const plan2 = portPlan(c, r, center, g, busEnds)
+      // No side had two such ends to bus: the plan is the same, and so would its routing be.
+      if (plan2.groups.every((x, i) => x === plan.groups[i])) break
       const lr2 = routeAll(sorted, center, edgeEnds, c, r, cw, ch, origin, edgeClass, plan2.groups, { ...ro, hubOf: plan2.hubOf, ports: plan2 })
       if (lr2.fallbacks + lr2.exceptions >= lr.fallbacks + lr.exceptions) break
       plan = plan2; lr = lr2
@@ -366,12 +368,13 @@ function runOrthogonalLayout(
     // candidate falls back there too). Otherwise the refined candidates, cheapest proxy score first, are
     // routed the same way, whether or not the layered drawing breaks a vision bar (#587: with ports
     // planned before routing, layered drawings pass the bars more often while a refined placement still
-    // draws them with far fewer bends; to be ruled on by the owner). A
+    // draws them with far fewer bends; Austin, 2026-12-14: "always try refinement for now", provisional). A
     // candidate with a fallback is out; of the rest the one breaking fewest bars wins, then the
     // lowest drawingScore, provided it is no worse than the layered drawing on max bends and
     // crossings; the layered placement on a tie.
     // The layered drawing is routed in full (fallbacks included): when it is kept, the routing
-    // below reuses it, so a graph the lattice cannot route pays for one lattice attempt, as before.
+    // below reuses it, so a graph the lattice cannot route pays for one lattice attempt (with its bus
+    // re-plans, up to three routings).
     const routeTrial = (p: Placement, stopOnFallback: boolean) => {
       const center = sorted.map((_, i) => ({ x: p.col[i] * cw, y: p.row[i] * ch }))
       return latticeRoute(center, p.col, p.row, { x: 0, y: 0 }, edges.map(() => undefined), { clearance, laneSpacing, lanes, bendPenalty, crossingPenalty, stopOnFallback, capBends: true })
@@ -384,18 +387,16 @@ function runOrthogonalLayout(
       if (lr0.fallbacks + lr0.exceptions === 0) {
         const s0 = drawingStats(lr0.points, edgeEnds, layered.col, layered.row, cw, ch)
         pick = { p: layered, routed: lr0, score: s0.score, over: s0.barsBroken }
-        {
-          for (const p of st.refineVariants()) {
-            const lr = routeTrial(p, true)
-            if (lr.fallbacks + lr.exceptions > 0) continue
-            const s = drawingStats(lr.points, edgeEnds, p.col, p.row, cw, ch)
-            if (s.maxBends > s0.maxBends && s0.maxBends <= MAX_BENDS_BAR) continue
-            if (s.crossings > s0.crossings && s0.crossings <= crossingBar(s0.drawn)) continue
-            if (s.barsBroken < pick.over || (s.barsBroken === pick.over && s.score < pick.score - 1e-9)) pick = { p, routed: lr, score: s.score, over: s.barsBroken }
-            // Cheapest proxy first: the first candidate that breaks no bar is taken (review of prototype 2:
-            // each further trial is a full lattice routing, and the later ones rarely win).
-            if (pick.over === 0 && pick.p !== layered) break
-          }
+        for (const p of st.refineVariants()) {
+          const lr = routeTrial(p, true)
+          if (lr.fallbacks + lr.exceptions > 0) continue
+          const s = drawingStats(lr.points, edgeEnds, p.col, p.row, cw, ch)
+          if (s.maxBends > s0.maxBends && s0.maxBends <= MAX_BENDS_BAR) continue
+          if (s.crossings > s0.crossings && s0.crossings <= crossingBar(s0.drawn)) continue
+          if (s.barsBroken < pick.over || (s.barsBroken === pick.over && s.score < pick.score - 1e-9)) pick = { p, routed: lr, score: s.score, over: s.barsBroken }
+          // Cheapest proxy first: the first candidate that breaks no bar is taken (review of prototype 2:
+          // each further trial is a full lattice routing, and the later ones rarely win).
+          if (pick.over === 0 && pick.p !== layered) break
         }
       }
     }
@@ -1549,7 +1550,12 @@ function routeAll(
     else if (sign > 0) c.endSlot.used = true
   }
 
+  // A bus's port is its planned one (#587 review): a member freed before any other is routed still ends on it.
   const busSlot = new Map<number, Slot>()
+  planned.forEach((pl, ei) => {
+    const g = groups[ei]
+    if (pl && g !== undefined && !busSlot.has(g)) busSlot.set(g, hubEnd(ei) === edgeEnds[ei]![1] ? pl[1] : pl[0])
+  })
   const routeOne = (ei: number): Commit | null => {
     const [s, t] = edgeEnds[ei]!
     const g = groups[ei]
@@ -1648,6 +1654,8 @@ function routeAll(
     }
     if (!c) {
       fallbacks++
+      // Freed and still unrouted: one edge, counted as the fallback it is drawn as, not also as an exception.
+      if (freed[ei]) exceptions--
       // A trial that is abandoned on its first fallback (a refined placement) needs no more routes.
       if (o.stopOnFallback) return { points, fallbacks, exceptions, unreached }
       const [s, t] = edgeEnds[ei]!; points[ei] = fallbackRoute(boxes[s], boxes[t]); continue

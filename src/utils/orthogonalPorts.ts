@@ -397,26 +397,21 @@ export function planPorts(input: PortPlanInput): PortPlan {
     for (const ei of members) groups[ei] = g
     hubOf.set(g, hub)
   }
-  // Buses of `limit`+1 or more lone ends of one direction and class on a side (step 3 asks for 2 or more on a
-  // side that is full); the largest first, an edge that qualifies at both its ends joining the larger.
-  const busSides = (limit: number, only?: number): boolean => {
-    const cands: Array<{ k: number; members: number[] }> = []
-    for (const [k, list] of sideEnds) {
-      if (only !== undefined && k !== only) continue
-      const by = new Map<number, number[]>()
-      for (const end of list) {
-        if (groups[end.edge] !== undefined) continue
-        const c = end.role * 4 + slotClass[end.edge]
-        ;(by.get(c) ?? by.set(c, []).get(c)!).push(end.edge)
-      }
-      for (const [, members] of [...by.entries()].sort((a, b) => a[0] - b[0])) if (members.length > limit) cands.push({ k, members })
+  // One side's buses: its 2 or more lone ends (not yet in a bus) of one direction and class become one bus,
+  // one per direction and class (step 3). An edge belongs to one bus: the first of its two sides bused.
+  const busSides = (k: number): boolean => {
+    const list = sideEnds.get(k)
+    if (!list) return false
+    const by = new Map<number, number[]>()
+    for (const end of list) {
+      if (groups[end.edge] !== undefined) continue
+      const c = end.role * 4 + slotClass[end.edge]
+      ;(by.get(c) ?? by.set(c, []).get(c)!).push(end.edge)
     }
-    cands.sort((a, b) => b.members.length - a.members.length || a.k - b.k)
     let any = false
-    for (const c of cands) {
-      const free = c.members.filter(ei => groups[ei] === undefined)
-      if (free.length > limit && free.length >= 2) { declare(free, Math.floor(c.k / 4)); any = true }
-    }
+    // Largest first (then by direction and class), so group numbers follow the same order as before.
+    const sets = [...by.entries()].sort((a, b) => a[0] - b[0]).map(([, m]) => m).sort((a, b) => b.length - a.length)
+    for (const members of sets) if (members.length >= 2) { declare(members, Math.floor(k / 4)); any = true }
     return any
   }
 
@@ -510,7 +505,7 @@ export function planPorts(input: PortPlanInput): PortPlan {
       for (const [u, to] of tries) {
         const st = save()
         for (const end of u.ends) { turnedEnds.set(end.edge * 2 + end.role, side as PortSide); moveEnd(end, to) }
-        if (fits(key(node, to)) || (depth === 0 && turnOut(key(node, to), 1) && fits(key(node, to)) && unitsOf(k).length < st.ends.get(k)!.length)) { done = true; break }
+        if (fits(key(node, to)) || (depth === 0 && turnOut(key(node, to), 1) && fits(key(node, to)) && unitsOf(k).length < units.length)) { done = true; break }
         restore(st)
       }
       if (!done) break
@@ -525,20 +520,22 @@ export function planPorts(input: PortPlanInput): PortPlan {
       if (fits(k)) continue
       if (turnOut(k)) moved = true
       if (fits(k) || !buses) continue
-      if (busSides(1, k)) moved = true
+      if (busSides(k)) moved = true
       if (turnOut(k)) moved = true
       // Still full: its neighbouring sides bus their own ends to make room, and it turns round onto them.
       const node = Math.floor(k / 4), side = k % 4
       for (const nb of (side === 1 || side === 3 ? [2, 0] : [3, 1])) {
         if (fits(k)) break
-        if (busSides(1, node * 4 + nb)) { moved = true; if (turnOut(k)) moved = true }
+        if (busSides(node * 4 + nb)) { moved = true; if (turnOut(k)) moved = true }
       }
     }
     if (!moved) break
   }
   if (buses && input.busEnds) {
     const unreached = input.busEnds
-    for (const [k, list] of [...sideEnds].sort((a, b) => a[0] - b[0])) if (list.some(e => unreached.has(e.edge * 2 + e.role))) busSides(1, k)
+    // Sides in key order (node, then side): an edge flagged at both ends joins the bus of the first side
+    // that has 2 or more such lone ends; a lone end at a leaf side declares nothing, so it buses at the hub.
+    for (const [k, list] of [...sideEnds].sort((a, b) => a[0] - b[0])) if (list.some(e => unreached.has(e.edge * 2 + e.role))) busSides(k)
   }
 
   // ─── 5. spacing ─────────────────────────────────────────────────────────────
@@ -571,13 +568,12 @@ export function planPorts(input: PortPlanInput): PortPlan {
     const allLines = portLines(half)
     const fk = facingKey(k)
     const taken = fk === undefined ? [] : (placedAt.get(fk) ?? [])
-    const lines = allLines
     const ext = units.map(u => u.ext)
     const pins = units.map(u => {
       const end = u.ends[0]
       if (u.ends.length !== 1 || u.turned || shape[end.edge] !== 'straight' || groups[end.edge] !== undefined || !facing(end.edge)) return undefined
       const p = offsetOf.get(end.edge * 2 + (1 - end.role))
-      return p !== undefined && lines.includes(p) ? p : undefined
+      return p !== undefined && allLines.includes(p) ? p : undefined
     })
     const free = allLines.filter(l => pins.includes(l) || !taken.some(t => Math.abs(mid + l - t) < EPS))
     // Where each unit would like to be: centred 16 px apart (8 when 16 does not fit), or spaced out from the pins.
@@ -604,7 +600,7 @@ export function planPorts(input: PortPlanInput): PortPlan {
     const place = (pinned: ReadonlyArray<number | undefined>) => {
       let w = want(SIDE_PORT_PITCH, pinned)
       if (!inside(w)) w = want(SIDE_PORT_MIN_PITCH, pinned)
-      return (free.length < allLines.length ? pack(ext, free, room, w, pinned) : null) ?? pack(ext, lines, room, w, pinned)
+      return (free.length < allLines.length ? pack(ext, free, room, w, pinned) : null) ?? pack(ext, allLines, room, w, pinned)
     }
     // Pins that cannot all hold: keep them one at a time, in order, while they still fit.
     let out = place(pins)
@@ -621,7 +617,7 @@ export function planPorts(input: PortPlanInput): PortPlan {
       // A node too full for its ends (step 3 found no room): each unit on the nearest line to its place at
       // the least pitch, sharing a line when it must. Counted, never dropped.
       const w = want(SIDE_PORT_MIN_PITCH, units.map(() => undefined))
-      out = w.map(p => lines.reduce((b, l) => (Math.abs(l - p) < Math.abs(b - p) - EPS ? l : b), lines[0]))
+      out = w.map(p => allLines.reduce((b, l) => (Math.abs(l - p) < Math.abs(b - p) - EPS ? l : b), allLines[0]))
       for (let i = 1; i < out.length; i++) if (out[i] < out[i - 1] + PORT_LINE_STEP - EPS) stacked++
     }
     units.forEach((u, i) => { for (const end of u.ends) offsetOf.set(end.edge * 2 + end.role, out![i]) })
