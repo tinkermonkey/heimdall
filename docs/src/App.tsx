@@ -1,6 +1,7 @@
 import { useState, useEffect } from 'react'
 import { ShellLayout, Icon, type IconName } from '@tinkermonkey/heimdall-ui'
 
+import { IntroductionShowcase } from './showcases/IntroductionShowcase'
 import { ColorsShowcase, TypographyShowcase, SpacingShowcase, RadiusShowcase, UtilitiesShowcase } from './showcases/FoundationShowcase'
 import { IconShowcase, ButtonShowcase, ChipShowcase, BadgeShowcase, VersionPillShowcase, SegmentedControlShowcase } from './showcases/PrimitivesShowcase'
 import { AvatarShowcase } from './showcases/AvatarShowcase'
@@ -69,6 +70,8 @@ type NavSection = {
 }
 
 const SHOWCASE_MAP: Record<string, React.ComponentType> = {
+  // Start here
+  introduction: IntroductionShowcase,
   // Foundation
   colors: ColorsShowcase,
   typography: TypographyShowcase,
@@ -208,6 +211,12 @@ const SHOWCASE_MAP: Record<string, React.ComponentType> = {
 }
 
 const NAV_SECTIONS: NavSection[] = [
+  {
+    title: 'Start here',
+    items: [
+      { id: 'introduction', label: 'Introduction', icon: 'info' },
+    ],
+  },
   {
     title: 'Foundation',
     items: [
@@ -384,7 +393,7 @@ const NAV_SECTIONS: NavSection[] = [
   },
 ]
 
-const DEFAULT_SHOWCASE = 'colors'
+const DEFAULT_SHOWCASE = 'introduction'
 
 function getLabel(id: string): string {
   for (const section of NAV_SECTIONS) {
