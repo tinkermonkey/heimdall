@@ -155,6 +155,9 @@ interface Run {
   c: number
   p0: number
   p1: number
+  /** Refinement cache: the run's extent along its axis (its two ends' coordinates, low first), drawn in by the 1e-6 tolerance. */
+  e0: number
+  e1: number
 }
 
 export function routeChannels(inp: ChannelRouteInput): ChannelRouting {
@@ -492,7 +495,7 @@ export function routeChannels(inp: ChannelRouteInput): ChannelRouting {
       const startEnd: End = { port: k === 1, sign: startSign, node: k === 1 ? src : -1, pos: from }
       const finishEnd: End = { port: j === st.length - 1, sign: finishSign, node: j === st.length - 1 ? dst : -1, pos: to }
       const [lo, hi, a, b] = from <= to ? [from, to, startEnd, finishEnd] : [to, from, finishEnd, startEnd]
-      const run: Run = { edge: ei, over: overflowSet.has(ei), horizontal, fam, lo, hi, a, b, line: 0, k: runs.length, cmin: 0, cmax: 0, c: 0, p0: NaN, p1: NaN }
+      const run: Run = { edge: ei, over: overflowSet.has(ei), horizontal, fam, lo, hi, a, b, line: 0, k: runs.length, cmin: 0, cmax: 0, c: 0, p0: NaN, p1: NaN, e0: NaN, e1: NaN }
       runs.push(run)
       const key = famKey(horizontal, fam)
       ;(families.get(key) ?? families.set(key, []).get(key)!).push(run)
@@ -690,28 +693,35 @@ export function routeChannels(inp: ChannelRouteInput): ChannelRouting {
     const v = start ? r.p0 : r.p1
     return Number.isNaN(v) ? runsOf[r.edge]![r.k + (start ? -1 : 1)].c : v
   }
-  const hAt = new Map<number, Run[]>(), vAt = new Map<number, Run[]>()
-  const tilesOf = (r: Run): number[] => {
-    const out: number[] = []
-    for (let p = r.lo; p <= r.hi; p++) out.push(r.horizontal ? r.fam * TX + p : p * TX + r.fam)
-    return out
+  // Per tile, the horizontal and the vertical runs over it (built when the refinement runs).
+  const hAt: Run[][] = [], vAt: Run[][] = []
+  // A run's extent from its two ends: a port, or the neighbouring run's line.
+  const ext = (r: Run) => {
+    const u = endAlong(r, true), w = endAlong(r, false)
+    r.e0 = Math.min(u, w) + 1e-6; r.e1 = Math.max(u, w) - 1e-6
   }
-  for (const runs of runsOf) {
-    if (!runs || failedSet.has(runs[0].edge)) continue
-    for (const r of runs) for (const t of tilesOf(r)) { const m = r.horizontal ? hAt : vAt; (m.get(t) ?? m.set(t, []).get(t)!).push(r) }
+  // A run moves to line L: its coordinate changes, and so do its neighbours' extents (they end on it).
+  const setLine = (r: Run, L: number) => {
+    r.line = L; r.c = coordOf(r)
+    const runs = runsOf[r.edge]!
+    if (r.k > 0) ext(runs[r.k - 1])
+    if (r.k + 1 < runs.length) ext(runs[r.k + 1])
   }
-  const crosses = (h: Run, v: Run): boolean => {
-    const x = v.c, y = h.c
-    const h0 = endAlong(h, true), h1 = endAlong(h, false), v0 = endAlong(v, true), v1 = endAlong(v, false)
-    return x > Math.min(h0, h1) + 1e-6 && x < Math.max(h0, h1) - 1e-6 && y > Math.min(v0, v1) + 1e-6 && y < Math.max(v0, v1) - 1e-6
-  }
+  // Crossings of the runs in `set` with every other run (a pair inside the set counted once). A
+  // horizontal and a vertical run cross only in a tile both cover, where each one's coordinate lies
+  // strictly inside the other's extent.
   const crossingsWith = (set: Set<Run>): number => {
     let total = 0
-    for (const a of set) for (let q = a.lo; q <= a.hi; q++) {
-      const t = a.horizontal ? a.fam * TX + q : q * TX + a.fam
-      for (const b of (a.horizontal ? vAt : hAt).get(t) ?? []) {
-        if (b.edge === a.edge || (set.has(b) && !a.horizontal)) continue
-        if (a.horizontal ? crosses(a, b) : crosses(b, a)) total++
+    for (const a of set) {
+      const across = a.horizontal ? vAt : hAt
+      const ac = a.c, a0 = a.e0, a1 = a.e1, edge = a.edge
+      for (let q = a.lo; q <= a.hi; q++) {
+        const list = across[a.horizontal ? a.fam * TX + q : q * TX + a.fam]
+        for (let i = 0; i < list.length; i++) {
+          const b = list[i]
+          if (b.edge === edge || (!a.horizontal && set.has(b))) continue
+          if (b.c > a0 && b.c < a1 && ac > b.e0 && ac < b.e1) total++
+        }
       }
     }
     return total
@@ -744,6 +754,15 @@ export function routeChannels(inp: ChannelRouteInput): ChannelRouting {
   const refine = () => {
     if (refined) return
     refined = true
+    for (let t = 0; t < NT; t++) { hAt.push([]); vAt.push([]) }
+    for (const runs of runsOf) {
+      if (!runs) continue
+      for (const r of runs) {
+        ext(r)
+        if (failedSet.has(r.edge)) continue
+        for (let p = r.lo; p <= r.hi; p++) (r.horizontal ? hAt : vAt)[r.horizontal ? r.fam * TX + p : p * TX + r.fam].push(r)
+      }
+    }
     // Work bound: at most REFINE_BUDGET evaluated moves per run, counted (not timed), so the result
     // stays deterministic; spec/all's 1,393 edges otherwise spend seconds here.
     let work = 0
@@ -756,8 +775,10 @@ export function routeChannels(inp: ChannelRouteInput): ChannelRouting {
         const runs = occupants.filter(r => inp.groups[r.edge] === undefined)
         const fixed = (key >> 1) % 2 === 1
         for (const p of runs) {
-          // A run whose neighbourhood crosses nothing has nothing to gain.
-          if (crossingsWith(neighbourhood([p])) === 0) continue
+          // A run whose neighbourhood crosses nothing has nothing to gain. A move to an empty line
+          // changes only p, so this count is its `before` (a move that is not kept is undone exactly).
+          const base = crossingsWith(neighbourhood([p]))
+          if (base === 0) continue
           const candidates: number[] = []
           if (fixed) { const ok = allowedLines(p); ok.forEach((v, k2) => { if (v && k2 !== p.line) candidates.push(k2) }) }
           else for (let l = p.cmin; l <= p.cmax + 1e-9; l++) if (Math.abs(l - p.line) > 1e-9) candidates.push(l)
@@ -776,12 +797,12 @@ export function routeChannels(inp: ChannelRouteInput): ChannelRouting {
             }
             const moved = q ? [p, q] : [p]
             const set = neighbourhood(moved)
-            const before = crossingsWith(set)
+            const before = q ? crossingsWith(set) : base
             const pl = p.line
-            p.line = L; p.c = coordOf(p); if (q) { q.line = pl; q.c = coordOf(q) }
+            setLine(p, L); if (q) setLine(q, pl)
             const after = crossingsWith(set)
             const kept = after < before
-            if (!kept) { p.line = pl; p.c = coordOf(p); if (q) { q.line = L; q.c = coordOf(q) } }
+            if (!kept) { setLine(p, pl); if (q) setLine(q, L) }
             if (++work > REFINE_BUDGET * totalRuns) break passes
             if (kept) { improved = true; break }
           }

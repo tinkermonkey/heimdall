@@ -1,0 +1,16 @@
+id: changeset-1797262597103-khdbxmxas
+name: exact-crossing-count-618
+description: |-
+  The channel router's crossing refinement counts the same crossings in about half the time (#618, part of #564). No behaviour or output changes: same moves, same layouts.
+
+  **In scope:**
+  - `application.applicationfunction.orthogonal-channel-edge-routing`: its description says how the refinement counts (per-tile run index, cached run extents, the pre-check's count reused for a move to an empty line).
+
+  **Done when:** the description matches `routeChannels()`'s `refine()` on the branch, and every orthogonal render hash, unit test and Stage 3 non-timing field is unchanged.
+created: 2026-12-14T15:36:37.128Z
+modified: 2026-12-14T15:48:12.383Z
+status: committed
+baseSnapshot: v2:sha256:6415f6cbb5fc406c8589c77238cd472d285e4e90e2c73f7558237e5694928616
+origin:
+  kind: plan
+purpose: plan

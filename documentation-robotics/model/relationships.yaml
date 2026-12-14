@@ -10768,6 +10768,12 @@
   layer: testing
   targetLayer: application
   category: structural
+- source: testing.testcasesketch.route-channels-deferred-line-refinement-563-refines-to-the-same-drawing-as-before-618-sped-up-its-04c767bd
+  target: application.applicationfunction.orthogonal-channel-edge-routing
+  predicate: tests
+  layer: testing
+  targetLayer: application
+  category: structural
 - source: testing.testcasesketch.route-channels-hub-buses-and-overflow-routes-563-leaves-ends-past-a-sides-ports-unrouted-and-routes-a38fbe01
   target: application.applicationfunction.orthogonal-channel-edge-routing
   predicate: tests
@@ -20415,6 +20421,11 @@
   category: structural
 - source: testing.testcoveragetarget.orthogonal-channel-router
   target: testing.testcasesketch.route-channels-deferred-line-refinement-563-refines-a-routing-made-with-refine-false-to-exactly-the-bb6fd8c2
+  predicate: composes
+  layer: testing
+  category: structural
+- source: testing.testcoveragetarget.orthogonal-channel-router
+  target: testing.testcasesketch.route-channels-deferred-line-refinement-563-refines-to-the-same-drawing-as-before-618-sped-up-its-04c767bd
   predicate: composes
   layer: testing
   category: structural

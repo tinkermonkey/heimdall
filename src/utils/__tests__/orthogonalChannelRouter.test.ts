@@ -38,6 +38,15 @@ describe('routeChannels deferred line refinement (#563)', () => {
     later.refine() // runs once
     expect(later.geometry(tileX, tileY)).toEqual(now.geometry(tileX, tileY))
   })
+
+  it('refines to the same drawing as before #618 sped up its crossing counts', () => {
+    // FNV-1a of the refined geometry, computed with the refinement as it stood before #618. A
+    // change here means the refinement keeps different moves, not just that it runs faster.
+    const s = JSON.stringify(routeChannels(input()).geometry(tileX, tileY))
+    let h = 0x811c9dc5
+    for (let i = 0; i < s.length; i++) { h ^= s.charCodeAt(i); h = Math.imul(h, 0x01000193) >>> 0 }
+    expect(h.toString(16).padStart(8, '0')).toBe('6bc53f94')
+  })
 })
 
 describe('routeChannels hub buses and overflow routes (#563)', () => {

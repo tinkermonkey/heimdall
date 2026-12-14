@@ -302,6 +302,24 @@ testing.testcasesketch.date-utils-is-today-takes-a-fixed-today-a-date-date-utils
     created_at: 2026-11-24T19:01:20.531Z
     updated_at: 2026-11-24T19:01:20.531Z
     version: 1
+testing.testcasesketch.route-channels-deferred-line-refinement-563-refines-to-the-same-drawing-as-before-618-sped-up-its-04c767bd:
+  id: ff677c44-7dd5-43cb-ba5c-db283b565d85
+  path: testing.testcasesketch.route-channels-deferred-line-refinement-563-refines-to-the-same-drawing-as-before-618-sped-up-its-04c767bd
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: "routeChannels deferred line refinement (#563) > refines to the same drawing as before #618 sped up its crossing counts"
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: src/utils/__tests__/orthogonalChannelRouter.test.ts
+        symbol: "routeChannels deferred line refinement (#563) > refines to the same drawing as before #618 sped up its crossing counts"
+  metadata:
+    created_at: 2026-12-14T15:47:58.498Z
+    updated_at: 2026-12-14T15:47:58.498Z
+    version: 1
 testing.testcasesketch.server-rendering-has-no-window-to-read:
   id: d95081e8-4b71-4bba-bf8d-14dea7ccf29f
   path: testing.testcasesketch.server-rendering-has-no-window-to-read

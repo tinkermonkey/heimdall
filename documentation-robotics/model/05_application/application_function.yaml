@@ -219,6 +219,8 @@ application.applicationfunction.orthogonal-channel-edge-routing:
     With overflow: true, an edge that finds no path within capacity is searched again with full sides and port lines priced (OVERUSE) instead of closed; node cells stay closed, so it goes around every node. Such edges are reported in overflow. failed keeps the edges with no path at all, or with a path but no free line in line assignment.
 
     With refine: false, the crossing refinement of the line assignment waits for refine(), so a trial routing skips it. A search past ENCLOSURE_CHECK closed states stops when a bounded flood from its source (closedIn) proves the target unreachable.
+
+    The refinement counts crossings exactly from a per-tile index of the runs, built when refine() runs, and each run's cached extent along its axis (refreshed for a moved run's neighbours). A move to an empty line reuses the pre-check's count as its before, so the refinement costs about half what it did on large graphs (#618).
   source_reference:
     provenance: extracted
     locations:
