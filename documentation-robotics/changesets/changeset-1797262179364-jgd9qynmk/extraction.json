@@ -1,0 +1,123 @@
+{
+  "version": 1,
+  "changesetId": "changeset-1797262179364-jgd9qynmk",
+  "changesetName": "orthogonal-snap-stage-pinned-drags-596-as-built",
+  "gitHead": "e61cf43a35ba64db48b19c3185c3fda73e2938d9",
+  "since": "origin/main",
+  "layers": null,
+  "writtenAt": "2026-12-14T15:30:02.512Z",
+  "staged": [
+    {
+      "id": "testing.testcasesketch.anchor-snap-reading-a-drags-output-597-leaves-out-of-its-lines-a-node-alone-in-both-its-row-and-its-12dd6295",
+      "file": "src/utils/__tests__/orthogonalSnap.test.ts",
+      "symbol": "AnchorSnap reading a drag's output (#597) > leaves out of its lines a node alone in both its row and its column, when such nodes are few",
+      "name": "AnchorSnap reading a drag's output (#597) > leaves out of its lines a node alone in both its row and its column, when such nodes are few",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.anchor-snap-reading-a-drags-output-597-reads-one-pin-off-the-cold-grid-inside-its-outer-lines-as-02a19ece",
+      "file": "src/utils/__tests__/orthogonalSnap.test.ts",
+      "symbol": "AnchorSnap reading a drag's output (#597) > reads one pin off the cold grid inside its outer lines as the node just dropped, and no more",
+      "name": "AnchorSnap reading a drag's output (#597) > reads one pin off the cold grid inside its outer lines as the node just dropped, and no more",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.grid-axis-with-pins-a-channel-packs-its-tracks-before-it-pushes-a-cell-596-keeps-every-cell-where-a-56b69a28",
+      "file": "src/utils/__tests__/orthogonalSnap.test.ts",
+      "symbol": "gridAxis with pins: a channel packs its tracks before it pushes a cell (#596) > keeps every cell where a channel fits at its packed width, and scales its tracks to the room it has",
+      "name": "gridAxis with pins: a channel packs its tracks before it pushes a cell (#596) > keeps every cell where a channel fits at its packed width, and scales its tracks to the room it has",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.grid-axis-with-pins-a-channel-packs-its-tracks-before-it-pushes-a-cell-596-packs-nothing-without-b9e42e4f",
+      "file": "src/utils/__tests__/orthogonalSnap.test.ts",
+      "symbol": "gridAxis with pins: a channel packs its tracks before it pushes a cell (#596) > packs nothing without pins: a cold grid sizes each channel to its tracks at full spacing",
+      "name": "gridAxis with pins: a channel packs its tracks before it pushes a cell (#596) > packs nothing without pins: a cold grid sizes each channel to its tracks at full spacing",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.grid-axis-with-pins-a-channel-packs-its-tracks-before-it-pushes-a-cell-596-pushes-the-cells-past-a-d02f64d4",
+      "file": "src/utils/__tests__/orthogonalSnap.test.ts",
+      "symbol": "gridAxis with pins: a channel packs its tracks before it pushes a cell (#596) > pushes the cells past a channel by what it lacks at its packed width",
+      "name": "gridAxis with pins: a channel packs its tracks before it pushes a cell (#596) > pushes the cells past a channel by what it lacks at its packed width",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.orthogonal-layout-pinned-drags-hold-every-other-node-596-597-600-keeps-a-small-graph-on-the-cold-6325bede",
+      "file": "src/utils/__tests__/orthogonalSnap.test.ts",
+      "symbol": "orthogonalLayout pinned drags hold every other node (#596, #597, #600) > keeps a small graph on the cold grid when its own grid does not fit the pins",
+      "name": "orthogonalLayout pinned drags hold every other node (#596, #597, #600) > keeps a small graph on the cold grid when its own grid does not fit the pins",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.orthogonal-layout-pinned-drags-hold-every-other-node-596-597-600-keeps-every-node-on-a-still-re-run-7179f64b",
+      "file": "src/utils/__tests__/orthogonalSnap.test.ts",
+      "symbol": "orthogonalLayout pinned drags hold every other node (#596, #597, #600) > keeps every node on a still re-run after a chain of drags at 48 x 20 (#597)",
+      "name": "orthogonalLayout pinned drags hold every other node (#596, #597, #600) > keeps every node on a still re-run after a chain of drags at 48 x 20 (#597)",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.orthogonal-layout-pinned-drags-hold-every-other-node-596-597-600-keeps-every-node-on-a-still-re-run-8e81740a",
+      "file": "src/utils/__tests__/orthogonalSnap.test.ts",
+      "symbol": "orthogonalLayout pinned drags hold every other node (#596, #597, #600) > keeps every node on a still re-run after a drag pushed one pin along one axis",
+      "name": "orthogonalLayout pinned drags hold every other node (#596, #597, #600) > keeps every node on a still re-run after a drag pushed one pin along one axis",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.orthogonal-layout-pinned-drags-hold-every-other-node-596-597-600-moves-no-other-node-when-a-node-is-ea7faa91",
+      "file": "src/utils/__tests__/orthogonalSnap.test.ts",
+      "symbol": "orthogonalLayout pinned drags hold every other node (#596, #597, #600) > moves no other node when a node is dragged above the grid with viewWrap (#596)",
+      "name": "orthogonalLayout pinned drags hold every other node (#596, #597, #600) > moves no other node when a node is dragged above the grid with viewWrap (#596)",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.orthogonal-layout-pinned-drags-hold-every-other-node-596-597-600-reads-a-drags-output-on-the-cold-654544cc",
+      "file": "src/utils/__tests__/orthogonalSnap.test.ts",
+      "symbol": "orthogonalLayout pinned drags hold every other node (#596, #597, #600) > reads a drag's output on the cold grid when the lattice fits all but one of its pins",
+      "name": "orthogonalLayout pinned drags hold every other node (#596, #597, #600) > reads a drag's output on the cold grid when the lattice fits all but one of its pins",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.orthogonal-layout-pinned-drags-hold-every-other-node-596-597-600-widens-no-gap-by-a-whole-cell-28babd06",
+      "file": "src/utils/__tests__/orthogonalSnap.test.ts",
+      "symbol": "orthogonalLayout pinned drags hold every other node (#596, #597, #600) > widens no gap by a whole cell pitch when a drag sends a lattice drawing to the channel router (#600)",
+      "name": "orthogonalLayout pinned drags hold every other node (#596, #597, #600) > widens no gap by a whole cell pitch when a drag sends a lattice drawing to the channel router (#600)",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "application.applicationfunction.anchor-snap",
+      "file": "src/utils/orthogonalSnap.ts",
+      "symbol": "AnchorSnap",
+      "name": "AnchorSnap",
+      "origin": {
+        "by": "agent"
+      }
+    }
+  ],
+  "updated": [],
+  "candidateDeletes": [],
+  "suggestedLinks": [],
+  "suggestedDeletes": []
+}
