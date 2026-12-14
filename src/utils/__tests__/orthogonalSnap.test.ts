@@ -153,6 +153,7 @@ describe('orthogonalLayout pinned drags hold every other node (#596, #597, #600)
     const { nodes, edges, opt, r2 } = cornerDrops(28)
     const still = orthogonalLayout(nodes.map(nd => ({ ...nd, ...r2.positions.get(nd.id)!, pinned: true })), edges, opt)
     expect(moved(r2, still)).toEqual([])
+    expect(still.stats.anchorRetry).toBe('own')
   }, 30_000)
 
   // #597 review: on a small graph every node counts as lined, so the own grid can merge two rows and fit
@@ -161,6 +162,8 @@ describe('orthogonalLayout pinned drags hold every other node (#596, #597, #600)
   it('keeps a small graph on the cold grid when its own grid does not fit the pins', () => {
     const { H, r1, r2, pin2 } = cornerDrops(15)
     expect(r2.stats.anchorGrid).not.toBe('uniform')
+    // The own grid was tried and did not fit: no second run that would draw the same.
+    expect(r2.stats.anchorRetry).toBeUndefined()
     const held = pin2.filter(nd => nd.id !== H).map(nd => nd.id).sort()[0]
     expect(r2.positions.get(held)).toEqual(r1.positions.get(held))
     expect(moved(r1, r2, H).length).toBeLessThanOrEqual(2)
