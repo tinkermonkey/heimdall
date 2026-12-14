@@ -1,7 +1,7 @@
 import { useCallback, useMemo, useState } from 'react'
 import { GraphCanvas, type GraphEngineEdge, type GraphEngineNode, type GraphNodeData } from '../components/GraphCanvas'
 import GraphNode from '../components/GraphNode'
-import { OrthogonalLayout } from '../utils/orthogonalLayout'
+import { OrthogonalLayout, type OrthogonalLayoutResult } from '../utils/orthogonalLayout'
 import { pageRouteReveal } from '../utils/edgeReveal'
 
 interface NodeData extends GraphNodeData {
@@ -109,13 +109,40 @@ class PageMapLayout extends OrthogonalLayout<GraphEngineNode, GraphEngineEdge> {
   protected isNavigationRoute(edge: GraphEngineEdge) { return isRoute(edge as unknown as EdgeData) }
 }
 
+// Each run the engine is asked for: whether GraphCanvas handed it the grid it drew (#606), and the
+// positions it returned. tests/layout-engine.spec.ts reads them from window.__layoutEngineRuns.
+interface EngineRun { drawnGrid: boolean; positions: Record<string, { x: number; y: number }> }
+const engineRuns = (): EngineRun[] => {
+  const w = window as unknown as { __layoutEngineRuns?: EngineRun[] }
+  return (w.__layoutEngineRuns ??= [])
+}
+
+class RecordingPageMapLayout extends PageMapLayout {
+  layout(nodes: readonly GraphEngineNode[], edges: readonly GraphEngineEdge[], drawnGrid?: OrthogonalLayoutResult['grid']) {
+    const result = super.layout(nodes, edges, drawnGrid)
+    engineRuns().push({ drawnGrid: drawnGrid !== undefined, positions: Object.fromEntries(result.positions) })
+    return result
+  }
+}
+
 export default function LayoutEngineTestPage() {
   const [selectedNodeId, setSelectedNodeId] = useState<string | undefined>()
   const [hoveredNodeId, setHoveredNodeId] = useState<string | undefined>()
   const [collapsedNodeIds, setCollapsedNodeIds] = useState<Set<string>>(() => new Set())
   const [layoutState, setLayoutState] = useState('idle')
 
-  const engine = useMemo(() => new PageMapLayout(), [])
+  const engine = useMemo(() => new RecordingPageMapLayout(), [])
+  // Pins every node where the engine's last run put it (a still re-run), optionally with page1 moved (a drag).
+  const [pins, setPins] = useState<Record<string, { x: number; y: number }> | null>(null)
+  const pinAtOutput = useCallback((shift: number) => {
+    const runs = engineRuns()
+    const last = runs[runs.length - 1]
+    if (!last) return
+    const at = { ...last.positions }
+    if (shift) at.page1 = { x: at.page1.x + shift, y: at.page1.y }
+    setPins(at)
+  }, [])
+  const nodes = useMemo(() => (pins ? UX_NAV_NODES.map((n) => ({ ...n, ...pins[n.id] })) : UX_NAV_NODES), [pins])
   const revealEdges = useMemo(
     () => pageRouteReveal({
       isPageNode: (id) => UX_NAV_NODES.find((n) => n.id === id)?.kind === 'P',
@@ -155,13 +182,15 @@ export default function LayoutEngineTestPage() {
         <h1 style={{ marginBottom: '8px', fontSize: '20px', fontWeight: 600 }}>Layout engine: a page map</h1>
         <div style={{ fontSize: '12px', color: 'var(--canvas-fg, #1a1d24)' }}>
           <span data-testid="layout-state">{layoutState}</span>
+          <button type="button" data-testid="pin-at-output" onClick={() => pinAtOutput(0)} style={{ marginLeft: '12px' }}>Pin at output</button>
+          <button type="button" data-testid="pin-page1-moved" onClick={() => pinAtOutput(57)} style={{ marginLeft: '8px' }}>Pin, page1 moved</button>
           {hoveredNodeId && <span style={{ marginLeft: '12px' }}>Hovering: <strong>{hoveredNodeId}</strong></span>}
         </div>
       </div>
 
       <GraphCanvas
         data-testid="layout-engine-canvas"
-        nodes={UX_NAV_NODES}
+        nodes={nodes}
         edges={UX_NAV_EDGES}
         layoutEngine={engine}
         isStructuralEdge={isStructuralEdge}
