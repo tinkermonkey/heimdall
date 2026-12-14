@@ -7,8 +7,9 @@ import { portLineStep } from './orthogonalPorts'
  * input (pinned nodes, or a sketch's positioned nodes) is read onto a grid of cells, and how a grid is
  * drawn around it.
  *
- * - Which grid the anchors sit on (`AnchorSnap.decideGrid`): the base lattice at any offset, the cold
- *   layout's rectilinear grid, the anchors' own lines (a drag's output), or none (a uniform pitch).
+ * - Which grid the anchors sit on (`AnchorSnap.decideGrid`): the grid the previous run drew when every
+ *   pin sits on it (a still re-run, #606), the base lattice at any offset, the cold layout's rectilinear
+ *   grid, the anchors' own lines (a drag's output), or none (a uniform pitch).
  *   Every test reads the anchors at the offset most of them share, so a layout moved as a whole is
  *   still on its grid and a dragged node is off it (#588). Pins a drag pushed off the cold grid are
  *   read on their own lines, so a re-run keeps them (#597).
@@ -212,7 +213,7 @@ export function placeSketch(
 }
 
 /** Which grid anchored input was read on (OrthogonalLayoutStats.anchorGrid). */
-export type AnchorGridKind = 'lattice' | 'cold' | 'own' | 'uniform'
+export type AnchorGridKind = 'lattice' | 'cold' | 'own' | 'drawn' | 'uniform'
 
 export interface AnchorSnapOptions {
   /** The base cell pitch: the lattice's uniform grid, and an axis's spacing beyond its lines. */
@@ -220,6 +221,11 @@ export interface AnchorSnapOptions {
   clearance: number
   lanes: number
   laneSpacing: number
+  /**
+   * The grid a previous run drew (its result's `grid`, OrthogonalLayoutOptions.drawnGrid): read when every
+   * pin sits on its lines (#606). Ignored unless both axes have lines, finite and ascending.
+   */
+  drawn?: { readonly x: readonly number[]; readonly y: readonly number[] }
 }
 
 /** What `decideGrid` found: the grid the anchors are snapped to (null: keep the uniform snap) and how it was read. */
@@ -255,6 +261,14 @@ export class AnchorSnap {
     this.opt = options
     this.firstPin = pinned.findIndex(Boolean)
     this.pinIdx = [...pinned.keys()].filter(i => pinned[i])
+  }
+
+  /** The drawn grid (AnchorSnapOptions.drawn) as snap axes, or null when it has no usable lines. */
+  private drawnGrid(): SnapGrid | null {
+    const d = this.opt.drawn
+    const ok = (v: readonly number[] | undefined) => !!v?.length && v.every((u, i) => Number.isFinite(u) && (i === 0 || u > v[i - 1]))
+    if (!d || !ok(d.x) || !ok(d.y)) return null
+    return { x: tableAxis(0, d.x, this.opt.cell.w), y: tableAxis(0, d.y, this.opt.cell.h) }
   }
 
   /** Whether v is on one of axis a's lines (within 0.5 px). */
@@ -380,6 +394,13 @@ export class AnchorSnap {
    * one round, the lattice not tried: the cells they snap to are the cells they keep. Distinct positions
    * only: a stack of nodes at one point is on no grid.
    *
+   * Pins on nearly every node that all sit on the grid the previous run drew (`drawn`: a still re-run of
+   * this engine's output) are read on that grid first (#606). It has what the pins alone cannot show: a
+   * line a drag emptied, and the own row and column of a node a drag left alone in both, which the own
+   * grid drops and the cold grid may lack; the run then routes the cells the drag routed, and nothing is
+   * pushed. A drag (a pin off the drawn grid) is read as before: keeping an emptied line on a drag pushes
+   * cells as dropping one does on a still re-run.
+   *
    * `anchors`: the anchored nodes. `uniformSketch`: a sketch (no pins) on a uniform grid of its own.
    * `routable`: the edges a router draws; `latticeMax`: the most the lattice router takes. `coldGrid`:
    * the cold layout's rectilinear grid as snap axes, computed on first use.
@@ -399,6 +420,9 @@ export class AnchorSnap {
     let grid: SnapGrid | null = null
     let offPin: number | undefined
     if (gridded && !onLattice) {
+      // The drawn grid first, when every pin is on it (#606).
+      const drawn = pinsOwn && force !== 'own' ? this.drawnGrid() : null
+      if (drawn && this.offLines(drawn, anchors)?.length === 0) return { grid: drawn, onLattice: false, anchorGrid: 'drawn' }
       // The cold grid first: it has the empty cells a dropped node may take, and its channels. The own
       // grid, which has neither, only for pins the cold grid does not fit (a drag's output).
       const cg = coldGrid()

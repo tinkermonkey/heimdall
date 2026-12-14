@@ -104,6 +104,13 @@ export interface OrthogonalLayoutOptions {
    * (`planPorts`, orthogonalPorts.ts), which replaced the #550 post-pass this switched off.
    */
   sidePorts?: boolean
+  /**
+   * The grid the previous run of this layout drew: its result's `grid`, passed back with that run's
+   * positions as pins (#606). A re-run whose pins all sit on its lines reads them on it, so a line a
+   * drag emptied and a node a drag left alone keep their cells and no node moves. Ignored for a drag
+   * (a pin off its lines), a cold layout, and a grid with an empty or unsorted axis.
+   */
+  drawnGrid?: { x: number[]; y: number[] }
 }
 
 export interface OrthogonalLayoutStats {
@@ -127,7 +134,8 @@ export interface OrthogonalLayoutStats {
   /**
    * The grid anchored input (pins, or a sketch) was read on (#588): 'lattice' (the base lattice, at
    * any offset), 'cold' (the cold layout's rectilinear grid), 'own' (the lines the pins themselves sit
-   * on: a drag's output) or 'uniform' (no grid: snapped at a uniform pitch). Absent for a cold layout.
+   * on: a drag's output), 'drawn' (the previous run's grid, `drawnGrid`: a still re-run, #606) or
+   * 'uniform' (no grid: snapped at a uniform pitch). Absent for a cold layout.
    */
   anchorGrid?: AnchorGridKind
   /**
@@ -287,7 +295,7 @@ function runOrthogonalLayout(
   const pinned = sorted.map(isPinned)
   const positioned = sorted.map(nd => Number.isFinite(nd.x) && Number.isFinite(nd.y))
   // The anchor snap stage (orthogonalSnap.ts, #605): which grid anchored input sits on, the held pin, contested pins.
-  const anchorSnap = new AnchorSnap(sorted, pinned, { cell: { w: cw, h: ch }, clearance, lanes, laneSpacing })
+  const anchorSnap = new AnchorSnap(sorted, pinned, { cell: { w: cw, h: ch }, clearance, lanes, laneSpacing, drawn: options.drawnGrid })
   const firstPin = anchorSnap.firstPin
   const scope = options.scope ?? 'auto'
   const positionedCount = positioned.filter(Boolean).length
@@ -807,8 +815,11 @@ export class OrthogonalLayout<N extends LayoutNode = LayoutNode, E extends Ortho
     return { ...this.defaultOptions(), ...this.options }
   }
 
-  /** Places and routes the graph. Routes come back index-aligned with `edges`. */
-  layout(nodes: readonly N[], edges: readonly E[]): OrthogonalLayoutResult {
+  /**
+   * Places and routes the graph. Routes come back index-aligned with `edges`. `drawnGrid`: the `grid`
+   * of the run whose positions come back as pins, read as OrthogonalLayoutOptions.drawnGrid (#606).
+   */
+  layout(nodes: readonly N[], edges: readonly E[], drawnGrid?: { x: number[]; y: number[] }): OrthogonalLayoutResult {
     const byId = new Map<string, N>()
     for (const nd of nodes) byId.set(nd.id, nd)
     const classified = edges.map(e => ({
@@ -819,7 +830,7 @@ export class OrthogonalLayout<N extends LayoutNode = LayoutNode, E extends Ortho
     }))
     const options = this.resolveOptions()
     const isPageNode = (id: string) => { const nd = byId.get(id); return nd ? this.isPageNode(nd) : true }
-    return layoutAnchored(nodes, classified, { ...options, isPageNode })
+    return layoutAnchored(nodes, classified, { ...options, isPageNode, ...(drawnGrid ? { drawnGrid } : {}) })
   }
 }
 
