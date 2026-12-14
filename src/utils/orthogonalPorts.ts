@@ -6,36 +6,50 @@
  * and gives each one a side of its node and a port on that side; the router routes from those ports and
  * never moves an end. The rule, as a reader states it:
  *
- * > An edge end sits on the side of its node that faces the other end, and the ends on a side are spread
- * > evenly around its middle, in the order their edges head off, so their leads never cross. Many edges
- * > of one kind leaving or entering a side together share one port as a bus.
+ * > An edge is drawn as the simplest shape its cells allow: straight, one L, a U round what stands
+ * > between, or a Z. Each end sits on the side its shape leaves by, and the ends on a side are spread
+ * > evenly around its middle in the order their leads turn away, so the leads do not cross. Many edges of
+ * > one kind on a side share one port as a bus; a side that still cannot hold its ends sends them round
+ * > the corner, and buses them only when its node is full.
  *
  * In full, in the order it is applied:
  *
- * 1. **Side** (Austin's rule B, 2026-12-14).
- *    - Same row: the side toward the other node. If a node stands between them, the top (a U over the row).
- *    - Same column: top or bottom, toward the other node. If a node stands between them, the right (a U
- *      beside the column).
- *    - A tree edge (a parent's structural edge to a child in a lower row): the parent's bottom and the
- *      child's top, so a parent's children hang from one bus.
- *    - Otherwise the source end leaves by the top or bottom, toward the target's row, and the target end
- *      is entered from the left or right side facing the source: one L, one bend.
- * 2. **Bus.** On a side, more than `BUS_PORT_LIMIT` (4) ends of one direction (in or out) and one slot
- *    class (#554: tree, fan, relational, route) form one bus with one port (#443). Groups given in
- *    (`busTreeEdges`' tree buses) keep theirs: a tree bus's members share the parent's port.
+ * 1. **Shape and sides** (Austin's rule B, 2026-12-14).
+ *    - Same row, nothing between: straight, the sides facing each other. A node between: a U over the
+ *      row (both tops) or under it (both bottoms).
+ *    - Same column, nothing between: straight, top and bottom. A node between: a U beside the column,
+ *      on its right or its left.
+ *    - A U takes the side where its run crosses fewer other leads (the legs through that gap within its
+ *      span, and the Us and Z legs there it would interleave with); then the less crowded gap; then the
+ *      top (the right). Narrow Us are placed first, so wider ones nest round them.
+ *    - Otherwise an L: the source leaves by its top or bottom toward the target's row, and the target is
+ *      entered from its left or right side facing the source. Where a node stands on that L's legs, the
+ *      other L: the source leaves by its side toward the target's column, and the target is entered from
+ *      its top or bottom. Where nodes stand on both, a Z: the source's bottom (top) to the target's top
+ *      (bottom).
+ * 2. **Bus.** On a side, more than 4 ends of one direction (in or out) and one slot class (#554: tree,
+ *    fan, relational, route) form one bus with one port (#443). Groups given in (`busTreeEdges`' tree
+ *    buses) keep theirs. A bus that leaves its hub's top or bottom drops into each member in another row
+ *    by the member's side facing the hub, as a tree is drawn.
  * 3. **Capacity.** A side has a port line every `PORT_LINE_STEP` (8 px) from its middle, `CORNER_MARGIN`
- *    (3 px) in from each corner. When a side has more units (lone ends and buses) than lines, first its
- *    lone ends are bused by direction and class (one port per side, direction and class, #590); then the
- *    units at the ends of its order go round the corner to the neighbouring side they turn toward.
- * 4. **Order.** Along a side, units are ordered by where their other ends are along the side's axis (for
- *    a bottom side, left to right by the other end's x); of two at the same place, the nearer one sits
- *    on the side it turns to; then by edge index.
+ *    (3 px) in from each corner; a bus keeps room for its band of leads (`busLeads`, #546). A side that
+ *    cannot hold its units (lone ends and buses) sends the unit at an end of its order round the corner,
+ *    to the neighbouring side it turns toward, while that side has room. When none has, the side's lone
+ *    ends are bused by direction and class (one port per side, direction and class, #590) and the rest
+ *    go round the corner as before. What a full node still cannot hold is counted (`stacked`), never
+ *    dropped.
+ * 4. **Order.** Along a side the units are ordered by where their leads turn: those turning toward the
+ *    start of the side first, the nearest turn outermost; then straight leads; then those turning toward
+ *    the end, the nearest turn outermost. Of two Us the narrower turns nearer, so Us nest; a unit that
+ *    went round a corner turns at once. A lead's turn is where its shape bends: an L's at the other end's
+ *    row or column, a U's and a Z's in the gap beside the node.
  * 5. **Spacing.** The units are centred on the side, `SIDE_PORT_PITCH` (16 px) apart, or
- *    `SIDE_PORT_MIN_PITCH` (8 px) when 16 does not fit, on the side's port lines. A bus unit keeps room
- *    for its band of leads (`busLeads`, #546) beside it.
+ *    `SIDE_PORT_MIN_PITCH` (8 px) when 16 does not fit, each on a port line. A straight edge's second end
+ *    takes its first end's offset, so it stays one segment, when that offset is free on its side.
+ *    Sides are spaced busiest first.
  *
- * Pure and deterministic: it reads cells, boxes, edges and classes only, so a pinned re-run of the same
- * cells plans the same ports.
+ * Self-loops are not drawn by the layout and get no ports. Pure and deterministic: it reads cells, boxes,
+ * edges and classes only, so a re-run on the same cells plans the same ports.
  */
 
 /** Distance between neighbouring ends on a node side: the lattice's lane pitch. */
@@ -78,6 +92,8 @@ export interface PortPlanInput {
   hubOf?: ReadonlyMap<number, number>
   /** Declare buses at all (the layout's `hubBuses`). Default true. */
   buses?: boolean
+  /** Lanes in each gap between rows or columns (the router's `lanes`). Default 4. */
+  lanes?: number
 }
 
 export interface PortPlan {
@@ -89,17 +105,62 @@ export interface PortPlan {
   hubOf: Map<number, number>
   /** Units that went round a corner (step 3). */
   turned: number
+  /** Units placed on a line another unit of their side already holds: a node too full for its ends. */
+  stacked: number
 }
 
+type Shape = 'straight' | 'L' | 'U' | 'Z'
 interface End { edge: number; role: 0 | 1; node: number; other: number }
+interface Unit { ends: End[]; at: number; sign: number; dist: number; edge: number; turned: boolean; ext: number }
 
 const sideToward = (dx: number, dy: number): PortSide => (dx !== 0 ? (dx > 0 ? 0 : 2) : (dy > 0 ? 1 : 3))
+const EPS = 1e-9
 
 /** The offsets of a side's port lines from its middle: 0, ±8, ±16, ... while 3 px clear of the corners. */
 export function portLines(half: number): number[] {
   const out = [0]
   for (let k = 1; k * PORT_LINE_STEP <= half - CORNER_MARGIN; k++) out.push(-k * PORT_LINE_STEP, k * PORT_LINE_STEP)
   return out.sort((a, b) => a - b)
+}
+
+/**
+ * Offsets for a side's units, in order, on its `lines`: neighbours at least a line step plus their bands
+ * apart, every band inside `room`, pinned units at their pins, each other unit as near its `want` as that
+ * allows. Null when they cannot all fit: the one count capacity (step 3) and spacing (step 5) share.
+ */
+function pack(ext: readonly number[], lines: readonly number[], room: number, want: readonly number[], pins: ReadonlyArray<number | undefined>): number[] | null {
+  const n = ext.length
+  if (!n) return []
+  const gap = (i: number) => PORT_LINE_STEP + ext[i - 1] + ext[i]
+  const lo: number[] = new Array(n), hi: number[] = new Array(n)
+  for (let i = 0; i < n; i++) {
+    const min = i === 0 ? -room + ext[0] : lo[i - 1] + gap(i)
+    const l = lines.find(x => x >= min - EPS)
+    if (l === undefined) return null
+    const p = pins[i]
+    if (p !== undefined) { if (p < l - EPS) return null; lo[i] = p } else lo[i] = l
+    if (lo[i] + ext[i] > room + EPS) return null
+  }
+  for (let i = n - 1; i >= 0; i--) {
+    const max = i === n - 1 ? room - ext[i] : hi[i + 1] - gap(i + 1)
+    let h: number | undefined
+    for (const x of lines) if (x <= max + EPS) h = x
+    if (h === undefined) return null
+    const p = pins[i]
+    if (p !== undefined) { if (p > h + EPS) return null; hi[i] = p } else hi[i] = h
+    if (hi[i] - ext[i] < -room - EPS || hi[i] < lo[i] - EPS) return null
+  }
+  const out: number[] = new Array(n)
+  for (let i = 0; i < n; i++) {
+    const p = pins[i]
+    if (p !== undefined) { out[i] = p; continue }
+    const w = Math.min(hi[i], Math.max(lo[i], want[i]))
+    let best = lo[i]
+    for (const x of lines) if (x >= lo[i] - EPS && x <= hi[i] + EPS && Math.abs(x - w) < Math.abs(best - w) - EPS) best = x
+    if (i > 0 && best < out[i - 1] + gap(i) - EPS) best = lines.find(x => x >= out[i - 1] + gap(i) - EPS)!
+    out[i] = best
+  }
+  return out
 }
 
 export function planPorts(input: PortPlanInput): PortPlan {
@@ -128,33 +189,105 @@ export function planPorts(input: PortPlanInput): PortPlan {
   // A node on the run from `from` (excluded) to `to` (included) along one row's or column's list.
   const onRun = (list: number[] | undefined, from: number, to: number) =>
     list !== undefined && list.some(v => (to > from ? v > from && v <= to : v < from && v >= to))
-  // Straight edges (same row or column, nothing between): both ends take one offset, so the edge stays straight.
-  const straight = edgeEnds.map(() => false)
 
-  // ─── 1. sides ───────────────────────────────────────────────────────────────
+  // ─── 1. shape and sides ─────────────────────────────────────────────────────
+  const shape: Shape[] = edgeEnds.map(() => 'L')
   const sides: Array<[PortSide, PortSide] | null> = edgeEnds.map((e, ei) => {
     if (!e) return null
     const [s, t] = e
     const dc = col[t] - col[s], dr = row[t] - row[s]
-    if (dr === 0 && dc === 0) return [0, 0]
+    if (dr === 0 && dc === 0) return null
     if (dr === 0) {
-      if (between(byRow.get(row[s]), col[s], col[t])) return [3, 3]
-      straight[ei] = true
+      if (between(byRow.get(row[s]), col[s], col[t])) { shape[ei] = 'U'; return [3, 3] }
+      shape[ei] = 'straight'
       return [sideToward(dc, 0), sideToward(-dc, 0)]
     }
     if (dc === 0) {
-      if (between(byCol.get(col[s]), row[s], row[t])) return [0, 0]
-      straight[ei] = true
+      if (between(byCol.get(col[s]), row[s], row[t])) { shape[ei] = 'U'; return [0, 0] }
+      shape[ei] = 'straight'
       return [sideToward(0, dr), sideToward(0, -dr)]
     }
-    if (slotClass[ei] === 0 && dr > 0) return [1, 3]
-    // The L: down (or up) the source's column, then along the target's row into its side. Where a node
-    // stands on it, the other L: along the source's row, then into the target's top or bottom. Where a
-    // node stands on both, a Z: the source's bottom (or top) to the target's top (or bottom).
     if (!onRun(byCol.get(col[s]), row[s], row[t]) && !onRun(byRow.get(row[t]), col[t], col[s])) return [sideToward(0, dr), sideToward(-dc, 0)]
     if (!onRun(byRow.get(row[s]), col[s], col[t]) && !onRun(byCol.get(col[t]), row[t], row[s])) return [sideToward(dc, 0), sideToward(0, -dr)]
+    // Both Ls blocked: a detour, its gap chosen below.
+    shape[ei] = 'Z'
     return [sideToward(0, dr), sideToward(0, -dr)]
   })
+  // Detours: a U (same row or column, a node between) and an edge both of whose Ls a node stands on. It
+  // runs out of its ends into one gap between rows (ends on the tops or bottoms) or between columns (ends
+  // on the sides), along it, and in: through whichever gap, of those its legs reach without passing a node,
+  // crosses the fewest legs already planned (Ls and straight edges first, then the detours, narrowest
+  // first); then the gap nearest the edge's own rows or columns; then the less crowded; then the first
+  // (top, left). An end in the same row or column as a gap's... see the doc comment.
+  {
+    type Leg = { at: number; lo: number; hi: number }
+    // vLegs run down a column (or a column gap) from row lo to hi; hLegs along a row (or a row gap).
+    const vLegs: Leg[] = [], hLegs: Leg[] = []
+    const rowRuns = new Map<number, Array<[number, number]>>(), colRuns = new Map<number, Array<[number, number]>>()
+    const leg = (list: Leg[], at: number, a: number, b: number) => list.push({ at, lo: Math.min(a, b), hi: Math.max(a, b) })
+    const run = (m: Map<number, Array<[number, number]>>, gap: number, a: number, b: number) => { (m.get(gap) ?? m.set(gap, []).get(gap)!).push([Math.min(a, b), Math.max(a, b)]) }
+    const detours: number[] = []
+    edgeEnds.forEach((e, ei) => {
+      const sd = sides[ei]
+      if (!e || !sd) return
+      if (shape[ei] === 'U' || shape[ei] === 'Z') { detours.push(ei); return }
+      const [s, t] = e
+      if (shape[ei] === 'straight') { if (col[s] === col[t]) leg(vLegs, col[s], row[s], row[t]); else leg(hLegs, row[s], col[s], col[t]); return }
+      if (sd[0] === 1 || sd[0] === 3) { leg(vLegs, col[s], row[s], row[t]); leg(hLegs, row[t], col[s], col[t]) }
+      else { leg(hLegs, row[s], col[s], col[t]); leg(vLegs, col[t], row[s], row[t]) }
+    })
+    let r0 = Infinity, r1 = -Infinity, c0 = Infinity, c1 = -Infinity
+    for (let i = 0; i < n; i++) { r0 = Math.min(r0, row[i]); r1 = Math.max(r1, row[i]); c0 = Math.min(c0, col[i]); c1 = Math.max(c1, col[i]) }
+    // No node strictly between lines a and b of one column's (row's) list.
+    const clear = (list: number[] | undefined, a: number, b: number) => !list?.some(v => (v - a) * (v - b) < 0)
+    const crossV = (at: number, lo: number, hi: number) => hLegs.filter(h => h.lo < at && at < h.hi && lo < h.at && h.at < hi).length
+    const crossH = (at: number, lo: number, hi: number) => vLegs.filter(v => v.lo < at && at < v.hi && lo < v.at && v.at < hi).length
+    const interleave = (runs: Array<[number, number]> | undefined, a: number, b: number) =>
+      (runs ?? []).filter(([c, d]) => (a < c && c < b && b < d) || (c < a && a < d && d < b)).length
+    const overlap = (runs: Array<[number, number]> | undefined, a: number, b: number) => (runs ?? []).filter(([c, d]) => c < b && a < d).length
+    // A gap whose lanes are all taken along the span: the run would have to leave it, crossing on the way.
+    const lanes = input.lanes ?? 4
+    const full = (runs: Array<[number, number]> | undefined, a: number, b: number) => (overlap(runs, a, b) >= lanes ? lanes : 0)
+    const extent = (ei: number) => { const [s, t] = edgeEnds[ei]!; return Math.abs(col[t] - col[s]) + Math.abs(row[t] - row[s]) }
+    detours.sort((a, b) => extent(a) - extent(b) || a - b)
+    for (const ei of detours) {
+      const [s, t] = edgeEnds[ei]!
+      type Cand = { key: number[]; apply: () => void }
+      const cands: Cand[] = []
+      if (col[s] !== col[t]) for (let k = r0 - 1; k <= r1; k++) {
+        const g = k + 0.5
+        if (!clear(byCol.get(col[s]), row[s], g) || !clear(byCol.get(col[t]), g, row[t])) continue
+        const lo = Math.min(row[s], row[t]), hi = Math.max(row[s], row[t])
+        const crossings = crossV(col[s], Math.min(row[s], g), Math.max(row[s], g)) + crossV(col[t], Math.min(row[t], g), Math.max(row[t], g)) + crossH(g, Math.min(col[s], col[t]), Math.max(col[s], col[t])) + interleave(rowRuns.get(g), Math.min(col[s], col[t]), Math.max(col[s], col[t])) + full(rowRuns.get(g), Math.min(col[s], col[t]), Math.max(col[s], col[t]))
+        cands.push({
+          key: [crossings, g < lo ? lo - g : g > hi ? g - hi : 0, overlap(rowRuns.get(g), Math.min(col[s], col[t]), Math.max(col[s], col[t])), 0, g],
+          apply: () => {
+            sides[ei] = [g > row[s] ? 1 : 3, g > row[t] ? 1 : 3]
+            leg(vLegs, col[s], row[s], g); leg(vLegs, col[t], g, row[t]); leg(hLegs, g, col[s], col[t]); run(rowRuns, g, col[s], col[t])
+          },
+        })
+      }
+      if (row[s] !== row[t]) for (let k = c0 - 1; k <= c1; k++) {
+        const h = k + 0.5
+        if (!clear(byRow.get(row[s]), col[s], h) || !clear(byRow.get(row[t]), h, col[t])) continue
+        const lo = Math.min(col[s], col[t]), hi = Math.max(col[s], col[t])
+        const crossings = crossH(row[s], Math.min(col[s], h), Math.max(col[s], h)) + crossH(row[t], Math.min(col[t], h), Math.max(col[t], h)) + crossV(h, Math.min(row[s], row[t]), Math.max(row[s], row[t])) + interleave(colRuns.get(h), Math.min(row[s], row[t]), Math.max(row[s], row[t])) + full(colRuns.get(h), Math.min(row[s], row[t]), Math.max(row[s], row[t]))
+        cands.push({
+          key: [crossings, h < lo ? lo - h : h > hi ? h - hi : 0, overlap(colRuns.get(h), Math.min(row[s], row[t]), Math.max(row[s], row[t])), 1, h],
+          apply: () => {
+            sides[ei] = [h > col[s] ? 0 : 2, h > col[t] ? 0 : 2]
+            leg(hLegs, row[s], col[s], h); leg(hLegs, row[t], h, col[t]); leg(vLegs, h, row[s], row[t]); run(colRuns, h, row[s], row[t])
+          },
+        })
+      }
+      if (!cands.length) continue
+      cands.sort((a, b) => { for (let q = 0; q < a.key.length; q++) if (a.key[q] !== b.key[q]) return a.key[q] - b.key[q]; return 0 })
+      cands[0].apply()
+      const sd = sides[ei]!
+      shape[ei] = sd[0] === sd[1] ? 'U' : 'Z'
+    }
+  }
+
   // A given group's members share their hub's side: the first member's.
   const groupSide = new Map<number, PortSide>()
   edgeEnds.forEach((e, ei) => {
@@ -165,29 +298,50 @@ export function planPorts(input: PortPlanInput): PortPlan {
     if (known === undefined) groupSide.set(g, sd[at]); else sd[at] = known
   })
 
-  // Ends per node side.
-  const sideEnds = new Map<number, End[]>()
+  // Ends per node side, keyed node * 4 + side.
   const key = (node: number, side: number) => node * 4 + side
+  const sideEnds = new Map<number, End[]>()
   const addEnd = (k: number, end: End) => { (sideEnds.get(k) ?? sideEnds.set(k, []).get(k)!).push(end) }
-  edgeEnds.forEach((e, ei) => {
+  const moveEnd = (end: End, side: PortSide) => {
+    const sd = sides[end.edge]!, at = end.role === 1 ? 0 : 1
+    const from = sideEnds.get(key(end.node, sd[at]))!
+    from.splice(from.indexOf(end), 1)
+    sd[at] = side
+    addEnd(key(end.node, side), end)
+  }
+  const endsOf: Array<[End, End] | null> = edgeEnds.map((e, ei) => {
     const sd = sides[ei]
-    if (!e || !sd) return
-    addEnd(key(e[0], sd[0]), { edge: ei, role: 1, node: e[0], other: e[1] })
-    addEnd(key(e[1], sd[1]), { edge: ei, role: 0, node: e[1], other: e[0] })
+    if (!e || !sd) return null
+    const a: End = { edge: ei, role: 1, node: e[0], other: e[1] }, b: End = { edge: ei, role: 0, node: e[1], other: e[0] }
+    addEnd(key(e[0], sd[0]), a)
+    addEnd(key(e[1], sd[1]), b)
+    return [a, b]
   })
   // An end shares its group's port when it is its group's hub end.
   const isShared = (end: End) => groups[end.edge] !== undefined && hubEnd(end.edge) === end.node && (end.role === 1) === (edgeEnds[end.edge]![0] === end.node)
 
   // ─── 2. buses ───────────────────────────────────────────────────────────────
-  const declare = (members: number[], hub: number) => {
-    for (const ei of members) groups[ei] = nextGroup
-    hubOf.set(nextGroup, hub)
-    nextGroup++
+  // A bus leaving its hub's top or bottom drops into each member in another row by the side facing the hub.
+  const dropLeaves = (g: number, hub: number, hubSide: PortSide) => {
+    if (hubSide !== 1 && hubSide !== 3) return
+    edgeEnds.forEach((e, ei) => {
+      if (groups[ei] !== g || !e) return
+      const leaf = endsOf[ei]![e[0] === hub ? 1 : 0]
+      if (row[leaf.node] === row[hub] || (hubSide === 1) !== (row[leaf.node] > row[hub])) return
+      const want: PortSide = hubSide === 1 ? 3 : 1
+      if (sides[ei]![leaf.role === 1 ? 0 : 1] !== want) moveEnd(leaf, want)
+    })
+  }
+  const declare = (members: number[], hub: number, hubSide: PortSide) => {
+    const g = nextGroup++
+    for (const ei of members) groups[ei] = g
+    hubOf.set(g, hub)
+    dropLeaves(g, hub, hubSide)
   }
   // Buses of `limit`+1 or more lone ends of one direction and class on a side; the largest first, an edge
   // that qualifies at both its ends joining the larger.
-  const busSides = (limit: number, only?: number) => {
-    const cands: Array<{ k: number; node: number; members: number[] }> = []
+  const busSides = (limit: number, only?: number): boolean => {
+    const cands: Array<{ k: number; members: number[] }> = []
     for (const [k, list] of sideEnds) {
       if (only !== undefined && k !== only) continue
       const by = new Map<number, number[]>()
@@ -196,24 +350,37 @@ export function planPorts(input: PortPlanInput): PortPlan {
         const c = end.role * 4 + slotClass[end.edge]
         ;(by.get(c) ?? by.set(c, []).get(c)!).push(end.edge)
       }
-      for (const [, members] of [...by.entries()].sort((a, b) => a[0] - b[0])) if (members.length > limit) cands.push({ k, node: Math.floor(k / 4), members })
+      for (const [, members] of [...by.entries()].sort((a, b) => a[0] - b[0])) if (members.length > limit) cands.push({ k, members })
     }
     cands.sort((a, b) => b.members.length - a.members.length || a.k - b.k)
+    let any = false
     for (const c of cands) {
       const free = c.members.filter(ei => groups[ei] === undefined)
-      if (free.length > limit && free.length >= 2) declare(free, c.node)
+      if (free.length > limit && free.length >= 2) { declare(free, Math.floor(c.k / 4), (c.k % 4) as PortSide); any = true }
     }
+    return any
   }
   if (buses) busSides(BUS_LIMIT)
 
   // ─── 3. capacity, 4. order ──────────────────────────────────────────────────
-  // A side's units: one per group whose hub end is here, one per other end. A unit's place along the side
-  // is where its other ends are (their mean for a bus).
-  interface Unit { ends: End[]; at: number; dist: number; edge: number; turned: boolean }
+  const turnedEnds = new Map<number, PortSide>() // edge * 2 + role -> the side the end turned from
+  const offsetOf = new Map<number, number>() // edge * 2 + role -> offset, as step 5 places them
+  // Where an end's partner meets its node: its port once placed, else its node's middle.
+  const partnerAt = (end: End): { x: number; y: number } => {
+    const b = boxes[end.other]
+    const off = offsetOf.get(end.edge * 2 + (1 - end.role))
+    if (off === undefined) return { x: b.x, y: b.y }
+    const ps = sides[end.edge]![end.role === 1 ? 1 : 0]
+    return ps === 1 || ps === 3 ? { x: b.x + off, y: b.y + (ps === 1 ? b.hh : -b.hh) } : { x: b.x + (ps === 0 ? b.hw : -b.hw), y: b.y + off }
+  }
   const along = (side: number, node: number) => (side === 1 || side === 3 ? boxes[node].x : boxes[node].y)
-  const unitsOf = (k: number, turned: Set<number>): Unit[] => {
+  const across = (side: number, node: number) => (side === 1 || side === 3 ? boxes[node].y : boxes[node].x)
+  // Which way along `side`'s axis an end that turned from `from` heads: toward the side it left.
+  const turnSign = (from: PortSide) => (from === 0 || from === 1 ? 1 : -1)
+  const unitsOf = (k: number): Unit[] => {
     const list = sideEnds.get(k) ?? []
     const side = k % 4, node = Math.floor(k / 4)
+    const mid = along(side, node)
     const byGroup = new Map<number, End[]>()
     const units: Unit[] = []
     for (const end of list) {
@@ -221,119 +388,153 @@ export function planPorts(input: PortPlanInput): PortPlan {
       else units.push(mkUnit([end]))
     }
     for (const ends of byGroup.values()) units.push(mkUnit(ends))
-    function mkUnit(ends: End[]): Unit {
-      const at = ends.reduce((sum, e) => sum + along(side, e.other), 0) / ends.length
-      const dist = ends.reduce((sum, e) => sum + Math.abs(along(side ^ 1, e.other) - along(side ^ 1, node)), 0) / ends.length
-      const edge = Math.min(...ends.map(e => e.edge))
-      return { ends, at, dist, edge, turned: ends.some(e => turned.has(e.edge * 2 + e.role)) }
+    function lead(end: End): { a: number; sign: number; dist: number; turned: boolean } {
+      const p = partnerAt(end)
+      const a = (side === 1 || side === 3 ? p.x : p.y) - mid
+      const from = turnedEnds.get(end.edge * 2 + end.role)
+      if (from !== undefined) return { a, sign: turnSign(from), dist: 0, turned: true }
+      const sign = Math.abs(a) < 0.5 ? 0 : Math.sign(a)
+      switch (shape[end.edge]) {
+        case 'straight': return { a, sign: 0, dist: 0, turned: false }
+        case 'U': return { a, sign, dist: 1 + Math.abs(a) * 1e-3, turned: false }
+        case 'Z': return { a, sign, dist: 1 - Math.abs(a) * 1e-6, turned: false }
+        default: return { a, sign, dist: Math.abs((side === 1 || side === 3 ? p.y : p.x) - across(side, node)), turned: false }
+      }
     }
-    const mid = along(side, node)
-    // Of two at one place, the nearer sits on the side it turns to: after the farther when that is the
-    // far end of the order (past the middle), before it otherwise.
-    units.sort((a, b) => a.at - b.at || (a.at >= mid ? b.dist - a.dist : a.dist - b.dist) || a.edge - b.edge)
+    function mkUnit(ends: End[]): Unit {
+      const leads = ends.map(lead)
+      const at = leads.reduce((sum, l) => sum + l.a, 0) / leads.length
+      const sign = leads.every(l => l.sign > 0) ? 1 : leads.every(l => l.sign < 0) ? -1 : 0
+      const dist = Math.min(...leads.map(l => l.dist))
+      const edge = Math.min(...ends.map(e => e.edge))
+      const ext = ends.length > 1 ? ((ends.length - 1) * BAND_GAP) / 2 : 0
+      return { ends, at, sign, dist, edge, turned: leads.some(l => l.turned), ext }
+    }
+    // Turning toward the start first, the nearest turn outermost; straight; turning toward the end, the
+    // nearest turn outermost.
+    units.sort((a, b) => a.sign - b.sign || (a.sign < 0 ? a.dist - b.dist : a.sign > 0 ? b.dist - a.dist : 0) || a.at - b.at || a.edge - b.edge)
     return units
   }
   const halfOf = (k: number) => (k % 4 === 1 || k % 4 === 3 ? boxes[Math.floor(k / 4)].hw : boxes[Math.floor(k / 4)].hh)
-  const turnedEnds = new Set<number>()
+  const fits = (k: number) => {
+    const units = unitsOf(k)
+    return pack(units.map(u => u.ext), portLines(halfOf(k)), halfOf(k) - CORNER_MARGIN, units.map(() => 0), units.map(() => undefined)) !== null
+  }
   let turned = 0
-  // Sides over capacity: bus their lone ends, then send the outermost units round the corner. A unit goes
-  // round one corner at most; what a side still cannot hold shares its outermost line (never dropped).
-  for (let pass = 0; pass < 4; pass++) {
+  // Send the units at the ends of a side's order round the corner while the side cannot hold them and the
+  // neighbouring side can take them. The neighbours: before the first unit and after the last (top and
+  // bottom run left to right, left and right top to bottom).
+  // The plan's movable state, so a turn that does not help can be taken back whole.
+  const save = () => ({ sides: sides.map(sd => (sd ? ([...sd] as [PortSide, PortSide]) : null)), ends: new Map([...sideEnds].map(([k, v]) => [k, [...v]])), turned: new Map(turnedEnds) })
+  const restore = (st: ReturnType<typeof save>) => {
+    st.sides.forEach((sd, i) => { sides[i] = sd })
+    sideEnds.clear(); for (const [k, v] of st.ends) sideEnds.set(k, v)
+    turnedEnds.clear(); for (const [k, v] of st.turned) turnedEnds.set(k, v)
+  }
+  // `depth` 1: the neighbour a unit turned onto passes its own far unit on round its other corner.
+  const turnOut = (k: number, depth = 0): boolean => {
+    const side = k % 4, node = Math.floor(k / 4)
+    const [before, after] = (side === 1 || side === 3 ? [2, 0] : [3, 1]) as [PortSide, PortSide]
+    let any = false
+    while (!fits(k)) {
+      const units = unitsOf(k)
+      const first = units[0], last = units[units.length - 1]
+      const tries: Array<[Unit, PortSide]> = []
+      const firstOut = -first.at, lastOut = last.at
+      if (lastOut >= firstOut) { if (!last.turned) tries.push([last, after]); if (!first.turned && first !== last) tries.push([first, before]) }
+      else { if (!first.turned) tries.push([first, before]); if (!last.turned && first !== last) tries.push([last, after]) }
+      let done = false
+      for (const [u, to] of tries) {
+        const st = save()
+        for (const end of u.ends) { turnedEnds.set(end.edge * 2 + end.role, side as PortSide); moveEnd(end, to) }
+        if (fits(key(node, to)) || (depth === 0 && turnOut(key(node, to), 1) && fits(key(node, to)) && unitsOf(k).length < st.ends.get(k)!.length)) { done = true; break }
+        restore(st)
+      }
+      if (!done) break
+      turned++
+      any = true
+    }
+    return any
+  }
+  for (let pass = 0; pass < 6; pass++) {
     let moved = false
     for (const k of [...sideEnds.keys()].sort((a, b) => a - b)) {
-      const capacity = portLines(halfOf(k)).length
-      if (unitsOf(k, turnedEnds).length <= capacity) continue
-      if (buses) busSides(1, k)
-      let units = unitsOf(k, turnedEnds)
-      const side = k % 4, node = Math.floor(k / 4)
-      // The neighbouring sides: before the first unit and after the last (top/bottom run left to right,
-      // left/right top to bottom).
-      const [before, after] = side === 1 || side === 3 ? [2, 0] : [3, 1]
-      let lo = 0, hi = units.length - 1
-      while (hi - lo + 1 > capacity) {
-        const first = units[lo], last = units[hi]
-        const mid = along(side, node)
-        const pickFirst = !first.turned && (last.turned || mid - first.at >= last.at - mid)
-        const u = pickFirst ? first : !last.turned ? last : null
-        if (!u) break
-        const to = key(node, pickFirst ? before : after)
-        const list = sideEnds.get(k)!
-        for (const end of u.ends) {
-          list.splice(list.indexOf(end), 1)
-          addEnd(to, end)
-          turnedEnds.add(end.edge * 2 + end.role)
-          const sd = sides[end.edge]!
-          sd[end.role === 1 ? 0 : 1] = (pickFirst ? before : after) as PortSide
-        }
-        turned++
-        moved = true
-        if (pickFirst) lo++; else hi--
-      }
-      units = unitsOf(k, turnedEnds)
+      if (fits(k)) continue
+      if (turnOut(k)) moved = true
+      if (fits(k) || !buses) continue
+      if (busSides(1, k)) moved = true
+      if (turnOut(k)) moved = true
     }
     if (!moved) break
   }
 
   // ─── 5. spacing ─────────────────────────────────────────────────────────────
-  // Sides busiest first. A straight edge's end on a later side takes the offset its other end got, and the
-  // rest of that side is spaced around it, so the edge stays one straight segment.
-  const offsetOf = new Map<number, number>() // edge * 2 + role -> offset
-  const sideOrder = [...sideEnds.keys()].map(k => ({ k, u: unitsOf(k, turnedEnds).length })).sort((a, b) => b.u - a.u || a.k - b.k)
+  // Sides busiest first. A straight edge's end takes the offset its other end got, when its other end is a
+  // lone end on the facing side and the offset is free here, so the edge stays one straight segment.
+  let stacked = 0
+  const facing = (ei: number) => {
+    const e = edgeEnds[ei]!, sd = sides[ei]!
+    const dc = col[e[1]] - col[e[0]], dr = row[e[1]] - row[e[0]]
+    return sd[0] === sideToward(dc, dr === 0 ? 0 : dc === 0 ? dr : 0) && sd[1] === sideToward(-dc, dr === 0 ? 0 : dc === 0 ? -dr : 0)
+  }
+  const sideOrder = [...sideEnds.keys()].map(k => ({ k, u: unitsOf(k).length })).sort((a, b) => b.u - a.u || a.k - b.k)
   for (const { k } of sideOrder) {
-    const units = unitsOf(k, turnedEnds)
+    const units = unitsOf(k)
     if (!units.length) continue
-    const half = halfOf(k)
+    const half = halfOf(k), room = half - CORNER_MARGIN
     const lines = portLines(half)
-    const room = half - CORNER_MARGIN
-    // Half the band a bus keeps beside its port.
-    const ext = units.map(u => (u.ends.length > 1 ? ((u.ends.length - 1) * BAND_GAP) / 2 : 0))
-    const fixed = units.map(u => {
-      if (u.ends.length !== 1 || u.turned || !straight[u.ends[0].edge]) return undefined
-      return offsetOf.get(u.ends[0].edge * 2 + (1 - u.ends[0].role))
+    const ext = units.map(u => u.ext)
+    const pins = units.map(u => {
+      const end = u.ends[0]
+      if (u.ends.length !== 1 || u.turned || shape[end.edge] !== 'straight' || groups[end.edge] !== undefined || !facing(end.edge)) return undefined
+      const p = offsetOf.get(end.edge * 2 + (1 - end.role))
+      return p !== undefined && lines.includes(p) ? p : undefined
     })
+    // Where each unit would like to be: centred 16 px apart (8 when 16 does not fit), or spaced out from the pins.
     const gap = (i: number, pitch: number) => pitch + ext[i - 1] + ext[i]
-    const place = (pitch: number): number[] => {
+    const want = (pitch: number, pinned: ReadonlyArray<number | undefined>): number[] => {
       const pos: number[] = new Array(units.length)
-      const pins = fixed.map((f, i) => (f === undefined ? -1 : i)).filter(i => i >= 0)
-      if (!pins.length) {
+      const at = pinned.map((p, i) => (p === undefined ? -1 : i)).filter(i => i >= 0)
+      if (!at.length) {
         pos[0] = 0
         for (let i = 1; i < units.length; i++) pos[i] = pos[i - 1] + gap(i, pitch)
         const shift = (pos[0] - ext[0] + pos[pos.length - 1] + ext[ext.length - 1]) / 2
         return pos.map(p => p - shift)
       }
-      for (const i of pins) pos[i] = fixed[i]!
-      // Before the first pin and after the last, outward at the pitch; between two, spread evenly.
-      for (let i = pins[0] - 1; i >= 0; i--) pos[i] = pos[i + 1] - gap(i + 1, pitch)
-      for (let i = pins[pins.length - 1] + 1; i < units.length; i++) pos[i] = pos[i - 1] + gap(i, pitch)
-      for (let q = 0; q + 1 < pins.length; q++) {
-        const a = pins[q], b = pins[q + 1]
+      for (const i of at) pos[i] = pinned[i]!
+      for (let i = at[0] - 1; i >= 0; i--) pos[i] = pos[i + 1] - gap(i + 1, pitch)
+      for (let i = at[at.length - 1] + 1; i < units.length; i++) pos[i] = pos[i - 1] + gap(i, pitch)
+      for (let q = 0; q + 1 < at.length; q++) {
+        const a = at[q], b = at[q + 1]
         for (let i = a + 1; i < b; i++) pos[i] = pos[a] + ((pos[b] - pos[a]) * (i - a)) / (b - a)
       }
       return pos
     }
-    const fits = (pos: number[]) => pos[0] - ext[0] >= -room - 1e-9 && pos[pos.length - 1] + ext[ext.length - 1] <= room + 1e-9
-    let pos = place(SIDE_PORT_PITCH)
-    if (!fits(pos)) pos = place(SIDE_PORT_MIN_PITCH)
-    // On the side's lines: each unit on the nearest line at least a line step past the last one placed (an
-    // even count at 8 px sits 4 px off the middle); a pinned unit keeps its pin. What runs off the end of the
-    // side is pulled back in whole lines; a side over its lines' capacity shares its outermost line.
-    const out: number[] = []
-    for (let i = 0; i < pos.length; i++) {
-      if (fixed[i] !== undefined) { out.push(fixed[i]!); continue }
-      const want = Math.min(room, Math.max(-room, pos[i]))
-      let best = lines.reduce((b, l) => (Math.abs(l - want) < Math.abs(b - want) - 1e-9 ? l : b), lines[0])
-      const prev = out[i - 1]
-      if (prev !== undefined && best < prev + PORT_LINE_STEP + ext[i - 1] + ext[i] - 1e-9) {
-        best = lines.find(l => l >= prev + PORT_LINE_STEP + ext[i - 1] + ext[i] - 1e-9) ?? lines[lines.length - 1]
-      }
-      out.push(best)
+    const inside = (pos: number[]) => pos[0] - ext[0] >= -room - EPS && pos[pos.length - 1] + ext[ext.length - 1] <= room + EPS
+    const place = (pinned: ReadonlyArray<number | undefined>) => {
+      let w = want(SIDE_PORT_PITCH, pinned)
+      if (!inside(w)) w = want(SIDE_PORT_MIN_PITCH, pinned)
+      return pack(ext, lines, room, w, pinned)
     }
-    if (fixed.every(f => f === undefined)) {
-      while (out.length && out[out.length - 1] + ext[ext.length - 1] > room + 1e-9 && out[0] - PORT_LINE_STEP - ext[0] >= -room - 1e-9) {
-        for (let i = 0; i < out.length; i++) out[i] -= PORT_LINE_STEP
+    // Pins that cannot all hold: keep them one at a time, in order, while they still fit.
+    let out = place(pins)
+    if (!out && pins.some(p => p !== undefined)) {
+      const kept: Array<number | undefined> = units.map(() => undefined)
+      for (let i = 0; i < pins.length; i++) {
+        if (pins[i] === undefined) continue
+        kept[i] = pins[i]
+        if (!place(kept)) kept[i] = undefined
       }
+      out = place(kept)
     }
-    units.forEach((u, i) => { for (const end of u.ends) offsetOf.set(end.edge * 2 + end.role, out[i]) })
+    if (!out) {
+      // A node too full for its ends (step 3 found no room): each unit on the nearest line to its place at
+      // the least pitch, sharing a line when it must. Counted, never dropped.
+      const w = want(SIDE_PORT_MIN_PITCH, units.map(() => undefined))
+      out = w.map(p => lines.reduce((b, l) => (Math.abs(l - p) < Math.abs(b - p) - EPS ? l : b), lines[0]))
+      for (let i = 1; i < out.length; i++) if (out[i] < out[i - 1] + PORT_LINE_STEP - EPS) stacked++
+    }
+    units.forEach((u, i) => { for (const end of u.ends) offsetOf.set(end.edge * 2 + end.role, out![i]) })
   }
 
   const ports: Array<[PlannedPort, PlannedPort] | null> = edgeEnds.map((e, ei) => {
@@ -341,5 +542,5 @@ export function planPorts(input: PortPlanInput): PortPlan {
     if (!e || !sd) return null
     return [{ side: sd[0], offset: offsetOf.get(ei * 2 + 1) ?? 0 }, { side: sd[1], offset: offsetOf.get(ei * 2) ?? 0 }]
   })
-  return { ports, groups, hubOf, turned }
+  return { ports, groups, hubOf, turned, stacked }
 }
