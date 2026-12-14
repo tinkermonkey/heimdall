@@ -9,13 +9,15 @@ import type { Point } from './graph'
  * - Which grid the anchors sit on (`AnchorSnap.decideGrid`): the base lattice at any offset, the cold
  *   layout's rectilinear grid, the anchors' own lines (a drag's output), or none (a uniform pitch).
  *   Every test reads the anchors at the offset most of them share, so a layout moved as a whole is
- *   still on its grid and a dragged node is off it (#588).
+ *   still on its grid and a dragged node is off it (#588). Pins a drag pushed off the cold grid are
+ *   read on their own lines, so a re-run keeps them (#597).
  * - The held pin (`AnchorSnap.heldPin`): the pin kept exactly at its position, the grid drawn around it.
  * - Contested pins (`AnchorSnap.placePins`, `placeSketch`): two pins on one cell, the one on the grid
  *   keeps it, the other takes the free cell nearest its drop (`nearestFreeCell`).
  * - The snap axes (`uniformAxis`, `tableAxis`, `uniformPitch`) and the rectilinear axis solver
  *   (`gridAxis`), which keeps the held pin's cell and pushes another cell only away from it, where a
- *   gap needs more room (#444).
+ *   gap needs more room (#444), and on a held grid only once its channel's tracks are packed as close
+ *   as a node side's port lines (`packedChannels`; #596, #600).
  *
  * Pure and deterministic: nodes are read in the order given (the layout's id order).
  */
@@ -81,17 +83,25 @@ export function uniformPitch(values: number[]): number | null {
  * (the cells holding sketched nodes), least-squares under minimum gaps, solved exactly by isotonic
  * regression (pool adjacent violators), so a channel that needs more room moves the cells around it
  * as little as it can, and not at all where an emptier stretch has room to spare. Returns the cell anchors (`at`, relative to
- * `snap`'s origin, or from 0) and every tile's coordinate (`tile`: cells at odd tiles, channel
- * middles at even ones).
+ * `snap`'s origin, or from 0), every tile's coordinate (`tile`: cells at odd tiles, channel
+ * middles at even ones) and each tile's track scale (`scale`, 1 but where a held channel packs its
+ * tracks closer).
+ *
+ * With pins, `minChan[k]` (default `chan[k]`) is the narrowest channel k may be before it pushes a
+ * cell (#596, #597, #600): a channel whose routes need more tracks than the held grid has room for
+ * packs them closer, down to that width, before any pin moves. Its tile's `scale` is the share of
+ * `chan[k]` it has, the factor its track spacing is drawn at.
  */
-export function gridAxis(lo: number, half: number[], chan: number[], snap: Axis | null, weight?: number[], hold = -1): { at: number[]; tile: number[] } {
+export function gridAxis(lo: number, half: number[], chan: number[], snap: Axis | null, weight?: number[], hold = -1, minChan?: readonly number[]): { at: number[]; tile: number[]; scale: number[] } {
   const m = half.length
-  // Cumulative minimum offsets: cell k is at least D[k] past cell 0.
+  const held = !!snap && hold >= 0 && hold < m
+  // Cumulative minimum offsets: cell k is at least D[k] past cell 0 (with pins, at the narrowest
+  // each channel may pack to).
   const D = new Array<number>(m).fill(0)
-  for (let k = 1; k < m; k++) D[k] = D[k - 1] + half[k - 1] + chan[k] + half[k]
+  for (let k = 1; k < m; k++) D[k] = D[k - 1] + half[k - 1] + (held && minChan ? Math.min(chan[k], minChan[k]) : chan[k]) + half[k]
   let at: number[]
   if (!snap) at = D.slice()
-  else if (hold >= 0 && hold < m) {
+  else if (held) {
     // Pins: cell `hold` (the held pin's) stays, and every other cell stays where the snap axis puts
     // it unless a gap needs more room, which pushes it, and only it and the cells past it, away
     // from the held cell by what that gap lacks.
@@ -117,16 +127,29 @@ export function gridAxis(lo: number, half: number[], chan: number[], snap: Axis 
     for (const bl of blocks) for (let j = 0; j < bl.n; j++) at.push(bl.wt / bl.w + D[at.length])
   }
   const tile = new Array<number>(2 * m + 1)
-  if (m === 0) { tile[0] = 0; return { at, tile } }
+  const scale = new Array<number>(2 * m + 1).fill(1)
+  if (m === 0) { tile[0] = 0; return { at, tile, scale } }
   // Whole pixels, keeping every minimum gap (the pooled means are fractional).
   for (let k = 0; k < m; k++) at[k] = k === 0 ? Math.round(at[0]) : Math.max(Math.round(at[k]), Math.ceil(at[k - 1] + D[k] - D[k - 1] - 1e-9))
   tile[0] = at[0] - half[0] - chan[0] / 2
   for (let k = 0; k < m; k++) {
     tile[2 * k + 1] = at[k]
     if (k + 1 < m) tile[2 * k + 2] = (at[k] + half[k] + at[k + 1] - half[k + 1]) / 2
+    if (k + 1 < m && chan[k + 1] > 0) scale[2 * k + 2] = Math.min(1, (at[k + 1] - half[k + 1] - at[k] - half[k]) / chan[k + 1])
   }
   tile[2 * m] = at[m - 1] + half[m - 1] + chan[m] / 2
-  return { at, tile }
+  return { at, tile, scale }
+}
+
+/**
+ * The narrowest each channel of a held grid may be before it pushes a pin (#596, #597, #600), for
+ * `gridAxis`'s `minChan`: a channel needing more tracks than `lanes` packs them as close as the port
+ * lines on a node's side (half the lane spacing, at least 8 px), and never narrows below the `lanes`
+ * tracks a cold layout gives every channel. `tracks[k]`: the tracks channel k needs.
+ */
+export function packedChannels(tracks: ArrayLike<number>, lanes: number, laneSpacing: number): number[] {
+  const packed = Math.min(laneSpacing, Math.max(8, Math.round(laneSpacing / 2)))
+  return Array.from(tracks, t => (t > lanes ? Math.max(lanes * laneSpacing, t * packed) : Math.max(lanes, t) * laneSpacing))
 }
 
 /** Nearest free cell to (c, r) by Manhattan distance, ties broken by `dist` (a contested pin: the cell nearest where it is pinned, #588), then column, then row. */
@@ -277,6 +300,32 @@ export class AnchorSnap {
   }
 
   /**
+   * At most one of the given nodes is off the axes' lines at their common offset, and it lies within
+   * the outer lines of each axis it is off (a node dropped inside the grid).
+   */
+  droppedOnly(g: SnapGrid, idx: readonly number[]): boolean {
+    const sorted = this.nodes
+    const c = this.commonOffset(g.x, g.y, idx)
+    if (!c) return false
+    const within = (a: Axis, v: number) => this.onLine(a, v) || !a.lines?.length || (v >= a.lines[0] && v <= a.lines[a.lines.length - 1])
+    const off = idx.filter(i => !(this.onLine(g.x, sorted[i].x - c.o.x) && this.onLine(g.y, sorted[i].y - c.o.y)))
+    return off.length === 0 || (off.length === 1 && within(g.x, sorted[off[0]].x - c.o.x) && within(g.y, sorted[off[0]].y - c.o.y))
+  }
+
+  /**
+   * The given nodes that draw a line of their own grid: all but those alone in both their row and
+   * their column (a node just dropped), when those are at most a tenth of them.
+   */
+  lined(idx: readonly number[]): readonly number[] {
+    const sorted = this.nodes
+    const key = (v: number) => Math.round(v * 2) / 2
+    const count = (k: 'x' | 'y') => { const m = new Map<number, number>(); for (const i of idx) m.set(key(sorted[i][k]), (m.get(key(sorted[i][k])) ?? 0) + 1); return m }
+    const cx = count('x'), cy = count('y')
+    const alone = new Set(idx.filter(i => cx.get(key(sorted[i].x)) === 1 && cy.get(key(sorted[i].y)) === 1))
+    return alone.size <= 0.1 * idx.length ? idx.filter(i => !alone.has(i)) : idx
+  }
+
+  /**
    * The input's own grid: the lines its anchored nodes sit on. A layout re-pinned at a drag's output
    * sits on the grid that drag drew, not the cold one (#588). A node alone in both its row and its
    * column (a node just dropped; rarely, a node of the drawing itself) draws no line: it snaps to the
@@ -288,10 +337,7 @@ export class AnchorSnap {
     const sorted = this.nodes
     const { clearance, lanes, laneSpacing, cell } = this.opt
     const key = (v: number) => Math.round(v * 2) / 2
-    const count = (k: 'x' | 'y') => { const m = new Map<number, number>(); for (const i of idx) m.set(key(sorted[i][k]), (m.get(key(sorted[i][k])) ?? 0) + 1); return m }
-    const cx = count('x'), cy = count('y')
-    const alone = idx.filter(i => cx.get(key(sorted[i].x)) === 1 && cy.get(key(sorted[i].y)) === 1)
-    const lined = alone.length <= 0.1 * idx.length ? idx.filter(i => !alone.includes(i)) : idx
+    const lined = this.lined(idx)
     const axis = (k: 'x' | 'y', size: 'width' | 'height', base: number): Axis => {
       const on = new Map<number, number>()
       for (const i of lined) on.set(key(sorted[i][k]), (on.get(key(sorted[i][k])) ?? 0) + 1)
@@ -328,7 +374,13 @@ export class AnchorSnap {
       // The cold grid first: it has the empty cells a dropped node may take, and its channels. The own
       // grid, which has neither, only for pins the cold grid does not fit (a drag's output).
       const cg = coldGrid()
-      const g = this.onAxes(cg, anchors) || this.firstPin < 0 || anchors.length < 0.9 * sorted.length ? cg : this.ownGrid(anchors)
+      // Pins on nearly every node (this engine's output, re-pinned) are read on the cold grid only when
+      // at most one of those on a line of the drawing is off it, inside its outer lines: the node just
+      // dropped. A pin a drag's gap pushed off it (several, or one beyond its outer lines, where the cold
+      // grid has only its base pitch) keeps its place only on the pins' own lines (#597).
+      const pinsOwn = this.firstPin >= 0 && anchors.length >= 0.9 * sorted.length
+      const fitsCold = this.onAxes(cg, anchors) && (!pinsOwn || this.droppedOnly(cg, this.lined(anchors)))
+      const g = fitsCold || !pinsOwn ? cg : this.ownGrid(anchors)
       if (this.onAxes(g, anchors)) { grid = g; anchorGrid = g === cg ? 'cold' : 'own' }
     }
     return { grid, onLattice, anchorGrid }

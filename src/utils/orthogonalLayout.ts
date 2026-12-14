@@ -5,7 +5,7 @@ import { routeChannels, type ChannelRouting } from './orthogonalChannelRouter'
 import { declareHubBuses, busLeads, BUS_PORT_LIMIT } from './orthogonalBus'
 import { sidePorts } from './orthogonalPorts'
 import { refineGrid, stressSeed, drawingStats, crossingBar, MAX_BENDS_BAR, WORK_LIMIT } from './orthogonalRefine'
-import { AnchorSnap, gridAxis, placeSketch, tableAxis, uniformAxis, uniformPitch, type Axis } from './orthogonalSnap'
+import { AnchorSnap, gridAxis, packedChannels, placeSketch, tableAxis, uniformAxis, uniformPitch, type Axis } from './orthogonalSnap'
 
 /**
  * Orthogonal layout — phase-1 engine described in
@@ -388,10 +388,13 @@ function runOrthogonalLayout(
     }
     const chanX = Array.from(routing.channelTracksV, t => Math.max(lanes, t) * laneSpacing)
     const chanY = Array.from(routing.channelTracksH, t => Math.max(lanes, t) * laneSpacing)
+    // Pins held on a grid (#596, #597, #600): a channel packs extra tracks before it pushes a pin.
+    const minX = heavy >= 0 ? packedChannels(routing.channelTracksV, lanes, laneSpacing) : undefined
+    const minY = heavy >= 0 ? packedChannels(routing.channelTracksH, lanes, laneSpacing) : undefined
     return {
       minCol: routing.minCol, minRow: routing.minRow,
-      x: gridAxis(routing.minCol, halfX.slice(0, m).map(h => h + clearance), chanX, snapX, weights(m, anchors.map(i => c[i] - routing.minCol), heavy >= 0 ? c[heavy] - routing.minCol : -1), heavy >= 0 ? c[heavy] - routing.minCol : -1),
-      y: gridAxis(routing.minRow, halfY.slice(0, q).map(h => h + clearance), chanY, snapY, weights(q, anchors.map(i => r[i] - routing.minRow), heavy >= 0 ? r[heavy] - routing.minRow : -1), heavy >= 0 ? r[heavy] - routing.minRow : -1),
+      x: gridAxis(routing.minCol, halfX.slice(0, m).map(h => h + clearance), chanX, snapX, weights(m, anchors.map(i => c[i] - routing.minCol), heavy >= 0 ? c[heavy] - routing.minCol : -1), heavy >= 0 ? c[heavy] - routing.minCol : -1, minX),
+      y: gridAxis(routing.minRow, halfY.slice(0, q).map(h => h + clearance), chanY, snapY, weights(q, anchors.map(i => r[i] - routing.minRow), heavy >= 0 ? r[heavy] - routing.minRow : -1), heavy >= 0 ? r[heavy] - routing.minRow : -1, minY),
     }
   }
   // The channel routing of cells (c, r) with tree buses g, routed in `order`. Hub buses (#563): when
@@ -467,7 +470,7 @@ function runOrthogonalLayout(
     const axis = (lo: number, k: number, p: number) => {
       const at = Array.from({ length: k }, (_, j) => (lo + j) * p)
       const tile = Array.from({ length: 2 * k + 1 }, (_, t) => (lo + (t - 1) / 2) * p)
-      return { at, tile }
+      return { at, tile, scale: undefined }
     }
     return { minCol: routing.minCol, minRow: routing.minRow, x: axis(routing.minCol, m, pw), y: axis(routing.minRow, q, ph) }
   }
@@ -605,7 +608,7 @@ function runOrthogonalLayout(
       positions.set(nd.id, p)
       return { x: p.x, y: p.y, hw: nd.width / 2, hh: nd.height / 2 }
     })
-    const points = routing.geometry(grid.x.tile.map(v => v + o2.x), grid.y.tile.map(v => v + o2.y)).map(mergeCollinear)
+    const points = routing.geometry(grid.x.tile.map(v => v + o2.x), grid.y.tile.map(v => v + o2.y), grid.x.scale, grid.y.scale).map(mergeCollinear)
     // An edge with no route at all (no path even over capacity) gets a direct L; counted in stats.
     for (const ei of routing.failed) { const [s0, t0] = edgeEnds[ei]!; points[ei] = fallbackRoute(boxes[s0], boxes[t0]) }
     // Dropped edges (self-loops, unknown endpoints) get a degenerate but finite two-point route.

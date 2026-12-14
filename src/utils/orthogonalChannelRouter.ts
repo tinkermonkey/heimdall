@@ -100,8 +100,10 @@ export interface ChannelRouting {
    * Polylines (port to port) for the routed edges; [] for failed or unrouted edges. `tileX[t]` is
    * the x of tile column t: odd t the centre of cell column `minCol + (t - 1) / 2`, even t the
    * middle of the channel left of it (t = 0) or between its neighbours; `tileY` likewise.
+   * `scaleX[t]` / `scaleY[t]` (default 1) scale an even tile's track spacing: a channel on a held
+   * grid packs its tracks closer rather than push a pin (#596).
    */
-  geometry(tileX: ArrayLike<number>, tileY: ArrayLike<number>): Point[][]
+  geometry(tileX: ArrayLike<number>, tileY: ArrayLike<number>, scaleX?: ArrayLike<number>, scaleY?: ArrayLike<number>): Point[][]
   /** Run the line refinement of a routing made with `refine: false`, in place (no-op once run). */
   refine(): void
 }
@@ -793,11 +795,11 @@ export function routeChannels(inp: ChannelRouteInput): ChannelRouting {
   if (inp.refine === false) reach()
   else refine()
 
-  const geometry = (tileX: ArrayLike<number>, tileY: ArrayLike<number>): Point[][] => {
+  const geometry = (tileX: ArrayLike<number>, tileY: ArrayLike<number>, scaleX?: ArrayLike<number>, scaleY?: ArrayLike<number>): Point[][] => {
     const coord = (r: Run) => {
       const odd = r.fam % 2 === 1
-      if (r.horizontal) return tileY[r.fam] + (odd ? inp.portY[r.line] : r.line * s)
-      return tileX[r.fam] + (odd ? inp.portX[r.line] : r.line * s)
+      if (r.horizontal) return tileY[r.fam] + (odd ? inp.portY[r.line] : r.line * s * (scaleY?.[r.fam] ?? 1))
+      return tileX[r.fam] + (odd ? inp.portX[r.line] : r.line * s * (scaleX?.[r.fam] ?? 1))
     }
     return inp.edgeEnds.map((ends, ei) => {
       const runs = runsOf[ei]
