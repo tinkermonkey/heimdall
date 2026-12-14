@@ -9959,10 +9959,22 @@
   targetLayer: application
   category: structural
 - source: testing.testcasesketch.orthogonal-layout-pinned-drags-hold-every-other-node-596-597-600-keeps-a-small-graph-on-the-cold-6325bede
+  target: motivation.requirement.orthogonal-pinned-re-layout-keeps-every-cell
+  predicate: satisfies
+  layer: testing
+  targetLayer: motivation
+  category: structural
+- source: testing.testcasesketch.orthogonal-layout-pinned-drags-hold-every-other-node-596-597-600-keeps-a-small-graph-on-the-cold-6325bede
   target: application.applicationfunction.orthogonal-layout-algorithm
   predicate: tests
   layer: testing
   targetLayer: application
+  category: structural
+- source: testing.testcasesketch.orthogonal-layout-pinned-drags-hold-every-other-node-596-597-600-keeps-every-node-on-a-still-re-run-7179f64b
+  target: motivation.requirement.orthogonal-pinned-re-layout-keeps-every-cell
+  predicate: satisfies
+  layer: testing
+  targetLayer: motivation
   category: structural
 - source: testing.testcasesketch.orthogonal-layout-pinned-drags-hold-every-other-node-596-597-600-keeps-every-node-on-a-still-re-run-7179f64b
   target: application.applicationfunction.orthogonal-layout-algorithm
@@ -9971,10 +9983,22 @@
   targetLayer: application
   category: structural
 - source: testing.testcasesketch.orthogonal-layout-pinned-drags-hold-every-other-node-596-597-600-keeps-every-node-on-a-still-re-run-8e81740a
+  target: motivation.requirement.orthogonal-pinned-re-layout-keeps-every-cell
+  predicate: satisfies
+  layer: testing
+  targetLayer: motivation
+  category: structural
+- source: testing.testcasesketch.orthogonal-layout-pinned-drags-hold-every-other-node-596-597-600-keeps-every-node-on-a-still-re-run-8e81740a
   target: application.applicationfunction.orthogonal-layout-algorithm
   predicate: tests
   layer: testing
   targetLayer: application
+  category: structural
+- source: testing.testcasesketch.orthogonal-layout-pinned-drags-hold-every-other-node-596-597-600-moves-no-other-node-when-a-node-is-ea7faa91
+  target: motivation.requirement.orthogonal-pinned-re-layout-keeps-every-cell
+  predicate: satisfies
+  layer: testing
+  targetLayer: motivation
   category: structural
 - source: testing.testcasesketch.orthogonal-layout-pinned-drags-hold-every-other-node-596-597-600-moves-no-other-node-when-a-node-is-ea7faa91
   target: application.applicationfunction.orthogonal-layout-algorithm
@@ -9983,10 +10007,22 @@
   targetLayer: application
   category: structural
 - source: testing.testcasesketch.orthogonal-layout-pinned-drags-hold-every-other-node-596-597-600-reads-a-drags-output-on-the-cold-654544cc
+  target: motivation.requirement.orthogonal-pinned-re-layout-keeps-every-cell
+  predicate: satisfies
+  layer: testing
+  targetLayer: motivation
+  category: structural
+- source: testing.testcasesketch.orthogonal-layout-pinned-drags-hold-every-other-node-596-597-600-reads-a-drags-output-on-the-cold-654544cc
   target: application.applicationfunction.orthogonal-layout-algorithm
   predicate: tests
   layer: testing
   targetLayer: application
+  category: structural
+- source: testing.testcasesketch.orthogonal-layout-pinned-drags-hold-every-other-node-596-597-600-widens-no-gap-by-a-whole-cell-28babd06
+  target: motivation.requirement.orthogonal-pinned-re-layout-keeps-every-cell
+  predicate: satisfies
+  layer: testing
+  targetLayer: motivation
   category: structural
 - source: testing.testcasesketch.orthogonal-layout-pinned-drags-hold-every-other-node-596-597-600-widens-no-gap-by-a-whole-cell-28babd06
   target: application.applicationfunction.orthogonal-layout-algorithm
