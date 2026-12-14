@@ -1,0 +1,27 @@
+id: changeset-1797251265332-p92zitvma
+name: orthogonal-snap-stage-pinned-drags-596
+description: |-
+  Move the orthogonal layout's anchor snap stage out of `orthogonalLayout.ts` into its own module, `orthogonalSnap.ts`, with identical output (#605). Then make a one-node drag with every node pinned move no other node that does not have to move: after a chain of drags (#597), with viewWrap above the grid (#596), and when a drag sends a lattice layout to the channel router (#600).
+
+  **In scope:**
+  - `application.applicationfunction.orthogonal-anchor-snap-stage` (new, `src/utils/orthogonalSnap.ts`), which covers:
+    - which grid anchored input sits on;
+    - the held pin, contested pins and the snap axes;
+    - the held-pin grid drawing (`gridAxis`).
+    - On a held grid it also packs a channel's extra tracks before pushing a pin (`packedChannels`, `minChan`, `scale`).
+    - Pins that a drag pushed off the cold grid are read on their own lines (`droppedOnly`, `lined`).
+  - `application.applicationfunction.orthogonal-layout-algorithm`: calls the new module and passes the packed widths and track scales.
+  - `application.applicationfunction.orthogonal-channel-edge-routing`: `geometry` draws a channel's tracks at a per-channel scale. Routing itself is unchanged; a room-priced reroute was prototyped and dropped.
+  - `motivation.requirement.orthogonal-pinned-re-layout-keeps-every-cell`: the bound on how far a drag may push the drawing apart (no gap between kept lines grows by a cell pitch). The layout loop gates this as `pinned-drag-gap`.
+
+  **Done when:**
+  - The move commit changes no output: same golden hash, the #588 tests pass, and every Stage 1/2 render is unchanged.
+  - Each of #596, #597 and #600 has a unit test that fails without its fix.
+  - `pinned-drag-held` and `pinned-drag-gap` stay within their bars on every Stage 3 fixture.
+created: 2026-12-14T12:27:45.349Z
+modified: 2026-12-14T15:31:24.332Z
+status: committed
+baseSnapshot: v2:sha256:6415f6cbb5fc406c8589c77238cd472d285e4e90e2c73f7558237e5694928616
+origin:
+  kind: plan
+purpose: plan

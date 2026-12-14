@@ -1,0 +1,14 @@
+id: changeset-1797262179364-jgd9qynmk
+name: orthogonal-snap-stage-pinned-drags-596-as-built
+description: "As-built verification record for the plan orthogonal-snap-stage-pinned-drags-596 (heimdall #605, #596, #597, #600): what branch 596-pinned-drags-hold-2 built since main."
+created: 2026-12-14T15:29:39.381Z
+modified: 2026-12-14T15:31:24.377Z
+status: recorded
+baseSnapshot: v2:sha256:6415f6cbb5fc406c8589c77238cd472d285e4e90e2c73f7558237e5694928616
+origin:
+  kind: extract
+purpose: verification
+verifies: changeset-1797251265332-p92zitvma
+scope:
+  since: origin/main
+  codeCommit: e61cf43a35ba64db48b19c3185c3fda73e2938d9

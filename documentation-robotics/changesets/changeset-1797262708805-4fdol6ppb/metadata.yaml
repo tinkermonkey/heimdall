@@ -1,0 +1,22 @@
+id: changeset-1797262708805-4fdol6ppb
+name: close-model-gaps-pr-619-review
+description: |-
+  Close the model gaps found reviewing PR #619 (heimdall #605, #596, #597, #600), and record the review's code fixes.
+
+  **In scope:**
+  - `application.applicationfunction.orthogonal-layout-algorithm`: its description still stated the snap rules this PR moved into `orthogonal-anchor-snap-stage` and changed. Point at that stage. Add the cold-then-own anchor read (`layoutAnchored`, `stats.anchorRetry`) and the packed channel widths and track scales the engine passes to `gridAxis` and the router's `geometry`. Add `OrthogonalLayout.layout` as a source location.
+  - `application.applicationfunction.orthogonal-anchor-snap-stage`:
+    - name `placeSketch`;
+    - add the module-level helpers as source locations;
+    - say that `offPin` is not flagged when the own grid was already tried and did not fit;
+    - say that `portLineStep` now lives in `orthogonalPorts.ts`.
+  - The six `orthogonalLayout pinned drags ...` test sketches `satisfies` `motivation.requirement.orthogonal-pinned-re-layout-keeps-every-cell`, as the #588 sketches do.
+
+  **Done when:** the model says what the merged code does, `model_validate` passes, and the changeset lands as the PR's last commit.
+created: 2026-12-14T15:38:28.828Z
+modified: 2026-12-14T15:39:39.465Z
+status: committed
+baseSnapshot: v2:sha256:6242b133c5205a89fa6a99aaa771c67a103fcf76cf87d42e7769c800b575d3d9
+origin:
+  kind: plan
+purpose: plan

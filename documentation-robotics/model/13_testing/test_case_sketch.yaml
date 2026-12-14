@@ -302,6 +302,24 @@ testing.testcasesketch.date-utils-is-today-takes-a-fixed-today-a-date-date-utils
     created_at: 2026-11-24T19:01:20.531Z
     updated_at: 2026-11-24T19:01:20.531Z
     version: 1
+testing.testcasesketch.route-channels-deferred-line-refinement-563-refines-to-the-same-drawing-as-before-618-sped-up-its-04c767bd:
+  id: ff677c44-7dd5-43cb-ba5c-db283b565d85
+  path: testing.testcasesketch.route-channels-deferred-line-refinement-563-refines-to-the-same-drawing-as-before-618-sped-up-its-04c767bd
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: "routeChannels deferred line refinement (#563) > refines to the same drawing as before #618 sped up its crossing counts"
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: src/utils/__tests__/orthogonalChannelRouter.test.ts
+        symbol: "routeChannels deferred line refinement (#563) > refines to the same drawing as before #618 sped up its crossing counts"
+  metadata:
+    created_at: 2026-12-14T15:47:58.498Z
+    updated_at: 2026-12-14T15:47:58.498Z
+    version: 1
 testing.testcasesketch.server-rendering-has-no-window-to-read:
   id: d95081e8-4b71-4bba-bf8d-14dea7ccf29f
   path: testing.testcasesketch.server-rendering-has-no-window-to-read
@@ -32992,21 +33010,201 @@ testing.testcasesketch.keep-lattice-which-drawing-a-graph-the-lattice-could-not-
     created_at: 2026-12-13T22:22:29.103Z
     updated_at: 2026-12-13T22:22:29.103Z
     version: 1
-testing.testcasesketch.route-channels-deferred-line-refinement-563-refines-to-the-same-drawing-as-before-618-sped-up-its-04c767bd:
-  id: ff677c44-7dd5-43cb-ba5c-db283b565d85
-  path: testing.testcasesketch.route-channels-deferred-line-refinement-563-refines-to-the-same-drawing-as-before-618-sped-up-its-04c767bd
+testing.testcasesketch.anchor-snap-reading-a-drags-output-597-leaves-out-of-its-lines-a-node-alone-in-both-its-row-and-its-12dd6295:
+  id: 1bc24602-7b6c-440c-aaeb-b28b6bbae768
+  path: testing.testcasesketch.anchor-snap-reading-a-drags-output-597-leaves-out-of-its-lines-a-node-alone-in-both-its-row-and-its-12dd6295
   spec_node_id: testing.testcasesketch
   type: testcasesketch
   layer_id: testing
-  name: "routeChannels deferred line refinement (#563) > refines to the same drawing as before #618 sped up its crossing counts"
+  name: AnchorSnap reading a drag's output (#597) > leaves out of its lines a node alone in both its row and its column, when such nodes are few
   attributes:
     status: automated
   source_reference:
     provenance: extracted
     locations:
-      - file: src/utils/__tests__/orthogonalChannelRouter.test.ts
-        symbol: "routeChannels deferred line refinement (#563) > refines to the same drawing as before #618 sped up its crossing counts"
+      - file: src/utils/__tests__/orthogonalSnap.test.ts
+        symbol: AnchorSnap reading a drag's output (#597) > leaves out of its lines a node alone in both its row and its column, when such nodes are few
   metadata:
-    created_at: 2026-12-14T15:47:58.498Z
-    updated_at: 2026-12-14T15:47:58.498Z
+    created_at: 2026-12-14T15:31:13.666Z
+    updated_at: 2026-12-14T15:31:13.666Z
+    version: 1
+testing.testcasesketch.anchor-snap-reading-a-drags-output-597-reads-one-pin-off-the-cold-grid-inside-its-outer-lines-as-02a19ece:
+  id: e391b991-95b6-432c-9972-b0e75942777a
+  path: testing.testcasesketch.anchor-snap-reading-a-drags-output-597-reads-one-pin-off-the-cold-grid-inside-its-outer-lines-as-02a19ece
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: AnchorSnap reading a drag's output (#597) > reads one pin off the cold grid inside its outer lines as the node just dropped, and no more
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: src/utils/__tests__/orthogonalSnap.test.ts
+        symbol: AnchorSnap reading a drag's output (#597) > reads one pin off the cold grid inside its outer lines as the node just dropped, and no more
+  metadata:
+    created_at: 2026-12-14T15:31:13.667Z
+    updated_at: 2026-12-14T15:31:13.667Z
+    version: 1
+testing.testcasesketch.grid-axis-with-pins-a-channel-packs-its-tracks-before-it-pushes-a-cell-596-keeps-every-cell-where-a-56b69a28:
+  id: 739433f7-8307-435d-8d27-f6f26efd98ce
+  path: testing.testcasesketch.grid-axis-with-pins-a-channel-packs-its-tracks-before-it-pushes-a-cell-596-keeps-every-cell-where-a-56b69a28
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: "gridAxis with pins: a channel packs its tracks before it pushes a cell (#596) > keeps every cell where a channel fits at its packed width, and scales its tracks to the room it has"
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: src/utils/__tests__/orthogonalSnap.test.ts
+        symbol: "gridAxis with pins: a channel packs its tracks before it pushes a cell (#596) > keeps every cell where a channel fits at its packed width, and scales its tracks to the room it has"
+  metadata:
+    created_at: 2026-12-14T15:31:13.667Z
+    updated_at: 2026-12-14T15:31:13.667Z
+    version: 1
+testing.testcasesketch.grid-axis-with-pins-a-channel-packs-its-tracks-before-it-pushes-a-cell-596-packs-nothing-without-b9e42e4f:
+  id: 18b52e68-08e7-40fc-baa5-76f67cd06b25
+  path: testing.testcasesketch.grid-axis-with-pins-a-channel-packs-its-tracks-before-it-pushes-a-cell-596-packs-nothing-without-b9e42e4f
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: "gridAxis with pins: a channel packs its tracks before it pushes a cell (#596) > packs nothing without pins: a cold grid sizes each channel to its tracks at full spacing"
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: src/utils/__tests__/orthogonalSnap.test.ts
+        symbol: "gridAxis with pins: a channel packs its tracks before it pushes a cell (#596) > packs nothing without pins: a cold grid sizes each channel to its tracks at full spacing"
+  metadata:
+    created_at: 2026-12-14T15:31:13.667Z
+    updated_at: 2026-12-14T15:31:13.667Z
+    version: 1
+testing.testcasesketch.grid-axis-with-pins-a-channel-packs-its-tracks-before-it-pushes-a-cell-596-pushes-the-cells-past-a-d02f64d4:
+  id: 80b01a06-bf78-4feb-8799-8005e8c4eb32
+  path: testing.testcasesketch.grid-axis-with-pins-a-channel-packs-its-tracks-before-it-pushes-a-cell-596-pushes-the-cells-past-a-d02f64d4
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: "gridAxis with pins: a channel packs its tracks before it pushes a cell (#596) > pushes the cells past a channel by what it lacks at its packed width"
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: src/utils/__tests__/orthogonalSnap.test.ts
+        symbol: "gridAxis with pins: a channel packs its tracks before it pushes a cell (#596) > pushes the cells past a channel by what it lacks at its packed width"
+  metadata:
+    created_at: 2026-12-14T15:31:13.667Z
+    updated_at: 2026-12-14T15:31:13.667Z
+    version: 1
+testing.testcasesketch.orthogonal-layout-pinned-drags-hold-every-other-node-596-597-600-keeps-a-small-graph-on-the-cold-6325bede:
+  id: 3aa0da8e-a1f3-4233-8512-f04bd1aec3ff
+  path: testing.testcasesketch.orthogonal-layout-pinned-drags-hold-every-other-node-596-597-600-keeps-a-small-graph-on-the-cold-6325bede
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: "orthogonalLayout pinned drags hold every other node (#596, #597, #600) > keeps a small graph on the cold grid when its own grid does not fit the pins"
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: src/utils/__tests__/orthogonalSnap.test.ts
+        symbol: "orthogonalLayout pinned drags hold every other node (#596, #597, #600) > keeps a small graph on the cold grid when its own grid does not fit the pins"
+  metadata:
+    created_at: 2026-12-14T15:31:13.667Z
+    updated_at: 2026-12-14T15:31:13.667Z
+    version: 1
+testing.testcasesketch.orthogonal-layout-pinned-drags-hold-every-other-node-596-597-600-keeps-every-node-on-a-still-re-run-7179f64b:
+  id: 14fbca81-db4e-4466-b2b4-8e74c2c9e060
+  path: testing.testcasesketch.orthogonal-layout-pinned-drags-hold-every-other-node-596-597-600-keeps-every-node-on-a-still-re-run-7179f64b
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: "orthogonalLayout pinned drags hold every other node (#596, #597, #600) > keeps every node on a still re-run after a chain of drags at 48 x 20 (#597)"
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: src/utils/__tests__/orthogonalSnap.test.ts
+        symbol: "orthogonalLayout pinned drags hold every other node (#596, #597, #600) > keeps every node on a still re-run after a chain of drags at 48 x 20 (#597)"
+  metadata:
+    created_at: 2026-12-14T15:31:13.667Z
+    updated_at: 2026-12-14T15:31:13.667Z
+    version: 1
+testing.testcasesketch.orthogonal-layout-pinned-drags-hold-every-other-node-596-597-600-keeps-every-node-on-a-still-re-run-8e81740a:
+  id: 3e6a9d38-01e2-4d02-bc09-40634e974edf
+  path: testing.testcasesketch.orthogonal-layout-pinned-drags-hold-every-other-node-596-597-600-keeps-every-node-on-a-still-re-run-8e81740a
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: "orthogonalLayout pinned drags hold every other node (#596, #597, #600) > keeps every node on a still re-run after a drag pushed one pin along one axis"
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: src/utils/__tests__/orthogonalSnap.test.ts
+        symbol: "orthogonalLayout pinned drags hold every other node (#596, #597, #600) > keeps every node on a still re-run after a drag pushed one pin along one axis"
+  metadata:
+    created_at: 2026-12-14T15:31:13.667Z
+    updated_at: 2026-12-14T15:31:13.667Z
+    version: 1
+testing.testcasesketch.orthogonal-layout-pinned-drags-hold-every-other-node-596-597-600-moves-no-other-node-when-a-node-is-ea7faa91:
+  id: 66118e24-895e-46e7-9562-f870f0ff6946
+  path: testing.testcasesketch.orthogonal-layout-pinned-drags-hold-every-other-node-596-597-600-moves-no-other-node-when-a-node-is-ea7faa91
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: "orthogonalLayout pinned drags hold every other node (#596, #597, #600) > moves no other node when a node is dragged above the grid with viewWrap (#596)"
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: src/utils/__tests__/orthogonalSnap.test.ts
+        symbol: "orthogonalLayout pinned drags hold every other node (#596, #597, #600) > moves no other node when a node is dragged above the grid with viewWrap (#596)"
+  metadata:
+    created_at: 2026-12-14T15:31:13.667Z
+    updated_at: 2026-12-14T15:31:13.667Z
+    version: 1
+testing.testcasesketch.orthogonal-layout-pinned-drags-hold-every-other-node-596-597-600-reads-a-drags-output-on-the-cold-654544cc:
+  id: 9ec43c23-8e40-4b0b-9e24-30c9a7f783dd
+  path: testing.testcasesketch.orthogonal-layout-pinned-drags-hold-every-other-node-596-597-600-reads-a-drags-output-on-the-cold-654544cc
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: "orthogonalLayout pinned drags hold every other node (#596, #597, #600) > reads a drag's output on the cold grid when the lattice fits all but one of its pins"
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: src/utils/__tests__/orthogonalSnap.test.ts
+        symbol: "orthogonalLayout pinned drags hold every other node (#596, #597, #600) > reads a drag's output on the cold grid when the lattice fits all but one of its pins"
+  metadata:
+    created_at: 2026-12-14T15:31:13.668Z
+    updated_at: 2026-12-14T15:31:13.668Z
+    version: 1
+testing.testcasesketch.orthogonal-layout-pinned-drags-hold-every-other-node-596-597-600-widens-no-gap-by-a-whole-cell-28babd06:
+  id: 703e7643-ca02-46fd-b6c4-f89d7e812021
+  path: testing.testcasesketch.orthogonal-layout-pinned-drags-hold-every-other-node-596-597-600-widens-no-gap-by-a-whole-cell-28babd06
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: "orthogonalLayout pinned drags hold every other node (#596, #597, #600) > widens no gap by a whole cell pitch when a drag sends a lattice drawing to the channel router (#600)"
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: src/utils/__tests__/orthogonalSnap.test.ts
+        symbol: "orthogonalLayout pinned drags hold every other node (#596, #597, #600) > widens no gap by a whole cell pitch when a drag sends a lattice drawing to the channel router (#600)"
+  metadata:
+    created_at: 2026-12-14T15:31:13.668Z
+    updated_at: 2026-12-14T15:31:13.668Z
     version: 1
