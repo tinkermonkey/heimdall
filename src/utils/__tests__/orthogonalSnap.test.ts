@@ -165,6 +165,27 @@ describe('orthogonalLayout pinned drags hold every other node (#596, #597, #600)
     expect(r2.positions.get(held)).toEqual(r1.positions.get(held))
     expect(moved(r1, r2, H).length).toBeLessThanOrEqual(2)
   }, 30_000)
+
+  // #597 review, spec/structural/data-model-cross at 48 x 20 cards: packing left the drag's rows 136, 240
+  // and 344, one base pitch apart, so every pin but the one in row 0 also sat on the lattice. Read as a
+  // lattice drawing, the still re-run snapped that pin 32 px. The cold grid fits every pin: it is read on it.
+  it('reads a drag\'s output on the cold grid when the lattice fits all but one of its pins', () => {
+    const full: Record<string, string> = {
+      arr: 'data-model.arrayschema', num: 'data-model.numericschema', obj: 'data-model.objectschema', ref: 'data-model.reference',
+      def: 'data-model.schemadefinition', str: 'data-model.stringschema', json: 'data-model.jsonschema', comp: 'data-model.schemacomposition',
+      prop: 'data-model.schemaproperty', goal: 'motivation.goal', api: 'api.schema', bo: 'business.businessobject', do: 'application.dataobject',
+    }
+    const nodes: LayoutNode[] = Object.values(full).map(id => ({ id, x: 0, y: 0, width: 48, height: 20 }))
+    const edges: OrthogonalLayoutEdge[] = [
+      ['arr', 'num'], ['arr', 'obj'], ['arr', 'ref'], ['arr', 'def'], ['arr', 'str'], ['json', 'arr'], ['json', 'obj'], ['json', 'comp'],
+      ['json', 'def'], ['obj', 'prop'], ['comp', 'arr'], ['comp', 'num'], ['comp', 'obj'], ['comp', 'def'], ['comp', 'str'], ['json', 'goal'],
+      ['json', 'api'], ['obj', 'bo'], ['obj', 'do'], ['obj', 'goal'], ['def', 'bo'], ['def', 'do'],
+    ].map(([source, target]) => ({ source: full[source], target: full[target] }))
+    const cold = orthogonalLayout(nodes, edges)
+    const r1 = orthogonalLayout(pinAt(nodes, cold, [10, 140, 60]), edges)
+    const still = orthogonalLayout(nodes.map(nd => ({ ...nd, ...r1.positions.get(nd.id)!, pinned: true })), edges)
+    expect(moved(r1, still)).toEqual([])
+  }, 30_000)
 })
 
 describe('AnchorSnap reading a drag\'s output (#597)', () => {

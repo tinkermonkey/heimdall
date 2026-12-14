@@ -393,7 +393,13 @@ export class AnchorSnap {
     const sorted = this.nodes
     const { cell } = this.opt
     const gridded = anchors.length >= 2 && routable > 0 && !uniformSketch && new Set(anchors.map(i => `${sorted[i].x},${sorted[i].y}`)).size >= 0.9 * anchors.length
-    const onLattice = gridded && routable <= latticeMax && this.onAxes({ x: uniformAxis(cell.w), y: uniformAxis(cell.h) }, anchors)
+    const lattice = { x: uniformAxis(cell.w), y: uniformAxis(cell.h) }
+    const pinsOwn = this.firstPin >= 0 && anchors.length >= 0.9 * sorted.length
+    const lined = pinsOwn ? this.lined(anchors) : anchors
+    // A drag's output the cold grid fits exactly is the cold grid's, though the lattice fits all but a pin
+    // or two of it (rows a packed drag left one base pitch apart): the lattice would snap those (#597 review).
+    const onLattice = gridded && routable <= latticeMax && this.onAxes(lattice, anchors) &&
+      !(pinsOwn && !!this.offLines(lattice, lined)?.length && this.offLines(coldGrid(), lined)?.length === 0)
     let anchorGrid: AnchorGridKind | undefined = anchors.length ? (onLattice ? 'lattice' : 'uniform') : undefined
     let grid: SnapGrid | null = null
     let offPin: number | undefined
@@ -408,9 +414,7 @@ export class AnchorSnap {
       // A pin pushed along one axis sits like a node dropped onto a line; that case is flagged (offPin)
       // for the layout to try both. Pins the own grid does not fit (it merged two lines) stay on the
       // cold grid if they fit it, never the uniform pitch.
-      const pinsOwn = this.firstPin >= 0 && anchors.length >= 0.9 * sorted.length
       const onCold = this.onAxes(cg, anchors)
-      const lined = pinsOwn ? this.lined(anchors) : anchors
       const fitsCold = onCold && (!pinsOwn || this.droppedOnly(cg, lined))
       let g = (force === 'own' && pinsOwn) || !(fitsCold || !pinsOwn) ? this.ownGrid(anchors) : cg
       if (g !== cg && onCold && !this.onAxes(g, anchors)) g = cg
