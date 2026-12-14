@@ -105,12 +105,15 @@ export interface OrthogonalLayoutOptions {
    */
   sidePorts?: boolean
   /**
-   * The grid the previous run of this layout drew: its result's `grid`, passed back with that run's
-   * positions as pins (#606). A re-run whose pins all sit on its lines reads them on it, so a line a
-   * drag emptied and a node a drag left alone keep their cells and no node moves. Ignored for a drag
-   * (a pin off its lines), a cold layout, and a grid with an empty or unsorted axis.
+   * The grid the previous run of this layout drew: its result's `grid`, passed back when every node is
+   * pinned at that run's output (#606). Pins all on its lines are read on it, so a line a drag emptied and
+   * a node a drag left alone keep their cells and no node moves. Read only when every node is pinned, the
+   * pins are not on the base lattice, and each sits on the grid's lines; otherwise ignored (a drag, a cold
+   * layout, a grid with an empty or unsorted axis). Pass it only with the same nodes at the same sizes as
+   * the run that drew it: after a resize its lines are another cell's, and the run reads them anyway.
+   * GraphCanvas passes it back on exactly those terms.
    */
-  drawnGrid?: { x: number[]; y: number[] }
+  drawnGrid?: OrthogonalLayoutResult['grid']
 }
 
 export interface OrthogonalLayoutStats {
@@ -819,7 +822,7 @@ export class OrthogonalLayout<N extends LayoutNode = LayoutNode, E extends Ortho
    * Places and routes the graph. Routes come back index-aligned with `edges`. `drawnGrid`: the `grid`
    * of the run whose positions come back as pins, read as OrthogonalLayoutOptions.drawnGrid (#606).
    */
-  layout(nodes: readonly N[], edges: readonly E[], drawnGrid?: { x: number[]; y: number[] }): OrthogonalLayoutResult {
+  layout(nodes: readonly N[], edges: readonly E[], drawnGrid?: OrthogonalLayoutResult['grid']): OrthogonalLayoutResult {
     const byId = new Map<string, N>()
     for (const nd of nodes) byId.set(nd.id, nd)
     const classified = edges.map(e => ({

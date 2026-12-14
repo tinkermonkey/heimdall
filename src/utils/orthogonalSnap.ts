@@ -223,7 +223,7 @@ export interface AnchorSnapOptions {
   laneSpacing: number
   /**
    * The grid a previous run drew (its result's `grid`, OrthogonalLayoutOptions.drawnGrid): read when every
-   * pin sits on its lines (#606). Ignored unless both axes have lines, finite and ascending.
+   * node is pinned and on its lines (#606). Ignored unless both axes have lines, finite and ascending.
    */
   drawn?: { readonly x: readonly number[]; readonly y: readonly number[] }
 }
@@ -394,7 +394,7 @@ export class AnchorSnap {
    * one round, the lattice not tried: the cells they snap to are the cells they keep. Distinct positions
    * only: a stack of nodes at one point is on no grid.
    *
-   * Pins on nearly every node that all sit on the grid the previous run drew (`drawn`: a still re-run of
+   * Pins on every node that all sit on the grid the previous run drew (`drawn`: a still re-run of
    * this engine's output) are read on that grid first (#606). It has what the pins alone cannot show: a
    * line a drag emptied, and the own row and column of a node a drag left alone in both, which the own
    * grid drops and the cold grid may lack; the run then routes the cells the drag routed, and nothing is
@@ -421,7 +421,7 @@ export class AnchorSnap {
     let offPin: number | undefined
     if (gridded && !onLattice) {
       // The drawn grid first, when every pin is on it (#606).
-      const drawn = pinsOwn && force !== 'own' ? this.drawnGrid() : null
+      const drawn = this.pinIdx.length === sorted.length && force !== 'own' ? this.drawnGrid() : null
       if (drawn && this.offLines(drawn, anchors)?.length === 0) return { grid: drawn, onLattice: false, anchorGrid: 'drawn' }
       // The cold grid first: it has the empty cells a dropped node may take, and its channels. The own
       // grid, which has neither, only for pins the cold grid does not fit (a drag's output).

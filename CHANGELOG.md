@@ -8,7 +8,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
-- **`OrthogonalLayoutOptions.drawnGrid`, and a third argument to `OrthogonalLayout.layout(nodes, edges, drawnGrid?)` (#606).** The `grid` of the run whose positions come back as pins. A re-run whose pins all sit on its lines reads them on it, so it moves no node; see Fixed. Optional: without it a layout is read as before. `GraphCanvas` keeps the grid of its last orthogonal run (per engine) and passes it back on the next, with no new prop. `stats.anchorGrid` is `'drawn'` when it was read.
+- **`OrthogonalLayoutOptions.drawnGrid`, and a third argument to `OrthogonalLayout.layout(nodes, edges, drawnGrid?)` (#606).** The `grid` of the run whose output comes back as pins. A re-run with every node pinned on its lines reads them on it, so it moves no node; see Fixed. Optional: without it a layout is read as before. Pass it only with the same nodes at the same sizes as the run that drew it. `GraphCanvas` keeps its last orthogonal run's grid and passes it back, with no new prop, only when every node is pinned where that run put it at the same sizes; a drag, a resize or a changed node set gets none. `stats.anchorGrid` is `'drawn'` when it was read.
 
 ### Changed
 

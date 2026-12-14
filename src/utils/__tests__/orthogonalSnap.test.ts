@@ -249,16 +249,16 @@ function replay(f: ChainFixture, passGrid: boolean) {
 }
 
 describe('orthogonalLayout re-run given the grid it drew (#606)', () => {
-  // Spec data-model cross-layer graph, labelled cards: the second drag leaves technology.systemsoftware
-  // alone in its row and column, and the own grid drops its lines. Re-run without the drawn grid: 13 nodes moved.
-  it('keeps every node on a still re-run after a drag leaves a node alone (spec data-model, labelled cards)', () => {
+  // Spec data-model cross-layer graph, labelled cards: the second drag empties the column at x 825. Re-run
+  // without the drawn grid: 13 nodes moved.
+  it('keeps every node on a still re-run after a drag empties a column (spec data-model, labelled cards)', () => {
     const { last, still } = replay(dataModelLabelled as ChainFixture, true)
     expect(moved(last, still)).toEqual([])
     expect(still.stats.anchorGrid).toBe('drawn')
   }, 30_000)
 
-  // Les Misérables, narrow cards: the third drag empties a column. Re-run without the drawn grid: 12 nodes moved.
-  it('keeps every node on a still re-run after a drag empties a line (Les Misérables, narrow cards)', () => {
+  // Les Misérables, narrow cards: the third drag empties the row at y 1968. Re-run without the drawn grid: 12 nodes moved.
+  it('keeps every node on a still re-run after a drag empties a row (Les Misérables, narrow cards)', () => {
     const { last, still } = replay(miserablesNarrow as ChainFixture, true)
     expect(moved(last, still)).toEqual([])
     expect(still.stats.anchorGrid).toBe('drawn')
@@ -289,6 +289,21 @@ describe('AnchorSnap reading pins on the drawn grid (#606)', () => {
     const r = decide(pins(), drawn)
     expect(r.anchorGrid).toBe('drawn')
     expect(r.grid!.x.pos(r.grid!.x.index(400))).toBe(400)
+  })
+
+  // A node alone in both its row and its column is left out of the own grid's lines (lined); the drawn grid keeps them.
+  it('reads a node alone in its row and column on the drawn grid, its lines kept', () => {
+    const nodes = [...[0, 200, 400, 600].flatMap((x, i) => [0, 100, 200].map((y, j) => at(`n${i}${j}`, x, y))), at('z', 900, 350)]
+    const r = decide(nodes, { x: [0, 200, 400, 600, 900], y: [0, 100, 200, 350] })
+    expect(r.anchorGrid).toBe('drawn')
+    expect(r.grid!.x.pos(r.grid!.x.index(900))).toBe(900)
+    expect(r.grid!.y.pos(r.grid!.y.index(350))).toBe(350)
+  })
+
+  it('reads pins as without the drawn grid when a node is not pinned', () => {
+    const nodes = pins()
+    const snap = new AnchorSnap(nodes, nodes.map((_, i) => i !== 4), { ...opt, drawn })
+    expect(snap.decideGrid(nodes.map((_, i) => i).filter(i => i !== 4), false, 20, 0, () => cold).anchorGrid).not.toBe('drawn')
   })
 
   it('reads a pin off the drawn grid (a drag) as without it', () => {
