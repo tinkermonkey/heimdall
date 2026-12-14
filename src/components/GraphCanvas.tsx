@@ -35,6 +35,7 @@ import {
 } from "../utils/graphLayout";
 import { organicLayout } from "../utils/organicLayout";
 import { orthogonalLayout, type OrthogonalLayout, type OrthogonalLayoutEdge } from "../utils/orthogonalLayout";
+import { drawnGridFor, recordDrawnGrid, type DrawnGridRecord } from "../utils/orthogonalDrawnGrid";
 import type { LayoutNode } from "../utils/graphLayout";
 import { compoundLayout, resolveCompoundParents } from "../utils/compoundLayout";
 import {
@@ -1231,14 +1232,16 @@ export interface GraphCanvasProps extends Omit<
   /**
    * Draws through this layout engine instead of the built-in orthogonal one: an `OrthogonalLayout`
    * (or a subclass of it, which supplies the node and edge classification and the options). Implies
-   * layout="orthogonal", whatever `layout` says. The canvas calls `layoutEngine.layout(nodes, edges)`
+   * layout="orthogonal", whatever `layout` says. The canvas calls `layoutEngine.layout(nodes, edges, drawnGrid)`
    * with its measured node sizes and keeps its busy state, hover, drag and fit. Each node passed to
    * the engine is the `GraphNodeData` with `x`, `y` (NaN when unplaced), `width`, `height` and
    * `pinned` set; each edge is the `GraphEdge` with `source` and `target` (its ids) and, when
    * `isStructuralEdge` is given, `structural`. The engine is pure: keep one instance for as long as
    * its options are the same (`useMemo`), because a new instance lays the graph out again.
    * `isStructuralEdge` still decides which edges are hidden until focus and what collapse hides, so
-   * it should agree with the engine's `isStructural`.
+   * it should agree with the engine's `isStructural`. `drawnGrid` is the `grid` of the engine's last
+   * run on this canvas when every node is pinned where that run put it, at the same sizes (a re-run of
+   * its own output, which then keeps every node: #606); otherwise undefined.
    */
   layoutEngine?: OrthogonalLayout<GraphEngineNode, GraphEngineEdge>;
   /**
@@ -1984,6 +1987,10 @@ export const GraphCanvas = React.forwardRef<HTMLDivElement, GraphCanvasProps>(
     // (see there). Cleared by the engine effect's cleanup, so a run whose inputs changed during
     // the yield never applies.
     const pendingLayoutRunRef = useRef<(() => void) | null>(null);
+    // The grid the last orthogonal run drew, with the engine that drew it (null: the built-in one) and each
+    // node's output position and size. A re-run of that output (same nodes, sizes and positions) passes it
+    // back, so a pin beside a line a drag emptied keeps its cell (#606); any other run gets none.
+    const lastOrthogonalGridRef = useRef<DrawnGridRecord | null>(null);
     const [layoutRunId, setLayoutRunId] = useState(0);
     // An engine run throws outside React (it runs from a timer, not the effect), so it is
     // re-thrown during render to reach the nearest error boundary, as a throw in the effect did.
@@ -2523,15 +2530,17 @@ export const GraphCanvas = React.forwardRef<HTMLDivElement, GraphCanvasProps>(
               target: e.targetId,
               ...(isStructuralEdge && { structural: safeIsStructuralEdge(isStructuralEdge, e) }),
             }));
+            const engine = layoutEngine ?? null;
+            const drawnGrid = drawnGridFor(lastOrthogonalGridRef.current, engine, orthogonalNodes);
             const result = layoutEngine
-              ? layoutEngine.layout(orthogonalNodes, orthogonalEdges)
-              : orthogonalLayout(
-                  orthogonalNodes,
-                  orthogonalEdges,
-                  isPageNode
-                    ? { isPageNode: (id) => { const full = nodeById.get(id); return full ? safeIsPageNode(isPageNode, full) : true; } }
-                    : {},
-                );
+              ? layoutEngine.layout(orthogonalNodes, orthogonalEdges, drawnGrid)
+              : orthogonalLayout(orthogonalNodes, orthogonalEdges, {
+                  ...(isPageNode && {
+                    isPageNode: (id: string) => { const full = nodeById.get(id); return full ? safeIsPageNode(isPageNode, full) : true; },
+                  }),
+                  ...(drawnGrid && { drawnGrid }),
+                });
+            lastOrthogonalGridRef.current = recordDrawnGrid(engine, orthogonalNodes, result);
             // Labels: each route offers anchors on its straight segments (longest first); take the
             // first that keeps this label clear of the labels already placed.
             const routed = new Map<string, RoutedEdge>();

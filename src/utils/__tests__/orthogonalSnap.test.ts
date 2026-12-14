@@ -1,7 +1,9 @@
 import { describe, it, expect } from 'vitest'
-import { orthogonalLayout, type OrthogonalLayoutEdge, type OrthogonalLayoutResult } from '../orthogonalLayout'
+import { OrthogonalLayout, orthogonalLayout, type OrthogonalLayoutEdge, type OrthogonalLayoutResult } from '../orthogonalLayout'
 import { AnchorSnap, gridAxis, tableAxis } from '../orthogonalSnap'
 import type { LayoutNode } from '../graphLayout'
+import dataModelLabelled from './fixtures/still-rerun-data-model-cross-labelled.json'
+import miserablesNarrow from './fixtures/still-rerun-miserables-narrow.json'
 
 // Seeded sparse graphs with hubs (the layout loop's probe generator, as in orthogonalLayout.test.ts).
 function hubGraph(n: number, extra: number, seed: number, w: number, h: number): { nodes: LayoutNode[]; edges: OrthogonalLayoutEdge[] } {
@@ -220,5 +222,116 @@ describe('AnchorSnap reading a drag\'s output (#597)', () => {
     expect(drop(250, 330).droppedOnly(cold, idx)).toBe(false)
     const two = snapOf(full().map((nd, i) => (i === 4 ? { ...nd, x: 250, y: 130 } : i === 7 ? { ...nd, x: 450, y: 30 } : nd)))
     expect(two.droppedOnly(cold, idx)).toBe(false)
+  })
+})
+
+// #606: a drag chain on a real fixture, each run given the grid the one before drew (as GraphCanvas does).
+// `drags`: [id, dx, dy], or [id, 'onto', other] for a drop exactly onto another node's place.
+interface ChainFixture {
+  nodes: Array<{ id: string; width: number; height: number }>
+  edges: Array<Array<string | boolean>>
+  drags: Array<Array<string | number>>
+}
+function replay(f: ChainFixture, passGrid: boolean) {
+  const edges: OrthogonalLayoutEdge[] = f.edges.map(([source, target, structural]) =>
+    ({ source: source as string, target: target as string, ...(structural === undefined ? {} : { structural: structural as boolean }) }))
+  const run = (nodes: LayoutNode[], prev?: OrthogonalLayoutResult) => orthogonalLayout(nodes, edges, passGrid && prev ? { drawnGrid: prev.grid } : {})
+  const repin = (prev: OrthogonalLayoutResult) => f.nodes.map(nd => ({ ...nd, ...prev.positions.get(nd.id)!, pinned: true }))
+  const runs = [run(f.nodes.map(nd => ({ ...nd, x: 0, y: 0 })))]
+  for (const [id, a, b] of f.drags as Array<[string, number | 'onto', number | string]>) {
+    const prev = runs[runs.length - 1]
+    const to = a === 'onto' ? prev.positions.get(b as string) ?? null : null
+    if (!to && a === 'onto') throw new Error(`no node ${b}`)
+    runs.push(run(repin(prev).map(p => (p.id !== id ? p : to ? { ...p, ...to } : { ...p, x: p.x + (a as number), y: p.y + (b as number) })), prev))
+  }
+  const last = runs[runs.length - 1]
+  return { runs, last, still: run(repin(last), last), edges, repin }
+}
+
+describe('orthogonalLayout re-run given the grid it drew (#606)', () => {
+  // Spec data-model cross-layer graph, labelled cards: the second drag empties the column at x 825. Re-run
+  // without the drawn grid: 13 nodes moved.
+  it('keeps every node on a still re-run after a drag empties a column (spec data-model, labelled cards)', () => {
+    const { last, still } = replay(dataModelLabelled as ChainFixture, true)
+    expect(moved(last, still)).toEqual([])
+    expect(still.stats.anchorGrid).toBe('drawn')
+  }, 30_000)
+
+  // Les Misérables, narrow cards: the third drag empties the row at y 1968. Re-run without the drawn grid: 12 nodes moved.
+  it('keeps every node on a still re-run after a drag empties a row (Les Misérables, narrow cards)', () => {
+    const { last, still } = replay(miserablesNarrow as ChainFixture, true)
+    expect(moved(last, still)).toEqual([])
+    expect(still.stats.anchorGrid).toBe('drawn')
+  }, 30_000)
+
+  // A drag puts a pin off the drawn grid: it is read as without one, so the drag's own result is unchanged.
+  it('reads a drag as it would without the drawn grid', () => {
+    const f = dataModelLabelled as ChainFixture
+    const given = replay(f, true), without = replay(f, false)
+    for (let i = 1; i < given.runs.length; i++) {
+      expect(given.runs[i].stats.anchorGrid).not.toBe('drawn')
+      expect([...given.runs[i].positions]).toEqual([...without.runs[i].positions])
+    }
+  }, 30_000)
+
+  // OrthogonalLayout.layout takes it as its third argument, the way GraphCanvas hands it to a layoutEngine.
+  it('reads the drawn grid given to OrthogonalLayout.layout', () => {
+    const { last, edges, repin } = replay(dataModelLabelled as ChainFixture, false)
+    const still = new OrthogonalLayout().layout(repin(last), edges, last.grid)
+    expect(moved(last, still)).toEqual([])
+    expect(still.stats.anchorGrid).toBe('drawn')
+  }, 30_000)
+
+  // A drawn grid belongs to one run: one given to the constructor would outlive it (a kept engine after a
+  // resize reads another cell's lines), so it is ignored.
+  it('ignores a drawn grid given to the OrthogonalLayout constructor', () => {
+    const { last, edges, repin } = replay(dataModelLabelled as ChainFixture, false)
+    const still = new OrthogonalLayout({ drawnGrid: last.grid }).layout(repin(last), edges)
+    expect(still.stats.anchorGrid).not.toBe('drawn')
+  }, 30_000)
+})
+
+describe('AnchorSnap reading pins on the drawn grid (#606)', () => {
+  const opt = { cell: { w: 200, h: 100 }, clearance: 10, lanes: 4, laneSpacing: 16 }
+  const at = (id: string, x: number, y: number): LayoutNode => ({ id, x, y, width: 48, height: 20, pinned: true })
+  // A 4 x 3 grid at x 0..600, y 0..200 whose column at x 400 a drag emptied.
+  const pins = () => [0, 200, 600].flatMap((x, i) => [0, 100, 200].map((y, j) => at(`n${i}${j}`, x, y)))
+  const cold = { x: tableAxis(0, [0, 200, 600], 200), y: tableAxis(0, [0, 100, 200], 100) }
+  const drawn = { x: [0, 200, 400, 600], y: [0, 100, 200] }
+  const decide = (nodes: LayoutNode[], d: { x: number[]; y: number[] } | undefined, force?: 'own') =>
+    new AnchorSnap(nodes, nodes.map(() => true), { ...opt, drawn: d }).decideGrid(nodes.map((_, i) => i), false, 20, 0, () => cold, force)
+
+  it('reads pins all on the drawn grid on it, the emptied line kept', () => {
+    const r = decide(pins(), drawn)
+    expect(r.anchorGrid).toBe('drawn')
+    expect(r.grid!.x.pos(r.grid!.x.index(400))).toBe(400)
+  })
+
+  // A node alone in both its row and its column is left out of the own grid's lines (lined); the drawn grid keeps them.
+  it('reads a node alone in its row and column on the drawn grid, its lines kept', () => {
+    const nodes = [...[0, 200, 400, 600].flatMap((x, i) => [0, 100, 200].map((y, j) => at(`n${i}${j}`, x, y))), at('z', 900, 350)]
+    const r = decide(nodes, { x: [0, 200, 400, 600, 900], y: [0, 100, 200, 350] })
+    expect(r.anchorGrid).toBe('drawn')
+    expect(r.grid!.x.pos(r.grid!.x.index(900))).toBe(900)
+    expect(r.grid!.y.pos(r.grid!.y.index(350))).toBe(350)
+  })
+
+  it('reads pins as without the drawn grid when a node is not pinned', () => {
+    const nodes = pins()
+    const snap = new AnchorSnap(nodes, nodes.map((_, i) => i !== 4), { ...opt, drawn })
+    expect(snap.decideGrid(nodes.map((_, i) => i).filter(i => i !== 4), false, 20, 0, () => cold).anchorGrid).not.toBe('drawn')
+  })
+
+  it('reads a pin off the drawn grid (a drag) as without it', () => {
+    const dragged = pins().map((nd, i) => (i === 4 ? { ...nd, x: 250, y: 130 } : nd))
+    expect(decide(dragged, drawn).anchorGrid).toBe(decide(dragged, undefined).anchorGrid)
+    expect(decide(dragged, drawn).anchorGrid).not.toBe('drawn')
+  })
+
+  it('ignores a drawn grid with an empty, unsorted or non-finite axis, and the own-grid retry', () => {
+    expect(decide(pins(), { x: [], y: [0, 100, 200] }).anchorGrid).not.toBe('drawn')
+    expect(decide(pins(), { x: [0, 400, 200, 600], y: [0, 100, 200] }).anchorGrid).not.toBe('drawn')
+    expect(decide(pins(), { x: [0, 200, NaN, 600], y: [0, 100, 200] }).anchorGrid).not.toBe('drawn')
+    expect(decide(pins(), drawn, 'own').anchorGrid).not.toBe('drawn')
   })
 })

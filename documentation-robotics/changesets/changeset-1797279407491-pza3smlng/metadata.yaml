@@ -1,0 +1,23 @@
+id: changeset-1797279407491-pza3smlng
+name: orthogonal-still-reruns-drawn-grid-606
+description: |-
+  heimdall #606, direction A (recommended): a pinned re-run reads the grid the previous run drew. `OrthogonalLayoutResult.grid` already returns it; the layout takes it back as an input, and GraphCanvas passes the last orthogonal run's grid to the next one, so a still re-run of a drag's output keeps the drag's empty lines and a lone node's own row and column, and moves no node.
+
+  **In scope:**
+  - `data-model.schemadefinition.orthogonal-layout-options`: a new optional `drawnGrid` input (`{ x: number[]; y: number[] }`, a previous result's `grid`).
+  - `application.applicationfunction.orthogonal-anchor-snap-stage`: `decideGrid` reads pins on the drawn grid when every pin sits on its lines (a still re-run); otherwise as today (a drag keeps today's read, since keeping an emptied line on a drag pushes cells: fuzz seed 58).
+  - `application.applicationservice.orthogonal-layout`: `OrthogonalLayout.layout` takes the drawn grid as an optional third argument, so a `layoutEngine` can be given it.
+  - `application.applicationprocess.graph-render-and-layout-recomputation-pipeline`: GraphCanvas keeps the last orthogonal result's grid and passes it to the next orthogonal run (built-in and `layoutEngine`).
+  - `data-model.schemadefinition.orthogonal-layout-result`: `grid` is documented as the input a re-pinned run reads.
+  - Unit tests in `src/utils/__tests__/orthogonalSnap.test.ts`: data-model-cross at labelled cards (a drag empties a column) and miserables at narrow cards (a drag leaves a node alone), each failing without the fix.
+
+  **Not covered:** positions persisted and reloaded without the grid fall back to today's read (no worse than main).
+
+  **Done when:** both fixtures' chains (and business-intra narrow) re-run with no node moving; the 60-seed fuzz and the 1,008 real-fixture drags do not regress; `pinned-drag-held` and `pinned-drag-gap` stay 0 on every Stage 3 drag; no hard check regresses.
+created: 2026-12-14T20:16:47.814Z
+modified: 2026-12-14T22:57:25.180Z
+status: committed
+baseSnapshot: v2:sha256:35bdd78f58bd8dcbc7238ee7f7c594905cc79d08b06e719dee17dbb471976998
+origin:
+  kind: plan
+purpose: plan

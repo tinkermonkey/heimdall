@@ -33484,3 +33484,269 @@ testing.testcasesketch.plan-ports-587-sides-takes-the-other-l-when-rule-bs-would
     created_at: 2026-12-14T21:23:25.172Z
     updated_at: 2026-12-14T21:23:25.172Z
     version: 1
+testing.testcasesketch.orthogonal-layout-re-run-given-the-grid-it-drew-606-keeps-every-node-on-a-still-re-run-after-a-drag-b39d0395:
+  id: b864ecb4-6ecf-471f-854e-dfcf6da4e000
+  path: testing.testcasesketch.orthogonal-layout-re-run-given-the-grid-it-drew-606-keeps-every-node-on-a-still-re-run-after-a-drag-b39d0395
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: orthogonalLayout re-run given the grid it drew (#606) > keeps every node on a still re-run after a drag empties a column (spec data-model, labelled cards)
+  description: "spec/data-model-cross at labelled cards: the second drag empties column x=825; the still re-run given the drag's grid keeps the empty column, reads 'drawn' and moves no node (main: 13 move 9-18 px)."
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: src/utils/__tests__/orthogonalSnap.test.ts
+        symbol: orthogonalLayout re-run given the grid it drew (#606) > keeps every node on a still re-run after a drag empties a column (spec data-model, labelled cards)
+  metadata:
+    created_at: 2026-12-14T20:17:44.044Z
+    updated_at: 2026-12-14T21:14:13.526Z
+    version: 1
+testing.testcasesketch.orthogonal-layout-re-run-given-the-grid-it-drew-606-keeps-every-node-on-a-still-re-run-after-a-drag-c7f31b17:
+  id: fab6c890-c307-4347-85de-65da0c904d49
+  path: testing.testcasesketch.orthogonal-layout-re-run-given-the-grid-it-drew-606-keeps-every-node-on-a-still-re-run-after-a-drag-c7f31b17
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: orthogonalLayout re-run given the grid it drew (#606) > keeps every node on a still re-run after a drag empties a row (Les Misérables, narrow cards)
+  description: "real/miserables at narrow cards: the third drag empties row y=1968; the still re-run given the drag's grid keeps the empty row, reads 'drawn' and moves no node (main: 12 move 8-24 px)."
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: src/utils/__tests__/orthogonalSnap.test.ts
+        symbol: orthogonalLayout re-run given the grid it drew (#606) > keeps every node on a still re-run after a drag empties a row (Les Misérables, narrow cards)
+  metadata:
+    created_at: 2026-12-14T20:17:44.046Z
+    updated_at: 2026-12-14T21:14:13.777Z
+    version: 1
+testing.testcasesketch.orthogonal-layout-re-run-given-the-grid-it-drew-606-reads-a-drag-as-it-would-without-the-drawn-grid:
+  id: 9d085da1-7fb7-458a-95ec-f39f2176266b
+  path: testing.testcasesketch.orthogonal-layout-re-run-given-the-grid-it-drew-606-reads-a-drag-as-it-would-without-the-drawn-grid
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: orthogonalLayout re-run given the grid it drew (#606) > reads a drag as it would without the drawn grid
+  description: Replaying the data-model chain with the grid passed back gives every drag the same positions as without it; the drag's anchorGrid is not 'drawn'.
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: src/utils/__tests__/orthogonalSnap.test.ts
+        symbol: orthogonalLayout re-run given the grid it drew (#606) > reads a drag as it would without the drawn grid
+  metadata:
+    created_at: 2026-12-14T21:14:34.258Z
+    updated_at: 2026-12-14T21:14:34.258Z
+    version: 1
+testing.testcasesketch.anchor-snap-reading-pins-on-the-drawn-grid-606-reads-pins-all-on-the-drawn-grid-on-it-the-emptied-f764f777:
+  id: 89cc7bff-6bda-472c-8c1d-e9976a3cfe2d
+  path: testing.testcasesketch.anchor-snap-reading-pins-on-the-drawn-grid-606-reads-pins-all-on-the-drawn-grid-on-it-the-emptied-f764f777
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: AnchorSnap reading pins on the drawn grid (#606) > reads pins all on the drawn grid on it, the emptied line kept
+  description: "A 4x3 grid whose column x=400 no pin sits on: every pin on the drawn grid reads 'drawn' and the grid keeps line 400."
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: src/utils/__tests__/orthogonalSnap.test.ts
+        symbol: AnchorSnap reading pins on the drawn grid (#606) > reads pins all on the drawn grid on it, the emptied line kept
+  metadata:
+    created_at: 2026-12-14T21:14:34.262Z
+    updated_at: 2026-12-14T21:14:34.262Z
+    version: 1
+testing.testcasesketch.anchor-snap-reading-pins-on-the-drawn-grid-606-reads-a-node-alone-in-its-row-and-column-on-the-e6b83ad1:
+  id: e1b24b10-32be-46d6-b764-cc5bdca05fe4
+  path: testing.testcasesketch.anchor-snap-reading-pins-on-the-drawn-grid-606-reads-a-node-alone-in-its-row-and-column-on-the-e6b83ad1
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: AnchorSnap reading pins on the drawn grid (#606) > reads a node alone in its row and column on the drawn grid, its lines kept
+  description: A node alone in both its row and its column, which the own grid leaves out (lined), keeps its column and row on the drawn grid.
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: src/utils/__tests__/orthogonalSnap.test.ts
+        symbol: AnchorSnap reading pins on the drawn grid (#606) > reads a node alone in its row and column on the drawn grid, its lines kept
+  metadata:
+    created_at: 2026-12-14T21:14:34.305Z
+    updated_at: 2026-12-14T21:14:34.305Z
+    version: 1
+testing.testcasesketch.anchor-snap-reading-pins-on-the-drawn-grid-606-reads-pins-as-without-the-drawn-grid-when-a-node-is-123c2247:
+  id: 9345fecf-07d3-4c68-b8f5-5ce4c154ff64
+  path: testing.testcasesketch.anchor-snap-reading-pins-on-the-drawn-grid-606-reads-pins-as-without-the-drawn-grid-when-a-node-is-123c2247
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: AnchorSnap reading pins on the drawn grid (#606) > reads pins as without the drawn grid when a node is not pinned
+  description: "One node unpinned: the drawn grid is not read."
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: src/utils/__tests__/orthogonalSnap.test.ts
+        symbol: AnchorSnap reading pins on the drawn grid (#606) > reads pins as without the drawn grid when a node is not pinned
+  metadata:
+    created_at: 2026-12-14T21:14:34.305Z
+    updated_at: 2026-12-14T21:14:34.305Z
+    version: 1
+testing.testcasesketch.anchor-snap-reading-pins-on-the-drawn-grid-606-reads-a-pin-off-the-drawn-grid-a-drag-as-without-it:
+  id: 13c10f84-7cbf-465f-8ace-2818da246a4b
+  path: testing.testcasesketch.anchor-snap-reading-pins-on-the-drawn-grid-606-reads-a-pin-off-the-drawn-grid-a-drag-as-without-it
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: AnchorSnap reading pins on the drawn grid (#606) > reads a pin off the drawn grid (a drag) as without it
+  description: "One pin dragged off the drawn lines: the decision is the one made without the grid."
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: src/utils/__tests__/orthogonalSnap.test.ts
+        symbol: AnchorSnap reading pins on the drawn grid (#606) > reads a pin off the drawn grid (a drag) as without it
+  metadata:
+    created_at: 2026-12-14T21:14:34.305Z
+    updated_at: 2026-12-14T21:14:34.305Z
+    version: 1
+testing.testcasesketch.anchor-snap-reading-pins-on-the-drawn-grid-606-ignores-a-drawn-grid-with-an-empty-unsorted-or-non-5bc71970:
+  id: 68c577ce-2ccd-4728-bd64-ea175568b98b
+  path: testing.testcasesketch.anchor-snap-reading-pins-on-the-drawn-grid-606-ignores-a-drawn-grid-with-an-empty-unsorted-or-non-5bc71970
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: AnchorSnap reading pins on the drawn grid (#606) > ignores a drawn grid with an empty, unsorted or non-finite axis, and the own-grid retry
+  description: An empty, unsorted or NaN axis, or force 'own', reads as without the grid.
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: src/utils/__tests__/orthogonalSnap.test.ts
+        symbol: AnchorSnap reading pins on the drawn grid (#606) > ignores a drawn grid with an empty, unsorted or non-finite axis, and the own-grid retry
+  metadata:
+    created_at: 2026-12-14T21:14:34.305Z
+    updated_at: 2026-12-14T21:14:34.305Z
+    version: 1
+testing.testcasesketch.drawn-grid-for-passes-the-grid-back-when-every-node-is-pinned-where-the-run-put-it-at-the-same-sizes:
+  id: 55ff2f13-276c-4c42-a7ed-ef9d801af5bb
+  path: testing.testcasesketch.drawn-grid-for-passes-the-grid-back-when-every-node-is-pinned-where-the-run-put-it-at-the-same-sizes
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: drawnGridFor > passes the grid back when every node is pinned where the run put it, at the same sizes
+  description: Exact output, and output within half a pixel, get the recorded grid.
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: src/utils/__tests__/orthogonalDrawnGrid.test.ts
+        symbol: drawnGridFor > passes the grid back when every node is pinned where the run put it, at the same sizes
+  metadata:
+    created_at: 2026-12-14T21:14:34.305Z
+    updated_at: 2026-12-14T21:14:34.305Z
+    version: 1
+testing.testcasesketch.drawn-grid-for-passes-none-after-a-resize-the-grid-is-another-cell-sizes:
+  id: a5405ceb-63ae-4238-b023-105e69ea40a8
+  path: testing.testcasesketch.drawn-grid-for-passes-none-after-a-resize-the-grid-is-another-cell-sizes
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: "drawnGridFor > passes none after a resize: the grid is another cell size's"
+  description: A width or height change gets no grid.
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: src/utils/__tests__/orthogonalDrawnGrid.test.ts
+        symbol: "drawnGridFor > passes none after a resize: the grid is another cell size's"
+  metadata:
+    created_at: 2026-12-14T21:14:34.305Z
+    updated_at: 2026-12-14T21:14:34.305Z
+    version: 1
+testing.testcasesketch.drawn-grid-for-passes-none-for-a-drag-a-node-added-or-removed-an-unpinned-node-another-engine-or-no-23c1f618:
+  id: 2c191639-b6a3-4da4-94ca-d493738b0b3e
+  path: testing.testcasesketch.drawn-grid-for-passes-none-for-a-drag-a-node-added-or-removed-an-unpinned-node-another-engine-or-no-23c1f618
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: drawnGridFor > passes none for a drag, a node added or removed, an unpinned node, another engine or no record
+  description: Each of those gets no grid.
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: src/utils/__tests__/orthogonalDrawnGrid.test.ts
+        symbol: drawnGridFor > passes none for a drag, a node added or removed, an unpinned node, another engine or no record
+  metadata:
+    created_at: 2026-12-14T21:14:34.305Z
+    updated_at: 2026-12-14T21:14:34.305Z
+    version: 1
+testing.testcasesketch.orthogonal-layout-re-run-given-the-grid-it-drew-606-reads-the-drawn-grid-given-to-orthogonal-layout-b5855986:
+  id: e0934c9b-bd45-47e6-947f-2a3b31fe4ad3
+  path: testing.testcasesketch.orthogonal-layout-re-run-given-the-grid-it-drew-606-reads-the-drawn-grid-given-to-orthogonal-layout-b5855986
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: orthogonalLayout re-run given the grid it drew (#606) > reads the drawn grid given to OrthogonalLayout.layout
+  description: The data-model chain's last output, re-run through new OrthogonalLayout().layout(nodes, edges, grid) with the grid as the third argument, moves no node and reads anchorGrid 'drawn'.
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: src/utils/__tests__/orthogonalSnap.test.ts
+        symbol: orthogonalLayout re-run given the grid it drew (#606) > reads the drawn grid given to OrthogonalLayout.layout
+  metadata:
+    created_at: 2026-12-14T22:56:32.068Z
+    updated_at: 2026-12-14T22:56:32.068Z
+    version: 1
+testing.testcasesketch.orthogonal-layout-re-run-given-the-grid-it-drew-606-ignores-a-drawn-grid-given-to-the-orthogonal-f4c21c50:
+  id: af37f4ec-bafa-4a0e-b7aa-fa09fcbd5ae3
+  path: testing.testcasesketch.orthogonal-layout-re-run-given-the-grid-it-drew-606-ignores-a-drawn-grid-given-to-the-orthogonal-f4c21c50
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: orthogonalLayout re-run given the grid it drew (#606) > ignores a drawn grid given to the OrthogonalLayout constructor
+  description: "A drawnGrid given to the OrthogonalLayout constructor is not read: the re-run's anchorGrid is not 'drawn', so a kept engine can't carry a grid past the run that drew it (review of #628)."
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: src/utils/__tests__/orthogonalSnap.test.ts
+        symbol: orthogonalLayout re-run given the grid it drew (#606) > ignores a drawn grid given to the OrthogonalLayout constructor
+  metadata:
+    created_at: 2026-12-14T22:56:32.068Z
+    updated_at: 2026-12-14T22:56:32.068Z
+    version: 1
+testing.testcasesketch.integration-graph-canvas-layout-engine-passes-the-engine-the-grid-it-drew-on-a-still-re-run-and-86bf3862:
+  id: 61cc34ab-93e3-4c34-b3c1-c3cbb49196f0
+  path: testing.testcasesketch.integration-graph-canvas-layout-engine-passes-the-engine-the-grid-it-drew-on-a-still-re-run-and-86bf3862
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: "integration: GraphCanvas layout engine > passes the engine the grid it drew on a still re-run, and none after a drag"
+  description: On the layout-engine test page, pinning every node at the engine's last output makes GraphCanvas pass its grid as layout()'s third argument and no node moves; pinning with page1 moved 57 px passes none.
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: tests/layout-engine.spec.ts
+        symbol: "integration: GraphCanvas layout engine > passes the engine the grid it drew on a still re-run, and none after a drag"
+  metadata:
+    created_at: 2026-12-14T22:56:32.068Z
+    updated_at: 2026-12-14T22:56:32.068Z
+    version: 1

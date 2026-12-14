@@ -5,12 +5,12 @@ application.applicationprocess.graph-render-and-layout-recomputation-pipeline:
   type: applicationprocess
   layer_id: application
   name: Graph Render and Layout Recomputation Pipeline
-  description: "GraphCanvas's core pipeline: measure node dimensions -> run the selected layout engine once dims are ready -> commit positions to state -> compute per-edge geometry (path/label) against the committed node rects -> render nodes/edges/toolbar."
+  description: 'GraphCanvas''s core pipeline: measure node dimensions -> run the selected layout engine once dims are ready -> commit positions to state -> compute per-edge geometry (path/label) against the committed node rects -> render nodes/edges/toolbar. With layout="orthogonal" (or a layoutEngine), the last run''s grid is kept and passed to the next run as its drawnGrid only when every node is pinned where that run put it at the same sizes (orthogonalDrawnGrid.ts), so re-pinning the layout at its own output moves no node, while a drag, a resize or a changed node set is read as before (#606).'
   source_reference:
     provenance: extracted
     locations:
       - file: src/components/GraphCanvas.tsx
-        symbol: layout
+        symbol: GraphCanvas
   metadata:
     created_at: 2026-09-18T14:35:22.191Z
     updated_at: 2026-09-18T14:35:22.191Z

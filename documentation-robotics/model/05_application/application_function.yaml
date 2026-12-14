@@ -1641,7 +1641,7 @@ application.applicationfunction.orthogonal-anchor-snap-stage:
   description: |-
     src/utils/orthogonalSnap.ts (heimdall #605): the orthogonal layout's anchor snap stage, moved out of orthogonalLayout.ts with identical output. It reads anchored input (pins, or a sketch's positioned nodes) at the offset most of them share (axisOffset, commonOffset, onAxes).
 
-    Which grid the anchors sit on: the base lattice at any offset, the cold layout's rectilinear grid, the anchors' own lines after a drag (ownGrid), or none (a uniform pitch).
+    Which grid the anchors sit on: the base lattice at any offset, the grid a previous run drew (drawn), the cold layout's rectilinear grid, the anchors' own lines after a drag (ownGrid), or none (a uniform pitch).
     - Pins on nearly every node are read on the cold grid only when at most one of the lined pins is off it, and that one is inside the cold grid's outer lines: the node just dropped (droppedOnly, lined).
     - Pins a drag pushed off the cold grid keep their place on their own lines (#597).
     - A single pin off the cold grid on one axis only is flagged (offPin), unless the own grid was already tried and did not fit. The layout then tries the own grid too and keeps the run that moves fewer pins.
@@ -1653,6 +1653,8 @@ application.applicationfunction.orthogonal-anchor-snap-stage:
     Contested pins: uncontested first, then a pin on the grid before one dropped off it, in cold placement (AnchorSnap.placePins) and under scope 'sketch' (placeSketch) alike. A displaced pin gets the free cell nearest its drop (nearestFreeCell).
 
     The snap axes (uniformAxis, tableAxis, uniformPitch) and the rectilinear axis solver (gridAxis). gridAxis keeps the held pin's cell and pushes another cell only away from it, where a gap needs more room (#444). On a held grid, a channel first packs its extra tracks as close as a node side's port lines before it pushes: packedChannels (spacing from portLineStep in orthogonalPorts.ts), gridAxis minChan. gridAxis also returns each channel tile's track scale for the router's geometry (#596, #600).
+
+    The drawn grid (#606, drawnGrid): when every node is pinned, the pins are off the base lattice, and each sits on the lines of the grid a previous run drew (`drawnGrid`, that run's `OrthogonalLayoutResult.grid`, finite and ascending on both axes), the pins are read on it, `anchorGrid: 'drawn'`: a still re-run of a drag's output. That grid keeps the lines the pins alone cannot show: a column or row the drag emptied, and the own row and column of a node alone in both. Pins off it (a drag), a node not pinned, or the own-grid retry are read as before: keeping an emptied line on a drag pushes cells (fuzz seed 58).
   source_reference:
     provenance: manual
     locations:
@@ -1688,4 +1690,23 @@ application.applicationfunction.orthogonal-port-plan:
   metadata:
     created_at: 2026-12-13T14:04:01.452Z
     updated_at: 2026-12-14T20:05:15.436Z
+    version: 1
+application.applicationfunction.orthogonal-drawn-grid-handback:
+  id: b5a16620-b78a-4c10-8140-9a93c3899b88
+  path: application.applicationfunction.orthogonal-drawn-grid-handback
+  spec_node_id: application.applicationfunction
+  type: applicationfunction
+  layer_id: application
+  name: Orthogonal Drawn Grid Handback
+  description: "src/utils/orthogonalDrawnGrid.ts (#606, not exported): what GraphCanvas keeps of its last orthogonal run so it can pass the grid back. recordDrawnGrid keeps the engine, the run's grid, and each node's output position with its input size; drawnGridFor returns that grid only for the same engine and node set, every node pinned within half a pixel of where the run put it at the same width and height. A drag, a resize, a node added or removed, an unpinned node or another engine gets none, so the run is read as before: the adversarial review found a grid passed back after a card resize sent lattice drawings to the channel router (34 crossings against 98 over twelve fixtures)."
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: src/utils/orthogonalDrawnGrid.ts
+        symbol: drawnGridFor
+      - file: src/utils/orthogonalDrawnGrid.ts
+        symbol: recordDrawnGrid
+  metadata:
+    created_at: 2026-12-14T21:14:34.256Z
+    updated_at: 2026-12-14T21:14:34.256Z
     version: 1

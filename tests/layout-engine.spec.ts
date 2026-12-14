@@ -71,4 +71,30 @@ test.describe('integration: GraphCanvas layout engine', () => {
     await page.mouse.move(2, 2)
     await expect(label).toHaveCount(0)
   })
+
+  // #606: GraphCanvas hands the engine the grid it drew only on a re-run of that run's own output.
+  test('passes the engine the grid it drew on a still re-run, and none after a drag', async ({ page }) => {
+    type Run = { drawnGrid: boolean; positions: Record<string, { x: number; y: number }> }
+    const runs = () => page.evaluate(() => (window as unknown as { __layoutEngineRuns: Run[] }).__layoutEngineRuns)
+    const before = (await runs()).length
+    expect((await runs())[before - 1].drawnGrid).toBe(false)
+
+    await page.getByTestId('pin-at-output').click()
+    await expect.poll(async () => (await runs()).length).toBeGreaterThan(before)
+    await expect(page.getByTestId('layout-state')).toHaveText('idle')
+    const still = await runs()
+    const out = still[before - 1].positions
+    expect(still[still.length - 1].drawnGrid).toBe(true)
+    // The still re-run moves no node.
+    for (const [id, p] of Object.entries(still[still.length - 1].positions)) {
+      expect(Math.abs(p.x - out[id].x) + Math.abs(p.y - out[id].y), id).toBeLessThan(0.5)
+    }
+
+    const n = still.length
+    await page.getByTestId('pin-page1-moved').click()
+    await expect.poll(async () => (await runs()).length).toBeGreaterThan(n)
+    await expect(page.getByTestId('layout-state')).toHaveText('idle')
+    const dragged = await runs()
+    expect(dragged[dragged.length - 1].drawnGrid).toBe(false)
+  })
 })
