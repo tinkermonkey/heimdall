@@ -3,7 +3,7 @@ import type { Point } from './graph'
 import { buildStructuralForest } from './graphHierarchy'
 import { routeChannels, type ChannelRouting } from './orthogonalChannelRouter'
 import { declareHubBuses, busLeads, BUS_PORT_LIMIT } from './orthogonalBus'
-import { sidePorts, portLineStep } from './orthogonalPorts'
+import { planPorts, portLineStep, type PortPlan } from './orthogonalPorts'
 import { refineGrid, stressSeed, drawingStats, crossingBar, MAX_BENDS_BAR, WORK_LIMIT } from './orthogonalRefine'
 import { AnchorSnap, gridAxis, packedChannels, placeSketch, tableAxis, uniformAxis, uniformPitch, type AnchorGridKind, type Axis } from './orthogonalSnap'
 
@@ -98,9 +98,8 @@ export interface OrthogonalLayoutOptions {
    */
   hubBuses?: boolean
   /**
-   * Lay out every node side's edge ends by one rule, inbound and outbound together (orthogonalPorts.ts):
-   * one spacing scale, an order that avoids crossings near the side, a bus band kept as one unit. Lattice
-   * router only. Default true.
+   * @deprecated No effect since #587: every lattice drawing's ports come from one port step before routing
+   * (`planPorts`, orthogonalPorts.ts), which replaced the #550 post-pass this switched off.
    */
   sidePorts?: boolean
 }
@@ -297,6 +296,18 @@ function runOrthogonalLayout(
   const bendPenalty = options.bendPenalty ?? Math.max(cw, ch)
   const crossingPenalty = options.crossingPenalty ?? 3 * Math.max(cw, ch)
   const routable = edgeEnds.filter(Boolean).length
+  // Every lattice drawing routes from one port plan (#587, orthogonalPorts.ts): each end's side and port,
+  // decided before routing from cells, boxes and classes, with the buses it declares.
+  const portPlan = (c: Int32Array, r: Int32Array, center: Point[], g: Array<number | undefined>): PortPlan => planPorts({
+    boxes: sorted.map((nd, i) => ({ x: center[i].x, y: center[i].y, hw: nd.width / 2, hh: nd.height / 2 })),
+    col: c, row: r, edgeEnds, slotClass, groups: g, buses: options.hubBuses !== false,
+  })
+  type LatticeRouted = { points: Point[][]; fallbacks: number; groups: Array<number | undefined>; hubOf: ReadonlyMap<number, number> }
+  const latticeRoute = (center: Point[], c: Int32Array, r: Int32Array, origin: Point, g: Array<number | undefined>, ro: RouterOptions): LatticeRouted => {
+    const plan = portPlan(c, r, center, g)
+    const lr = routeAll(sorted, center, edgeEnds, c, r, cw, ch, origin, edgeClass, plan.groups, { ...ro, hubOf: plan.hubOf, ports: plan })
+    return { ...lr, groups: plan.groups, hubOf: plan.hubOf }
+  }
 
   // The pitch input positions are snapped at. Normally the base pitch; when the positioned nodes
   // already sit on a coarser uniform grid (this engine's own output after the channel router
@@ -314,7 +325,7 @@ function runOrthogonalLayout(
   let sx: Axis = uniformAxis(latticeFirst ? cw : inferredW)
   let sy: Axis = uniformAxis(latticeFirst ? ch : inferredH)
 
-  type Cold = { col: Int32Array; row: Int32Array; components: number; isolates: number; kind: Placement['kind']; routed: { points: Point[][]; fallbacks: number } | null }
+  type Cold = { col: Int32Array; row: Int32Array; components: number; isolates: number; kind: Placement['kind']; routed: LatticeRouted | null }
   let cold = null as Cold | null
   // Read through a call: TypeScript does not see the closure below assign it.
   const coldNow = (): Cold | null => cold
@@ -343,10 +354,10 @@ function runOrthogonalLayout(
     // below reuses it, so a graph the lattice cannot route pays for one lattice attempt, as before.
     const routeTrial = (p: Placement, stopOnFallback: boolean) => {
       const center = sorted.map((_, i) => ({ x: p.col[i] * cw, y: p.row[i] * ch }))
-      return routeAll(sorted, center, edgeEnds, p.col, p.row, cw, ch, { x: 0, y: 0 }, edgeClass, edges.map(() => undefined), { clearance, laneSpacing, lanes, bendPenalty, crossingPenalty, stopOnFallback, capBends: true })
+      return latticeRoute(center, p.col, p.row, { x: 0, y: 0 }, edges.map(() => undefined), { clearance, laneSpacing, lanes, bendPenalty, crossingPenalty, stopOnFallback, capBends: true })
     }
     const layered = st.placements[0]
-    let pick: { p: Placement; routed: { points: Point[][]; fallbacks: number } | null; score: number; over: number } = { p: layered, routed: null, score: Infinity, over: Infinity }
+    let pick: { p: Placement; routed: LatticeRouted | null; score: number; over: number } = { p: layered, routed: null, score: Infinity, over: Infinity }
     if (st.refineVariants) {
       const lr0 = routeTrial(layered, false)
       pick.routed = lr0
@@ -602,27 +613,10 @@ function runOrthogonalLayout(
       const coldRouted = coldNow()?.routed
       const reuse = !sketch && firstPin < 0 && round === 0 && coldRouted && !options.busTreeEdges ? coldRouted : null
       const routerOptions = { clearance, laneSpacing, lanes, bendPenalty, crossingPenalty, capBends: refine }
-      let lr = reuse ?? routeAll(sorted, center, edgeEnds, col, row, cw, ch, origin, edgeClass, groups, routerOptions)
-      // Hub buses: a node side with more edge ends than it keeps separate ports (orthogonalBus.ts) is
-      // routed again with those edges declared one group, ending on one shared port. Kept only when
-      // the lattice still routes every edge and the drawing is no worse; a drawing no side of which crowds is not routed again.
-      let hubGroups: Array<number | undefined> | null = null
-      let hubOf: ReadonlyMap<number, number> | null = null
-      if (options.hubBuses !== false && lr.fallbacks === 0) {
-        const boxes = sorted.map((nd, i) => ({ x: center[i].x, y: center[i].y, hw: nd.width / 2, hh: nd.height / 2 }))
-        const hubs = declareHubBuses(lr.points, edgeEnds, boxes, groups, undefined, slotClass)
-        if (hubs) {
-          const again = routeAll(sorted, center, edgeEnds, col, row, cw, ch, origin, edgeClass, hubs.groups, { ...routerOptions, hubOf: hubs.hubOf })
-          // ... and only when it draws no worse: a trunk that adds crossings (or breaks a bar the
-          // first routing met) trades a crowded port for a tangled drawing, so that drawing stays.
-          if (again.fallbacks === 0) {
-            const before = drawingStats(lr.points, edgeEnds, col, row, cw, ch)
-            const after = drawingStats(again.points, edgeEnds, col, row, cw, ch)
-            if (after.crossings <= before.crossings && after.barsBroken <= before.barsBroken) { lr = again; hubGroups = hubs.groups; hubOf = hubs.hubOf }
-          }
-        }
-      }
-      lattice = { pitch: { w: cw, h: ch }, origin, positions, points: lr.points, fallbacks: lr.fallbacks, router: 'lattice' as const, groups: hubGroups, hubOf }
+      // Ports, buses and routes from one plan (#587): the hub buses a crowded side needs are declared
+      // before routing, not inferred from a first drawing and routed again.
+      const lr = reuse ?? latticeRoute(center, col, row, origin, groups, routerOptions)
+      lattice = { pitch: { w: cw, h: ch }, origin, positions, points: lr.points, fallbacks: lr.fallbacks, router: 'lattice' as const, groups: lr.groups, hubOf: lr.hubOf }
     }
     if (lattice && lattice.fallbacks === 0) { result = lattice; break }
     if (lattice && onLattice && round === 0) {
@@ -703,8 +697,6 @@ function runOrthogonalLayout(
       // Each hub bus draws as packed side-by-side leads, each ending on the hub, not one collapsed trunk (#546).
       if (result.hubOf) points = busLeads(points, groups, result.hubOf, boxes, edgeEnds)
     }
-    // Every node side's ends laid out by one rule, inbound and outbound together (#550).
-    if (options.sidePorts !== false) points = sidePorts(points, edgeEnds, boxes, groups, { clearance })
   }
   const routes = { points, fallbacks: result.fallbacks }
   // The grid lines every anchor sits on: the lattice's uniform pitch, or the channel router's rectilinear grid.
@@ -1327,7 +1319,7 @@ function spacedPlacement(desired: number[], widths?: number[]): number[] {
 
 // ─── routing ──────────────────────────────────────────────────────────────────
 
-interface RouterOptions { clearance: number; laneSpacing: number; lanes: number; bendPenalty: number; crossingPenalty: number; stopOnFallback?: boolean; capBends?: boolean; hubOf?: ReadonlyMap<number, number> }
+interface RouterOptions { clearance: number; laneSpacing: number; lanes: number; bendPenalty: number; crossingPenalty: number; stopOnFallback?: boolean; capBends?: boolean; hubOf?: ReadonlyMap<number, number>; ports?: PortPlan }
 
 interface Box { x: number; y: number; hw: number; hh: number }
 
@@ -1369,6 +1361,14 @@ function routeAll(
   for (let r = minRow - 1; r <= maxRow; r++) for (const off of laneOffsets) ysSet.add(origin.y + r * ch + ch / 2 + off)
   for (let c = minCol; c <= maxCol; c++) for (const off of portX) xsSet.add(origin.x + c * cw + off)
   for (let r = minRow; r <= maxRow; r++) for (const off of portY) ysSet.add(origin.y + r * ch + off)
+  // The planned ports' own lines (#587): each end's port is a lattice line through its node.
+  if (o.ports) o.ports.ports.forEach((pp, ei) => {
+    if (!pp) return
+    pp.forEach((p, k) => {
+      const b = boxes[edgeEnds[ei]![k]]
+      if (p.side === 1 || p.side === 3) xsSet.add(b.x + p.offset); else ysSet.add(b.y + p.offset)
+    })
+  })
   const xs = [...xsSet].sort((a, b) => a - b)
   const ys = [...ysSet].sort((a, b) => a - b)
   const xIndex = new Map(xs.map((v, i) => [v, i]))
@@ -1424,6 +1424,34 @@ function routeAll(
     return out
   })
 
+  // The planned ports (#587) as slots: one per end, one per bus at its hub (the members share it).
+  const slotAt = (i: number, side: 0 | 1 | 2 | 3, off: number): Slot => {
+    const b = boxes[i], ib = inflated[i]
+    if (side === 1 || side === 3) {
+      const x = b.x + off, ix = xIndex.get(x)!
+      const y = side === 3 ? ys[upperBound(ys, ib.y - ib.hh) - 1] : ys[lowerBound(ys, ib.y + ib.hh)]
+      return { side, port: { x, y: side === 3 ? b.y - b.hh : b.y + b.hh }, vertex: vid(ix, yIndex.get(y)!), used: false }
+    }
+    const y = b.y + off, iy = yIndex.get(y)!
+    const x = side === 2 ? xs[upperBound(xs, ib.x - ib.hw) - 1] : xs[lowerBound(xs, ib.x + ib.hw)]
+    return { side, port: { x: side === 2 ? b.x - b.hw : b.x + b.hw, y }, vertex: vid(xIndex.get(x)!, iy), used: false }
+  }
+  const planned: Array<[Slot, Slot] | null> = edgeEnds.map(() => null)
+  if (o.ports) {
+    const shared = new Map<number, Slot>()
+    o.ports.ports.forEach((pp, ei) => {
+      if (!pp || !edgeEnds[ei]) return
+      const [s, t] = edgeEnds[ei]!
+      const g = groups[ei]
+      const hub = g === undefined ? -1 : (o.hubOf?.get(g) ?? s)
+      const one = (k: 0 | 1, node: number) => {
+        if (g === undefined || hub !== node) return slotAt(node, pp[k].side, pp[k].offset)
+        return shared.get(g) ?? shared.set(g, slotAt(node, pp[k].side, pp[k].offset)).get(g)!
+      }
+      planned[ei] = [one(0, s), one(1, t)]
+    })
+  }
+
   // Route order: structural edges, then relational, then navigation routes; longest Manhattan
   // distance first within a class, ties by edge index. Bus members route right after their first.
   const order = edgeEnds.map((e, i) => ({ i, cls: edgeClass[i], d: e ? Math.abs(center[e[0]].x - center[e[1]].x) + Math.abs(center[e[0]].y - center[e[1]].y) : -1 }))
@@ -1435,9 +1463,11 @@ function routeAll(
   const heap = new MinHeap()
   // Per-search state, reset by generation stamp instead of clearing the whole lattice per edge.
   // The arrays live for one routeAll call, so `gen` counts its searches and never nears 2^32.
-  const gScore = new Float64Array(W * H * 4)
-  const cameFrom = new Int32Array(W * H * 4)
-  const seenGen = new Uint32Array(W * H * 4), closedGen = new Uint32Array(W * H * 4)
+  // One more state past the lattice's: the goal, reached from the target's stub vertex (#587).
+  const GOAL = W * H * 4
+  const gScore = new Float64Array(GOAL + 1)
+  const cameFrom = new Int32Array(GOAL + 1)
+  const seenGen = new Uint32Array(GOAL + 1), closedGen = new Uint32Array(GOAL + 1)
   let gen = 0
   const gOf = (st: number) => (seenGen[st] === gen ? gScore[st] : Infinity)
   // What each routed edge occupies, so it can be ripped up and re-routed.
@@ -1479,8 +1509,10 @@ function routeAll(
     const g = groups[ei]
     const shared = g !== undefined ? busSlot.get(g) : undefined
     const hub = hubEnd(ei)
-    const sSlots = shared && hub === s ? [shared] : slotsOf[s].filter(sl => !sl.used)
-    const tSlots = shared && hub === t ? [shared] : slotsOf[t].filter(sl => !sl.used)
+    // A planned edge leaves and enters by its own ports only: the router never moves an end (#587).
+    const plan = planned[ei]
+    const sSlots = plan ? [plan[0]] : shared && hub === s ? [shared] : slotsOf[s].filter(sl => !sl.used)
+    const tSlots = plan ? [plan[1]] : shared && hub === t ? [shared] : slotsOf[t].filter(sl => !sl.used)
     const declared = g !== undefined && o.hubOf?.has(g) === true
     const myToken = tokenOf(ei)
     const crossingPenalty = edgeClass[ei] === 2 ? 2 * o.crossingPenalty : o.crossingPenalty
@@ -1503,10 +1535,17 @@ function routeAll(
       const state = heap.pop()
       if (closedGen[state] === gen) continue
       closedGen[state] = gen
+      if (state === GOAL) { goal = cameFrom[GOAL]; break }
       const v = Math.floor(state / 4), dir = state % 4
       const tslot = targetByVertex.get(v)
-      // Arriving at a target stub vertex heading toward the box (the stub direction is the side's inward normal).
-      if (tslot && dir === ((tslot.side + 2) % 4)) { goal = state; break }
+      // At a target stub vertex: the stub runs in along the side's inward normal, so arriving any other way
+      // turns there (one bend). Arriving straight in is free. A planned port is reached either way, rather
+      // than by overshooting the lane and coming back in straight (#587).
+      if (tslot) {
+        const inward = (tslot.side + 2) % 4
+        const gGoal = gScore[state] + (dir === inward ? 0 : o.bendPenalty * bendScale)
+        if (dir !== tslot.side && gGoal < gOf(GOAL)) { gScore[GOAL] = gGoal; seenGen[GOAL] = gen; cameFrom[GOAL] = state; heap.push(gGoal, gGoal, GOAL) }
+      }
       const ix = v % W, iy = Math.floor(v / W)
       for (let nd = 0; nd < 4; nd++) {
         if (nd === (dir + 2) % 4) continue // no U-turns
