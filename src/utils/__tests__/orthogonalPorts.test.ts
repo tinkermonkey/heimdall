@@ -83,7 +83,7 @@ describe('planPorts (#587) buses', () => {
   // rest through the L's other branch would differ: the leaves sit in its column band via tree edges).
   const leaves = (k: number): Array<[number, number]> => Array.from({ length: k }, (_, i) => [i, 1])
 
-  it('makes more than 4 ends of one direction and class on a side one bus, which drops into its members', () => {
+  it('makes more than 4 ends of one direction and class on a side one bus; members off to the side keep their Ls', () => {
     // Five children down a diagonal: every L leaves the parent's bottom.
     const cells: Array<[number, number]> = [[0, 0], [1, 1], [2, 2], [3, 3], [4, 4], [5, 5]]
     const edges: Array<[number, number]> = [1, 2, 3, 4, 5].map(i => [0, i])
@@ -93,8 +93,9 @@ describe('planPorts (#587) buses', () => {
     expect(new Set(p.groups)).toEqual(new Set([g]))
     expect(p.hubOf.get(g!)).toBe(0)
     expect(new Set(p.ports.map(pp => `${pp![0].side}:${pp![0].offset}`))).toEqual(new Set([`${BOTTOM}:0`]))
-    for (const pp of p.ports) expect(pp![1].side).toBe(TOP)
+    for (const pp of p.ports) expect(pp![1].side).toBe(LEFT)
   })
+
 
   it('never puts two slot classes on one bus (#554), and keeps 4 or fewer ends separate', () => {
     const cells: Array<[number, number]> = [[2, 0], ...leaves(6)]
