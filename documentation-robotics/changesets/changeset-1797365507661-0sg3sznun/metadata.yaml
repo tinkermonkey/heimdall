@@ -1,0 +1,21 @@
+id: changeset-1797365507661-0sg3sznun
+name: orthogonal-router-contract-630
+description: |-
+  One plan-and-route loop, one router contract and smaller modules for the orthogonal engine (#630). No drawing changes.
+
+  **In scope:**
+  - `orthogonal-layout-algorithm`: the lattice and channel paths share one plan, route, bus the unreached sides and plan again loop (`planAndRoute`); `lastChannel` is gone; the held grid's room per channel comes from `channelRoomOf`; placement and the lattice router are modules of their own; placement state is per run, not module state.
+  - `orthogonal-channel-edge-routing`: `ports` is required and the no-plan mode is deleted; `portClashes` is surfaced as `stats.portClashes`; `routeChannels` is an orchestrator over one router state and seven phase modules.
+  - `orthogonal-port-plan`: step 4's order is one exported comparator the plan and the router both call (Austin, 2026-12-15: "Keep the re-deal").
+  - `orthogonal-anchor-snap-stage`: `channelRoomOf` beside `packedChannels`.
+  - `orthogonal-layout-stats`: `portClashes`.
+  - New functions for the new modules: `orthogonal-placement-stage`, `orthogonal-lattice-routing`, and `orthogonal-channel-router-state`, `-path-search`, `-runs`, `-line-assignment`, `-stub-order`, `-refinement`, `-geometry`.
+
+  **Done when:** every orthogonal fixture draws byte-identically (cold, three drags and a still re-run each) and the orthogonal unit tests pass.
+created: 2026-12-15T20:11:47.677Z
+modified: 2026-12-15T22:12:09.734Z
+status: committed
+baseSnapshot: v2:sha256:bd3e96883f67fb7b6a006f1cb1feac2e8b388cd7b09ab5957dca689c7794c891
+origin:
+  kind: plan
+purpose: plan

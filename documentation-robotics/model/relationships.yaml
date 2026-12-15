@@ -337,7 +337,47 @@
   layer: application
   category: structural
 - source: application.applicationcomponent.heimdall-ui-library-module
+  target: application.applicationfunction.orthogonal-channel-geometry
+  predicate: assigned-to
+  layer: application
+  category: structural
+- source: application.applicationcomponent.heimdall-ui-library-module
+  target: application.applicationfunction.orthogonal-channel-line-assignment
+  predicate: assigned-to
+  layer: application
+  category: structural
+- source: application.applicationcomponent.heimdall-ui-library-module
+  target: application.applicationfunction.orthogonal-channel-path-search
+  predicate: assigned-to
+  layer: application
+  category: structural
+- source: application.applicationcomponent.heimdall-ui-library-module
+  target: application.applicationfunction.orthogonal-channel-refinement
+  predicate: assigned-to
+  layer: application
+  category: structural
+- source: application.applicationcomponent.heimdall-ui-library-module
+  target: application.applicationfunction.orthogonal-channel-router-state
+  predicate: assigned-to
+  layer: application
+  category: structural
+- source: application.applicationcomponent.heimdall-ui-library-module
+  target: application.applicationfunction.orthogonal-channel-runs
+  predicate: assigned-to
+  layer: application
+  category: structural
+- source: application.applicationcomponent.heimdall-ui-library-module
+  target: application.applicationfunction.orthogonal-channel-stub-order
+  predicate: assigned-to
+  layer: application
+  category: structural
+- source: application.applicationcomponent.heimdall-ui-library-module
   target: application.applicationfunction.orthogonal-drawn-grid-handback
+  predicate: assigned-to
+  layer: application
+  category: structural
+- source: application.applicationcomponent.heimdall-ui-library-module
+  target: application.applicationfunction.orthogonal-lattice-routing
   predicate: assigned-to
   layer: application
   category: structural
@@ -348,6 +388,11 @@
   category: structural
 - source: application.applicationcomponent.heimdall-ui-library-module
   target: application.applicationfunction.orthogonal-placement-refinement
+  predicate: assigned-to
+  layer: application
+  category: structural
+- source: application.applicationcomponent.heimdall-ui-library-module
+  target: application.applicationfunction.orthogonal-placement-stage
   predicate: assigned-to
   layer: application
   category: structural
@@ -1936,6 +1981,41 @@
   targetLayer: motivation
   category: structural
 - source: application.applicationfunction.orthogonal-channel-edge-routing
+  target: application.applicationfunction.orthogonal-channel-geometry
+  predicate: depends-on
+  layer: application
+  category: structural
+- source: application.applicationfunction.orthogonal-channel-edge-routing
+  target: application.applicationfunction.orthogonal-channel-line-assignment
+  predicate: depends-on
+  layer: application
+  category: structural
+- source: application.applicationfunction.orthogonal-channel-edge-routing
+  target: application.applicationfunction.orthogonal-channel-path-search
+  predicate: depends-on
+  layer: application
+  category: structural
+- source: application.applicationfunction.orthogonal-channel-edge-routing
+  target: application.applicationfunction.orthogonal-channel-refinement
+  predicate: depends-on
+  layer: application
+  category: structural
+- source: application.applicationfunction.orthogonal-channel-edge-routing
+  target: application.applicationfunction.orthogonal-channel-router-state
+  predicate: depends-on
+  layer: application
+  category: structural
+- source: application.applicationfunction.orthogonal-channel-edge-routing
+  target: application.applicationfunction.orthogonal-channel-runs
+  predicate: depends-on
+  layer: application
+  category: structural
+- source: application.applicationfunction.orthogonal-channel-edge-routing
+  target: application.applicationfunction.orthogonal-channel-stub-order
+  predicate: depends-on
+  layer: application
+  category: structural
+- source: application.applicationfunction.orthogonal-channel-edge-routing
   target: application.applicationservice.graph-layout-engine-service
   predicate: realizes
   layer: application
@@ -1945,6 +2025,93 @@
   predicate: satisfies
   layer: application
   targetLayer: motivation
+  category: structural
+- source: application.applicationfunction.orthogonal-channel-geometry
+  target: application.applicationfunction.orthogonal-channel-router-state
+  predicate: depends-on
+  layer: application
+  category: structural
+- source: application.applicationfunction.orthogonal-channel-geometry
+  target: application.applicationservice.graph-layout-engine-service
+  predicate: realizes
+  layer: application
+  category: structural
+- source: application.applicationfunction.orthogonal-channel-line-assignment
+  target: application.applicationfunction.orthogonal-channel-router-state
+  predicate: depends-on
+  layer: application
+  category: structural
+- source: application.applicationfunction.orthogonal-channel-line-assignment
+  target: application.applicationservice.graph-layout-engine-service
+  predicate: realizes
+  layer: application
+  category: structural
+- source: application.applicationfunction.orthogonal-channel-path-search
+  target: application.applicationfunction.orthogonal-channel-router-state
+  predicate: depends-on
+  layer: application
+  category: structural
+- source: application.applicationfunction.orthogonal-channel-path-search
+  target: application.applicationservice.graph-layout-engine-service
+  predicate: realizes
+  layer: application
+  category: structural
+- source: application.applicationfunction.orthogonal-channel-path-search
+  target: motivation.requirement.orthogonal-routes-clear-nodes-and-other-routes-on-large-graphs
+  predicate: satisfies
+  layer: application
+  targetLayer: motivation
+  category: structural
+- source: application.applicationfunction.orthogonal-channel-refinement
+  target: application.applicationfunction.orthogonal-channel-router-state
+  predicate: depends-on
+  layer: application
+  category: structural
+- source: application.applicationfunction.orthogonal-channel-refinement
+  target: application.applicationfunction.orthogonal-port-plan
+  predicate: depends-on
+  layer: application
+  category: structural
+- source: application.applicationfunction.orthogonal-channel-refinement
+  target: application.applicationservice.graph-layout-engine-service
+  predicate: realizes
+  layer: application
+  category: structural
+- source: application.applicationfunction.orthogonal-channel-router-state
+  target: application.applicationservice.graph-layout-engine-service
+  predicate: realizes
+  layer: application
+  category: structural
+- source: application.applicationfunction.orthogonal-channel-runs
+  target: application.applicationfunction.orthogonal-channel-router-state
+  predicate: depends-on
+  layer: application
+  category: structural
+- source: application.applicationfunction.orthogonal-channel-runs
+  target: application.applicationfunction.orthogonal-port-plan
+  predicate: depends-on
+  layer: application
+  category: structural
+- source: application.applicationfunction.orthogonal-channel-runs
+  target: application.applicationservice.graph-layout-engine-service
+  predicate: realizes
+  layer: application
+  category: structural
+- source: application.applicationfunction.orthogonal-channel-runs
+  target: motivation.requirement.orthogonal-edge-ends-follow-one-port-rule
+  predicate: satisfies
+  layer: application
+  targetLayer: motivation
+  category: structural
+- source: application.applicationfunction.orthogonal-channel-stub-order
+  target: application.applicationfunction.orthogonal-channel-router-state
+  predicate: depends-on
+  layer: application
+  category: structural
+- source: application.applicationfunction.orthogonal-channel-stub-order
+  target: application.applicationservice.graph-layout-engine-service
+  predicate: realizes
+  layer: application
   category: structural
 - source: application.applicationfunction.orthogonal-drawn-grid-handback
   target: application.dataobject.node-position-map
@@ -1967,6 +2134,16 @@
   predicate: satisfies
   layer: application
   targetLayer: motivation
+  category: structural
+- source: application.applicationfunction.orthogonal-lattice-routing
+  target: application.applicationfunction.orthogonal-port-plan
+  predicate: depends-on
+  layer: application
+  category: structural
+- source: application.applicationfunction.orthogonal-lattice-routing
+  target: application.applicationservice.graph-layout-engine-service
+  predicate: realizes
+  layer: application
   category: structural
 - source: application.applicationfunction.orthogonal-layout-algorithm
   target: application.dataobject.node-position-map
@@ -2007,7 +2184,17 @@
   layer: application
   category: structural
 - source: application.applicationfunction.orthogonal-layout-algorithm
+  target: application.applicationfunction.orthogonal-lattice-routing
+  predicate: depends-on
+  layer: application
+  category: structural
+- source: application.applicationfunction.orthogonal-layout-algorithm
   target: application.applicationfunction.orthogonal-placement-refinement
+  predicate: depends-on
+  layer: application
+  category: structural
+- source: application.applicationfunction.orthogonal-layout-algorithm
+  target: application.applicationfunction.orthogonal-placement-stage
   predicate: depends-on
   layer: application
   category: structural
@@ -2076,6 +2263,16 @@
   predicate: satisfies
   layer: application
   targetLayer: motivation
+  category: structural
+- source: application.applicationfunction.orthogonal-placement-stage
+  target: application.applicationfunction.orthogonal-placement-refinement
+  predicate: depends-on
+  layer: application
+  category: structural
+- source: application.applicationfunction.orthogonal-placement-stage
+  target: application.applicationservice.graph-layout-engine-service
+  predicate: realizes
+  layer: application
   category: structural
 - source: application.applicationfunction.orthogonal-port-plan
   target: application.applicationservice.graph-layout-engine-service
@@ -5162,6 +5359,24 @@
   category: structural
 - source: testing.testcasesketch.camera-helpers-wrap-angle-and-nearest-yaw-turn-the-short-way
   target: application.applicationfunction.layer-stack-3d-projection
+  predicate: tests
+  layer: testing
+  targetLayer: application
+  category: structural
+- source: testing.testcasesketch.channel-room-of-630-grows-with-the-gap
+  target: application.applicationfunction.orthogonal-anchor-snap-stage
+  predicate: tests
+  layer: testing
+  targetLayer: application
+  category: structural
+- source: testing.testcasesketch.channel-room-of-630-holds-at-least-the-tracks-packed-channels-made-room-for-and-exactly-them-where-be396b4a
+  target: application.applicationfunction.orthogonal-anchor-snap-stage
+  predicate: tests
+  layer: testing
+  targetLayer: application
+  category: structural
+- source: testing.testcasesketch.channel-room-of-630-never-narrows-a-channel-below-the-lanes-a-cold-layout-gives-it-and-counts-whole-0b0df241
+  target: application.applicationfunction.orthogonal-anchor-snap-stage
   predicate: tests
   layer: testing
   targetLayer: application
@@ -11339,7 +11554,7 @@
   layer: testing
   targetLayer: application
   category: structural
-- source: testing.testcasesketch.route-channels-hub-buses-and-overflow-routes-563-leaves-ends-past-a-sides-ports-unrouted-and-routes-a38fbe01
+- source: testing.testcasesketch.route-channels-hub-buses-and-overflow-routes-563-draws-every-edge-into-a-hub-whose-sides-cannot-1613d1cb
   target: application.applicationfunction.orthogonal-channel-edge-routing
   predicate: tests
   layer: testing
@@ -11521,6 +11736,12 @@
   category: structural
 - source: testing.testcasesketch.row-pair-crossings-matches-the-pairwise-count-on-random-rows-shared-ends-included
   target: application.applicationfunction.orthogonal-layout-algorithm
+  predicate: tests
+  layer: testing
+  targetLayer: application
+  category: structural
+- source: testing.testcasesketch.row-pair-crossings-matches-the-pairwise-count-on-random-rows-shared-ends-included
+  target: application.applicationfunction.orthogonal-placement-stage
   predicate: tests
   layer: testing
   targetLayer: application

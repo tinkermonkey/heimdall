@@ -1,0 +1,163 @@
+{
+  "version": 1,
+  "changesetId": "changeset-1797372699259-t3i7ljh5g",
+  "changesetName": "extract-5417f50..b6fec14",
+  "gitHead": "b6fec140ddf9b4aad9c0f308db643a0651fe0efe",
+  "since": "5417f50",
+  "layers": null,
+  "writtenAt": "2026-12-15T22:11:39.743Z",
+  "staged": [
+    {
+      "id": "testing.testcasesketch.route-channels-hub-buses-and-overflow-routes-563-draws-every-edge-into-a-hub-whose-sides-cannot-1613d1cb",
+      "file": "src/utils/__tests__/orthogonalChannelRouter.test.ts",
+      "symbol": "routeChannels hub buses and overflow routes (#563) > draws every edge into a hub whose sides cannot hold its ends (planned stacked, no buses), never in both lists",
+      "name": "routeChannels hub buses and overflow routes (#563) > draws every edge into a hub whose sides cannot hold its ends (planned stacked, no buses), never in both lists",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.channel-room-of-630-grows-with-the-gap",
+      "file": "src/utils/__tests__/orthogonalSnap.test.ts",
+      "symbol": "channelRoomOf (#630) > grows with the gap",
+      "name": "channelRoomOf (#630) > grows with the gap",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.channel-room-of-630-holds-at-least-the-tracks-packed-channels-made-room-for-and-exactly-them-where-be396b4a",
+      "file": "src/utils/__tests__/orthogonalSnap.test.ts",
+      "symbol": "channelRoomOf (#630) > holds at least the tracks packedChannels made room for, and exactly them where the tracks set the width",
+      "name": "channelRoomOf (#630) > holds at least the tracks packedChannels made room for, and exactly them where the tracks set the width",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.channel-room-of-630-never-narrows-a-channel-below-the-lanes-a-cold-layout-gives-it-and-counts-whole-0b0df241",
+      "file": "src/utils/__tests__/orthogonalSnap.test.ts",
+      "symbol": "channelRoomOf (#630) > never narrows a channel below the lanes a cold layout gives it, and counts whole lanes in a narrower held one",
+      "name": "channelRoomOf (#630) > never narrows a channel below the lanes a cold layout gives it, and counts whole lanes in a narrower held one",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "application.applicationfunction.make-geometry",
+      "file": "src/utils/orthogonalChannelGeometry.ts",
+      "symbol": "makeGeometry",
+      "name": "makeGeometry",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "application.applicationfunction.assign-lines",
+      "file": "src/utils/orthogonalChannelLines.ts",
+      "symbol": "assignLines",
+      "name": "assignLines",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "application.applicationfunction.create-refiner",
+      "file": "src/utils/orthogonalChannelRefine.ts",
+      "symbol": "createRefiner",
+      "name": "createRefiner",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "application.applicationfunction.build-runs",
+      "file": "src/utils/orthogonalChannelRuns.ts",
+      "symbol": "buildRuns",
+      "name": "buildRuns",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "application.applicationfunction.route-edges",
+      "file": "src/utils/orthogonalChannelSearch.ts",
+      "symbol": "routeEdges",
+      "name": "routeEdges",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "application.applicationfunction.create-router-state",
+      "file": "src/utils/orthogonalChannelState.ts",
+      "symbol": "createRouterState",
+      "name": "createRouterState",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "application.applicationfunction.order-stubs",
+      "file": "src/utils/orthogonalChannelStubs.ts",
+      "symbol": "orderStubs",
+      "name": "orderStubs",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "application.applicationfunction.route-all",
+      "file": "src/utils/orthogonalLattice.ts",
+      "symbol": "routeAll",
+      "name": "routeAll",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "application.applicationfunction.place-components",
+      "file": "src/utils/orthogonalPlacement.ts",
+      "symbol": "placeComponents",
+      "name": "placeComponents",
+      "origin": {
+        "by": "agent"
+      }
+    }
+  ],
+  "updated": [],
+  "candidateDeletes": [
+    "testing.testcasesketch.route-channels-hub-buses-and-overflow-routes-563-leaves-ends-past-a-sides-ports-unrouted-and-routes-a38fbe01"
+  ],
+  "suggestedLinks": [
+    "application.applicationfunction.assign-lines::depends-on::application.applicationfunction.create-router-state",
+    "application.applicationfunction.build-runs::depends-on::application.applicationfunction.create-router-state",
+    "application.applicationfunction.build-runs::depends-on::application.applicationfunction.orthogonal-port-plan",
+    "application.applicationfunction.create-refiner::depends-on::application.applicationfunction.create-router-state",
+    "application.applicationfunction.create-refiner::depends-on::application.applicationfunction.orthogonal-port-plan",
+    "application.applicationfunction.create-router-state::depends-on::application.applicationfunction.orthogonal-port-plan",
+    "application.applicationfunction.make-geometry::depends-on::application.applicationfunction.create-router-state",
+    "application.applicationfunction.order-stubs::depends-on::application.applicationfunction.create-router-state",
+    "application.applicationfunction.orthogonal-anchor-snap-stage::depends-on::application.applicationfunction.orthogonal-port-plan",
+    "application.applicationfunction.orthogonal-channel-edge-routing::depends-on::application.applicationfunction.assign-lines",
+    "application.applicationfunction.orthogonal-channel-edge-routing::depends-on::application.applicationfunction.build-runs",
+    "application.applicationfunction.orthogonal-channel-edge-routing::depends-on::application.applicationfunction.create-refiner",
+    "application.applicationfunction.orthogonal-channel-edge-routing::depends-on::application.applicationfunction.create-router-state",
+    "application.applicationfunction.orthogonal-channel-edge-routing::depends-on::application.applicationfunction.make-geometry",
+    "application.applicationfunction.orthogonal-channel-edge-routing::depends-on::application.applicationfunction.order-stubs",
+    "application.applicationfunction.orthogonal-channel-edge-routing::depends-on::application.applicationfunction.route-edges",
+    "application.applicationfunction.orthogonal-layout-algorithm::depends-on::application.applicationfunction.place-components",
+    "application.applicationfunction.orthogonal-layout-algorithm::depends-on::application.applicationfunction.route-all",
+    "application.applicationfunction.place-components::accesses::data-model.schemadefinition.layout-node",
+    "application.applicationfunction.route-all::accesses::data-model.schemadefinition.layout-node",
+    "application.applicationfunction.route-all::depends-on::application.applicationfunction.orthogonal-port-plan",
+    "application.applicationfunction.route-edges::depends-on::application.applicationfunction.create-router-state",
+    "testing.testcasesketch.channel-room-of-630-grows-with-the-gap::tests::application.applicationfunction.orthogonal-anchor-snap-stage",
+    "testing.testcasesketch.channel-room-of-630-holds-at-least-the-tracks-packed-channels-made-room-for-and-exactly-them-where-be396b4a::tests::application.applicationfunction.orthogonal-anchor-snap-stage",
+    "testing.testcasesketch.channel-room-of-630-never-narrows-a-channel-below-the-lanes-a-cold-layout-gives-it-and-counts-whole-0b0df241::tests::application.applicationfunction.orthogonal-anchor-snap-stage",
+    "testing.testcasesketch.route-channels-hub-buses-and-overflow-routes-563-draws-every-edge-into-a-hub-whose-sides-cannot-1613d1cb::tests::application.applicationfunction.orthogonal-channel-edge-routing"
+  ],
+  "suggestedDeletes": [
+    "testing.testcasesketch.route-channels-hub-buses-and-overflow-routes-563-leaves-ends-past-a-sides-ports-unrouted-and-routes-a38fbe01"
+  ]
+}

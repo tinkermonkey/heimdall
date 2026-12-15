@@ -154,6 +154,18 @@ export function packedChannels(tracks: ArrayLike<number>, lanes: number, laneSpa
   return Array.from(tracks, t => (t > lanes ? Math.max(lanes * laneSpacing, t * packed) : Math.max(lanes, t) * laneSpacing))
 }
 
+/**
+ * The tracks a channel `gapPx` wide holds on a held grid: the inverse of `packedChannels` (#630). A channel at least
+ * `lanes` lanes wide holds as many tracks as fit at the packed spacing, at least `lanes`; a narrower one, as many
+ * whole lanes as fit (it never narrows below `lanes` lanes when the layout makes it, so this is only for a grid held
+ * narrower). So `channelRoomOf(packedChannels([t], lanes, s)[0], lanes, s) >= t`, and equals `t` where `t` tracks
+ * set the width (`t` x packed spacing at least `lanes` lanes).
+ */
+export function channelRoomOf(gapPx: number, lanes: number, laneSpacing: number): number {
+  const packed = Math.min(laneSpacing, portLineStep(laneSpacing))
+  return gapPx >= lanes * laneSpacing ? Math.max(lanes, Math.floor(gapPx / packed + 1e-9)) : Math.floor(gapPx / laneSpacing + 1e-9)
+}
+
 /** Nearest free cell to (c, r) by Manhattan distance, ties broken by `dist` (a contested pin: the cell nearest where it is pinned, #588), then column, then row. */
 export function nearestFreeCell(c: number, r: number, occupied: Map<string, number>, dist?: (c: number, r: number) => number): [number, number] {
   for (let d = 1; d < 10000; d++) {

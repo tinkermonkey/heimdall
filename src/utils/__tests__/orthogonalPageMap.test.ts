@@ -1,6 +1,7 @@
 import { describe, it, expect } from 'vitest'
 import { OrthogonalLayout, lastPlacement, type OrthogonalLayoutEdge } from '../orthogonalLayout'
 import { routeChannels, type ChannelRouteInput } from '../orthogonalChannelRouter'
+import { planPorts } from '../orthogonalPorts'
 import type { LayoutNode } from '../graphLayout'
 
 // How the orthogonal engine places a page map (#559): within each page tree, rows by page-tree depth
@@ -155,10 +156,16 @@ describe('navigation routes pay the normal crossing price (#559)', () => {
       if (a !== b) edgeEnds.push([a, b])
     }
     const ports = (half: number) => { const o: number[] = []; for (let x = -Math.floor((half - 3) / 8) * 8; x <= half - 3; x += 8) o.push(x); return o }
+    const col = Int32Array.from({ length: n }, (_, i) => i % k), row = Int32Array.from({ length: n }, (_, i) => Math.floor(i / k))
+    // One plan for both classes (the router takes its ends from it, #630): only the edges' class differs.
+    const plan = planPorts({
+      boxes: Array.from(col, (c, i) => ({ x: c * 222, y: row[i] * 114, hw: 69, hh: 15 })),
+      col, row, edgeEnds, slotClass: edgeEnds.map(() => 2), lanes: 4,
+    })
     return {
-      col: Int32Array.from({ length: n }, (_, i) => i % k), row: Int32Array.from({ length: n }, (_, i) => Math.floor(i / k)),
+      col, row,
       hw: Array(n).fill(69), hh: Array(n).fill(15), edgeEnds, order: edgeEnds.map((_, i) => i),
-      edgeClass: edgeEnds.map(() => cls), groups: edgeEnds.map(() => undefined),
+      edgeClass: edgeEnds.map(() => cls), groups: plan.groups, ports: plan.ports, gaps: plan.gaps,
       maxW: 138, maxH: 30, clearance: 10, laneSpacing: 16, lanes: 4, portX: ports(69), portY: ports(15),
       bendPenalty: 158, crossingPenalty: 474,
     }
