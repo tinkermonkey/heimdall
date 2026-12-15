@@ -4645,6 +4645,30 @@
   layer: testing
   targetLayer: application
   category: structural
+- source: testing.testcasesketch.anchor-snap-reading-pins-on-the-drawn-grid-606-pins-nearly-all-on-the-lattice-627-leaves-pins-all-1f02046c
+  target: motivation.requirement.orthogonal-pinned-re-layout-keeps-every-cell
+  predicate: satisfies
+  layer: testing
+  targetLayer: motivation
+  category: structural
+- source: testing.testcasesketch.anchor-snap-reading-pins-on-the-drawn-grid-606-pins-nearly-all-on-the-lattice-627-leaves-pins-all-1f02046c
+  target: application.applicationfunction.orthogonal-anchor-snap-stage
+  predicate: tests
+  layer: testing
+  targetLayer: application
+  category: structural
+- source: testing.testcasesketch.anchor-snap-reading-pins-on-the-drawn-grid-606-pins-nearly-all-on-the-lattice-627-reads-a-still-re-8086fe59
+  target: motivation.requirement.orthogonal-pinned-re-layout-keeps-every-cell
+  predicate: satisfies
+  layer: testing
+  targetLayer: motivation
+  category: structural
+- source: testing.testcasesketch.anchor-snap-reading-pins-on-the-drawn-grid-606-pins-nearly-all-on-the-lattice-627-reads-a-still-re-8086fe59
+  target: application.applicationfunction.orthogonal-anchor-snap-stage
+  predicate: tests
+  layer: testing
+  targetLayer: application
+  category: structural
 - source: testing.testcasesketch.anchor-snap-reading-pins-on-the-drawn-grid-606-reads-a-node-alone-in-its-row-and-column-on-the-e6b83ad1
   target: motivation.requirement.orthogonal-pinned-re-layout-keeps-every-cell
   predicate: satisfies

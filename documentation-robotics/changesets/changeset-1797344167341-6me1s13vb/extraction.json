@@ -1,0 +1,33 @@
+{
+  "version": 1,
+  "changesetId": "changeset-1797344167341-6me1s13vb",
+  "changesetName": "extract-51738a3..ef94eb5",
+  "gitHead": "ef94eb5c1d1b8eb264e19bc78d65bb0769932b02",
+  "since": "51738a3",
+  "layers": null,
+  "writtenAt": "2026-12-15T14:16:07.933Z",
+  "staged": [
+    {
+      "id": "testing.testcasesketch.anchor-snap-reading-pins-on-the-drawn-grid-606-pins-nearly-all-on-the-lattice-627-leaves-pins-all-1f02046c",
+      "file": "src/utils/__tests__/orthogonalSnap.test.ts",
+      "symbol": "AnchorSnap reading pins on the drawn grid (#606) > pins nearly all on the lattice (#627) > leaves pins all on lattice lines, and a drag off the drawn grid, to the lattice",
+      "name": "AnchorSnap reading pins on the drawn grid (#606) > pins nearly all on the lattice (#627) > leaves pins all on lattice lines, and a drag off the drawn grid, to the lattice",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.anchor-snap-reading-pins-on-the-drawn-grid-606-pins-nearly-all-on-the-lattice-627-reads-a-still-re-8086fe59",
+      "file": "src/utils/__tests__/orthogonalSnap.test.ts",
+      "symbol": "AnchorSnap reading pins on the drawn grid (#606) > pins nearly all on the lattice (#627) > reads a still re-run on the drawn grid, not the lattice",
+      "name": "AnchorSnap reading pins on the drawn grid (#606) > pins nearly all on the lattice (#627) > reads a still re-run on the drawn grid, not the lattice",
+      "origin": {
+        "by": "agent"
+      }
+    }
+  ],
+  "updated": [],
+  "candidateDeletes": [],
+  "suggestedLinks": [],
+  "suggestedDeletes": []
+}

@@ -1,0 +1,14 @@
+id: changeset-1797344167341-6me1s13vb
+name: extract-51738a3..ef94eb5
+description: "As-built record of heimdall #627's fix on PR #629 (9d83bae, ef94eb5), verifying plan read-drawn-grid-for-pins-the-lattice-nearly-fits-627. Never landed."
+created: 2026-12-15T14:16:07.357Z
+modified: 2026-12-15T14:38:24.062Z
+status: recorded
+baseSnapshot: v2:sha256:13fa5488060a757c33eb91848b1714c1e2da7919ba57c922a4c2242d32d215ca
+origin:
+  kind: extract
+purpose: verification
+verifies: changeset-1797344098478-uuz5y4odo
+scope:
+  since: 51738a3
+  codeCommit: ef94eb5c1d1b8eb264e19bc78d65bb0769932b02

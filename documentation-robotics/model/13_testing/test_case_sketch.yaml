@@ -33858,3 +33858,41 @@ testing.testcasesketch.route-channels-with-a-port-plan-587-draws-every-edge-when
     created_at: 2026-12-15T04:48:08.856Z
     updated_at: 2026-12-15T04:48:08.856Z
     version: 1
+testing.testcasesketch.anchor-snap-reading-pins-on-the-drawn-grid-606-pins-nearly-all-on-the-lattice-627-reads-a-still-re-8086fe59:
+  id: 101e05f4-6e4f-4f87-8cb8-6a87614915f5
+  path: testing.testcasesketch.anchor-snap-reading-pins-on-the-drawn-grid-606-pins-nearly-all-on-the-lattice-627-reads-a-still-re-8086fe59
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: AnchorSnap reading pins on the drawn grid (#606) > pins nearly all on the lattice (#627) > reads a still re-run on the drawn grid, not the lattice
+  description: "Twelve pins on a 200 x 100 lattice and one at x=850, all on a drawn grid with that column: without the drawn grid they read 'lattice'; with it they read 'drawn' and the grid keeps x=850. Fails before the #627 fix."
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: src/utils/__tests__/orthogonalSnap.test.ts
+        symbol: AnchorSnap reading pins on the drawn grid (#606) > pins nearly all on the lattice (#627) > reads a still re-run on the drawn grid, not the lattice
+  metadata:
+    created_at: 2026-12-15T14:15:15.390Z
+    updated_at: 2026-12-15T14:15:15.390Z
+    version: 1
+testing.testcasesketch.anchor-snap-reading-pins-on-the-drawn-grid-606-pins-nearly-all-on-the-lattice-627-leaves-pins-all-1f02046c:
+  id: aaed6cb7-adf7-4ae0-90ce-beccce45191f
+  path: testing.testcasesketch.anchor-snap-reading-pins-on-the-drawn-grid-606-pins-nearly-all-on-the-lattice-627-leaves-pins-all-1f02046c
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: AnchorSnap reading pins on the drawn grid (#606) > pins nearly all on the lattice (#627) > leaves pins all on lattice lines, and a drag off the drawn grid, to the lattice
+  description: Pins all on the lattice's lines stay 'lattice' even with a drawn grid that fits them; a drag that moves a pin off the drawn grid stays 'lattice' too.
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: src/utils/__tests__/orthogonalSnap.test.ts
+        symbol: AnchorSnap reading pins on the drawn grid (#606) > pins nearly all on the lattice (#627) > leaves pins all on lattice lines, and a drag off the drawn grid, to the lattice
+  metadata:
+    created_at: 2026-12-15T14:15:15.390Z
+    updated_at: 2026-12-15T14:15:15.390Z
+    version: 1
