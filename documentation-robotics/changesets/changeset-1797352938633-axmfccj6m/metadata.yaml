@@ -1,0 +1,26 @@
+id: changeset-1797352938633-axmfccj6m
+name: page-map-routing-559
+description: |-
+  Make the orthogonal engine's page maps pass the ux page-map survey (heimdall #559): bends per edge, crossings and grid anchors at Stage 1 (storefront-sitemap, docs-app-pages, heimdall-test-page) and Stage 3 (sitemap-150, sitemap-500), with no check or threshold loosened.
+
+  The base drawing layers a page map by BFS over every edge, so a navigation route pulls a page to another tier, with its views and children; the page tree is placed by a priority column pass that leaves parents off their children; routes pay double crossing cost, so they detour; and a view after the first in its fan costs two bends. This change places page maps by the page tree alone, with the trees packed onto shelves, routes navigation at the normal cost, and on maps the lattice router takes lets the grid refinement place views beside or below their page.
+
+  Austin's rulings, 2026-12-15, recorded on #559: "B, amend vision and test" (views beside or below on maps up to 150 edges; larger maps keep their fans); large maps "shelves + follow-up" and small maps "keep B"; then "Ship, follow-up": docs-app (1.24 bends per edge, 11 crossings) and sitemap-500 (1.62) ship over their bars, and heimdall #636 takes both.
+
+  **In scope:**
+  - `application.applicationfunction.orthogonal-layout-algorithm`: page maps placed by the page tree (`pageMapCells`): rows by depth within each tree, each page above its last child page, trees on shelves, lone pages in a block after them; navigation routes at the normal crossing cost.
+  - `application.applicationfunction.orthogonal-channel-edge-routing`: no extra crossing price for route-class edges.
+  - `application.applicationfunction.orthogonal-placement-refinement`: page maps' view fans refined too (at most 150 edges); on page maps the guard keeps a candidate that breaks fewer bars within the max-bends and crossings bars.
+  - `motivation.requirement.orthogonal-page-maps-meet-the-survey-bars` (new), for milestone 0.25.0.
+  - Test sketches for the depth layering, the right-aligned tree, shelves, the lone-page block, the route crossing price, views refined beside or below, and the survey bars; `navMapAcceptance.test.ts`'s view assertion amended to "beside or below its page".
+
+  **Done when:**
+  - Stage 1 passes on storefront and test-page; Stage 3 sitemap-150 passes bends per edge and grid anchors; docs-app and sitemap-500 are recorded over their bars by Austin's ruling, with #636 as their follow-up.
+  - `navMapAcceptance.test.ts` structural properties hold, as amended.
+  - Every other orthogonal fixture is no worse on hard checks and the pinned bars hold.
+created: 2026-12-15T16:42:18.645Z
+status: staged
+baseSnapshot: v2:sha256:122c08e3996e3cc139d8c85d209b40d804baa46a4d5731ce48039a12ea974140
+origin:
+  kind: plan
+purpose: plan
