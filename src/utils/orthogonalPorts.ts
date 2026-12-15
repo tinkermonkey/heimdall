@@ -121,6 +121,11 @@ export interface PortPlan {
   turned: number
   /** Units placed on a line another unit of their side already holds: a node too full for its ends. */
   stacked: number
+  /**
+   * Per edge: a detour's gap (step 1), between rows (`row`, `at` a row index + 0.5) or columns; undefined
+   * for an edge that is not a detour or kept the Z it had when no gap qualified.
+   */
+  gaps: Array<{ row: boolean; at: number } | undefined>
 }
 
 type Shape = 'straight' | 'L' | 'U' | 'Z'
@@ -629,5 +634,5 @@ export function planPorts(input: PortPlanInput): PortPlan {
     if (!e || !sd) return null
     return [{ side: sd[0], offset: offsetOf.get(ei * 2 + 1) ?? 0 }, { side: sd[1], offset: offsetOf.get(ei * 2) ?? 0 }]
   })
-  return { ports, groups, hubOf, turned, stacked }
+  return { ports, groups, hubOf, turned, stacked, gaps: gapOf }
 }

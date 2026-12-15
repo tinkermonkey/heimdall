@@ -55,6 +55,12 @@ export interface ChannelRouteInput {
    * neither the sweep nor `refine()` moves them. Without, each end takes a free side and line (as before #587).
    */
   ports?: ReadonlyArray<readonly [PlannedEnd, PlannedEnd] | null>
+  /**
+   * A planned detour's gap per edge (`PortPlan.gaps`): between rows (`row`, `at` a row index + 0.5) or
+   * columns. The route runs along it: a move along that axis in any other gap or row costs `GAP_STRAY`
+   * bends a tile, so the U or Z the plan chose is the one drawn where the gap is open.
+   */
+  gaps?: ReadonlyArray<{ row: boolean; at: number } | undefined>
   /** Route edges that find no path within capacity over it (`overflow`) instead of leaving them failed. */
   overflow?: boolean
   /**
@@ -136,6 +142,8 @@ const DY = [0, 1, 0, -1]
 // current busiest (with one uniform pitch, which that widened; #444 keeps the pricing): a free neighboring channel is preferred, a bend is not
 // traded for it. 0.5 measured best of 0 / 0.5 / 1 on the Stage 1/2 and Stage 3 fixtures.
 const CONGESTION = 0.5
+// A planned detour's run along any gap or row but its own costs this many bends a tile.
+const GAP_STRAY = 1
 // Past a held channel's room a track pushes a pin (#596): congestion there costs this many times more.
 const HELD_ROOM = 16
 // Refinement tries at most this many lines on each side of a run's current one.
@@ -417,6 +425,9 @@ export function routeChannels(inp: ChannelRouteInput): ChannelRouting {
       return false
     }
     const crossPen = inp.edgeClass[ei] === 2 ? 2 * inp.crossingPenalty : inp.crossingPenalty
+    // A planned detour's gap, as a tile row (along rows) or column; -1 for none. A bus member follows its bus.
+    const gp = pp && g === undefined ? inp.gaps?.[ei] : undefined
+    const gapTile = gp ? (gp.row ? 2 * (gp.at + 0.5 - minRow) : 2 * (gp.at + 0.5 - minCol)) : -1
     const ttx = tT % TX, tty = (tT / TX) | 0
     const h = (t: number) => Math.abs(cx[t % TX] - cx[ttx]) + Math.abs(cy[(t / TX) | 0] - cy[tty])
     stamp++
@@ -457,6 +468,7 @@ export function routeChannels(inp: ChannelRouteInput): ChannelRouting {
         if (turn && v !== sT && !(stub && v === stub.dstAdj && nd === stub.entry) && !room(v, horizontal, g)) { if (!relaxed) continue; over++ }
         let cost = horizontal ? Math.abs(cx[nx] - cx[tx]) : Math.abs(cy[ny] - cy[ty])
         cost += over * OVERUSE * inp.bendPenalty
+        if (gapTile >= 0 && horizontal === gp!.row && (gp!.row ? ny : nx) !== gapTile) cost += GAP_STRAY * inp.bendPenalty
         // Crossings: passing straight through a tile crosses every route that passes straight
         // through it the other way. Routes that turn in it cross or not by line order, which the
         // assignment below decides (pricing them here measured worse: more detours and bends).
