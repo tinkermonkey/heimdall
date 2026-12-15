@@ -1,6 +1,7 @@
 import { describe, it, expect } from 'vitest'
 import { OrthogonalLayout, orthogonalLayout, type OrthogonalLayoutEdge, type OrthogonalLayoutResult } from '../orthogonalLayout'
-import { AnchorSnap, gridAxis, tableAxis } from '../orthogonalSnap'
+import { portLineStep } from '../orthogonalPorts'
+import { AnchorSnap, channelRoomOf, gridAxis, packedChannels, tableAxis } from '../orthogonalSnap'
 import type { LayoutNode } from '../graphLayout'
 import dataModelLabelled from './fixtures/still-rerun-data-model-cross-labelled.json'
 import miserablesNarrow from './fixtures/still-rerun-miserables-narrow.json'
@@ -382,5 +383,41 @@ describe('AnchorSnap reading pins on the drawn grid (#606)', () => {
     expect(decide(pins(), { x: [0, 400, 200, 600], y: [0, 100, 200] }).anchorGrid).not.toBe('drawn')
     expect(decide(pins(), { x: [0, 200, NaN, 600], y: [0, 100, 200] }).anchorGrid).not.toBe('drawn')
     expect(decide(pins(), drawn, 'own').anchorGrid).not.toBe('drawn')
+  })
+})
+
+describe('channelRoomOf (#630)', () => {
+  const spacings = [8, 12, 16, 24]
+  const lanes = 4
+
+  it('holds at least the tracks packedChannels made room for, and exactly them where the tracks set the width', () => {
+    for (const s of spacings) {
+      for (let t = 0; t <= 40; t++) {
+        const room = channelRoomOf(packedChannels([t], lanes, s)[0], lanes, s)
+        expect(room).toBeGreaterThanOrEqual(t)
+        // Where the tracks set the width, the room is exactly them.
+        if (t > lanes && t * Math.min(s, portLineStep(s)) >= lanes * s) expect(room).toBe(t)
+      }
+    }
+  })
+
+  it('never narrows a channel below the lanes a cold layout gives it, and counts whole lanes in a narrower held one', () => {
+    for (const s of spacings) {
+      expect(channelRoomOf(packedChannels([0], lanes, s)[0], lanes, s)).toBeGreaterThanOrEqual(lanes)
+      expect(channelRoomOf(2 * s, lanes, s)).toBe(2)
+      expect(channelRoomOf(2 * s - 0.5, lanes, s)).toBe(1)
+      expect(channelRoomOf(0, lanes, s)).toBe(0)
+    }
+  })
+
+  it('grows with the gap', () => {
+    for (const s of spacings) {
+      let last = -1
+      for (let g = 0; g <= 40 * s; g += 1) {
+        const room = channelRoomOf(g, lanes, s)
+        expect(room).toBeGreaterThanOrEqual(last)
+        last = room
+      }
+    }
   })
 })

@@ -3,9 +3,9 @@ import type { Point } from './graph'
 import { buildStructuralForest } from './graphHierarchy'
 import { routeChannels, type ChannelRouting } from './orthogonalChannelRouter'
 import { busLeads } from './orthogonalBus'
-import { planPorts, portLineStep, type PortPlan } from './orthogonalPorts'
+import { planAndRoute, planPorts, portLineStep, type PortPlan } from './orthogonalPorts'
 import { refineGrid, stressSeed, drawingStats, crossingBar, MAX_BENDS_BAR, WORK_LIMIT } from './orthogonalRefine'
-import { AnchorSnap, gridAxis, packedChannels, placeSketch, tableAxis, uniformAxis, uniformPitch, type AnchorGridKind, type Axis } from './orthogonalSnap'
+import { AnchorSnap, channelRoomOf, gridAxis, packedChannels, placeSketch, tableAxis, uniformAxis, uniformPitch, type AnchorGridKind, type Axis } from './orthogonalSnap'
 
 /**
  * Orthogonal layout — phase-1 engine described in
@@ -143,6 +143,12 @@ export interface OrthogonalLayoutStats {
    * instead (#587): the port rule's exceptions. 0 is the goal; the channel router does not report it.
    */
   portExceptions?: number
+  /**
+   * Channel router only (#630, surfaced from `ChannelRouting.portClashes`): pairs of stubs the router could not keep
+   * apart on one planned line (two facing sides the plan left on one line), each drawn as an overflow route. 0 is the
+   * goal; the lattice router does not report it.
+   */
+  portClashes?: number
   /**
    * Edge ends the port plan put on a line another end of their side already holds, because the node was
    * too full for them even after turning ends round its corners and busing (#625; `PortPlan.stacked`,
@@ -378,23 +384,16 @@ function runOrthogonalLayout(
     boxes: sorted.map((nd, i) => ({ x: center[i].x, y: center[i].y, hw: nd.width / 2, hh: nd.height / 2 })),
     col: c, row: r, edgeEnds, slotClass, groups: g, buses: options.hubBuses !== false, lanes, busEnds,
   })
+  // An edge the router cannot reach from its planned ports: the plan is made again with its sides bused, as a
+  // full side's are (#590, "bus rather than cross a node"), and kept when fewer edges leave it (planAndRoute).
   const latticeRoute = (center: Point[], c: Int32Array, r: Int32Array, origin: Point, g: Array<number | undefined>, ro: RouterOptions): LatticeRouted => {
-    let plan = portPlan(c, r, center, g)
-    let lr = routeAll(sorted, center, edgeEnds, c, r, cw, ch, origin, edgeClass, plan.groups, { ...ro, hubOf: plan.hubOf, ports: plan })
-    // An edge the router cannot reach from its planned ports: the plan is made again with its sides bused,
-    // as a full side's are (#590, "bus rather than cross a node"), and kept when fewer edges leave it.
-    const busEnds = new Set<number>()
-    for (let round = 0; round < 2 && options.hubBuses !== false && lr.unreached.length; round++) {
-      const before = busEnds.size
-      for (const ei of lr.unreached) { busEnds.add(ei * 2); busEnds.add(ei * 2 + 1) }
-      if (busEnds.size === before) break
-      const plan2 = portPlan(c, r, center, g, busEnds)
-      // No side had two such ends to bus: the plan is the same, and so would its routing be.
-      if (plan2.groups.every((x, i) => x === plan.groups[i])) break
-      const lr2 = routeAll(sorted, center, edgeEnds, c, r, cw, ch, origin, edgeClass, plan2.groups, { ...ro, hubOf: plan2.hubOf, ports: plan2 })
-      if (lr2.fallbacks + lr2.exceptions >= lr.fallbacks + lr.exceptions) break
-      plan = plan2; lr = lr2
-    }
+    const { plan, routed: lr } = planAndRoute({
+      plan: busEnds => portPlan(c, r, center, g, busEnds),
+      route: p => routeAll(sorted, center, edgeEnds, c, r, cw, ch, origin, edgeClass, p.groups, { ...ro, hubOf: p.hubOf, ports: p }),
+      unreached: lr => lr.unreached,
+      cost: lr => lr.fallbacks + lr.exceptions,
+      enabled: options.hubBuses !== false,
+    })
     return { ...lr, groups: plan.groups, hubOf: plan.hubOf, stacked: plan.stacked }
   }
 
@@ -512,7 +511,7 @@ function runOrthogonalLayout(
       .map(x => x.i)
   const channelRoute = (c: Int32Array, r: Int32Array, plan: PortPlan, channelRoom?: (vertical: boolean, cell: number) => number): ChannelRouting => routeChannels({
     col: c, row: r, hw: sorted.map(nd => nd.width / 2), hh: sorted.map(nd => nd.height / 2),
-    edgeEnds, order: routeOrder(c, r, plan.groups), edgeClass, groups: plan.groups, hubOf: plan.hubOf, ports: plan.ports, gaps: plan.gaps, overflow: true, refine: false, maxW, maxH, clearance, laneSpacing, lanes,
+    edgeEnds, order: routeOrder(c, r, plan.groups), edgeClass, groups: plan.groups, ports: plan.ports, gaps: plan.gaps, overflow: true, refine: false, maxW, maxH, clearance, laneSpacing, lanes,
     portX: portOffsets(maxW / 2, PORT_PITCH, Infinity), portY: portOffsets(maxH / 2, PORT_PITCH, Infinity),
     bendPenalty, crossingPenalty, channelRoom,
   })
@@ -552,22 +551,14 @@ function runOrthogonalLayout(
   // the plan is made again with the sides holding their ends bused (busEnds, as on the lattice: #590, "bus rather
   // than cross a node"), and kept when fewer edges overflow. Only the routing kept has its lines refined.
   const unrouted = (rt: ChannelRouting) => rt.failed.length + rt.overflow.length
-  // The last routing, by its cells and groups: pinned input routes the cold layout's cells twice (coldGrid,
-  // then the layout on that grid), and the second is the first's result.
+  // One routing cache (#630): the plain routing of the last cells and groups (`lastFree`, below). Pinned input routes the
+  // cold layout's cells twice (coldGrid, then the layout on that grid), and the second is the first's result.
   type ChannelRun = { routing: ChannelRouting; groups: Array<number | undefined>; hubOf: ReadonlyMap<number, number>; stacked: number }
   type Room = (vertical: boolean, cell: number) => number
-  let lastChannel: { c: Int32Array; r: Int32Array; g: Array<number | undefined>; room?: Room; run: ChannelRun } | null = null
   const sameList = (a: ArrayLike<unknown>, b: ArrayLike<unknown>) => {
     if (a.length !== b.length) return false
     for (let i = 0; i < a.length; i++) if (a[i] !== b[i]) return false
     return true
-  }
-  const channelRouting = (c: Int32Array, r: Int32Array, g: Array<number | undefined>, room?: Room): ChannelRun => {
-    const last = lastChannel
-    if (last && last.room === room && sameList(last.c, c) && sameList(last.r, r) && sameList(last.g, g)) return last.run
-    const run = channelRoutingOf(c, r, g, room)
-    lastChannel = { c: c.slice(), r: r.slice(), g: g.slice(), room, run }
-    return run
   }
   // The tracks each channel of a held grid holds before it pushes a pin (#596), from the snap axes: the gap
   // between two cells' places less their nodes and clearance, packed as `packedChannels` packs it.
@@ -581,13 +572,11 @@ function runOrthogonalLayout(
       return at
     }
     const halfX = halfAt(true), halfY = halfAt(false)
-    const packed = Math.min(laneSpacing, portLineStep(laneSpacing))
     return (vertical, cell) => {
       const half = vertical ? halfX : halfY, axis = vertical ? sx : sy
       const a = half.get(cell - 1), b = half.get(cell)
       if (a === undefined || b === undefined) return Infinity
-      const gap = axis.pos(cell) - axis.pos(cell - 1) - a - b - 2 * clearance
-      return gap >= lanes * laneSpacing ? Math.max(lanes, Math.floor(gap / packed + 1e-9)) : Math.floor(gap / laneSpacing + 1e-9)
+      return channelRoomOf(axis.pos(cell) - axis.pos(cell - 1) - a - b - 2 * clearance, lanes, laneSpacing)
     }
   }
   // Tracks a routing puts in the held grid's channels past their room: each one pushes a pin.
@@ -624,19 +613,13 @@ function runOrthogonalLayout(
   const channelRoutingIn = (c: Int32Array, r: Int32Array, g: Array<number | undefined>, room?: Room): ChannelRun => {
     // The plan reads cells (order, shapes) and sizes; the base pitch stands in for the grid the routing draws.
     const center = sorted.map((_, i) => ({ x: c[i] * cw, y: r[i] * ch }))
-    let plan = portPlan(c, r, center, g)
-    let routing = channelRoute(c, r, plan, room)
-    const busEnds = new Set<number>()
-    for (let round = 0; round < 2 && options.hubBuses !== false && unrouted(routing) > 0; round++) {
-      const before = busEnds.size
-      for (const ei of [...routing.overflow, ...routing.failed]) { busEnds.add(ei * 2); busEnds.add(ei * 2 + 1) }
-      if (busEnds.size === before) break
-      const plan2 = portPlan(c, r, center, g, busEnds)
-      if (plan2.groups.every((x, i) => x === plan.groups[i])) break
-      const again = channelRoute(c, r, plan2, room)
-      if (unrouted(again) >= unrouted(routing)) break
-      plan = plan2; routing = again
-    }
+    const { plan, routed: routing } = planAndRoute({
+      plan: busEnds => portPlan(c, r, center, g, busEnds),
+      route: p => channelRoute(c, r, p, room),
+      unreached: rt => [...rt.overflow, ...rt.failed],
+      cost: unrouted,
+      enabled: options.hubBuses !== false,
+    })
     return { routing, groups: plan.groups, hubOf: plan.hubOf, stacked: plan.stacked }
   }
   // The grid the cold placement draws on when the channel router takes it, as snap axes: input that
@@ -647,7 +630,7 @@ function runOrthogonalLayout(
     if (share?.axes) { coldPlacement(); coldAxes = share.axes; return coldAxes }
     const cp = coldPlacement()
     const g = treeBusGroups(cp.col, cp.row)
-    const { routing } = channelRouting(cp.col, cp.row, g)
+    const { routing } = channelRoutingOf(cp.col, cp.row, g)
     const grid = rectGrid(routing, cp.col, cp.row, null, null)
     coldAxes = { x: tableAxis(grid.minCol, grid.x.at, cw), y: tableAxis(grid.minRow, grid.y.at, ch), tracksV: routing.tracksV, tracksH: routing.tracksH }
     if (share) share.axes = coldAxes
@@ -681,7 +664,7 @@ function runOrthogonalLayout(
   let anchorGrid: AnchorGridKind | undefined = decision.anchorGrid
   let rectSnap = false
   if (decision.grid) { sx = decision.grid.x; sy = decision.grid.y; rectSnap = true }
-  type Routed = { pitch: { w: number; h: number }; origin: Point; positions: Map<string, Point>; points: Point[][]; fallbacks: number; exceptions?: number; offPlan?: number; router: 'lattice' | 'channel'; groups?: Array<number | undefined> | null; hubOf?: ReadonlyMap<number, number> | null; lines?: { x: number[]; y: number[] }; stacked: number }
+  type Routed = { pitch: { w: number; h: number }; origin: Point; positions: Map<string, Point>; points: Point[][]; fallbacks: number; exceptions?: number; offPlan?: number; portClashes?: number; router: 'lattice' | 'channel'; groups?: Array<number | undefined> | null; hubOf?: ReadonlyMap<number, number> | null; lines?: { x: number[]; y: number[] }; stacked: number }
   let result: Routed | null = null
   let held = firstPin
   // Snap rounds. Anchored input on a rectilinear grid (decided above) is drawn on the cells it snaps
@@ -774,7 +757,7 @@ function runOrthogonalLayout(
     const rect = !anchored || rectSnap || latticeInput
     // A pin held on the grid it sits on: the routes keep to the room that grid's channels have (#596).
     const room = rect && anchored && held >= 0 ? heldRoom(col, row, sx, sy) : undefined
-    const { routing, groups: channelGroups, hubOf: channelHubOf, stacked: channelStacked } = channelRouting(col, row, groups, room)
+    const { routing, groups: channelGroups, hubOf: channelHubOf, stacked: channelStacked } = channelRoutingOf(col, row, groups, room)
     const pw = Math.max(sx.pitch ?? cw, maxW + 2 * clearance + Math.max(lanes, routing.tracksV) * laneSpacing)
     const ph = Math.max(sy.pitch ?? ch, maxH + 2 * clearance + Math.max(lanes, routing.tracksH) * laneSpacing)
     const grid = rect
@@ -795,7 +778,7 @@ function runOrthogonalLayout(
     // Dropped edges (self-loops, unknown endpoints) get a degenerate but finite two-point route.
     edgeEnds.forEach((e, i) => { if (!e) points[i] = [{ x: 0, y: 0 }, { x: 0, y: 0 }] })
     const lines = { x: grid.x.at.map(v => v + o2.x), y: grid.y.at.map(v => v + o2.y) }
-    const channel: Routed = { pitch: { w: cw, h: ch }, origin: o2, positions, points, fallbacks: unrouted(routing), router: 'channel', lines, groups: channelGroups, hubOf: channelHubOf, stacked: channelStacked }
+    const channel: Routed = { pitch: { w: cw, h: ch }, origin: o2, positions, points, fallbacks: unrouted(routing), portClashes: routing.portClashes, router: 'channel', lines, groups: channelGroups, hubOf: channelHubOf, stacked: channelStacked }
     const lat = lattice ?? latticeTried
     if (!lat) result = channel
     else if (lat.fallbacks + (lat.exceptions ?? 0) === 0) result = keepChannel(drawingBends(lat.points, edgeEnds), drawingBends(channel.points, edgeEnds), channel.fallbacks) ? channel : lat
@@ -870,7 +853,7 @@ function runOrthogonalLayout(
       components: components + (isolates ? 1 : 0), rows, cols,
       fallbackRoutes: routes.fallbacks, droppedEdges: dropped, stackedEnds: result.stacked,
       sketch, pinnedNodes: pinned.filter(Boolean).length, busEdges: groups.filter(g => g !== undefined).length, router: result.router,
-      ...(result.router === 'lattice' ? { portExceptions: (result.exceptions ?? 0) + (result.offPlan ?? 0) } : {}),
+      ...(result.router === 'lattice' ? { portExceptions: (result.exceptions ?? 0) + (result.offPlan ?? 0) } : { portClashes: result.portClashes ?? 0 }),
       ...(anchorGrid && (firstPin >= 0 || sketch) ? { anchorGrid } : {}), ...(held >= 0 ? { heldPin: sorted[held].id } : {}),
     },
   }

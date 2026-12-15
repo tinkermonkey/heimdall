@@ -1,4 +1,5 @@
 import type { Point } from './graph'
+import { comparePortLeads, type PortLead } from './orthogonalPorts'
 
 /**
  * Orthogonal edge routing over a cell grid in two stages: a path search that decides which
@@ -26,12 +27,12 @@ import type { Point } from './graph'
  * so that a run whose ends turn toward the low side sits on the low side of the runs it overlaps
  * (fewer crossings, nested fans), and each overlap cluster is centred on the channel's middle.
  *
- * With a port plan (`ports`, orthogonalPorts.ts; #587) every end's side, and the set of lines its side's
- * ends hold, are decided before routing: a route leaves its source by the planned side and enters its target
+ * Every end's side, and the set of lines its side's ends hold, are decided before routing, by the port plan
+ * (`ports`, orthogonalPorts.ts; #587): a route leaves its source by the planned side and enters its target
  * by its planned side, and its first and last runs lie on lines of their side's planned set, pinned before
  * the line sweep. Which of a side's ends holds which of those lines is the router's: dealt in the order the
  * paths turn before the sweep, and dealt again by the final tracks in `refine()`, kept only when crossings
- * do not rise (the rule's step 4, read from the drawn paths). No end leaves its side's planned lines. A planned stub keeps its lines in its tile (`reserved`), a straight run keeps off another
+ * do not rise (the rule's step 4, `comparePortLeads`, read from the drawn paths). No end leaves its side's planned lines. A planned stub keeps its lines in its tile (`reserved`), a straight run keeps off another
  * edge's stub line, and two facing stubs on one line are put in order by the tracks their turns take.
  * A planned detour runs along the gap the plan chose (`gaps`). A route over capacity
  * may overuse a through line but never takes a port; a path with no free line shares one, as overflow.
@@ -51,22 +52,17 @@ export interface ChannelRouteInput {
   order: number[]
   /** 0 = structural, 1 = relational, 2 = navigation route. Every class pays the same crossing price (#559). */
   edgeClass: number[]
-  /** Bus group per edge: members may share lines with each other. */
+  /** Bus group per edge: members may share lines with each other (the plan's, `PortPlan.groups`). */
   groups: Array<number | undefined>
-  /**
-   * Group id -> the node whose port its members share (a hub bus, orthogonalBus.ts). A group not
-   * listed is a tree bus: its members share their source's port (the parent's).
-   */
-  hubOf?: ReadonlyMap<number, number>
   /**
    * Planned ports per edge (`planPorts`, orthogonalPorts.ts; #587): [source, target], each a side (0 right,
    * 1 bottom, 2 left, 3 top) and an offset from the side's middle on one of `portX` (top, bottom) or `portY`
-   * (left, right). With ports a route leaves its source cell by the source's side and enters its target cell
-   * by the target's; its first and last runs lie on lines of their side's planned set, fixed before the line
-   * sweep. The router deals a side's lines among its ends (by the paths' turns, then by the final tracks in
-   * `refine()`), so an end may take another planned line of its side, never one off it. Without, each end takes a free side and line (as before #587).
+   * (left, right); null for an edge not drawn. A route leaves its source cell by the source's side and enters
+   * its target cell by the target's; its first and last runs lie on lines of their side's planned set, fixed
+   * before the line sweep. The router deals a side's lines among its ends (by the paths' turns, then by the
+   * final tracks in `refine()`), so an end may take another planned line of its side, never one off it.
    */
-  ports?: ReadonlyArray<readonly [PlannedEnd, PlannedEnd] | null>
+  ports: ReadonlyArray<readonly [PlannedEnd, PlannedEnd] | null>
   /**
    * A planned detour's gap per edge (`PortPlan.gaps`): between rows (`row`, `at` a row index + 0.5) or
    * columns. The route runs along it: a move along that axis in any other gap or row costs `GAP_STRAY`
@@ -238,7 +234,6 @@ export function routeChannels(inp: ChannelRouteInput): ChannelRouting {
   }
   const sideCap = new Int32Array(n * 4)
   for (let i = 0; i < n; i++) for (let d = 0; d < 4; d++) sideCap[i * 4 + d] = sideLines(i, d).length
-  const sideUse = new Int32Array(n * 4)
 
   // Tile sizes for path cost: cells span the largest node plus clearance, channels `lanes` tracks.
   const cellW = inp.maxW + 2 * inp.clearance, cellH = inp.maxH + 2 * inp.clearance
@@ -282,20 +277,11 @@ export function routeChannels(inp: ChannelRouteInput): ChannelRouting {
   const groupTiles = new Map<number, Set<number>>()
   // Most routes over one channel tile so far, per axis (the pitch is set by the busiest channel).
   let busiestH = 0, busiestV = 0
-  // Per bus group, how many of its members end on each side of its hub (node * 4 + side): the
-  // first member there takes one of the side's ports, the others share it.
-  const groupSides = new Map<number, Map<number, number>>()
-  // The node whose port edge `ei`'s group shares: its hub, or for a tree bus its source.
-  const hubEnd = (ei: number): number => {
-    const g = inp.groups[ei]
-    if (g === undefined) return -1
-    return inp.hubOf?.get(g) ?? inp.edgeEnds[ei]![0]
-  }
-
-  // An edge's planned ends, when ports are given (#587). Its sides are decided: no side capacity applies.
-  // The planned ends in use: the plan's, until the order of each side's ends is set from the paths (below).
-  const ports: Array<readonly [PlannedEnd, PlannedEnd] | null> | null = inp.ports ? [...inp.ports] : null
-  const planned = (ei: number) => ports?.[ei] ?? null
+  // An edge's planned ends (#587). Its sides are decided: no side capacity applies. The ends in use are
+  // the plan's, until the order of each side's ends is set from the paths (below). An edge the plan gave no
+  // ports (two nodes on one cell) is never routed.
+  const ports: Array<readonly [PlannedEnd, PlannedEnd] | null> = [...inp.ports]
+  const planned = (ei: number) => ports[ei]
   // The tile next to a node's cell on one side: where a planned end's stub runs.
   const beside = (t: number, side: number) => {
     const nx = (t % TX) + DX[side], ny = ((t / TX) | 0) + DY[side]
@@ -305,9 +291,7 @@ export function routeChannels(inp: ChannelRouteInput): ChannelRouting {
   // along the port's axis, and the turn there) is not capacity-checked: the plan placed it on its own line.
   // The gap between two stacked nodes counts both sides' stubs against the wider side's lines, which the
   // plan's facing sides need not fit (#587).
-  const stubOf = (ei: number) => {
-    const pp = planned(ei)
-    if (!pp) return null
+  const stubOf = (ei: number, pp: readonly [PlannedEnd, PlannedEnd]) => {
     const [src, dst] = inp.edgeEnds[ei]!
     return { src: tileOf[src], dstAdj: beside(tileOf[dst], pp[1].side), entry: (pp[1].side + 2) % 4 }
   }
@@ -318,21 +302,19 @@ export function routeChannels(inp: ChannelRouteInput): ChannelRouting {
   // The edges whose stubs hold each line there (tile * 2 + axis -> line -> edges).
   const stubLines = new Map<number, Map<number, number[]>>()
   const lineOfEnd = (end: PlannedEnd) => nearestLine(end.side % 2 === 1 ? inp.portX : inp.portY, end.offset)
-  if (inp.ports) {
-    inp.ports.forEach((pp, ei) => {
-      const ends = inp.edgeEnds[ei]
-      if (!pp || !ends) return
-      for (let k = 0; k < 2; k++) {
-        const t = beside(tileOf[ends[k]], pp[k].side)
-        if (t < 0) continue
-        const key = t * 2 + (pp[k].side % 2 === 1 ? 1 : 0)
-        const at = stubLines.get(key) ?? stubLines.set(key, new Map()).get(key)!
-        const line = lineOfEnd(pp[k])
-        ;(at.get(line) ?? at.set(line, []).get(line)!).push(ei)
-      }
-    })
-    for (const [key, at] of stubLines) reserved[key] = at.size
-  }
+  inp.ports.forEach((pp, ei) => {
+    const ends = inp.edgeEnds[ei]
+    if (!pp || !ends) return
+    for (let k = 0; k < 2; k++) {
+      const t = beside(tileOf[ends[k]], pp[k].side)
+      if (t < 0) continue
+      const key = t * 2 + (pp[k].side % 2 === 1 ? 1 : 0)
+      const at = stubLines.get(key) ?? stubLines.set(key, new Map()).get(key)!
+      const line = lineOfEnd(pp[k])
+      ;(at.get(line) ?? at.set(line, []).get(line)!).push(ei)
+    }
+  })
+  for (const [key, at] of stubLines) reserved[key] = at.size
   // The lines a routed edge's first and last straight runs take on their way from or to their ports, per tile
   // they pass (tile * 2 + axis -> line -> edges): kept as routes are applied and taken back.
   const runLines = new Map<number, Map<number, number[]>>()
@@ -344,10 +326,6 @@ export function routeChannels(inp: ChannelRouteInput): ChannelRouting {
     const g = inp.groups[ei]
     const other = (e: number) => e !== ei && (g === undefined || inp.groups[e] !== g)
     return !!stubLines.get(key)?.get(line)?.some(other) || !!runLines.get(key)?.get(line)?.some(other)
-  }
-  const sideFree = (node: number, side: number, g: number | undefined) => {
-    if (g !== undefined && (groupSides.get(g)?.get(node * 4 + side) ?? 0) > 0) return true
-    return sideUse[node * 4 + side] < sideCap[node * 4 + side]
   }
   const room = (t: number, horizontal: boolean, g: number | undefined) => {
     if (g !== undefined && groupTiles.get(g)?.has(t * 2 + (horizontal ? 0 : 1))) return true
@@ -377,19 +355,18 @@ export function routeChannels(inp: ChannelRouteInput): ChannelRouting {
   let floodStamp = 0
   const closedIn = (ei: number): boolean => {
     const [src, dst] = inp.edgeEnds[ei]!
-    const g = inp.groups[ei], hub = hubEnd(ei)
+    const g = inp.groups[ei]
     const sT = tileOf[src], tT = tileOf[dst]
-    const gs = hub === src ? g : undefined, gd = hub === dst ? g : undefined
     floodStamp++
     let head = 0, tail = 0
     // Enter tile nv moving nd; true when that reaches the target.
-    const pp = planned(ei)
-    const stub = stubOf(ei)
+    const pp = planned(ei)!
+    const stub = stubOf(ei, pp)
     // `fromSource`: the move out of the source cell (a planned stub, not capacity-checked).
     const enter = (nv: number, nd: number, fromSource = false): boolean => {
-      if (nv === tT) return pp ? (nd + 2) % 4 === pp[1].side : sideFree(dst, (nd + 2) % 4, gd)
+      if (nv === tT) return (nd + 2) % 4 === pp[1].side
       if (occ[nv] >= 0) return false
-      if (!(stub && (fromSource || (nv === stub.dstAdj && nd === stub.entry))) && !room(nv, nd % 2 === 0, g)) return false
+      if (!(fromSource || (nv === stub.dstAdj && nd === stub.entry)) && !room(nv, nd % 2 === 0, g)) return false
       const ns = nv * 2 + (nd % 2)
       if (floodSeen[ns] !== floodStamp) { floodSeen[ns] = floodStamp; floodQueue[tail++] = ns }
       return false
@@ -400,14 +377,14 @@ export function routeChannels(inp: ChannelRouteInput): ChannelRouting {
     }
     for (let d = 0; d < 4; d++) {
       const nv = step(sT, d)
-      if (nv >= 0 && (pp ? d === pp[0].side : sideFree(src, d, gs)) && enter(nv, d, true)) return false
+      if (nv >= 0 && d === pp[0].side && enter(nv, d, true)) return false
     }
     while (head < tail) {
       if (tail > ENCLOSURE_TILES) return false
       const st = floodQueue[head++]
       const v = st >> 1, axis = st & 1
       for (let nd = 0; nd < 4; nd++) {
-        if (nd % 2 !== axis && !(stub && v === stub.dstAdj && nd === stub.entry) && !room(v, nd % 2 === 0, g)) continue // a turn needs room both ways
+        if (nd % 2 !== axis && !(v === stub.dstAdj && nd === stub.entry) && !room(v, nd % 2 === 0, g)) continue // a turn needs room both ways
         const nv = step(v, nd)
         if (nv >= 0 && enter(nv, nd)) return false
       }
@@ -421,12 +398,11 @@ export function routeChannels(inp: ChannelRouteInput): ChannelRouting {
   const search = (ei: number, relaxed = false): Path | null => {
     const [src, dst] = inp.edgeEnds[ei]!
     const g = inp.groups[ei]
-    const hub = hubEnd(ei)
     const pp = planned(ei)
-    const stub = stubOf(ei)
     const sT = tileOf[src], tT = tileOf[dst]
-    if (sT === tT) return null // two nodes on one cell: never routed (the caller keeps cells distinct)
-    const srcLine = pp ? lineOfEnd(pp[0]) : -1, dstLine = pp ? lineOfEnd(pp[1]) : -1
+    if (!pp || sT === tT) return null // two nodes on one cell: never routed (the caller keeps cells distinct)
+    const stub = stubOf(ei, pp)
+    const srcLine = lineOfEnd(pp[0]), dstLine = lineOfEnd(pp[1])
     // Whether the straight run that ends at state `st` (the target's stub tile) crosses a tile before it where
     // another edge's stub holds `line`.
     const runHeld = (st: number, line: number): boolean => {
@@ -441,19 +417,17 @@ export function routeChannels(inp: ChannelRouteInput): ChannelRouting {
     }
     const crossPen = inp.crossingPenalty
     // A planned detour's gap, as a tile row (along rows) or column; -1 for none. A bus member follows its bus.
-    const gp = pp && g === undefined ? inp.gaps?.[ei] : undefined
+    const gp = g === undefined ? inp.gaps?.[ei] : undefined
     const gapTile = gp ? (gp.row ? 2 * (gp.at + 0.5 - minRow) : 2 * (gp.at + 0.5 - minCol)) : -1
     const ttx = tT % TX, tty = (tT / TX) | 0
     const h = (t: number) => Math.abs(cx[t % TX] - cx[ttx]) + Math.abs(cy[(t / TX) | 0] - cy[tty])
     stamp++
     heap.clear()
     for (let d = 0; d < 4; d++) {
-      let g0 = 0
-      if (pp) { if (d !== pp[0].side) continue }
-      else if (!sideFree(src, d, hub === src ? g : undefined)) { if (!relaxed) continue; g0 = OVERUSE * inp.bendPenalty }
+      if (d !== pp[0].side) continue
       const st = (sT * 4 + d) * BEND_BUCKETS
-      seen[st] = stamp; gScore[st] = g0; cameFrom[st] = -1
-      heap.push(g0 + h(sT), g0, st)
+      seen[st] = stamp; gScore[st] = 0; cameFrom[st] = -1
+      heap.push(h(sT), 0, st)
     }
     let goal = -1, closed = 0
     while (heap.size) {
@@ -474,18 +448,15 @@ export function routeChannels(inp: ChannelRouteInput): ChannelRouting {
         const turn = nd !== dir
         let over = 0
         if (nv === tT) {
-          if (pp) {
-            if ((nd + 2) % 4 !== pp[1].side) continue
-            if (!turn && runHeld(st, dstLine)) { if (!relaxed) continue; over++ }
-          }
-          else if (!sideFree(dst, (nd + 2) % 4, hub === dst ? g : undefined)) { if (!relaxed) continue; over++ }
+          if ((nd + 2) % 4 !== pp[1].side) continue
+          if (!turn && runHeld(st, dstLine)) { if (!relaxed) continue; over++ }
         }
         else if (occ[nv] >= 0) continue
         else {
-          if (pp && !turn && v !== sT && bends === 0 && lineHeld(nv, horizontal, srcLine, ei)) { if (!relaxed) continue; over++ }
-          if (!(stub && (v === sT || (nv === stub.dstAdj && nd === stub.entry))) && !room(nv, horizontal, g)) { if (!relaxed) continue; over++ }
+          if (!turn && v !== sT && bends === 0 && lineHeld(nv, horizontal, srcLine, ei)) { if (!relaxed) continue; over++ }
+          if (!(v === sT || (nv === stub.dstAdj && nd === stub.entry)) && !room(nv, horizontal, g)) { if (!relaxed) continue; over++ }
         }
-        if (turn && v !== sT && !(stub && v === stub.dstAdj && nd === stub.entry) && !room(v, horizontal, g)) { if (!relaxed) continue; over++ }
+        if (turn && v !== sT && !(v === stub.dstAdj && nd === stub.entry) && !room(v, horizontal, g)) { if (!relaxed) continue; over++ }
         let cost = horizontal ? Math.abs(cx[nx] - cx[tx]) : Math.abs(cy[ny] - cy[ty])
         cost += over * OVERUSE * inp.bendPenalty
         if (gapTile >= 0 && horizontal === gp!.row && (gp!.row ? ny : nx) !== gapTile) cost += GAP_STRAY * inp.bendPenalty
@@ -497,7 +468,7 @@ export function routeChannels(inp: ChannelRouteInput): ChannelRouting {
         // The move into a planned target's cell from its stub tile is priced like a turn: the routes it
         // passes there are crossed or not by line order, as any path into that side would (#587: a path that
         // turned in the stub tile and came back into it looped round its own source to skip the charge).
-        else if (v !== sT && !(pp && nv === tT)) cost += crossPen * (horizontal ? thruV[v] : thruH[v])
+        else if (v !== sT && nv !== tT) cost += crossPen * (horizontal ? thruV[v] : thruH[v])
         // Congestion past `lanes` in a channel (port-line capacity is hard, above).
         if (nv !== tT && (horizontal ? capH(nv) : capV(nv)) === Infinity && !(g !== undefined && groupTiles.get(g)?.has(nv * 2 + (horizontal ? 0 : 1)))) {
           // Only a route that would make some channel the busiest yet pays: below that a channel's
@@ -529,7 +500,6 @@ export function routeChannels(inp: ChannelRouteInput): ChannelRouting {
   const apply = (ei: number, p: Path, sign: 1 | -1) => {
     const st = p.states
     const g = inp.groups[ei]
-    const [src, dst] = inp.edgeEnds[ei]!
     const seenTiles = g !== undefined ? (groupTiles.get(g) ?? groupTiles.set(g, new Set()).get(g)!) : null
     const use = (t: number, horizontal: boolean) => {
       if (seenTiles) { const k = t * 2 + (horizontal ? 0 : 1); if (seenTiles.has(k)) return; seenTiles.add(k) }
@@ -538,30 +508,17 @@ export function routeChannels(inp: ChannelRouteInput): ChannelRouting {
       if (sign > 0 && !horizontal && capV(t) === Infinity) busiestV = Math.max(busiestV, useV[t])
     }
     // A planned stub's own line is reserved above: the stub tiles count only the routes' other axis.
-    const stub = stubOf(ei)
+    const pp = planned(ei)!
+    const stub = stubOf(ei, pp)
     for (let k = 1; k < st.length - 1; k++) {
       const t = st[k] >> 2, d = st[k] & 3, nd = st[k + 1] & 3
-      const srcStub = !!stub && k === 1, dstStub = !!stub && t === stub.dstAdj && nd === stub.entry
+      const srcStub = k === 1, dstStub = t === stub.dstAdj && nd === stub.entry
       if (!srcStub && !(dstStub && d === nd)) use(t, d % 2 === 0)
       if (nd !== d && !dstStub) use(t, nd % 2 === 0)
       else if (d % 2 === 0) thruH[t] += sign; else thruV[t] += sign
     }
-    // Node sides: a bus shares its hub's side (one port for the group); every other end takes a port.
-    const hub = hubEnd(ei)
-    const end = (node: number, key: number) => {
-      if (node !== hub) { sideUse[key] += sign; return }
-      const on = groupSides.get(g!) ?? groupSides.set(g!, new Map()).get(g!)!
-      const before = on.get(key) ?? 0
-      on.set(key, before + sign)
-      if (before === 0 && sign > 0) sideUse[key] += 1
-      else if (before === 1 && sign < 0) sideUse[key] -= 1
-    }
-    end(src, src * 4 + (st[0] & 3))
-    end(dst, dst * 4 + (((st[st.length - 1] & 3) + 2) % 4))
     // The first and last straight runs, on their port lines, through every tile they pass (the one they turn
     // in too), past the stub tile: what lineHeld keeps a later edge's straight run off.
-    const pp = planned(ei)
-    if (!pp) return
     const hold = (t: number, d: number, line: number) => {
       const key = t * 2 + (d % 2 === 0 ? 0 : 1)
       const at = runLines.get(key) ?? runLines.set(key, new Map()).get(key)!
@@ -631,53 +588,53 @@ export function routeChannels(inp: ChannelRouteInput): ChannelRouting {
   // cross by their first turns whatever lines the channel gives them. Bus members keep their lines.
   // Each planned end's first turn: -1 toward the side's low end, 0 straight on, +1 high (key edge * 2 + end).
   const turnClass = new Map<number, number>()
-  if (ports) {
-    const sideEnds = new Map<number, Array<{ ei: number; k: 0 | 1; turn: number }>>()
-    const sign = (d: number) => (d === 0 || d === 1 ? 1 : -1)
-    for (let ei = 0; ei < E; ei++) {
-      const pp = ports[ei], p = paths[ei]
-      if (!pp || !p || inp.groups[ei] !== undefined) continue
-      const st = p.states, L = st.length
-      const [src, dst] = inp.edgeEnds[ei]!
-      if (L < 3) continue
-      const out = st[2] & 3, into = st[L - 2] & 3
-      const ends: Array<[number, 0 | 1, number]> = [
-        [src, 0, out === pp[0].side ? 0 : sign(out)],
-        [dst, 1, into === (pp[1].side + 2) % 4 ? 0 : -sign(into)],
-      ]
-      for (const [node, k, turn] of ends) {
-        turnClass.set(ei * 2 + k, turn)
-        const key = node * 4 + pp[k].side
-        ;(sideEnds.get(key) ?? sideEnds.set(key, []).get(key)!).push({ ei, k, turn })
-      }
+  // Each end carries its lead as the port rule orders it (`comparePortLeads`): the turn it takes, here read from
+  // the path, no distance out, where its port is now, its edge.
+  type SideEnd = PortLead & { ei: number; k: 0 | 1 }
+  const sideEnds = new Map<number, SideEnd[]>()
+  const sign = (d: number) => (d === 0 || d === 1 ? 1 : -1)
+  for (let ei = 0; ei < E; ei++) {
+    const pp = ports[ei], p = paths[ei]
+    if (!pp || !p || inp.groups[ei] !== undefined) continue
+    const st = p.states, L = st.length
+    const [src, dst] = inp.edgeEnds[ei]!
+    if (L < 3) continue
+    const out = st[2] & 3, into = st[L - 2] & 3
+    const ends: Array<[number, 0 | 1, number]> = [
+      [src, 0, out === pp[0].side ? 0 : sign(out)],
+      [dst, 1, into === (pp[1].side + 2) % 4 ? 0 : -sign(into)],
+    ]
+    for (const [node, k, turn] of ends) {
+      turnClass.set(ei * 2 + k, turn)
+      const key = node * 4 + pp[k].side
+      ;(sideEnds.get(key) ?? sideEnds.set(key, []).get(key)!).push({ ei, k, sign: turn, dist: 0, at: pp[k].offset, edge: ei })
     }
-    // Whether an end's straight run past its stub tile would cross another edge's stub on `line`.
-    const straightHeld = (ei: number, k: 0 | 1, line: number) => {
-      const st = paths[ei]!.states, L = st.length, d = st[k === 0 ? 1 : L - 1] & 3
-      const horizontal = d % 2 === 0
-      if (k === 0) { for (let j = 2; j < L - 1 && (st[j] & 3) === d; j++) if (lineHeld(st[j] >> 2, horizontal, line, ei)) return true }
-      else for (let j = L - 3; j > 0 && (st[j + 1] & 3) === d; j--) if (lineHeld(st[j] >> 2, horizontal, line, ei)) return true
-      return false
-    }
-    for (const all of sideEnds.values()) {
-      const at = (x: { ei: number; k: 0 | 1 }) => ports[x.ei]![x.k].offset
-      const order = (list: typeof all) => [...list].sort((u, w) => u.turn - w.turn || at(u) - at(w) || u.ei - w.ei || u.k - w.k)
-      // Ends going straight on, between the others, when each new line is free along their straight run;
-      // else they keep their lines (the search kept those runs off other stubs' lines).
-      let list = all
-      const offsets0 = all.map(at).sort((u, w) => u - w)
-      const ideal = order(all)
-      const pitch = (o: number) => lineOfEnd({ side: ports[all[0].ei]![all[0].k].side, offset: o })
-      if (ideal.some((x, j) => x.turn === 0 && at(x) !== offsets0[j] && straightHeld(x.ei, x.k, pitch(offsets0[j])))) list = all.filter(x => x.turn !== 0)
-      if (list.length < 2) continue
-      const offsets = list.map(at).sort((u, w) => u - w)
-      const dealt = order(list)
-      dealt.forEach((x, j) => {
-        const pp = ports[x.ei]!
-        const end = { side: pp[x.k].side, offset: offsets[j] }
-        ports[x.ei] = x.k === 0 ? [end, pp[1]] : [pp[0], end]
-      })
-    }
+  }
+  // Whether an end's straight run past its stub tile would cross another edge's stub on `line`.
+  const straightHeld = (ei: number, k: 0 | 1, line: number) => {
+    const st = paths[ei]!.states, L = st.length, d = st[k === 0 ? 1 : L - 1] & 3
+    const horizontal = d % 2 === 0
+    if (k === 0) { for (let j = 2; j < L - 1 && (st[j] & 3) === d; j++) if (lineHeld(st[j] >> 2, horizontal, line, ei)) return true }
+    else for (let j = L - 3; j > 0 && (st[j + 1] & 3) === d; j--) if (lineHeld(st[j] >> 2, horizontal, line, ei)) return true
+    return false
+  }
+  for (const all of sideEnds.values()) {
+    const order = (list: typeof all) => [...list].sort(comparePortLeads)
+    // Ends going straight on, between the others, when each new line is free along their straight run;
+    // else they keep their lines (the search kept those runs off other stubs' lines).
+    let list = all
+    const offsets0 = all.map(x => x.at).sort((u, w) => u - w)
+    const ideal = order(all)
+    const pitch = (o: number) => lineOfEnd({ side: ports[all[0].ei]![all[0].k].side, offset: o })
+    if (ideal.some((x, j) => x.sign === 0 && x.at !== offsets0[j] && straightHeld(x.ei, x.k, pitch(offsets0[j])))) list = all.filter(x => x.sign !== 0)
+    if (list.length < 2) continue
+    const offsets = list.map(x => x.at).sort((u, w) => u - w)
+    const dealt = order(list)
+    dealt.forEach((x, j) => {
+      const pp = ports[x.ei]!
+      const end = { side: pp[x.k].side, offset: offsets[j] }
+      ports[x.ei] = x.k === 0 ? [end, pp[1]] : [pp[0], end]
+    })
   }
   // Stubs fixed on one planned line over one tile, of two edges (not bus mates): two facing sides the plan
   // could not keep apart (a full side, #587). They are collinear, and stay apart only by where they turn.
@@ -732,34 +689,32 @@ export function routeChannels(inp: ChannelRouteInput): ChannelRouting {
       runs.push({ edge: ei, over: overflowSet.has(ei), horizontal, fam, lo, hi, a, b, line: 0, k: runs.length, cmin: 0, cmax: 0, c: 0, p0: NaN, p1: NaN, e0: NaN, e1: NaN, pin: -1 })
       k = j + 1
     }
-    const pp = planned(ei)
-    if (pp) {
-      // The first and last runs lie on their planned ports' lines (#587). A straight edge whose two ports are
-      // on different lines jogs between them in the first channel it crosses: one run on each line and a
-      // run across the channel, which takes a track there like any other.
-      const lineOf = (r: Run, end: PlannedEnd) => nearestLine(r.horizontal ? inp.portY : inp.portX, end.offset)
-      const first = runs[0], last = runs[runs.length - 1]
-      const la = lineOf(first, pp[0]), lb = lineOf(last, pp[1])
-      if (runs.length === 1 && la !== lb) {
-        jogged.add(ei)
-        const r = runs[0], d = st[1] & 3, up = d < 2
-        let jog = up ? r.lo : r.hi
-        if (jog % 2 === 1) jog += up ? 1 : -1
-        const toward = lb > la ? 1 : -1
-        const startSide = up ? -1 : 1 // the side a run continuing in direction d came from
-        const mk = (horizontal: boolean, fam: number, from: number, to: number, start: End, finish: End, k: number, pin: number, inc: boolean): Run => {
-          const [lo, hi, a, b] = from < to || (from === to && inc) ? [from, to, start, finish] : [to, from, finish, start]
-          return { edge: ei, over: overflowSet.has(ei), horizontal, fam, lo, hi, a, b, line: 0, k, cmin: 0, cmax: 0, c: 0, p0: NaN, p1: NaN, e0: NaN, e1: NaN, pin }
-        }
-        const srcEnd = up ? r.a : r.b, dstEnd = up ? r.b : r.a
-        runs.length = 0
-        runs.push(mk(r.horizontal, r.fam, srcEnd.pos, jog, srcEnd, { port: false, sign: toward, node: -1, pos: jog, nb: 1 }, 0, la, up))
-        runs.push(mk(!r.horizontal, jog, r.fam, r.fam, { port: false, sign: startSide, node: -1, pos: r.fam, nb: 0 }, { port: false, sign: -startSide, node: -1, pos: r.fam, nb: 2 }, 1, -1, toward > 0))
-        runs.push(mk(r.horizontal, r.fam, jog, dstEnd.pos, { port: false, sign: -toward, node: -1, pos: jog, nb: 1 }, dstEnd, 2, lb, up))
-      } else {
-        first.pin = la
-        last.pin = lb
+    const pp = planned(ei)!
+    // The first and last runs lie on their planned ports' lines (#587). A straight edge whose two ports are
+    // on different lines jogs between them in the first channel it crosses: one run on each line and a
+    // run across the channel, which takes a track there like any other.
+    const lineOf = (r: Run, end: PlannedEnd) => nearestLine(r.horizontal ? inp.portY : inp.portX, end.offset)
+    const first = runs[0], last = runs[runs.length - 1]
+    const la = lineOf(first, pp[0]), lb = lineOf(last, pp[1])
+    if (runs.length === 1 && la !== lb) {
+      jogged.add(ei)
+      const r = runs[0], d = st[1] & 3, up = d < 2
+      let jog = up ? r.lo : r.hi
+      if (jog % 2 === 1) jog += up ? 1 : -1
+      const toward = lb > la ? 1 : -1
+      const startSide = up ? -1 : 1 // the side a run continuing in direction d came from
+      const mk = (horizontal: boolean, fam: number, from: number, to: number, start: End, finish: End, k: number, pin: number, inc: boolean): Run => {
+        const [lo, hi, a, b] = from < to || (from === to && inc) ? [from, to, start, finish] : [to, from, finish, start]
+        return { edge: ei, over: overflowSet.has(ei), horizontal, fam, lo, hi, a, b, line: 0, k, cmin: 0, cmax: 0, c: 0, p0: NaN, p1: NaN, e0: NaN, e1: NaN, pin }
       }
+      const srcEnd = up ? r.a : r.b, dstEnd = up ? r.b : r.a
+      runs.length = 0
+      runs.push(mk(r.horizontal, r.fam, srcEnd.pos, jog, srcEnd, { port: false, sign: toward, node: -1, pos: jog, nb: 1 }, 0, la, up))
+      runs.push(mk(!r.horizontal, jog, r.fam, r.fam, { port: false, sign: startSide, node: -1, pos: r.fam, nb: 0 }, { port: false, sign: -startSide, node: -1, pos: r.fam, nb: 2 }, 1, -1, toward > 0))
+      runs.push(mk(r.horizontal, r.fam, jog, dstEnd.pos, { port: false, sign: -toward, node: -1, pos: jog, nb: 1 }, dstEnd, 2, lb, up))
+    } else {
+      first.pin = la
+      last.pin = lb
     }
     for (const run of runs) {
       const key = famKey(run.horizontal, run.fam)
@@ -1163,7 +1118,6 @@ export function routeChannels(inp: ChannelRouteInput): ChannelRouting {
   // line (sharedStubs, ordered by their turns) or a stub running on past its tile, and jogged or bus ends, keep
   // their lines.
   const dealByTracks = () => {
-    if (!ports) return
     const clashed = new Set(sharedStubs.flat())
     const bySide = new Map<number, Array<{ stub: Run; turn: Run; cls: number }>>()
     for (let ei = 0; ei < E; ei++) {
@@ -1186,7 +1140,9 @@ export function routeChannels(inp: ChannelRouteInput): ChannelRouting {
       const out = key % 4 < 2 ? 1 : -1 // a larger line is farther from a right or bottom side
       const depth = (x: { turn: Run }) => x.turn.line * out
       const lines = list.map(x => x.stub.pin).sort((u, w) => u - w)
-      const dealt = [...list].sort((u, w) => u.cls - w.cls || (u.cls < 0 ? depth(u) - depth(w) : u.cls > 0 ? depth(w) - depth(u) : 0) || u.stub.pin - w.stub.pin)
+      // The same rule (`comparePortLeads`) with the turn's class from the paths and how far out each turn's track is now.
+      const lead = (x: typeof list[number]): PortLead => ({ sign: x.cls, dist: depth(x), at: x.stub.pin, edge: x.stub.edge })
+      const dealt = [...list].sort((u, w) => comparePortLeads(lead(u), lead(w)))
       if (dealt.every((x, j) => x.stub.pin === lines[j])) continue
       const set = neighbourhood(list.flatMap(x => [x.stub, x.turn]))
       const before = crossingsWith(set)

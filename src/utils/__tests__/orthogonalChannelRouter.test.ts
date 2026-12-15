@@ -1,5 +1,16 @@
 import { describe, it, expect } from 'vitest'
 import { routeChannels, type ChannelRouteInput, type PlannedEnd } from '../orthogonalChannelRouter'
+import { planPorts, type PortPlanInput } from '../orthogonalPorts'
+
+// routeChannels routes from a port plan only (#630): the plan orthogonalLayout makes, for cells on its base pitch
+// (`pitch`: the largest node plus clearance and `lanes` lanes), every edge a relational one.
+const planned = (col: ArrayLike<number>, row: ArrayLike<number>, edgeEnds: Array<[number, number]>, hw: number, hh: number, pitch: { w: number; h: number }, over: Partial<PortPlanInput> = {}) => {
+  const plan = planPorts({
+    boxes: Array.from(col, (c, i) => ({ x: c * pitch.w, y: row[i] * pitch.h, hw, hh })),
+    col, row, edgeEnds, slotClass: edgeEnds.map(() => 2), lanes: 4, ...over,
+  })
+  return { ports: plan.ports, groups: plan.groups, gaps: plan.gaps }
+}
 
 describe('routeChannels deferred line refinement (#563)', () => {
   // 36 nodes on a 6 x 6 grid with 90 seeded random edges: enough crossings for the refinement to move lines.
@@ -13,10 +24,11 @@ describe('routeChannels deferred line refinement (#563)', () => {
       if (a !== b) edgeEnds.push([a, b])
     }
     const ports = (half: number) => { const o: number[] = []; for (let x = -Math.floor((half - 3) / 8) * 8; x <= half - 3; x += 8) o.push(x); return o }
+    const col = Int32Array.from({ length: n }, (_, i) => i % k), row = Int32Array.from({ length: n }, (_, i) => Math.floor(i / k))
     return {
-      col: Int32Array.from({ length: n }, (_, i) => i % k), row: Int32Array.from({ length: n }, (_, i) => Math.floor(i / k)),
+      col, row,
       hw: Array(n).fill(69), hh: Array(n).fill(15), edgeEnds, order: edgeEnds.map((_, i) => i),
-      edgeClass: edgeEnds.map(() => 0), groups: edgeEnds.map(() => undefined),
+      edgeClass: edgeEnds.map(() => 0), ...planned(col, row, edgeEnds, 69, 15, { w: 222, h: 114 }),
       maxW: 138, maxH: 30, clearance: 10, laneSpacing: 16, lanes: 4, portX: ports(69), portY: ports(15),
       bendPenalty: 158, crossingPenalty: 474,
     }
@@ -45,7 +57,7 @@ describe('routeChannels deferred line refinement (#563)', () => {
     const s = JSON.stringify(routeChannels(input()).geometry(tileX, tileY))
     let h = 0x811c9dc5
     for (let i = 0; i < s.length; i++) { h ^= s.charCodeAt(i); h = Math.imul(h, 0x01000193) >>> 0 }
-    expect(h.toString(16).padStart(8, '0')).toBe('6bc53f94')
+    expect(h.toString(16).padStart(8, '0')).toBe('ecdf854f')
   })
 })
 
@@ -55,28 +67,26 @@ describe('routeChannels hub buses and overflow routes (#563)', () => {
   const k = 5, n = k * k, hub = 12
   const ports = (half: number) => { const o: number[] = []; for (let x = -Math.floor((half - 3) / 8) * 8; x <= half - 3; x += 8) o.push(x); return o }
   const edgeEnds: Array<[number, number]> = [...Array(n).keys()].filter(i => i !== hub).map(i => [i, hub])
-  const input = (over: Partial<ChannelRouteInput> = {}): ChannelRouteInput => ({
-    col: Int32Array.from({ length: n }, (_, i) => i % k), row: Int32Array.from({ length: n }, (_, i) => Math.floor(i / k)),
+  const col = Int32Array.from({ length: n }, (_, i) => i % k), row = Int32Array.from({ length: n }, (_, i) => Math.floor(i / k))
+  const input = (plan: Partial<PortPlanInput> = {}, over: Partial<ChannelRouteInput> = {}): ChannelRouteInput => ({
+    col, row,
     hw: Array(n).fill(24), hh: Array(n).fill(10), edgeEnds, order: edgeEnds.map((_, i) => i),
-    edgeClass: edgeEnds.map(() => 0), groups: edgeEnds.map(() => undefined),
+    edgeClass: edgeEnds.map(() => 0), ...planned(col, row, edgeEnds, 24, 10, { w: 132, h: 104 }, plan),
     maxW: 48, maxH: 20, clearance: 10, laneSpacing: 16, lanes: 4, portX: ports(24), portY: ports(10),
     bendPenalty: 158, crossingPenalty: 474, ...over,
   })
 
-  it('leaves ends past a side\'s ports unrouted, and routes them over capacity with overflow: true, never in both lists', () => {
-    const strict = routeChannels(input())
-    expect(strict.failed.length).toBeGreaterThan(0)
-    expect(strict.overflow).toEqual([])
-    const over = routeChannels(input({ overflow: true }))
-    expect(over.overflow.length).toBeGreaterThan(0)
-    expect(over.failed.length).toBeLessThan(strict.failed.length)
-    const failed = new Set(over.failed)
-    expect(over.overflow.some(ei => failed.has(ei))).toBe(false)
+  it('draws every edge into a hub whose sides cannot hold its ends (planned stacked, no buses), never in both lists', () => {
+    // buses: false: the plan puts what the hub's sides cannot hold on lines another end already holds.
+    const r = routeChannels(input({ buses: false }, { overflow: true }))
+    expect(r.failed).toEqual([])
+    const failed = new Set(r.failed)
+    expect(r.overflow.some(ei => failed.has(ei))).toBe(false)
+    r.geometry(Array.from({ length: 11 }, (_, t) => t * 100), Array.from({ length: 11 }, (_, t) => t * 80)).forEach(pl => expect(pl.length).toBeGreaterThanOrEqual(2))
   })
 
   it('routes every edge when they are declared one bus on their hub (hubOf)', () => {
-    const groups = edgeEnds.map(() => 0)
-    const r = routeChannels(input({ groups, hubOf: new Map([[0, hub]]) }))
+    const r = routeChannels(input({ groups: edgeEnds.map(() => 0), hubOf: new Map([[0, hub]]) }))
     expect(r.failed).toEqual([])
     expect(r.overflow).toEqual([])
   })
@@ -86,7 +96,7 @@ describe('routeChannels with a port plan (#587)', () => {
   // 48 x 20 cards on a 3 x 3 grid of cells; tiles 100 px apart across, 80 down (cells on odd tiles).
   const ports = (half: number) => { const o: number[] = []; for (let x = -Math.floor((half - 3) / 8) * 8; x <= half - 3; x += 8) o.push(x); return o }
   const tileX = Array.from({ length: 7 }, (_, t) => t * 100), tileY = Array.from({ length: 7 }, (_, t) => t * 80)
-  const base = (cells: Array<[number, number]>, edgeEnds: Array<[number, number]>, over: Partial<ChannelRouteInput> = {}): ChannelRouteInput => ({
+  const base = (cells: Array<[number, number]>, edgeEnds: Array<[number, number]>, over: Pick<ChannelRouteInput, 'ports'> & Partial<ChannelRouteInput>): ChannelRouteInput => ({
     col: Int32Array.from(cells, ([c]) => c), row: Int32Array.from(cells, ([, r]) => r),
     hw: cells.map(() => 24), hh: cells.map(() => 10), edgeEnds, order: edgeEnds.map((_, i) => i),
     edgeClass: edgeEnds.map(() => 0), groups: edgeEnds.map(() => undefined),

@@ -46,13 +46,13 @@
  *    ends are bused by direction and class (one port per side, direction and class, #590) and the rest
  *    go round the corner as before; while it is still full, its neighbouring sides bus theirs too, to
  *    take its ends. What a full node still cannot hold is counted (`stacked`), never dropped.
- * 4. **Order.** Along a side the units are ordered by where their leads turn: those turning toward the
- *    start of the side first, the nearest turn outermost; then straight leads; then those turning toward
- *    the end, the nearest turn outermost. Of two Us the narrower turns nearer, so Us nest; a unit that
- *    went round a corner turns at once. A lead's turn is where its shape bends: an L's at the other end's
- *    port, a U's and a Z's in its gap. The lattice router routes from this order as planned; the channel
+ * 4. **Order.** Along a side the units are ordered by where their leads turn (`comparePortLeads`): those
+ *    turning toward the start of the side first, the nearest turn outermost; then straight leads; then those
+ *    turning toward the end, the nearest turn outermost. Of two Us the narrower turns nearer, so Us nest; a
+ *    unit that went round a corner turns at once. A lead's turn is where its shape bends: an L's at the other
+ *    end's port, a U's and a Z's in its gap. The lattice router routes from this order as planned; the channel
  *    router, whose routes may bend where the plan's shapes do not, deals the side's same lines again by
- *    this order, read from its drawn paths (orthogonalChannelRouter.ts).
+ *    this rule, with the turns read from its drawn paths (orthogonalChannelRouter.ts).
  * 5. **Spacing.** The units are centred on the side, `SIDE_PORT_PITCH` (16 px) apart, or
  *    `SIDE_PORT_MIN_PITCH` (8 px) when 16 does not fit, each on a port line. A straight edge's second end
  *    takes its first end's offset, so it stays one segment, when that offset is free on its side.
@@ -130,12 +130,63 @@ export interface PortPlan {
   gaps: Array<{ row: boolean; at: number } | undefined>
 }
 
+/**
+ * What step 4 orders a side's units by (#630): where the unit's lead turns, as `planPorts` reads it from the plan's
+ * shapes and the channel router reads it from the paths it drew. `sign` -1 turns toward the side's start, 0 goes
+ * straight on, +1 turns toward its end; `dist` how far out the turn is (the router, which orders by the turn's side
+ * alone or by its final track, gives what it has); `at` where the lead leaves along the side; `edge` the lowest
+ * edge of the unit.
+ */
+export interface PortLead { sign: number; dist: number; at: number; edge: number }
+
+/**
+ * Step 4's order, the one rule both callers apply (#630): those turning toward the start first, the nearest turn
+ * outermost; then straight leads; then those turning toward the end, the nearest turn outermost; within one kind,
+ * by where the leads leave, then by edge.
+ */
+export function comparePortLeads(a: PortLead, b: PortLead): number {
+  return a.sign - b.sign || (a.sign < 0 ? a.dist - b.dist : a.sign > 0 ? b.dist - a.dist : 0) || a.at - b.at || a.edge - b.edge
+}
+
 type Shape = 'straight' | 'L' | 'U' | 'Z'
 interface End { edge: number; role: 0 | 1; node: number; other: number }
 interface Unit { ends: End[]; at: number; sign: number; dist: number; edge: number; turned: boolean; ext: number }
 
 const sideToward = (dx: number, dy: number): PortSide => (dx !== 0 ? (dx > 0 ? 0 : 2) : (dy > 0 ? 1 : 3))
 const EPS = 1e-9
+
+/**
+ * One plan, route and re-plan round of a drawing (#590, "bus rather than cross a node"; the rule lives here once, for
+ * the lattice and the channel router alike): plan the ports, route from them, and, while the router left ends it
+ * could not reach from their own ports, plan again with the sides holding them bused (`PortPlanInput.busEnds`), up
+ * to two rounds, keeping the new plan's routing only when it leaves fewer edges short. The two routers differ
+ * only in what they route and how they count what they could not: `route` takes a plan and returns the routing,
+ * `unreached` lists its edges the plan's ports did not carry, `cost` scores it (lower is better; a round that does
+ * not lower it ends the loop). `enabled` false (the layout's `hubBuses: false`) plans and routes once.
+ */
+export function planAndRoute<R>(opts: {
+  plan: (busEnds?: ReadonlySet<number>) => PortPlan
+  route: (plan: PortPlan) => R
+  unreached: (routed: R) => ReadonlyArray<number>
+  cost: (routed: R) => number
+  enabled: boolean
+}): { plan: PortPlan; routed: R } {
+  let plan = opts.plan()
+  let routed = opts.route(plan)
+  const busEnds = new Set<number>()
+  for (let round = 0; round < 2 && opts.enabled && opts.unreached(routed).length > 0; round++) {
+    const before = busEnds.size
+    for (const ei of opts.unreached(routed)) { busEnds.add(ei * 2); busEnds.add(ei * 2 + 1) }
+    if (busEnds.size === before) break
+    const plan2 = opts.plan(busEnds)
+    // No side had two such ends to bus: the plan is the same, and so would its routing be.
+    if (plan2.groups.every((x, i) => x === plan.groups[i])) break
+    const again = opts.route(plan2)
+    if (opts.cost(again) >= opts.cost(routed)) break
+    plan = plan2; routed = again
+  }
+  return { plan, routed }
+}
 
 /** The offsets of a side's port lines from its middle: 0, ±8, ±16, ... while 3 px clear of the corners. */
 export function portLines(half: number): number[] {
@@ -475,9 +526,7 @@ export function planPorts(input: PortPlanInput): PortPlan {
       const ext = ends.length > 1 ? ((ends.length - 1) * BAND_GAP) / 2 : 0
       return { ends, at, sign, dist, edge, turned: leads.some(l => l.turned), ext }
     }
-    // Turning toward the start first, the nearest turn outermost; straight; turning toward the end, the
-    // nearest turn outermost.
-    units.sort((a, b) => a.sign - b.sign || (a.sign < 0 ? a.dist - b.dist : a.sign > 0 ? b.dist - a.dist : 0) || a.at - b.at || a.edge - b.edge)
+    units.sort(comparePortLeads)
     return units
   }
   const halfOf = (k: number) => (k % 4 === 1 || k % 4 === 3 ? boxes[Math.floor(k / 4)].hw : boxes[Math.floor(k / 4)].hh)
