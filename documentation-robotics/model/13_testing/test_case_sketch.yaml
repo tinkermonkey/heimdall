@@ -32547,24 +32547,6 @@ testing.testcasesketch.bus-branches-398-guesses-as-before-when-the-ends-are-shor
     created_at: 2026-12-13T22:22:29.102Z
     updated_at: 2026-12-13T22:22:29.102Z
     version: 1
-testing.testcasesketch.route-channels-hub-buses-and-overflow-routes-563-leaves-ends-past-a-sides-ports-unrouted-and-routes-a38fbe01:
-  id: 3be6d066-46d3-4064-b2f6-4cb7a4c4ff5a
-  path: testing.testcasesketch.route-channels-hub-buses-and-overflow-routes-563-leaves-ends-past-a-sides-ports-unrouted-and-routes-a38fbe01
-  spec_node_id: testing.testcasesketch
-  type: testcasesketch
-  layer_id: testing
-  name: "routeChannels hub buses and overflow routes (#563) > leaves ends past a side's ports unrouted, and routes them over capacity with overflow: true, never in both lists"
-  attributes:
-    status: automated
-  source_reference:
-    provenance: extracted
-    locations:
-      - file: src/utils/__tests__/orthogonalChannelRouter.test.ts
-        symbol: "routeChannels hub buses and overflow routes (#563) > leaves ends past a side's ports unrouted, and routes them over capacity with overflow: true, never in both lists"
-  metadata:
-    created_at: 2026-12-13T22:22:29.103Z
-    updated_at: 2026-12-13T22:22:29.103Z
-    version: 1
 testing.testcasesketch.route-channels-hub-buses-and-overflow-routes-563-routes-every-edge-when-they-are-declared-one-bus-0d9f800f:
   id: c8b4f921-b740-4d2e-8ee9-bf9fcdeb18c8
   path: testing.testcasesketch.route-channels-hub-buses-and-overflow-routes-563-routes-every-edge-when-they-are-declared-one-bus-0d9f800f
@@ -34185,4 +34167,76 @@ testing.testcasesketch.shared-views-stay-beside-their-first-parent-through-refin
   metadata:
     created_at: 2026-12-15T17:54:36.509Z
     updated_at: 2026-12-15T17:54:36.509Z
+    version: 1
+testing.testcasesketch.channel-room-of-630-holds-at-least-the-tracks-packed-channels-made-room-for-and-exactly-them-where-be396b4a:
+  id: 7442357f-6a02-4ebd-a99a-fde8bb74ff6c
+  path: testing.testcasesketch.channel-room-of-630-holds-at-least-the-tracks-packed-channels-made-room-for-and-exactly-them-where-be396b4a
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: channelRoomOf (#630) > holds at least the tracks packedChannels made room for, and exactly them where the tracks set the width
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: src/utils/__tests__/orthogonalSnap.test.ts
+        symbol: channelRoomOf (#630) > holds at least the tracks packedChannels made room for, and exactly them where the tracks set the width
+  metadata:
+    created_at: 2026-12-15T22:05:24.383Z
+    updated_at: 2026-12-15T22:05:24.383Z
+    version: 1
+testing.testcasesketch.channel-room-of-630-never-narrows-a-channel-below-the-lanes-a-cold-layout-gives-it-and-counts-whole-0b0df241:
+  id: 50ab8ebb-2e98-4599-adb2-bd16e0dbd958
+  path: testing.testcasesketch.channel-room-of-630-never-narrows-a-channel-below-the-lanes-a-cold-layout-gives-it-and-counts-whole-0b0df241
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: channelRoomOf (#630) > never narrows a channel below the lanes a cold layout gives it, and counts whole lanes in a narrower held one
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: src/utils/__tests__/orthogonalSnap.test.ts
+        symbol: channelRoomOf (#630) > never narrows a channel below the lanes a cold layout gives it, and counts whole lanes in a narrower held one
+  metadata:
+    created_at: 2026-12-15T22:05:24.383Z
+    updated_at: 2026-12-15T22:05:24.383Z
+    version: 1
+testing.testcasesketch.channel-room-of-630-grows-with-the-gap:
+  id: 22e2a4ef-146b-4853-ac57-333691f49a21
+  path: testing.testcasesketch.channel-room-of-630-grows-with-the-gap
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: channelRoomOf (#630) > grows with the gap
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: src/utils/__tests__/orthogonalSnap.test.ts
+        symbol: channelRoomOf (#630) > grows with the gap
+  metadata:
+    created_at: 2026-12-15T22:05:24.383Z
+    updated_at: 2026-12-15T22:05:24.383Z
+    version: 1
+testing.testcasesketch.route-channels-hub-buses-and-overflow-routes-563-draws-every-edge-into-a-hub-whose-sides-cannot-1613d1cb:
+  id: 157705f5-3103-45a5-bac9-89b7552f23e9
+  path: testing.testcasesketch.route-channels-hub-buses-and-overflow-routes-563-draws-every-edge-into-a-hub-whose-sides-cannot-1613d1cb
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: routeChannels hub buses and overflow routes (#563) > draws every edge into a hub whose sides cannot hold its ends (planned stacked, no buses), never in both lists
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: src/utils/__tests__/orthogonalChannelRouter.test.ts
+        symbol: routeChannels hub buses and overflow routes (#563) > draws every edge into a hub whose sides cannot hold its ends (planned stacked, no buses), never in both lists
+  metadata:
+    created_at: 2026-12-13T22:22:29.103Z
+    updated_at: 2026-12-15T22:05:31.609Z
     version: 1

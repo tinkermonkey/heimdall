@@ -1,0 +1,14 @@
+id: changeset-1797371875612-sdgzzgfp2
+name: extract-5417f50..94671cb
+description: "As-built record of #630 (orthogonal routing: one plan-and-route loop, one router contract, smaller modules), to verify the orthogonal-router-contract-630 plan against the build."
+created: 2026-12-15T21:57:55.627Z
+modified: 2026-12-15T22:12:09.779Z
+status: recorded
+baseSnapshot: v2:sha256:bd3e96883f67fb7b6a006f1cb1feac2e8b388cd7b09ab5957dca689c7794c891
+origin:
+  kind: extract
+purpose: verification
+verifies: changeset-1797365507661-0sg3sznun
+scope:
+  since: 5417f50
+  codeCommit: 94671cb18ab169dec9c635f511c56b5023ad6df6

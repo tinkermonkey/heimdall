@@ -1,0 +1,130 @@
+{
+  "version": 1,
+  "changesetId": "changeset-1797371875612-sdgzzgfp2",
+  "changesetName": "extract-5417f50..94671cb",
+  "gitHead": "94671cb18ab169dec9c635f511c56b5023ad6df6",
+  "since": "5417f50",
+  "layers": null,
+  "writtenAt": "2026-12-15T21:58:30.726Z",
+  "staged": [
+    {
+      "id": "application.applicationfunction.make-geometry",
+      "file": "src/utils/orthogonalChannelGeometry.ts",
+      "symbol": "makeGeometry",
+      "name": "makeGeometry",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "application.applicationfunction.assign-lines",
+      "file": "src/utils/orthogonalChannelLines.ts",
+      "symbol": "assignLines",
+      "name": "assignLines",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "application.applicationfunction.create-refiner",
+      "file": "src/utils/orthogonalChannelRefine.ts",
+      "symbol": "createRefiner",
+      "name": "createRefiner",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "application.applicationfunction.build-runs",
+      "file": "src/utils/orthogonalChannelRuns.ts",
+      "symbol": "buildRuns",
+      "name": "buildRuns",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "application.applicationfunction.route-edges",
+      "file": "src/utils/orthogonalChannelSearch.ts",
+      "symbol": "routeEdges",
+      "name": "routeEdges",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "application.applicationfunction.create-router-state",
+      "file": "src/utils/orthogonalChannelState.ts",
+      "symbol": "createRouterState",
+      "name": "createRouterState",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "application.applicationfunction.order-stubs",
+      "file": "src/utils/orthogonalChannelStubs.ts",
+      "symbol": "orderStubs",
+      "name": "orderStubs",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "application.applicationfunction.route-all",
+      "file": "src/utils/orthogonalLattice.ts",
+      "symbol": "routeAll",
+      "name": "routeAll",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "application.applicationfunction.place-components",
+      "file": "src/utils/orthogonalPlacement.ts",
+      "symbol": "placeComponents",
+      "name": "placeComponents",
+      "origin": {
+        "by": "agent"
+      }
+    }
+  ],
+  "updated": [],
+  "candidateDeletes": [
+    "testing.testcasesketch.route-channels-hub-buses-and-overflow-routes-563-leaves-ends-past-a-sides-ports-unrouted-and-routes-a38fbe01"
+  ],
+  "suggestedLinks": [
+    "application.applicationfunction.assign-lines::depends-on::application.applicationfunction.create-router-state",
+    "application.applicationfunction.build-runs::depends-on::application.applicationfunction.create-router-state",
+    "application.applicationfunction.build-runs::depends-on::application.applicationfunction.orthogonal-channel-edge-routing",
+    "application.applicationfunction.build-runs::depends-on::application.applicationfunction.orthogonal-port-plan",
+    "application.applicationfunction.create-refiner::depends-on::application.applicationfunction.create-router-state",
+    "application.applicationfunction.create-refiner::depends-on::application.applicationfunction.orthogonal-port-plan",
+    "application.applicationfunction.create-router-state::depends-on::application.applicationfunction.orthogonal-channel-edge-routing",
+    "application.applicationfunction.create-router-state::depends-on::application.applicationfunction.orthogonal-port-plan",
+    "application.applicationfunction.make-geometry::depends-on::application.applicationfunction.create-router-state",
+    "application.applicationfunction.order-stubs::depends-on::application.applicationfunction.create-router-state",
+    "application.applicationfunction.orthogonal-anchor-snap-stage::depends-on::application.applicationfunction.orthogonal-port-plan",
+    "application.applicationfunction.orthogonal-channel-edge-routing::depends-on::application.applicationfunction.assign-lines",
+    "application.applicationfunction.orthogonal-channel-edge-routing::depends-on::application.applicationfunction.build-runs",
+    "application.applicationfunction.orthogonal-channel-edge-routing::depends-on::application.applicationfunction.create-refiner",
+    "application.applicationfunction.orthogonal-channel-edge-routing::depends-on::application.applicationfunction.create-router-state",
+    "application.applicationfunction.orthogonal-channel-edge-routing::depends-on::application.applicationfunction.make-geometry",
+    "application.applicationfunction.orthogonal-channel-edge-routing::depends-on::application.applicationfunction.order-stubs",
+    "application.applicationfunction.orthogonal-channel-edge-routing::depends-on::application.applicationfunction.route-edges",
+    "application.applicationfunction.orthogonal-layout-algorithm::depends-on::application.applicationfunction.place-components",
+    "application.applicationfunction.orthogonal-layout-algorithm::depends-on::application.applicationfunction.route-all",
+    "application.applicationfunction.place-components::accesses::data-model.schemadefinition.layout-node",
+    "application.applicationfunction.route-all::accesses::data-model.schemadefinition.layout-node",
+    "application.applicationfunction.route-all::depends-on::application.applicationfunction.orthogonal-port-plan",
+    "application.applicationfunction.route-edges::depends-on::application.applicationfunction.create-router-state",
+    "testing.testcasesketch.navigation-routes-pay-the-normal-crossing-cost::tests::application.applicationfunction.orthogonal-port-plan",
+    "testing.testcasesketch.route-channels-deferred-line-refinement-563-refines-a-routing-made-with-refine-false-to-exactly-the-bb6fd8c2::tests::application.applicationfunction.orthogonal-port-plan",
+    "testing.testcasesketch.route-channels-deferred-line-refinement-563-refines-to-the-same-drawing-as-before-618-sped-up-its-04c767bd::tests::application.applicationfunction.orthogonal-port-plan",
+    "testing.testcasesketch.route-channels-hub-buses-and-overflow-routes-563-routes-every-edge-when-they-are-declared-one-bus-0d9f800f::tests::application.applicationfunction.orthogonal-port-plan",
+    "testing.testcasesketch.small-page-maps-refine-their-views-beside-or-below-their-page::tests::application.applicationfunction.orthogonal-layout-algorithm"
+  ],
+  "suggestedDeletes": [
+    "testing.testcasesketch.route-channels-hub-buses-and-overflow-routes-563-leaves-ends-past-a-sides-ports-unrouted-and-routes-a38fbe01"
+  ]
+}
