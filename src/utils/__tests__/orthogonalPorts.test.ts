@@ -222,6 +222,7 @@ describe('orthogonalLayout routes from the planned ports (#587)', () => {
       const r = orthogonalLayout(nodes, edges)
       expect(r.stats.router).toBe('lattice')
       expect(r.stats.portExceptions).toBe(0)
+      expect(r.stats.stackedEnds).toBe(0)
       const ends = new Map<string, Array<{ at: number; group: number | undefined; edge: number }>>()
       r.routes.forEach((pts, i) => {
         for (const [p, id] of [[pts[0], edges[i].source], [pts[pts.length - 1], edges[i].target]] as const) {
