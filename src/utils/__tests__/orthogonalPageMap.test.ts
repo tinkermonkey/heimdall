@@ -43,6 +43,11 @@ describe('page map placement (#559)', () => {
     routes: [['a1', 'settings'], ['a2', 's1']],
   } satisfies Parameters<typeof build>[0]
   const tiers = build(tierSpec)
+  const oneTreeSpec = {
+    pages: [['home', null], ['a', 'home'], ['a1', 'a'], ['a2', 'a'], ['b', 'home'], ['s', 'home'], ['s1', 's']],
+    views: [['home_v', 'home'], ['a1_v', 'a1'], ['s1_v', 's1'], ['b_v', 'b']],
+    routes: [['a1', 's'], ['a2', 's1'], ['b_v', 'a2'], ['s1_v', 'a1']],
+  } satisfies Parameters<typeof build>[0]
 
   it('puts each tree\'s pages on the rows of their depth in that tree, whatever the routes join', () => {
     const { positions } = new PageMapLayout({ refine: false }).layout(tiers.nodes, tiers.edges)
@@ -108,13 +113,16 @@ describe('page map placement (#559)', () => {
   })
 
   it('refines a small page map, views included, and keeps every view beside or below its page', () => {
-    const layered = new PageMapLayout({ refine: false }).layout(tiers.nodes, tiers.edges)
-    const refined = new PageMapLayout().layout(tiers.nodes, tiers.edges)
+    // One page tree: since iteration 3 the refinement keeps every root on the top row, and the two-tree
+    // map above keeps its layered drawing (its second root sits under the first tree).
+    const one = build(oneTreeSpec)
+    const layered = new PageMapLayout({ refine: false }).layout(one.nodes, one.edges)
+    const refined = new PageMapLayout().layout(one.nodes, one.edges)
     expect(lastPlacement()).not.toBe('layered')
     expect(refined.positions).not.toEqual(layered.positions)
     const y = (id: string) => refined.positions.get(id)!.y
-    for (const [v, p] of tierSpec.views) expect(y(v), v).toBeGreaterThanOrEqual(y(p))
-    for (const [c, p] of tierSpec.pages) if (p) expect(y(c), c).toBeGreaterThan(y(p))
+    for (const [v, p] of oneTreeSpec.views) expect(y(v), v).toBeGreaterThanOrEqual(y(p))
+    for (const [c, p] of oneTreeSpec.pages) if (p) expect(y(c), c).toBeGreaterThan(y(p))
   })
 
   it('keeps a view with two page parents beside its first parent through the refinement', () => {
@@ -131,6 +139,20 @@ describe('page map placement (#559)', () => {
     expect(at('drawer').x).toBeGreaterThan(at('list').x)
     // Nothing sits between them on that row.
     for (const [id, p] of positions) if (id !== 'drawer' && id !== 'list' && p.y === at('list').y) expect(p.x < at('list').x || p.x > at('drawer').x, id).toBe(true)
+  })
+
+  it('keeps every page tree\'s root on the top row when a route joins two trees', () => {
+    // #559 iteration 3: refined, storefront's Storefront root sat under Admin Dashboard, so it read as
+    // that page's child.
+    const map = build({
+      pages: [['admin', null], ['dash', 'admin'], ['orders', 'admin'], ['shop', null], ['home', 'shop'], ['cart', 'shop'], ['pay', 'cart'], ['list', 'home'], ['detail', 'home']],
+      views: [['drawer', 'list'], ['drawer', 'detail'], ['chart', 'dash'], ['line', 'cart'], ['card', 'pay'], ['hero', 'home']],
+      routes: [['dash', 'shop'], ['chart', 'orders'], ['detail', 'cart'], ['drawer', 'cart'], ['hero', 'detail'], ['line', 'detail'], ['pay', 'home']],
+    })
+    const { positions } = new PageMapLayout().layout(map.nodes.filter((nd, i, all) => all.findIndex(o => o.id === nd.id) === i), map.edges)
+    const top = Math.min(...[...positions.values()].map(p => p.y))
+    expect(positions.get('admin')!.y).toBe(top)
+    expect(positions.get('shop')!.y).toBe(top)
   })
 
   it('leaves a graph whose nodes are all pages to the general placement', () => {

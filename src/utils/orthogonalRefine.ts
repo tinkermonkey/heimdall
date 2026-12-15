@@ -42,6 +42,11 @@ export interface RefineInput {
    * of wherever it puts the parent.
    */
   beside?: Int32Array
+  /**
+   * Nodes that stay on the top row, above every other node: a page map's root pages, so no page tree's
+   * root reads as another tree's child (#559 iteration 3). They may move along that row.
+   */
+  top?: Uint8Array
   /** Cell pitch (base), px. */
   cw: number
   ch: number
@@ -96,6 +101,22 @@ export function refineGrid(inp: RefineInput, workLimit = WORK_LIMIT): { moves: n
   if (n < 3 || E < 2) return { moves: 0, work: 0, score: 0, crossings: 0, bends: 0 }
   const OFF = 1 << 12
   const key = (c: number, r: number) => (c + OFF) * (OFF * 2) + (r + OFF)
+  // Root pages start on one row, the highest any of them holds: a root the placement put lower is
+  // lifted to the nearest free column there (#559 iteration 3).
+  if (inp.top?.some(t => t)) {
+    let r0 = Infinity
+    for (let i = 0; i < n; i++) if (inp.top[i]) r0 = Math.min(r0, row[i])
+    const used = new Set<number>()
+    for (let i = 0; i < n; i++) if (!inp.top[i] || row[i] === r0) used.add(key(col[i], row[i]))
+    for (let i = 0; i < n; i++) {
+      if (!inp.top[i] || row[i] === r0 || held[i]) continue
+      for (let d = 0; ; d++) {
+        if (!used.has(key(col[i] - d, r0))) { col[i] -= d; break }
+        if (!used.has(key(col[i] + d, r0))) { col[i] += d; break }
+      }
+      row[i] = r0; used.add(key(col[i], r0))
+    }
+  }
   const occ = new Map<number, number>()
   for (let i = 0; i < n; i++) occ.set(key(col[i], row[i]), i)
   const empty = (c: number, r: number) => !occ.has(key(c, r))
@@ -230,7 +251,10 @@ export function refineGrid(inp: RefineInput, workLimit = WORK_LIMIT): { moves: n
     }
     return { d, upd: changed.map(k => [k, nextOf[k]!] as [number, Proxy]) }
   }
+  let topRow = Infinity
+  if (inp.top) for (let i = 0; i < n; i++) if (inp.top[i]) topRow = Math.min(topRow, row[i])
   const rowsOk = (i: number) => {
+    if (topRow !== Infinity && (inp.top![i] ? row[i] !== topRow : row[i] <= topRow)) return false
     for (const p of parentsOf[i]) if (row[i] <= row[p]) return false
     for (const c of childrenOf[i]) if (row[c] <= row[i]) return false
     return true
@@ -396,6 +420,18 @@ export function stressSeed(inp: RefineInput, occupancy = OCCUPANCY): boolean {
     return [c0, r0]
   }
   for (const i of order) { if (besideOf(i) >= 0) continue; const [c, r] = nearestFree(fx(i), fy(i)); col[i] = c; row[i] = r; occ.add(key(c, r)) }
+  // Root pages go on a row of their own above the rest, in the seed's column order.
+  if (inp.top?.some(t => t)) {
+    let r0 = Infinity
+    for (let i = 0; i < n; i++) if (besideOf(i) < 0) r0 = Math.min(r0, row[i])
+    const roots = [...Array(n).keys()].filter(i => inp.top![i]).sort((a, b) => col[a] - col[b] || a - b)
+    for (const i of roots) occ.delete(key(col[i], row[i]))
+    for (const i of roots) {
+      let c = col[i]
+      for (let d = 0; ; d++) { if (!occ.has(key(col[i] - d, r0 - 1))) { c = col[i] - d; break } if (!occ.has(key(col[i] + d, r0 - 1))) { c = col[i] + d; break } }
+      col[i] = c; row[i] = r0 - 1; occ.add(key(c, r0 - 1))
+    }
+  }
   // Structural children strictly below their parents, parents first (forest order by depth).
   if (structural.length) {
     const kids: number[][] = Array.from({ length: n }, () => [])
