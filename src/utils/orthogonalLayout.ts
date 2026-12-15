@@ -518,6 +518,7 @@ function runOrthogonalLayout(
     const center = sorted.map((_, i) => ({ x: c[i] * cw, y: r[i] * ch }))
     let plan = portPlan(c, r, center, g)
     let routing = channelRoute(c, r, plan)
+    ;(globalThis as any).__chanRound?.(0, routing.overflow, routing.failed, routing.portClashes) // DEBUG-587
     const busEnds = new Set<number>()
     for (let round = 0; round < 2 && options.hubBuses !== false && unrouted(routing) > 0; round++) {
       const before = busEnds.size
@@ -526,6 +527,7 @@ function runOrthogonalLayout(
       const plan2 = portPlan(c, r, center, g, busEnds)
       if (plan2.groups.every((x, i) => x === plan.groups[i])) break
       const again = channelRoute(c, r, plan2)
+      ;(globalThis as any).__chanRound?.(1, again.overflow, again.failed, again.portClashes) // DEBUG-587
       if (unrouted(again) >= unrouted(routing)) break
       plan = plan2; routing = again
     }

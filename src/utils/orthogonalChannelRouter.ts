@@ -276,21 +276,31 @@ export function routeChannels(inp: ChannelRouteInput): ChannelRouting {
   // reserved before any route is searched, so a through route never takes a line a stub routed later
   // needs (#587). A line two stubs share (bus mates, stacked ends, facing sides) counts once.
   const reserved = new Int32Array(NT * 2)
+  // The edges whose stubs hold each line there (tile * 2 + axis -> line -> edges).
+  const stubLines = new Map<number, Map<number, number[]>>()
+  const lineOfEnd = (end: PlannedEnd) => nearestLine(end.side % 2 === 1 ? inp.portX : inp.portY, end.offset)
   if (inp.ports) {
-    const lines = new Map<number, Set<number>>()
     inp.ports.forEach((pp, ei) => {
       const ends = inp.edgeEnds[ei]
       if (!pp || !ends) return
       for (let k = 0; k < 2; k++) {
         const t = beside(tileOf[ends[k]], pp[k].side)
         if (t < 0) continue
-        const vertical = pp[k].side % 2 === 1
-        const key = t * 2 + (vertical ? 1 : 0)
-        const at = lines.get(key) ?? lines.set(key, new Set()).get(key)!
-        at.add(nearestLine(vertical ? inp.portX : inp.portY, pp[k].offset))
+        const key = t * 2 + (pp[k].side % 2 === 1 ? 1 : 0)
+        const at = stubLines.get(key) ?? stubLines.set(key, new Map()).get(key)!
+        const line = lineOfEnd(pp[k])
+        ;(at.get(line) ?? at.set(line, []).get(line)!).push(ei)
       }
     })
-    for (const [key, at] of lines) reserved[key] = at.size
+    for (const [key, at] of stubLines) reserved[key] = at.size
+  }
+  // A planned end's straight run past its own stub tile stays on its port's line there: not across a tile
+  // where another edge's stub holds that line (a bus mate's is its own).
+  const lineHeld = (t: number, horizontal: boolean, line: number, ei: number) => {
+    const holders = stubLines.get(t * 2 + (horizontal ? 0 : 1))?.get(line)
+    if (!holders) return false
+    const g = inp.groups[ei]
+    return holders.some(e => e !== ei && (g === undefined || inp.groups[e] !== g))
   }
   const sideFree = (node: number, side: number, g: number | undefined) => {
     if (g !== undefined && (groupSides.get(g)?.get(node * 4 + side) ?? 0) > 0) return true
@@ -373,6 +383,19 @@ export function routeChannels(inp: ChannelRouteInput): ChannelRouting {
     const stub = stubOf(ei)
     const sT = tileOf[src], tT = tileOf[dst]
     if (sT === tT) return null // two nodes on one cell: never routed (the caller keeps cells distinct)
+    const srcLine = pp ? lineOfEnd(pp[0]) : -1, dstLine = pp ? lineOfEnd(pp[1]) : -1
+    // Whether the straight run that ends at state `st` (the target's stub tile) crosses a tile before it where
+    // another edge's stub holds `line`.
+    const runHeld = (st: number, line: number): boolean => {
+      const d = ((st / BEND_BUCKETS) | 0) & 3
+      for (let q = st, first = true; q >= 0; q = cameFrom[q], first = false) {
+        const td = (q / BEND_BUCKETS) | 0, t = td >> 2
+        if (t === sT) return false
+        if (!first && lineHeld(t, d % 2 === 0, line, ei)) return true
+        if ((td & 3) !== d) return false // the tile it turned in: the run starts there
+      }
+      return false
+    }
     const crossPen = inp.edgeClass[ei] === 2 ? 2 * inp.crossingPenalty : inp.crossingPenalty
     const ttx = tT % TX, tty = (tT / TX) | 0
     const h = (t: number) => Math.abs(cx[t % TX] - cx[ttx]) + Math.abs(cy[(t / TX) | 0] - cy[tty])
@@ -405,10 +428,11 @@ export function routeChannels(inp: ChannelRouteInput): ChannelRouting {
         const turn = nd !== dir
         let over = 0
         if (nv === tT) {
-          if (pp) { if ((nd + 2) % 4 !== pp[1].side) continue }
+          if (pp) { if ((nd + 2) % 4 !== pp[1].side || (!turn && runHeld(st, dstLine))) continue }
           else if (!sideFree(dst, (nd + 2) % 4, hub === dst ? g : undefined)) { if (!relaxed) continue; over++ }
         }
         else if (occ[nv] >= 0) continue
+        else if (pp && !turn && v !== sT && bends === 0 && lineHeld(nv, horizontal, srcLine, ei)) continue
         else if (!(stub && (v === sT || (nv === stub.dstAdj && nd === stub.entry))) && !room(nv, horizontal, g)) { if (!relaxed) continue; over++ }
         if (turn && v !== sT && !(stub && v === stub.dstAdj && nd === stub.entry) && !room(v, horizontal, g)) { if (!relaxed) continue; over++ }
         let cost = horizontal ? Math.abs(cx[nx] - cx[tx]) : Math.abs(cy[ny] - cy[ty])
@@ -534,7 +558,8 @@ export function routeChannels(inp: ChannelRouteInput): ChannelRouting {
 
   // Port order from the paths (#587): a side's ends keep the plan's lines, dealt out by where each path turns
   // first. Ends whose path turns toward the side's low end (left, or up) take its lowest lines, then those
-  // that go straight on, then those turning high; within each, the plan's order. Two ends in the other order
+  // going straight on (when their lines stay free along the way), then those turning high; within each, the
+  // plan's order. Two ends in the other order
   // cross by their first turns whatever lines the channel gives them. Bus members keep their lines.
   // Each planned end's first turn: -1 toward the side's low end, 0 straight on, +1 high (key edge * 2 + end).
   const turnClass = new Map<number, number>()
@@ -558,11 +583,27 @@ export function routeChannels(inp: ChannelRouteInput): ChannelRouting {
         ;(sideEnds.get(key) ?? sideEnds.set(key, []).get(key)!).push({ ei, k, turn })
       }
     }
-    for (const list of sideEnds.values()) {
-      if (list.length < 2) continue
+    // Whether an end's straight run past its stub tile would cross another edge's stub on `line`.
+    const straightHeld = (ei: number, k: 0 | 1, line: number) => {
+      const st = paths[ei]!.states, L = st.length, d = st[k === 0 ? 1 : L - 1] & 3
+      const horizontal = d % 2 === 0
+      if (k === 0) { for (let j = 2; j < L - 1 && (st[j] & 3) === d; j++) if (lineHeld(st[j] >> 2, horizontal, line, ei)) return true }
+      else for (let j = L - 3; j > 0 && (st[j + 1] & 3) === d; j--) if (lineHeld(st[j] >> 2, horizontal, line, ei)) return true
+      return false
+    }
+    for (const all of sideEnds.values()) {
       const at = (x: { ei: number; k: 0 | 1 }) => ports[x.ei]![x.k].offset
+      const order = (list: typeof all) => [...list].sort((u, w) => u.turn - w.turn || at(u) - at(w) || u.ei - w.ei || u.k - w.k)
+      // Ends going straight on, between the others, when each new line is free along their straight run;
+      // else they keep their lines (the search kept those runs off other stubs' lines).
+      let list = all
+      const offsets0 = all.map(at).sort((u, w) => u - w)
+      const ideal = order(all)
+      const pitch = (o: number) => lineOfEnd({ side: ports[all[0].ei]![all[0].k].side, offset: o })
+      if (ideal.some((x, j) => x.turn === 0 && at(x) !== offsets0[j] && straightHeld(x.ei, x.k, pitch(offsets0[j])))) list = all.filter(x => x.turn !== 0)
+      if (list.length < 2) continue
       const offsets = list.map(at).sort((u, w) => u - w)
-      const dealt = [...list].sort((u, w) => u.turn - w.turn || at(u) - at(w) || u.ei - w.ei || u.k - w.k)
+      const dealt = order(list)
       dealt.forEach((x, j) => {
         const pp = ports[x.ei]!
         const end = { side: pp[x.k].side, offset: offsets[j] }
@@ -847,7 +888,7 @@ export function routeChannels(inp: ChannelRouteInput): ChannelRouting {
     const lowOf = (r: Run) => planned(r.edge)![r.k === 0 ? 0 : 1].side < 2
     const lowP = lowOf(p), lowQ = lowOf(q)
     const tp = turnOf(p), tq = turnOf(q)
-    if (lowP === lowQ || !tp || !tq || tp.horizontal !== tq.horizontal || tp.fam !== tq.fam || tp.fam % 2 !== 0) { clash(q.edge); continue }
+    if (lowP === lowQ || !tp || !tq || tp.horizontal !== tq.horizontal || tp.fam !== tq.fam || tp.fam % 2 !== 0) { (globalThis as any).__chanWhy?.({ p: [p.edge, p.k, p.horizontal, p.fam, p.lo, p.hi, p.pin, lowP, tp && [tp.horizontal, tp.fam, tp.lo, tp.hi]], q: [q.edge, q.k, q.horizontal, q.fam, q.lo, q.hi, q.pin, lowQ, tq && [tq.horizontal, tq.fam, tq.lo, tq.hi]] }); clash(q.edge); continue } // DEBUG-587
     const [lo, hi] = lowP ? [tp, tq] : [tq, tp]
     ;(globalThis as any).__chanOrder?.([lo.edge, lo.k, lo.line, lo.cmin, lo.cmax, hi.edge, hi.k, hi.line, hi.cmin, hi.cmax]) // DEBUG-587
     if (lo.line > hi.line) {
