@@ -1,10 +1,12 @@
 import { describe, it, expect } from 'vitest'
-import { OrthogonalLayout, type OrthogonalLayoutEdge } from '../orthogonalLayout'
+import { OrthogonalLayout, lastPlacement, type OrthogonalLayoutEdge } from '../orthogonalLayout'
 import { routeChannels, type ChannelRouteInput } from '../orthogonalChannelRouter'
 import type { LayoutNode } from '../graphLayout'
 
 // How the orthogonal engine places a page map (#559): rows by page-tree depth alone, each page over
-// its last child page, and navigation routes priced like every other edge.
+// its last child page, and navigation routes priced like every other edge. That is the layered
+// placement (refine: false here); on a map the lattice router takes, the grid refinement may then
+// move views beside or below their page (Austin, 2026-12-15: "B, amend vision and test").
 
 type PageNode = LayoutNode & { page: boolean }
 type PageEdge = OrthogonalLayoutEdge & { label: 'contains' | 'navigatesTo' }
@@ -42,7 +44,7 @@ describe('page map placement (#559)', () => {
   const tiers = build(tierSpec)
 
   it('puts every page on the row of its depth in the page tree, whatever the routes join', () => {
-    const { positions } = new PageMapLayout().layout(tiers.nodes, tiers.edges)
+    const { positions } = new PageMapLayout({ refine: false }).layout(tiers.nodes, tiers.edges)
     const y = (id: string) => positions.get(id)!.y
     const depth: Record<string, number> = { home: 0, settings: 0, a: 1, b: 1, s1: 1, a1: 2, a2: 2 }
     const rowY = [...new Set(Object.keys(depth).map(y))].sort((p, q) => p - q)
@@ -58,7 +60,7 @@ describe('page map placement (#559)', () => {
       views: [['root_v', 'root']],
       routes: [],
     })
-    const { positions } = new PageMapLayout().layout(tree.nodes, tree.edges)
+    const { positions } = new PageMapLayout({ refine: false }).layout(tree.nodes, tree.edges)
     const x = (id: string) => positions.get(id)!.x
     const kids = ['c1', 'c2', 'c3'].sort((p, q) => x(p) - x(q))
     expect(x('root')).toBe(x(kids[2]))
@@ -67,6 +69,16 @@ describe('page map placement (#559)', () => {
     expect(x('c2')).toBe(x(grand[1]))
     // A subtree keeps columns of its own: no other child page sits in c2's subtree's columns.
     for (const c of ['c1', 'c3']) expect(x(c) < x(grand[0]) || x(c) > x(grand[1])).toBe(true)
+  })
+
+  it('refines a small page map, views included, and keeps every view beside or below its page', () => {
+    const layered = new PageMapLayout({ refine: false }).layout(tiers.nodes, tiers.edges)
+    const refined = new PageMapLayout().layout(tiers.nodes, tiers.edges)
+    expect(lastPlacement()).not.toBe('layered')
+    expect(refined.positions).not.toEqual(layered.positions)
+    const y = (id: string) => refined.positions.get(id)!.y
+    for (const [v, p] of tierSpec.views) expect(y(v), v).toBeGreaterThanOrEqual(y(p))
+    for (const [c, p] of tierSpec.pages) if (p) expect(y(c), c).toBeGreaterThan(y(p))
   })
 
   it('leaves a graph whose nodes are all pages to the general placement', () => {

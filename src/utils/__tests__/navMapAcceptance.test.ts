@@ -6,7 +6,8 @@ import type { Point } from '../graph'
 // What the page-map layout (the retired layout="ux-navigation") promised, held on the orthogonal
 // engine through the `OrthogonalLayout` subclass a caller writes: heimdall-layout-loop's Stage 1
 // post-conditions for a page tree with view fans and navigation routes (every node placed, none
-// overlapping, children below their parent, views on their page's row, routes axis-parallel,
+// overlapping, children below their parent, views beside or below their page (#559, Austin
+// 2026-12-15: "B, amend vision and test"), routes axis-parallel,
 // clear of the boxes and ending on their own). The same checks run over the loop's fixtures
 // before each release; this keeps the shape in the unit suite.
 
@@ -78,14 +79,11 @@ describe('a page map on the orthogonal engine', () => {
     }
   })
 
-  it('puts every child page below its parent and every view on its page\'s row, to its right', () => {
+  it('puts every child page below its parent and every view beside or below its page', () => {
     for (const e of edges.filter(e => e.label === 'contains')) {
       const parent = result.positions.get(e.source)!, child = result.positions.get(e.target)!
       if (nodes.find(n => n.id === e.target)!.page) expect(child.y, `${e.target} below ${e.source}`).toBeGreaterThan(parent.y)
-      else {
-        expect(child.y, `${e.target} on the row of ${e.source}`).toBe(parent.y)
-        expect(child.x, `${e.target} right of ${e.source}`).toBeGreaterThan(parent.x)
-      }
+      else expect(child.y, `${e.target} beside or below ${e.source}`).toBeGreaterThanOrEqual(parent.y)
     }
   })
 

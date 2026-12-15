@@ -27,7 +27,8 @@ import { AnchorSnap, gridAxis, packedChannels, placeSketch, tableAxis, uniformAx
  * Grid refinement (orthogonalRefine.ts). The layering fixes rows by hop distance before any edge is
  * considered, so a hub's leaves land a row below it, side by side, where all but one need a
  * two-bend Z. For a graph the lattice router takes (at most 150 edges), each sparse component (at
- * most 150 nodes, 2 edges per node, no view fans) is also refined: nodes move between cells while a
+ * most 150 nodes, 2 edges per node; a page map's views included, which may then leave their page's
+ * row for a cell beside or below it, #559) is also refined: nodes move between cells while a
  * score of the cheapest route each edge could take on the grid (straight, L or Z, crossings between
  * those routes, length, fit to a 1280 x 800 view) drops; once from the layered cells and once from
  * a stress-majorization seed snapped to the grid (HOLA's untangle-then-snap). The three placements
@@ -443,8 +444,12 @@ function runOrthogonalLayout(
           const lr = routeTrial(p, true)
           if (lr.fallbacks + lr.exceptions > 0) continue
           const s = drawingStats(lr.points, edgeEnds, p.col, p.row, cw, ch)
-          if (s.maxBends > s0.maxBends && s0.maxBends <= MAX_BENDS_BAR) continue
-          if (s.crossings > s0.crossings && s0.crossings <= crossingBar(s0.drawn)) continue
+          // On a page map, a candidate may raise max bends or crossings over a layered drawing within
+          // that bar when it breaks fewer bars and stays within both (#559: docs-app's layered drawing
+          // breaks bends and crossings; the candidate meeting both has 3 max bends to the layered 2).
+          const fewer = pageMap && s.barsBroken < s0.barsBroken
+          if (s.maxBends > s0.maxBends && s0.maxBends <= MAX_BENDS_BAR && !(fewer && s.maxBends <= MAX_BENDS_BAR)) continue
+          if (s.crossings > s0.crossings && s0.crossings <= crossingBar(s0.drawn) && !(fewer && s.crossings <= crossingBar(s.drawn))) continue
           if (s.barsBroken < pick.over || (s.barsBroken === pick.over && s.score < pick.score - 1e-9)) pick = { p, routed: lr, score: s.score, over: s.barsBroken }
           // Cheapest proxy first: the first candidate that breaks no bar is taken (review of prototype 2:
           // each further trial is a full lattice routing, and the later ones rarely win).
@@ -989,7 +994,7 @@ function placeComponents(
     const local = layoutComponent(m, adj, sweeps, forest, index, pageOf, nodes, viewWrap, pageMap)
     layered.push(local)
     let ok = false
-    if (refine && !local.fanned && m.length <= REFINE_MAX_NODES) {
+    if (refine && m.length <= REFINE_MAX_NODES) {
       let pairs = 0
       for (const g of m) pairs += adj[g].length
       ok = pairs / 2 <= REFINE_MAX_DENSITY * m.length
