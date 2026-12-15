@@ -4,6 +4,7 @@ import { AnchorSnap, gridAxis, tableAxis } from '../orthogonalSnap'
 import type { LayoutNode } from '../graphLayout'
 import dataModelLabelled from './fixtures/still-rerun-data-model-cross-labelled.json'
 import miserablesNarrow from './fixtures/still-rerun-miserables-narrow.json'
+import mixedHubLabelled from './fixtures/still-rerun-mixed-size-hub-labelled.json'
 
 // Seeded sparse graphs with hubs (the layout loop's probe generator, as in orthogonalLayout.test.ts).
 function hubGraph(n: number, extra: number, seed: number, w: number, h: number): { nodes: LayoutNode[]; edges: OrthogonalLayoutEdge[] } {
@@ -153,13 +154,14 @@ describe('orthogonalLayout pinned drags hold every other node (#596, #597, #600)
 
   // #597 review: packing left one single-node row pushed along one axis (n066, 442 -> 474). A pin off the
   // cold grid on one axis only looks like a node dropped onto a line; read on the cold grid, the re-run
-  // snapped it back and moved 28 nodes. The layout now tries the pins' own lines too and keeps the run
-  // that moves fewer.
+  // snapped it back and moved 28 nodes. The layout tries the pins' own lines too and keeps the run that
+  // moves fewer (anchorRetry 'own'). Since #587 the drag's routes keep to the room the held grid has, so
+  // this drag pushes no pin and the still re-run reads its output with no retry.
   it('keeps every node on a still re-run after a drag pushed one pin along one axis', () => {
     const { nodes, edges, opt, r2 } = cornerDrops(28)
     const still = orthogonalLayout(nodes.map(nd => ({ ...nd, ...r2.positions.get(nd.id)!, pinned: true })), edges, opt)
     expect(moved(r2, still)).toEqual([])
-    expect(still.stats.anchorRetry).toBe('own')
+    expect(still.stats.anchorRetry).toBeUndefined()
   }, 30_000)
 
   // #597 review: on a small graph every node counts as lined, so the own grid can merge two rows and fit
@@ -264,6 +266,15 @@ describe('orthogonalLayout re-run given the grid it drew (#606)', () => {
     expect(still.stats.anchorGrid).toBe('drawn')
   }, 30_000)
 
+  // The seeded mixed-size hub graph of orthogonalLayout.test.ts's drag test, labelled cards, its hub dropped into the bottom row (the
+  // loop's Stage 3 hub-drop). The drag kept a routing in the held grid's room that still pushed two tracks past it;
+  // the still re-run, reading a room of its own, routed otherwise and moved n001 and n098 (#587).
+  it('keeps every node on a still re-run after a hub drop (mixed-size hub, labelled cards)', () => {
+    const { last, still } = replay(mixedHubLabelled as ChainFixture, true)
+    expect(moved(last, still)).toEqual([])
+    expect(still.stats.anchorGrid).toBe('drawn')
+  }, 30_000)
+
   // A drag puts a pin off the drawn grid: it is read as without one, so the drag's own result is unchanged.
   it('reads a drag as it would without the drawn grid', () => {
     const f = dataModelLabelled as ChainFixture
@@ -326,6 +337,32 @@ describe('AnchorSnap reading pins on the drawn grid (#606)', () => {
     const dragged = pins().map((nd, i) => (i === 4 ? { ...nd, x: 250, y: 130 } : nd))
     expect(decide(dragged, drawn).anchorGrid).toBe(decide(dragged, undefined).anchorGrid)
     expect(decide(dragged, drawn).anchorGrid).not.toBe('drawn')
+  })
+
+  // #627: a drawing the channel router drew with all but a pin on base-lattice lines. Read on the lattice, a still
+  // re-run redrew it with the lattice router, whose rows are not the channel drawing's, and moved a node.
+  describe('pins nearly all on the lattice (#627)', () => {
+    // 12 pins on the 200 x 100 lattice and one at x 850, between its lines; the drawn grid has a line there.
+    const nodes = () => [...[0, 200, 400, 600].flatMap((x, i) => [0, 100, 200].map((y, j) => at(`n${i}${j}`, x, y))), at('z', 850, 100)]
+    const wide = { x: [0, 200, 400, 600, 850], y: [0, 100, 200] }
+    const latticeDecide = (ns: LayoutNode[], d: { x: number[]; y: number[] } | undefined) =>
+      new AnchorSnap(ns, ns.map(() => true), { ...opt, drawn: d }).decideGrid(ns.map((_, i) => i), false, 20, 150, () => cold)
+
+    it('reads a still re-run on the drawn grid, not the lattice', () => {
+      expect(latticeDecide(nodes(), undefined).anchorGrid).toBe('lattice')
+      const r = latticeDecide(nodes(), wide)
+      expect(r.anchorGrid).toBe('drawn')
+      expect(r.onLattice).toBe(false)
+      expect(r.grid!.x.pos(r.grid!.x.index(850))).toBe(850)
+    })
+
+    it('leaves pins all on lattice lines, and a drag off the drawn grid, to the lattice', () => {
+      const onLines = nodes().map(nd => (nd.id === 'z' ? { ...nd, x: 800 } : nd))
+      expect(latticeDecide(onLines, { x: [0, 200, 400, 600, 800], y: [0, 100, 200] }).anchorGrid).toBe('lattice')
+      // n11 dropped at x 800: a lattice line the drawn grid lacks.
+      const dragged = nodes().map(nd => (nd.id === 'n11' ? { ...nd, x: 800, y: 200 } : nd))
+      expect(latticeDecide(dragged, wide).anchorGrid).toBe('lattice')
+    })
   })
 
   it('ignores a drawn grid with an empty, unsorted or non-finite axis, and the own-grid retry', () => {

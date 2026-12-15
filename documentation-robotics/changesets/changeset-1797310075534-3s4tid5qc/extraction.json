@@ -1,0 +1,35 @@
+{
+  "version": 1,
+  "changesetId": "changeset-1797310075534-3s4tid5qc",
+  "changesetName": "extract-355f098..817e552",
+  "gitHead": "817e5522b21c1215a63fb55d1bdcde4715267cff",
+  "since": "355f098",
+  "layers": null,
+  "writtenAt": "2026-12-15T04:47:56.000Z",
+  "staged": [
+    {
+      "id": "testing.testcasesketch.route-channels-with-a-port-plan-587-deals-a-sides-planned-lines-among-its-ends-by-where-their-paths-cbbe21cc",
+      "file": "src/utils/__tests__/orthogonalChannelRouter.test.ts",
+      "symbol": "routeChannels with a port plan (#587) > deals a side's planned lines among its ends by where their paths turn, never off the side or its lines",
+      "name": "routeChannels with a port plan (#587) > deals a side's planned lines among its ends by where their paths turn, never off the side or its lines",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.route-channels-with-a-port-plan-587-draws-every-edge-when-a-sides-ends-are-stacked-on-its-one-line-4d97dc15",
+      "file": "src/utils/__tests__/orthogonalChannelRouter.test.ts",
+      "symbol": "routeChannels with a port plan (#587) > draws every edge when a side's ends are stacked on its one line, and lists none both failed and overflow",
+      "name": "routeChannels with a port plan (#587) > draws every edge when a side's ends are stacked on its one line, and lists none both failed and overflow",
+      "origin": {
+        "by": "agent"
+      }
+    }
+  ],
+  "updated": [],
+  "candidateDeletes": [
+    "testing.testcasesketch.route-channels-with-a-port-plan-587-draws-every-edge-it-finds-a-path-for-sharing-a-line-as-overflow-9ed0e491"
+  ],
+  "suggestedLinks": [],
+  "suggestedDeletes": []
+}

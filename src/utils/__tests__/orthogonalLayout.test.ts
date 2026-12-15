@@ -5,6 +5,8 @@ import { lastPlacement, lastPlacementWork } from '../orthogonalLayout'
 import type { LayoutNode, LayoutEdge } from '../graphLayout'
 import type { Point } from '../graph'
 import { BUS_LEAD_GAP } from '../orthogonalBus'
+import football from './fixtures/football.json'
+import technologyIntra from './fixtures/dr-spec-technology-intra.json'
 
 const W = 138
 const H = 30
@@ -267,11 +269,11 @@ describe('orthogonalLayout channel router (graphs the lattice router cannot rout
     const r = orthogonalLayout(nodes, edges)
     const gaps = (v: number[]) => v.slice(1).map((x, i) => x - v[i])
     // Rows: as far apart as a node plus clearance and the channel between them (at least 4 tracks);
-    // this graph needs more than 4 tracks in some horizontal channels and no more in others.
+    // this graph's horizontal channels need different track counts, so the row gaps differ.
     const rowGaps = gaps(r.grid.y)
     for (const g of rowGaps) expect(g).toBeGreaterThanOrEqual(H + 20 + 4 * 16)
-    expect(Math.max(...rowGaps)).toBeGreaterThan(H + 20 + 4 * 16)
-    expect(Math.min(...rowGaps)).toBe(H + 20 + 4 * 16)
+    expect(Math.max(...rowGaps)).toBeGreaterThan(Math.min(...rowGaps))
+    for (const g of rowGaps) expect((g - H - 20) % 16).toBe(0)
     for (const g of gaps(r.grid.x)) expect(g).toBeGreaterThanOrEqual(W + 20 + 4 * 16)
     for (const v of [r.grid.x, r.grid.y]) for (const g of gaps(v)) expect(g).toBeGreaterThan(0)
     // Every anchor on a grid line, and every line carries a node.
@@ -721,11 +723,14 @@ describe('orthogonalLayout pinned re-layout on its own output (#588)', () => {
     const again = orthogonalLayout(pinnedAt(first), edges)
     expect([again.stats.anchorGrid, again.stats.heldPin]).toEqual(['cold', nodes[0].id])
     const fed = pinnedAt(first)
-    fed[10] = { ...fed[10], x: fed[10].x + 2000 }
+    // Past the outer column (at +2000 the node takes an empty cell of the cold grid, #587).
+    fed[10] = { ...fed[10], x: fed[10].x + 4000 }
     const dragged = orthogonalLayout(fed, edges)
     // The drag's output (a node dropped far off to the right: a column of its own) sits on the grid it
-    // drew, not the cold one.
-    expect(orthogonalLayout(pinnedAt(dragged), edges).stats.anchorGrid).toBe('own')
+    // drew, not the cold one, and a still re-run holds it.
+    const still = orthogonalLayout(pinnedAt(dragged), edges)
+    expect(still.stats.anchorGrid).toBe('own')
+    expect(nodes.filter(nd => { const a = dragged.positions.get(nd.id)!, b = still.positions.get(nd.id)!; return a.x !== b.x || a.y !== b.y })).toEqual([])
     const scattered = orthogonalLayout(nodes.map((nd, i) => ({ ...nd, x: (i * 7919) % 3001, y: (i * 104729) % 1999, pinned: true })), edges)
     expect(scattered.stats.anchorGrid).toBe('uniform')
   }, 60_000)
@@ -1152,6 +1157,15 @@ describe('orthogonalLayout hub buses (#443)', () => {
     expect(r.stats.busEdges).toBe(0)
   })
 
+  it('counts the ends the plan stacks on either path (#625)', () => {
+    expect(orthogonalLayout(nodesOf(fanIn(4).ids), fanIn(4).edges).stats.stackedEnds).toBe(0)
+    // Eight ends into a 20 x 20 card's four sides of one line each, no buses: the lattice draws it.
+    const { ids, edges } = fanIn(8)
+    const r = orthogonalLayout(nodesOf(ids, 20, 20), edges, { hubBuses: false })
+    expect(r.stats.router).toBe('lattice')
+    expect(r.stats.stackedEnds).toBeGreaterThan(0)
+  })
+
   it('counts incoming and outgoing ends separately', () => {
     // Three in and three out: no side has more than 4 ends of one direction.
     const ins = ['i0', 'i1', 'i2'], outs = ['o0', 'o1', 'o2']
@@ -1314,7 +1328,7 @@ describe('orthogonalLayout port slots across edge classes (#554)', () => {
     expect(slotsOf(nodes, edges, b)).toEqual(slotsOf(nodes, edges, a))
   })
 
-  it('leaves a side that holds one class exactly as one bus (declareHubBuses without classes)', () => {
+  it('leaves a side that holds one class exactly as one bus (a port plan bus, one class)', () => {
     const { ids, edges } = (() => {
       const leaves = Array.from({ length: 20 }, (_, i) => `s${i}`)
       return { ids: ['hub', ...leaves], edges: leaves.map(l => ({ source: l, target: 'hub' })) as LayoutEdge[] }
@@ -1367,8 +1381,10 @@ describe('orthogonalLayout channel router capacity (#563)', () => {
     const { nodes, edges } = star(200, false)
     const r = orthogonalLayout(nodes, edges, { hubBuses: false })
     expect(r.stats.router).toBe('channel')
-    // Over capacity: counted, and drawn around every node.
-    expect(r.stats.fallbackRoutes).toBeGreaterThan(0)
+    // Over capacity: the plan stacks the ends no line holds (counted, #625), and each is routed from its
+    // planned port around every node (#587), so none is a fallback.
+    expect(r.stats.stackedEnds).toBeGreaterThan(0)
+    expect(r.stats.fallbackRoutes).toBe(0)
     expect(r.stats.busEdges).toBe(0)
     expect(r.routes.every(axisParallel)).toBe(true)
     expect(throughNode(nodes, edges, r.positions, r.routes, 10)).toBe(0)
@@ -1388,9 +1404,19 @@ describe('orthogonalLayout channel router capacity (#563)', () => {
     const r = orthogonalLayout(narrow, edges)
     expect(r.stats.router).toBe('channel')
     expect(throughNode(narrow, edges, r.positions, r.routes, 10)).toBe(0)
-    // Only a route over capacity (counted as a fallback) may share a line with another.
-    if (sharedOutsideGroups(r.routes, r.groups) > 0) expect(r.stats.fallbackRoutes).toBeGreaterThan(0)
+    // Every end from its planned port (#587): facing stubs on one line are put in order by their turns, so
+    // no route is over capacity and none shares a line outside its bus.
+    expect(r.stats.fallbackRoutes).toBe(0)
+    expect(sharedOutsideGroups(r.routes, r.groups)).toBe(0)
   }, 30_000)
+
+  it('keeps facing stubs on one line apart on a large hub graph (#587)', () => {
+    const { nodes, edges } = hubGraph(400, 400, 3)
+    const r = orthogonalLayout(nodes, edges)
+    expect(r.stats.router).toBe('channel')
+    expect(r.stats.fallbackRoutes).toBe(0)
+    expect(sharedOutsideGroups(r.routes, r.groups)).toBe(0)
+  }, 60_000)
 
   it('is deterministic with buses and overflow routes', () => {
     const { nodes, edges } = hubGraph(160, 260, 5)
@@ -1411,4 +1437,58 @@ describe('keepLattice: which drawing a graph the lattice could not route in full
     expect(keepLattice(2, 2, 1)).toBe(false) // one of the channel's goes around the nodes
     expect(keepLattice(2, 2, 0)).toBe(false)
   })
+})
+
+describe('orthogonalLayout port lines on a real graph (#587)', () => {
+  // Collinear overlap (px) between two polylines' segments.
+  const overlapOf = (a: Point[], b: Point[]) => {
+    let total = 0
+    for (let i = 1; i < a.length; i++) for (let j = 1; j < b.length; j++) {
+      const [p, q, u, v] = [a[i - 1], a[i], b[j - 1], b[j]]
+      const span = (x0: number, x1: number, y0: number, y1: number) => Math.max(0, Math.min(Math.max(x0, x1), Math.max(y0, y1)) - Math.max(Math.min(x0, x1), Math.min(y0, y1)))
+      if (p.y === q.y && u.y === v.y && p.y === u.y) total += span(p.x, q.x, u.x, v.x)
+      else if (p.x === q.x && u.x === v.x && p.x === u.x) total += span(p.y, q.y, u.y, v.y)
+    }
+    return total
+  }
+  // Girvan & Newman's college football graph, 138 x 30 cards. A straight run on a port's line held it only in its
+  // stub's tile: a facing stub a cell away ran on along the same line, and two edges drew 160 px together, as overflow.
+  it('keeps a straight run on its port line through every tile it passes (Girvan-Newman football)', () => {
+    const nodes: LayoutNode[] = football.nodes.map(id => ({ id, x: 0, y: 0, width: 138, height: 30 }))
+    const edges: OrthogonalLayoutEdge[] = football.edges.map(([source, target]) => ({ source, target }))
+    const r = orthogonalLayout(nodes, edges)
+    expect(r.stats.fallbackRoutes).toBe(0)
+    let shared = 0
+    for (let i = 0; i < r.routes.length; i++) for (let j = i + 1; j < r.routes.length; j++) {
+      if (r.groups[i] !== undefined && r.groups[i] === r.groups[j]) continue
+      shared += overlapOf(r.routes[i], r.routes[j])
+    }
+    expect(shared).toBe(0)
+  }, 30_000)
+
+  // The DR spec's technology layer on 48 x 20 cards: technologyservice's top side holds more ends than it has lines,
+  // so two share one. Their stems run together up to the first turn, which was on any track of the channel (114 px
+  // together). It takes the free track nearest the card, or trades with one plain run for it (#587): here a bus holds
+  // the nearest, so the stem ends on the second.
+  it('turns stacked ends off their shared stem near the card (DR spec technology layer, 48 x 20)', () => {
+    const nodes: LayoutNode[] = technologyIntra.nodes.map(id => ({ id, x: 0, y: 0, width: 48, height: 20 }))
+    const edges: OrthogonalLayoutEdge[] = technologyIntra.edges.map(([source, target]) => ({ source, target }))
+    const r = orthogonalLayout(nodes, edges)
+    expect(r.stats.stackedEnds).toBeGreaterThan(0)
+    const key = (p: Point) => `${p.x},${p.y}`
+    // A route's two ends, each with the point where its stem turns.
+    const ends = (pl: Point[]) => [[pl[0], pl[1]], [pl[pl.length - 1], pl[pl.length - 2]]]
+    const stems: number[] = []
+    for (let i = 0; i < r.routes.length; i++) for (let j = i + 1; j < r.routes.length; j++) {
+      if (r.routes[i].length < 3 || r.routes[j].length < 3 || (r.groups[i] !== undefined && r.groups[i] === r.groups[j])) continue
+      for (const [p, ta] of ends(r.routes[i])) for (const [q, tb] of ends(r.routes[j])) {
+        // Stacked: one point on the card, leaving it along one line.
+        if (key(p) !== key(q) || (ta.x !== tb.x && ta.y !== tb.y)) continue
+        stems.push(Math.min(Math.abs(ta.x - p.x) + Math.abs(ta.y - p.y), Math.abs(tb.x - p.x) + Math.abs(tb.y - p.y)))
+      }
+    }
+    expect(stems.length).toBeGreaterThan(0)
+    // Clearance (10) and two lane pitches (16): the shared stem ends within the two tracks nearest the card.
+    for (const s of stems) expect(s).toBeLessThanOrEqual(10 + 2 * 16)
+  }, 30_000)
 })

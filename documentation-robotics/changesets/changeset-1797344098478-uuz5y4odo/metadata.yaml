@@ -1,0 +1,17 @@
+id: changeset-1797344098478-uuz5y4odo
+name: read-drawn-grid-for-pins-the-lattice-nearly-fits-627
+description: |-
+  A still re-run whose pins sit on the base lattice's lines but for a pin or two is read on the grid it drew, not on the lattice (heimdall #627, built in PR #629). The channel router drew those pins; the lattice router would move a node.
+
+  **In scope:**
+  - `application.applicationfunction.orthogonal-anchor-snap-stage`: its drawn-grid paragraph says the drawn grid is read first, unless every pin is on the lattice's lines.
+  - Two test sketches for the new `pins nearly all on the lattice (#627)` tests, each testing the anchor snap stage and composed by the orthogonal layout's coverage target.
+
+  **Done when:** the description matches `AnchorSnap.decideGrid`, and both test sketches are in the model with their `tests` links.
+created: 2026-12-15T14:14:58.499Z
+modified: 2026-12-15T14:38:24.003Z
+status: committed
+baseSnapshot: v2:sha256:13fa5488060a757c33eb91848b1714c1e2da7919ba57c922a4c2242d32d215ca
+origin:
+  kind: plan
+purpose: plan

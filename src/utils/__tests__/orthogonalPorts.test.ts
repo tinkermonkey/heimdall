@@ -42,6 +42,9 @@ describe('planPorts (#587) sides', () => {
     // A straight edge from above into the middle node: a U over the row would cross it.
     const p = plan([[0, 1], [1, 1], [2, 1], [1, 0]], [[0, 2], [3, 1]])
     expect(p.ports[0]!.map(q => q.side)).toEqual([BOTTOM, BOTTOM])
+    // The gap it chose goes to the router with the ports (#587): the U runs along it.
+    expect(p.gaps[0]).toEqual({ row: true, at: 1.5 })
+    expect(p.gaps[1]).toBeUndefined() // a straight edge is no detour
   })
 
   it('nests two Us over a row instead of crossing them, or puts one under', () => {
@@ -219,6 +222,7 @@ describe('orthogonalLayout routes from the planned ports (#587)', () => {
       const r = orthogonalLayout(nodes, edges)
       expect(r.stats.router).toBe('lattice')
       expect(r.stats.portExceptions).toBe(0)
+      expect(r.stats.stackedEnds).toBe(0)
       const ends = new Map<string, Array<{ at: number; group: number | undefined; edge: number }>>()
       r.routes.forEach((pts, i) => {
         for (const [p, id] of [[pts[0], edges[i].source], [pts[pts.length - 1], edges[i].target]] as const) {

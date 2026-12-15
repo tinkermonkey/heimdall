@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest'
-import { routeChannels, type ChannelRouteInput } from '../orthogonalChannelRouter'
+import { routeChannels, type ChannelRouteInput, type PlannedEnd } from '../orthogonalChannelRouter'
 
 describe('routeChannels deferred line refinement (#563)', () => {
   // 36 nodes on a 6 x 6 grid with 90 seeded random edges: enough crossings for the refinement to move lines.
@@ -79,5 +79,102 @@ describe('routeChannels hub buses and overflow routes (#563)', () => {
     const r = routeChannels(input({ groups, hubOf: new Map([[0, hub]]) }))
     expect(r.failed).toEqual([])
     expect(r.overflow).toEqual([])
+  })
+})
+
+describe('routeChannels with a port plan (#587)', () => {
+  // 48 x 20 cards on a 3 x 3 grid of cells; tiles 100 px apart across, 80 down (cells on odd tiles).
+  const ports = (half: number) => { const o: number[] = []; for (let x = -Math.floor((half - 3) / 8) * 8; x <= half - 3; x += 8) o.push(x); return o }
+  const tileX = Array.from({ length: 7 }, (_, t) => t * 100), tileY = Array.from({ length: 7 }, (_, t) => t * 80)
+  const base = (cells: Array<[number, number]>, edgeEnds: Array<[number, number]>, over: Partial<ChannelRouteInput> = {}): ChannelRouteInput => ({
+    col: Int32Array.from(cells, ([c]) => c), row: Int32Array.from(cells, ([, r]) => r),
+    hw: cells.map(() => 24), hh: cells.map(() => 10), edgeEnds, order: edgeEnds.map((_, i) => i),
+    edgeClass: edgeEnds.map(() => 0), groups: edgeEnds.map(() => undefined),
+    maxW: 48, maxH: 20, clearance: 10, laneSpacing: 16, lanes: 4, portX: ports(24), portY: ports(10),
+    bendPenalty: 158, crossingPenalty: 474, overflow: true, ...over,
+  })
+  // Where a planned end sits on its node's border, for the tiles above.
+  const portPoint = (cell: [number, number], end: PlannedEnd) => {
+    const x = tileX[2 * cell[0] + 1], y = tileY[2 * cell[1] + 1]
+    return end.side === 0 ? { x: x + 24, y: y + end.offset } : end.side === 1 ? { x: x + end.offset, y: y + 10 }
+      : end.side === 2 ? { x: x - 24, y: y + end.offset } : { x: x + end.offset, y: y - 10 }
+  }
+
+  it('leaves and enters every cell by its planned side, on its planned line, and refine() keeps the ends', () => {
+    const cells: Array<[number, number]> = [[0, 0], [1, 0], [2, 0], [0, 1], [2, 2], [1, 2]]
+    const edgeEnds: Array<[number, number]> = [[0, 2], [3, 4], [5, 1], [0, 4]]
+    const plan: Array<[PlannedEnd, PlannedEnd]> = [
+      [{ side: 3, offset: -8 }, { side: 3, offset: 8 }], // a U over the middle card
+      [{ side: 0, offset: 0 }, { side: 3, offset: -8 }], // an L, out right and in at the top
+      [{ side: 3, offset: 16 }, { side: 1, offset: -16 }], // straight up, off the middle line
+      [{ side: 1, offset: 8 }, { side: 2, offset: 0 }], // the other L
+    ]
+    const r = routeChannels(base(cells, edgeEnds, { ports: plan, refine: false }))
+    expect(r.failed).toEqual([])
+    const check = () => r.geometry(tileX, tileY).forEach((pl, ei) => {
+      const [s, t] = edgeEnds[ei]
+      expect(pl[0]).toEqual(portPoint(cells[s], plan[ei][0]))
+      expect(pl[pl.length - 1]).toEqual(portPoint(cells[t], plan[ei][1]))
+      // The first and last segments leave and enter square to their sides.
+      const out = plan[ei][0].side % 2 === 0, inn = plan[ei][1].side % 2 === 0
+      expect(out ? pl[1].y === pl[0].y : pl[1].x === pl[0].x).toBe(true)
+      const a = pl[pl.length - 2], b = pl[pl.length - 1]
+      expect(inn ? a.y === b.y : a.x === b.x).toBe(true)
+    })
+    check()
+    r.refine()
+    check()
+  })
+
+  it('deals a side\'s planned lines among its ends by where their paths turn, never off the side or its lines', () => {
+    // A hub with two children below it, left and right, both planned out of the hub's bottom, in the order
+    // that crosses their leads: the edge to the left child on the right line.
+    const cells: Array<[number, number]> = [[1, 0], [0, 1], [2, 1]]
+    const edgeEnds: Array<[number, number]> = [[0, 1], [0, 2]]
+    const plan: Array<[PlannedEnd, PlannedEnd]> = [
+      [{ side: 1, offset: 8 }, { side: 3, offset: 0 }],
+      [{ side: 1, offset: -8 }, { side: 3, offset: 0 }],
+    ]
+    const r = routeChannels(base(cells, edgeEnds, { ports: plan }))
+    expect(r.failed).toEqual([])
+    const g = r.geometry(tileX, tileY)
+    const hubX = tileX[3], hubBottom = tileY[1] + 10
+    for (const pl of g) {
+      // Out of the hub's bottom, square to it.
+      expect(pl[0].y).toBe(hubBottom)
+      expect(pl[1].x).toBe(pl[0].x)
+    }
+    // The side keeps the plan's two lines, dealt so the lead to the left child takes the left one.
+    expect(g.map(pl => pl[0].x - hubX).sort((a, b) => a - b)).toEqual([-8, 8])
+    expect(g[0][0].x).toBeLessThan(g[1][0].x)
+  })
+
+  it('runs a planned detour along the gap the plan chose (PortPlan.gaps)', () => {
+    // (0, 0) to (2, 2), out of the bottom and into the top: a Z through the gap between rows 0 and 1, or 1 and 2.
+    const cells: Array<[number, number]> = [[0, 0], [2, 2]]
+    const plan: Array<[PlannedEnd, PlannedEnd]> = [[{ side: 1, offset: 0 }, { side: 3, offset: 0 }]]
+    for (const at of [0.5, 1.5]) {
+      const r = routeChannels(base(cells, [[0, 1]], { ports: plan, gaps: [{ row: true, at }] }))
+      const pl = r.geometry(tileX, tileY)[0]
+      const across = pl.slice(1).map((p, i) => [pl[i], p]).filter(([p, q]) => p.y === q.y && Math.abs(q.x - p.x) > 100)
+      expect(across).toHaveLength(1)
+      // The gap between rows k and k + 1 is the channel tile 2k + 2.
+      const gapY = tileY[2 * (at + 0.5)]
+      expect(Math.abs(across[0][0].y - gapY)).toBeLessThan(40)
+    }
+  })
+
+  it('draws every edge when a side\'s ends are stacked on its one line, and lists none both failed and overflow', () => {
+    // Five ends stacked on a card's one right-hand line, to five cards beyond it. (The line sweep's last resort,
+    // a run with no free line sharing one as overflow, is reached by no fixture and no fuzzed input so far.)
+    const cells: Array<[number, number]> = [[0, 1], [2, 0], [2, 1], [2, 2], [1, 0], [1, 2]]
+    const edgeEnds: Array<[number, number]> = [[0, 1], [0, 2], [0, 3], [0, 4], [0, 5]]
+    const plan = edgeEnds.map((): [PlannedEnd, PlannedEnd] => [{ side: 0, offset: 0 }, { side: 2, offset: 0 }])
+    const r = routeChannels(base(cells, edgeEnds, { ports: plan }))
+    expect(r.failed).toEqual([])
+    const failed = new Set(r.failed)
+    expect(r.overflow.some(ei => failed.has(ei))).toBe(false)
+    const geo = r.geometry(tileX, tileY)
+    geo.forEach(pl => expect(pl.length).toBeGreaterThanOrEqual(2))
   })
 })

@@ -1,0 +1,102 @@
+{
+  "version": 1,
+  "changesetId": "changeset-1797308638805-fut5v7e6x",
+  "changesetName": "extract-1c28f4a..abca0ba",
+  "gitHead": "abca0bae4c8d97f3fd4e1c61d9ec8cb25a905f07",
+  "since": "1c28f4a",
+  "layers": null,
+  "writtenAt": "2026-12-15T04:25:26.941Z",
+  "staged": [
+    {
+      "id": "testing.testcasesketch.route-channels-with-a-port-plan-587-draws-every-edge-it-finds-a-path-for-sharing-a-line-as-overflow-9ed0e491",
+      "file": "src/utils/__tests__/orthogonalChannelRouter.test.ts",
+      "symbol": "routeChannels with a port plan (#587) > draws every edge it finds a path for, sharing a line as overflow when none is free, never in both lists",
+      "name": "routeChannels with a port plan (#587) > draws every edge it finds a path for, sharing a line as overflow when none is free, never in both lists",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.route-channels-with-a-port-plan-587-leaves-and-enters-every-cell-by-its-planned-side-on-its-planned-13227263",
+      "file": "src/utils/__tests__/orthogonalChannelRouter.test.ts",
+      "symbol": "routeChannels with a port plan (#587) > leaves and enters every cell by its planned side, on its planned line, and refine() keeps the ends",
+      "name": "routeChannels with a port plan (#587) > leaves and enters every cell by its planned side, on its planned line, and refine() keeps the ends",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.route-channels-with-a-port-plan-587-runs-a-planned-detour-along-the-gap-the-plan-chose-port-plan-a2cee20d",
+      "file": "src/utils/__tests__/orthogonalChannelRouter.test.ts",
+      "symbol": "routeChannels with a port plan (#587) > runs a planned detour along the gap the plan chose (PortPlan.gaps)",
+      "name": "routeChannels with a port plan (#587) > runs a planned detour along the gap the plan chose (PortPlan.gaps)",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.orthogonal-layout-channel-router-capacity-563-keeps-facing-stubs-on-one-line-apart-on-a-large-hub-0593d374",
+      "file": "src/utils/__tests__/orthogonalLayout.test.ts",
+      "symbol": "orthogonalLayout channel router capacity (#563) > keeps facing stubs on one line apart on a large hub graph (#587)",
+      "name": "orthogonalLayout channel router capacity (#563) > keeps facing stubs on one line apart on a large hub graph (#587)",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.orthogonal-layout-hub-buses-443-counts-the-ends-the-plan-stacks-on-either-path-625",
+      "file": "src/utils/__tests__/orthogonalLayout.test.ts",
+      "symbol": "orthogonalLayout hub buses (#443) > counts the ends the plan stacks on either path (#625)",
+      "name": "orthogonalLayout hub buses (#443) > counts the ends the plan stacks on either path (#625)",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.orthogonal-layout-port-lines-on-a-real-graph-587-keeps-a-straight-run-on-its-port-line-through-fd6888ab",
+      "file": "src/utils/__tests__/orthogonalLayout.test.ts",
+      "symbol": "orthogonalLayout port lines on a real graph (#587) > keeps a straight run on its port line through every tile it passes (Girvan-Newman football)",
+      "name": "orthogonalLayout port lines on a real graph (#587) > keeps a straight run on its port line through every tile it passes (Girvan-Newman football)",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.orthogonal-layout-port-lines-on-a-real-graph-587-turns-stacked-ends-off-their-shared-stem-near-the-ec48b455",
+      "file": "src/utils/__tests__/orthogonalLayout.test.ts",
+      "symbol": "orthogonalLayout port lines on a real graph (#587) > turns stacked ends off their shared stem near the card (DR spec technology layer, 48 x 20)",
+      "name": "orthogonalLayout port lines on a real graph (#587) > turns stacked ends off their shared stem near the card (DR spec technology layer, 48 x 20)",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.orthogonal-layout-port-slots-across-edge-classes-554-leaves-a-side-that-holds-one-class-exactly-as-3206decb",
+      "file": "src/utils/__tests__/orthogonalLayout.test.ts",
+      "symbol": "orthogonalLayout port slots across edge classes (#554) > leaves a side that holds one class exactly as one bus (a port plan bus, one class)",
+      "name": "orthogonalLayout port slots across edge classes (#554) > leaves a side that holds one class exactly as one bus (a port plan bus, one class)",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.orthogonal-layout-re-run-given-the-grid-it-drew-606-keeps-every-node-on-a-still-re-run-after-a-hub-ac853566",
+      "file": "src/utils/__tests__/orthogonalSnap.test.ts",
+      "symbol": "orthogonalLayout re-run given the grid it drew (#606) > keeps every node on a still re-run after a hub drop (mixed-size hub, labelled cards)",
+      "name": "orthogonalLayout re-run given the grid it drew (#606) > keeps every node on a still re-run after a hub drop (mixed-size hub, labelled cards)",
+      "origin": {
+        "by": "agent"
+      }
+    }
+  ],
+  "updated": [],
+  "candidateDeletes": [
+    "application.applicationfunction.orthogonal-hub-bus-declaration",
+    "testing.testcasesketch.declare-hub-buses-port-slots-across-classes-554-declares-nothing-when-every-class-alone-is-a-single-fcd28c7e",
+    "testing.testcasesketch.declare-hub-buses-port-slots-across-classes-554-declares-one-group-for-a-crowded-side-when-no-class-46f2550f",
+    "testing.testcasesketch.declare-hub-buses-port-slots-across-classes-554-declares-one-group-per-class-and-leaves-a-class-1c514265",
+    "testing.testcasesketch.orthogonal-layout-port-slots-across-edge-classes-554-leaves-a-side-that-holds-one-class-exactly-as-1395c196"
+  ],
+  "suggestedLinks": [],
+  "suggestedDeletes": []
+}

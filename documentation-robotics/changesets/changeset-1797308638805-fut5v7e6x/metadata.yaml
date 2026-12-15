@@ -1,0 +1,14 @@
+id: changeset-1797308638805-fut5v7e6x
+name: extract-1c28f4a..abca0ba
+description: "As-built record of heimdall #587 PR B (channel router routes from the port plan; #621, #625), verifying the plan orthogonal-channel-path-planned-ports-587."
+created: 2026-12-15T04:23:58.824Z
+modified: 2026-12-15T04:27:00.159Z
+status: recorded
+baseSnapshot: v2:sha256:fe8eb541ba2fd1261831a9f5f12ee4235716504604526d89e974e0b0195229b8
+origin:
+  kind: extract
+purpose: verification
+verifies: changeset-1797299482269-9oi89hm95
+scope:
+  since: 1c28f4a
+  codeCommit: abca0bae4c8d97f3fd4e1c61d9ec8cb25a905f07

@@ -342,11 +342,6 @@
   layer: application
   category: structural
 - source: application.applicationcomponent.heimdall-ui-library-module
-  target: application.applicationfunction.orthogonal-hub-bus-declaration
-  predicate: assigned-to
-  layer: application
-  category: structural
-- source: application.applicationcomponent.heimdall-ui-library-module
   target: application.applicationfunction.orthogonal-layout-algorithm
   predicate: assigned-to
   layer: application
@@ -940,18 +935,8 @@
   layer: application
   category: structural
 - source: application.applicationfunction.bus-member-label-branches
-  target: application.applicationfunction.orthogonal-hub-bus-declaration
-  predicate: depends-on
-  layer: application
-  category: structural
-- source: application.applicationfunction.bus-member-label-branches
   target: application.applicationservice.graph-layout-engine-service
   predicate: realizes
-  layer: application
-  category: structural
-- source: application.applicationfunction.bus-side-by-side-leads
-  target: application.applicationfunction.orthogonal-hub-bus-declaration
-  predicate: depends-on
   layer: application
   category: structural
 - source: application.applicationfunction.bus-side-by-side-leads
@@ -1983,16 +1968,6 @@
   layer: application
   targetLayer: motivation
   category: structural
-- source: application.applicationfunction.orthogonal-hub-bus-declaration
-  target: application.dataobject.node-position-map
-  predicate: accesses
-  layer: application
-  category: structural
-- source: application.applicationfunction.orthogonal-hub-bus-declaration
-  target: application.applicationservice.graph-layout-engine-service
-  predicate: realizes
-  layer: application
-  category: structural
 - source: application.applicationfunction.orthogonal-layout-algorithm
   target: application.dataobject.node-position-map
   predicate: accesses
@@ -2028,11 +2003,6 @@
   category: structural
 - source: application.applicationfunction.orthogonal-layout-algorithm
   target: application.applicationfunction.orthogonal-channel-edge-routing
-  predicate: depends-on
-  layer: application
-  category: structural
-- source: application.applicationfunction.orthogonal-layout-algorithm
-  target: application.applicationfunction.orthogonal-hub-bus-declaration
   predicate: depends-on
   layer: application
   category: structural
@@ -4675,6 +4645,30 @@
   layer: testing
   targetLayer: application
   category: structural
+- source: testing.testcasesketch.anchor-snap-reading-pins-on-the-drawn-grid-606-pins-nearly-all-on-the-lattice-627-leaves-pins-all-1f02046c
+  target: motivation.requirement.orthogonal-pinned-re-layout-keeps-every-cell
+  predicate: satisfies
+  layer: testing
+  targetLayer: motivation
+  category: structural
+- source: testing.testcasesketch.anchor-snap-reading-pins-on-the-drawn-grid-606-pins-nearly-all-on-the-lattice-627-leaves-pins-all-1f02046c
+  target: application.applicationfunction.orthogonal-anchor-snap-stage
+  predicate: tests
+  layer: testing
+  targetLayer: application
+  category: structural
+- source: testing.testcasesketch.anchor-snap-reading-pins-on-the-drawn-grid-606-pins-nearly-all-on-the-lattice-627-reads-a-still-re-8086fe59
+  target: motivation.requirement.orthogonal-pinned-re-layout-keeps-every-cell
+  predicate: satisfies
+  layer: testing
+  targetLayer: motivation
+  category: structural
+- source: testing.testcasesketch.anchor-snap-reading-pins-on-the-drawn-grid-606-pins-nearly-all-on-the-lattice-627-reads-a-still-re-8086fe59
+  target: application.applicationfunction.orthogonal-anchor-snap-stage
+  predicate: tests
+  layer: testing
+  targetLayer: application
+  category: structural
 - source: testing.testcasesketch.anchor-snap-reading-pins-on-the-drawn-grid-606-reads-a-node-alone-in-its-row-and-column-on-the-e6b83ad1
   target: motivation.requirement.orthogonal-pinned-re-layout-keeps-every-cell
   predicate: satisfies
@@ -5439,24 +5433,6 @@
   category: structural
 - source: testing.testcasesketch.date-utils-is-today-takes-a-fixed-today-a-date-date-utils-test-ts-covers-timezones
   target: application.applicationfunction.fixed-clock-date-formatting
-  predicate: tests
-  layer: testing
-  targetLayer: application
-  category: structural
-- source: testing.testcasesketch.declare-hub-buses-port-slots-across-classes-554-declares-nothing-when-every-class-alone-is-a-single-fcd28c7e
-  target: application.applicationfunction.orthogonal-hub-bus-declaration
-  predicate: tests
-  layer: testing
-  targetLayer: application
-  category: structural
-- source: testing.testcasesketch.declare-hub-buses-port-slots-across-classes-554-declares-one-group-for-a-crowded-side-when-no-class-46f2550f
-  target: application.applicationfunction.orthogonal-hub-bus-declaration
-  predicate: tests
-  layer: testing
-  targetLayer: application
-  category: structural
-- source: testing.testcasesketch.declare-hub-buses-port-slots-across-classes-554-declares-one-group-per-class-and-leaves-a-class-1c514265
-  target: application.applicationfunction.orthogonal-hub-bus-declaration
   predicate: tests
   layer: testing
   targetLayer: application
@@ -9912,6 +9888,18 @@
   layer: testing
   targetLayer: application
   category: structural
+- source: testing.testcasesketch.orthogonal-layout-channel-router-capacity-563-keeps-facing-stubs-on-one-line-apart-on-a-large-hub-0593d374
+  target: application.applicationfunction.orthogonal-channel-edge-routing
+  predicate: tests
+  layer: testing
+  targetLayer: application
+  category: structural
+- source: testing.testcasesketch.orthogonal-layout-channel-router-capacity-563-keeps-facing-stubs-on-one-line-apart-on-a-large-hub-0593d374
+  target: application.applicationfunction.orthogonal-layout-algorithm
+  predicate: tests
+  layer: testing
+  targetLayer: application
+  category: structural
 - source: testing.testcasesketch.orthogonal-layout-channel-router-capacity-563-keeps-routes-clear-of-nodes-on-48-x-20-cards-where-a-f63af102
   target: motivation.requirement.orthogonal-routes-clear-nodes-and-other-routes-on-large-graphs
   predicate: satisfies
@@ -10085,6 +10073,24 @@
   predicate: tests
   layer: testing
   targetLayer: application
+  category: structural
+- source: testing.testcasesketch.orthogonal-layout-hub-buses-443-counts-the-ends-the-plan-stacks-on-either-path-625
+  target: application.applicationfunction.orthogonal-layout-algorithm
+  predicate: tests
+  layer: testing
+  targetLayer: application
+  category: structural
+- source: testing.testcasesketch.orthogonal-layout-hub-buses-443-counts-the-ends-the-plan-stacks-on-either-path-625
+  target: application.applicationfunction.orthogonal-port-plan
+  predicate: tests
+  layer: testing
+  targetLayer: application
+  category: structural
+- source: testing.testcasesketch.orthogonal-layout-hub-buses-443-counts-the-ends-the-plan-stacks-on-either-path-625
+  target: data-model.schemadefinition.orthogonal-layout-stats
+  predicate: tests
+  layer: testing
+  targetLayer: data-model
   category: structural
 - source: testing.testcasesketch.orthogonal-layout-hub-buses-443-declares-one-group-for-the-edges-ending-on-a-crowded-side-and-ends-48106222
   target: application.applicationfunction.orthogonal-layout-algorithm
@@ -10368,6 +10374,36 @@
   layer: testing
   targetLayer: application
   category: structural
+- source: testing.testcasesketch.orthogonal-layout-port-lines-on-a-real-graph-587-keeps-a-straight-run-on-its-port-line-through-fd6888ab
+  target: application.applicationfunction.orthogonal-channel-edge-routing
+  predicate: tests
+  layer: testing
+  targetLayer: application
+  category: structural
+- source: testing.testcasesketch.orthogonal-layout-port-lines-on-a-real-graph-587-keeps-a-straight-run-on-its-port-line-through-fd6888ab
+  target: application.applicationfunction.orthogonal-layout-algorithm
+  predicate: tests
+  layer: testing
+  targetLayer: application
+  category: structural
+- source: testing.testcasesketch.orthogonal-layout-port-lines-on-a-real-graph-587-turns-stacked-ends-off-their-shared-stem-near-the-ec48b455
+  target: application.applicationfunction.orthogonal-channel-edge-routing
+  predicate: tests
+  layer: testing
+  targetLayer: application
+  category: structural
+- source: testing.testcasesketch.orthogonal-layout-port-lines-on-a-real-graph-587-turns-stacked-ends-off-their-shared-stem-near-the-ec48b455
+  target: application.applicationfunction.orthogonal-layout-algorithm
+  predicate: tests
+  layer: testing
+  targetLayer: application
+  category: structural
+- source: testing.testcasesketch.orthogonal-layout-port-lines-on-a-real-graph-587-turns-stacked-ends-off-their-shared-stem-near-the-ec48b455
+  target: application.applicationfunction.orthogonal-port-plan
+  predicate: tests
+  layer: testing
+  targetLayer: application
+  category: structural
 - source: testing.testcasesketch.orthogonal-layout-port-slots-across-edge-classes-554-is-deterministic-the-same-input-draws-the-same-85feb1fd
   target: application.applicationfunction.orthogonal-layout-algorithm
   predicate: tests
@@ -10380,20 +10416,26 @@
   layer: testing
   targetLayer: application
   category: structural
-- source: testing.testcasesketch.orthogonal-layout-port-slots-across-edge-classes-554-leaves-a-side-that-holds-one-class-exactly-as-1395c196
+- source: testing.testcasesketch.orthogonal-layout-port-slots-across-edge-classes-554-leaves-a-side-that-holds-one-class-exactly-as-3206decb
+  target: application.applicationfunction.orthogonal-layout-algorithm
+  predicate: tests
+  layer: testing
+  targetLayer: application
+  category: structural
+- source: testing.testcasesketch.orthogonal-layout-port-slots-across-edge-classes-554-leaves-a-side-that-holds-one-class-exactly-as-3206decb
+  target: application.applicationfunction.orthogonal-port-plan
+  predicate: tests
+  layer: testing
+  targetLayer: application
+  category: structural
+- source: testing.testcasesketch.orthogonal-layout-port-slots-across-edge-classes-554-never-declares-one-bus-across-edge-classes-a-42ec08a8
   target: application.applicationfunction.orthogonal-layout-algorithm
   predicate: tests
   layer: testing
   targetLayer: application
   category: structural
 - source: testing.testcasesketch.orthogonal-layout-port-slots-across-edge-classes-554-never-declares-one-bus-across-edge-classes-a-42ec08a8
-  target: application.applicationfunction.orthogonal-hub-bus-declaration
-  predicate: tests
-  layer: testing
-  targetLayer: application
-  category: structural
-- source: testing.testcasesketch.orthogonal-layout-port-slots-across-edge-classes-554-never-declares-one-bus-across-edge-classes-a-42ec08a8
-  target: application.applicationfunction.orthogonal-layout-algorithm
+  target: application.applicationfunction.orthogonal-port-plan
   predicate: tests
   layer: testing
   targetLayer: application
@@ -10405,13 +10447,13 @@
   targetLayer: application
   category: structural
 - source: testing.testcasesketch.orthogonal-layout-port-slots-across-edge-classes-554-still-shares-one-port-within-a-class-on-a-64afddb6
-  target: application.applicationfunction.orthogonal-hub-bus-declaration
+  target: application.applicationfunction.orthogonal-layout-algorithm
   predicate: tests
   layer: testing
   targetLayer: application
   category: structural
 - source: testing.testcasesketch.orthogonal-layout-port-slots-across-edge-classes-554-still-shares-one-port-within-a-class-on-a-64afddb6
-  target: application.applicationfunction.orthogonal-layout-algorithm
+  target: application.applicationfunction.orthogonal-port-plan
   predicate: tests
   layer: testing
   targetLayer: application
@@ -10448,6 +10490,12 @@
   category: structural
 - source: testing.testcasesketch.orthogonal-layout-re-run-given-the-grid-it-drew-606-keeps-every-node-on-a-still-re-run-after-a-drag-c7f31b17
   target: application.applicationfunction.orthogonal-anchor-snap-stage
+  predicate: tests
+  layer: testing
+  targetLayer: application
+  category: structural
+- source: testing.testcasesketch.orthogonal-layout-re-run-given-the-grid-it-drew-606-keeps-every-node-on-a-still-re-run-after-a-hub-ac853566
+  target: application.applicationfunction.orthogonal-layout-algorithm
   predicate: tests
   layer: testing
   targetLayer: application
@@ -10824,6 +10872,12 @@
   layer: testing
   targetLayer: application
   category: structural
+- source: testing.testcasesketch.polyline-to-routed-edge-anchors-the-label-on-the-longest-straight-segment-never-on-a-bend-corner
+  target: application.applicationfunction.bus-member-label-branches
+  predicate: tests
+  layer: testing
+  targetLayer: application
+  category: structural
 - source: testing.testcasesketch.prune-samples-keeps-the-sample-before-the-window-so-release-velocity-is-unchanged
   target: application.applicationfunction.pan-inertia-glide
   predicate: tests
@@ -11138,6 +11192,36 @@
   category: structural
 - source: testing.testcasesketch.route-channels-hub-buses-and-overflow-routes-563-routes-every-edge-when-they-are-declared-one-bus-0d9f800f
   target: application.applicationfunction.orthogonal-channel-edge-routing
+  predicate: tests
+  layer: testing
+  targetLayer: application
+  category: structural
+- source: testing.testcasesketch.route-channels-with-a-port-plan-587-deals-a-sides-planned-lines-among-its-ends-by-where-their-paths-cbbe21cc
+  target: application.applicationfunction.orthogonal-channel-edge-routing
+  predicate: tests
+  layer: testing
+  targetLayer: application
+  category: structural
+- source: testing.testcasesketch.route-channels-with-a-port-plan-587-draws-every-edge-when-a-sides-ends-are-stacked-on-its-one-line-4d97dc15
+  target: application.applicationfunction.orthogonal-channel-edge-routing
+  predicate: tests
+  layer: testing
+  targetLayer: application
+  category: structural
+- source: testing.testcasesketch.route-channels-with-a-port-plan-587-leaves-and-enters-every-cell-by-its-planned-side-on-its-planned-13227263
+  target: application.applicationfunction.orthogonal-channel-edge-routing
+  predicate: tests
+  layer: testing
+  targetLayer: application
+  category: structural
+- source: testing.testcasesketch.route-channels-with-a-port-plan-587-runs-a-planned-detour-along-the-gap-the-plan-chose-port-plan-a2cee20d
+  target: application.applicationfunction.orthogonal-channel-edge-routing
+  predicate: tests
+  layer: testing
+  targetLayer: application
+  category: structural
+- source: testing.testcasesketch.route-channels-with-a-port-plan-587-runs-a-planned-detour-along-the-gap-the-plan-chose-port-plan-a2cee20d
+  target: application.applicationfunction.orthogonal-port-plan
   predicate: tests
   layer: testing
   targetLayer: application
@@ -20740,6 +20824,11 @@
   layer: testing
   category: structural
 - source: testing.testcoveragetarget.orthogonal-layout-algorithm-and-routers
+  target: testing.testcasesketch.orthogonal-layout-channel-router-capacity-563-keeps-facing-stubs-on-one-line-apart-on-a-large-hub-0593d374
+  predicate: composes
+  layer: testing
+  category: structural
+- source: testing.testcoveragetarget.orthogonal-layout-algorithm-and-routers
   target: testing.testcasesketch.orthogonal-layout-channel-router-capacity-563-keeps-routes-clear-of-nodes-on-48-x-20-cards-where-a-f63af102
   predicate: composes
   layer: testing
@@ -20870,6 +20959,11 @@
   layer: testing
   category: structural
 - source: testing.testcoveragetarget.orthogonal-layout-algorithm-and-routers
+  target: testing.testcasesketch.orthogonal-layout-hub-buses-443-counts-the-ends-the-plan-stacks-on-either-path-625
+  predicate: composes
+  layer: testing
+  category: structural
+- source: testing.testcoveragetarget.orthogonal-layout-algorithm-and-routers
   target: testing.testcasesketch.orthogonal-layout-hub-buses-443-declares-one-group-for-the-edges-ending-on-a-crowded-side-and-ends-48106222
   predicate: composes
   layer: testing
@@ -20965,6 +21059,21 @@
   layer: testing
   category: structural
 - source: testing.testcoveragetarget.orthogonal-layout-algorithm-and-routers
+  target: testing.testcasesketch.orthogonal-layout-port-lines-on-a-real-graph-587-keeps-a-straight-run-on-its-port-line-through-fd6888ab
+  predicate: composes
+  layer: testing
+  category: structural
+- source: testing.testcoveragetarget.orthogonal-layout-algorithm-and-routers
+  target: testing.testcasesketch.orthogonal-layout-port-lines-on-a-real-graph-587-turns-stacked-ends-off-their-shared-stem-near-the-ec48b455
+  predicate: composes
+  layer: testing
+  category: structural
+- source: testing.testcoveragetarget.orthogonal-layout-algorithm-and-routers
+  target: testing.testcasesketch.orthogonal-layout-re-run-given-the-grid-it-drew-606-keeps-every-node-on-a-still-re-run-after-a-hub-ac853566
+  predicate: composes
+  layer: testing
+  category: structural
+- source: testing.testcoveragetarget.orthogonal-layout-algorithm-and-routers
   target: testing.testcasesketch.orthogonal-layout-refined-golden-output-keeps-the-refined-layout-of-a-hub-with-leaves-and-cycles
   predicate: composes
   layer: testing
@@ -20991,6 +21100,26 @@
   category: structural
 - source: testing.testcoveragetarget.orthogonal-layout-algorithm-and-routers
   target: testing.testcasesketch.orthogonal-layout-sizes-cells-from-the-largest-node-and-honors-mixed-node-sizes
+  predicate: composes
+  layer: testing
+  category: structural
+- source: testing.testcoveragetarget.orthogonal-layout-algorithm-and-routers
+  target: testing.testcasesketch.route-channels-with-a-port-plan-587-deals-a-sides-planned-lines-among-its-ends-by-where-their-paths-cbbe21cc
+  predicate: composes
+  layer: testing
+  category: structural
+- source: testing.testcoveragetarget.orthogonal-layout-algorithm-and-routers
+  target: testing.testcasesketch.route-channels-with-a-port-plan-587-draws-every-edge-when-a-sides-ends-are-stacked-on-its-one-line-4d97dc15
+  predicate: composes
+  layer: testing
+  category: structural
+- source: testing.testcoveragetarget.orthogonal-layout-algorithm-and-routers
+  target: testing.testcasesketch.route-channels-with-a-port-plan-587-leaves-and-enters-every-cell-by-its-planned-side-on-its-planned-13227263
+  predicate: composes
+  layer: testing
+  category: structural
+- source: testing.testcoveragetarget.orthogonal-layout-algorithm-and-routers
+  target: testing.testcasesketch.route-channels-with-a-port-plan-587-runs-a-planned-detour-along-the-gap-the-plan-chose-port-plan-a2cee20d
   predicate: composes
   layer: testing
   category: structural
