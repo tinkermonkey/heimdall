@@ -26,6 +26,16 @@ import type { Point } from './graph'
  * so that a run whose ends turn toward the low side sits on the low side of the runs it overlaps
  * (fewer crossings, nested fans), and each overlap cluster is centred on the channel's middle.
  *
+ * With a port plan (`ports`, orthogonalPorts.ts; #587) every end is decided before routing: a route
+ * leaves its source by the planned side and enters its target by its planned side, and its first and
+ * last runs lie on their ports' lines, pinned before the line sweep, so neither the sweep nor `refine()`
+ * moves an end. A planned stub keeps its lines in its tile (`reserved`), a straight run keeps off another
+ * edge's stub line, and two facing stubs on one line are put in order by the tracks their turns take.
+ * A planned detour runs along the gap the plan chose (`gaps`). A side's ends are dealt the side's lines
+ * in the order their paths turn (the rule's step 4, read from the drawn paths). A route over capacity
+ * may overuse a through line but never takes a port; a path with no free line shares one, as overflow.
+ * On a grid held by pins, `channelRoom` says how many tracks each channel has before it pushes a pin.
+ *
  * Deterministic: edges in the given order, heap ties by state index, families in index order.
  */
 

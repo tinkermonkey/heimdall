@@ -1326,7 +1326,7 @@ describe('orthogonalLayout port slots across edge classes (#554)', () => {
     expect(slotsOf(nodes, edges, b)).toEqual(slotsOf(nodes, edges, a))
   })
 
-  it('leaves a side that holds one class exactly as one bus (declareHubBuses without classes)', () => {
+  it('leaves a side that holds one class exactly as one bus (a port plan bus, one class)', () => {
     const { ids, edges } = (() => {
       const leaves = Array.from({ length: 20 }, (_, i) => `s${i}`)
       return { ids: ['hub', ...leaves], edges: leaves.map(l => ({ source: l, target: 'hub' })) as LayoutEdge[] }

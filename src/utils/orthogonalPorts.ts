@@ -3,8 +3,8 @@
  * system that applied to every node).
  *
  * `planPorts()` runs after placement and before routing. It sees every edge end of the drawing together
- * and gives each one a side of its node and a port on that side; the router routes from those ports and
- * never moves an end. The rule, as a reader states it:
+ * and gives each one a side of its node and a port on that side; both routers (the lattice, and the
+ * channel router since #587) route from those ports and never move an end. The rule, as a reader states it:
  *
  * > An edge is drawn as the simplest shape its cells allow: straight, one L, a U round what stands
  * > between, or a Z. Each end sits on the side its shape leaves by, and the ends on a side are spread

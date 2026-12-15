@@ -93,10 +93,11 @@ export interface OrthogonalLayoutOptions {
   /** Grid refinement of the cold placement (orthogonalRefine.ts); default true. Off with busTreeEdges. */
   refine?: boolean
   /**
-   * Declare bus groups for a full node, reported in `groups`. Default true. On the lattice (up to 150
-   * edges) the port plan buses a side only when its node cannot hold its ends: one port per side, direction
-   * and class (orthogonalPorts.ts, #587). On the channel router, edges of one direction meeting a side beyond
-   * `BUS_PORT_LIMIT` share one trunk and one port when a routing leaves edges unrouted (orthogonalBus.ts).
+   * Declare bus groups for a full node, reported in `groups`. Default true. On either router the port plan
+   * buses a side only when its node cannot hold its ends: one port per side, direction and class
+   * (orthogonalPorts.ts, #587). A side holding ends the router could not reach from their own ports is bused
+   * too, and the drawing planned and routed again (#590). With false nothing is bused: a full node's ends
+   * stack on its lines (`stats.stackedEnds`).
    */
   hubBuses?: boolean
   /**
