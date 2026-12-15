@@ -153,13 +153,14 @@ describe('orthogonalLayout pinned drags hold every other node (#596, #597, #600)
 
   // #597 review: packing left one single-node row pushed along one axis (n066, 442 -> 474). A pin off the
   // cold grid on one axis only looks like a node dropped onto a line; read on the cold grid, the re-run
-  // snapped it back and moved 28 nodes. The layout now tries the pins' own lines too and keeps the run
-  // that moves fewer.
+  // snapped it back and moved 28 nodes. The layout tries the pins' own lines too and keeps the run that
+  // moves fewer (anchorRetry 'own'). Since #587 the drag's routes keep to the room the held grid has, so
+  // this drag pushes no pin and the still re-run reads its output with no retry.
   it('keeps every node on a still re-run after a drag pushed one pin along one axis', () => {
     const { nodes, edges, opt, r2 } = cornerDrops(28)
     const still = orthogonalLayout(nodes.map(nd => ({ ...nd, ...r2.positions.get(nd.id)!, pinned: true })), edges, opt)
     expect(moved(r2, still)).toEqual([])
-    expect(still.stats.anchorRetry).toBe('own')
+    expect(still.stats.anchorRetry).toBeUndefined()
   }, 30_000)
 
   // #597 review: on a small graph every node counts as lined, so the own grid can merge two rows and fit

@@ -455,11 +455,11 @@ function runOrthogonalLayout(
       .filter(x => x.d >= 0)
       .sort((a, b) => a.cls - b.cls || (g[a.i] ?? -1) - (g[b.i] ?? -1) || b.d - a.d || a.i - b.i)
       .map(x => x.i)
-  const channelRoute = (c: Int32Array, r: Int32Array, plan: PortPlan): ChannelRouting => routeChannels({
+  const channelRoute = (c: Int32Array, r: Int32Array, plan: PortPlan, channelRoom?: (vertical: boolean, cell: number) => number): ChannelRouting => routeChannels({
     col: c, row: r, hw: sorted.map(nd => nd.width / 2), hh: sorted.map(nd => nd.height / 2),
     edgeEnds, order: routeOrder(c, r, plan.groups), edgeClass, groups: plan.groups, hubOf: plan.hubOf, ports: plan.ports, overflow: true, refine: false, maxW, maxH, clearance, laneSpacing, lanes,
     portX: portOffsets(maxW / 2, PORT_PITCH, Infinity), portY: portOffsets(maxH / 2, PORT_PITCH, Infinity),
-    bendPenalty, crossingPenalty,
+    bendPenalty, crossingPenalty, channelRoom,
   })
   // How much each cell's place on the snap axis counts: a cell holding anchored nodes 1 each, the
   // held pin's (which sits exactly on its pin) far more, any other a token amount (it follows).
@@ -500,24 +500,63 @@ function runOrthogonalLayout(
   // The last routing, by its cells and groups: pinned input routes the cold layout's cells twice (coldGrid,
   // then the layout on that grid), and the second is the first's result.
   type ChannelRun = { routing: ChannelRouting; groups: Array<number | undefined>; hubOf: ReadonlyMap<number, number>; stacked: number }
-  let lastChannel: { c: Int32Array; r: Int32Array; g: Array<number | undefined>; run: ChannelRun } | null = null
+  type Room = (vertical: boolean, cell: number) => number
+  let lastChannel: { c: Int32Array; r: Int32Array; g: Array<number | undefined>; room?: Room; run: ChannelRun } | null = null
   const sameList = (a: ArrayLike<unknown>, b: ArrayLike<unknown>) => {
     if (a.length !== b.length) return false
     for (let i = 0; i < a.length; i++) if (a[i] !== b[i]) return false
     return true
   }
-  const channelRouting = (c: Int32Array, r: Int32Array, g: Array<number | undefined>): ChannelRun => {
+  const channelRouting = (c: Int32Array, r: Int32Array, g: Array<number | undefined>, room?: Room): ChannelRun => {
     const last = lastChannel
-    if (last && sameList(last.c, c) && sameList(last.r, r) && sameList(last.g, g)) return last.run
-    const run = channelRoutingOf(c, r, g)
-    lastChannel = { c: c.slice(), r: r.slice(), g: g.slice(), run }
+    if (last && last.room === room && sameList(last.c, c) && sameList(last.r, r) && sameList(last.g, g)) return last.run
+    const run = channelRoutingOf(c, r, g, room)
+    lastChannel = { c: c.slice(), r: r.slice(), g: g.slice(), room, run }
     return run
   }
-  const channelRoutingOf = (c: Int32Array, r: Int32Array, g: Array<number | undefined>): ChannelRun => {
+  // The tracks each channel of a held grid holds before it pushes a pin (#596), from the snap axes: the gap
+  // between two cells' places less their nodes and clearance, packed as `packedChannels` packs it.
+  const heldRoom = (c: Int32Array, r: Int32Array, sx: Axis, sy: Axis): Room => {
+    const halfAt = (vertical: boolean) => {
+      const at = new Map<number, number>()
+      for (let i = 0; i < n; i++) {
+        const k = vertical ? c[i] : r[i], h = (vertical ? sorted[i].width : sorted[i].height) / 2
+        at.set(k, Math.max(at.get(k) ?? 0, h))
+      }
+      return at
+    }
+    const halfX = halfAt(true), halfY = halfAt(false)
+    const packed = Math.min(laneSpacing, portLineStep(laneSpacing))
+    return (vertical, cell) => {
+      const half = vertical ? halfX : halfY, axis = vertical ? sx : sy
+      const a = half.get(cell - 1), b = half.get(cell)
+      if (a === undefined || b === undefined) return Infinity
+      const gap = axis.pos(cell) - axis.pos(cell - 1) - a - b - 2 * clearance
+      return gap >= lanes * laneSpacing ? Math.max(lanes, Math.floor(gap / packed + 1e-9)) : Math.floor(gap / laneSpacing + 1e-9)
+    }
+  }
+  // Tracks a routing puts in the held grid's channels past their room: each one pushes a pin.
+  const pastRoom = (rt: ChannelRouting, room: Room) => {
+    let past = 0
+    rt.channelTracksH.forEach((t, k) => { past += Math.max(0, t - room(false, rt.minRow + k)) })
+    rt.channelTracksV.forEach((t, k) => { past += Math.max(0, t - room(true, rt.minCol + k)) })
+    return past
+  }
+  // On a held grid the routing is made as for any input, and made again keeping to the grid's room only when
+  // it would push a pin: a still re-run keeps its routes (#596).
+  const channelRoutingOf = (c: Int32Array, r: Int32Array, g: Array<number | undefined>, room?: Room): ChannelRun => {
+    const free = channelRoutingIn(c, r, g)
+    if (!room) return free
+    const past = pastRoom(free.routing, room)
+    if (past === 0) return free
+    const kept = channelRoutingIn(c, r, g, room)
+    return pastRoom(kept.routing, room) < past ? kept : free
+  }
+  const channelRoutingIn = (c: Int32Array, r: Int32Array, g: Array<number | undefined>, room?: Room): ChannelRun => {
     // The plan reads cells (order, shapes) and sizes; the base pitch stands in for the grid the routing draws.
     const center = sorted.map((_, i) => ({ x: c[i] * cw, y: r[i] * ch }))
     let plan = portPlan(c, r, center, g)
-    let routing = channelRoute(c, r, plan)
+    let routing = channelRoute(c, r, plan, room)
     ;(globalThis as any).__chanRound?.(0, routing.overflow, routing.failed, routing.portClashes) // DEBUG-587
     const busEnds = new Set<number>()
     for (let round = 0; round < 2 && options.hubBuses !== false && unrouted(routing) > 0; round++) {
@@ -526,7 +565,7 @@ function runOrthogonalLayout(
       if (busEnds.size === before) break
       const plan2 = portPlan(c, r, center, g, busEnds)
       if (plan2.groups.every((x, i) => x === plan.groups[i])) break
-      const again = channelRoute(c, r, plan2)
+      const again = channelRoute(c, r, plan2, room)
       ;(globalThis as any).__chanRound?.(1, again.overflow, again.failed, again.portClashes) // DEBUG-587
       if (unrouted(again) >= unrouted(routing)) break
       plan = plan2; routing = again
@@ -660,7 +699,9 @@ function runOrthogonalLayout(
     // grid it snapped to, widened to the busiest channel, as before: pins hold best on even spacing.
     const anchored = firstPin >= 0 || sketch
     const rect = !anchored || rectSnap || latticeInput
-    const { routing, groups: channelGroups, hubOf: channelHubOf, stacked: channelStacked } = channelRouting(col, row, groups)
+    // A pin held on the grid it sits on: the routes keep to the room that grid's channels have (#596).
+    const room = rect && anchored && held >= 0 ? heldRoom(col, row, sx, sy) : undefined
+    const { routing, groups: channelGroups, hubOf: channelHubOf, stacked: channelStacked } = channelRouting(col, row, groups, room)
     const pw = Math.max(sx.pitch ?? cw, maxW + 2 * clearance + Math.max(lanes, routing.tracksV) * laneSpacing)
     const ph = Math.max(sy.pitch ?? ch, maxH + 2 * clearance + Math.max(lanes, routing.tracksH) * laneSpacing)
     const grid = rect

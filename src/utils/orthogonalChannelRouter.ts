@@ -58,6 +58,13 @@ export interface ChannelRouteInput {
   /** Route edges that find no path within capacity over it (`overflow`) instead of leaving them failed. */
   overflow?: boolean
   /**
+   * The tracks each channel holds before it pushes a pin (#596), for input held on a grid: `(false, r)` the
+   * horizontal channel just above cell row r, `(true, c)` the vertical channel just left of cell column c.
+   * A route that would carry a channel past its room pays congestion from there, not from the busiest
+   * channel, so the routes keep to the room the held grid has where they can.
+   */
+  channelRoom?: (vertical: boolean, cell: number) => number
+  /**
    * Run the crossing refinement of the line assignment now (default true). With false it runs when
    * `refine()` is called: a trial routing that only counts failures and the sides routes meet skips
    * it, the work most of a large routing's time goes to (#563). Refinement moves runs between lines
@@ -129,6 +136,8 @@ const DY = [0, 1, 0, -1]
 // current busiest (with one uniform pitch, which that widened; #444 keeps the pricing): a free neighboring channel is preferred, a bend is not
 // traded for it. 0.5 measured best of 0 / 0.5 / 1 on the Stage 1/2 and Stage 3 fixtures.
 const CONGESTION = 0.5
+// Past a held channel's room a track pushes a pin (#596): congestion there costs this many times more.
+const HELD_ROOM = 16
 // Refinement tries at most this many lines on each side of a run's current one.
 const REFINE_REACH = 8
 // Refinement evaluates at most this many moves per run in all.
@@ -238,6 +247,17 @@ export function routeChannels(inp: ChannelRouteInput): ChannelRouting {
   }
   const capH = (t: number) => capHArr[t]
   const capV = (t: number) => capVArr[t]
+  // A held grid's room per channel tile (tile * 2 + 1 when vertical), at least `lanes`; -1 where none is given.
+  let roomOf: Float64Array | null = null
+  if (inp.channelRoom) {
+    roomOf = new Float64Array(NT * 2).fill(-1)
+    for (let t = 0; t < NT; t++) {
+      const tx = t % TX, ty = (t / TX) | 0
+      if (ty % 2 === 0) roomOf[t * 2] = Math.max(inp.lanes, inp.channelRoom(false, minRow + ty / 2))
+      if (tx % 2 === 0) roomOf[t * 2 + 1] = Math.max(inp.lanes, inp.channelRoom(true, minCol + tx / 2))
+    }
+    ;(globalThis as any).__chanRoom?.(Array.from({ length: (TY + 1) / 2 }, (_, k) => roomOf![(2 * k * TX + 1) * 2]), minRow) // DEBUG-587
+  }
   const useH = new Int32Array(NT), useV = new Int32Array(NT)
   const thruH = new Int32Array(NT), thruV = new Int32Array(NT)
   const groupTiles = new Map<number, Set<number>>()
@@ -452,8 +472,9 @@ export function routeChannels(inp: ChannelRouteInput): ChannelRouting {
           // extra track is free, as when the pitch was uniform, so the routes are the same as then
           // and each channel is then sized to its own tracks (#444).
           const u = horizontal ? useH[nv] : useV[nv]
-          const cap = Math.max(inp.lanes, horizontal ? busiestH : busiestV)
-          if (u >= cap) cost += CONGESTION * inp.bendPenalty * (u - cap + 1)
+          const held = roomOf ? roomOf[nv * 2 + (horizontal ? 0 : 1)] : -1
+          const cap = held >= 0 ? held : Math.max(inp.lanes, horizontal ? busiestH : busiestV)
+          if (u >= cap) cost += CONGESTION * inp.bendPenalty * (held >= 0 ? HELD_ROOM : 1) * (u - cap + 1)
         }
         const nb = turn && v !== sT ? Math.min(BEND_BUCKETS - 1, bends + 1) : bends
         const ns = (nv * 4 + nd) * BEND_BUCKETS + nb
@@ -811,6 +832,7 @@ export function routeChannels(inp: ChannelRouteInput): ChannelRouting {
       }
       let need = 0
       for (let k2 = 0; k2 <= c; k2++) need = Math.max(need, hi[k2] - lo[k2] + 1)
+      if (horizontal) (globalThis as any).__chanNeed?.(fam / 2, need, [...density], runs.map(r => [r.edge, r.lo, r.hi, r.pin, r.k])) // DEBUG-587
       if (horizontal) { tracksH = Math.max(tracksH, need); channelTracksH[fam / 2] = need } else { tracksV = Math.max(tracksV, need); channelTracksV[fam / 2] = need }
     } else {
       // Port lines: a fixed set, and a run ending on a node side may use only that side's lines,
