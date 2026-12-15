@@ -267,11 +267,11 @@ describe('orthogonalLayout channel router (graphs the lattice router cannot rout
     const r = orthogonalLayout(nodes, edges)
     const gaps = (v: number[]) => v.slice(1).map((x, i) => x - v[i])
     // Rows: as far apart as a node plus clearance and the channel between them (at least 4 tracks);
-    // this graph needs more than 4 tracks in some horizontal channels and no more in others.
+    // this graph's horizontal channels need different track counts, so the row gaps differ.
     const rowGaps = gaps(r.grid.y)
     for (const g of rowGaps) expect(g).toBeGreaterThanOrEqual(H + 20 + 4 * 16)
-    expect(Math.max(...rowGaps)).toBeGreaterThan(H + 20 + 4 * 16)
-    expect(Math.min(...rowGaps)).toBe(H + 20 + 4 * 16)
+    expect(Math.max(...rowGaps)).toBeGreaterThan(Math.min(...rowGaps))
+    for (const g of rowGaps) expect((g - H - 20) % 16).toBe(0)
     for (const g of gaps(r.grid.x)) expect(g).toBeGreaterThanOrEqual(W + 20 + 4 * 16)
     for (const v of [r.grid.x, r.grid.y]) for (const g of gaps(v)) expect(g).toBeGreaterThan(0)
     // Every anchor on a grid line, and every line carries a node.
@@ -721,11 +721,14 @@ describe('orthogonalLayout pinned re-layout on its own output (#588)', () => {
     const again = orthogonalLayout(pinnedAt(first), edges)
     expect([again.stats.anchorGrid, again.stats.heldPin]).toEqual(['cold', nodes[0].id])
     const fed = pinnedAt(first)
-    fed[10] = { ...fed[10], x: fed[10].x + 2000 }
+    // Past the outer column (at +2000 the node takes an empty cell of the cold grid, #587).
+    fed[10] = { ...fed[10], x: fed[10].x + 4000 }
     const dragged = orthogonalLayout(fed, edges)
     // The drag's output (a node dropped far off to the right: a column of its own) sits on the grid it
-    // drew, not the cold one.
-    expect(orthogonalLayout(pinnedAt(dragged), edges).stats.anchorGrid).toBe('own')
+    // drew, not the cold one, and a still re-run holds it.
+    const still = orthogonalLayout(pinnedAt(dragged), edges)
+    expect(still.stats.anchorGrid).toBe('own')
+    expect(nodes.filter(nd => { const a = dragged.positions.get(nd.id)!, b = still.positions.get(nd.id)!; return a.x !== b.x || a.y !== b.y })).toEqual([])
     const scattered = orthogonalLayout(nodes.map((nd, i) => ({ ...nd, x: (i * 7919) % 3001, y: (i * 104729) % 1999, pinned: true })), edges)
     expect(scattered.stats.anchorGrid).toBe('uniform')
   }, 60_000)
@@ -1367,8 +1370,10 @@ describe('orthogonalLayout channel router capacity (#563)', () => {
     const { nodes, edges } = star(200, false)
     const r = orthogonalLayout(nodes, edges, { hubBuses: false })
     expect(r.stats.router).toBe('channel')
-    // Over capacity: counted, and drawn around every node.
-    expect(r.stats.fallbackRoutes).toBeGreaterThan(0)
+    // Over capacity: the plan stacks the ends no line holds (counted, #625), and each is routed from its
+    // planned port around every node (#587), so none is a fallback.
+    expect(r.stats.stackedEnds).toBeGreaterThan(0)
+    expect(r.stats.fallbackRoutes).toBe(0)
     expect(r.stats.busEdges).toBe(0)
     expect(r.routes.every(axisParallel)).toBe(true)
     expect(throughNode(nodes, edges, r.positions, r.routes, 10)).toBe(0)
