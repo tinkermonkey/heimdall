@@ -10062,6 +10062,12 @@
   layer: testing
   targetLayer: application
   category: structural
+- source: testing.testcasesketch.orthogonal-layout-hub-buses-443-counts-the-ends-the-plan-stacks-on-either-path-625
+  target: data-model.schemadefinition.orthogonal-layout-stats
+  predicate: tests
+  layer: testing
+  targetLayer: data-model
+  category: structural
 - source: testing.testcasesketch.orthogonal-layout-hub-buses-443-declares-one-group-for-the-edges-ending-on-a-crowded-side-and-ends-48106222
   target: application.applicationfunction.orthogonal-layout-algorithm
   predicate: tests
@@ -10350,8 +10356,20 @@
   layer: testing
   targetLayer: application
   category: structural
+- source: testing.testcasesketch.orthogonal-layout-port-lines-on-a-real-graph-587-keeps-a-straight-run-on-its-port-line-through-fd6888ab
+  target: application.applicationfunction.orthogonal-layout-algorithm
+  predicate: tests
+  layer: testing
+  targetLayer: application
+  category: structural
 - source: testing.testcasesketch.orthogonal-layout-port-lines-on-a-real-graph-587-turns-stacked-ends-off-their-shared-stem-near-the-ec48b455
   target: application.applicationfunction.orthogonal-channel-edge-routing
+  predicate: tests
+  layer: testing
+  targetLayer: application
+  category: structural
+- source: testing.testcasesketch.orthogonal-layout-port-lines-on-a-real-graph-587-turns-stacked-ends-off-their-shared-stem-near-the-ec48b455
+  target: application.applicationfunction.orthogonal-layout-algorithm
   predicate: tests
   layer: testing
   targetLayer: application
@@ -10830,6 +10848,12 @@
   layer: testing
   targetLayer: application
   category: structural
+- source: testing.testcasesketch.polyline-to-routed-edge-anchors-the-label-on-the-longest-straight-segment-never-on-a-bend-corner
+  target: application.applicationfunction.bus-member-label-branches
+  predicate: tests
+  layer: testing
+  targetLayer: application
+  category: structural
 - source: testing.testcasesketch.prune-samples-keeps-the-sample-before-the-window-so-release-velocity-is-unchanged
   target: application.applicationfunction.pan-inertia-glide
   predicate: tests
@@ -11148,7 +11172,13 @@
   layer: testing
   targetLayer: application
   category: structural
-- source: testing.testcasesketch.route-channels-with-a-port-plan-587-draws-every-edge-it-finds-a-path-for-sharing-a-line-as-overflow-9ed0e491
+- source: testing.testcasesketch.route-channels-with-a-port-plan-587-deals-a-sides-planned-lines-among-its-ends-by-where-their-paths-cbbe21cc
+  target: application.applicationfunction.orthogonal-channel-edge-routing
+  predicate: tests
+  layer: testing
+  targetLayer: application
+  category: structural
+- source: testing.testcasesketch.route-channels-with-a-port-plan-587-draws-every-edge-when-a-sides-ends-are-stacked-on-its-one-line-4d97dc15
   target: application.applicationfunction.orthogonal-channel-edge-routing
   predicate: tests
   layer: testing
@@ -21050,7 +21080,12 @@
   layer: testing
   category: structural
 - source: testing.testcoveragetarget.orthogonal-layout-algorithm-and-routers
-  target: testing.testcasesketch.route-channels-with-a-port-plan-587-draws-every-edge-it-finds-a-path-for-sharing-a-line-as-overflow-9ed0e491
+  target: testing.testcasesketch.route-channels-with-a-port-plan-587-deals-a-sides-planned-lines-among-its-ends-by-where-their-paths-cbbe21cc
+  predicate: composes
+  layer: testing
+  category: structural
+- source: testing.testcoveragetarget.orthogonal-layout-algorithm-and-routers
+  target: testing.testcasesketch.route-channels-with-a-port-plan-587-draws-every-edge-when-a-sides-ends-are-stacked-on-its-one-line-4d97dc15
   predicate: composes
   layer: testing
   category: structural

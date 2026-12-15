@@ -1,0 +1,18 @@
+id: changeset-1797309453789-y5zostyte
+name: close-model-gaps-reviewing-pr-629
+description: |-
+  Close the model gaps found reviewing heimdall PR #629 (the channel router routes from the port plan, #587).
+
+  **In scope:**
+  - `application.applicationfunction.orthogonal-channel-edge-routing`: the router keeps each end on its planned side and that side's planned lines, and deals which end holds which line itself (by the paths' first turns before the sweep, and by the final tracks in `refine()`, kept only when crossings do not rise). It no longer says that refinement never moves an end. `failed` also keeps a run with no line its band allows.
+  - `application.applicationfunction.orthogonal-port-plan`: the same, said once from the rule's side.
+  - Tests links the code shows and the model lacked: the two real-graph port-line tests → `orthogonal-layout-algorithm`; the #625 stacked-ends test → `OrthogonalLayoutStats`; the `polylineToRoutedEdge` test → `bus-member-label-branches`. Plus the new test sketches the review added (a side's lines dealt by turns; `stackedEnds` 0 on routed-from-ports graphs).
+
+  **Done when:** `codebase_verify` shows no tests links only in the code for these, and the descriptions match `orthogonalChannelRouter.ts` and `orthogonalPorts.ts` as committed.
+created: 2026-12-15T04:37:33.810Z
+modified: 2026-12-15T04:48:23.332Z
+status: committed
+baseSnapshot: v2:sha256:b4342204751c721bb4f2e2e512accd524770db80836b9105725fde037f6d26d5
+origin:
+  kind: plan
+purpose: plan

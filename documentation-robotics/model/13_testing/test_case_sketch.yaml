@@ -33732,24 +33732,6 @@ testing.testcasesketch.route-channels-with-a-port-plan-587-runs-a-planned-detour
     created_at: 2026-12-15T03:02:16.799Z
     updated_at: 2026-12-15T03:02:16.799Z
     version: 1
-testing.testcasesketch.route-channels-with-a-port-plan-587-draws-every-edge-it-finds-a-path-for-sharing-a-line-as-overflow-9ed0e491:
-  id: f9550d9d-2cd4-4fb7-94be-ec224212215a
-  path: testing.testcasesketch.route-channels-with-a-port-plan-587-draws-every-edge-it-finds-a-path-for-sharing-a-line-as-overflow-9ed0e491
-  spec_node_id: testing.testcasesketch
-  type: testcasesketch
-  layer_id: testing
-  name: routeChannels with a port plan (#587) > draws every edge it finds a path for, sharing a line as overflow when none is free, never in both lists
-  attributes:
-    status: automated
-  source_reference:
-    provenance: extracted
-    locations:
-      - file: src/utils/__tests__/orthogonalChannelRouter.test.ts
-        symbol: routeChannels with a port plan (#587) > draws every edge it finds a path for, sharing a line as overflow when none is free, never in both lists
-  metadata:
-    created_at: 2026-12-15T03:02:16.799Z
-    updated_at: 2026-12-15T03:02:16.799Z
-    version: 1
 testing.testcasesketch.orthogonal-layout-hub-buses-443-counts-the-ends-the-plan-stacks-on-either-path-625:
   id: c51c663a-0cff-4c36-8e7e-9139509ea03f
   path: testing.testcasesketch.orthogonal-layout-hub-buses-443-counts-the-ends-the-plan-stacks-on-either-path-625
@@ -33839,4 +33821,40 @@ testing.testcasesketch.orthogonal-layout-re-run-given-the-grid-it-drew-606-keeps
   metadata:
     created_at: 2026-12-15T03:26:34.264Z
     updated_at: 2026-12-15T03:26:34.264Z
+    version: 1
+testing.testcasesketch.route-channels-with-a-port-plan-587-deals-a-sides-planned-lines-among-its-ends-by-where-their-paths-cbbe21cc:
+  id: 471f0103-66d2-4e22-a08d-c3e599f58db3
+  path: testing.testcasesketch.route-channels-with-a-port-plan-587-deals-a-sides-planned-lines-among-its-ends-by-where-their-paths-cbbe21cc
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: routeChannels with a port plan (#587) > deals a side's planned lines among its ends by where their paths turn, never off the side or its lines
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: src/utils/__tests__/orthogonalChannelRouter.test.ts
+        symbol: routeChannels with a port plan (#587) > deals a side's planned lines among its ends by where their paths turn, never off the side or its lines
+  metadata:
+    created_at: 2026-12-15T04:48:08.856Z
+    updated_at: 2026-12-15T04:48:08.856Z
+    version: 1
+testing.testcasesketch.route-channels-with-a-port-plan-587-draws-every-edge-when-a-sides-ends-are-stacked-on-its-one-line-4d97dc15:
+  id: 357f8d74-687b-4a84-8602-a25cf5611da8
+  path: testing.testcasesketch.route-channels-with-a-port-plan-587-draws-every-edge-when-a-sides-ends-are-stacked-on-its-one-line-4d97dc15
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: routeChannels with a port plan (#587) > draws every edge when a side's ends are stacked on its one line, and lists none both failed and overflow
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: src/utils/__tests__/orthogonalChannelRouter.test.ts
+        symbol: routeChannels with a port plan (#587) > draws every edge when a side's ends are stacked on its one line, and lists none both failed and overflow
+  metadata:
+    created_at: 2026-12-15T04:48:08.856Z
+    updated_at: 2026-12-15T04:48:08.856Z
     version: 1
