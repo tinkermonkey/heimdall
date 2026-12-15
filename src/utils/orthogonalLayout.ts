@@ -544,14 +544,16 @@ function runOrthogonalLayout(
     return past
   }
   // On a held grid the routing is made as for any input, and made again keeping to the grid's room only when
-  // it would push a pin: a still re-run keeps its routes (#596).
+  // it would push a pin (#596). The room routing is kept only when it fits the room: a drawing that pushed
+  // a pin is then drawn from the free routing, which a still re-run on the grid it drew makes again, while
+  // a room routing that pushed would be made anew against the pushed grid's room, and differ (#606).
   const channelRoutingOf = (c: Int32Array, r: Int32Array, g: Array<number | undefined>, room?: Room): ChannelRun => {
     const free = channelRoutingIn(c, r, g)
     if (!room) return free
     const past = pastRoom(free.routing, room)
     if (past === 0) return free
     const kept = channelRoutingIn(c, r, g, room)
-    return pastRoom(kept.routing, room) < past ? kept : free
+    return pastRoom(kept.routing, room) === 0 ? kept : free
   }
   const channelRoutingIn = (c: Int32Array, r: Int32Array, g: Array<number | undefined>, room?: Room): ChannelRun => {
     // The plan reads cells (order, shapes) and sizes; the base pitch stands in for the grid the routing draws.
