@@ -1155,6 +1155,15 @@ describe('orthogonalLayout hub buses (#443)', () => {
     expect(r.stats.busEdges).toBe(0)
   })
 
+  it('counts the ends the plan stacks on either path (#625)', () => {
+    expect(orthogonalLayout(nodesOf(fanIn(4).ids), fanIn(4).edges).stats.stackedEnds).toBe(0)
+    // Eight ends into a 20 x 20 card's four sides of one line each, no buses: the lattice draws it.
+    const { ids, edges } = fanIn(8)
+    const r = orthogonalLayout(nodesOf(ids, 20, 20), edges, { hubBuses: false })
+    expect(r.stats.router).toBe('lattice')
+    expect(r.stats.stackedEnds).toBeGreaterThan(0)
+  })
+
   it('counts incoming and outgoing ends separately', () => {
     // Three in and three out: no side has more than 4 ends of one direction.
     const ins = ['i0', 'i1', 'i2'], outs = ['o0', 'o1', 'o2']
@@ -1393,9 +1402,19 @@ describe('orthogonalLayout channel router capacity (#563)', () => {
     const r = orthogonalLayout(narrow, edges)
     expect(r.stats.router).toBe('channel')
     expect(throughNode(narrow, edges, r.positions, r.routes, 10)).toBe(0)
-    // Only a route over capacity (counted as a fallback) may share a line with another.
-    if (sharedOutsideGroups(r.routes, r.groups) > 0) expect(r.stats.fallbackRoutes).toBeGreaterThan(0)
+    // Every end from its planned port (#587): facing stubs on one line are put in order by their turns, so
+    // no route is over capacity and none shares a line outside its bus.
+    expect(r.stats.fallbackRoutes).toBe(0)
+    expect(sharedOutsideGroups(r.routes, r.groups)).toBe(0)
   }, 30_000)
+
+  it('keeps facing stubs on one line apart on a large hub graph (#587)', () => {
+    const { nodes, edges } = hubGraph(400, 400, 3)
+    const r = orthogonalLayout(nodes, edges)
+    expect(r.stats.router).toBe('channel')
+    expect(r.stats.fallbackRoutes).toBe(0)
+    expect(sharedOutsideGroups(r.routes, r.groups)).toBe(0)
+  }, 60_000)
 
   it('is deterministic with buses and overflow routes', () => {
     const { nodes, edges } = hubGraph(160, 260, 5)

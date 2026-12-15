@@ -42,6 +42,9 @@ describe('planPorts (#587) sides', () => {
     // A straight edge from above into the middle node: a U over the row would cross it.
     const p = plan([[0, 1], [1, 1], [2, 1], [1, 0]], [[0, 2], [3, 1]])
     expect(p.ports[0]!.map(q => q.side)).toEqual([BOTTOM, BOTTOM])
+    // The gap it chose goes to the router with the ports (#587): the U runs along it.
+    expect(p.gaps[0]).toEqual({ row: true, at: 1.5 })
+    expect(p.gaps[1]).toBeUndefined() // a straight edge is no detour
   })
 
   it('nests two Us over a row instead of crossing them, or puts one under', () => {

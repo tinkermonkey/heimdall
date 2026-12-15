@@ -264,7 +264,6 @@ export function routeChannels(inp: ChannelRouteInput): ChannelRouting {
       if (ty % 2 === 0) roomOf[t * 2] = Math.max(inp.lanes, inp.channelRoom(false, minRow + ty / 2))
       if (tx % 2 === 0) roomOf[t * 2 + 1] = Math.max(inp.lanes, inp.channelRoom(true, minCol + tx / 2))
     }
-    ;(globalThis as any).__chanRoom?.(Array.from({ length: (TY + 1) / 2 }, (_, k) => roomOf![(2 * k * TX + 1) * 2]), minRow) // DEBUG-587
   }
   const useH = new Int32Array(NT), useV = new Int32Array(NT)
   const thruH = new Int32Array(NT), thruV = new Int32Array(NT)
@@ -847,7 +846,6 @@ export function routeChannels(inp: ChannelRouteInput): ChannelRouting {
       }
       let need = 0
       for (let k2 = 0; k2 <= c; k2++) need = Math.max(need, hi[k2] - lo[k2] + 1)
-      if (horizontal) (globalThis as any).__chanNeed?.(fam / 2, need, [...density], runs.map(r => [r.edge, r.lo, r.hi, r.pin, r.k])) // DEBUG-587
       if (horizontal) { tracksH = Math.max(tracksH, need); channelTracksH[fam / 2] = need } else { tracksV = Math.max(tracksV, need); channelTracksV[fam / 2] = need }
     } else {
       // Port lines: a fixed set, and a run ending on a node side may use only that side's lines,
@@ -925,9 +923,8 @@ export function routeChannels(inp: ChannelRouteInput): ChannelRouting {
     const lowOf = (r: Run) => planned(r.edge)![r.k === 0 ? 0 : 1].side < 2
     const lowP = lowOf(p), lowQ = lowOf(q)
     const tp = turnOf(p), tq = turnOf(q)
-    if (lowP === lowQ || !tp || !tq || tp.horizontal !== tq.horizontal || tp.fam !== tq.fam || tp.fam % 2 !== 0) { (globalThis as any).__chanWhy?.({ p: [p.edge, p.k, p.horizontal, p.fam, p.lo, p.hi, p.pin, lowP, tp && [tp.horizontal, tp.fam, tp.lo, tp.hi]], q: [q.edge, q.k, q.horizontal, q.fam, q.lo, q.hi, q.pin, lowQ, tq && [tq.horizontal, tq.fam, tq.lo, tq.hi]] }); clash(q.edge); continue } // DEBUG-587
+    if (lowP === lowQ || !tp || !tq || tp.horizontal !== tq.horizontal || tp.fam !== tq.fam || tp.fam % 2 !== 0) { clash(q.edge); continue }
     const [lo, hi] = lowP ? [tp, tq] : [tq, tp]
-    ;(globalThis as any).__chanOrder?.([lo.edge, lo.k, lo.line, lo.cmin, lo.cmax, hi.edge, hi.k, hi.line, hi.cmin, hi.cmax]) // DEBUG-587
     if (lo.line > hi.line) {
       // Move one of them past the other: the low run to a free line above the high one, or the reverse,
       // nearest first, inside its cluster (which keeps the channel's track count).
@@ -1123,7 +1120,6 @@ export function routeChannels(inp: ChannelRouteInput): ChannelRouting {
   const refine = () => {
     if (refined) return
     refined = true
-    ;(globalThis as any).__chanRuns?.('before', runsOf) // DEBUG-587
     for (let t = 0; t < NT; t++) { hAt.push([]); vAt.push([]) }
     for (const runs of runsOf) {
       if (!runs) continue
@@ -1180,7 +1176,6 @@ export function routeChannels(inp: ChannelRouteInput): ChannelRouting {
       }
       if (!improved) break
     }
-    ;(globalThis as any).__chanRuns?.('after', runsOf, work, REFINE_BUDGET * totalRuns) // DEBUG-587
     dealByTracks()
     reach()
   }
