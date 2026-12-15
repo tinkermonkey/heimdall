@@ -38,7 +38,7 @@
  *    route). Groups given in (`busTreeEdges`' tree buses) keep theirs. A bus shares the hub's port only:
  *    each member keeps its own side at its other end. The same holds for a side whose ends the router
  *    could not reach from their own ports (`busEnds`): the layout plans again with that side bused (#590,
- *    "bus rather than cross a node"), so the router never moves an end off its plan to draw an edge.
+ *    "bus rather than cross a node"), so no router takes an end off its planned side to draw an edge.
  * 3. **Capacity.** A side has a port line every `PORT_LINE_STEP` (8 px) from its middle, `CORNER_MARGIN`
  *    (3 px) in from each corner; a bus keeps room for its band of leads (`busLeads`, #546). A side that
  *    cannot hold its units (lone ends and buses) sends the unit at an end of its order round the corner,
@@ -50,7 +50,9 @@
  *    start of the side first, the nearest turn outermost; then straight leads; then those turning toward
  *    the end, the nearest turn outermost. Of two Us the narrower turns nearer, so Us nest; a unit that
  *    went round a corner turns at once. A lead's turn is where its shape bends: an L's at the other end's
- *    port, a U's and a Z's in its gap.
+ *    port, a U's and a Z's in its gap. The lattice router routes from this order as planned; the channel
+ *    router, whose routes may bend where the plan's shapes do not, deals the side's same lines again by
+ *    this order, read from its drawn paths (orthogonalChannelRouter.ts).
  * 5. **Spacing.** The units are centred on the side, `SIDE_PORT_PITCH` (16 px) apart, or
  *    `SIDE_PORT_MIN_PITCH` (8 px) when 16 does not fit, each on a port line. A straight edge's second end
  *    takes its first end's offset, so it stays one segment, when that offset is free on its side.

@@ -126,6 +126,29 @@ describe('routeChannels with a port plan (#587)', () => {
     check()
   })
 
+  it('deals a side\'s planned lines among its ends by where their paths turn, never off the side or its lines', () => {
+    // A hub with two children below it, left and right, both planned out of the hub's bottom, in the order
+    // that crosses their leads: the edge to the left child on the right line.
+    const cells: Array<[number, number]> = [[1, 0], [0, 1], [2, 1]]
+    const edgeEnds: Array<[number, number]> = [[0, 1], [0, 2]]
+    const plan: Array<[PlannedEnd, PlannedEnd]> = [
+      [{ side: 1, offset: 8 }, { side: 3, offset: 0 }],
+      [{ side: 1, offset: -8 }, { side: 3, offset: 0 }],
+    ]
+    const r = routeChannels(base(cells, edgeEnds, { ports: plan }))
+    expect(r.failed).toEqual([])
+    const g = r.geometry(tileX, tileY)
+    const hubX = tileX[3], hubBottom = tileY[1] + 10
+    for (const pl of g) {
+      // Out of the hub's bottom, square to it.
+      expect(pl[0].y).toBe(hubBottom)
+      expect(pl[1].x).toBe(pl[0].x)
+    }
+    // The side keeps the plan's two lines, dealt so the lead to the left child takes the left one.
+    expect(g.map(pl => pl[0].x - hubX).sort((a, b) => a - b)).toEqual([-8, 8])
+    expect(g[0][0].x).toBeLessThan(g[1][0].x)
+  })
+
   it('runs a planned detour along the gap the plan chose (PortPlan.gaps)', () => {
     // (0, 0) to (2, 2), out of the bottom and into the top: a Z through the gap between rows 0 and 1, or 1 and 2.
     const cells: Array<[number, number]> = [[0, 0], [2, 2]]

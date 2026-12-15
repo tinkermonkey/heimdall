@@ -26,13 +26,14 @@ import type { Point } from './graph'
  * so that a run whose ends turn toward the low side sits on the low side of the runs it overlaps
  * (fewer crossings, nested fans), and each overlap cluster is centred on the channel's middle.
  *
- * With a port plan (`ports`, orthogonalPorts.ts; #587) every end is decided before routing: a route
- * leaves its source by the planned side and enters its target by its planned side, and its first and
- * last runs lie on their ports' lines, pinned before the line sweep, so neither the sweep nor `refine()`
- * moves an end. A planned stub keeps its lines in its tile (`reserved`), a straight run keeps off another
+ * With a port plan (`ports`, orthogonalPorts.ts; #587) every end's side, and the set of lines its side's
+ * ends hold, are decided before routing: a route leaves its source by the planned side and enters its target
+ * by its planned side, and its first and last runs lie on lines of their side's planned set, pinned before
+ * the line sweep. Which of a side's ends holds which of those lines is the router's: dealt in the order the
+ * paths turn before the sweep, and dealt again by the final tracks in `refine()`, kept only when crossings
+ * do not rise (the rule's step 4, read from the drawn paths). No end leaves its side's planned lines. A planned stub keeps its lines in its tile (`reserved`), a straight run keeps off another
  * edge's stub line, and two facing stubs on one line are put in order by the tracks their turns take.
- * A planned detour runs along the gap the plan chose (`gaps`). A side's ends are dealt the side's lines
- * in the order their paths turn (the rule's step 4, read from the drawn paths). A route over capacity
+ * A planned detour runs along the gap the plan chose (`gaps`). A route over capacity
  * may overuse a through line but never takes a port; a path with no free line shares one, as overflow.
  * On a grid held by pins, `channelRoom` says how many tracks each channel has before it pushes a pin.
  *
@@ -61,8 +62,9 @@ export interface ChannelRouteInput {
    * Planned ports per edge (`planPorts`, orthogonalPorts.ts; #587): [source, target], each a side (0 right,
    * 1 bottom, 2 left, 3 top) and an offset from the side's middle on one of `portX` (top, bottom) or `portY`
    * (left, right). With ports a route leaves its source cell by the source's side and enters its target cell
-   * by the target's; its first and last runs lie on their ports' lines, fixed before the line sweep, and
-   * neither the sweep nor `refine()` moves them. Without, each end takes a free side and line (as before #587).
+   * by the target's; its first and last runs lie on lines of their side's planned set, fixed before the line
+   * sweep. The router deals a side's lines among its ends (by the paths' turns, then by the final tracks in
+   * `refine()`), so an end may take another planned line of its side, never one off it. Without, each end takes a free side and line (as before #587).
    */
   ports?: ReadonlyArray<readonly [PlannedEnd, PlannedEnd] | null>
   /**
