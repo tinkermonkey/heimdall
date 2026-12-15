@@ -29,11 +29,12 @@ test.describe('integration: GraphCanvas layout engine', () => {
       const oy = Math.min(a.y + a.height, b.y + b.height) - Math.max(a.y, b.y)
       expect(ox > 0.5 && oy > 0.5, `${i} overlaps ${j}`).toBe(false)
     }
-    // A page's views sit to its right, in the same row.
+    // A page's view sits beside it (to its right, in the same row) or below it, never above
+    // (#559, Austin 2026-12-15: "B, amend vision and test").
     const page1 = (await page.locator(`${canvas} [data-testid="graph-node-page1"]`).boundingBox())!
     const view = (await page.locator(`${canvas} [data-testid="graph-node-view1_1"]`).boundingBox())!
-    expect(view.x).toBeGreaterThan(page1.x + page1.width)
-    expect(Math.abs(view.y - page1.y)).toBeLessThan(2)
+    if (Math.abs(view.y - page1.y) < 2) expect(view.x).toBeGreaterThan(page1.x + page1.width)
+    else expect(view.y).toBeGreaterThanOrEqual(page1.y + page1.height)
     const paths = await edgePaths(page).evaluateAll((els) => els.map((e) => e.getAttribute('d') ?? ''))
     expect(paths.length).toBeGreaterThan(0)
     for (const d of paths) expect(d).toMatch(/^M [\d.\- ]+( L [\d.\- ]+)+$/)
