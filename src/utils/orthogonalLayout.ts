@@ -18,9 +18,11 @@ import { AnchorSnap, gridAxis, packedChannels, placeSketch, tableAxis, uniformAx
  * assigned by least-squares placement so groups center on their desired column. With
  * `isPageNode`, a page's view children form a fan of cells to its right in the same row
  * (ux-navigation's shape; `viewWrap` wraps a long fan onto extra lines of that row band). A page
- * map (pages told apart from their views) is placed by its page tree alone (#559): each page's row
- * is its depth in the tree, so navigation routes never decide position, and each page sits over its
- * last child page, its other children to its left one bend away. Components sit on shelves, isolates in a wrapped block beneath. Every
+ * map (pages told apart from their views) is placed by its page tree alone (#559): within a tree
+ * each page's row is its depth, so navigation routes never decide position, and each page sits over
+ * its last child page, its other children to its left one bend away. The trees are packed onto
+ * shelves, and pages with no parent or child go in a block after them. Components sit on shelves,
+ * isolates in a wrapped block beneath. Every
  * node owns a cell, so zero overlap is a property of the occupancy map; anchors are cell centers
  * at `origin + (col·cw, row·ch)`.
  *
@@ -415,7 +417,7 @@ function runOrthogonalLayout(
   const coldPlacement = () => {
     if (cold) return cold
     if (share?.cold) { placementWork = share.cold.work; cold = share.cold.cold; return cold }
-    const st = placeComponents(n, adj, componentGap, sweeps, forest, index, pageOf, sorted, viewWrap, refine ? { cw, ch, pairCount } : null, pageMap)
+    const st = placeComponents(n, adj, componentGap, sweeps, forest, index, pageOf, sorted, viewWrap, refine ? { cw, ch, pairCount } : null, pageMap, ch / cw)
     // The layered placement is routed first (lattice router, base pitch, unpinned). A layered drawing
     // the lattice cannot route cleanly is kept as it is (a hub over the lattice's port capacity: every
     // candidate falls back there too). Otherwise the refined candidates, cheapest proxy score first, are
@@ -965,7 +967,7 @@ interface Placement { col: Int32Array; row: Int32Array; kind: 'layered' | 'refin
 function placeComponents(
   n: number, adj: number[][], gap: number, sweeps: number,
   forest: Forest | null, index: Map<string, number>, pageOf: (i: number) => boolean, nodes: readonly LayoutNode[],
-  viewWrap: number, refine: { cw: number; ch: number; pairCount: Map<string, number> } | null, pageMap = false,
+  viewWrap: number, refine: { cw: number; ch: number; pairCount: Map<string, number> } | null, pageMap = false, cellRatio = 1,
 ): { placements: Placement[]; refineVariants: (() => Placement[]) | null; components: number; isolates: number } {
   const compOf = new Int32Array(n).fill(-1)
   const comps: number[][] = []
@@ -991,7 +993,7 @@ function placeComponents(
   type Local = { col: Map<number, number>; row: Map<number, number> }
   const layered: Local[] = [], refinable: boolean[] = []
   for (const m of connected) {
-    const local = layoutComponent(m, adj, sweeps, forest, index, pageOf, nodes, viewWrap, pageMap)
+    const local = layoutComponent(m, adj, sweeps, forest, index, pageOf, nodes, viewWrap, pageMap, cellRatio)
     layered.push(local)
     let ok = false
     if (refine && m.length <= REFINE_MAX_NODES) {
@@ -1119,11 +1121,13 @@ const REFINE_MAX_NODES = 150
 // grid is the second candidate (motivation-cross-layer, iteration 1).
 const STRESS_OCCUPANCIES = [0.4, 0.3, 0.5]
 const REFINE_MAX_DENSITY = 2
+// A page map's shelves of page trees aim for this width to height, in px (#559).
+const PAGE_MAP_ASPECT = 1.6
 
 function layoutComponent(
   members: number[], adj: number[][], sweeps: number,
   forest: Forest | null, index: Map<string, number>, pageOf: (i: number) => boolean, nodes: readonly LayoutNode[],
-  viewWrap = 0, pageMap = false,
+  viewWrap = 0, pageMap = false, cellRatio = 1,
 ): { col: Map<number, number>; row: Map<number, number>; fanned: boolean } {
   // Views (non-pages with a structural page parent) fan to the right of their page in its row:
   // they leave the layering and become extra cells of width on the page.
@@ -1166,7 +1170,7 @@ function layoutComponent(
     // candidate root (so a layer whose structural forest is sparse is not one row of roots), then
     // each structural child is pushed below its parent, in forest order. A relational edge can
     // move a node down, never above or beside its parent. Candidate roots are the forest roots.
-    // A page map skips the spread: every row is a page's depth in the page tree (#559).
+    // A page map skips the spread: its cells come from the page tree (pageMapCells, #559).
     const coreSet = new Set(core)
     const parentOf = (g: number): number | undefined => {
       const p = forest.parentOf.get(nodes[g].id)
@@ -1243,19 +1247,21 @@ function layoutComponent(
     const out = spacedPlacement(want, layers[r].map(widthOf))
     layers[r].forEach((g, i) => colOf.set(g, out[i]))
   }
-  if (pageMap && forest) placePageTree()
-  else {
-    for (let r = 1; r < rows; r++) assign(r, r - 1)
-    for (let r = rows - 2; r >= 0; r--) assign(r, r + 1)
-    for (let r = 1; r < rows; r++) assign(r, r - 1)
-  }
+  if (pageMap && forest) return { ...pageMapCells(), fanned: fanned.size > 0 }
+  for (let r = 1; r < rows; r++) assign(r, r - 1)
+  for (let r = rows - 2; r >= 0; r--) assign(r, r + 1)
+  for (let r = 1; r < rows; r++) assign(r, r - 1)
 
-  // A page map's page tree, right-aligned (#559): each page's child subtrees side by side in their
-  // row order, each in columns of its own, and the page over its last child. That child's edge is
-  // straight and the others leave the page's free left side with one bend (centred over its
-  // children, every child but one needs a two-bend Z); its views keep the right side. Roots go left
-  // to right by depth, then row order.
-  function placePageTree() {
+  // A page map's cells, from its page tree alone (#559). Each page sits on a row above its child
+  // pages, never moved by a navigation route. A page's child subtrees go side by side in their row
+  // order, each in columns of its own, and the page sits over the last of them: that child's edge
+  // is straight and the others leave the page's free left side with one bend. Every page's views
+  // fan to its right on its own row, wrapping after viewWrap cells. The page trees are packed onto
+  // shelves about PAGE_MAP_ASPECT times as wide as tall (in px), one empty column between trees and
+  // one empty row between shelves, so a map of many trees does not become one long strip (Austin's
+  // ruling on #559, 2026-12-15: "shelves + follow-up"). Pages and views with no page parent and no
+  // child, orphans among them, are a block of their own after the trees.
+  function pageMapCells(): { col: Map<number, number>; row: Map<number, number> } {
     const rank = new Map<number, number>()
     layers.forEach(l => l.forEach((g, i) => rank.set(g, i)))
     const coreSet = new Set(core)
@@ -1267,17 +1273,49 @@ function layoutComponent(
       if (v !== undefined && coreSet.has(v)) kids.set(v, [...(kids.get(v) ?? []), g])
       else roots.push(g)
     }
-    // Places u's subtree from column x0; returns the columns it takes.
-    const place = (u: number, x0: number): number => {
-      const ks = (kids.get(u) ?? []).sort((a, b) => rank.get(a)! - rank.get(b)!)
-      let x = x0
-      for (const k of ks) x += place(k, x)
-      const c = ks.length ? colOf.get(ks[ks.length - 1])! : x0
-      colOf.set(u, c)
-      return Math.max(x - x0, c - x0 + widthOf(u))
+    for (const ks of kids.values()) ks.sort((a, b) => rank.get(a)! - rank.get(b)!)
+    const wrap = (g: number) => Math.max(1, lineLen(g))
+    const linesOf = (g: number) => Math.max(1, Math.ceil((fanOf.get(g)?.length ?? 0) / wrap(g)))
+    const col = new Map<number, number>(), row = new Map<number, number>()
+    const set = (g: number, x: number, y: number) => {
+      col.set(g, x); row.set(g, y)
+      fanOf.get(g)?.forEach((v, k) => { col.set(v, x + 1 + (k % wrap(g))); row.set(v, y + Math.floor(k / wrap(g))) })
     }
-    let x = 0
-    for (const g of roots.sort((a, b) => depth.get(a)! - depth.get(b)! || rank.get(a)! - rank.get(b)!)) x += place(g, x)
+    type Block = { w: number; h: number; at: number; put: (x: number, y: number) => void }
+    const block = (u: number): Block => {
+      const sub = (kids.get(u) ?? []).map(block)
+      const subW = sub.reduce((a, b) => a + b.w, 0)
+      const last = sub[sub.length - 1]
+      const at = last ? subW - last.w + last.at : 0
+      const lu = linesOf(u)
+      return {
+        at,
+        w: Math.max(subW, at + widthOf(u)),
+        h: lu + Math.max(0, ...sub.map(b => b.h)),
+        put: (x, y) => {
+          set(u, x + at, y)
+          let sx = x
+          for (const b of sub) { b.put(sx, y + lu); sx += b.w }
+        },
+      }
+    }
+    const lone = (g: number) => !kids.has(g) && !fanOf.has(g)
+    const trees = roots.filter(g => !lone(g)).sort((a, b) => rank.get(a)! - rank.get(b)!).map(block)
+    const singles = roots.filter(lone).sort((a, b) => rank.get(a)! - rank.get(b)!)
+    const area = trees.reduce((a, b) => a + (b.w + 1) * (b.h + 1), 0) + singles.length
+    const width = Math.max(1, ...trees.map(b => b.w), Math.ceil(Math.sqrt(PAGE_MAP_ASPECT * area * cellRatio)))
+    let x = 0, y = 0, shelf = 0
+    for (const b of trees) {
+      if (x > 0 && x + b.w > width) { y += shelf + 1; x = 0; shelf = 0 }
+      b.put(x, y)
+      x += b.w + 1; shelf = Math.max(shelf, b.h)
+    }
+    if (singles.length) {
+      if (trees.length) y += shelf + 1
+      const per = Math.max(1, Math.min(singles.length, trees.length ? width : Math.ceil(Math.sqrt(PAGE_MAP_ASPECT * singles.length * cellRatio))))
+      singles.forEach((g, k) => set(g, k % per, y + Math.floor(k / per)))
+    }
+    return { col, row }
   }
 
   // Fan cells: each view sits in the cell(s) right of its page, same row.

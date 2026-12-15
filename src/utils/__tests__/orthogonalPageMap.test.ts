@@ -3,10 +3,11 @@ import { OrthogonalLayout, lastPlacement, type OrthogonalLayoutEdge } from '../o
 import { routeChannels, type ChannelRouteInput } from '../orthogonalChannelRouter'
 import type { LayoutNode } from '../graphLayout'
 
-// How the orthogonal engine places a page map (#559): rows by page-tree depth alone, each page over
-// its last child page, and navigation routes priced like every other edge. That is the layered
-// placement (refine: false here); on a map the lattice router takes, the grid refinement may then
-// move views beside or below their page (Austin, 2026-12-15: "B, amend vision and test").
+// How the orthogonal engine places a page map (#559): within each page tree, rows by page-tree depth
+// alone, each page over its last child page; the trees packed onto shelves; and navigation routes
+// priced like every other edge. That is the layered placement (refine: false here); on a map the
+// lattice router takes, the grid refinement may then move views beside or below their page (Austin,
+// 2026-12-15: "B, amend vision and test"; large maps: "shelves + follow-up").
 
 type PageNode = LayoutNode & { page: boolean }
 type PageEdge = OrthogonalLayoutEdge & { label: 'contains' | 'navigatesTo' }
@@ -43,15 +44,50 @@ describe('page map placement (#559)', () => {
   } satisfies Parameters<typeof build>[0]
   const tiers = build(tierSpec)
 
-  it('puts every page on the row of its depth in the page tree, whatever the routes join', () => {
+  it('puts each tree\'s pages on the rows of their depth in that tree, whatever the routes join', () => {
     const { positions } = new PageMapLayout({ refine: false }).layout(tiers.nodes, tiers.edges)
     const y = (id: string) => positions.get(id)!.y
-    const depth: Record<string, number> = { home: 0, settings: 0, a: 1, b: 1, s1: 1, a1: 2, a2: 2 }
-    const rowY = [...new Set(Object.keys(depth).map(y))].sort((p, q) => p - q)
-    expect(rowY).toHaveLength(3)
-    for (const [id, d] of Object.entries(depth)) expect(y(id), id).toBe(rowY[d])
+    for (const depth of [{ home: 0, a: 1, b: 1, a1: 2, a2: 2 }, { settings: 0, s1: 1 }] as Record<string, number>[]) {
+      const rowY = [...new Set(Object.keys(depth).map(y))].sort((p, q) => p - q)
+      expect(rowY).toHaveLength(Math.max(...Object.values(depth)) + 1)
+      for (const [id, d] of Object.entries(depth)) expect(y(id), id).toBe(rowY[d])
+    }
     // Views stay on their page's row.
     for (const [v, p] of tierSpec.views) expect(y(v), v).toBe(y(p))
+  })
+
+  it('packs many page trees onto shelves instead of one long row', () => {
+    // Routes chain the trees into one component, as on a site map (separate components are packed
+    // by the component packing anyway).
+    const pages: Array<[string, string | null]> = [], views: Array<[string, string]> = [], routes: Array<[string, string]> = []
+    for (let t = 0; t < 16; t++) {
+      pages.push([`r${t}`, null], [`r${t}a`, `r${t}`], [`r${t}b`, `r${t}`])
+      views.push([`r${t}_v`, `r${t}`])
+      if (t) routes.push([`r${t - 1}b`, `r${t}`])
+    }
+    const forest = build({ pages, views, routes })
+    const { positions } = new PageMapLayout({ refine: false }).layout(forest.nodes, forest.edges)
+    const xs = [...positions.values()].map(p => p.x), ys = [...positions.values()].map(p => p.y)
+    const w = Math.max(...xs) - Math.min(...xs) + W, h = Math.max(...ys) - Math.min(...ys) + H
+    // One row of 16 trees would be about 48 cards wide and 2 tall.
+    expect(w / h).toBeLessThan(4)
+    for (let t = 0; t < 16; t++) {
+      const y = (id: string) => positions.get(id)!.y
+      expect(y(`r${t}a`)).toBeGreaterThan(y(`r${t}`))
+      expect(y(`r${t}b`)).toBe(y(`r${t}a`))
+      expect(y(`r${t}_v`)).toBe(y(`r${t}`))
+    }
+  })
+
+  it('puts pages with no page parent and no child in a block of their own after the trees', () => {
+    const map = build({
+      pages: [['home', null], ['a', 'home'], ['lone1', null], ['lone2', null]],
+      views: [['home_v', 'home']],
+      routes: [['a', 'lone1'], ['lone2', 'home']],
+    })
+    const { positions } = new PageMapLayout({ refine: false }).layout(map.nodes, map.edges)
+    const y = (id: string) => positions.get(id)!.y
+    for (const lone of ['lone1', 'lone2']) expect(y(lone), lone).toBeGreaterThan(y('a'))
   })
 
   it('puts each page over its last child page, the others to its left', () => {
