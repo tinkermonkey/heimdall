@@ -12,7 +12,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 - **`stats.stackedEnds` on the orthogonal layout (#625).** The edge ends the port plan put on a line another end of their side already holds, because the node is too full for its ends (with `hubBuses: false`, or past what buses free). Reported by both routers; 0 is the goal.
 
-- **`stats.portClashes` on the orthogonal layout (#630).** The channel router's count of edge ends that share a port line on one node side. It was computed and thrown away; it is now reported, for the channel router only (the lattice router reports `portExceptions`). 0 is the goal.
+- **`stats.portClashes` on the orthogonal layout (#630).** The channel router's count of pairs of facing stubs on one port line that no order of their turns could separate. It was computed and thrown away; it is now reported, for the channel router only (the lattice router reports `portExceptions`). 0 is the goal.
 
 ### Changed
 
