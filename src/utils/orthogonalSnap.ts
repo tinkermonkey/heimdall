@@ -223,7 +223,8 @@ export interface AnchorSnapOptions {
   laneSpacing: number
   /**
    * The grid a previous run drew (its result's `grid`, OrthogonalLayoutOptions.drawnGrid): read when every
-   * node is pinned and on its lines (#606). Ignored unless both axes have lines, finite and ascending.
+   * node is anchored on its lines, pinned (#606) or positioned in a sketch (#633). Ignored unless both axes
+   * have lines, finite and ascending.
    */
   drawn?: { readonly x: readonly number[]; readonly y: readonly number[] }
 }
@@ -394,8 +395,9 @@ export class AnchorSnap {
    * one round, the lattice not tried: the cells they snap to are the cells they keep. Distinct positions
    * only: a stack of nodes at one point is on no grid.
    *
-   * Pins on every node that all sit on the grid the previous run drew (`drawn`: a still re-run of
-   * this engine's output) are read on that grid first (#606), unless every pin is on the lattice's lines
+   * Pins on every node, or a sketch that positions every node (#633), that all sit on the grid the previous
+   * run drew (`drawn`: a still re-run of this engine's output) are read on that grid first (#606), unless
+   * every one is on the lattice's lines
    * (a lattice drawing). Pins the lattice fits but for a pin or two are read on it too: the channel router
    * drew them, and the lattice router would move a node (#627). It has what the pins alone cannot show: a
    * line a drag emptied, and the own row and column of a node a drag left alone in both, which the own
@@ -418,10 +420,10 @@ export class AnchorSnap {
     // or two of it (rows a packed drag left one base pitch apart): the lattice would snap those (#597 review).
     const onLattice = gridded && routable <= latticeMax && this.onAxes(lattice, anchors) &&
       !(pinsOwn && !!this.offLines(lattice, lined)?.length && this.offLines(coldGrid(), lined)?.length === 0)
-    // The drawn grid first, when every node is pinned on it (#606). Pins on the lattice but for a pin or two
+    // The drawn grid first, when every node is anchored on it: pinned (#606) or positioned in a sketch (#633). Pins on the lattice but for a pin or two
     // are read on it too, when a pin is off the lattice's lines: the channel router drew them, and the lattice
     // router, whose rows are not that drawing's, would move a node (#627).
-    const drawn = gridded && this.pinIdx.length === sorted.length && force !== 'own' ? this.drawnGrid() : null
+    const drawn = gridded && anchors.length === sorted.length && force !== 'own' ? this.drawnGrid() : null
     if (drawn && this.offLines(drawn, anchors)?.length === 0 && (!onLattice || !!this.offLines(lattice, anchors)?.length))
       return { grid: drawn, onLattice: false, anchorGrid: 'drawn' }
     let anchorGrid: AnchorGridKind | undefined = anchors.length ? (onLattice ? 'lattice' : 'uniform') : undefined

@@ -107,8 +107,9 @@ export interface OrthogonalLayoutOptions {
   sidePorts?: boolean
   /**
    * The grid the previous run of this layout drew: its result's `grid`, passed back when every node is
-   * pinned at that run's output (#606). Pins all on its lines are read on it, so a line a drag emptied and
-   * a node a drag left alone keep their cells and no node moves. Read only when every node is pinned, a pin
+   * pinned at that run's output (#606), or positioned there in a sketch (#633). Anchors all on its lines are
+   * read on it, so a line a drag emptied and a node a drag left alone keep their cells and no node moves. Read
+   * only when every node is pinned or (with no pins) positioned, a node
    * is off the base lattice's lines (#627), and each sits on the grid's lines; otherwise ignored (a drag, a cold
    * layout, a grid with an empty or unsorted axis). Pass it only with the same nodes at the same sizes as
    * the run that drew it: after a resize its lines are another cell's, and the run reads them anyway.
@@ -208,6 +209,20 @@ const EXACT_ROUTE_MAX_EDGES = 150
 export function keepLattice(latticeFallbacks: number, channelUnrouted: number, channelFailed: number): boolean {
   return latticeFallbacks < channelUnrouted || (latticeFallbacks === channelUnrouted && channelFailed >= latticeFallbacks)
 }
+/** A drawing's bends: the most on one edge, and the total over the edges it routes. */
+export type DrawingBends = { max: number; total: number }
+/**
+ * Whether a cold lattice drawing that routed every edge, but some from a free port instead of their planned ones to
+ * get under the bend bar (offPlan) or some still over it, gives way to the channel drawing of the same graph (#621): only when the
+ * channel leaves nothing unrouted, has fewer max bends and no more bends in all (so no more per edge: both route
+ * the same edges). Austin's narrow rule (2026-12-15): preferring the channel on any such tie raised bends per edge
+ * on 4 of the 7 fixtures it changed.
+ */
+export function keepChannel(lattice: DrawingBends, channel: DrawingBends, channelUnrouted: number): boolean {
+  return channelUnrouted === 0 && channel.max < lattice.max && channel.total <= lattice.total
+}
+// The bend bar: the lattice router reroutes an edge with more bends than this (capBends), from any free port if it must.
+const BEND_BAR = 4
 // Placement + routing rounds for pinned or sketched input whose pitch widens (see the routing section).
 const MAX_SNAP_ROUNDS = 8
 
@@ -651,6 +666,9 @@ function runOrthogonalLayout(
   // The lattice drawing of input on the lattice and on the cold grid (round 0), kept to compare with
   // the channel drawing on the cold grid (round 1) by the cold layout's own rule.
   let latticeTried: Routed | null = null
+  // A lattice drawing the router choice compares with the channel's (#621): an edge routed from a free port to get
+  // under the bend bar (offPlan), or still over it.
+  const overBar = (r: Routed) => (r.offPlan ?? 0) > 0 || drawingBends(r.points, edgeEnds).max > BEND_BAR
   for (let round = 0; round < MAX_SNAP_ROUNDS; round++) {
     // Origin: the held pin sits exactly on its pin; otherwise (0, 0).
     const h = anchorSnap.heldPin(sx, sy)
@@ -713,7 +731,10 @@ function runOrthogonalLayout(
     }
     // An edge drawn off its planned ports (an exception) counts as a fallback here: the channel router is
     // tried, and the lattice drawing kept only when the channel's is no better (#587 review 2).
-    if (lattice && lattice.fallbacks + (lattice.exceptions ?? 0) === 0) { result = lattice; break }
+    // A cold lattice drawing that left an edge off its planned ports or over the bend bar is compared with the
+    // channel's by bends (keepChannel, #621); anchored input keeps it, so a re-run of the lattice's output does not
+    // switch routers.
+    if (lattice && lattice.fallbacks + (lattice.exceptions ?? 0) === 0 && (firstPin >= 0 || sketch || !overBar(lattice))) { result = lattice; break }
     if (lattice && onLattice && round === 0) {
       const cg = coldGrid()
       if (anchorSnap.onAxes(cg, anchors)) { latticeTried = lattice; sx = cg.x; sy = cg.y; rectSnap = true; anchorGrid = 'cold'; continue }
@@ -750,7 +771,9 @@ function runOrthogonalLayout(
     const lines = { x: grid.x.at.map(v => v + o2.x), y: grid.y.at.map(v => v + o2.y) }
     const channel: Routed = { pitch: { w: cw, h: ch }, origin: o2, positions, points, fallbacks: unrouted(routing), router: 'channel', lines, groups: channelGroups, hubOf: channelHubOf, stacked: channelStacked }
     const lat = lattice ?? latticeTried
-    result = lat && keepLattice(lat.fallbacks + (lat.exceptions ?? 0), channel.fallbacks, routing.failed.length) ? lat : channel
+    if (!lat) result = channel
+    else if (lat.fallbacks + (lat.exceptions ?? 0) === 0) result = keepChannel(drawingBends(lat.points, edgeEnds), drawingBends(channel.points, edgeEnds), channel.fallbacks) ? channel : lat
+    else result = keepLattice(lat.fallbacks + (lat.exceptions ?? 0), channel.fallbacks, routing.failed.length) ? lat : channel
     if (result.router === 'lattice' || !anchored || round === MAX_SNAP_ROUNDS - 1) break
     // Rectilinear (anchored input on the cold grid or its own): drawn. The cells it snapped to are
     // the cells it keeps, and the grid holds them: the held pin's cell exactly, and another only
@@ -1777,22 +1800,22 @@ function routeAll(
   // with the refinement off (capBends, set with it), which keeps refine: false identical to edae847.
   for (const { i: ei } of order) {
     const c = commits[ei]
-    if (!o.capBends || !c || groups[ei] !== undefined || pathOf(c).length - 2 <= 4) continue
+    if (!o.capBends || !c || groups[ei] !== undefined || pathOf(c).length - 2 <= BEND_BAR) continue
     applyUsage(ei, c, -1)
     bendScale = 4
     let alt = routeOne(ei)
     // Still over the bar from its planned ports (a detour whose gap is full): from any free port instead,
     // kept only within the bar, and counted as the plan's exception (`offPlan`, not a routing failure).
-    if ((!alt || pathOf(alt).length - 2 > 4) && planned[ei] && !freed[ei]) {
+    if ((!alt || pathOf(alt).length - 2 > BEND_BAR) && planned[ei] && !freed[ei]) {
       const held = planned[ei]!.map(sl => reserved[sl.vertex])
       free(ei)
       exceptions--
       const off = routeOne(ei)
-      if (off && pathOf(off).length - 2 <= 4) { alt = off; offPlan++ }
+      if (off && pathOf(off).length - 2 <= BEND_BAR) { alt = off; offPlan++ }
       else { freed[ei] = 0; planned[ei]!.forEach((sl, k) => { reserved[sl.vertex] = held[k] }) }
     }
     bendScale = 1
-    if (alt && pathOf(alt).length - 2 <= 4) { commits[ei] = alt; applyUsage(ei, alt, 1) }
+    if (alt && pathOf(alt).length - 2 <= BEND_BAR) { commits[ei] = alt; applyUsage(ei, alt, 1) }
     else applyUsage(ei, c, 1)
   }
   commits.forEach((c, ei) => { if (c) points[ei] = pathOf(c) })
@@ -1814,6 +1837,17 @@ function fallbackRoute(a: Box, b: Box): Point[] {
   return mergeCollinear([{ x: a.x, y: sy }, { x: a.x, y: (sy + ty) / 2 }, { x: b.x, y: (sy + ty) / 2 }, { x: b.x, y: ty }])
 }
 
+/** The bends of a drawing's routed edges (dropped edges, with no ends, left out). */
+function drawingBends(points: readonly Point[][], edgeEnds: ReadonlyArray<unknown>): DrawingBends {
+  let max = 0, total = 0
+  points.forEach((pl, i) => {
+    if (!edgeEnds[i]) return
+    const b = Math.max(0, mergeCollinear(pl).length - 2)
+    total += b
+    if (b > max) max = b
+  })
+  return { max, total }
+}
 function mergeCollinear(pts: Point[]): Point[] {
   const out: Point[] = []
   for (const p of pts) {
