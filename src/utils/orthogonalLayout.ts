@@ -337,6 +337,19 @@ function runOrthogonalLayout(
   // A page map: a page tree whose pages are told apart from their views. Its rows and columns come
   // from the page tree alone (#559), so navigation routes do not decide position.
   const pageMap = forest !== null && isPage !== undefined && sorted.some((_, i) => !pageOf(i))
+  // A page map's shared views (more than one page parent) and each one's first parent: the grid
+  // refinement keeps them in their layered cells, so the view stays in its first parent's fan, beside
+  // it (Austin, 2026-12-15, #559: "Yes, fix in iteration 2"; moved, storefront's Add to Cart Drawer
+  // dropped to the bottom with both parents' edges looping into it).
+  const besideCell = new Map<number, number>()
+  if (pageMap) {
+    const parents = new Map<string, number>()
+    for (const e of edges) if (e.structural && index.has(e.source) && index.has(e.target) && pageOf(index.get(e.source)!)) parents.set(e.target, (parents.get(e.target) ?? 0) + 1)
+    for (const [id, k] of parents) {
+      const v = index.get(id)!, p = forest!.parentOf.get(id)
+      if (k > 1 && !pageOf(v) && p !== undefined && index.has(p)) besideCell.set(v, index.get(p)!)
+    }
+  }
 
   // ─── placement + routing ───────────────────────────────────────────────────
   const col = new Int32Array(n), row = new Int32Array(n)
@@ -417,7 +430,7 @@ function runOrthogonalLayout(
   const coldPlacement = () => {
     if (cold) return cold
     if (share?.cold) { placementWork = share.cold.work; cold = share.cold.cold; return cold }
-    const st = placeComponents(n, adj, componentGap, sweeps, forest, index, pageOf, sorted, viewWrap, refine ? { cw, ch, pairCount } : null, pageMap, ch / cw)
+    const st = placeComponents(n, adj, componentGap, sweeps, forest, index, pageOf, sorted, viewWrap, refine ? { cw, ch, pairCount } : null, pageMap, ch / cw, besideCell)
     // The layered placement is routed first (lattice router, base pitch, unpinned). A layered drawing
     // the lattice cannot route cleanly is kept as it is (a hub over the lattice's port capacity: every
     // candidate falls back there too). Otherwise the refined candidates, cheapest proxy score first, are
@@ -968,6 +981,7 @@ function placeComponents(
   n: number, adj: number[][], gap: number, sweeps: number,
   forest: Forest | null, index: Map<string, number>, pageOf: (i: number) => boolean, nodes: readonly LayoutNode[],
   viewWrap: number, refine: { cw: number; ch: number; pairCount: Map<string, number> } | null, pageMap = false, cellRatio = 1,
+  beside: ReadonlyMap<number, number> = new Map(),
 ): { placements: Placement[]; refineVariants: (() => Placement[]) | null; components: number; isolates: number } {
   const compOf = new Int32Array(n).fill(-1)
   const comps: number[][] = []
@@ -1043,7 +1057,7 @@ function placeComponents(
     connected.forEach((m, k) => {
       if (!refinable[k]) { for (let j = 0; j < kinds; j++) variant[j].push(null); return }
       const share = budget.left / todo--
-      const r = refineComponent(m, adj, layered[k], forest, index, nodes, refine.cw, refine.ch, refine.pairCount, budget, share)
+      const r = refineComponent(m, adj, layered[k], forest, index, nodes, refine.cw, refine.ch, refine.pairCount, budget, share, beside)
       for (let j = 0; j < kinds; j++) { variant[j].push(r.variants[j]); proxy[j] += r.variants[j]?.score ?? r.base }
     })
     placementWork = REFINE_BUDGET - budget.left
@@ -1075,7 +1089,7 @@ export function lastPlacement(): Placement['kind'] | 'sketch' { return placement
 function refineComponent(
   m: number[], adj: number[][], local: { col: Map<number, number>; row: Map<number, number> },
   forest: Forest | null, index: Map<string, number>, nodes: readonly LayoutNode[], cw: number, ch: number,
-  pairCount: Map<string, number>, budget: { left: number }, share: number,
+  pairCount: Map<string, number>, budget: { left: number }, share: number, beside: ReadonlyMap<number, number> = new Map(),
 ): { base: number; variants: Array<{ col: Map<number, number>; row: Map<number, number>; score: number } | null> } {
   const at = new Map(m.map((g, k) => [g, k]))
   const edges: Array<[number, number]> = []
@@ -1088,7 +1102,7 @@ function refineComponent(
   }
   const weight = edges.map(([a, b]) => pairCount.get(m[a] < m[b] ? `${m[a]}|${m[b]}` : `${m[b]}|${m[a]}`) ?? 1)
   const toMaps = (col: Int32Array, row: Int32Array) => ({ col: new Map(m.map((g, k) => [g, col[k]])), row: new Map(m.map((g, k) => [g, row[k]])) })
-  const fresh = () => ({ n: m.length, edges, weight, width: m.map(g => nodes[g].width), height: m.map(g => nodes[g].height), col: Int32Array.from(m.map(g => local.col.get(g)!)), row: Int32Array.from(m.map(g => local.row.get(g)!)), structural, cw, ch })
+  const fresh = () => ({ n: m.length, edges, weight, width: m.map(g => nodes[g].width), height: m.map(g => nodes[g].height), col: Int32Array.from(m.map(g => local.col.get(g)!)), row: Int32Array.from(m.map(g => local.row.get(g)!)), structural, cw, ch, beside: Int32Array.from(m.map(g => { const p = beside.get(g); return p !== undefined && at.has(p) ? at.get(p)! : -1 })) })
   // The layered cells' own proxy score (no moves): a variant that does not beat it is not routed.
   const base = refineGrid(fresh(), 0).score
   // Successive halving: every start (the layered cells, each stress seed) gets an eighth of the

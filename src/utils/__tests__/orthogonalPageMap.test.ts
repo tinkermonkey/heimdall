@@ -117,6 +117,22 @@ describe('page map placement (#559)', () => {
     for (const [c, p] of tierSpec.pages) if (p) expect(y(c), c).toBeGreaterThan(y(p))
   })
 
+  it('keeps a view with two page parents beside its first parent through the refinement', () => {
+    // Austin, 2026-12-15, #559 iteration 2: moved freely, storefront's shared Add to Cart Drawer
+    // dropped to the bottom with both parents' edges looping into it.
+    const map = build({
+      pages: [['home', null], ['list', 'home'], ['detail', 'home'], ['grid', 'list'], ['cart', 'home']],
+      views: [['drawer', 'list'], ['drawer', 'detail'], ['home_v', 'home'], ['grid_v', 'grid'], ['detail_v', 'detail']],
+      routes: [['detail', 'cart'], ['drawer', 'cart'], ['grid', 'detail']],
+    })
+    const { positions } = new PageMapLayout().layout(map.nodes.filter((nd, i, all) => all.findIndex(o => o.id === nd.id) === i), map.edges)
+    const at = (id: string) => positions.get(id)!
+    expect(at('drawer').y).toBe(at('list').y)
+    expect(at('drawer').x).toBeGreaterThan(at('list').x)
+    // Nothing sits between them on that row.
+    for (const [id, p] of positions) if (id !== 'drawer' && id !== 'list' && p.y === at('list').y) expect(p.x < at('list').x || p.x > at('drawer').x, id).toBe(true)
+  })
+
   it('leaves a graph whose nodes are all pages to the general placement', () => {
     const tree = build({ pages: [['r', null], ['p', 'r'], ['q', 'r'], ['s', 'q']], views: [], routes: [['p', 's']] })
     const pageMap = new PageMapLayout().layout(tree.nodes, tree.edges)

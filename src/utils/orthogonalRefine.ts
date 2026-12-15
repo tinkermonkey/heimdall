@@ -36,6 +36,12 @@ export interface RefineInput {
   row: Int32Array
   /** Structural (parent, child) pairs: row[child] > row[parent] must hold. */
   structural: Array<[number, number]>
+  /**
+   * A node that stays in the cell right of another (-1: none): a page map's shared view, beside its
+   * first parent (#559). Both keep their cells through the moves; a stress seed places the view right
+   * of wherever it puts the parent.
+   */
+  beside?: Int32Array
   /** Cell pitch (base), px. */
   cw: number
   ch: number
@@ -83,6 +89,8 @@ interface Proxy { bends: number; len: number; segs: Seg[]; x0?: number; x1?: num
 
 export function refineGrid(inp: RefineInput, workLimit = WORK_LIMIT): { moves: number; work: number; score: number; crossings: number; bends: number } {
   const { n, edges, col, row, structural, cw, ch } = inp
+  const held = new Uint8Array(n)
+  inp.beside?.forEach((p, v) => { if (p >= 0) { held[v] = 1; held[p] = 1 } })
   const E = edges.length
   const w = inp.weight ?? edges.map(() => 1)
   if (n < 3 || E < 2) return { moves: 0, work: 0, score: 0, crossings: 0, bends: 0 }
@@ -232,6 +240,7 @@ export function refineGrid(inp: RefineInput, workLimit = WORK_LIMIT): { moves: n
   for (let pass = 0; pass < MAX_PASSES && work < workLimit; pass++) {
     let improved = false
     for (let i = 0; i < n && work < workLimit; i++) {
+      if (held[i]) continue
       const b = bbox()
       // Candidate cells: near a neighbour (or the node itself), inside the bbox grown by one.
       const cand = new Set<number>()
@@ -253,6 +262,7 @@ export function refineGrid(inp: RefineInput, workLimit = WORK_LIMIT): { moves: n
       for (const [c, r] of cells) {
         if (work >= workLimit) break
         const other = occ.get(key(c, r))
+        if (other !== undefined && held[other]) continue
         // apply
         occ.delete(key(ci, ri))
         if (other !== undefined) { col[other] = ci; row[other] = ri; occ.set(key(ci, ri), other) }
@@ -310,6 +320,7 @@ const MIN_SEED_ASPECT = 0.25
 export function stressSeed(inp: RefineInput, occupancy = OCCUPANCY): boolean {
   const { n, edges, col, row, structural, cw, ch } = inp
   if (n < 3) return false
+  const besideOf = (i: number) => inp.beside?.[i] ?? -1
   const nb: number[][] = Array.from({ length: n }, () => [])
   for (const [a, b] of edges) { nb[a].push(b); nb[b].push(a) }
   // All-pairs hop distances (the component is connected).
@@ -384,7 +395,7 @@ export function stressSeed(inp: RefineInput, occupancy = OCCUPANCY): boolean {
     }
     return [c0, r0]
   }
-  for (const i of order) { const [c, r] = nearestFree(fx(i), fy(i)); col[i] = c; row[i] = r; occ.add(key(c, r)) }
+  for (const i of order) { if (besideOf(i) >= 0) continue; const [c, r] = nearestFree(fx(i), fy(i)); col[i] = c; row[i] = r; occ.add(key(c, r)) }
   // Structural children strictly below their parents, parents first (forest order by depth).
   if (structural.length) {
     const kids: number[][] = Array.from({ length: n }, () => [])
@@ -395,10 +406,17 @@ export function stressSeed(inp: RefineInput, occupancy = OCCUPANCY): boolean {
     for (let h = 0; h < queue2.length; h++) {
       const p = queue2[h]
       for (const c of kids[p]) {
+        if (besideOf(c) >= 0) continue
         if (row[c] <= row[p]) { occ.delete(key(col[c], row[c])); const [cc, rr] = nearestFree(col[c], row[p] + 1, row[p] + 1); col[c] = cc; row[c] = rr; occ.add(key(cc, rr)) }
         queue2.push(c)
       }
     }
+  }
+  // A shared view goes in the free cell nearest the one right of its first parent, on the parent's row.
+  for (let v = 0; v < n; v++) {
+    const p = besideOf(v)
+    if (p < 0) continue
+    const [c, r] = nearestFree(col[p] + 1, row[p], row[p]); col[v] = c; row[v] = r; occ.add(key(c, r))
   }
   // Normalise to 0-based, drop empty rows/columns.
   const usedC = [...new Set(Array.from(col))].sort((a, b) => a - b)
