@@ -102,19 +102,26 @@ export function refineGrid(inp: RefineInput, workLimit = WORK_LIMIT): { moves: n
   const OFF = 1 << 12
   const key = (c: number, r: number) => (c + OFF) * (OFF * 2) + (r + OFF)
   // Root pages start on one row, the highest any of them holds: a root the placement put lower is
-  // lifted to the nearest free column there (#559 iteration 3).
+  // lifted there with its whole tree, so the tree's rows still follow its depth, and the tree slides
+  // sideways as one block to the nearest columns where it lands on no other node (#559 iterations 3, 4).
   if (inp.top?.some(t => t)) {
     let r0 = Infinity
     for (let i = 0; i < n; i++) if (inp.top[i]) r0 = Math.min(r0, row[i])
-    const used = new Set<number>()
-    for (let i = 0; i < n; i++) if (!inp.top[i] || row[i] === r0) used.add(key(col[i], row[i]))
+    const kids: number[][] = Array.from({ length: n }, () => [])
+    for (const [p, c] of structural) kids[p].push(c)
     for (let i = 0; i < n; i++) {
       if (!inp.top[i] || row[i] === r0 || held[i]) continue
-      for (let d = 0; ; d++) {
-        if (!used.has(key(col[i] - d, r0))) { col[i] -= d; break }
-        if (!used.has(key(col[i] + d, r0))) { col[i] += d; break }
-      }
-      row[i] = r0; used.add(key(col[i], r0))
+      const tree = [i], inTree = new Uint8Array(n); inTree[i] = 1
+      for (let h = 0; h < tree.length; h++) for (const c of kids[tree[h]]) if (!inTree[c]) { inTree[c] = 1; tree.push(c) }
+      // A shared view and its first parent move together or not at all.
+      if (inp.beside?.some((p, v) => p >= 0 && inTree[v] !== inTree[p])) continue
+      const dr = row[i] - r0
+      const used = new Set<number>()
+      for (let v = 0; v < n; v++) if (!inTree[v]) used.add(key(col[v], row[v]))
+      const fits = (dc: number) => tree.every(v => !used.has(key(col[v] + dc, row[v] - dr)))
+      let dc = 0
+      for (let d = 0; ; d++) { if (fits(-d)) { dc = -d; break } if (fits(d)) { dc = d; break } }
+      for (const v of tree) { col[v] += dc; row[v] -= dr }
     }
   }
   const occ = new Map<number, number>()
