@@ -1,4 +1,6 @@
-import { overlaps, type End, type Run, type RouterState } from './orthogonalChannelState'
+import { overlaps as overlaps_, type End, type Run, type RouterState } from './orthogonalChannelState'
+// Bound once, at module load: a hot loop reads a local, not the imported binding (a module-object lookup under vitest's transform).
+const overlaps = overlaps_
 
 /**
  * Line assignment (#630): interval colouring per line family (one channel, or one row's or column's port lines).

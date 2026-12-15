@@ -1,5 +1,9 @@
-import { comparePortLeads } from './orthogonalPorts'
-import { famKey, nearestLine, type End, type PlannedEnd, type Run, type RouterState, type SideEnd } from './orthogonalChannelState'
+import { comparePortLeads as comparePortLeads_ } from './orthogonalPorts'
+import { famKey as famKey_, nearestLine as nearestLine_, type End, type PlannedEnd, type Run, type RouterState, type SideEnd } from './orthogonalChannelState'
+// Bound once, at module load: a hot loop reads a local, not the imported binding (a module-object lookup under vitest's transform).
+const comparePortLeads = comparePortLeads_
+const famKey = famKey_
+const nearestLine = nearestLine_
 
 /**
  * Port order from the paths, after the path search (#587, #630): each side's ends keep the plan's lines and are

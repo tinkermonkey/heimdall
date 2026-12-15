@@ -1,4 +1,7 @@
-import { famKey, overlaps, type Run, type RouterState } from './orthogonalChannelState'
+import { famKey as famKey_, overlaps as overlaps_, type Run, type RouterState } from './orthogonalChannelState'
+// Bound once, at module load: a hot loop reads a local, not the imported binding (a module-object lookup under vitest's transform).
+const famKey = famKey_
+const overlaps = overlaps_
 
 /**
  * Stub order (#587, #630), after the line assignment: two facing stubs on one line (`sharedStubs`), then a stacked stub's

@@ -1,4 +1,16 @@
-import { BEND_BUCKETS, CONGESTION, DX, DY, ENCLOSURE_CHECK, ENCLOSURE_TILES, EXCESS_BEND, GAP_STRAY, HELD_ROOM, MAX_BENDS, OVERUSE, type Path, type RouterState } from './orthogonalChannelState'
+import { BEND_BUCKETS as BEND_BUCKETS_, CONGESTION as CONGESTION_, DX as DX_, DY as DY_, ENCLOSURE_CHECK as ENCLOSURE_CHECK_, ENCLOSURE_TILES as ENCLOSURE_TILES_, EXCESS_BEND as EXCESS_BEND_, GAP_STRAY as GAP_STRAY_, HELD_ROOM as HELD_ROOM_, MAX_BENDS as MAX_BENDS_, OVERUSE as OVERUSE_, type Path, type RouterState } from './orthogonalChannelState'
+// Bound once, at module load: a hot loop reads a local, not the imported binding (a module-object lookup under vitest's transform).
+const BEND_BUCKETS = BEND_BUCKETS_
+const CONGESTION = CONGESTION_
+const DX = DX_
+const DY = DY_
+const ENCLOSURE_CHECK = ENCLOSURE_CHECK_
+const ENCLOSURE_TILES = ENCLOSURE_TILES_
+const EXCESS_BEND = EXCESS_BEND_
+const GAP_STRAY = GAP_STRAY_
+const HELD_ROOM = HELD_ROOM_
+const MAX_BENDS = MAX_BENDS_
+const OVERUSE = OVERUSE_
 
 /**
  * The channel router's path search (#630): an A* over (tile, direction, bends) states for one edge, the usage

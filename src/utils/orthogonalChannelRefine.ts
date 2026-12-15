@@ -1,5 +1,10 @@
-import { REFINE_BUDGET, REFINE_REACH, overlaps, type Run, type RouterState } from './orthogonalChannelState'
-import { comparePortLeads, type PortLead } from './orthogonalPorts'
+import { REFINE_BUDGET as REFINE_BUDGET_, REFINE_REACH as REFINE_REACH_, overlaps as overlaps_, type Run, type RouterState } from './orthogonalChannelState'
+import { comparePortLeads as comparePortLeads_, type PortLead } from './orthogonalPorts'
+// Bound once, at module load: a hot loop reads a local, not the imported binding (a module-object lookup under vitest's transform).
+const REFINE_BUDGET = REFINE_BUDGET_
+const REFINE_REACH = REFINE_REACH_
+const overlaps = overlaps_
+const comparePortLeads = comparePortLeads_
 
 /**
  * The line refinement and the port order from the final tracks (#563, #587, #618, #630), after the stub order:
