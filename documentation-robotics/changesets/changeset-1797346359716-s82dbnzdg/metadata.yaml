@@ -3,7 +3,7 @@ name: keep-channel-drawing-when-it-bends-less-621
 description: |-
   A cold lattice drawing that routes every edge, but leaves one off its planned ports to get under the bend bar (`offPlan`) or still over it (more than 4 bends), is drawn by the channel router too. The channel drawing is kept when it leaves nothing unrouted, has fewer max bends and no more bends per edge (heimdall #621; Austin, 2026-12-15: "Narrow rule, own iteration"). Anchored input keeps the lattice drawing, so a re-run does not switch routers. Today such a lattice drawing is kept without the channel router ever being tried: storefront-sitemap draws at 1.48 bends per edge, max 8.
 
-  With it, a sketch that positions every node on the grid a previous run drew is read on that grid, as pins are (heimdall #633). A sketch re-run of channel output no longer lands on the lattice and moves nodes.
+  With it, a sketch that positions every node on the grid a previous run drew is read on that grid, as pins are. This is part of heimdall #633 (Austin's ruling (a)): a sketch re-run of channel output no longer lands on the lattice and moves nodes. Sketches on the lattice's own lines stay open there.
 
   **In scope:**
   - `application.applicationfunction.orthogonal-layout-algorithm`: its router-choice sentences say a cold lattice drawing off-plan or over the bar is compared with the channel's by bends (`keepChannel`, `BEND_BAR`).
@@ -12,6 +12,7 @@ description: |-
 
   **Done when:** the descriptions match `orthogonalLayout.ts` and `AnchorSnap.decideGrid`, the test sketches are in the model with their links, and storefront-sitemap is at or below 1.52 bends per edge, max 5.
 created: 2026-12-15T14:52:39.730Z
+modified: 2026-12-15T15:51:22.139Z
 status: staged
 baseSnapshot: v2:sha256:9acb259d8e759e5f4dde3ad2de6b9927a0ca9b1c30a15968771fb2d1f09487a5
 origin:

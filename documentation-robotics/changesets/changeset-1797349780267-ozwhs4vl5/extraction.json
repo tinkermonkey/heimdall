@@ -1,0 +1,51 @@
+{
+  "version": 1,
+  "changesetId": "changeset-1797349780267-ozwhs4vl5",
+  "changesetName": "keep-channel-drawing-when-it-bends-less-621-as-built",
+  "gitHead": "6f648321f7e3a98547271ea002f578345b20586f",
+  "since": "2ede59a",
+  "layers": null,
+  "writtenAt": "2026-12-15T15:51:04.902Z",
+  "staged": [
+    {
+      "id": "testing.testcasesketch.keep-channel-a-lattice-drawing-with-off-plan-edges-keeps-the-channels-when-it-bends-less-621-draws-37f92326",
+      "file": "src/utils/__tests__/orthogonalLayout.test.ts",
+      "symbol": "keepChannel: a lattice drawing with off-plan edges keeps the channel's when it bends less (#621) > draws the DR spec api layer with the channel router, under the lattice's max bends, and holds it pinned",
+      "name": "keepChannel: a lattice drawing with off-plan edges keeps the channel's when it bends less (#621) > draws the DR spec api layer with the channel router, under the lattice's max bends, and holds it pinned",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.keep-channel-a-lattice-drawing-with-off-plan-edges-keeps-the-channels-when-it-bends-less-621-keeps-d1df158f",
+      "file": "src/utils/__tests__/orthogonalLayout.test.ts",
+      "symbol": "keepChannel: a lattice drawing with off-plan edges keeps the channel's when it bends less (#621) > keeps the channel drawing when it has fewer max bends and no more bends per edge",
+      "name": "keepChannel: a lattice drawing with off-plan edges keeps the channel's when it bends less (#621) > keeps the channel drawing when it has fewer max bends and no more bends per edge",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.keep-channel-a-lattice-drawing-with-off-plan-edges-keeps-the-channels-when-it-bends-less-621-keeps-7b6a1c7c",
+      "file": "src/utils/__tests__/orthogonalLayout.test.ts",
+      "symbol": "keepChannel: a lattice drawing with off-plan edges keeps the channel's when it bends less (#621) > keeps the lattice on an equal max, more bends per edge, or anything unrouted",
+      "name": "keepChannel: a lattice drawing with off-plan edges keeps the channel's when it bends less (#621) > keeps the lattice on an equal max, more bends per edge, or anything unrouted",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.anchor-snap-reading-pins-on-the-drawn-grid-606-reads-a-sketch-of-every-node-on-the-drawn-grid-on-it-3b421f5d",
+      "file": "src/utils/__tests__/orthogonalSnap.test.ts",
+      "symbol": "AnchorSnap reading pins on the drawn grid (#606) > reads a sketch of every node on the drawn grid on it, and a sketch missing a node as without it",
+      "name": "AnchorSnap reading pins on the drawn grid (#606) > reads a sketch of every node on the drawn grid on it, and a sketch missing a node as without it",
+      "origin": {
+        "by": "agent"
+      }
+    }
+  ],
+  "updated": [],
+  "candidateDeletes": [],
+  "suggestedLinks": [],
+  "suggestedDeletes": []
+}
