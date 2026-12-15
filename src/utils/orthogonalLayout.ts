@@ -254,7 +254,11 @@ function layoutAnchored(
 type LatticeRouted = { points: Point[][]; fallbacks: number; exceptions: number; offPlan?: number; groups: Array<number | undefined>; hubOf: ReadonlyMap<number, number>; stacked: number }
 /** The cold placement: positions ignored but pins, the lattice routing of it when one was made. */
 type Cold = { col: Int32Array; row: Int32Array; components: number; isolates: number; kind: Placement['kind']; routed: LatticeRouted | null }
-/** What two runs on the same input share: the cold placement (with its refinement work) and the grid it draws on. */
+/**
+ * What two runs on the same input share: the cold placement (with its refinement work) and the grid it draws on.
+ * Valid only between runs given the same nodes, edges and options (layoutAnchored's two reads): neither the cold
+ * placement nor its grid reads `force`, the one argument the two runs differ in.
+ */
 interface ColdShare { cold?: { cold: Cold; work: number }; axes?: { x: Axis; y: Axis; tracksV: number; tracksH: number } }
 
 /**
@@ -556,7 +560,9 @@ function runOrthogonalLayout(
   // it would push a pin (#596). The room routing is kept only when it fits the room: a drawing that pushed
   // a pin is then drawn from the free routing, which a still re-run on the grid it drew makes again, while
   // a room routing that pushed would be made anew against the pushed grid's room, and differ (#606).
-  // The free routing of the last cells, groups and order: a call with a held grid's room starts from it too.
+  // The free routing of the last cells and groups: a call with a held grid's room starts from it too. It is
+  // handed out shared, and a later call may refine() it in place: refinement keeps every channel's track count,
+  // which is all pastRoom reads, so a reuse after it chooses as before.
   let lastFree: { c: Int32Array; r: Int32Array; g: Array<number | undefined>; run: ChannelRun } | null = null
   const freeRouting = (c: Int32Array, r: Int32Array, g: Array<number | undefined>): ChannelRun => {
     const last = lastFree
