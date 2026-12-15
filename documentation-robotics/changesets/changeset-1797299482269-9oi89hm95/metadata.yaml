@@ -1,0 +1,19 @@
+id: changeset-1797299482269-9oi89hm95
+name: orthogonal-channel-path-planned-ports-587
+description: |-
+  The channel router routes every edge end from the port plan (heimdall #587 PR B), closing #587, #621 and #625.
+
+  **In scope:**
+  - `application.applicationfunction.orthogonal-channel-edge-routing`: `routeChannels` takes planned ports; the search leaves and enters each cell by the planned sides; the first and last runs are fixed on their port lines before the sweep, and neither the sweep nor `refine()` moves them. A through run with no free line shares one as an overflow run does, never `failed`.
+  - `application.applicationfunction.orthogonal-port-plan`: used by both routers.
+  - `application.applicationfunction.orthogonal-layout-algorithm`: #563's bus rounds (Part B) go; hub buses (Part A) and overflow routes (Part C) stay; `stats` reports the ends a full node stacks (#625).
+  - `application.applicationfunction.orthogonal-hub-bus-declaration`: no longer used by the layout once the bus rounds go.
+
+  **Done when:** the channel path routes every end from `planPorts`, no end is moved by the sweep or `refine()`, the `failed` gap is closed with a unit test, `stats` reports stacked ends on both paths, and karate-club and storefront are at or below base's bends per edge and max bends.
+created: 2026-12-15T01:51:22.288Z
+modified: 2026-12-15T04:27:00.083Z
+status: committed
+baseSnapshot: v2:sha256:fe8eb541ba2fd1261831a9f5f12ee4235716504604526d89e974e0b0195229b8
+origin:
+  kind: plan
+purpose: plan

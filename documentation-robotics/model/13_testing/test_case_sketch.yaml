@@ -31583,60 +31583,6 @@ testing.testcasesketch.orthogonal-layout-channel-router-graphs-the-lattice-route
     created_at: 2026-12-12T19:36:34.714Z
     updated_at: 2026-12-12T19:36:34.714Z
     version: 1
-testing.testcasesketch.declare-hub-buses-port-slots-across-classes-554-declares-nothing-when-every-class-alone-is-a-single-fcd28c7e:
-  id: 2be9c8f6-cf6b-4423-bdc4-1462bab410fd
-  path: testing.testcasesketch.declare-hub-buses-port-slots-across-classes-554-declares-nothing-when-every-class-alone-is-a-single-fcd28c7e
-  spec_node_id: testing.testcasesketch
-  type: testcasesketch
-  layer_id: testing
-  name: declareHubBuses port slots across classes (#554) > declares nothing when every class alone is a single end
-  attributes:
-    status: automated
-  source_reference:
-    provenance: extracted
-    locations:
-      - file: src/utils/__tests__/orthogonalBus.test.ts
-        symbol: declareHubBuses port slots across classes (#554) > declares nothing when every class alone is a single end
-  metadata:
-    created_at: 2026-12-13T03:53:23.311Z
-    updated_at: 2026-12-13T03:53:23.311Z
-    version: 1
-testing.testcasesketch.declare-hub-buses-port-slots-across-classes-554-declares-one-group-for-a-crowded-side-when-no-class-46f2550f:
-  id: ce5c826d-a4c0-4928-9f94-045a3e50eddf
-  path: testing.testcasesketch.declare-hub-buses-port-slots-across-classes-554-declares-one-group-for-a-crowded-side-when-no-class-46f2550f
-  spec_node_id: testing.testcasesketch
-  type: testcasesketch
-  layer_id: testing
-  name: declareHubBuses port slots across classes (#554) > declares one group for a crowded side when no class is given
-  attributes:
-    status: automated
-  source_reference:
-    provenance: extracted
-    locations:
-      - file: src/utils/__tests__/orthogonalBus.test.ts
-        symbol: declareHubBuses port slots across classes (#554) > declares one group for a crowded side when no class is given
-  metadata:
-    created_at: 2026-12-13T03:53:23.311Z
-    updated_at: 2026-12-13T03:53:23.311Z
-    version: 1
-testing.testcasesketch.declare-hub-buses-port-slots-across-classes-554-declares-one-group-per-class-and-leaves-a-class-1c514265:
-  id: a3c63994-83c3-485c-87d3-3780087377d1
-  path: testing.testcasesketch.declare-hub-buses-port-slots-across-classes-554-declares-one-group-per-class-and-leaves-a-class-1c514265
-  spec_node_id: testing.testcasesketch
-  type: testcasesketch
-  layer_id: testing
-  name: declareHubBuses port slots across classes (#554) > declares one group per class, and leaves a class with one end on its own port
-  attributes:
-    status: automated
-  source_reference:
-    provenance: extracted
-    locations:
-      - file: src/utils/__tests__/orthogonalBus.test.ts
-        symbol: declareHubBuses port slots across classes (#554) > declares one group per class, and leaves a class with one end on its own port
-  metadata:
-    created_at: 2026-12-13T03:53:23.311Z
-    updated_at: 2026-12-13T03:53:23.311Z
-    version: 1
 testing.testcasesketch.orthogonal-layout-port-slots-across-edge-classes-554-is-deterministic-the-same-input-draws-the-same-85feb1fd:
   id: 437d311f-f8e4-4553-b7a5-da29f737c0d5
   path: testing.testcasesketch.orthogonal-layout-port-slots-across-edge-classes-554-is-deterministic-the-same-input-draws-the-same-85feb1fd
@@ -31669,24 +31615,6 @@ testing.testcasesketch.orthogonal-layout-port-slots-across-edge-classes-554-keep
     locations:
       - file: src/utils/__tests__/orthogonalLayout.test.ts
         symbol: orthogonalLayout port slots across edge classes (#554) > keeps tree, fan and route ends on distinct port slots of a node side
-  metadata:
-    created_at: 2026-12-13T03:53:23.311Z
-    updated_at: 2026-12-13T03:53:23.311Z
-    version: 1
-testing.testcasesketch.orthogonal-layout-port-slots-across-edge-classes-554-leaves-a-side-that-holds-one-class-exactly-as-1395c196:
-  id: 2e1a5a18-8efe-46b2-9870-dec57b86b26c
-  path: testing.testcasesketch.orthogonal-layout-port-slots-across-edge-classes-554-leaves-a-side-that-holds-one-class-exactly-as-1395c196
-  spec_node_id: testing.testcasesketch
-  type: testcasesketch
-  layer_id: testing
-  name: orthogonalLayout port slots across edge classes (#554) > leaves a side that holds one class exactly as one bus (declareHubBuses without classes)
-  attributes:
-    status: automated
-  source_reference:
-    provenance: extracted
-    locations:
-      - file: src/utils/__tests__/orthogonalLayout.test.ts
-        symbol: orthogonalLayout port slots across edge classes (#554) > leaves a side that holds one class exactly as one bus (declareHubBuses without classes)
   metadata:
     created_at: 2026-12-13T03:53:23.311Z
     updated_at: 2026-12-13T03:53:23.311Z
@@ -33749,4 +33677,166 @@ testing.testcasesketch.integration-graph-canvas-layout-engine-passes-the-engine-
   metadata:
     created_at: 2026-12-14T22:56:32.068Z
     updated_at: 2026-12-14T22:56:32.068Z
+    version: 1
+testing.testcasesketch.orthogonal-layout-port-slots-across-edge-classes-554-leaves-a-side-that-holds-one-class-exactly-as-3206decb:
+  id: c0c597de-685f-4c7d-b6a7-929aebb7ac70
+  path: testing.testcasesketch.orthogonal-layout-port-slots-across-edge-classes-554-leaves-a-side-that-holds-one-class-exactly-as-3206decb
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: orthogonalLayout port slots across edge classes (#554) > leaves a side that holds one class exactly as one bus (a port plan bus, one class)
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: src/utils/__tests__/orthogonalLayout.test.ts
+        symbol: orthogonalLayout port slots across edge classes (#554) > leaves a side that holds one class exactly as one bus (a port plan bus, one class)
+  metadata:
+    created_at: 2026-12-13T03:53:23.311Z
+    updated_at: 2026-12-15T03:02:00.734Z
+    version: 1
+testing.testcasesketch.route-channels-with-a-port-plan-587-leaves-and-enters-every-cell-by-its-planned-side-on-its-planned-13227263:
+  id: 75a4ee7b-e082-4fc2-b470-8c29f167dae5
+  path: testing.testcasesketch.route-channels-with-a-port-plan-587-leaves-and-enters-every-cell-by-its-planned-side-on-its-planned-13227263
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: routeChannels with a port plan (#587) > leaves and enters every cell by its planned side, on its planned line, and refine() keeps the ends
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: src/utils/__tests__/orthogonalChannelRouter.test.ts
+        symbol: routeChannels with a port plan (#587) > leaves and enters every cell by its planned side, on its planned line, and refine() keeps the ends
+  metadata:
+    created_at: 2026-12-15T03:02:16.798Z
+    updated_at: 2026-12-15T03:02:16.798Z
+    version: 1
+testing.testcasesketch.route-channels-with-a-port-plan-587-runs-a-planned-detour-along-the-gap-the-plan-chose-port-plan-a2cee20d:
+  id: 7b90c003-96bb-43b7-8b2f-c3d18389438f
+  path: testing.testcasesketch.route-channels-with-a-port-plan-587-runs-a-planned-detour-along-the-gap-the-plan-chose-port-plan-a2cee20d
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: routeChannels with a port plan (#587) > runs a planned detour along the gap the plan chose (PortPlan.gaps)
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: src/utils/__tests__/orthogonalChannelRouter.test.ts
+        symbol: routeChannels with a port plan (#587) > runs a planned detour along the gap the plan chose (PortPlan.gaps)
+  metadata:
+    created_at: 2026-12-15T03:02:16.799Z
+    updated_at: 2026-12-15T03:02:16.799Z
+    version: 1
+testing.testcasesketch.route-channels-with-a-port-plan-587-draws-every-edge-it-finds-a-path-for-sharing-a-line-as-overflow-9ed0e491:
+  id: f9550d9d-2cd4-4fb7-94be-ec224212215a
+  path: testing.testcasesketch.route-channels-with-a-port-plan-587-draws-every-edge-it-finds-a-path-for-sharing-a-line-as-overflow-9ed0e491
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: routeChannels with a port plan (#587) > draws every edge it finds a path for, sharing a line as overflow when none is free, never in both lists
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: src/utils/__tests__/orthogonalChannelRouter.test.ts
+        symbol: routeChannels with a port plan (#587) > draws every edge it finds a path for, sharing a line as overflow when none is free, never in both lists
+  metadata:
+    created_at: 2026-12-15T03:02:16.799Z
+    updated_at: 2026-12-15T03:02:16.799Z
+    version: 1
+testing.testcasesketch.orthogonal-layout-hub-buses-443-counts-the-ends-the-plan-stacks-on-either-path-625:
+  id: c51c663a-0cff-4c36-8e7e-9139509ea03f
+  path: testing.testcasesketch.orthogonal-layout-hub-buses-443-counts-the-ends-the-plan-stacks-on-either-path-625
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: orthogonalLayout hub buses (#443) > counts the ends the plan stacks on either path (#625)
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: src/utils/__tests__/orthogonalLayout.test.ts
+        symbol: orthogonalLayout hub buses (#443) > counts the ends the plan stacks on either path (#625)
+  metadata:
+    created_at: 2026-12-15T03:02:16.799Z
+    updated_at: 2026-12-15T03:02:16.799Z
+    version: 1
+testing.testcasesketch.orthogonal-layout-channel-router-capacity-563-keeps-facing-stubs-on-one-line-apart-on-a-large-hub-0593d374:
+  id: 20724ac8-f880-4699-bfa0-5a92332510d8
+  path: testing.testcasesketch.orthogonal-layout-channel-router-capacity-563-keeps-facing-stubs-on-one-line-apart-on-a-large-hub-0593d374
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: orthogonalLayout channel router capacity (#563) > keeps facing stubs on one line apart on a large hub graph (#587)
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: src/utils/__tests__/orthogonalLayout.test.ts
+        symbol: orthogonalLayout channel router capacity (#563) > keeps facing stubs on one line apart on a large hub graph (#587)
+  metadata:
+    created_at: 2026-12-15T03:02:16.799Z
+    updated_at: 2026-12-15T03:02:16.799Z
+    version: 1
+testing.testcasesketch.orthogonal-layout-port-lines-on-a-real-graph-587-keeps-a-straight-run-on-its-port-line-through-fd6888ab:
+  id: ccc799e1-e32f-488a-898f-26214e362b16
+  path: testing.testcasesketch.orthogonal-layout-port-lines-on-a-real-graph-587-keeps-a-straight-run-on-its-port-line-through-fd6888ab
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: orthogonalLayout port lines on a real graph (#587) > keeps a straight run on its port line through every tile it passes (Girvan-Newman football)
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: src/utils/__tests__/orthogonalLayout.test.ts
+        symbol: orthogonalLayout port lines on a real graph (#587) > keeps a straight run on its port line through every tile it passes (Girvan-Newman football)
+  metadata:
+    created_at: 2026-12-15T03:26:34.264Z
+    updated_at: 2026-12-15T03:26:34.264Z
+    version: 1
+testing.testcasesketch.orthogonal-layout-port-lines-on-a-real-graph-587-turns-stacked-ends-off-their-shared-stem-near-the-ec48b455:
+  id: 91177393-acb6-4e3a-a84c-f3fcb9dfcdda
+  path: testing.testcasesketch.orthogonal-layout-port-lines-on-a-real-graph-587-turns-stacked-ends-off-their-shared-stem-near-the-ec48b455
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: orthogonalLayout port lines on a real graph (#587) > turns stacked ends off their shared stem near the card (DR spec technology layer, 48 x 20)
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: src/utils/__tests__/orthogonalLayout.test.ts
+        symbol: orthogonalLayout port lines on a real graph (#587) > turns stacked ends off their shared stem near the card (DR spec technology layer, 48 x 20)
+  metadata:
+    created_at: 2026-12-15T03:26:34.264Z
+    updated_at: 2026-12-15T03:26:34.264Z
+    version: 1
+testing.testcasesketch.orthogonal-layout-re-run-given-the-grid-it-drew-606-keeps-every-node-on-a-still-re-run-after-a-hub-ac853566:
+  id: cce6ca85-e4be-4d8f-bb40-f917d8231920
+  path: testing.testcasesketch.orthogonal-layout-re-run-given-the-grid-it-drew-606-keeps-every-node-on-a-still-re-run-after-a-hub-ac853566
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: orthogonalLayout re-run given the grid it drew (#606) > keeps every node on a still re-run after a hub drop (mixed-size hub, labelled cards)
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: src/utils/__tests__/orthogonalSnap.test.ts
+        symbol: orthogonalLayout re-run given the grid it drew (#606) > keeps every node on a still re-run after a hub drop (mixed-size hub, labelled cards)
+  metadata:
+    created_at: 2026-12-15T03:26:34.264Z
+    updated_at: 2026-12-15T03:26:34.264Z
     version: 1
