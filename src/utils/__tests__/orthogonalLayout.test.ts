@@ -161,14 +161,15 @@ describe('orthogonalLayout', () => {
     expect(rowOf('a1')).toBe(2); expect(rowOf('b1')).toBe(2)
   })
 
-  it('fans a page\'s views to its right in the same row (ux-navigation shape)', () => {
+  it('fans a page\'s views to its right in the same row in the layered placement (ux-navigation shape)', () => {
     const ids = ['home', 'settings', 'v_table', 'v_chart', 'v_form']
     const edges = [
       { source: 'home', target: 'settings', structural: true },
       { source: 'home', target: 'v_table', structural: true }, { source: 'home', target: 'v_chart', structural: true },
       { source: 'settings', target: 'v_form', structural: true },
     ]
-    const { positions, cell, routes, stats } = orthogonalLayout(nodesOf(ids), edges, { isPageNode: id => !id.startsWith('v_') })
+    // The grid refinement may move views beside or below their page (#559), so this reads the layered cells.
+    const { positions, cell, routes, stats } = orthogonalLayout(nodesOf(ids), edges, { isPageNode: id => !id.startsWith('v_'), refine: false })
     const cellOf = (id: string) => ({ c: Math.round(positions.get(id)!.x / cell.w), r: Math.round(positions.get(id)!.y / cell.h) })
     expect(cellOf('v_table')).toEqual({ c: cellOf('home').c + 1, r: cellOf('home').r })
     expect(cellOf('v_chart')).toEqual({ c: cellOf('home').c + 2, r: cellOf('home').r })
@@ -895,7 +896,7 @@ describe('orthogonalLayout grid refinement (placement run, 2026-11-06)', () => {
     expect(boxOverlaps(nodes, r.positions)).toBe(0)
   })
 
-  it('leaves the layered placement alone with refine: false, busTreeEdges, view fans, or above 150 edges', () => {
+  it('leaves the layered placement alone with refine: false, busTreeEdges, or above 150 edges, and refines view fans (#559)', () => {
     const { nodes, edges } = leafy(9)
     expect(fp(orthogonalLayout(nodes, edges, { refine: false }))).not.toBe(fp(orthogonalLayout(nodes, edges)))
     const big = hubGraph(160, 200, 7)
@@ -907,7 +908,8 @@ describe('orthogonalLayout grid refinement (placement run, 2026-11-06)', () => {
       { source: 'settings', target: 'v_form', structural: true },
     ]
     const opts = { isPageNode: (id: string) => !id.startsWith('v_') }
-    expect(fp(orthogonalLayout(nodesOf(ids), fan, { ...opts, refine: false }))).toBe(fp(orthogonalLayout(nodesOf(ids), fan, opts)))
+    // Austin, 2026-12-15 ("B, amend vision and test"): a page map the lattice router takes is refined, views included.
+    expect(fp(orthogonalLayout(nodesOf(ids), fan, { ...opts, refine: false }))).not.toBe(fp(orthogonalLayout(nodesOf(ids), fan, opts)))
   })
 })
 

@@ -44,13 +44,9 @@ describe('OrthogonalLayout class', () => {
     const plain = orthogonalLayout(nodes, edges, { isPageNode: pageOnly })
     expect([...sub.positions]).toEqual([...plain.positions])
     expect(sub.routes).toEqual(plain.routes)
-    // The views fan to the right of p1 on its row.
+    // The views sit beside or below p1 (#559: the refinement may move them off its row).
     const p1 = sub.positions.get('p1')!
-    for (const v of ['v00', 'v01', 'v02']) {
-      const pv = sub.positions.get(v)!
-      expect(pv.y).toBe(p1.y)
-      expect(pv.x).toBeGreaterThan(p1.x)
-    }
+    for (const v of ['v00', 'v01', 'v02']) expect(sub.positions.get(v)!.y).toBeGreaterThanOrEqual(p1.y)
   })
 
   it('subclass default options apply and constructor options override them', () => {
@@ -73,9 +69,10 @@ describe('OrthogonalLayout class', () => {
 })
 
 describe('viewWrap', () => {
+  // The layered fan: the grid refinement may then move views off it on small maps (#559).
   const place = (views: number, viewWrap?: number) => {
     const { nodes, edges } = pageGraph(views)
-    return orthogonalLayout(nodes, edges, { isPageNode: pageOnly, viewWrap })
+    return orthogonalLayout(nodes, edges, { isPageNode: pageOnly, viewWrap, refine: false })
   }
   const vids = (n: number) => Array.from({ length: n }, (_, i) => `v${String(i).padStart(2, '0')}`)
 

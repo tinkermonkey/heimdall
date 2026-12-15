@@ -34031,3 +34031,158 @@ testing.testcasesketch.keep-channel-a-lattice-drawing-with-off-plan-edges-keeps-
     created_at: 2026-12-15T16:09:15.139Z
     updated_at: 2026-12-15T16:09:15.139Z
     version: 1
+testing.testcasesketch.page-map-tiers-follow-the-page-tree-only:
+  id: 2ada7fa4-2157-4790-8ecc-d9295d9fa6bf
+  path: testing.testcasesketch.page-map-tiers-follow-the-page-tree-only
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: Page Map Tiers Follow the Page Tree Only
+  description: "A page map of two page trees whose navigation routes join a deep page to the other tree: within each tree every page's row is its depth in the contains tree, so a route does not pull a page (or its views and children) to another tier."
+  attributes:
+    status: automated
+    implementationFormat: automated
+  source_reference:
+    provenance: manual
+    locations:
+      - file: src/utils/__tests__/orthogonalPageMap.test.ts
+        symbol: page map placement (#559) > puts each tree's pages on the rows of their depth in that tree, whatever the routes join
+  metadata:
+    created_at: 2026-12-15T16:42:34.000Z
+    updated_at: 2026-12-15T16:42:34.000Z
+    version: 1
+testing.testcasesketch.page-tree-parents-sit-above-their-last-child:
+  id: b23c83df-48d2-4a0b-92fc-8e47fb4cdd2a
+  path: testing.testcasesketch.page-tree-parents-sit-above-their-last-child
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: Page Tree Parents Sit Above Their Last Child
+  description: A page with several child pages is placed in the column of its last child page, so the contains edge to that child is straight and the others turn once; subtrees do not overlap.
+  attributes:
+    status: automated
+    implementationFormat: automated
+  source_reference:
+    provenance: manual
+    locations:
+      - file: src/utils/__tests__/orthogonalPageMap.test.ts
+        symbol: page map placement (#559) > puts each page over its last child page, the others to its left
+  metadata:
+    created_at: 2026-12-15T16:42:34.000Z
+    updated_at: 2026-12-15T16:42:34.000Z
+    version: 1
+testing.testcasesketch.navigation-routes-pay-the-normal-crossing-cost:
+  id: ff24cd7f-c272-4f51-8b42-7af9707bb288
+  path: testing.testcasesketch.navigation-routes-pay-the-normal-crossing-cost
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: Navigation Routes Pay the Normal Crossing Cost
+  description: "A navigation route that can cross one contains edge or detour around a subtree crosses it: the router prices route crossings like any other edge's in both the lattice and the channel router."
+  attributes:
+    status: automated
+    implementationFormat: automated
+  source_reference:
+    provenance: manual
+    locations:
+      - file: src/utils/__tests__/orthogonalPageMap.test.ts
+        symbol: navigation routes pay the normal crossing price (#559) > routes the same edges the same way whether they are navigation routes or relational edges
+  metadata:
+    created_at: 2026-12-15T16:42:34.000Z
+    updated_at: 2026-12-15T16:42:34.000Z
+    version: 1
+testing.testcasesketch.page-map-fixtures-meet-the-survey-bars:
+  id: e0f596d0-2841-4ece-89e3-9f1fd68e47a7
+  path: testing.testcasesketch.page-map-fixtures-meet-the-survey-bars
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: Page Map Fixtures Meet the Survey Bars
+  description: 'storefront-sitemap, docs-app-pages and heimdall-test-page drawn by the orthogonal engine are held to Stage 1''s bends, max-bends and crossings bars; sitemap-150 and sitemap-500 to Stage 3''s 1.5 bends per edge. As built for #559 (5e1f226), storefront (0.67 bends per edge, 5 crossings, from 1.31 and 21) and sitemap-150 (1.43, from 1.71) meet them. docs-app (1.20 and 3, from 1.32 and 11), heimdall-test-page (1.08 and 0, from 1.32 and 11) and sitemap-500 (1.62, from 1.89) are still over their bend bars and ship by Austin''s ruling, 2026-12-15 ("we want to ship this now"), with heimdall #636 as the follow-up.'
+  attributes:
+    status: draft
+    implementationFormat: automated
+  metadata:
+    created_at: 2026-12-15T16:42:34.000Z
+    updated_at: 2026-12-15T16:42:34.000Z
+    version: 1
+testing.testcasesketch.small-page-maps-refine-their-views-beside-or-below-their-page:
+  id: 4b54595c-dcfc-4b42-991a-ac3491be3004
+  path: testing.testcasesketch.small-page-maps-refine-their-views-beside-or-below-their-page
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: Small Page Maps Refine Their Views Beside or Below Their Page
+  description: A page map under 150 edges whose layered drawing breaks a bar is refined with its views (lastPlacement is not layered), and every view ends beside or below its page, every child page below its parent; navMapAcceptance's view assertion reads "beside or below its page" (Austin, 2026-12-15).
+  attributes:
+    status: automated
+    implementationFormat: automated
+  source_reference:
+    provenance: manual
+    locations:
+      - file: src/utils/__tests__/orthogonalPageMap.test.ts
+        symbol: page map placement (#559) > refines a small page map, views included, and keeps every view beside or below its page
+  metadata:
+    created_at: 2026-12-15T17:01:37.821Z
+    updated_at: 2026-12-15T17:01:37.821Z
+    version: 1
+testing.testcasesketch.page-trees-pack-onto-shelves-not-one-strip:
+  id: 3573e1f0-cb44-458e-950c-e2393eb42787
+  path: testing.testcasesketch.page-trees-pack-onto-shelves-not-one-strip
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: Page trees pack onto shelves, not one strip
+  description: Sixteen page trees chained by navigation routes into one component are drawn less than 4 times as wide as tall (one row would be about 24:1), each tree's child pages a row below its root and its view on the root's row.
+  attributes:
+    status: automated
+    implementationFormat: automated
+  source_reference:
+    provenance: manual
+    locations:
+      - file: src/utils/__tests__/orthogonalPageMap.test.ts
+        symbol: page map placement (#559) > packs many page trees onto shelves instead of one long row
+  metadata:
+    created_at: 2026-12-15T17:26:50.123Z
+    updated_at: 2026-12-15T17:26:50.123Z
+    version: 1
+testing.testcasesketch.lone-pages-go-in-a-block-after-the-page-trees:
+  id: c8572feb-f3eb-44bc-8d81-a2cabf1a2129
+  path: testing.testcasesketch.lone-pages-go-in-a-block-after-the-page-trees
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: Lone pages go in a block after the page trees
+  description: Pages with no page parent and no child (reached only by navigation routes) are placed below the page trees, not in their top row.
+  attributes:
+    status: automated
+    implementationFormat: automated
+  source_reference:
+    provenance: manual
+    locations:
+      - file: src/utils/__tests__/orthogonalPageMap.test.ts
+        symbol: page map placement (#559) > puts pages with no page parent and no child in a block of their own after the trees
+  metadata:
+    created_at: 2026-12-15T17:26:50.123Z
+    updated_at: 2026-12-15T17:26:50.123Z
+    version: 1
+testing.testcasesketch.shared-views-stay-beside-their-first-parent-through-refinement:
+  id: f458a84b-3c93-436b-997a-afe68d3290fb
+  path: testing.testcasesketch.shared-views-stay-beside-their-first-parent-through-refinement
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: Shared views stay beside their first parent through refinement
+  description: "A page map with a view under two page parents, refined: the view is on its first parent's row, right of it, with no node between them."
+  attributes:
+    status: automated
+    implementationFormat: automated
+  source_reference:
+    provenance: manual
+    locations:
+      - file: src/utils/__tests__/orthogonalPageMap.test.ts
+        symbol: page map placement (#559) > keeps a view with two page parents beside its first parent through the refinement
+  metadata:
+    created_at: 2026-12-15T17:54:36.509Z
+    updated_at: 2026-12-15T17:54:36.509Z
+    version: 1

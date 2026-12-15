@@ -1,0 +1,14 @@
+id: changeset-1797366394064-8xb8rkxy2
+name: as-built-page-map-routing-559
+description: "As-built record of #559's page-map routing (iteration 2, 5e1f226), verifying the plan page-map-routing-559."
+created: 2026-12-15T20:26:34.080Z
+modified: 2026-12-15T20:35:19.190Z
+status: recorded
+baseSnapshot: v2:sha256:122c08e3996e3cc139d8c85d209b40d804baa46a4d5731ce48039a12ea974140
+origin:
+  kind: extract
+purpose: verification
+verifies: changeset-1797352938633-axmfccj6m
+scope:
+  since: origin/main
+  codeCommit: 7e2fdb9ca96789d377158cffba4aa9e2488909c0

@@ -49,7 +49,7 @@ export interface ChannelRouteInput {
   edgeEnds: Array<[number, number] | null>
   /** Edge indices in routing order (edges missing here are not routed). */
   order: number[]
-  /** 2 = navigation route (crossings cost double). */
+  /** 0 = structural, 1 = relational, 2 = navigation route. Every class pays the same crossing price (#559). */
   edgeClass: number[]
   /** Bus group per edge: members may share lines with each other. */
   groups: Array<number | undefined>
@@ -439,7 +439,7 @@ export function routeChannels(inp: ChannelRouteInput): ChannelRouting {
       }
       return false
     }
-    const crossPen = inp.edgeClass[ei] === 2 ? 2 * inp.crossingPenalty : inp.crossingPenalty
+    const crossPen = inp.crossingPenalty
     // A planned detour's gap, as a tile row (along rows) or column; -1 for none. A bus member follows its bus.
     const gp = pp && g === undefined ? inp.gaps?.[ei] : undefined
     const gapTile = gp ? (gp.row ? 2 * (gp.at + 0.5 - minRow) : 2 * (gp.at + 0.5 - minCol)) : -1
