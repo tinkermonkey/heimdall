@@ -143,7 +143,7 @@ const DY = [0, 1, 0, -1]
 // traded for it. 0.5 measured best of 0 / 0.5 / 1 on the Stage 1/2 and Stage 3 fixtures.
 const CONGESTION = 0.5
 // A planned detour's run along any gap or row but its own costs this many bends a tile.
-const GAP_STRAY = 1
+const GAP_STRAY = 8
 // Past a held channel's room a track pushes a pin (#596): congestion there costs this many times more.
 const HELD_ROOM = 16
 // Refinement tries at most this many lines on each side of a run's current one.
@@ -459,11 +459,14 @@ export function routeChannels(inp: ChannelRouteInput): ChannelRouting {
         const turn = nd !== dir
         let over = 0
         if (nv === tT) {
-          if (pp) { if ((nd + 2) % 4 !== pp[1].side || (!turn && runHeld(st, dstLine))) continue }
+          if (pp) {
+            if ((nd + 2) % 4 !== pp[1].side) continue
+            if (!turn && runHeld(st, dstLine)) { if (!relaxed) continue; over++ }
+          }
           else if (!sideFree(dst, (nd + 2) % 4, hub === dst ? g : undefined)) { if (!relaxed) continue; over++ }
         }
         else if (occ[nv] >= 0) continue
-        else if (pp && !turn && v !== sT && bends === 0 && lineHeld(nv, horizontal, srcLine, ei)) continue
+        else if (pp && !turn && v !== sT && bends === 0 && lineHeld(nv, horizontal, srcLine, ei) && !relaxed) continue
         else if (!(stub && (v === sT || (nv === stub.dstAdj && nd === stub.entry))) && !room(nv, horizontal, g)) { if (!relaxed) continue; over++ }
         if (turn && v !== sT && !(stub && v === stub.dstAdj && nd === stub.entry) && !room(v, horizontal, g)) { if (!relaxed) continue; over++ }
         let cost = horizontal ? Math.abs(cx[nx] - cx[tx]) : Math.abs(cy[ny] - cy[ty])
