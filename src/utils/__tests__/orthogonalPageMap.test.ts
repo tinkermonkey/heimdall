@@ -1,0 +1,109 @@
+import { describe, it, expect } from 'vitest'
+import { OrthogonalLayout, type OrthogonalLayoutEdge } from '../orthogonalLayout'
+import { routeChannels, type ChannelRouteInput } from '../orthogonalChannelRouter'
+import type { LayoutNode } from '../graphLayout'
+
+// How the orthogonal engine places a page map (#559): rows by page-tree depth alone, each page over
+// its last child page, and navigation routes priced like every other edge.
+
+type PageNode = LayoutNode & { page: boolean }
+type PageEdge = OrthogonalLayoutEdge & { label: 'contains' | 'navigatesTo' }
+
+class PageMapLayout extends OrthogonalLayout<PageNode, PageEdge> {
+  protected isPageNode(n: PageNode) { return n.page }
+  protected isStructural(e: PageEdge) { return e.label === 'contains' }
+  protected isNavigationRoute(e: PageEdge) { return e.label === 'navigatesTo' }
+}
+
+const W = 138, H = 30
+
+function build(spec: { pages: Array<[string, string | null]>; views: Array<[string, string]>; routes: Array<[string, string]> }) {
+  const nodes: PageNode[] = []
+  const edges: PageEdge[] = []
+  for (const [id, parent] of spec.pages) {
+    nodes.push({ id, x: NaN, y: NaN, width: W, height: H, page: true })
+    if (parent) edges.push({ source: parent, target: id, label: 'contains' })
+  }
+  for (const [id, parent] of spec.views) {
+    nodes.push({ id, x: NaN, y: NaN, width: W, height: H, page: false })
+    edges.push({ source: parent, target: id, label: 'contains' })
+  }
+  for (const [source, target] of spec.routes) edges.push({ source, target, label: 'navigatesTo' })
+  return { nodes, edges }
+}
+
+describe('page map placement (#559)', () => {
+  // Two page trees; a route from the first tree's deepest page to the second tree's root.
+  const tierSpec = {
+    pages: [['home', null], ['a', 'home'], ['a1', 'a'], ['a2', 'a'], ['b', 'home'], ['settings', null], ['s1', 'settings']],
+    views: [['home_v', 'home'], ['a1_v', 'a1'], ['s1_v', 's1']],
+    routes: [['a1', 'settings'], ['a2', 's1']],
+  } satisfies Parameters<typeof build>[0]
+  const tiers = build(tierSpec)
+
+  it('puts every page on the row of its depth in the page tree, whatever the routes join', () => {
+    const { positions } = new PageMapLayout().layout(tiers.nodes, tiers.edges)
+    const y = (id: string) => positions.get(id)!.y
+    const depth: Record<string, number> = { home: 0, settings: 0, a: 1, b: 1, s1: 1, a1: 2, a2: 2 }
+    const rowY = [...new Set(Object.keys(depth).map(y))].sort((p, q) => p - q)
+    expect(rowY).toHaveLength(3)
+    for (const [id, d] of Object.entries(depth)) expect(y(id), id).toBe(rowY[d])
+    // Views stay on their page's row.
+    for (const [v, p] of tierSpec.views) expect(y(v), v).toBe(y(p))
+  })
+
+  it('puts each page over its last child page, the others to its left', () => {
+    const tree = build({
+      pages: [['root', null], ['c1', 'root'], ['c2', 'root'], ['c3', 'root'], ['g1', 'c2'], ['g2', 'c2']],
+      views: [['root_v', 'root']],
+      routes: [],
+    })
+    const { positions } = new PageMapLayout().layout(tree.nodes, tree.edges)
+    const x = (id: string) => positions.get(id)!.x
+    const kids = ['c1', 'c2', 'c3'].sort((p, q) => x(p) - x(q))
+    expect(x('root')).toBe(x(kids[2]))
+    expect(x(kids[0])).toBeLessThan(x(kids[1]))
+    const grand = ['g1', 'g2'].sort((p, q) => x(p) - x(q))
+    expect(x('c2')).toBe(x(grand[1]))
+    // A subtree keeps columns of its own: no other child page sits in c2's subtree's columns.
+    for (const c of ['c1', 'c3']) expect(x(c) < x(grand[0]) || x(c) > x(grand[1])).toBe(true)
+  })
+
+  it('leaves a graph whose nodes are all pages to the general placement', () => {
+    const tree = build({ pages: [['r', null], ['p', 'r'], ['q', 'r'], ['s', 'q']], views: [], routes: [['p', 's']] })
+    const pageMap = new PageMapLayout().layout(tree.nodes, tree.edges)
+    const plain = new OrthogonalLayout<PageNode, PageEdge>().layout(
+      tree.nodes, tree.edges.map(e => ({ ...e, structural: e.label === 'contains', navigationRoute: e.label === 'navigatesTo' })),
+    )
+    expect(pageMap.positions).toEqual(plain.positions)
+  })
+})
+
+describe('navigation routes pay the normal crossing price (#559)', () => {
+  // 36 nodes on a 6 x 6 grid with seeded random edges, as the channel router's own tests use.
+  const input = (cls: number): ChannelRouteInput => {
+    let seed = 7
+    const rnd = () => (seed = (seed * 1103515245 + 12345) % 2147483648) / 2147483648
+    const k = 6, n = k * k
+    const edgeEnds: Array<[number, number]> = []
+    for (let e = 0; e < 90; e++) {
+      const a = Math.floor(rnd() * n), b = Math.floor(rnd() * n)
+      if (a !== b) edgeEnds.push([a, b])
+    }
+    const ports = (half: number) => { const o: number[] = []; for (let x = -Math.floor((half - 3) / 8) * 8; x <= half - 3; x += 8) o.push(x); return o }
+    return {
+      col: Int32Array.from({ length: n }, (_, i) => i % k), row: Int32Array.from({ length: n }, (_, i) => Math.floor(i / k)),
+      hw: Array(n).fill(69), hh: Array(n).fill(15), edgeEnds, order: edgeEnds.map((_, i) => i),
+      edgeClass: edgeEnds.map(() => cls), groups: edgeEnds.map(() => undefined),
+      maxW: 138, maxH: 30, clearance: 10, laneSpacing: 16, lanes: 4, portX: ports(69), portY: ports(15),
+      bendPenalty: 158, crossingPenalty: 474,
+    }
+  }
+  const tileX = Array.from({ length: 13 }, (_, t) => t * 200), tileY = Array.from({ length: 13 }, (_, t) => t * 120)
+
+  it('routes the same edges the same way whether they are navigation routes or relational edges', () => {
+    const routes = routeChannels(input(2)).geometry(tileX, tileY)
+    const relational = routeChannels(input(1)).geometry(tileX, tileY)
+    expect(routes).toEqual(relational)
+  })
+})

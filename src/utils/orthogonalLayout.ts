@@ -17,7 +17,10 @@ import { AnchorSnap, gridAxis, packedChannels, placeSketch, tableAxis, uniformAx
  * ordered by barycenter sweeps and an exact permutation search (rows of up to 8 nodes), columns
  * assigned by least-squares placement so groups center on their desired column. With
  * `isPageNode`, a page's view children form a fan of cells to its right in the same row
- * (ux-navigation's shape; `viewWrap` wraps a long fan onto extra lines of that row band). Components sit on shelves, isolates in a wrapped block beneath. Every
+ * (ux-navigation's shape; `viewWrap` wraps a long fan onto extra lines of that row band). A page
+ * map (pages told apart from their views) is placed by its page tree alone (#559): each page's row
+ * is its depth in the tree, so navigation routes never decide position, and each page sits over its
+ * last child page, its other children to its left one bend away. Components sit on shelves, isolates in a wrapped block beneath. Every
  * node owns a cell, so zero overlap is a property of the occupancy map; anchors are cell centers
  * at `origin + (col·cw, row·ch)`.
  *
@@ -62,7 +65,7 @@ import { AnchorSnap, gridAxis, packedChannels, placeSketch, tableAxis, uniformAx
 export interface OrthogonalLayoutEdge extends LayoutEdge {
   /** Parent → child containment: shapes the layering and (with busTreeEdges) may share a trunk. */
   structural?: boolean
-  /** A user-flow route: routed after every other edge, with a higher crossing penalty. */
+  /** A user-flow route: routed after every other edge, at the same crossing price (#559). */
   navigationRoute?: boolean
 }
 
@@ -328,6 +331,9 @@ function runOrthogonalLayout(
     : null
   const isPage = options.isPageNode
   const pageOf = (i: number) => (isPage ? safeBool(isPage, sorted[i].id) : true)
+  // A page map: a page tree whose pages are told apart from their views. Its rows and columns come
+  // from the page tree alone (#559), so navigation routes do not decide position.
+  const pageMap = forest !== null && isPage !== undefined && sorted.some((_, i) => !pageOf(i))
 
   // ─── placement + routing ───────────────────────────────────────────────────
   const col = new Int32Array(n), row = new Int32Array(n)
@@ -408,7 +414,7 @@ function runOrthogonalLayout(
   const coldPlacement = () => {
     if (cold) return cold
     if (share?.cold) { placementWork = share.cold.work; cold = share.cold.cold; return cold }
-    const st = placeComponents(n, adj, componentGap, sweeps, forest, index, pageOf, sorted, viewWrap, refine ? { cw, ch, pairCount } : null)
+    const st = placeComponents(n, adj, componentGap, sweeps, forest, index, pageOf, sorted, viewWrap, refine ? { cw, ch, pairCount } : null, pageMap)
     // The layered placement is routed first (lattice router, base pitch, unpinned). A layered drawing
     // the lattice cannot route cleanly is kept as it is (a hub over the lattice's port capacity: every
     // candidate falls back there too). Otherwise the refined candidates, cheapest proxy score first, are
@@ -894,7 +900,7 @@ export class OrthogonalLayout<N extends LayoutNode = LayoutNode, E extends Ortho
     return Boolean(edge.structural)
   }
 
-  /** Whether `edge` is a user-flow route (routed last, with a higher crossing penalty). Default: `edge.navigationRoute`. */
+  /** Whether `edge` is a user-flow route (routed last). Default: `edge.navigationRoute`. */
   protected isNavigationRoute(edge: E): boolean {
     return Boolean(edge.navigationRoute)
   }
@@ -954,7 +960,7 @@ interface Placement { col: Int32Array; row: Int32Array; kind: 'layered' | 'refin
 function placeComponents(
   n: number, adj: number[][], gap: number, sweeps: number,
   forest: Forest | null, index: Map<string, number>, pageOf: (i: number) => boolean, nodes: readonly LayoutNode[],
-  viewWrap: number, refine: { cw: number; ch: number; pairCount: Map<string, number> } | null,
+  viewWrap: number, refine: { cw: number; ch: number; pairCount: Map<string, number> } | null, pageMap = false,
 ): { placements: Placement[]; refineVariants: (() => Placement[]) | null; components: number; isolates: number } {
   const compOf = new Int32Array(n).fill(-1)
   const comps: number[][] = []
@@ -980,7 +986,7 @@ function placeComponents(
   type Local = { col: Map<number, number>; row: Map<number, number> }
   const layered: Local[] = [], refinable: boolean[] = []
   for (const m of connected) {
-    const local = layoutComponent(m, adj, sweeps, forest, index, pageOf, nodes, viewWrap)
+    const local = layoutComponent(m, adj, sweeps, forest, index, pageOf, nodes, viewWrap, pageMap)
     layered.push(local)
     let ok = false
     if (refine && !local.fanned && m.length <= REFINE_MAX_NODES) {
@@ -1112,7 +1118,7 @@ const REFINE_MAX_DENSITY = 2
 function layoutComponent(
   members: number[], adj: number[][], sweeps: number,
   forest: Forest | null, index: Map<string, number>, pageOf: (i: number) => boolean, nodes: readonly LayoutNode[],
-  viewWrap = 0,
+  viewWrap = 0, pageMap = false,
 ): { col: Map<number, number>; row: Map<number, number>; fanned: boolean } {
   // Views (non-pages with a structural page parent) fan to the right of their page in its row:
   // they leave the layering and become extra cells of width on the page.
@@ -1155,6 +1161,7 @@ function layoutComponent(
     // candidate root (so a layer whose structural forest is sparse is not one row of roots), then
     // each structural child is pushed below its parent, in forest order. A relational edge can
     // move a node down, never above or beside its parent. Candidate roots are the forest roots.
+    // A page map skips the spread: every row is a page's depth in the page tree (#559).
     const coreSet = new Set(core)
     const parentOf = (g: number): number | undefined => {
       const p = forest.parentOf.get(nodes[g].id)
@@ -1171,6 +1178,7 @@ function layoutComponent(
     }
     const constrained = (root: number) => {
       const l = bfs(root)
+      if (pageMap) for (const g of core) l.depth.set(g, 0)
       for (const u of forestOrder) {
         const p = parentOf(u)
         if (p !== undefined && l.depth.get(u)! <= l.depth.get(p)!) l.depth.set(u, l.depth.get(p)! + 1)
@@ -1230,9 +1238,42 @@ function layoutComponent(
     const out = spacedPlacement(want, layers[r].map(widthOf))
     layers[r].forEach((g, i) => colOf.set(g, out[i]))
   }
-  for (let r = 1; r < rows; r++) assign(r, r - 1)
-  for (let r = rows - 2; r >= 0; r--) assign(r, r + 1)
-  for (let r = 1; r < rows; r++) assign(r, r - 1)
+  if (pageMap && forest) placePageTree()
+  else {
+    for (let r = 1; r < rows; r++) assign(r, r - 1)
+    for (let r = rows - 2; r >= 0; r--) assign(r, r + 1)
+    for (let r = 1; r < rows; r++) assign(r, r - 1)
+  }
+
+  // A page map's page tree, right-aligned (#559): each page's child subtrees side by side in their
+  // row order, each in columns of its own, and the page over its last child. That child's edge is
+  // straight and the others leave the page's free left side with one bend (centred over its
+  // children, every child but one needs a two-bend Z); its views keep the right side. Roots go left
+  // to right by depth, then row order.
+  function placePageTree() {
+    const rank = new Map<number, number>()
+    layers.forEach(l => l.forEach((g, i) => rank.set(g, i)))
+    const coreSet = new Set(core)
+    const kids = new Map<number, number[]>()
+    const roots: number[] = []
+    for (const g of core) {
+      const p = forest!.parentOf.get(nodes[g].id)
+      const v = p === undefined ? undefined : index.get(p)
+      if (v !== undefined && coreSet.has(v)) kids.set(v, [...(kids.get(v) ?? []), g])
+      else roots.push(g)
+    }
+    // Places u's subtree from column x0; returns the columns it takes.
+    const place = (u: number, x0: number): number => {
+      const ks = (kids.get(u) ?? []).sort((a, b) => rank.get(a)! - rank.get(b)!)
+      let x = x0
+      for (const k of ks) x += place(k, x)
+      const c = ks.length ? colOf.get(ks[ks.length - 1])! : x0
+      colOf.set(u, c)
+      return Math.max(x - x0, c - x0 + widthOf(u))
+    }
+    let x = 0
+    for (const g of roots.sort((a, b) => depth.get(a)! - depth.get(b)! || rank.get(a)! - rank.get(b)!)) x += place(g, x)
+  }
 
   // Fan cells: each view sits in the cell(s) right of its page, same row.
   const wrapAt = (g: number) => Math.max(1, lineLen(g))
@@ -1670,7 +1711,7 @@ function routeAll(
     const sSlots = plan ? [plan[0]] : shared && hub === s ? [shared] : slotsOf[s].filter(open)
     const tSlots = plan ? [plan[1]] : shared && hub === t ? [shared] : slotsOf[t].filter(open)
     const declared = g !== undefined && o.hubOf?.has(g) === true
-    const crossingPenalty = edgeClass[ei] === 2 ? 2 * o.crossingPenalty : o.crossingPenalty
+    const crossingPenalty = o.crossingPenalty
     const targetByVertex = new Map<number, Slot>()
     for (const sl of tSlots) targetByVertex.set(sl.vertex, sl)
     const tb = boxes[t]
