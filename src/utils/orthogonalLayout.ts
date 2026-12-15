@@ -108,8 +108,8 @@ export interface OrthogonalLayoutOptions {
   /**
    * The grid the previous run of this layout drew: its result's `grid`, passed back when every node is
    * pinned at that run's output (#606). Pins all on its lines are read on it, so a line a drag emptied and
-   * a node a drag left alone keep their cells and no node moves. Read only when every node is pinned, the
-   * pins are not on the base lattice, and each sits on the grid's lines; otherwise ignored (a drag, a cold
+   * a node a drag left alone keep their cells and no node moves. Read only when every node is pinned, a pin
+   * is off the base lattice's lines (#627), and each sits on the grid's lines; otherwise ignored (a drag, a cold
    * layout, a grid with an empty or unsorted axis). Pass it only with the same nodes at the same sizes as
    * the run that drew it: after a resize its lines are another cell's, and the run reads them anyway.
    * GraphCanvas passes it back on exactly those terms. It belongs to one run: `orthogonalLayout()` reads
