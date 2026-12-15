@@ -331,13 +331,17 @@ export function routeChannels(inp: ChannelRouteInput): ChannelRouting {
     })
     for (const [key, at] of stubLines) reserved[key] = at.size
   }
+  // The lines a routed edge's first and last straight runs take on their way from or to their ports, per tile
+  // they pass (tile * 2 + axis -> line -> edges): kept as routes are applied and taken back.
+  const runLines = new Map<number, Map<number, number[]>>()
   // A planned end's straight run past its own stub tile stays on its port's line there: not across a tile
-  // where another edge's stub holds that line (a bus mate's is its own).
+  // where another edge's stub holds that line, or another routed edge's straight run from or to its port runs
+  // along it (two facing stubs a cell apart, #587). A bus mate's is its own.
   const lineHeld = (t: number, horizontal: boolean, line: number, ei: number) => {
-    const holders = stubLines.get(t * 2 + (horizontal ? 0 : 1))?.get(line)
-    if (!holders) return false
+    const key = t * 2 + (horizontal ? 0 : 1)
     const g = inp.groups[ei]
-    return holders.some(e => e !== ei && (g === undefined || inp.groups[e] !== g))
+    const other = (e: number) => e !== ei && (g === undefined || inp.groups[e] !== g)
+    return !!stubLines.get(key)?.get(line)?.some(other) || !!runLines.get(key)?.get(line)?.some(other)
   }
   const sideFree = (node: number, side: number, g: number | undefined) => {
     if (g !== undefined && (groupSides.get(g)?.get(node * 4 + side) ?? 0) > 0) return true
@@ -550,6 +554,21 @@ export function routeChannels(inp: ChannelRouteInput): ChannelRouting {
     }
     end(src, src * 4 + (st[0] & 3))
     end(dst, dst * 4 + (((st[st.length - 1] & 3) + 2) % 4))
+    // The first and last straight runs, on their port lines, through every tile they pass (the one they turn
+    // in too), past the stub tile: what lineHeld keeps a later edge's straight run off.
+    const pp = planned(ei)
+    if (!pp) return
+    const hold = (t: number, d: number, line: number) => {
+      const key = t * 2 + (d % 2 === 0 ? 0 : 1)
+      const at = runLines.get(key) ?? runLines.set(key, new Map()).get(key)!
+      const list = at.get(line) ?? at.set(line, []).get(line)!
+      if (sign > 0) list.push(ei)
+      else { const i = list.indexOf(ei); if (i >= 0) list.splice(i, 1) }
+    }
+    const L = st.length, d0 = st[0] & 3, dn = st[L - 1] & 3
+    const srcLine = lineOfEnd(pp[0]), dstLine = lineOfEnd(pp[1])
+    for (let k = 2; k < L - 1 && (st[k] & 3) === d0; k++) hold(st[k] >> 2, d0, srcLine)
+    for (let k = L - 3; k > 0 && (st[k + 1] & 3) === dn; k--) hold(st[k] >> 2, dn, dstLine)
   }
   const crossingsOf = (p: Path): number => {
     let c = 0
@@ -659,6 +678,9 @@ export function routeChannels(inp: ChannelRouteInput): ChannelRouting {
   // Stubs fixed on one planned line over one tile, of two edges (not bus mates): two facing sides the plan
   // could not keep apart (a full side, #587). They are collinear, and stay apart only by where they turn.
   const sharedStubs: Array<[Run, Run]> = []
+  // Stubs that share their line with a stacked end of their side (the plan's ends of a full node): their turn runs
+  // take the channel tracks nearest the node, so the stem they share is as short as it can be.
+  const stackedStubs = new Set<Run>()
   // Two stubs of one node side on one line: ends the plan stacked (PortPlan.stacked, reported as such).
   const portNode = (r: Run) => (r.a.port !== r.b.port ? (r.a.port ? r.a.node : r.b.node) : -1)
   const stackedWith = (r: Run, q: Run) => portNode(r) >= 0 && portNode(r) === portNode(q)
@@ -876,7 +898,11 @@ export function routeChannels(inp: ChannelRouteInput): ChannelRouting {
         const r = runs[i]
         if (r.pin >= 0) {
           r.line = r.pin
-          for (const j of placed) if (runs[j].pin === r.pin && overlaps(r, runs[j]) && !sameBus(r, runs[j]) && runs[j].edge !== r.edge && !stackedWith(r, runs[j])) sharedStubs.push([r, runs[j]])
+          for (const j of placed) {
+            if (runs[j].pin !== r.pin || !overlaps(r, runs[j]) || sameBus(r, runs[j]) || runs[j].edge === r.edge) continue
+            if (stackedWith(r, runs[j])) { stackedStubs.add(r); stackedStubs.add(runs[j]) }
+            else sharedStubs.push([r, runs[j]])
+          }
           placed.push(i)
           continue
         }
@@ -987,6 +1013,45 @@ export function routeChannels(inp: ChannelRouteInput): ChannelRouting {
     }
     if (lo.line > hi.line) { clash(hi.edge); continue }
     stubOrder.push([lo, hi])
+  }
+  // A stacked stub's turn run takes the free track of its channel nearest the node (#587): stacked ends share
+  // their stem up to the first turn, which the sweep put on any track. Refinement keeps it there.
+  const heldTurns = new Set<Run>()
+  for (const st of stackedStubs) {
+    const rs = runsOf[st.edge]
+    const pp = planned(st.edge)
+    if (!rs || !pp || st.lo !== st.hi || failedSet.has(st.edge)) continue
+    const turn = st.k === 0 ? rs[1] : rs[st.k - 1]
+    if (!turn || turn.fam % 2 === 1 || turn.pin >= 0 || heldTurns.has(turn)) continue
+    // A larger line is farther from a right or bottom side (0, 1).
+    const near = pp[st.k === 0 ? 0 : 1].side < 2 ? -1 : 1
+    const fam = families.get(famKey(turn.horizontal, turn.fam))!
+    const was = turn.line
+    // A bus member's track is its mates' too: they move as one.
+    const g = inp.groups[turn.edge]
+    const movers = g === undefined ? [turn] : fam.filter(x => inp.groups[x.edge] === g && Math.abs(x.line - was) < 1e-9 && x.cmin === turn.cmin && x.cmax === turn.cmax)
+    // Any of the channel's tracks will do, not only its cluster's (centred in the channel, a short cluster's
+    // nearest track is mid-gap): only the cluster's runs overlap the turn, so the channel keeps its count.
+    const need = turn.horizontal ? channelTracksH[turn.fam / 2] : channelTracksV[turn.fam / 2]
+    const orderOk = (moved: Run[]) => stubOrder.every(([u, w]) => u.line < w.line || !(moved.includes(u) || moved.includes(w)))
+    const on = (L: number, skip: Run[]) => fam.filter(x => !skip.includes(x) && Math.abs(x.line - L) < 1e-9 && movers.some(m => overlaps(x, m)))
+    for (let k = Math.floor(Math.abs(was - near * (need - 1) / 2) + 1e-9); k >= 1; k--) {
+      const L = was + near * k
+      const there = on(L, movers)
+      // Free, or held by one plain run that fits on the turn's track in exchange.
+      const x = there.length === 1 && there[0].pin < 0 && inp.groups[there[0].edge] === undefined && !heldTurns.has(there[0]) ? there[0] : null
+      if (there.length && !(x && !fam.some(z => z !== x && !movers.includes(z) && Math.abs(z.line - was) < 1e-9 && overlaps(z, x)))) continue
+      for (const m of movers) m.line = L
+      if (x) x.line = was
+      if (orderOk(x ? [...movers, x] : movers)) {
+        for (const m of movers) { m.cmin = Math.min(m.cmin, L); m.cmax = Math.max(m.cmax, L) }
+        if (x) { x.cmin = Math.min(x.cmin, was); x.cmax = Math.max(x.cmax, was) }
+        break
+      }
+      for (const m of movers) m.line = was
+      if (x) x.line = L
+    }
+    for (const m of movers) heldTurns.add(m)
   }
   // A pair a later insertion could not keep in order (a chain too long) is a clash too.
   for (let i = stubOrder.length - 1; i >= 0; i--) if (stubOrder[i][0].line >= stubOrder[i][1].line) { clash(stubOrder[i][1].edge); stubOrder.splice(i, 1) }
@@ -1148,7 +1213,7 @@ export function routeChannels(inp: ChannelRouteInput): ChannelRouting {
       for (const key of famKeys) {
         // Every drawn run occupies its line; bus members stay where they are (their mates share them).
         const occupants = families.get(key)!.filter(r => !failedSet.has(r.edge))
-        const runs = occupants.filter(r => inp.groups[r.edge] === undefined && r.pin < 0)
+        const runs = occupants.filter(r => inp.groups[r.edge] === undefined && r.pin < 0 && !heldTurns.has(r))
         const fixed = (key >> 1) % 2 === 1
         for (const p of runs) {
           // A run whose neighbourhood crosses nothing has nothing to gain. A move to an empty line
@@ -1164,7 +1229,7 @@ export function routeChannels(inp: ChannelRouteInput): ChannelRouting {
           for (const L of candidates) {
             // Who is on line L over p's span? At most one run, which then takes p's line.
             const on = occupants.filter(r => r !== p && Math.abs(r.line - L) < 1e-9 && overlaps(r, p))
-            if (on.length > 1 || (on[0] && (inp.groups[on[0].edge] !== undefined || on[0].pin >= 0))) continue
+            if (on.length > 1 || (on[0] && (inp.groups[on[0].edge] !== undefined || on[0].pin >= 0 || heldTurns.has(on[0])))) continue
             const q = on[0]
             if (q) {
               if (fixed && !allowedLines(q)[p.line]) continue
