@@ -8,6 +8,7 @@ import { BUS_LEAD_GAP } from '../orthogonalBus'
 import football from './fixtures/football.json'
 import technologyIntra from './fixtures/dr-spec-technology-intra.json'
 import apiIntra from './fixtures/dr-spec-api-intra.json'
+import navigationIntra from './fixtures/dr-spec-navigation-intra.json'
 
 const W = 138
 const H = 30
@@ -1469,6 +1470,21 @@ describe('keepChannel: a lattice drawing with off-plan edges keeps the channel\'
     const again = orthogonalLayout(pinned, edges, { drawnGrid: r.grid })
     expect(again.stats.router).toBe('channel')
     for (const nd of pinned) expect(again.positions.get(nd.id)).toEqual({ x: nd.x, y: nd.y })
+    // A sketch of the same output (positions given, not pinned) with its grid reads on it too (#633): same router, no node moves.
+    const sketched = nodes.map(nd => ({ ...nd, ...r.positions.get(nd.id)! }))
+    const sketchRun = orthogonalLayout(sketched, edges, { scope: 'sketch', drawnGrid: r.grid })
+    expect(sketchRun.stats.anchorGrid).toBe('drawn')
+    expect(sketchRun.stats.router).toBe('channel')
+    for (const nd of sketched) expect(sketchRun.positions.get(nd.id)).toEqual({ x: nd.x, y: nd.y })
+  }, 30_000)
+  it('keeps the lattice drawing of the DR spec navigation layer, whose channel drawing does not bend less', () => {
+    // The lattice draws an edge with 6 bends, so the channel router is tried; its drawing has no lower max at no more bends.
+    const nodes: LayoutNode[] = navigationIntra.nodes.map(id => ({ id, x: 0, y: 0, width: 138, height: 30 }))
+    const edges: OrthogonalLayoutEdge[] = navigationIntra.edges.map(([source, target]) => ({ source, target }))
+    const r = orthogonalLayout(nodes, edges)
+    const turns = (pl: Point[]) => pl.slice(1, -1).filter((p, k) => (pl[k].x === p.x) !== (p.x === pl[k + 2].x)).length
+    expect(r.stats.router).toBe('lattice')
+    expect(Math.max(...r.routes.map(turns))).toBeGreaterThan(4)
   }, 30_000)
 })
 
