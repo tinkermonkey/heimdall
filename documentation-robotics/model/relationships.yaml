@@ -4693,6 +4693,18 @@
   layer: testing
   targetLayer: application
   category: structural
+- source: testing.testcasesketch.anchor-snap-reading-pins-on-the-drawn-grid-606-reads-a-sketch-of-every-node-on-the-drawn-grid-on-it-3b421f5d
+  target: motivation.requirement.orthogonal-pinned-re-layout-keeps-every-cell
+  predicate: satisfies
+  layer: testing
+  targetLayer: motivation
+  category: structural
+- source: testing.testcasesketch.anchor-snap-reading-pins-on-the-drawn-grid-606-reads-a-sketch-of-every-node-on-the-drawn-grid-on-it-3b421f5d
+  target: application.applicationfunction.orthogonal-anchor-snap-stage
+  predicate: tests
+  layer: testing
+  targetLayer: application
+  category: structural
 - source: testing.testcasesketch.anchor-snap-reading-pins-on-the-drawn-grid-606-reads-pins-all-on-the-drawn-grid-on-it-the-emptied-f764f777
   target: motivation.requirement.orthogonal-pinned-re-layout-keeps-every-cell
   predicate: satisfies
@@ -8877,6 +8889,54 @@
   category: structural
 - source: testing.testcasesketch.is-today-with-a-fixed-today-without-today-compares-against-the-local-clock-unchanged
   target: application.applicationfunction.fixed-clock-date-formatting
+  predicate: tests
+  layer: testing
+  targetLayer: application
+  category: structural
+- source: testing.testcasesketch.keep-channel-a-lattice-drawing-with-off-plan-edges-keeps-the-channels-when-it-bends-less-621-draws-37f92326
+  target: motivation.requirement.orthogonal-pinned-re-layout-keeps-every-cell
+  predicate: satisfies
+  layer: testing
+  targetLayer: motivation
+  category: structural
+- source: testing.testcasesketch.keep-channel-a-lattice-drawing-with-off-plan-edges-keeps-the-channels-when-it-bends-less-621-draws-37f92326
+  target: application.applicationfunction.orthogonal-layout-algorithm
+  predicate: tests
+  layer: testing
+  targetLayer: application
+  category: structural
+- source: testing.testcasesketch.keep-channel-a-lattice-drawing-with-off-plan-edges-keeps-the-channels-when-it-bends-less-621-keeps-010fbcfd
+  target: motivation.requirement.orthogonal-edge-ends-follow-one-port-rule
+  predicate: satisfies
+  layer: testing
+  targetLayer: motivation
+  category: structural
+- source: testing.testcasesketch.keep-channel-a-lattice-drawing-with-off-plan-edges-keeps-the-channels-when-it-bends-less-621-keeps-010fbcfd
+  target: application.applicationfunction.orthogonal-layout-algorithm
+  predicate: tests
+  layer: testing
+  targetLayer: application
+  category: structural
+- source: testing.testcasesketch.keep-channel-a-lattice-drawing-with-off-plan-edges-keeps-the-channels-when-it-bends-less-621-keeps-7b6a1c7c
+  target: motivation.requirement.orthogonal-edge-ends-follow-one-port-rule
+  predicate: satisfies
+  layer: testing
+  targetLayer: motivation
+  category: structural
+- source: testing.testcasesketch.keep-channel-a-lattice-drawing-with-off-plan-edges-keeps-the-channels-when-it-bends-less-621-keeps-7b6a1c7c
+  target: application.applicationfunction.orthogonal-layout-algorithm
+  predicate: tests
+  layer: testing
+  targetLayer: application
+  category: structural
+- source: testing.testcasesketch.keep-channel-a-lattice-drawing-with-off-plan-edges-keeps-the-channels-when-it-bends-less-621-keeps-d1df158f
+  target: motivation.requirement.orthogonal-edge-ends-follow-one-port-rule
+  predicate: satisfies
+  layer: testing
+  targetLayer: motivation
+  category: structural
+- source: testing.testcasesketch.keep-channel-a-lattice-drawing-with-off-plan-edges-keeps-the-channels-when-it-bends-less-621-keeps-d1df158f
+  target: application.applicationfunction.orthogonal-layout-algorithm
   predicate: tests
   layer: testing
   targetLayer: application

@@ -2,7 +2,8 @@ id: changeset-1797349780267-ozwhs4vl5
 name: keep-channel-drawing-when-it-bends-less-621-as-built
 description: "As-built verification record for keep-channel-drawing-when-it-bends-less-621 (heimdall #621, part of #633), from the code changed since 2ede59a."
 created: 2026-12-15T15:49:40.293Z
-status: staged
+modified: 2026-12-15T16:09:47.759Z
+status: recorded
 baseSnapshot: v2:sha256:9acb259d8e759e5f4dde3ad2de6b9927a0ca9b1c30a15968771fb2d1f09487a5
 origin:
   kind: extract
