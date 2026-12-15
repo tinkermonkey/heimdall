@@ -164,13 +164,16 @@ describe('routeChannels with a port plan (#587)', () => {
     }
   })
 
-  it('draws every edge it finds a path for, sharing a line as overflow when none is free, never in both lists', () => {
-    // Five ends stacked on a card's one right-hand line, to five cards beyond it: no line is free for most.
+  it('draws every edge when a side\'s ends are stacked on its one line, and lists none both failed and overflow', () => {
+    // Five ends stacked on a card's one right-hand line, to five cards beyond it. (The line sweep's last resort,
+    // a run with no free line sharing one as overflow, is reached by no fixture and no fuzzed input so far.)
     const cells: Array<[number, number]> = [[0, 1], [2, 0], [2, 1], [2, 2], [1, 0], [1, 2]]
     const edgeEnds: Array<[number, number]> = [[0, 1], [0, 2], [0, 3], [0, 4], [0, 5]]
     const plan = edgeEnds.map((): [PlannedEnd, PlannedEnd] => [{ side: 0, offset: 0 }, { side: 2, offset: 0 }])
     const r = routeChannels(base(cells, edgeEnds, { ports: plan }))
     expect(r.failed).toEqual([])
+    const failed = new Set(r.failed)
+    expect(r.overflow.some(ei => failed.has(ei))).toBe(false)
     const geo = r.geometry(tileX, tileY)
     geo.forEach(pl => expect(pl.length).toBeGreaterThanOrEqual(2))
   })

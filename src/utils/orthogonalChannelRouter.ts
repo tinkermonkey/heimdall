@@ -481,8 +481,10 @@ export function routeChannels(inp: ChannelRouteInput): ChannelRouting {
           else if (!sideFree(dst, (nd + 2) % 4, hub === dst ? g : undefined)) { if (!relaxed) continue; over++ }
         }
         else if (occ[nv] >= 0) continue
-        else if (pp && !turn && v !== sT && bends === 0 && lineHeld(nv, horizontal, srcLine, ei) && !relaxed) continue
-        else if (!(stub && (v === sT || (nv === stub.dstAdj && nd === stub.entry))) && !room(nv, horizontal, g)) { if (!relaxed) continue; over++ }
+        else {
+          if (pp && !turn && v !== sT && bends === 0 && lineHeld(nv, horizontal, srcLine, ei)) { if (!relaxed) continue; over++ }
+          if (!(stub && (v === sT || (nv === stub.dstAdj && nd === stub.entry))) && !room(nv, horizontal, g)) { if (!relaxed) continue; over++ }
+        }
         if (turn && v !== sT && !(stub && v === stub.dstAdj && nd === stub.entry) && !room(v, horizontal, g)) { if (!relaxed) continue; over++ }
         let cost = horizontal ? Math.abs(cx[nx] - cx[tx]) : Math.abs(cy[ny] - cy[ty])
         cost += over * OVERUSE * inp.bendPenalty
