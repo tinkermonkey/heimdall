@@ -441,3 +441,18 @@ motivation.requirement.orthogonal-edge-ends-follow-one-port-rule:
     created_at: 2026-12-14T20:05:38.449Z
     updated_at: 2026-12-14T20:05:38.449Z
     version: 1
+motivation.requirement.orthogonal-page-maps-meet-the-survey-bars:
+  id: c43e1338-44c9-4b12-98fe-6fea2e52c9da
+  path: motivation.requirement.orthogonal-page-maps-meet-the-survey-bars
+  spec_node_id: motivation.requirement
+  type: requirement
+  layer_id: motivation
+  name: Orthogonal Page Maps Meet the Survey Bars
+  description: "An orthogonal page map (pages joined by contains, views fanned from their page, navigation routes between them) is drawn within the layout-loop survey's bars: at most 1.0 bends per edge and 4 on any edge, crossings at most ceil(0.1·E), no route detour and planned port order, on a grid, at sizes up to sitemap-150; and at most 1.5 bends per edge on a grid at sitemap-150 and sitemap-500 (heimdall #559). Pages sit by the page tree alone: navigation routes do not decide position."
+  attributes:
+    priority: high
+    requirementType: quality
+  metadata:
+    created_at: 2026-12-15T16:42:40.306Z
+    updated_at: 2026-12-15T16:42:40.306Z
+    version: 1

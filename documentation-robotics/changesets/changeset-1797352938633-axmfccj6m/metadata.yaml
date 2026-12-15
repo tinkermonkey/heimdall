@@ -19,8 +19,8 @@ description: |-
   - `navMapAcceptance.test.ts` structural properties hold, as amended.
   - Every other orthogonal fixture is no worse on hard checks.
 created: 2026-12-15T16:42:18.645Z
-modified: 2026-12-15T20:15:14.193Z
-status: staged
+modified: 2026-12-15T20:35:19.131Z
+status: committed
 baseSnapshot: v2:sha256:122c08e3996e3cc139d8c85d209b40d804baa46a4d5731ce48039a12ea974140
 origin:
   kind: plan

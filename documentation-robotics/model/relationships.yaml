@@ -2038,6 +2038,12 @@
   targetLayer: motivation
   category: structural
 - source: application.applicationfunction.orthogonal-layout-algorithm
+  target: motivation.requirement.orthogonal-page-maps-meet-the-survey-bars
+  predicate: satisfies
+  layer: application
+  targetLayer: motivation
+  category: structural
+- source: application.applicationfunction.orthogonal-layout-algorithm
   target: motivation.requirement.orthogonal-pinned-re-layout-keeps-every-cell
   predicate: satisfies
   layer: application
@@ -2061,6 +2067,12 @@
   category: structural
 - source: application.applicationfunction.orthogonal-placement-refinement
   target: motivation.requirement.layout-output-is-deterministic-for-a-given-input
+  predicate: satisfies
+  layer: application
+  targetLayer: motivation
+  category: structural
+- source: application.applicationfunction.orthogonal-placement-refinement
+  target: motivation.requirement.orthogonal-page-maps-meet-the-survey-bars
   predicate: satisfies
   layer: application
   targetLayer: motivation
@@ -3246,6 +3258,11 @@
   predicate: realizes
   layer: motivation
   category: structural
+- source: motivation.requirement.orthogonal-page-maps-meet-the-survey-bars
+  target: motivation.goal.readable-layout-for-structurally-complex-graphs
+  predicate: realizes
+  layer: motivation
+  category: structural
 - source: motivation.requirement.orthogonal-pinned-re-layout-keeps-every-cell
   target: motivation.goal.readable-layout-for-structurally-complex-graphs
   predicate: realizes
@@ -3576,6 +3593,12 @@
   category: structural
 - source: product.milestone.n-0-25-0-node-side-port-rule-and-page-map-routing-heimdall
   target: motivation.requirement.orthogonal-edge-ends-follow-one-port-rule
+  predicate: satisfies
+  layer: product
+  targetLayer: motivation
+  category: structural
+- source: product.milestone.n-0-25-0-node-side-port-rule-and-page-map-routing-heimdall
+  target: motivation.requirement.orthogonal-page-maps-meet-the-survey-bars
   predicate: satisfies
   layer: product
   targetLayer: motivation
@@ -9624,6 +9647,18 @@
   layer: testing
   targetLayer: application
   category: structural
+- source: testing.testcasesketch.lone-pages-go-in-a-block-after-the-page-trees
+  target: motivation.requirement.orthogonal-page-maps-meet-the-survey-bars
+  predicate: satisfies
+  layer: testing
+  targetLayer: motivation
+  category: structural
+- source: testing.testcasesketch.lone-pages-go-in-a-block-after-the-page-trees
+  target: application.applicationfunction.orthogonal-layout-algorithm
+  predicate: tests
+  layer: testing
+  targetLayer: application
+  category: structural
 - source: testing.testcasesketch.longest-increasing-a-reversed-sequence-keeps-one-element
   target: application.applicationfunction.painter-depth-reordering
   predicate: tests
@@ -9650,6 +9685,18 @@
   category: structural
 - source: testing.testcasesketch.longest-increasing-returns-a-valid-longest-run-on-a-shuffled-sequence
   target: application.applicationfunction.painter-depth-reordering
+  predicate: tests
+  layer: testing
+  targetLayer: application
+  category: structural
+- source: testing.testcasesketch.navigation-routes-pay-the-normal-crossing-cost
+  target: application.applicationfunction.orthogonal-channel-edge-routing
+  predicate: tests
+  layer: testing
+  targetLayer: application
+  category: structural
+- source: testing.testcasesketch.navigation-routes-pay-the-normal-crossing-cost
+  target: application.applicationfunction.orthogonal-layout-algorithm
   predicate: tests
   layer: testing
   targetLayer: application
@@ -10644,6 +10691,54 @@
   layer: testing
   targetLayer: application
   category: structural
+- source: testing.testcasesketch.page-map-fixtures-meet-the-survey-bars
+  target: motivation.requirement.orthogonal-page-maps-meet-the-survey-bars
+  predicate: satisfies
+  layer: testing
+  targetLayer: motivation
+  category: structural
+- source: testing.testcasesketch.page-map-fixtures-meet-the-survey-bars
+  target: application.applicationfunction.orthogonal-layout-algorithm
+  predicate: tests
+  layer: testing
+  targetLayer: application
+  category: structural
+- source: testing.testcasesketch.page-map-tiers-follow-the-page-tree-only
+  target: motivation.requirement.orthogonal-page-maps-meet-the-survey-bars
+  predicate: satisfies
+  layer: testing
+  targetLayer: motivation
+  category: structural
+- source: testing.testcasesketch.page-map-tiers-follow-the-page-tree-only
+  target: application.applicationfunction.orthogonal-layout-algorithm
+  predicate: tests
+  layer: testing
+  targetLayer: application
+  category: structural
+- source: testing.testcasesketch.page-tree-parents-sit-above-their-last-child
+  target: motivation.requirement.orthogonal-page-maps-meet-the-survey-bars
+  predicate: satisfies
+  layer: testing
+  targetLayer: motivation
+  category: structural
+- source: testing.testcasesketch.page-tree-parents-sit-above-their-last-child
+  target: application.applicationfunction.orthogonal-layout-algorithm
+  predicate: tests
+  layer: testing
+  targetLayer: application
+  category: structural
+- source: testing.testcasesketch.page-trees-pack-onto-shelves-not-one-strip
+  target: motivation.requirement.orthogonal-page-maps-meet-the-survey-bars
+  predicate: satisfies
+  layer: testing
+  targetLayer: motivation
+  category: structural
+- source: testing.testcasesketch.page-trees-pack-onto-shelves-not-one-strip
+  target: application.applicationfunction.orthogonal-layout-algorithm
+  predicate: tests
+  layer: testing
+  targetLayer: application
+  category: structural
 - source: testing.testcasesketch.pane-rail-mark-keys-gives-duplicate-ids-distinct-keys-in-position-order
   target: application.applicationfunction.pane-rail-marks
   predicate: tests
@@ -11450,6 +11545,30 @@
   category: structural
 - source: testing.testcasesketch.separation-job-matches-the-plain-separation-pass-loop-bit-for-bit-s-label
   target: application.applicationfunction.node-overlap-separation-pass
+  predicate: tests
+  layer: testing
+  targetLayer: application
+  category: structural
+- source: testing.testcasesketch.shared-views-stay-beside-their-first-parent-through-refinement
+  target: motivation.requirement.orthogonal-page-maps-meet-the-survey-bars
+  predicate: satisfies
+  layer: testing
+  targetLayer: motivation
+  category: structural
+- source: testing.testcasesketch.shared-views-stay-beside-their-first-parent-through-refinement
+  target: application.applicationfunction.orthogonal-placement-refinement
+  predicate: tests
+  layer: testing
+  targetLayer: application
+  category: structural
+- source: testing.testcasesketch.small-page-maps-refine-their-views-beside-or-below-their-page
+  target: motivation.requirement.orthogonal-page-maps-meet-the-survey-bars
+  predicate: satisfies
+  layer: testing
+  targetLayer: motivation
+  category: structural
+- source: testing.testcasesketch.small-page-maps-refine-their-views-beside-or-below-their-page
+  target: application.applicationfunction.orthogonal-placement-refinement
   predicate: tests
   layer: testing
   targetLayer: application

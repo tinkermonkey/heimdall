@@ -1,0 +1,20 @@
+{
+  "version": 1,
+  "changesetId": "changeset-1797366394064-8xb8rkxy2",
+  "changesetName": "as-built-page-map-routing-559",
+  "gitHead": "7e2fdb9ca96789d377158cffba4aa9e2488909c0",
+  "since": "origin/main",
+  "layers": null,
+  "writtenAt": "2026-12-15T20:27:23.395Z",
+  "staged": [],
+  "updated": [],
+  "candidateDeletes": [
+    "testing.testcasesketch.orthogonal-layout-fans-a-pages-views-to-its-right-in-the-same-row-ux-navigation-shape"
+  ],
+  "suggestedLinks": [
+    "application.applicationservice.orthogonal-layout::serves::application.applicationfunction.orthogonal-layout-algorithm"
+  ],
+  "suggestedDeletes": [
+    "testing.testcasesketch.orthogonal-layout-fans-a-pages-views-to-its-right-in-the-same-row-ux-navigation-shape"
+  ]
+}
