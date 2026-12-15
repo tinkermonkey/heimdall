@@ -232,7 +232,9 @@ function layoutAnchored(
   edges: readonly OrthogonalLayoutEdge[],
   options: OrthogonalLayoutOptions,
 ): OrthogonalLayoutResult {
-  const cold = runOrthogonalLayout(nodes, edges, options)
+  // Both reads take the same nodes, edges and options: the cold placement and its grid are made once.
+  const share: ColdShare = {}
+  const cold = runOrthogonalLayout(nodes, edges, options, undefined, share)
   if (cold.offPin === undefined) return cold.result
   const offPin = cold.offPin
   const moved = (r: OrthogonalLayoutResult) => nodes.filter(nd => {
@@ -242,12 +244,18 @@ function layoutAnchored(
   const movedCold = moved(cold.result)
   if (movedCold === 0) return cold.result
   const coldKind = placementKind, coldWork = placementWork
-  const own = runOrthogonalLayout(nodes, edges, options, 'own').result
+  const own = runOrthogonalLayout(nodes, edges, options, 'own', share).result
   const kept = moved(own) < movedCold ? own : cold.result
   // lastPlacement() and lastPlacementWork() describe the run kept.
   if (kept !== own) { placementKind = coldKind; placementWork = coldWork }
   return { ...kept, stats: { ...kept.stats, anchorRetry: kept === own ? 'own' : 'cold' } }
 }
+
+type LatticeRouted = { points: Point[][]; fallbacks: number; exceptions: number; offPlan?: number; groups: Array<number | undefined>; hubOf: ReadonlyMap<number, number>; stacked: number }
+/** The cold placement: positions ignored but pins, the lattice routing of it when one was made. */
+type Cold = { col: Int32Array; row: Int32Array; components: number; isolates: number; kind: Placement['kind']; routed: LatticeRouted | null }
+/** What two runs on the same input share: the cold placement (with its refinement work) and the grid it draws on. */
+interface ColdShare { cold?: { cold: Cold; work: number }; axes?: { x: Axis; y: Axis; tracksV: number; tracksH: number } }
 
 /**
  * One run of the engine. `force: 'own'` reads pins on their own grid. `offPin` is the id of the one pin
@@ -259,6 +267,7 @@ function runOrthogonalLayout(
   edges: readonly OrthogonalLayoutEdge[],
   options: OrthogonalLayoutOptions,
   force?: 'own',
+  share?: ColdShare,
 ): { result: OrthogonalLayoutResult; offPin?: string } {
   const clearance = options.clearance ?? 10
   const laneSpacing = options.laneSpacing ?? 16
@@ -328,7 +337,6 @@ function runOrthogonalLayout(
     boxes: sorted.map((nd, i) => ({ x: center[i].x, y: center[i].y, hw: nd.width / 2, hh: nd.height / 2 })),
     col: c, row: r, edgeEnds, slotClass, groups: g, buses: options.hubBuses !== false, lanes, busEnds,
   })
-  type LatticeRouted = { points: Point[][]; fallbacks: number; exceptions: number; offPlan?: number; groups: Array<number | undefined>; hubOf: ReadonlyMap<number, number>; stacked: number }
   const latticeRoute = (center: Point[], c: Int32Array, r: Int32Array, origin: Point, g: Array<number | undefined>, ro: RouterOptions): LatticeRouted => {
     let plan = portPlan(c, r, center, g)
     let lr = routeAll(sorted, center, edgeEnds, c, r, cw, ch, origin, edgeClass, plan.groups, { ...ro, hubOf: plan.hubOf, ports: plan })
@@ -365,7 +373,6 @@ function runOrthogonalLayout(
   let sx: Axis = uniformAxis(latticeFirst ? cw : inferredW)
   let sy: Axis = uniformAxis(latticeFirst ? ch : inferredH)
 
-  type Cold = { col: Int32Array; row: Int32Array; components: number; isolates: number; kind: Placement['kind']; routed: LatticeRouted | null }
   let cold = null as Cold | null
   // Read through a call: TypeScript does not see the closure below assign it.
   const coldNow = (): Cold | null => cold
@@ -381,6 +388,7 @@ function runOrthogonalLayout(
   // The cold placement (positions ignored but pins), computed once on first use.
   const coldPlacement = () => {
     if (cold) return cold
+    if (share?.cold) { placementWork = share.cold.work; cold = share.cold.cold; return cold }
     const st = placeComponents(n, adj, componentGap, sweeps, forest, index, pageOf, sorted, viewWrap, refine ? { cw, ch, pairCount } : null)
     // The layered placement is routed first (lattice router, base pitch, unpinned). A layered drawing
     // the lattice cannot route cleanly is kept as it is (a hub over the lattice's port capacity: every
@@ -420,6 +428,7 @@ function runOrthogonalLayout(
       }
     }
     cold = { col: pick.p.col, row: pick.p.row, components: st.components, isolates: st.isolates, kind: pick.p.kind, routed: pick.routed }
+    if (share) share.cold = { cold, work: placementWork }
     return cold
   }
   // Bus groups: a parent's structural edges to children in the row directly below.
@@ -556,13 +565,14 @@ function runOrthogonalLayout(
     lastFree = { c: c.slice(), r: r.slice(), g: g.slice(), run }
     return run
   }
+  // Only the routing returned is refined: refinement moves lines within their channels and leaves every
+  // channel's track count, which is all the choice reads.
   const channelRoutingOf = (c: Int32Array, r: Int32Array, g: Array<number | undefined>, room?: Room): ChannelRun => {
     const free = freeRouting(c, r, g)
-    if (!room) return free
-    const past = pastRoom(free.routing, room)
-    if (past === 0) return free
-    const kept = channelRoutingIn(c, r, g, room)
-    return pastRoom(kept.routing, room) === 0 ? kept : free
+    const room2 = room && pastRoom(free.routing, room) > 0 ? channelRoutingIn(c, r, g, room) : null
+    const kept = room2 && pastRoom(room2.routing, room!) === 0 ? room2 : free
+    kept.routing.refine()
+    return kept
   }
   const channelRoutingIn = (c: Int32Array, r: Int32Array, g: Array<number | undefined>, room?: Room): ChannelRun => {
     // The plan reads cells (order, shapes) and sizes; the base pitch stands in for the grid the routing draws.
@@ -580,7 +590,6 @@ function runOrthogonalLayout(
       if (unrouted(again) >= unrouted(routing)) break
       plan = plan2; routing = again
     }
-    routing.refine()
     return { routing, groups: plan.groups, hubOf: plan.hubOf, stacked: plan.stacked }
   }
   // The grid the cold placement draws on when the channel router takes it, as snap axes: input that
@@ -588,11 +597,13 @@ function runOrthogonalLayout(
   let coldAxes: { x: Axis; y: Axis; tracksV: number; tracksH: number } | null = null
   const coldGrid = () => {
     if (coldAxes) return coldAxes
+    if (share?.axes) { coldPlacement(); coldAxes = share.axes; return coldAxes }
     const cp = coldPlacement()
     const g = treeBusGroups(cp.col, cp.row)
     const { routing } = channelRouting(cp.col, cp.row, g)
     const grid = rectGrid(routing, cp.col, cp.row, null, null)
     coldAxes = { x: tableAxis(grid.minCol, grid.x.at, cw), y: tableAxis(grid.minRow, grid.y.at, ch), tracksV: routing.tracksV, tracksH: routing.tracksH }
+    if (share) share.axes = coldAxes
     return coldAxes
   }
   // The uniform grid at pitch (pw, ph), on the router's cells (a sketch or pins it does not fit).
