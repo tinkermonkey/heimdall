@@ -2,10 +2,10 @@
   "version": 1,
   "changesetId": "changeset-1797349780267-ozwhs4vl5",
   "changesetName": "keep-channel-drawing-when-it-bends-less-621-as-built",
-  "gitHead": "6f648321f7e3a98547271ea002f578345b20586f",
+  "gitHead": "21f97981f0f481b2e90b98572ada21b5024e3aae",
   "since": "2ede59a",
   "layers": null,
-  "writtenAt": "2026-12-15T15:51:04.902Z",
+  "writtenAt": "2026-12-15T16:08:49.662Z",
   "staged": [
     {
       "id": "testing.testcasesketch.keep-channel-a-lattice-drawing-with-off-plan-edges-keeps-the-channels-when-it-bends-less-621-draws-37f92326",
@@ -39,6 +39,15 @@
       "file": "src/utils/__tests__/orthogonalSnap.test.ts",
       "symbol": "AnchorSnap reading pins on the drawn grid (#606) > reads a sketch of every node on the drawn grid on it, and a sketch missing a node as without it",
       "name": "AnchorSnap reading pins on the drawn grid (#606) > reads a sketch of every node on the drawn grid on it, and a sketch missing a node as without it",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.keep-channel-a-lattice-drawing-with-off-plan-edges-keeps-the-channels-when-it-bends-less-621-keeps-010fbcfd",
+      "file": "src/utils/__tests__/orthogonalLayout.test.ts",
+      "symbol": "keepChannel: a lattice drawing with off-plan edges keeps the channel's when it bends less (#621) > keeps the lattice drawing of the DR spec navigation layer, whose channel drawing does not bend less",
+      "name": "keepChannel: a lattice drawing with off-plan edges keeps the channel's when it bends less (#621) > keeps the lattice drawing of the DR spec navigation layer, whose channel drawing does not bend less",
       "origin": {
         "by": "agent"
       }

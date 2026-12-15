@@ -12,7 +12,6 @@ description: |-
 
   **Done when:** the descriptions match `orthogonalLayout.ts` and `AnchorSnap.decideGrid`, the test sketches are in the model with their links, and storefront-sitemap is at or below 1.52 bends per edge, max 5.
 created: 2026-12-15T14:52:39.730Z
-modified: 2026-12-15T15:51:22.139Z
 status: staged
 baseSnapshot: v2:sha256:9acb259d8e759e5f4dde3ad2de6b9927a0ca9b1c30a15968771fb2d1f09487a5
 origin:
