@@ -1,6 +1,5 @@
 import { comparePortLeads } from './orthogonalPorts'
-import { famKey, nearestLine, type End, type Run, type RouterState, type SideEnd } from './orthogonalChannelState'
-import type { PlannedEnd } from './orthogonalChannelRouter'
+import { famKey, nearestLine, type End, type PlannedEnd, type Run, type RouterState, type SideEnd } from './orthogonalChannelState'
 
 /**
  * Port order from the paths, after the path search (#587, #630): each side's ends keep the plan's lines and are

@@ -1,12 +1,75 @@
-import type { ChannelRouteInput, PlannedEnd } from './orthogonalChannelRouter'
 import type { PortLead } from './orthogonalPorts'
 
 /**
  * The channel router's shared state (#630): the tile grid, the capacities, the planned stubs and every
  * phase's output. `routeChannels` builds it once and hands it to each phase in turn
  * (path search, port order from the paths, runs, line assignment, stub order, refinement), so a phase
- * reads what the ones before it left and writes only its own fields.
+ * reads what the ones before it left and adds its own. The phases run in that order and share the failed and
+ * overflow lists, which later phases add to; a phase takes the scalars one before it settles (`tracksV`,
+ * `portClashes`, `failedSet`) from the state when it starts, never earlier. The tile tables only the path search
+ * reads (`cx`, `cy`, `capH`, `useH`, ...) are on the state because it is built in one place; they could move into
+ * `createPathSearch`.
  */
+
+// The router's input types live here, with the state built from them, and are re-exported by orthogonalChannelRouter.ts.
+export interface ChannelRouteInput {
+  col: Int32Array
+  row: Int32Array
+  /** Half width and half height per node. */
+  hw: number[]
+  hh: number[]
+  edgeEnds: Array<[number, number] | null>
+  /** Edge indices in routing order (edges missing here are not routed). */
+  order: number[]
+  /** 0 = structural, 1 = relational, 2 = navigation route. Every class pays the same crossing price (#559). */
+  edgeClass: number[]
+  /** Bus group per edge: members may share lines with each other (the plan's, `PortPlan.groups`). */
+  groups: Array<number | undefined>
+  /**
+   * Planned ports per edge (`planPorts`, orthogonalPorts.ts; #587): [source, target], each a side (0 right,
+   * 1 bottom, 2 left, 3 top) and an offset from the side's middle on one of `portX` (top, bottom) or `portY`
+   * (left, right); null for an edge not drawn. A route leaves its source cell by the source's side and enters
+   * its target cell by the target's; its first and last runs lie on lines of their side's planned set, fixed
+   * before the line sweep. The router deals a side's lines among its ends (by the paths' turns, then by the
+   * final tracks in `refine()`), so an end may take another planned line of its side, never one off it.
+   */
+  ports: ReadonlyArray<readonly [PlannedEnd, PlannedEnd] | null>
+  /**
+   * A planned detour's gap per edge (`PortPlan.gaps`): between rows (`row`, `at` a row index + 0.5) or
+   * columns. The route runs along it: a move along that axis in any other gap or row costs `GAP_STRAY`
+   * bends a tile, so the U or Z the plan chose is the one drawn where the gap is open.
+   */
+  gaps?: ReadonlyArray<{ row: boolean; at: number } | undefined>
+  /** Route edges that find no path within capacity over it (`overflow`) instead of leaving them failed. */
+  overflow?: boolean
+  /**
+   * The tracks each channel holds before it pushes a pin (#596), for input held on a grid: `(false, r)` the
+   * horizontal channel just above cell row r, `(true, c)` the vertical channel just left of cell column c.
+   * A route that would carry a channel past its room pays congestion from there, not from the busiest
+   * channel, so the routes keep to the room the held grid has where they can.
+   */
+  channelRoom?: (vertical: boolean, cell: number) => number
+  /**
+   * Run the crossing refinement of the line assignment now (default true). With false it runs when
+   * `refine()` is called: a trial routing that only counts failures and the sides routes meet skips
+   * it, the work most of a large routing's time goes to (#563). Refinement moves runs between lines
+   * of their own channel or port lines only, so it changes neither tracks nor sides.
+   */
+  refine?: boolean
+  maxW: number
+  maxH: number
+  clearance: number
+  laneSpacing: number
+  lanes: number
+  /** Port-line offsets from the cell centre, ascending: columns (x) and rows (y). */
+  portX: number[]
+  portY: number[]
+  bendPenalty: number
+  crossingPenalty: number
+}
+
+/** One planned edge end: its node side and its offset from the side's middle (orthogonalPorts.ts' PlannedPort). */
+export interface PlannedEnd { side: number; offset: number }
 
 export const DX = [1, 0, -1, 0]
 export const DY = [0, 1, 0, -1]

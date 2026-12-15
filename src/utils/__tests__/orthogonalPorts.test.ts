@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest'
-import { planPorts, portLines, type PortPlanInput } from '../orthogonalPorts'
+import { comparePortLeads, planAndRoute, planPorts, portLines, type PortPlan, type PortPlanInput } from '../orthogonalPorts'
 import { orthogonalLayout } from '../orthogonalLayout'
 import type { Point } from '../graph'
 
@@ -280,4 +280,53 @@ describe('planPorts (#587) invariants', () => {
       if (w === 138) expect(stackedAtFull).toBe(0)
     })
   }
+})
+
+describe('comparePortLeads (#630) step 4 of the port rule', () => {
+  const lead = (sign: number, dist: number, at: number, edge: number) => ({ sign, dist, at, edge })
+  const order = (ls: ReturnType<typeof lead>[]) => [...ls].sort(comparePortLeads).map(l => l.edge)
+  it('puts leads turning toward the start first (nearest turn outermost), straight ones next, then those turning toward the end (nearest turn innermost)', () => {
+    expect(order([lead(1, 2, 0, 0), lead(0, 0, 0, 1), lead(-1, 3, 0, 2), lead(-1, 1, 0, 3), lead(1, 5, 0, 4)])).toEqual([3, 2, 1, 4, 0])
+  })
+  it('breaks a tie of one kind by where the leads leave, then by edge', () => {
+    expect(order([lead(0, 0, 8, 2), lead(0, 0, -8, 5), lead(0, 0, 8, 1)])).toEqual([5, 1, 2])
+    expect(order([lead(-1, 2, 8, 4), lead(-1, 2, -8, 9)])).toEqual([9, 4])
+  })
+})
+
+describe('planAndRoute (#630) the shared plan, route and re-plan loop', () => {
+  // A plan is its groups here; a routing is the edges it leaves unreached, and its cost is their count.
+  const run = (opts: { enabled?: boolean; unreachedBy: (plan: PortPlan, busEnds?: ReadonlySet<number>) => number[]; groupsFor?: (busEnds?: ReadonlySet<number>) => Array<number | undefined> }) => {
+    const calls: Array<ReadonlySet<number> | undefined> = []
+    const result = planAndRoute<{ plan: PortPlan; left: number[] }>({
+      plan: busEnds => { calls.push(busEnds ? new Set(busEnds) : undefined); return { groups: opts.groupsFor?.(busEnds) ?? [undefined, undefined] } as PortPlan },
+      route: plan => ({ plan, left: opts.unreachedBy(plan, calls[calls.length - 1]) }),
+      unreached: r => r.left,
+      cost: r => r.left.length,
+      enabled: opts.enabled ?? true,
+    })
+    return { calls, ...result }
+  }
+  it('plans and routes once when it is switched off, or when every edge is reached', () => {
+    expect(run({ enabled: false, unreachedBy: () => [0] }).calls).toHaveLength(1)
+    expect(run({ unreachedBy: () => [] }).calls).toHaveLength(1)
+  })
+  it('plans again with the unreached edges\' ends bused, and keeps the new routing when it leaves fewer', () => {
+    const r = run({ unreachedBy: (_p, busEnds) => (busEnds ? [] : [1]), groupsFor: busEnds => (busEnds ? [0, 0] : [undefined, undefined]) })
+    expect(r.calls).toHaveLength(2)
+    expect([...(r.calls[1] ?? [])].sort()).toEqual([2, 3])
+    expect(r.routed.left).toEqual([])
+    expect(r.plan.groups).toEqual([0, 0])
+  })
+  it('keeps the first plan when the second routes no better, and stops when the new plan buses nothing', () => {
+    const worse = run({ unreachedBy: (_p, busEnds) => (busEnds ? [0, 1] : [1]), groupsFor: busEnds => (busEnds ? [0, 0] : [undefined, undefined]) })
+    expect(worse.calls).toHaveLength(2)
+    expect(worse.plan.groups).toEqual([undefined, undefined])
+    expect(run({ unreachedBy: () => [1] }).calls).toHaveLength(2) // the second plan's groups are the first's: no third round
+  })
+  it('makes at most two re-plans', () => {
+    let k = 0
+    const r = run({ unreachedBy: () => [++k], groupsFor: busEnds => [busEnds ? busEnds.size : 0, 0] })
+    expect(r.calls.length).toBeLessThanOrEqual(3)
+  })
 })

@@ -52,8 +52,9 @@ describe('routeChannels deferred line refinement (#563)', () => {
   })
 
   it('refines to the same drawing as before #618 sped up its crossing counts', () => {
-    // FNV-1a of the refined geometry, computed with the refinement as it stood before #618. A
-    // change here means the refinement keeps different moves, not just that it runs faster.
+    // FNV-1a of the refined geometry of this planned input (re-baselined in #630, which made the plan
+    // required: the same test on the code before #630 gives the same hash; the hash it had on the old no-plan input was 6bc53f94).
+    // A change here means the refinement keeps different moves, not just that it runs faster.
     const s = JSON.stringify(routeChannels(input()).geometry(tileX, tileY))
     let h = 0x811c9dc5
     for (let i = 0; i < s.length; i++) { h ^= s.charCodeAt(i); h = Math.imul(h, 0x01000193) >>> 0 }
@@ -80,6 +81,8 @@ describe('routeChannels hub buses and overflow routes (#563)', () => {
     // buses: false: the plan puts what the hub's sides cannot hold on lines another end already holds.
     const r = routeChannels(input({ buses: false }, { overflow: true }))
     expect(r.failed).toEqual([])
+    expect(r.overflow.length).toBeGreaterThan(0)
+    expect(r.portClashes).toBeGreaterThan(0) // stacked ends put facing stubs on one line (#630: reported as stats.portClashes)
     const failed = new Set(r.failed)
     expect(r.overflow.some(ei => failed.has(ei))).toBe(false)
     r.geometry(Array.from({ length: 11 }, (_, t) => t * 100), Array.from({ length: 11 }, (_, t) => t * 80)).forEach(pl => expect(pl.length).toBeGreaterThanOrEqual(2))
