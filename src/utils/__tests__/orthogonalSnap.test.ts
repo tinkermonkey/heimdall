@@ -339,6 +339,32 @@ describe('AnchorSnap reading pins on the drawn grid (#606)', () => {
     expect(decide(dragged, drawn).anchorGrid).not.toBe('drawn')
   })
 
+  // #627: a drawing the channel router drew with all but a pin on base-lattice lines. Read on the lattice, a still
+  // re-run redrew it with the lattice router, whose rows are not the channel drawing's, and moved a node.
+  describe('pins nearly all on the lattice (#627)', () => {
+    // 12 pins on the 200 x 100 lattice and one at x 850, between its lines; the drawn grid has a line there.
+    const nodes = () => [...[0, 200, 400, 600].flatMap((x, i) => [0, 100, 200].map((y, j) => at(`n${i}${j}`, x, y))), at('z', 850, 100)]
+    const wide = { x: [0, 200, 400, 600, 850], y: [0, 100, 200] }
+    const latticeDecide = (ns: LayoutNode[], d: { x: number[]; y: number[] } | undefined) =>
+      new AnchorSnap(ns, ns.map(() => true), { ...opt, drawn: d }).decideGrid(ns.map((_, i) => i), false, 20, 150, () => cold)
+
+    it('reads a still re-run on the drawn grid, not the lattice', () => {
+      expect(latticeDecide(nodes(), undefined).anchorGrid).toBe('lattice')
+      const r = latticeDecide(nodes(), wide)
+      expect(r.anchorGrid).toBe('drawn')
+      expect(r.onLattice).toBe(false)
+      expect(r.grid!.x.pos(r.grid!.x.index(850))).toBe(850)
+    })
+
+    it('leaves pins all on lattice lines, and a drag off the drawn grid, to the lattice', () => {
+      const onLines = nodes().map(nd => (nd.id === 'z' ? { ...nd, x: 800 } : nd))
+      expect(latticeDecide(onLines, { x: [0, 200, 400, 600, 800], y: [0, 100, 200] }).anchorGrid).toBe('lattice')
+      // n11 dropped at x 800: a lattice line the drawn grid lacks.
+      const dragged = nodes().map(nd => (nd.id === 'n11' ? { ...nd, x: 800, y: 200 } : nd))
+      expect(latticeDecide(dragged, wide).anchorGrid).toBe('lattice')
+    })
+  })
+
   it('ignores a drawn grid with an empty, unsorted or non-finite axis, and the own-grid retry', () => {
     expect(decide(pins(), { x: [], y: [0, 100, 200] }).anchorGrid).not.toBe('drawn')
     expect(decide(pins(), { x: [0, 400, 200, 600], y: [0, 100, 200] }).anchorGrid).not.toBe('drawn')

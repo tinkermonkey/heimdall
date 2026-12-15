@@ -395,7 +395,9 @@ export class AnchorSnap {
    * only: a stack of nodes at one point is on no grid.
    *
    * Pins on every node that all sit on the grid the previous run drew (`drawn`: a still re-run of
-   * this engine's output) are read on that grid first (#606). It has what the pins alone cannot show: a
+   * this engine's output) are read on that grid first (#606), unless every pin is on the lattice's lines
+   * (a lattice drawing). Pins the lattice fits but for a pin or two are read on it too: the channel router
+   * drew them, and the lattice router would move a node (#627). It has what the pins alone cannot show: a
    * line a drag emptied, and the own row and column of a node a drag left alone in both, which the own
    * grid drops and the cold grid may lack; the run then routes the cells the drag routed, and nothing is
    * pushed. A drag (a pin off the drawn grid) is read as before: keeping an emptied line on a drag pushes
@@ -416,13 +418,16 @@ export class AnchorSnap {
     // or two of it (rows a packed drag left one base pitch apart): the lattice would snap those (#597 review).
     const onLattice = gridded && routable <= latticeMax && this.onAxes(lattice, anchors) &&
       !(pinsOwn && !!this.offLines(lattice, lined)?.length && this.offLines(coldGrid(), lined)?.length === 0)
+    // The drawn grid first, when every node is pinned on it (#606). Pins on the lattice but for a pin or two
+    // are read on it too, when a pin is off the lattice's lines: the channel router drew them, and the lattice
+    // router, whose rows are not that drawing's, would move a node (#627).
+    const drawn = gridded && this.pinIdx.length === sorted.length && force !== 'own' ? this.drawnGrid() : null
+    if (drawn && this.offLines(drawn, anchors)?.length === 0 && (!onLattice || !!this.offLines(lattice, anchors)?.length))
+      return { grid: drawn, onLattice: false, anchorGrid: 'drawn' }
     let anchorGrid: AnchorGridKind | undefined = anchors.length ? (onLattice ? 'lattice' : 'uniform') : undefined
     let grid: SnapGrid | null = null
     let offPin: number | undefined
     if (gridded && !onLattice) {
-      // The drawn grid first, when every pin is on it (#606).
-      const drawn = this.pinIdx.length === sorted.length && force !== 'own' ? this.drawnGrid() : null
-      if (drawn && this.offLines(drawn, anchors)?.length === 0) return { grid: drawn, onLattice: false, anchorGrid: 'drawn' }
       // The cold grid first: it has the empty cells a dropped node may take, and its channels. The own
       // grid, which has neither, only for pins the cold grid does not fit (a drag's output).
       const cg = coldGrid()
