@@ -333,6 +333,18 @@ describe('AnchorSnap reading pins on the drawn grid (#606)', () => {
     expect(snap.decideGrid(nodes.map((_, i) => i).filter(i => i !== 4), false, 20, 0, () => cold).anchorGrid).not.toBe('drawn')
   })
 
+  // #633: a sketch (every node positioned, none pinned) of a drag's output, given the grid it drew. Read without it,
+  // a still re-run of a channel drawing could land on the lattice and be redrawn there, moving nodes.
+  it('reads a sketch of every node on the drawn grid on it, and a sketch missing a node as without it', () => {
+    const nodes = pins().map(nd => ({ ...nd, pinned: false }))
+    const sketch = (ns: LayoutNode[], anchors: number[]) =>
+      new AnchorSnap(ns, ns.map(() => false), { ...opt, drawn }).decideGrid(anchors, false, 20, 0, () => cold)
+    const r = sketch(nodes, nodes.map((_, i) => i))
+    expect(r.anchorGrid).toBe('drawn')
+    expect(r.grid!.x.pos(r.grid!.x.index(400))).toBe(400)
+    expect(sketch(nodes, nodes.map((_, i) => i).filter(i => i !== 4)).anchorGrid).not.toBe('drawn')
+  })
+
   it('reads a pin off the drawn grid (a drag) as without it', () => {
     const dragged = pins().map((nd, i) => (i === 4 ? { ...nd, x: 250, y: 130 } : nd))
     expect(decide(dragged, drawn).anchorGrid).toBe(decide(dragged, undefined).anchorGrid)

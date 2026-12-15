@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest'
-import { orthogonalLayout, keepLattice, rowPairCrossings, type OrthogonalLayoutEdge } from '../orthogonalLayout'
+import { orthogonalLayout, keepLattice, keepChannel, rowPairCrossings, type OrthogonalLayoutEdge } from '../orthogonalLayout'
 import { drawingScore, refineGrid, stressSeed, WORK_LIMIT } from '../orthogonalRefine'
 import { lastPlacement, lastPlacementWork } from '../orthogonalLayout'
 import type { LayoutNode, LayoutEdge } from '../graphLayout'
@@ -7,6 +7,7 @@ import type { Point } from '../graph'
 import { BUS_LEAD_GAP } from '../orthogonalBus'
 import football from './fixtures/football.json'
 import technologyIntra from './fixtures/dr-spec-technology-intra.json'
+import apiIntra from './fixtures/dr-spec-api-intra.json'
 
 const W = 138
 const H = 30
@@ -1437,6 +1438,38 @@ describe('keepLattice: which drawing a graph the lattice could not route in full
     expect(keepLattice(2, 2, 1)).toBe(false) // one of the channel's goes around the nodes
     expect(keepLattice(2, 2, 0)).toBe(false)
   })
+})
+
+describe('keepChannel: a lattice drawing with off-plan edges keeps the channel\'s when it bends less (#621)', () => {
+  it('keeps the channel drawing when it has fewer max bends and no more bends per edge', () => {
+    // storefront-sitemap, 52 edges: lattice 77 bends (1.48 per edge), max 8; channel 65 (1.25), max 2.
+    expect(keepChannel({ max: 8, total: 77 }, { max: 2, total: 65 }, 0)).toBe(true)
+    expect(keepChannel({ max: 4, total: 40 }, { max: 3, total: 40 }, 0)).toBe(true)
+  })
+  it('keeps the lattice on an equal max, more bends per edge, or anything unrouted', () => {
+    expect(keepChannel({ max: 4, total: 40 }, { max: 4, total: 30 }, 0)).toBe(false)
+    // A lower max at more bends per edge (the broader rule's trade, application-intra 1.06 -> 1.51) is not taken.
+    expect(keepChannel({ max: 5, total: 53 }, { max: 3, total: 76 }, 0)).toBe(false)
+    expect(keepChannel({ max: 8, total: 77 }, { max: 2, total: 65 }, 1)).toBe(false)
+  })
+  it('draws the DR spec api layer with the channel router, under the lattice\'s max bends, and holds it pinned', () => {
+    const nodes: LayoutNode[] = apiIntra.nodes.map(id => ({ id, x: 0, y: 0, width: 138, height: 30 }))
+    const edges: OrthogonalLayoutEdge[] = apiIntra.edges.map(([source, target]) => ({ source, target }))
+    const r = orthogonalLayout(nodes, edges)
+    // Bends: the turns along a route (collinear points are not turns).
+    const turns = (pl: Point[]) => pl.slice(1, -1).filter((p, k) => (pl[k].x === p.x) !== (p.x === pl[k + 2].x)).length
+    const bends = r.routes.map(turns)
+    expect(r.stats.router).toBe('channel')
+    expect(r.stats.fallbackRoutes).toBe(0)
+    // The lattice's drawing: 2.16 bends per edge, max 8; the channel's 1.51, max 4.
+    expect(Math.max(...bends)).toBeLessThanOrEqual(4)
+    expect(bends.reduce((a, b) => a + b, 0) / bends.length).toBeLessThan(2)
+    // A still re-run (every node pinned at its output, the grid it drew passed back) keeps the router and every node.
+    const pinned = nodes.map(nd => ({ ...nd, ...r.positions.get(nd.id)!, pinned: true }))
+    const again = orthogonalLayout(pinned, edges, { drawnGrid: r.grid })
+    expect(again.stats.router).toBe('channel')
+    for (const nd of pinned) expect(again.positions.get(nd.id)).toEqual({ x: nd.x, y: nd.y })
+  }, 30_000)
 })
 
 describe('orthogonalLayout port lines on a real graph (#587)', () => {
