@@ -4,6 +4,7 @@ import { AnchorSnap, gridAxis, tableAxis } from '../orthogonalSnap'
 import type { LayoutNode } from '../graphLayout'
 import dataModelLabelled from './fixtures/still-rerun-data-model-cross-labelled.json'
 import miserablesNarrow from './fixtures/still-rerun-miserables-narrow.json'
+import mixedHubLabelled from './fixtures/still-rerun-mixed-size-hub-labelled.json'
 
 // Seeded sparse graphs with hubs (the layout loop's probe generator, as in orthogonalLayout.test.ts).
 function hubGraph(n: number, extra: number, seed: number, w: number, h: number): { nodes: LayoutNode[]; edges: OrthogonalLayoutEdge[] } {
@@ -261,6 +262,15 @@ describe('orthogonalLayout re-run given the grid it drew (#606)', () => {
   // Les Misérables, narrow cards: the third drag empties the row at y 1968. Re-run without the drawn grid: 12 nodes moved.
   it('keeps every node on a still re-run after a drag empties a row (Les Misérables, narrow cards)', () => {
     const { last, still } = replay(miserablesNarrow as ChainFixture, true)
+    expect(moved(last, still)).toEqual([])
+    expect(still.stats.anchorGrid).toBe('drawn')
+  }, 30_000)
+
+  // The seeded mixed-size hub graph of orthogonalLayout.test.ts's drag test, labelled cards, its hub dropped into the bottom row (the
+  // loop's Stage 3 hub-drop). The drag kept a routing in the held grid's room that still pushed two tracks past it;
+  // the still re-run, reading a room of its own, routed otherwise and moved n001 and n098 (#587).
+  it('keeps every node on a still re-run after a hub drop (mixed-size hub, labelled cards)', () => {
+    const { last, still } = replay(mixedHubLabelled as ChainFixture, true)
     expect(moved(last, still)).toEqual([])
     expect(still.stats.anchorGrid).toBe('drawn')
   }, 30_000)

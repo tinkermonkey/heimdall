@@ -5,6 +5,8 @@ import { lastPlacement, lastPlacementWork } from '../orthogonalLayout'
 import type { LayoutNode, LayoutEdge } from '../graphLayout'
 import type { Point } from '../graph'
 import { BUS_LEAD_GAP } from '../orthogonalBus'
+import football from './fixtures/football.json'
+import technologyIntra from './fixtures/dr-spec-technology-intra.json'
 
 const W = 138
 const H = 30
@@ -1435,4 +1437,58 @@ describe('keepLattice: which drawing a graph the lattice could not route in full
     expect(keepLattice(2, 2, 1)).toBe(false) // one of the channel's goes around the nodes
     expect(keepLattice(2, 2, 0)).toBe(false)
   })
+})
+
+describe('orthogonalLayout port lines on a real graph (#587)', () => {
+  // Collinear overlap (px) between two polylines' segments.
+  const overlapOf = (a: Point[], b: Point[]) => {
+    let total = 0
+    for (let i = 1; i < a.length; i++) for (let j = 1; j < b.length; j++) {
+      const [p, q, u, v] = [a[i - 1], a[i], b[j - 1], b[j]]
+      const span = (x0: number, x1: number, y0: number, y1: number) => Math.max(0, Math.min(Math.max(x0, x1), Math.max(y0, y1)) - Math.max(Math.min(x0, x1), Math.min(y0, y1)))
+      if (p.y === q.y && u.y === v.y && p.y === u.y) total += span(p.x, q.x, u.x, v.x)
+      else if (p.x === q.x && u.x === v.x && p.x === u.x) total += span(p.y, q.y, u.y, v.y)
+    }
+    return total
+  }
+  // Girvan & Newman's college football graph, 138 x 30 cards. A straight run on a port's line held it only in its
+  // stub's tile: a facing stub a cell away ran on along the same line, and two edges drew 160 px together, as overflow.
+  it('keeps a straight run on its port line through every tile it passes (Girvan-Newman football)', () => {
+    const nodes: LayoutNode[] = football.nodes.map(id => ({ id, x: 0, y: 0, width: 138, height: 30 }))
+    const edges: OrthogonalLayoutEdge[] = football.edges.map(([source, target]) => ({ source, target }))
+    const r = orthogonalLayout(nodes, edges)
+    expect(r.stats.fallbackRoutes).toBe(0)
+    let shared = 0
+    for (let i = 0; i < r.routes.length; i++) for (let j = i + 1; j < r.routes.length; j++) {
+      if (r.groups[i] !== undefined && r.groups[i] === r.groups[j]) continue
+      shared += overlapOf(r.routes[i], r.routes[j])
+    }
+    expect(shared).toBe(0)
+  }, 30_000)
+
+  // The DR spec's technology layer on 48 x 20 cards: technologyservice's top side holds more ends than it has lines,
+  // so two share one. Their stems run together up to the first turn, which was on any track of the channel (114 px
+  // together). It takes the free track nearest the card, or trades with one plain run for it (#587): here a bus holds
+  // the nearest, so the stem ends on the second.
+  it('turns stacked ends off their shared stem near the card (DR spec technology layer, 48 x 20)', () => {
+    const nodes: LayoutNode[] = technologyIntra.nodes.map(id => ({ id, x: 0, y: 0, width: 48, height: 20 }))
+    const edges: OrthogonalLayoutEdge[] = technologyIntra.edges.map(([source, target]) => ({ source, target }))
+    const r = orthogonalLayout(nodes, edges)
+    expect(r.stats.stackedEnds).toBeGreaterThan(0)
+    const key = (p: Point) => `${p.x},${p.y}`
+    // A route's two ends, each with the point where its stem turns.
+    const ends = (pl: Point[]) => [[pl[0], pl[1]], [pl[pl.length - 1], pl[pl.length - 2]]]
+    const stems: number[] = []
+    for (let i = 0; i < r.routes.length; i++) for (let j = i + 1; j < r.routes.length; j++) {
+      if (r.routes[i].length < 3 || r.routes[j].length < 3 || (r.groups[i] !== undefined && r.groups[i] === r.groups[j])) continue
+      for (const [p, ta] of ends(r.routes[i])) for (const [q, tb] of ends(r.routes[j])) {
+        // Stacked: one point on the card, leaving it along one line.
+        if (key(p) !== key(q) || (ta.x !== tb.x && ta.y !== tb.y)) continue
+        stems.push(Math.min(Math.abs(ta.x - p.x) + Math.abs(ta.y - p.y), Math.abs(tb.x - p.x) + Math.abs(tb.y - p.y)))
+      }
+    }
+    expect(stems.length).toBeGreaterThan(0)
+    // Clearance (10) and two lane pitches (16): the shared stem ends within the two tracks nearest the card.
+    for (const s of stems) expect(s).toBeLessThanOrEqual(10 + 2 * 16)
+  }, 30_000)
 })
