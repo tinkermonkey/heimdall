@@ -13,8 +13,8 @@ description: |-
 
   **Done when** no page map's root sits in the column of a joined node of another tree above it, storefront's Stage 2 drawing has no root-reads-as-child finding, and the Stage 1 bars, pinned bars and drag time hold.
 created: 2026-12-16T14:45:49.314Z
-modified: 2026-12-16T17:07:50.913Z
-status: staged
+modified: 2026-12-16T17:45:32.947Z
+status: committed
 baseSnapshot: v2:sha256:6ab7613a421b049a42e794f531569450489784123cad154b59508622ea171c34
 origin:
   kind: plan

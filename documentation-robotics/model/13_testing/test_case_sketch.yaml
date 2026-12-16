@@ -34240,3 +34240,23 @@ testing.testcasesketch.route-channels-hub-buses-and-overflow-routes-563-draws-ev
     created_at: 2026-12-13T22:22:29.103Z
     updated_at: 2026-12-15T22:05:31.609Z
     version: 1
+testing.testcasesketch.page-map-roots-stay-out-of-the-columns-of-joined-nodes-above-them:
+  id: e53a0d2a-912d-4c78-bcc9-26769a519a9a
+  path: testing.testcasesketch.page-map-roots-stay-out-of-the-columns-of-joined-nodes-above-them
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: Page map roots stay out of the columns of joined nodes above them
+  description: "Page maps whose root pages are joined by routes to pages of other trees (a tiers map and docs-app-pages), refined: every root below a node of another tree it is joined to is out of that node's column. Fails at the base, where tiers' settings root sits in a1's column."
+  attributes:
+    status: approved
+    implementationFormat: automated
+  source_reference:
+    provenance: manual
+    locations:
+      - file: src/utils/__tests__/orthogonalPageMap.test.ts
+        symbol: page map placement (#559) > keeps each root page clear of the other trees it is joined to through the refinement
+  metadata:
+    created_at: 2026-12-16T14:47:15.006Z
+    updated_at: 2026-12-16T17:07:42.157Z
+    version: 1
