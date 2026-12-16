@@ -44,6 +44,15 @@ describe('page map placement (#559)', () => {
     routes: [['a1', 'settings'], ['a2', 's1']],
   } satisfies Parameters<typeof build>[0]
   const tiers = build(tierSpec)
+  // docs-app-pages, from the layout loop's fixtures (#638, #641).
+  const docsApp = build({
+    pages: [['dashboard', null], ['analytics', 'dashboard'], ['reports', 'dashboard'], ['settings', null], ['profile', 'settings'], ['security', 'settings']],
+    views: [
+      ['metrics', 'dashboard'], ['charts', 'dashboard'], ['export', 'dashboard'], ['help', 'dashboard'], ['trends', 'analytics'], ['comparison', 'analytics'],
+      ['pdf', 'reports'], ['csv', 'reports'], ['account', 'settings'], ['preferences', 'settings'], ['help', 'settings'], ['twofa', 'profile'], ['sessions', 'profile'],
+    ],
+    routes: [['dashboard', 'settings'], ['metrics', 'settings'], ['charts', 'profile'], ['analytics', 'security'], ['trends', 'settings'], ['reports', 'profile'], ['settings', 'dashboard'], ['account', 'analytics']],
+  })
 
   it('puts each tree\'s pages on the rows of their depth in that tree, whatever the routes join', () => {
     const { positions } = new PageMapLayout({ refine: false }).layout(tiers.nodes, tiers.edges)
@@ -138,14 +147,6 @@ describe('page map placement (#559)', () => {
     // #638: a stress seed put a root straight under a page of another tree it routes to (storefront's
     // Storefront under Admin Dashboard), so the route read as a contains line. Austin's ruling: such a
     // root only has to leave that page's column. docs-app-pages is from the layout loop's fixtures.
-    const docsApp = build({
-      pages: [['dashboard', null], ['analytics', 'dashboard'], ['reports', 'dashboard'], ['settings', null], ['profile', 'settings'], ['security', 'settings']],
-      views: [
-        ['metrics', 'dashboard'], ['charts', 'dashboard'], ['export', 'dashboard'], ['help', 'dashboard'], ['trends', 'analytics'], ['comparison', 'analytics'],
-        ['pdf', 'reports'], ['csv', 'reports'], ['account', 'settings'], ['preferences', 'settings'], ['help', 'settings'], ['twofa', 'profile'], ['sessions', 'profile'],
-      ],
-      routes: [['dashboard', 'settings'], ['metrics', 'settings'], ['charts', 'profile'], ['analytics', 'security'], ['trends', 'settings'], ['reports', 'profile'], ['settings', 'dashboard'], ['account', 'analytics']],
-    })
     for (const [name, map] of [['tiers', tiers], ['docs-app', docsApp]] as const) {
       const nodes = map.nodes.filter((nd, i, all) => all.findIndex(o => o.id === nd.id) === i)
       const { positions } = new PageMapLayout().layout(nodes, map.edges)
@@ -165,6 +166,27 @@ describe('page map placement (#559)', () => {
         }
       }
       expect(joined, name).toBeGreaterThan(0)
+    }
+  })
+
+  it('lifts a root out of the rows of a tree joined to it above, level with the joined node', () => {
+    // #641: out of the joined node's column, docs-app's Dashboard still sat one row under Settings, inside
+    // Settings' tree, and read as one of its children. After the moves such a root goes up level with it.
+    for (const [name, map] of [['tiers', tiers], ['docs-app', docsApp]] as const) {
+      const nodes = map.nodes.filter((nd, i, all) => all.findIndex(o => o.id === nd.id) === i)
+      const { positions } = new PageMapLayout().layout(nodes, map.edges)
+      const parent = new Map<string, string>()
+      for (const e of map.edges) if (e.label === 'contains' && !parent.has(e.target)) parent.set(e.target, e.source)
+      const page = new Set(nodes.filter(nd => nd.page).map(nd => nd.id))
+      const rootOf = (id: string): string => (parent.has(id) ? rootOf(parent.get(id)!) : id)
+      const at = (id: string) => positions.get(id)!
+      for (const e of map.edges) {
+        for (const [r, u] of [[e.source, e.target], [e.target, e.source]]) {
+          if (!page.has(r) || parent.has(r) || rootOf(u) === r || at(r).y <= at(u).y) continue
+          const lowest = Math.max(...nodes.filter(nd => rootOf(nd.id) === rootOf(u)).map(nd => at(nd.id).y))
+          expect(at(r).y, `${name}: ${r} below ${u}, inside ${rootOf(u)}'s rows`).toBeGreaterThan(lowest)
+        }
+      }
     }
   })
 

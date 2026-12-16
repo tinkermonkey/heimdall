@@ -2276,6 +2276,12 @@
   layer: application
   targetLayer: motivation
   category: structural
+- source: application.applicationfunction.orthogonal-placement-refinement
+  target: motivation.requirement.page-map-roots-stay-out-of-the-rows-of-trees-joined-above-them
+  predicate: satisfies
+  layer: application
+  targetLayer: motivation
+  category: structural
 - source: application.applicationfunction.orthogonal-placement-stage
   target: application.applicationfunction.orthogonal-placement-refinement
   predicate: depends-on
@@ -3493,6 +3499,11 @@
   layer: motivation
   category: structural
 - source: motivation.requirement.page-map-roots-never-sit-straight-under-another-trees-node
+  target: motivation.goal.readable-layout-for-structurally-complex-graphs
+  predicate: realizes
+  layer: motivation
+  category: structural
+- source: motivation.requirement.page-map-roots-stay-out-of-the-rows-of-trees-joined-above-them
   target: motivation.goal.readable-layout-for-structurally-complex-graphs
   predicate: realizes
   layer: motivation
@@ -10935,6 +10946,18 @@
   layer: testing
   targetLayer: application
   category: structural
+- source: testing.testcasesketch.page-map-roots-joined-to-a-tree-above-them-sit-level-with-it-not-inside-its-rows
+  target: motivation.requirement.page-map-roots-stay-out-of-the-rows-of-trees-joined-above-them
+  predicate: satisfies
+  layer: testing
+  targetLayer: motivation
+  category: structural
+- source: testing.testcasesketch.page-map-roots-joined-to-a-tree-above-them-sit-level-with-it-not-inside-its-rows
+  target: application.applicationfunction.orthogonal-placement-refinement
+  predicate: tests
+  layer: testing
+  targetLayer: application
+  category: structural
 - source: testing.testcasesketch.page-map-roots-stay-out-of-the-columns-of-joined-nodes-above-them
   target: motivation.requirement.page-map-roots-never-sit-straight-under-another-trees-node
   predicate: satisfies
@@ -11915,6 +11938,18 @@
   category: structural
 - source: testing.testcasesketch.tween-math-interpolate-values-moves-only-the-keys-in-to
   target: application.applicationfunction.tweened-animation
+  predicate: tests
+  layer: testing
+  targetLayer: application
+  category: structural
+- source: testing.testcasesketch.two-u-leads-to-one-node-in-one-gap-nest-instead-of-crossing
+  target: motivation.requirement.orthogonal-edge-ends-follow-one-port-rule
+  predicate: satisfies
+  layer: testing
+  targetLayer: motivation
+  category: structural
+- source: testing.testcasesketch.two-u-leads-to-one-node-in-one-gap-nest-instead-of-crossing
+  target: application.applicationfunction.orthogonal-port-plan
   predicate: tests
   layer: testing
   targetLayer: application
@@ -21711,6 +21746,11 @@
   category: structural
 - source: testing.testcoveragetarget.orthogonal-port-plan
   target: testing.testcasesketch.plan-ports-587-sides-takes-the-other-l-when-rule-bs-would-cross-a-planned-leg-and-it-would-not-rule-518d2ad0
+  predicate: composes
+  layer: testing
+  category: structural
+- source: testing.testcoveragetarget.orthogonal-port-plan
+  target: testing.testcasesketch.two-u-leads-to-one-node-in-one-gap-nest-instead-of-crossing
   predicate: composes
   layer: testing
   category: structural

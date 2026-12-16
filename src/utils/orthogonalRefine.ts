@@ -46,9 +46,11 @@ export interface RefineInput {
    * (root, other) pairs: a page map's root page and a node of another page tree that an edge joins it to
    * (#638). The root sits at or above that node, or out of its column. So the edge never comes straight
    * down into the root along the other tree's line, where the root would read as that node's child.
+   * After the moves, a root still below such a node and inside its tree's rows is lifted level with it
+   * (#641), so it does not read as one of that tree's children either.
    */
   rootLinks?: Array<[number, number]>
-  /** Each node's page tree (its root's local index), for `rootLinks`' repair (separateRoots). */
+  /** Each node's page tree (its root's local index), for `rootLinks`' repairs (separateRoots, the rows rule). */
   tree?: Int32Array
   /** Cell pitch (base), px. */
   cw: number
@@ -298,6 +300,10 @@ export function refineGrid(inp: RefineInput, workLimit = WORK_LIMIT): { moves: n
     }
     if (!improved) break
   }
+  // A root the moves left below a node of another tree joined to it, inside that tree's rows, goes up level
+  // with it (#641). Done after the moves, not as a rule they keep: kept through the moves, it boxed the
+  // search in and the routed drawings crossed past their bars (docs-app 3 to 5, test-page 3 to 5).
+  liftRoots(inp, true)
   // Compact: drop empty rows and columns (order kept, so every proxy route keeps its shape).
   const usedC = [...new Set(Array.from(col))].sort((a, b) => a - b)
   const usedR = [...new Set(Array.from(row))].sort((a, b) => a - b)
@@ -438,15 +444,19 @@ export function stressSeed(inp: RefineInput, occupancy = OCCUPANCY): boolean {
 
 /**
  * The `rootLinks` rule as a check of the pairs a moved node takes part in (as root or as joined node);
- * `pair` checks one pair. Compaction keeps the order of rows and columns, so it keeps the rule too.
+ * `pair` checks one pair. With `rows` (#641), a root below the joined node must also be below every node
+ * of that node's tree (`tree`), not inside its rows. Compaction keeps the order of rows and columns, so it
+ * keeps either rule.
  */
-function rootLinkCheck(inp: RefineInput): ((i: number) => boolean) & { pair: (pr: [number, number]) => boolean } {
+function rootLinkCheck(inp: RefineInput, rows = false): ((i: number) => boolean) & { pair: (pr: [number, number]) => boolean } {
   const pairs = inp.rootLinks
   if (!pairs?.length) return Object.assign(() => true, { pair: () => true })
   const { n, col, row } = inp
+  const tree = rows ? inp.tree : undefined
   const byNode: Array<Array<[number, number]>> = Array.from({ length: n }, () => [])
   for (const pr of pairs) { byNode[pr[0]].push(pr); byNode[pr[1]].push(pr) }
-  const ok = ([r, u]: [number, number]) => row[r] <= row[u] || col[r] !== col[u]
+  const lowest = (t: number) => { let m = -Infinity; for (let i = 0; i < n; i++) if (tree![i] === t) m = Math.max(m, row[i]); return m }
+  const ok = ([r, u]: [number, number]) => row[r] <= row[u] || (col[r] !== col[u] && (!tree || tree[u] < 0 || row[r] > lowest(tree[u])))
   return Object.assign((i: number) => {
     for (const pr of byNode[i]) if (!ok(pr)) return false
     return true
@@ -486,13 +496,13 @@ export function sideRoots(inp: RefineInput): void {
 }
 
 /**
- * Lifts each root that breaks the `rootLinks` rule onto the highest row among the nodes joined to it, in
- * the free cell nearest its column; a shared view held beside it (`beside`) moves with it. A root has no
- * structural parent, and lifting it only widens the gap to its children. Rows only decrease, so it settles
- * (two roots joined to each other end on one row).
+ * Lifts each root that breaks the `rootLinks` rule (with `rows`, the rows rule too, #641) onto the highest
+ * row among the nodes joined to it, in the free cell nearest its column; a shared view held beside it
+ * (`beside`) moves with it. A root has no structural parent, and lifting it only widens the gap to its
+ * children. Rows only decrease, so it settles (two roots joined to each other end on one row).
  */
-export function liftRoots(inp: RefineInput): void {
-  moveRoots(inp, (r, pairs, row) => { let t = row[r]; for (const [a, u] of pairs) if (a === r) t = Math.min(t, row[u]); return t }, () => new Set())
+export function liftRoots(inp: RefineInput, rows = false): void {
+  moveRoots(inp, (r, pairs, row) => { let t = row[r]; for (const [a, u] of pairs) if (a === r) t = Math.min(t, row[u]); return t }, () => new Set(), rows)
 }
 
 /** sideRoots and liftRoots: each root that breaks the rule goes to the free cell on its target row nearest its column, outside the banned columns. */
@@ -500,11 +510,12 @@ function moveRoots(
   inp: RefineInput,
   targetRow: (r: number, pairs: Array<[number, number]>, row: Int32Array) => number,
   banned: (r: number, pairs: Array<[number, number]>, col: Int32Array, row: Int32Array) => Set<number>,
+  rows = false,
 ): void {
   const pairs = inp.rootLinks
   if (!pairs?.length) return
   const { n, col, row } = inp
-  const check = rootLinkCheck(inp)
+  const check = rootLinkCheck(inp, rows)
   const OFF = 1 << 12
   const key = (c: number, r: number) => (c + OFF) * (OFF * 2) + (r + OFF)
   const occ = new Set<number>()

@@ -526,7 +526,27 @@ export function planPorts(input: PortPlanInput): PortPlan {
       const ext = ends.length > 1 ? ((ends.length - 1) * BAND_GAP) / 2 : 0
       return { ends, at, sign, dist, edge, turned: leads.some(l => l.turned), ext }
     }
+    // Two U leads to one node in one gap tie on sign and dist. Ordered by `at` both ways (#641: test-page's
+    // Dashboard and Settings, joined both ways over Help & Support), their spans interleave and must cross;
+    // the one whose port at the other node is farther along goes outside at both ends, so the Us nest.
+    // The plan's tie-break only: the channel router's re-deal sorts by `comparePortLeads` alone, reading each
+    // turn from the drawn paths, where nested Us no longer tie.
+    // Done after the sort, each such group dealt farthest first into the slots it already holds: an override
+    // inside the comparator would not be transitive with a third lead tied between them.
+    const uTo = (u: Unit) => (u.ends.every(e => shape[e.edge] === 'U' && e.other === u.ends[0].other) ? u.ends[0].other : -1)
     units.sort(comparePortLeads)
+    const tied = new Map<string, number[]>()
+    units.forEach((u, i) => {
+      const to = uTo(u)
+      if (u.sign === 0 || to < 0) return
+      const key = `${u.sign}|${u.dist}|${to}`
+      tied.set(key, [...(tied.get(key) ?? []), i])
+    })
+    for (const slots of tied.values()) {
+      if (slots.length < 2) continue
+      const dealt = slots.map(i => units[i]).sort((a, b) => b.at - a.at)
+      slots.forEach((i, k) => { units[i] = dealt[k] })
+    }
     return units
   }
   const halfOf = (k: number) => (k % 4 === 1 || k % 4 === 3 ? boxes[Math.floor(k / 4)].hw : boxes[Math.floor(k / 4)].hh)

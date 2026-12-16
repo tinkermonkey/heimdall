@@ -34260,3 +34260,43 @@ testing.testcasesketch.page-map-roots-stay-out-of-the-columns-of-joined-nodes-ab
     created_at: 2026-12-16T14:47:15.006Z
     updated_at: 2026-12-16T17:07:42.157Z
     version: 1
+testing.testcasesketch.page-map-roots-joined-to-a-tree-above-them-sit-level-with-it-not-inside-its-rows:
+  id: 7c70b81d-32d1-443b-915a-dab20d19ee9e
+  path: testing.testcasesketch.page-map-roots-joined-to-a-tree-above-them-sit-level-with-it-not-inside-its-rows
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: Page map roots joined to a tree above them sit level with it, not inside its rows
+  description: "A two-tree page map whose second root is joined to the first root: after refineGrid the second root is not below the first root while inside the first tree's rows (orthogonalPageMap.test.ts)."
+  attributes:
+    status: automated
+    implementationFormat: automated
+  source_reference:
+    provenance: manual
+    locations:
+      - file: src/utils/__tests__/orthogonalPageMap.test.ts
+        symbol: page map placement (#559) > lifts a root out of the rows of a tree joined to it above, level with the joined node
+  metadata:
+    created_at: 2026-12-16T18:42:27.249Z
+    updated_at: 2026-12-16T18:42:27.249Z
+    version: 1
+testing.testcasesketch.two-u-leads-to-one-node-in-one-gap-nest-instead-of-crossing:
+  id: 39fba015-e774-47bb-8d1b-8199526dd7d1
+  path: testing.testcasesketch.two-u-leads-to-one-node-in-one-gap-nest-instead-of-crossing
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: Two U leads to one node in one gap nest instead of crossing
+  description: "Two nodes on one row with a node between them, joined both ways: both edges leave by U over the row, and at each end the lead whose port at the other node is farther along goes outside, so the Us nest and do not cross (#641)."
+  attributes:
+    status: automated
+    implementationFormat: automated
+  source_reference:
+    provenance: manual
+    locations:
+      - file: src/utils/__tests__/orthogonalPorts.test.ts
+        symbol: planPorts (#587) sides > nests two Us to one node in one gap instead of crossing them (#641)
+  metadata:
+    created_at: 2026-12-16T18:42:27.249Z
+    updated_at: 2026-12-16T18:42:27.249Z
+    version: 1

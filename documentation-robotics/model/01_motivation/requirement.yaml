@@ -463,11 +463,26 @@ motivation.requirement.page-map-roots-never-sit-straight-under-another-trees-nod
   type: requirement
   layer_id: motivation
   name: Page Map Roots Never Sit Straight Under Another Tree's Node
-  description: 'In an orthogonal page map, a page tree''s root page never sits straight under a node of another page tree it is joined to, where the edge would run down that node''s line like a contains edge and the root would read as its child (heimdall #638). A root joined by an edge to such a node sits at or above that node''s row, or out of its column (Austin''s ruling on #638: "(b) Column-only"). A root can still sit inside another tree''s rows out of the joined node''s column; that case is #641. Roots are not forced onto the top row: the shelves of the page-map placement are unchanged.'
+  description: 'In an orthogonal page map, a page tree''s root page never sits straight under a node of another page tree it is joined to, where the edge would run down that node''s line like a contains edge and the root would read as its child (heimdall #638). A root joined by an edge to such a node sits at or above that node''s row, or out of its column (Austin''s ruling on #638: "(b) Column-only"). A root out of the joined node''s column but inside that tree''s rows is lifted after the refinement (#641, page-map-roots-stay-out-of-the-rows-of-trees-joined-above-them). Roots are not forced onto the top row: the shelves of the page-map placement are unchanged.'
   attributes:
     priority: high
     requirementType: quality
   metadata:
     created_at: 2026-12-16T14:47:10.172Z
     updated_at: 2026-12-16T17:07:41.913Z
+    version: 1
+motivation.requirement.page-map-roots-stay-out-of-the-rows-of-trees-joined-above-them:
+  id: 7b600654-835d-48fc-89f7-834b1d28383d
+  path: motivation.requirement.page-map-roots-stay-out-of-the-rows-of-trees-joined-above-them
+  spec_node_id: motivation.requirement
+  type: requirement
+  layer_id: motivation
+  name: Page Map Roots Stay Out Of The Rows Of Trees Joined Above Them
+  description: 'In an orthogonal page map, a page tree''s root page joined to a node of another page tree above it does not sit inside that tree''s rows, where it reads as one of that tree''s children even out of the joined node''s column (heimdall #641: docs-app''s and heimdall-test-page''s Dashboard one row under Settings). After the refinement''s moves, such a root is lifted level with the highest node joined to it. The moves themselves keep only the column rule (Austin''s #638 ruling, "(b) Column-only"); roots are not forced onto the top row.'
+  attributes:
+    priority: high
+    requirementType: quality
+  metadata:
+    created_at: 2026-12-16T18:42:27.249Z
+    updated_at: 2026-12-16T18:42:27.249Z
     version: 1
