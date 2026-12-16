@@ -529,6 +529,8 @@ export function planPorts(input: PortPlanInput): PortPlan {
     // Two U leads to one node in one gap tie on sign and dist. Ordered by `at` both ways (#641: test-page's
     // Dashboard and Settings, joined both ways over Help & Support), their spans interleave and must cross;
     // the one whose port at the other node is farther along goes outside at both ends, so the Us nest.
+    // The plan's tie-break only: the channel router's re-deal sorts by `comparePortLeads` alone, reading each
+    // turn from the drawn paths, where nested Us no longer tie.
     const uTo = (u: Unit) => (u.ends.every(e => shape[e.edge] === 'U' && e.other === u.ends[0].other) ? u.ends[0].other : -1)
     units.sort((a, b) => {
       if (a.sign !== 0 && a.sign === b.sign && a.dist === b.dist && a.at !== b.at && uTo(a) >= 0 && uTo(a) === uTo(b)) return b.at - a.at
