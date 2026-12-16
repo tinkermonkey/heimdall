@@ -165,3 +165,10 @@
   font-size: 13px;
   color: rgb(var(--canvas-fg-3));
 }
+
+/* 16px on touch screens, so iOS Safari doesn't zoom in on focus (#645; see inputs.css). */
+@media (pointer: coarse) {
+  .filter-dropdown__search-input {
+    font-size: 16px;
+  }
+}

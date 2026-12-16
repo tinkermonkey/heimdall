@@ -6,6 +6,14 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.24.2]
+
+A patch release cut from 0.24.1 on its own, so a page built on Heimdall keeps to a phone's width without waiting for 0.25.0. Desktop is unchanged.
+
+### Fixed
+
+- **A page keeps to the screen's width on a phone (#645).** Text fields were 12 to 14px, and iOS Safari zooms in on a focused field under 16px and doesn't zoom back out, so after a tap the page stayed about 14% wider than the screen. On touch screens (`pointer: coarse`) `TextInput`, `TextArea`, `NumberInput` (mono variants included), the key-value editor's fields, `EntityPicker`, `ChatComposer`, the `Topbar`, `FilterBar` and `FilterDropdown` search fields and the `CommandPalette` input are now 16px; with a mouse they keep their sizes. The `Statusbar`'s `left` and `right` slots never shrank, so on a phone the right slot ran past the screen's edge; in mobile mode both now shrink, `left` first, with an ellipsis. Desktop is unchanged.
+
 ## [0.24.1]
 
 A patch release cut on its own so Context Studio can pin it: `FilterDropdown` gets opt-in type-to-filter search, and `FilterBar` names its search input. Both are additive; nothing changes for a caller that does not use them.

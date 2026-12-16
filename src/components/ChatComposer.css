@@ -219,3 +219,10 @@
 .chat-composer--disabled .chat-composer__hint {
   opacity: 0.5;
 }
+
+/* 16px on touch screens, so iOS Safari doesn't zoom in on focus (#645; see inputs.css). */
+@media (pointer: coarse) {
+  .chat-composer__input {
+    font-size: 16px;
+  }
+}

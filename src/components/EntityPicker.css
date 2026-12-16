@@ -79,3 +79,10 @@
   cursor: not-allowed;
   pointer-events: auto;
 }
+
+/* 16px on touch screens, so iOS Safari doesn't zoom in on focus (#645; see inputs.css). */
+@media (pointer: coarse) {
+  .entity-picker__input {
+    font-size: 16px;
+  }
+}
