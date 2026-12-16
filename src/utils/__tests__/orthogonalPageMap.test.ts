@@ -135,9 +135,9 @@ describe('page map placement (#559)', () => {
   })
 
   it('keeps each root page clear of the other trees it is joined to through the refinement', () => {
-    // #638: a stress seed put a root one row under a page of another tree it routes to (storefront's
-    // Storefront under Admin Dashboard, docs-app's Dashboard under Settings), so the route read as a
-    // contains line. This is docs-app-pages from the layout loop's fixtures.
+    // #638: a stress seed put a root straight under a page of another tree it routes to (storefront's
+    // Storefront under Admin Dashboard), so the route read as a contains line. Austin's ruling: such a
+    // root only has to leave that page's column. docs-app-pages is from the layout loop's fixtures.
     const docsApp = build({
       pages: [['dashboard', null], ['analytics', 'dashboard'], ['reports', 'dashboard'], ['settings', null], ['profile', 'settings'], ['security', 'settings']],
       views: [
@@ -154,19 +154,14 @@ describe('page map placement (#559)', () => {
       const page = new Set(nodes.filter(nd => nd.page).map(nd => nd.id))
       const rootOf = (id: string): string => (parent.has(id) ? rootOf(parent.get(id)!) : id)
       const at = (id: string) => positions.get(id)!
-      const rows = [...new Set([...positions.values()].map(p => p.y))].sort((p, q) => p - q)
-      const pitch = Math.min(...rows.slice(1).map((y, i) => y - rows[i]))
       let joined = 0
       for (const e of map.edges) {
         for (const [r, u] of [[e.source, e.target], [e.target, e.source]]) {
           if (!page.has(r) || parent.has(r) || rootOf(u) === r) continue
           joined++
           if (at(r).y <= at(u).y) continue
-          // Below u: only below u's whole tree, an empty row between, and not in u's column.
-          expect(page.has(rootOf(u)), `${name}: ${r} below ${u}, which is in no page tree`).toBe(true)
-          const lowest = Math.max(...[...positions.keys()].filter(id => rootOf(id) === rootOf(u)).map(id => at(id).y))
-          expect(at(r).y - lowest, `${name}: ${r} inside ${rootOf(u)}'s rows`).toBeGreaterThanOrEqual(2 * pitch)
-          expect(at(r).x, `${name}: ${r} in ${u}'s column`).not.toBe(at(u).x)
+          // Below u: never in u's column, where the route would run down u's line like a contains edge.
+          expect(at(r).x, `${name}: ${r} below ${u}, in its column`).not.toBe(at(u).x)
         }
       }
       expect(joined, name).toBeGreaterThan(0)
