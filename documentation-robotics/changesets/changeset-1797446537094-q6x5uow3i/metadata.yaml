@@ -10,7 +10,8 @@ description: |-
 
   **Done when:** neither map draws a root inside another tree's rows, crossings stay within their bars (3), and no page map gets worse against a bar it meets now (measured once on base and head).
 created: 2026-12-16T18:42:17.108Z
-status: staged
+modified: 2026-12-16T19:37:28.889Z
+status: committed
 baseSnapshot: v2:sha256:2b8db19cfbb65ae007358a6a5cd8ca069b8348ef9aa49c78bd94f416a6087b9a
 origin:
   kind: plan
