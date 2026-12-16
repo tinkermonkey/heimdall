@@ -1,0 +1,21 @@
+id: changeset-1797432349299-mmzrvp9yv
+name: page-map-roots-clear-638
+description: |-
+  A page tree's root page in an orthogonal page map never sits straight under a node of another tree it is joined to, where the route would read as a contains line and the root as that node's child (heimdall #638; storefront's Storefront under Admin Dashboard). Austin's ruling: "(b) Column-only". A root below such a node only has to leave its column.
+
+  **In scope:**
+  - `motivation.requirement.page-map-roots-never-sit-straight-under-another-trees-node`
+  - `application.applicationfunction.orthogonal-placement-refinement` (`rootLinks`, `keepRootsClear`, `sideRoots`, `liftRoots`, `separateRoots`)
+  - `application.applicationfunction.orthogonal-placement-stage`
+  - `testing.testcasesketch.page-map-roots-stay-out-of-the-columns-of-joined-nodes-above-them`
+
+  **Out of scope:** a root out of the joined node's column but still inside the other tree's rows, as in docs-app. That is #641.
+
+  **Done when** no page map's root sits in the column of a joined node of another tree above it, storefront's Stage 2 drawing has no root-reads-as-child finding, and the Stage 1 bars, pinned bars and drag time hold.
+created: 2026-12-16T14:45:49.314Z
+modified: 2026-12-16T17:45:32.947Z
+status: committed
+baseSnapshot: v2:sha256:6ab7613a421b049a42e794f531569450489784123cad154b59508622ea171c34
+origin:
+  kind: plan
+purpose: plan

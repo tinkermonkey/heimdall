@@ -1,0 +1,14 @@
+id: changeset-1797443104468-buwnsubnr
+name: page-map-roots-clear-638-as-built
+description: "As-built verification record of #638 (page-map roots keep out of joined nodes' columns), for the plan page-map-roots-clear-638."
+created: 2026-12-16T17:45:04.482Z
+modified: 2026-12-16T17:45:33.692Z
+status: recorded
+baseSnapshot: v2:sha256:6ab7613a421b049a42e794f531569450489784123cad154b59508622ea171c34
+origin:
+  kind: extract
+purpose: verification
+verifies: changeset-1797432349299-mmzrvp9yv
+scope:
+  since: origin/main
+  codeCommit: 8fa5ac4d4f3d2119a6e3701a6e8af7e67edc690f

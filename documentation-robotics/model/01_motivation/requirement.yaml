@@ -456,3 +456,18 @@ motivation.requirement.orthogonal-page-maps-meet-the-survey-bars:
     created_at: 2026-12-15T16:42:40.306Z
     updated_at: 2026-12-15T16:42:40.306Z
     version: 1
+motivation.requirement.page-map-roots-never-sit-straight-under-another-trees-node:
+  id: 7653ed6d-b3fd-42a8-9efd-ac1d51ac7a2f
+  path: motivation.requirement.page-map-roots-never-sit-straight-under-another-trees-node
+  spec_node_id: motivation.requirement
+  type: requirement
+  layer_id: motivation
+  name: Page Map Roots Never Sit Straight Under Another Tree's Node
+  description: 'In an orthogonal page map, a page tree''s root page never sits straight under a node of another page tree it is joined to, where the edge would run down that node''s line like a contains edge and the root would read as its child (heimdall #638). A root joined by an edge to such a node sits at or above that node''s row, or out of its column (Austin''s ruling on #638: "(b) Column-only"). A root can still sit inside another tree''s rows out of the joined node''s column; that case is #641. Roots are not forced onto the top row: the shelves of the page-map placement are unchanged.'
+  attributes:
+    priority: high
+    requirementType: quality
+  metadata:
+    created_at: 2026-12-16T14:47:10.172Z
+    updated_at: 2026-12-16T17:07:41.913Z
+    version: 1

@@ -134,6 +134,40 @@ describe('page map placement (#559)', () => {
     for (const [id, p] of positions) if (id !== 'drawer' && id !== 'list' && p.y === at('list').y) expect(p.x < at('list').x || p.x > at('drawer').x, id).toBe(true)
   })
 
+  it('keeps each root page clear of the other trees it is joined to through the refinement', () => {
+    // #638: a stress seed put a root straight under a page of another tree it routes to (storefront's
+    // Storefront under Admin Dashboard), so the route read as a contains line. Austin's ruling: such a
+    // root only has to leave that page's column. docs-app-pages is from the layout loop's fixtures.
+    const docsApp = build({
+      pages: [['dashboard', null], ['analytics', 'dashboard'], ['reports', 'dashboard'], ['settings', null], ['profile', 'settings'], ['security', 'settings']],
+      views: [
+        ['metrics', 'dashboard'], ['charts', 'dashboard'], ['export', 'dashboard'], ['help', 'dashboard'], ['trends', 'analytics'], ['comparison', 'analytics'],
+        ['pdf', 'reports'], ['csv', 'reports'], ['account', 'settings'], ['preferences', 'settings'], ['help', 'settings'], ['twofa', 'profile'], ['sessions', 'profile'],
+      ],
+      routes: [['dashboard', 'settings'], ['metrics', 'settings'], ['charts', 'profile'], ['analytics', 'security'], ['trends', 'settings'], ['reports', 'profile'], ['settings', 'dashboard'], ['account', 'analytics']],
+    })
+    for (const [name, map] of [['tiers', tiers], ['docs-app', docsApp]] as const) {
+      const nodes = map.nodes.filter((nd, i, all) => all.findIndex(o => o.id === nd.id) === i)
+      const { positions } = new PageMapLayout().layout(nodes, map.edges)
+      const parent = new Map<string, string>()
+      for (const e of map.edges) if (e.label === 'contains' && !parent.has(e.target)) parent.set(e.target, e.source)
+      const page = new Set(nodes.filter(nd => nd.page).map(nd => nd.id))
+      const rootOf = (id: string): string => (parent.has(id) ? rootOf(parent.get(id)!) : id)
+      const at = (id: string) => positions.get(id)!
+      let joined = 0
+      for (const e of map.edges) {
+        for (const [r, u] of [[e.source, e.target], [e.target, e.source]]) {
+          if (!page.has(r) || parent.has(r) || rootOf(u) === r) continue
+          joined++
+          if (at(r).y <= at(u).y) continue
+          // Below u: never in u's column, where the route would run down u's line like a contains edge.
+          expect(at(r).x, `${name}: ${r} below ${u}, in its column`).not.toBe(at(u).x)
+        }
+      }
+      expect(joined, name).toBeGreaterThan(0)
+    }
+  })
+
   it('leaves a graph whose nodes are all pages to the general placement', () => {
     const tree = build({ pages: [['r', null], ['p', 'r'], ['q', 'r'], ['s', 'q']], views: [], routes: [['p', 's']] })
     const pageMap = new PageMapLayout().layout(tree.nodes, tree.edges)

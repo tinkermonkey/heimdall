@@ -1,0 +1,26 @@
+{
+  "version": 1,
+  "changesetId": "changeset-1797443104468-buwnsubnr",
+  "changesetName": "page-map-roots-clear-638-as-built",
+  "gitHead": "8fa5ac4d4f3d2119a6e3701a6e8af7e67edc690f",
+  "since": "origin/main",
+  "layers": null,
+  "writtenAt": "2026-12-16T17:45:05.017Z",
+  "staged": [
+    {
+      "id": "testing.testcasesketch.page-map-placement-559-keeps-each-root-page-clear-of-the-other-trees-it-is-joined-to-through-the-f12b5469",
+      "file": "src/utils/__tests__/orthogonalPageMap.test.ts",
+      "symbol": "page map placement (#559) > keeps each root page clear of the other trees it is joined to through the refinement",
+      "name": "page map placement (#559) > keeps each root page clear of the other trees it is joined to through the refinement",
+      "origin": {
+        "by": "agent"
+      }
+    }
+  ],
+  "updated": [],
+  "candidateDeletes": [],
+  "suggestedLinks": [
+    "application.applicationfunction.orthogonal-placement-stage::accesses::data-model.schemadefinition.layout-node"
+  ],
+  "suggestedDeletes": []
+}

@@ -1,6 +1,6 @@
 import type { LayoutNode } from './graphLayout'
 import type { buildStructuralForest } from './graphHierarchy'
-import { refineGrid, stressSeed, WORK_LIMIT } from './orthogonalRefine'
+import { keepRootsClear, refineGrid, stressSeed, WORK_LIMIT } from './orthogonalRefine'
 
 /**
  * Orthogonal layout's cold placement (#630, moved out of orthogonalLayout.ts with identical output): each connected
@@ -35,7 +35,7 @@ export function placeComponents(
   n: number, adj: number[][], gap: number, sweeps: number,
   forest: Forest | null, index: Map<string, number>, pageOf: (i: number) => boolean, nodes: readonly LayoutNode[],
   viewWrap: number, refine: { cw: number; ch: number; pairCount: Map<string, number> } | null, pageMap = false, cellRatio = 1,
-  beside: ReadonlyMap<number, number> = new Map(),
+  beside: ReadonlyMap<number, number> = new Map(), rootLinks: ReadonlyArray<[number, number]> = [], treeOf: ReadonlyMap<number, number> = new Map(),
 ): { placements: Placement[]; refineVariants: (() => Placement[]) | null; components: number; isolates: number; used: { work: number } } {
   const compOf = new Int32Array(n).fill(-1)
   const comps: number[][] = []
@@ -113,7 +113,7 @@ export function placeComponents(
     connected.forEach((m, k) => {
       if (!refinable[k]) { for (let j = 0; j < kinds; j++) variant[j].push(null); return }
       const share = budget.left / todo--
-      const r = refineComponent(m, adj, layered[k], forest, index, nodes, refine.cw, refine.ch, refine.pairCount, budget, share, beside)
+      const r = refineComponent(m, adj, layered[k], forest, index, nodes, refine.cw, refine.ch, refine.pairCount, budget, share, beside, rootLinks, treeOf)
       for (let j = 0; j < kinds; j++) { variant[j].push(r.variants[j]); proxy[j] += r.variants[j]?.score ?? r.base }
     })
     used.work = REFINE_BUDGET - budget.left
@@ -141,6 +141,7 @@ function refineComponent(
   m: number[], adj: number[][], local: { col: Map<number, number>; row: Map<number, number> },
   forest: Forest | null, index: Map<string, number>, nodes: readonly LayoutNode[], cw: number, ch: number,
   pairCount: Map<string, number>, budget: { left: number }, share: number, beside: ReadonlyMap<number, number> = new Map(),
+  rootLinks: ReadonlyArray<[number, number]> = [], treeOf: ReadonlyMap<number, number> = new Map(),
 ): { base: number; variants: Array<{ col: Map<number, number>; row: Map<number, number>; score: number } | null> } {
   const at = new Map(m.map((g, k) => [g, k]))
   const edges: Array<[number, number]> = []
@@ -152,13 +153,19 @@ function refineComponent(
     if (pi !== undefined && at.has(pi)) structural.push([at.get(pi)!, at.get(g)!])
   }
   const weight = edges.map(([a, b]) => pairCount.get(m[a] < m[b] ? `${m[a]}|${m[b]}` : `${m[b]}|${m[a]}`) ?? 1)
+  const links = rootLinks.flatMap(([r, u]): Array<[number, number]> => (at.has(r) && at.has(u) ? [[at.get(r)!, at.get(u)!]] : []))
+  const tree = Int32Array.from(m.map(g => { const t = treeOf.get(g); return t !== undefined && at.has(t) ? at.get(t)! : -1 }))
   const toMaps = (col: Int32Array, row: Int32Array) => ({ col: new Map(m.map((g, k) => [g, col[k]])), row: new Map(m.map((g, k) => [g, row[k]])) })
-  const fresh = () => ({ n: m.length, edges, weight, width: m.map(g => nodes[g].width), height: m.map(g => nodes[g].height), col: Int32Array.from(m.map(g => local.col.get(g)!)), row: Int32Array.from(m.map(g => local.row.get(g)!)), structural, cw, ch, beside: Int32Array.from(m.map(g => { const p = beside.get(g); return p !== undefined && at.has(p) ? at.get(p)! : -1 })) })
+  const fresh = () => ({ n: m.length, edges, weight, width: m.map(g => nodes[g].width), height: m.map(g => nodes[g].height), col: Int32Array.from(m.map(g => local.col.get(g)!)), row: Int32Array.from(m.map(g => local.row.get(g)!)), structural, cw, ch, beside: Int32Array.from(m.map(g => { const p = beside.get(g); return p !== undefined && at.has(p) ? at.get(p)! : -1 })), rootLinks: links, tree })
   // The layered cells' own proxy score (no moves): a variant that does not beat it is not routed.
   const base = refineGrid(fresh(), 0).score
   // Successive halving: every start (the layered cells, each stress seed) gets an eighth of the
   // share, then the one with the best proxy score continues with what is left of it.
-  const starts: Array<ReturnType<typeof fresh> | null> = [fresh()]
+  // Every start keeps a page map's root pages out from straight under the nodes of other trees joined to them (#638, RefineInput.rootLinks):
+  // the layered cells are repaired here where they break that, and each stress seed repairs its own.
+  const layeredStart = fresh()
+  keepRootsClear(layeredStart)
+  const starts: Array<ReturnType<typeof fresh> | null> = [layeredStart]
   for (const occupancy of STRESS_OCCUPANCIES) { const b = fresh(); starts.push(stressSeed(b, occupancy) ? b : null) }
   const end = budget.left - share
   const score: number[] = starts.map(() => Infinity)
