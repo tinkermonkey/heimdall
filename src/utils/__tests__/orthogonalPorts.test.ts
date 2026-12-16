@@ -67,6 +67,10 @@ describe('planPorts (#587) sides', () => {
     const [a, b] = [span(0), span(1)]
     const nested = (a[0] < b[0] && b[1] < a[1]) || (b[0] < a[0] && a[1] < b[1])
     expect(nested, `spans ${a} and ${b}`).toBe(true)
+    // The same pair listed in the other order nests the same way: the order is dealt after the sort, not
+    // left to how the sort meets the units.
+    const q = plan(cells, [[2, 0], [0, 2], [3, 1]])
+    expect(q.ports[0]!.map(r => r.offset).sort()).toEqual(p.ports[1]!.map(r => r.offset).sort())
   })
 
   it('draws a detour through a gap its legs reach without passing a node', () => {
