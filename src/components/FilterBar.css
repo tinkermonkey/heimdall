@@ -117,3 +117,10 @@
 .filter-bar__clear-all:focus-visible {
   box-shadow: var(--focus-ring);
 }
+
+/* 16px on touch screens, so iOS Safari doesn't zoom in on focus (#645; see inputs.css). */
+@media (pointer: coarse) {
+  .filter-bar__search-input {
+    font-size: 16px;
+  }
+}

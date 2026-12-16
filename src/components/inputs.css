@@ -84,3 +84,17 @@
 .text-area--error:focus-visible {
   box-shadow: 0 0 0 3px var(--status-rose-border-alpha);
 }
+
+/* iOS Safari zooms in on a focused field whose text is under 16px and doesn't zoom back out,
+   leaving the page wider than the screen (#645). On touch screens fields are 16px; a mouse keeps
+   the size above. */
+@media (pointer: coarse) {
+  .text-input,
+  .number-input,
+  .text-area,
+  .text-input--mono,
+  .number-input--mono,
+  .text-area--mono {
+    font-size: 16px;
+  }
+}
