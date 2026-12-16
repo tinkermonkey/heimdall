@@ -1,0 +1,42 @@
+{
+  "version": 1,
+  "changesetId": "changeset-1797463471900-ee9to3yqw",
+  "changesetName": "phone-width-645",
+  "gitHead": "8763d10b7b3970ac9ac3dd373b837f0e9585cd4b",
+  "since": "main",
+  "layers": null,
+  "writtenAt": "2026-12-16T23:24:45.765Z",
+  "staged": [
+    {
+      "id": "testing.testcasesketch.integration-text-fields-on-a-touch-screen-every-text-field-on-the-example-page-is-at-least-16px",
+      "file": "tests/phone-width.spec.ts",
+      "symbol": "integration: text fields on a touch screen > every text field on the ${example} page is at least 16px",
+      "name": "integration: text fields on a touch screen > every text field on the ${example} page is at least 16px",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.integration-text-fields-on-a-touch-screen-the-shell-framework-page-keeps-every-slot-of-the-status-4f723766",
+      "file": "tests/phone-width.spec.ts",
+      "symbol": "integration: text fields on a touch screen > the shell framework page keeps every slot of the status bar on screen",
+      "name": "integration: text fields on a touch screen > the shell framework page keeps every slot of the status bar on screen",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.integration-text-fields-with-a-mouse-text-fields-on-the-example-page-keep-their-desktop-sizes-all-9a1f00bd",
+      "file": "tests/phone-width.spec.ts",
+      "symbol": "integration: text fields with a mouse > text fields on the ${example} page keep their desktop sizes, all under 16px",
+      "name": "integration: text fields with a mouse > text fields on the ${example} page keep their desktop sizes, all under 16px",
+      "origin": {
+        "by": "agent"
+      }
+    }
+  ],
+  "updated": [],
+  "candidateDeletes": [],
+  "suggestedLinks": [],
+  "suggestedDeletes": []
+}
