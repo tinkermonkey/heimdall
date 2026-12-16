@@ -1,0 +1,17 @@
+id: changeset-1797446537094-q6x5uow3i
+name: page-map-root-rows-641
+description: |-
+  A page map's root page no longer sits inside the rows of another page tree it is joined to from above, where it reads as that tree's child (heimdall #641, docs-app and heimdall-test-page's Dashboard under Settings).
+
+  **In scope:**
+  - `application.applicationfunction.orthogonal-placement-refinement`: after the moves, `refineGrid` lifts a root still below a joined node and inside that node's tree rows level with it (`liftRoots(inp, true)`, `rootLinkCheck` rows option). The moves keep the column-only rule (Austin's #638 ruling).
+  - `application.applicationfunction.orthogonal-port-plan`: step 4, two U leads to one node in one gap nest (farther port outside) instead of interleaving on the `at` tie.
+  - New requirement `motivation.requirement.page-map-roots-stay-out-of-the-rows-of-trees-joined-above-them`, with test sketches for the lift and the nesting.
+
+  **Done when:** neither map draws a root inside another tree's rows, crossings stay within their bars (3), and no page map gets worse against a bar it meets now (measured once on base and head).
+created: 2026-12-16T18:42:17.108Z
+status: staged
+baseSnapshot: v2:sha256:2b8db19cfbb65ae007358a6a5cd8ca069b8348ef9aa49c78bd94f416a6087b9a
+origin:
+  kind: plan
+purpose: plan

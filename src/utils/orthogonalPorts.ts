@@ -526,7 +526,14 @@ export function planPorts(input: PortPlanInput): PortPlan {
       const ext = ends.length > 1 ? ((ends.length - 1) * BAND_GAP) / 2 : 0
       return { ends, at, sign, dist, edge, turned: leads.some(l => l.turned), ext }
     }
-    units.sort(comparePortLeads)
+    // Two U leads to one node in one gap tie on sign and dist. Ordered by `at` both ways (#641: test-page's
+    // Dashboard and Settings, joined both ways over Help & Support), their spans interleave and must cross;
+    // the one whose port at the other node is farther along goes outside at both ends, so the Us nest.
+    const uTo = (u: Unit) => (u.ends.every(e => shape[e.edge] === 'U' && e.other === u.ends[0].other) ? u.ends[0].other : -1)
+    units.sort((a, b) => {
+      if (a.sign !== 0 && a.sign === b.sign && a.dist === b.dist && a.at !== b.at && uTo(a) >= 0 && uTo(a) === uTo(b)) return b.at - a.at
+      return comparePortLeads(a, b)
+    })
     return units
   }
   const halfOf = (k: number) => (k % 4 === 1 || k % 4 === 3 ? boxes[Math.floor(k / 4)].hw : boxes[Math.floor(k / 4)].hh)

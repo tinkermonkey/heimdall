@@ -54,11 +54,13 @@ describe('routeChannels deferred line refinement (#563)', () => {
   it('refines to the same drawing as before #618 sped up its crossing counts', () => {
     // FNV-1a of the refined geometry of this planned input (re-baselined in #630, which made the plan
     // required: the same test on the code before #630 gives the same hash; the hash it had on the old no-plan input was 6bc53f94).
+    // Re-baselined in #641 (was ecdf854f): the plan nests two U leads to one node in one gap, which reorders some ports
+    // of this input; its crossings (576), bends (282) and failures (0) are unchanged.
     // A change here means the refinement keeps different moves, not just that it runs faster.
     const s = JSON.stringify(routeChannels(input()).geometry(tileX, tileY))
     let h = 0x811c9dc5
     for (let i = 0; i < s.length; i++) { h ^= s.charCodeAt(i); h = Math.imul(h, 0x01000193) >>> 0 }
-    expect(h.toString(16).padStart(8, '0')).toBe('ecdf854f')
+    expect(h.toString(16).padStart(8, '0')).toBe('c6d43943')
   })
 })
 

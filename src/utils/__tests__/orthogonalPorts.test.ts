@@ -53,6 +53,22 @@ describe('planPorts (#587) sides', () => {
     expect(new Set([p.ports[0]![0].side, p.ports[1]![0].side])).toEqual(new Set([TOP, BOTTOM]))
   })
 
+  it('nests two Us to one node in one gap instead of crossing them (#641)', () => {
+    // 0 and 2 joined both ways over 1 (test-page's Dashboard and Settings over Help & Support): both Us run in
+    // one gap and tie on their turn. The one whose port at the other node is farther along goes outside at both
+    // ends, so one span holds the other; interleaved, they must cross. A straight edge from below into 1 keeps
+    // both over the row (under it they would cross that lead).
+    const cells: Array<[number, number]> = [[0, 0], [1, 0], [2, 0], [1, 1]]
+    const p = plan(cells, [[0, 2], [2, 0], [3, 1]])
+    expect(p.ports[0]!.map(q => q.side)).toEqual([TOP, TOP])
+    expect(p.ports[1]!.map(q => q.side)).toEqual([TOP, TOP])
+    const x = (e: number, k: number) => cells[k === 0 ? (e === 0 ? 0 : 2) : (e === 0 ? 2 : 0)][0] * 230 + p.ports[e]![k].offset
+    const span = (e: number) => [Math.min(x(e, 0), x(e, 1)), Math.max(x(e, 0), x(e, 1))]
+    const [a, b] = [span(0), span(1)]
+    const nested = (a[0] < b[0] && b[1] < a[1]) || (b[0] < a[0] && a[1] < b[1])
+    expect(nested, `spans ${a} and ${b}`).toBe(true)
+  })
+
   it('draws a detour through a gap its legs reach without passing a node', () => {
     // Both Ls of 0 -> 1 are blocked, by the nodes at their corners, (0, 2) and (2, 0); the node at (1, 1)
     // sits in the middle. The edge is drawn as a Z (or U) through a gap instead: its two ends leave and
