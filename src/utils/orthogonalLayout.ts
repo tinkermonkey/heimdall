@@ -340,6 +340,31 @@ function runOrthogonalLayout(
       if (k > 1 && !pageOf(v) && p !== undefined && index.has(p)) besideCell.set(v, index.get(p)!)
     }
   }
+  // A page map's root pages and the nodes of other trees an edge joins them to (RefineInput.rootLinks):
+  // the refinement keeps such a root at or above such a node, or stacked below its whole tree, never
+  // where the edge would come down into it like a contains line and the root would read as the other
+  // tree's child (#638: storefront's Storefront under Admin Dashboard). Roots are not pinned to the top
+  // row (#559 iterations 3 and 4 tried that and stretched storefront past its fit-to-view bar).
+  const rootLinks: Array<[number, number]> = []
+  const treeIndex = new Map<number, number>()
+  if (pageMap) {
+    const treeOf = (i: number): number => {
+      let id = sorted[i].id
+      for (let p = forest!.parentOf.get(id), hops = 0; p !== undefined && index.has(p) && hops < n; p = forest!.parentOf.get(id), hops++) id = p
+      return index.get(id)!
+    }
+    const tree = sorted.map((_, i) => treeOf(i))
+    tree.forEach((t, i) => { if (pageOf(t)) treeIndex.set(i, t) })
+    const isRoot = (i: number) => pageOf(i) && tree[i] === i
+    const seen = new Set<string>()
+    for (const ends of edgeEnds) {
+      if (!ends) continue
+      for (const [r, u] of [ends, [ends[1], ends[0]]] as Array<[number, number]>) {
+        if (!isRoot(r) || tree[u] === r || seen.has(`${r}|${u}`)) continue
+        seen.add(`${r}|${u}`); rootLinks.push([r, u])
+      }
+    }
+  }
 
   // ─── placement + routing ───────────────────────────────────────────────────
   const col = new Int32Array(n), row = new Int32Array(n)
@@ -411,7 +436,7 @@ function runOrthogonalLayout(
   const coldPlacement = () => {
     if (cold) return cold
     if (share?.cold) { cold = share.cold; return cold }
-    const st = placeComponents(n, adj, componentGap, sweeps, forest, index, pageOf, sorted, viewWrap, refine ? { cw, ch, pairCount } : null, pageMap, ch / cw, besideCell)
+    const st = placeComponents(n, adj, componentGap, sweeps, forest, index, pageOf, sorted, viewWrap, refine ? { cw, ch, pairCount } : null, pageMap, ch / cw, besideCell, rootLinks, treeIndex)
     // The layered placement is routed first (lattice router, base pitch, unpinned). A layered drawing
     // the lattice cannot route cleanly is kept as it is (a hub over the lattice's port capacity: every
     // candidate falls back there too). Otherwise the refined candidates, cheapest proxy score first, are

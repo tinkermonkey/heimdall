@@ -42,6 +42,15 @@ export interface RefineInput {
    * of wherever it puts the parent.
    */
   beside?: Int32Array
+  /**
+   * (root, other) pairs: a page map's root page and a node of another page tree that an edge joins it to
+   * (#638). The root sits at or above that node, or below every node of that node's tree (`tree`) and
+   * not in its column. So the edge never comes down into the root from inside the other tree or along
+   * one of its lines, where the root would read as the other tree's child; trees may still stack.
+   */
+  rootLinks?: Array<[number, number]>
+  /** Each node's page tree (its root's local index), for `rootLinks`. */
+  tree?: Int32Array
   /** Cell pitch (base), px. */
   cw: number
   ch: number
@@ -230,10 +239,11 @@ export function refineGrid(inp: RefineInput, workLimit = WORK_LIMIT): { moves: n
     }
     return { d, upd: changed.map(k => [k, nextOf[k]!] as [number, Proxy]) }
   }
+  const linkOk = rootLinkCheck(inp)
   const rowsOk = (i: number) => {
     for (const p of parentsOf[i]) if (row[i] <= row[p]) return false
     for (const c of childrenOf[i]) if (row[c] <= row[i]) return false
-    return true
+    return linkOk(i)
   }
 
   let moves = 0
@@ -294,6 +304,8 @@ export function refineGrid(inp: RefineInput, workLimit = WORK_LIMIT): { moves: n
   const usedR = [...new Set(Array.from(row))].sort((a, b) => a - b)
   const mc = new Map(usedC.map((c, k) => [c, k])), mr = new Map(usedR.map((r, k) => [r, k]))
   for (let i = 0; i < n; i++) { col[i] = mc.get(col[i])!; row[i] = mr.get(row[i])! }
+  // Compacting can close the empty row between stacked page trees that the rootLinks rule asks for.
+  separateRoots(inp)
   occ.clear(); for (let i = 0; i < n; i++) occ.set(key(col[i], row[i]), i)
   proxies = edges.map(([a, b]) => proxyOf(a, b))
   let score = fitOf(), crossings = 0, bends = 0
@@ -423,7 +435,116 @@ export function stressSeed(inp: RefineInput, occupancy = OCCUPANCY): boolean {
   const usedR = [...new Set(Array.from(row))].sort((a, b) => a - b)
   const mc = new Map(usedC.map((c, k) => [c, k])), mr = new Map(usedR.map((r, k) => [r, k]))
   for (let i = 0; i < n; i++) { col[i] = mc.get(col[i])!; row[i] = mr.get(row[i])! }
+  keepRootsClear(inp)
   return true
+}
+
+/**
+ * The `rootLinks` rule as a check of the pairs a moved node takes part in: its own pairs, and those whose
+ * other tree it belongs to (it can change that tree's lowest row); `pair` checks one pair.
+ */
+function rootLinkCheck(inp: RefineInput): ((i: number) => boolean) & { pair: (pr: [number, number]) => boolean } {
+  const pairs = inp.rootLinks, tree = inp.tree
+  if (!pairs?.length || !tree) return Object.assign(() => true, { pair: () => true })
+  const { n, col, row } = inp
+  const members: number[][] = Array.from({ length: n }, () => [])
+  for (let i = 0; i < n; i++) if (tree[i] >= 0) members[tree[i]].push(i)
+  const byNode: Array<Array<[number, number]>> = Array.from({ length: n }, () => [])
+  const byTree: Array<Array<[number, number]>> = Array.from({ length: n }, () => [])
+  for (const pr of pairs) { byNode[pr[0]].push(pr); if (tree[pr[1]] >= 0) byTree[tree[pr[1]]].push(pr); else byNode[pr[1]].push(pr) }
+  const lowest = (t: number) => { let m = -Infinity; for (const i of members[t]) m = Math.max(m, row[i]); return m }
+  const ok = ([r, u]: [number, number]) => row[r] <= row[u] || (tree[u] >= 0 && col[r] !== col[u] && row[r] > lowest(tree[u]) + 1)
+  return Object.assign((i: number) => {
+    for (const pr of byNode[i]) if (!ok(pr)) return false
+    if (tree[i] >= 0) for (const pr of byTree[tree[i]]) if (!ok(pr)) return false
+    return true
+  }, { pair: ok })
+}
+
+/**
+ * Makes a start keep the `rootLinks` rule (#638) one of two ways, whichever the refinement's proxy scores
+ * lower: the roots go below the trees they would read as children of (separateRoots), or up level with
+ * the nodes joined to them (liftRoots). A start that already keeps the rule is left as it is. storefront
+ * stacks its two trees; docs-app lifts its second root level with the first. Returns whether it moved.
+ */
+export function keepRootsClear(inp: RefineInput): boolean {
+  if (!inp.rootLinks?.length) return false
+  // refineGrid(x, 0) scores without moving, but still compacts x: score a clone.
+  const clone = (x: RefineInput): RefineInput => ({ ...x, col: Int32Array.from(x.col), row: Int32Array.from(x.row) })
+  const sep = clone(inp), lift = clone(inp)
+  if (!separateRoots(sep)) return false
+  liftRoots(lift)
+  const pick = refineGrid(clone(sep), 0).score <= refineGrid(clone(lift), 0).score ? sep : lift
+  inp.col.set(pick.col); inp.row.set(pick.row)
+  return true
+}
+
+/**
+ * Lifts each root that breaks the `rootLinks` rule onto the highest row among the nodes joined to it, in
+ * the free cell nearest its column; a shared view held beside it (`beside`) moves with it. A root has no
+ * structural parent, and lifting it only widens the gap to its children. Rows only decrease, so it settles
+ * (two roots joined to each other end on one row).
+ */
+export function liftRoots(inp: RefineInput): void {
+  const pairs = inp.rootLinks
+  if (!pairs?.length) return
+  const { n, col, row } = inp
+  const check = rootLinkCheck(inp)
+  const OFF = 1 << 12
+  const key = (c: number, r: number) => (c + OFF) * (OFF * 2) + (r + OFF)
+  const occ = new Set<number>()
+  for (let i = 0; i < n; i++) occ.add(key(col[i], row[i]))
+  const views: number[][] = Array.from({ length: n }, () => [])
+  inp.beside?.forEach((p, v) => { if (p >= 0) views[p].push(v) })
+  for (let pass = 0; pass <= n; pass++) {
+    const bad = pairs.find(pr => !check.pair(pr))
+    if (!bad) return
+    const r = bad[0]
+    let target = row[r]
+    for (const [a, u] of pairs) if (a === r) target = Math.min(target, row[u])
+    const k = views[r].length
+    for (const i of [r, ...views[r]]) occ.delete(key(col[i], row[i]))
+    const fits = (c: number) => { for (let j = 0; j <= k; j++) if (occ.has(key(c + j, target))) return false; return true }
+    let c = col[r]
+    for (let d = 0; ; d++) { if (fits(col[r] - d)) { c = col[r] - d; break } if (fits(col[r] + d)) { c = col[r] + d; break } }
+    col[r] = c; row[r] = target; occ.add(key(c, target))
+    views[r].forEach((v, j) => { col[v] = c + 1 + j; row[v] = target; occ.add(key(c + 1 + j, target)) })
+  }
+}
+
+/**
+ * Makes a start keep the `rootLinks` rule (#638): a root that sits below a node of another tree joined to
+ * it, inside that tree's rows or in that node's column, goes below the whole tree. Every node outside
+ * that tree on the root's row or lower moves down by the same number of rows (so they keep their
+ * order and no two share a cell, and every structural child stays below its parent), and a root still
+ * in the node's column moves to the nearest free column on its row. Returns whether anything moved.
+ */
+export function separateRoots(inp: RefineInput): boolean {
+  const pairs = inp.rootLinks, tree = inp.tree
+  if (!pairs?.length || !tree) return false
+  const { n, col, row } = inp
+  const check = rootLinkCheck(inp)
+  const lowest = (t: number) => { let m = -Infinity; for (let i = 0; i < n; i++) if (tree[i] === t) m = Math.max(m, row[i]); return m }
+  let moved = false
+  for (let pass = 0; pass < pairs.length + 1; pass++) {
+    const bad = pairs.find(pr => !check.pair(pr))
+    if (!bad) break
+    const [r, u] = bad, t = tree[u]
+    const taken = (c: number, rr: number, but: number) => { for (let i = 0; i < n; i++) if (i !== but && col[i] === c && row[i] === rr) return true; return false }
+    if (t < 0) {
+      // A node in no page tree (an orphan view) goes down to the root's row, in the free cell nearest its right.
+      for (let d = 1; ; d++) { if (!taken(col[r] + d, row[r], u)) { col[u] = col[r] + d; break } if (!taken(col[r] - d, row[r], u)) { col[u] = col[r] - d; break } }
+      row[u] = row[r]; moved = true
+      continue
+    }
+    const drop = lowest(t) + 2 - row[r]
+    if (drop > 0) { const from = row[r]; for (let i = 0; i < n; i++) if (tree[i] !== t && row[i] >= from) row[i] += drop }
+    if (col[r] === col[u]) {
+      for (let d = 1; ; d++) { if (!taken(col[r] + d, row[r], r)) { col[r] += d; break } if (!taken(col[r] - d, row[r], r)) { col[r] -= d; break } }
+    }
+    moved = true
+  }
+  return moved
 }
 
 /**
