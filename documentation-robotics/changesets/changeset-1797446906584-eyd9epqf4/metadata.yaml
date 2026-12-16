@@ -1,0 +1,13 @@
+id: changeset-1797446906584-eyd9epqf4
+name: page-map-root-rows-641-as-built
+description: "As-built record of #641 (branch 641-root-rows since main), to verify the page-map-root-rows-641 plan."
+created: 2026-12-16T18:48:26.601Z
+status: staged
+baseSnapshot: v2:sha256:2b8db19cfbb65ae007358a6a5cd8ca069b8348ef9aa49c78bd94f416a6087b9a
+origin:
+  kind: extract
+purpose: verification
+verifies: changeset-1797446537094-q6x5uow3i
+scope:
+  since: origin/main
+  codeCommit: 5873a7a5bbe188116267e96bb411702fbd95c1d5

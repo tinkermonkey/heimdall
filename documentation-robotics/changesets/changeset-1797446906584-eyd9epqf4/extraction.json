@@ -1,0 +1,33 @@
+{
+  "version": 1,
+  "changesetId": "changeset-1797446906584-eyd9epqf4",
+  "changesetName": "page-map-root-rows-641-as-built",
+  "gitHead": "5873a7a5bbe188116267e96bb411702fbd95c1d5",
+  "since": "origin/main",
+  "layers": null,
+  "writtenAt": "2026-12-16T18:50:01.881Z",
+  "staged": [
+    {
+      "id": "testing.testcasesketch.page-map-placement-559-lifts-a-root-out-of-the-rows-of-a-tree-joined-to-it-above-level-with-the-c4468e23",
+      "file": "src/utils/__tests__/orthogonalPageMap.test.ts",
+      "symbol": "page map placement (#559) > lifts a root out of the rows of a tree joined to it above, level with the joined node",
+      "name": "page map placement (#559) > lifts a root out of the rows of a tree joined to it above, level with the joined node",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.plan-ports-587-sides-nests-two-us-to-one-node-in-one-gap-instead-of-crossing-them-641",
+      "file": "src/utils/__tests__/orthogonalPorts.test.ts",
+      "symbol": "planPorts (#587) sides > nests two Us to one node in one gap instead of crossing them (#641)",
+      "name": "planPorts (#587) sides > nests two Us to one node in one gap instead of crossing them (#641)",
+      "origin": {
+        "by": "agent"
+      }
+    }
+  ],
+  "updated": [],
+  "candidateDeletes": [],
+  "suggestedLinks": [],
+  "suggestedDeletes": []
+}
