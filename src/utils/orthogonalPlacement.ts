@@ -161,7 +161,7 @@ function refineComponent(
   const base = refineGrid(fresh(), 0).score
   // Successive halving: every start (the layered cells, each stress seed) gets an eighth of the
   // share, then the one with the best proxy score continues with what is left of it.
-  // Every start keeps a page map's root pages clear of the trees joined to them (#638, RefineInput.rootLinks):
+  // Every start keeps a page map's root pages out from straight under the nodes of other trees joined to them (#638, RefineInput.rootLinks):
   // the layered cells are repaired here where they break that, and each stress seed repairs its own.
   const layeredStart = fresh()
   keepRootsClear(layeredStart)

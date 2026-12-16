@@ -341,9 +341,9 @@ function runOrthogonalLayout(
     }
   }
   // A page map's root pages and the nodes of other trees an edge joins them to (RefineInput.rootLinks):
-  // the refinement keeps such a root at or above such a node, or stacked below its whole tree, never
-  // where the edge would come down into it like a contains line and the root would read as the other
-  // tree's child (#638: storefront's Storefront under Admin Dashboard). Roots are not pinned to the top
+  // the refinement keeps such a root at or above such a node, or out of its column, never where the edge
+  // would come straight down into it like a contains line and the root would read as that node's child
+  // (#638: storefront's Storefront under Admin Dashboard; Austin's ruling, column only). Roots are not pinned to the top
   // row (#559 iterations 3 and 4 tried that and stretched storefront past its fit-to-view bar).
   const rootLinks: Array<[number, number]> = []
   const treeIndex = new Map<number, number>()
