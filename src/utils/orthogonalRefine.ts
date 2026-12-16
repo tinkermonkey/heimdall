@@ -466,8 +466,12 @@ export function keepRootsClear(inp: RefineInput): boolean {
   const side = clone(inp), lift = clone(inp), sep = clone(inp)
   if (!separateRoots(sep)) return false
   sideRoots(side); liftRoots(lift)
+  // Each repair gives up after a bounded number of passes, so one can still break the rule: the ones
+  // that keep it come first, and the proxy decides among them (or among all three, if none does).
+  const all = [side, lift, sep]
+  const keeping = all.filter(x => x.rootLinks!.every(rootLinkCheck(x).pair))
   let pick = sep, best = Infinity
-  for (const x of [side, lift, sep]) { const sc = refineGrid(clone(x), 0).score; if (sc < best) { best = sc; pick = x } }
+  for (const x of keeping.length ? keeping : all) { const sc = refineGrid(clone(x), 0).score; if (sc < best) { best = sc; pick = x } }
   inp.col.set(pick.col); inp.row.set(pick.row)
   return true
 }
