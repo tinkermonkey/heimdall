@@ -1,16 +1,19 @@
 id: changeset-1797432349299-mmzrvp9yv
 name: page-map-roots-clear-638
 description: |-
-  A page map never draws a tree's root page so that it reads as another page tree's child (heimdall #638: storefront's Storefront root under Admin Dashboard, its route collinear with a `contains` line). The orthogonal refinement keeps each root page at or above every node of another page tree an edge joins it to, or stacked below that whole tree with an empty row between and outside that node's column; every refinement start is repaired by stacking or by lifting the root, whichever the proxy scores lower. Placement design (option B, L2 shelves, S1) is unchanged; roots are not pinned to the top row.
+  A page tree's root page in an orthogonal page map never sits straight under a node of another tree it is joined to, where the route would read as a contains line and the root as that node's child (heimdall #638; storefront's Storefront under Admin Dashboard). Austin's ruling: "(b) Column-only". A root below such a node only has to leave its column.
 
   **In scope:**
-  - `application.applicationfunction.orthogonal-placement-refinement`: `RefineInput.rootLinks` / `tree`, `keepRootsClear`, `separateRoots`, `liftRoots` (src/utils/orthogonalRefine.ts)
-  - `application.applicationfunction.orthogonal-placement-stage`: passes the root links and page trees to each component's refinement starts (src/utils/orthogonalPlacement.ts)
-  - `application.applicationfunction.orthogonal-layout-algorithm`: finds a page map's root links (src/utils/orthogonalLayout.ts)
-  - New requirement for the rule, and a test sketch in src/utils/__tests__/orthogonalPageMap.test.ts
+  - `motivation.requirement.page-map-roots-never-sit-straight-under-another-trees-node`
+  - `application.applicationfunction.orthogonal-placement-refinement` (`rootLinks`, `keepRootsClear`, `sideRoots`, `liftRoots`, `separateRoots`)
+  - `application.applicationfunction.orthogonal-placement-stage`
+  - `testing.testcasesketch.page-map-roots-stay-out-of-the-columns-of-joined-nodes-above-them`
 
-  **Done when:** no page-map fixture's render has a root page below a node of another page tree it is joined to, inside that tree's rows or in that node's column; storefront's Stage 2 render has no root-reads-as-child finding; the layout loop's bars hold and drag time is no worse.
+  **Out of scope:** a root out of the joined node's column but still inside the other tree's rows, as in docs-app. That is #641.
+
+  **Done when** no page map's root sits in the column of a joined node of another tree above it, storefront's Stage 2 drawing has no root-reads-as-child finding, and the Stage 1 bars, pinned bars and drag time hold.
 created: 2026-12-16T14:45:49.314Z
+modified: 2026-12-16T17:07:50.913Z
 status: staged
 baseSnapshot: v2:sha256:6ab7613a421b049a42e794f531569450489784123cad154b59508622ea171c34
 origin:
