@@ -13013,6 +13013,11 @@
   layer: testing
   category: structural
 - source: testing.testcoveragemodel.heimdall-ui-test-coverage
+  target: testing.testcoveragetarget.phone-width
+  predicate: composes
+  layer: testing
+  category: structural
+- source: testing.testcoveragemodel.heimdall-ui-test-coverage
   target: testing.testcoveragetarget.primitive-components
   predicate: composes
   layer: testing
@@ -22630,6 +22635,69 @@
   category: structural
 - source: testing.testcoveragetarget.pane-rail-marks
   target: ux.librarycomponent.pane-rail
+  predicate: covers
+  layer: testing
+  targetLayer: ux
+  category: structural
+- source: testing.testcoveragetarget.phone-width
+  target: testing.testcasesketch.integration-text-fields-on-a-touch-screen-every-text-field-on-the-example-page-is-at-least-16px
+  predicate: composes
+  layer: testing
+  category: structural
+- source: testing.testcoveragetarget.phone-width
+  target: testing.testcasesketch.integration-text-fields-on-a-touch-screen-the-shell-framework-page-keeps-every-slot-of-the-status-4f723766
+  predicate: composes
+  layer: testing
+  category: structural
+- source: testing.testcoveragetarget.phone-width
+  target: testing.testcasesketch.integration-text-fields-with-a-mouse-text-fields-on-the-example-page-keep-their-desktop-sizes-all-9a1f00bd
+  predicate: composes
+  layer: testing
+  category: structural
+- source: testing.testcoveragetarget.phone-width
+  target: ux.librarycomponent.chat-composer
+  predicate: covers
+  layer: testing
+  targetLayer: ux
+  category: structural
+- source: testing.testcoveragetarget.phone-width
+  target: ux.librarycomponent.entity-picker
+  predicate: covers
+  layer: testing
+  targetLayer: ux
+  category: structural
+- source: testing.testcoveragetarget.phone-width
+  target: ux.librarycomponent.filter-dropdown
+  predicate: covers
+  layer: testing
+  targetLayer: ux
+  category: structural
+- source: testing.testcoveragetarget.phone-width
+  target: ux.librarycomponent.key-value-editor
+  predicate: covers
+  layer: testing
+  targetLayer: ux
+  category: structural
+- source: testing.testcoveragetarget.phone-width
+  target: ux.librarycomponent.number-input
+  predicate: covers
+  layer: testing
+  targetLayer: ux
+  category: structural
+- source: testing.testcoveragetarget.phone-width
+  target: ux.librarycomponent.statusbar
+  predicate: covers
+  layer: testing
+  targetLayer: ux
+  category: structural
+- source: testing.testcoveragetarget.phone-width
+  target: ux.librarycomponent.text-area
+  predicate: covers
+  layer: testing
+  targetLayer: ux
+  category: structural
+- source: testing.testcoveragetarget.phone-width
+  target: ux.librarycomponent.text-input
   predicate: covers
   layer: testing
   targetLayer: ux

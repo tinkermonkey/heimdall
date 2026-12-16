@@ -34300,3 +34300,57 @@ testing.testcasesketch.two-u-leads-to-one-node-in-one-gap-nest-instead-of-crossi
     created_at: 2026-12-16T18:42:27.249Z
     updated_at: 2026-12-16T18:42:27.249Z
     version: 1
+testing.testcasesketch.integration-text-fields-on-a-touch-screen-every-text-field-on-the-example-page-is-at-least-16px:
+  id: e468f078-49fd-43d8-8915-25d1be7ff777
+  path: testing.testcasesketch.integration-text-fields-on-a-touch-screen-every-text-field-on-the-example-page-is-at-least-16px
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: "integration: text fields on a touch screen > every text field on the ${example} page is at least 16px"
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: tests/phone-width.spec.ts
+        symbol: "integration: text fields on a touch screen > every text field on the ${example} page is at least 16px"
+  metadata:
+    created_at: 2026-12-16T23:24:43.767Z
+    updated_at: 2026-12-16T23:24:43.767Z
+    version: 1
+testing.testcasesketch.integration-text-fields-on-a-touch-screen-the-shell-framework-page-keeps-every-slot-of-the-status-4f723766:
+  id: 217d30f1-2e8d-47fe-bffb-fe76281ac98a
+  path: testing.testcasesketch.integration-text-fields-on-a-touch-screen-the-shell-framework-page-keeps-every-slot-of-the-status-4f723766
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: "integration: text fields on a touch screen > the shell framework page keeps every slot of the status bar on screen"
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: tests/phone-width.spec.ts
+        symbol: "integration: text fields on a touch screen > the shell framework page keeps every slot of the status bar on screen"
+  metadata:
+    created_at: 2026-12-16T23:24:43.767Z
+    updated_at: 2026-12-16T23:24:43.767Z
+    version: 1
+testing.testcasesketch.integration-text-fields-with-a-mouse-text-fields-on-the-example-page-keep-their-desktop-sizes-all-9a1f00bd:
+  id: f7ee91e1-2626-4dd4-9219-125bd051fa06
+  path: testing.testcasesketch.integration-text-fields-with-a-mouse-text-fields-on-the-example-page-keep-their-desktop-sizes-all-9a1f00bd
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: "integration: text fields with a mouse > text fields on the ${example} page keep their desktop sizes, all under 16px"
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: tests/phone-width.spec.ts
+        symbol: "integration: text fields with a mouse > text fields on the ${example} page keep their desktop sizes, all under 16px"
+  metadata:
+    created_at: 2026-12-16T23:24:43.767Z
+    updated_at: 2026-12-16T23:24:43.767Z
+    version: 1

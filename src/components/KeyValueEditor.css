@@ -99,3 +99,11 @@
 .key-value-editor__add-btn {
   margin-top: 12px;
 }
+
+/* 16px on touch screens, so iOS Safari doesn't zoom in on focus (#645; see inputs.css). */
+@media (pointer: coarse) {
+  .key-value-editor__row .text-input,
+  .key-value-editor__row select {
+    font-size: 16px;
+  }
+}

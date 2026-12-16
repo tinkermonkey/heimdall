@@ -123,9 +123,27 @@
   color: rgb(var(--shell-fg-2));
 }
 
+/* On a phone the left and right slots shrink too, the left first, so the bar keeps to the screen's
+   width (#645). Desktop slots keep their content's width. */
 @media (max-width: 768px) {
   .statusbar__slot--center {
     overflow: hidden;
+  }
+
+  .statusbar__slot--left,
+  .statusbar__slot--right {
+    min-width: 0;
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+  }
+
+  .statusbar__slot--left {
+    flex-shrink: 1000;
+  }
+
+  .statusbar__slot--right {
+    flex-shrink: 1;
   }
 
   .statusbar__label {
@@ -140,6 +158,22 @@
   overflow: hidden;
 }
 
+.statusbar[data-mobile="true"] .statusbar__slot--left,
+.statusbar[data-mobile="true"] .statusbar__slot--right {
+  min-width: 0;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.statusbar[data-mobile="true"] .statusbar__slot--left {
+  flex-shrink: 1000;
+}
+
+.statusbar[data-mobile="true"] .statusbar__slot--right {
+  flex-shrink: 1;
+}
+
 .statusbar[data-mobile="true"] .statusbar__label {
   min-width: 0;
   white-space: nowrap;
@@ -150,6 +184,15 @@
 /* Undo hardcoded @media (max-width: 768px) styles when JS has determined desktop mode */
 .statusbar[data-mobile="false"] .statusbar__slot--center {
   overflow: visible;
+}
+
+.statusbar[data-mobile="false"] .statusbar__slot--left,
+.statusbar[data-mobile="false"] .statusbar__slot--right {
+  flex-shrink: 0;
+  min-width: auto;
+  overflow: visible;
+  white-space: initial;
+  text-overflow: initial;
 }
 
 .statusbar[data-mobile="false"] .statusbar__label {

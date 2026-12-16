@@ -1,0 +1,10 @@
+id: changeset-1797463471900-ee9to3yqw
+name: phone-width-645
+description: Record the new Playwright spec tests/phone-width.spec.ts (#645), which checks text fields are 16px on touch screens and the Statusbar keeps to a phone's width, as a test coverage target with its cases and the components it covers. The CSS fix itself changes no model element.
+created: 2026-12-16T23:24:31.914Z
+modified: 2026-12-16T23:25:15.761Z
+status: committed
+baseSnapshot: v2:sha256:2f5085606fa0610815401ce2e3b5f3ef8da646f110e4237cdd99fbf675f1bcc5
+origin:
+  kind: extract
+purpose: reconcile
