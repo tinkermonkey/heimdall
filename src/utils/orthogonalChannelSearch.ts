@@ -83,8 +83,9 @@ export function createPathSearch(state: RouterState) {
 
   // `relaxed`: port lines and node sides past their capacity cost OVERUSE each instead of being
   // closed (node cells stay closed), so the path found is the one needing the least room taken
-  // from other routes (an overflow route, below).
-  const search = (ei: number, relaxed = false): Path | null => {
+  // from other routes (an overflow route, below). `maxBends`: only paths with at most that many
+  // bends (a page map's rip-up, below).
+  const search = (ei: number, relaxed = false, maxBends = Infinity): Path | null => {
     const [src, dst] = inp.edgeEnds[ei]!
     const g = inp.groups[ei]
     const pp = planned(ei)
@@ -174,6 +175,7 @@ export function createPathSearch(state: RouterState) {
           if (u >= cap) cost += CONGESTION * inp.bendPenalty * (held >= 0 ? HELD_ROOM : 1) * (u - cap + 1)
         }
         const nb = turn && v !== sT ? Math.min(BEND_BUCKETS - 1, bends + 1) : bends
+        if (nb > maxBends) continue
         const ns = (nv * 4 + nd) * BEND_BUCKETS + nb
         const ng = gScore[st] + cost
         if (seen[ns] !== stamp || ng < gScore[ns]) {
@@ -256,8 +258,9 @@ export function routeEdges(state: RouterState): void {
   }
   // Rip-up and re-route: an early route committed to crossings before the routes it crosses
   // existed. Re-route each crossing edge against all the others; keep the new path only when it
-  // crosses less (and, on a page map, bends no more: #636). Two passes, in route order;
-  // bus members stay.
+  // crosses less (and, on a page map, bends no more: #636). A page map's re-route searches only
+  // the paths that bend no more (its bend count is exact below the last bucket), which also makes
+  // the pass cheaper. Two passes, in route order; bus members stay.
   for (let pass = 0; pass < 2; pass++) {
     let changed = false
     for (const ei of inp.order) {
@@ -266,7 +269,8 @@ export function routeEdges(state: RouterState): void {
       apply(ei, p, -1)
       const before = crossingsOf(p)
       if (before === 0) { apply(ei, p, 1); continue }
-      const alt = search(ei)
+      const bound = inp.pageMap && bendsOf(p) < BEND_BUCKETS - 1 ? bendsOf(p) : Infinity
+      const alt = search(ei, false, bound)
       if (alt && crossingsOf(alt) < before && (!inp.pageMap || bendsOf(alt) <= bendsOf(p))) { paths[ei] = alt; apply(ei, alt, 1); changed = true }
       else apply(ei, p, 1)
     }

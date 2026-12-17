@@ -239,8 +239,8 @@ describe('navigation routes pay the normal crossing price (#559)', () => {
 
 describe('a page map routes with fewer bends and inside the drawing (#636)', () => {
   // On sitemap-500 the rip-up's re-routes traded one bend for three to skip a crossing, and a route from p92 ran round
-  // the left of the drawing. With `pageMap` a re-route never bends more than the path it replaces, and a run round
-  // the outside of the cells costs more.
+  // the left of the drawing. With `pageMap` a re-route searches only paths that bend no more than the one it
+  // replaces, and a run round the outside of the cells costs more.
   const bendsOf = (g: Point[][]) => {
     let b = 0
     for (const p of g) for (let i = 1; i < p.length - 1; i++) if (!((p[i - 1].x === p[i].x && p[i].x === p[i + 1].x) || (p[i - 1].y === p[i].y && p[i].y === p[i + 1].y))) b++
@@ -259,6 +259,6 @@ describe('a page map routes with fewer bends and inside the drawing (#636)', () 
 
   it('sends fewer routes round the outside of the drawing', () => {
     expect(outside(routeChannels(randomInput(1)).geometry(tileX, tileY))).toBe(16)
-    expect(outside(routeChannels(randomInput(1, true)).geometry(tileX, tileY))).toBe(4)
+    expect(outside(routeChannels(randomInput(1, true)).geometry(tileX, tileY))).toBe(5)
   })
 })
