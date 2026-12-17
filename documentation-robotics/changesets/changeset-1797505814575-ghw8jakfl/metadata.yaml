@@ -1,0 +1,18 @@
+id: changeset-1797505814575-ghw8jakfl
+name: page-map-bars-636
+description: |-
+  Large page maps meet their Stage 3 bend and route-detour bars (heimdall #636): on a page map the channel router's rip-up keeps a re-route only when it bends no more than the path it replaces, and a run round the outside of the drawing costs more. Other drawings route as before.
+
+  **In scope:**
+  - `application.applicationfunction.orthogonal-channel-path-search`: rip-up bend rule and outside surcharge, both under `pageMap`
+  - `application.applicationfunction.orthogonal-channel-router-state`: `ChannelRouteInput.pageMap`, `OUTSIDE`
+  - `application.applicationfunction.orthogonal-layout-algorithm`: passes `pageMap` to the channel router
+  - a test sketch for the two rules, tracing to `motivation.requirement.orthogonal-page-maps-meet-the-survey-bars`
+
+  **Done when:** sitemap-500 reads at most 1.5 bends per edge and route-detour 0, docs-app and heimdall-test-page stay within their bars, and the channel router's non-page-map hash test is unchanged.
+created: 2026-12-17T11:10:14.588Z
+status: staged
+baseSnapshot: v2:sha256:c3968ffd8ef8fd14483869d36ab4a1ea51f54cddd53e8743258e82522cc81329
+origin:
+  kind: plan
+purpose: plan

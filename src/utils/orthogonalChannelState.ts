@@ -40,6 +40,16 @@ export interface ChannelRouteInput {
    * bends a tile, so the U or Z the plan chose is the one drawn where the gap is open.
    */
   gaps?: ReadonlyArray<{ row: boolean; at: number } | undefined>
+  /**
+   * A page map's drawing (#636), routed by two rules of its own. Rip-up keeps a re-route only when it bends no more
+   * than the path it replaces, as well as crossing less: on sitemap-500 the re-routes traded a tree edge's one bend
+   * for three to skip a crossing the tiles estimate, 128 bends in all, and drew more crossings, not fewer. And a run
+   * along the ring of tiles outside every cell costs `OUTSIDE` times its length more, but on the edge's own detour
+   * gap there: sitemap-500's route from p92 ran round the left of the drawing, 2.7 times the distance between its
+   * ends. Every edge class alike (#559). Other drawings keep neither: on a dense random graph (36 nodes, 90 edges)
+   * the first draws 11% more crossings and the second 30% more.
+   */
+  pageMap?: boolean
   /** Route edges that find no path within capacity over it (`overflow`) instead of leaving them failed. */
   overflow?: boolean
   /**
@@ -79,6 +89,8 @@ export const DY = [0, 1, 0, -1]
 export const CONGESTION = 0.5
 // A planned detour's run along any gap or row but its own costs this many bends a tile.
 export const GAP_STRAY = 8
+// A page map's run along the ring of tiles outside every cell costs this many times its length more (#636; ChannelRouteInput.pageMap).
+export const OUTSIDE = 2
 // Past a held channel's room a track pushes a pin (#596): congestion there costs this many times more.
 export const HELD_ROOM = 16
 // Refinement tries at most this many lines on each side of a run's current one.
