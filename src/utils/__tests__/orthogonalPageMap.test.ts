@@ -229,7 +229,6 @@ const randomInput = (cls: number, pageMap = false): ChannelRouteInput => {
 const tileX = Array.from({ length: 13 }, (_, t) => t * 200), tileY = Array.from({ length: 13 }, (_, t) => t * 120)
 
 describe('navigation routes pay the normal crossing price (#559)', () => {
-
   it('routes the same edges the same way whether they are navigation routes or relational edges', () => {
     const routes = routeChannels(randomInput(2)).geometry(tileX, tileY)
     const relational = routeChannels(randomInput(1)).geometry(tileX, tileY)
