@@ -9,10 +9,12 @@ description: |-
   - `application.applicationfunction.orthogonal-layout-algorithm`: passes `pageMap` to the channel router
   - a test sketch for the two rules, tracing to `motivation.requirement.orthogonal-page-maps-meet-the-survey-bars`
 
-  **Done when:** sitemap-500 reads at most 1.5 bends per edge and route-detour 0, docs-app and heimdall-test-page stay within their bars, sitemap pinned drags are no slower than base, and the channel router's non-page-map hash test is unchanged.
+  **Done when:** sitemap-500 reads at most 1.5 bends per edge at default, labelled and wide cards and route-detour 0, docs-app and heimdall-test-page stay within their bars, sitemap pinned drags are no slower than base, and the channel router's non-page-map hash test is unchanged.
+
+  **Ruled (Austin, 2026-12-18, on PR #649: "Yes, 1(a) and 2(a)"):** the aspect (7.70 → 8.04, same width, shorter drawing) counts as no worse than #559 left it; sitemap-500 at narrow 48×20 cards (1.508) merges open, with the port rule at narrow cards carried by heimdall #651 and the reason recorded in the orthogonal vision; sitemap-150's crossings (168 → 176) are kept for its fewer bends and faster drags.
 created: 2026-12-17T11:10:14.588Z
-modified: 2026-12-17T11:26:02.899Z
-status: staged
+modified: 2026-12-18T17:49:36.376Z
+status: committed
 baseSnapshot: v2:sha256:c3968ffd8ef8fd14483869d36ab4a1ea51f54cddd53e8743258e82522cc81329
 origin:
   kind: plan
