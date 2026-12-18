@@ -1,37 +1,62 @@
-motivation.requirement.layout-engines-must-be-pluggable-without-breaking-existing-callers:
-  id: 98547c4a-0f8d-45aa-8000-9a9304c6461b
-  path: motivation.requirement.layout-engines-must-be-pluggable-without-breaking-existing-callers
+motivation.requirement.a-mirror-can-restyle-the-library-from-one-file:
+  id: 6ad81cba-553c-445f-b87b-2a2e9613e926
+  path: motivation.requirement.a-mirror-can-restyle-the-library-from-one-file
   spec_node_id: motivation.requirement
   type: requirement
   layer_id: motivation
-  name: Layout Engines Must Be Pluggable Without Breaking Existing Callers
-  description: "Inferred from clusteredForceLayout's own docs ('strictly additive/opt-in: it doesn't change forceLayout's behavior for any existing caller, and is only reached if a caller explicitly chooses it') and GraphCanvas's layout prop union growing over multiple CHANGELOG releases (force -> galaxy -> force-clustered -> ux-navigation -> radial-tree) without breaking earlier modes."
+  name: A Mirror Can Restyle the Library From One File
+  description: Every color the library paints must be reachable from one override file that upstream never edits (src/tokens/theme.css), so a mirror's palette survives each release-tag merge without conflicts. Default rendering stays pixel-identical upstream.
   attributes:
-    requirementType: non-functional
+    requirementType: functional
     priority: high
-  source_reference:
-    provenance: inferred
-    locations:
-      - file: src/utils/graphLayout.ts
-        symbol: clusteredForceLayout
   metadata:
-    created_at: 2026-09-18T14:43:26.253Z
-    updated_at: 2026-09-18T14:43:26.253Z
+    created_at: 2026-11-24T21:49:32.044Z
+    updated_at: 2026-11-24T21:49:32.044Z
     version: 1
-motivation.requirement.server-rendered-output-hydrates-without-mismatch:
-  id: 8705277e-edff-4733-9e9c-d03f464fc2ad
-  path: motivation.requirement.server-rendered-output-hydrates-without-mismatch
+motivation.requirement.branch-map-groups-stay-within-a-lane-budget:
+  id: fb6bf071-96f3-4bc0-aaab-d5f0f35dae7a
+  path: motivation.requirement.branch-map-groups-stay-within-a-lane-budget
   spec_node_id: motivation.requirement
   type: requirement
   layer_id: motivation
-  name: Server-Rendered Output Hydrates Without Mismatch
-  description: "Components must render on a server (Astro, Next, vite build --ssr, Vitest) without touching window during render, and hydrate without text or attribute mismatches: media queries resolve after mount and time-relative text takes a fixed now/today. Shipped in 0.13.0 (CHANGELOG.md)."
+  name: Branch Map Groups Stay Within a Lane Budget
+  description: A group never draws more than maxLanes branch lanes (default 8; decision 5, confirmed 2026-11-25). Past it, lines that share a fork and a destination merge into one bundle line with a count; if that is still over budget, the lightest remaining lines collapse into one 'N more' line per group. Expanding a group, a bundle or the 'N more' line (a controlled prop) draws its lines again. On the 2026-11-25 House snapshot, Documentation Robotics (20 open streams, 9 destinations) and Claude Plugins (17 streams, 15 destinations) both fit.
   attributes:
-    requirementType: non-functional
+    requirementType: functional
     priority: high
   metadata:
-    created_at: 2026-11-23T16:44:40.170Z
-    updated_at: 2026-11-23T16:44:40.170Z
+    created_at: 2026-11-25T17:41:12.931Z
+    updated_at: 2026-11-25T17:41:12.931Z
+    version: 1
+motivation.requirement.branch-map-labels-sit-beside-their-stations-without-overlap:
+  id: 88cf5f1d-fcd6-4249-b289-55c12162b0a9
+  path: motivation.requirement.branch-map-labels-sit-beside-their-stations-without-overlap
+  spec_node_id: motivation.requirement
+  type: requirement
+  layer_id: motivation
+  name: Branch Map Labels Sit Beside Their Stations Without Overlap
+  description: Station labels are placed per station beside its own sub-row, not in a fixed label column, and a group is as wide as its lanes plus its widest placed label (maxLabelWidth, default 180 px, wrapping to two lines then ellipsis). Line names run horizontally at the fork, not rotated along an 18 px lane. Every placed label box clears every other label, every station and every other group; a label with no clear spot is left unplaced and reported, shown on hover and in the inspector. Fixes the two weaknesses Metro bands showed in the concepts.
+  attributes:
+    requirementType: functional
+    priority: high
+  metadata:
+    created_at: 2026-11-25T17:41:12.931Z
+    updated_at: 2026-11-25T17:41:12.931Z
+    version: 1
+motivation.requirement.branch-map-library-stays-vocabulary-free:
+  id: 27d3e563-1442-4b90-bb56-0a923fdecbe8
+  path: motivation.requirement.branch-map-library-stays-vocabulary-free
+  spec_node_id: motivation.requirement
+  type: requirement
+  layer_id: motivation
+  name: Branch Map Library Stays Vocabulary-Free
+  description: The branch map takes a generic model (groups, stations, lines, links) and knows nothing of House or any other source. Mapping a source onto it is the consuming app's job; in this repo the House adapter lives in src/test-pages/, never in src/utils/ or src/components/. Follows the layered-graph precedent (design-reference/layered-graph/breakdown.md §1.1).
+  attributes:
+    requirementType: quality
+    priority: high
+  metadata:
+    created_at: 2026-11-25T17:41:12.931Z
+    updated_at: 2026-11-25T17:41:12.931Z
     version: 1
 motivation.requirement.consumers-bundle-only-the-components-they-import:
   id: ce116fc3-988d-4d47-93f3-8e00f8e226f6
@@ -48,78 +73,6 @@ motivation.requirement.consumers-bundle-only-the-components-they-import:
     created_at: 2026-11-23T16:44:40.170Z
     updated_at: 2026-11-23T16:44:40.170Z
     version: 1
-motivation.requirement.every-public-export-is-documented-for-agents:
-  id: af104196-c722-4a9f-b9b3-ee29de81c7f6
-  path: motivation.requirement.every-public-export-is-documented-for-agents
-  spec_node_id: motivation.requirement
-  type: requirement
-  layer_id: motivation
-  name: Every Public Export Is Documented for Agents
-  description: Every component and non-component value exported from src/index.ts must have a section in its category skill under agent-skills/, with props tables that match the component types. Enforced in CI by npm run check:skills (scripts/check-skill-coverage.mjs).
-  attributes:
-    requirementType: quality
-    priority: medium
-  metadata:
-    created_at: 2026-11-23T16:44:40.170Z
-    updated_at: 2026-11-23T16:44:40.170Z
-    version: 1
-motivation.requirement.layout-output-is-deterministic-for-a-given-input:
-  id: f47bc161-5b72-4c85-8ac4-eef404e598e8
-  path: motivation.requirement.layout-output-is-deterministic-for-a-given-input
-  spec_node_id: motivation.requirement
-  type: requirement
-  layer_id: motivation
-  name: Layout Output Is Deterministic for a Given Input
-  description: "The same nodes and edges produce the same positions on every run: no Math.random, no wall-clock stopping, fixed iteration order and tie-breaks (graphClustering.ts, organicLayout.ts headers; galaxyLayout.ts drag frames)."
-  attributes:
-    requirementType: non-functional
-    priority: high
-  source_reference:
-    provenance: inferred
-    locations:
-      - file: src/utils/graphClustering.ts
-  metadata:
-    created_at: 2026-11-24T19:01:20.527Z
-    updated_at: 2026-11-24T19:01:20.527Z
-    version: 1
-motivation.requirement.no-two-node-boxes-overlap-after-any-layout-engine-runs:
-  id: 4dbba99f-31ca-482e-9566-502365e17ecc
-  path: motivation.requirement.no-two-node-boxes-overlap-after-any-layout-engine-runs
-  spec_node_id: motivation.requirement
-  type: requirement
-  layer_id: motivation
-  name: No Two Node Boxes Overlap After Any Layout Engine Runs
-  description: Every engine finishes with a separation pass so rendered node rectangles do not overlap (resolveOverlaps / separationPass / FINAL_CLEANUP_MAX_PASSES in graphLayout.ts and galaxyLayout.ts).
-  attributes:
-    requirementType: quality
-    priority: high
-  source_reference:
-    provenance: inferred
-    locations:
-      - file: src/utils/graphLayout.ts
-  metadata:
-    created_at: 2026-11-24T19:01:20.527Z
-    updated_at: 2026-11-24T19:01:20.527Z
-    version: 1
-motivation.requirement.galaxy-keeps-orbits-even-over-round-systems:
-  id: 765bca29-0779-4055-8b0e-b1d76485bebf
-  path: motivation.requirement.galaxy-keeps-orbits-even-over-round-systems
-  spec_node_id: motivation.requirement
-  type: requirement
-  layer_id: motivation
-  name: Galaxy Keeps Orbits Even Over Round Systems
-  description: "Decision #288 (2026-11-09): for parents with many satellites or one dominant branch, even orbit slots win over round systems; the trade-off is documented next to SLOT_EVENNESS_BAND and the layout-loop gate is relaxed."
-  attributes:
-    requirementType: quality
-    priority: medium
-  source_reference:
-    provenance: inferred
-    locations:
-      - file: design-reference/issue-decisions-2026-11.md
-  metadata:
-    created_at: 2026-11-24T19:01:20.527Z
-    updated_at: 2026-11-24T19:01:20.527Z
-    version: 1
 motivation.requirement.dropdown-panels-render-in-a-portal-by-default:
   id: 61c241b5-12e0-4464-8b74-7303a66e75f7
   path: motivation.requirement.dropdown-panels-render-in-a-portal-by-default
@@ -135,63 +88,6 @@ motivation.requirement.dropdown-panels-render-in-a-portal-by-default:
     provenance: inferred
     locations:
       - file: design-reference/issue-decisions-2026-11.md
-  metadata:
-    created_at: 2026-11-24T19:01:20.527Z
-    updated_at: 2026-11-24T19:01:20.527Z
-    version: 1
-motivation.requirement.hive-plot-keeps-axis-angles-stable-when-a-layer-is-hidden:
-  id: 10626561-3d3c-43f4-97a4-d63d9a1a1fec
-  path: motivation.requirement.hive-plot-keeps-axis-angles-stable-when-a-layer-is-hidden
-  spec_node_id: motivation.requirement
-  type: requirement
-  layer_id: motivation
-  name: HivePlot Keeps Axis Angles Stable When a Layer Is Hidden
-  description: "Decision #337: a hidden layer leaves a gap and the other axes do not move."
-  attributes:
-    requirementType: functional
-    priority: low
-  source_reference:
-    provenance: inferred
-    locations:
-      - file: design-reference/issue-decisions-2026-11.md
-  metadata:
-    created_at: 2026-11-24T19:01:20.527Z
-    updated_at: 2026-11-24T19:01:20.527Z
-    version: 1
-motivation.requirement.package-loads-as-plain-esm-in-node-ssr-and-test-runners:
-  id: 23503859-7a79-43f5-8da8-bd7383cd8178
-  path: motivation.requirement.package-loads-as-plain-esm-in-node-ssr-and-test-runners
-  spec_node_id: motivation.requirement
-  type: requirement
-  layer_id: motivation
-  name: Package Loads as Plain ESM in Node, SSR and Test Runners
-  description: No JS module in dist imports CSS, so the package can be imported where CSS imports fail (Node, SSR, Vitest). Checked by check:package and src/components/__tests__/serverRender.test.ts.
-  attributes:
-    requirementType: non-functional
-    priority: high
-  source_reference:
-    provenance: inferred
-    locations:
-      - file: vite.config.mjs
-  metadata:
-    created_at: 2026-11-24T19:01:20.527Z
-    updated_at: 2026-11-24T19:01:20.527Z
-    version: 1
-motivation.requirement.opt-in-component-stylesheets-are-load-order-independent:
-  id: 2b6af5e0-9a63-442a-96f9-d620c7066836
-  path: motivation.requirement.opt-in-component-stylesheets-are-load-order-independent
-  spec_node_id: motivation.requirement
-  type: requirement
-  layer_id: motivation
-  name: Opt-In Component Stylesheets Are Load-Order Independent
-  description: Any combination of dist/css/<Name>.css sheets, in any order, renders as dist/style.css does.
-  attributes:
-    requirementType: non-functional
-    priority: medium
-  source_reference:
-    provenance: inferred
-    locations:
-      - file: scripts/check-sheet-order.mjs
   metadata:
     created_at: 2026-11-24T19:01:20.527Z
     updated_at: 2026-11-24T19:01:20.527Z
@@ -215,6 +111,55 @@ motivation.requirement.every-exported-path-resolves-in-the-published-tarball:
     created_at: 2026-11-24T19:01:20.527Z
     updated_at: 2026-11-24T19:01:20.527Z
     version: 1
+motivation.requirement.every-public-export-is-documented-for-agents:
+  id: af104196-c722-4a9f-b9b3-ee29de81c7f6
+  path: motivation.requirement.every-public-export-is-documented-for-agents
+  spec_node_id: motivation.requirement
+  type: requirement
+  layer_id: motivation
+  name: Every Public Export Is Documented for Agents
+  description: Every component and non-component value exported from src/index.ts must have a section in its category skill under agent-skills/, with props tables that match the component types. Enforced in CI by npm run check:skills (scripts/check-skill-coverage.mjs).
+  attributes:
+    requirementType: quality
+    priority: medium
+  metadata:
+    created_at: 2026-11-23T16:44:40.170Z
+    updated_at: 2026-11-23T16:44:40.170Z
+    version: 1
+motivation.requirement.galaxy-keeps-orbits-even-over-round-systems:
+  id: 765bca29-0779-4055-8b0e-b1d76485bebf
+  path: motivation.requirement.galaxy-keeps-orbits-even-over-round-systems
+  spec_node_id: motivation.requirement
+  type: requirement
+  layer_id: motivation
+  name: Galaxy Keeps Orbits Even Over Round Systems
+  description: "Decision #288 (2026-11-09): for parents with many satellites or one dominant branch, even orbit slots win over round systems; the trade-off is documented next to SLOT_EVENNESS_BAND and the layout-loop gate is relaxed."
+  attributes:
+    requirementType: quality
+    priority: medium
+  source_reference:
+    provenance: inferred
+    locations:
+      - file: design-reference/issue-decisions-2026-11.md
+  metadata:
+    created_at: 2026-11-24T19:01:20.527Z
+    updated_at: 2026-11-24T19:01:20.527Z
+    version: 1
+motivation.requirement.graph-layout-and-edge-routing-are-separate-headless-stages:
+  id: aef0f0aa-8629-4723-b7a3-232920bc9d15
+  path: motivation.requirement.graph-layout-and-edge-routing-are-separate-headless-stages
+  spec_node_id: motivation.requirement
+  type: requirement
+  layer_id: motivation
+  name: Graph Layout and Edge Routing Are Separate Headless Stages
+  description: "A graph layout mode is a pure, headless function: placement emits positions, and edge or line routing is a separate stage that reads only the placement and emits polylines per edge or line. No DOM, no measurement during layout (text widths come from an injected measure function or a character-width estimate). From the graph layout foundation's hard requirements."
+  attributes:
+    requirementType: quality
+    priority: high
+  metadata:
+    created_at: 2026-11-25T17:41:12.931Z
+    updated_at: 2026-11-25T17:41:12.931Z
+    version: 1
 motivation.requirement.graph-nodes-and-edges-have-accessible-names:
   id: 2abf1f4c-742a-4836-a8af-d6c503fcb613
   path: motivation.requirement.graph-nodes-and-edges-have-accessible-names
@@ -231,6 +176,102 @@ motivation.requirement.graph-nodes-and-edges-have-accessible-names:
     locations:
       - file: src/utils/graph.ts
         symbol: edgeAccessibleName
+  metadata:
+    created_at: 2026-11-24T19:01:20.527Z
+    updated_at: 2026-11-24T19:01:20.527Z
+    version: 1
+motivation.requirement.hive-plot-keeps-axis-angles-stable-when-a-layer-is-hidden:
+  id: 10626561-3d3c-43f4-97a4-d63d9a1a1fec
+  path: motivation.requirement.hive-plot-keeps-axis-angles-stable-when-a-layer-is-hidden
+  spec_node_id: motivation.requirement
+  type: requirement
+  layer_id: motivation
+  name: HivePlot Keeps Axis Angles Stable When a Layer Is Hidden
+  description: "Decision #337: a hidden layer leaves a gap and the other axes do not move."
+  attributes:
+    requirementType: functional
+    priority: low
+  source_reference:
+    provenance: inferred
+    locations:
+      - file: design-reference/issue-decisions-2026-11.md
+  metadata:
+    created_at: 2026-11-24T19:01:20.527Z
+    updated_at: 2026-11-24T19:01:20.527Z
+    version: 1
+motivation.requirement.large-layouts-do-not-block-the-first-paint:
+  id: eecc0c98-48f7-4845-9218-fdbdc8d1b10b
+  path: motivation.requirement.large-layouts-do-not-block-the-first-paint
+  spec_node_id: motivation.requirement
+  type: requirement
+  layer_id: motivation
+  name: Large Layouts Do Not Block the First Paint
+  description: Engine layouts run only after the computing state has painted (yieldToPaint), and layered layouts above ASYNC_LAYOUT_MIN_NODES run in chunks (layoutLayersAsync), so the canvas and its busy indicator appear before heavy work.
+  attributes:
+    requirementType: quality
+    priority: high
+  source_reference:
+    provenance: inferred
+    locations:
+      - file: src/utils/yieldToPaint.ts
+  metadata:
+    created_at: 2026-11-24T19:01:20.527Z
+    updated_at: 2026-11-24T19:01:20.527Z
+    version: 1
+motivation.requirement.layout-engines-must-be-pluggable-without-breaking-existing-callers:
+  id: 98547c4a-0f8d-45aa-8000-9a9304c6461b
+  path: motivation.requirement.layout-engines-must-be-pluggable-without-breaking-existing-callers
+  spec_node_id: motivation.requirement
+  type: requirement
+  layer_id: motivation
+  name: Layout Engines Must Be Pluggable Without Breaking Existing Callers
+  description: "Inferred from clusteredForceLayout's own docs ('strictly additive/opt-in: it doesn't change forceLayout's behavior for any existing caller, and is only reached if a caller explicitly chooses it') and GraphCanvas's layout prop union growing over multiple CHANGELOG releases (force -> galaxy -> force-clustered -> ux-navigation -> radial-tree) without breaking earlier modes."
+  attributes:
+    requirementType: non-functional
+    priority: high
+  source_reference:
+    provenance: inferred
+    locations:
+      - file: src/utils/graphLayout.ts
+        symbol: clusteredForceLayout
+  metadata:
+    created_at: 2026-09-18T14:43:26.253Z
+    updated_at: 2026-09-18T14:43:26.253Z
+    version: 1
+motivation.requirement.layout-output-is-deterministic-for-a-given-input:
+  id: f47bc161-5b72-4c85-8ac4-eef404e598e8
+  path: motivation.requirement.layout-output-is-deterministic-for-a-given-input
+  spec_node_id: motivation.requirement
+  type: requirement
+  layer_id: motivation
+  name: Layout Output Is Deterministic for a Given Input
+  description: "The same nodes and edges produce the same positions on every run: no Math.random, no wall-clock stopping, fixed iteration order and tie-breaks (graphClustering.ts, organicLayout.ts headers; galaxyLayout.ts drag frames)."
+  attributes:
+    requirementType: non-functional
+    priority: high
+  source_reference:
+    provenance: inferred
+    locations:
+      - file: src/utils/graphClustering.ts
+  metadata:
+    created_at: 2026-11-24T19:01:20.527Z
+    updated_at: 2026-11-24T19:01:20.527Z
+    version: 1
+motivation.requirement.live-galaxy-drag-stays-interactive:
+  id: ca6e0d10-d925-415c-aa3c-686001f6226b
+  path: motivation.requirement.live-galaxy-drag-stays-interactive
+  spec_node_id: motivation.requirement
+  type: requirement
+  layer_id: motivation
+  name: Live Galaxy Drag Stays Interactive
+  description: Dragging a satellite in live galaxy mode must keep per-frame layout time low and settle in few ticks after release, measured by scripts/bench-galaxy-drag.mjs (#287). No pass/fail threshold is encoded.
+  attributes:
+    requirementType: quality
+    priority: medium
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: scripts/bench-galaxy-drag.mjs
   metadata:
     created_at: 2026-11-24T19:01:20.527Z
     updated_at: 2026-11-24T19:01:20.527Z
@@ -255,133 +296,75 @@ motivation.requirement.motion-honours-reduced-motion-preference:
     created_at: 2026-11-24T19:01:20.527Z
     updated_at: 2026-11-24T19:01:20.527Z
     version: 1
-motivation.requirement.live-galaxy-drag-stays-interactive:
-  id: ca6e0d10-d925-415c-aa3c-686001f6226b
-  path: motivation.requirement.live-galaxy-drag-stays-interactive
+motivation.requirement.no-two-node-boxes-overlap-after-any-layout-engine-runs:
+  id: 4dbba99f-31ca-482e-9566-502365e17ecc
+  path: motivation.requirement.no-two-node-boxes-overlap-after-any-layout-engine-runs
   spec_node_id: motivation.requirement
   type: requirement
   layer_id: motivation
-  name: Live Galaxy Drag Stays Interactive
-  description: Dragging a satellite in live galaxy mode must keep per-frame layout time low and settle in few ticks after release, measured by scripts/bench-galaxy-drag.mjs (#287). No pass/fail threshold is encoded.
-  attributes:
-    requirementType: quality
-    priority: medium
-  source_reference:
-    provenance: extracted
-    locations:
-      - file: scripts/bench-galaxy-drag.mjs
-  metadata:
-    created_at: 2026-11-24T19:01:20.527Z
-    updated_at: 2026-11-24T19:01:20.527Z
-    version: 1
-motivation.requirement.large-layouts-do-not-block-the-first-paint:
-  id: eecc0c98-48f7-4845-9218-fdbdc8d1b10b
-  path: motivation.requirement.large-layouts-do-not-block-the-first-paint
-  spec_node_id: motivation.requirement
-  type: requirement
-  layer_id: motivation
-  name: Large Layouts Do Not Block the First Paint
-  description: Engine layouts run only after the computing state has painted (yieldToPaint), and layered layouts above ASYNC_LAYOUT_MIN_NODES run in chunks (layoutLayersAsync), so the canvas and its busy indicator appear before heavy work.
+  name: No Two Node Boxes Overlap After Any Layout Engine Runs
+  description: Every engine finishes with a separation pass so rendered node rectangles do not overlap (resolveOverlaps / separationPass / FINAL_CLEANUP_MAX_PASSES in graphLayout.ts and galaxyLayout.ts).
   attributes:
     requirementType: quality
     priority: high
   source_reference:
     provenance: inferred
     locations:
-      - file: src/utils/yieldToPaint.ts
+      - file: src/utils/graphLayout.ts
   metadata:
     created_at: 2026-11-24T19:01:20.527Z
     updated_at: 2026-11-24T19:01:20.527Z
     version: 1
-motivation.requirement.a-mirror-can-restyle-the-library-from-one-file:
-  id: 6ad81cba-553c-445f-b87b-2a2e9613e926
-  path: motivation.requirement.a-mirror-can-restyle-the-library-from-one-file
+motivation.requirement.opt-in-component-stylesheets-are-load-order-independent:
+  id: 2b6af5e0-9a63-442a-96f9-d620c7066836
+  path: motivation.requirement.opt-in-component-stylesheets-are-load-order-independent
   spec_node_id: motivation.requirement
   type: requirement
   layer_id: motivation
-  name: A Mirror Can Restyle the Library From One File
-  description: Every color the library paints must be reachable from one override file that upstream never edits (src/tokens/theme.css), so a mirror's palette survives each release-tag merge without conflicts. Default rendering stays pixel-identical upstream.
+  name: Opt-In Component Stylesheets Are Load-Order Independent
+  description: Any combination of dist/css/<Name>.css sheets, in any order, renders as dist/style.css does.
   attributes:
-    requirementType: functional
-    priority: high
+    requirementType: non-functional
+    priority: medium
+  source_reference:
+    provenance: inferred
+    locations:
+      - file: scripts/check-sheet-order.mjs
   metadata:
-    created_at: 2026-11-24T21:49:32.044Z
-    updated_at: 2026-11-24T21:49:32.044Z
+    created_at: 2026-11-24T19:01:20.527Z
+    updated_at: 2026-11-24T19:01:20.527Z
     version: 1
-motivation.requirement.upstream-publishing-workflows-are-inert-in-a-mirror:
-  id: 3de7e031-6424-4600-8f90-4f9023e62e48
-  path: motivation.requirement.upstream-publishing-workflows-are-inert-in-a-mirror
+motivation.requirement.orthogonal-edge-ends-follow-one-port-rule:
+  id: c952bbbd-8108-4b8a-8acc-3a5e80db9fd8
+  path: motivation.requirement.orthogonal-edge-ends-follow-one-port-rule
   spec_node_id: motivation.requirement
   type: requirement
   layer_id: motivation
-  name: Upstream Publishing Workflows Are Inert in a Mirror
-  description: "release.yml, deploy-docs.yml and the CI visual-regression shards must run only in tinkermonkey/heimdall: in any other repo a v* tag publishes nothing, a push to main deploys no docs, and the Visual regression check is green with its shards skipped."
-  attributes:
-    requirementType: functional
-    priority: high
-  metadata:
-    created_at: 2026-11-24T21:49:32.045Z
-    updated_at: 2026-11-24T21:49:32.045Z
-    version: 1
-motivation.requirement.branch-map-library-stays-vocabulary-free:
-  id: 27d3e563-1442-4b90-bb56-0a923fdecbe8
-  path: motivation.requirement.branch-map-library-stays-vocabulary-free
-  spec_node_id: motivation.requirement
-  type: requirement
-  layer_id: motivation
-  name: Branch Map Library Stays Vocabulary-Free
-  description: The branch map takes a generic model (groups, stations, lines, links) and knows nothing of House or any other source. Mapping a source onto it is the consuming app's job; in this repo the House adapter lives in src/test-pages/, never in src/utils/ or src/components/. Follows the layered-graph precedent (design-reference/layered-graph/breakdown.md §1.1).
+  name: Orthogonal Edge Ends Follow One Port Rule
+  description: "Every edge end of an orthogonal layout takes its side of its node, its order along that side and its spacing from one rule a reader can state, inbound and outbound ends together, decided before routing; the router routes from those ports and never moves an end (heimdall #587; Austin, reviewing #550: attachment points still looked random, with no system that applied to every node). Routes never pass through nodes or stack on ports: a bus is declared only where a node cannot hold its ends or the router cannot reach them from their own ports, rather than cross a node (#590; Austin, 2026-12-14)."
   attributes:
     requirementType: quality
     priority: high
+    obligation: must
+    documentation: "The rule (Austin's rule B, amended 2026-12-14): an edge takes the simplest shape its cells allow: straight; an L out of the source's top or bottom and into the target's facing side, or the other L where a node blocks it or it crosses fewer planned legs; else a U or Z through the gap whose legs cross fewest. A side that cannot hold its ends turns some round its corners; ends of one direction and class share one port as a bus only when the node is full, or when the lattice cannot reach them from their own ports, in which case the plan is made again with those sides bused and kept when fewer edges leave it (Austin, 2026-12-14: option b and 'Yes, add it', replacing #443's trigger of more than 4 ends). Ends are ordered by where their leads turn and spaced 16 px apart (8 px when 16 does not fit) around the side's middle. Verified by src/utils/__tests__/orthogonalPorts.test.ts and the layout loop's port checks (stacked-ports hard, port-order and port-spacing soft). Part 1 (lattice path, up to 150 edges) in 0.25.0; part 2 (the channel router) follows."
   metadata:
-    created_at: 2026-11-25T17:41:12.931Z
-    updated_at: 2026-11-25T17:41:12.931Z
+    created_at: 2026-12-14T20:05:38.449Z
+    updated_at: 2026-12-14T20:05:38.449Z
     version: 1
-motivation.requirement.branch-map-labels-sit-beside-their-stations-without-overlap:
-  id: 88cf5f1d-fcd6-4249-b289-55c12162b0a9
-  path: motivation.requirement.branch-map-labels-sit-beside-their-stations-without-overlap
+motivation.requirement.orthogonal-page-maps-meet-the-survey-bars:
+  id: c43e1338-44c9-4b12-98fe-6fea2e52c9da
+  path: motivation.requirement.orthogonal-page-maps-meet-the-survey-bars
   spec_node_id: motivation.requirement
   type: requirement
   layer_id: motivation
-  name: Branch Map Labels Sit Beside Their Stations Without Overlap
-  description: Station labels are placed per station beside its own sub-row, not in a fixed label column, and a group is as wide as its lanes plus its widest placed label (maxLabelWidth, default 180 px, wrapping to two lines then ellipsis). Line names run horizontally at the fork, not rotated along an 18 px lane. Every placed label box clears every other label, every station and every other group; a label with no clear spot is left unplaced and reported, shown on hover and in the inspector. Fixes the two weaknesses Metro bands showed in the concepts.
+  name: Orthogonal Page Maps Meet the Survey Bars
+  description: "An orthogonal page map (pages joined by contains, views fanned from their page, navigation routes between them) is drawn within the layout-loop survey's bars: at most 1.0 bends per edge and 4 on any edge, crossings at most ceil(0.1·E), no route detour and planned port order, on a grid, at sizes up to sitemap-150; and at most 1.5 bends per edge on a grid at sitemap-150 and sitemap-500 (heimdall #559). Pages sit by the page tree alone: navigation routes do not decide position."
   attributes:
-    requirementType: functional
     priority: high
-  metadata:
-    created_at: 2026-11-25T17:41:12.931Z
-    updated_at: 2026-11-25T17:41:12.931Z
-    version: 1
-motivation.requirement.branch-map-groups-stay-within-a-lane-budget:
-  id: fb6bf071-96f3-4bc0-aaab-d5f0f35dae7a
-  path: motivation.requirement.branch-map-groups-stay-within-a-lane-budget
-  spec_node_id: motivation.requirement
-  type: requirement
-  layer_id: motivation
-  name: Branch Map Groups Stay Within a Lane Budget
-  description: A group never draws more than maxLanes branch lanes (default 8; decision 5, confirmed 2026-11-25). Past it, lines that share a fork and a destination merge into one bundle line with a count; if that is still over budget, the lightest remaining lines collapse into one 'N more' line per group. Expanding a group, a bundle or the 'N more' line (a controlled prop) draws its lines again. On the 2026-11-25 House snapshot, Documentation Robotics (20 open streams, 9 destinations) and Claude Plugins (17 streams, 15 destinations) both fit.
-  attributes:
-    requirementType: functional
-    priority: high
-  metadata:
-    created_at: 2026-11-25T17:41:12.931Z
-    updated_at: 2026-11-25T17:41:12.931Z
-    version: 1
-motivation.requirement.graph-layout-and-edge-routing-are-separate-headless-stages:
-  id: aef0f0aa-8629-4723-b7a3-232920bc9d15
-  path: motivation.requirement.graph-layout-and-edge-routing-are-separate-headless-stages
-  spec_node_id: motivation.requirement
-  type: requirement
-  layer_id: motivation
-  name: Graph Layout and Edge Routing Are Separate Headless Stages
-  description: "A graph layout mode is a pure, headless function: placement emits positions, and edge or line routing is a separate stage that reads only the placement and emits polylines per edge or line. No DOM, no measurement during layout (text widths come from an injected measure function or a character-width estimate). From the graph layout foundation's hard requirements."
-  attributes:
     requirementType: quality
-    priority: high
   metadata:
-    created_at: 2026-11-25T17:41:12.931Z
-    updated_at: 2026-11-25T17:41:12.931Z
+    created_at: 2026-12-15T16:42:40.306Z
+    updated_at: 2026-12-15T16:42:40.306Z
     version: 1
 motivation.requirement.orthogonal-pinned-re-layout-keeps-every-cell:
   id: ece39090-875b-4643-b2fc-9995d17ff897
@@ -424,37 +407,24 @@ motivation.requirement.orthogonal-routes-clear-nodes-and-other-routes-on-large-g
     created_at: 2026-12-13T16:56:26.336Z
     updated_at: 2026-12-13T16:56:26.336Z
     version: 1
-motivation.requirement.orthogonal-edge-ends-follow-one-port-rule:
-  id: c952bbbd-8108-4b8a-8acc-3a5e80db9fd8
-  path: motivation.requirement.orthogonal-edge-ends-follow-one-port-rule
+motivation.requirement.package-loads-as-plain-esm-in-node-ssr-and-test-runners:
+  id: 23503859-7a79-43f5-8da8-bd7383cd8178
+  path: motivation.requirement.package-loads-as-plain-esm-in-node-ssr-and-test-runners
   spec_node_id: motivation.requirement
   type: requirement
   layer_id: motivation
-  name: Orthogonal Edge Ends Follow One Port Rule
-  description: "Every edge end of an orthogonal layout takes its side of its node, its order along that side and its spacing from one rule a reader can state, inbound and outbound ends together, decided before routing; the router routes from those ports and never moves an end (heimdall #587; Austin, reviewing #550: attachment points still looked random, with no system that applied to every node). Routes never pass through nodes or stack on ports: a bus is declared only where a node cannot hold its ends or the router cannot reach them from their own ports, rather than cross a node (#590; Austin, 2026-12-14)."
+  name: Package Loads as Plain ESM in Node, SSR and Test Runners
+  description: No JS module in dist imports CSS, so the package can be imported where CSS imports fail (Node, SSR, Vitest). Checked by check:package and src/components/__tests__/serverRender.test.ts.
   attributes:
-    requirementType: quality
+    requirementType: non-functional
     priority: high
-    obligation: must
-    documentation: "The rule (Austin's rule B, amended 2026-12-14): an edge takes the simplest shape its cells allow: straight; an L out of the source's top or bottom and into the target's facing side, or the other L where a node blocks it or it crosses fewer planned legs; else a U or Z through the gap whose legs cross fewest. A side that cannot hold its ends turns some round its corners; ends of one direction and class share one port as a bus only when the node is full, or when the lattice cannot reach them from their own ports, in which case the plan is made again with those sides bused and kept when fewer edges leave it (Austin, 2026-12-14: option b and 'Yes, add it', replacing #443's trigger of more than 4 ends). Ends are ordered by where their leads turn and spaced 16 px apart (8 px when 16 does not fit) around the side's middle. Verified by src/utils/__tests__/orthogonalPorts.test.ts and the layout loop's port checks (stacked-ports hard, port-order and port-spacing soft). Part 1 (lattice path, up to 150 edges) in 0.25.0; part 2 (the channel router) follows."
+  source_reference:
+    provenance: inferred
+    locations:
+      - file: vite.config.mjs
   metadata:
-    created_at: 2026-12-14T20:05:38.449Z
-    updated_at: 2026-12-14T20:05:38.449Z
-    version: 1
-motivation.requirement.orthogonal-page-maps-meet-the-survey-bars:
-  id: c43e1338-44c9-4b12-98fe-6fea2e52c9da
-  path: motivation.requirement.orthogonal-page-maps-meet-the-survey-bars
-  spec_node_id: motivation.requirement
-  type: requirement
-  layer_id: motivation
-  name: Orthogonal Page Maps Meet the Survey Bars
-  description: "An orthogonal page map (pages joined by contains, views fanned from their page, navigation routes between them) is drawn within the layout-loop survey's bars: at most 1.0 bends per edge and 4 on any edge, crossings at most ceil(0.1·E), no route detour and planned port order, on a grid, at sizes up to sitemap-150; and at most 1.5 bends per edge on a grid at sitemap-150 and sitemap-500 (heimdall #559). Pages sit by the page tree alone: navigation routes do not decide position."
-  attributes:
-    priority: high
-    requirementType: quality
-  metadata:
-    created_at: 2026-12-15T16:42:40.306Z
-    updated_at: 2026-12-15T16:42:40.306Z
+    created_at: 2026-11-24T19:01:20.527Z
+    updated_at: 2026-11-24T19:01:20.527Z
     version: 1
 motivation.requirement.page-map-roots-never-sit-straight-under-another-trees-node:
   id: 7653ed6d-b3fd-42a8-9efd-ac1d51ac7a2f
@@ -485,4 +455,34 @@ motivation.requirement.page-map-roots-stay-out-of-the-rows-of-trees-joined-above
   metadata:
     created_at: 2026-12-16T18:42:27.249Z
     updated_at: 2026-12-16T18:42:27.249Z
+    version: 1
+motivation.requirement.server-rendered-output-hydrates-without-mismatch:
+  id: 8705277e-edff-4733-9e9c-d03f464fc2ad
+  path: motivation.requirement.server-rendered-output-hydrates-without-mismatch
+  spec_node_id: motivation.requirement
+  type: requirement
+  layer_id: motivation
+  name: Server-Rendered Output Hydrates Without Mismatch
+  description: "Components must render on a server (Astro, Next, vite build --ssr, Vitest) without touching window during render, and hydrate without text or attribute mismatches: media queries resolve after mount and time-relative text takes a fixed now/today. Shipped in 0.13.0 (CHANGELOG.md)."
+  attributes:
+    requirementType: non-functional
+    priority: high
+  metadata:
+    created_at: 2026-11-23T16:44:40.170Z
+    updated_at: 2026-11-23T16:44:40.170Z
+    version: 1
+motivation.requirement.upstream-publishing-workflows-are-inert-in-a-mirror:
+  id: 3de7e031-6424-4600-8f90-4f9023e62e48
+  path: motivation.requirement.upstream-publishing-workflows-are-inert-in-a-mirror
+  spec_node_id: motivation.requirement
+  type: requirement
+  layer_id: motivation
+  name: Upstream Publishing Workflows Are Inert in a Mirror
+  description: "release.yml, deploy-docs.yml and the CI visual-regression shards must run only in tinkermonkey/heimdall: in any other repo a v* tag publishes nothing, a push to main deploys no docs, and the Visual regression check is green with its shards skipped."
+  attributes:
+    requirementType: functional
+    priority: high
+  metadata:
+    created_at: 2026-11-24T21:49:32.045Z
+    updated_at: 2026-11-24T21:49:32.045Z
     version: 1

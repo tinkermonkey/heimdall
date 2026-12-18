@@ -1,102 +1,304 @@
-data-model.schemadefinition.graph-node-data:
-  id: 0cb54e99-77c8-4a0e-a316-8a2f9330df08
-  path: data-model.schemadefinition.graph-node-data
+data-model.schemadefinition.branch-map-data:
+  id: 4b3e4812-a62a-4e77-9fd6-565c81c38692
+  path: data-model.schemadefinition.branch-map-data
   spec_node_id: data-model.schemadefinition
   type: schemadefinition
   layer_id: data-model
-  name: GraphNodeData
-  description: "Public data shape for a graph node passed to GraphCanvas: id, label, optional kind/domainColor, optional explicit x/y (pins the node under any engine layout)."
+  name: BranchMapData
+  description: "The branch map's input: groups, stations, lines and links, and for the centered map a now marker and a fold. Vocabulary-free; ids are unique across groups, stations, lines, items and links, and a duplicate or a reference to an unknown id is reported in the layout's issues, never thrown."
   attributes:
-    title: GraphNodeData
+    title: BranchMapData
     type: object
   source_reference:
     provenance: extracted
     locations:
-      - file: src/components/GraphCanvas.tsx
-        symbol: GraphNodeData
+      - file: src/utils/branchMap/types.ts
+        symbol: BranchMapData
   metadata:
-    created_at: 2026-09-18T14:34:05.092Z
-    updated_at: 2026-09-18T14:34:05.092Z
+    created_at: 2026-11-25T17:41:12.936Z
+    updated_at: 2026-11-25T17:41:12.936Z
     version: 1
-data-model.schemadefinition.graph-edge-data-shape:
-  id: d5069e0e-9f76-4b87-a97a-9852d788a6fd
-  path: data-model.schemadefinition.graph-edge-data-shape
+data-model.schemadefinition.branch-map-fold:
+  id: 7440c327-6917-48fb-a54c-7ee411a30f06
+  path: data-model.schemadefinition.branch-map-fold
   spec_node_id: data-model.schemadefinition
   type: schemadefinition
   layer_id: data-model
-  name: GraphEdge (data shape)
-  description: "Public data shape for a graph edge: id/sourceId/targetId plus optional label, variant, weight (0-100, mapped to stroke width), opacity, strokeDash, per-endpoint anchor, and curvature."
+  name: BranchMapFold
+  description: "Folded history: the station the visible trunk starts at, a label and a summary (counts of stops, decisions, lines, tasks) for the plate that stands for what is above it."
   attributes:
-    title: GraphEdge
+    title: BranchMapFold
     type: object
   source_reference:
     provenance: extracted
     locations:
-      - file: src/components/GraphCanvas.tsx
-        symbol: GraphEdge
+      - file: src/utils/branchMap/types.ts
+        symbol: BranchMapFold
   metadata:
-    created_at: 2026-09-18T14:34:05.365Z
-    updated_at: 2026-09-18T14:34:05.365Z
+    created_at: 2026-12-09T17:41:51.344Z
+    updated_at: 2026-12-09T17:41:51.344Z
     version: 1
-data-model.schemadefinition.layout-node:
-  id: 2dafc460-9308-486d-9b23-c29d7e4c74e6
-  path: data-model.schemadefinition.layout-node
+data-model.schemadefinition.branch-map-group:
+  id: 17c75b89-3611-4ed7-b4cf-2148de69fb8f
+  path: data-model.schemadefinition.branch-map-group
   spec_node_id: data-model.schemadefinition
   type: schemadefinition
   layer_id: data-model
-  name: LayoutNode
-  description: "Internal layout-engine node shape shared by forceLayout/clusteredForceLayout/separationPass: id, x/y, width/height, optional pinned, gravityTarget, gravityStrength."
+  name: BranchMapGroup
+  description: "One group (a column with its own trunk): id, label, optional color (a --graph-layer-<n> palette index, else by order), optional trunk: waypoints, station ids of this group top to bottom that the derived trunk must pass through (decision 4, 2026-11-25)."
   attributes:
-    title: LayoutNode
+    title: BranchMapGroup
     type: object
   source_reference:
     provenance: extracted
     locations:
-      - file: src/utils/graphLayout.ts
-        symbol: LayoutNode
+      - file: src/utils/branchMap/types.ts
+        symbol: BranchMapGroup
   metadata:
-    created_at: 2026-09-18T14:34:05.648Z
-    updated_at: 2026-09-18T14:34:05.648Z
+    created_at: 2026-11-25T17:41:12.936Z
+    updated_at: 2026-11-25T17:41:12.936Z
     version: 1
-data-model.schemadefinition.layout-edge:
-  id: 00b0c584-3a2e-4d21-a995-a5566183100c
-  path: data-model.schemadefinition.layout-edge
+data-model.schemadefinition.branch-map-layout:
+  id: 324b791c-5f3f-4005-9c58-7f9c51743798
+  path: data-model.schemadefinition.branch-map-layout
   spec_node_id: data-model.schemadefinition
   type: schemadefinition
   layer_id: data-model
-  name: LayoutEdge
-  description: "Internal layout-engine edge shape: source/target node ids, used by forceLayout's spring-force pass."
+  name: BranchMapLayout
+  description: "Output of layoutBranchMap: groups (x, width, trunk x, lane count, counts), stations (x, y, rank, lane, onTrunk), lines before routing (lane, from, to, members when bundled), label boxes (placed and unplaced), bounds and issues."
   attributes:
-    title: LayoutEdge
+    title: BranchMapLayout
     type: object
   source_reference:
     provenance: extracted
     locations:
-      - file: src/utils/graphLayout.ts
-        symbol: LayoutEdge
+      - file: src/utils/branchMap/types.ts
+        symbol: BranchMapLayout
   metadata:
-    created_at: 2026-09-18T14:34:05.935Z
-    updated_at: 2026-09-18T14:34:05.935Z
+    created_at: 2026-11-25T17:41:12.936Z
+    updated_at: 2026-11-25T17:41:12.936Z
     version: 1
-data-model.schemadefinition.force-layout-options:
-  id: 2217cefa-cd93-4227-9b77-d8b02cd2e507
-  path: data-model.schemadefinition.force-layout-options
+data-model.schemadefinition.branch-map-line:
+  id: cf922bb8-78df-4c96-9f51-dfe21af8709a
+  path: data-model.schemadefinition.branch-map-line
   spec_node_id: data-model.schemadefinition
   type: schemadefinition
   layer_id: data-model
-  name: ForceLayoutOptions
-  description: "Tuning parameters for forceLayout: iterations, springLength/Strength, repulsion, damping, centerStrength, collisionStrength, nodeMargin."
+  name: BranchMapLine
+  description: "A line: group, label, from (a station, the start, or for the centered map a line or item), to, status, style, weight, marks, and for the centered map items, side and column. The columns layout ignores the centered fields."
   attributes:
-    title: ForceLayoutOptions
+    title: BranchMapLine
     type: object
   source_reference:
     provenance: extracted
     locations:
-      - file: src/utils/graphLayout.ts
-        symbol: ForceLayoutOptions
+      - file: src/utils/branchMap/types.ts
+        symbol: BranchMapLine
   metadata:
-    created_at: 2026-09-18T14:34:06.221Z
-    updated_at: 2026-09-18T14:34:06.221Z
+    created_at: 2026-11-25T17:41:12.936Z
+    updated_at: 2026-11-25T17:41:12.936Z
+    version: 1
+data-model.schemadefinition.branch-map-line-item:
+  id: 227d4fc0-1288-4c08-ad67-178e381c898c
+  path: data-model.schemadefinition.branch-map-line-item
+  spec_node_id: data-model.schemadefinition
+  type: schemadefinition
+  layer_id: data-model
+  name: BranchMapLineItem
+  description: "What a line carries in the centered map, first to last: a task (label, open or done, next, meta, steps, waits, after), a head naming a run of tasks (label, status, and an optional waits: what the run waits on outside the map, drawn on its own line under the label), or a station item pointing at a station the line reaches. Vocabulary-free."
+  attributes:
+    title: BranchMapLineItem
+    type: object
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: src/utils/branchMap/types.ts
+        symbol: BranchMapLineItem
+      - file: src/utils/branchMap/types.ts
+        symbol: BranchMapHeadItem
+  metadata:
+    created_at: 2026-12-09T17:41:51.344Z
+    updated_at: 2026-12-09T17:41:51.344Z
+    version: 1
+data-model.schemadefinition.branch-map-link:
+  id: 29b054bd-ac39-41ca-885e-f67163009c73
+  path: data-model.schemadefinition.branch-map-link
+  spec_node_id: data-model.schemadefinition
+  type: schemadefinition
+  layer_id: data-model
+  name: BranchMapLink
+  description: "A link between groups: id, kind ('dependency': an arrow from the station waited on to the waiting one, which also orders ranks; 'provides': a dotted arch from a provider station to another group's start), from, to (station or group ids; a group id means its start marker) and optional label."
+  attributes:
+    title: BranchMapLink
+    type: object
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: src/utils/branchMap/types.ts
+        symbol: BranchMapLink
+  metadata:
+    created_at: 2026-11-25T17:41:12.936Z
+    updated_at: 2026-11-25T17:41:12.936Z
+    version: 1
+data-model.schemadefinition.branch-map-now:
+  id: 6d7b98e4-c2f2-433d-9678-c851f0311985
+  path: data-model.schemadefinition.branch-map-now
+  spec_node_id: data-model.schemadefinition
+  type: schemadefinition
+  layer_id: data-model
+  name: BranchMapNow
+  description: The marker on the centered map's trunk between what has landed (done stations, above, in date order) and what is in play (below). Open lines fork from it.
+  attributes:
+    title: BranchMapNow
+    type: object
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: src/utils/branchMap/types.ts
+        symbol: BranchMapNow
+  metadata:
+    created_at: 2026-12-09T17:41:51.344Z
+    updated_at: 2026-12-09T17:41:51.344Z
+    version: 1
+data-model.schemadefinition.branch-map-options:
+  id: b5d1e2d6-09a8-4b3f-aa9f-7bed3adca924
+  path: data-model.schemadefinition.branch-map-options
+  spec_node_id: data-model.schemadefinition
+  type: schemadefinition
+  layer_id: data-model
+  name: BranchMapOptions
+  description: "Layout options: rowGap, rankGap, laneGap (default 24), groupGap, minBranchRanks, maxLanes (default 8), expanded (group, bundle or more:<group> ids), width ('off' default, or 'weight'), maxLabelWidth (default 180), measureText (optional, injected so layout stays headless), looseStations ('spur': stations no line leads to sit on one dotted planned line per group)."
+  attributes:
+    title: BranchMapOptions
+    type: object
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: src/utils/branchMap/types.ts
+        symbol: BranchMapOptions
+  metadata:
+    created_at: 2026-11-25T17:41:12.936Z
+    updated_at: 2026-11-25T17:41:12.936Z
+    version: 1
+data-model.schemadefinition.branch-map-scene:
+  id: 497ba143-cec6-4aff-8a0b-45a1878e6748
+  path: data-model.schemadefinition.branch-map-scene
+  spec_node_id: data-model.schemadefinition
+  type: schemadefinition
+  layer_id: data-model
+  name: BranchMapScene
+  description: "Output of routeBranchMap: the layout plus each line's points, path, run and end, trunk segments with width and weight, and link paths with a mid point for labels."
+  attributes:
+    title: BranchMapScene
+    type: object
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: src/utils/branchMap/types.ts
+        symbol: BranchMapScene
+  metadata:
+    created_at: 2026-11-25T17:41:12.936Z
+    updated_at: 2026-11-25T17:41:12.936Z
+    version: 1
+data-model.schemadefinition.branch-map-station:
+  id: a71859ab-a10d-4076-9ada-a332d47634b1
+  path: data-model.schemadefinition.branch-map-station
+  spec_node_id: data-model.schemadefinition
+  type: schemadefinition
+  layer_id: data-model
+  name: BranchMapStation
+  description: "A station on a group's map: id, group, label, kind ('stop' drawn as a circle, 'decision' drawn as a diamond), status ('planned', 'active', 'done', 'set-aside', 'dropped'), optional date (ISO; places a done station above the start), optional after (station ids it follows), progress ([met, total]), blocked flag and data (passed through to callbacks)."
+  attributes:
+    title: BranchMapStation
+    type: object
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: src/utils/branchMap/types.ts
+        symbol: BranchMapStation
+  metadata:
+    created_at: 2026-11-25T17:41:12.936Z
+    updated_at: 2026-11-25T17:41:12.936Z
+    version: 1
+data-model.schemadefinition.build-layered-index-options:
+  id: 2b4a920d-ade0-4ac3-b909-06c0c3d7ea78
+  path: data-model.schemadefinition.build-layered-index-options
+  spec_node_id: data-model.schemadefinition
+  type: schemadefinition
+  layer_id: data-model
+  name: BuildLayeredIndexOptions
+  description: How to read a layer from each node (attribute name or accessor), multi- and missing-value policies, layer order and the predicate catalog of link categories.
+  attributes:
+    title: BuildLayeredIndexOptions
+    type: object
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: src/utils/layered/types.ts
+        symbol: BuildLayeredIndexOptions
+  metadata:
+    created_at: 2026-11-24T19:01:20.529Z
+    updated_at: 2026-11-24T19:01:20.529Z
+    version: 1
+data-model.schemadefinition.centered-branch-map-layout:
+  id: 7d1ebe97-5b7c-463a-aae1-233d6926027c
+  path: data-model.schemadefinition.centered-branch-map-layout
+  spec_node_id: data-model.schemadefinition
+  type: schemadefinition
+  layer_id: data-model
+  name: CenteredBranchMapLayout
+  description: "Output of layoutCenteredBranchMap: positions only. Nodes with row, x, y and a label box (a head also its done/total and sub lanes), lanes with side, column, width group, row span and the head they fork from when they are sub-workstreams, edges (trunk, fork, lane, join, wait) for a router, rows, bounds, fold and issues."
+  attributes:
+    title: CenteredBranchMapLayout
+    type: object
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: src/utils/branchMap/types.ts
+        symbol: CenteredBranchMapLayout
+  metadata:
+    created_at: 2026-12-09T17:41:51.344Z
+    updated_at: 2026-12-09T17:41:51.344Z
+    version: 1
+data-model.schemadefinition.centered-branch-map-scene:
+  id: a17e7e80-25e6-472f-8687-356ee8a84276
+  path: data-model.schemadefinition.centered-branch-map-scene
+  spec_node_id: data-model.schemadefinition
+  type: schemadefinition
+  layer_id: data-model
+  name: CenteredBranchMapScene
+  description: "Output of routeCenteredBranchMap: the centered layout plus trunk pieces (width, weight, planned), a route per lane (points, SVG path, width, casing, weight, segments, nodeWidths, end, tail or bar, crossesNow), the waits, and weights (mode, minWidth, maxWidth, maxWeight: the legend runs 0 to maxWeight)."
+  attributes:
+    title: CenteredBranchMapScene
+    type: object
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: src/utils/branchMap/types.ts
+        symbol: CenteredBranchMapScene
+  metadata:
+    created_at: 2026-12-09T21:19:04.805Z
+    updated_at: 2026-12-09T21:19:04.805Z
+    version: 1
+data-model.schemadefinition.cluster-tree-node:
+  id: a3b09468-e036-4b1f-8f0d-eae44121d9dd
+  path: data-model.schemadefinition.cluster-tree-node
+  spec_node_id: data-model.schemadefinition
+  type: schemadefinition
+  layer_id: data-model
+  name: ClusterTreeNode
+  description: "d3-hierarchy-compatible dendrogram node produced by louvainCluster: leaves are real node ids, internal nodes are synthetic cluster ids with children."
+  attributes:
+    title: ClusterTreeNode
+    type: object
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: src/utils/graphClustering.ts
+        symbol: ClusterTreeNode
+  metadata:
+    created_at: 2026-09-18T14:34:08.691Z
+    updated_at: 2026-09-18T14:34:08.691Z
     version: 1
 data-model.schemadefinition.clustered-layout-options:
   id: f36d928b-ee2c-48b5-98b2-4551222b0e3c
@@ -138,125 +340,45 @@ data-model.schemadefinition.clustered-layout-result:
     created_at: 2026-09-18T14:34:06.813Z
     updated_at: 2026-09-18T14:34:06.813Z
     version: 1
-data-model.schemadefinition.galaxy-layout-node:
-  id: a19eb0eb-1ecb-4308-9812-2debb0405e43
-  path: data-model.schemadefinition.galaxy-layout-node
+data-model.schemadefinition.compound-layout-options:
+  id: 61b31c50-c31e-49f6-8689-4349a5ab4d9d
+  path: data-model.schemadefinition.compound-layout-options
   spec_node_id: data-model.schemadefinition
   type: schemadefinition
   layer_id: data-model
-  name: GalaxyLayoutNode
-  description: "Node shape for galaxyLayout/galaxySimulationStep: id, width/height, optional explicit x/y and pinned (cascades to the whole structural subtree)."
+  name: CompoundLayoutOptions
+  description: "Tuning for compoundLayout: collapsed, direction, padding, headerHeight, nodeGap, layerGap, maxPerLayer."
   attributes:
-    title: GalaxyLayoutNode
+    title: CompoundLayoutOptions
     type: object
   source_reference:
-    provenance: extracted
+    provenance: manual
     locations:
-      - file: src/utils/galaxyLayout.ts
-        symbol: GalaxyLayoutNode
+      - file: src/utils/compoundLayout.ts
+        symbol: CompoundLayoutOptions
   metadata:
-    created_at: 2026-09-18T14:34:07.125Z
-    updated_at: 2026-09-18T14:34:07.125Z
+    created_at: 2026-12-04T17:44:22.687Z
+    updated_at: 2026-12-04T17:44:22.687Z
     version: 1
-data-model.schemadefinition.galaxy-layout-edge:
-  id: 4576160a-835a-43dc-baf5-f6f9e3ba64d8
-  path: data-model.schemadefinition.galaxy-layout-edge
+data-model.schemadefinition.compound-layout-result:
+  id: 00da952c-5678-4663-9a85-2770f1007884
+  path: data-model.schemadefinition.compound-layout-result
   spec_node_id: data-model.schemadefinition
   type: schemadefinition
   layer_id: data-model
-  name: GalaxyLayoutEdge
-  description: Extends HierarchyEdge with a structural flag distinguishing orbit-defining edges from layout-irrelevant relational edges.
+  name: CompoundLayoutResult
+  description: "Return shape of compoundLayout: leaf and collapsed-group centres, every open group's rectangle with depth, and one route per input edge."
   attributes:
-    title: GalaxyLayoutEdge
+    title: CompoundLayoutResult
     type: object
   source_reference:
-    provenance: extracted
+    provenance: manual
     locations:
-      - file: src/utils/galaxyLayout.ts
-        symbol: GalaxyLayoutEdge
+      - file: src/utils/compoundLayout.ts
+        symbol: CompoundLayoutResult
   metadata:
-    created_at: 2026-09-18T14:34:07.441Z
-    updated_at: 2026-09-18T14:34:07.441Z
-    version: 1
-data-model.schemadefinition.galaxy-layout-options:
-  id: 98a916c1-c72a-4347-9300-aea00468b947
-  path: data-model.schemadefinition.galaxy-layout-options
-  spec_node_id: data-model.schemadefinition
-  type: schemadefinition
-  layer_id: data-model
-  name: GalaxyLayoutOptions
-  description: "Tuning parameters for galaxyLayout: nodeSpread (multiple of the median body radius), nodeMargin, startAngle, aspectRatio and homeStrength. settleCycles, separateGroups and resolvedAspectScale are deprecated and ignored."
-  attributes:
-    title: GalaxyLayoutOptions
-    type: object
-  source_reference:
-    provenance: extracted
-    locations:
-      - file: src/utils/galaxyLayout.ts
-        symbol: GalaxyLayoutOptions
-  metadata:
-    created_at: 2026-09-18T14:34:07.744Z
-    updated_at: 2026-09-18T14:34:07.744Z
-    version: 1
-data-model.schemadefinition.hierarchy-edge:
-  id: 2fbb5557-a66c-4a9e-8693-0140c26da8e4
-  path: data-model.schemadefinition.hierarchy-edge
-  spec_node_id: data-model.schemadefinition
-  type: schemadefinition
-  layer_id: data-model
-  name: HierarchyEdge
-  description: Shared structural-edge shape (source=parent, target=child, structural flag) consumed by buildStructuralForest and reused by galaxyLayout/radialTreeLayout/uxNavLayout.
-  attributes:
-    title: HierarchyEdge
-    type: object
-  source_reference:
-    provenance: extracted
-    locations:
-      - file: src/utils/graphHierarchy.ts
-        symbol: HierarchyEdge
-  metadata:
-    created_at: 2026-09-18T14:34:08.058Z
-    updated_at: 2026-09-18T14:34:08.058Z
-    version: 1
-data-model.schemadefinition.structural-forest:
-  id: eccd1b8f-2472-4edf-af4c-27e44144845f
-  path: data-model.schemadefinition.structural-forest
-  spec_node_id: data-model.schemadefinition
-  type: schemadefinition
-  layer_id: data-model
-  name: StructuralForest
-  description: "Output of buildStructuralForest: parentOf map, childrenOf map, and roots array describing the parent/child forest derived from structural edges."
-  attributes:
-    title: StructuralForest
-    type: object
-  source_reference:
-    provenance: extracted
-    locations:
-      - file: src/utils/graphHierarchy.ts
-        symbol: StructuralForest
-  metadata:
-    created_at: 2026-09-18T14:34:08.364Z
-    updated_at: 2026-09-18T14:34:08.364Z
-    version: 1
-data-model.schemadefinition.cluster-tree-node:
-  id: a3b09468-e036-4b1f-8f0d-eae44121d9dd
-  path: data-model.schemadefinition.cluster-tree-node
-  spec_node_id: data-model.schemadefinition
-  type: schemadefinition
-  layer_id: data-model
-  name: ClusterTreeNode
-  description: "d3-hierarchy-compatible dendrogram node produced by louvainCluster: leaves are real node ids, internal nodes are synthetic cluster ids with children."
-  attributes:
-    title: ClusterTreeNode
-    type: object
-  source_reference:
-    provenance: extracted
-    locations:
-      - file: src/utils/graphClustering.ts
-        symbol: ClusterTreeNode
-  metadata:
-    created_at: 2026-09-18T14:34:08.691Z
-    updated_at: 2026-09-18T14:34:08.691Z
+    created_at: 2026-12-04T17:44:22.687Z
+    updated_at: 2026-12-04T17:44:22.687Z
     version: 1
 data-model.schemadefinition.edge-geometry:
   id: 33b245b5-367e-408d-9e2f-f0430117d639
@@ -278,445 +400,149 @@ data-model.schemadefinition.edge-geometry:
     created_at: 2026-09-18T14:34:09.024Z
     updated_at: 2026-09-18T14:34:09.024Z
     version: 1
-data-model.schemadefinition.radial-tree-layout-result:
-  id: 81cac95c-6e44-4773-b190-918571cfb3dc
-  path: data-model.schemadefinition.radial-tree-layout-result
+data-model.schemadefinition.force-layout-options:
+  id: 2217cefa-cd93-4227-9b77-d8b02cd2e507
+  path: data-model.schemadefinition.force-layout-options
   spec_node_id: data-model.schemadefinition
   type: schemadefinition
   layer_id: data-model
-  name: RadialTreeLayoutResult
-  description: "Return shape of radialTreeLayout: node positions, per-trunk boundary circles, and ring geometry for the optional depth-ring visualization."
+  name: ForceLayoutOptions
+  description: "Tuning parameters for forceLayout: iterations, springLength/Strength, repulsion, damping, centerStrength, collisionStrength, nodeMargin."
   attributes:
-    title: RadialTreeLayoutResult
+    title: ForceLayoutOptions
     type: object
   source_reference:
     provenance: extracted
     locations:
-      - file: src/utils/radialTreeLayout.ts
-        symbol: RadialTreeLayoutResult
+      - file: src/utils/graphLayout.ts
+        symbol: ForceLayoutOptions
   metadata:
-    created_at: 2026-09-18T14:34:09.334Z
-    updated_at: 2026-09-18T14:34:09.334Z
+    created_at: 2026-09-18T14:34:06.221Z
+    updated_at: 2026-09-18T14:34:06.221Z
     version: 1
-data-model.schemadefinition.orthogonal-layout-options:
-  id: ebbd6888-6c07-4048-83be-61e5e213006e
-  path: data-model.schemadefinition.orthogonal-layout-options
+data-model.schemadefinition.galaxy-layout-edge:
+  id: 4576160a-835a-43dc-baf5-f6f9e3ba64d8
+  path: data-model.schemadefinition.galaxy-layout-edge
   spec_node_id: data-model.schemadefinition
   type: schemadefinition
   layer_id: data-model
-  name: OrthogonalLayoutOptions
-  description: "Tuning for orthogonalLayout: clearance, laneSpacing, lanes, bendPenalty, crossingPenalty, componentGap, orderingSweeps, isPageNode, viewWrap (wrap a page's view fan after that many cells; default 0), busTreeEdges, hubBuses (declare bus groups; default true: on the lattice the port plan buses a node side only when its node cannot hold its ends or the router cannot reach them from their own ports, #587; on the channel router a side past BUS_PORT_LIMIT when a routing leaves edges unrouted, #563), sidePorts (deprecated since #587, no effect), scope (auto, cold, sketch) and refine. drawnGrid (#606): the grid a previous run drew (its result's `grid`), passed with that run's own output pinned, the same nodes at the same sizes; read only when every node is pinned off the base lattice and on its lines, so a still re-run keeps the lines a drag emptied. It is one run's input: orthogonalLayout() reads it from these options and OrthogonalLayout.layout from its third argument, while the OrthogonalLayout constructor ignores it."
+  name: GalaxyLayoutEdge
+  description: Extends HierarchyEdge with a structural flag distinguishing orbit-defining edges from layout-irrelevant relational edges.
   attributes:
-    title: OrthogonalLayoutOptions
+    title: GalaxyLayoutEdge
     type: object
   source_reference:
     provenance: extracted
     locations:
-      - file: src/utils/orthogonalLayout.ts
-        symbol: OrthogonalLayoutOptions
+      - file: src/utils/galaxyLayout.ts
+        symbol: GalaxyLayoutEdge
   metadata:
-    created_at: 2026-11-23T16:44:40.174Z
-    updated_at: 2026-11-23T16:44:40.174Z
+    created_at: 2026-09-18T14:34:07.441Z
+    updated_at: 2026-09-18T14:34:07.441Z
     version: 1
-data-model.schemadefinition.orthogonal-layout-stats:
-  id: 429ea216-1d20-4e50-9678-951b5942bd79
-  path: data-model.schemadefinition.orthogonal-layout-stats
+data-model.schemadefinition.galaxy-layout-node:
+  id: a19eb0eb-1ecb-4308-9812-2debb0405e43
+  path: data-model.schemadefinition.galaxy-layout-node
   spec_node_id: data-model.schemadefinition
   type: schemadefinition
   layer_id: data-model
-  name: OrthogonalLayoutStats
-  description: 'Diagnostics returned with an orthogonal layout, including router: "lattice" (exact, graphs up to 150 edges) or "channel" (orthogonalChannelRouter, larger graphs), plus fallbackRoutes (edges no router could fit in its capacity: a direct L on the lattice, a route over capacity around the nodes on the channel path, #563; 0 is the goal), portExceptions (lattice only, #587: edges not routed from their planned ports and routed from a free port instead, including those taken off plan to stay within the bend bar; 0 is the goal), portClashes (channel router only, #630: facing stubs on one line that no order of their turns could separate; 0 is the goal), stackedEnds (both routers, #625: the edge ends the port plan put on a line another end of their side already holds, because the node is too full for its ends; 0 is the goal), pitch counts, busEdges (edges in a declared bus group, tree or hub), and for anchored input (pins or a sketch, #588) anchorGrid, the grid it was read on (''lattice'', ''cold'', ''own'', ''drawn'' or ''uniform''; ''drawn'' is the previous run''s grid passed back as drawnGrid, a still re-run, #606), and heldPin, the id of the pin the grid is drawn around.'
+  name: GalaxyLayoutNode
+  description: "Node shape for galaxyLayout/galaxySimulationStep: id, width/height, optional explicit x/y and pinned (cascades to the whole structural subtree)."
   attributes:
-    title: OrthogonalLayoutStats
+    title: GalaxyLayoutNode
     type: object
   source_reference:
     provenance: extracted
     locations:
-      - file: src/utils/orthogonalLayout.ts
-        symbol: OrthogonalLayoutStats
+      - file: src/utils/galaxyLayout.ts
+        symbol: GalaxyLayoutNode
   metadata:
-    created_at: 2026-11-23T16:44:40.174Z
-    updated_at: 2026-11-23T16:44:40.174Z
+    created_at: 2026-09-18T14:34:07.125Z
+    updated_at: 2026-09-18T14:34:07.125Z
     version: 1
-data-model.schemadefinition.orthogonal-layout-result:
-  id: 175a0c5e-b44a-4e47-9906-bb00e0b9af75
-  path: data-model.schemadefinition.orthogonal-layout-result
+data-model.schemadefinition.galaxy-layout-options:
+  id: 98a916c1-c72a-4347-9300-aea00468b947
+  path: data-model.schemadefinition.galaxy-layout-options
   spec_node_id: data-model.schemadefinition
   type: schemadefinition
   layer_id: data-model
-  name: OrthogonalLayoutResult
-  description: "Return shape of orthogonalLayout: positions, routes (one polyline per input edge, box boundary to box boundary), groups (the bus group per edge: tree buses and hub buses, from either router, #563), grid (the x and y lines node centres sit on, sized per row and column with the channel router, #444; passed back as the next pinned run's drawnGrid, #606), cell (the base pitch), origin and stats."
+  name: GalaxyLayoutOptions
+  description: "Tuning parameters for galaxyLayout: nodeSpread (multiple of the median body radius), nodeMargin, startAngle, aspectRatio and homeStrength. settleCycles, separateGroups and resolvedAspectScale are deprecated and ignored."
   attributes:
-    title: OrthogonalLayoutResult
+    title: GalaxyLayoutOptions
     type: object
   source_reference:
     provenance: extracted
     locations:
-      - file: src/utils/orthogonalLayout.ts
-        symbol: OrthogonalLayoutResult
+      - file: src/utils/galaxyLayout.ts
+        symbol: GalaxyLayoutOptions
   metadata:
-    created_at: 2026-11-23T16:44:40.174Z
-    updated_at: 2026-11-23T16:44:40.174Z
+    created_at: 2026-09-18T14:34:07.744Z
+    updated_at: 2026-09-18T14:34:07.744Z
     version: 1
-data-model.schemadefinition.organic-layout-options:
-  id: 47935a91-6451-48c5-bcfc-ba1996d97a26
-  path: data-model.schemadefinition.organic-layout-options
+data-model.schemadefinition.graph-edge-data-shape:
+  id: d5069e0e-9f76-4b87-a97a-9852d788a6fd
+  path: data-model.schemadefinition.graph-edge-data-shape
   spec_node_id: data-model.schemadefinition
   type: schemadefinition
   layer_id: data-model
-  name: OrganicLayoutOptions
-  description: "Tuning for organicLayout: preferredEdgeLength, minimumNodeDistance, compactness, componentSpacing, maxIterations, tolerance, scope (auto, all, affected) and affectedIds."
+  name: GraphEdge (data shape)
+  description: "Public data shape for a graph edge: id/sourceId/targetId plus optional label, variant, weight (0-100, mapped to stroke width), opacity, strokeDash, per-endpoint anchor, and curvature."
   attributes:
-    title: OrganicLayoutOptions
+    title: GraphEdge
     type: object
   source_reference:
     provenance: extracted
     locations:
-      - file: src/utils/organicLayout.ts
-        symbol: OrganicLayoutOptions
+      - file: src/components/GraphCanvas.tsx
+        symbol: GraphEdge
   metadata:
-    created_at: 2026-11-23T16:44:40.174Z
-    updated_at: 2026-11-23T16:44:40.174Z
+    created_at: 2026-09-18T14:34:05.365Z
+    updated_at: 2026-09-18T14:34:05.365Z
     version: 1
-data-model.schemadefinition.organic-layout-stats:
-  id: e8e664e0-0235-402e-abf5-ae908d6d8d55
-  path: data-model.schemadefinition.organic-layout-stats
+data-model.schemadefinition.graph-layout-state:
+  id: 8788aca7-47c5-4790-bcb4-33163e6162db
+  path: data-model.schemadefinition.graph-layout-state
   spec_node_id: data-model.schemadefinition
   type: schemadefinition
   layer_id: data-model
-  name: OrganicLayoutStats
-  description: Diagnostics returned with an organic layout (iterations run, final stress, convergence).
+  name: GraphLayoutState
+  description: "idle | computing | simulating: whether GraphCanvas is waiting on a layout engine, reported by onLayoutStateChange and shown by the layout indicator."
   attributes:
-    title: OrganicLayoutStats
-    type: object
+    title: GraphLayoutState
+    type: string
+    enum:
+      - idle
+      - computing
+      - simulating
   source_reference:
     provenance: extracted
     locations:
-      - file: src/utils/organicLayout.ts
-        symbol: OrganicLayoutStats
-  metadata:
-    created_at: 2026-11-23T16:44:40.174Z
-    updated_at: 2026-11-23T16:44:40.174Z
-    version: 1
-data-model.schemadefinition.organic-layout-result:
-  id: 2f13d199-61e2-4701-a32b-a7831bf05e98
-  path: data-model.schemadefinition.organic-layout-result
-  spec_node_id: data-model.schemadefinition
-  type: schemadefinition
-  layer_id: data-model
-  name: OrganicLayoutResult
-  description: "Return shape of organicLayout: positions, stressHistory and stats."
-  attributes:
-    title: OrganicLayoutResult
-    type: object
-  source_reference:
-    provenance: extracted
-    locations:
-      - file: src/utils/organicLayout.ts
-        symbol: OrganicLayoutResult
-  metadata:
-    created_at: 2026-11-23T16:44:40.174Z
-    updated_at: 2026-11-23T16:44:40.174Z
-    version: 1
-data-model.schemadefinition.layered-index:
-  id: 3767627b-c4ab-428a-b985-44cfc936d069
-  path: data-model.schemadefinition.layered-index
-  spec_node_id: data-model.schemadefinition
-  type: schemadefinition
-  layer_id: data-model
-  name: LayeredIndex
-  description: "The indexed layered graph built by buildLayeredIndex: layers, nodes, links, adjacency, layer-pair summaries, predicate catalog and indexing issues."
-  attributes:
-    title: LayeredIndex
-    type: object
-  source_reference:
-    provenance: extracted
-    locations:
-      - file: src/utils/layered/types.ts
-        symbol: LayeredIndex
-  metadata:
-    created_at: 2026-11-23T16:44:40.174Z
-    updated_at: 2026-11-23T16:44:40.174Z
-    version: 1
-data-model.schemadefinition.layered-graph-snapshot:
-  id: 44abbe53-3556-45fb-9137-6d1a2527dc7f
-  path: data-model.schemadefinition.layered-graph-snapshot
-  spec_node_id: data-model.schemadefinition
-  type: schemadefinition
-  layer_id: data-model
-  name: LayeredGraphSnapshot
-  description: Serializable view state of the layered views (selection, follow depth, link filters, focused and hidden layers, predicate label mode, plane layout), saved and restored by LayeredGraphExplorer.
-  attributes:
-    title: LayeredGraphSnapshot
-    type: object
-  source_reference:
-    provenance: extracted
-    locations:
-      - file: src/utils/layered/types.ts
-        symbol: LayeredGraphSnapshot
-  metadata:
-    created_at: 2026-11-23T16:44:40.174Z
-    updated_at: 2026-11-23T16:44:40.174Z
-    version: 1
-data-model.schemadefinition.trace:
-  id: 04dac8e7-af12-42a9-8e47-2f6e30e33539
-  path: data-model.schemadefinition.trace
-  spec_node_id: data-model.schemadefinition
-  type: schemadefinition
-  layer_id: data-model
-  name: Trace
-  description: "A distributed trace as TraceViewer reads it: spans (id, parent, service, name, kind, start, duration, status, attributes, events) plus trace metadata and service info; produced by fromOTLP and fromXRay."
-  attributes:
-    title: Trace
-    type: object
-  source_reference:
-    provenance: extracted
-    locations:
-      - file: src/components/traceViewerModel.ts
-        symbol: Trace
-  metadata:
-    created_at: 2026-11-23T16:44:40.174Z
-    updated_at: 2026-11-23T16:44:40.174Z
-    version: 1
-data-model.schemadefinition.layer-def:
-  id: 73a2c975-fa10-4bbe-b773-1e2092c419cf
-  path: data-model.schemadefinition.layer-def
-  spec_node_id: data-model.schemadefinition
-  type: schemadefinition
-  layer_id: data-model
-  name: LayerDef
-  description: "One layer of a layered graph: id, label, order and optional color; supplied through BuildLayeredIndexOptions or derived from node attribute values."
-  attributes:
-    title: LayerDef
-    type: object
-  source_reference:
-    provenance: extracted
-    locations:
-      - file: src/utils/layered/types.ts
-        symbol: LayerDef
-  metadata:
-    created_at: 2026-11-24T19:01:20.529Z
-    updated_at: 2026-11-24T19:01:20.529Z
-    version: 1
-data-model.schemadefinition.build-layered-index-options:
-  id: 2b4a920d-ade0-4ac3-b909-06c0c3d7ea78
-  path: data-model.schemadefinition.build-layered-index-options
-  spec_node_id: data-model.schemadefinition
-  type: schemadefinition
-  layer_id: data-model
-  name: BuildLayeredIndexOptions
-  description: How to read a layer from each node (attribute name or accessor), multi- and missing-value policies, layer order and the predicate catalog of link categories.
-  attributes:
-    title: BuildLayeredIndexOptions
-    type: object
-  source_reference:
-    provenance: extracted
-    locations:
-      - file: src/utils/layered/types.ts
-        symbol: BuildLayeredIndexOptions
-  metadata:
-    created_at: 2026-11-24T19:01:20.529Z
-    updated_at: 2026-11-24T19:01:20.529Z
-    version: 1
-data-model.schemadefinition.predicate-catalog:
-  id: 263e4be3-fd57-4c42-b90e-0165e2424d1c
-  path: data-model.schemadefinition.predicate-catalog
-  spec_node_id: data-model.schemadefinition
-  type: schemadefinition
-  layer_id: data-model
-  name: PredicateCatalog
-  description: "Map from edge predicate to LinkCategoryInfo (category, label, direction): drives link coloring, category filters and predicate labels in every layered view."
-  attributes:
-    title: PredicateCatalog
-    type: object
-  source_reference:
-    provenance: extracted
-    locations:
-      - file: src/utils/layered/types.ts
-        symbol: PredicateCatalog
-  metadata:
-    created_at: 2026-11-24T19:01:20.529Z
-    updated_at: 2026-11-24T19:01:20.529Z
-    version: 1
-data-model.schemadefinition.layered-index-issue:
-  id: 2c4037c0-8cb2-4455-b542-8d8b9b00aae8
-  path: data-model.schemadefinition.layered-index-issue
-  spec_node_id: data-model.schemadefinition
-  type: schemadefinition
-  layer_id: data-model
-  name: LayeredIndexIssue
-  description: "A data problem buildLayeredIndex found and skipped instead of throwing: missing-layer-value, multi-value-excluded, dangling-edge, self-loop, duplicate."
-  attributes:
-    title: LayeredIndexIssue
-    type: object
-  source_reference:
-    provenance: extracted
-    locations:
-      - file: src/utils/layered/types.ts
-        symbol: LayeredIndexIssue
-  metadata:
-    created_at: 2026-11-24T19:01:20.529Z
-    updated_at: 2026-11-24T19:01:20.529Z
-    version: 1
-data-model.schemadefinition.link-filter-state:
-  id: 9ce13525-3b03-4a5f-99c8-51a1b5943e1b
-  path: data-model.schemadefinition.link-filter-state
-  spec_node_id: data-model.schemadefinition
-  type: schemadefinition
-  layer_id: data-model
-  name: LinkFilterState
-  description: Which link categories, predicates and layer pairs are shown; DEFAULT_LINK_FILTERS is its initial value.
-  attributes:
-    title: LinkFilterState
-    type: object
-  source_reference:
-    provenance: extracted
-    locations:
-      - file: src/utils/layered/types.ts
-        symbol: LinkFilterState
+      - file: src/components/GraphCanvas.tsx
+        symbol: GraphLayoutState
   metadata:
     created_at: 2026-11-24T19:01:20.530Z
     updated_at: 2026-11-24T19:01:20.530Z
     version: 1
-data-model.schemadefinition.reach-result:
-  id: 426be38d-f904-4e4d-867d-c8e52b027f83
-  path: data-model.schemadefinition.reach-result
+data-model.schemadefinition.graph-node-data:
+  id: 0cb54e99-77c8-4a0e-a316-8a2f9330df08
+  path: data-model.schemadefinition.graph-node-data
   spec_node_id: data-model.schemadefinition
   type: schemadefinition
   layer_id: data-model
-  name: ReachResult
-  description: Nodes and links reachable from the selection with the hop at which each was reached and the link it came through (ReachVia).
+  name: GraphNodeData
+  description: "Public data shape for a graph node passed to GraphCanvas: id, label, optional kind/domainColor, optional explicit x/y (pins the node under any engine layout)."
   attributes:
-    title: ReachResult
+    title: GraphNodeData
     type: object
   source_reference:
     provenance: extracted
     locations:
-      - file: src/utils/layered/types.ts
-        symbol: ReachResult
+      - file: src/components/GraphCanvas.tsx
+        symbol: GraphNodeData
   metadata:
-    created_at: 2026-11-24T19:01:20.530Z
-    updated_at: 2026-11-24T19:01:20.530Z
-    version: 1
-data-model.schemadefinition.layered-graph-state:
-  id: 3fd493f8-5f3c-4c82-b106-ec4915f19514
-  path: data-model.schemadefinition.layered-graph-state
-  spec_node_id: data-model.schemadefinition
-  type: schemadefinition
-  layer_id: data-model
-  name: LayeredGraphState
-  description: "Return value of useLayeredGraph, shared through LayeredGraphContext: the index, current filters, selection, reach, camera, async layout state and setters."
-  attributes:
-    title: LayeredGraphState
-    type: object
-  source_reference:
-    provenance: extracted
-    locations:
-      - file: src/hooks/useLayeredGraph.ts
-        symbol: LayeredGraphState
-  metadata:
-    created_at: 2026-11-24T19:01:20.530Z
-    updated_at: 2026-11-24T19:01:20.530Z
-    version: 1
-data-model.schemadefinition.lane-layout:
-  id: 3ba8d179-ee8a-4022-9e86-09bb6d8bb058
-  path: data-model.schemadefinition.lane-layout
-  spec_node_id: data-model.schemadefinition
-  type: schemadefinition
-  layer_id: data-model
-  name: LaneLayout
-  description: "Output of layoutLanes: lane bands and node boxes for the swimlane view (orientation, label policy) used by GraphCanvas layout layer-lanes."
-  attributes:
-    title: LaneLayout
-    type: object
-  source_reference:
-    provenance: extracted
-    locations:
-      - file: src/utils/laneLayout.ts
-        symbol: LaneLayout
-  metadata:
-    created_at: 2026-11-24T19:01:20.530Z
-    updated_at: 2026-11-24T19:01:20.530Z
-    version: 1
-data-model.schemadefinition.trace-span:
-  id: d024224e-717a-440c-bfb0-51ffb1066c57
-  path: data-model.schemadefinition.trace-span
-  spec_node_id: data-model.schemadefinition
-  type: schemadefinition
-  layer_id: data-model
-  name: TraceSpan
-  description: "One span of a Trace: ids, service, name, SpanKind, SpanStatus (ok/warn/error), timing, attributes and SpanEvents."
-  attributes:
-    title: TraceSpan
-    type: object
-  source_reference:
-    provenance: extracted
-    locations:
-      - file: src/components/traceViewerModel.ts
-        symbol: TraceSpan
-  metadata:
-    created_at: 2026-11-24T19:01:20.530Z
-    updated_at: 2026-11-24T19:01:20.530Z
-    version: 1
-data-model.schemadefinition.trace-model:
-  id: 67690849-f8b5-447d-95d1-5ea9aa2db529
-  path: data-model.schemadefinition.trace-model
-  spec_node_id: data-model.schemadefinition
-  type: schemadefinition
-  layer_id: data-model
-  name: TraceModel
-  description: "Output of buildTraceModel: the span tree (TraceModelNode with depth and self time), time bounds and services, from which TraceViewer derives visible rows and its time scale."
-  attributes:
-    title: TraceModel
-    type: object
-  source_reference:
-    provenance: extracted
-    locations:
-      - file: src/components/traceViewerModel.ts
-        symbol: TraceModel
-  metadata:
-    created_at: 2026-11-24T19:01:20.530Z
-    updated_at: 2026-11-24T19:01:20.530Z
-    version: 1
-data-model.schemadefinition.otlp-traces-data:
-  id: 60da11f0-82f7-4c4a-9810-90828b6e69d7
-  path: data-model.schemadefinition.otlp-traces-data
-  spec_node_id: data-model.schemadefinition
-  type: schemadefinition
-  layer_id: data-model
-  name: OtlpTracesData
-  description: OpenTelemetry OTLP/JSON trace export (resourceSpans > scopeSpans > spans with key-value attributes), the input of fromOTLP.
-  attributes:
-    title: OtlpTracesData
-    type: object
-  source_reference:
-    provenance: extracted
-    locations:
-      - file: src/utils/otlpTrace.ts
-        symbol: OtlpTracesData
-  metadata:
-    created_at: 2026-11-24T19:01:20.530Z
-    updated_at: 2026-11-24T19:01:20.530Z
-    version: 1
-data-model.schemadefinition.xray-segment:
-  id: 082e081e-faf4-44af-ac6b-5132e538b693
-  path: data-model.schemadefinition.xray-segment
-  spec_node_id: data-model.schemadefinition
-  type: schemadefinition
-  layer_id: data-model
-  name: XRaySegment
-  description: AWS X-Ray segment document with nested subsegments, http, sql, cause and exception blocks, the input of fromXRay.
-  attributes:
-    title: XRaySegment
-    type: object
-  source_reference:
-    provenance: extracted
-    locations:
-      - file: src/utils/xrayTrace.ts
-        symbol: XRaySegment
-  metadata:
-    created_at: 2026-11-24T19:01:20.530Z
-    updated_at: 2026-11-24T19:01:20.530Z
+    created_at: 2026-09-18T14:34:05.092Z
+    updated_at: 2026-09-18T14:34:05.092Z
     version: 1
 data-model.schemadefinition.graph-viewport:
   id: 9bcf82f2-1fd1-4631-8106-60c8abe7d012
@@ -758,189 +584,25 @@ data-model.schemadefinition.graph-viewport-snapshot:
     created_at: 2026-11-24T19:01:20.530Z
     updated_at: 2026-11-24T19:01:20.530Z
     version: 1
-data-model.schemadefinition.graph-layout-state:
-  id: 8788aca7-47c5-4790-bcb4-33163e6162db
-  path: data-model.schemadefinition.graph-layout-state
+data-model.schemadefinition.hierarchy-edge:
+  id: 2fbb5557-a66c-4a9e-8693-0140c26da8e4
+  path: data-model.schemadefinition.hierarchy-edge
   spec_node_id: data-model.schemadefinition
   type: schemadefinition
   layer_id: data-model
-  name: GraphLayoutState
-  description: "idle | computing | simulating: whether GraphCanvas is waiting on a layout engine, reported by onLayoutStateChange and shown by the layout indicator."
+  name: HierarchyEdge
+  description: Shared structural-edge shape (source=parent, target=child, structural flag) consumed by buildStructuralForest and reused by galaxyLayout/radialTreeLayout/uxNavLayout.
   attributes:
-    title: GraphLayoutState
-    type: string
-    enum:
-      - idle
-      - computing
-      - simulating
-  source_reference:
-    provenance: extracted
-    locations:
-      - file: src/components/GraphCanvas.tsx
-        symbol: GraphLayoutState
-  metadata:
-    created_at: 2026-11-24T19:01:20.530Z
-    updated_at: 2026-11-24T19:01:20.530Z
-    version: 1
-data-model.schemadefinition.branch-map-data:
-  id: 4b3e4812-a62a-4e77-9fd6-565c81c38692
-  path: data-model.schemadefinition.branch-map-data
-  spec_node_id: data-model.schemadefinition
-  type: schemadefinition
-  layer_id: data-model
-  name: BranchMapData
-  description: "The branch map's input: groups, stations, lines and links, and for the centered map a now marker and a fold. Vocabulary-free; ids are unique across groups, stations, lines, items and links, and a duplicate or a reference to an unknown id is reported in the layout's issues, never thrown."
-  attributes:
-    title: BranchMapData
+    title: HierarchyEdge
     type: object
   source_reference:
     provenance: extracted
     locations:
-      - file: src/utils/branchMap/types.ts
-        symbol: BranchMapData
+      - file: src/utils/graphHierarchy.ts
+        symbol: HierarchyEdge
   metadata:
-    created_at: 2026-11-25T17:41:12.936Z
-    updated_at: 2026-11-25T17:41:12.936Z
-    version: 1
-data-model.schemadefinition.branch-map-group:
-  id: 17c75b89-3611-4ed7-b4cf-2148de69fb8f
-  path: data-model.schemadefinition.branch-map-group
-  spec_node_id: data-model.schemadefinition
-  type: schemadefinition
-  layer_id: data-model
-  name: BranchMapGroup
-  description: "One group (a column with its own trunk): id, label, optional color (a --graph-layer-<n> palette index, else by order), optional trunk: waypoints, station ids of this group top to bottom that the derived trunk must pass through (decision 4, 2026-11-25)."
-  attributes:
-    title: BranchMapGroup
-    type: object
-  source_reference:
-    provenance: extracted
-    locations:
-      - file: src/utils/branchMap/types.ts
-        symbol: BranchMapGroup
-  metadata:
-    created_at: 2026-11-25T17:41:12.936Z
-    updated_at: 2026-11-25T17:41:12.936Z
-    version: 1
-data-model.schemadefinition.branch-map-station:
-  id: a71859ab-a10d-4076-9ada-a332d47634b1
-  path: data-model.schemadefinition.branch-map-station
-  spec_node_id: data-model.schemadefinition
-  type: schemadefinition
-  layer_id: data-model
-  name: BranchMapStation
-  description: "A station on a group's map: id, group, label, kind ('stop' drawn as a circle, 'decision' drawn as a diamond), status ('planned', 'active', 'done', 'set-aside', 'dropped'), optional date (ISO; places a done station above the start), optional after (station ids it follows), progress ([met, total]), blocked flag and data (passed through to callbacks)."
-  attributes:
-    title: BranchMapStation
-    type: object
-  source_reference:
-    provenance: extracted
-    locations:
-      - file: src/utils/branchMap/types.ts
-        symbol: BranchMapStation
-  metadata:
-    created_at: 2026-11-25T17:41:12.936Z
-    updated_at: 2026-11-25T17:41:12.936Z
-    version: 1
-data-model.schemadefinition.branch-map-line:
-  id: cf922bb8-78df-4c96-9f51-dfe21af8709a
-  path: data-model.schemadefinition.branch-map-line
-  spec_node_id: data-model.schemadefinition
-  type: schemadefinition
-  layer_id: data-model
-  name: BranchMapLine
-  description: "A line: group, label, from (a station, the start, or for the centered map a line or item), to, status, style, weight, marks, and for the centered map items, side and column. The columns layout ignores the centered fields."
-  attributes:
-    title: BranchMapLine
-    type: object
-  source_reference:
-    provenance: extracted
-    locations:
-      - file: src/utils/branchMap/types.ts
-        symbol: BranchMapLine
-  metadata:
-    created_at: 2026-11-25T17:41:12.936Z
-    updated_at: 2026-11-25T17:41:12.936Z
-    version: 1
-data-model.schemadefinition.branch-map-link:
-  id: 29b054bd-ac39-41ca-885e-f67163009c73
-  path: data-model.schemadefinition.branch-map-link
-  spec_node_id: data-model.schemadefinition
-  type: schemadefinition
-  layer_id: data-model
-  name: BranchMapLink
-  description: "A link between groups: id, kind ('dependency': an arrow from the station waited on to the waiting one, which also orders ranks; 'provides': a dotted arch from a provider station to another group's start), from, to (station or group ids; a group id means its start marker) and optional label."
-  attributes:
-    title: BranchMapLink
-    type: object
-  source_reference:
-    provenance: extracted
-    locations:
-      - file: src/utils/branchMap/types.ts
-        symbol: BranchMapLink
-  metadata:
-    created_at: 2026-11-25T17:41:12.936Z
-    updated_at: 2026-11-25T17:41:12.936Z
-    version: 1
-data-model.schemadefinition.branch-map-options:
-  id: b5d1e2d6-09a8-4b3f-aa9f-7bed3adca924
-  path: data-model.schemadefinition.branch-map-options
-  spec_node_id: data-model.schemadefinition
-  type: schemadefinition
-  layer_id: data-model
-  name: BranchMapOptions
-  description: "Layout options: rowGap, rankGap, laneGap (default 24), groupGap, minBranchRanks, maxLanes (default 8), expanded (group, bundle or more:<group> ids), width ('off' default, or 'weight'), maxLabelWidth (default 180), measureText (optional, injected so layout stays headless), looseStations ('spur': stations no line leads to sit on one dotted planned line per group)."
-  attributes:
-    title: BranchMapOptions
-    type: object
-  source_reference:
-    provenance: extracted
-    locations:
-      - file: src/utils/branchMap/types.ts
-        symbol: BranchMapOptions
-  metadata:
-    created_at: 2026-11-25T17:41:12.936Z
-    updated_at: 2026-11-25T17:41:12.936Z
-    version: 1
-data-model.schemadefinition.branch-map-layout:
-  id: 324b791c-5f3f-4005-9c58-7f9c51743798
-  path: data-model.schemadefinition.branch-map-layout
-  spec_node_id: data-model.schemadefinition
-  type: schemadefinition
-  layer_id: data-model
-  name: BranchMapLayout
-  description: "Output of layoutBranchMap: groups (x, width, trunk x, lane count, counts), stations (x, y, rank, lane, onTrunk), lines before routing (lane, from, to, members when bundled), label boxes (placed and unplaced), bounds and issues."
-  attributes:
-    title: BranchMapLayout
-    type: object
-  source_reference:
-    provenance: extracted
-    locations:
-      - file: src/utils/branchMap/types.ts
-        symbol: BranchMapLayout
-  metadata:
-    created_at: 2026-11-25T17:41:12.936Z
-    updated_at: 2026-11-25T17:41:12.936Z
-    version: 1
-data-model.schemadefinition.branch-map-scene:
-  id: 497ba143-cec6-4aff-8a0b-45a1878e6748
-  path: data-model.schemadefinition.branch-map-scene
-  spec_node_id: data-model.schemadefinition
-  type: schemadefinition
-  layer_id: data-model
-  name: BranchMapScene
-  description: "Output of routeBranchMap: the layout plus each line's points, path, run and end, trunk segments with width and weight, and link paths with a mid point for labels."
-  attributes:
-    title: BranchMapScene
-    type: object
-  source_reference:
-    provenance: extracted
-    locations:
-      - file: src/utils/branchMap/types.ts
-        symbol: BranchMapScene
-  metadata:
-    created_at: 2026-11-25T17:41:12.936Z
-    updated_at: 2026-11-25T17:41:12.936Z
+    created_at: 2026-09-18T14:34:08.058Z
+    updated_at: 2026-09-18T14:34:08.058Z
     version: 1
 data-model.schemadefinition.house-organizing-snapshot:
   id: f6c070bf-54be-4bab-bf3c-5acdbe3472f6
@@ -962,145 +624,483 @@ data-model.schemadefinition.house-organizing-snapshot:
     created_at: 2026-11-25T17:41:12.936Z
     updated_at: 2026-11-25T17:41:12.936Z
     version: 1
-data-model.schemadefinition.compound-layout-result:
-  id: 00da952c-5678-4663-9a85-2770f1007884
-  path: data-model.schemadefinition.compound-layout-result
+data-model.schemadefinition.lane-layout:
+  id: 3ba8d179-ee8a-4022-9e86-09bb6d8bb058
+  path: data-model.schemadefinition.lane-layout
   spec_node_id: data-model.schemadefinition
   type: schemadefinition
   layer_id: data-model
-  name: CompoundLayoutResult
-  description: "Return shape of compoundLayout: leaf and collapsed-group centres, every open group's rectangle with depth, and one route per input edge."
+  name: LaneLayout
+  description: "Output of layoutLanes: lane bands and node boxes for the swimlane view (orientation, label policy) used by GraphCanvas layout layer-lanes."
   attributes:
-    title: CompoundLayoutResult
-    type: object
-  source_reference:
-    provenance: manual
-    locations:
-      - file: src/utils/compoundLayout.ts
-        symbol: CompoundLayoutResult
-  metadata:
-    created_at: 2026-12-04T17:44:22.687Z
-    updated_at: 2026-12-04T17:44:22.687Z
-    version: 1
-data-model.schemadefinition.compound-layout-options:
-  id: 61b31c50-c31e-49f6-8689-4349a5ab4d9d
-  path: data-model.schemadefinition.compound-layout-options
-  spec_node_id: data-model.schemadefinition
-  type: schemadefinition
-  layer_id: data-model
-  name: CompoundLayoutOptions
-  description: "Tuning for compoundLayout: collapsed, direction, padding, headerHeight, nodeGap, layerGap, maxPerLayer."
-  attributes:
-    title: CompoundLayoutOptions
-    type: object
-  source_reference:
-    provenance: manual
-    locations:
-      - file: src/utils/compoundLayout.ts
-        symbol: CompoundLayoutOptions
-  metadata:
-    created_at: 2026-12-04T17:44:22.687Z
-    updated_at: 2026-12-04T17:44:22.687Z
-    version: 1
-data-model.schemadefinition.branch-map-line-item:
-  id: 227d4fc0-1288-4c08-ad67-178e381c898c
-  path: data-model.schemadefinition.branch-map-line-item
-  spec_node_id: data-model.schemadefinition
-  type: schemadefinition
-  layer_id: data-model
-  name: BranchMapLineItem
-  description: "What a line carries in the centered map, first to last: a task (label, open or done, next, meta, steps, waits, after), a head naming a run of tasks (label, status, and an optional waits: what the run waits on outside the map, drawn on its own line under the label), or a station item pointing at a station the line reaches. Vocabulary-free."
-  attributes:
-    title: BranchMapLineItem
+    title: LaneLayout
     type: object
   source_reference:
     provenance: extracted
     locations:
-      - file: src/utils/branchMap/types.ts
-        symbol: BranchMapLineItem
-      - file: src/utils/branchMap/types.ts
-        symbol: BranchMapHeadItem
+      - file: src/utils/laneLayout.ts
+        symbol: LaneLayout
   metadata:
-    created_at: 2026-12-09T17:41:51.344Z
-    updated_at: 2026-12-09T17:41:51.344Z
+    created_at: 2026-11-24T19:01:20.530Z
+    updated_at: 2026-11-24T19:01:20.530Z
     version: 1
-data-model.schemadefinition.branch-map-now:
-  id: 6d7b98e4-c2f2-433d-9678-c851f0311985
-  path: data-model.schemadefinition.branch-map-now
+data-model.schemadefinition.layer-def:
+  id: 73a2c975-fa10-4bbe-b773-1e2092c419cf
+  path: data-model.schemadefinition.layer-def
   spec_node_id: data-model.schemadefinition
   type: schemadefinition
   layer_id: data-model
-  name: BranchMapNow
-  description: The marker on the centered map's trunk between what has landed (done stations, above, in date order) and what is in play (below). Open lines fork from it.
+  name: LayerDef
+  description: "One layer of a layered graph: id, label, order and optional color; supplied through BuildLayeredIndexOptions or derived from node attribute values."
   attributes:
-    title: BranchMapNow
+    title: LayerDef
     type: object
   source_reference:
     provenance: extracted
     locations:
-      - file: src/utils/branchMap/types.ts
-        symbol: BranchMapNow
+      - file: src/utils/layered/types.ts
+        symbol: LayerDef
   metadata:
-    created_at: 2026-12-09T17:41:51.344Z
-    updated_at: 2026-12-09T17:41:51.344Z
+    created_at: 2026-11-24T19:01:20.529Z
+    updated_at: 2026-11-24T19:01:20.529Z
     version: 1
-data-model.schemadefinition.branch-map-fold:
-  id: 7440c327-6917-48fb-a54c-7ee411a30f06
-  path: data-model.schemadefinition.branch-map-fold
+data-model.schemadefinition.layered-graph-snapshot:
+  id: 44abbe53-3556-45fb-9137-6d1a2527dc7f
+  path: data-model.schemadefinition.layered-graph-snapshot
   spec_node_id: data-model.schemadefinition
   type: schemadefinition
   layer_id: data-model
-  name: BranchMapFold
-  description: "Folded history: the station the visible trunk starts at, a label and a summary (counts of stops, decisions, lines, tasks) for the plate that stands for what is above it."
+  name: LayeredGraphSnapshot
+  description: Serializable view state of the layered views (selection, follow depth, link filters, focused and hidden layers, predicate label mode, plane layout), saved and restored by LayeredGraphExplorer.
   attributes:
-    title: BranchMapFold
+    title: LayeredGraphSnapshot
     type: object
   source_reference:
     provenance: extracted
     locations:
-      - file: src/utils/branchMap/types.ts
-        symbol: BranchMapFold
+      - file: src/utils/layered/types.ts
+        symbol: LayeredGraphSnapshot
   metadata:
-    created_at: 2026-12-09T17:41:51.344Z
-    updated_at: 2026-12-09T17:41:51.344Z
+    created_at: 2026-11-23T16:44:40.174Z
+    updated_at: 2026-11-23T16:44:40.174Z
     version: 1
-data-model.schemadefinition.centered-branch-map-layout:
-  id: 7d1ebe97-5b7c-463a-aae1-233d6926027c
-  path: data-model.schemadefinition.centered-branch-map-layout
+data-model.schemadefinition.layered-graph-state:
+  id: 3fd493f8-5f3c-4c82-b106-ec4915f19514
+  path: data-model.schemadefinition.layered-graph-state
   spec_node_id: data-model.schemadefinition
   type: schemadefinition
   layer_id: data-model
-  name: CenteredBranchMapLayout
-  description: "Output of layoutCenteredBranchMap: positions only. Nodes with row, x, y and a label box (a head also its done/total and sub lanes), lanes with side, column, width group, row span and the head they fork from when they are sub-workstreams, edges (trunk, fork, lane, join, wait) for a router, rows, bounds, fold and issues."
+  name: LayeredGraphState
+  description: "Return value of useLayeredGraph, shared through LayeredGraphContext: the index, current filters, selection, reach, camera, async layout state and setters."
   attributes:
-    title: CenteredBranchMapLayout
+    title: LayeredGraphState
     type: object
   source_reference:
     provenance: extracted
     locations:
-      - file: src/utils/branchMap/types.ts
-        symbol: CenteredBranchMapLayout
+      - file: src/hooks/useLayeredGraph.ts
+        symbol: LayeredGraphState
   metadata:
-    created_at: 2026-12-09T17:41:51.344Z
-    updated_at: 2026-12-09T17:41:51.344Z
+    created_at: 2026-11-24T19:01:20.530Z
+    updated_at: 2026-11-24T19:01:20.530Z
     version: 1
-data-model.schemadefinition.centered-branch-map-scene:
-  id: a17e7e80-25e6-472f-8687-356ee8a84276
-  path: data-model.schemadefinition.centered-branch-map-scene
+data-model.schemadefinition.layered-index:
+  id: 3767627b-c4ab-428a-b985-44cfc936d069
+  path: data-model.schemadefinition.layered-index
   spec_node_id: data-model.schemadefinition
   type: schemadefinition
   layer_id: data-model
-  name: CenteredBranchMapScene
-  description: "Output of routeCenteredBranchMap: the centered layout plus trunk pieces (width, weight, planned), a route per lane (points, SVG path, width, casing, weight, segments, nodeWidths, end, tail or bar, crossesNow), the waits, and weights (mode, minWidth, maxWidth, maxWeight: the legend runs 0 to maxWeight)."
+  name: LayeredIndex
+  description: "The indexed layered graph built by buildLayeredIndex: layers, nodes, links, adjacency, layer-pair summaries, predicate catalog and indexing issues."
   attributes:
-    title: CenteredBranchMapScene
+    title: LayeredIndex
     type: object
   source_reference:
     provenance: extracted
     locations:
-      - file: src/utils/branchMap/types.ts
-        symbol: CenteredBranchMapScene
+      - file: src/utils/layered/types.ts
+        symbol: LayeredIndex
   metadata:
-    created_at: 2026-12-09T21:19:04.805Z
-    updated_at: 2026-12-09T21:19:04.805Z
+    created_at: 2026-11-23T16:44:40.174Z
+    updated_at: 2026-11-23T16:44:40.174Z
+    version: 1
+data-model.schemadefinition.layered-index-issue:
+  id: 2c4037c0-8cb2-4455-b542-8d8b9b00aae8
+  path: data-model.schemadefinition.layered-index-issue
+  spec_node_id: data-model.schemadefinition
+  type: schemadefinition
+  layer_id: data-model
+  name: LayeredIndexIssue
+  description: "A data problem buildLayeredIndex found and skipped instead of throwing: missing-layer-value, multi-value-excluded, dangling-edge, self-loop, duplicate."
+  attributes:
+    title: LayeredIndexIssue
+    type: object
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: src/utils/layered/types.ts
+        symbol: LayeredIndexIssue
+  metadata:
+    created_at: 2026-11-24T19:01:20.529Z
+    updated_at: 2026-11-24T19:01:20.529Z
+    version: 1
+data-model.schemadefinition.layout-edge:
+  id: 00b0c584-3a2e-4d21-a995-a5566183100c
+  path: data-model.schemadefinition.layout-edge
+  spec_node_id: data-model.schemadefinition
+  type: schemadefinition
+  layer_id: data-model
+  name: LayoutEdge
+  description: "Internal layout-engine edge shape: source/target node ids, used by forceLayout's spring-force pass."
+  attributes:
+    title: LayoutEdge
+    type: object
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: src/utils/graphLayout.ts
+        symbol: LayoutEdge
+  metadata:
+    created_at: 2026-09-18T14:34:05.935Z
+    updated_at: 2026-09-18T14:34:05.935Z
+    version: 1
+data-model.schemadefinition.layout-node:
+  id: 2dafc460-9308-486d-9b23-c29d7e4c74e6
+  path: data-model.schemadefinition.layout-node
+  spec_node_id: data-model.schemadefinition
+  type: schemadefinition
+  layer_id: data-model
+  name: LayoutNode
+  description: "Internal layout-engine node shape shared by forceLayout/clusteredForceLayout/separationPass: id, x/y, width/height, optional pinned, gravityTarget, gravityStrength."
+  attributes:
+    title: LayoutNode
+    type: object
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: src/utils/graphLayout.ts
+        symbol: LayoutNode
+  metadata:
+    created_at: 2026-09-18T14:34:05.648Z
+    updated_at: 2026-09-18T14:34:05.648Z
+    version: 1
+data-model.schemadefinition.link-filter-state:
+  id: 9ce13525-3b03-4a5f-99c8-51a1b5943e1b
+  path: data-model.schemadefinition.link-filter-state
+  spec_node_id: data-model.schemadefinition
+  type: schemadefinition
+  layer_id: data-model
+  name: LinkFilterState
+  description: Which link categories, predicates and layer pairs are shown; DEFAULT_LINK_FILTERS is its initial value.
+  attributes:
+    title: LinkFilterState
+    type: object
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: src/utils/layered/types.ts
+        symbol: LinkFilterState
+  metadata:
+    created_at: 2026-11-24T19:01:20.530Z
+    updated_at: 2026-11-24T19:01:20.530Z
+    version: 1
+data-model.schemadefinition.organic-layout-options:
+  id: 47935a91-6451-48c5-bcfc-ba1996d97a26
+  path: data-model.schemadefinition.organic-layout-options
+  spec_node_id: data-model.schemadefinition
+  type: schemadefinition
+  layer_id: data-model
+  name: OrganicLayoutOptions
+  description: "Tuning for organicLayout: preferredEdgeLength, minimumNodeDistance, compactness, componentSpacing, maxIterations, tolerance, scope (auto, all, affected) and affectedIds."
+  attributes:
+    title: OrganicLayoutOptions
+    type: object
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: src/utils/organicLayout.ts
+        symbol: OrganicLayoutOptions
+  metadata:
+    created_at: 2026-11-23T16:44:40.174Z
+    updated_at: 2026-11-23T16:44:40.174Z
+    version: 1
+data-model.schemadefinition.organic-layout-result:
+  id: 2f13d199-61e2-4701-a32b-a7831bf05e98
+  path: data-model.schemadefinition.organic-layout-result
+  spec_node_id: data-model.schemadefinition
+  type: schemadefinition
+  layer_id: data-model
+  name: OrganicLayoutResult
+  description: "Return shape of organicLayout: positions, stressHistory and stats."
+  attributes:
+    title: OrganicLayoutResult
+    type: object
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: src/utils/organicLayout.ts
+        symbol: OrganicLayoutResult
+  metadata:
+    created_at: 2026-11-23T16:44:40.174Z
+    updated_at: 2026-11-23T16:44:40.174Z
+    version: 1
+data-model.schemadefinition.organic-layout-stats:
+  id: e8e664e0-0235-402e-abf5-ae908d6d8d55
+  path: data-model.schemadefinition.organic-layout-stats
+  spec_node_id: data-model.schemadefinition
+  type: schemadefinition
+  layer_id: data-model
+  name: OrganicLayoutStats
+  description: Diagnostics returned with an organic layout (iterations run, final stress, convergence).
+  attributes:
+    title: OrganicLayoutStats
+    type: object
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: src/utils/organicLayout.ts
+        symbol: OrganicLayoutStats
+  metadata:
+    created_at: 2026-11-23T16:44:40.174Z
+    updated_at: 2026-11-23T16:44:40.174Z
+    version: 1
+data-model.schemadefinition.orthogonal-layout-options:
+  id: ebbd6888-6c07-4048-83be-61e5e213006e
+  path: data-model.schemadefinition.orthogonal-layout-options
+  spec_node_id: data-model.schemadefinition
+  type: schemadefinition
+  layer_id: data-model
+  name: OrthogonalLayoutOptions
+  description: "Tuning for orthogonalLayout: clearance, laneSpacing, lanes, bendPenalty, crossingPenalty, componentGap, orderingSweeps, isPageNode, viewWrap (wrap a page's view fan after that many cells; default 0), busTreeEdges, hubBuses (declare bus groups; default true: on the lattice the port plan buses a node side only when its node cannot hold its ends or the router cannot reach them from their own ports, #587; on the channel router a side past BUS_PORT_LIMIT when a routing leaves edges unrouted, #563), sidePorts (deprecated since #587, no effect), scope (auto, cold, sketch) and refine. drawnGrid (#606): the grid a previous run drew (its result's `grid`), passed with that run's own output pinned, the same nodes at the same sizes; read only when every node is pinned off the base lattice and on its lines, so a still re-run keeps the lines a drag emptied. It is one run's input: orthogonalLayout() reads it from these options and OrthogonalLayout.layout from its third argument, while the OrthogonalLayout constructor ignores it."
+  attributes:
+    title: OrthogonalLayoutOptions
+    type: object
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: src/utils/orthogonalLayout.ts
+        symbol: OrthogonalLayoutOptions
+  metadata:
+    created_at: 2026-11-23T16:44:40.174Z
+    updated_at: 2026-11-23T16:44:40.174Z
+    version: 1
+data-model.schemadefinition.orthogonal-layout-result:
+  id: 175a0c5e-b44a-4e47-9906-bb00e0b9af75
+  path: data-model.schemadefinition.orthogonal-layout-result
+  spec_node_id: data-model.schemadefinition
+  type: schemadefinition
+  layer_id: data-model
+  name: OrthogonalLayoutResult
+  description: "Return shape of orthogonalLayout: positions, routes (one polyline per input edge, box boundary to box boundary), groups (the bus group per edge: tree buses and hub buses, from either router, #563), grid (the x and y lines node centres sit on, sized per row and column with the channel router, #444; passed back as the next pinned run's drawnGrid, #606), cell (the base pitch), origin and stats."
+  attributes:
+    title: OrthogonalLayoutResult
+    type: object
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: src/utils/orthogonalLayout.ts
+        symbol: OrthogonalLayoutResult
+  metadata:
+    created_at: 2026-11-23T16:44:40.174Z
+    updated_at: 2026-11-23T16:44:40.174Z
+    version: 1
+data-model.schemadefinition.orthogonal-layout-stats:
+  id: 429ea216-1d20-4e50-9678-951b5942bd79
+  path: data-model.schemadefinition.orthogonal-layout-stats
+  spec_node_id: data-model.schemadefinition
+  type: schemadefinition
+  layer_id: data-model
+  name: OrthogonalLayoutStats
+  description: 'Diagnostics returned with an orthogonal layout, including router: "lattice" (exact, graphs up to 150 edges) or "channel" (orthogonalChannelRouter, larger graphs), plus fallbackRoutes (edges no router could fit in its capacity: a direct L on the lattice, a route over capacity around the nodes on the channel path, #563; 0 is the goal), portExceptions (lattice only, #587: edges not routed from their planned ports and routed from a free port instead, including those taken off plan to stay within the bend bar; 0 is the goal), portClashes (channel router only, #630: facing stubs on one line that no order of their turns could separate; 0 is the goal), stackedEnds (both routers, #625: the edge ends the port plan put on a line another end of their side already holds, because the node is too full for its ends; 0 is the goal), pitch counts, busEdges (edges in a declared bus group, tree or hub), and for anchored input (pins or a sketch, #588) anchorGrid, the grid it was read on (''lattice'', ''cold'', ''own'', ''drawn'' or ''uniform''; ''drawn'' is the previous run''s grid passed back as drawnGrid, a still re-run, #606), and heldPin, the id of the pin the grid is drawn around.'
+  attributes:
+    title: OrthogonalLayoutStats
+    type: object
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: src/utils/orthogonalLayout.ts
+        symbol: OrthogonalLayoutStats
+  metadata:
+    created_at: 2026-11-23T16:44:40.174Z
+    updated_at: 2026-11-23T16:44:40.174Z
+    version: 1
+data-model.schemadefinition.otlp-traces-data:
+  id: 60da11f0-82f7-4c4a-9810-90828b6e69d7
+  path: data-model.schemadefinition.otlp-traces-data
+  spec_node_id: data-model.schemadefinition
+  type: schemadefinition
+  layer_id: data-model
+  name: OtlpTracesData
+  description: OpenTelemetry OTLP/JSON trace export (resourceSpans > scopeSpans > spans with key-value attributes), the input of fromOTLP.
+  attributes:
+    title: OtlpTracesData
+    type: object
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: src/utils/otlpTrace.ts
+        symbol: OtlpTracesData
+  metadata:
+    created_at: 2026-11-24T19:01:20.530Z
+    updated_at: 2026-11-24T19:01:20.530Z
+    version: 1
+data-model.schemadefinition.predicate-catalog:
+  id: 263e4be3-fd57-4c42-b90e-0165e2424d1c
+  path: data-model.schemadefinition.predicate-catalog
+  spec_node_id: data-model.schemadefinition
+  type: schemadefinition
+  layer_id: data-model
+  name: PredicateCatalog
+  description: "Map from edge predicate to LinkCategoryInfo (category, label, direction): drives link coloring, category filters and predicate labels in every layered view."
+  attributes:
+    title: PredicateCatalog
+    type: object
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: src/utils/layered/types.ts
+        symbol: PredicateCatalog
+  metadata:
+    created_at: 2026-11-24T19:01:20.529Z
+    updated_at: 2026-11-24T19:01:20.529Z
+    version: 1
+data-model.schemadefinition.radial-tree-layout-result:
+  id: 81cac95c-6e44-4773-b190-918571cfb3dc
+  path: data-model.schemadefinition.radial-tree-layout-result
+  spec_node_id: data-model.schemadefinition
+  type: schemadefinition
+  layer_id: data-model
+  name: RadialTreeLayoutResult
+  description: "Return shape of radialTreeLayout: node positions, per-trunk boundary circles, and ring geometry for the optional depth-ring visualization."
+  attributes:
+    title: RadialTreeLayoutResult
+    type: object
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: src/utils/radialTreeLayout.ts
+        symbol: RadialTreeLayoutResult
+  metadata:
+    created_at: 2026-09-18T14:34:09.334Z
+    updated_at: 2026-09-18T14:34:09.334Z
+    version: 1
+data-model.schemadefinition.reach-result:
+  id: 426be38d-f904-4e4d-867d-c8e52b027f83
+  path: data-model.schemadefinition.reach-result
+  spec_node_id: data-model.schemadefinition
+  type: schemadefinition
+  layer_id: data-model
+  name: ReachResult
+  description: Nodes and links reachable from the selection with the hop at which each was reached and the link it came through (ReachVia).
+  attributes:
+    title: ReachResult
+    type: object
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: src/utils/layered/types.ts
+        symbol: ReachResult
+  metadata:
+    created_at: 2026-11-24T19:01:20.530Z
+    updated_at: 2026-11-24T19:01:20.530Z
+    version: 1
+data-model.schemadefinition.structural-forest:
+  id: eccd1b8f-2472-4edf-af4c-27e44144845f
+  path: data-model.schemadefinition.structural-forest
+  spec_node_id: data-model.schemadefinition
+  type: schemadefinition
+  layer_id: data-model
+  name: StructuralForest
+  description: "Output of buildStructuralForest: parentOf map, childrenOf map, and roots array describing the parent/child forest derived from structural edges."
+  attributes:
+    title: StructuralForest
+    type: object
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: src/utils/graphHierarchy.ts
+        symbol: StructuralForest
+  metadata:
+    created_at: 2026-09-18T14:34:08.364Z
+    updated_at: 2026-09-18T14:34:08.364Z
+    version: 1
+data-model.schemadefinition.trace:
+  id: 04dac8e7-af12-42a9-8e47-2f6e30e33539
+  path: data-model.schemadefinition.trace
+  spec_node_id: data-model.schemadefinition
+  type: schemadefinition
+  layer_id: data-model
+  name: Trace
+  description: "A distributed trace as TraceViewer reads it: spans (id, parent, service, name, kind, start, duration, status, attributes, events) plus trace metadata and service info; produced by fromOTLP and fromXRay."
+  attributes:
+    title: Trace
+    type: object
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: src/components/traceViewerModel.ts
+        symbol: Trace
+  metadata:
+    created_at: 2026-11-23T16:44:40.174Z
+    updated_at: 2026-11-23T16:44:40.174Z
+    version: 1
+data-model.schemadefinition.trace-model:
+  id: 67690849-f8b5-447d-95d1-5ea9aa2db529
+  path: data-model.schemadefinition.trace-model
+  spec_node_id: data-model.schemadefinition
+  type: schemadefinition
+  layer_id: data-model
+  name: TraceModel
+  description: "Output of buildTraceModel: the span tree (TraceModelNode with depth and self time), time bounds and services, from which TraceViewer derives visible rows and its time scale."
+  attributes:
+    title: TraceModel
+    type: object
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: src/components/traceViewerModel.ts
+        symbol: TraceModel
+  metadata:
+    created_at: 2026-11-24T19:01:20.530Z
+    updated_at: 2026-11-24T19:01:20.530Z
+    version: 1
+data-model.schemadefinition.trace-span:
+  id: d024224e-717a-440c-bfb0-51ffb1066c57
+  path: data-model.schemadefinition.trace-span
+  spec_node_id: data-model.schemadefinition
+  type: schemadefinition
+  layer_id: data-model
+  name: TraceSpan
+  description: "One span of a Trace: ids, service, name, SpanKind, SpanStatus (ok/warn/error), timing, attributes and SpanEvents."
+  attributes:
+    title: TraceSpan
+    type: object
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: src/components/traceViewerModel.ts
+        symbol: TraceSpan
+  metadata:
+    created_at: 2026-11-24T19:01:20.530Z
+    updated_at: 2026-11-24T19:01:20.530Z
+    version: 1
+data-model.schemadefinition.xray-segment:
+  id: 082e081e-faf4-44af-ac6b-5132e538b693
+  path: data-model.schemadefinition.xray-segment
+  spec_node_id: data-model.schemadefinition
+  type: schemadefinition
+  layer_id: data-model
+  name: XRaySegment
+  description: AWS X-Ray segment document with nested subsegments, http, sql, cause and exception blocks, the input of fromXRay.
+  attributes:
+    title: XRaySegment
+    type: object
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: src/utils/xrayTrace.ts
+        symbol: XRaySegment
+  metadata:
+    created_at: 2026-11-24T19:01:20.530Z
+    updated_at: 2026-11-24T19:01:20.530Z
     version: 1
