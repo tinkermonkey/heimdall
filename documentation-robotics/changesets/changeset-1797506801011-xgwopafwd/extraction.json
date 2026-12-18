@@ -1,0 +1,33 @@
+{
+  "version": 1,
+  "changesetId": "changeset-1797506801011-xgwopafwd",
+  "changesetName": "page-map-bars-636-as-built",
+  "gitHead": "677d7270a58fedadc4e1a917c54a30c5e0df83d1",
+  "since": "origin/main",
+  "layers": null,
+  "writtenAt": "2026-12-17T11:26:41.467Z",
+  "staged": [
+    {
+      "id": "testing.testcasesketch.a-page-map-routes-with-fewer-bends-and-inside-the-drawing-636-draws-the-same-edges-with-fewer-bends-28a89608",
+      "file": "src/utils/__tests__/orthogonalPageMap.test.ts",
+      "symbol": "a page map routes with fewer bends and inside the drawing (#636) > draws the same edges with fewer bends, all routed",
+      "name": "a page map routes with fewer bends and inside the drawing (#636) > draws the same edges with fewer bends, all routed",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.a-page-map-routes-with-fewer-bends-and-inside-the-drawing-636-sends-fewer-routes-round-the-outside-687c4eea",
+      "file": "src/utils/__tests__/orthogonalPageMap.test.ts",
+      "symbol": "a page map routes with fewer bends and inside the drawing (#636) > sends fewer routes round the outside of the drawing",
+      "name": "a page map routes with fewer bends and inside the drawing (#636) > sends fewer routes round the outside of the drawing",
+      "origin": {
+        "by": "agent"
+      }
+    }
+  ],
+  "updated": [],
+  "candidateDeletes": [],
+  "suggestedLinks": [],
+  "suggestedDeletes": []
+}

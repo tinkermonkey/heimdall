@@ -1,4 +1,4 @@
-import { BEND_BUCKETS as BEND_BUCKETS_, CONGESTION as CONGESTION_, DX as DX_, DY as DY_, ENCLOSURE_CHECK as ENCLOSURE_CHECK_, ENCLOSURE_TILES as ENCLOSURE_TILES_, EXCESS_BEND as EXCESS_BEND_, GAP_STRAY as GAP_STRAY_, HELD_ROOM as HELD_ROOM_, MAX_BENDS as MAX_BENDS_, OVERUSE as OVERUSE_, type Path, type RouterState } from './orthogonalChannelState'
+import { BEND_BUCKETS as BEND_BUCKETS_, CONGESTION as CONGESTION_, DX as DX_, DY as DY_, ENCLOSURE_CHECK as ENCLOSURE_CHECK_, ENCLOSURE_TILES as ENCLOSURE_TILES_, EXCESS_BEND as EXCESS_BEND_, GAP_STRAY as GAP_STRAY_, HELD_ROOM as HELD_ROOM_, MAX_BENDS as MAX_BENDS_, OUTSIDE as OUTSIDE_, OVERUSE as OVERUSE_, type Path, type RouterState } from './orthogonalChannelState'
 // Bound once, at module load: a hot loop reads a local, not the imported binding (a module-object lookup under vitest's transform).
 const BEND_BUCKETS = BEND_BUCKETS_
 const CONGESTION = CONGESTION_
@@ -10,6 +10,7 @@ const EXCESS_BEND = EXCESS_BEND_
 const GAP_STRAY = GAP_STRAY_
 const HELD_ROOM = HELD_ROOM_
 const MAX_BENDS = MAX_BENDS_
+const OUTSIDE = OUTSIDE_
 const OVERUSE = OVERUSE_
 
 /**
@@ -82,8 +83,9 @@ export function createPathSearch(state: RouterState) {
 
   // `relaxed`: port lines and node sides past their capacity cost OVERUSE each instead of being
   // closed (node cells stay closed), so the path found is the one needing the least room taken
-  // from other routes (an overflow route, below).
-  const search = (ei: number, relaxed = false): Path | null => {
+  // from other routes (an overflow route, below). `maxBends`: only paths with at most that many
+  // bends (a page map's rip-up, below).
+  const search = (ei: number, relaxed = false, maxBends = Infinity): Path | null => {
     const [src, dst] = inp.edgeEnds[ei]!
     const g = inp.groups[ei]
     const pp = planned(ei)
@@ -104,6 +106,7 @@ export function createPathSearch(state: RouterState) {
       return false
     }
     const crossPen = inp.crossingPenalty
+    const inside = inp.pageMap === true
     // A planned detour's gap, as a tile row (along rows) or column; -1 for none. A bus member follows its bus.
     const gp = g === undefined ? inp.gaps?.[ei] : undefined
     const gapTile = gp ? (gp.row ? 2 * (gp.at + 0.5 - minRow) : 2 * (gp.at + 0.5 - minCol)) : -1
@@ -148,6 +151,10 @@ export function createPathSearch(state: RouterState) {
         let cost = horizontal ? Math.abs(cx[nx] - cx[tx]) : Math.abs(cy[ny] - cy[ty])
         cost += over * OVERUSE * inp.bendPenalty
         if (gapTile >= 0 && horizontal === gp!.row && (gp!.row ? ny : nx) !== gapTile) cost += GAP_STRAY * inp.bendPenalty
+        // Round the drawing, on a page map: a run along the ring outside every cell, but on the edge's own detour gap there (#636).
+        if (inside && (horizontal ? (ny === 0 || ny === TY - 1) && !(gapTile === ny && gp!.row) : (nx === 0 || nx === TX - 1) && !(gapTile === nx && !gp!.row)) && v !== sT) {
+          cost += OUTSIDE * (horizontal ? Math.abs(cx[nx] - cx[tx]) : Math.abs(cy[ny] - cy[ty]))
+        }
         // Crossings: passing straight through a tile crosses every route that passes straight
         // through it the other way. Routes that turn in it cross or not by line order, which the
         // assignment below decides (pricing them here measured worse: more detours and bends).
@@ -168,6 +175,7 @@ export function createPathSearch(state: RouterState) {
           if (u >= cap) cost += CONGESTION * inp.bendPenalty * (held >= 0 ? HELD_ROOM : 1) * (u - cap + 1)
         }
         const nb = turn && v !== sT ? Math.min(BEND_BUCKETS - 1, bends + 1) : bends
+        if (nb > maxBends) continue
         const ns = (nv * 4 + nd) * BEND_BUCKETS + nb
         const ng = gScore[st] + cost
         if (seen[ns] !== stamp || ng < gScore[ns]) {
@@ -235,6 +243,12 @@ export function createPathSearch(state: RouterState) {
 export function routeEdges(state: RouterState): void {
   const { inp, paths, failed, overflow, overflowSet } = state
   const { search, apply, crossingsOf } = createPathSearch(state)
+  // A path's bends: its turns, the move out of the source tile not counted (it is the planned stub).
+  const bendsOf = (p: Path): number => {
+    let b = 0
+    for (let k = 2; k < p.states.length; k++) if ((p.states[k] & 3) !== (p.states[k - 1] & 3)) b++
+    return b
+  }
   for (const ei of inp.order) {
     if (!inp.edgeEnds[ei]) continue
     const p = search(ei)
@@ -244,7 +258,9 @@ export function routeEdges(state: RouterState): void {
   }
   // Rip-up and re-route: an early route committed to crossings before the routes it crosses
   // existed. Re-route each crossing edge against all the others; keep the new path only when it
-  // crosses less. Two passes, in route order; bus members stay.
+  // crosses less (and, on a page map, bends no more: #636). A page map's re-route searches only
+  // the paths that bend no more (its bend count is exact below the last bucket), which also makes
+  // the pass cheaper. Two passes, in route order; bus members stay.
   for (let pass = 0; pass < 2; pass++) {
     let changed = false
     for (const ei of inp.order) {
@@ -253,8 +269,9 @@ export function routeEdges(state: RouterState): void {
       apply(ei, p, -1)
       const before = crossingsOf(p)
       if (before === 0) { apply(ei, p, 1); continue }
-      const alt = search(ei)
-      if (alt && crossingsOf(alt) < before) { paths[ei] = alt; apply(ei, alt, 1); changed = true }
+      const bound = inp.pageMap && bendsOf(p) < BEND_BUCKETS - 1 ? bendsOf(p) : Infinity
+      const alt = search(ei, false, bound)
+      if (alt && crossingsOf(alt) < before && (!inp.pageMap || bendsOf(alt) <= bendsOf(p))) { paths[ei] = alt; apply(ei, alt, 1); changed = true }
       else apply(ei, p, 1)
     }
     if (!changed) break

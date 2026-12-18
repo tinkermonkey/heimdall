@@ -3,6 +3,7 @@ import { OrthogonalLayout, lastPlacement, type OrthogonalLayoutEdge } from '../o
 import { routeChannels, type ChannelRouteInput } from '../orthogonalChannelRouter'
 import { planPorts } from '../orthogonalPorts'
 import type { LayoutNode } from '../graphLayout'
+import type { Point } from '../graph'
 
 // How the orthogonal engine places a page map (#559): within each page tree, rows by page-tree depth
 // alone, each page over its last child page; the trees packed onto shelves; and navigation routes
@@ -200,37 +201,63 @@ describe('page map placement (#559)', () => {
   })
 })
 
-describe('navigation routes pay the normal crossing price (#559)', () => {
-  // 36 nodes on a 6 x 6 grid with seeded random edges, as the channel router's own tests use.
-  const input = (cls: number): ChannelRouteInput => {
-    let seed = 7
-    const rnd = () => (seed = (seed * 1103515245 + 12345) % 2147483648) / 2147483648
-    const k = 6, n = k * k
-    const edgeEnds: Array<[number, number]> = []
-    for (let e = 0; e < 90; e++) {
-      const a = Math.floor(rnd() * n), b = Math.floor(rnd() * n)
-      if (a !== b) edgeEnds.push([a, b])
-    }
-    const ports = (half: number) => { const o: number[] = []; for (let x = -Math.floor((half - 3) / 8) * 8; x <= half - 3; x += 8) o.push(x); return o }
-    const col = Int32Array.from({ length: n }, (_, i) => i % k), row = Int32Array.from({ length: n }, (_, i) => Math.floor(i / k))
-    // One plan for both classes (the router takes its ends from it, #630): only the edges' class differs.
-    const plan = planPorts({
-      boxes: Array.from(col, (c, i) => ({ x: c * 222, y: row[i] * 114, hw: 69, hh: 15 })),
-      col, row, edgeEnds, slotClass: edgeEnds.map(() => 2), lanes: 4,
-    })
-    return {
-      col, row,
-      hw: Array(n).fill(69), hh: Array(n).fill(15), edgeEnds, order: edgeEnds.map((_, i) => i),
-      edgeClass: edgeEnds.map(() => cls), groups: plan.groups, ports: plan.ports, gaps: plan.gaps,
-      maxW: 138, maxH: 30, clearance: 10, laneSpacing: 16, lanes: 4, portX: ports(69), portY: ports(15),
-      bendPenalty: 158, crossingPenalty: 474,
-    }
+// 36 nodes on a 6 x 6 grid with seeded random edges, as the channel router's own tests use.
+const randomInput = (cls: number, pageMap = false): ChannelRouteInput => {
+  let seed = 7
+  const rnd = () => (seed = (seed * 1103515245 + 12345) % 2147483648) / 2147483648
+  const k = 6, n = k * k
+  const edgeEnds: Array<[number, number]> = []
+  for (let e = 0; e < 90; e++) {
+    const a = Math.floor(rnd() * n), b = Math.floor(rnd() * n)
+    if (a !== b) edgeEnds.push([a, b])
   }
-  const tileX = Array.from({ length: 13 }, (_, t) => t * 200), tileY = Array.from({ length: 13 }, (_, t) => t * 120)
+  const ports = (half: number) => { const o: number[] = []; for (let x = -Math.floor((half - 3) / 8) * 8; x <= half - 3; x += 8) o.push(x); return o }
+  const col = Int32Array.from({ length: n }, (_, i) => i % k), row = Int32Array.from({ length: n }, (_, i) => Math.floor(i / k))
+  // One plan for both classes (the router takes its ends from it, #630): only the edges' class differs.
+  const plan = planPorts({
+    boxes: Array.from(col, (c, i) => ({ x: c * 222, y: row[i] * 114, hw: 69, hh: 15 })),
+    col, row, edgeEnds, slotClass: edgeEnds.map(() => 2), lanes: 4,
+  })
+  return {
+    col, row,
+    hw: Array(n).fill(69), hh: Array(n).fill(15), edgeEnds, order: edgeEnds.map((_, i) => i),
+    edgeClass: edgeEnds.map(() => cls), groups: plan.groups, ports: plan.ports, gaps: plan.gaps,
+    maxW: 138, maxH: 30, clearance: 10, laneSpacing: 16, lanes: 4, portX: ports(69), portY: ports(15),
+    bendPenalty: 158, crossingPenalty: 474, pageMap,
+  }
+}
+const tileX = Array.from({ length: 13 }, (_, t) => t * 200), tileY = Array.from({ length: 13 }, (_, t) => t * 120)
 
+describe('navigation routes pay the normal crossing price (#559)', () => {
   it('routes the same edges the same way whether they are navigation routes or relational edges', () => {
-    const routes = routeChannels(input(2)).geometry(tileX, tileY)
-    const relational = routeChannels(input(1)).geometry(tileX, tileY)
+    const routes = routeChannels(randomInput(2)).geometry(tileX, tileY)
+    const relational = routeChannels(randomInput(1)).geometry(tileX, tileY)
     expect(routes).toEqual(relational)
+  })
+})
+
+describe('a page map routes with fewer bends and inside the drawing (#636)', () => {
+  // On sitemap-500 the rip-up's re-routes traded one bend for three to skip a crossing, and a route from p92 ran round
+  // the left of the drawing. With `pageMap` a re-route searches only paths that bend no more than the one it
+  // replaces, and a run round the outside of the cells costs more.
+  const bendsOf = (g: Point[][]) => {
+    let b = 0
+    for (const p of g) for (let i = 1; i < p.length - 1; i++) if (!((p[i - 1].x === p[i].x && p[i].x === p[i + 1].x) || (p[i - 1].y === p[i].y && p[i].y === p[i + 1].y))) b++
+    return b
+  }
+  // Routes with a point outside the cells' extent: columns at x 200..2200, rows at y 120..1320, cards 138 x 30.
+  const outside = (g: Point[][]) => g.filter(p => p.some(q => q.x < 200 - 69 || q.x > 2200 + 69 || q.y < 120 - 15 || q.y > 1320 + 15)).length
+
+  it('draws the same edges with fewer bends, all routed', () => {
+    const plain = routeChannels(randomInput(1)), page = routeChannels(randomInput(1, true))
+    expect(page.failed).toEqual([])
+    expect(page.overflow).toEqual([])
+    expect(bendsOf(plain.geometry(tileX, tileY))).toBe(282)
+    expect(bendsOf(page.geometry(tileX, tileY))).toBe(264)
+  })
+
+  it('sends fewer routes round the outside of the drawing', () => {
+    expect(outside(routeChannels(randomInput(1)).geometry(tileX, tileY))).toBe(16)
+    expect(outside(routeChannels(randomInput(1, true)).geometry(tileX, tileY))).toBe(5)
   })
 })
