@@ -1,22 +1,20 @@
-testing.coveragerequirement.zero-literal-node-overlap-under-layout-simulation:
-  id: 37782269-b8ff-40b4-a99f-04cbaf57c139
-  path: testing.coveragerequirement.zero-literal-node-overlap-under-layout-simulation
+testing.coveragerequirement.edge-endpoints-at-rect-sides-and-corners:
+  id: ed53be3d-fae9-4935-8145-cfad3b02da07
+  path: testing.coveragerequirement.edge-endpoints-at-rect-sides-and-corners
   spec_node_id: testing.coveragerequirement
   type: coveragerequirement
   layer_id: testing
-  name: Zero Literal Node-Overlap Under Layout Simulation
-  description: Every layout engine's output must keep rendered node bounding boxes non-overlapping (within a small documented tolerance — see OVERLAP_TOLERANCE in tests/graph-layout.spec.ts) across default chip-sized and larger card-sized nodes.
+  name: Edge Endpoints at Rect Sides and Corners
+  description: Edge geometry is checked where the line meets each side of a node rect and at the corners.
   attributes:
     coverageCriteria: boundary-values
-    priority: critical
   source_reference:
-    provenance: extracted
+    provenance: inferred
     locations:
-      - file: tests/graph-layout.spec.ts
-        symbol: OVERLAP_TOLERANCE
+      - file: tests/graph-components.spec.ts
   metadata:
-    created_at: 2026-09-18T14:40:56.309Z
-    updated_at: 2026-09-18T14:40:56.309Z
+    created_at: 2026-11-24T19:01:20.588Z
+    updated_at: 2026-11-24T19:01:20.588Z
     version: 1
 testing.coveragerequirement.every-canvas-control-and-overlay-exercised:
   id: 4e5b23aa-5ce0-4b66-a867-270376519543
@@ -54,6 +52,24 @@ testing.coveragerequirement.galaxy-across-relation-aspect-and-live-modes:
     created_at: 2026-11-24T19:01:20.588Z
     updated_at: 2026-11-24T19:01:20.588Z
     version: 1
+testing.coveragerequirement.label-placement-clear-and-fallback:
+  id: 78220e9e-0e6a-44e1-820a-ae38e439a15b
+  path: testing.coveragerequirement.label-placement-clear-and-fallback
+  spec_node_id: testing.coveragerequirement
+  type: coveragerequirement
+  layer_id: testing
+  name: Label Placement Clear and Fallback
+  description: Label placement is checked when a clear position exists and when it must fall back to the midpoint; weight, marker and dash styles each mapped.
+  attributes:
+    coverageCriteria: each-choice
+  source_reference:
+    provenance: inferred
+    locations:
+      - file: tests/graph-components.spec.ts
+  metadata:
+    created_at: 2026-11-24T19:01:20.588Z
+    updated_at: 2026-11-24T19:01:20.588Z
+    version: 1
 testing.coveragerequirement.routing-with-and-without-obstacles:
   id: 0cba317e-2c78-43b3-90a1-54163d80db58
   path: testing.coveragerequirement.routing-with-and-without-obstacles
@@ -72,39 +88,23 @@ testing.coveragerequirement.routing-with-and-without-obstacles:
     created_at: 2026-11-24T19:01:20.588Z
     updated_at: 2026-11-24T19:01:20.588Z
     version: 1
-testing.coveragerequirement.edge-endpoints-at-rect-sides-and-corners:
-  id: ed53be3d-fae9-4935-8145-cfad3b02da07
-  path: testing.coveragerequirement.edge-endpoints-at-rect-sides-and-corners
+testing.coveragerequirement.zero-literal-node-overlap-under-layout-simulation:
+  id: 37782269-b8ff-40b4-a99f-04cbaf57c139
+  path: testing.coveragerequirement.zero-literal-node-overlap-under-layout-simulation
   spec_node_id: testing.coveragerequirement
   type: coveragerequirement
   layer_id: testing
-  name: Edge Endpoints at Rect Sides and Corners
-  description: Edge geometry is checked where the line meets each side of a node rect and at the corners.
+  name: Zero Literal Node-Overlap Under Layout Simulation
+  description: Every layout engine's output must keep rendered node bounding boxes non-overlapping (within a small documented tolerance — see OVERLAP_TOLERANCE in tests/graph-layout.spec.ts) across default chip-sized and larger card-sized nodes.
   attributes:
     coverageCriteria: boundary-values
+    priority: critical
   source_reference:
-    provenance: inferred
+    provenance: extracted
     locations:
-      - file: tests/graph-components.spec.ts
+      - file: tests/graph-layout.spec.ts
+        symbol: OVERLAP_TOLERANCE
   metadata:
-    created_at: 2026-11-24T19:01:20.588Z
-    updated_at: 2026-11-24T19:01:20.588Z
-    version: 1
-testing.coveragerequirement.label-placement-clear-and-fallback:
-  id: 78220e9e-0e6a-44e1-820a-ae38e439a15b
-  path: testing.coveragerequirement.label-placement-clear-and-fallback
-  spec_node_id: testing.coveragerequirement
-  type: coveragerequirement
-  layer_id: testing
-  name: Label Placement Clear and Fallback
-  description: Label placement is checked when a clear position exists and when it must fall back to the midpoint; weight, marker and dash styles each mapped.
-  attributes:
-    coverageCriteria: each-choice
-  source_reference:
-    provenance: inferred
-    locations:
-      - file: tests/graph-components.spec.ts
-  metadata:
-    created_at: 2026-11-24T19:01:20.588Z
-    updated_at: 2026-11-24T19:01:20.588Z
+    created_at: 2026-09-18T14:40:56.309Z
+    updated_at: 2026-09-18T14:40:56.309Z
     version: 1

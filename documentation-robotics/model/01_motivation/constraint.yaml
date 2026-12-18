@@ -1,3 +1,21 @@
+motivation.constraint.every-exported-component-is-covered-by-an-agent-skill:
+  id: 059c5df1-22e4-47ce-9741-aa97dcaa352b
+  path: motivation.constraint.every-exported-component-is-covered-by-an-agent-skill
+  spec_node_id: motivation.constraint
+  type: constraint
+  layer_id: motivation
+  name: Every Exported Component Is Covered by an Agent Skill
+  description: npm run check:skills (scripts/check-skill-coverage.mjs) fails CI when an export of src/index.ts is not documented in agent-skills/.
+  attributes:
+    constraintType: organizational
+  source_reference:
+    provenance: inferred
+    locations:
+      - file: scripts/check-skill-coverage.mjs
+  metadata:
+    created_at: 2026-11-24T19:01:20.527Z
+    updated_at: 2026-11-24T19:01:20.527Z
+    version: 1
 motivation.constraint.layer-stack-draws-links-as-batched-svg-paths-not-canvas:
   id: 82cd52a0-7ba4-4c96-8ccf-2d43d41bda1a
   path: motivation.constraint.layer-stack-draws-links-as-batched-svg-paths-not-canvas
@@ -48,24 +66,6 @@ motivation.constraint.visual-changes-pass-per-os-screenshot-baselines:
     provenance: inferred
     locations:
       - file: .github/workflows/ci.yml
-  metadata:
-    created_at: 2026-11-24T19:01:20.527Z
-    updated_at: 2026-11-24T19:01:20.527Z
-    version: 1
-motivation.constraint.every-exported-component-is-covered-by-an-agent-skill:
-  id: 059c5df1-22e4-47ce-9741-aa97dcaa352b
-  path: motivation.constraint.every-exported-component-is-covered-by-an-agent-skill
-  spec_node_id: motivation.constraint
-  type: constraint
-  layer_id: motivation
-  name: Every Exported Component Is Covered by an Agent Skill
-  description: npm run check:skills (scripts/check-skill-coverage.mjs) fails CI when an export of src/index.ts is not documented in agent-skills/.
-  attributes:
-    constraintType: organizational
-  source_reference:
-    provenance: inferred
-    locations:
-      - file: scripts/check-skill-coverage.mjs
   metadata:
     created_at: 2026-11-24T19:01:20.527Z
     updated_at: 2026-11-24T19:01:20.527Z

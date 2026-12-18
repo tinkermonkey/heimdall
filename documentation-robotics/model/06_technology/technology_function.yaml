@@ -1,20 +1,3 @@
-technology.technologyfunction.library-bundling-and-type-declaration-generation:
-  id: e126d913-5d38-45b8-bbfe-14e04048f4cf
-  path: technology.technologyfunction.library-bundling-and-type-declaration-generation
-  spec_node_id: technology.technologyfunction
-  type: technologyfunction
-  layer_id: technology
-  name: Library Bundling and Type Declaration Generation
-  description: Vite library-mode build (Rollup with preserveModules and preserveModulesRoot src, so every source file is its own module and bundlers tree-shake per component) plus vite-plugin-dts for type declarations; the JS imports no CSS and the stylesheets are emitted separately (0.13.0).
-  source_reference:
-    provenance: extracted
-    locations:
-      - file: vite.config.mjs
-        symbol: build.lib
-  metadata:
-    created_at: 2026-09-18T14:33:15.835Z
-    updated_at: 2026-09-18T14:33:15.835Z
-    version: 1
 technology.technologyfunction.automated-test-execution:
   id: 9c3eda9a-2b82-4038-891b-5b4bca064231
   path: technology.technologyfunction.automated-test-execution
@@ -32,19 +15,35 @@ technology.technologyfunction.automated-test-execution:
     created_at: 2026-09-18T14:45:05.767Z
     updated_at: 2026-09-18T14:45:05.767Z
     version: 1
-technology.technologyfunction.stylesheet-splitting-and-ordering:
-  id: 0b21d2f2-d339-487a-9a1b-fcd463658a18
-  path: technology.technologyfunction.stylesheet-splitting-and-ordering
+technology.technologyfunction.library-bundling-and-type-declaration-generation:
+  id: e126d913-5d38-45b8-bbfe-14e04048f4cf
+  path: technology.technologyfunction.library-bundling-and-type-declaration-generation
   spec_node_id: technology.technologyfunction
   type: technologyfunction
   layer_id: technology
-  name: Stylesheet Splitting and Ordering
-  description: "The heimdall-css-sheets Vite plugin: reads where each module's CSS sat in ESM evaluation order, removes the empty-css placeholders, and writes style.css, css/base.css and one css/<Name>.css per component in that order, failing the build when a sheet is unreachable or out of order."
+  name: Library Bundling and Type Declaration Generation
+  description: Vite library-mode build (Rollup with preserveModules and preserveModulesRoot src, so every source file is its own module and bundlers tree-shake per component) plus vite-plugin-dts for type declarations; the JS imports no CSS and the stylesheets are emitted separately (0.13.0).
   source_reference:
     provenance: extracted
     locations:
       - file: vite.config.mjs
-        symbol: cssSheets
+        symbol: build.lib
+  metadata:
+    created_at: 2026-09-18T14:33:15.835Z
+    updated_at: 2026-09-18T14:33:15.835Z
+    version: 1
+technology.technologyfunction.npm-oidc-trusted-publishing:
+  id: ba17fbc3-fa73-4956-9dfd-970baf006b52
+  path: technology.technologyfunction.npm-oidc-trusted-publishing
+  spec_node_id: technology.technologyfunction
+  type: technologyfunction
+  layer_id: technology
+  name: npm OIDC Trusted Publishing
+  description: "The id-token: write permission plus npm publish --provenance: the GitHub Actions OIDC token is exchanged for a short-lived npm token keyed to this repository and workflow."
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: .github/workflows/release.yml
   metadata:
     created_at: 2026-11-24T19:01:20.530Z
     updated_at: 2026-11-24T19:01:20.530Z
@@ -81,18 +80,19 @@ technology.technologyfunction.stylesheet-load-order-check:
     created_at: 2026-11-24T19:01:20.530Z
     updated_at: 2026-11-24T19:01:20.530Z
     version: 1
-technology.technologyfunction.npm-oidc-trusted-publishing:
-  id: ba17fbc3-fa73-4956-9dfd-970baf006b52
-  path: technology.technologyfunction.npm-oidc-trusted-publishing
+technology.technologyfunction.stylesheet-splitting-and-ordering:
+  id: 0b21d2f2-d339-487a-9a1b-fcd463658a18
+  path: technology.technologyfunction.stylesheet-splitting-and-ordering
   spec_node_id: technology.technologyfunction
   type: technologyfunction
   layer_id: technology
-  name: npm OIDC Trusted Publishing
-  description: "The id-token: write permission plus npm publish --provenance: the GitHub Actions OIDC token is exchanged for a short-lived npm token keyed to this repository and workflow."
+  name: Stylesheet Splitting and Ordering
+  description: "The heimdall-css-sheets Vite plugin: reads where each module's CSS sat in ESM evaluation order, removes the empty-css placeholders, and writes style.css, css/base.css and one css/<Name>.css per component in that order, failing the build when a sheet is unreachable or out of order."
   source_reference:
     provenance: extracted
     locations:
-      - file: .github/workflows/release.yml
+      - file: vite.config.mjs
+        symbol: cssSheets
   metadata:
     created_at: 2026-11-24T19:01:20.530Z
     updated_at: 2026-11-24T19:01:20.530Z

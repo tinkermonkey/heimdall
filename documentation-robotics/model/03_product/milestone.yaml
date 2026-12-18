@@ -12,35 +12,35 @@ product.milestone.branch-map-poc:
     created_at: 2026-11-25T17:41:12.931Z
     updated_at: 2026-11-25T17:41:12.931Z
     version: 1
-product.milestone.layered-graph-family:
-  id: 20906e8c-7fa7-424d-8193-56a30447dcf5
-  path: product.milestone.layered-graph-family
+product.milestone.centered-branch-map-for-one-project:
+  id: f4ec957e-5b01-4a25-babf-f45a2ae62663
+  path: product.milestone.centered-branch-map-for-one-project
   spec_node_id: product.milestone
   type: milestone
   layer_id: product
-  name: Layered graph family
-  description: One 3D view (LayerStack) and three 2D views (lanes, AdjacencyMatrix, HivePlot) over the same multi-layer graph, with shared selection, follow, filters and predicate labels, plus the chrome and LayeredGraphExplorer. Shipped in 0.10.0 (2026-11-07); follow-ups landed by 0.11 and 0.12 (2026-11-12).
+  name: Centered branch map for one project
+  description: "A branch map of one whole project at full page width, fitted to the page: trunk down the centre, every milestone, gate, workstream and task shown, parallel workstreams side by side in lanes."
   attributes:
     status: completed
-    documentation: 'One 3D view (LayerStack) and three 2D views (lanes, AdjacencyMatrix, HivePlot) over the same multi-layer graph, with shared selection, follow, filters and predicate labels, plus the chrome and LayeredGraphExplorer. Shipped in 0.10.0 (2026-11-07); follow-ups landed by 0.11 and 0.12 (2026-11-12). Done when: Shared framework: useLayeredGraph, buildLayeredIndex, reach, filters, --graph-* tokens; AdjacencyMatrix with symmetric and aggregate modes, cluster order and virtualization; Lanes as GraphCanvas layout="layer-lanes" with gutter routing, bundled intra links and keyboard nav; LayerStack on SVG projection, scaled to the full DR spec with label occlusion; HivePlot with axes by any attribute and stable angles; Chrome components and LayeredGraphExplorer with snapshot, shell surface and a docs page; Playwright baselines for every view, darwin and linux. Reached on 2026-11-25.'
+    documentation: "A branch map of one whole project at full page width, fitted to the page: trunk down the centre, every milestone, gate, workstream and task shown, parallel workstreams side by side in lanes. Done when: BranchMap has a centered layout for one project: trunk down the centre, fitted to the page width; Every milestone, gate, workstream and task is drawn; concurrent workstreams sit side by side on shared rows; Lanes fork from where their work started and rejoin the trunk at what they deliver; waits across lanes are drawn; History before the last landed station folds into one plate by default and can be shown whole; Line width weighted by tasks carried is an option each graph turns on or off; Sub-workstreams fork from their parent lane and rejoin it. Reached on 2026-12-10."
   metadata:
-    created_at: 2026-12-13T13:53:34.164Z
-    updated_at: 2026-12-13T13:53:34.164Z
+    created_at: 2026-12-13T13:53:39.817Z
+    updated_at: 2026-12-13T13:53:39.817Z
     version: 1
-product.milestone.orthogonal-router-at-scale:
-  id: cbe7904c-a507-4126-bb8c-f1c1b09245c4
-  path: product.milestone.orthogonal-router-at-scale
+product.milestone.compound-layout-and-card-node:
+  id: c223011c-a1bd-4bbf-887b-b312ccfaf3c8
+  path: product.milestone.compound-layout-and-card-node
   spec_node_id: product.milestone
   type: milestone
   layer_id: product
-  name: Orthogonal router at scale
-  description: "The orthogonal layout's channel router for large graphs: no edge routed through a node and no overlap on the DR spec graph, in under half a second. Merged as #394 on 2026-11-16 and released in 0.14.0."
+  name: Compound layout and card node
+  description: heimdall-ui lays out compound graphs (nodes that contain nodes, with edges across the boundaries) with rectangular group boundaries, adds a titled card node and wrapped edge labels, plus the GraphToolbar and usePanZoom fixes the DR Viewer hit, so the viewer can drop elkjs.
   attributes:
     status: completed
-    documentation: "The orthogonal layout's channel router for large graphs: no edge routed through a node and no overlap on the DR spec graph, in under half a second. Merged as #394 on 2026-11-16 and released in 0.14.0. Done when: DR spec graph: edges through nodes 234 -> 0, overlap 86k px -> 0; DR spec graph layout time 5.2 s -> 0.42 s; Stage 1/2 renders and 62 of 63 docs demos unchanged; karate judged no worse. Reached on 2026-11-25."
+    documentation: "heimdall-ui lays out compound graphs (nodes that contain nodes, with edges across the boundaries) with rectangular group boundaries, adds a titled card node and wrapped edge labels, plus the GraphToolbar and usePanZoom fixes the DR Viewer hit, so the viewer can drop elkjs. Done when: A compound layout in GraphCanvas: nested groups with rectangular boundaries, edges across them, collapsible groups; A titled card node (title, subtitle, wrapped body) whose size feeds the layout; Wrapped edge labels placed without overlaps; GraphToolbar works outside a GraphCanvas; usePanZoom honours a zoomTo or panTo made on mount; Accessible names say node type, not layer, in by-type views. Reached on 2026-12-04."
   metadata:
-    created_at: 2026-12-13T13:53:34.523Z
-    updated_at: 2026-12-13T13:53:34.523Z
+    created_at: 2026-12-13T13:53:37.572Z
+    updated_at: 2026-12-13T13:53:37.572Z
     version: 1
 product.milestone.design-work-order-applied:
   id: 1c667f2c-ffc4-4bf9-8b07-9070cbfb180f
@@ -72,66 +72,6 @@ product.milestone.dr-model-gaps-closed:
     created_at: 2026-12-13T13:53:35.230Z
     updated_at: 2026-12-13T13:53:35.230Z
     version: 1
-product.milestone.orthogonal-passes-stage-1:
-  id: 51001d18-8943-4de8-a079-fb3a536312b1
-  path: product.milestone.orthogonal-passes-stage-1
-  spec_node_id: product.milestone
-  type: milestone
-  layer_id: product
-  name: Orthogonal passes Stage 1
-  description: The orthogonal layout's placement is fixed so the mode passes Stage 1 of the layout loop, labels included, and ships under the amended ship rule.
-  attributes:
-    status: completed
-    documentation: "The orthogonal layout's placement is fixed so the mode passes Stage 1 of the layout loop, labels included, and ships under the amended ship rule. Done when: Orthogonal passes Stage 1 on every Stage 1 fixture, judge majority of 3; motivation-cross-layer on today's label-aware baselines: bends <= 1.0, crossings <= 5; No new label-label-overlap or label-node-overlap failures; The placement change ships in a heimdall PR with the demo guard passing. Reached on 2026-12-12."
-  metadata:
-    created_at: 2026-12-13T13:53:35.582Z
-    updated_at: 2026-12-13T13:53:35.582Z
-    version: 1
-product.milestone.organic-without-stranded-outliers:
-  id: c5325fc5-cd18-4ac0-8bb1-2b2396ab0b08
-  path: product.milestone.organic-without-stranded-outliers
-  spec_node_id: product.milestone
-  type: milestone
-  layer_id: product
-  name: Organic without stranded outliers
-  description: The organic layout settles a weakly connected node near what it connects to, not at the edge of the frame.
-  attributes:
-    status: active
-    documentation: "The organic layout settles a weakly connected node near what it connects to, not at the edge of the frame. Done when: No compactness critical from organic's Stage 1 judge on motivation-cross-layer; The hard tier holds on every organic fixture; The layered views that use organicLayout keep their baselines or change for the better."
-  metadata:
-    created_at: 2026-12-13T13:53:36.025Z
-    updated_at: 2026-12-13T13:53:36.025Z
-    version: 1
-product.milestone.orthogonal-grid-and-bus-trunks:
-  id: f0f6895e-2766-4999-bd97-f0a16d8c3266
-  path: product.milestone.orthogonal-grid-and-bus-trunks
-  spec_node_id: product.milestone
-  type: milestone
-  layer_id: product
-  name: Orthogonal grid and bus trunks
-  description: The orthogonal layout draws a rectilinear grid with each column and row sized to its own busiest channel, and draws a hub's edges over its port count as one declared bus trunk with its own label rule.
-  attributes:
-    status: completed
-    documentation: "The orthogonal layout draws a rectilinear grid with each column and row sized to its own busiest channel, and draws a hub's edges over its port count as one declared bus trunk with its own label rule. Done when: Per-row and per-column pitch, sized to each channel's busiest track count; Declared bus groups in the engine; the segment-overlap check exempts overlap within a declared group; Edge labels on a bus trunk follow one rule, covered by the label-overlap checks (#398); The DR spec graph draws much smaller than 9,684 x 7,226 px. Reached on 2026-12-12."
-  metadata:
-    created_at: 2026-12-13T13:53:36.416Z
-    updated_at: 2026-12-13T13:53:36.416Z
-    version: 1
-product.milestone.layout-scene-model-and-svg-exporter:
-  id: e735ba35-9b34-4685-85a5-bb90d0168d7d
-  path: product.milestone.layout-scene-model-and-svg-exporter
-  spec_node_id: product.milestone
-  type: milestone
-  layer_id: product
-  name: Layout scene model and SVG exporter
-  description: The layout engine emits a renderer-independent scene model (positions, node shapes, layer index as z, per-edge polylines) that the SVG canvas renders, plus a pure SVG exporter that gives portable vector output and headless rendering.
-  attributes:
-    status: proposed
-    documentation: "The layout engine emits a renderer-independent scene model (positions, node shapes, layer index as z, per-edge polylines) that the SVG canvas renders, plus a pure SVG exporter that gives portable vector output and headless rendering. Done when: Every layout mode returns a scene model, not canvas state; GraphCanvas renders from the scene model; A pure exportSvg(scene) function produces standalone SVG; The layout loop renders headlessly through the exporter."
-  metadata:
-    created_at: 2026-12-13T13:53:36.806Z
-    updated_at: 2026-12-13T13:53:36.806Z
-    version: 1
 product.milestone.hierarchical-layout:
   id: 431bdca3-a09c-4429-847f-ec54b1992ea5
   path: product.milestone.hierarchical-layout
@@ -147,20 +87,35 @@ product.milestone.hierarchical-layout:
     created_at: 2026-12-13T13:53:37.185Z
     updated_at: 2026-12-13T13:53:37.185Z
     version: 1
-product.milestone.compound-layout-and-card-node:
-  id: c223011c-a1bd-4bbf-887b-b312ccfaf3c8
-  path: product.milestone.compound-layout-and-card-node
+product.milestone.layered-graph-family:
+  id: 20906e8c-7fa7-424d-8193-56a30447dcf5
+  path: product.milestone.layered-graph-family
   spec_node_id: product.milestone
   type: milestone
   layer_id: product
-  name: Compound layout and card node
-  description: heimdall-ui lays out compound graphs (nodes that contain nodes, with edges across the boundaries) with rectangular group boundaries, adds a titled card node and wrapped edge labels, plus the GraphToolbar and usePanZoom fixes the DR Viewer hit, so the viewer can drop elkjs.
+  name: Layered graph family
+  description: One 3D view (LayerStack) and three 2D views (lanes, AdjacencyMatrix, HivePlot) over the same multi-layer graph, with shared selection, follow, filters and predicate labels, plus the chrome and LayeredGraphExplorer. Shipped in 0.10.0 (2026-11-07); follow-ups landed by 0.11 and 0.12 (2026-11-12).
   attributes:
     status: completed
-    documentation: "heimdall-ui lays out compound graphs (nodes that contain nodes, with edges across the boundaries) with rectangular group boundaries, adds a titled card node and wrapped edge labels, plus the GraphToolbar and usePanZoom fixes the DR Viewer hit, so the viewer can drop elkjs. Done when: A compound layout in GraphCanvas: nested groups with rectangular boundaries, edges across them, collapsible groups; A titled card node (title, subtitle, wrapped body) whose size feeds the layout; Wrapped edge labels placed without overlaps; GraphToolbar works outside a GraphCanvas; usePanZoom honours a zoomTo or panTo made on mount; Accessible names say node type, not layer, in by-type views. Reached on 2026-12-04."
+    documentation: 'One 3D view (LayerStack) and three 2D views (lanes, AdjacencyMatrix, HivePlot) over the same multi-layer graph, with shared selection, follow, filters and predicate labels, plus the chrome and LayeredGraphExplorer. Shipped in 0.10.0 (2026-11-07); follow-ups landed by 0.11 and 0.12 (2026-11-12). Done when: Shared framework: useLayeredGraph, buildLayeredIndex, reach, filters, --graph-* tokens; AdjacencyMatrix with symmetric and aggregate modes, cluster order and virtualization; Lanes as GraphCanvas layout="layer-lanes" with gutter routing, bundled intra links and keyboard nav; LayerStack on SVG projection, scaled to the full DR spec with label occlusion; HivePlot with axes by any attribute and stable angles; Chrome components and LayeredGraphExplorer with snapshot, shell surface and a docs page; Playwright baselines for every view, darwin and linux. Reached on 2026-11-25.'
   metadata:
-    created_at: 2026-12-13T13:53:37.572Z
-    updated_at: 2026-12-13T13:53:37.572Z
+    created_at: 2026-12-13T13:53:34.164Z
+    updated_at: 2026-12-13T13:53:34.164Z
+    version: 1
+product.milestone.layout-scene-model-and-svg-exporter:
+  id: e735ba35-9b34-4685-85a5-bb90d0168d7d
+  path: product.milestone.layout-scene-model-and-svg-exporter
+  spec_node_id: product.milestone
+  type: milestone
+  layer_id: product
+  name: Layout scene model and SVG exporter
+  description: The layout engine emits a renderer-independent scene model (positions, node shapes, layer index as z, per-edge polylines) that the SVG canvas renders, plus a pure SVG exporter that gives portable vector output and headless rendering.
+  attributes:
+    status: proposed
+    documentation: "The layout engine emits a renderer-independent scene model (positions, node shapes, layer index as z, per-edge polylines) that the SVG canvas renders, plus a pure SVG exporter that gives portable vector output and headless rendering. Done when: Every layout mode returns a scene model, not canvas state; GraphCanvas renders from the scene model; A pure exportSvg(scene) function produces standalone SVG; The layout loop renders headlessly through the exporter."
+  metadata:
+    created_at: 2026-12-13T13:53:36.806Z
+    updated_at: 2026-12-13T13:53:36.806Z
     version: 1
 product.milestone.n-0-16-2-theme-fonts-and-security-updates:
   id: 3c2f1a76-bae2-47b3-b043-cdcf858faeb8
@@ -207,21 +162,6 @@ product.milestone.n-0-19-0-c4-for-the-viewer:
     created_at: 2026-12-13T13:53:38.695Z
     updated_at: 2026-12-13T13:53:38.695Z
     version: 1
-product.milestone.n-0-23-0-orthogonal-grid-and-bus-trunks:
-  id: bbcf8af2-3ead-4c27-9bf7-7df88e9c91a2
-  path: product.milestone.n-0-23-0-orthogonal-grid-and-bus-trunks
-  spec_node_id: product.milestone
-  type: milestone
-  layer_id: product
-  name: 0.23.0 — Orthogonal grid and bus trunks
-  description: "Heimdall release v0.23.0: orthogonal layout sized per row and column, with declared bus groups and their edge labels, plus bug fixes."
-  attributes:
-    status: completed
-    documentation: "Heimdall release v0.23.0: orthogonal layout sized per row and column, with declared bus groups and their edge labels, plus bug fixes. Done when: Orthogonal grid and bus trunks is reached; The 0.23.0 bugs and component requests are fixed and merged; v0.23.0 is tagged and released. Reached on 2026-12-12."
-  metadata:
-    created_at: 2026-12-13T13:53:39.071Z
-    updated_at: 2026-12-13T13:53:39.071Z
-    version: 1
 product.milestone.n-0-19-1-keyboard-reachable-group-headers:
   id: fae2c99a-5356-4fea-a419-8e7aab53b3c4
   path: product.milestone.n-0-19-1-keyboard-reachable-group-headers
@@ -237,21 +177,6 @@ product.milestone.n-0-19-1-keyboard-reachable-group-headers:
     created_at: 2026-12-13T13:53:39.439Z
     updated_at: 2026-12-13T13:53:39.439Z
     version: 1
-product.milestone.centered-branch-map-for-one-project:
-  id: f4ec957e-5b01-4a25-babf-f45a2ae62663
-  path: product.milestone.centered-branch-map-for-one-project
-  spec_node_id: product.milestone
-  type: milestone
-  layer_id: product
-  name: Centered branch map for one project
-  description: "A branch map of one whole project at full page width, fitted to the page: trunk down the centre, every milestone, gate, workstream and task shown, parallel workstreams side by side in lanes."
-  attributes:
-    status: completed
-    documentation: "A branch map of one whole project at full page width, fitted to the page: trunk down the centre, every milestone, gate, workstream and task shown, parallel workstreams side by side in lanes. Done when: BranchMap has a centered layout for one project: trunk down the centre, fitted to the page width; Every milestone, gate, workstream and task is drawn; concurrent workstreams sit side by side on shared rows; Lanes fork from where their work started and rejoin the trunk at what they deliver; waits across lanes are drawn; History before the last landed station folds into one plate by default and can be shown whole; Line width weighted by tasks carried is an option each graph turns on or off; Sub-workstreams fork from their parent lane and rejoin it. Reached on 2026-12-10."
-  metadata:
-    created_at: 2026-12-13T13:53:39.817Z
-    updated_at: 2026-12-13T13:53:39.817Z
-    version: 1
 product.milestone.n-0-20-0-centered-branch-map:
   id: acb66091-2995-4e8e-ab3e-7016c298c38c
   path: product.milestone.n-0-20-0-centered-branch-map
@@ -266,6 +191,21 @@ product.milestone.n-0-20-0-centered-branch-map:
   metadata:
     created_at: 2026-12-13T13:53:40.202Z
     updated_at: 2026-12-13T13:53:40.202Z
+    version: 1
+product.milestone.n-0-23-0-orthogonal-grid-and-bus-trunks:
+  id: bbcf8af2-3ead-4c27-9bf7-7df88e9c91a2
+  path: product.milestone.n-0-23-0-orthogonal-grid-and-bus-trunks
+  spec_node_id: product.milestone
+  type: milestone
+  layer_id: product
+  name: 0.23.0 — Orthogonal grid and bus trunks
+  description: "Heimdall release v0.23.0: orthogonal layout sized per row and column, with declared bus groups and their edge labels, plus bug fixes."
+  attributes:
+    status: completed
+    documentation: "Heimdall release v0.23.0: orthogonal layout sized per row and column, with declared bus groups and their edge labels, plus bug fixes. Done when: Orthogonal grid and bus trunks is reached; The 0.23.0 bugs and component requests are fixed and merged; v0.23.0 is tagged and released. Reached on 2026-12-12."
+  metadata:
+    created_at: 2026-12-13T13:53:39.071Z
+    updated_at: 2026-12-13T13:53:39.071Z
     version: 1
 product.milestone.n-0-24-0-navigation-layout-engine-heimdall:
   id: 021ffb60-101b-43e0-a1cc-026984472c77
@@ -296,4 +236,64 @@ product.milestone.n-0-25-0-node-side-port-rule-and-page-map-routing-heimdall:
   metadata:
     created_at: 2026-12-13T13:53:40.954Z
     updated_at: 2026-12-13T13:53:40.954Z
+    version: 1
+product.milestone.organic-without-stranded-outliers:
+  id: c5325fc5-cd18-4ac0-8bb1-2b2396ab0b08
+  path: product.milestone.organic-without-stranded-outliers
+  spec_node_id: product.milestone
+  type: milestone
+  layer_id: product
+  name: Organic without stranded outliers
+  description: The organic layout settles a weakly connected node near what it connects to, not at the edge of the frame.
+  attributes:
+    status: active
+    documentation: "The organic layout settles a weakly connected node near what it connects to, not at the edge of the frame. Done when: No compactness critical from organic's Stage 1 judge on motivation-cross-layer; The hard tier holds on every organic fixture; The layered views that use organicLayout keep their baselines or change for the better."
+  metadata:
+    created_at: 2026-12-13T13:53:36.025Z
+    updated_at: 2026-12-13T13:53:36.025Z
+    version: 1
+product.milestone.orthogonal-grid-and-bus-trunks:
+  id: f0f6895e-2766-4999-bd97-f0a16d8c3266
+  path: product.milestone.orthogonal-grid-and-bus-trunks
+  spec_node_id: product.milestone
+  type: milestone
+  layer_id: product
+  name: Orthogonal grid and bus trunks
+  description: The orthogonal layout draws a rectilinear grid with each column and row sized to its own busiest channel, and draws a hub's edges over its port count as one declared bus trunk with its own label rule.
+  attributes:
+    status: completed
+    documentation: "The orthogonal layout draws a rectilinear grid with each column and row sized to its own busiest channel, and draws a hub's edges over its port count as one declared bus trunk with its own label rule. Done when: Per-row and per-column pitch, sized to each channel's busiest track count; Declared bus groups in the engine; the segment-overlap check exempts overlap within a declared group; Edge labels on a bus trunk follow one rule, covered by the label-overlap checks (#398); The DR spec graph draws much smaller than 9,684 x 7,226 px. Reached on 2026-12-12."
+  metadata:
+    created_at: 2026-12-13T13:53:36.416Z
+    updated_at: 2026-12-13T13:53:36.416Z
+    version: 1
+product.milestone.orthogonal-passes-stage-1:
+  id: 51001d18-8943-4de8-a079-fb3a536312b1
+  path: product.milestone.orthogonal-passes-stage-1
+  spec_node_id: product.milestone
+  type: milestone
+  layer_id: product
+  name: Orthogonal passes Stage 1
+  description: The orthogonal layout's placement is fixed so the mode passes Stage 1 of the layout loop, labels included, and ships under the amended ship rule.
+  attributes:
+    status: completed
+    documentation: "The orthogonal layout's placement is fixed so the mode passes Stage 1 of the layout loop, labels included, and ships under the amended ship rule. Done when: Orthogonal passes Stage 1 on every Stage 1 fixture, judge majority of 3; motivation-cross-layer on today's label-aware baselines: bends <= 1.0, crossings <= 5; No new label-label-overlap or label-node-overlap failures; The placement change ships in a heimdall PR with the demo guard passing. Reached on 2026-12-12."
+  metadata:
+    created_at: 2026-12-13T13:53:35.582Z
+    updated_at: 2026-12-13T13:53:35.582Z
+    version: 1
+product.milestone.orthogonal-router-at-scale:
+  id: cbe7904c-a507-4126-bb8c-f1c1b09245c4
+  path: product.milestone.orthogonal-router-at-scale
+  spec_node_id: product.milestone
+  type: milestone
+  layer_id: product
+  name: Orthogonal router at scale
+  description: "The orthogonal layout's channel router for large graphs: no edge routed through a node and no overlap on the DR spec graph, in under half a second. Merged as #394 on 2026-11-16 and released in 0.14.0."
+  attributes:
+    status: completed
+    documentation: "The orthogonal layout's channel router for large graphs: no edge routed through a node and no overlap on the DR spec graph, in under half a second. Merged as #394 on 2026-11-16 and released in 0.14.0. Done when: DR spec graph: edges through nodes 234 -> 0, overlap 86k px -> 0; DR spec graph layout time 5.2 s -> 0.42 s; Stage 1/2 renders and 62 of 63 docs demos unchanged; karate judged no worse. Reached on 2026-11-25."
+  metadata:
+    created_at: 2026-12-13T13:53:34.523Z
+    updated_at: 2026-12-13T13:53:34.523Z
     version: 1

@@ -1,21 +1,16 @@
-motivation.goal.readable-layout-for-structurally-complex-graphs:
-  id: 6f654b0b-a0a5-47e3-a93e-c51e7dfca70b
-  path: motivation.goal.readable-layout-for-structurally-complex-graphs
+motivation.goal.consistent-component-library-for-data-dense-ide-style-applications:
+  id: f02ebb8c-7c66-48cf-9632-eb27fcb5e05e
+  path: motivation.goal.consistent-component-library-for-data-dense-ide-style-applications
   spec_node_id: motivation.goal
   type: goal
   layer_id: motivation
-  name: Readable Layout for Structurally Complex Graphs
-  description: "Inferred from graphLayout.ts's resolveOverlaps/separationPass documentation and repeated CHANGELOG entries: minimize node overlap and edge crossings, and keep edge-length deviation / neighborhood preservation good, even for bushy hub-and-spoke or large-card-node topologies."
+  name: Consistent Component Library for Data-Dense IDE-Style Applications
+  description: One React component library, published as @tinkermonkey/heimdall-ui, that gives IDE-density applications a consistent look (two-surface shell and canvas, amber accent, Inter and JetBrains Mono) and behaviour across primitives, inputs, data display, charts, overlays, chat, observability and graph views. Stated in CLAUDE.md and README.md.
   attributes:
     priority: high
-  source_reference:
-    provenance: inferred
-    locations:
-      - file: src/utils/graphLayout.ts
-        symbol: resolveOverlaps
   metadata:
-    created_at: 2026-09-18T14:43:25.037Z
-    updated_at: 2026-09-18T14:43:25.037Z
+    created_at: 2026-11-23T16:44:40.168Z
+    updated_at: 2026-11-23T16:44:40.168Z
     version: 1
 motivation.goal.layout-algorithms-that-scale-to-large-dense-and-pathological-graphs:
   id: 362775e0-7239-4ff6-8ac2-fd8df208829d
@@ -36,20 +31,6 @@ motivation.goal.layout-algorithms-that-scale-to-large-dense-and-pathological-gra
     created_at: 2026-09-18T14:43:25.337Z
     updated_at: 2026-09-18T14:43:25.337Z
     version: 1
-motivation.goal.consistent-component-library-for-data-dense-ide-style-applications:
-  id: f02ebb8c-7c66-48cf-9632-eb27fcb5e05e
-  path: motivation.goal.consistent-component-library-for-data-dense-ide-style-applications
-  spec_node_id: motivation.goal
-  type: goal
-  layer_id: motivation
-  name: Consistent Component Library for Data-Dense IDE-Style Applications
-  description: One React component library, published as @tinkermonkey/heimdall-ui, that gives IDE-density applications a consistent look (two-surface shell and canvas, amber accent, Inter and JetBrains Mono) and behaviour across primitives, inputs, data display, charts, overlays, chat, observability and graph views. Stated in CLAUDE.md and README.md.
-  attributes:
-    priority: high
-  metadata:
-    created_at: 2026-11-23T16:44:40.168Z
-    updated_at: 2026-11-23T16:44:40.168Z
-    version: 1
 motivation.goal.low-friction-adoption-in-any-react-toolchain:
   id: d39f3089-57f9-4c24-a9aa-212d7d499cc1
   path: motivation.goal.low-friction-adoption-in-any-react-toolchain
@@ -67,6 +48,25 @@ motivation.goal.low-friction-adoption-in-any-react-toolchain:
   metadata:
     created_at: 2026-11-24T19:01:20.527Z
     updated_at: 2026-11-24T19:01:20.527Z
+    version: 1
+motivation.goal.readable-layout-for-structurally-complex-graphs:
+  id: 6f654b0b-a0a5-47e3-a93e-c51e7dfca70b
+  path: motivation.goal.readable-layout-for-structurally-complex-graphs
+  spec_node_id: motivation.goal
+  type: goal
+  layer_id: motivation
+  name: Readable Layout for Structurally Complex Graphs
+  description: "Inferred from graphLayout.ts's resolveOverlaps/separationPass documentation and repeated CHANGELOG entries: minimize node overlap and edge crossings, and keep edge-length deviation / neighborhood preservation good, even for bushy hub-and-spoke or large-card-node topologies."
+  attributes:
+    priority: high
+  source_reference:
+    provenance: inferred
+    locations:
+      - file: src/utils/graphLayout.ts
+        symbol: resolveOverlaps
+  metadata:
+    created_at: 2026-09-18T14:43:25.037Z
+    updated_at: 2026-09-18T14:43:25.037Z
     version: 1
 motivation.goal.usable-by-every-end-user:
   id: c5d52971-b877-4a7f-9f5f-fd4d6852e41d
