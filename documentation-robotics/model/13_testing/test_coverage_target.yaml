@@ -1,122 +1,3 @@
-testing.testcoveragetarget.graph-canvas-rendering-and-interaction:
-  id: 2e2b8d0d-4aa1-4020-ad4b-9e753d159fb5
-  path: testing.testcoveragetarget.graph-canvas-rendering-and-interaction
-  spec_node_id: testing.testcoveragetarget
-  type: testcoveragetarget
-  layer_id: testing
-  name: GraphCanvas Rendering and Interaction
-  description: "Integration coverage for GraphCanvas: fit-view/viewport controls, tooltips/popovers, bus-view edge anchors, hover-state cleanup, custom renderEdge."
-  attributes:
-    targetType: ui-component
-    priority: critical
-  source_reference:
-    provenance: extracted
-    locations:
-      - file: tests/graph-components.spec.ts
-        symbol: "integration: Graph Canvas Components"
-  metadata:
-    created_at: 2026-09-18T14:40:54.181Z
-    updated_at: 2026-09-18T14:40:54.181Z
-    version: 1
-testing.testcoveragetarget.force-force-clustered-layout-algorithms:
-  id: 273742e5-8bf4-4fd4-ac64-fa83a391f584
-  path: testing.testcoveragetarget.force-force-clustered-layout-algorithms
-  spec_node_id: testing.testcoveragetarget
-  type: testcoveragetarget
-  layer_id: testing
-  name: Force / Force-Clustered Layout Algorithms
-  description: "Unit + integration coverage for forceLayout/clusteredForceLayout: pinned-node behavior, non-overlap under chip and card-sized nodes, nodeMargin defaults, and the Clustered View bubble-packing integration suite."
-  attributes:
-    targetType: ui-component
-    priority: critical
-  source_reference:
-    provenance: extracted
-    locations:
-      - file: tests/graph-layout.spec.ts
-        symbol: forceLayout
-  metadata:
-    created_at: 2026-09-18T14:40:54.477Z
-    updated_at: 2026-09-18T14:40:54.477Z
-    version: 1
-testing.testcoveragetarget.galaxy-layout-and-live-simulation:
-  id: d91c03bd-7d28-4d2b-b2fd-86a84c5471ad
-  path: testing.testcoveragetarget.galaxy-layout-and-live-simulation
-  spec_node_id: testing.testcoveragetarget
-  type: testcoveragetarget
-  layer_id: testing
-  name: Galaxy Layout and Live Simulation
-  description: "Coverage for galaxy layout: galaxyLayout, galaxySimulationStep and aspect-ratio warp (tests/galaxy-layout.spec.ts), the Galaxy View and Galaxy Layout Lab stress suites in tests/graph-components.spec.ts, and live drag."
-  attributes:
-    targetType: ui-component
-    priority: high
-  source_reference:
-    provenance: extracted
-    locations:
-      - file: tests/galaxy-layout.spec.ts
-  metadata:
-    created_at: 2026-09-18T14:40:54.776Z
-    updated_at: 2026-09-18T14:40:54.776Z
-    version: 1
-testing.testcoveragetarget.radial-tree-layout-algorithm:
-  id: e1395fe2-c1fc-4ebc-b046-0750d2b70a4f
-  path: testing.testcoveragetarget.radial-tree-layout-algorithm
-  spec_node_id: testing.testcoveragetarget
-  type: testcoveragetarget
-  layer_id: testing
-  name: Radial Tree Layout Algorithm
-  description: "Unit coverage for radialTreeLayout: single-node/multi-level/multiple-trunk trees, collapsed nodes, ring geometry, empty graphs, non-structural edges."
-  attributes:
-    targetType: ui-component
-    priority: high
-  source_reference:
-    provenance: extracted
-    locations:
-      - file: src/utils/__tests__/radialTreeLayout.test.ts
-        symbol: radialTreeLayout
-  metadata:
-    created_at: 2026-09-18T14:40:55.071Z
-    updated_at: 2026-09-18T14:40:55.071Z
-    version: 1
-testing.testcoveragetarget.graph-edge-geometry-utilities:
-  id: 119b7fa7-3bd9-4397-9774-c8e8b2bb34ff
-  path: testing.testcoveragetarget.graph-edge-geometry-utilities
-  spec_node_id: testing.testcoveragetarget
-  type: testcoveragetarget
-  layer_id: testing
-  name: Graph Edge Geometry Utilities
-  description: Unit coverage for rectEdgePoint/bezierPath/anchoredEdgePoint/cubicBezierPath/computeEdgePath/computeFitViewport.
-  attributes:
-    targetType: ui-component
-    priority: medium
-  source_reference:
-    provenance: extracted
-    locations:
-      - file: tests/graph-utils.spec.ts
-        symbol: Graph Utilities
-  metadata:
-    created_at: 2026-09-18T14:40:55.686Z
-    updated_at: 2026-09-18T14:40:55.686Z
-    version: 1
-testing.testcoveragetarget.edge-label-placement-and-styling:
-  id: d085897d-0add-4514-8686-02e463d81d9d
-  path: testing.testcoveragetarget.edge-label-placement-and-styling
-  spec_node_id: testing.testcoveragetarget
-  type: testcoveragetarget
-  layer_id: testing
-  name: Edge Label Placement and Styling
-  description: Unit coverage for findClearLabelPosition (collision-avoidance label placement) and the weight/marker/dash edge-style utilities.
-  attributes:
-    targetType: ui-component
-    priority: low
-  source_reference:
-    provenance: extracted
-    locations:
-      - file: tests/graph-edge-label.spec.ts
-        symbol: findClearLabelPosition
-  metadata:
-    created_at: 2026-09-18T14:40:55.989Z
-    updated_at: 2026-09-18T14:40:55.989Z
-    version: 1
 testing.testcoveragetarget.adjacency-matrix-view:
   id: 89f9394c-e3a1-473b-a380-dca6fb70bff5
   path: testing.testcoveragetarget.adjacency-matrix-view
@@ -135,6 +16,43 @@ testing.testcoveragetarget.adjacency-matrix-view:
   metadata:
     created_at: 2026-11-23T16:46:06.884Z
     updated_at: 2026-11-23T16:46:06.884Z
+    version: 1
+testing.testcoveragetarget.advanced-overlays:
+  id: 8e788240-a146-4f69-8a64-a67d156a94ec
+  path: testing.testcoveragetarget.advanced-overlays
+  spec_node_id: testing.testcoveragetarget
+  type: testcoveragetarget
+  layer_id: testing
+  name: Advanced Overlays
+  description: Playwright spec tests/overlay-advanced.spec.ts.
+  attributes:
+    targetType: ui-component
+    priority: medium
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: tests/overlay-advanced.spec.ts
+  metadata:
+    created_at: 2026-11-23T16:46:06.885Z
+    updated_at: 2026-11-23T16:46:06.885Z
+    version: 1
+testing.testcoveragetarget.app-title-mark:
+  id: e86ed976-e803-42a1-8eaf-3c400b7d05ee
+  path: testing.testcoveragetarget.app-title-mark
+  spec_node_id: testing.testcoveragetarget
+  type: testcoveragetarget
+  layer_id: testing
+  name: App Title Mark
+  description: "Playwright spec tests/app-title-mark.spec.ts: AppTitle's mark prop replaces the amber mark and fits the 28 px slot, and ShellLayout's canvas is the containing block for absolutely positioned page content. Server rendering of the mark is covered in src/components/__tests__/serverRender.test.ts."
+  attributes:
+    targetType: ui-component
+  source_reference:
+    provenance: manual
+    locations:
+      - file: tests/app-title-mark.spec.ts
+  metadata:
+    created_at: 2026-12-12T02:27:10.071Z
+    updated_at: 2026-12-12T02:27:10.071Z
     version: 1
 testing.testcoveragetarget.avatar:
   id: 6a124f49-0ee8-432a-afab-bc001bf86c4b
@@ -155,6 +73,44 @@ testing.testcoveragetarget.avatar:
     created_at: 2026-11-23T16:46:06.884Z
     updated_at: 2026-11-23T16:46:06.884Z
     version: 1
+testing.testcoveragetarget.branch-map-layout-tests:
+  id: 28282f0b-4874-45c1-965c-0935b77dbeef
+  path: testing.testcoveragetarget.branch-map-layout-tests
+  spec_node_id: testing.testcoveragetarget
+  type: testcoveragetarget
+  layer_id: testing
+  name: Branch Map Layout Tests
+  description: "Vitest unit tests src/utils/__tests__/branchMap.test.ts on the vocabulary-free sample (src/test-pages/fixtures/branchMapSample.ts, which mirrors the snapshot's 20- and 17-line projects): overlap, determinism, lane budget, trunk, label placement and stage separation."
+  attributes:
+    targetType: library
+    priority: high
+  source_reference:
+    provenance: manual
+    locations:
+      - file: src/utils/__tests__/branchMap.test.ts
+  metadata:
+    created_at: 2026-11-25T17:41:12.937Z
+    updated_at: 2026-11-25T17:41:12.937Z
+    version: 1
+testing.testcoveragetarget.branch-map-view:
+  id: cae58113-f2c2-49ef-a1ce-f1bb69a80c59
+  path: testing.testcoveragetarget.branch-map-view
+  spec_node_id: testing.testcoveragetarget
+  type: testcoveragetarget
+  layer_id: testing
+  name: Branch Map View
+  description: "Playwright spec tests/branch-map.spec.ts against ?example=branch-map: selection, keyboard, expand, and visual baselines."
+  attributes:
+    targetType: ui-component
+    priority: high
+  source_reference:
+    provenance: manual
+    locations:
+      - file: tests/branch-map.spec.ts
+  metadata:
+    created_at: 2026-11-25T17:41:12.937Z
+    updated_at: 2026-11-25T17:41:12.937Z
+    version: 1
 testing.testcoveragetarget.calendar-and-mini-calendar:
   id: 95b62f42-8daf-4023-a819-9cb060164028
   path: testing.testcoveragetarget.calendar-and-mini-calendar
@@ -173,6 +129,26 @@ testing.testcoveragetarget.calendar-and-mini-calendar:
   metadata:
     created_at: 2026-11-23T16:46:06.884Z
     updated_at: 2026-11-23T16:46:06.884Z
+    version: 1
+testing.testcoveragetarget.canvas-pointer-handling:
+  id: 6156d388-470a-40c5-b39f-c3cbad520ebb
+  path: testing.testcoveragetarget.canvas-pointer-handling
+  spec_node_id: testing.testcoveragetarget
+  type: testcoveragetarget
+  layer_id: testing
+  name: Canvas Pointer Handling
+  description: "Playwright spec tests/graph-callbacks.spec.ts: GraphCanvas reports onBackgroundClick for a press and release on empty canvas within the drag threshold, never for a pan drag, and while pan/zoom is locked."
+  attributes:
+    targetType: application-component
+    priority: medium
+  source_reference:
+    provenance: manual
+    locations:
+      - file: tests/graph-callbacks.spec.ts
+        symbol: GraphCanvas onBackgroundClick
+  metadata:
+    created_at: 2026-12-04T17:51:02.390Z
+    updated_at: 2026-12-04T17:51:02.390Z
     version: 1
 testing.testcoveragetarget.cards-and-lists:
   id: d227066a-88ba-4130-b413-d52e18f6c624
@@ -193,24 +169,119 @@ testing.testcoveragetarget.cards-and-lists:
     created_at: 2026-11-23T16:46:06.884Z
     updated_at: 2026-11-23T16:46:06.884Z
     version: 1
-testing.testcoveragetarget.graph-canvas-center-on-select:
-  id: 2a071bfd-39ca-49c0-b885-135b1380b8ce
-  path: testing.testcoveragetarget.graph-canvas-center-on-select
+testing.testcoveragetarget.centered-branch-map-dropped-work-tests:
+  id: c38674f8-2d5b-45b5-bc55-8d865c5d13bd
+  path: testing.testcoveragetarget.centered-branch-map-dropped-work-tests
   spec_node_id: testing.testcoveragetarget
   type: testcoveragetarget
   layer_id: testing
-  name: GraphCanvas Center on Select
-  description: Playwright spec tests/center-on-select.spec.ts.
+  name: Centered Branch Map Dropped Work Tests
+  description: "Vitest tests src/utils/__tests__/branchMapCenteredDropped.test.ts: the count, what is left out and how references to it are cleaned up, the layout and weights of what remains; and branchMapCenteredRank.test.ts: station rank above and below Now, dependency winning over rank. The Playwright spec adds the control (hide, show, beside the fold's, absent with no dropped work)."
   attributes:
-    targetType: ui-component
-    priority: medium
+    targetType: library
+    priority: high
   source_reference:
-    provenance: extracted
+    provenance: manual
     locations:
-      - file: tests/center-on-select.spec.ts
+      - file: src/utils/__tests__/branchMapCenteredDropped.test.ts
   metadata:
-    created_at: 2026-11-23T16:46:06.884Z
-    updated_at: 2026-11-23T16:46:06.884Z
+    created_at: 2026-12-11T16:33:32.561Z
+    updated_at: 2026-12-11T16:33:32.561Z
+    version: 1
+testing.testcoveragetarget.centered-branch-map-fold-tests:
+  id: b58d1838-f114-4dc7-8101-5872c6042fc9
+  path: testing.testcoveragetarget.centered-branch-map-fold-tests
+  spec_node_id: testing.testcoveragetarget
+  type: testcoveragetarget
+  layer_id: testing
+  name: Centered Branch Map Fold Tests
+  description: "Vitest tests src/utils/__tests__/branchMapCenteredFold.test.ts: station choice, summary counts and label on Heimdall's sample (matching the prototype), nothing to fold, a caller's own fold kept, lane hiding and redrawing, determinism under shuffled input."
+  attributes:
+    targetType: library
+    priority: high
+  source_reference:
+    provenance: manual
+    locations:
+      - file: src/utils/__tests__/branchMapCenteredFold.test.ts
+  metadata:
+    created_at: 2026-12-09T21:15:25.266Z
+    updated_at: 2026-12-09T21:15:25.266Z
+    version: 1
+testing.testcoveragetarget.centered-branch-map-layout-tests:
+  id: 4a33b8f8-cf88-49ac-a2ac-a5db815a9bd5
+  path: testing.testcoveragetarget.centered-branch-map-layout-tests
+  spec_node_id: testing.testcoveragetarget
+  type: testcoveragetarget
+  layer_id: testing
+  name: Centered Branch Map Layout Tests
+  description: "Vitest tests src/utils/__tests__/branchMapCentered.test.ts on Heimdall's own project (src/test-pages/fixtures/branchMapCenteredSample.ts, 25 workstreams, 49 tasks): rows, columns, sides, widths, overlap, determinism under shuffled input, fold, issues and that the columns layout ignores the centered fields."
+  attributes:
+    targetType: library
+    priority: high
+  source_reference:
+    provenance: manual
+    locations:
+      - file: src/utils/__tests__/branchMapCentered.test.ts
+  metadata:
+    created_at: 2026-12-09T17:41:51.344Z
+    updated_at: 2026-12-09T17:41:51.344Z
+    version: 1
+testing.testcoveragetarget.centered-branch-map-line-weight-tests:
+  id: a779c802-2d3f-4939-a554-4fae7b68bb46
+  path: testing.testcoveragetarget.centered-branch-map-line-weight-tests
+  spec_node_id: testing.testcoveragetarget
+  type: testcoveragetarget
+  layer_id: testing
+  name: Centered Branch Map Line Weight Tests
+  description: "Vitest tests src/utils/__tests__/branchMapCenteredWeights.test.ts: the scale, weights off as before, tasks carried, uniform lanes, steps at a later head and at a rejoining sub-workstream, trunk steps and open lanes, the fold plate's tasks, planned trunk pieces, and the issue's worked example on Heimdall's sample (maxWeight 37; the orthogonal lane 2, 3, 5)."
+  attributes:
+    targetType: library
+    priority: high
+  source_reference:
+    provenance: manual
+    locations:
+      - file: src/utils/__tests__/branchMapCenteredWeights.test.ts
+  metadata:
+    created_at: 2026-12-10T13:22:15.730Z
+    updated_at: 2026-12-10T13:22:15.730Z
+    version: 1
+testing.testcoveragetarget.centered-branch-map-routing-tests:
+  id: 3b7f2f1d-5a17-4555-96be-85b42237de3d
+  path: testing.testcoveragetarget.centered-branch-map-routing-tests
+  spec_node_id: testing.testcoveragetarget
+  type: testcoveragetarget
+  layer_id: testing
+  name: Centered Branch Map Routing Tests
+  description: "Vitest tests src/utils/__tests__/branchMapCenteredRoute.test.ts: trunk, plate forks and joins (halves, stagger, order, sides), forks from Now, runs, ends, crossing Now, lanes on lanes, waits, and Heimdall's own project (folded and unfolded), including that a serialized layout routes the same and shuffled input gives the same scene."
+  attributes:
+    targetType: library
+    priority: high
+  source_reference:
+    provenance: manual
+    locations:
+      - file: src/utils/__tests__/branchMapCenteredRoute.test.ts
+  metadata:
+    created_at: 2026-12-09T21:18:53.292Z
+    updated_at: 2026-12-09T21:18:53.292Z
+    version: 1
+testing.testcoveragetarget.centered-branch-map-view-tests:
+  id: 307628a6-fe3d-4402-9ddb-b587f819daf8
+  path: testing.testcoveragetarget.centered-branch-map-view-tests
+  spec_node_id: testing.testcoveragetarget
+  type: testcoveragetarget
+  layer_id: testing
+  name: Centered Branch Map View Tests
+  description: "Playwright spec tests/branch-map-centered.spec.ts on ?example=branch-map-centered: folded, all-history, sub-workstream, weighted (width=tasks), dense-period (data=dense) and House-snapshot (data=house, through the House adapter) baselines in light and dark, plus selection, keyboard, fold control and fit to width."
+  attributes:
+    targetType: library
+    priority: high
+  source_reference:
+    provenance: manual
+    locations:
+      - file: tests/branch-map-centered.spec.ts
+  metadata:
+    created_at: 2026-12-10T02:02:21.317Z
+    updated_at: 2026-12-10T02:02:21.317Z
     version: 1
 testing.testcoveragetarget.chart-components:
   id: 44bad848-7a53-47e4-9991-948777987581
@@ -250,6 +321,104 @@ testing.testcoveragetarget.chat-components:
     created_at: 2026-11-23T16:46:06.884Z
     updated_at: 2026-11-23T16:46:06.884Z
     version: 1
+testing.testcoveragetarget.collapse-toggling:
+  id: 62433803-4b4b-41d1-996b-ac88812915d2
+  path: testing.testcoveragetarget.collapse-toggling
+  spec_node_id: testing.testcoveragetarget
+  type: testcoveragetarget
+  layer_id: testing
+  name: Collapse Toggling
+  description: "Playwright spec tests/graph-callbacks.spec.ts: GraphCanvas reports a node's collapse toggle to onToggleCollapse(nodeId) from GraphCollapseControl (pointer and keyboard) and from Shift+Enter on a focused custom-rendered node."
+  attributes:
+    targetType: application-component
+    priority: medium
+  source_reference:
+    provenance: manual
+    locations:
+      - file: tests/graph-callbacks.spec.ts
+        symbol: GraphCanvas onToggleCollapse
+  metadata:
+    created_at: 2026-12-04T17:51:02.390Z
+    updated_at: 2026-12-04T17:51:02.390Z
+    version: 1
+testing.testcoveragetarget.compound-graph-with-cards-and-wrapped-labels:
+  id: a936f624-024b-44ed-a5b9-f5032e6b3d35
+  path: testing.testcoveragetarget.compound-graph-with-cards-and-wrapped-labels
+  spec_node_id: testing.testcoveragetarget
+  type: testcoveragetarget
+  layer_id: testing
+  name: Compound Graph With Cards And Wrapped Labels
+  description: "DOM-geometry coverage of the 0.19.0 demo: four levels of compound nesting, titled cards and wrapped edge labels; no node, label or group overlap, and edges attached to their cards."
+  attributes:
+    targetType: ui-component
+    priority: medium
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: tests/compound-cards.spec.ts
+        symbol: "integration: compound graph with cards and wrapped labels"
+  metadata:
+    created_at: 2026-12-04T18:31:19.432Z
+    updated_at: 2026-12-04T18:31:19.432Z
+    version: 1
+testing.testcoveragetarget.compound-group-keyboard-browser:
+  id: fdd22012-c90d-4fbe-91b0-c2d5a08224ea
+  path: testing.testcoveragetarget.compound-group-keyboard-browser
+  spec_node_id: testing.testcoveragetarget
+  type: testcoveragetarget
+  layer_id: testing
+  name: Compound Group Keyboard (Browser)
+  description: "DOM coverage of compound group label strips as keyboard targets (#489): role, accessible name, aria-pressed, Enter and Space, roving Tab stop, onGroupFocus, onGroupKeyDown with groupsRef.focusGroup, pan suppression for handled keys, and a 3:1 focus ring on both canvases."
+  attributes:
+    targetType: ui-component
+    priority: medium
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: tests/compound-group-keyboard.spec.ts
+        symbol: "integration: compound group keyboard (#489)"
+  metadata:
+    created_at: 2026-12-05T14:06:15.128Z
+    updated_at: 2026-12-05T14:06:15.128Z
+    version: 1
+testing.testcoveragetarget.compound-layout-algorithm:
+  id: 4bb88abc-4ee7-4e3b-8bc8-5ff7b86c214a
+  path: testing.testcoveragetarget.compound-layout-algorithm
+  spec_node_id: testing.testcoveragetarget
+  type: testcoveragetarget
+  layer_id: testing
+  name: Compound Layout Algorithm
+  description: Vitest unit test src/utils/compoundLayout.test.ts.
+  attributes:
+    targetType: library
+  source_reference:
+    provenance: manual
+    locations:
+      - file: src/utils/compoundLayout.test.ts
+        symbol: compoundLayout
+  metadata:
+    created_at: 2026-12-04T17:44:22.687Z
+    updated_at: 2026-12-04T17:44:22.687Z
+    version: 1
+testing.testcoveragetarget.compound-layout-browser:
+  id: fad6513b-3453-476b-a7c2-b9f53e72fa97
+  path: testing.testcoveragetarget.compound-layout-browser
+  spec_node_id: testing.testcoveragetarget
+  type: testcoveragetarget
+  layer_id: testing
+  name: Compound Layout (Browser)
+  description: Playwright spec tests/compound-layout.spec.ts.
+  attributes:
+    targetType: ui-component
+  source_reference:
+    provenance: manual
+    locations:
+      - file: tests/compound-layout.spec.ts
+        symbol: "integration: compound layout"
+  metadata:
+    created_at: 2026-12-04T17:44:22.687Z
+    updated_at: 2026-12-04T17:44:22.687Z
+    version: 1
 testing.testcoveragetarget.dark-canvas-semantic-tokens:
   id: c4fc8ad1-9814-4002-99e2-5aa0c9024dac
   path: testing.testcoveragetarget.dark-canvas-semantic-tokens
@@ -284,6 +453,44 @@ testing.testcoveragetarget.data-display-components:
     provenance: extracted
     locations:
       - file: tests/data-display.spec.ts
+  metadata:
+    created_at: 2026-11-23T16:46:06.884Z
+    updated_at: 2026-11-23T16:46:06.884Z
+    version: 1
+testing.testcoveragetarget.date-utilities:
+  id: 0dfe2111-faed-425e-add3-09818aea5a59
+  path: testing.testcoveragetarget.date-utilities
+  spec_node_id: testing.testcoveragetarget
+  type: testcoveragetarget
+  layer_id: testing
+  name: Date Utilities
+  description: Vitest unit test src/utils/dateUtils.test.ts.
+  attributes:
+    targetType: application-component
+    priority: high
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: src/utils/dateUtils.test.ts
+  metadata:
+    created_at: 2026-11-23T16:46:06.887Z
+    updated_at: 2026-11-23T16:46:06.887Z
+    version: 1
+testing.testcoveragetarget.design-foundation-tokens-and-typography:
+  id: 94686d7f-a726-4117-a4ff-b61eb12d7107
+  path: testing.testcoveragetarget.design-foundation-tokens-and-typography
+  spec_node_id: testing.testcoveragetarget
+  type: testcoveragetarget
+  layer_id: testing
+  name: Design Foundation (Tokens and Typography)
+  description: Playwright spec tests/foundation.spec.ts.
+  attributes:
+    targetType: library
+    priority: high
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: tests/foundation.spec.ts
   metadata:
     created_at: 2026-11-23T16:46:06.884Z
     updated_at: 2026-11-23T16:46:06.884Z
@@ -326,6 +533,25 @@ testing.testcoveragetarget.diff-viewer-components:
     created_at: 2026-11-23T16:46:06.884Z
     updated_at: 2026-11-23T16:46:06.884Z
     version: 1
+testing.testcoveragetarget.dropdown-placement:
+  id: 9c92d401-630a-4965-bdb5-2a91c56b71e6
+  path: testing.testcoveragetarget.dropdown-placement
+  spec_node_id: testing.testcoveragetarget
+  type: testcoveragetarget
+  layer_id: testing
+  name: Dropdown Placement
+  description: Vitest unit test src/components/dropdownPlacement.test.ts.
+  attributes:
+    targetType: application-component
+    priority: medium
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: src/components/dropdownPlacement.test.ts
+  metadata:
+    created_at: 2026-11-23T16:46:06.886Z
+    updated_at: 2026-11-23T16:46:06.886Z
+    version: 1
 testing.testcoveragetarget.dropdown-portal:
   id: 7403efa4-1b32-420f-b1c8-5cf4e3fd9741
   path: testing.testcoveragetarget.dropdown-portal
@@ -344,6 +570,26 @@ testing.testcoveragetarget.dropdown-portal:
   metadata:
     created_at: 2026-11-23T16:46:06.884Z
     updated_at: 2026-11-23T16:46:06.884Z
+    version: 1
+testing.testcoveragetarget.edge-label-placement-and-styling:
+  id: d085897d-0add-4514-8686-02e463d81d9d
+  path: testing.testcoveragetarget.edge-label-placement-and-styling
+  spec_node_id: testing.testcoveragetarget
+  type: testcoveragetarget
+  layer_id: testing
+  name: Edge Label Placement and Styling
+  description: Unit coverage for findClearLabelPosition (collision-avoidance label placement) and the weight/marker/dash edge-style utilities.
+  attributes:
+    targetType: ui-component
+    priority: low
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: tests/graph-edge-label.spec.ts
+        symbol: findClearLabelPosition
+  metadata:
+    created_at: 2026-09-18T14:40:55.989Z
+    updated_at: 2026-09-18T14:40:55.989Z
     version: 1
 testing.testcoveragetarget.filter-dropdown:
   id: 5da27ce2-56c4-40ee-9c66-8da174d68e1a
@@ -364,6 +610,26 @@ testing.testcoveragetarget.filter-dropdown:
     created_at: 2026-11-23T16:46:06.884Z
     updated_at: 2026-11-23T16:46:06.884Z
     version: 1
+testing.testcoveragetarget.force-force-clustered-layout-algorithms:
+  id: 273742e5-8bf4-4fd4-ac64-fa83a391f584
+  path: testing.testcoveragetarget.force-force-clustered-layout-algorithms
+  spec_node_id: testing.testcoveragetarget
+  type: testcoveragetarget
+  layer_id: testing
+  name: Force / Force-Clustered Layout Algorithms
+  description: "Unit + integration coverage for forceLayout/clusteredForceLayout: pinned-node behavior, non-overlap under chip and card-sized nodes, nodeMargin defaults, and the Clustered View bubble-packing integration suite."
+  attributes:
+    targetType: ui-component
+    priority: critical
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: tests/graph-layout.spec.ts
+        symbol: forceLayout
+  metadata:
+    created_at: 2026-09-18T14:40:54.477Z
+    updated_at: 2026-09-18T14:40:54.477Z
+    version: 1
 testing.testcoveragetarget.form-components:
   id: 62158567-bbe1-46a7-afe3-9bd06667ac2f
   path: testing.testcoveragetarget.form-components
@@ -383,43 +649,43 @@ testing.testcoveragetarget.form-components:
     created_at: 2026-11-23T16:46:06.884Z
     updated_at: 2026-11-23T16:46:06.884Z
     version: 1
-testing.testcoveragetarget.design-foundation-tokens-and-typography:
-  id: 94686d7f-a726-4117-a4ff-b61eb12d7107
-  path: testing.testcoveragetarget.design-foundation-tokens-and-typography
+testing.testcoveragetarget.galaxy-layout-algorithm-unit:
+  id: a5da7f8e-499c-4b70-8c2c-d0015216c7f6
+  path: testing.testcoveragetarget.galaxy-layout-algorithm-unit
   spec_node_id: testing.testcoveragetarget
   type: testcoveragetarget
   layer_id: testing
-  name: Design Foundation (Tokens and Typography)
-  description: Playwright spec tests/foundation.spec.ts.
+  name: Galaxy Layout Algorithm (Unit)
+  description: Vitest unit test src/utils/__tests__/galaxyLayout.test.ts.
   attributes:
-    targetType: library
+    targetType: application-component
     priority: high
   source_reference:
     provenance: extracted
     locations:
-      - file: tests/foundation.spec.ts
+      - file: src/utils/__tests__/galaxyLayout.test.ts
   metadata:
-    created_at: 2026-11-23T16:46:06.884Z
-    updated_at: 2026-11-23T16:46:06.884Z
+    created_at: 2026-11-23T16:46:06.886Z
+    updated_at: 2026-11-23T16:46:06.886Z
     version: 1
-testing.testcoveragetarget.graph-canvas-fullscreen-container:
-  id: b391b3b7-eb8e-410e-914b-0898d9f65f21
-  path: testing.testcoveragetarget.graph-canvas-fullscreen-container
+testing.testcoveragetarget.galaxy-layout-and-live-simulation:
+  id: d91c03bd-7d28-4d2b-b2fd-86a84c5471ad
+  path: testing.testcoveragetarget.galaxy-layout-and-live-simulation
   spec_node_id: testing.testcoveragetarget
   type: testcoveragetarget
   layer_id: testing
-  name: GraphCanvas Fullscreen Container
-  description: Playwright spec tests/fullscreen-container-ref.spec.ts.
+  name: Galaxy Layout and Live Simulation
+  description: "Coverage for galaxy layout: galaxyLayout, galaxySimulationStep and aspect-ratio warp (tests/galaxy-layout.spec.ts), the Galaxy View and Galaxy Layout Lab stress suites in tests/graph-components.spec.ts, and live drag."
   attributes:
     targetType: ui-component
-    priority: low
+    priority: high
   source_reference:
     provenance: extracted
     locations:
-      - file: tests/fullscreen-container-ref.spec.ts
+      - file: tests/galaxy-layout.spec.ts
   metadata:
-    created_at: 2026-11-23T16:46:06.884Z
-    updated_at: 2026-11-23T16:46:06.884Z
+    created_at: 2026-09-18T14:40:54.776Z
+    updated_at: 2026-09-18T14:40:54.776Z
     version: 1
 testing.testcoveragetarget.galaxy-layout-collapse-and-expand:
   id: 3d7908b8-0806-4da4-9988-53f4e6d9ea0c
@@ -440,6 +706,25 @@ testing.testcoveragetarget.galaxy-layout-collapse-and-expand:
     created_at: 2026-11-23T16:46:06.884Z
     updated_at: 2026-11-23T16:46:06.884Z
     version: 1
+testing.testcoveragetarget.galaxy-live-drag:
+  id: e1406650-9195-4058-a7e2-907298a250b4
+  path: testing.testcoveragetarget.galaxy-live-drag
+  spec_node_id: testing.testcoveragetarget
+  type: testcoveragetarget
+  layer_id: testing
+  name: Galaxy Live Drag
+  description: Vitest unit test src/utils/__tests__/galaxyLiveDrag.test.ts.
+  attributes:
+    targetType: application-component
+    priority: medium
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: src/utils/__tests__/galaxyLiveDrag.test.ts
+  metadata:
+    created_at: 2026-11-23T16:46:06.886Z
+    updated_at: 2026-11-23T16:46:06.886Z
+    version: 1
 testing.testcoveragetarget.graph-canvas-accessible-names:
   id: 3cd1dcf7-b55f-4fc3-a204-addc4b226bf7
   path: testing.testcoveragetarget.graph-canvas-accessible-names
@@ -455,6 +740,25 @@ testing.testcoveragetarget.graph-canvas-accessible-names:
     provenance: extracted
     locations:
       - file: tests/graph-a11y-names.spec.ts
+  metadata:
+    created_at: 2026-11-23T16:46:06.884Z
+    updated_at: 2026-11-23T16:46:06.884Z
+    version: 1
+testing.testcoveragetarget.graph-canvas-center-on-select:
+  id: 2a071bfd-39ca-49c0-b885-135b1380b8ce
+  path: testing.testcoveragetarget.graph-canvas-center-on-select
+  spec_node_id: testing.testcoveragetarget
+  type: testcoveragetarget
+  layer_id: testing
+  name: GraphCanvas Center on Select
+  description: Playwright spec tests/center-on-select.spec.ts.
+  attributes:
+    targetType: ui-component
+    priority: medium
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: tests/center-on-select.spec.ts
   metadata:
     created_at: 2026-11-23T16:46:06.884Z
     updated_at: 2026-11-23T16:46:06.884Z
@@ -478,44 +782,6 @@ testing.testcoveragetarget.graph-canvas-click-tooltips:
     created_at: 2026-11-23T16:46:06.884Z
     updated_at: 2026-11-23T16:46:06.884Z
     version: 1
-testing.testcoveragetarget.graph-canvas-popovers:
-  id: 57ad2fc8-4495-44f8-8206-d7d5242af225
-  path: testing.testcoveragetarget.graph-canvas-popovers
-  spec_node_id: testing.testcoveragetarget
-  type: testcoveragetarget
-  layer_id: testing
-  name: GraphCanvas Popovers
-  description: Playwright spec tests/graph-canvas-popover.spec.ts.
-  attributes:
-    targetType: ui-component
-    priority: medium
-  source_reference:
-    provenance: extracted
-    locations:
-      - file: tests/graph-canvas-popover.spec.ts
-  metadata:
-    created_at: 2026-11-23T16:46:06.884Z
-    updated_at: 2026-11-23T16:46:06.884Z
-    version: 1
-testing.testcoveragetarget.graph-edge-style-utilities:
-  id: 8c63e986-aa44-4295-87b3-3746aa3650ae
-  path: testing.testcoveragetarget.graph-edge-style-utilities
-  spec_node_id: testing.testcoveragetarget
-  type: testcoveragetarget
-  layer_id: testing
-  name: Graph Edge Style Utilities
-  description: Playwright spec tests/graph-edge-style.spec.ts.
-  attributes:
-    targetType: application-component
-    priority: medium
-  source_reference:
-    provenance: extracted
-    locations:
-      - file: tests/graph-edge-style.spec.ts
-  metadata:
-    created_at: 2026-11-23T16:46:06.884Z
-    updated_at: 2026-11-23T16:46:06.884Z
-    version: 1
 testing.testcoveragetarget.graph-canvas-fit-to-boundaries:
   id: a0737fff-42ec-4ba8-b044-f6c9f2d21803
   path: testing.testcoveragetarget.graph-canvas-fit-to-boundaries
@@ -531,6 +797,63 @@ testing.testcoveragetarget.graph-canvas-fit-to-boundaries:
     provenance: extracted
     locations:
       - file: tests/graph-fit-boundaries.spec.ts
+  metadata:
+    created_at: 2026-11-23T16:46:06.885Z
+    updated_at: 2026-11-23T16:46:06.885Z
+    version: 1
+testing.testcoveragetarget.graph-canvas-fullscreen-container:
+  id: b391b3b7-eb8e-410e-914b-0898d9f65f21
+  path: testing.testcoveragetarget.graph-canvas-fullscreen-container
+  spec_node_id: testing.testcoveragetarget
+  type: testcoveragetarget
+  layer_id: testing
+  name: GraphCanvas Fullscreen Container
+  description: Playwright spec tests/fullscreen-container-ref.spec.ts.
+  attributes:
+    targetType: ui-component
+    priority: low
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: tests/fullscreen-container-ref.spec.ts
+  metadata:
+    created_at: 2026-11-23T16:46:06.884Z
+    updated_at: 2026-11-23T16:46:06.884Z
+    version: 1
+testing.testcoveragetarget.graph-canvas-hover-tooltip-placement:
+  id: 59d6eb91-4d95-4d8d-8ed9-60df77f251af
+  path: testing.testcoveragetarget.graph-canvas-hover-tooltip-placement
+  spec_node_id: testing.testcoveragetarget
+  type: testcoveragetarget
+  layer_id: testing
+  name: GraphCanvas Hover Tooltip Placement
+  description: Playwright spec tests/graph-tooltip-placement.spec.ts.
+  attributes:
+    targetType: ui-component
+    priority: medium
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: tests/graph-tooltip-placement.spec.ts
+  metadata:
+    created_at: 2026-11-23T16:46:06.885Z
+    updated_at: 2026-11-23T16:46:06.885Z
+    version: 1
+testing.testcoveragetarget.graph-canvas-layer-lanes:
+  id: 32542f66-9d15-4e46-81fb-8acc7bb4a1c3
+  path: testing.testcoveragetarget.graph-canvas-layer-lanes
+  spec_node_id: testing.testcoveragetarget
+  type: testcoveragetarget
+  layer_id: testing
+  name: GraphCanvas Layer Lanes
+  description: Playwright spec tests/layer-lanes.spec.ts.
+  attributes:
+    targetType: ui-component
+    priority: high
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: tests/layer-lanes.spec.ts
   metadata:
     created_at: 2026-11-23T16:46:06.885Z
     updated_at: 2026-11-23T16:46:06.885Z
@@ -554,6 +877,25 @@ testing.testcoveragetarget.graph-canvas-layout-busy-state:
     created_at: 2026-11-23T16:46:06.885Z
     updated_at: 2026-11-23T16:46:06.885Z
     version: 1
+testing.testcoveragetarget.graph-canvas-layout-engine-and-edge-reveal:
+  id: d10fd26b-d8cb-4fd3-bca1-10fb9f7147a8
+  path: testing.testcoveragetarget.graph-canvas-layout-engine-and-edge-reveal
+  spec_node_id: testing.testcoveragetarget
+  type: testcoveragetarget
+  layer_id: testing
+  name: Graph Canvas Layout Engine and Edge Reveal
+  description: Unit and Playwright coverage of the layoutEngine, revealEdges and labelOnlyInFocus props and pageRouteReveal.
+  attributes:
+    targetType: ui-component
+  source_reference:
+    provenance: manual
+    locations:
+      - file: tests/layout-engine.spec.ts
+      - file: src/utils/__tests__/edgeReveal.test.ts
+  metadata:
+    created_at: 2026-12-13T03:44:51.174Z
+    updated_at: 2026-12-13T03:44:51.174Z
+    version: 1
 testing.testcoveragetarget.graph-canvas-node-measurement:
   id: 8b8c86bd-667f-4b83-b4cc-3f9a32d8cacc
   path: testing.testcoveragetarget.graph-canvas-node-measurement
@@ -573,24 +915,44 @@ testing.testcoveragetarget.graph-canvas-node-measurement:
     created_at: 2026-11-23T16:46:06.885Z
     updated_at: 2026-11-23T16:46:06.885Z
     version: 1
-testing.testcoveragetarget.graph-canvas-hover-tooltip-placement:
-  id: 59d6eb91-4d95-4d8d-8ed9-60df77f251af
-  path: testing.testcoveragetarget.graph-canvas-hover-tooltip-placement
+testing.testcoveragetarget.graph-canvas-popovers:
+  id: 57ad2fc8-4495-44f8-8206-d7d5242af225
+  path: testing.testcoveragetarget.graph-canvas-popovers
   spec_node_id: testing.testcoveragetarget
   type: testcoveragetarget
   layer_id: testing
-  name: GraphCanvas Hover Tooltip Placement
-  description: Playwright spec tests/graph-tooltip-placement.spec.ts.
+  name: GraphCanvas Popovers
+  description: Playwright spec tests/graph-canvas-popover.spec.ts.
   attributes:
     targetType: ui-component
     priority: medium
   source_reference:
     provenance: extracted
     locations:
-      - file: tests/graph-tooltip-placement.spec.ts
+      - file: tests/graph-canvas-popover.spec.ts
   metadata:
-    created_at: 2026-11-23T16:46:06.885Z
-    updated_at: 2026-11-23T16:46:06.885Z
+    created_at: 2026-11-23T16:46:06.884Z
+    updated_at: 2026-11-23T16:46:06.884Z
+    version: 1
+testing.testcoveragetarget.graph-canvas-rendering-and-interaction:
+  id: 2e2b8d0d-4aa1-4020-ad4b-9e753d159fb5
+  path: testing.testcoveragetarget.graph-canvas-rendering-and-interaction
+  spec_node_id: testing.testcoveragetarget
+  type: testcoveragetarget
+  layer_id: testing
+  name: GraphCanvas Rendering and Interaction
+  description: "Integration coverage for GraphCanvas: fit-view/viewport controls, tooltips/popovers, bus-view edge anchors, hover-state cleanup, custom renderEdge."
+  attributes:
+    targetType: ui-component
+    priority: critical
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: tests/graph-components.spec.ts
+        symbol: "integration: Graph Canvas Components"
+  metadata:
+    created_at: 2026-09-18T14:40:54.181Z
+    updated_at: 2026-09-18T14:40:54.181Z
     version: 1
 testing.testcoveragetarget.graph-canvas-viewport-history:
   id: 59840a08-9758-4ed8-bb1c-19feb3882153
@@ -611,6 +973,103 @@ testing.testcoveragetarget.graph-canvas-viewport-history:
     created_at: 2026-11-23T16:46:06.885Z
     updated_at: 2026-11-23T16:46:06.885Z
     version: 1
+testing.testcoveragetarget.graph-edge-geometry-utilities:
+  id: 119b7fa7-3bd9-4397-9774-c8e8b2bb34ff
+  path: testing.testcoveragetarget.graph-edge-geometry-utilities
+  spec_node_id: testing.testcoveragetarget
+  type: testcoveragetarget
+  layer_id: testing
+  name: Graph Edge Geometry Utilities
+  description: Unit coverage for rectEdgePoint/bezierPath/anchoredEdgePoint/cubicBezierPath/computeEdgePath/computeFitViewport.
+  attributes:
+    targetType: ui-component
+    priority: medium
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: tests/graph-utils.spec.ts
+        symbol: Graph Utilities
+  metadata:
+    created_at: 2026-09-18T14:40:55.686Z
+    updated_at: 2026-09-18T14:40:55.686Z
+    version: 1
+testing.testcoveragetarget.graph-edge-style-utilities:
+  id: 8c63e986-aa44-4295-87b3-3746aa3650ae
+  path: testing.testcoveragetarget.graph-edge-style-utilities
+  spec_node_id: testing.testcoveragetarget
+  type: testcoveragetarget
+  layer_id: testing
+  name: Graph Edge Style Utilities
+  description: Playwright spec tests/graph-edge-style.spec.ts.
+  attributes:
+    targetType: application-component
+    priority: medium
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: tests/graph-edge-style.spec.ts
+  metadata:
+    created_at: 2026-11-23T16:46:06.884Z
+    updated_at: 2026-11-23T16:46:06.884Z
+    version: 1
+testing.testcoveragetarget.graph-geometry-and-joint-label-placement:
+  id: 594d2c82-2a8d-4dac-89c1-618f97ecd6f6
+  path: testing.testcoveragetarget.graph-geometry-and-joint-label-placement
+  spec_node_id: testing.testcoveragetarget
+  type: testcoveragetarget
+  layer_id: testing
+  name: Graph Geometry and Joint Label Placement
+  description: Vitest unit test src/utils/graph.test.ts.
+  attributes:
+    targetType: application-component
+    priority: high
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: src/utils/graph.test.ts
+  metadata:
+    created_at: 2026-11-23T16:46:06.887Z
+    updated_at: 2026-11-23T16:46:06.887Z
+    version: 1
+testing.testcoveragetarget.graph-node-card-browser:
+  id: 51b7214d-b175-460f-8c65-6d94e5f2b3c6
+  path: testing.testcoveragetarget.graph-node-card-browser
+  spec_node_id: testing.testcoveragetarget
+  type: testcoveragetarget
+  layer_id: testing
+  name: Graph Node Card Browser
+  description: "DOM-geometry coverage of GraphNodeCard under layout=compound: wrapping, growth with text, no overlap, nothing clipped, keyboard selection."
+  attributes:
+    targetType: ui-component
+    priority: medium
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: tests/graph-node-card.spec.ts
+        symbol: "integration: GraphNodeCard"
+  metadata:
+    created_at: 2026-12-04T18:15:58.051Z
+    updated_at: 2026-12-04T18:15:58.051Z
+    version: 1
+testing.testcoveragetarget.hive-plot-layout:
+  id: 7be5bf70-bf16-49f7-8e18-0b12e5290cb7
+  path: testing.testcoveragetarget.hive-plot-layout
+  spec_node_id: testing.testcoveragetarget
+  type: testcoveragetarget
+  layer_id: testing
+  name: Hive Plot Layout
+  description: Vitest unit test src/utils/__tests__/hivePlot.test.ts.
+  attributes:
+    targetType: application-component
+    priority: high
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: src/utils/__tests__/hivePlot.test.ts
+  metadata:
+    created_at: 2026-11-23T16:46:06.886Z
+    updated_at: 2026-11-23T16:46:06.886Z
+    version: 1
 testing.testcoveragetarget.hive-plot-view:
   id: 18844fb8-e8db-4d05-9b3c-56ba0f19e857
   path: testing.testcoveragetarget.hive-plot-view
@@ -629,6 +1088,53 @@ testing.testcoveragetarget.hive-plot-view:
   metadata:
     created_at: 2026-11-23T16:46:06.885Z
     updated_at: 2026-11-23T16:46:06.885Z
+    version: 1
+testing.testcoveragetarget.house-branch-map-adapter-tests:
+  id: e31c037a-7df8-4f38-80ff-0e7069d9958a
+  path: testing.testcoveragetarget.house-branch-map-adapter-tests
+  spec_node_id: testing.testcoveragetarget
+  type: testcoveragetarget
+  layer_id: testing
+  name: House Branch Map Adapter Tests
+  description: "Vitest unit test src/test-pages/branchMap/houseBranchMapAdapter.test.ts: the adapter's mapping, and the whole House snapshot run through the adapter and the layout with no overlapping stations, labels or groups."
+  attributes:
+    targetType: application-component
+    priority: medium
+  source_reference:
+    provenance: manual
+    locations:
+      - file: src/test-pages/branchMap/houseBranchMapAdapter.test.ts
+  accepted_gaps:
+    - direction: outgoing
+      predicate: covers
+      other_spec_node_id: ux.librarycomponent
+      reason: The House adapter is test-page code that maps a fixture to the generic model; it covers no library component, by design (the library stays vocabulary-free).
+      decided_by: agent
+      decided_at: 2026-11-25T17:41:35.356Z
+      changeset: changeset-1795628359757-v0v6gnap1
+  metadata:
+    created_at: 2026-11-25T17:41:12.937Z
+    updated_at: 2026-11-25T17:41:12.937Z
+    version: 1
+testing.testcoveragetarget.house-to-centered-branch-map-tests:
+  id: c7672ae1-f919-4741-9dc0-293eaab5314c
+  path: testing.testcoveragetarget.house-to-centered-branch-map-tests
+  spec_node_id: testing.testcoveragetarget
+  type: testcoveragetarget
+  layer_id: testing
+  name: House To Centered Branch Map Tests
+  description: "Vitest tests src/test-pages/branchMap/houseCenteredAdapter.test.ts: one project's stations and lines, ordering by what a station follows, heads and open tasks with the next one marked, forks from Now and from the opening station, a sub-workstream's fork and rejoin, a layout with no issues, the fold taken from the fold pass, determinism, an unknown project, and the House snapshot's Heimdall project."
+  attributes:
+    targetType: library
+    priority: medium
+  source_reference:
+    provenance: manual
+    locations:
+      - file: src/test-pages/branchMap/houseCenteredAdapter.test.ts
+        symbol: houseToCenteredBranchMap
+  metadata:
+    created_at: 2026-12-10T13:55:48.804Z
+    updated_at: 2026-12-10T13:55:48.804Z
     version: 1
 testing.testcoveragetarget.inspector-panel-and-kvgrid:
   id: 621695da-c99b-4f4d-8fd0-35b6bec90002
@@ -668,557 +1174,6 @@ testing.testcoveragetarget.kanban-board:
     created_at: 2026-11-23T16:46:06.885Z
     updated_at: 2026-11-23T16:46:06.885Z
     version: 1
-testing.testcoveragetarget.graph-canvas-layer-lanes:
-  id: 32542f66-9d15-4e46-81fb-8acc7bb4a1c3
-  path: testing.testcoveragetarget.graph-canvas-layer-lanes
-  spec_node_id: testing.testcoveragetarget
-  type: testcoveragetarget
-  layer_id: testing
-  name: GraphCanvas Layer Lanes
-  description: Playwright spec tests/layer-lanes.spec.ts.
-  attributes:
-    targetType: ui-component
-    priority: high
-  source_reference:
-    provenance: extracted
-    locations:
-      - file: tests/layer-lanes.spec.ts
-  metadata:
-    created_at: 2026-11-23T16:46:06.885Z
-    updated_at: 2026-11-23T16:46:06.885Z
-    version: 1
-testing.testcoveragetarget.layer-stack-view:
-  id: 8c6ee271-a114-4c13-8224-020cee613395
-  path: testing.testcoveragetarget.layer-stack-view
-  spec_node_id: testing.testcoveragetarget
-  type: testcoveragetarget
-  layer_id: testing
-  name: LayerStack View
-  description: Playwright spec tests/layer-stack.spec.ts.
-  attributes:
-    targetType: ui-component
-    priority: high
-  source_reference:
-    provenance: extracted
-    locations:
-      - file: tests/layer-stack.spec.ts
-  metadata:
-    created_at: 2026-11-23T16:46:06.885Z
-    updated_at: 2026-11-23T16:46:06.885Z
-    version: 1
-testing.testcoveragetarget.layered-graph-chrome:
-  id: 3c8027c7-76a4-4734-a10d-156319cd98ec
-  path: testing.testcoveragetarget.layered-graph-chrome
-  spec_node_id: testing.testcoveragetarget
-  type: testcoveragetarget
-  layer_id: testing
-  name: Layered Graph Chrome
-  description: Playwright spec tests/layered-graph-chrome.spec.ts.
-  attributes:
-    targetType: ui-component
-    priority: medium
-  source_reference:
-    provenance: extracted
-    locations:
-      - file: tests/layered-graph-chrome.spec.ts
-  metadata:
-    created_at: 2026-11-23T16:46:06.885Z
-    updated_at: 2026-11-23T16:46:06.885Z
-    version: 1
-testing.testcoveragetarget.layered-graph-explorer:
-  id: 5878de3f-ca6d-4f6e-968a-e25e70ff5135
-  path: testing.testcoveragetarget.layered-graph-explorer
-  spec_node_id: testing.testcoveragetarget
-  type: testcoveragetarget
-  layer_id: testing
-  name: LayeredGraphExplorer
-  description: Playwright spec tests/layered-graph-explorer.spec.ts.
-  attributes:
-    targetType: ui-component
-    priority: high
-  source_reference:
-    provenance: extracted
-    locations:
-      - file: tests/layered-graph-explorer.spec.ts
-  metadata:
-    created_at: 2026-11-23T16:46:06.885Z
-    updated_at: 2026-11-23T16:46:06.885Z
-    version: 1
-testing.testcoveragetarget.line-chart-data-toggle:
-  id: 3a7c609a-57f2-4c09-89b0-f632f6324e7e
-  path: testing.testcoveragetarget.line-chart-data-toggle
-  spec_node_id: testing.testcoveragetarget
-  type: testcoveragetarget
-  layer_id: testing
-  name: LineChart Data Toggle
-  description: Playwright spec tests/line-chart-data-toggle.spec.ts.
-  attributes:
-    targetType: ui-component
-    priority: low
-  source_reference:
-    provenance: extracted
-    locations:
-      - file: tests/line-chart-data-toggle.spec.ts
-  metadata:
-    created_at: 2026-11-23T16:46:06.885Z
-    updated_at: 2026-11-23T16:46:06.885Z
-    version: 1
-testing.testcoveragetarget.lineage-rail:
-  id: cd98a042-1518-4a08-bfc2-a6b35a3888e2
-  path: testing.testcoveragetarget.lineage-rail
-  spec_node_id: testing.testcoveragetarget
-  type: testcoveragetarget
-  layer_id: testing
-  name: LineageRail
-  description: Playwright spec tests/lineage-rail.spec.ts.
-  attributes:
-    targetType: ui-component
-    priority: medium
-  source_reference:
-    provenance: extracted
-    locations:
-      - file: tests/lineage-rail.spec.ts
-  metadata:
-    created_at: 2026-11-23T16:46:06.885Z
-    updated_at: 2026-11-23T16:46:06.885Z
-    version: 1
-testing.testcoveragetarget.map-canvas:
-  id: 94e9290b-d4ba-4c1e-b302-713d29df0bac
-  path: testing.testcoveragetarget.map-canvas
-  spec_node_id: testing.testcoveragetarget
-  type: testcoveragetarget
-  layer_id: testing
-  name: MapCanvas
-  description: Playwright spec tests/map-canvas.spec.ts.
-  attributes:
-    targetType: ui-component
-    priority: medium
-  source_reference:
-    provenance: extracted
-    locations:
-      - file: tests/map-canvas.spec.ts
-  metadata:
-    created_at: 2026-11-23T16:46:06.885Z
-    updated_at: 2026-11-23T16:46:06.885Z
-    version: 1
-testing.testcoveragetarget.organic-layout-browser:
-  id: d07b5328-f530-469b-a979-79fd348f9caa
-  path: testing.testcoveragetarget.organic-layout-browser
-  spec_node_id: testing.testcoveragetarget
-  type: testcoveragetarget
-  layer_id: testing
-  name: Organic Layout (Browser)
-  description: Playwright spec tests/organic-layout.spec.ts.
-  attributes:
-    targetType: ui-component
-    priority: high
-  source_reference:
-    provenance: extracted
-    locations:
-      - file: tests/organic-layout.spec.ts
-  metadata:
-    created_at: 2026-11-23T16:46:06.885Z
-    updated_at: 2026-11-23T16:46:06.885Z
-    version: 1
-testing.testcoveragetarget.orthogonal-layout-browser:
-  id: 051520a4-198f-41b4-a3fb-155690de0935
-  path: testing.testcoveragetarget.orthogonal-layout-browser
-  spec_node_id: testing.testcoveragetarget
-  type: testcoveragetarget
-  layer_id: testing
-  name: Orthogonal Layout (Browser)
-  description: Playwright spec tests/orthogonal-layout.spec.ts.
-  attributes:
-    targetType: ui-component
-    priority: high
-  source_reference:
-    provenance: extracted
-    locations:
-      - file: tests/orthogonal-layout.spec.ts
-  metadata:
-    created_at: 2026-11-23T16:46:06.885Z
-    updated_at: 2026-11-23T16:46:06.885Z
-    version: 1
-testing.testcoveragetarget.advanced-overlays:
-  id: 8e788240-a146-4f69-8a64-a67d156a94ec
-  path: testing.testcoveragetarget.advanced-overlays
-  spec_node_id: testing.testcoveragetarget
-  type: testcoveragetarget
-  layer_id: testing
-  name: Advanced Overlays
-  description: Playwright spec tests/overlay-advanced.spec.ts.
-  attributes:
-    targetType: ui-component
-    priority: medium
-  source_reference:
-    provenance: extracted
-    locations:
-      - file: tests/overlay-advanced.spec.ts
-  metadata:
-    created_at: 2026-11-23T16:46:06.885Z
-    updated_at: 2026-11-23T16:46:06.885Z
-    version: 1
-testing.testcoveragetarget.overlay-components:
-  id: 29d78630-ef65-404f-92df-4edf90efb509
-  path: testing.testcoveragetarget.overlay-components
-  spec_node_id: testing.testcoveragetarget
-  type: testcoveragetarget
-  layer_id: testing
-  name: Overlay Components
-  description: Playwright spec tests/overlay-components.spec.ts.
-  attributes:
-    targetType: ui-component
-    priority: high
-  source_reference:
-    provenance: extracted
-    locations:
-      - file: tests/overlay-components.spec.ts
-  metadata:
-    created_at: 2026-11-23T16:46:06.885Z
-    updated_at: 2026-11-23T16:46:06.885Z
-    version: 1
-testing.testcoveragetarget.page-pattern-components:
-  id: 54046971-9d6b-4f48-8ee2-8500bfa5d0b2
-  path: testing.testcoveragetarget.page-pattern-components
-  spec_node_id: testing.testcoveragetarget
-  type: testcoveragetarget
-  layer_id: testing
-  name: Page Pattern Components
-  description: Playwright spec tests/page-patterns.spec.ts.
-  attributes:
-    targetType: ui-component
-    priority: high
-  source_reference:
-    provenance: extracted
-    locations:
-      - file: tests/page-patterns.spec.ts
-  metadata:
-    created_at: 2026-11-23T16:46:06.885Z
-    updated_at: 2026-11-23T16:46:06.885Z
-    version: 1
-testing.testcoveragetarget.pan-and-zoom:
-  id: ae11b810-79ad-4261-9592-167e02e22a62
-  path: testing.testcoveragetarget.pan-and-zoom
-  spec_node_id: testing.testcoveragetarget
-  type: testcoveragetarget
-  layer_id: testing
-  name: Pan and Zoom
-  description: Playwright spec tests/pan-zoom.spec.ts.
-  attributes:
-    targetType: ui-component
-    priority: high
-  source_reference:
-    provenance: extracted
-    locations:
-      - file: tests/pan-zoom.spec.ts
-  metadata:
-    created_at: 2026-11-23T16:46:06.885Z
-    updated_at: 2026-11-23T16:46:06.885Z
-    version: 1
-testing.testcoveragetarget.primitive-components:
-  id: b38d2332-072a-4b7b-9d1c-d5c39f0f6d98
-  path: testing.testcoveragetarget.primitive-components
-  spec_node_id: testing.testcoveragetarget
-  type: testcoveragetarget
-  layer_id: testing
-  name: Primitive Components
-  description: Playwright spec tests/primitives.spec.ts.
-  attributes:
-    targetType: ui-component
-    priority: high
-  source_reference:
-    provenance: extracted
-    locations:
-      - file: tests/primitives.spec.ts
-  metadata:
-    created_at: 2026-11-23T16:46:06.885Z
-    updated_at: 2026-11-23T16:46:06.885Z
-    version: 1
-testing.testcoveragetarget.radial-tree-layout-browser:
-  id: d6ea6d6a-1ba9-4a2e-ac95-50a9369d5537
-  path: testing.testcoveragetarget.radial-tree-layout-browser
-  spec_node_id: testing.testcoveragetarget
-  type: testcoveragetarget
-  layer_id: testing
-  name: Radial Tree Layout (Browser)
-  description: Playwright spec tests/radial-tree.spec.ts.
-  attributes:
-    targetType: ui-component
-    priority: medium
-  source_reference:
-    provenance: extracted
-    locations:
-      - file: tests/radial-tree.spec.ts
-  metadata:
-    created_at: 2026-11-23T16:46:06.885Z
-    updated_at: 2026-11-23T16:46:06.885Z
-    version: 1
-testing.testcoveragetarget.responsive-shell:
-  id: 4bfc9d85-055c-44a8-805b-90f74206da43
-  path: testing.testcoveragetarget.responsive-shell
-  spec_node_id: testing.testcoveragetarget
-  type: testcoveragetarget
-  layer_id: testing
-  name: Responsive Shell
-  description: Playwright spec tests/responsive-shell.spec.ts.
-  attributes:
-    targetType: ui-component
-    priority: high
-  source_reference:
-    provenance: extracted
-    locations:
-      - file: tests/responsive-shell.spec.ts
-  metadata:
-    created_at: 2026-11-23T16:46:06.885Z
-    updated_at: 2026-11-23T16:46:06.885Z
-    version: 1
-testing.testcoveragetarget.shell-framework-components:
-  id: 3387c214-b53d-419f-929b-13c54e0206d8
-  path: testing.testcoveragetarget.shell-framework-components
-  spec_node_id: testing.testcoveragetarget
-  type: testcoveragetarget
-  layer_id: testing
-  name: Shell Framework Components
-  description: Playwright spec tests/shell-framework.spec.ts.
-  attributes:
-    targetType: ui-component
-    priority: high
-  source_reference:
-    provenance: extracted
-    locations:
-      - file: tests/shell-framework.spec.ts
-  metadata:
-    created_at: 2026-11-23T16:46:06.885Z
-    updated_at: 2026-11-23T16:46:06.885Z
-    version: 1
-testing.testcoveragetarget.static-site-link-variants:
-  id: 60c38d9b-2fec-41ca-960e-5fc59b60ed37
-  path: testing.testcoveragetarget.static-site-link-variants
-  spec_node_id: testing.testcoveragetarget
-  type: testcoveragetarget
-  layer_id: testing
-  name: Static-Site Link Variants
-  description: Playwright spec tests/static-links.spec.ts.
-  attributes:
-    targetType: ui-component
-    priority: high
-  source_reference:
-    provenance: extracted
-    locations:
-      - file: tests/static-links.spec.ts
-  metadata:
-    created_at: 2026-11-23T16:46:06.885Z
-    updated_at: 2026-11-23T16:46:06.885Z
-    version: 1
-testing.testcoveragetarget.trace-adapters:
-  id: 27bd0e46-1ca9-449b-a662-c3a11dd2994a
-  path: testing.testcoveragetarget.trace-adapters
-  spec_node_id: testing.testcoveragetarget
-  type: testcoveragetarget
-  layer_id: testing
-  name: Trace Adapters
-  description: Playwright spec tests/trace-adapters.spec.ts.
-  attributes:
-    targetType: application-component
-    priority: high
-  source_reference:
-    provenance: extracted
-    locations:
-      - file: tests/trace-adapters.spec.ts
-  metadata:
-    created_at: 2026-11-23T16:46:06.885Z
-    updated_at: 2026-11-23T16:46:06.885Z
-    version: 1
-testing.testcoveragetarget.trace-viewer:
-  id: 217bfa6e-896e-4465-8836-992b438d2ab0
-  path: testing.testcoveragetarget.trace-viewer
-  spec_node_id: testing.testcoveragetarget
-  type: testcoveragetarget
-  layer_id: testing
-  name: TraceViewer
-  description: Playwright spec tests/trace-viewer.spec.ts.
-  attributes:
-    targetType: ui-component
-    priority: high
-  source_reference:
-    provenance: extracted
-    locations:
-      - file: tests/trace-viewer.spec.ts
-  metadata:
-    created_at: 2026-11-23T16:46:06.885Z
-    updated_at: 2026-11-23T16:46:06.885Z
-    version: 1
-testing.testcoveragetarget.version-timeline:
-  id: aacad013-3c10-432a-abfd-d3296028f9be
-  path: testing.testcoveragetarget.version-timeline
-  spec_node_id: testing.testcoveragetarget
-  type: testcoveragetarget
-  layer_id: testing
-  name: VersionTimeline
-  description: Playwright spec tests/version-timeline.spec.ts.
-  attributes:
-    targetType: ui-component
-    priority: medium
-  source_reference:
-    provenance: extracted
-    locations:
-      - file: tests/version-timeline.spec.ts
-  metadata:
-    created_at: 2026-11-23T16:46:06.885Z
-    updated_at: 2026-11-23T16:46:06.885Z
-    version: 1
-testing.testcoveragetarget.workspace-switcher-dialog:
-  id: 8cbce580-9d33-4f9d-bcbe-88261817ae0e
-  path: testing.testcoveragetarget.workspace-switcher-dialog
-  spec_node_id: testing.testcoveragetarget
-  type: testcoveragetarget
-  layer_id: testing
-  name: WorkspaceSwitcherDialog
-  description: Playwright spec tests/workspace-switcher-dialog.spec.ts.
-  attributes:
-    targetType: ui-component
-    priority: low
-  source_reference:
-    provenance: extracted
-    locations:
-      - file: tests/workspace-switcher-dialog.spec.ts
-  metadata:
-    created_at: 2026-11-23T16:46:06.885Z
-    updated_at: 2026-11-23T16:46:06.885Z
-    version: 1
-testing.testcoveragetarget.reach-inspector-relationships:
-  id: 669075ab-6d4e-4738-9ac9-468a20645a65
-  path: testing.testcoveragetarget.reach-inspector-relationships
-  spec_node_id: testing.testcoveragetarget
-  type: testcoveragetarget
-  layer_id: testing
-  name: ReachInspector Relationships
-  description: Vitest unit test src/components/__tests__/ReachInspector.test.ts.
-  attributes:
-    targetType: ui-component
-    priority: medium
-  source_reference:
-    provenance: extracted
-    locations:
-      - file: src/components/__tests__/ReachInspector.test.ts
-  metadata:
-    created_at: 2026-11-23T16:46:06.886Z
-    updated_at: 2026-11-23T16:46:06.886Z
-    version: 1
-testing.testcoveragetarget.server-rendering:
-  id: 7ee13110-c132-4d79-9e67-73ad9f61dc41
-  path: testing.testcoveragetarget.server-rendering
-  spec_node_id: testing.testcoveragetarget
-  type: testcoveragetarget
-  layer_id: testing
-  name: Server Rendering
-  description: Vitest unit test src/components/__tests__/serverRender.test.ts.
-  attributes:
-    targetType: library
-    priority: critical
-  source_reference:
-    provenance: extracted
-    locations:
-      - file: src/components/__tests__/serverRender.test.ts
-  metadata:
-    created_at: 2026-11-23T16:46:06.886Z
-    updated_at: 2026-11-23T16:46:06.886Z
-    version: 1
-testing.testcoveragetarget.dropdown-placement:
-  id: 9c92d401-630a-4965-bdb5-2a91c56b71e6
-  path: testing.testcoveragetarget.dropdown-placement
-  spec_node_id: testing.testcoveragetarget
-  type: testcoveragetarget
-  layer_id: testing
-  name: Dropdown Placement
-  description: Vitest unit test src/components/dropdownPlacement.test.ts.
-  attributes:
-    targetType: application-component
-    priority: medium
-  source_reference:
-    provenance: extracted
-    locations:
-      - file: src/components/dropdownPlacement.test.ts
-  metadata:
-    created_at: 2026-11-23T16:46:06.886Z
-    updated_at: 2026-11-23T16:46:06.886Z
-    version: 1
-testing.testcoveragetarget.tooltip-placement:
-  id: 1a9b9c84-4823-4b02-b737-8a39f3e7afa3
-  path: testing.testcoveragetarget.tooltip-placement
-  spec_node_id: testing.testcoveragetarget
-  type: testcoveragetarget
-  layer_id: testing
-  name: Tooltip Placement
-  description: Vitest unit test src/components/tooltipPlacement.test.ts.
-  attributes:
-    targetType: application-component
-    priority: medium
-  source_reference:
-    provenance: extracted
-    locations:
-      - file: src/components/tooltipPlacement.test.ts
-  metadata:
-    created_at: 2026-11-23T16:46:06.886Z
-    updated_at: 2026-11-23T16:46:06.886Z
-    version: 1
-testing.testcoveragetarget.galaxy-layout-algorithm-unit:
-  id: a5da7f8e-499c-4b70-8c2c-d0015216c7f6
-  path: testing.testcoveragetarget.galaxy-layout-algorithm-unit
-  spec_node_id: testing.testcoveragetarget
-  type: testcoveragetarget
-  layer_id: testing
-  name: Galaxy Layout Algorithm (Unit)
-  description: Vitest unit test src/utils/__tests__/galaxyLayout.test.ts.
-  attributes:
-    targetType: application-component
-    priority: high
-  source_reference:
-    provenance: extracted
-    locations:
-      - file: src/utils/__tests__/galaxyLayout.test.ts
-  metadata:
-    created_at: 2026-11-23T16:46:06.886Z
-    updated_at: 2026-11-23T16:46:06.886Z
-    version: 1
-testing.testcoveragetarget.galaxy-live-drag:
-  id: e1406650-9195-4058-a7e2-907298a250b4
-  path: testing.testcoveragetarget.galaxy-live-drag
-  spec_node_id: testing.testcoveragetarget
-  type: testcoveragetarget
-  layer_id: testing
-  name: Galaxy Live Drag
-  description: Vitest unit test src/utils/__tests__/galaxyLiveDrag.test.ts.
-  attributes:
-    targetType: application-component
-    priority: medium
-  source_reference:
-    provenance: extracted
-    locations:
-      - file: src/utils/__tests__/galaxyLiveDrag.test.ts
-  metadata:
-    created_at: 2026-11-23T16:46:06.886Z
-    updated_at: 2026-11-23T16:46:06.886Z
-    version: 1
-testing.testcoveragetarget.hive-plot-layout:
-  id: 7be5bf70-bf16-49f7-8e18-0b12e5290cb7
-  path: testing.testcoveragetarget.hive-plot-layout
-  spec_node_id: testing.testcoveragetarget
-  type: testcoveragetarget
-  layer_id: testing
-  name: Hive Plot Layout
-  description: Vitest unit test src/utils/__tests__/hivePlot.test.ts.
-  attributes:
-    targetType: application-component
-    priority: high
-  source_reference:
-    provenance: extracted
-    locations:
-      - file: src/utils/__tests__/hivePlot.test.ts
-  metadata:
-    created_at: 2026-11-23T16:46:06.886Z
-    updated_at: 2026-11-23T16:46:06.886Z
-    version: 1
 testing.testcoveragetarget.lane-layout-and-gutter-routing:
   id: a6fbf163-dd86-4f66-9aac-429b2f41b99a
   path: testing.testcoveragetarget.lane-layout-and-gutter-routing
@@ -1257,21 +1212,40 @@ testing.testcoveragetarget.layer-stack-projection:
     created_at: 2026-11-23T16:46:06.886Z
     updated_at: 2026-11-23T16:46:06.886Z
     version: 1
-testing.testcoveragetarget.layered-graph-index-and-reach:
-  id: b6abc5cc-c8da-4f80-a402-0e16afe10ae2
-  path: testing.testcoveragetarget.layered-graph-index-and-reach
+testing.testcoveragetarget.layer-stack-view:
+  id: 8c6ee271-a114-4c13-8224-020cee613395
+  path: testing.testcoveragetarget.layer-stack-view
   spec_node_id: testing.testcoveragetarget
   type: testcoveragetarget
   layer_id: testing
-  name: Layered Graph Index and Reach
-  description: Vitest unit test src/utils/__tests__/layered.test.ts.
+  name: LayerStack View
+  description: Playwright spec tests/layer-stack.spec.ts.
   attributes:
-    targetType: application-component
-    priority: critical
+    targetType: ui-component
+    priority: high
   source_reference:
     provenance: extracted
     locations:
-      - file: src/utils/__tests__/layered.test.ts
+      - file: tests/layer-stack.spec.ts
+  metadata:
+    created_at: 2026-11-23T16:46:06.885Z
+    updated_at: 2026-11-23T16:46:06.885Z
+    version: 1
+testing.testcoveragetarget.layered-adjacency-matrix-cells:
+  id: 169ba075-031d-4058-b40e-b90fac26be85
+  path: testing.testcoveragetarget.layered-adjacency-matrix-cells
+  spec_node_id: testing.testcoveragetarget
+  type: testcoveragetarget
+  layer_id: testing
+  name: Layered Adjacency Matrix Cells
+  description: Vitest unit test src/utils/__tests__/layeredMatrix.test.ts.
+  attributes:
+    targetType: application-component
+    priority: high
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: src/utils/__tests__/layeredMatrix.test.ts
   metadata:
     created_at: 2026-11-23T16:46:06.887Z
     updated_at: 2026-11-23T16:46:06.887Z
@@ -1333,6 +1307,63 @@ testing.testcoveragetarget.layered-edge-labels:
     created_at: 2026-11-23T16:46:06.887Z
     updated_at: 2026-11-23T16:46:06.887Z
     version: 1
+testing.testcoveragetarget.layered-graph-chrome:
+  id: 3c8027c7-76a4-4734-a10d-156319cd98ec
+  path: testing.testcoveragetarget.layered-graph-chrome
+  spec_node_id: testing.testcoveragetarget
+  type: testcoveragetarget
+  layer_id: testing
+  name: Layered Graph Chrome
+  description: Playwright spec tests/layered-graph-chrome.spec.ts.
+  attributes:
+    targetType: ui-component
+    priority: medium
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: tests/layered-graph-chrome.spec.ts
+  metadata:
+    created_at: 2026-11-23T16:46:06.885Z
+    updated_at: 2026-11-23T16:46:06.885Z
+    version: 1
+testing.testcoveragetarget.layered-graph-explorer:
+  id: 5878de3f-ca6d-4f6e-968a-e25e70ff5135
+  path: testing.testcoveragetarget.layered-graph-explorer
+  spec_node_id: testing.testcoveragetarget
+  type: testcoveragetarget
+  layer_id: testing
+  name: LayeredGraphExplorer
+  description: Playwright spec tests/layered-graph-explorer.spec.ts.
+  attributes:
+    targetType: ui-component
+    priority: high
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: tests/layered-graph-explorer.spec.ts
+  metadata:
+    created_at: 2026-11-23T16:46:06.885Z
+    updated_at: 2026-11-23T16:46:06.885Z
+    version: 1
+testing.testcoveragetarget.layered-graph-index-and-reach:
+  id: b6abc5cc-c8da-4f80-a402-0e16afe10ae2
+  path: testing.testcoveragetarget.layered-graph-index-and-reach
+  spec_node_id: testing.testcoveragetarget
+  type: testcoveragetarget
+  layer_id: testing
+  name: Layered Graph Index and Reach
+  description: Vitest unit test src/utils/__tests__/layered.test.ts.
+  attributes:
+    targetType: application-component
+    priority: critical
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: src/utils/__tests__/layered.test.ts
+  metadata:
+    created_at: 2026-11-23T16:46:06.887Z
+    updated_at: 2026-11-23T16:46:06.887Z
+    version: 1
 testing.testcoveragetarget.layered-link-batches:
   id: 5b9ff62c-60d0-4440-92a5-01ebd8453cb4
   path: testing.testcoveragetarget.layered-link-batches
@@ -1348,25 +1379,6 @@ testing.testcoveragetarget.layered-link-batches:
     provenance: extracted
     locations:
       - file: src/utils/__tests__/layeredLinkBatches.test.ts
-  metadata:
-    created_at: 2026-11-23T16:46:06.887Z
-    updated_at: 2026-11-23T16:46:06.887Z
-    version: 1
-testing.testcoveragetarget.layered-adjacency-matrix-cells:
-  id: 169ba075-031d-4058-b40e-b90fac26be85
-  path: testing.testcoveragetarget.layered-adjacency-matrix-cells
-  spec_node_id: testing.testcoveragetarget
-  type: testcoveragetarget
-  layer_id: testing
-  name: Layered Adjacency Matrix Cells
-  description: Vitest unit test src/utils/__tests__/layeredMatrix.test.ts.
-  attributes:
-    targetType: application-component
-    priority: high
-  source_reference:
-    provenance: extracted
-    locations:
-      - file: src/utils/__tests__/layeredMatrix.test.ts
   metadata:
     created_at: 2026-11-23T16:46:06.887Z
     updated_at: 2026-11-23T16:46:06.887Z
@@ -1409,6 +1421,63 @@ testing.testcoveragetarget.layered-snapshot-sanitization:
     created_at: 2026-11-23T16:46:06.887Z
     updated_at: 2026-11-23T16:46:06.887Z
     version: 1
+testing.testcoveragetarget.line-chart-data-toggle:
+  id: 3a7c609a-57f2-4c09-89b0-f632f6324e7e
+  path: testing.testcoveragetarget.line-chart-data-toggle
+  spec_node_id: testing.testcoveragetarget
+  type: testcoveragetarget
+  layer_id: testing
+  name: LineChart Data Toggle
+  description: Playwright spec tests/line-chart-data-toggle.spec.ts.
+  attributes:
+    targetType: ui-component
+    priority: low
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: tests/line-chart-data-toggle.spec.ts
+  metadata:
+    created_at: 2026-11-23T16:46:06.885Z
+    updated_at: 2026-11-23T16:46:06.885Z
+    version: 1
+testing.testcoveragetarget.lineage-rail:
+  id: cd98a042-1518-4a08-bfc2-a6b35a3888e2
+  path: testing.testcoveragetarget.lineage-rail
+  spec_node_id: testing.testcoveragetarget
+  type: testcoveragetarget
+  layer_id: testing
+  name: LineageRail
+  description: Playwright spec tests/lineage-rail.spec.ts.
+  attributes:
+    targetType: ui-component
+    priority: medium
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: tests/lineage-rail.spec.ts
+  metadata:
+    created_at: 2026-11-23T16:46:06.885Z
+    updated_at: 2026-11-23T16:46:06.885Z
+    version: 1
+testing.testcoveragetarget.map-canvas:
+  id: 94e9290b-d4ba-4c1e-b302-713d29df0bac
+  path: testing.testcoveragetarget.map-canvas
+  spec_node_id: testing.testcoveragetarget
+  type: testcoveragetarget
+  layer_id: testing
+  name: MapCanvas
+  description: Playwright spec tests/map-canvas.spec.ts.
+  attributes:
+    targetType: ui-component
+    priority: medium
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: tests/map-canvas.spec.ts
+  metadata:
+    created_at: 2026-11-23T16:46:06.885Z
+    updated_at: 2026-11-23T16:46:06.885Z
+    version: 1
 testing.testcoveragetarget.organic-layout-algorithm:
   id: d6f1c9cd-89f9-477f-8feb-7da207de0f4e
   path: testing.testcoveragetarget.organic-layout-algorithm
@@ -1427,6 +1496,44 @@ testing.testcoveragetarget.organic-layout-algorithm:
   metadata:
     created_at: 2026-11-23T16:46:06.887Z
     updated_at: 2026-11-23T16:46:06.887Z
+    version: 1
+testing.testcoveragetarget.organic-layout-browser:
+  id: d07b5328-f530-469b-a979-79fd348f9caa
+  path: testing.testcoveragetarget.organic-layout-browser
+  spec_node_id: testing.testcoveragetarget
+  type: testcoveragetarget
+  layer_id: testing
+  name: Organic Layout (Browser)
+  description: Playwright spec tests/organic-layout.spec.ts.
+  attributes:
+    targetType: ui-component
+    priority: high
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: tests/organic-layout.spec.ts
+  metadata:
+    created_at: 2026-11-23T16:46:06.885Z
+    updated_at: 2026-11-23T16:46:06.885Z
+    version: 1
+testing.testcoveragetarget.orthogonal-channel-router:
+  id: d3f0684c-ea58-4bb7-b15d-582bb0cdb50a
+  path: testing.testcoveragetarget.orthogonal-channel-router
+  spec_node_id: testing.testcoveragetarget
+  type: testcoveragetarget
+  layer_id: testing
+  name: Orthogonal Channel Router
+  description: "Vitest unit test src/utils/__tests__/orthogonalChannelRouter.test.ts: routeChannels on its own."
+  attributes:
+    targetType: application-component
+    priority: high
+  source_reference:
+    provenance: manual
+    locations:
+      - file: src/utils/__tests__/orthogonalChannelRouter.test.ts
+  metadata:
+    created_at: 2026-12-13T16:56:26.337Z
+    updated_at: 2026-12-13T16:56:26.337Z
     version: 1
 testing.testcoveragetarget.orthogonal-layout-algorithm-and-routers:
   id: 037329df-6314-4ec5-bd1e-1ee226b805e8
@@ -1447,6 +1554,127 @@ testing.testcoveragetarget.orthogonal-layout-algorithm-and-routers:
     created_at: 2026-11-23T16:46:06.887Z
     updated_at: 2026-11-23T16:46:06.887Z
     version: 1
+testing.testcoveragetarget.orthogonal-layout-browser:
+  id: 051520a4-198f-41b4-a3fb-155690de0935
+  path: testing.testcoveragetarget.orthogonal-layout-browser
+  spec_node_id: testing.testcoveragetarget
+  type: testcoveragetarget
+  layer_id: testing
+  name: Orthogonal Layout (Browser)
+  description: Playwright spec tests/orthogonal-layout.spec.ts.
+  attributes:
+    targetType: ui-component
+    priority: high
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: tests/orthogonal-layout.spec.ts
+  metadata:
+    created_at: 2026-11-23T16:46:06.885Z
+    updated_at: 2026-11-23T16:46:06.885Z
+    version: 1
+testing.testcoveragetarget.orthogonal-layout-class-and-fit-extents:
+  id: d8383fc0-6e21-463c-8c5b-64880b7fb39f
+  path: testing.testcoveragetarget.orthogonal-layout-class-and-fit-extents
+  spec_node_id: testing.testcoveragetarget
+  type: testcoveragetarget
+  layer_id: testing
+  name: OrthogonalLayout Class and Fit Extents
+  description: "Vitest unit test src/utils/__tests__/orthogonalLayoutClass.test.ts: the class and its wrapper, subclass overrides, viewWrap, extendBoundingBoxByPoints."
+  attributes:
+    targetType: library
+  source_reference:
+    provenance: manual
+    locations:
+      - file: src/utils/__tests__/orthogonalLayoutClass.test.ts
+  metadata:
+    created_at: 2026-12-13T03:25:00.040Z
+    updated_at: 2026-12-13T03:25:00.040Z
+    version: 1
+testing.testcoveragetarget.orthogonal-port-plan:
+  id: 12b5da8b-55d6-44a9-a776-68bd206b01fc
+  path: testing.testcoveragetarget.orthogonal-port-plan
+  spec_node_id: testing.testcoveragetarget
+  type: testcoveragetarget
+  layer_id: testing
+  name: Orthogonal Port Plan
+  description: "Vitest unit test src/utils/__tests__/orthogonalPorts.test.ts (#587): planPorts() on hand-built grids (describe 'planPorts (#587) sides': rule B's sides with an edge's L picked by crossings, Us over or under a row, detours through gaps, tree edges, null ends; 'buses': a bus only where a node cannot hold its ends, or on the sides holding ends the router could not reach (busEnds), none with buses: false; 'order and spacing': 16 px round the middle, 8 px when 16 does not fit, order by turn, the outermost unit round the corner, determinism; 'invariants' on random graphs), and orthogonalLayout routing every lattice edge from its planned ports with no two ends of different buses closer than 8 px."
+  attributes:
+    targetType: application-component
+    priority: high
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: src/utils/__tests__/orthogonalPorts.test.ts
+  accepted_gaps:
+    - direction: outgoing
+      predicate: covers
+      other_spec_node_id: ux.librarycomponent
+      reason: orthogonalPorts.test.ts unit-tests planPorts(), a pure step on hand-built grids, and orthogonalLayout's routes from its ports; it renders no component. GraphCanvas's drawing of the result is covered through the Orthogonal Layout Algorithm and Routers and Orthogonal Layout (Browser) targets.
+      decided_by: agent
+      decided_at: 2026-12-14T21:28:53.025Z
+      changeset: changeset-1797278705801-iseaovx9m
+  metadata:
+    created_at: 2026-12-13T14:05:17.919Z
+    updated_at: 2026-12-14T20:05:55.044Z
+    version: 1
+testing.testcoveragetarget.overlay-components:
+  id: 29d78630-ef65-404f-92df-4edf90efb509
+  path: testing.testcoveragetarget.overlay-components
+  spec_node_id: testing.testcoveragetarget
+  type: testcoveragetarget
+  layer_id: testing
+  name: Overlay Components
+  description: Playwright spec tests/overlay-components.spec.ts.
+  attributes:
+    targetType: ui-component
+    priority: high
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: tests/overlay-components.spec.ts
+  metadata:
+    created_at: 2026-11-23T16:46:06.885Z
+    updated_at: 2026-11-23T16:46:06.885Z
+    version: 1
+testing.testcoveragetarget.page-pattern-components:
+  id: 54046971-9d6b-4f48-8ee2-8500bfa5d0b2
+  path: testing.testcoveragetarget.page-pattern-components
+  spec_node_id: testing.testcoveragetarget
+  type: testcoveragetarget
+  layer_id: testing
+  name: Page Pattern Components
+  description: Playwright spec tests/page-patterns.spec.ts.
+  attributes:
+    targetType: ui-component
+    priority: high
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: tests/page-patterns.spec.ts
+  metadata:
+    created_at: 2026-11-23T16:46:06.885Z
+    updated_at: 2026-11-23T16:46:06.885Z
+    version: 1
+testing.testcoveragetarget.pan-and-zoom:
+  id: ae11b810-79ad-4261-9592-167e02e22a62
+  path: testing.testcoveragetarget.pan-and-zoom
+  spec_node_id: testing.testcoveragetarget
+  type: testcoveragetarget
+  layer_id: testing
+  name: Pan and Zoom
+  description: Playwright spec tests/pan-zoom.spec.ts.
+  attributes:
+    targetType: ui-component
+    priority: high
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: tests/pan-zoom.spec.ts
+  metadata:
+    created_at: 2026-11-23T16:46:06.885Z
+    updated_at: 2026-11-23T16:46:06.885Z
+    version: 1
 testing.testcoveragetarget.pan-inertia:
   id: 62565beb-3c15-442a-b532-ca9558252a6b
   path: testing.testcoveragetarget.pan-inertia
@@ -1462,63 +1690,6 @@ testing.testcoveragetarget.pan-inertia:
     provenance: extracted
     locations:
       - file: src/utils/__tests__/panInertia.test.ts
-  metadata:
-    created_at: 2026-11-23T16:46:06.887Z
-    updated_at: 2026-11-23T16:46:06.887Z
-    version: 1
-testing.testcoveragetarget.yield-to-paint:
-  id: 394df6e5-79f4-4ae2-a91d-ce661880937e
-  path: testing.testcoveragetarget.yield-to-paint
-  spec_node_id: testing.testcoveragetarget
-  type: testcoveragetarget
-  layer_id: testing
-  name: Yield to Paint
-  description: Vitest unit test src/utils/__tests__/yieldToPaint.test.ts.
-  attributes:
-    targetType: application-component
-    priority: low
-  source_reference:
-    provenance: extracted
-    locations:
-      - file: src/utils/__tests__/yieldToPaint.test.ts
-  metadata:
-    created_at: 2026-11-23T16:46:06.887Z
-    updated_at: 2026-11-23T16:46:06.887Z
-    version: 1
-testing.testcoveragetarget.date-utilities:
-  id: 0dfe2111-faed-425e-add3-09818aea5a59
-  path: testing.testcoveragetarget.date-utilities
-  spec_node_id: testing.testcoveragetarget
-  type: testcoveragetarget
-  layer_id: testing
-  name: Date Utilities
-  description: Vitest unit test src/utils/dateUtils.test.ts.
-  attributes:
-    targetType: application-component
-    priority: high
-  source_reference:
-    provenance: extracted
-    locations:
-      - file: src/utils/dateUtils.test.ts
-  metadata:
-    created_at: 2026-11-23T16:46:06.887Z
-    updated_at: 2026-11-23T16:46:06.887Z
-    version: 1
-testing.testcoveragetarget.graph-geometry-and-joint-label-placement:
-  id: 594d2c82-2a8d-4dac-89c1-618f97ecd6f6
-  path: testing.testcoveragetarget.graph-geometry-and-joint-label-placement
-  spec_node_id: testing.testcoveragetarget
-  type: testcoveragetarget
-  layer_id: testing
-  name: Graph Geometry and Joint Label Placement
-  description: Vitest unit test src/utils/graph.test.ts.
-  attributes:
-    targetType: application-component
-    priority: high
-  source_reference:
-    provenance: extracted
-    locations:
-      - file: src/utils/graph.test.ts
   metadata:
     created_at: 2026-11-23T16:46:06.887Z
     updated_at: 2026-11-23T16:46:06.887Z
@@ -1561,188 +1732,158 @@ testing.testcoveragetarget.pane-rail-marks:
     created_at: 2026-11-24T13:49:47.548Z
     updated_at: 2026-11-24T13:49:47.548Z
     version: 1
-testing.testcoveragetarget.branch-map-view:
-  id: cae58113-f2c2-49ef-a1ce-f1bb69a80c59
-  path: testing.testcoveragetarget.branch-map-view
+testing.testcoveragetarget.phone-width:
+  id: 0b24ea57-174a-42da-8b98-05bb88c55a08
+  path: testing.testcoveragetarget.phone-width
   spec_node_id: testing.testcoveragetarget
   type: testcoveragetarget
   layer_id: testing
-  name: Branch Map View
-  description: "Playwright spec tests/branch-map.spec.ts against ?example=branch-map: selection, keyboard, expand, and visual baselines."
+  name: Phone Width
+  description: "Playwright spec tests/phone-width.spec.ts: text fields are at least 16px on touch screens and keep their sizes with a mouse, and every Statusbar slot stays on screen at 375px (#645)."
   attributes:
     targetType: ui-component
     priority: high
   source_reference:
     provenance: manual
     locations:
-      - file: tests/branch-map.spec.ts
+      - file: tests/phone-width.spec.ts
   metadata:
-    created_at: 2026-11-25T17:41:12.937Z
-    updated_at: 2026-11-25T17:41:12.937Z
+    created_at: 2026-12-16T23:24:58.798Z
+    updated_at: 2026-12-16T23:24:58.798Z
     version: 1
-testing.testcoveragetarget.branch-map-layout-tests:
-  id: 28282f0b-4874-45c1-965c-0935b77dbeef
-  path: testing.testcoveragetarget.branch-map-layout-tests
+testing.testcoveragetarget.primitive-components:
+  id: b38d2332-072a-4b7b-9d1c-d5c39f0f6d98
+  path: testing.testcoveragetarget.primitive-components
   spec_node_id: testing.testcoveragetarget
   type: testcoveragetarget
   layer_id: testing
-  name: Branch Map Layout Tests
-  description: "Vitest unit tests src/utils/__tests__/branchMap.test.ts on the vocabulary-free sample (src/test-pages/fixtures/branchMapSample.ts, which mirrors the snapshot's 20- and 17-line projects): overlap, determinism, lane budget, trunk, label placement and stage separation."
+  name: Primitive Components
+  description: Playwright spec tests/primitives.spec.ts.
   attributes:
-    targetType: library
+    targetType: ui-component
     priority: high
   source_reference:
-    provenance: manual
+    provenance: extracted
     locations:
-      - file: src/utils/__tests__/branchMap.test.ts
+      - file: tests/primitives.spec.ts
   metadata:
-    created_at: 2026-11-25T17:41:12.937Z
-    updated_at: 2026-11-25T17:41:12.937Z
+    created_at: 2026-11-23T16:46:06.885Z
+    updated_at: 2026-11-23T16:46:06.885Z
     version: 1
-testing.testcoveragetarget.house-branch-map-adapter-tests:
-  id: e31c037a-7df8-4f38-80ff-0e7069d9958a
-  path: testing.testcoveragetarget.house-branch-map-adapter-tests
+testing.testcoveragetarget.radial-tree-layout-algorithm:
+  id: e1395fe2-c1fc-4ebc-b046-0750d2b70a4f
+  path: testing.testcoveragetarget.radial-tree-layout-algorithm
   spec_node_id: testing.testcoveragetarget
   type: testcoveragetarget
   layer_id: testing
-  name: House Branch Map Adapter Tests
-  description: "Vitest unit test src/test-pages/branchMap/houseBranchMapAdapter.test.ts: the adapter's mapping, and the whole House snapshot run through the adapter and the layout with no overlapping stations, labels or groups."
+  name: Radial Tree Layout Algorithm
+  description: "Unit coverage for radialTreeLayout: single-node/multi-level/multiple-trunk trees, collapsed nodes, ring geometry, empty graphs, non-structural edges."
   attributes:
-    targetType: application-component
+    targetType: ui-component
+    priority: high
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: src/utils/__tests__/radialTreeLayout.test.ts
+        symbol: radialTreeLayout
+  metadata:
+    created_at: 2026-09-18T14:40:55.071Z
+    updated_at: 2026-09-18T14:40:55.071Z
+    version: 1
+testing.testcoveragetarget.radial-tree-layout-browser:
+  id: d6ea6d6a-1ba9-4a2e-ac95-50a9369d5537
+  path: testing.testcoveragetarget.radial-tree-layout-browser
+  spec_node_id: testing.testcoveragetarget
+  type: testcoveragetarget
+  layer_id: testing
+  name: Radial Tree Layout (Browser)
+  description: Playwright spec tests/radial-tree.spec.ts.
+  attributes:
+    targetType: ui-component
     priority: medium
   source_reference:
-    provenance: manual
+    provenance: extracted
     locations:
-      - file: src/test-pages/branchMap/houseBranchMapAdapter.test.ts
-  accepted_gaps:
-    - direction: outgoing
-      predicate: covers
-      other_spec_node_id: ux.librarycomponent
-      reason: The House adapter is test-page code that maps a fixture to the generic model; it covers no library component, by design (the library stays vocabulary-free).
-      decided_by: agent
-      decided_at: 2026-11-25T17:41:35.356Z
-      changeset: changeset-1795628359757-v0v6gnap1
+      - file: tests/radial-tree.spec.ts
   metadata:
-    created_at: 2026-11-25T17:41:12.937Z
-    updated_at: 2026-11-25T17:41:12.937Z
+    created_at: 2026-11-23T16:46:06.885Z
+    updated_at: 2026-11-23T16:46:06.885Z
     version: 1
-testing.testcoveragetarget.canvas-pointer-handling:
-  id: 6156d388-470a-40c5-b39f-c3cbad520ebb
-  path: testing.testcoveragetarget.canvas-pointer-handling
+testing.testcoveragetarget.reach-inspector-relationships:
+  id: 669075ab-6d4e-4738-9ac9-468a20645a65
+  path: testing.testcoveragetarget.reach-inspector-relationships
   spec_node_id: testing.testcoveragetarget
   type: testcoveragetarget
   layer_id: testing
-  name: Canvas Pointer Handling
-  description: "Playwright spec tests/graph-callbacks.spec.ts: GraphCanvas reports onBackgroundClick for a press and release on empty canvas within the drag threshold, never for a pan drag, and while pan/zoom is locked."
+  name: ReachInspector Relationships
+  description: Vitest unit test src/components/__tests__/ReachInspector.test.ts.
   attributes:
-    targetType: application-component
+    targetType: ui-component
     priority: medium
   source_reference:
-    provenance: manual
+    provenance: extracted
     locations:
-      - file: tests/graph-callbacks.spec.ts
-        symbol: GraphCanvas onBackgroundClick
+      - file: src/components/__tests__/ReachInspector.test.ts
   metadata:
-    created_at: 2026-12-04T17:51:02.390Z
-    updated_at: 2026-12-04T17:51:02.390Z
+    created_at: 2026-11-23T16:46:06.886Z
+    updated_at: 2026-11-23T16:46:06.886Z
     version: 1
-testing.testcoveragetarget.collapse-toggling:
-  id: 62433803-4b4b-41d1-996b-ac88812915d2
-  path: testing.testcoveragetarget.collapse-toggling
+testing.testcoveragetarget.responsive-shell:
+  id: 4bfc9d85-055c-44a8-805b-90f74206da43
+  path: testing.testcoveragetarget.responsive-shell
   spec_node_id: testing.testcoveragetarget
   type: testcoveragetarget
   layer_id: testing
-  name: Collapse Toggling
-  description: "Playwright spec tests/graph-callbacks.spec.ts: GraphCanvas reports a node's collapse toggle to onToggleCollapse(nodeId) from GraphCollapseControl (pointer and keyboard) and from Shift+Enter on a focused custom-rendered node."
+  name: Responsive Shell
+  description: Playwright spec tests/responsive-shell.spec.ts.
   attributes:
-    targetType: application-component
-    priority: medium
+    targetType: ui-component
+    priority: high
   source_reference:
-    provenance: manual
+    provenance: extracted
     locations:
-      - file: tests/graph-callbacks.spec.ts
-        symbol: GraphCanvas onToggleCollapse
+      - file: tests/responsive-shell.spec.ts
   metadata:
-    created_at: 2026-12-04T17:51:02.390Z
-    updated_at: 2026-12-04T17:51:02.390Z
+    created_at: 2026-11-23T16:46:06.885Z
+    updated_at: 2026-11-23T16:46:06.885Z
     version: 1
-testing.testcoveragetarget.compound-layout-algorithm:
-  id: 4bb88abc-4ee7-4e3b-8bc8-5ff7b86c214a
-  path: testing.testcoveragetarget.compound-layout-algorithm
+testing.testcoveragetarget.server-rendering:
+  id: 7ee13110-c132-4d79-9e67-73ad9f61dc41
+  path: testing.testcoveragetarget.server-rendering
   spec_node_id: testing.testcoveragetarget
   type: testcoveragetarget
   layer_id: testing
-  name: Compound Layout Algorithm
-  description: Vitest unit test src/utils/compoundLayout.test.ts.
+  name: Server Rendering
+  description: Vitest unit test src/components/__tests__/serverRender.test.ts.
   attributes:
     targetType: library
-  source_reference:
-    provenance: manual
-    locations:
-      - file: src/utils/compoundLayout.test.ts
-        symbol: compoundLayout
-  metadata:
-    created_at: 2026-12-04T17:44:22.687Z
-    updated_at: 2026-12-04T17:44:22.687Z
-    version: 1
-testing.testcoveragetarget.compound-layout-browser:
-  id: fad6513b-3453-476b-a7c2-b9f53e72fa97
-  path: testing.testcoveragetarget.compound-layout-browser
-  spec_node_id: testing.testcoveragetarget
-  type: testcoveragetarget
-  layer_id: testing
-  name: Compound Layout (Browser)
-  description: Playwright spec tests/compound-layout.spec.ts.
-  attributes:
-    targetType: ui-component
-  source_reference:
-    provenance: manual
-    locations:
-      - file: tests/compound-layout.spec.ts
-        symbol: "integration: compound layout"
-  metadata:
-    created_at: 2026-12-04T17:44:22.687Z
-    updated_at: 2026-12-04T17:44:22.687Z
-    version: 1
-testing.testcoveragetarget.graph-node-card-browser:
-  id: 51b7214d-b175-460f-8c65-6d94e5f2b3c6
-  path: testing.testcoveragetarget.graph-node-card-browser
-  spec_node_id: testing.testcoveragetarget
-  type: testcoveragetarget
-  layer_id: testing
-  name: Graph Node Card Browser
-  description: "DOM-geometry coverage of GraphNodeCard under layout=compound: wrapping, growth with text, no overlap, nothing clipped, keyboard selection."
-  attributes:
-    targetType: ui-component
-    priority: medium
+    priority: critical
   source_reference:
     provenance: extracted
     locations:
-      - file: tests/graph-node-card.spec.ts
-        symbol: "integration: GraphNodeCard"
+      - file: src/components/__tests__/serverRender.test.ts
   metadata:
-    created_at: 2026-12-04T18:15:58.051Z
-    updated_at: 2026-12-04T18:15:58.051Z
+    created_at: 2026-11-23T16:46:06.886Z
+    updated_at: 2026-11-23T16:46:06.886Z
     version: 1
-testing.testcoveragetarget.compound-graph-with-cards-and-wrapped-labels:
-  id: a936f624-024b-44ed-a5b9-f5032e6b3d35
-  path: testing.testcoveragetarget.compound-graph-with-cards-and-wrapped-labels
+testing.testcoveragetarget.shell-framework-components:
+  id: 3387c214-b53d-419f-929b-13c54e0206d8
+  path: testing.testcoveragetarget.shell-framework-components
   spec_node_id: testing.testcoveragetarget
   type: testcoveragetarget
   layer_id: testing
-  name: Compound Graph With Cards And Wrapped Labels
-  description: "DOM-geometry coverage of the 0.19.0 demo: four levels of compound nesting, titled cards and wrapped edge labels; no node, label or group overlap, and edges attached to their cards."
+  name: Shell Framework Components
+  description: Playwright spec tests/shell-framework.spec.ts.
   attributes:
     targetType: ui-component
-    priority: medium
+    priority: high
   source_reference:
     provenance: extracted
     locations:
-      - file: tests/compound-cards.spec.ts
-        symbol: "integration: compound graph with cards and wrapped labels"
+      - file: tests/shell-framework.spec.ts
   metadata:
-    created_at: 2026-12-04T18:31:19.432Z
-    updated_at: 2026-12-04T18:31:19.432Z
+    created_at: 2026-11-23T16:46:06.885Z
+    updated_at: 2026-11-23T16:46:06.885Z
     version: 1
 testing.testcoveragetarget.sidebar-passthrough-browser:
   id: 1acc16a0-4d58-4066-a7a8-803ea5c7b764
@@ -1764,214 +1905,81 @@ testing.testcoveragetarget.sidebar-passthrough-browser:
     created_at: 2026-12-04T21:38:32.782Z
     updated_at: 2026-12-04T21:38:32.782Z
     version: 1
-testing.testcoveragetarget.compound-group-keyboard-browser:
-  id: fdd22012-c90d-4fbe-91b0-c2d5a08224ea
-  path: testing.testcoveragetarget.compound-group-keyboard-browser
+testing.testcoveragetarget.static-site-link-variants:
+  id: 60c38d9b-2fec-41ca-960e-5fc59b60ed37
+  path: testing.testcoveragetarget.static-site-link-variants
   spec_node_id: testing.testcoveragetarget
   type: testcoveragetarget
   layer_id: testing
-  name: Compound Group Keyboard (Browser)
-  description: "DOM coverage of compound group label strips as keyboard targets (#489): role, accessible name, aria-pressed, Enter and Space, roving Tab stop, onGroupFocus, onGroupKeyDown with groupsRef.focusGroup, pan suppression for handled keys, and a 3:1 focus ring on both canvases."
+  name: Static-Site Link Variants
+  description: Playwright spec tests/static-links.spec.ts.
   attributes:
     targetType: ui-component
+    priority: high
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: tests/static-links.spec.ts
+  metadata:
+    created_at: 2026-11-23T16:46:06.885Z
+    updated_at: 2026-11-23T16:46:06.885Z
+    version: 1
+testing.testcoveragetarget.tooltip-placement:
+  id: 1a9b9c84-4823-4b02-b737-8a39f3e7afa3
+  path: testing.testcoveragetarget.tooltip-placement
+  spec_node_id: testing.testcoveragetarget
+  type: testcoveragetarget
+  layer_id: testing
+  name: Tooltip Placement
+  description: Vitest unit test src/components/tooltipPlacement.test.ts.
+  attributes:
+    targetType: application-component
     priority: medium
   source_reference:
     provenance: extracted
     locations:
-      - file: tests/compound-group-keyboard.spec.ts
-        symbol: "integration: compound group keyboard (#489)"
+      - file: src/components/tooltipPlacement.test.ts
   metadata:
-    created_at: 2026-12-05T14:06:15.128Z
-    updated_at: 2026-12-05T14:06:15.128Z
+    created_at: 2026-11-23T16:46:06.886Z
+    updated_at: 2026-11-23T16:46:06.886Z
     version: 1
-testing.testcoveragetarget.centered-branch-map-layout-tests:
-  id: 4a33b8f8-cf88-49ac-a2ac-a5db815a9bd5
-  path: testing.testcoveragetarget.centered-branch-map-layout-tests
+testing.testcoveragetarget.trace-adapters:
+  id: 27bd0e46-1ca9-449b-a662-c3a11dd2994a
+  path: testing.testcoveragetarget.trace-adapters
   spec_node_id: testing.testcoveragetarget
   type: testcoveragetarget
   layer_id: testing
-  name: Centered Branch Map Layout Tests
-  description: "Vitest tests src/utils/__tests__/branchMapCentered.test.ts on Heimdall's own project (src/test-pages/fixtures/branchMapCenteredSample.ts, 25 workstreams, 49 tasks): rows, columns, sides, widths, overlap, determinism under shuffled input, fold, issues and that the columns layout ignores the centered fields."
+  name: Trace Adapters
+  description: Playwright spec tests/trace-adapters.spec.ts.
   attributes:
-    targetType: library
+    targetType: application-component
     priority: high
   source_reference:
-    provenance: manual
+    provenance: extracted
     locations:
-      - file: src/utils/__tests__/branchMapCentered.test.ts
+      - file: tests/trace-adapters.spec.ts
   metadata:
-    created_at: 2026-12-09T17:41:51.344Z
-    updated_at: 2026-12-09T17:41:51.344Z
+    created_at: 2026-11-23T16:46:06.885Z
+    updated_at: 2026-11-23T16:46:06.885Z
     version: 1
-testing.testcoveragetarget.centered-branch-map-fold-tests:
-  id: b58d1838-f114-4dc7-8101-5872c6042fc9
-  path: testing.testcoveragetarget.centered-branch-map-fold-tests
+testing.testcoveragetarget.trace-viewer:
+  id: 217bfa6e-896e-4465-8836-992b438d2ab0
+  path: testing.testcoveragetarget.trace-viewer
   spec_node_id: testing.testcoveragetarget
   type: testcoveragetarget
   layer_id: testing
-  name: Centered Branch Map Fold Tests
-  description: "Vitest tests src/utils/__tests__/branchMapCenteredFold.test.ts: station choice, summary counts and label on Heimdall's sample (matching the prototype), nothing to fold, a caller's own fold kept, lane hiding and redrawing, determinism under shuffled input."
-  attributes:
-    targetType: library
-    priority: high
-  source_reference:
-    provenance: manual
-    locations:
-      - file: src/utils/__tests__/branchMapCenteredFold.test.ts
-  metadata:
-    created_at: 2026-12-09T21:15:25.266Z
-    updated_at: 2026-12-09T21:15:25.266Z
-    version: 1
-testing.testcoveragetarget.centered-branch-map-routing-tests:
-  id: 3b7f2f1d-5a17-4555-96be-85b42237de3d
-  path: testing.testcoveragetarget.centered-branch-map-routing-tests
-  spec_node_id: testing.testcoveragetarget
-  type: testcoveragetarget
-  layer_id: testing
-  name: Centered Branch Map Routing Tests
-  description: "Vitest tests src/utils/__tests__/branchMapCenteredRoute.test.ts: trunk, plate forks and joins (halves, stagger, order, sides), forks from Now, runs, ends, crossing Now, lanes on lanes, waits, and Heimdall's own project (folded and unfolded), including that a serialized layout routes the same and shuffled input gives the same scene."
-  attributes:
-    targetType: library
-    priority: high
-  source_reference:
-    provenance: manual
-    locations:
-      - file: src/utils/__tests__/branchMapCenteredRoute.test.ts
-  metadata:
-    created_at: 2026-12-09T21:18:53.292Z
-    updated_at: 2026-12-09T21:18:53.292Z
-    version: 1
-testing.testcoveragetarget.centered-branch-map-view-tests:
-  id: 307628a6-fe3d-4402-9ddb-b587f819daf8
-  path: testing.testcoveragetarget.centered-branch-map-view-tests
-  spec_node_id: testing.testcoveragetarget
-  type: testcoveragetarget
-  layer_id: testing
-  name: Centered Branch Map View Tests
-  description: "Playwright spec tests/branch-map-centered.spec.ts on ?example=branch-map-centered: folded, all-history, sub-workstream, weighted (width=tasks), dense-period (data=dense) and House-snapshot (data=house, through the House adapter) baselines in light and dark, plus selection, keyboard, fold control and fit to width."
-  attributes:
-    targetType: library
-    priority: high
-  source_reference:
-    provenance: manual
-    locations:
-      - file: tests/branch-map-centered.spec.ts
-  metadata:
-    created_at: 2026-12-10T02:02:21.317Z
-    updated_at: 2026-12-10T02:02:21.317Z
-    version: 1
-testing.testcoveragetarget.centered-branch-map-line-weight-tests:
-  id: a779c802-2d3f-4939-a554-4fae7b68bb46
-  path: testing.testcoveragetarget.centered-branch-map-line-weight-tests
-  spec_node_id: testing.testcoveragetarget
-  type: testcoveragetarget
-  layer_id: testing
-  name: Centered Branch Map Line Weight Tests
-  description: "Vitest tests src/utils/__tests__/branchMapCenteredWeights.test.ts: the scale, weights off as before, tasks carried, uniform lanes, steps at a later head and at a rejoining sub-workstream, trunk steps and open lanes, the fold plate's tasks, planned trunk pieces, and the issue's worked example on Heimdall's sample (maxWeight 37; the orthogonal lane 2, 3, 5)."
-  attributes:
-    targetType: library
-    priority: high
-  source_reference:
-    provenance: manual
-    locations:
-      - file: src/utils/__tests__/branchMapCenteredWeights.test.ts
-  metadata:
-    created_at: 2026-12-10T13:22:15.730Z
-    updated_at: 2026-12-10T13:22:15.730Z
-    version: 1
-testing.testcoveragetarget.house-to-centered-branch-map-tests:
-  id: c7672ae1-f919-4741-9dc0-293eaab5314c
-  path: testing.testcoveragetarget.house-to-centered-branch-map-tests
-  spec_node_id: testing.testcoveragetarget
-  type: testcoveragetarget
-  layer_id: testing
-  name: House To Centered Branch Map Tests
-  description: "Vitest tests src/test-pages/branchMap/houseCenteredAdapter.test.ts: one project's stations and lines, ordering by what a station follows, heads and open tasks with the next one marked, forks from Now and from the opening station, a sub-workstream's fork and rejoin, a layout with no issues, the fold taken from the fold pass, determinism, an unknown project, and the House snapshot's Heimdall project."
-  attributes:
-    targetType: library
-    priority: medium
-  source_reference:
-    provenance: manual
-    locations:
-      - file: src/test-pages/branchMap/houseCenteredAdapter.test.ts
-        symbol: houseToCenteredBranchMap
-  metadata:
-    created_at: 2026-12-10T13:55:48.804Z
-    updated_at: 2026-12-10T13:55:48.804Z
-    version: 1
-testing.testcoveragetarget.centered-branch-map-dropped-work-tests:
-  id: c38674f8-2d5b-45b5-bc55-8d865c5d13bd
-  path: testing.testcoveragetarget.centered-branch-map-dropped-work-tests
-  spec_node_id: testing.testcoveragetarget
-  type: testcoveragetarget
-  layer_id: testing
-  name: Centered Branch Map Dropped Work Tests
-  description: "Vitest tests src/utils/__tests__/branchMapCenteredDropped.test.ts: the count, what is left out and how references to it are cleaned up, the layout and weights of what remains; and branchMapCenteredRank.test.ts: station rank above and below Now, dependency winning over rank. The Playwright spec adds the control (hide, show, beside the fold's, absent with no dropped work)."
-  attributes:
-    targetType: library
-    priority: high
-  source_reference:
-    provenance: manual
-    locations:
-      - file: src/utils/__tests__/branchMapCenteredDropped.test.ts
-  metadata:
-    created_at: 2026-12-11T16:33:32.561Z
-    updated_at: 2026-12-11T16:33:32.561Z
-    version: 1
-testing.testcoveragetarget.app-title-mark:
-  id: e86ed976-e803-42a1-8eaf-3c400b7d05ee
-  path: testing.testcoveragetarget.app-title-mark
-  spec_node_id: testing.testcoveragetarget
-  type: testcoveragetarget
-  layer_id: testing
-  name: App Title Mark
-  description: "Playwright spec tests/app-title-mark.spec.ts: AppTitle's mark prop replaces the amber mark and fits the 28 px slot, and ShellLayout's canvas is the containing block for absolutely positioned page content. Server rendering of the mark is covered in src/components/__tests__/serverRender.test.ts."
+  name: TraceViewer
+  description: Playwright spec tests/trace-viewer.spec.ts.
   attributes:
     targetType: ui-component
+    priority: high
   source_reference:
-    provenance: manual
+    provenance: extracted
     locations:
-      - file: tests/app-title-mark.spec.ts
+      - file: tests/trace-viewer.spec.ts
   metadata:
-    created_at: 2026-12-12T02:27:10.071Z
-    updated_at: 2026-12-12T02:27:10.071Z
-    version: 1
-testing.testcoveragetarget.orthogonal-layout-class-and-fit-extents:
-  id: d8383fc0-6e21-463c-8c5b-64880b7fb39f
-  path: testing.testcoveragetarget.orthogonal-layout-class-and-fit-extents
-  spec_node_id: testing.testcoveragetarget
-  type: testcoveragetarget
-  layer_id: testing
-  name: OrthogonalLayout Class and Fit Extents
-  description: "Vitest unit test src/utils/__tests__/orthogonalLayoutClass.test.ts: the class and its wrapper, subclass overrides, viewWrap, extendBoundingBoxByPoints."
-  attributes:
-    targetType: library
-  source_reference:
-    provenance: manual
-    locations:
-      - file: src/utils/__tests__/orthogonalLayoutClass.test.ts
-  metadata:
-    created_at: 2026-12-13T03:25:00.040Z
-    updated_at: 2026-12-13T03:25:00.040Z
-    version: 1
-testing.testcoveragetarget.graph-canvas-layout-engine-and-edge-reveal:
-  id: d10fd26b-d8cb-4fd3-bca1-10fb9f7147a8
-  path: testing.testcoveragetarget.graph-canvas-layout-engine-and-edge-reveal
-  spec_node_id: testing.testcoveragetarget
-  type: testcoveragetarget
-  layer_id: testing
-  name: Graph Canvas Layout Engine and Edge Reveal
-  description: Unit and Playwright coverage of the layoutEngine, revealEdges and labelOnlyInFocus props and pageRouteReveal.
-  attributes:
-    targetType: ui-component
-  source_reference:
-    provenance: manual
-    locations:
-      - file: tests/layout-engine.spec.ts
-      - file: src/utils/__tests__/edgeReveal.test.ts
-  metadata:
-    created_at: 2026-12-13T03:44:51.174Z
-    updated_at: 2026-12-13T03:44:51.174Z
+    created_at: 2026-11-23T16:46:06.885Z
+    updated_at: 2026-11-23T16:46:06.885Z
     version: 1
 testing.testcoveragetarget.ux-navigation-acceptance-on-the-orthogonal-engine:
   id: e1183a06-398b-476e-9d4b-78ebaaf6f67e
@@ -1991,68 +1999,60 @@ testing.testcoveragetarget.ux-navigation-acceptance-on-the-orthogonal-engine:
     created_at: 2026-12-13T03:44:51.174Z
     updated_at: 2026-12-13T03:44:51.174Z
     version: 1
-testing.testcoveragetarget.orthogonal-channel-router:
-  id: d3f0684c-ea58-4bb7-b15d-582bb0cdb50a
-  path: testing.testcoveragetarget.orthogonal-channel-router
+testing.testcoveragetarget.version-timeline:
+  id: aacad013-3c10-432a-abfd-d3296028f9be
+  path: testing.testcoveragetarget.version-timeline
   spec_node_id: testing.testcoveragetarget
   type: testcoveragetarget
   layer_id: testing
-  name: Orthogonal Channel Router
-  description: "Vitest unit test src/utils/__tests__/orthogonalChannelRouter.test.ts: routeChannels on its own."
+  name: VersionTimeline
+  description: Playwright spec tests/version-timeline.spec.ts.
   attributes:
-    targetType: application-component
-    priority: high
-  source_reference:
-    provenance: manual
-    locations:
-      - file: src/utils/__tests__/orthogonalChannelRouter.test.ts
-  metadata:
-    created_at: 2026-12-13T16:56:26.337Z
-    updated_at: 2026-12-13T16:56:26.337Z
-    version: 1
-testing.testcoveragetarget.orthogonal-port-plan:
-  id: 12b5da8b-55d6-44a9-a776-68bd206b01fc
-  path: testing.testcoveragetarget.orthogonal-port-plan
-  spec_node_id: testing.testcoveragetarget
-  type: testcoveragetarget
-  layer_id: testing
-  name: Orthogonal Port Plan
-  description: "Vitest unit test src/utils/__tests__/orthogonalPorts.test.ts (#587): planPorts() on hand-built grids (describe 'planPorts (#587) sides': rule B's sides with an edge's L picked by crossings, Us over or under a row, detours through gaps, tree edges, null ends; 'buses': a bus only where a node cannot hold its ends, or on the sides holding ends the router could not reach (busEnds), none with buses: false; 'order and spacing': 16 px round the middle, 8 px when 16 does not fit, order by turn, the outermost unit round the corner, determinism; 'invariants' on random graphs), and orthogonalLayout routing every lattice edge from its planned ports with no two ends of different buses closer than 8 px."
-  attributes:
-    targetType: application-component
-    priority: high
+    targetType: ui-component
+    priority: medium
   source_reference:
     provenance: extracted
     locations:
-      - file: src/utils/__tests__/orthogonalPorts.test.ts
-  accepted_gaps:
-    - direction: outgoing
-      predicate: covers
-      other_spec_node_id: ux.librarycomponent
-      reason: orthogonalPorts.test.ts unit-tests planPorts(), a pure step on hand-built grids, and orthogonalLayout's routes from its ports; it renders no component. GraphCanvas's drawing of the result is covered through the Orthogonal Layout Algorithm and Routers and Orthogonal Layout (Browser) targets.
-      decided_by: agent
-      decided_at: 2026-12-14T21:28:53.025Z
-      changeset: changeset-1797278705801-iseaovx9m
+      - file: tests/version-timeline.spec.ts
   metadata:
-    created_at: 2026-12-13T14:05:17.919Z
-    updated_at: 2026-12-14T20:05:55.044Z
+    created_at: 2026-11-23T16:46:06.885Z
+    updated_at: 2026-11-23T16:46:06.885Z
     version: 1
-testing.testcoveragetarget.phone-width:
-  id: 0b24ea57-174a-42da-8b98-05bb88c55a08
-  path: testing.testcoveragetarget.phone-width
+testing.testcoveragetarget.workspace-switcher-dialog:
+  id: 8cbce580-9d33-4f9d-bcbe-88261817ae0e
+  path: testing.testcoveragetarget.workspace-switcher-dialog
   spec_node_id: testing.testcoveragetarget
   type: testcoveragetarget
   layer_id: testing
-  name: Phone Width
-  description: "Playwright spec tests/phone-width.spec.ts: text fields are at least 16px on touch screens and keep their sizes with a mouse, and every Statusbar slot stays on screen at 375px (#645)."
+  name: WorkspaceSwitcherDialog
+  description: Playwright spec tests/workspace-switcher-dialog.spec.ts.
   attributes:
     targetType: ui-component
-    priority: high
+    priority: low
   source_reference:
-    provenance: manual
+    provenance: extracted
     locations:
-      - file: tests/phone-width.spec.ts
+      - file: tests/workspace-switcher-dialog.spec.ts
   metadata:
-    created_at: 2026-12-16T23:24:58.798Z
-    updated_at: 2026-12-16T23:24:58.798Z
+    created_at: 2026-11-23T16:46:06.885Z
+    updated_at: 2026-11-23T16:46:06.885Z
+    version: 1
+testing.testcoveragetarget.yield-to-paint:
+  id: 394df6e5-79f4-4ae2-a91d-ce661880937e
+  path: testing.testcoveragetarget.yield-to-paint
+  spec_node_id: testing.testcoveragetarget
+  type: testcoveragetarget
+  layer_id: testing
+  name: Yield to Paint
+  description: Vitest unit test src/utils/__tests__/yieldToPaint.test.ts.
+  attributes:
+    targetType: application-component
+    priority: low
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: src/utils/__tests__/yieldToPaint.test.ts
+  metadata:
+    created_at: 2026-11-23T16:46:06.887Z
+    updated_at: 2026-11-23T16:46:06.887Z
     version: 1

@@ -1,79 +1,3 @@
-application.applicationevent.node-drag-end-event:
-  id: 50695269-f2f4-4525-81f6-1ef5cc8c2b4e
-  path: application.applicationevent.node-drag-end-event
-  spec_node_id: application.applicationevent
-  type: applicationevent
-  layer_id: application
-  name: Node Drag End Event
-  description: onNodeDragEnd callback fired once a node drag ends past DRAG_THRESHOLD, carrying the node's id and new position — a UI-domain event, not a system/integration one.
-  attributes:
-    eventType: domain
-  source_reference:
-    provenance: extracted
-    locations:
-      - file: src/components/GraphCanvas.tsx
-        symbol: onNodeDragEnd
-  metadata:
-    created_at: 2026-09-18T14:35:20.468Z
-    updated_at: 2026-09-18T14:35:20.468Z
-    version: 1
-application.applicationevent.node-hover-change-event:
-  id: b031e6d1-85ce-4b19-85a5-6a9e7166e385
-  path: application.applicationevent.node-hover-change-event
-  spec_node_id: application.applicationevent
-  type: applicationevent
-  layer_id: application
-  name: Node Hover Change Event
-  description: onNodeHover callback fired with a node's id on pointer-enter and undefined on pointer-leave, mirrored in GraphCanvasContext.hoveredNodeId; drives structural/navigation edge visibility.
-  attributes:
-    eventType: domain
-  source_reference:
-    provenance: extracted
-    locations:
-      - file: src/components/GraphCanvas.tsx
-        symbol: onNodeHover
-  metadata:
-    created_at: 2026-09-18T14:35:20.804Z
-    updated_at: 2026-09-18T14:35:20.804Z
-    version: 1
-application.applicationevent.edge-select-event:
-  id: 0e31ee56-5f99-4e7d-9319-8aed9e6ff83a
-  path: application.applicationevent.edge-select-event
-  spec_node_id: application.applicationevent
-  type: applicationevent
-  layer_id: application
-  name: Edge Select Event
-  description: "onEdgeSelect(edgeId): fired when an edge is clicked or activated by keyboard; drives the selected-edge highlight and GraphEdgeInspector."
-  attributes:
-    eventType: domain
-  source_reference:
-    provenance: extracted
-    locations:
-      - file: src/components/GraphCanvas.tsx
-        symbol: onEdgeSelect
-  metadata:
-    created_at: 2026-11-24T19:01:20.528Z
-    updated_at: 2026-11-24T19:01:20.528Z
-    version: 1
-application.applicationevent.edge-hover-change-event:
-  id: 1db57eac-d691-45fc-9db5-a37bf0056046
-  path: application.applicationevent.edge-hover-change-event
-  spec_node_id: application.applicationevent
-  type: applicationevent
-  layer_id: application
-  name: Edge Hover Change Event
-  description: "onEdgeHover(edgeId | undefined): pointer enters or leaves an edge's hit path; drives edge tooltips."
-  attributes:
-    eventType: domain
-  source_reference:
-    provenance: extracted
-    locations:
-      - file: src/components/GraphCanvas.tsx
-        symbol: onEdgeHover
-  metadata:
-    created_at: 2026-11-24T19:01:20.528Z
-    updated_at: 2026-11-24T19:01:20.528Z
-    version: 1
 application.applicationevent.background-click-event:
   id: dd3bd1d3-f6ec-4608-b7b0-bd7df45dd526
   path: application.applicationevent.background-click-event
@@ -112,6 +36,44 @@ application.applicationevent.collapse-toggle-event:
     created_at: 2026-11-24T19:01:20.528Z
     updated_at: 2026-11-24T19:01:20.528Z
     version: 1
+application.applicationevent.edge-hover-change-event:
+  id: 1db57eac-d691-45fc-9db5-a37bf0056046
+  path: application.applicationevent.edge-hover-change-event
+  spec_node_id: application.applicationevent
+  type: applicationevent
+  layer_id: application
+  name: Edge Hover Change Event
+  description: "onEdgeHover(edgeId | undefined): pointer enters or leaves an edge's hit path; drives edge tooltips."
+  attributes:
+    eventType: domain
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: src/components/GraphCanvas.tsx
+        symbol: onEdgeHover
+  metadata:
+    created_at: 2026-11-24T19:01:20.528Z
+    updated_at: 2026-11-24T19:01:20.528Z
+    version: 1
+application.applicationevent.edge-select-event:
+  id: 0e31ee56-5f99-4e7d-9319-8aed9e6ff83a
+  path: application.applicationevent.edge-select-event
+  spec_node_id: application.applicationevent
+  type: applicationevent
+  layer_id: application
+  name: Edge Select Event
+  description: "onEdgeSelect(edgeId): fired when an edge is clicked or activated by keyboard; drives the selected-edge highlight and GraphEdgeInspector."
+  attributes:
+    eventType: domain
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: src/components/GraphCanvas.tsx
+        symbol: onEdgeSelect
+  metadata:
+    created_at: 2026-11-24T19:01:20.528Z
+    updated_at: 2026-11-24T19:01:20.528Z
+    version: 1
 application.applicationevent.layout-state-change-event:
   id: 83729b23-c97c-4dc5-b8e1-4845b2b6dfb8
   path: application.applicationevent.layout-state-change-event
@@ -130,6 +92,44 @@ application.applicationevent.layout-state-change-event:
   metadata:
     created_at: 2026-11-24T19:01:20.528Z
     updated_at: 2026-11-24T19:01:20.528Z
+    version: 1
+application.applicationevent.node-drag-end-event:
+  id: 50695269-f2f4-4525-81f6-1ef5cc8c2b4e
+  path: application.applicationevent.node-drag-end-event
+  spec_node_id: application.applicationevent
+  type: applicationevent
+  layer_id: application
+  name: Node Drag End Event
+  description: onNodeDragEnd callback fired once a node drag ends past DRAG_THRESHOLD, carrying the node's id and new position — a UI-domain event, not a system/integration one.
+  attributes:
+    eventType: domain
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: src/components/GraphCanvas.tsx
+        symbol: onNodeDragEnd
+  metadata:
+    created_at: 2026-09-18T14:35:20.468Z
+    updated_at: 2026-09-18T14:35:20.468Z
+    version: 1
+application.applicationevent.node-hover-change-event:
+  id: b031e6d1-85ce-4b19-85a5-6a9e7166e385
+  path: application.applicationevent.node-hover-change-event
+  spec_node_id: application.applicationevent
+  type: applicationevent
+  layer_id: application
+  name: Node Hover Change Event
+  description: onNodeHover callback fired with a node's id on pointer-enter and undefined on pointer-leave, mirrored in GraphCanvasContext.hoveredNodeId; drives structural/navigation edge visibility.
+  attributes:
+    eventType: domain
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: src/components/GraphCanvas.tsx
+        symbol: onNodeHover
+  metadata:
+    created_at: 2026-09-18T14:35:20.804Z
+    updated_at: 2026-09-18T14:35:20.804Z
     version: 1
 application.applicationevent.viewport-dwell-event:
   id: 2db69550-1fb7-4be1-8aea-ac9e0f4e6ec1
