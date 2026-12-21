@@ -12,6 +12,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Fixed
 
+- **The orthogonal layout returns an empty route for an edge it drops (#570).** A self-loop, or an edge with an unknown end, came back as the route `[{x:0,y:0},{x:0,y:0}]`, and `GraphCanvas` wrapped it into a path at the canvas origin. Its route is now `[]` (still counted in `stats.droppedEdges`), and `polylineToRoutedEdge` makes no path for a route with fewer than two points or no length. A self-loop is omitted rather than drawn as a loop: a loop needs a port and a lane the router never planned. `GraphCanvas` draws such an edge as every other layout draws it.
+
+- **A hub bus's leads keep the router's clearance from other nodes (#589).** The lattice routes every line at least `clearance` (10 px) from a node it does not end on; drawing a hub bus as side-by-side leads (#546) then moved lines up to 9 px toward a node, inside that clearance, and only kept them out of the node's box. A bus whose leads would come within the clearance of a node is now drawn as its trunk. On #589's seeded 25-node graph (as drawn before #621) a lead ran 9 px from a node; no drawing in the visual suite changes.
+
 - **`ShellLayout`'s `sidebar` and `appTitle` need no required props when hidden (#608, #609).** `sidebar={{ hide: true }}` no longer needs `sections: []`, and `appTitle={{ hide: true }}` no longer needs a `title` that is never shown. `sidebar` also accepts `false`, and left out means no sidebar, as before. A slot that is not hidden still needs its required props.
 
 ## [0.25.0]
