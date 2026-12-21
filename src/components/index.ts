@@ -57,7 +57,7 @@ export { ConfirmDialog, type ConfirmDialogProps, type ConfirmDialogVariant } fro
 
 export { Toast, type ToastProps, type ToastVariant, type ToastAction } from './Toast'
 
-export { CommandPalette, type Command, type CommandPaletteProps } from './CommandPalette'
+export { CommandPalette, defaultCommandFilter, type Command, type CommandFilter, type CommandPaletteProps } from './CommandPalette'
 
 export { Panel, type PanelProps } from './Panel'
 

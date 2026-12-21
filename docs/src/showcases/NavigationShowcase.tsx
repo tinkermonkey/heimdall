@@ -1,5 +1,5 @@
-import { useState } from 'react'
-import { NavItem, Sidebar, Topbar, TabBar, Icon, Chip } from '@tinkermonkey/heimdall-ui'
+import { useRef, useState } from 'react'
+import { NavItem, Sidebar, Topbar, TabBar, Icon, Chip, Button } from '@tinkermonkey/heimdall-ui'
 import { PageHeader, ShowcaseSection, DemoRow, PropsTable, PropRow } from '../components/ShowcaseSection'
 
 const border = 'rgb(var(--canvas-border, 229 231 235))'
@@ -155,6 +155,9 @@ export function SidebarShowcase() {
 }
 
 export function TopbarShowcase() {
+  const [search, setSearch] = useState('')
+  const [submitted, setSubmitted] = useState<string | null>(null)
+  const searchRef = useRef<HTMLInputElement>(null)
   return (
     <div>
       <PageHeader name="Topbar" description="Bar above the canvas with breadcrumb navigation and an optional search input." />
@@ -189,6 +192,24 @@ export function TopbarShowcase() {
           />
         </div>
       </ShowcaseSection>
+      <ShowcaseSection label="Controlled search: clear, submit, focus">
+        <div style={{ border: `1px solid ${border}`, borderRadius: 8, overflow: 'hidden' }}>
+          <Topbar
+            breadcrumbs={[{ label: 'Individuals' }]}
+            searchPlaceholder="Filter individuals…"
+            searchValue={search}
+            onSearch={setSearch}
+            onSearchSubmit={setSubmitted}
+            searchRef={searchRef}
+          >
+            <Button variant="ghost" size="sm" onClick={() => setSearch('')}>Clear</Button>
+            <Button variant="ghost" size="sm" onClick={() => searchRef.current?.focus()}>Focus</Button>
+          </Topbar>
+        </div>
+        <div style={{ marginTop: 10, fontSize: 12 }}>
+          Submitted with Enter: {submitted ?? 'nothing yet'}
+        </div>
+      </ShowcaseSection>
       <ShowcaseSection label="With children (custom actions)">
         <div style={{ border: `1px solid ${border}`, borderRadius: 8, overflow: 'hidden' }}>
           <Topbar breadcrumbs={[{ label: 'Pipelines' }]}>
@@ -200,7 +221,12 @@ export function TopbarShowcase() {
         <PropsTable>
           <PropRow name="breadcrumbs" type="BreadcrumbItem[]" description="Breadcrumb items. href renders an anchor; onClick renders a button; neither renders a static span." />
           <PropRow name="searchPlaceholder" type="string" def="'Search…'" description="Placeholder text for the search input" />
-          <PropRow name="onSearch" type="(query: string) => void" description="Passing this prop renders the search input" />
+          <PropRow name="onSearch" type="(query: string) => void" description="Called on every change of the search input. The input is drawn when this, onSearchSubmit, searchValue or defaultSearchValue is given" />
+          <PropRow name="searchValue" type="string" description="Controls the search text; clear it with searchValue=''" />
+          <PropRow name="defaultSearchValue" type="string" description="Starting text when uncontrolled" />
+          <PropRow name="onSearchSubmit" type="(query: string) => void" description="Called on Enter in the search input" />
+          <PropRow name="searchRef" type="Ref<HTMLInputElement>" description="The search input, to focus it from a shortcut" />
+          <PropRow name="searchInputProps" type="InputHTMLAttributes" description="Other attributes for the search input (data-testid, name, aria-*, className, onKeyDown)" />
           <PropRow name="children" type="ReactNode" description="Custom actions rendered in the right slot" />
         </PropsTable>
       </ShowcaseSection>

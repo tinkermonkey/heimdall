@@ -44,7 +44,13 @@ const DEFAULT_PADDING = 6
 export function packClusters(tree: ClusterTreeNode, options: PackOptions): Map<string, PackedCircle> {
   const { radiusOf, padding = DEFAULT_PADDING } = options
 
-  const layout = d3pack<ClusterTreeNode>().radius((node: HierarchyCircularNode<ClusterTreeNode>) => (node.children ? 0 : radiusOf(node.data.id)))
+  // A radius that isn't a finite, non-negative number packs as 0: one NaN radius would make every
+  // circle NaN.
+  const leafRadius = (id: string): number => {
+    const r = radiusOf(id)
+    return Number.isFinite(r) && r > 0 ? r : 0
+  }
+  const layout = d3pack<ClusterTreeNode>().radius((node: HierarchyCircularNode<ClusterTreeNode>) => (node.children ? 0 : leafRadius(node.data.id)))
   if (typeof padding === 'function') {
     layout.padding((node: HierarchyCircularNode<ClusterTreeNode>) => padding(node.depth))
   } else {

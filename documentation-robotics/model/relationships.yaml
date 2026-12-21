@@ -1364,6 +1364,11 @@
   predicate: realizes
   layer: application
   category: structural
+- source: application.applicationfunction.finite-position-repair
+  target: application.applicationservice.graph-layout-engine-service
+  predicate: realizes
+  layer: application
+  category: structural
 - source: application.applicationfunction.fixed-clock-date-formatting
   target: application.applicationservice.planning-components
   predicate: realizes
@@ -5683,6 +5688,18 @@
   layer: testing
   targetLayer: application
   category: structural
+- source: testing.testcasesketch.clustered-force-layout-keeps-a-400-leaf-star-finite
+  target: application.applicationfunction.clustered-force-layout-algorithm
+  predicate: tests
+  layer: testing
+  targetLayer: application
+  category: structural
+- source: testing.testcasesketch.clustered-force-layout-keeps-a-pinned-node-with-its-cluster-and-holds-every-pin
+  target: application.applicationfunction.clustered-force-layout-algorithm
+  predicate: tests
+  layer: testing
+  targetLayer: application
+  category: structural
 - source: testing.testcasesketch.clustered-view-bubble-packing-integration
   target: application.applicationfunction.clustered-force-layout-algorithm
   predicate: tests
@@ -5700,6 +5717,102 @@
   predicate: tests
   layer: testing
   targetLayer: product
+  category: structural
+- source: testing.testcasesketch.command-palette-filter-a-filter-function-decides-per-command
+  target: ux.librarycomponent.command-palette
+  predicate: tests
+  layer: testing
+  targetLayer: ux
+  category: structural
+- source: testing.testcasesketch.command-palette-filter-a-list-that-shrinks-under-the-selection-keeps-one-row-selected-and-enter-f30cd32f
+  target: ux.librarycomponent.command-palette
+  predicate: tests
+  layer: testing
+  targetLayer: ux
+  category: structural
+- source: testing.testcasesketch.command-palette-filter-filter-false-lists-every-command-as-given-whatever-is-typed
+  target: ux.librarycomponent.command-palette
+  predicate: tests
+  layer: testing
+  targetLayer: ux
+  category: structural
+- source: testing.testcasesketch.command-palette-filter-the-built-in-filter-reads-string-labels-descriptions-and-search-text-not-884d1e8d
+  target: ux.librarycomponent.command-palette
+  predicate: tests
+  layer: testing
+  targetLayer: ux
+  category: structural
+- source: testing.testcasesketch.command-palette-items-and-attributes-draws-a-node-label-and-description-as-given
+  target: ux.librarycomponent.command-palette
+  predicate: tests
+  layer: testing
+  targetLayer: ux
+  category: structural
+- source: testing.testcasesketch.command-palette-items-and-attributes-draws-nothing-while-closed-whatever-the-query
+  target: ux.librarycomponent.command-palette
+  predicate: tests
+  layer: testing
+  targetLayer: ux
+  category: structural
+- source: testing.testcasesketch.command-palette-items-and-attributes-forwards-class-name-and-attributes-to-the-dialog-which-keeps-e590cc1f
+  target: ux.librarycomponent.command-palette
+  predicate: tests
+  layer: testing
+  targetLayer: ux
+  category: structural
+- source: testing.testcasesketch.command-palette-items-and-attributes-names-the-dialog-by-its-title-unless-the-app-gives-aria-label
+  target: ux.librarycomponent.command-palette
+  predicate: tests
+  layer: testing
+  targetLayer: ux
+  category: structural
+- source: testing.testcasesketch.command-palette-items-and-attributes-puts-test-ids-on-the-dialog-the-input-each-item-and-the-empty-f16ec9e8
+  target: ux.librarycomponent.command-palette
+  predicate: tests
+  layer: testing
+  targetLayer: ux
+  category: structural
+- source: testing.testcasesketch.command-palette-query-keeps-its-own-text-when-uncontrolled-and-reports-each-change
+  target: ux.librarycomponent.command-palette
+  predicate: tests
+  layer: testing
+  targetLayer: ux
+  category: structural
+- source: testing.testcasesketch.command-palette-query-leaves-a-controlled-query-to-the-app-when-it-closes-or-a-command-is-chosen
+  target: ux.librarycomponent.command-palette
+  predicate: tests
+  layer: testing
+  targetLayer: ux
+  category: structural
+- source: testing.testcasesketch.command-palette-query-moves-the-selection-back-to-the-first-match-when-the-app-sets-a-new-query
+  target: ux.librarycomponent.command-palette
+  predicate: tests
+  layer: testing
+  targetLayer: ux
+  category: structural
+- source: testing.testcasesketch.command-palette-query-returns-an-uncontrolled-query-to-default-query-when-it-closes-and-when-a-9fda132a
+  target: ux.librarycomponent.command-palette
+  predicate: tests
+  layer: testing
+  targetLayer: ux
+  category: structural
+- source: testing.testcasesketch.command-palette-query-shows-the-query-it-is-given-when-controlled-and-does-not-store-what-is-typed
+  target: ux.librarycomponent.command-palette
+  predicate: tests
+  layer: testing
+  targetLayer: ux
+  category: structural
+- source: testing.testcasesketch.command-palette-query-starts-with-default-query-and-filters-by-it
+  target: ux.librarycomponent.command-palette
+  predicate: tests
+  layer: testing
+  targetLayer: ux
+  category: structural
+- source: testing.testcasesketch.command-palette-query-takes-the-current-default-query-when-it-opens-not-the-one-it-was-mounted-with
+  target: ux.librarycomponent.command-palette
+  predicate: tests
+  layer: testing
+  targetLayer: ux
   category: structural
 - source: testing.testcasesketch.compound-with-very-many-layers-or-very-wide-layers-lays-out-one-wide-layer-no-spread-into-math-max
   target: motivation.requirement.layout-traversals-do-not-recurse-on-graph-depth
@@ -5844,6 +5957,18 @@
   predicate: tests
   layer: testing
   targetLayer: application
+  category: structural
+- source: testing.testcasesketch.controlled-search-command-palette-opens-with-a-query-reports-keystrokes-and-shows-highlighted-6329d758
+  target: ux.librarycomponent.command-palette
+  predicate: tests
+  layer: testing
+  targetLayer: ux
+  category: structural
+- source: testing.testcasesketch.controlled-search-topbar-search-is-cleared-submitted-and-focused-by-the-page
+  target: ux.librarycomponent.topbar
+  predicate: tests
+  layer: testing
+  targetLayer: ux
   category: structural
 - source: testing.testcasesketch.create-projector-farther-points-have-larger-depth-and-smaller-scale-perspective-divide
   target: application.applicationfunction.layer-stack-3d-projection
@@ -6223,11 +6348,41 @@
   layer: testing
   targetLayer: application
   category: structural
+- source: testing.testcasesketch.force-layout-keeps-a-400-leaf-star-finite-and-compact
+  target: application.applicationfunction.force-directed-layout-algorithm
+  predicate: tests
+  layer: testing
+  targetLayer: application
+  category: structural
 - source: testing.testcasesketch.force-layout-keeps-default-sized-chip-nodes-non-overlapping-in-a-simple-chain
   target: motivation.requirement.no-two-node-boxes-overlap-after-any-layout-engine-runs
   predicate: satisfies
   layer: testing
   targetLayer: motivation
+  category: structural
+- source: testing.testcasesketch.force-layout-leaves-no-overlapping-pair-on-a-mixed-size-random-graph
+  target: motivation.requirement.no-two-node-boxes-overlap-after-any-layout-engine-runs
+  predicate: satisfies
+  layer: testing
+  targetLayer: motivation
+  category: structural
+- source: testing.testcasesketch.force-layout-leaves-no-overlapping-pair-on-a-mixed-size-random-graph
+  target: application.applicationfunction.force-directed-layout-algorithm
+  predicate: tests
+  layer: testing
+  targetLayer: application
+  category: structural
+- source: testing.testcasesketch.force-layout-leaves-no-overlapping-pair-on-football
+  target: motivation.requirement.no-two-node-boxes-overlap-after-any-layout-engine-runs
+  predicate: satisfies
+  layer: testing
+  targetLayer: motivation
+  category: structural
+- source: testing.testcasesketch.force-layout-leaves-no-overlapping-pair-on-football
+  target: application.applicationfunction.force-directed-layout-algorithm
+  predicate: tests
+  layer: testing
+  targetLayer: application
   category: structural
 - source: testing.testcasesketch.format-timestamp-with-a-fixed-now-activity-timeline-server-html-is-the-same-in-every-timezone
   target: application.applicationfunction.fixed-clock-date-formatting
@@ -10314,6 +10469,12 @@
   layer: testing
   targetLayer: application
   category: structural
+- source: testing.testcasesketch.louvain-cluster-puts-a-hub-and-its-leaves-in-one-cluster
+  target: application.applicationfunction.louvain-community-clustering
+  predicate: tests
+  layer: testing
+  targetLayer: application
+  category: structural
 - source: testing.testcasesketch.navigation-routes-pay-the-normal-crossing-cost
   target: application.applicationfunction.orthogonal-channel-edge-routing
   predicate: tests
@@ -11358,6 +11519,12 @@
   layer: testing
   targetLayer: application
   category: structural
+- source: testing.testcasesketch.pack-clusters-packs-the-star-cluster-without-overlap
+  target: application.applicationfunction.cluster-circle-packing
+  predicate: tests
+  layer: testing
+  targetLayer: application
+  category: structural
 - source: testing.testcasesketch.page-map-fixtures-meet-the-survey-bars
   target: motivation.requirement.orthogonal-page-maps-meet-the-survey-bars
   predicate: satisfies
@@ -12306,6 +12473,18 @@
   layer: testing
   targetLayer: application
   category: structural
+- source: testing.testcasesketch.settle-overlaps-clears-stacked-boxes-and-holds-pins
+  target: motivation.requirement.no-two-node-boxes-overlap-after-any-layout-engine-runs
+  predicate: satisfies
+  layer: testing
+  targetLayer: motivation
+  category: structural
+- source: testing.testcasesketch.settle-overlaps-clears-stacked-boxes-and-holds-pins
+  target: application.applicationfunction.node-overlap-separation-pass
+  predicate: tests
+  layer: testing
+  targetLayer: application
+  category: structural
 - source: testing.testcasesketch.shared-views-stay-beside-their-first-parent-through-refinement
   target: motivation.requirement.orthogonal-page-maps-meet-the-survey-bars
   predicate: satisfies
@@ -12488,6 +12667,60 @@
   category: structural
 - source: testing.testcasesketch.toast-auto-dismiss-still-calls-the-handlers-the-caller-passed
   target: ux.librarycomponent.toast
+  predicate: tests
+  layer: testing
+  targetLayer: ux
+  category: structural
+- source: testing.testcasesketch.topbar-search-carries-a-default-test-id-and-takes-attributes-through-search-input-props
+  target: ux.librarycomponent.topbar
+  predicate: tests
+  layer: testing
+  targetLayer: ux
+  category: structural
+- source: testing.testcasesketch.topbar-search-draws-no-search-box-without-a-search-prop-and-draws-it-for-any-of-them
+  target: ux.librarycomponent.topbar
+  predicate: tests
+  layer: testing
+  targetLayer: ux
+  category: structural
+- source: testing.testcasesketch.topbar-search-keeps-the-placeholder-as-the-accessible-name-by-default
+  target: ux.librarycomponent.topbar
+  predicate: tests
+  layer: testing
+  targetLayer: ux
+  category: structural
+- source: testing.testcasesketch.topbar-search-leaves-an-uncontrolled-input-to-the-browser-a-default-value-no-value-prop
+  target: ux.librarycomponent.topbar
+  predicate: tests
+  layer: testing
+  targetLayer: ux
+  category: structural
+- source: testing.testcasesketch.topbar-search-reports-each-change-to-on-search-and-a-controlled-field-shows-what-the-app-passes-back
+  target: ux.librarycomponent.topbar
+  predicate: tests
+  layer: testing
+  targetLayer: ux
+  category: structural
+- source: testing.testcasesketch.topbar-search-runs-search-input-props-on-key-down-first-and-its-prevent-default-cancels-the-submit
+  target: ux.librarycomponent.topbar
+  predicate: tests
+  layer: testing
+  targetLayer: ux
+  category: structural
+- source: testing.testcasesketch.topbar-search-search-ref-reaches-the-input-so-it-can-be-focused
+  target: ux.librarycomponent.topbar
+  predicate: tests
+  layer: testing
+  targetLayer: ux
+  category: structural
+- source: testing.testcasesketch.topbar-search-shows-search-value-and-default-search-value
+  target: ux.librarycomponent.topbar
+  predicate: tests
+  layer: testing
+  targetLayer: ux
+  category: structural
+- source: testing.testcasesketch.topbar-search-submits-the-typed-text-on-enter-not-on-other-keys-or-while-an-ime-composes
+  target: ux.librarycomponent.topbar
   predicate: tests
   layer: testing
   targetLayer: ux
@@ -13885,6 +14118,91 @@
   predicate: covers
   layer: testing
   targetLayer: ux
+  category: structural
+- source: testing.testcoveragetarget.advanced-overlays
+  target: testing.testcasesketch.command-palette-filter-a-filter-function-decides-per-command
+  predicate: composes
+  layer: testing
+  category: structural
+- source: testing.testcoveragetarget.advanced-overlays
+  target: testing.testcasesketch.command-palette-filter-a-list-that-shrinks-under-the-selection-keeps-one-row-selected-and-enter-f30cd32f
+  predicate: composes
+  layer: testing
+  category: structural
+- source: testing.testcoveragetarget.advanced-overlays
+  target: testing.testcasesketch.command-palette-filter-filter-false-lists-every-command-as-given-whatever-is-typed
+  predicate: composes
+  layer: testing
+  category: structural
+- source: testing.testcoveragetarget.advanced-overlays
+  target: testing.testcasesketch.command-palette-filter-the-built-in-filter-reads-string-labels-descriptions-and-search-text-not-884d1e8d
+  predicate: composes
+  layer: testing
+  category: structural
+- source: testing.testcoveragetarget.advanced-overlays
+  target: testing.testcasesketch.command-palette-items-and-attributes-draws-a-node-label-and-description-as-given
+  predicate: composes
+  layer: testing
+  category: structural
+- source: testing.testcoveragetarget.advanced-overlays
+  target: testing.testcasesketch.command-palette-items-and-attributes-draws-nothing-while-closed-whatever-the-query
+  predicate: composes
+  layer: testing
+  category: structural
+- source: testing.testcoveragetarget.advanced-overlays
+  target: testing.testcasesketch.command-palette-items-and-attributes-forwards-class-name-and-attributes-to-the-dialog-which-keeps-e590cc1f
+  predicate: composes
+  layer: testing
+  category: structural
+- source: testing.testcoveragetarget.advanced-overlays
+  target: testing.testcasesketch.command-palette-items-and-attributes-names-the-dialog-by-its-title-unless-the-app-gives-aria-label
+  predicate: composes
+  layer: testing
+  category: structural
+- source: testing.testcoveragetarget.advanced-overlays
+  target: testing.testcasesketch.command-palette-items-and-attributes-puts-test-ids-on-the-dialog-the-input-each-item-and-the-empty-f16ec9e8
+  predicate: composes
+  layer: testing
+  category: structural
+- source: testing.testcoveragetarget.advanced-overlays
+  target: testing.testcasesketch.command-palette-query-keeps-its-own-text-when-uncontrolled-and-reports-each-change
+  predicate: composes
+  layer: testing
+  category: structural
+- source: testing.testcoveragetarget.advanced-overlays
+  target: testing.testcasesketch.command-palette-query-leaves-a-controlled-query-to-the-app-when-it-closes-or-a-command-is-chosen
+  predicate: composes
+  layer: testing
+  category: structural
+- source: testing.testcoveragetarget.advanced-overlays
+  target: testing.testcasesketch.command-palette-query-moves-the-selection-back-to-the-first-match-when-the-app-sets-a-new-query
+  predicate: composes
+  layer: testing
+  category: structural
+- source: testing.testcoveragetarget.advanced-overlays
+  target: testing.testcasesketch.command-palette-query-returns-an-uncontrolled-query-to-default-query-when-it-closes-and-when-a-9fda132a
+  predicate: composes
+  layer: testing
+  category: structural
+- source: testing.testcoveragetarget.advanced-overlays
+  target: testing.testcasesketch.command-palette-query-shows-the-query-it-is-given-when-controlled-and-does-not-store-what-is-typed
+  predicate: composes
+  layer: testing
+  category: structural
+- source: testing.testcoveragetarget.advanced-overlays
+  target: testing.testcasesketch.command-palette-query-starts-with-default-query-and-filters-by-it
+  predicate: composes
+  layer: testing
+  category: structural
+- source: testing.testcoveragetarget.advanced-overlays
+  target: testing.testcasesketch.command-palette-query-takes-the-current-default-query-when-it-opens-not-the-one-it-was-mounted-with
+  predicate: composes
+  layer: testing
+  category: structural
+- source: testing.testcoveragetarget.advanced-overlays
+  target: testing.testcasesketch.controlled-search-command-palette-opens-with-a-query-reports-keystrokes-and-shows-highlighted-6329d758
+  predicate: composes
+  layer: testing
   category: structural
 - source: testing.testcoveragetarget.advanced-overlays
   target: testing.testcasesketch.integration-advanced-overlay-components-command-palette-component-should-auto-focus-input-on-open
@@ -16744,12 +17062,37 @@
   layer: testing
   category: structural
 - source: testing.testcoveragetarget.force-force-clustered-layout-algorithms
+  target: testing.testcasesketch.clustered-force-layout-keeps-a-400-leaf-star-finite
+  predicate: composes
+  layer: testing
+  category: structural
+- source: testing.testcoveragetarget.force-force-clustered-layout-algorithms
+  target: testing.testcasesketch.clustered-force-layout-keeps-a-pinned-node-with-its-cluster-and-holds-every-pin
+  predicate: composes
+  layer: testing
+  category: structural
+- source: testing.testcoveragetarget.force-force-clustered-layout-algorithms
   target: testing.testcasesketch.clustered-view-bubble-packing-integration
   predicate: composes
   layer: testing
   category: structural
 - source: testing.testcoveragetarget.force-force-clustered-layout-algorithms
+  target: testing.testcasesketch.force-layout-keeps-a-400-leaf-star-finite-and-compact
+  predicate: composes
+  layer: testing
+  category: structural
+- source: testing.testcoveragetarget.force-force-clustered-layout-algorithms
   target: testing.testcasesketch.force-layout-keeps-default-sized-chip-nodes-non-overlapping-in-a-simple-chain
+  predicate: composes
+  layer: testing
+  category: structural
+- source: testing.testcoveragetarget.force-force-clustered-layout-algorithms
+  target: testing.testcasesketch.force-layout-leaves-no-overlapping-pair-on-a-mixed-size-random-graph
+  predicate: composes
+  layer: testing
+  category: structural
+- source: testing.testcoveragetarget.force-force-clustered-layout-algorithms
+  target: testing.testcasesketch.force-layout-leaves-no-overlapping-pair-on-football
   predicate: composes
   layer: testing
   category: structural
@@ -16780,6 +17123,21 @@
   category: structural
 - source: testing.testcoveragetarget.force-force-clustered-layout-algorithms
   target: testing.testcasesketch.large-card-nodes-stay-non-overlapping-in-a-bushy-hub-and-spoke-topology
+  predicate: composes
+  layer: testing
+  category: structural
+- source: testing.testcoveragetarget.force-force-clustered-layout-algorithms
+  target: testing.testcasesketch.louvain-cluster-puts-a-hub-and-its-leaves-in-one-cluster
+  predicate: composes
+  layer: testing
+  category: structural
+- source: testing.testcoveragetarget.force-force-clustered-layout-algorithms
+  target: testing.testcasesketch.pack-clusters-packs-the-star-cluster-without-overlap
+  predicate: composes
+  layer: testing
+  category: structural
+- source: testing.testcoveragetarget.force-force-clustered-layout-algorithms
+  target: testing.testcasesketch.settle-overlaps-clears-stacked-boxes-and-holds-pins
   predicate: composes
   layer: testing
   category: structural
@@ -24351,6 +24709,11 @@
   targetLayer: ux
   category: structural
 - source: testing.testcoveragetarget.shell-framework-components
+  target: testing.testcasesketch.controlled-search-topbar-search-is-cleared-submitted-and-focused-by-the-page
+  predicate: composes
+  layer: testing
+  category: structural
+- source: testing.testcoveragetarget.shell-framework-components
   target: testing.testcasesketch.integration-shell-framework-components-topbar-and-tab-bar-components-visual-regression-dark-canvas-2c3d4fc5
   predicate: composes
   layer: testing
@@ -24432,6 +24795,51 @@
   category: structural
 - source: testing.testcoveragetarget.shell-framework-components
   target: testing.testcasesketch.integration-shell-framework-components-topbar-and-tab-bar-components-visual-regression-topbar-with-67f4dd11
+  predicate: composes
+  layer: testing
+  category: structural
+- source: testing.testcoveragetarget.shell-framework-components
+  target: testing.testcasesketch.topbar-search-carries-a-default-test-id-and-takes-attributes-through-search-input-props
+  predicate: composes
+  layer: testing
+  category: structural
+- source: testing.testcoveragetarget.shell-framework-components
+  target: testing.testcasesketch.topbar-search-draws-no-search-box-without-a-search-prop-and-draws-it-for-any-of-them
+  predicate: composes
+  layer: testing
+  category: structural
+- source: testing.testcoveragetarget.shell-framework-components
+  target: testing.testcasesketch.topbar-search-keeps-the-placeholder-as-the-accessible-name-by-default
+  predicate: composes
+  layer: testing
+  category: structural
+- source: testing.testcoveragetarget.shell-framework-components
+  target: testing.testcasesketch.topbar-search-leaves-an-uncontrolled-input-to-the-browser-a-default-value-no-value-prop
+  predicate: composes
+  layer: testing
+  category: structural
+- source: testing.testcoveragetarget.shell-framework-components
+  target: testing.testcasesketch.topbar-search-reports-each-change-to-on-search-and-a-controlled-field-shows-what-the-app-passes-back
+  predicate: composes
+  layer: testing
+  category: structural
+- source: testing.testcoveragetarget.shell-framework-components
+  target: testing.testcasesketch.topbar-search-runs-search-input-props-on-key-down-first-and-its-prevent-default-cancels-the-submit
+  predicate: composes
+  layer: testing
+  category: structural
+- source: testing.testcoveragetarget.shell-framework-components
+  target: testing.testcasesketch.topbar-search-search-ref-reaches-the-input-so-it-can-be-focused
+  predicate: composes
+  layer: testing
+  category: structural
+- source: testing.testcoveragetarget.shell-framework-components
+  target: testing.testcasesketch.topbar-search-shows-search-value-and-default-search-value
+  predicate: composes
+  layer: testing
+  category: structural
+- source: testing.testcoveragetarget.shell-framework-components
+  target: testing.testcasesketch.topbar-search-submits-the-typed-text-on-enter-not-on-other-keys-or-while-an-ime-composes
   predicate: composes
   layer: testing
   category: structural
