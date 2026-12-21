@@ -185,7 +185,10 @@ export interface OrthogonalLayoutStats {
 
 export interface OrthogonalLayoutResult {
   positions: Map<string, Point>
-  /** One polyline per input edge (same index), source box boundary to target box boundary. */
+  /**
+   * One polyline per input edge (same index), source box boundary to target box boundary. An edge the engine
+   * drops (a self-loop, or an edge with an unknown end; counted in `stats.droppedEdges`) gets an empty route (#570).
+   */
   routes: Point[][]
   /** Bus group per edge index (undefined when the edge shares nothing): tree buses (busTreeEdges) and hub buses (hubBuses). */
   groups: Array<number | undefined>
@@ -782,8 +785,8 @@ function runOrthogonalLayout(
     const points = routing.geometry(grid.x.tile.map(v => v + o2.x), grid.y.tile.map(v => v + o2.y), grid.x.scale, grid.y.scale).map(mergeCollinear)
     // An edge with no route at all (no path even over capacity) gets a direct L; counted in stats.
     for (const ei of routing.failed) { const [s0, t0] = edgeEnds[ei]!; points[ei] = fallbackRoute(boxes[s0], boxes[t0]) }
-    // Dropped edges (self-loops, unknown endpoints) get a degenerate but finite two-point route.
-    edgeEnds.forEach((e, i) => { if (!e) points[i] = [{ x: 0, y: 0 }, { x: 0, y: 0 }] })
+    // Dropped edges (self-loops, unknown endpoints) are not drawn: their route stays empty (#570).
+    edgeEnds.forEach((e, i) => { if (!e) points[i] = [] })
     const lines = { x: grid.x.at.map(v => v + o2.x), y: grid.y.at.map(v => v + o2.y) }
     const channel: Routed = { pitch: { w: cw, h: ch }, origin: o2, positions, points, fallbacks: unrouted(routing), portClashes: routing.portClashes, router: 'channel', lines, groups: channelGroups, hubOf: channelHubOf, stacked: channelStacked }
     const lat = lattice ?? latticeTried
@@ -831,7 +834,7 @@ function runOrthogonalLayout(
     if (result.groups) {
       groups = result.groups
       // Each hub bus draws as packed side-by-side leads, each ending on the hub, not one collapsed trunk (#546).
-      if (result.hubOf) points = busLeads(points, groups, result.hubOf, boxes, edgeEnds)
+      if (result.hubOf) points = busLeads(points, groups, result.hubOf, boxes, edgeEnds, clearance)
     }
   }
   const routes = { points, fallbacks: result.fallbacks }
@@ -884,7 +887,8 @@ function runOrthogonalLayout(
  *
  * Every default below is what `orthogonalLayout()` always did, which is a thin wrapper over this class.
  * Nodes and edges carry whatever else the subclass needs; the engine reads only `LayoutNode` and
- * `LayoutEdge` fields. `layout()` is pure and deterministic: the instance holds no state between calls.
+ * `LayoutEdge` fields. `layout()` is deterministic and the instance holds no state between calls; the module
+ * records only the last call's placement, for the `@internal` test hooks `lastPlacement()` and `lastPlacementWork()`.
  */
 export class OrthogonalLayout<N extends LayoutNode = LayoutNode, E extends OrthogonalLayoutEdge = OrthogonalLayoutEdge> {
   /** The options this instance was built with (they win over `defaultOptions()`). */

@@ -891,7 +891,7 @@ data-model.schemadefinition.orthogonal-layout-result:
   type: schemadefinition
   layer_id: data-model
   name: OrthogonalLayoutResult
-  description: "Return shape of orthogonalLayout: positions, routes (one polyline per input edge, box boundary to box boundary), groups (the bus group per edge: tree buses and hub buses, from either router, #563), grid (the x and y lines node centres sit on, sized per row and column with the channel router, #444; passed back as the next pinned run's drawnGrid, #606), cell (the base pitch), origin and stats."
+  description: "Return shape of orthogonalLayout: positions, routes (one polyline per input edge, box boundary to box boundary; an empty one for an edge the engine drops, a self-loop or an edge with an unknown end, counted in stats.droppedEdges, #570), groups (the bus group per edge: tree buses and hub buses, from either router, #563), grid (the x and y lines node centres sit on, sized per row and column with the channel router, #444; passed back as the next pinned run's drawnGrid, #606), cell (the base pitch), origin and stats."
   attributes:
     title: OrthogonalLayoutResult
     type: object
@@ -902,8 +902,8 @@ data-model.schemadefinition.orthogonal-layout-result:
         symbol: OrthogonalLayoutResult
   metadata:
     created_at: 2026-11-23T16:44:40.174Z
-    updated_at: 2026-11-23T16:44:40.174Z
-    version: 1
+    updated_at: 2026-12-21T15:41:28.724Z
+    version: 2
 data-model.schemadefinition.orthogonal-layout-stats:
   id: 429ea216-1d20-4e50-9678-951b5942bd79
   path: data-model.schemadefinition.orthogonal-layout-stats
@@ -911,7 +911,7 @@ data-model.schemadefinition.orthogonal-layout-stats:
   type: schemadefinition
   layer_id: data-model
   name: OrthogonalLayoutStats
-  description: 'Diagnostics returned with an orthogonal layout, including router: "lattice" (exact, graphs up to 150 edges) or "channel" (orthogonalChannelRouter, larger graphs), plus fallbackRoutes (edges no router could fit in its capacity: a direct L on the lattice, a route over capacity around the nodes on the channel path, #563; 0 is the goal), portExceptions (lattice only, #587: edges not routed from their planned ports and routed from a free port instead, including those taken off plan to stay within the bend bar; 0 is the goal), portClashes (channel router only, #630: facing stubs on one line that no order of their turns could separate; 0 is the goal), stackedEnds (both routers, #625: the edge ends the port plan put on a line another end of their side already holds, because the node is too full for its ends; 0 is the goal), pitch counts, busEdges (edges in a declared bus group, tree or hub), and for anchored input (pins or a sketch, #588) anchorGrid, the grid it was read on (''lattice'', ''cold'', ''own'', ''drawn'' or ''uniform''; ''drawn'' is the previous run''s grid passed back as drawnGrid, a still re-run, #606), and heldPin, the id of the pin the grid is drawn around.'
+  description: 'Diagnostics returned with an orthogonal layout, including router: "lattice" (exact, graphs up to 150 edges) or "channel" (orthogonalChannelRouter, larger graphs), plus fallbackRoutes (edges no router could fit in its capacity: a direct L on the lattice, a route over capacity around the nodes on the channel path, #563; 0 is the goal), droppedEdges (self-loops and edges with an unknown end, which get an empty route, #570), portExceptions (lattice only, #587: edges not routed from their planned ports and routed from a free port instead, including those taken off plan to stay within the bend bar; 0 is the goal), portClashes (channel router only, #630: facing stubs on one line that no order of their turns could separate; 0 is the goal), stackedEnds (both routers, #625: the edge ends the port plan put on a line another end of their side already holds, because the node is too full for its ends; 0 is the goal), pitch counts, busEdges (edges in a declared bus group, tree or hub), and for anchored input (pins or a sketch, #588) anchorGrid, the grid it was read on (''lattice'', ''cold'', ''own'', ''drawn'' or ''uniform''; ''drawn'' is the previous run''s grid passed back as drawnGrid, a still re-run, #606), and heldPin, the id of the pin the grid is drawn around.'
   attributes:
     title: OrthogonalLayoutStats
     type: object
@@ -922,8 +922,8 @@ data-model.schemadefinition.orthogonal-layout-stats:
         symbol: OrthogonalLayoutStats
   metadata:
     created_at: 2026-11-23T16:44:40.174Z
-    updated_at: 2026-11-23T16:44:40.174Z
-    version: 1
+    updated_at: 2026-12-21T15:41:28.730Z
+    version: 2
 data-model.schemadefinition.otlp-traces-data:
   id: 60da11f0-82f7-4c4a-9810-90828b6e69d7
   path: data-model.schemadefinition.otlp-traces-data

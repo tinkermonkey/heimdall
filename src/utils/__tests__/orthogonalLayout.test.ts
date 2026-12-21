@@ -130,7 +130,31 @@ describe('orthogonalLayout', () => {
     const { routes, stats } = orthogonalLayout(nodes, edges)
     expect(routes).toHaveLength(4)
     expect(stats.droppedEdges).toBe(2)
-    for (const pl of routes) { expect(pl.length).toBeGreaterThanOrEqual(2); for (const p of pl) expect(Number.isFinite(p.x)).toBe(true) }
+    // A dropped edge (the self-loop, the unknown end) gets no route at all, not a degenerate one at the origin (#570).
+    expect(routes[0]).toEqual([])
+    expect(routes[3]).toEqual([])
+    for (const pl of [routes[1], routes[2]]) { expect(pl.length).toBeGreaterThanOrEqual(2); for (const p of pl) expect(Number.isFinite(p.x)).toBe(true) }
+  })
+
+  it('routes no edge within the clearance of a node it does not end on, on a seeded random graph (#589)', () => {
+    // #589's repro: 25 nodes, 70 distinct edges by preferential attachment, seed 6, 138 x 30 cards, defaults.
+    let s = 6
+    const rnd = () => { s = (s * 1103515245 + 12345) & 0x7fffffff; return s / 0x7fffffff }
+    const N = 25, degree = new Array<number>(N).fill(1), seen = new Set<string>(), edges: LayoutEdge[] = []
+    while (edges.length < 70) {
+      let r = rnd() * degree.reduce((a, b) => a + b, 0), u = 0
+      while (u < N - 1 && r >= degree[u]) { r -= degree[u]; u++ }
+      const v = Math.floor(rnd() * N)
+      if (u === v || seen.has(`${u}|${v}`) || seen.has(`${v}|${u}`)) continue
+      seen.add(`${u}|${v}`); degree[u]++; degree[v]++
+      edges.push({ source: `n${u}`, target: `n${v}` })
+    }
+    const nodes = nodesOf(Array.from({ length: N }, (_, i) => `n${i}`))
+    const { positions, routes, stats } = orthogonalLayout(nodes, edges)
+    expect(stats.fallbackRoutes).toBe(0)
+    // Within 10 px: a segment entering a node's box grown by the clearance, less a hair (a line exactly
+    // the clearance away is clear). Before the fix a hub bus's lead ran 9 px from n5.
+    expect(throughNode(nodes, edges, positions, routes, 10 - 1e-6)).toBe(0)
   })
 
   it('sizes cells from the largest node and honors mixed node sizes', () => {
