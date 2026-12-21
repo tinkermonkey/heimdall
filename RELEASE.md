@@ -19,8 +19,8 @@ workflow (`.github/workflows/release.yml`).
    ```
 6. The `Release` workflow runs automatically on the tag push:
    - `test` — `npm ci`, `check:skills`, `build` + `check:package`, installs
-     the Playwright Chromium browser, then `npm test` (visual regression
-     against the committed linux baselines).
+     the Playwright browsers (Chromium, Firefox and WebKit), then `npm test`
+     (visual regression against the committed linux baselines).
    - `release` (needs `test`) — verifies the tag matches `package.json`'s
      version, `npm ci`, builds, upgrades to the latest npm CLI, runs
      `npm publish --provenance --access public`, then creates a GitHub
@@ -68,9 +68,13 @@ first.
   run.
 - **Ubuntu apt mirrors unreachable.** The Playwright install step in
   `ci.yml`, `release.yml` and `update-snapshots.yml` runs
-  `npx playwright install --with-deps chromium` with a 5-minute timeout. If
-  apt can't reach the mirrors, it logs a warning and installs Chromium without
-  the system dependencies, which the runner image already provides (#364).
+  `npx playwright install --with-deps chromium firefox webkit` with a
+  15-minute (900 s) timeout (#364, #717). If apt can't reach the mirrors (or the
+  install times out), it logs a warning and installs the three browsers
+  without the system dependencies. The runner image already provides
+  Chromium's, but not Firefox's or WebKit's, so those two can then fail to
+  launch inside the tests rather than at setup. Issue #724 (0.27.0) tracks
+  failing the step instead of falling back silently.
 
 ## History
 

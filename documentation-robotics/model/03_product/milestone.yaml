@@ -231,11 +231,26 @@ product.milestone.n-0-25-0-node-side-port-rule-and-page-map-routing-heimdall:
   name: 0.25.0 — Node-side port rule and page-map routing (Heimdall)
   description: "Heimdall 0.25.0: one port-assignment rule per node side for inbound and outbound edge ends together, the orthogonal engine passing the ux page-map survey, and a FilterBar prop to name its search input."
   attributes:
-    status: active
-    documentation: "Heimdall 0.25.0: one port-assignment rule per node side for inbound and outbound edge ends together, the orthogonal engine passing the ux page-map survey, and a FilterBar prop to name its search input. Done when: One port rule per node side merged (#550); Orthogonal engine passes the ux page-map survey (#559); FilterBar search input can be named (#561); Orthogonal routes clear nodes and each other on spec/all and star (#563); spec/all laid out inside its 1000 ms budget (#564); Heimdall v0.25.0 published."
+    status: completed
+    documentation: "Heimdall 0.25.0: one port-assignment rule per node side for inbound and outbound edge ends together, the orthogonal engine passing the ux page-map survey, and a FilterBar prop to name its search input. Done when: One port rule per node side merged (#550); Orthogonal engine passes the ux page-map survey (#559 shipped; #638, #641 and #636 finish it, without layout-loop runs); FilterBar search input can be named (#561); Orthogonal routes clear nodes and each other on spec/all and star (#563); Orthogonal layout assigns every node's ports from one rule (#587); Pinned drags hold through chains, viewWrap, router switches and still re-runs (#602); Heimdall v0.25.0 published. Reached on 2026-12-21."
   metadata:
     created_at: 2026-12-13T13:53:40.954Z
-    updated_at: 2026-12-13T13:53:40.954Z
+    updated_at: 2026-12-21T22:43:15.076Z
+    version: 2
+product.milestone.n-0-26-0-layout-engines-hold-on-any-graph-shell-fixes:
+  id: 719234c5-243a-4bb9-b05d-3a2b54b41888
+  path: product.milestone.n-0-26-0-layout-engines-hold-on-any-graph-shell-fixes
+  spec_node_id: product.milestone
+  type: milestone
+  layer_id: product
+  name: 0.26.0 — Layout engines hold on any graph, shell fixes
+  description: "Heimdall 0.26.0: layout engines that never return NaN, overlap after cleanup, overflow the stack, draw from the origin, share a cache across canvases, tear pinned nodes or route through nodes, each proved by a unit test with no layout-loop runs or judges; plus ShellLayout, RowMenu/Select, LineageRail, Checkbox and Toast fixes."
+  attributes:
+    status: active
+    documentation: "Heimdall 0.26.0: layout engines that never return NaN, overlap after cleanup, overflow the stack, draw from the origin, share a cache across canvases, tear pinned nodes or route through nodes, each proved by a unit test with no layout-loop runs or judges; plus ShellLayout, RowMenu/Select, LineageRail, Checkbox and Toast fixes."
+  metadata:
+    created_at: 2026-12-21T22:42:09.090Z
+    updated_at: 2026-12-21T22:42:09.090Z
     version: 1
 product.milestone.organic-without-stranded-outliers:
   id: c5325fc5-cd18-4ac0-8bb1-2b2396ab0b08
