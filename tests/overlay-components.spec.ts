@@ -21,7 +21,7 @@ test.describe('integration: Overlay Components', () => {
   })
 
   test.describe('Modal Component', () => {
-    test('should render when isOpen is true', async ({ page }) => {
+    test('should render when open is true', async ({ page }) => {
       // Find and click the trigger button for modal
       const modalTrigger = page.locator('button:has-text("Open Modal")').first()
       await modalTrigger.click()
@@ -337,7 +337,7 @@ test.describe('integration: Overlay Components', () => {
   })
 
   test.describe('Toast Component', () => {
-    test('should render when isOpen is true', async ({ page }) => {
+    test('should render when open is true', async ({ page }) => {
       await openToastWithClockPaused(page)
 
       // Toast should be visible

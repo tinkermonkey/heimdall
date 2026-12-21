@@ -7,7 +7,7 @@ describe('ConfirmDialog', () => {
   it('passes remaining props on to the dialog div', () => {
     const html = renderToString(
       h(ConfirmDialog, {
-        isOpen: true,
+        open: true,
         onClose: () => {},
         onConfirm: () => {},
         message: 'Sure?',

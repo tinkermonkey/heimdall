@@ -37,7 +37,7 @@ export function BareModal() {
       </AxisRow>
       {open && (
         <Modal
-          isOpen
+          open
           onClose={() => setOpen(null)}
           size={open}
           title={`${open} modal`}
@@ -75,7 +75,7 @@ export function BareConfirmDialog() {
       </AxisRow>
       {open && (
         <ConfirmDialog
-          isOpen
+          open
           variant={open}
           onClose={() => setOpen(null)}
           onConfirm={() => setOpen(null)}
@@ -104,7 +104,7 @@ export function BareToast() {
       </AxisRow>
       {open && (
         <Toast
-          isOpen
+          open
           onClose={() => setOpen(null)}
           variant={open === 'default' ? undefined : open}
           title={`${open} toast`}
@@ -125,7 +125,7 @@ export function BareCommandPalette() {
         <Button onClick={() => setOpen(true)}>Open</Button>
       </AxisRow>
       <CommandPalette
-        isOpen={open}
+        open={open}
         onClose={() => setOpen(false)}
         commands={[
           { id: 'new', label: 'New schema', icon: 'plus', group: 'Create', onSelect: () => setOpen(false) },
@@ -151,7 +151,7 @@ export function BareDrawer() {
         <Caption label="left"><Button onClick={() => setOpen('left')}>Open left</Button></Caption>
       </AxisRow>
       {open && (
-        <Drawer isOpen onClose={() => setOpen(null)} position={open} title={`${open} drawer`}>
+        <Drawer open onClose={() => setOpen(null)} position={open} title={`${open} drawer`}>
           <p style={{ margin: 0 }}>Drawer body. Default width 320px.</p>
         </Drawer>
       )}
@@ -167,7 +167,7 @@ export function BareWorkspaceSwitcherDialog() {
         <Button onClick={() => setOpen(true)}>Open</Button>
       </AxisRow>
       <WorkspaceSwitcherDialog
-        isOpen={open}
+        open={open}
         onClose={() => setOpen(false)}
         onPickRecent={() => setOpen(false)}
         current={{ id: 'cur', name: 'Untitled workspace', path: '~/work/heimdall', classCount: 12, individualCount: 412 }}

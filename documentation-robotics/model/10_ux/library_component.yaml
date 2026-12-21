@@ -433,7 +433,7 @@ ux.librarycomponent.chat-markdown-content:
   type: librarycomponent
   layer_id: ux
   name: ChatMarkdownContent
-  description: Renders a markdown string (GitHub-flavored) with Heimdall chat typography; the standard renderer for model output in a message body. `linkTarget` (`_blank` by default, `_self`, or a function of the href) lets an app keep a link in the page, and other attributes (`data-testid`, `aria-*`, `id`) reach the root (#677).
+  description: 'Renders a markdown string (GitHub-flavored) with Heimdall chat typography; the standard renderer for model output in a message body. Links are chosen per link: an internal link (a relative path, a `#hash`, a link with no href, or an absolute URL on the page''s own origin, read from `window.location`) opens in the same tab with no `target`, an external link opens a new tab with `rel="noopener noreferrer"` (#696). With no `window` (server rendering) an absolute URL counts as external. `linkTarget` (`_blank`, `_self`, or a function of the href) overrides that for every link and is read through a ref, and other attributes (`data-testid`, `aria-*`, `id`) reach the root (#677).'
   attributes:
     type: display
     category: heimdall-chat
@@ -445,8 +445,8 @@ ux.librarycomponent.chat-markdown-content:
         symbol: ChatMarkdownContent
   metadata:
     created_at: 2026-11-23T16:44:48.925Z
-    updated_at: 2026-12-21T16:37:55.914Z
-    version: 2
+    updated_at: 2026-12-21T18:14:50.235Z
+    version: 3
 ux.librarycomponent.chat-message:
   id: 829f8f1d-fa50-4da5-83ed-19adf319ce98
   path: ux.librarycomponent.chat-message
@@ -538,7 +538,7 @@ ux.librarycomponent.command-palette:
   type: librarycomponent
   layer_id: ux
   name: CommandPalette
-  description: Keyboard-driven command launcher with optional groups. The query can be controlled (`query` / `onQueryChange` / `defaultQuery`, which an uncontrolled palette takes each time it opens), the built-in substring filter (`defaultCommandFilter`, matching string labels, descriptions and `searchText`) can be replaced or switched off (`filter`), labels and descriptions can be nodes, a new query puts the selection on the first match and the selection stays on a row when the list shrinks, and attributes and test ids reach the dialog, input and items.
+  description: Keyboard-driven command launcher with optional groups. Shown by `open`; `isOpen` is a deprecated alias and `open` wins when both are given (#684). The query can be controlled (`query` / `onQueryChange` / `defaultQuery`, which an uncontrolled palette takes each time it opens), the built-in substring filter (`defaultCommandFilter`, matching string labels, descriptions and `searchText`) can be replaced or switched off (`filter`), labels and descriptions can be nodes, a new query puts the selection on the first match and the selection stays on a row when the list shrinks, and attributes and test ids reach the dialog, input and items.
   attributes:
     type: navigation
     category: heimdall-overlays
@@ -550,8 +550,8 @@ ux.librarycomponent.command-palette:
         symbol: CommandPalette
   metadata:
     created_at: 2026-11-23T16:44:48.924Z
-    updated_at: 2026-12-21T17:13:41.477Z
-    version: 2
+    updated_at: 2026-12-21T18:14:50.235Z
+    version: 3
 ux.librarycomponent.config-tile:
   id: f4e9154e-393a-4a4b-bf08-e2f0b9e5eb65
   path: ux.librarycomponent.config-tile
@@ -580,7 +580,7 @@ ux.librarycomponent.confirm-dialog:
   type: librarycomponent
   layer_id: ux
   name: ConfirmDialog
-  description: Two-button confirmation built on `Modal`. Remaining props spread onto the dialog div through Modal (#473).
+  description: Two-button confirmation built on `Modal`. Remaining props spread onto the dialog div through Modal (#473). Shown by `open`; `isOpen` is a deprecated alias and `open` wins when both are given (#684).
   attributes:
     type: feedback
     category: heimdall-overlays
@@ -592,8 +592,8 @@ ux.librarycomponent.confirm-dialog:
         symbol: ConfirmDialog
   metadata:
     created_at: 2026-11-23T16:44:48.924Z
-    updated_at: 2026-11-23T16:44:48.924Z
-    version: 1
+    updated_at: 2026-12-21T18:14:50.235Z
+    version: 2
 ux.librarycomponent.detail-drawer:
   id: ae6fd621-3875-413f-905f-d18f8e823413
   path: ux.librarycomponent.detail-drawer
@@ -664,7 +664,7 @@ ux.librarycomponent.drawer:
   type: librarycomponent
   layer_id: ux
   name: Drawer
-  description: Modal slide-in side panel with backdrop, optional title, and configurable edge and width. `title` is a node, `headerAction` sits before the close button, `footer` is pinned below the scrolling body and `hideClose` drops the close button; `aria-labelledby` names the title node (#667).
+  description: Modal slide-in side panel with backdrop, optional title, and configurable edge and width. `title` is a node, `headerAction` sits before the close button, `footer` is pinned below the scrolling body and `hideClose` drops the close button; `aria-labelledby` names the title node (#667). Shown by `open`; `isOpen` is a deprecated alias and `open` wins when both are given (#684).
   attributes:
     type: layout
     category: heimdall-overlays
@@ -676,8 +676,8 @@ ux.librarycomponent.drawer:
         symbol: Drawer
   metadata:
     created_at: 2026-11-23T16:44:48.924Z
-    updated_at: 2026-12-21T16:37:55.914Z
-    version: 2
+    updated_at: 2026-12-21T18:14:50.235Z
+    version: 3
 ux.librarycomponent.empty-state:
   id: 67d7d3fb-c67f-4825-b752-4dc90c471de5
   path: ux.librarycomponent.empty-state
@@ -1473,7 +1473,7 @@ ux.librarycomponent.modal:
   type: librarycomponent
   layer_id: ux
   name: Modal
-  description: General-purpose dialog with header, body, footer, and optional hint strip.
+  description: General-purpose dialog with header, body, footer, and optional hint strip. Shown by `open`; `isOpen` is a deprecated alias and `open` wins when both are given (#684).
   attributes:
     type: layout
     category: heimdall-overlays
@@ -1485,8 +1485,8 @@ ux.librarycomponent.modal:
         symbol: Modal
   metadata:
     created_at: 2026-11-23T16:44:48.924Z
-    updated_at: 2026-11-23T16:44:48.924Z
-    version: 1
+    updated_at: 2026-12-21T18:14:50.235Z
+    version: 2
 ux.librarycomponent.nav-item:
   id: dc8ad8b8-0fb9-4ea7-b23b-4f18ff92157e
   path: ux.librarycomponent.nav-item
@@ -2250,7 +2250,7 @@ ux.librarycomponent.toast:
   type: librarycomponent
   layer_id: ux
   name: Toast
-  description: Single dismissible notification with optional auto-dismiss. Does not position itself. `action={{ label, onClick }}` draws one text button under the message; onClick does not dismiss, the caller closes it. The auto-dismiss timer pauses while the pointer is over the toast or focus is inside it (`pauseOnInteraction`, on by default) and resumes with the time that was left.
+  description: Single dismissible notification with optional auto-dismiss. Does not position itself. Shown by `open`; `isOpen` is a deprecated alias and `open` wins when both are given (#684). `action={{ label, onClick }}` draws one text button under the message; onClick does not dismiss, the caller closes it. The auto-dismiss timer pauses while the pointer is over the toast or focus is inside it (`pauseOnInteraction`, on by default) and resumes with the time that was left.
   attributes:
     type: feedback
     category: heimdall-overlays
@@ -2262,8 +2262,8 @@ ux.librarycomponent.toast:
         symbol: Toast
   metadata:
     created_at: 2026-11-23T16:44:48.924Z
-    updated_at: 2026-12-21T16:31:03.676Z
-    version: 2
+    updated_at: 2026-12-21T18:14:50.235Z
+    version: 3
 ux.librarycomponent.tool-block:
   id: a3828801-b1d7-418f-91f5-e4faff5c13f9
   path: ux.librarycomponent.tool-block
@@ -2460,7 +2460,7 @@ ux.librarycomponent.workspace-switcher-dialog:
   type: librarycomponent
   layer_id: ux
   name: WorkspaceSwitcherDialog
-  description: "Modal for switching workspaces: optional action tiles plus a recent-workspace list."
+  description: "Modal for switching workspaces: optional action tiles plus a recent-workspace list. Shown by `open`; `isOpen` is a deprecated alias and `open` wins when both are given (#684)."
   attributes:
     type: layout
     category: heimdall-overlays
@@ -2472,5 +2472,5 @@ ux.librarycomponent.workspace-switcher-dialog:
         symbol: WorkspaceSwitcherDialog
   metadata:
     created_at: 2026-11-23T16:44:48.924Z
-    updated_at: 2026-11-23T16:44:48.924Z
-    version: 1
+    updated_at: 2026-12-21T18:14:50.235Z
+    version: 2

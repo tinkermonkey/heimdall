@@ -6,7 +6,10 @@ import { useBodyOverflow } from '../hooks/useBodyOverflow'
 import { useOverlayEscape } from '../hooks/useOverlayEscape'
 
 export interface DrawerProps extends Omit<React.HTMLAttributes<HTMLDivElement>, 'title'> {
-  isOpen: boolean
+  /** Whether the drawer is shown. */
+  open?: boolean
+  /** @deprecated Use `open`. Kept as an alias until the next major; `open` wins when both are given. */
+  isOpen?: boolean
   onClose: () => void
   /** The drawer's heading and its accessible name. A string, or a node of inline content (a name, an
    *  editable title, a status chip): it renders inside the `<h2>` that `aria-labelledby` points at. */
@@ -24,7 +27,8 @@ export interface DrawerProps extends Omit<React.HTMLAttributes<HTMLDivElement>, 
 }
 
 export const Drawer = React.forwardRef<HTMLDivElement, DrawerProps>(
-  ({ isOpen, onClose, title, headerAction, footer, hideClose = false, position = 'right', width = '320px', children, className = '', keepMounted = false, ...props }, ref) => {
+  ({ open, isOpen: isOpenAlias, onClose, title, headerAction, footer, hideClose = false, position = 'right', width = '320px', children, className = '', keepMounted = false, ...props }, ref) => {
+    const isOpen = open ?? isOpenAlias ?? false
     const titleId = React.useId()
     const drawerRef = useRef<HTMLDivElement>(null)
 

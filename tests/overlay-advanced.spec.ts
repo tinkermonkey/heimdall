@@ -13,7 +13,7 @@ test.describe('integration: Advanced Overlay Components', () => {
   })
 
   test.describe('CommandPalette Component', () => {
-    test('should render when isOpen is true', async ({ page }) => {
+    test('should render when open is true', async ({ page }) => {
       // Open command palette (typically Cmd/Ctrl+K)
       const paletteTrigger = page.locator('button:has-text("Open Palette")').first()
       if (await paletteTrigger.count() > 0) {
@@ -153,7 +153,7 @@ test.describe('integration: Advanced Overlay Components', () => {
   })
 
   test.describe('Drawer Component', () => {
-    test('should render when isOpen is true', async ({ page }) => {
+    test('should render when open is true', async ({ page }) => {
       // Find and click the trigger button for drawer
       const drawerTrigger = page.locator('button:has-text("Open Drawer")').first()
       await expect(drawerTrigger).toBeVisible()
