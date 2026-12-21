@@ -181,10 +181,18 @@ application.applicationfunction.branch-map-routing:
     locations:
       - file: src/utils/branchMap/route.ts
         symbol: routeBranchMap
+      - file: src/utils/branchMap/links.ts
+        symbol: routeLink
+      - file: src/utils/branchMap/links.ts
+        symbol: orderLinks
+      - file: src/utils/branchMap/links.ts
+        symbol: linkName
+      - file: src/utils/branchMap/links.ts
+        symbol: linkLabelPoint
   metadata:
     created_at: 2026-11-25T17:41:12.936Z
-    updated_at: 2026-11-25T17:41:12.936Z
-    version: 1
+    updated_at: 2026-12-21T22:12:09.729Z
+    version: 2
 application.applicationfunction.branch-map-trunk-selection:
   id: ad8dade0-8030-4fab-83c1-dbb035b79f9a
   path: application.applicationfunction.branch-map-trunk-selection
@@ -586,10 +594,12 @@ application.applicationfunction.dropdown-portal-and-outside-click-containment:
         symbol: useDropdownPortal
       - file: src/hooks/useDropdownPortal.ts
         symbol: containsAcrossPortals
+      - file: src/hooks/useDropdownPortal.ts
+        symbol: registerPortalOwner
   metadata:
     created_at: 2026-11-23T16:44:40.173Z
-    updated_at: 2026-12-21T20:03:50.682Z
-    version: 2
+    updated_at: 2026-12-21T22:12:09.729Z
+    version: 3
 application.applicationfunction.edge-label-clear-position-search:
   id: e1c32e43-29cd-49e6-a636-48876fbbd4f7
   path: application.applicationfunction.edge-label-clear-position-search
@@ -841,10 +851,12 @@ application.applicationfunction.galaxy-radial-orbit-layout-algorithm:
     locations:
       - file: src/utils/galaxyLayout.ts
         symbol: galaxyLayout
+      - file: src/utils/galaxyLayout.ts
+        symbol: galaxyBodyRadii
   metadata:
     created_at: 2026-09-18T14:34:59.689Z
-    updated_at: 2026-12-21T18:19:29.403Z
-    version: 2
+    updated_at: 2026-12-21T22:12:09.729Z
+    version: 3
 application.applicationfunction.graph-canvas-context-lookup:
   id: ab921037-2870-463c-a874-05bad7833415
   path: application.applicationfunction.graph-canvas-context-lookup
@@ -1121,10 +1133,14 @@ application.applicationfunction.layout-input-cleaning:
     locations:
       - file: src/utils/layoutInput.ts
         symbol: cleanLayoutGraph
+      - file: src/utils/layoutInput.ts
+        symbol: perInputEdge
+      - file: src/utils/layoutInput.ts
+        symbol: compareText
   metadata:
     created_at: 2026-12-21T17:54:12.061Z
-    updated_at: 2026-12-21T17:54:12.061Z
-    version: 1
+    updated_at: 2026-12-21T22:12:09.729Z
+    version: 2
 application.applicationfunction.link-and-node-emphasis-styling:
   id: 60a1163a-a9fd-48d2-a55d-091e9a576429
   path: application.applicationfunction.link-and-node-emphasis-styling
@@ -1225,10 +1241,14 @@ application.applicationfunction.node-overlap-separation-pass:
     locations:
       - file: src/utils/graphLayout.ts
         symbol: separationPass
+      - file: src/utils/graphLayout.ts
+        symbol: clearOverlaps
+      - file: src/utils/graphLayout.ts
+        symbol: settleOverlaps
   metadata:
     created_at: 2026-09-18T14:35:02.268Z
-    updated_at: 2026-12-21T15:56:15.531Z
-    version: 2
+    updated_at: 2026-12-21T22:12:09.729Z
+    version: 3
 application.applicationfunction.node-pointer-handling:
   id: 144d6ec6-128c-4fa8-b2dd-a61624b87f59
   path: application.applicationfunction.node-pointer-handling
@@ -1559,10 +1579,12 @@ application.applicationfunction.orthogonal-port-plan:
     locations:
       - file: src/utils/orthogonalPorts.ts
         symbol: planPorts
+      - file: src/utils/orthogonalPorts.ts
+        symbol: portOffsets
   metadata:
     created_at: 2026-12-13T14:04:01.452Z
-    updated_at: 2026-12-14T20:05:15.436Z
-    version: 1
+    updated_at: 2026-12-21T22:12:09.729Z
+    version: 2
 application.applicationfunction.otlp-trace-adaptation:
   id: fcbc3233-7e0d-4821-a391-1d77c4a63e6a
   path: application.applicationfunction.otlp-trace-adaptation
@@ -1716,6 +1738,23 @@ application.applicationfunction.plain-link-click-detection:
     created_at: 2026-11-23T16:44:40.173Z
     updated_at: 2026-12-21T16:40:39.649Z
     version: 2
+application.applicationfunction.polyline-to-routed-edge:
+  id: 09ddc81f-da0e-4aec-a8a7-bd4ecdb6cb03
+  path: application.applicationfunction.polyline-to-routed-edge
+  spec_node_id: application.applicationfunction
+  type: applicationfunction
+  layer_id: application
+  name: Polyline to Routed Edge
+  description: "polylineToRoutedEdge() in src/utils/routedEdge.ts: wraps a precomputed orthogonal polyline (from orthogonalLayout) in the RoutedEdge shape GraphCanvas draws: its SVG path, end angle, and label anchors, the midpoint then the 30% and 70% points of each segment, longest segment first, so a label sits on a straight run and never on a bend corner (mid, used by tooltips and popovers, is the longest segment's midpoint). Returns null for a route with nothing to draw (fewer than two points, or every point the same, #570), so GraphCanvas makes no path for it. The same file holds onBusBranch (Bus Member Label Branches) and the RoutedEdge type; it was channelRouter.ts before #710."
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: src/utils/routedEdge.ts
+        symbol: polylineToRoutedEdge
+  metadata:
+    created_at: 2026-12-21T22:06:52.564Z
+    updated_at: 2026-12-21T22:06:52.564Z
+    version: 1
 application.applicationfunction.programmatic-viewport-move-reporting:
   id: b29f8762-36cb-42f5-b182-4e15dad607e9
   path: application.applicationfunction.programmatic-viewport-move-reporting

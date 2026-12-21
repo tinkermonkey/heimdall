@@ -932,6 +932,24 @@ testing.testcasesketch.anchor-snap-reading-pins-on-the-drawn-grid-606-reads-pins
     created_at: 2026-12-14T21:14:34.305Z
     updated_at: 2026-12-14T21:14:34.305Z
     version: 1
+testing.testcasesketch.app-title-mark-prop-and-positioned-shell-layout-canvas-absolutely-positioned-page-content-is-74c96082:
+  id: a83acfcf-1c8a-43cc-a60d-f6fdf0997580
+  path: testing.testcasesketch.app-title-mark-prop-and-positioned-shell-layout-canvas-absolutely-positioned-page-content-is-74c96082
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: AppTitle mark prop and positioned ShellLayout canvas > absolutely positioned page content is positioned against the canvas
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: tests/app-title-mark.spec.ts
+        symbol: AppTitle mark prop and positioned ShellLayout canvas > absolutely positioned page content is positioned against the canvas
+  metadata:
+    created_at: 2026-12-21T22:05:08.676Z
+    updated_at: 2026-12-21T22:05:08.676Z
+    version: 1
 testing.testcasesketch.arch-row-lifts-each-arch-over-a-shared-stretch-to-its-own-row:
   id: d3ede4f3-9c78-4e91-87fa-653a9359711c
   path: testing.testcasesketch.arch-row-lifts-each-arch-over-a-shared-stretch-to-its-own-row
@@ -1966,6 +1984,24 @@ testing.testcasesketch.bus-leads-546-draws-a-real-hub-bus-as-packed-non-crossing
     created_at: 2026-12-14T21:23:25.169Z
     updated_at: 2026-12-14T21:23:25.169Z
     version: 1
+testing.testcasesketch.bus-leads-546-draws-an-incoming-bus-the-same-way-each-lead-ending-on-the-hub:
+  id: bd3e0a89-fa1e-4ac3-803a-0f22302dafb1
+  path: testing.testcasesketch.bus-leads-546-draws-an-incoming-bus-the-same-way-each-lead-ending-on-the-hub
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: busLeads (#546) > draws an incoming bus the same way, each lead ending on the hub
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: src/utils/__tests__/orthogonalBus.test.ts
+        symbol: busLeads (#546) > draws an incoming bus the same way, each lead ending on the hub
+  metadata:
+    created_at: 2026-12-21T22:05:08.676Z
+    updated_at: 2026-12-21T22:05:08.676Z
+    version: 1
 testing.testcasesketch.bus-leads-546-keeps-the-trunk-when-a-lead-would-come-within-the-clearance-of-a-node-it-does-not-end-c3a5be3e:
   id: 0d69827d-f1ff-4d76-9d88-8c542031b0aa
   path: testing.testcasesketch.bus-leads-546-keeps-the-trunk-when-a-lead-would-come-within-the-clearance-of-a-node-it-does-not-end-c3a5be3e
@@ -1983,6 +2019,222 @@ testing.testcasesketch.bus-leads-546-keeps-the-trunk-when-a-lead-would-come-with
   metadata:
     created_at: 2026-12-21T15:38:43.675Z
     updated_at: 2026-12-21T15:38:43.675Z
+    version: 1
+testing.testcasesketch.bus-leads-546-keeps-the-trunk-when-a-lead-would-run-along-an-edge-outside-the-bus:
+  id: c1d797e5-4bb5-4abd-81c2-c2e1a5b07494
+  path: testing.testcasesketch.bus-leads-546-keeps-the-trunk-when-a-lead-would-run-along-an-edge-outside-the-bus
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: busLeads (#546) > keeps the trunk when a lead would run along an edge outside the bus
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: src/utils/__tests__/orthogonalBus.test.ts
+        symbol: busLeads (#546) > keeps the trunk when a lead would run along an edge outside the bus
+  metadata:
+    created_at: 2026-12-21T22:05:08.676Z
+    updated_at: 2026-12-21T22:05:08.676Z
+    version: 1
+testing.testcasesketch.bus-leads-546-leaves-routes-in-no-hub-bus-alone:
+  id: 4a2e901f-6551-4eec-ad69-fa2e5832f6d4
+  path: testing.testcasesketch.bus-leads-546-leaves-routes-in-no-hub-bus-alone
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: busLeads (#546) > leaves routes in no hub bus alone
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: src/utils/__tests__/orthogonalBus.test.ts
+        symbol: busLeads (#546) > leaves routes in no hub bus alone
+  metadata:
+    created_at: 2026-12-21T22:05:08.676Z
+    updated_at: 2026-12-21T22:05:08.676Z
+    version: 1
+testing.testcasesketch.bus-leads-546-orders-the-lanes-so-leads-that-peel-off-the-same-way-never-cross:
+  id: f0c0b447-998c-4f15-806b-ddd8076eba2a
+  path: testing.testcasesketch.bus-leads-546-orders-the-lanes-so-leads-that-peel-off-the-same-way-never-cross
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: busLeads (#546) > orders the lanes so leads that peel off the same way never cross
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: src/utils/__tests__/orthogonalBus.test.ts
+        symbol: busLeads (#546) > orders the lanes so leads that peel off the same way never cross
+  metadata:
+    created_at: 2026-12-21T22:05:08.676Z
+    updated_at: 2026-12-21T22:05:08.676Z
+    version: 1
+testing.testcasesketch.bus-leads-546-packs-the-members-side-by-side-one-line-width-apart-each-meeting-the-hub-on-its-own-f16df9ed:
+  id: 97cabfe2-42c4-4b87-8937-1b915fe3d166
+  path: testing.testcasesketch.bus-leads-546-packs-the-members-side-by-side-one-line-width-apart-each-meeting-the-hub-on-its-own-f16df9ed
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: busLeads (#546) > packs the members side by side, one line width apart, each meeting the hub on its own lane
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: src/utils/__tests__/orthogonalBus.test.ts
+        symbol: busLeads (#546) > packs the members side by side, one line width apart, each meeting the hub on its own lane
+  metadata:
+    created_at: 2026-12-21T22:05:08.676Z
+    updated_at: 2026-12-21T22:05:08.676Z
+    version: 1
+testing.testcasesketch.bus-leads-546-packs-tighter-under-pressure-before-keeping-the-trunk:
+  id: 1e87fcbc-600e-4a58-b885-15fd554d61ca
+  path: testing.testcasesketch.bus-leads-546-packs-tighter-under-pressure-before-keeping-the-trunk
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: busLeads (#546) > packs tighter under pressure before keeping the trunk
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: src/utils/__tests__/orthogonalBus.test.ts
+        symbol: busLeads (#546) > packs tighter under pressure before keeping the trunk
+  metadata:
+    created_at: 2026-12-21T22:05:08.676Z
+    updated_at: 2026-12-21T22:05:08.676Z
+    version: 1
+testing.testcasesketch.button-link-form-655-forwards-anchor-attributes-and-the-caller-class-name:
+  id: a89d86b7-08cd-40d5-92d5-bf1ab384772b
+  path: testing.testcasesketch.button-link-form-655-forwards-anchor-attributes-and-the-caller-class-name
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: Button link form (#655) > forwards anchor attributes and the caller class name
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: src/components/__tests__/hrefLinks.test.tsx
+        symbol: Button link form (#655) > forwards anchor attributes and the caller class name
+  metadata:
+    created_at: 2026-12-21T22:05:08.676Z
+    updated_at: 2026-12-21T22:05:08.676Z
+    version: 1
+testing.testcasesketch.button-link-form-655-gives-a-ref-the-anchor-and-the-button-without-href:
+  id: 20cf363b-9991-45b7-8bd3-700e8d09c412
+  path: testing.testcasesketch.button-link-form-655-gives-a-ref-the-anchor-and-the-button-without-href
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: Button link form (#655) > gives a ref the anchor, and the button without href
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: src/components/__tests__/hrefLinks.test.tsx
+        symbol: Button link form (#655) > gives a ref the anchor, and the button without href
+  metadata:
+    created_at: 2026-12-21T22:05:08.676Z
+    updated_at: 2026-12-21T22:05:08.676Z
+    version: 1
+testing.testcasesketch.button-link-form-655-leaves-an-enabled-link-out-of-aria-disabled-and-in-the-tab-order:
+  id: beb2c701-0ee0-4cd3-aec1-64a92f7b3770
+  path: testing.testcasesketch.button-link-form-655-leaves-an-enabled-link-out-of-aria-disabled-and-in-the-tab-order
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: Button link form (#655) > leaves an enabled link out of aria-disabled and in the tab order
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: src/components/__tests__/hrefLinks.test.tsx
+        symbol: Button link form (#655) > leaves an enabled link out of aria-disabled and in the tab order
+  metadata:
+    created_at: 2026-12-21T22:05:08.676Z
+    updated_at: 2026-12-21T22:05:08.676Z
+    version: 1
+testing.testcasesketch.button-link-form-655-makes-a-disabled-link-aria-disabled-out-of-the-tab-order-and-unable-to-navigate:
+  id: 92037ec7-d5bc-4800-80eb-a68c742c5743
+  path: testing.testcasesketch.button-link-form-655-makes-a-disabled-link-aria-disabled-out-of-the-tab-order-and-unable-to-navigate
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: Button link form (#655) > makes a disabled link aria-disabled, out of the tab order and unable to navigate
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: src/components/__tests__/hrefLinks.test.tsx
+        symbol: Button link form (#655) > makes a disabled link aria-disabled, out of the tab order and unable to navigate
+  metadata:
+    created_at: 2026-12-21T22:05:08.676Z
+    updated_at: 2026-12-21T22:05:08.676Z
+    version: 1
+testing.testcasesketch.button-link-form-655-passes-on-click-through-for-every-click-modifier-clicks-included:
+  id: 52e6046c-c699-4d2d-8cda-a748d67b2246
+  path: testing.testcasesketch.button-link-form-655-passes-on-click-through-for-every-click-modifier-clicks-included
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: Button link form (#655) > passes onClick through for every click, modifier clicks included
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: src/components/__tests__/hrefLinks.test.tsx
+        symbol: Button link form (#655) > passes onClick through for every click, modifier clicks included
+  metadata:
+    created_at: 2026-12-21T22:05:08.676Z
+    updated_at: 2026-12-21T22:05:08.676Z
+    version: 1
+testing.testcasesketch.button-link-form-655-renders-a-button-without-href-as-before:
+  id: 7f37423a-93e1-4746-b02f-92ba304e09b1
+  path: testing.testcasesketch.button-link-form-655-renders-a-button-without-href-as-before
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: Button link form (#655) > renders a button without href, as before
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: src/components/__tests__/hrefLinks.test.tsx
+        symbol: Button link form (#655) > renders a button without href, as before
+  metadata:
+    created_at: 2026-12-21T22:05:08.676Z
+    updated_at: 2026-12-21T22:05:08.676Z
+    version: 1
+testing.testcasesketch.button-link-form-655-renders-an-anchor-with-the-s-classes:
+  id: 65d0e97f-2fb7-46dc-8fa5-fae103762190
+  path: testing.testcasesketch.button-link-form-655-renders-an-anchor-with-the-s-classes
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: Button link form (#655) > renders an anchor with the %s classes
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: src/components/__tests__/hrefLinks.test.tsx
+        symbol: Button link form (#655) > renders an anchor with the %s classes
+  metadata:
+    created_at: 2026-12-21T22:05:08.676Z
+    updated_at: 2026-12-21T22:05:08.676Z
     version: 1
 testing.testcasesketch.button-loading-calls-on-click-again-when-loading-ends:
   id: 9f91085c-64ea-47bb-8da7-2e9717229172
@@ -2290,6 +2542,60 @@ testing.testcasesketch.channel-room-of-630-never-narrows-a-channel-below-the-lan
     created_at: 2026-12-15T22:05:24.383Z
     updated_at: 2026-12-15T22:05:24.383Z
     version: 1
+testing.testcasesketch.chat-composer-attachments-669-allow-attachments-false-draws-neither-and-still-draws-the-send-button:
+  id: 558ac03e-1a91-4e2e-abe0-cd312d870b74
+  path: testing.testcasesketch.chat-composer-attachments-669-allow-attachments-false-draws-neither-and-still-draws-the-send-button
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: ChatComposer attachments (#669) > allowAttachments={false} draws neither, and still draws the send button
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: src/components/__tests__/slotsAlignmentIcons.test.tsx
+        symbol: ChatComposer attachments (#669) > allowAttachments={false} draws neither, and still draws the send button
+  metadata:
+    created_at: 2026-12-21T22:05:08.676Z
+    updated_at: 2026-12-21T22:05:08.676Z
+    version: 1
+testing.testcasesketch.chat-composer-attachments-669-shows-the-attach-button-and-file-input-by-default:
+  id: 2747db9e-37fd-44a7-a37b-7d0050bd2740
+  path: testing.testcasesketch.chat-composer-attachments-669-shows-the-attach-button-and-file-input-by-default
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: ChatComposer attachments (#669) > shows the attach button and file input by default
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: src/components/__tests__/slotsAlignmentIcons.test.tsx
+        symbol: ChatComposer attachments (#669) > shows the attach button and file input by default
+  metadata:
+    created_at: 2026-12-21T22:05:08.676Z
+    updated_at: 2026-12-21T22:05:08.676Z
+    version: 1
+testing.testcasesketch.chat-composer-attachments-669-takes-an-input-ref-as-an-object-or-a-function-on-the-textarea:
+  id: 9260c7f7-6907-43ac-8d6b-0a337626dc35
+  path: testing.testcasesketch.chat-composer-attachments-669-takes-an-input-ref-as-an-object-or-a-function-on-the-textarea
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: ChatComposer attachments (#669) > takes an inputRef, as an object or a function, on the textarea
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: src/components/__tests__/slotsAlignmentIcons.test.tsx
+        symbol: ChatComposer attachments (#669) > takes an inputRef, as an object or a function, on the textarea
+  metadata:
+    created_at: 2026-12-21T22:05:08.676Z
+    updated_at: 2026-12-21T22:05:08.676Z
+    version: 1
 testing.testcasesketch.chat-markdown-content-default-link-target-696-a-function-link-target-chooses-per-href-and-replaces-a16cd256:
   id: b9f14bba-dde6-464a-8278-bff072b07ed9
   path: testing.testcasesketch.chat-markdown-content-default-link-target-696-a-function-link-target-chooses-per-href-and-replaces-a16cd256
@@ -2487,6 +2793,96 @@ testing.testcasesketch.chat-markdown-content-hydration-709-relative-hash-and-ext
   metadata:
     created_at: 2026-12-21T20:20:54.134Z
     updated_at: 2026-12-21T20:20:54.134Z
+    version: 1
+testing.testcasesketch.chat-markdown-content-links-and-attributes-677-draws-no-extra-attributes-for-the-default-root:
+  id: c6b733c1-9e2f-4017-ac34-ad215d40fec1
+  path: testing.testcasesketch.chat-markdown-content-links-and-attributes-677-draws-no-extra-attributes-for-the-default-root
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: ChatMarkdownContent links and attributes (#677) > draws no extra attributes for the default root
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: src/components/__tests__/slotsAlignmentIcons.test.tsx
+        symbol: ChatMarkdownContent links and attributes (#677) > draws no extra attributes for the default root
+  metadata:
+    created_at: 2026-12-21T22:05:08.676Z
+    updated_at: 2026-12-21T22:05:08.676Z
+    version: 1
+testing.testcasesketch.chat-markdown-content-links-and-attributes-677-forwards-attributes-to-the-root-and-merges-class-name:
+  id: d3df1587-13fe-46d5-88ef-2219587666f4
+  path: testing.testcasesketch.chat-markdown-content-links-and-attributes-677-forwards-attributes-to-the-root-and-merges-class-name
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: ChatMarkdownContent links and attributes (#677) > forwards attributes to the root and merges className
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: src/components/__tests__/slotsAlignmentIcons.test.tsx
+        symbol: ChatMarkdownContent links and attributes (#677) > forwards attributes to the root and merges className
+  metadata:
+    created_at: 2026-12-21T22:05:08.676Z
+    updated_at: 2026-12-21T22:05:08.676Z
+    version: 1
+testing.testcasesketch.chat-markdown-content-links-and-attributes-677-link-target-as-a-function-chooses-per-href:
+  id: 06994620-8ca8-445c-91f1-7e2998162b92
+  path: testing.testcasesketch.chat-markdown-content-links-and-attributes-677-link-target-as-a-function-chooses-per-href
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: ChatMarkdownContent links and attributes (#677) > linkTarget as a function chooses per href
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: src/components/__tests__/slotsAlignmentIcons.test.tsx
+        symbol: ChatMarkdownContent links and attributes (#677) > linkTarget as a function chooses per href
+  metadata:
+    created_at: 2026-12-21T22:05:08.676Z
+    updated_at: 2026-12-21T22:05:08.676Z
+    version: 1
+testing.testcasesketch.chat-markdown-content-links-and-attributes-677-link-target-self-keeps-every-link-in-the-page-with-1df2c093:
+  id: 31b75d06-804c-4c01-b3ab-0e48d8bf944e
+  path: testing.testcasesketch.chat-markdown-content-links-and-attributes-677-link-target-self-keeps-every-link-in-the-page-with-1df2c093
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: ChatMarkdownContent links and attributes (#677) > linkTarget="_self" keeps every link in the page, with no rel
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: src/components/__tests__/slotsAlignmentIcons.test.tsx
+        symbol: ChatMarkdownContent links and attributes (#677) > linkTarget="_self" keeps every link in the page, with no rel
+  metadata:
+    created_at: 2026-12-21T22:05:08.676Z
+    updated_at: 2026-12-21T22:05:08.676Z
+    version: 1
+testing.testcasesketch.chat-markdown-content-links-and-attributes-677-opens-an-internal-link-in-the-same-tab-and-an-886558f5:
+  id: f6941b1b-145b-4e57-9697-c503fa0c66f5
+  path: testing.testcasesketch.chat-markdown-content-links-and-attributes-677-opens-an-internal-link-in-the-same-tab-and-an-886558f5
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: ChatMarkdownContent links and attributes (#677) > opens an internal link in the same tab and an external one in a new tab by default (#696)
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: src/components/__tests__/slotsAlignmentIcons.test.tsx
+        symbol: ChatMarkdownContent links and attributes (#677) > opens an internal link in the same tab and an external one in a new tab by default (#696)
+  metadata:
+    created_at: 2026-12-21T22:05:08.676Z
+    updated_at: 2026-12-21T22:05:08.676Z
     version: 1
 testing.testcasesketch.checkbox-checked-and-on-change-are-the-native-ones-the-change-event-is-passed-on:
   id: 516a7b10-8806-4987-810f-cb1529d7c853
@@ -2722,6 +3118,78 @@ testing.testcasesketch.clamp-pane-rail-position-sends-non-finite-positions-to-0:
     created_at: 2026-11-25T23:32:47.368Z
     updated_at: 2026-11-25T23:32:47.368Z
     version: 1
+testing.testcasesketch.clean-layout-graph-drops-self-loops-and-unknown-ends-merges-a-repeated-pair-keeps-the-reverse-edge-fc09d984:
+  id: b8d8c877-06de-492b-a928-a28684e58d97
+  path: testing.testcasesketch.clean-layout-graph-drops-self-loops-and-unknown-ends-merges-a-repeated-pair-keeps-the-reverse-edge-fc09d984
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: cleanLayoutGraph > drops self-loops and unknown ends, merges a repeated pair, keeps the reverse edge, and maps every input edge
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: src/utils/__tests__/layoutInput.test.ts
+        symbol: cleanLayoutGraph > drops self-loops and unknown ends, merges a repeated pair, keeps the reverse edge, and maps every input edge
+  metadata:
+    created_at: 2026-12-21T22:05:08.676Z
+    updated_at: 2026-12-21T22:05:08.676Z
+    version: 1
+testing.testcasesketch.clean-layout-graph-keeps-the-first-copy-of-a-duplicate-id-in-input-order:
+  id: c9911c17-fdff-4ac3-9c33-621d9d6f30c3
+  path: testing.testcasesketch.clean-layout-graph-keeps-the-first-copy-of-a-duplicate-id-in-input-order
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: cleanLayoutGraph > keeps the first copy of a duplicate id, in input order
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: src/utils/__tests__/layoutInput.test.ts
+        symbol: cleanLayoutGraph > keeps the first copy of a duplicate id, in input order
+  metadata:
+    created_at: 2026-12-21T22:05:08.676Z
+    updated_at: 2026-12-21T22:05:08.676Z
+    version: 1
+testing.testcasesketch.clean-layout-graph-returns-the-input-arrays-when-there-is-nothing-to-clean:
+  id: 4b7a37c1-ec35-451a-9a74-f00a83f29ab2
+  path: testing.testcasesketch.clean-layout-graph-returns-the-input-arrays-when-there-is-nothing-to-clean
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: cleanLayoutGraph > returns the input arrays when there is nothing to clean
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: src/utils/__tests__/layoutInput.test.ts
+        symbol: cleanLayoutGraph > returns the input arrays when there is nothing to clean
+  metadata:
+    created_at: 2026-12-21T22:05:08.676Z
+    updated_at: 2026-12-21T22:05:08.676Z
+    version: 1
+testing.testcasesketch.clean-layout-graph-unpins-a-node-without-finite-coordinates-and-leaves-an-unplaced-unpinned-node-87e008fc:
+  id: 74297b35-4192-4a09-b8ad-7c53a02fcbfe
+  path: testing.testcasesketch.clean-layout-graph-unpins-a-node-without-finite-coordinates-and-leaves-an-unplaced-unpinned-node-87e008fc
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: cleanLayoutGraph > unpins a node without finite coordinates, and leaves an unplaced unpinned node alone
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: src/utils/__tests__/layoutInput.test.ts
+        symbol: cleanLayoutGraph > unpins a node without finite coordinates, and leaves an unplaced unpinned node alone
+  metadata:
+    created_at: 2026-12-21T22:05:08.676Z
+    updated_at: 2026-12-21T22:05:08.676Z
+    version: 1
 testing.testcasesketch.cluster-order-breaks-degree-and-label-ties-by-id-not-input-order:
   id: 55a1201c-8ffe-411b-9352-90f0bf7e858a
   path: testing.testcasesketch.cluster-order-breaks-degree-and-label-ties-by-id-not-input-order
@@ -2794,6 +3262,24 @@ testing.testcasesketch.cluster-order-keeps-each-community-together-within-its-la
     created_at: 2026-11-24T19:01:20.538Z
     updated_at: 2026-11-24T19:01:20.538Z
     version: 1
+testing.testcasesketch.clustered-force-layout-holds-every-node-of-a-fully-pinned-graph-where-it-is:
+  id: 6128d65a-6fcb-4ca5-acad-d8aeb1ec492c
+  path: testing.testcasesketch.clustered-force-layout-holds-every-node-of-a-fully-pinned-graph-where-it-is
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: clusteredForceLayout > holds every node of a fully pinned graph where it is
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: src/utils/__tests__/graphLayout.test.ts
+        symbol: clusteredForceLayout > holds every node of a fully pinned graph where it is
+  metadata:
+    created_at: 2026-12-21T22:05:08.676Z
+    updated_at: 2026-12-21T22:05:08.676Z
+    version: 1
 testing.testcasesketch.clustered-force-layout-holds-every-pin-leaves-no-overlapping-pair-and-stays-finite-wherever-the-pin-4339ab7e:
   id: 71611b73-7146-4144-a679-2808773e01e2
   path: testing.testcasesketch.clustered-force-layout-holds-every-pin-leaves-no-overlapping-pair-and-stays-finite-wherever-the-pin-4339ab7e
@@ -2831,6 +3317,78 @@ testing.testcasesketch.clustered-force-layout-keeps-a-400-leaf-star-finite:
   metadata:
     created_at: 2026-12-21T15:22:43.497Z
     updated_at: 2026-12-21T15:22:43.497Z
+    version: 1
+testing.testcasesketch.clustered-force-layout-keeps-a-pinned-node-exactly-where-it-was-put-wherever-that-is:
+  id: 401de30c-0f39-4824-8c6c-c91a880ecbbf
+  path: testing.testcasesketch.clustered-force-layout-keeps-a-pinned-node-exactly-where-it-was-put-wherever-that-is
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: clusteredForceLayout > keeps a pinned node exactly where it was put, wherever that is
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: src/utils/__tests__/graphLayout.test.ts
+        symbol: clusteredForceLayout > keeps a pinned node exactly where it was put, wherever that is
+  metadata:
+    created_at: 2026-12-21T22:05:08.676Z
+    updated_at: 2026-12-21T22:05:08.676Z
+    version: 1
+testing.testcasesketch.clustered-force-layout-leaves-no-overlapping-pair-on-football:
+  id: d73be437-91a4-407e-b9c9-6ba903b4eed1
+  path: testing.testcasesketch.clustered-force-layout-leaves-no-overlapping-pair-on-football
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: clusteredForceLayout > leaves no overlapping pair on football
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: src/utils/__tests__/graphLayout.test.ts
+        symbol: clusteredForceLayout > leaves no overlapping pair on football
+  metadata:
+    created_at: 2026-12-21T22:05:08.676Z
+    updated_at: 2026-12-21T22:05:08.676Z
+    version: 1
+testing.testcasesketch.clustered-force-layout-places-the-other-cluster-clear-of-the-pinned-one:
+  id: a60216f3-c091-4046-9e1a-acfdcbbf947e
+  path: testing.testcasesketch.clustered-force-layout-places-the-other-cluster-clear-of-the-pinned-one
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: clusteredForceLayout > places the other cluster clear of the pinned one
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: src/utils/__tests__/graphLayout.test.ts
+        symbol: clusteredForceLayout > places the other cluster clear of the pinned one
+  metadata:
+    created_at: 2026-12-21T22:05:08.676Z
+    updated_at: 2026-12-21T22:05:08.676Z
+    version: 1
+testing.testcasesketch.clustered-force-layout-treats-a-pin-without-finite-coordinates-as-a-free-node:
+  id: 7c210417-1bfb-4e00-b76a-f0278a685e6b
+  path: testing.testcasesketch.clustered-force-layout-treats-a-pin-without-finite-coordinates-as-a-free-node
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: clusteredForceLayout > treats a pin without finite coordinates as a free node
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: src/utils/__tests__/graphLayout.test.ts
+        symbol: clusteredForceLayout > treats a pin without finite coordinates as a free node
+  metadata:
+    created_at: 2026-12-21T22:05:08.676Z
+    updated_at: 2026-12-21T22:05:08.676Z
     version: 1
 testing.testcasesketch.clustered-force-layout-with-pins-from-different-clusters-close-together-698-keeps-four-cliques-of-7feac699:
   id: 257d5e2e-a4fd-4bd9-9a19-fa04ed49bedd
@@ -3196,6 +3754,24 @@ testing.testcasesketch.command-palette-query-takes-the-current-default-query-whe
   metadata:
     created_at: 2026-12-21T17:07:19.251Z
     updated_at: 2026-12-21T17:07:19.251Z
+    version: 1
+testing.testcasesketch.compare-text-orders-with-a-fixed-english-collation-case-insensitive-first-unlike-a-code-point-31648e76:
+  id: a352e5d7-efac-4574-a889-b1ad7dfe8fd5
+  path: testing.testcasesketch.compare-text-orders-with-a-fixed-english-collation-case-insensitive-first-unlike-a-code-point-31648e76
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: compareText > orders with a fixed English collation (case-insensitive first, unlike a code-point compare)
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: src/utils/__tests__/layoutInput.test.ts
+        symbol: compareText > orders with a fixed English collation (case-insensitive first, unlike a code-point compare)
+  metadata:
+    created_at: 2026-12-21T22:05:08.676Z
+    updated_at: 2026-12-21T22:05:08.676Z
     version: 1
 testing.testcasesketch.compound-with-very-many-layers-or-very-wide-layers-lays-out-one-wide-layer-no-spread-into-math-max:
   id: a199f6a5-0cbf-4447-9fc8-f203cb2974b6
@@ -3809,6 +4385,24 @@ testing.testcasesketch.confirm-dialog-opening-focus-718-opens-a-typed-dialog-wit
     created_at: 2026-12-21T20:59:28.854Z
     updated_at: 2026-12-21T20:59:28.854Z
     version: 1
+testing.testcasesketch.confirm-dialog-passes-remaining-props-on-to-the-dialog-div:
+  id: 347b7931-ba16-409e-83e6-5ca2b3ec8da5
+  path: testing.testcasesketch.confirm-dialog-passes-remaining-props-on-to-the-dialog-div
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: ConfirmDialog > passes remaining props on to the dialog div
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: src/components/__tests__/ConfirmDialog.test.ts
+        symbol: ConfirmDialog > passes remaining props on to the dialog div
+  metadata:
+    created_at: 2026-12-21T22:05:08.676Z
+    updated_at: 2026-12-21T22:05:08.676Z
+    version: 1
 testing.testcasesketch.confirm-dialog-pending-state-668-an-empty-confirm-text-gates-nothing:
   id: f62f15ae-9272-4e3d-990b-7b57020d2112
   path: testing.testcasesketch.confirm-dialog-pending-state-668-an-empty-confirm-text-gates-nothing
@@ -3970,6 +4564,150 @@ testing.testcasesketch.confirm-dialog-pending-state-668-the-default-dialog-has-n
   metadata:
     created_at: 2026-12-21T20:20:54.134Z
     updated_at: 2026-12-21T20:20:54.134Z
+    version: 1
+testing.testcasesketch.controlled-open-default-open-a-filter-dropdown-mounts-open-with-the-first-row-focused-and-working-60f36ad9:
+  id: 4b92af1b-2c78-4ce6-bed4-8fcdcab02322
+  path: testing.testcasesketch.controlled-open-default-open-a-filter-dropdown-mounts-open-with-the-first-row-focused-and-working-60f36ad9
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: "controlled open > defaultOpen: a FilterDropdown mounts open with the first row focused and working arrow keys"
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: tests/controlled-open.spec.ts
+        symbol: "controlled open > defaultOpen: a FilterDropdown mounts open with the first row focused and working arrow keys"
+  metadata:
+    created_at: 2026-12-21T22:05:08.676Z
+    updated_at: 2026-12-21T22:05:08.676Z
+    version: 1
+testing.testcasesketch.controlled-open-default-open-a-select-mounts-open-with-its-chosen-row-focused-and-working-arrow-keys:
+  id: 3be7684f-1d4f-4204-9d2f-294f6f87d965
+  path: testing.testcasesketch.controlled-open-default-open-a-select-mounts-open-with-its-chosen-row-focused-and-working-arrow-keys
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: "controlled open > defaultOpen: a Select mounts open with its chosen row focused and working arrow keys"
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: tests/controlled-open.spec.ts
+        symbol: "controlled open > defaultOpen: a Select mounts open with its chosen row focused and working arrow keys"
+  metadata:
+    created_at: 2026-12-21T22:05:08.676Z
+    updated_at: 2026-12-21T22:05:08.676Z
+    version: 1
+testing.testcasesketch.controlled-open-filter-dropdown-a-button-opens-it-arrow-down-moves-from-the-first-row-escape-closes-7aa3f205:
+  id: 72000a93-00fb-48af-af86-35113706b3e5
+  path: testing.testcasesketch.controlled-open-filter-dropdown-a-button-opens-it-arrow-down-moves-from-the-first-row-escape-closes-7aa3f205
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: "controlled open > FilterDropdown: a button opens it, Arrow Down moves from the first row, Escape closes it"
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: tests/controlled-open.spec.ts
+        symbol: "controlled open > FilterDropdown: a button opens it, Arrow Down moves from the first row, Escape closes it"
+  metadata:
+    created_at: 2026-12-21T22:05:08.676Z
+    updated_at: 2026-12-21T22:05:08.676Z
+    version: 1
+testing.testcasesketch.controlled-open-row-menu-a-right-click-opens-it-the-first-action-takes-focus-escape-closes-it-and-e9f7c0b6:
+  id: 0506aa1d-5ea7-4169-b13f-b244cd8d4941
+  path: testing.testcasesketch.controlled-open-row-menu-a-right-click-opens-it-the-first-action-takes-focus-escape-closes-it-and-e9f7c0b6
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: "controlled open > RowMenu: a right-click opens it, the first action takes focus, Escape closes it and focus returns to the trigger"
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: tests/controlled-open.spec.ts
+        symbol: "controlled open > RowMenu: a right-click opens it, the first action takes focus, Escape closes it and focus returns to the trigger"
+  metadata:
+    created_at: 2026-12-21T22:05:08.676Z
+    updated_at: 2026-12-21T22:05:08.676Z
+    version: 1
+testing.testcasesketch.controlled-open-row-menu-an-action-reports-itself-and-then-the-close-an-outside-click-reports-the-420f2080:
+  id: ed2f3f2f-bb92-48b8-81dd-bebdfbc5761d
+  path: testing.testcasesketch.controlled-open-row-menu-an-action-reports-itself-and-then-the-close-an-outside-click-reports-the-420f2080
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: "controlled open > RowMenu: an action reports itself and then the close; an outside click reports the close"
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: tests/controlled-open.spec.ts
+        symbol: "controlled open > RowMenu: an action reports itself and then the close; an outside click reports the close"
+  metadata:
+    created_at: 2026-12-21T22:05:08.676Z
+    updated_at: 2026-12-21T22:05:08.676Z
+    version: 1
+testing.testcasesketch.controlled-open-row-menu-the-trigger-reports-and-the-page-decides:
+  id: 04b7cd64-0220-4900-a236-1956ce9d4cbd
+  path: testing.testcasesketch.controlled-open-row-menu-the-trigger-reports-and-the-page-decides
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: "controlled open > RowMenu: the trigger reports and the page decides"
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: tests/controlled-open.spec.ts
+        symbol: "controlled open > RowMenu: the trigger reports and the page decides"
+  metadata:
+    created_at: 2026-12-21T22:05:08.676Z
+    updated_at: 2026-12-21T22:05:08.676Z
+    version: 1
+testing.testcasesketch.controlled-open-select-a-key-press-opens-it-with-the-first-item-focused-and-the-arrow-keys-and-a4391dba:
+  id: ae6330a7-caaf-4995-8777-7b9aac28c315
+  path: testing.testcasesketch.controlled-open-select-a-key-press-opens-it-with-the-first-item-focused-and-the-arrow-keys-and-a4391dba
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: "controlled open > Select: a key press opens it with the first item focused, and the arrow keys and Enter work"
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: tests/controlled-open.spec.ts
+        symbol: "controlled open > Select: a key press opens it with the first item focused, and the arrow keys and Enter work"
+  metadata:
+    created_at: 2026-12-21T22:05:08.676Z
+    updated_at: 2026-12-21T22:05:08.676Z
+    version: 1
+testing.testcasesketch.controlled-open-select-escape-and-an-outside-click-each-report-the-close:
+  id: 53a345de-e58a-4737-bc71-6367284daa5a
+  path: testing.testcasesketch.controlled-open-select-escape-and-an-outside-click-each-report-the-close
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: "controlled open > Select: Escape and an outside click each report the close"
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: tests/controlled-open.spec.ts
+        symbol: "controlled open > Select: Escape and an outside click each report the close"
+  metadata:
+    created_at: 2026-12-21T22:05:08.676Z
+    updated_at: 2026-12-21T22:05:08.676Z
     version: 1
 testing.testcasesketch.controlled-search-command-palette-opens-with-a-query-reports-keystrokes-and-shows-highlighted-6329d758:
   id: 8409ee0f-ec2a-4ca3-a820-52879725ca24
@@ -4276,6 +5014,96 @@ testing.testcasesketch.date-utils-is-today-takes-a-fixed-today-a-date-date-utils
   metadata:
     created_at: 2026-11-24T19:01:20.531Z
     updated_at: 2026-11-24T19:01:20.531Z
+    version: 1
+testing.testcasesketch.drawer-slots-667-draws-no-title-or-label-for-an-empty-one:
+  id: 62572b82-608e-4da2-913f-f82d90953b0d
+  path: testing.testcasesketch.drawer-slots-667-draws-no-title-or-label-for-an-empty-one
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: Drawer slots (#667) > draws no title or label for an empty one
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: src/components/__tests__/slotsAlignmentIcons.test.tsx
+        symbol: Drawer slots (#667) > draws no title or label for an empty one
+  metadata:
+    created_at: 2026-12-21T22:05:08.676Z
+    updated_at: 2026-12-21T22:05:08.676Z
+    version: 1
+testing.testcasesketch.drawer-slots-667-hide-close-leaves-out-the-close-button-and-the-header-too-when-nothing-else-is-in-8b74801c:
+  id: 9c55016b-58a3-4dab-84d7-82c6f2161a13
+  path: testing.testcasesketch.drawer-slots-667-hide-close-leaves-out-the-close-button-and-the-header-too-when-nothing-else-is-in-8b74801c
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: Drawer slots (#667) > hideClose leaves out the close button, and the header too when nothing else is in it
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: src/components/__tests__/slotsAlignmentIcons.test.tsx
+        symbol: Drawer slots (#667) > hideClose leaves out the close button, and the header too when nothing else is in it
+  metadata:
+    created_at: 2026-12-21T22:05:08.676Z
+    updated_at: 2026-12-21T22:05:08.676Z
+    version: 1
+testing.testcasesketch.drawer-slots-667-keeps-todays-markup-with-a-string-title-and-nothing-else:
+  id: fe6f55f5-8e21-4e88-b3d4-fd34d21a71c0
+  path: testing.testcasesketch.drawer-slots-667-keeps-todays-markup-with-a-string-title-and-nothing-else
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: Drawer slots (#667) > keeps today's markup with a string title and nothing else
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: src/components/__tests__/slotsAlignmentIcons.test.tsx
+        symbol: Drawer slots (#667) > keeps today's markup with a string title and nothing else
+  metadata:
+    created_at: 2026-12-21T22:05:08.676Z
+    updated_at: 2026-12-21T22:05:08.676Z
+    version: 1
+testing.testcasesketch.drawer-slots-667-renders-header-actions-before-the-close-button-and-a-footer-after-the-body:
+  id: fd1254ce-57bc-4c2d-a7f6-56cfeb577681
+  path: testing.testcasesketch.drawer-slots-667-renders-header-actions-before-the-close-button-and-a-footer-after-the-body
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: Drawer slots (#667) > renders header actions before the close button, and a footer after the body
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: src/components/__tests__/slotsAlignmentIcons.test.tsx
+        symbol: Drawer slots (#667) > renders header actions before the close button, and a footer after the body
+  metadata:
+    created_at: 2026-12-21T22:05:08.676Z
+    updated_at: 2026-12-21T22:05:08.676Z
+    version: 1
+testing.testcasesketch.drawer-slots-667-takes-a-node-as-the-title-and-names-the-dialog-by-it:
+  id: 63630548-d9c2-4cb9-a3ec-07d62790cfda
+  path: testing.testcasesketch.drawer-slots-667-takes-a-node-as-the-title-and-names-the-dialog-by-it
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: Drawer slots (#667) > takes a node as the title and names the dialog by it
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: src/components/__tests__/slotsAlignmentIcons.test.tsx
+        symbol: Drawer slots (#667) > takes a node as the title and names the dialog by it
+  metadata:
+    created_at: 2026-12-21T22:05:08.676Z
+    updated_at: 2026-12-21T22:05:08.676Z
     version: 1
 testing.testcasesketch.drawn-grid-for-passes-none-after-a-resize-the-grid-is-another-cell-sizes:
   id: a5405ceb-63ae-4238-b023-105e69ea40a8
@@ -5365,6 +6193,24 @@ testing.testcasesketch.filter-dropdown-searchable-takes-the-input-label-and-plac
     created_at: 2026-12-13T14:30:07.411Z
     updated_at: 2026-12-13T14:30:07.411Z
     version: 1
+testing.testcasesketch.filter-dropdown-stays-open-after-a-pick-in-checkbox-mode-and-reports-no-close:
+  id: 2aaff4fc-b6d8-4f4f-9a73-9c9bfe9d719c
+  path: testing.testcasesketch.filter-dropdown-stays-open-after-a-pick-in-checkbox-mode-and-reports-no-close
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: FilterDropdown > stays open after a pick in checkbox mode and reports no close
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: src/components/__tests__/controlledOpen.test.tsx
+        symbol: FilterDropdown > stays open after a pick in checkbox mode and reports no close
+  metadata:
+    created_at: 2026-12-21T22:05:08.676Z
+    updated_at: 2026-12-21T22:05:08.676Z
+    version: 1
 testing.testcasesketch.filters-hides-by-layer-category-predicate-intra-layer-and-layer-pair:
   id: 0acb4805-dda2-4658-a220-e30249dbbb74
   path: testing.testcasesketch.filters-hides-by-layer-category-predicate-intra-layer-and-layer-pair
@@ -5509,6 +6355,96 @@ testing.testcasesketch.find-clear-label-position-steps-away-from-the-midpoint-wh
     created_at: 2026-11-24T19:01:20.567Z
     updated_at: 2026-11-24T19:01:20.567Z
     version: 1
+testing.testcasesketch.finite-positions-puts-a-node-without-a-finite-position-back-where-it-started:
+  id: 861d3835-6e49-4f9e-9bc9-bb3750c49436
+  path: testing.testcasesketch.finite-positions-puts-a-node-without-a-finite-position-back-where-it-started
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: finitePositions > puts a node without a finite position back where it started
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: src/utils/__tests__/graphLayout.test.ts
+        symbol: finitePositions > puts a node without a finite position back where it started
+  metadata:
+    created_at: 2026-12-21T22:05:08.676Z
+    updated_at: 2026-12-21T22:05:08.676Z
+    version: 1
+testing.testcasesketch.finite-positions-returns-the-same-map-when-every-position-is-finite:
+  id: 9dacdc23-54dd-41f8-9abc-4926f00ca9b1
+  path: testing.testcasesketch.finite-positions-returns-the-same-map-when-every-position-is-finite
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: finitePositions > returns the same map when every position is finite
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: src/utils/__tests__/graphLayout.test.ts
+        symbol: finitePositions > returns the same map when every position is finite
+  metadata:
+    created_at: 2026-12-21T22:05:08.676Z
+    updated_at: 2026-12-21T22:05:08.676Z
+    version: 1
+testing.testcasesketch.force-layout-holds-pinned-nodes-exactly-while-clearing-the-overlaps-round-them:
+  id: bb425424-c88a-49c7-929d-7fdfd1288234
+  path: testing.testcasesketch.force-layout-holds-pinned-nodes-exactly-while-clearing-the-overlaps-round-them
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: forceLayout > holds pinned nodes exactly while clearing the overlaps round them
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: src/utils/__tests__/graphLayout.test.ts
+        symbol: forceLayout > holds pinned nodes exactly while clearing the overlaps round them
+  metadata:
+    created_at: 2026-12-21T22:05:08.676Z
+    updated_at: 2026-12-21T22:05:08.676Z
+    version: 1
+testing.testcasesketch.force-layout-ignores-edges-to-unknown-ids-and-self-loops:
+  id: e173c022-4c22-44cd-a7f9-10be7a49cfbc
+  path: testing.testcasesketch.force-layout-ignores-edges-to-unknown-ids-and-self-loops
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: forceLayout > ignores edges to unknown ids and self-loops
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: src/utils/__tests__/graphLayout.test.ts
+        symbol: forceLayout > ignores edges to unknown ids and self-loops
+  metadata:
+    created_at: 2026-12-21T22:05:08.676Z
+    updated_at: 2026-12-21T22:05:08.676Z
+    version: 1
+testing.testcasesketch.force-layout-is-the-same-on-every-run:
+  id: 9394cd71-ad4d-47fd-bd1f-9b06fac01248
+  path: testing.testcasesketch.force-layout-is-the-same-on-every-run
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: forceLayout > is the same on every run
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: src/utils/__tests__/graphLayout.test.ts
+        symbol: forceLayout > is the same on every run
+  metadata:
+    created_at: 2026-12-21T22:05:08.676Z
+    updated_at: 2026-12-21T22:05:08.676Z
+    version: 1
 testing.testcasesketch.force-layout-keeps-a-400-leaf-star-finite-and-compact:
   id: 7e8d18e4-01d9-46fc-8d63-81a49e07e9c8
   path: testing.testcasesketch.force-layout-keeps-a-400-leaf-star-finite-and-compact
@@ -5527,6 +6463,42 @@ testing.testcasesketch.force-layout-keeps-a-400-leaf-star-finite-and-compact:
   metadata:
     created_at: 2026-12-21T15:22:43.496Z
     updated_at: 2026-12-21T15:22:43.496Z
+    version: 1
+testing.testcasesketch.force-layout-keeps-a-hub-finite-whatever-its-degree-repeated-edges-included:
+  id: 6cf2a4ee-d623-4c9d-a709-3308196effe6
+  path: testing.testcasesketch.force-layout-keeps-a-hub-finite-whatever-its-degree-repeated-edges-included
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: forceLayout > keeps a hub finite whatever its degree, repeated edges included
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: src/utils/__tests__/graphLayout.test.ts
+        symbol: forceLayout > keeps a hub finite whatever its degree, repeated edges included
+  metadata:
+    created_at: 2026-12-21T22:05:08.676Z
+    updated_at: 2026-12-21T22:05:08.676Z
+    version: 1
+testing.testcasesketch.force-layout-keeps-a-node-with-no-finite-coordinates-finite-and-free-even-if-pinned:
+  id: 4acc88de-7934-428d-b35c-560c72229461
+  path: testing.testcasesketch.force-layout-keeps-a-node-with-no-finite-coordinates-finite-and-free-even-if-pinned
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: forceLayout > keeps a node with no finite coordinates finite, and free even if pinned
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: src/utils/__tests__/graphLayout.test.ts
+        symbol: forceLayout > keeps a node with no finite coordinates finite, and free even if pinned
+  metadata:
+    created_at: 2026-12-21T22:05:08.676Z
+    updated_at: 2026-12-21T22:05:08.676Z
     version: 1
 testing.testcasesketch.force-layout-keeps-default-sized-chip-nodes-non-overlapping-in-a-simple-chain:
   id: 14e8cd3d-81b8-4e97-8fe6-1d3ae9bde47e
@@ -10174,6 +11146,60 @@ testing.testcasesketch.house-branch-map-adapter-the-2026-11-25-snapshot-maps-eve
   metadata:
     created_at: 2026-11-25T23:24:53.588Z
     updated_at: 2026-11-25T23:24:53.588Z
+    version: 1
+testing.testcasesketch.icon-glyphs-apps-import-from-other-libraries-673-draws-each-as-one-outlined-path-in-the-24px-box:
+  id: 59a8c909-2596-4fef-ae05-421c40990eea
+  path: testing.testcasesketch.icon-glyphs-apps-import-from-other-libraries-673-draws-each-as-one-outlined-path-in-the-24px-box
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: Icon glyphs apps import from other libraries (#673) > draws each as one outlined path in the 24px box
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: src/components/__tests__/slotsAlignmentIcons.test.tsx
+        symbol: Icon glyphs apps import from other libraries (#673) > draws each as one outlined path in the 24px box
+  metadata:
+    created_at: 2026-12-21T22:05:08.676Z
+    updated_at: 2026-12-21T22:05:08.676Z
+    version: 1
+testing.testcasesketch.icon-glyphs-apps-import-from-other-libraries-673-gives-no-two-names-the-same-glyph:
+  id: 6acad6d6-644f-4fb5-b1f7-d12e7a13d586
+  path: testing.testcasesketch.icon-glyphs-apps-import-from-other-libraries-673-gives-no-two-names-the-same-glyph
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: Icon glyphs apps import from other libraries (#673) > gives no two names the same glyph
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: src/components/__tests__/slotsAlignmentIcons.test.tsx
+        symbol: Icon glyphs apps import from other libraries (#673) > gives no two names the same glyph
+  metadata:
+    created_at: 2026-12-21T22:05:08.676Z
+    updated_at: 2026-12-21T22:05:08.676Z
+    version: 1
+testing.testcasesketch.icon-glyphs-apps-import-from-other-libraries-673-has-all-fourteen-in-the-map-each-with-a-path:
+  id: 8648e0d3-86f8-4d16-be6d-87727d90d76d
+  path: testing.testcasesketch.icon-glyphs-apps-import-from-other-libraries-673-has-all-fourteen-in-the-map-each-with-a-path
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: Icon glyphs apps import from other libraries (#673) > has all fourteen in the map, each with a path
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: src/components/__tests__/slotsAlignmentIcons.test.tsx
+        symbol: Icon glyphs apps import from other libraries (#673) > has all fourteen in the map, each with a path
+  metadata:
+    created_at: 2026-12-21T22:05:08.676Z
+    updated_at: 2026-12-21T22:05:08.676Z
     version: 1
 testing.testcasesketch.icon-spin-adds-the-spin-class-next-to-the-callers-own:
   id: 3810c5fe-8a81-4640-b521-c22c863dae87
@@ -27668,6 +28694,24 @@ testing.testcasesketch.integration-workspace-switcher-dialog-visual-snapshot-of-
     created_at: 2026-11-24T19:01:20.588Z
     updated_at: 2026-11-24T19:01:20.588Z
     version: 1
+testing.testcasesketch.is-plain-link-click-is-true-for-a-plain-primary-click-and-false-for-modifiers-other-buttons-and-a-8c7b2735:
+  id: f1b440c3-c19b-432c-80ee-583efa669233
+  path: testing.testcasesketch.is-plain-link-click-is-true-for-a-plain-primary-click-and-false-for-modifiers-other-buttons-and-a-8c7b2735
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: isPlainLinkClick > is true for a plain primary click and false for modifiers, other buttons and a handled click
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: src/components/__tests__/hrefLinks.test.tsx
+        symbol: isPlainLinkClick > is true for a plain primary click and false for modifiers, other buttons and a handled click
+  metadata:
+    created_at: 2026-12-21T22:05:08.676Z
+    updated_at: 2026-12-21T22:05:08.676Z
+    version: 1
 testing.testcasesketch.is-today-with-a-fixed-today-a-yyyy-mm-dd-string-names-the-day-in-every-timezone:
   id: 05e6c999-67ca-4ebb-ac68-3b7fd8d1b954
   path: testing.testcasesketch.is-today-with-a-fixed-today-a-yyyy-mm-dd-string-names-the-day-in-every-timezone
@@ -30245,6 +31289,96 @@ testing.testcasesketch.layout-request-equality-keys-an-index-by-content:
     created_at: 2026-11-24T19:01:20.536Z
     updated_at: 2026-11-24T19:01:20.536Z
     version: 1
+testing.testcasesketch.lineage-rail-nodes-599-adds-a-tone-class-for-a-variant-and-none-for-neutral:
+  id: 48305e79-82be-4454-a9d6-7f679b3ed0e4
+  path: testing.testcasesketch.lineage-rail-nodes-599-adds-a-tone-class-for-a-variant-and-none-for-neutral
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: LineageRail nodes (#599) > adds a tone class for a variant, and none for neutral
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: src/components/__tests__/hrefLinks.test.tsx
+        symbol: LineageRail nodes (#599) > adds a tone class for a variant, and none for neutral
+  metadata:
+    created_at: 2026-12-21T22:05:08.676Z
+    updated_at: 2026-12-21T22:05:08.676Z
+    version: 1
+testing.testcasesketch.lineage-rail-nodes-599-calls-on-click-for-a-plain-click-and-not-for-a-modifier-click:
+  id: aaee69e1-c915-4c3a-83af-5c45829f0948
+  path: testing.testcasesketch.lineage-rail-nodes-599-calls-on-click-for-a-plain-click-and-not-for-a-modifier-click
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: LineageRail nodes (#599) > calls onClick for a plain click and not for a modifier click
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: src/components/__tests__/hrefLinks.test.tsx
+        symbol: LineageRail nodes (#599) > calls onClick for a plain click and not for a modifier click
+  metadata:
+    created_at: 2026-12-21T22:05:08.676Z
+    updated_at: 2026-12-21T22:05:08.676Z
+    version: 1
+testing.testcasesketch.lineage-rail-nodes-599-forwards-attributes-to-the-link-or-to-the-chip-of-a-node-without-href:
+  id: 42b8d9a5-9eac-4bce-81c6-031313433ae3
+  path: testing.testcasesketch.lineage-rail-nodes-599-forwards-attributes-to-the-link-or-to-the-chip-of-a-node-without-href
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: LineageRail nodes (#599) > forwards attributes to the link, or to the chip of a node without href
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: src/components/__tests__/hrefLinks.test.tsx
+        symbol: LineageRail nodes (#599) > forwards attributes to the link, or to the chip of a node without href
+  metadata:
+    created_at: 2026-12-21T22:05:08.676Z
+    updated_at: 2026-12-21T22:05:08.676Z
+    version: 1
+testing.testcasesketch.lineage-rail-nodes-599-keeps-a-node-without-href-as-before-a-focusable-chip-that-calls-on-click:
+  id: 094b8bac-e919-4c91-91c9-db6184902de9
+  path: testing.testcasesketch.lineage-rail-nodes-599-keeps-a-node-without-href-as-before-a-focusable-chip-that-calls-on-click
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: "LineageRail nodes (#599) > keeps a node without href as before: a focusable chip that calls onClick"
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: src/components/__tests__/hrefLinks.test.tsx
+        symbol: "LineageRail nodes (#599) > keeps a node without href as before: a focusable chip that calls onClick"
+  metadata:
+    created_at: 2026-12-21T22:05:08.676Z
+    updated_at: 2026-12-21T22:05:08.676Z
+    version: 1
+testing.testcasesketch.lineage-rail-nodes-599-renders-a-node-with-href-as-an-anchor-inside-its-chip-keeping-the-list-item:
+  id: 73313083-361c-4167-91b1-930e54e89d20
+  path: testing.testcasesketch.lineage-rail-nodes-599-renders-a-node-with-href-as-an-anchor-inside-its-chip-keeping-the-list-item
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: LineageRail nodes (#599) > renders a node with href as an anchor inside its chip, keeping the list item
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: src/components/__tests__/hrefLinks.test.tsx
+        symbol: LineageRail nodes (#599) > renders a node with href as an anchor inside its chip, keeping the list item
+  metadata:
+    created_at: 2026-12-21T22:05:08.676Z
+    updated_at: 2026-12-21T22:05:08.676Z
+    version: 1
 testing.testcasesketch.link-edge-metadata-maps-a-link-to-graph-edge-inspector-metadata:
   id: eea6992c-3de5-41c8-ab7d-b9af82ce7c77
   path: testing.testcasesketch.link-edge-metadata-maps-a-link-to-graph-edge-inspector-metadata
@@ -30262,6 +31396,564 @@ testing.testcasesketch.link-edge-metadata-maps-a-link-to-graph-edge-inspector-me
   metadata:
     created_at: 2026-11-24T19:01:20.538Z
     updated_at: 2026-11-24T19:01:20.538Z
+    version: 1
+testing.testcasesketch.links-and-select-button-link-form-655-a-disabled-link-is-aria-disabled-skipped-by-tab-and-does-not-90c09997:
+  id: 1edf1ad5-c754-4c5d-95c9-365173a57514
+  path: testing.testcasesketch.links-and-select-button-link-form-655-a-disabled-link-is-aria-disabled-skipped-by-tab-and-does-not-90c09997
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: links and select > Button link form (#655) > a disabled link is aria-disabled, skipped by Tab and does not navigate
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: tests/links-and-select.spec.ts
+        symbol: links and select > Button link form (#655) > a disabled link is aria-disabled, skipped by Tab and does not navigate
+  metadata:
+    created_at: 2026-12-21T22:05:08.676Z
+    updated_at: 2026-12-21T22:05:08.676Z
+    version: 1
+testing.testcasesketch.links-and-select-button-link-form-655-a-link-with-target-blank-opens-a-new-tab:
+  id: b45d757d-2a53-44ee-a980-d1d85d894358
+  path: testing.testcasesketch.links-and-select-button-link-form-655-a-link-with-target-blank-opens-a-new-tab
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: links and select > Button link form (#655) > a link with target=_blank opens a new tab
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: tests/links-and-select.spec.ts
+        symbol: links and select > Button link form (#655) > a link with target=_blank opens a new tab
+  metadata:
+    created_at: 2026-12-21T22:05:08.676Z
+    updated_at: 2026-12-21T22:05:08.676Z
+    version: 1
+testing.testcasesketch.links-and-select-button-link-form-655-a-plain-click-follows-the-link-a-router-prevents-it-for-a-48688bb4:
+  id: af6da1f7-bc7c-4bff-8819-8824984ef893
+  path: testing.testcasesketch.links-and-select-button-link-form-655-a-plain-click-follows-the-link-a-router-prevents-it-for-a-48688bb4
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: links and select > Button link form (#655) > a plain click follows the link; a router prevents it for a plain click and leaves a modifier click to the browser
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: tests/links-and-select.spec.ts
+        symbol: links and select > Button link form (#655) > a plain click follows the link; a router prevents it for a plain click and leaves a modifier click to the browser
+  metadata:
+    created_at: 2026-12-21T22:05:08.676Z
+    updated_at: 2026-12-21T22:05:08.676Z
+    version: 1
+testing.testcasesketch.links-and-select-button-link-form-655-matches-the-button-on-hover-whatever-the-site-stylesheet-says-4a357d04:
+  id: 9cafefed-bf85-4896-9ecb-c6dc4aae2c16
+  path: testing.testcasesketch.links-and-select-button-link-form-655-matches-the-button-on-hover-whatever-the-site-stylesheet-says-4a357d04
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: links and select > Button link form (#655) > matches the button on hover, whatever the site stylesheet says for a:hover
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: tests/links-and-select.spec.ts
+        symbol: links and select > Button link form (#655) > matches the button on hover, whatever the site stylesheet says for a:hover
+  metadata:
+    created_at: 2026-12-21T22:05:08.676Z
+    updated_at: 2026-12-21T22:05:08.676Z
+    version: 1
+testing.testcasesketch.links-and-select-button-link-form-655-matches-the-icon-form:
+  id: 17729c9c-2dc8-4ccb-ad42-e79f49d99883
+  path: testing.testcasesketch.links-and-select-button-link-form-655-matches-the-icon-form
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: links and select > Button link form (#655) > matches the icon form
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: tests/links-and-select.spec.ts
+        symbol: links and select > Button link form (#655) > matches the icon form
+  metadata:
+    created_at: 2026-12-21T22:05:08.676Z
+    updated_at: 2026-12-21T22:05:08.676Z
+    version: 1
+testing.testcasesketch.links-and-select-button-link-form-655-renders-an-anchor-with-the-same-box-and-colours-as-the-button-a936041e:
+  id: 6f41134d-5dd6-4813-baa0-dd4428125e33
+  path: testing.testcasesketch.links-and-select-button-link-form-655-renders-an-anchor-with-the-same-box-and-colours-as-the-button-a936041e
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: links and select > Button link form (#655) > renders an anchor with the same box and colours as the button in every variant and size
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: tests/links-and-select.spec.ts
+        symbol: links and select > Button link form (#655) > renders an anchor with the same box and colours as the button in every variant and size
+  metadata:
+    created_at: 2026-12-21T22:05:08.676Z
+    updated_at: 2026-12-21T22:05:08.676Z
+    version: 1
+testing.testcasesketch.links-and-select-button-link-form-655-shows-a-focus-ring-on-keyboard-focus:
+  id: 853a6797-d644-4e57-9ec5-f77c7e1c10ca
+  path: testing.testcasesketch.links-and-select-button-link-form-655-shows-a-focus-ring-on-keyboard-focus
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: links and select > Button link form (#655) > shows a focus ring on keyboard focus
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: tests/links-and-select.spec.ts
+        symbol: links and select > Button link form (#655) > shows a focus ring on keyboard focus
+  metadata:
+    created_at: 2026-12-21T22:05:08.676Z
+    updated_at: 2026-12-21T22:05:08.676Z
+    version: 1
+testing.testcasesketch.links-and-select-lineage-rail-nodes-599-a-plain-click-calls-on-click-and-follows-the-link-a-d9c80116:
+  id: 017d91d3-08f0-4bd6-9acc-46bb0b880dd5
+  path: testing.testcasesketch.links-and-select-lineage-rail-nodes-599-a-plain-click-calls-on-click-and-follows-the-link-a-d9c80116
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: links and select > LineageRail nodes (#599) > a plain click calls onClick and follows the link; a modifier click opens a new tab without it
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: tests/links-and-select.spec.ts
+        symbol: links and select > LineageRail nodes (#599) > a plain click calls onClick and follows the link; a modifier click opens a new tab without it
+  metadata:
+    created_at: 2026-12-21T22:05:08.676Z
+    updated_at: 2026-12-21T22:05:08.676Z
+    version: 1
+testing.testcasesketch.links-and-select-lineage-rail-nodes-599-a-tone-replaces-the-neutral-look-and-neutral-keeps-it:
+  id: 5fb7f251-3da2-49ea-9d51-ba14b2964593
+  path: testing.testcasesketch.links-and-select-lineage-rail-nodes-599-a-tone-replaces-the-neutral-look-and-neutral-keeps-it
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: links and select > LineageRail nodes (#599) > a tone replaces the neutral look, and neutral keeps it
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: tests/links-and-select.spec.ts
+        symbol: links and select > LineageRail nodes (#599) > a tone replaces the neutral look, and neutral keeps it
+  metadata:
+    created_at: 2026-12-21T22:05:08.676Z
+    updated_at: 2026-12-21T22:05:08.676Z
+    version: 1
+testing.testcasesketch.links-and-select-lineage-rail-nodes-599-has-no-link-underline-and-takes-the-chip-colour:
+  id: 87d5b595-7693-4e15-899b-4a99ddaf7e6c
+  path: testing.testcasesketch.links-and-select-lineage-rail-nodes-599-has-no-link-underline-and-takes-the-chip-colour
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: links and select > LineageRail nodes (#599) > has no link underline and takes the chip colour
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: tests/links-and-select.spec.ts
+        symbol: links and select > LineageRail nodes (#599) > has no link underline and takes the chip colour
+  metadata:
+    created_at: 2026-12-21T22:05:08.676Z
+    updated_at: 2026-12-21T22:05:08.676Z
+    version: 1
+testing.testcasesketch.links-and-select-lineage-rail-nodes-599-is-focusable-by-keyboard-as-a-link:
+  id: 5b167030-9fba-49b6-bae7-c9e88007d63a
+  path: testing.testcasesketch.links-and-select-lineage-rail-nodes-599-is-focusable-by-keyboard-as-a-link
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: links and select > LineageRail nodes (#599) > is focusable by keyboard as a link
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: tests/links-and-select.spec.ts
+        symbol: links and select > LineageRail nodes (#599) > is focusable by keyboard as a link
+  metadata:
+    created_at: 2026-12-21T22:05:08.676Z
+    updated_at: 2026-12-21T22:05:08.676Z
+    version: 1
+testing.testcasesketch.links-and-select-lineage-rail-nodes-599-renders-a-node-with-href-as-a-link-in-its-chip-with-its-3e8c9ba4:
+  id: 09afe492-10b8-4853-b545-80b13334289a
+  path: testing.testcasesketch.links-and-select-lineage-rail-nodes-599-renders-a-node-with-href-as-a-link-in-its-chip-with-its-3e8c9ba4
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: links and select > LineageRail nodes (#599) > renders a node with href as a link in its chip, with its attributes
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: tests/links-and-select.spec.ts
+        symbol: links and select > LineageRail nodes (#599) > renders a node with href as a link in its chip, with its attributes
+  metadata:
+    created_at: 2026-12-21T22:05:08.676Z
+    updated_at: 2026-12-21T22:05:08.676Z
+    version: 1
+testing.testcasesketch.links-and-select-result-card-action-links-656-a-modifier-click-opens-a-new-tab-and-neither-calls-on-a9b80232:
+  id: f4f00cb9-8d7b-4f1f-91ca-d8fbb5cfe060
+  path: testing.testcasesketch.links-and-select-result-card-action-links-656-a-modifier-click-opens-a-new-tab-and-neither-calls-on-a9b80232
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: links and select > ResultCard action links (#656) > a modifier click opens a new tab and neither calls onClick nor opens the card
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: tests/links-and-select.spec.ts
+        symbol: links and select > ResultCard action links (#656) > a modifier click opens a new tab and neither calls onClick nor opens the card
+  metadata:
+    created_at: 2026-12-21T22:05:08.676Z
+    updated_at: 2026-12-21T22:05:08.676Z
+    version: 1
+testing.testcasesketch.links-and-select-result-card-action-links-656-a-plain-click-calls-on-click-and-follows-the-link-e9740ff6:
+  id: 0c8fc991-f5b2-4a90-aff1-e8389396fcdc
+  path: testing.testcasesketch.links-and-select-result-card-action-links-656-a-plain-click-calls-on-click-and-follows-the-link-e9740ff6
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: links and select > ResultCard action links (#656) > a plain click calls onClick and follows the link without opening the card
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: tests/links-and-select.spec.ts
+        symbol: links and select > ResultCard action links (#656) > a plain click calls onClick and follows the link without opening the card
+  metadata:
+    created_at: 2026-12-21T22:05:08.676Z
+    updated_at: 2026-12-21T22:05:08.676Z
+    version: 1
+testing.testcasesketch.links-and-select-result-card-action-links-656-renders-a-link-action-as-a-ghost-button-link-and-a-e517415f:
+  id: 39f29502-7075-4917-a346-346272ee0698
+  path: testing.testcasesketch.links-and-select-result-card-action-links-656-renders-a-link-action-as-a-ghost-button-link-and-a-e517415f
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: links and select > ResultCard action links (#656) > renders a link action as a ghost button link, and a button action as before
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: tests/links-and-select.spec.ts
+        symbol: links and select > ResultCard action links (#656) > renders a link action as a ghost button link, and a button action as before
+  metadata:
+    created_at: 2026-12-21T22:05:08.676Z
+    updated_at: 2026-12-21T22:05:08.676Z
+    version: 1
+testing.testcasesketch.links-and-select-select-empty-choice-aria-and-test-ids-660-calls-on-blur-when-focus-leaves-the-86d6adfc:
+  id: b1d33b4d-0f25-4981-820f-f14e26cba52c
+  path: testing.testcasesketch.links-and-select-select-empty-choice-aria-and-test-ids-660-calls-on-blur-when-focus-leaves-the-86d6adfc
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: links and select > Select empty choice, aria and test ids (#660) > calls onBlur when focus leaves the Select, not when it opens or an item is chosen
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: tests/links-and-select.spec.ts
+        symbol: links and select > Select empty choice, aria and test ids (#660) > calls onBlur when focus leaves the Select, not when it opens or an item is chosen
+  metadata:
+    created_at: 2026-12-21T22:05:08.676Z
+    updated_at: 2026-12-21T22:05:08.676Z
+    version: 1
+testing.testcasesketch.links-and-select-select-empty-choice-aria-and-test-ids-660-chooses-an-item-and-back-to-the-empty-42d2190b:
+  id: a187b2d0-0d07-455a-a2a5-90db477abc16
+  path: testing.testcasesketch.links-and-select-select-empty-choice-aria-and-test-ids-660-chooses-an-item-and-back-to-the-empty-42d2190b
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: links and select > Select empty choice, aria and test ids (#660) > chooses an item and back to the empty one by test id
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: tests/links-and-select.spec.ts
+        symbol: links and select > Select empty choice, aria and test ids (#660) > chooses an item and back to the empty one by test id
+  metadata:
+    created_at: 2026-12-21T22:05:08.676Z
+    updated_at: 2026-12-21T22:05:08.676Z
+    version: 1
+testing.testcasesketch.links-and-select-select-empty-choice-aria-and-test-ids-660-describes-and-marks-the-trigger-and-6f580a53:
+  id: 42557ffd-ed6b-4aeb-8ec8-0856a30694c1
+  path: testing.testcasesketch.links-and-select-select-empty-choice-aria-and-test-ids-660-describes-and-marks-the-trigger-and-6f580a53
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: links and select > Select empty choice, aria and test ids (#660) > describes and marks the trigger, and passes item class and data attributes
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: tests/links-and-select.spec.ts
+        symbol: links and select > Select empty choice, aria and test ids (#660) > describes and marks the trigger, and passes item class and data attributes
+  metadata:
+    created_at: 2026-12-21T22:05:08.676Z
+    updated_at: 2026-12-21T22:05:08.676Z
+    version: 1
+testing.testcasesketch.links-and-select-select-empty-choice-aria-and-test-ids-660-shows-the-empty-item-selected-with-its-97c08b23:
+  id: 84410256-9cc1-47c6-ab2a-c3ed319de7a7
+  path: testing.testcasesketch.links-and-select-select-empty-choice-aria-and-test-ids-660-shows-the-empty-item-selected-with-its-97c08b23
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: links and select > Select empty choice, aria and test ids (#660) > shows the empty item selected, with its label in the trigger
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: tests/links-and-select.spec.ts
+        symbol: links and select > Select empty choice, aria and test ids (#660) > shows the empty item selected, with its label in the trigger
+  metadata:
+    created_at: 2026-12-21T22:05:08.676Z
+    updated_at: 2026-12-21T22:05:08.676Z
+    version: 1
+testing.testcasesketch.links-and-select-tab-bar-link-tabs-656-a-disabled-link-tab-does-not-navigate:
+  id: bffa636b-d540-427b-b9aa-b16e6e8fc1df
+  path: testing.testcasesketch.links-and-select-tab-bar-link-tabs-656-a-disabled-link-tab-does-not-navigate
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: links and select > TabBar link tabs (#656) > a disabled link tab does not navigate
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: tests/links-and-select.spec.ts
+        symbol: links and select > TabBar link tabs (#656) > a disabled link tab does not navigate
+  metadata:
+    created_at: 2026-12-21T22:05:08.676Z
+    updated_at: 2026-12-21T22:05:08.676Z
+    version: 1
+testing.testcasesketch.links-and-select-tab-bar-link-tabs-656-a-plain-click-selects-and-follows-the-link-a-modifier-click-aaeae12f:
+  id: 66a9b98f-7b7c-4155-b2dd-dc86e3de9c06
+  path: testing.testcasesketch.links-and-select-tab-bar-link-tabs-656-a-plain-click-selects-and-follows-the-link-a-modifier-click-aaeae12f
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: links and select > TabBar link tabs (#656) > a plain click selects and follows the link; a modifier click opens a new tab and does not select
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: tests/links-and-select.spec.ts
+        symbol: links and select > TabBar link tabs (#656) > a plain click selects and follows the link; a modifier click opens a new tab and does not select
+  metadata:
+    created_at: 2026-12-21T22:05:08.676Z
+    updated_at: 2026-12-21T22:05:08.676Z
+    version: 1
+testing.testcasesketch.links-and-select-tab-bar-link-tabs-656-arrow-keys-move-focus-and-select-skipping-the-disabled-tab:
+  id: eb2477b0-765d-4f3b-9e9d-c227a1112a13
+  path: testing.testcasesketch.links-and-select-tab-bar-link-tabs-656-arrow-keys-move-focus-and-select-skipping-the-disabled-tab
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: links and select > TabBar link tabs (#656) > arrow keys move focus and select, skipping the disabled tab
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: tests/links-and-select.spec.ts
+        symbol: links and select > TabBar link tabs (#656) > arrow keys move focus and select, skipping the disabled tab
+  metadata:
+    created_at: 2026-12-21T22:05:08.676Z
+    updated_at: 2026-12-21T22:05:08.676Z
+    version: 1
+testing.testcasesketch.links-and-select-tab-bar-link-tabs-656-renders-tabs-as-links-with-tab-semantics:
+  id: 1e6ac481-a1cf-45ed-a5a5-17b68d55a36d
+  path: testing.testcasesketch.links-and-select-tab-bar-link-tabs-656-renders-tabs-as-links-with-tab-semantics
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: links and select > TabBar link tabs (#656) > renders tabs as links with tab semantics
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: tests/links-and-select.spec.ts
+        symbol: links and select > TabBar link tabs (#656) > renders tabs as links with tab semantics
+  metadata:
+    created_at: 2026-12-21T22:05:08.676Z
+    updated_at: 2026-12-21T22:05:08.676Z
+    version: 1
+testing.testcasesketch.links-and-select-table-row-links-656-a-click-anywhere-on-the-row-follows-the-link-and-calls-on-row-d7ba374f:
+  id: 88d2a359-4cbc-43a6-bc62-a8f0daa940ec
+  path: testing.testcasesketch.links-and-select-table-row-links-656-a-click-anywhere-on-the-row-follows-the-link-and-calls-on-row-d7ba374f
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: links and select > Table row links (#656) > a click anywhere on the row follows the link and calls onRowClick with the event
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: tests/links-and-select.spec.ts
+        symbol: links and select > Table row links (#656) > a click anywhere on the row follows the link and calls onRowClick with the event
+  metadata:
+    created_at: 2026-12-21T22:05:08.676Z
+    updated_at: 2026-12-21T22:05:08.676Z
+    version: 1
+testing.testcasesketch.links-and-select-table-row-links-656-a-modifier-click-opens-a-new-tab-and-does-not-call-on-row-click:
+  id: 20ff8e4f-4e66-4c68-bcef-c59279fcc46d
+  path: testing.testcasesketch.links-and-select-table-row-links-656-a-modifier-click-opens-a-new-tab-and-does-not-call-on-row-click
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: links and select > Table row links (#656) > a modifier click opens a new tab and does not call onRowClick
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: tests/links-and-select.spec.ts
+        symbol: links and select > Table row links (#656) > a modifier click opens a new tab and does not call onRowClick
+  metadata:
+    created_at: 2026-12-21T22:05:08.676Z
+    updated_at: 2026-12-21T22:05:08.676Z
+    version: 1
+testing.testcasesketch.links-and-select-table-row-links-656-a-row-with-no-link-keeps-the-row-behaviour-a-tab-stop-that-bc0f11e4:
+  id: 4916faa0-f361-4f85-912d-0f7bf3095225
+  path: testing.testcasesketch.links-and-select-table-row-links-656-a-row-with-no-link-keeps-the-row-behaviour-a-tab-stop-that-bc0f11e4
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: "links and select > Table row links (#656) > a row with no link keeps the row behaviour: a tab stop that calls onRowClick on Enter"
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: tests/links-and-select.spec.ts
+        symbol: "links and select > Table row links (#656) > a row with no link keeps the row behaviour: a tab stop that calls onRowClick on Enter"
+  metadata:
+    created_at: 2026-12-21T22:05:08.676Z
+    updated_at: 2026-12-21T22:05:08.676Z
+    version: 1
+testing.testcasesketch.links-and-select-table-row-links-656-covers-the-row-with-the-first-cell-link-and-keeps-the-row-out-c344679e:
+  id: 2e409e85-91df-4e7b-8969-40cb95b44c8b
+  path: testing.testcasesketch.links-and-select-table-row-links-656-covers-the-row-with-the-first-cell-link-and-keeps-the-row-out-c344679e
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: links and select > Table row links (#656) > covers the row with the first cell link and keeps the row out of the tab order
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: tests/links-and-select.spec.ts
+        symbol: links and select > Table row links (#656) > covers the row with the first cell link and keeps the row out of the tab order
+  metadata:
+    created_at: 2026-12-21T22:05:08.676Z
+    updated_at: 2026-12-21T22:05:08.676Z
+    version: 1
+testing.testcasesketch.links-and-select-table-row-links-656-tab-reaches-the-row-link-and-enter-on-it-follows-the-link:
+  id: a4d38008-b85a-4e37-9620-62714007bc67
+  path: testing.testcasesketch.links-and-select-table-row-links-656-tab-reaches-the-row-link-and-enter-on-it-follows-the-link
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: links and select > Table row links (#656) > Tab reaches the row link, and Enter on it follows the link
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: tests/links-and-select.spec.ts
+        symbol: links and select > Table row links (#656) > Tab reaches the row link, and Enter on it follows the link
+  metadata:
+    created_at: 2026-12-21T22:05:08.676Z
+    updated_at: 2026-12-21T22:05:08.676Z
+    version: 1
+testing.testcasesketch.links-and-select-visual-dark-canvas:
+  id: 17830c87-9710-456f-b861-89d36f024a32
+  path: testing.testcasesketch.links-and-select-visual-dark-canvas
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: links and select > visual > dark canvas
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: tests/links-and-select.spec.ts
+        symbol: links and select > visual > dark canvas
+  metadata:
+    created_at: 2026-12-21T22:05:08.676Z
+    updated_at: 2026-12-21T22:05:08.676Z
+    version: 1
+testing.testcasesketch.links-and-select-visual-light-canvas:
+  id: 715ead83-02e4-42c5-8450-98e731efa2ff
+  path: testing.testcasesketch.links-and-select-visual-light-canvas
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: links and select > visual > light canvas
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: tests/links-and-select.spec.ts
+        symbol: links and select > visual > light canvas
+  metadata:
+    created_at: 2026-12-21T22:05:08.676Z
+    updated_at: 2026-12-21T22:05:08.676Z
+    version: 1
+testing.testcasesketch.links-and-select-visual-select-open-with-the-empty-choice-selected:
+  id: 9e5d6c57-4944-4099-af33-5c1f9699588c
+  path: testing.testcasesketch.links-and-select-visual-select-open-with-the-empty-choice-selected
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: links and select > visual > select open, with the empty choice selected
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: tests/links-and-select.spec.ts
+        symbol: links and select > visual > select open, with the empty choice selected
+  metadata:
+    created_at: 2026-12-21T22:05:08.676Z
+    updated_at: 2026-12-21T22:05:08.676Z
     version: 1
 testing.testcasesketch.loading-states-and-field-linking-button-loading-a-loading-link-has-no-href-to-follow-and-does-not-2449854f:
   id: 4fc79c60-fa0a-41cc-8df6-c3b24cac03ac
@@ -30643,6 +32335,24 @@ testing.testcasesketch.longest-increasing-returns-a-valid-longest-run-on-a-shuff
     created_at: 2026-11-24T19:01:20.537Z
     updated_at: 2026-11-24T19:01:20.537Z
     version: 1
+testing.testcasesketch.louvain-cluster-holds-every-node-once-on-a-random-graph:
+  id: 7154e5c6-d6d0-40df-b7f9-b1df9d5811e6
+  path: testing.testcasesketch.louvain-cluster-holds-every-node-once-on-a-random-graph
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: louvainCluster > holds every node once on a random graph
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: src/utils/__tests__/graphClustering.test.ts
+        symbol: louvainCluster > holds every node once on a random graph
+  metadata:
+    created_at: 2026-12-21T22:05:08.676Z
+    updated_at: 2026-12-21T22:05:08.676Z
+    version: 1
 testing.testcasesketch.louvain-cluster-ids-never-name-a-real-node:
   id: 6c6f2225-94e6-45c6-a4c8-d7b3f3735420
   path: testing.testcasesketch.louvain-cluster-ids-never-name-a-real-node
@@ -30662,6 +32372,24 @@ testing.testcasesketch.louvain-cluster-ids-never-name-a-real-node:
     created_at: 2026-12-21T18:19:16.730Z
     updated_at: 2026-12-21T18:19:16.730Z
     version: 1
+testing.testcasesketch.louvain-cluster-ignores-edges-to-unknown-ids-self-loops-and-repeated-edges:
+  id: 5b58979f-ae3b-482f-8921-381f1facf0b0
+  path: testing.testcasesketch.louvain-cluster-ignores-edges-to-unknown-ids-self-loops-and-repeated-edges
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: louvainCluster > ignores edges to unknown ids, self-loops and repeated edges
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: src/utils/__tests__/graphClustering.test.ts
+        symbol: louvainCluster > ignores edges to unknown ids, self-loops and repeated edges
+  metadata:
+    created_at: 2026-12-21T22:05:08.676Z
+    updated_at: 2026-12-21T22:05:08.676Z
+    version: 1
 testing.testcasesketch.louvain-cluster-puts-a-hub-and-its-leaves-in-one-cluster:
   id: 9835d37a-9273-4e30-95df-4535679d006a
   path: testing.testcasesketch.louvain-cluster-puts-a-hub-and-its-leaves-in-one-cluster
@@ -30680,6 +32408,42 @@ testing.testcasesketch.louvain-cluster-puts-a-hub-and-its-leaves-in-one-cluster:
   metadata:
     created_at: 2026-12-21T15:22:43.497Z
     updated_at: 2026-12-21T15:22:43.497Z
+    version: 1
+testing.testcasesketch.louvain-cluster-returns-an-empty-tree-for-no-nodes-and-a-flat-one-for-no-edges:
+  id: f8c5a34d-3c5e-459b-a6a0-b228f81cd4de
+  path: testing.testcasesketch.louvain-cluster-returns-an-empty-tree-for-no-nodes-and-a-flat-one-for-no-edges
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: louvainCluster > returns an empty tree for no nodes and a flat one for no edges
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: src/utils/__tests__/graphClustering.test.ts
+        symbol: louvainCluster > returns an empty tree for no nodes and a flat one for no edges
+  metadata:
+    created_at: 2026-12-21T22:05:08.676Z
+    updated_at: 2026-12-21T22:05:08.676Z
+    version: 1
+testing.testcasesketch.louvain-cluster-splits-two-cliques-joined-by-one-edge-into-two-clusters-each-whole:
+  id: 3f45aa12-f35a-4a27-ad38-689e05c74847
+  path: testing.testcasesketch.louvain-cluster-splits-two-cliques-joined-by-one-edge-into-two-clusters-each-whole
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: louvainCluster > splits two cliques joined by one edge into two clusters, each whole
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: src/utils/__tests__/graphClustering.test.ts
+        symbol: louvainCluster > splits two cliques joined by one edge into two clusters, each whole
+  metadata:
+    created_at: 2026-12-21T22:05:08.676Z
+    updated_at: 2026-12-21T22:05:08.676Z
     version: 1
 testing.testcasesketch.matrix-cell-step-home-and-end-go-to-the-ends-of-the-row-other-keys-do-nothing:
   id: 7c4aec52-8b80-4c6c-8660-0c0256ae03a2
@@ -31130,6 +32894,222 @@ testing.testcasesketch.modal-initial-focus-718-gives-focus-back-to-the-opener-wh
   metadata:
     created_at: 2026-12-21T20:59:28.854Z
     updated_at: 2026-12-21T20:59:28.854Z
+    version: 1
+testing.testcasesketch.name-open-state-controlled-follows-open-in-either-direction-without-reporting-what-the-caller-set:
+  id: a025b548-7f7e-4379-85ea-f41aa7cc4bcd
+  path: testing.testcasesketch.name-open-state-controlled-follows-open-in-either-direction-without-reporting-what-the-caller-set
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: $name open state > controlled > follows open, in either direction, without reporting what the caller set
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: src/components/__tests__/controlledOpen.test.tsx
+        symbol: $name open state > controlled > follows open, in either direction, without reporting what the caller set
+  metadata:
+    created_at: 2026-12-21T22:05:08.676Z
+    updated_at: 2026-12-21T22:05:08.676Z
+    version: 1
+testing.testcasesketch.name-open-state-controlled-lets-the-caller-refuse-a-change-by-leaving-open-as-it-was:
+  id: e7da0e1a-410d-458a-8f1a-79f5ce88e7ca
+  path: testing.testcasesketch.name-open-state-controlled-lets-the-caller-refuse-a-change-by-leaving-open-as-it-was
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: $name open state > controlled > lets the caller refuse a change by leaving open as it was
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: src/components/__tests__/controlledOpen.test.tsx
+        symbol: $name open state > controlled > lets the caller refuse a change by leaving open as it was
+  metadata:
+    created_at: 2026-12-21T22:05:08.676Z
+    updated_at: 2026-12-21T22:05:08.676Z
+    version: 1
+testing.testcasesketch.name-open-state-controlled-reports-a-pick-as-a-close-and-stays-open-until-the-caller-closes-it:
+  id: 26a8a1e1-bc9c-421e-856e-442fb317c36d
+  path: testing.testcasesketch.name-open-state-controlled-reports-a-pick-as-a-close-and-stays-open-until-the-caller-closes-it
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: $name open state > controlled > reports a pick as a close, and stays open until the caller closes it
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: src/components/__tests__/controlledOpen.test.tsx
+        symbol: $name open state > controlled > reports a pick as a close, and stays open until the caller closes it
+  metadata:
+    created_at: 2026-12-21T22:05:08.676Z
+    updated_at: 2026-12-21T22:05:08.676Z
+    version: 1
+testing.testcasesketch.name-open-state-controlled-reports-a-trigger-click-and-waits-for-open-to-change:
+  id: f7bb22e3-5d50-4878-8448-c08149f700f8
+  path: testing.testcasesketch.name-open-state-controlled-reports-a-trigger-click-and-waits-for-open-to-change
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: $name open state > controlled > reports a trigger click and waits for open to change
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: src/components/__tests__/controlledOpen.test.tsx
+        symbol: $name open state > controlled > reports a trigger click and waits for open to change
+  metadata:
+    created_at: 2026-12-21T22:05:08.676Z
+    updated_at: 2026-12-21T22:05:08.676Z
+    version: 1
+testing.testcasesketch.name-open-state-controlled-reports-escape-and-an-outside-click-and-stays-open-until-the-caller-a90a1dbd:
+  id: daf08d85-d969-4aaf-b2a8-0bfae8ba5db4
+  path: testing.testcasesketch.name-open-state-controlled-reports-escape-and-an-outside-click-and-stays-open-until-the-caller-a90a1dbd
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: $name open state > controlled > reports Escape and an outside click, and stays open until the caller closes it
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: src/components/__tests__/controlledOpen.test.tsx
+        symbol: $name open state > controlled > reports Escape and an outside click, and stays open until the caller closes it
+  metadata:
+    created_at: 2026-12-21T22:05:08.676Z
+    updated_at: 2026-12-21T22:05:08.676Z
+    version: 1
+testing.testcasesketch.name-open-state-controlled-works-with-no-on-open-change:
+  id: caf0bafd-3eef-438c-802a-5845723888a9
+  path: testing.testcasesketch.name-open-state-controlled-works-with-no-on-open-change
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: $name open state > controlled > works with no onOpenChange
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: src/components/__tests__/controlledOpen.test.tsx
+        symbol: $name open state > controlled > works with no onOpenChange
+  metadata:
+    created_at: 2026-12-21T22:05:08.676Z
+    updated_at: 2026-12-21T22:05:08.676Z
+    version: 1
+testing.testcasesketch.name-open-state-uncontrolled-closes-on-a-pick-and-reports-it-once:
+  id: 3bcb250c-11be-4f3d-80b0-7e1b2345753b
+  path: testing.testcasesketch.name-open-state-uncontrolled-closes-on-a-pick-and-reports-it-once
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: $name open state > uncontrolled > closes on a pick and reports it once
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: src/components/__tests__/controlledOpen.test.tsx
+        symbol: $name open state > uncontrolled > closes on a pick and reports it once
+  metadata:
+    created_at: 2026-12-21T22:05:08.676Z
+    updated_at: 2026-12-21T22:05:08.676Z
+    version: 1
+testing.testcasesketch.name-open-state-uncontrolled-closes-on-an-outside-click-and-reports-it:
+  id: d77225d2-1312-4e64-907e-8c455dacf988
+  path: testing.testcasesketch.name-open-state-uncontrolled-closes-on-an-outside-click-and-reports-it
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: $name open state > uncontrolled > closes on an outside click and reports it
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: src/components/__tests__/controlledOpen.test.tsx
+        symbol: $name open state > uncontrolled > closes on an outside click and reports it
+  metadata:
+    created_at: 2026-12-21T22:05:08.676Z
+    updated_at: 2026-12-21T22:05:08.676Z
+    version: 1
+testing.testcasesketch.name-open-state-uncontrolled-closes-on-escape-and-reports-it:
+  id: 15fe77ad-4b55-4c51-b759-979de106aa3c
+  path: testing.testcasesketch.name-open-state-uncontrolled-closes-on-escape-and-reports-it
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: $name open state > uncontrolled > closes on Escape and reports it
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: src/components/__tests__/controlledOpen.test.tsx
+        symbol: $name open state > uncontrolled > closes on Escape and reports it
+  metadata:
+    created_at: 2026-12-21T22:05:08.676Z
+    updated_at: 2026-12-21T22:05:08.676Z
+    version: 1
+testing.testcasesketch.name-open-state-uncontrolled-ignores-escape-and-outside-clicks-while-closed:
+  id: 4bb25509-9886-4107-9b21-05116305f1d3
+  path: testing.testcasesketch.name-open-state-uncontrolled-ignores-escape-and-outside-clicks-while-closed
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: $name open state > uncontrolled > ignores Escape and outside clicks while closed
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: src/components/__tests__/controlledOpen.test.tsx
+        symbol: $name open state > uncontrolled > ignores Escape and outside clicks while closed
+  metadata:
+    created_at: 2026-12-21T22:05:08.676Z
+    updated_at: 2026-12-21T22:05:08.676Z
+    version: 1
+testing.testcasesketch.name-open-state-uncontrolled-starts-closed-and-opens-and-closes-from-its-trigger-reporting-each-cb1f8ab5:
+  id: 9d743da0-c018-4a31-9c19-78b74d157cca
+  path: testing.testcasesketch.name-open-state-uncontrolled-starts-closed-and-opens-and-closes-from-its-trigger-reporting-each-cb1f8ab5
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: $name open state > uncontrolled > starts closed, and opens and closes from its trigger, reporting each change once
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: src/components/__tests__/controlledOpen.test.tsx
+        symbol: $name open state > uncontrolled > starts closed, and opens and closes from its trigger, reporting each change once
+  metadata:
+    created_at: 2026-12-21T22:05:08.676Z
+    updated_at: 2026-12-21T22:05:08.676Z
+    version: 1
+testing.testcasesketch.name-open-state-uncontrolled-starts-open-with-default-open-without-reporting-it:
+  id: a4ee25fd-0061-41af-9459-b473aaab2086
+  path: testing.testcasesketch.name-open-state-uncontrolled-starts-open-with-default-open-without-reporting-it
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: $name open state > uncontrolled > starts open with defaultOpen, without reporting it
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: src/components/__tests__/controlledOpen.test.tsx
+        symbol: $name open state > uncontrolled > starts open with defaultOpen, without reporting it
+  metadata:
+    created_at: 2026-12-21T22:05:08.676Z
+    updated_at: 2026-12-21T22:05:08.676Z
     version: 1
 testing.testcasesketch.navigation-routes-pay-the-normal-crossing-cost:
   id: ff24cd7f-c272-4f51-8b42-7af9707bb288
@@ -33741,6 +35721,42 @@ testing.testcasesketch.overlay-scroll-lock-the-body-takes-the-scrollbar-width-as
     created_at: 2026-12-21T19:43:00.692Z
     updated_at: 2026-12-21T19:43:00.692Z
     version: 1
+testing.testcasesketch.pack-clusters-packs-a-one-leaf-tree-and-nested-clusters:
+  id: f9300125-ed8d-4ab6-a727-2048947e53ff
+  path: testing.testcasesketch.pack-clusters-packs-a-one-leaf-tree-and-nested-clusters
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: packClusters > packs a one-leaf tree and nested clusters
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: src/utils/__tests__/graphPacking.test.ts
+        symbol: packClusters > packs a one-leaf tree and nested clusters
+  metadata:
+    created_at: 2026-12-21T22:05:08.676Z
+    updated_at: 2026-12-21T22:05:08.676Z
+    version: 1
+testing.testcasesketch.pack-clusters-packs-a-radius-that-is-not-a-finite-size-as-zero:
+  id: 650738a1-4bf6-496e-a13c-dba0f2f36c04
+  path: testing.testcasesketch.pack-clusters-packs-a-radius-that-is-not-a-finite-size-as-zero
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: packClusters > packs a radius that is not a finite size as zero
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: src/utils/__tests__/graphPacking.test.ts
+        symbol: packClusters > packs a radius that is not a finite size as zero
+  metadata:
+    created_at: 2026-12-21T22:05:08.676Z
+    updated_at: 2026-12-21T22:05:08.676Z
+    version: 1
 testing.testcasesketch.pack-clusters-packs-the-star-cluster-without-overlap:
   id: 1465f0eb-80d7-45fb-b8f5-2dca1d148805
   path: testing.testcasesketch.pack-clusters-packs-the-star-cluster-without-overlap
@@ -33759,6 +35775,24 @@ testing.testcasesketch.pack-clusters-packs-the-star-cluster-without-overlap:
   metadata:
     created_at: 2026-12-21T15:22:43.497Z
     updated_at: 2026-12-21T15:22:43.497Z
+    version: 1
+testing.testcasesketch.pack-clusters-takes-padding-as-a-number-or-a-function-of-depth-and-a-wider-gap-packs-larger:
+  id: 48f19b46-d06e-4c94-9a79-fb2e4edf0773
+  path: testing.testcasesketch.pack-clusters-takes-padding-as-a-number-or-a-function-of-depth-and-a-wider-gap-packs-larger
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: packClusters > takes padding as a number or a function of depth, and a wider gap packs larger
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: src/utils/__tests__/graphPacking.test.ts
+        symbol: packClusters > takes padding as a number or a function of depth, and a wider gap packs larger
+  metadata:
+    created_at: 2026-12-21T22:05:08.676Z
+    updated_at: 2026-12-21T22:05:08.676Z
     version: 1
 testing.testcasesketch.page-map-fixtures-meet-the-survey-bars:
   id: e0f596d0-2841-4ece-89e3-9f1fd68e47a7
@@ -34851,6 +36885,60 @@ testing.testcasesketch.polyline-to-routed-edge-makes-no-path-for-a-missing-or-de
     created_at: 2026-12-21T15:38:43.675Z
     updated_at: 2026-12-21T19:08:05.308Z
     version: 2
+testing.testcasesketch.popover-align-666-adds-an-alignment-class-for-start-and-end-on-every-placement:
+  id: 62acb721-be94-4ce3-b3ae-cc1ae56780ae
+  path: testing.testcasesketch.popover-align-666-adds-an-alignment-class-for-start-and-end-on-every-placement
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: Popover align (#666) > adds an alignment class for start and end, on every placement
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: src/components/__tests__/slotsAlignmentIcons.test.tsx
+        symbol: Popover align (#666) > adds an alignment class for start and end, on every placement
+  metadata:
+    created_at: 2026-12-21T22:05:08.676Z
+    updated_at: 2026-12-21T22:05:08.676Z
+    version: 1
+testing.testcasesketch.popover-align-666-draws-todays-markup-by-default-and-for-center:
+  id: 6929a56a-d9be-4864-840c-12e970ece81b
+  path: testing.testcasesketch.popover-align-666-draws-todays-markup-by-default-and-for-center
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: Popover align (#666) > draws today's markup by default and for center
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: src/components/__tests__/slotsAlignmentIcons.test.tsx
+        symbol: Popover align (#666) > draws today's markup by default and for center
+  metadata:
+    created_at: 2026-12-21T22:05:08.676Z
+    updated_at: 2026-12-21T22:05:08.676Z
+    version: 1
+testing.testcasesketch.popover-align-666-rejects-an-unknown-alignment-at-compile-time:
+  id: 54edd300-acf7-4b78-b4a8-e9c002ae7e7a
+  path: testing.testcasesketch.popover-align-666-rejects-an-unknown-alignment-at-compile-time
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: Popover align (#666) > rejects an unknown alignment at compile time
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: src/components/__tests__/slotsAlignmentIcons.test.tsx
+        symbol: Popover align (#666) > rejects an unknown alignment at compile time
+  metadata:
+    created_at: 2026-12-21T22:05:08.676Z
+    updated_at: 2026-12-21T22:05:08.676Z
+    version: 1
 testing.testcasesketch.progress-bar-a-determinate-bar-reports-its-clamped-value:
   id: 41a2c572-c55b-4ad3-b6e2-5610cf804686
   path: testing.testcasesketch.progress-bar-a-determinate-bar-reports-its-clamped-value
@@ -35653,6 +37741,78 @@ testing.testcasesketch.reorder-reaches-the-wanted-order-moving-only-what-lies-ou
     created_at: 2026-11-24T19:01:20.537Z
     updated_at: 2026-11-24T19:01:20.537Z
     version: 1
+testing.testcasesketch.result-card-action-links-656-calls-a-button-action-with-no-arguments-as-before:
+  id: 1442936f-21ad-407c-bde3-840c9605e120
+  path: testing.testcasesketch.result-card-action-links-656-calls-a-button-action-with-no-arguments-as-before
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: ResultCard action links (#656) > calls a button action with no arguments, as before
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: src/components/__tests__/hrefLinks.test.tsx
+        symbol: ResultCard action links (#656) > calls a button action with no arguments, as before
+  metadata:
+    created_at: 2026-12-21T22:05:08.676Z
+    updated_at: 2026-12-21T22:05:08.676Z
+    version: 1
+testing.testcasesketch.result-card-action-links-656-keeps-an-explicit-rel-and-adds-none-without-target:
+  id: dca70184-fcca-49c7-9378-a0897a97fdaf
+  path: testing.testcasesketch.result-card-action-links-656-keeps-an-explicit-rel-and-adds-none-without-target
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: ResultCard action links (#656) > keeps an explicit rel and adds none without target
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: src/components/__tests__/hrefLinks.test.tsx
+        symbol: ResultCard action links (#656) > keeps an explicit rel and adds none without target
+  metadata:
+    created_at: 2026-12-21T22:05:08.676Z
+    updated_at: 2026-12-21T22:05:08.676Z
+    version: 1
+testing.testcasesketch.result-card-action-links-656-renders-an-action-with-href-as-a-ghost-link-button:
+  id: 39b44dce-b819-4be3-beb5-eb16e4ee1dcc
+  path: testing.testcasesketch.result-card-action-links-656-renders-an-action-with-href-as-a-ghost-link-button
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: ResultCard action links (#656) > renders an action with href as a ghost link button
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: src/components/__tests__/hrefLinks.test.tsx
+        symbol: ResultCard action links (#656) > renders an action with href as a ghost link button
+  metadata:
+    created_at: 2026-12-21T22:05:08.676Z
+    updated_at: 2026-12-21T22:05:08.676Z
+    version: 1
+testing.testcasesketch.result-card-action-links-656-runs-on-click-for-a-plain-click-only-and-never-opens-the-card-from-an-5f371edf:
+  id: d4ed84a7-d74f-42fd-b3b4-857bf2324fc2
+  path: testing.testcasesketch.result-card-action-links-656-runs-on-click-for-a-plain-click-only-and-never-opens-the-card-from-an-5f371edf
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: ResultCard action links (#656) > runs onClick for a plain click only, and never opens the card from an action
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: src/components/__tests__/hrefLinks.test.tsx
+        symbol: ResultCard action links (#656) > runs onClick for a plain click only, and never opens the card from an action
+  metadata:
+    created_at: 2026-12-21T22:05:08.676Z
+    updated_at: 2026-12-21T22:05:08.676Z
+    version: 1
 testing.testcasesketch.retrace-labels-keeps-each-pill-at-its-t-on-the-live-curve-and-drops-pills-whose-link-is-gone:
   id: 4bb9b46a-6633-45ec-8754-0c41055c381d
   path: testing.testcasesketch.retrace-labels-keeps-each-pill-at-its-t-on-the-live-curve-and-drops-pills-whose-link-is-gone
@@ -36125,6 +38285,42 @@ testing.testcasesketch.route-lane-gutters-vertical-the-gutter-runs-above-or-belo
     created_at: 2026-11-24T19:01:20.535Z
     updated_at: 2026-11-24T19:01:20.535Z
     version: 1
+testing.testcasesketch.row-menu-keeps-open-default-open-and-on-open-change-off-the-root-element:
+  id: 8ca243bb-e2a3-4206-84f8-484e61eec90e
+  path: testing.testcasesketch.row-menu-keeps-open-default-open-and-on-open-change-off-the-root-element
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: RowMenu > keeps open, defaultOpen and onOpenChange off the root element
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: src/components/__tests__/controlledOpen.test.tsx
+        symbol: RowMenu > keeps open, defaultOpen and onOpenChange off the root element
+  metadata:
+    created_at: 2026-12-21T22:05:08.676Z
+    updated_at: 2026-12-21T22:05:08.676Z
+    version: 1
+testing.testcasesketch.row-menu-passes-the-action-on-before-it-closes:
+  id: 3f7ca3dd-566d-4bb1-b5b3-c70206a13f0f
+  path: testing.testcasesketch.row-menu-passes-the-action-on-before-it-closes
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: RowMenu > passes the action on before it closes
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: src/components/__tests__/controlledOpen.test.tsx
+        symbol: RowMenu > passes the action on before it closes
+  metadata:
+    created_at: 2026-12-21T22:05:08.676Z
+    updated_at: 2026-12-21T22:05:08.676Z
+    version: 1
 testing.testcasesketch.row-pair-crossings-matches-the-pairwise-count-on-random-rows-shared-ends-included:
   id: 368009df-f8db-4b76-b645-ab08c39bdf59
   path: testing.testcasesketch.row-pair-crossings-matches-the-pairwise-count-on-random-rows-shared-ends-included
@@ -36304,6 +38500,384 @@ testing.testcasesketch.sanitize-layered-graph-snapshot-makes-layered-graph-snaps
   metadata:
     created_at: 2026-11-24T19:01:20.539Z
     updated_at: 2026-11-24T19:01:20.539Z
+    version: 1
+testing.testcasesketch.select-does-not-open-from-its-trigger-while-disabled:
+  id: 9c51a2cb-0b08-45b8-9d9a-e7a33b6bb6ed
+  path: testing.testcasesketch.select-does-not-open-from-its-trigger-while-disabled
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: Select > does not open from its trigger while disabled
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: src/components/__tests__/controlledOpen.test.tsx
+        symbol: Select > does not open from its trigger while disabled
+  metadata:
+    created_at: 2026-12-21T22:05:08.676Z
+    updated_at: 2026-12-21T22:05:08.676Z
+    version: 1
+testing.testcasesketch.select-empty-choice-calls-on-change-with-an-empty-string-when-the-empty-item-is-chosen-and-shows-b1437bf4:
+  id: 5a96560f-52c0-40bd-86b9-a8552ec89b5c
+  path: testing.testcasesketch.select-empty-choice-calls-on-change-with-an-empty-string-when-the-empty-item-is-chosen-and-shows-b1437bf4
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: Select empty choice > calls onChange with an empty string when the empty item is chosen, and shows its label
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: src/components/__tests__/Select.test.tsx
+        symbol: Select empty choice > calls onChange with an empty string when the empty item is chosen, and shows its label
+  metadata:
+    created_at: 2026-12-21T22:05:08.676Z
+    updated_at: 2026-12-21T22:05:08.676Z
+    version: 1
+testing.testcasesketch.select-empty-choice-keeps-the-empty-item-in-the-keyboard-order-and-focuses-it-when-it-is-selected:
+  id: 500c19c4-2585-4cc2-9270-0590d1858af3
+  path: testing.testcasesketch.select-empty-choice-keeps-the-empty-item-in-the-keyboard-order-and-focuses-it-when-it-is-selected
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: Select empty choice > keeps the empty item in the keyboard order and focuses it when it is selected
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: src/components/__tests__/Select.test.tsx
+        symbol: Select empty choice > keeps the empty item in the keyboard order and focuses it when it is selected
+  metadata:
+    created_at: 2026-12-21T22:05:08.676Z
+    updated_at: 2026-12-21T22:05:08.676Z
+    version: 1
+testing.testcasesketch.select-empty-choice-shows-the-chosen-item-for-a-non-empty-value:
+  id: abfecf7d-adff-4c0e-8b11-376de8575a39
+  path: testing.testcasesketch.select-empty-choice-shows-the-chosen-item-for-a-non-empty-value
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: Select empty choice > shows the chosen item for a non-empty value
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: src/components/__tests__/Select.test.tsx
+        symbol: Select empty choice > shows the chosen item for a non-empty value
+  metadata:
+    created_at: 2026-12-21T22:05:08.676Z
+    updated_at: 2026-12-21T22:05:08.676Z
+    version: 1
+testing.testcasesketch.select-empty-choice-shows-the-empty-item-as-selected-with-its-label-in-the-trigger-for-an-empty-f3252a7e:
+  id: 30197625-ba48-489b-bd49-32ee94924e8d
+  path: testing.testcasesketch.select-empty-choice-shows-the-empty-item-as-selected-with-its-label-in-the-trigger-for-an-empty-f3252a7e
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: Select empty choice > shows the empty item as selected, with its label in the trigger, for an empty value
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: src/components/__tests__/Select.test.tsx
+        symbol: Select empty choice > shows the empty item as selected, with its label in the trigger, for an empty value
+  metadata:
+    created_at: 2026-12-21T22:05:08.676Z
+    updated_at: 2026-12-21T22:05:08.676Z
+    version: 1
+testing.testcasesketch.select-empty-choice-shows-the-empty-item-for-an-uncontrolled-select-with-no-default:
+  id: 2673acb4-bed6-426f-a7bc-89d936ddf8ee
+  path: testing.testcasesketch.select-empty-choice-shows-the-empty-item-for-an-uncontrolled-select-with-no-default
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: Select empty choice > shows the empty item for an uncontrolled Select with no default
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: src/components/__tests__/Select.test.tsx
+        symbol: Select empty choice > shows the empty item for an uncontrolled Select with no default
+  metadata:
+    created_at: 2026-12-21T22:05:08.676Z
+    updated_at: 2026-12-21T22:05:08.676Z
+    version: 1
+testing.testcasesketch.select-empty-choice-still-shows-the-placeholder-when-no-item-has-the-empty-value:
+  id: 12606ad6-0170-43d0-9068-6df287959548
+  path: testing.testcasesketch.select-empty-choice-still-shows-the-placeholder-when-no-item-has-the-empty-value
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: Select empty choice > still shows the placeholder when no item has the empty value
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: src/components/__tests__/Select.test.tsx
+        symbol: Select empty choice > still shows the placeholder when no item has the empty value
+  metadata:
+    created_at: 2026-12-21T22:05:08.676Z
+    updated_at: 2026-12-21T22:05:08.676Z
+    version: 1
+testing.testcasesketch.select-keeps-the-chosen-value-when-a-controlled-panel-is-told-to-stay-open:
+  id: 87581532-09b2-477d-bbf9-564f15104980
+  path: testing.testcasesketch.select-keeps-the-chosen-value-when-a-controlled-panel-is-told-to-stay-open
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: Select > keeps the chosen value when a controlled panel is told to stay open
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: src/components/__tests__/controlledOpen.test.tsx
+        symbol: Select > keeps the chosen value when a controlled panel is told to stay open
+  metadata:
+    created_at: 2026-12-21T22:05:08.676Z
+    updated_at: 2026-12-21T22:05:08.676Z
+    version: 1
+testing.testcasesketch.select-stays-closed-while-disabled-whatever-open-and-default-open-say:
+  id: e90d4e9d-50e9-4627-8f6e-431bcef1eb57
+  path: testing.testcasesketch.select-stays-closed-while-disabled-whatever-open-and-default-open-say
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: Select > stays closed while disabled, whatever open and defaultOpen say
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: src/components/__tests__/controlledOpen.test.tsx
+        symbol: Select > stays closed while disabled, whatever open and defaultOpen say
+  metadata:
+    created_at: 2026-12-21T22:05:08.676Z
+    updated_at: 2026-12-21T22:05:08.676Z
+    version: 1
+testing.testcasesketch.select-stays-open-after-a-pick-in-multi-mode-and-reports-no-close:
+  id: 7cc9657f-a160-424e-b6ef-c791440b074f
+  path: testing.testcasesketch.select-stays-open-after-a-pick-in-multi-mode-and-reports-no-close
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: Select > stays open after a pick in multi mode and reports no close
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: src/components/__tests__/controlledOpen.test.tsx
+        symbol: Select > stays open after a pick in multi mode and reports no close
+  metadata:
+    created_at: 2026-12-21T22:05:08.676Z
+    updated_at: 2026-12-21T22:05:08.676Z
+    version: 1
+testing.testcasesketch.select-test-ids-and-item-attributes-sets-no-derived-test-ids-without-a-root-id:
+  id: 19b783d8-a6eb-4741-896c-9bb431aa86e2
+  path: testing.testcasesketch.select-test-ids-and-item-attributes-sets-no-derived-test-ids-without-a-root-id
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: Select test ids and item attributes > sets no derived test ids without a root id
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: src/components/__tests__/Select.test.tsx
+        symbol: Select test ids and item attributes > sets no derived test ids without a root id
+  metadata:
+    created_at: 2026-12-21T22:05:08.676Z
+    updated_at: 2026-12-21T22:05:08.676Z
+    version: 1
+testing.testcasesketch.select-test-ids-and-item-attributes-sets-the-trigger-panel-and-item-test-ids-from-the-root-id:
+  id: 9b16f028-ca1e-4a06-bbe7-7c6ef024efb1
+  path: testing.testcasesketch.select-test-ids-and-item-attributes-sets-the-trigger-panel-and-item-test-ids-from-the-root-id
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: Select test ids and item attributes > sets the trigger, panel and item test ids from the root id
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: src/components/__tests__/Select.test.tsx
+        symbol: Select test ids and item attributes > sets the trigger, panel and item test ids from the root id
+  metadata:
+    created_at: 2026-12-21T22:05:08.676Z
+    updated_at: 2026-12-21T22:05:08.676Z
+    version: 1
+testing.testcasesketch.select-test-ids-and-item-attributes-takes-class-name-and-data-on-items-and-an-item-test-id-over-the-45637fa6:
+  id: 46b8b657-bac2-4973-8aa4-87b7e6223153
+  path: testing.testcasesketch.select-test-ids-and-item-attributes-takes-class-name-and-data-on-items-and-an-item-test-id-over-the-45637fa6
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: Select test ids and item attributes > takes className and data-* on items, and an item test id over the derived one
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: src/components/__tests__/Select.test.tsx
+        symbol: Select test ids and item attributes > takes className and data-* on items, and an item test id over the derived one
+  metadata:
+    created_at: 2026-12-21T22:05:08.676Z
+    updated_at: 2026-12-21T22:05:08.676Z
+    version: 1
+testing.testcasesketch.select-trigger-attributes-calls-on-focus-and-on-blur-from-the-trigger-but-not-for-focus-moving-into-f7ff2d94:
+  id: 4dc9a815-0a23-4b88-9b94-742d2c8c30fc
+  path: testing.testcasesketch.select-trigger-attributes-calls-on-focus-and-on-blur-from-the-trigger-but-not-for-focus-moving-into-f7ff2d94
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: Select trigger attributes > calls onFocus and onBlur from the trigger, but not for focus moving into or out of the panel
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: src/components/__tests__/Select.test.tsx
+        symbol: Select trigger attributes > calls onFocus and onBlur from the trigger, but not for focus moving into or out of the panel
+  metadata:
+    created_at: 2026-12-21T22:05:08.676Z
+    updated_at: 2026-12-21T22:05:08.676Z
+    version: 1
+testing.testcasesketch.select-trigger-attributes-keeps-the-attributes-select-sets-itself:
+  id: c1add60d-eab8-4fc2-9251-211aea94c300
+  path: testing.testcasesketch.select-trigger-attributes-keeps-the-attributes-select-sets-itself
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: Select trigger attributes > keeps the attributes Select sets itself
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: src/components/__tests__/Select.test.tsx
+        symbol: Select trigger attributes > keeps the attributes Select sets itself
+  metadata:
+    created_at: 2026-12-21T22:05:08.676Z
+    updated_at: 2026-12-21T22:05:08.676Z
+    version: 1
+testing.testcasesketch.select-trigger-attributes-passes-aria-describedby-and-other-aria-attributes-to-the-trigger:
+  id: f72ce49a-2e0a-40d4-a0ba-b9793883e069
+  path: testing.testcasesketch.select-trigger-attributes-passes-aria-describedby-and-other-aria-attributes-to-the-trigger
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: Select trigger attributes > passes aria-describedby and other aria attributes to the trigger
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: src/components/__tests__/Select.test.tsx
+        symbol: Select trigger attributes > passes aria-describedby and other aria attributes to the trigger
+  metadata:
+    created_at: 2026-12-21T22:05:08.676Z
+    updated_at: 2026-12-21T22:05:08.676Z
+    version: 1
+testing.testcasesketch.select-trigger-attributes-sets-aria-required-for-required-and-takes-an-explicit-aria-required:
+  id: af927f28-b66a-4642-be03-f1bae24a91b0
+  path: testing.testcasesketch.select-trigger-attributes-sets-aria-required-for-required-and-takes-an-explicit-aria-required
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: Select trigger attributes > sets aria-required for required, and takes an explicit aria-required
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: src/components/__tests__/Select.test.tsx
+        symbol: Select trigger attributes > sets aria-required for required, and takes an explicit aria-required
+  metadata:
+    created_at: 2026-12-21T22:05:08.676Z
+    updated_at: 2026-12-21T22:05:08.676Z
+    version: 1
+testing.testcasesketch.select-trigger-attributes-takes-aria-label-when-aria-label-is-not-given-and-aria-invalid-from-the-bf357daa:
+  id: bec2ab81-0b5d-408f-8eb0-e770aece6168
+  path: testing.testcasesketch.select-trigger-attributes-takes-aria-label-when-aria-label-is-not-given-and-aria-invalid-from-the-bf357daa
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: Select trigger attributes > takes aria-label when ariaLabel is not given, and aria-invalid from the caller
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: src/components/__tests__/Select.test.tsx
+        symbol: Select trigger attributes > takes aria-label when ariaLabel is not given, and aria-invalid from the caller
+  metadata:
+    created_at: 2026-12-21T22:05:08.676Z
+    updated_at: 2026-12-21T22:05:08.676Z
+    version: 1
+testing.testcasesketch.select-trigger-role-is-a-combobox-for-a-listbox-and-does-not-change-with-state:
+  id: 034660f3-76b7-4368-b60f-cb654792e3e5
+  path: testing.testcasesketch.select-trigger-role-is-a-combobox-for-a-listbox-and-does-not-change-with-state
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: Select trigger role > is a combobox for a listbox, and does not change with state
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: src/components/__tests__/Select.test.tsx
+        symbol: Select trigger role > is a combobox for a listbox, and does not change with state
+  metadata:
+    created_at: 2026-12-21T22:05:08.676Z
+    updated_at: 2026-12-21T22:05:08.676Z
+    version: 1
+testing.testcasesketch.select-trigger-role-points-aria-controls-at-the-listbox-which-is-always-rendered:
+  id: e0a6e8fa-ad17-443e-a196-ecc07b566245
+  path: testing.testcasesketch.select-trigger-role-points-aria-controls-at-the-listbox-which-is-always-rendered
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: Select trigger role > points aria-controls at the listbox, which is always rendered
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: src/components/__tests__/Select.test.tsx
+        symbol: Select trigger role > points aria-controls at the listbox, which is always rendered
+  metadata:
+    created_at: 2026-12-21T22:05:08.676Z
+    updated_at: 2026-12-21T22:05:08.676Z
+    version: 1
+testing.testcasesketch.select-trigger-role-puts-only-attributes-the-combobox-role-supports-on-a-required-select-with-an-5875330d:
+  id: b1303a8c-5b5b-4ac6-9db5-8a3ecfa98bcf
+  path: testing.testcasesketch.select-trigger-role-puts-only-attributes-the-combobox-role-supports-on-a-required-select-with-an-5875330d
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: Select trigger role > puts only attributes the combobox role supports on a required Select with an error
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: src/components/__tests__/Select.test.tsx
+        symbol: Select trigger role > puts only attributes the combobox role supports on a required Select with an error
+  metadata:
+    created_at: 2026-12-21T22:05:08.676Z
+    updated_at: 2026-12-21T22:05:08.676Z
     version: 1
 testing.testcasesketch.semantic-tokens-chip-form-callout-activity-timeline-version-pill-dark-canvas-every-semantic-and-0044af4f:
   id: e6f1e172-df59-4207-93df-a195f97d6cc5
@@ -36503,24 +39077,77 @@ testing.testcasesketch.server-rendering-renders-shell-layout-without-data-mobile
     created_at: 2026-11-24T19:01:20.532Z
     updated_at: 2026-11-24T19:01:20.532Z
     version: 1
-testing.testcasesketch.settle-overlaps-clears-stacked-boxes-and-holds-pins:
-  id: 51b7fcca-5bea-4c62-8466-c0684e0196be
-  path: testing.testcasesketch.settle-overlaps-clears-stacked-boxes-and-holds-pins
+testing.testcasesketch.settle-overlaps-clears-a-dense-random-scatter-without-moving-a-pin:
+  id: 76a71f33-686d-49d0-bf2e-ac264fea1b41
+  path: testing.testcasesketch.settle-overlaps-clears-a-dense-random-scatter-without-moving-a-pin
   spec_node_id: testing.testcasesketch
   type: testcasesketch
   layer_id: testing
-  name: Settle overlaps clears stacked boxes and holds pins
-  description: settleOverlaps leaves no overlapping pair for stacked boxes, a free node between two close pins and a dense scatter with pins; it reports false only when two pinned nodes overlap, and never moves a pin.
+  name: Settle overlaps clears a dense random scatter without moving a pin
   attributes:
     status: automated
   source_reference:
     provenance: extracted
     locations:
       - file: src/utils/__tests__/graphLayout.test.ts
-        symbol: settleOverlaps
+        symbol: settleOverlaps > clears a dense random scatter without moving a pin
   metadata:
-    created_at: 2026-12-21T15:53:21.918Z
-    updated_at: 2026-12-21T15:53:21.918Z
+    created_at: 2026-12-21T22:05:59.710Z
+    updated_at: 2026-12-21T22:05:59.710Z
+    version: 1
+testing.testcasesketch.settle-overlaps-moves-a-free-node-out-from-between-two-pins-that-are-too-close-for-it:
+  id: 7e38b26c-061b-434e-932d-ab002f8e0164
+  path: testing.testcasesketch.settle-overlaps-moves-a-free-node-out-from-between-two-pins-that-are-too-close-for-it
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: Settle overlaps moves a free node out from between two pins that are too close for it
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: src/utils/__tests__/graphLayout.test.ts
+        symbol: settleOverlaps > moves a free node out from between two pins that are too close for it
+  metadata:
+    created_at: 2026-12-21T22:05:59.710Z
+    updated_at: 2026-12-21T22:05:59.710Z
+    version: 1
+testing.testcasesketch.settle-overlaps-reports-two-pinned-nodes-that-overlap-and-leaves-them-where-they-are:
+  id: 563f47ff-c87c-4d17-8c9f-3d849b63897b
+  path: testing.testcasesketch.settle-overlaps-reports-two-pinned-nodes-that-overlap-and-leaves-them-where-they-are
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: Settle overlaps reports two pinned nodes that overlap and leaves them where they are
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: src/utils/__tests__/graphLayout.test.ts
+        symbol: settleOverlaps > reports two pinned nodes that overlap, and leaves them where they are
+  metadata:
+    created_at: 2026-12-21T22:05:59.710Z
+    updated_at: 2026-12-21T22:05:59.710Z
+    version: 1
+testing.testcasesketch.settle-overlaps-separates-boxes-stacked-on-one-point:
+  id: 4311feb5-74b0-478c-b1c4-e4104c24fbd4
+  path: testing.testcasesketch.settle-overlaps-separates-boxes-stacked-on-one-point
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: Settle overlaps separates boxes stacked on one point
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: src/utils/__tests__/graphLayout.test.ts
+        symbol: settleOverlaps > separates boxes stacked on one point
+  metadata:
+    created_at: 2026-12-21T22:05:59.710Z
+    updated_at: 2026-12-21T22:05:59.710Z
     version: 1
 testing.testcasesketch.shared-views-stay-beside-their-first-parent-through-refinement:
   id: f458a84b-3c93-436b-997a-afe68d3290fb
@@ -37683,6 +40310,168 @@ testing.testcasesketch.static-sites-server-render-hydration-mobile-hydrates-with
     created_at: 2026-11-24T19:01:20.584Z
     updated_at: 2026-11-24T19:01:20.584Z
     version: 1
+testing.testcasesketch.tab-bar-links-656-calls-on-select-tab-with-the-event-for-a-plain-click-and-not-for-a-modifier-click:
+  id: 97c502ec-4a54-4bb9-b792-3fe4c8642194
+  path: testing.testcasesketch.tab-bar-links-656-calls-on-select-tab-with-the-event-for-a-plain-click-and-not-for-a-modifier-click
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: TabBar links (#656) > calls onSelectTab with the event for a plain click, and not for a modifier click
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: src/components/__tests__/hrefLinks.test.tsx
+        symbol: TabBar links (#656) > calls onSelectTab with the event for a plain click, and not for a modifier click
+  metadata:
+    created_at: 2026-12-21T22:05:08.676Z
+    updated_at: 2026-12-21T22:05:08.676Z
+    version: 1
+testing.testcasesketch.tab-bar-links-656-does-not-select-or-navigate-from-a-disabled-link-tab:
+  id: d92041da-f547-41c8-b35c-3057e31a12b0
+  path: testing.testcasesketch.tab-bar-links-656-does-not-select-or-navigate-from-a-disabled-link-tab
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: TabBar links (#656) > does not select or navigate from a disabled link tab
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: src/components/__tests__/hrefLinks.test.tsx
+        symbol: TabBar links (#656) > does not select or navigate from a disabled link tab
+  metadata:
+    created_at: 2026-12-21T22:05:08.676Z
+    updated_at: 2026-12-21T22:05:08.676Z
+    version: 1
+testing.testcasesketch.tab-bar-links-656-moves-focus-and-selects-with-the-arrow-keys-over-link-tabs-skipping-the-disabled-24230023:
+  id: a702eae3-d715-4372-9363-6fb57e175e41
+  path: testing.testcasesketch.tab-bar-links-656-moves-focus-and-selects-with-the-arrow-keys-over-link-tabs-skipping-the-disabled-24230023
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: TabBar links (#656) > moves focus and selects with the arrow keys over link tabs, skipping the disabled one
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: src/components/__tests__/hrefLinks.test.tsx
+        symbol: TabBar links (#656) > moves focus and selects with the arrow keys over link tabs, skipping the disabled one
+  metadata:
+    created_at: 2026-12-21T22:05:08.676Z
+    updated_at: 2026-12-21T22:05:08.676Z
+    version: 1
+testing.testcasesketch.tab-bar-links-656-renders-a-tab-with-href-as-an-anchor-with-the-tab-classes-and-roles:
+  id: 4c7a83d2-f20f-4e8f-9029-ba17f7024822
+  path: testing.testcasesketch.tab-bar-links-656-renders-a-tab-with-href-as-an-anchor-with-the-tab-classes-and-roles
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: TabBar links (#656) > renders a tab with href as an anchor with the tab classes and roles
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: src/components/__tests__/hrefLinks.test.tsx
+        symbol: TabBar links (#656) > renders a tab with href as an anchor with the tab classes and roles
+  metadata:
+    created_at: 2026-12-21T22:05:08.676Z
+    updated_at: 2026-12-21T22:05:08.676Z
+    version: 1
+testing.testcasesketch.tab-bar-links-656-still-calls-on-select-tab-with-the-id-alone-for-a-button-tab:
+  id: 6e05d8b5-98b8-459d-afda-29e13a4210ea
+  path: testing.testcasesketch.tab-bar-links-656-still-calls-on-select-tab-with-the-id-alone-for-a-button-tab
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: TabBar links (#656) > still calls onSelectTab with the id alone for a button tab
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: src/components/__tests__/hrefLinks.test.tsx
+        symbol: TabBar links (#656) > still calls onSelectTab with the id alone for a button tab
+  metadata:
+    created_at: 2026-12-21T22:05:08.676Z
+    updated_at: 2026-12-21T22:05:08.676Z
+    version: 1
+testing.testcasesketch.table-row-href-656-calls-on-row-click-with-just-the-row-and-key-for-a-row-without-a-link:
+  id: b9a76847-7e69-48f1-b8f6-0d7b95b986b5
+  path: testing.testcasesketch.table-row-href-656-calls-on-row-click-with-just-the-row-and-key-for-a-row-without-a-link
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: Table rowHref (#656) > calls onRowClick with just the row and key for a row without a link
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: src/components/__tests__/hrefLinks.test.tsx
+        symbol: Table rowHref (#656) > calls onRowClick with just the row and key for a row without a link
+  metadata:
+    created_at: 2026-12-21T22:05:08.676Z
+    updated_at: 2026-12-21T22:05:08.676Z
+    version: 1
+testing.testcasesketch.table-row-href-656-calls-on-row-click-with-the-event-for-a-plain-click-on-the-link-and-skips-a-0b7eb7ff:
+  id: e0ee76a2-a429-423a-92f4-3ca43c9252b6
+  path: testing.testcasesketch.table-row-href-656-calls-on-row-click-with-the-event-for-a-plain-click-on-the-link-and-skips-a-0b7eb7ff
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: Table rowHref (#656) > calls onRowClick with the event for a plain click on the link, and skips a modifier click
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: src/components/__tests__/hrefLinks.test.tsx
+        symbol: Table rowHref (#656) > calls onRowClick with the event for a plain click on the link, and skips a modifier click
+  metadata:
+    created_at: 2026-12-21T22:05:08.676Z
+    updated_at: 2026-12-21T22:05:08.676Z
+    version: 1
+testing.testcasesketch.table-row-href-656-renders-a-row-without-a-link-when-row-href-gives-undefined-and-behaves-as-before-b310755c:
+  id: 103c3186-befd-4370-9b18-4b5fd4eb9c9a
+  path: testing.testcasesketch.table-row-href-656-renders-a-row-without-a-link-when-row-href-gives-undefined-and-behaves-as-before-b310755c
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: Table rowHref (#656) > renders a row without a link when rowHref gives undefined, and behaves as before without rowHref
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: src/components/__tests__/hrefLinks.test.tsx
+        symbol: Table rowHref (#656) > renders a row without a link when rowHref gives undefined, and behaves as before without rowHref
+  metadata:
+    created_at: 2026-12-21T22:05:08.676Z
+    updated_at: 2026-12-21T22:05:08.676Z
+    version: 1
+testing.testcasesketch.table-row-href-656-renders-the-row-link-in-the-first-cell-only-and-keeps-the-row-out-of-the-tab-e717f15c:
+  id: c36b55e6-132f-4ea3-b38f-092ed43a959e
+  path: testing.testcasesketch.table-row-href-656-renders-the-row-link-in-the-first-cell-only-and-keeps-the-row-out-of-the-tab-e717f15c
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: Table rowHref (#656) > renders the row link in the first cell only, and keeps the row out of the tab order
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: src/components/__tests__/hrefLinks.test.tsx
+        symbol: Table rowHref (#656) > renders the row link in the first cell only, and keeps the row out of the tab order
+  metadata:
+    created_at: 2026-12-21T22:05:08.676Z
+    updated_at: 2026-12-21T22:05:08.676Z
+    version: 1
 testing.testcasesketch.theme-override-ships-after-the-tokens:
   id: a6c96738-6811-4d8f-ab25-edfcde9f6a8f
   path: testing.testcasesketch.theme-override-ships-after-the-tokens
@@ -38191,6 +40980,78 @@ testing.testcasesketch.use-controllable-holds-its-own-state-seeded-from-the-defa
     created_at: 2026-11-24T19:01:20.538Z
     updated_at: 2026-11-24T19:01:20.538Z
     version: 1
+testing.testcasesketch.use-controllable-open-calls-the-latest-on-open-change:
+  id: 9af6c03d-8677-4156-93f3-b417ea04861a
+  path: testing.testcasesketch.use-controllable-open-calls-the-latest-on-open-change
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: useControllableOpen > calls the latest onOpenChange
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: src/components/__tests__/controlledOpen.test.tsx
+        symbol: useControllableOpen > calls the latest onOpenChange
+  metadata:
+    created_at: 2026-12-21T22:05:08.676Z
+    updated_at: 2026-12-21T22:05:08.676Z
+    version: 1
+testing.testcasesketch.use-controllable-open-hands-back-one-set-open-across-renders-so-effects-that-depend-on-it-do-not-re-e3301456:
+  id: 594d9dc1-01d2-4c31-b046-2e29edf50377
+  path: testing.testcasesketch.use-controllable-open-hands-back-one-set-open-across-renders-so-effects-that-depend-on-it-do-not-re-e3301456
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: useControllableOpen > hands back one setOpen across renders, so effects that depend on it do not re-run
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: src/components/__tests__/controlledOpen.test.tsx
+        symbol: useControllableOpen > hands back one setOpen across renders, so effects that depend on it do not re-run
+  metadata:
+    created_at: 2026-12-21T22:05:08.676Z
+    updated_at: 2026-12-21T22:05:08.676Z
+    version: 1
+testing.testcasesketch.use-controllable-open-reports-a-request-twice-in-one-event-only-once:
+  id: 2f7ef220-3d95-48e4-acca-68afd3781ec0
+  path: testing.testcasesketch.use-controllable-open-reports-a-request-twice-in-one-event-only-once
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: useControllableOpen > reports a request twice in one event only once
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: src/components/__tests__/controlledOpen.test.tsx
+        symbol: useControllableOpen > reports a request twice in one event only once
+  metadata:
+    created_at: 2026-12-21T22:05:08.676Z
+    updated_at: 2026-12-21T22:05:08.676Z
+    version: 1
+testing.testcasesketch.use-controllable-open-switches-to-following-open-when-it-becomes-defined:
+  id: ce1423a3-55c6-4a93-b22e-2c90745f3899
+  path: testing.testcasesketch.use-controllable-open-switches-to-following-open-when-it-becomes-defined
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: useControllableOpen > switches to following open when it becomes defined
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: src/components/__tests__/controlledOpen.test.tsx
+        symbol: useControllableOpen > switches to following open when it becomes defined
+  metadata:
+    created_at: 2026-12-21T22:05:08.676Z
+    updated_at: 2026-12-21T22:05:08.676Z
+    version: 1
 testing.testcasesketch.use-controllable-returns-the-controlled-value-and-only-reports-changes:
   id: cf81d2d6-f64e-4130-bbc0-19d082df339f
   path: testing.testcasesketch.use-controllable-returns-the-controlled-value-and-only-reports-changes
@@ -38208,6 +41069,78 @@ testing.testcasesketch.use-controllable-returns-the-controlled-value-and-only-re
   metadata:
     created_at: 2026-11-24T19:01:20.538Z
     updated_at: 2026-11-24T19:01:20.538Z
+    version: 1
+testing.testcasesketch.use-dropdown-menu-keyboard-position-goes-by-the-focused-row-not-by-a-stale-tracked-one:
+  id: 84cb3df7-0726-4dee-915e-8423d2b5b1b9
+  path: testing.testcasesketch.use-dropdown-menu-keyboard-position-goes-by-the-focused-row-not-by-a-stale-tracked-one
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: useDropdownMenu keyboard position > goes by the focused row, not by a stale tracked one
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: src/components/__tests__/controlledOpen.test.tsx
+        symbol: useDropdownMenu keyboard position > goes by the focused row, not by a stale tracked one
+  metadata:
+    created_at: 2026-12-21T22:05:08.676Z
+    updated_at: 2026-12-21T22:05:08.676Z
+    version: 1
+testing.testcasesketch.use-dropdown-menu-keyboard-position-moves-back-from-the-focused-row-and-wraps:
+  id: 7a1816d5-0044-48e2-8ec1-21548fab0993
+  path: testing.testcasesketch.use-dropdown-menu-keyboard-position-moves-back-from-the-focused-row-and-wraps
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: useDropdownMenu keyboard position > moves back from the focused row, and wraps
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: src/components/__tests__/controlledOpen.test.tsx
+        symbol: useDropdownMenu keyboard position > moves back from the focused row, and wraps
+  metadata:
+    created_at: 2026-12-21T22:05:08.676Z
+    updated_at: 2026-12-21T22:05:08.676Z
+    version: 1
+testing.testcasesketch.use-dropdown-menu-keyboard-position-moves-to-the-next-row-from-the-focused-row-while-focused-value-2e58e6ba:
+  id: fee1afa6-8e11-4d73-bb51-bdcd75fa85a2
+  path: testing.testcasesketch.use-dropdown-menu-keyboard-position-moves-to-the-next-row-from-the-focused-row-while-focused-value-2e58e6ba
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: useDropdownMenu keyboard position > moves to the next row from the focused row while focusedValue is still null
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: src/components/__tests__/controlledOpen.test.tsx
+        symbol: useDropdownMenu keyboard position > moves to the next row from the focused row while focusedValue is still null
+  metadata:
+    created_at: 2026-12-21T22:05:08.676Z
+    updated_at: 2026-12-21T22:05:08.676Z
+    version: 1
+testing.testcasesketch.use-dropdown-menu-keyboard-position-still-lands-on-the-first-row-from-the-trigger-with-nothing-c53a3256:
+  id: 125320ab-9255-42fd-86ce-02151b702720
+  path: testing.testcasesketch.use-dropdown-menu-keyboard-position-still-lands-on-the-first-row-from-the-trigger-with-nothing-c53a3256
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: useDropdownMenu keyboard position > still lands on the first row from the trigger, with nothing focused
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: src/components/__tests__/controlledOpen.test.tsx
+        symbol: useDropdownMenu keyboard position > still lands on the first row from the trigger, with nothing focused
+  metadata:
+    created_at: 2026-12-21T22:05:08.676Z
+    updated_at: 2026-12-21T22:05:08.676Z
     version: 1
 testing.testcasesketch.use-layered-graph-asynchronous-layout-is-opt-in-synchronous-by-default-as-before:
   id: b6436ea9-b41f-42e8-9981-4e999d170bcf

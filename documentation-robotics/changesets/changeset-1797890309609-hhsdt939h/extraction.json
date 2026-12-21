@@ -1,0 +1,1506 @@
+{
+  "version": 1,
+  "changesetId": "changeset-1797890309609-hhsdt939h",
+  "changesetName": "reconcile-0-26-0-704",
+  "gitHead": "0bcda831b48dd499ba4ccd1fef08b52da4cfe8d7",
+  "since": "8763d10b7b3970ac9ac3dd373b837f0e9585cd4b",
+  "base": "8763d10b7b3970ac9ac3dd373b837f0e9585cd4b",
+  "layers": null,
+  "writtenAt": "2026-12-21T22:09:21.134Z",
+  "staged": [
+    {
+      "id": "testing.testcasesketch.confirm-dialog-passes-remaining-props-on-to-the-dialog-div",
+      "file": "src/components/__tests__/ConfirmDialog.test.ts",
+      "symbol": "ConfirmDialog > passes remaining props on to the dialog div",
+      "name": "ConfirmDialog > passes remaining props on to the dialog div",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.name-open-state-controlled-follows-open-in-either-direction-without-reporting-what-the-caller-set",
+      "file": "src/components/__tests__/controlledOpen.test.tsx",
+      "symbol": "$name open state > controlled > follows open, in either direction, without reporting what the caller set",
+      "name": "$name open state > controlled > follows open, in either direction, without reporting what the caller set",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.name-open-state-controlled-lets-the-caller-refuse-a-change-by-leaving-open-as-it-was",
+      "file": "src/components/__tests__/controlledOpen.test.tsx",
+      "symbol": "$name open state > controlled > lets the caller refuse a change by leaving open as it was",
+      "name": "$name open state > controlled > lets the caller refuse a change by leaving open as it was",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.name-open-state-controlled-reports-a-pick-as-a-close-and-stays-open-until-the-caller-closes-it",
+      "file": "src/components/__tests__/controlledOpen.test.tsx",
+      "symbol": "$name open state > controlled > reports a pick as a close, and stays open until the caller closes it",
+      "name": "$name open state > controlled > reports a pick as a close, and stays open until the caller closes it",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.name-open-state-controlled-reports-a-trigger-click-and-waits-for-open-to-change",
+      "file": "src/components/__tests__/controlledOpen.test.tsx",
+      "symbol": "$name open state > controlled > reports a trigger click and waits for open to change",
+      "name": "$name open state > controlled > reports a trigger click and waits for open to change",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.name-open-state-controlled-reports-escape-and-an-outside-click-and-stays-open-until-the-caller-a90a1dbd",
+      "file": "src/components/__tests__/controlledOpen.test.tsx",
+      "symbol": "$name open state > controlled > reports Escape and an outside click, and stays open until the caller closes it",
+      "name": "$name open state > controlled > reports Escape and an outside click, and stays open until the caller closes it",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.name-open-state-controlled-works-with-no-on-open-change",
+      "file": "src/components/__tests__/controlledOpen.test.tsx",
+      "symbol": "$name open state > controlled > works with no onOpenChange",
+      "name": "$name open state > controlled > works with no onOpenChange",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.name-open-state-uncontrolled-closes-on-a-pick-and-reports-it-once",
+      "file": "src/components/__tests__/controlledOpen.test.tsx",
+      "symbol": "$name open state > uncontrolled > closes on a pick and reports it once",
+      "name": "$name open state > uncontrolled > closes on a pick and reports it once",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.name-open-state-uncontrolled-closes-on-an-outside-click-and-reports-it",
+      "file": "src/components/__tests__/controlledOpen.test.tsx",
+      "symbol": "$name open state > uncontrolled > closes on an outside click and reports it",
+      "name": "$name open state > uncontrolled > closes on an outside click and reports it",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.name-open-state-uncontrolled-closes-on-escape-and-reports-it",
+      "file": "src/components/__tests__/controlledOpen.test.tsx",
+      "symbol": "$name open state > uncontrolled > closes on Escape and reports it",
+      "name": "$name open state > uncontrolled > closes on Escape and reports it",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.name-open-state-uncontrolled-ignores-escape-and-outside-clicks-while-closed",
+      "file": "src/components/__tests__/controlledOpen.test.tsx",
+      "symbol": "$name open state > uncontrolled > ignores Escape and outside clicks while closed",
+      "name": "$name open state > uncontrolled > ignores Escape and outside clicks while closed",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.name-open-state-uncontrolled-starts-closed-and-opens-and-closes-from-its-trigger-reporting-each-cb1f8ab5",
+      "file": "src/components/__tests__/controlledOpen.test.tsx",
+      "symbol": "$name open state > uncontrolled > starts closed, and opens and closes from its trigger, reporting each change once",
+      "name": "$name open state > uncontrolled > starts closed, and opens and closes from its trigger, reporting each change once",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.name-open-state-uncontrolled-starts-open-with-default-open-without-reporting-it",
+      "file": "src/components/__tests__/controlledOpen.test.tsx",
+      "symbol": "$name open state > uncontrolled > starts open with defaultOpen, without reporting it",
+      "name": "$name open state > uncontrolled > starts open with defaultOpen, without reporting it",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.filter-dropdown-stays-open-after-a-pick-in-checkbox-mode-and-reports-no-close",
+      "file": "src/components/__tests__/controlledOpen.test.tsx",
+      "symbol": "FilterDropdown > stays open after a pick in checkbox mode and reports no close",
+      "name": "FilterDropdown > stays open after a pick in checkbox mode and reports no close",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.row-menu-keeps-open-default-open-and-on-open-change-off-the-root-element",
+      "file": "src/components/__tests__/controlledOpen.test.tsx",
+      "symbol": "RowMenu > keeps open, defaultOpen and onOpenChange off the root element",
+      "name": "RowMenu > keeps open, defaultOpen and onOpenChange off the root element",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.row-menu-passes-the-action-on-before-it-closes",
+      "file": "src/components/__tests__/controlledOpen.test.tsx",
+      "symbol": "RowMenu > passes the action on before it closes",
+      "name": "RowMenu > passes the action on before it closes",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.select-does-not-open-from-its-trigger-while-disabled",
+      "file": "src/components/__tests__/controlledOpen.test.tsx",
+      "symbol": "Select > does not open from its trigger while disabled",
+      "name": "Select > does not open from its trigger while disabled",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.select-keeps-the-chosen-value-when-a-controlled-panel-is-told-to-stay-open",
+      "file": "src/components/__tests__/controlledOpen.test.tsx",
+      "symbol": "Select > keeps the chosen value when a controlled panel is told to stay open",
+      "name": "Select > keeps the chosen value when a controlled panel is told to stay open",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.select-stays-closed-while-disabled-whatever-open-and-default-open-say",
+      "file": "src/components/__tests__/controlledOpen.test.tsx",
+      "symbol": "Select > stays closed while disabled, whatever open and defaultOpen say",
+      "name": "Select > stays closed while disabled, whatever open and defaultOpen say",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.select-stays-open-after-a-pick-in-multi-mode-and-reports-no-close",
+      "file": "src/components/__tests__/controlledOpen.test.tsx",
+      "symbol": "Select > stays open after a pick in multi mode and reports no close",
+      "name": "Select > stays open after a pick in multi mode and reports no close",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.use-controllable-open-calls-the-latest-on-open-change",
+      "file": "src/components/__tests__/controlledOpen.test.tsx",
+      "symbol": "useControllableOpen > calls the latest onOpenChange",
+      "name": "useControllableOpen > calls the latest onOpenChange",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.use-controllable-open-hands-back-one-set-open-across-renders-so-effects-that-depend-on-it-do-not-re-e3301456",
+      "file": "src/components/__tests__/controlledOpen.test.tsx",
+      "symbol": "useControllableOpen > hands back one setOpen across renders, so effects that depend on it do not re-run",
+      "name": "useControllableOpen > hands back one setOpen across renders, so effects that depend on it do not re-run",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.use-controllable-open-reports-a-request-twice-in-one-event-only-once",
+      "file": "src/components/__tests__/controlledOpen.test.tsx",
+      "symbol": "useControllableOpen > reports a request twice in one event only once",
+      "name": "useControllableOpen > reports a request twice in one event only once",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.use-controllable-open-switches-to-following-open-when-it-becomes-defined",
+      "file": "src/components/__tests__/controlledOpen.test.tsx",
+      "symbol": "useControllableOpen > switches to following open when it becomes defined",
+      "name": "useControllableOpen > switches to following open when it becomes defined",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.use-dropdown-menu-keyboard-position-goes-by-the-focused-row-not-by-a-stale-tracked-one",
+      "file": "src/components/__tests__/controlledOpen.test.tsx",
+      "symbol": "useDropdownMenu keyboard position > goes by the focused row, not by a stale tracked one",
+      "name": "useDropdownMenu keyboard position > goes by the focused row, not by a stale tracked one",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.use-dropdown-menu-keyboard-position-moves-back-from-the-focused-row-and-wraps",
+      "file": "src/components/__tests__/controlledOpen.test.tsx",
+      "symbol": "useDropdownMenu keyboard position > moves back from the focused row, and wraps",
+      "name": "useDropdownMenu keyboard position > moves back from the focused row, and wraps",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.use-dropdown-menu-keyboard-position-moves-to-the-next-row-from-the-focused-row-while-focused-value-2e58e6ba",
+      "file": "src/components/__tests__/controlledOpen.test.tsx",
+      "symbol": "useDropdownMenu keyboard position > moves to the next row from the focused row while focusedValue is still null",
+      "name": "useDropdownMenu keyboard position > moves to the next row from the focused row while focusedValue is still null",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.use-dropdown-menu-keyboard-position-still-lands-on-the-first-row-from-the-trigger-with-nothing-c53a3256",
+      "file": "src/components/__tests__/controlledOpen.test.tsx",
+      "symbol": "useDropdownMenu keyboard position > still lands on the first row from the trigger, with nothing focused",
+      "name": "useDropdownMenu keyboard position > still lands on the first row from the trigger, with nothing focused",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.button-link-form-655-forwards-anchor-attributes-and-the-caller-class-name",
+      "file": "src/components/__tests__/hrefLinks.test.tsx",
+      "symbol": "Button link form (#655) > forwards anchor attributes and the caller class name",
+      "name": "Button link form (#655) > forwards anchor attributes and the caller class name",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.button-link-form-655-gives-a-ref-the-anchor-and-the-button-without-href",
+      "file": "src/components/__tests__/hrefLinks.test.tsx",
+      "symbol": "Button link form (#655) > gives a ref the anchor, and the button without href",
+      "name": "Button link form (#655) > gives a ref the anchor, and the button without href",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.button-link-form-655-leaves-an-enabled-link-out-of-aria-disabled-and-in-the-tab-order",
+      "file": "src/components/__tests__/hrefLinks.test.tsx",
+      "symbol": "Button link form (#655) > leaves an enabled link out of aria-disabled and in the tab order",
+      "name": "Button link form (#655) > leaves an enabled link out of aria-disabled and in the tab order",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.button-link-form-655-makes-a-disabled-link-aria-disabled-out-of-the-tab-order-and-unable-to-navigate",
+      "file": "src/components/__tests__/hrefLinks.test.tsx",
+      "symbol": "Button link form (#655) > makes a disabled link aria-disabled, out of the tab order and unable to navigate",
+      "name": "Button link form (#655) > makes a disabled link aria-disabled, out of the tab order and unable to navigate",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.button-link-form-655-passes-on-click-through-for-every-click-modifier-clicks-included",
+      "file": "src/components/__tests__/hrefLinks.test.tsx",
+      "symbol": "Button link form (#655) > passes onClick through for every click, modifier clicks included",
+      "name": "Button link form (#655) > passes onClick through for every click, modifier clicks included",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.button-link-form-655-renders-a-button-without-href-as-before",
+      "file": "src/components/__tests__/hrefLinks.test.tsx",
+      "symbol": "Button link form (#655) > renders a button without href, as before",
+      "name": "Button link form (#655) > renders a button without href, as before",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.button-link-form-655-renders-an-anchor-with-the-s-classes",
+      "file": "src/components/__tests__/hrefLinks.test.tsx",
+      "symbol": "Button link form (#655) > renders an anchor with the %s classes",
+      "name": "Button link form (#655) > renders an anchor with the %s classes",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.is-plain-link-click-is-true-for-a-plain-primary-click-and-false-for-modifiers-other-buttons-and-a-8c7b2735",
+      "file": "src/components/__tests__/hrefLinks.test.tsx",
+      "symbol": "isPlainLinkClick > is true for a plain primary click and false for modifiers, other buttons and a handled click",
+      "name": "isPlainLinkClick > is true for a plain primary click and false for modifiers, other buttons and a handled click",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.lineage-rail-nodes-599-adds-a-tone-class-for-a-variant-and-none-for-neutral",
+      "file": "src/components/__tests__/hrefLinks.test.tsx",
+      "symbol": "LineageRail nodes (#599) > adds a tone class for a variant, and none for neutral",
+      "name": "LineageRail nodes (#599) > adds a tone class for a variant, and none for neutral",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.lineage-rail-nodes-599-calls-on-click-for-a-plain-click-and-not-for-a-modifier-click",
+      "file": "src/components/__tests__/hrefLinks.test.tsx",
+      "symbol": "LineageRail nodes (#599) > calls onClick for a plain click and not for a modifier click",
+      "name": "LineageRail nodes (#599) > calls onClick for a plain click and not for a modifier click",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.lineage-rail-nodes-599-forwards-attributes-to-the-link-or-to-the-chip-of-a-node-without-href",
+      "file": "src/components/__tests__/hrefLinks.test.tsx",
+      "symbol": "LineageRail nodes (#599) > forwards attributes to the link, or to the chip of a node without href",
+      "name": "LineageRail nodes (#599) > forwards attributes to the link, or to the chip of a node without href",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.lineage-rail-nodes-599-keeps-a-node-without-href-as-before-a-focusable-chip-that-calls-on-click",
+      "file": "src/components/__tests__/hrefLinks.test.tsx",
+      "symbol": "LineageRail nodes (#599) > keeps a node without href as before: a focusable chip that calls onClick",
+      "name": "LineageRail nodes (#599) > keeps a node without href as before: a focusable chip that calls onClick",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.lineage-rail-nodes-599-renders-a-node-with-href-as-an-anchor-inside-its-chip-keeping-the-list-item",
+      "file": "src/components/__tests__/hrefLinks.test.tsx",
+      "symbol": "LineageRail nodes (#599) > renders a node with href as an anchor inside its chip, keeping the list item",
+      "name": "LineageRail nodes (#599) > renders a node with href as an anchor inside its chip, keeping the list item",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.result-card-action-links-656-calls-a-button-action-with-no-arguments-as-before",
+      "file": "src/components/__tests__/hrefLinks.test.tsx",
+      "symbol": "ResultCard action links (#656) > calls a button action with no arguments, as before",
+      "name": "ResultCard action links (#656) > calls a button action with no arguments, as before",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.result-card-action-links-656-keeps-an-explicit-rel-and-adds-none-without-target",
+      "file": "src/components/__tests__/hrefLinks.test.tsx",
+      "symbol": "ResultCard action links (#656) > keeps an explicit rel and adds none without target",
+      "name": "ResultCard action links (#656) > keeps an explicit rel and adds none without target",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.result-card-action-links-656-renders-an-action-with-href-as-a-ghost-link-button",
+      "file": "src/components/__tests__/hrefLinks.test.tsx",
+      "symbol": "ResultCard action links (#656) > renders an action with href as a ghost link button",
+      "name": "ResultCard action links (#656) > renders an action with href as a ghost link button",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.result-card-action-links-656-runs-on-click-for-a-plain-click-only-and-never-opens-the-card-from-an-5f371edf",
+      "file": "src/components/__tests__/hrefLinks.test.tsx",
+      "symbol": "ResultCard action links (#656) > runs onClick for a plain click only, and never opens the card from an action",
+      "name": "ResultCard action links (#656) > runs onClick for a plain click only, and never opens the card from an action",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.tab-bar-links-656-calls-on-select-tab-with-the-event-for-a-plain-click-and-not-for-a-modifier-click",
+      "file": "src/components/__tests__/hrefLinks.test.tsx",
+      "symbol": "TabBar links (#656) > calls onSelectTab with the event for a plain click, and not for a modifier click",
+      "name": "TabBar links (#656) > calls onSelectTab with the event for a plain click, and not for a modifier click",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.tab-bar-links-656-does-not-select-or-navigate-from-a-disabled-link-tab",
+      "file": "src/components/__tests__/hrefLinks.test.tsx",
+      "symbol": "TabBar links (#656) > does not select or navigate from a disabled link tab",
+      "name": "TabBar links (#656) > does not select or navigate from a disabled link tab",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.tab-bar-links-656-moves-focus-and-selects-with-the-arrow-keys-over-link-tabs-skipping-the-disabled-24230023",
+      "file": "src/components/__tests__/hrefLinks.test.tsx",
+      "symbol": "TabBar links (#656) > moves focus and selects with the arrow keys over link tabs, skipping the disabled one",
+      "name": "TabBar links (#656) > moves focus and selects with the arrow keys over link tabs, skipping the disabled one",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.tab-bar-links-656-renders-a-tab-with-href-as-an-anchor-with-the-tab-classes-and-roles",
+      "file": "src/components/__tests__/hrefLinks.test.tsx",
+      "symbol": "TabBar links (#656) > renders a tab with href as an anchor with the tab classes and roles",
+      "name": "TabBar links (#656) > renders a tab with href as an anchor with the tab classes and roles",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.tab-bar-links-656-still-calls-on-select-tab-with-the-id-alone-for-a-button-tab",
+      "file": "src/components/__tests__/hrefLinks.test.tsx",
+      "symbol": "TabBar links (#656) > still calls onSelectTab with the id alone for a button tab",
+      "name": "TabBar links (#656) > still calls onSelectTab with the id alone for a button tab",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.table-row-href-656-calls-on-row-click-with-just-the-row-and-key-for-a-row-without-a-link",
+      "file": "src/components/__tests__/hrefLinks.test.tsx",
+      "symbol": "Table rowHref (#656) > calls onRowClick with just the row and key for a row without a link",
+      "name": "Table rowHref (#656) > calls onRowClick with just the row and key for a row without a link",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.table-row-href-656-calls-on-row-click-with-the-event-for-a-plain-click-on-the-link-and-skips-a-0b7eb7ff",
+      "file": "src/components/__tests__/hrefLinks.test.tsx",
+      "symbol": "Table rowHref (#656) > calls onRowClick with the event for a plain click on the link, and skips a modifier click",
+      "name": "Table rowHref (#656) > calls onRowClick with the event for a plain click on the link, and skips a modifier click",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.table-row-href-656-renders-a-row-without-a-link-when-row-href-gives-undefined-and-behaves-as-before-b310755c",
+      "file": "src/components/__tests__/hrefLinks.test.tsx",
+      "symbol": "Table rowHref (#656) > renders a row without a link when rowHref gives undefined, and behaves as before without rowHref",
+      "name": "Table rowHref (#656) > renders a row without a link when rowHref gives undefined, and behaves as before without rowHref",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.table-row-href-656-renders-the-row-link-in-the-first-cell-only-and-keeps-the-row-out-of-the-tab-e717f15c",
+      "file": "src/components/__tests__/hrefLinks.test.tsx",
+      "symbol": "Table rowHref (#656) > renders the row link in the first cell only, and keeps the row out of the tab order",
+      "name": "Table rowHref (#656) > renders the row link in the first cell only, and keeps the row out of the tab order",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.select-empty-choice-calls-on-change-with-an-empty-string-when-the-empty-item-is-chosen-and-shows-b1437bf4",
+      "file": "src/components/__tests__/Select.test.tsx",
+      "symbol": "Select empty choice > calls onChange with an empty string when the empty item is chosen, and shows its label",
+      "name": "Select empty choice > calls onChange with an empty string when the empty item is chosen, and shows its label",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.select-empty-choice-keeps-the-empty-item-in-the-keyboard-order-and-focuses-it-when-it-is-selected",
+      "file": "src/components/__tests__/Select.test.tsx",
+      "symbol": "Select empty choice > keeps the empty item in the keyboard order and focuses it when it is selected",
+      "name": "Select empty choice > keeps the empty item in the keyboard order and focuses it when it is selected",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.select-empty-choice-shows-the-chosen-item-for-a-non-empty-value",
+      "file": "src/components/__tests__/Select.test.tsx",
+      "symbol": "Select empty choice > shows the chosen item for a non-empty value",
+      "name": "Select empty choice > shows the chosen item for a non-empty value",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.select-empty-choice-shows-the-empty-item-as-selected-with-its-label-in-the-trigger-for-an-empty-f3252a7e",
+      "file": "src/components/__tests__/Select.test.tsx",
+      "symbol": "Select empty choice > shows the empty item as selected, with its label in the trigger, for an empty value",
+      "name": "Select empty choice > shows the empty item as selected, with its label in the trigger, for an empty value",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.select-empty-choice-shows-the-empty-item-for-an-uncontrolled-select-with-no-default",
+      "file": "src/components/__tests__/Select.test.tsx",
+      "symbol": "Select empty choice > shows the empty item for an uncontrolled Select with no default",
+      "name": "Select empty choice > shows the empty item for an uncontrolled Select with no default",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.select-empty-choice-still-shows-the-placeholder-when-no-item-has-the-empty-value",
+      "file": "src/components/__tests__/Select.test.tsx",
+      "symbol": "Select empty choice > still shows the placeholder when no item has the empty value",
+      "name": "Select empty choice > still shows the placeholder when no item has the empty value",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.select-test-ids-and-item-attributes-sets-no-derived-test-ids-without-a-root-id",
+      "file": "src/components/__tests__/Select.test.tsx",
+      "symbol": "Select test ids and item attributes > sets no derived test ids without a root id",
+      "name": "Select test ids and item attributes > sets no derived test ids without a root id",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.select-test-ids-and-item-attributes-sets-the-trigger-panel-and-item-test-ids-from-the-root-id",
+      "file": "src/components/__tests__/Select.test.tsx",
+      "symbol": "Select test ids and item attributes > sets the trigger, panel and item test ids from the root id",
+      "name": "Select test ids and item attributes > sets the trigger, panel and item test ids from the root id",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.select-test-ids-and-item-attributes-takes-class-name-and-data-on-items-and-an-item-test-id-over-the-45637fa6",
+      "file": "src/components/__tests__/Select.test.tsx",
+      "symbol": "Select test ids and item attributes > takes className and data-* on items, and an item test id over the derived one",
+      "name": "Select test ids and item attributes > takes className and data-* on items, and an item test id over the derived one",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.select-trigger-attributes-calls-on-focus-and-on-blur-from-the-trigger-but-not-for-focus-moving-into-f7ff2d94",
+      "file": "src/components/__tests__/Select.test.tsx",
+      "symbol": "Select trigger attributes > calls onFocus and onBlur from the trigger, but not for focus moving into or out of the panel",
+      "name": "Select trigger attributes > calls onFocus and onBlur from the trigger, but not for focus moving into or out of the panel",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.select-trigger-attributes-keeps-the-attributes-select-sets-itself",
+      "file": "src/components/__tests__/Select.test.tsx",
+      "symbol": "Select trigger attributes > keeps the attributes Select sets itself",
+      "name": "Select trigger attributes > keeps the attributes Select sets itself",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.select-trigger-attributes-passes-aria-describedby-and-other-aria-attributes-to-the-trigger",
+      "file": "src/components/__tests__/Select.test.tsx",
+      "symbol": "Select trigger attributes > passes aria-describedby and other aria attributes to the trigger",
+      "name": "Select trigger attributes > passes aria-describedby and other aria attributes to the trigger",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.select-trigger-attributes-sets-aria-required-for-required-and-takes-an-explicit-aria-required",
+      "file": "src/components/__tests__/Select.test.tsx",
+      "symbol": "Select trigger attributes > sets aria-required for required, and takes an explicit aria-required",
+      "name": "Select trigger attributes > sets aria-required for required, and takes an explicit aria-required",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.select-trigger-attributes-takes-aria-label-when-aria-label-is-not-given-and-aria-invalid-from-the-bf357daa",
+      "file": "src/components/__tests__/Select.test.tsx",
+      "symbol": "Select trigger attributes > takes aria-label when ariaLabel is not given, and aria-invalid from the caller",
+      "name": "Select trigger attributes > takes aria-label when ariaLabel is not given, and aria-invalid from the caller",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.select-trigger-role-is-a-combobox-for-a-listbox-and-does-not-change-with-state",
+      "file": "src/components/__tests__/Select.test.tsx",
+      "symbol": "Select trigger role > is a combobox for a listbox, and does not change with state",
+      "name": "Select trigger role > is a combobox for a listbox, and does not change with state",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.select-trigger-role-points-aria-controls-at-the-listbox-which-is-always-rendered",
+      "file": "src/components/__tests__/Select.test.tsx",
+      "symbol": "Select trigger role > points aria-controls at the listbox, which is always rendered",
+      "name": "Select trigger role > points aria-controls at the listbox, which is always rendered",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.select-trigger-role-puts-only-attributes-the-combobox-role-supports-on-a-required-select-with-an-5875330d",
+      "file": "src/components/__tests__/Select.test.tsx",
+      "symbol": "Select trigger role > puts only attributes the combobox role supports on a required Select with an error",
+      "name": "Select trigger role > puts only attributes the combobox role supports on a required Select with an error",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.chat-composer-attachments-669-allow-attachments-false-draws-neither-and-still-draws-the-send-button",
+      "file": "src/components/__tests__/slotsAlignmentIcons.test.tsx",
+      "symbol": "ChatComposer attachments (#669) > allowAttachments={false} draws neither, and still draws the send button",
+      "name": "ChatComposer attachments (#669) > allowAttachments={false} draws neither, and still draws the send button",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.chat-composer-attachments-669-shows-the-attach-button-and-file-input-by-default",
+      "file": "src/components/__tests__/slotsAlignmentIcons.test.tsx",
+      "symbol": "ChatComposer attachments (#669) > shows the attach button and file input by default",
+      "name": "ChatComposer attachments (#669) > shows the attach button and file input by default",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.chat-composer-attachments-669-takes-an-input-ref-as-an-object-or-a-function-on-the-textarea",
+      "file": "src/components/__tests__/slotsAlignmentIcons.test.tsx",
+      "symbol": "ChatComposer attachments (#669) > takes an inputRef, as an object or a function, on the textarea",
+      "name": "ChatComposer attachments (#669) > takes an inputRef, as an object or a function, on the textarea",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.chat-markdown-content-links-and-attributes-677-draws-no-extra-attributes-for-the-default-root",
+      "file": "src/components/__tests__/slotsAlignmentIcons.test.tsx",
+      "symbol": "ChatMarkdownContent links and attributes (#677) > draws no extra attributes for the default root",
+      "name": "ChatMarkdownContent links and attributes (#677) > draws no extra attributes for the default root",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.chat-markdown-content-links-and-attributes-677-forwards-attributes-to-the-root-and-merges-class-name",
+      "file": "src/components/__tests__/slotsAlignmentIcons.test.tsx",
+      "symbol": "ChatMarkdownContent links and attributes (#677) > forwards attributes to the root and merges className",
+      "name": "ChatMarkdownContent links and attributes (#677) > forwards attributes to the root and merges className",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.chat-markdown-content-links-and-attributes-677-link-target-as-a-function-chooses-per-href",
+      "file": "src/components/__tests__/slotsAlignmentIcons.test.tsx",
+      "symbol": "ChatMarkdownContent links and attributes (#677) > linkTarget as a function chooses per href",
+      "name": "ChatMarkdownContent links and attributes (#677) > linkTarget as a function chooses per href",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.chat-markdown-content-links-and-attributes-677-link-target-self-keeps-every-link-in-the-page-with-1df2c093",
+      "file": "src/components/__tests__/slotsAlignmentIcons.test.tsx",
+      "symbol": "ChatMarkdownContent links and attributes (#677) > linkTarget=\"_self\" keeps every link in the page, with no rel",
+      "name": "ChatMarkdownContent links and attributes (#677) > linkTarget=\"_self\" keeps every link in the page, with no rel",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.chat-markdown-content-links-and-attributes-677-opens-an-internal-link-in-the-same-tab-and-an-886558f5",
+      "file": "src/components/__tests__/slotsAlignmentIcons.test.tsx",
+      "symbol": "ChatMarkdownContent links and attributes (#677) > opens an internal link in the same tab and an external one in a new tab by default (#696)",
+      "name": "ChatMarkdownContent links and attributes (#677) > opens an internal link in the same tab and an external one in a new tab by default (#696)",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.drawer-slots-667-draws-no-title-or-label-for-an-empty-one",
+      "file": "src/components/__tests__/slotsAlignmentIcons.test.tsx",
+      "symbol": "Drawer slots (#667) > draws no title or label for an empty one",
+      "name": "Drawer slots (#667) > draws no title or label for an empty one",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.drawer-slots-667-hide-close-leaves-out-the-close-button-and-the-header-too-when-nothing-else-is-in-8b74801c",
+      "file": "src/components/__tests__/slotsAlignmentIcons.test.tsx",
+      "symbol": "Drawer slots (#667) > hideClose leaves out the close button, and the header too when nothing else is in it",
+      "name": "Drawer slots (#667) > hideClose leaves out the close button, and the header too when nothing else is in it",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.drawer-slots-667-keeps-todays-markup-with-a-string-title-and-nothing-else",
+      "file": "src/components/__tests__/slotsAlignmentIcons.test.tsx",
+      "symbol": "Drawer slots (#667) > keeps today's markup with a string title and nothing else",
+      "name": "Drawer slots (#667) > keeps today's markup with a string title and nothing else",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.drawer-slots-667-renders-header-actions-before-the-close-button-and-a-footer-after-the-body",
+      "file": "src/components/__tests__/slotsAlignmentIcons.test.tsx",
+      "symbol": "Drawer slots (#667) > renders header actions before the close button, and a footer after the body",
+      "name": "Drawer slots (#667) > renders header actions before the close button, and a footer after the body",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.drawer-slots-667-takes-a-node-as-the-title-and-names-the-dialog-by-it",
+      "file": "src/components/__tests__/slotsAlignmentIcons.test.tsx",
+      "symbol": "Drawer slots (#667) > takes a node as the title and names the dialog by it",
+      "name": "Drawer slots (#667) > takes a node as the title and names the dialog by it",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.icon-glyphs-apps-import-from-other-libraries-673-draws-each-as-one-outlined-path-in-the-24px-box",
+      "file": "src/components/__tests__/slotsAlignmentIcons.test.tsx",
+      "symbol": "Icon glyphs apps import from other libraries (#673) > draws each as one outlined path in the 24px box",
+      "name": "Icon glyphs apps import from other libraries (#673) > draws each as one outlined path in the 24px box",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.icon-glyphs-apps-import-from-other-libraries-673-gives-no-two-names-the-same-glyph",
+      "file": "src/components/__tests__/slotsAlignmentIcons.test.tsx",
+      "symbol": "Icon glyphs apps import from other libraries (#673) > gives no two names the same glyph",
+      "name": "Icon glyphs apps import from other libraries (#673) > gives no two names the same glyph",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.icon-glyphs-apps-import-from-other-libraries-673-has-all-fourteen-in-the-map-each-with-a-path",
+      "file": "src/components/__tests__/slotsAlignmentIcons.test.tsx",
+      "symbol": "Icon glyphs apps import from other libraries (#673) > has all fourteen in the map, each with a path",
+      "name": "Icon glyphs apps import from other libraries (#673) > has all fourteen in the map, each with a path",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.popover-align-666-adds-an-alignment-class-for-start-and-end-on-every-placement",
+      "file": "src/components/__tests__/slotsAlignmentIcons.test.tsx",
+      "symbol": "Popover align (#666) > adds an alignment class for start and end, on every placement",
+      "name": "Popover align (#666) > adds an alignment class for start and end, on every placement",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.popover-align-666-draws-todays-markup-by-default-and-for-center",
+      "file": "src/components/__tests__/slotsAlignmentIcons.test.tsx",
+      "symbol": "Popover align (#666) > draws today's markup by default and for center",
+      "name": "Popover align (#666) > draws today's markup by default and for center",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.popover-align-666-rejects-an-unknown-alignment-at-compile-time",
+      "file": "src/components/__tests__/slotsAlignmentIcons.test.tsx",
+      "symbol": "Popover align (#666) > rejects an unknown alignment at compile time",
+      "name": "Popover align (#666) > rejects an unknown alignment at compile time",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.louvain-cluster-holds-every-node-once-on-a-random-graph",
+      "file": "src/utils/__tests__/graphClustering.test.ts",
+      "symbol": "louvainCluster > holds every node once on a random graph",
+      "name": "louvainCluster > holds every node once on a random graph",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.louvain-cluster-ignores-edges-to-unknown-ids-self-loops-and-repeated-edges",
+      "file": "src/utils/__tests__/graphClustering.test.ts",
+      "symbol": "louvainCluster > ignores edges to unknown ids, self-loops and repeated edges",
+      "name": "louvainCluster > ignores edges to unknown ids, self-loops and repeated edges",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.louvain-cluster-returns-an-empty-tree-for-no-nodes-and-a-flat-one-for-no-edges",
+      "file": "src/utils/__tests__/graphClustering.test.ts",
+      "symbol": "louvainCluster > returns an empty tree for no nodes and a flat one for no edges",
+      "name": "louvainCluster > returns an empty tree for no nodes and a flat one for no edges",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.louvain-cluster-splits-two-cliques-joined-by-one-edge-into-two-clusters-each-whole",
+      "file": "src/utils/__tests__/graphClustering.test.ts",
+      "symbol": "louvainCluster > splits two cliques joined by one edge into two clusters, each whole",
+      "name": "louvainCluster > splits two cliques joined by one edge into two clusters, each whole",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.clustered-force-layout-holds-every-node-of-a-fully-pinned-graph-where-it-is",
+      "file": "src/utils/__tests__/graphLayout.test.ts",
+      "symbol": "clusteredForceLayout > holds every node of a fully pinned graph where it is",
+      "name": "clusteredForceLayout > holds every node of a fully pinned graph where it is",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.clustered-force-layout-keeps-a-pinned-node-exactly-where-it-was-put-wherever-that-is",
+      "file": "src/utils/__tests__/graphLayout.test.ts",
+      "symbol": "clusteredForceLayout > keeps a pinned node exactly where it was put, wherever that is",
+      "name": "clusteredForceLayout > keeps a pinned node exactly where it was put, wherever that is",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.clustered-force-layout-leaves-no-overlapping-pair-on-football",
+      "file": "src/utils/__tests__/graphLayout.test.ts",
+      "symbol": "clusteredForceLayout > leaves no overlapping pair on football",
+      "name": "clusteredForceLayout > leaves no overlapping pair on football",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.clustered-force-layout-places-the-other-cluster-clear-of-the-pinned-one",
+      "file": "src/utils/__tests__/graphLayout.test.ts",
+      "symbol": "clusteredForceLayout > places the other cluster clear of the pinned one",
+      "name": "clusteredForceLayout > places the other cluster clear of the pinned one",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.clustered-force-layout-treats-a-pin-without-finite-coordinates-as-a-free-node",
+      "file": "src/utils/__tests__/graphLayout.test.ts",
+      "symbol": "clusteredForceLayout > treats a pin without finite coordinates as a free node",
+      "name": "clusteredForceLayout > treats a pin without finite coordinates as a free node",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.finite-positions-puts-a-node-without-a-finite-position-back-where-it-started",
+      "file": "src/utils/__tests__/graphLayout.test.ts",
+      "symbol": "finitePositions > puts a node without a finite position back where it started",
+      "name": "finitePositions > puts a node without a finite position back where it started",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.finite-positions-returns-the-same-map-when-every-position-is-finite",
+      "file": "src/utils/__tests__/graphLayout.test.ts",
+      "symbol": "finitePositions > returns the same map when every position is finite",
+      "name": "finitePositions > returns the same map when every position is finite",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.force-layout-holds-pinned-nodes-exactly-while-clearing-the-overlaps-round-them",
+      "file": "src/utils/__tests__/graphLayout.test.ts",
+      "symbol": "forceLayout > holds pinned nodes exactly while clearing the overlaps round them",
+      "name": "forceLayout > holds pinned nodes exactly while clearing the overlaps round them",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.force-layout-ignores-edges-to-unknown-ids-and-self-loops",
+      "file": "src/utils/__tests__/graphLayout.test.ts",
+      "symbol": "forceLayout > ignores edges to unknown ids and self-loops",
+      "name": "forceLayout > ignores edges to unknown ids and self-loops",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.force-layout-is-the-same-on-every-run",
+      "file": "src/utils/__tests__/graphLayout.test.ts",
+      "symbol": "forceLayout > is the same on every run",
+      "name": "forceLayout > is the same on every run",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.force-layout-keeps-a-hub-finite-whatever-its-degree-repeated-edges-included",
+      "file": "src/utils/__tests__/graphLayout.test.ts",
+      "symbol": "forceLayout > keeps a hub finite whatever its degree, repeated edges included",
+      "name": "forceLayout > keeps a hub finite whatever its degree, repeated edges included",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.force-layout-keeps-a-node-with-no-finite-coordinates-finite-and-free-even-if-pinned",
+      "file": "src/utils/__tests__/graphLayout.test.ts",
+      "symbol": "forceLayout > keeps a node with no finite coordinates finite, and free even if pinned",
+      "name": "forceLayout > keeps a node with no finite coordinates finite, and free even if pinned",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.pack-clusters-packs-a-one-leaf-tree-and-nested-clusters",
+      "file": "src/utils/__tests__/graphPacking.test.ts",
+      "symbol": "packClusters > packs a one-leaf tree and nested clusters",
+      "name": "packClusters > packs a one-leaf tree and nested clusters",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.pack-clusters-packs-a-radius-that-is-not-a-finite-size-as-zero",
+      "file": "src/utils/__tests__/graphPacking.test.ts",
+      "symbol": "packClusters > packs a radius that is not a finite size as zero",
+      "name": "packClusters > packs a radius that is not a finite size as zero",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.pack-clusters-takes-padding-as-a-number-or-a-function-of-depth-and-a-wider-gap-packs-larger",
+      "file": "src/utils/__tests__/graphPacking.test.ts",
+      "symbol": "packClusters > takes padding as a number or a function of depth, and a wider gap packs larger",
+      "name": "packClusters > takes padding as a number or a function of depth, and a wider gap packs larger",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.clean-layout-graph-drops-self-loops-and-unknown-ends-merges-a-repeated-pair-keeps-the-reverse-edge-fc09d984",
+      "file": "src/utils/__tests__/layoutInput.test.ts",
+      "symbol": "cleanLayoutGraph > drops self-loops and unknown ends, merges a repeated pair, keeps the reverse edge, and maps every input edge",
+      "name": "cleanLayoutGraph > drops self-loops and unknown ends, merges a repeated pair, keeps the reverse edge, and maps every input edge",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.clean-layout-graph-keeps-the-first-copy-of-a-duplicate-id-in-input-order",
+      "file": "src/utils/__tests__/layoutInput.test.ts",
+      "symbol": "cleanLayoutGraph > keeps the first copy of a duplicate id, in input order",
+      "name": "cleanLayoutGraph > keeps the first copy of a duplicate id, in input order",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.clean-layout-graph-returns-the-input-arrays-when-there-is-nothing-to-clean",
+      "file": "src/utils/__tests__/layoutInput.test.ts",
+      "symbol": "cleanLayoutGraph > returns the input arrays when there is nothing to clean",
+      "name": "cleanLayoutGraph > returns the input arrays when there is nothing to clean",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.clean-layout-graph-unpins-a-node-without-finite-coordinates-and-leaves-an-unplaced-unpinned-node-87e008fc",
+      "file": "src/utils/__tests__/layoutInput.test.ts",
+      "symbol": "cleanLayoutGraph > unpins a node without finite coordinates, and leaves an unplaced unpinned node alone",
+      "name": "cleanLayoutGraph > unpins a node without finite coordinates, and leaves an unplaced unpinned node alone",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.compare-text-orders-with-a-fixed-english-collation-case-insensitive-first-unlike-a-code-point-31648e76",
+      "file": "src/utils/__tests__/layoutInput.test.ts",
+      "symbol": "compareText > orders with a fixed English collation (case-insensitive first, unlike a code-point compare)",
+      "name": "compareText > orders with a fixed English collation (case-insensitive first, unlike a code-point compare)",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.bus-leads-546-draws-an-incoming-bus-the-same-way-each-lead-ending-on-the-hub",
+      "file": "src/utils/__tests__/orthogonalBus.test.ts",
+      "symbol": "busLeads (#546) > draws an incoming bus the same way, each lead ending on the hub",
+      "name": "busLeads (#546) > draws an incoming bus the same way, each lead ending on the hub",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.bus-leads-546-keeps-the-trunk-when-a-lead-would-run-along-an-edge-outside-the-bus",
+      "file": "src/utils/__tests__/orthogonalBus.test.ts",
+      "symbol": "busLeads (#546) > keeps the trunk when a lead would run along an edge outside the bus",
+      "name": "busLeads (#546) > keeps the trunk when a lead would run along an edge outside the bus",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.bus-leads-546-leaves-routes-in-no-hub-bus-alone",
+      "file": "src/utils/__tests__/orthogonalBus.test.ts",
+      "symbol": "busLeads (#546) > leaves routes in no hub bus alone",
+      "name": "busLeads (#546) > leaves routes in no hub bus alone",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.bus-leads-546-orders-the-lanes-so-leads-that-peel-off-the-same-way-never-cross",
+      "file": "src/utils/__tests__/orthogonalBus.test.ts",
+      "symbol": "busLeads (#546) > orders the lanes so leads that peel off the same way never cross",
+      "name": "busLeads (#546) > orders the lanes so leads that peel off the same way never cross",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.bus-leads-546-packs-the-members-side-by-side-one-line-width-apart-each-meeting-the-hub-on-its-own-f16df9ed",
+      "file": "src/utils/__tests__/orthogonalBus.test.ts",
+      "symbol": "busLeads (#546) > packs the members side by side, one line width apart, each meeting the hub on its own lane",
+      "name": "busLeads (#546) > packs the members side by side, one line width apart, each meeting the hub on its own lane",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.bus-leads-546-packs-tighter-under-pressure-before-keeping-the-trunk",
+      "file": "src/utils/__tests__/orthogonalBus.test.ts",
+      "symbol": "busLeads (#546) > packs tighter under pressure before keeping the trunk",
+      "name": "busLeads (#546) > packs tighter under pressure before keeping the trunk",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.app-title-mark-prop-and-positioned-shell-layout-canvas-absolutely-positioned-page-content-is-74c96082",
+      "file": "tests/app-title-mark.spec.ts",
+      "symbol": "AppTitle mark prop and positioned ShellLayout canvas > absolutely positioned page content is positioned against the canvas",
+      "name": "AppTitle mark prop and positioned ShellLayout canvas > absolutely positioned page content is positioned against the canvas",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.controlled-open-default-open-a-filter-dropdown-mounts-open-with-the-first-row-focused-and-working-60f36ad9",
+      "file": "tests/controlled-open.spec.ts",
+      "symbol": "controlled open > defaultOpen: a FilterDropdown mounts open with the first row focused and working arrow keys",
+      "name": "controlled open > defaultOpen: a FilterDropdown mounts open with the first row focused and working arrow keys",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.controlled-open-default-open-a-select-mounts-open-with-its-chosen-row-focused-and-working-arrow-keys",
+      "file": "tests/controlled-open.spec.ts",
+      "symbol": "controlled open > defaultOpen: a Select mounts open with its chosen row focused and working arrow keys",
+      "name": "controlled open > defaultOpen: a Select mounts open with its chosen row focused and working arrow keys",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.controlled-open-filter-dropdown-a-button-opens-it-arrow-down-moves-from-the-first-row-escape-closes-7aa3f205",
+      "file": "tests/controlled-open.spec.ts",
+      "symbol": "controlled open > FilterDropdown: a button opens it, Arrow Down moves from the first row, Escape closes it",
+      "name": "controlled open > FilterDropdown: a button opens it, Arrow Down moves from the first row, Escape closes it",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.controlled-open-row-menu-a-right-click-opens-it-the-first-action-takes-focus-escape-closes-it-and-e9f7c0b6",
+      "file": "tests/controlled-open.spec.ts",
+      "symbol": "controlled open > RowMenu: a right-click opens it, the first action takes focus, Escape closes it and focus returns to the trigger",
+      "name": "controlled open > RowMenu: a right-click opens it, the first action takes focus, Escape closes it and focus returns to the trigger",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.controlled-open-row-menu-an-action-reports-itself-and-then-the-close-an-outside-click-reports-the-420f2080",
+      "file": "tests/controlled-open.spec.ts",
+      "symbol": "controlled open > RowMenu: an action reports itself and then the close; an outside click reports the close",
+      "name": "controlled open > RowMenu: an action reports itself and then the close; an outside click reports the close",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.controlled-open-row-menu-the-trigger-reports-and-the-page-decides",
+      "file": "tests/controlled-open.spec.ts",
+      "symbol": "controlled open > RowMenu: the trigger reports and the page decides",
+      "name": "controlled open > RowMenu: the trigger reports and the page decides",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.controlled-open-select-a-key-press-opens-it-with-the-first-item-focused-and-the-arrow-keys-and-a4391dba",
+      "file": "tests/controlled-open.spec.ts",
+      "symbol": "controlled open > Select: a key press opens it with the first item focused, and the arrow keys and Enter work",
+      "name": "controlled open > Select: a key press opens it with the first item focused, and the arrow keys and Enter work",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.controlled-open-select-escape-and-an-outside-click-each-report-the-close",
+      "file": "tests/controlled-open.spec.ts",
+      "symbol": "controlled open > Select: Escape and an outside click each report the close",
+      "name": "controlled open > Select: Escape and an outside click each report the close",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.links-and-select-button-link-form-655-a-disabled-link-is-aria-disabled-skipped-by-tab-and-does-not-90c09997",
+      "file": "tests/links-and-select.spec.ts",
+      "symbol": "links and select > Button link form (#655) > a disabled link is aria-disabled, skipped by Tab and does not navigate",
+      "name": "links and select > Button link form (#655) > a disabled link is aria-disabled, skipped by Tab and does not navigate",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.links-and-select-button-link-form-655-a-link-with-target-blank-opens-a-new-tab",
+      "file": "tests/links-and-select.spec.ts",
+      "symbol": "links and select > Button link form (#655) > a link with target=_blank opens a new tab",
+      "name": "links and select > Button link form (#655) > a link with target=_blank opens a new tab",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.links-and-select-button-link-form-655-a-plain-click-follows-the-link-a-router-prevents-it-for-a-48688bb4",
+      "file": "tests/links-and-select.spec.ts",
+      "symbol": "links and select > Button link form (#655) > a plain click follows the link; a router prevents it for a plain click and leaves a modifier click to the browser",
+      "name": "links and select > Button link form (#655) > a plain click follows the link; a router prevents it for a plain click and leaves a modifier click to the browser",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.links-and-select-button-link-form-655-matches-the-button-on-hover-whatever-the-site-stylesheet-says-4a357d04",
+      "file": "tests/links-and-select.spec.ts",
+      "symbol": "links and select > Button link form (#655) > matches the button on hover, whatever the site stylesheet says for a:hover",
+      "name": "links and select > Button link form (#655) > matches the button on hover, whatever the site stylesheet says for a:hover",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.links-and-select-button-link-form-655-matches-the-icon-form",
+      "file": "tests/links-and-select.spec.ts",
+      "symbol": "links and select > Button link form (#655) > matches the icon form",
+      "name": "links and select > Button link form (#655) > matches the icon form",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.links-and-select-button-link-form-655-renders-an-anchor-with-the-same-box-and-colours-as-the-button-a936041e",
+      "file": "tests/links-and-select.spec.ts",
+      "symbol": "links and select > Button link form (#655) > renders an anchor with the same box and colours as the button in every variant and size",
+      "name": "links and select > Button link form (#655) > renders an anchor with the same box and colours as the button in every variant and size",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.links-and-select-button-link-form-655-shows-a-focus-ring-on-keyboard-focus",
+      "file": "tests/links-and-select.spec.ts",
+      "symbol": "links and select > Button link form (#655) > shows a focus ring on keyboard focus",
+      "name": "links and select > Button link form (#655) > shows a focus ring on keyboard focus",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.links-and-select-lineage-rail-nodes-599-a-plain-click-calls-on-click-and-follows-the-link-a-d9c80116",
+      "file": "tests/links-and-select.spec.ts",
+      "symbol": "links and select > LineageRail nodes (#599) > a plain click calls onClick and follows the link; a modifier click opens a new tab without it",
+      "name": "links and select > LineageRail nodes (#599) > a plain click calls onClick and follows the link; a modifier click opens a new tab without it",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.links-and-select-lineage-rail-nodes-599-a-tone-replaces-the-neutral-look-and-neutral-keeps-it",
+      "file": "tests/links-and-select.spec.ts",
+      "symbol": "links and select > LineageRail nodes (#599) > a tone replaces the neutral look, and neutral keeps it",
+      "name": "links and select > LineageRail nodes (#599) > a tone replaces the neutral look, and neutral keeps it",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.links-and-select-lineage-rail-nodes-599-has-no-link-underline-and-takes-the-chip-colour",
+      "file": "tests/links-and-select.spec.ts",
+      "symbol": "links and select > LineageRail nodes (#599) > has no link underline and takes the chip colour",
+      "name": "links and select > LineageRail nodes (#599) > has no link underline and takes the chip colour",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.links-and-select-lineage-rail-nodes-599-is-focusable-by-keyboard-as-a-link",
+      "file": "tests/links-and-select.spec.ts",
+      "symbol": "links and select > LineageRail nodes (#599) > is focusable by keyboard as a link",
+      "name": "links and select > LineageRail nodes (#599) > is focusable by keyboard as a link",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.links-and-select-lineage-rail-nodes-599-renders-a-node-with-href-as-a-link-in-its-chip-with-its-3e8c9ba4",
+      "file": "tests/links-and-select.spec.ts",
+      "symbol": "links and select > LineageRail nodes (#599) > renders a node with href as a link in its chip, with its attributes",
+      "name": "links and select > LineageRail nodes (#599) > renders a node with href as a link in its chip, with its attributes",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.links-and-select-result-card-action-links-656-a-modifier-click-opens-a-new-tab-and-neither-calls-on-a9b80232",
+      "file": "tests/links-and-select.spec.ts",
+      "symbol": "links and select > ResultCard action links (#656) > a modifier click opens a new tab and neither calls onClick nor opens the card",
+      "name": "links and select > ResultCard action links (#656) > a modifier click opens a new tab and neither calls onClick nor opens the card",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.links-and-select-result-card-action-links-656-a-plain-click-calls-on-click-and-follows-the-link-e9740ff6",
+      "file": "tests/links-and-select.spec.ts",
+      "symbol": "links and select > ResultCard action links (#656) > a plain click calls onClick and follows the link without opening the card",
+      "name": "links and select > ResultCard action links (#656) > a plain click calls onClick and follows the link without opening the card",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.links-and-select-result-card-action-links-656-renders-a-link-action-as-a-ghost-button-link-and-a-e517415f",
+      "file": "tests/links-and-select.spec.ts",
+      "symbol": "links and select > ResultCard action links (#656) > renders a link action as a ghost button link, and a button action as before",
+      "name": "links and select > ResultCard action links (#656) > renders a link action as a ghost button link, and a button action as before",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.links-and-select-select-empty-choice-aria-and-test-ids-660-calls-on-blur-when-focus-leaves-the-86d6adfc",
+      "file": "tests/links-and-select.spec.ts",
+      "symbol": "links and select > Select empty choice, aria and test ids (#660) > calls onBlur when focus leaves the Select, not when it opens or an item is chosen",
+      "name": "links and select > Select empty choice, aria and test ids (#660) > calls onBlur when focus leaves the Select, not when it opens or an item is chosen",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.links-and-select-select-empty-choice-aria-and-test-ids-660-chooses-an-item-and-back-to-the-empty-42d2190b",
+      "file": "tests/links-and-select.spec.ts",
+      "symbol": "links and select > Select empty choice, aria and test ids (#660) > chooses an item and back to the empty one by test id",
+      "name": "links and select > Select empty choice, aria and test ids (#660) > chooses an item and back to the empty one by test id",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.links-and-select-select-empty-choice-aria-and-test-ids-660-describes-and-marks-the-trigger-and-6f580a53",
+      "file": "tests/links-and-select.spec.ts",
+      "symbol": "links and select > Select empty choice, aria and test ids (#660) > describes and marks the trigger, and passes item class and data attributes",
+      "name": "links and select > Select empty choice, aria and test ids (#660) > describes and marks the trigger, and passes item class and data attributes",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.links-and-select-select-empty-choice-aria-and-test-ids-660-shows-the-empty-item-selected-with-its-97c08b23",
+      "file": "tests/links-and-select.spec.ts",
+      "symbol": "links and select > Select empty choice, aria and test ids (#660) > shows the empty item selected, with its label in the trigger",
+      "name": "links and select > Select empty choice, aria and test ids (#660) > shows the empty item selected, with its label in the trigger",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.links-and-select-tab-bar-link-tabs-656-a-disabled-link-tab-does-not-navigate",
+      "file": "tests/links-and-select.spec.ts",
+      "symbol": "links and select > TabBar link tabs (#656) > a disabled link tab does not navigate",
+      "name": "links and select > TabBar link tabs (#656) > a disabled link tab does not navigate",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.links-and-select-tab-bar-link-tabs-656-a-plain-click-selects-and-follows-the-link-a-modifier-click-aaeae12f",
+      "file": "tests/links-and-select.spec.ts",
+      "symbol": "links and select > TabBar link tabs (#656) > a plain click selects and follows the link; a modifier click opens a new tab and does not select",
+      "name": "links and select > TabBar link tabs (#656) > a plain click selects and follows the link; a modifier click opens a new tab and does not select",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.links-and-select-tab-bar-link-tabs-656-arrow-keys-move-focus-and-select-skipping-the-disabled-tab",
+      "file": "tests/links-and-select.spec.ts",
+      "symbol": "links and select > TabBar link tabs (#656) > arrow keys move focus and select, skipping the disabled tab",
+      "name": "links and select > TabBar link tabs (#656) > arrow keys move focus and select, skipping the disabled tab",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.links-and-select-tab-bar-link-tabs-656-renders-tabs-as-links-with-tab-semantics",
+      "file": "tests/links-and-select.spec.ts",
+      "symbol": "links and select > TabBar link tabs (#656) > renders tabs as links with tab semantics",
+      "name": "links and select > TabBar link tabs (#656) > renders tabs as links with tab semantics",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.links-and-select-table-row-links-656-a-click-anywhere-on-the-row-follows-the-link-and-calls-on-row-d7ba374f",
+      "file": "tests/links-and-select.spec.ts",
+      "symbol": "links and select > Table row links (#656) > a click anywhere on the row follows the link and calls onRowClick with the event",
+      "name": "links and select > Table row links (#656) > a click anywhere on the row follows the link and calls onRowClick with the event",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.links-and-select-table-row-links-656-a-modifier-click-opens-a-new-tab-and-does-not-call-on-row-click",
+      "file": "tests/links-and-select.spec.ts",
+      "symbol": "links and select > Table row links (#656) > a modifier click opens a new tab and does not call onRowClick",
+      "name": "links and select > Table row links (#656) > a modifier click opens a new tab and does not call onRowClick",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.links-and-select-table-row-links-656-a-row-with-no-link-keeps-the-row-behaviour-a-tab-stop-that-bc0f11e4",
+      "file": "tests/links-and-select.spec.ts",
+      "symbol": "links and select > Table row links (#656) > a row with no link keeps the row behaviour: a tab stop that calls onRowClick on Enter",
+      "name": "links and select > Table row links (#656) > a row with no link keeps the row behaviour: a tab stop that calls onRowClick on Enter",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.links-and-select-table-row-links-656-covers-the-row-with-the-first-cell-link-and-keeps-the-row-out-c344679e",
+      "file": "tests/links-and-select.spec.ts",
+      "symbol": "links and select > Table row links (#656) > covers the row with the first cell link and keeps the row out of the tab order",
+      "name": "links and select > Table row links (#656) > covers the row with the first cell link and keeps the row out of the tab order",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.links-and-select-table-row-links-656-tab-reaches-the-row-link-and-enter-on-it-follows-the-link",
+      "file": "tests/links-and-select.spec.ts",
+      "symbol": "links and select > Table row links (#656) > Tab reaches the row link, and Enter on it follows the link",
+      "name": "links and select > Table row links (#656) > Tab reaches the row link, and Enter on it follows the link",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.links-and-select-visual-dark-canvas",
+      "file": "tests/links-and-select.spec.ts",
+      "symbol": "links and select > visual > dark canvas",
+      "name": "links and select > visual > dark canvas",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.links-and-select-visual-light-canvas",
+      "file": "tests/links-and-select.spec.ts",
+      "symbol": "links and select > visual > light canvas",
+      "name": "links and select > visual > light canvas",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.links-and-select-visual-select-open-with-the-empty-choice-selected",
+      "file": "tests/links-and-select.spec.ts",
+      "symbol": "links and select > visual > select open, with the empty choice selected",
+      "name": "links and select > visual > select open, with the empty choice selected",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.settle-overlaps-clears-a-dense-random-scatter-without-moving-a-pin",
+      "file": "src/utils/__tests__/graphLayout.test.ts",
+      "symbol": "settleOverlaps > clears a dense random scatter without moving a pin",
+      "name": "Settle overlaps clears a dense random scatter without moving a pin",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.settle-overlaps-moves-a-free-node-out-from-between-two-pins-that-are-too-close-for-it",
+      "file": "src/utils/__tests__/graphLayout.test.ts",
+      "symbol": "settleOverlaps > moves a free node out from between two pins that are too close for it",
+      "name": "Settle overlaps moves a free node out from between two pins that are too close for it",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.settle-overlaps-reports-two-pinned-nodes-that-overlap-and-leaves-them-where-they-are",
+      "file": "src/utils/__tests__/graphLayout.test.ts",
+      "symbol": "settleOverlaps > reports two pinned nodes that overlap, and leaves them where they are",
+      "name": "Settle overlaps reports two pinned nodes that overlap and leaves them where they are",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.settle-overlaps-separates-boxes-stacked-on-one-point",
+      "file": "src/utils/__tests__/graphLayout.test.ts",
+      "symbol": "settleOverlaps > separates boxes stacked on one point",
+      "name": "Settle overlaps separates boxes stacked on one point",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "application.applicationfunction.polyline-to-routed-edge",
+      "file": "src/utils/routedEdge.ts",
+      "symbol": "polylineToRoutedEdge",
+      "name": "Polyline to Routed Edge",
+      "origin": {
+        "by": "agent"
+      }
+    }
+  ],
+  "updated": [],
+  "candidateDeletes": [
+    "testing.testcasesketch.settle-overlaps-clears-stacked-boxes-and-holds-pins",
+    "testing.testcoveragetarget.force-force-clustered-layout-algorithms"
+  ],
+  "suggestedLinks": [],
+  "suggestedDeletes": [
+    "testing.testcoveragetarget.force-force-clustered-layout-algorithms"
+  ]
+}
