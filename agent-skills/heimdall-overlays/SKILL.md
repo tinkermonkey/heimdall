@@ -30,6 +30,7 @@ import { Modal } from '@tinkermonkey/heimdall-ui'
 | `open` | `boolean` | required | Renders the modal when true |
 | `isOpen` | `boolean` | — | Deprecated alias for `open`; `open` wins when both are given |
 | `onClose` | `() => void` | required | Called on Escape, backdrop click, or close button |
+| `dismissible` | `boolean` | `true` | When `false`, Escape and a backdrop click do nothing and the close button stays, dimmed and disabled |
 | `title` | `string` | — | Header title; header renders only when set |
 | `subtitle` | `string` | — | Secondary line below title |
 | `children` | `ReactNode` | required | Modal body |
@@ -76,6 +77,7 @@ import { Modal } from '@tinkermonkey/heimdall-ui'
 - On open, focus moves to the first focusable element. With a `title`, that is the header close button, not the first form field. Focus returns to the previously focused element on close.
 - Tab is trapped inside the dialog and body scroll is locked while open.
 - Backdrop click closes only when the click lands on the backdrop itself, not on the dialog.
+- `dismissible={false}` is for a dialog whose action is running (`ConfirmDialog` sets it for `loading`). It stops the user's close paths only: `onClose` is still yours to call, and it still holds its place in the Escape order, so Escape never reaches an overlay under it. The close button needs `title`, like any header.
 - Escape closes only the topmost open overlay. Modal, ConfirmDialog and Drawer share one stack ordered by when they opened, so a Modal over a Drawer (or two modals) closes one at a time on Escape. A Popover or `DetailDrawer` is not on the stack.
 - The footer is a left-aligned flex row with an 8px gap. Add a `flex: 1` spacer (as above) to right-align buttons.
 - The dialog caps at `90%` width and `90vh` height and scrolls internally (`overflow: auto`), which also clips any Tooltip or Popover inside it.
@@ -104,6 +106,9 @@ import { ConfirmDialog } from '@tinkermonkey/heimdall-ui'
 | `confirmLabel` | `string` | `'Confirm'` | Confirm button text |
 | `cancelLabel` | `string` | `'Cancel'` | Cancel button text |
 | `variant` | `ConfirmDialogVariant` (`'primary' \| 'danger'`) | `'danger'` | Confirm button variant |
+| `loading` | `boolean` | `false` | The action is running: both buttons off, spinner on Confirm, `aria-busy`, and the dialog cannot be closed (Escape, backdrop and × do nothing) |
+| `confirmDisabled` | `boolean` | `false` | Keeps Confirm off; Cancel still works |
+| `confirmText` | `string` | — | Adds a "Type `<text>` to confirm" mono input; Confirm and Enter wait until it matches exactly (case and spaces count). Cleared when the dialog closes |
 | `...divProps` | | | Remaining props spread onto the dialog `<div role="dialog">` through Modal (`data-testid`, `className`, `aria-*`) |
 
 ### Usage
@@ -133,9 +138,33 @@ import { ConfirmDialog } from '@tinkermonkey/heimdall-ui'
 />
 ```
 
+A typed confirmation that shows progress while the app works:
+
+```tsx
+const [deleting, setDeleting] = useState(false)
+
+<ConfirmDialog
+  open={open}
+  loading={deleting}
+  onClose={() => setOpen(false)}
+  onConfirm={async () => {
+    setDeleting(true)
+    await deleteClass('cls_organism')
+    setDeleting(false)
+    setOpen(false)
+  }}
+  title="Delete class"
+  message={<>Delete <code>cls_organism</code>? 47 individuals will be unlinked.</>}
+  confirmLabel="Delete"
+  confirmText="cls_organism"
+/>
+```
+
 ### Gotchas
 
 - `onConfirm` does not close the dialog. Set `open` to false inside the handler.
+- The app owns the async work. Set `loading` when `onConfirm` starts it and clear it (or close the dialog) when it ends; while `loading` nothing the user does closes the dialog.
+- `confirmText` is matched exactly, so ask for an identifier (`cls_organism`), not a sentence. An empty string gates nothing. The input and its label are the dialog's own; there is no prop for the label text.
 - `onClose` covers Cancel, Escape, backdrop click and the header close button; it does not close by itself either.
 - Inherits Modal behavior: focus trap, scroll lock, and initial focus on the header close button when `title` is set (otherwise on the Cancel button).
 - Remaining props (`data-testid`, `className`, `style`, `aria-*`) go to the dialog `<div role="dialog">`, as on Modal.
