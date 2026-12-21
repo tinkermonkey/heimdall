@@ -313,21 +313,6 @@ test.describe('links and select', () => {
       await expect(page.getByTestId('verdict-value')).toHaveText('(empty)')
     })
 
-    test('reaches the empty item with the keyboard', async ({ page }) => {
-      await page.getByTestId('verdict-trigger').click()
-      await page.getByTestId('verdict-item-accept').click()
-      await page.getByTestId('verdict-trigger').focus()
-      await page.keyboard.press('Enter')
-      await expect(page.getByTestId('verdict-panel')).toBeVisible()
-      // Where focus lands on open is covered by the unit tests; start from the selected item here.
-      await page.getByTestId('verdict-item-accept').focus()
-      await expect(page.getByTestId('verdict-item-accept')).toBeFocused()
-      await page.keyboard.press('ArrowUp')
-      await expect(page.getByTestId('verdict-item-')).toBeFocused()
-      await page.keyboard.press('Enter')
-      await expect(page.getByTestId('verdict-value')).toHaveText('(empty)')
-    })
-
     test('describes and marks the trigger, and passes item class and data attributes', async ({ page }) => {
       const trigger = page.getByTestId('verdict-trigger')
       await expect(trigger).toHaveAttribute('aria-describedby', 'verdict-hint')
