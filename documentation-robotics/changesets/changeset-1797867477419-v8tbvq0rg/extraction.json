@@ -1,0 +1,51 @@
+{
+  "version": 1,
+  "changesetId": "changeset-1797867477419-v8tbvq0rg",
+  "changesetName": "extract-badeb22..55aa224",
+  "gitHead": "55aa224a3dd1243470ee964b6bc54bb44ac05e9a",
+  "since": "origin/main",
+  "base": "badeb227f3660881d6c5b2753ba82d26ed45a8b8",
+  "layers": null,
+  "writtenAt": "2026-12-21T15:37:57.932Z",
+  "staged": [
+    {
+      "id": "testing.testcasesketch.bus-leads-546-keeps-the-trunk-when-a-lead-would-come-within-the-clearance-of-a-node-it-does-not-end-c3a5be3e",
+      "file": "src/utils/__tests__/orthogonalBus.test.ts",
+      "symbol": "busLeads (#546) > keeps the trunk when a lead would come within the clearance of a node it does not end on (#589)",
+      "name": "busLeads (#546) > keeps the trunk when a lead would come within the clearance of a node it does not end on (#589)",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.orthogonal-layout-routes-no-edge-within-the-clearance-of-a-node-it-does-not-end-on-on-a-seeded-f886532c",
+      "file": "src/utils/__tests__/orthogonalLayout.test.ts",
+      "symbol": "orthogonalLayout > routes no edge within the clearance of a node it does not end on, on a seeded random graph (#589)",
+      "name": "orthogonalLayout > routes no edge within the clearance of a node it does not end on, on a seeded random graph (#589)",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.polyline-to-routed-edge-makes-no-path-for-a-missing-or-degenerate-route-so-graph-canvas-draws-none-50c75f64",
+      "file": "src/utils/channelRouter.test.ts",
+      "symbol": "polylineToRoutedEdge > makes no path for a missing or degenerate route, so GraphCanvas draws none (#570)",
+      "name": "polylineToRoutedEdge > makes no path for a missing or degenerate route, so GraphCanvas draws none (#570)",
+      "origin": {
+        "by": "agent"
+      }
+    }
+  ],
+  "updated": [],
+  "candidateDeletes": [
+    "testing.testcasesketch.orthogonal-layout-fans-a-pages-views-to-its-right-in-the-same-row-ux-navigation-shape"
+  ],
+  "suggestedLinks": [
+    "application.applicationfunction.orthogonal-lattice-routing::accesses::data-model.schemadefinition.layout-node",
+    "testing.testcasesketch.bus-leads-546-keeps-the-trunk-when-a-lead-would-come-within-the-clearance-of-a-node-it-does-not-end-c3a5be3e::tests::application.applicationservice.trace-viewer-model",
+    "testing.testcasesketch.polyline-to-routed-edge-makes-no-path-for-a-missing-or-degenerate-route-so-graph-canvas-draws-none-50c75f64::tests::application.applicationfunction.bus-member-label-branches"
+  ],
+  "suggestedDeletes": [
+    "testing.testcasesketch.orthogonal-layout-fans-a-pages-views-to-its-right-in-the-same-row-ux-navigation-shape"
+  ]
+}
