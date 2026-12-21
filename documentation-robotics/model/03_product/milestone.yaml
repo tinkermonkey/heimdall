@@ -246,12 +246,12 @@ product.milestone.n-0-26-0-layout-engines-hold-on-any-graph-shell-fixes:
   name: 0.26.0 — Layout engines hold on any graph, shell fixes
   description: "Heimdall 0.26.0: layout engines that never return NaN, overlap after cleanup, overflow the stack, draw from the origin, share a cache across canvases, tear pinned nodes or route through nodes, each proved by a unit test with no layout-loop runs or judges; plus ShellLayout, RowMenu/Select, LineageRail, Checkbox and Toast fixes."
   attributes:
-    status: active
-    documentation: "Heimdall 0.26.0: layout engines that never return NaN, overlap after cleanup, overflow the stack, draw from the origin, share a cache across canvases, tear pinned nodes or route through nodes, each proved by a unit test with no layout-loop runs or judges; plus ShellLayout, RowMenu/Select, LineageRail, Checkbox and Toast fixes."
+    status: completed
+    documentation: "Heimdall 0.26.0: layout engines that never return NaN, overlap after cleanup, overflow the stack, draw from the origin, share a cache across canvases, tear pinned nodes or route through nodes, each proved by a unit test with no layout-loop runs or judges; plus ShellLayout, RowMenu/Select, LineageRail, Checkbox and Toast fixes. Reached on 2026-12-21."
   metadata:
     created_at: 2026-12-21T22:42:09.090Z
-    updated_at: 2026-12-21T22:42:09.090Z
-    version: 1
+    updated_at: 2026-12-21T23:30:59.317Z
+    version: 2
 product.milestone.organic-without-stranded-outliers:
   id: c5325fc5-cd18-4ac0-8bb1-2b2396ab0b08
   path: product.milestone.organic-without-stranded-outliers

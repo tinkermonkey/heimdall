@@ -1,0 +1,18 @@
+id: changeset-1797895834943-vtwd964xi
+name: house-milestones-2026-12-21-reached-0-26-0
+description: |-
+  The House milestone "0.26.0 — Layout engines hold on any graph, shell fixes" is reached (Heimdall v0.26.0 published to npm on 2026-12-21, tag v0.26.0, release PR #726). Part of #653.
+
+  **In scope:**
+  - `product.milestone.n-0-26-0-layout-engines-hold-on-any-graph-shell-fixes`: status `active` → `completed`; "Reached on 2026-12-21." appended to `documentation`.
+
+  **Status changes:** 0.26.0 — Layout engines hold on any graph, shell fixes: active → completed.
+
+  **Done when:** the element reads `completed` with the reached date, and `model_validate` reports 0 errors.
+created: 2026-12-21T23:30:34.961Z
+modified: 2026-12-21T23:30:59.340Z
+status: committed
+baseSnapshot: v2:sha256:aaba8a24e9e141792e1c31c1cca4b66b54c034d78f18c4baaa42c56f018386d5
+origin:
+  kind: plan
+purpose: plan
