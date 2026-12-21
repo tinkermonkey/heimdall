@@ -2416,6 +2416,44 @@ testing.testcasesketch.cluster-order-keeps-each-community-together-within-its-la
     created_at: 2026-11-24T19:01:20.538Z
     updated_at: 2026-11-24T19:01:20.538Z
     version: 1
+testing.testcasesketch.clustered-force-layout-keeps-a-400-leaf-star-finite:
+  id: 05cfc6e1-5e1e-4734-b45b-5f43bbc97b01
+  path: testing.testcasesketch.clustered-force-layout-keeps-a-400-leaf-star-finite
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: clusteredForceLayout > keeps a 400-leaf star finite
+  attributes:
+    status: automated
+    description: "Louvain puts the star in one cluster, and the cluster pass runs forceLayout on it: every position and every cluster boundary is finite."
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: src/utils/__tests__/graphLayout.test.ts
+        symbol: clusteredForceLayout > keeps a 400-leaf star finite
+  metadata:
+    created_at: 2026-12-21T15:22:43.497Z
+    updated_at: 2026-12-21T15:22:43.497Z
+    version: 1
+testing.testcasesketch.clustered-force-layout-keeps-a-pinned-node-with-its-cluster-and-holds-every-pin:
+  id: 572216b1-dfef-42af-bd00-5510328acf34
+  path: testing.testcasesketch.clustered-force-layout-keeps-a-pinned-node-with-its-cluster-and-holds-every-pin
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: clusteredForceLayout > keeps a pinned node with its cluster and holds every pin
+  attributes:
+    status: automated
+    description: "Two cliques joined by one edge, one member of one clique pinned far from where the cluster pass would put it: the pin is held exactly, and the pinned node's cluster is laid out around it, not apart from it."
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: src/utils/__tests__/graphLayout.test.ts
+        symbol: clusteredForceLayout > keeps a pinned node with its cluster and holds every pin
+  metadata:
+    created_at: 2026-12-21T15:22:43.497Z
+    updated_at: 2026-12-21T15:22:43.497Z
+    version: 1
 testing.testcasesketch.clustered-view-bubble-packing-integration:
   id: fd17ad17-286f-4e1e-8a17-7b40455a3a53
   path: testing.testcasesketch.clustered-view-bubble-packing-integration
@@ -4496,6 +4534,25 @@ testing.testcasesketch.find-clear-label-position-steps-away-from-the-midpoint-wh
     created_at: 2026-11-24T19:01:20.567Z
     updated_at: 2026-11-24T19:01:20.567Z
     version: 1
+testing.testcasesketch.force-layout-keeps-a-400-leaf-star-finite-and-compact:
+  id: 7e8d18e4-01d9-46fc-8d63-81a49e07e9c8
+  path: testing.testcasesketch.force-layout-keeps-a-400-leaf-star-finite-and-compact
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: forceLayout > keeps a 400-leaf star finite and compact
+  attributes:
+    status: automated
+    description: "A hub with 400 leaves, seeded on a circle: every position is finite and every leaf sits within a few spring lengths of the hub (the layout returned NaN for every node before springs scaled with degree)."
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: src/utils/__tests__/graphLayout.test.ts
+        symbol: forceLayout > keeps a 400-leaf star finite and compact
+  metadata:
+    created_at: 2026-12-21T15:22:43.496Z
+    updated_at: 2026-12-21T15:22:43.496Z
+    version: 1
 testing.testcasesketch.force-layout-keeps-default-sized-chip-nodes-non-overlapping-in-a-simple-chain:
   id: 14e8cd3d-81b8-4e97-8fe6-1d3ae9bde47e
   path: testing.testcasesketch.force-layout-keeps-default-sized-chip-nodes-non-overlapping-in-a-simple-chain
@@ -4513,6 +4570,44 @@ testing.testcasesketch.force-layout-keeps-default-sized-chip-nodes-non-overlappi
   metadata:
     created_at: 2026-11-24T19:01:20.568Z
     updated_at: 2026-11-24T19:01:20.568Z
+    version: 1
+testing.testcasesketch.force-layout-leaves-no-overlapping-pair-on-a-mixed-size-random-graph:
+  id: 5c88732c-4dfd-4a16-b639-3ac74370abbd
+  path: testing.testcasesketch.force-layout-leaves-no-overlapping-pair-on-a-mixed-size-random-graph
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: forceLayout > leaves no overlapping pair on a mixed-size random graph
+  attributes:
+    status: automated
+    description: "150 cards of mixed sizes on a seeded random graph, standing in for the layout loop's medium/mixed-random: no two node boxes overlap after the cleanup."
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: src/utils/__tests__/graphLayout.test.ts
+        symbol: forceLayout > leaves no overlapping pair on a mixed-size random graph
+  metadata:
+    created_at: 2026-12-21T15:22:43.497Z
+    updated_at: 2026-12-21T15:22:43.497Z
+    version: 1
+testing.testcasesketch.force-layout-leaves-no-overlapping-pair-on-football:
+  id: 4ef8e76b-bae6-4519-a240-2ea328bdcab4
+  path: testing.testcasesketch.force-layout-leaves-no-overlapping-pair-on-football
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: forceLayout > leaves no overlapping pair on football
+  attributes:
+    status: automated
+    description: "Girvan and Newman's college football graph at 138 by 30 cards: no two node boxes overlap after the cleanup (81 pairs, up to 16 px deep, before the settle)."
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: src/utils/__tests__/graphLayout.test.ts
+        symbol: forceLayout > leaves no overlapping pair on football
+  metadata:
+    created_at: 2026-12-21T15:22:43.497Z
+    updated_at: 2026-12-21T15:22:43.497Z
     version: 1
 testing.testcasesketch.force-layout-node-margin-0-packs-connected-nodes-tighter-than-the-default-per-node-width-margin:
   id: a4c26c35-7cd2-4fe3-b5a8-021562f2fb06
@@ -29177,6 +29272,25 @@ testing.testcasesketch.longest-increasing-returns-a-valid-longest-run-on-a-shuff
     created_at: 2026-11-24T19:01:20.537Z
     updated_at: 2026-11-24T19:01:20.537Z
     version: 1
+testing.testcasesketch.louvain-cluster-puts-a-hub-and-its-leaves-in-one-cluster:
+  id: 9835d37a-9273-4e30-95df-4535679d006a
+  path: testing.testcasesketch.louvain-cluster-puts-a-hub-and-its-leaves-in-one-cluster
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: louvainCluster > puts a hub and its leaves in one cluster
+  attributes:
+    status: automated
+    description: A 400-leaf star clusters into one top-level cluster that holds every node once; the result is the same on a second run.
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: src/utils/__tests__/graphClustering.test.ts
+        symbol: louvainCluster > puts a hub and its leaves in one cluster
+  metadata:
+    created_at: 2026-12-21T15:22:43.497Z
+    updated_at: 2026-12-21T15:22:43.497Z
+    version: 1
 testing.testcasesketch.matrix-cell-step-home-and-end-go-to-the-ends-of-the-row-other-keys-do-nothing:
   id: 7c4aec52-8b80-4c6c-8660-0c0256ae03a2
   path: testing.testcasesketch.matrix-cell-step-home-and-end-go-to-the-ends-of-the-row-other-keys-do-nothing
@@ -31822,6 +31936,25 @@ testing.testcasesketch.output-on-existing-small-inputs-is-unchanged-radial-tree-
   metadata:
     created_at: 2026-12-21T15:52:24.113Z
     updated_at: 2026-12-21T15:52:24.113Z
+    version: 1
+testing.testcasesketch.pack-clusters-packs-the-star-cluster-without-overlap:
+  id: 1465f0eb-80d7-45fb-b8f5-2dca1d148805
+  path: testing.testcasesketch.pack-clusters-packs-the-star-cluster-without-overlap
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: packClusters > packs the star cluster without overlap
+  attributes:
+    status: automated
+    description: The star's dendrogram packs to finite circles, every leaf keeps its radius, and sibling circles do not overlap; a non-finite radius packs as zero.
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: src/utils/__tests__/graphPacking.test.ts
+        symbol: packClusters > packs the star cluster without overlap
+  metadata:
+    created_at: 2026-12-21T15:22:43.497Z
+    updated_at: 2026-12-21T15:22:43.497Z
     version: 1
 testing.testcasesketch.page-map-fixtures-meet-the-survey-bars:
   id: e0f596d0-2841-4ece-89e3-9f1fd68e47a7
@@ -34475,6 +34608,25 @@ testing.testcasesketch.server-rendering-renders-shell-layout-without-data-mobile
   metadata:
     created_at: 2026-11-24T19:01:20.532Z
     updated_at: 2026-11-24T19:01:20.532Z
+    version: 1
+testing.testcasesketch.settle-overlaps-clears-stacked-boxes-and-holds-pins:
+  id: 51b7fcca-5bea-4c62-8466-c0684e0196be
+  path: testing.testcasesketch.settle-overlaps-clears-stacked-boxes-and-holds-pins
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: Settle overlaps clears stacked boxes and holds pins
+  description: settleOverlaps leaves no overlapping pair for stacked boxes, a free node between two close pins and a dense scatter with pins; it reports false only when two pinned nodes overlap, and never moves a pin.
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: src/utils/__tests__/graphLayout.test.ts
+        symbol: settleOverlaps
+  metadata:
+    created_at: 2026-12-21T15:53:21.918Z
+    updated_at: 2026-12-21T15:53:21.918Z
     version: 1
 testing.testcasesketch.shared-views-stay-beside-their-first-parent-through-refinement:
   id: f458a84b-3c93-436b-997a-afe68d3290fb

@@ -1,0 +1,14 @@
+id: changeset-1797868515142-cz9lfym4h
+name: extract-badeb22..81dcd51
+description: "As-built record of force-hubs-pins-567 since origin/main (#567, #568, #572), after review"
+created: 2026-12-21T15:55:15.161Z
+modified: 2026-12-21T15:56:17.108Z
+status: recorded
+baseSnapshot: v2:sha256:ac3726d684e18e683de7a7b1ba741c1e9e1e9b7d6e661394d70c60bd88dde490
+origin:
+  kind: extract
+purpose: verification
+verifies: changeset-1797866522769-gifsh9q0j
+scope:
+  since: origin/main
+  codeCommit: 81dcd51d52474a20ecce8b01411a3b080f041577
