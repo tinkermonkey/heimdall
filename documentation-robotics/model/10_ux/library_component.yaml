@@ -286,7 +286,7 @@ ux.librarycomponent.button:
   type: librarycomponent
   layer_id: ux
   name: Button
-  description: "Standard action button with six variants and two sizes. With `href` it is a link: an `<a>` with the same classes, variants, sizes and icon form, typed as a button/link union like NavItem; a disabled link is `aria-disabled`, `tabIndex=-1` and its click is prevented. `onClick` is passed through untouched; the ref covers both elements."
+  description: "Standard action button with six variants and two sizes. With `href` it is a link: an `<a>` with the same classes, variants, sizes and icon form, typed as a button/link union like NavItem; a disabled link is `aria-disabled`, `tabIndex=-1` and its click is prevented. `onClick` is passed through untouched; the ref covers both elements. `loading` puts a spinning Icon before the label, sets `aria-busy`, blocks clicks, keeps the width, and on a link also takes it out of the tab order and stops navigation; it is `aria-disabled` on both forms (not `disabled`, so focus stays on the button)."
   attributes:
     type: input
     category: heimdall-primitives
@@ -298,8 +298,8 @@ ux.librarycomponent.button:
         symbol: Button
   metadata:
     created_at: 2026-11-23T16:44:48.923Z
-    updated_at: 2026-12-21T16:40:39.649Z
-    version: 2
+    updated_at: 2026-12-21T18:14:02.292Z
+    version: 3
 ux.librarycomponent.calendar:
   id: 335096c7-991b-4945-bbec-e56029211c05
   path: ux.librarycomponent.calendar
@@ -727,7 +727,7 @@ ux.librarycomponent.field:
   type: librarycomponent
   layer_id: ux
   name: Field
-  description: Layout wrapper that adds a label, required marker, inline hint and error message around any input.
+  description: "Layout wrapper that adds a label, required marker, inline hint and error message around any input, and links them to it: it generates the control's `id` and passes `id`, `aria-describedby` (hint and error), `aria-invalid` and `aria-required` to its single child element (`htmlFor` and `errorId` stay as overrides). The hint sits beside the label, outside it, so it is not part of the control's name; the error is a polite live region. A Select child gets `id` and `aria-describedby` only, until its trigger role allows `aria-invalid` and `aria-required` (#690)."
   attributes:
     type: form
     category: heimdall-inputs
@@ -739,8 +739,8 @@ ux.librarycomponent.field:
         symbol: Field
   metadata:
     created_at: 2026-11-23T16:44:48.923Z
-    updated_at: 2026-11-23T16:44:48.923Z
-    version: 1
+    updated_at: 2026-12-21T18:14:02.292Z
+    version: 2
 ux.librarycomponent.filter-bar:
   id: bba00bc3-f6c4-436e-b652-d2fb6a7b709c
   path: ux.librarycomponent.filter-bar
@@ -1118,7 +1118,7 @@ ux.librarycomponent.icon:
   type: librarycomponent
   layer_id: ux
   name: Icon
-  description: "Renders a named outline icon from the Heimdall icon set. Use it for every icon; never paste raw SVG. Includes the glyphs apps otherwise import from other icon libraries: `externalLink`, `arrowUpRight`, `checkCircle`, `alertCircle`, `crosshair`, `globe`, `network`, `gitMerge`, `cpu`, `mapPin`, `grid`, `pin`, `bookmark`, `wand` (#673)."
+  description: "Renders a named outline icon from the Heimdall icon set. Use it for every icon; never paste raw SVG. Includes the glyphs apps otherwise import from other icon libraries: `externalLink`, `arrowUpRight`, `checkCircle`, `alertCircle`, `crosshair`, `globe`, `network`, `gitMerge`, `cpu`, `mapPin`, `grid`, `pin`, `bookmark`, `wand` (#673). `spin` turns it (a slow linear rotation, for the `spinner` glyph); it stops under `prefers-reduced-motion`."
   attributes:
     type: display
     category: heimdall-primitives
@@ -1130,8 +1130,8 @@ ux.librarycomponent.icon:
         symbol: Icon
   metadata:
     created_at: 2026-11-23T16:44:48.923Z
-    updated_at: 2026-12-21T16:37:55.914Z
-    version: 2
+    updated_at: 2026-12-21T18:14:02.292Z
+    version: 3
 ux.librarycomponent.inspector-panel:
   id: 47986451-3db5-4eb4-86c4-a047791ff6a4
   path: ux.librarycomponent.inspector-panel
@@ -1948,6 +1948,27 @@ ux.librarycomponent.sidebar:
   metadata:
     created_at: 2026-11-23T16:44:48.924Z
     updated_at: 2026-11-23T16:44:48.924Z
+    version: 1
+ux.librarycomponent.skeleton:
+  id: 731768eb-21c8-41f7-887e-6846c8e6b4bc
+  path: ux.librarycomponent.skeleton
+  spec_node_id: ux.librarycomponent
+  type: librarycomponent
+  layer_id: ux
+  name: Skeleton
+  description: "Loading placeholder: a block on `canvas-surface-2` with a slow sweep, `aria-hidden`. Takes `width`, `height`, `aspectRatio` and `radius`. The sweep stops under `prefers-reduced-motion`."
+  attributes:
+    type: display
+    category: heimdall-primitives
+    label: Skeleton
+  source_reference:
+    provenance: manual
+    locations:
+      - file: src/components/Skeleton.tsx
+        symbol: Skeleton
+  metadata:
+    created_at: 2026-12-21T17:28:57.298Z
+    updated_at: 2026-12-21T17:28:57.298Z
     version: 1
 ux.librarycomponent.sparkline:
   id: 4c96521b-e612-41ba-a3ff-2067569fb4a6

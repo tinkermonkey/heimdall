@@ -1,0 +1,14 @@
+id: changeset-1797875874753-vldur8wnv
+name: extract-88303b4..d1ba359
+description: "As-built record of #672 and #661 to verify the plan against and adopt source references"
+created: 2026-12-21T17:57:54.803Z
+modified: 2026-12-21T18:14:03.996Z
+status: recorded
+baseSnapshot: v2:sha256:74f04c227cb5ea53de2e58eb414cd245b0854e04afa34d9b9e39d87551d82b77
+origin:
+  kind: extract
+purpose: verification
+verifies: changeset-1797874125453-smi3eb2xc
+scope:
+  since: origin/main
+  codeCommit: 9d0029a6ad9231b8035edb6ba7a14d4953e0d0d4
