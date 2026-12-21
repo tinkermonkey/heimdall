@@ -1,0 +1,19 @@
+{
+  "version": 1,
+  "changesetId": "changeset-1797867843915-l3cuwpyne",
+  "changesetName": "extract-badeb22..afd64cb",
+  "gitHead": "afd64cb35ad0d525132c08f726f4606a4ec22329",
+  "since": "origin/main",
+  "base": "badeb227f3660881d6c5b2753ba82d26ed45a8b8",
+  "layers": null,
+  "writtenAt": "2026-12-21T15:44:04.483Z",
+  "staged": [],
+  "updated": [],
+  "candidateDeletes": [
+    "testing.testcoveragetarget.force-force-clustered-layout-algorithms"
+  ],
+  "suggestedLinks": [],
+  "suggestedDeletes": [
+    "testing.testcoveragetarget.force-force-clustered-layout-algorithms"
+  ]
+}

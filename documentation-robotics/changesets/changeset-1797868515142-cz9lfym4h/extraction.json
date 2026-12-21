@@ -1,0 +1,103 @@
+{
+  "version": 1,
+  "changesetId": "changeset-1797868515142-cz9lfym4h",
+  "changesetName": "extract-badeb22..81dcd51",
+  "gitHead": "81dcd51d52474a20ecce8b01411a3b080f041577",
+  "since": "origin/main",
+  "base": "badeb227f3660881d6c5b2753ba82d26ed45a8b8",
+  "layers": null,
+  "writtenAt": "2026-12-21T15:55:45.072Z",
+  "staged": [
+    {
+      "id": "testing.testcasesketch.louvain-cluster-puts-a-hub-and-its-leaves-in-one-cluster",
+      "file": "src/utils/__tests__/graphClustering.test.ts",
+      "symbol": "louvainCluster > puts a hub and its leaves in one cluster",
+      "name": "louvainCluster > puts a hub and its leaves in one cluster",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.clustered-force-layout-keeps-a-400-leaf-star-finite",
+      "file": "src/utils/__tests__/graphLayout.test.ts",
+      "symbol": "clusteredForceLayout > keeps a 400-leaf star finite",
+      "name": "clusteredForceLayout > keeps a 400-leaf star finite",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.clustered-force-layout-keeps-a-pinned-node-with-its-cluster-and-holds-every-pin",
+      "file": "src/utils/__tests__/graphLayout.test.ts",
+      "symbol": "clusteredForceLayout > keeps a pinned node with its cluster and holds every pin",
+      "name": "clusteredForceLayout > keeps a pinned node with its cluster and holds every pin",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.force-layout-keeps-a-400-leaf-star-finite-and-compact",
+      "file": "src/utils/__tests__/graphLayout.test.ts",
+      "symbol": "forceLayout > keeps a 400-leaf star finite and compact",
+      "name": "forceLayout > keeps a 400-leaf star finite and compact",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.force-layout-leaves-no-overlapping-pair-on-a-mixed-size-random-graph",
+      "file": "src/utils/__tests__/graphLayout.test.ts",
+      "symbol": "forceLayout > leaves no overlapping pair on a mixed-size random graph",
+      "name": "forceLayout > leaves no overlapping pair on a mixed-size random graph",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.force-layout-leaves-no-overlapping-pair-on-football",
+      "file": "src/utils/__tests__/graphLayout.test.ts",
+      "symbol": "forceLayout > leaves no overlapping pair on football",
+      "name": "forceLayout > leaves no overlapping pair on football",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.pack-clusters-packs-the-star-cluster-without-overlap",
+      "file": "src/utils/__tests__/graphPacking.test.ts",
+      "symbol": "packClusters > packs the star cluster without overlap",
+      "name": "packClusters > packs the star cluster without overlap",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "application.applicationfunction.finite-positions",
+      "file": "src/utils/graphLayout.ts",
+      "symbol": "finitePositions",
+      "name": "finitePositions",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.settle-overlaps",
+      "file": "src/utils/__tests__/graphLayout.test.ts",
+      "symbol": "settleOverlaps",
+      "name": "settleOverlaps",
+      "origin": {
+        "by": "agent"
+      }
+    }
+  ],
+  "updated": [],
+  "candidateDeletes": [
+    "testing.testcoveragetarget.force-force-clustered-layout-algorithms"
+  ],
+  "suggestedLinks": [
+    "testing.testcasesketch.pack-clusters-packs-the-star-cluster-without-overlap::tests::application.applicationfunction.cluster-circle-packing"
+  ],
+  "suggestedDeletes": [
+    "testing.testcoveragetarget.force-force-clustered-layout-algorithms"
+  ]
+}

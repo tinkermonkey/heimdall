@@ -442,7 +442,7 @@ application.applicationfunction.cluster-circle-packing:
   type: applicationfunction
   layer_id: application
   name: Cluster Circle Packing
-  description: "packClusters(): wraps d3-hierarchy's pack() to turn a Louvain dendrogram into concrete non-overlapping nested circles sized to each leaf's real bounding box."
+  description: "packClusters(): wraps d3-hierarchy's pack() to turn a Louvain dendrogram into concrete non-overlapping nested circles sized to each leaf's real bounding box. A leaf whose radius is not a finite positive number packs as radius 0, so one bad size cannot make every circle NaN."
   source_reference:
     provenance: extracted
     locations:
@@ -450,8 +450,8 @@ application.applicationfunction.cluster-circle-packing:
         symbol: packClusters
   metadata:
     created_at: 2026-09-18T14:35:01.589Z
-    updated_at: 2026-09-18T14:35:01.589Z
-    version: 1
+    updated_at: 2026-12-21T15:56:15.535Z
+    version: 2
 application.applicationfunction.clustered-force-layout-algorithm:
   id: 34cb4fde-5404-4ffc-bbb6-668b7d78e8af
   path: application.applicationfunction.clustered-force-layout-algorithm
@@ -459,7 +459,7 @@ application.applicationfunction.clustered-force-layout-algorithm:
   type: applicationfunction
   layer_id: application
   name: Clustered Force Layout Algorithm
-  description: "clusteredForceLayout(): opt-in nested-bubble layout — Louvain clustering + circle packing + a macro force pass over cluster pseudo-nodes + a micro force pass over real nodes gravity-biased toward their cluster centroid."
+  description: "clusteredForceLayout(): opt-in nested-bubble layout — Louvain clustering + circle packing + a micro force pass per cluster + a macro force pass over cluster pseudo-nodes. A cluster that holds pinned nodes is laid out in the absolute frame around its pins (free members gravitate to the pins' centroid), its macro pseudo-node is pinned at the cluster's centre and the cluster is not rotated, so a pinned node is never torn from its cluster."
   source_reference:
     provenance: extracted
     locations:
@@ -467,8 +467,8 @@ application.applicationfunction.clustered-force-layout-algorithm:
         symbol: clusteredForceLayout
   metadata:
     created_at: 2026-09-18T14:34:59.388Z
-    updated_at: 2026-09-18T14:34:59.388Z
-    version: 1
+    updated_at: 2026-12-21T15:56:15.531Z
+    version: 2
 application.applicationfunction.collapse-toggling:
   id: 43266904-5571-464f-8fe9-b8d16a3cb4da
   path: application.applicationfunction.collapse-toggling
@@ -692,6 +692,23 @@ application.applicationfunction.filter-dropdown-search-matching:
     created_at: 2026-12-13T14:31:39.145Z
     updated_at: 2026-12-13T14:31:39.145Z
     version: 1
+application.applicationfunction.finite-position-repair:
+  id: cd00791c-7bae-447b-8673-49396e101e5c
+  path: application.applicationfunction.finite-position-repair
+  spec_node_id: application.applicationfunction
+  type: applicationfunction
+  layer_id: application
+  name: Finite Position Repair
+  description: "finitePositions(): replaces any non-finite coordinate in an engine's positions with the node's own starting point (0 where that is not finite either), and returns the same map when every position is finite. GraphCanvas runs it after every engine layout so a node an engine failed to settle is drawn where it started instead of putting NaN into the viewport fit and edge routes."
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: src/utils/graphLayout.ts
+        symbol: finitePositions
+  metadata:
+    created_at: 2026-12-21T15:53:17.327Z
+    updated_at: 2026-12-21T15:53:17.327Z
+    version: 1
 application.applicationfunction.fixed-clock-date-formatting:
   id: 33bc582d-2f05-4106-b40c-47ce16038844
   path: application.applicationfunction.fixed-clock-date-formatting
@@ -750,7 +767,7 @@ application.applicationfunction.force-directed-layout-algorithm:
   type: applicationfunction
   layer_id: application
   name: Force-Directed Layout Algorithm
-  description: "forceLayout(): spring/repulsion/collision/center-gravity simulation placing nodes without explicit coordinates, followed by a capped-displacement overlap-resolution post-process (resolveOverlaps/separationPass)."
+  description: "forceLayout(): spring/repulsion/collision/center-gravity simulation placing nodes without explicit coordinates. Each edge's spring is scaled by degree, d3-force style (1/min(degree of its two ends), the pull shared between the ends by their degrees), and each node's step is capped, so a hub of any degree stays stable; a non-finite input position is seeded on a circle and no non-finite position leaves. Followed by a capped-displacement overlap-resolution post-process (resolveOverlaps/separationPass) and a sequential settle (settleOverlaps) that clears the pairs the capped passes cycle on."
   source_reference:
     provenance: extracted
     locations:
@@ -758,8 +775,8 @@ application.applicationfunction.force-directed-layout-algorithm:
         symbol: forceLayout
   metadata:
     created_at: 2026-09-18T14:34:59.089Z
-    updated_at: 2026-09-18T14:34:59.089Z
-    version: 1
+    updated_at: 2026-12-21T15:56:15.531Z
+    version: 2
 application.applicationfunction.galaxy-aspect-ratio-resolution:
   id: b282da87-7e86-4d7b-be20-cebe198cde3c
   path: application.applicationfunction.galaxy-aspect-ratio-resolution
@@ -1166,7 +1183,7 @@ application.applicationfunction.node-overlap-separation-pass:
   type: applicationfunction
   layer_id: application
   name: Node Overlap Separation Pass
-  description: "separationPass(): pushes every currently-overlapping node pair apart along the least-movement axis, capped per node — shared post-process reused by forceLayout, galaxyLayout, and radialTreeLayout."
+  description: "separationPass(): pushes every currently-overlapping node pair apart along the least-movement axis, capped per node — shared post-process reused by forceLayout, galaxyLayout, and radialTreeLayout (unchanged). clearOverlaps(): the last step of forceLayout and clusteredForceLayout; repeats capped separationPass runs until none overlaps or the pass budget is spent, then calls settleOverlaps. settleOverlaps(): for the pairs the capped passes leave (they can cycle on a dense graph), uncapped passes that push each overlapping pair apart along its smaller-overlap axis by 1.5 times its overlap, then a move of any node still overlapping to the nearest free spot of an outward spiral; only nodes that overlap move, and only two pinned nodes can end overlapping."
   source_reference:
     provenance: extracted
     locations:
@@ -1174,8 +1191,8 @@ application.applicationfunction.node-overlap-separation-pass:
         symbol: separationPass
   metadata:
     created_at: 2026-09-18T14:35:02.268Z
-    updated_at: 2026-09-18T14:35:02.268Z
-    version: 1
+    updated_at: 2026-12-21T15:56:15.531Z
+    version: 2
 application.applicationfunction.node-pointer-handling:
   id: 144d6ec6-128c-4fa8-b2dd-a61624b87f59
   path: application.applicationfunction.node-pointer-handling

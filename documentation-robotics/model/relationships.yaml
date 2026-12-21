@@ -1358,6 +1358,11 @@
   predicate: realizes
   layer: application
   category: structural
+- source: application.applicationfunction.finite-position-repair
+  target: application.applicationservice.graph-layout-engine-service
+  predicate: realizes
+  layer: application
+  category: structural
 - source: application.applicationfunction.fixed-clock-date-formatting
   target: application.applicationservice.planning-components
   predicate: realizes
@@ -5481,6 +5486,18 @@
   layer: testing
   targetLayer: application
   category: structural
+- source: testing.testcasesketch.clustered-force-layout-keeps-a-400-leaf-star-finite
+  target: application.applicationfunction.clustered-force-layout-algorithm
+  predicate: tests
+  layer: testing
+  targetLayer: application
+  category: structural
+- source: testing.testcasesketch.clustered-force-layout-keeps-a-pinned-node-with-its-cluster-and-holds-every-pin
+  target: application.applicationfunction.clustered-force-layout-algorithm
+  predicate: tests
+  layer: testing
+  targetLayer: application
+  category: structural
 - source: testing.testcasesketch.clustered-view-bubble-packing-integration
   target: application.applicationfunction.clustered-force-layout-algorithm
   predicate: tests
@@ -5913,11 +5930,41 @@
   layer: testing
   targetLayer: application
   category: structural
+- source: testing.testcasesketch.force-layout-keeps-a-400-leaf-star-finite-and-compact
+  target: application.applicationfunction.force-directed-layout-algorithm
+  predicate: tests
+  layer: testing
+  targetLayer: application
+  category: structural
 - source: testing.testcasesketch.force-layout-keeps-default-sized-chip-nodes-non-overlapping-in-a-simple-chain
   target: motivation.requirement.no-two-node-boxes-overlap-after-any-layout-engine-runs
   predicate: satisfies
   layer: testing
   targetLayer: motivation
+  category: structural
+- source: testing.testcasesketch.force-layout-leaves-no-overlapping-pair-on-a-mixed-size-random-graph
+  target: motivation.requirement.no-two-node-boxes-overlap-after-any-layout-engine-runs
+  predicate: satisfies
+  layer: testing
+  targetLayer: motivation
+  category: structural
+- source: testing.testcasesketch.force-layout-leaves-no-overlapping-pair-on-a-mixed-size-random-graph
+  target: application.applicationfunction.force-directed-layout-algorithm
+  predicate: tests
+  layer: testing
+  targetLayer: application
+  category: structural
+- source: testing.testcasesketch.force-layout-leaves-no-overlapping-pair-on-football
+  target: motivation.requirement.no-two-node-boxes-overlap-after-any-layout-engine-runs
+  predicate: satisfies
+  layer: testing
+  targetLayer: motivation
+  category: structural
+- source: testing.testcasesketch.force-layout-leaves-no-overlapping-pair-on-football
+  target: application.applicationfunction.force-directed-layout-algorithm
+  predicate: tests
+  layer: testing
+  targetLayer: application
   category: structural
 - source: testing.testcasesketch.format-timestamp-with-a-fixed-now-activity-timeline-server-html-is-the-same-in-every-timezone
   target: application.applicationfunction.fixed-clock-date-formatting
@@ -9938,6 +9985,12 @@
   layer: testing
   targetLayer: application
   category: structural
+- source: testing.testcasesketch.louvain-cluster-puts-a-hub-and-its-leaves-in-one-cluster
+  target: application.applicationfunction.louvain-community-clustering
+  predicate: tests
+  layer: testing
+  targetLayer: application
+  category: structural
 - source: testing.testcasesketch.navigation-routes-pay-the-normal-crossing-cost
   target: application.applicationfunction.orthogonal-channel-edge-routing
   predicate: tests
@@ -10940,6 +10993,12 @@
   layer: testing
   targetLayer: application
   category: structural
+- source: testing.testcasesketch.pack-clusters-packs-the-star-cluster-without-overlap
+  target: application.applicationfunction.cluster-circle-packing
+  predicate: tests
+  layer: testing
+  targetLayer: application
+  category: structural
 - source: testing.testcasesketch.page-map-fixtures-meet-the-survey-bars
   target: motivation.requirement.orthogonal-page-maps-meet-the-survey-bars
   predicate: satisfies
@@ -11847,6 +11906,18 @@
   targetLayer: application
   category: structural
 - source: testing.testcasesketch.separation-job-matches-the-plain-separation-pass-loop-bit-for-bit-s-label
+  target: application.applicationfunction.node-overlap-separation-pass
+  predicate: tests
+  layer: testing
+  targetLayer: application
+  category: structural
+- source: testing.testcasesketch.settle-overlaps-clears-stacked-boxes-and-holds-pins
+  target: motivation.requirement.no-two-node-boxes-overlap-after-any-layout-engine-runs
+  predicate: satisfies
+  layer: testing
+  targetLayer: motivation
+  category: structural
+- source: testing.testcasesketch.settle-overlaps-clears-stacked-boxes-and-holds-pins
   target: application.applicationfunction.node-overlap-separation-pass
   predicate: tests
   layer: testing
@@ -15968,12 +16039,37 @@
   layer: testing
   category: structural
 - source: testing.testcoveragetarget.force-force-clustered-layout-algorithms
+  target: testing.testcasesketch.clustered-force-layout-keeps-a-400-leaf-star-finite
+  predicate: composes
+  layer: testing
+  category: structural
+- source: testing.testcoveragetarget.force-force-clustered-layout-algorithms
+  target: testing.testcasesketch.clustered-force-layout-keeps-a-pinned-node-with-its-cluster-and-holds-every-pin
+  predicate: composes
+  layer: testing
+  category: structural
+- source: testing.testcoveragetarget.force-force-clustered-layout-algorithms
   target: testing.testcasesketch.clustered-view-bubble-packing-integration
   predicate: composes
   layer: testing
   category: structural
 - source: testing.testcoveragetarget.force-force-clustered-layout-algorithms
+  target: testing.testcasesketch.force-layout-keeps-a-400-leaf-star-finite-and-compact
+  predicate: composes
+  layer: testing
+  category: structural
+- source: testing.testcoveragetarget.force-force-clustered-layout-algorithms
   target: testing.testcasesketch.force-layout-keeps-default-sized-chip-nodes-non-overlapping-in-a-simple-chain
+  predicate: composes
+  layer: testing
+  category: structural
+- source: testing.testcoveragetarget.force-force-clustered-layout-algorithms
+  target: testing.testcasesketch.force-layout-leaves-no-overlapping-pair-on-a-mixed-size-random-graph
+  predicate: composes
+  layer: testing
+  category: structural
+- source: testing.testcoveragetarget.force-force-clustered-layout-algorithms
+  target: testing.testcasesketch.force-layout-leaves-no-overlapping-pair-on-football
   predicate: composes
   layer: testing
   category: structural
@@ -16004,6 +16100,21 @@
   category: structural
 - source: testing.testcoveragetarget.force-force-clustered-layout-algorithms
   target: testing.testcasesketch.large-card-nodes-stay-non-overlapping-in-a-bushy-hub-and-spoke-topology
+  predicate: composes
+  layer: testing
+  category: structural
+- source: testing.testcoveragetarget.force-force-clustered-layout-algorithms
+  target: testing.testcasesketch.louvain-cluster-puts-a-hub-and-its-leaves-in-one-cluster
+  predicate: composes
+  layer: testing
+  category: structural
+- source: testing.testcoveragetarget.force-force-clustered-layout-algorithms
+  target: testing.testcasesketch.pack-clusters-packs-the-star-cluster-without-overlap
+  predicate: composes
+  layer: testing
+  category: structural
+- source: testing.testcoveragetarget.force-force-clustered-layout-algorithms
+  target: testing.testcasesketch.settle-overlaps-clears-stacked-boxes-and-holds-pins
   predicate: composes
   layer: testing
   category: structural
