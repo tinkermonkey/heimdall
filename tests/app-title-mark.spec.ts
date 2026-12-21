@@ -31,17 +31,18 @@ test.describe('AppTitle mark prop and positioned ShellLayout canvas', () => {
     await expect(page.locator('.shell-layout .app-title__mark--custom').first()).toBeVisible()
   })
 
-  test('absolutely positioned page content stays inside the canvas', async ({ page }) => {
+  test('absolutely positioned page content is positioned against the canvas', async ({ page }) => {
     const canvas = page.locator('.shell-layout__canvas')
     const probe = page.getByTestId('canvas-probe')
     expect(await probe.evaluate((el) => (el as HTMLElement).offsetParent === document.querySelector('.shell-layout__canvas'))).toBe(true)
     expect(await canvas.evaluate((el) => getComputedStyle(el).position)).toBe('relative')
-    const doc = await page.evaluate(() => ({
-      scrollHeight: document.documentElement.scrollHeight,
-      innerHeight: window.innerHeight,
-    }))
-    expect(doc.scrollHeight).toBeLessThanOrEqual(doc.innerHeight)
-    // The canvas, not the document, scrolls to it.
-    expect(await canvas.evaluate((el) => el.scrollHeight > el.clientHeight)).toBe(true)
+    // Its offsets are the canvas's, 300vh down: the page grows to hold it and the window scrolls to it.
+    const [offsetTop, innerHeight, scrollHeight] = await Promise.all([
+      probe.evaluate((el) => (el as HTMLElement).offsetTop),
+      page.evaluate(() => window.innerHeight),
+      page.evaluate(() => document.documentElement.scrollHeight),
+    ])
+    expect(offsetTop).toBe(innerHeight * 3)
+    expect(scrollHeight).toBeGreaterThan(innerHeight * 3)
   })
 })

@@ -23,6 +23,7 @@ import NavigationComponentTestPage from './test-pages/NavigationComponentTestPag
 import SidebarUncontrolledTestPage from './test-pages/SidebarUncontrolledTestPage'
 import ControlledSearchTestPage from './test-pages/ControlledSearchTestPage'
 import ShellLayoutChromeTestPage from './test-pages/ShellLayoutChromeTestPage'
+import ShellScrollTestPage from './test-pages/ShellScrollTestPage'
 import SlotsAlignmentIconsTestPage from './test-pages/SlotsAlignmentIconsTestPage'
 import SidebarNestedTestPage from './test-pages/SidebarNestedTestPage'
 import SidebarPassthroughTestPage from './test-pages/SidebarPassthroughTestPage'
@@ -155,6 +156,10 @@ export default function App() {
 
   if (exampleParam === 'navigation') {
     return <NavigationComponentTestPage />
+  }
+
+  if (exampleParam === 'shell-scroll') {
+    return <ShellScrollTestPage />
   }
 
   if (exampleParam === 'shell-layout-chrome') {

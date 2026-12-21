@@ -1,5 +1,6 @@
 .layer-stack {
   position: relative;
+  isolation: isolate; /* its labels and title use large z-indices: keep them under a page's sticky chrome */
   width: 100%;
   min-width: 0;
   overflow: hidden;

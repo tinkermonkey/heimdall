@@ -1,4 +1,5 @@
 import { Page } from '@playwright/test'
+import { settleShellHeight } from '../utils/test-helpers'
 
 export interface ComparisonFixture {
   /**
@@ -162,6 +163,7 @@ export const FIXTURES: ComparisonFixture[] = [
     react: {
       exampleId: 'shell-framework',
       selector: '[class*="statusbar"]',
+      setup: settleShellHeight,
     },
   },
   {

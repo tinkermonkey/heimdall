@@ -1893,7 +1893,7 @@ ux.librarycomponent.shell-layout:
   type: librarycomponent
   layer_id: ux
   name: ShellLayout
-  description: "Full-viewport IDE chrome: optional Titlebar on top, Sidebar (with AppTitle) on the left, Topbar above a scrolling canvas `<main>` (the containing block for a page's absolutely positioned content, so the document never scrolls under the shell), optional Statusbar at the bottom, and a drawer-based sidebar below a mobile breakpoint. Without a sidebar (`sidebar` left out, `false`, or `{ hide: true }` with no `sections`) there is no left column and no app title rail: the app's mark leads the topbar instead, named for the app, and the name and version are not drawn; `appTitle` needs no `title` when hidden (#608, #609)."
+  description: 'IDE chrome as an ordinary web page: optional Titlebar on top, Sidebar (with AppTitle) on the left, Topbar above the canvas `<main>`, optional Statusbar at the bottom, and a drawer-based sidebar below a mobile breakpoint. The shell is `min-height: 100dvh` (`--shell-height`, `100vh` where unsupported) with no fixed height: it grows with its page and the window scrolls, so the browser''s own scroll restoration, find in page and keyboard scrolling work (#610). The titlebar, topbar (or the 56px mobile header), statusbar and the sidebar column are `position: sticky` (z-index 20, under Modal, Drawer and Toast); the sidebar column is the window''s height between the titlebar and statusbar, its nav scrolling inside itself. The shell sets `--shell-sticky-top` (titlebar plus topbar height) on the root for an app''s own sticky elements, and root `scroll-padding` so anchors, `scrollIntoView` and focus land clear of the chrome. The canvas is a plain padded block (`position: relative`, the containing block for a page''s absolutely positioned content; the page grows to hold it), at least as tall as the room left so a short page reaches the statusbar; it is not a scroll container and reserves no scrollbar gutter. A page that needs a window-tall region wraps itself in `ShellPage mode="fill"`, which switches the shell to `height: var(--shell-height)`. Without a sidebar (`sidebar` left out, `false`, or `{ hide: true }` with no `sections`) there is no left column and no app title rail: the app''s mark leads the topbar instead, named for the app, and the name and version are not drawn; `appTitle` needs no `title` when hidden (#608, #609).'
   attributes:
     type: layout
     category: heimdall-shell
@@ -1905,8 +1905,29 @@ ux.librarycomponent.shell-layout:
         symbol: ShellLayout
   metadata:
     created_at: 2026-11-23T16:44:48.924Z
-    updated_at: 2026-12-21T15:34:43.278Z
-    version: 2
+    updated_at: 2026-12-21T18:19:19.230Z
+    version: 4
+ux.librarycomponent.shell-page:
+  id: 90618974-f2bb-4b83-92f8-1d03820f185d
+  path: ux.librarycomponent.shell-page
+  spec_node_id: ux.librarycomponent
+  type: librarycomponent
+  layer_id: ux
+  name: ShellPage
+  description: 'A page region inside ShellLayout''s canvas, declared by the page itself: `mode="scroll"` (default) is an ordinary block in the padded canvas, the window scrolling; `mode="fill"` makes the shell exactly the window tall (`height: var(--shell-height)`, so the window does not scroll) and the page fill the canvas edge to edge with no padding, so the page''s own regions scroll (#610). Anything with `height: 100%` (SplitPane, GraphCanvas, BranchMap, PaneRail, KanbanBoard) needs it, since the document-flow canvas has no height. It must be a direct child of ShellLayout: the rule is CSS-only (a shell-level `:has(> .shell-layout__main > .shell-layout__content > .shell-layout__canvas > .shell-page--fill)`), so server rendering and hydration are unchanged, and it needs `:has()` (Chrome 105, Safari 15.4, Firefox 121); without it a fill page does not get the window''s height. Switching modes on a route change resets the window''s scroll position.'
+  attributes:
+    type: layout
+    category: heimdall-shell
+    label: ShellPage
+  source_reference:
+    provenance: manual
+    locations:
+      - file: src/components/ShellPage.tsx
+        symbol: ShellPage
+  metadata:
+    created_at: 2026-12-21T16:11:16.819Z
+    updated_at: 2026-12-21T18:19:19.230Z
+    version: 3
 ux.librarycomponent.side-by-side-diff:
   id: 7cc455fb-29b3-402a-84fc-e398f3961ccf
   path: ux.librarycomponent.side-by-side-diff

@@ -23,7 +23,7 @@ product.softwarecapability.app-shell:
   type: softwarecapability
   layer_id: product
   name: App Shell
-  description: "Shipped capability: Titlebar, statusbar, app title and the ShellLayout that composes the IDE chrome."
+  description: "Shipped capability: Titlebar, statusbar, app title, the ShellLayout that composes the IDE chrome, and ShellPage, which declares a page in its canvas as scrolling or edge to edge."
   attributes:
     status: delivered
   source_reference:
@@ -32,8 +32,8 @@ product.softwarecapability.app-shell:
       - file: agent-skills/heimdall-shell/SKILL.md
   metadata:
     created_at: 2026-11-24T19:01:20.529Z
-    updated_at: 2026-11-24T19:01:20.529Z
-    version: 1
+    updated_at: 2026-12-21T16:37:55.339Z
+    version: 2
 product.softwarecapability.branch-map-visualization:
   id: b9ea123a-40d0-4973-ac17-c8c928e15e92
   path: product.softwarecapability.branch-map-visualization

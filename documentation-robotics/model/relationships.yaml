@@ -13164,8 +13164,74 @@
   layer: testing
   targetLayer: ux
   category: structural
+- source: testing.testcasesketch.shell-layout-document-flow-a-fill-page-is-exactly-the-window-edge-to-edge-and-its-regions-scroll-on-498f5927
+  target: ux.librarycomponent.shell-page
+  predicate: tests
+  layer: testing
+  targetLayer: ux
+  category: structural
+- source: testing.testcasesketch.shell-layout-document-flow-a-long-page-scrolled-sticky-chrome-and-table-header
+  target: ux.librarycomponent.shell-layout
+  predicate: tests
+  layer: testing
+  targetLayer: ux
+  category: structural
+- source: testing.testcasesketch.shell-layout-document-flow-a-long-page-scrolls-the-window-not-the-canvas-and-the-chrome-stays-in-43998259
+  target: ux.librarycomponent.shell-layout
+  predicate: tests
+  layer: testing
+  targetLayer: ux
+  category: structural
+- source: testing.testcasesketch.shell-layout-document-flow-a-short-page-fills-the-window-to-the-statusbar-without-scrolling-it
+  target: ux.librarycomponent.shell-layout
+  predicate: tests
+  layer: testing
+  targetLayer: ux
+  category: structural
+- source: testing.testcasesketch.shell-layout-document-flow-on-a-phone-the-sidebar-is-the-drawer-and-the-mobile-header-sticks
+  target: ux.librarycomponent.shell-layout
+  predicate: tests
+  layer: testing
+  targetLayer: ux
+  category: structural
+- source: testing.testcasesketch.shell-layout-document-flow-scroll-into-view-and-anchors-land-between-the-topbar-and-the-statusbar
+  target: ux.librarycomponent.shell-layout
+  predicate: tests
+  layer: testing
+  targetLayer: ux
+  category: structural
+- source: testing.testcasesketch.shell-layout-document-flow-shell-sticky-top-is-the-chrome-above-the-page-and-a-sticky-table-header-0b1ef0a4
+  target: ux.librarycomponent.shell-layout
+  predicate: tests
+  layer: testing
+  targetLayer: ux
+  category: structural
+- source: testing.testcasesketch.shell-layout-document-flow-the-sidebar-column-is-full-height-beside-a-short-page
+  target: ux.librarycomponent.shell-layout
+  predicate: tests
+  layer: testing
+  targetLayer: ux
+  category: structural
+- source: testing.testcasesketch.shell-layout-document-flow-the-sidebar-stays-beside-a-long-page-expanded-and-collapsed-desktop
+  target: ux.librarycomponent.shell-layout
+  predicate: tests
+  layer: testing
+  targetLayer: ux
+  category: structural
 - source: testing.testcasesketch.shell-layout-slots-a-hidden-sidebar-needs-no-sections-and-draws-no-app-title-rail
   target: ux.librarycomponent.shell-layout
+  predicate: tests
+  layer: testing
+  targetLayer: ux
+  category: structural
+- source: testing.testcasesketch.shell-page-mode-picks-the-class-and-scroll-is-the-default
+  target: ux.librarycomponent.shell-page
+  predicate: tests
+  layer: testing
+  targetLayer: ux
+  category: structural
+- source: testing.testcasesketch.shell-page-renders-as-a-direct-child-of-the-canvas
+  target: ux.librarycomponent.shell-page
   predicate: tests
   layer: testing
   targetLayer: ux
@@ -25951,6 +26017,73 @@
   layer: testing
   targetLayer: ux
   category: structural
+- source: testing.testcoveragetarget.shell-scroll-model
+  target: testing.testcasesketch.shell-layout-document-flow-a-fill-page-is-exactly-the-window-edge-to-edge-and-its-regions-scroll-on-498f5927
+  predicate: composes
+  layer: testing
+  category: structural
+- source: testing.testcoveragetarget.shell-scroll-model
+  target: testing.testcasesketch.shell-layout-document-flow-a-long-page-scrolled-sticky-chrome-and-table-header
+  predicate: composes
+  layer: testing
+  category: structural
+- source: testing.testcoveragetarget.shell-scroll-model
+  target: testing.testcasesketch.shell-layout-document-flow-a-long-page-scrolls-the-window-not-the-canvas-and-the-chrome-stays-in-43998259
+  predicate: composes
+  layer: testing
+  category: structural
+- source: testing.testcoveragetarget.shell-scroll-model
+  target: testing.testcasesketch.shell-layout-document-flow-a-short-page-fills-the-window-to-the-statusbar-without-scrolling-it
+  predicate: composes
+  layer: testing
+  category: structural
+- source: testing.testcoveragetarget.shell-scroll-model
+  target: testing.testcasesketch.shell-layout-document-flow-on-a-phone-the-sidebar-is-the-drawer-and-the-mobile-header-sticks
+  predicate: composes
+  layer: testing
+  category: structural
+- source: testing.testcoveragetarget.shell-scroll-model
+  target: testing.testcasesketch.shell-layout-document-flow-scroll-into-view-and-anchors-land-between-the-topbar-and-the-statusbar
+  predicate: composes
+  layer: testing
+  category: structural
+- source: testing.testcoveragetarget.shell-scroll-model
+  target: testing.testcasesketch.shell-layout-document-flow-shell-sticky-top-is-the-chrome-above-the-page-and-a-sticky-table-header-0b1ef0a4
+  predicate: composes
+  layer: testing
+  category: structural
+- source: testing.testcoveragetarget.shell-scroll-model
+  target: testing.testcasesketch.shell-layout-document-flow-the-sidebar-column-is-full-height-beside-a-short-page
+  predicate: composes
+  layer: testing
+  category: structural
+- source: testing.testcoveragetarget.shell-scroll-model
+  target: testing.testcasesketch.shell-layout-document-flow-the-sidebar-stays-beside-a-long-page-expanded-and-collapsed-desktop
+  predicate: composes
+  layer: testing
+  category: structural
+- source: testing.testcoveragetarget.shell-scroll-model
+  target: testing.testcasesketch.shell-page-mode-picks-the-class-and-scroll-is-the-default
+  predicate: composes
+  layer: testing
+  category: structural
+- source: testing.testcoveragetarget.shell-scroll-model
+  target: testing.testcasesketch.shell-page-renders-as-a-direct-child-of-the-canvas
+  predicate: composes
+  layer: testing
+  category: structural
+- source: testing.testcoveragetarget.shell-scroll-model
+  target: ux.librarycomponent.shell-layout
+  predicate: covers
+  layer: testing
+  targetLayer: ux
+  category: structural
+- source: testing.testcoveragetarget.shell-scroll-model
+  target: ux.librarycomponent.shell-page
+  predicate: covers
+  layer: testing
+  targetLayer: ux
+  category: structural
 - source: testing.testcoveragetarget.sidebar-passthrough-browser
   target: ux.librarycomponent.sidebar
   predicate: covers
@@ -28785,6 +28918,23 @@
   layer: ux
   targetLayer: motivation
   category: structural
+- source: ux.librarycomponent.shell-page
+  target: technology.systemsoftware.web-browser
+  predicate: depends-on
+  layer: ux
+  targetLayer: technology
+  category: structural
+- source: ux.librarycomponent.shell-page
+  target: motivation.principle.two-surface-shell-and-canvas
+  predicate: satisfies
+  layer: ux
+  targetLayer: motivation
+  category: structural
+- source: ux.librarycomponent.shell-page
+  target: ux.librarycomponent.shell-layout
+  predicate: uses
+  layer: ux
+  category: structural
 - source: ux.librarycomponent.side-by-side-diff
   target: ux.librarycomponent.version-pill
   predicate: composes
@@ -29796,6 +29946,11 @@
   category: structural
 - source: ux.uxlibrary.heimdall-ui
   target: ux.librarycomponent.shell-layout
+  predicate: aggregates
+  layer: ux
+  category: structural
+- source: ux.uxlibrary.heimdall-ui
+  target: ux.librarycomponent.shell-page
   predicate: aggregates
   layer: ux
   category: structural

@@ -170,3 +170,16 @@ export async function assertAmberAccent(page: Page): Promise<void> {
 
   expect(accentPrimary.trim()).toBe('251 191 36')
 }
+
+/**
+ * Round a ShellLayout page's height up to a whole pixel before an element screenshot of its sticky
+ * statusbar. ShellLayout is document flow (#610): when the page is taller than the window, Playwright
+ * scrolls the element into view, and a content height with a fraction (977.75px) leaves the statusbar on
+ * a fractional device pixel, so its 27px crop comes out 28px. A whole-pixel page is the same crop as before.
+ */
+export async function settleShellHeight(page: Page): Promise<void> {
+  await page.evaluate(() => {
+    const shell = document.querySelector<HTMLElement>('.shell-layout')
+    if (shell) shell.style.minHeight = `${Math.ceil(shell.getBoundingClientRect().height)}px`
+  })
+}

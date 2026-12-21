@@ -1,3 +1,4 @@
+import type React from 'react'
 import {
   AppTitle,
   Titlebar,
@@ -112,11 +113,13 @@ export function BareShellLayout() {
             height: 520,
             border: '1px solid rgb(var(--canvas-border))',
             borderRadius: 8,
-            overflow: 'hidden',
+            overflow: 'auto',
             position: 'relative',
           }}
         >
+          {/* A shell is the window tall unless told otherwise: --shell-height sizes this one to its frame. */}
           <ShellLayout
+            style={{ '--shell-height': '520px' } as React.CSSProperties}
             appTitle={{ title: 'Heimdall', version: 'v0.1.0' }}
             topbar={{ breadcrumbs: [{ label: 'Workspace' }, { label: 'Schemas' }] }}
             sidebar={{
