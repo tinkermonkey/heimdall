@@ -47,6 +47,11 @@ describe('Modal initialFocus (#718)', () => {
     expect(document.activeElement).toBe(close())
   })
 
+  it('falls back to the first focusable element when the selector is not valid CSS', () => {
+    mount(modal({ initialFocus: '.name[' }))
+    expect(document.activeElement).toBe(close())
+  })
+
   it('falls back to the first focusable element when the match is disabled', () => {
     mount(modal({ initialFocus: '.locked' }))
     expect(document.activeElement).toBe(close())
