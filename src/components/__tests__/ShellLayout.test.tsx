@@ -114,3 +114,46 @@ describe('ShellLayout chrome variables', () => {
     expect(css).not.toMatch(/^:root[^{]*\{[^}]*--shell-(titlebar|topbar|statusbar)-h/m)
   })
 })
+
+// A page-level shell's rules for the page's root are in the server's HTML (#715): a <style> it renders, so
+// `page#section` has its scroll-padding at the first paint and the window is the shell's colours before
+// hydration. An embedded shell, given a `--shell-height`, renders none.
+describe('ShellLayout root styling in server HTML', () => {
+  const rootStyle = (html: string) => /<style data-shell-root="">([^<]*)<\/style>/.exec(html)?.[1]
+  const full = {
+    titlebar: { title: 'App' },
+    topbar: { breadcrumbs: [{ label: 'Board' }] },
+    statusbar: { left: 'ok' },
+  } as ShellLayoutProps
+
+  it('renders the root rules in the HTML a page-level shell serves', () => {
+    const css = rootStyle(render(full))
+    expect(css).toContain(':root{scroll-padding-top:calc(48px + 48px);scroll-padding-bottom:27px;')
+    expect(css).toContain('background:rgb(var(--shell-bg))')
+    expect(css).toContain('scrollbar-color:rgb(var(--shell-border-2)) transparent')
+    // The dark canvas's background, and `body` taking the platform's scrollbar back, as written (not HTML-escaped).
+    expect(css).toContain(':root:has(> body.dark-canvas){background:rgb(var(--shell-bg-2))}')
+    expect(css).toContain(':where(:root) body{scrollbar-color:auto}')
+  })
+
+  it('sets the padding from the chrome the shell draws', () => {
+    expect(rootStyle(render({ topbar: full.topbar }))).toContain('scroll-padding-top:calc(0px + 48px);scroll-padding-bottom:0px')
+    expect(rootStyle(render({}))).toContain('scroll-padding-top:calc(0px + 0px);scroll-padding-bottom:0px')
+  })
+
+  it('renders none for a shell given a height, and none from a nested shell of one', () => {
+    const embedded = render({ ...full, style: { '--shell-height': '300px' } as React.CSSProperties })
+    expect(embedded).not.toContain('data-shell-root')
+
+    const nested = renderToString(
+      h(ShellLayout, full, h(ShellLayout, { ...full, style: { '--shell-height': '300px' } as React.CSSProperties }, 'inner'))
+    )
+    expect(nested.match(/data-shell-root/g)).toHaveLength(1)
+  })
+
+  it('leaves the colours and the padding out of the stylesheet, which has no rule for the root', () => {
+    const css = readFileSync(resolve(__dirname, '../ShellLayout.css'), 'utf8')
+    expect(css).not.toMatch(/^:root/m)
+    expect(css).not.toContain('data-shell-page')
+  })
+})

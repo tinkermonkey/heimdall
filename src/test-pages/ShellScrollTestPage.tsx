@@ -21,7 +21,9 @@ import { Table } from '../components/Table'
 // `?titlebar=1` adds a titlebar; `?topbar=none` leaves the topbar out (on a phone the menu button then sits
 // in the mobile header). `?canvaspopover=1` adds a Popover to the canvas (not a sticky slot). `?overlays=1` puts buttons in the titlebar and topbar that open a CommandPalette, a
 // Modal and a Drawer from the chrome slots; the Drawer has a button that opens a Modal over it (the page is
-// long, so the window scrolls and the sticky chrome is what an overlay has to cover).
+// long, so the window scrolls and the sticky chrome is what an overlay has to cover). `?focusables=1` puts a
+// button in the titlebar, topbar and statusbar, and in the long page at its start and its end, for focus
+// that moves into the chrome and into the content (#713).
 type Variant = 'short' | 'long' | 'fill' | 'fill-split' | 'nested' | 'embedded'
 
 const rows = Array.from({ length: 60 }, (_, i) => `result_${String(i + 1).padStart(2, '0')}`)
@@ -45,7 +47,11 @@ const region = (testId: string, extra?: React.CSSProperties) => (
   <div data-testid={testId} style={{ overflow: 'auto', minHeight: 0, minWidth: 0, ...extra }}>{list}</div>
 )
 
-function Page({ variant }: { variant: Variant }) {
+const focusButton = (testId: string, label: string) => (
+  <button type="button" data-testid={testId} style={{ font: 'inherit', fontSize: 12, padding: '2px 8px' }}>{label}</button>
+)
+
+function Page({ variant, focusables }: { variant: Variant; focusables: boolean }) {
   switch (variant) {
     case 'nested':
       return (
@@ -66,10 +72,12 @@ function Page({ variant }: { variant: Variant }) {
         <ShellPage>
           <style>{`.sticky-table .table__header { position: sticky; top: var(--shell-sticky-top); z-index: 1; background: rgb(var(--canvas-card)) }`}</style>
           {header}
+          {focusables && focusButton('content-start', 'Content start')}
           <Panel title="Results" data-testid="long-panel">Pinned results</Panel>
           <div style={{ height: 16 }} />
           <Table className="sticky-table" columns={columns} data={data} rowKey="id" />
           <h2 id="end" data-testid="end-heading" style={{ margin: '24px 0 0' }}>End of results</h2>
+          {focusables && focusButton('content-end', 'Content end')}
         </ShellPage>
       )
     case 'fill':
@@ -190,6 +198,7 @@ export default function ShellScrollTestPage() {
   const sidebar = q.get('sidebar')
   const overlays = q.get('overlays') === '1'
   const toggle = q.get('toggle') === '1'
+  const focusables = q.get('focusables') === '1'
   if (variant === 'embedded') {
     return (
       <div data-testid="plain-page" style={{ padding: 24, background: 'rgb(var(--canvas-bg))', minHeight: '100vh' }}>
@@ -203,15 +212,22 @@ export default function ShellScrollTestPage() {
       appTitle={{ title: 'Image board' }}
       titlebar={
         q.get('titlebar')
-          ? { left: <span style={{ color: 'rgb(var(--shell-fg-2))', fontSize: 13 }}>Image board</span> }
+          ? {
+              left: (
+                <>
+                  <span style={{ color: 'rgb(var(--shell-fg-2))', fontSize: 13 }}>Image board</span>
+                  {focusables && focusButton('titlebar-button', 'Titlebar')}
+                </>
+              ),
+            }
           : undefined
       }
       topbar={
         q.get('topbar') === 'none'
           ? undefined
-          : { breadcrumbs: [{ label: 'Image board' }, { label: 'Board' }], children: overlays ? <OverlayButtons /> : undefined }
+          : { breadcrumbs: [{ label: 'Image board' }, { label: 'Board' }], children: overlays ? <OverlayButtons /> : focusables ? focusButton('topbar-button', 'Topbar') : undefined }
       }
-      statusbar={{ left: <span>ready</span> }}
+      statusbar={{ left: focusables ? focusButton('statusbar-button', 'Statusbar') : <span>ready</span> }}
     >
       {/* A Popover in the canvas (not in a sticky slot): its panel is in the page's stacking context. */}
       {q.get('canvaspopover') === '1' && (
@@ -219,7 +235,7 @@ export default function ShellScrollTestPage() {
           <PopoverMenu prefix="canvas-" />
         </div>
       )}
-      <Page variant={variant} />
+      <Page variant={variant} focusables={focusables} />
     </ShellLayout>
   )
   if (!toggle) return shell

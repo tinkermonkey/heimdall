@@ -1,0 +1,16 @@
+id: changeset-1797884596579-s7zahjozy
+name: shell-focus-and-ssr-root-713-715
+description: |-
+  A page-level ShellLayout's root styling is in the server HTML (#715), and focus moving into the sticky chrome no longer scrolls the window to the top (#713).
+
+  **In scope:**
+  - `ux.librarycomponent.shell-layout`: a page-level shell (no `--shell-height` in its `style` prop) renders a plain `<style data-shell-root>` with the root rules (scroll-padding, html background, scrollbar-color) instead of setting them in an effect; an embedded shell leaves the root alone; a `--shell-height` from a class is read after mount. A `focusin` handler keeps the window's scroll when focus lands in the sticky chrome, since `scroll-margin` on the chrome does not do it in Chromium or WebKit.
+  - Test sketches and a coverage target (`shell-focus-chrome`, run in Chromium, Firefox and WebKit) for both.
+
+  **Done when:** the rules are in `renderToString` output on React 18 and 19, an embedded shell renders none, and Tab, Shift+Tab and `focus()` into the chrome keep `scrollY` while content focus still clears the chrome.
+created: 2026-12-21T20:23:16.597Z
+status: staged
+baseSnapshot: v2:sha256:e864a07e357b8d484274aa7453deb46f8210c10b15ad965d7745bad2f1935b9c
+origin:
+  kind: plan
+purpose: plan

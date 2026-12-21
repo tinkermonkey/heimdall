@@ -12,25 +12,10 @@
    `--shell-sticky-top` (titlebar plus topbar), the offset for an app's own `position: sticky` elements
    inside the canvas.
 
-   A shell that fills the window (one not given `--shell-height`) also marks the root with
-   `data-shell-page` and sets its `scroll-padding`, which keeps anchors, scrollIntoView and focus out
-   from under the sticky chrome. The rest of the root's styling is here. */
-:root[data-shell-page] {
-  /* Overscroll and the area past a short page show the shell, never white. */
-  background: rgb(var(--shell-bg));
-  /* The window's scrollbar, in the shell's colours; the track is the root's own background. */
-  scrollbar-color: rgb(var(--shell-border-2)) transparent;
-}
-
-:root[data-shell-page]:has(> body.dark-canvas) {
-  background: rgb(var(--shell-bg-2));
-}
-
-/* scrollbar-color is inherited, and only the root's applies to the window's scrollbar: everything
-   else, the canvas's own scrollers and the overlays in portals, keeps the platform's. */
-:where(:root[data-shell-page]) body {
-  scrollbar-color: auto;
-}
+   A shell that fills the window (one not given `--shell-height`) also renders a <style> with the
+   root's rules (`scroll-padding`, which keeps anchors, scrollIntoView and focus out from under the
+   sticky chrome, and the shell's background and scrollbar colour): see `rootRules` in ShellLayout.tsx.
+   Rendered, not set in an effect, so they are in server HTML. */
 
 .shell-layout {
   --shell-height: 100vh;
