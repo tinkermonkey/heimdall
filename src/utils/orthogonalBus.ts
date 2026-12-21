@@ -152,9 +152,11 @@ export interface BusLeadBox { x: number; y: number; hw: number; hh: number }
  * routed line: the member that runs straight on furthest. A lead keeps its routed bends: its
  * corners move with its lane, and it adds none.
  *
- * A group whose leads would come within 2 px of a node box, run within 4 px along an edge outside
- * the group, cross an edge more often than its routed line did, or end off its boxes' sides is
- * left as its trunk (after one try packed BUS_LEAD_MIN_GAP apart). Tree buses (no hub) are left as routed.
+ * A group whose leads would come within `clearance` of a node a lead does not end on (the router's
+ * clearance: the lattice routes every line at least that far from such a node, and a lead moved
+ * toward one must not undo it, #589), run within 4 px along an edge outside the group, cross an edge
+ * more often than its routed line did, or end off its boxes' sides is left as its trunk (after one
+ * try packed BUS_LEAD_MIN_GAP apart). Tree buses (no hub) are left as routed.
  */
 export function busLeads(
   routes: readonly Point[][],
@@ -162,6 +164,7 @@ export function busLeads(
   hubOf: ReadonlyMap<number, number>,
   boxes: readonly BusLeadBox[],
   edgeEnds: ReadonlyArray<[number, number] | null>,
+  clearance: number,
   gap: number = BUS_LEAD_GAP,
 ): Point[][] {
   const out = routes.map(r => r.map(p => ({ x: p.x, y: p.y })))
@@ -192,7 +195,7 @@ export function busLeads(
     for (const g0 of [...new Set([gap, BUS_LEAD_MIN_GAP])].filter(x => x <= gap)) {
       const leads = oriented.map((_, m) => leadOf(m, segs, shared, cmp, lane, g0))
       // A lead may not cross an edge, in the bus or outside it, more often than its routed line did.
-      const ok = leads.every((lead, m) => clear(lead, boxes, edgeEnds[list[m]]!, others)
+      const ok = leads.every((lead, m) => clear(lead, boxes, edgeEnds[list[m]]!, others, clearance)
         && crossings(lead, [...others, ...leads.filter((_, k) => k !== m)]) <= crossings(oriented[m], [...others, ...oriented.filter((_, k) => k !== m)]))
       if (!ok) continue
       leads.forEach((lead, m) => { out[list[m]] = edgeEnds[list[m]]?.[0] === hub ? lead : lead.reverse() })
@@ -272,7 +275,7 @@ function crossings(route: readonly Point[], others: readonly (readonly Point[])[
 }
 
 /** A lead is clear when its ends meet their boxes' sides, it stays 2 px off every other node box and runs within 4 px along no edge outside its group. */
-function clear(lead: readonly Point[], boxes: readonly BusLeadBox[], ends: [number, number], others: readonly (readonly Point[])[]): boolean {
+function clear(lead: readonly Point[], boxes: readonly BusLeadBox[], ends: [number, number], others: readonly (readonly Point[])[], clearance: number): boolean {
   // Its far end, moved along the target's side with its lane, must still meet that side.
   const onSide = (p: Point, b: BusLeadBox) => (Math.abs(Math.abs(p.x - b.x) - b.hw) < 0.5 && Math.abs(p.y - b.y) <= b.hh - 2)
     || (Math.abs(Math.abs(p.y - b.y) - b.hh) < 0.5 && Math.abs(p.x - b.x) <= b.hw - 2)
@@ -283,8 +286,9 @@ function clear(lead: readonly Point[], boxes: readonly BusLeadBox[], ends: [numb
     const minX = Math.min(a.x, b.x), maxX = Math.max(a.x, b.x), minY = Math.min(a.y, b.y), maxY = Math.max(a.y, b.y)
     for (let i = 0; i < boxes.length; i++) {
       const bx = boxes[i]
-      // Its own end boxes: only the first and last segments touch them, at the port.
-      const pad = (i === ends[0] || i === ends[1]) ? 0.5 : -2
+      // Its own end boxes: only the first and last segments touch them, at the port. Any other box: the
+      // router's clearance (#589), and never less than 2 px.
+      const pad = (i === ends[0] || i === ends[1]) ? 0.5 : -Math.max(2, clearance - 1e-6)
       if (minX < bx.x + bx.hw - pad && maxX > bx.x - bx.hw + pad && minY < bx.y + bx.hh - pad && maxY > bx.y - bx.hh + pad) return false
     }
     const horizontal = Math.abs(a.y - b.y) < 1e-9

@@ -12,4 +12,11 @@ describe('polylineToRoutedEdge', () => {
     expect(r.d.startsWith('M')).toBe(true)
     expect(polylineToRoutedEdge([{ x: 0, y: 0 }])).toBeNull()
   })
+
+  it('makes no path for a missing or degenerate route, so GraphCanvas draws none (#570)', () => {
+    expect(polylineToRoutedEdge([])).toBeNull()
+    // The route the orthogonal engine used to give a dropped edge: two points at the origin.
+    expect(polylineToRoutedEdge([{ x: 0, y: 0 }, { x: 0, y: 0 }])).toBeNull()
+    expect(polylineToRoutedEdge([{ x: 40, y: 12 }, { x: 40, y: 12 }, { x: 40, y: 12 }])).toBeNull()
+  })
 })
