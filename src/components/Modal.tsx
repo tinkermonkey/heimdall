@@ -3,6 +3,7 @@ import { Icon } from './Icon'
 import { useFocusTrap } from '../hooks/useFocusTrap'
 import { useBodyOverflow } from '../hooks/useBodyOverflow'
 import { useOverlayEscape } from '../hooks/useOverlayEscape'
+import { useOverlayPortal } from '../hooks/useOverlayPortal'
 import './Modal.css'
 
 export type ModalSize = 'sm' | 'md' | 'lg' | 'xl'
@@ -30,7 +31,9 @@ export const Modal = React.forwardRef<HTMLDivElement, ModalProps>(
 
     useImperativeHandle(ref, () => modalRef.current as HTMLDivElement)
 
-    useFocusTrap(modalRef, isOpen)
+    const portal = useOverlayPortal({ mounted: isOpen, open: isOpen, baseZIndex: 200 })
+
+    useFocusTrap(modalRef, isOpen && portal.ready)
     useBodyOverflow(isOpen)
 
     useOverlayEscape(isOpen, onClose)
@@ -43,11 +46,13 @@ export const Modal = React.forwardRef<HTMLDivElement, ModalProps>(
 
     if (!isOpen) return null
 
-    return (
+    return portal.renderOverlay(
       <div
         ref={backdropRef}
         className="modal-backdrop"
+        style={portal.zIndex === undefined ? undefined : { zIndex: portal.zIndex }}
         onClick={handleBackdropClick}
+        {...portal.overlayProps}
       >
         <div
           ref={modalRef}

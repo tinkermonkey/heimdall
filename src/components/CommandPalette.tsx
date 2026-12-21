@@ -3,6 +3,7 @@ import './CommandPalette.css'
 import { Icon, type IconName } from './Icon'
 import { useFocusTrap } from '../hooks/useFocusTrap'
 import { useBodyOverflow } from '../hooks/useBodyOverflow'
+import { useOverlayPortal } from '../hooks/useOverlayPortal'
 
 export interface Command {
   id: string
@@ -92,7 +93,9 @@ export const CommandPalette = React.forwardRef<HTMLDivElement, CommandPalettePro
 
     useImperativeHandle(ref, () => paletteRef.current as HTMLDivElement)
 
-    useFocusTrap(paletteRef, isOpen)
+    const portal = useOverlayPortal({ mounted: isOpen, open: isOpen, baseZIndex: 1000 })
+
+    useFocusTrap(paletteRef, isOpen && portal.ready)
     useBodyOverflow(isOpen)
 
     const filtered = useMemo(() => {
@@ -177,11 +180,13 @@ export const CommandPalette = React.forwardRef<HTMLDivElement, CommandPalettePro
 
     if (!isOpen) return null
 
-    return (
+    return portal.renderOverlay(
       <div
         ref={paletteRef}
         className="command-palette-backdrop"
+        style={portal.zIndex === undefined ? undefined : { zIndex: portal.zIndex }}
         onClick={handleBackdropClick}
+        {...portal.overlayProps}
       >
         <div
           data-testid="command-palette"

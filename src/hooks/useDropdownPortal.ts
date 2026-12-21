@@ -16,11 +16,23 @@ export const DROPDOWN_PORTAL_ATTR = 'data-dropdown-portal'
 // Portalled panel → the element it logically belongs to (its anchor).
 const portalOwners = new WeakMap<Element, Element>()
 
+// A portalled Modal, Drawer or CommandPalette (see useOverlayPortal) marks its root with this.
+const OVERLAY_PORTAL_SELECTOR = '[data-overlay-portal]'
+
+/** Records that the portalled `panel` belongs to `anchor`; returns the function that undoes it. */
+export function registerPortalOwner(panel: Element, anchor: Element): () => void {
+  portalOwners.set(panel, anchor)
+  return () => {
+    portalOwners.delete(panel)
+  }
+}
+
 /**
  * `container.contains(target)`, but a target inside a portalled dropdown panel
  * counts as inside the panel's anchor. Use it in outside-click handlers so a
- * click in a Select / RowMenu panel doesn't dismiss the Popover (or other
- * surface) that the dropdown's trigger lives in.
+ * click in a Select / RowMenu panel, or in a Modal, Drawer or CommandPalette
+ * the Popover opened, doesn't dismiss the Popover (or other surface) that the
+ * trigger lives in.
  */
 export function containsAcrossPortals(container: Node | null, target: Node | null): boolean {
   if (!container) return false
@@ -28,7 +40,7 @@ export function containsAcrossPortals(container: Node | null, target: Node | nul
   while (node) {
     if (container.contains(node)) return true
     const el = node instanceof Element ? node : node.parentElement
-    const panel = el?.closest(`[${DROPDOWN_PORTAL_ATTR}]`)
+    const panel = el?.closest(`[${DROPDOWN_PORTAL_ATTR}],${OVERLAY_PORTAL_SELECTOR}`)
     const owner = panel ? portalOwners.get(panel) : undefined
     if (!owner) return false
     node = owner

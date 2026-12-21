@@ -176,3 +176,133 @@ test.describe('ShellLayout document flow', () => {
     await expect(page).toHaveScreenshot('shell-scroll-sidebar-mobile.png')
   })
 })
+
+// Each shell sets its own chrome heights, and only a shell that fills the window touches the page's root (#705, #707).
+test.describe('ShellLayout chrome variables and the page root', () => {
+  const vars = (page: Page, selector: string) =>
+    page.locator(selector).first().evaluate((el) => {
+      const cs = getComputedStyle(el)
+      return {
+        titlebar: cs.getPropertyValue('--shell-titlebar-h').trim(),
+        topbar: cs.getPropertyValue('--shell-topbar-h').trim(),
+        statusbar: cs.getPropertyValue('--shell-statusbar-h').trim(),
+        sticky: cs.getPropertyValue('--shell-sticky-top').trim(),
+        inline: el.getAttribute('style') ?? '',
+      }
+    })
+  const root = (page: Page) =>
+    page.evaluate(() => {
+      const cs = getComputedStyle(document.documentElement)
+      return {
+        marked: document.documentElement.hasAttribute('data-shell-page'),
+        scrollPaddingTop: cs.scrollPaddingTop,
+        scrollPaddingBottom: cs.scrollPaddingBottom,
+        background: cs.backgroundColor,
+        scrollbarColor: cs.scrollbarColor,
+        bodyScrollbarColor: getComputedStyle(document.body).scrollbarColor,
+        rootVars: [
+          cs.getPropertyValue('--shell-titlebar-h'),
+          cs.getPropertyValue('--shell-topbar-h'),
+          cs.getPropertyValue('--shell-statusbar-h'),
+          cs.getPropertyValue('--shell-sticky-top'),
+        ].map((v) => v.trim()),
+      }
+    })
+
+  test('a page-level shell has its heights on its own element and sets the root\'s scroll-padding, background and scrollbar', async ({ page }) => {
+    await open(page, 'variant=long&titlebar=1', SIZES[0])
+    const shell = await vars(page, '.shell-layout')
+    expect(shell).toMatchObject({ titlebar: '48px', topbar: '48px', statusbar: '27px', sticky: 'calc(48px + 48px)' })
+    // Set as inline style by ShellLayout, not from a rule on the page's root.
+    expect(shell.inline).toContain('--shell-sticky-top')
+
+    const r = await root(page)
+    expect(r.marked).toBe(true)
+    expect(r.rootVars).toEqual(['', '', '', ''])
+    expect(r.scrollPaddingTop).toBe('96px')
+    expect(r.scrollPaddingBottom).toBe('27px')
+    expect(r.background).toBe('rgb(15, 23, 41)')
+    // --shell-border-2 on a transparent track; the page's own scrollers keep the platform's.
+    expect(r.scrollbarColor).toBe('rgb(42, 58, 92) rgba(0, 0, 0, 0)')
+    expect(r.bodyScrollbarColor).toBe('auto')
+  })
+
+  test('the dark canvas takes the shell\'s second background for the root', async ({ page }) => {
+    await open(page, 'variant=short', SIZES[0])
+    await page.evaluate(() => document.body.classList.add('dark-canvas'))
+    expect((await root(page)).background).toBe('rgb(19, 32, 58)')
+  })
+
+  test('the offsets come from the shell, not from a :has() rule on the root', async ({ page }) => {
+    await open(page, 'variant=long&titlebar=1', SIZES[0])
+    const rules = await page.evaluate(() => {
+      const found: string[] = []
+      const walk = (list: CSSRuleList) => {
+        for (const rule of Array.from(list)) {
+          if ('selectorText' in rule && /:root:has\(/.test((rule as CSSStyleRule).selectorText)) found.push((rule as CSSStyleRule).selectorText)
+          if ('cssRules' in rule) walk((rule as CSSGroupingRule).cssRules)
+        }
+      }
+      for (const sheet of Array.from(document.styleSheets)) {
+        try { walk(sheet.cssRules) } catch { /* cross-origin */ }
+      }
+      return found
+    })
+    expect(rules).toEqual([])
+    // And the sticky offsets still land: the table header under the topbar.
+    await page.evaluate(() => window.scrollTo(0, 1200))
+    expect((await rect(page, '.table__header')).top).toBe((await rect(page, '.topbar')).bottom)
+  })
+
+  test('a shell inside the page has chrome heights of its own and leaves the outer shell and the root alone', async ({ page }) => {
+    await open(page, 'variant=nested', SIZES[0])
+    const [outer, inner] = [await vars(page, '.shell-layout'), await vars(page, '[data-testid="inner-shell"]')]
+    expect(outer).toMatchObject({ titlebar: '0px', topbar: '48px', statusbar: '27px', sticky: 'calc(0px + 48px)' })
+    expect(inner).toMatchObject({ titlebar: '48px', topbar: '48px', statusbar: '27px', sticky: 'calc(48px + 48px)' })
+    // A canvas element under the outer shell gets the outer's offset; one inside the inner shell gets its own.
+    const offsets = await page.evaluate(() => {
+      const px = (host: Element) => {
+        const probe = document.createElement('div')
+        probe.style.height = 'var(--shell-sticky-top)'
+        host.appendChild(probe)
+        const h = probe.getBoundingClientRect().height
+        probe.remove()
+        return h
+      }
+      return [
+        px(document.querySelector('[data-testid="page-header"]')!),
+        px(document.querySelector('[data-testid="inner-shell"] .shell-layout__canvas')!),
+      ]
+    })
+    expect(offsets).toEqual([48, 96])
+
+    const r = await root(page)
+    expect(r.marked).toBe(true)
+    expect(r.scrollPaddingTop).toBe('48px')
+    expect(r.scrollPaddingBottom).toBe('27px')
+  })
+
+  test('a shell given a height (embedded in a box, no page-level shell) leaves the page\'s root untouched', async ({ page }) => {
+    await open(page, 'variant=embedded', SIZES[0])
+    const inner = await vars(page, '[data-testid="inner-shell"]')
+    expect(inner).toMatchObject({ titlebar: '48px', topbar: '48px', statusbar: '27px', sticky: 'calc(48px + 48px)' })
+    expect((await rect(page, '[data-testid="inner-shell"]')).height).toBe(300)
+    const r = await root(page)
+    expect(r.marked).toBe(false)
+    expect(r.scrollPaddingTop).toBe('auto')
+    expect(r.scrollPaddingBottom).toBe('auto')
+    expect(r.background).toBe('rgba(0, 0, 0, 0)')
+    expect(r.scrollbarColor).toBe('auto')
+    expect(r.rootVars).toEqual(['', '', '', ''])
+  })
+
+  test('the root goes back to how it was when the page-level shell unmounts, and is marked again when it returns', async ({ page }) => {
+    await open(page, 'variant=short&toggle=1', SIZES[0])
+    expect(await root(page)).toMatchObject({ marked: true, scrollPaddingTop: '48px' })
+    await page.getByTestId('toggle-shell').click()
+    await expect(page.locator('.shell-layout')).toHaveCount(0)
+    expect(await root(page)).toMatchObject({ marked: false, scrollPaddingTop: 'auto', scrollPaddingBottom: 'auto', scrollbarColor: 'auto' })
+    await page.getByTestId('toggle-shell').click()
+    expect(await root(page)).toMatchObject({ marked: true, scrollPaddingTop: '48px' })
+  })
+})
