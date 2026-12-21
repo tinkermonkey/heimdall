@@ -126,6 +126,10 @@ describe('ShellLayout root styling in server HTML', () => {
     statusbar: { left: 'ok' },
   } as ShellLayoutProps
 
+  it('puts the nonce on the <style>', () => {
+    expect(render({ ...full, nonce: 'abc123' } as ShellLayoutProps)).toContain('<style data-shell-root="" nonce="abc123">')
+  })
+
   it('renders the root rules in the HTML a page-level shell serves', () => {
     const css = rootStyle(render(full))
     expect(css).toContain(':root{scroll-padding-top:calc(48px + 48px);scroll-padding-bottom:27px;')

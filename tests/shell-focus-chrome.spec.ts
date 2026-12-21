@@ -88,6 +88,38 @@ test.describe('Focus into the sticky chrome keeps the window where it is', () =>
     expect(await scrollY(page)).toBe(before)
   })
 
+  test('a Topbar, Statusbar or nested shell in the canvas is scrolled into view, not held where it was', async ({ page }) => {
+    await open(page)
+    for (const id of ['canvas-topbar-button', 'canvas-statusbar-button', 'nested-titlebar-button']) {
+      await scrollTo(page, 0)
+      await page.evaluate((i) => (document.querySelector(`[data-testid="${i}"]`) as HTMLElement).focus(), id)
+      await settle(page)
+      expect(await active(page)).toBe(id)
+      expect(await scrollY(page)).toBeGreaterThan(0)
+      const box = await page.evaluate((i) => {
+        const r = (document.querySelector(`[data-testid="${i}"]`) as HTMLElement).getBoundingClientRect()
+        return { top: Math.round(r.top), bottom: Math.round(r.bottom) }
+      }, id)
+      expect(box.bottom).toBeGreaterThan(0)
+      expect(box.top).toBeLessThan(SIZE.height)
+    }
+  })
+
+  test('a scroll the user or the app makes after focus enters the chrome is not put back', async ({ page }) => {
+    await open(page)
+    await scrollTo(page, SCROLLED)
+    await page.evaluate(() => (document.querySelector('[data-testid="topbar-button"]') as HTMLElement).focus())
+    // The click of a link or a key press ends the hold on the position at once: the scroll it makes stays.
+    await page.keyboard.press('End')
+    await expect.poll(() => scrollY(page)).toBeGreaterThan(SCROLLED)
+    await page.evaluate(() => (document.querySelector('[data-testid="topbar-button"]') as HTMLElement).blur())
+    await scrollTo(page, SCROLLED)
+    await page.evaluate(() => (document.querySelector('[data-testid="statusbar-button"]') as HTMLElement).focus())
+    await page.mouse.move(640, 400)
+    await page.mouse.wheel(0, -200)
+    await expect.poll(() => scrollY(page)).toBeLessThan(SCROLLED)
+  })
+
   test('focus into the content still clears the chrome (the scroll-padding stays)', async ({ page }) => {
     await open(page)
     const top = (id: string) => page.evaluate((i) => Math.round((document.querySelector(`[data-testid="${i}"]`) as HTMLElement).getBoundingClientRect().top), id)

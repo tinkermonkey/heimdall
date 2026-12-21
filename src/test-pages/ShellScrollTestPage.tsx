@@ -9,6 +9,8 @@ import { ShellPage } from '../components/ShellPage'
 import { SplitPane } from '../components/SplitPane'
 import { Panel } from '../components/Panel'
 import { Table } from '../components/Table'
+import { Topbar } from '../components/Topbar'
+import { Statusbar } from '../components/Statusbar'
 
 // ShellLayout's document flow (#610). `?variant=`:
 //   short        a few lines: the canvas still reaches the statusbar and the window does not scroll
@@ -23,7 +25,8 @@ import { Table } from '../components/Table'
 // Modal and a Drawer from the chrome slots; the Drawer has a button that opens a Modal over it (the page is
 // long, so the window scrolls and the sticky chrome is what an overlay has to cover). `?focusables=1` puts a
 // button in the titlebar, topbar and statusbar, and in the long page at its start and its end, for focus
-// that moves into the chrome and into the content (#713).
+// that moves into the chrome and into the content (#713); the long page then also has a Topbar and a Statusbar
+// of its own and a nested ShellLayout below the table, whose controls are not the page shell's chrome.
 type Variant = 'short' | 'long' | 'fill' | 'fill-split' | 'nested' | 'embedded'
 
 const rows = Array.from({ length: 60 }, (_, i) => `result_${String(i + 1).padStart(2, '0')}`)
@@ -76,6 +79,18 @@ function Page({ variant, focusables }: { variant: Variant; focusables: boolean }
           <Panel title="Results" data-testid="long-panel">Pinned results</Panel>
           <div style={{ height: 16 }} />
           <Table className="sticky-table" columns={columns} data={data} rowKey="id" />
+          {focusables && (
+            <div style={{ marginTop: 16 }}>
+              <Topbar breadcrumbs={[{ label: 'Canvas' }]}>{focusButton('canvas-topbar-button', 'Canvas topbar')}</Topbar>
+              <Statusbar left={focusButton('canvas-statusbar-button', 'Canvas statusbar')} />
+              <ShellLayout
+                style={{ '--shell-height': '160px' } as React.CSSProperties}
+                titlebar={{ left: focusButton('nested-titlebar-button', 'Nested titlebar') }}
+              >
+                <p style={{ margin: 0 }}>A nested shell.</p>
+              </ShellLayout>
+            </div>
+          )}
           <h2 id="end" data-testid="end-heading" style={{ margin: '24px 0 0' }}>End of results</h2>
           {focusables && focusButton('content-end', 'Content end')}
         </ShellPage>
