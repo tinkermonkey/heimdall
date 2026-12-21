@@ -67,8 +67,9 @@ interface Spring {
  * The simulation's springs, one per edge, scaled by degree the way d3-force scales its links: an
  * edge's strength is springStrength / min(degree of its two ends), and the pull is shared between
  * the ends by their degrees (a hub takes a small share, a leaf a large one; two ends of equal
- * degree take it equally, each at springStrength / degree). A node's total spring stiffness then
- * stays about springStrength however many edges it has. With a flat strength per edge a node of
+ * degree take it equally, each at springStrength / degree). The two ends' shares sum to twice the
+ * strength (d3-force's sum to once), so a node's total stiffness stays between springStrength and
+ * 2 * springStrength however many edges it has. With a flat strength per edge a node of
  * degree k has stiffness k * springStrength, and under the damped update below that diverges
  * once k passes about 4.35 / springStrength (109 at the defaults): a 400-leaf star's hub grew
  * 12x per step and every position ended NaN.
@@ -287,10 +288,15 @@ export function forceLayout(
 //     (spring force + damping, no repulsion/gravity) so edge lengths pull
 //     back toward springLength between corrections, instead of drifting
 //     across many consecutive separation-only passes;
-//   - a final cleanup phase repeats capped separation passes (no more
-//     relaxation mixed in) until either no overlap remains or a generous
-//     pass budget is exhausted, rather than ending on one uncapped pass
-//     that could itself overshoot into a new overlap or crossing.
+//   - a final cleanup phase (clearOverlaps) repeats capped separation passes
+//     (no more relaxation mixed in) until either no overlap remains or a
+//     generous pass budget is exhausted. Capped passes keep the converged
+//     layout where it is, but they can cycle without converging on a dense
+//     graph (football: 80 and 82 pairs over and over), so what is left goes
+//     to settleOverlaps' uncapped passes and, last, a nearest-free-spot move:
+//     those guarantee no overlap, and in the rare case the capped passes did
+//     not converge they may carry a node across an edge. Only nodes that
+//     overlap move.
 //
 // FINAL_CLEANUP_MAX_PASSES is generous (well beyond what small/default-sized nodes ever need)
 // because with substantially larger nodes (e.g. card-style renderNode content) a bushy topology
@@ -1113,14 +1119,13 @@ export function clusteredForceLayout(
       : { id: g, x: circle.x + shiftX, y: circle.y + shiftY, width: r * 2, height: r * 2 }
   })
   // One macro LayoutEdge per real cross-cluster edge, capped per cluster
-  // pair — more real connections between two clusters should still pull
-  // them harder together, but uncapped this diverges exactly like the
-  // hub-topology bug in "Known scaling/stability issue"
-  // (docs/layout-loop-design.md): a near-complete pathological graph can
-  // put hundreds of real edges between the same two clusters (measured:
-  // 564 on pathological/dense-cluster), and forceLayout's spring force is
-  // additive per edge, so that many duplicates at full springStrength
-  // overwhelms the simulation. MACRO_EDGE_CAP is a no-op on every other
+  // pair. Real connections between two clusters should pull them together
+  // harder, and forceLayout scales a spring by degree, so a repeated edge
+  // softens its own spring instead of stacking on it: past the cap the
+  // extra copies would only make the two pseudo-nodes' degree, and the cost
+  // of every step, grow. A near-complete graph can put hundreds of real
+  // edges between the same two clusters (measured: 564 on
+  // pathological/dense-cluster); MACRO_EDGE_CAP is a no-op on every other
   // corpus fixture (measured max duplicate count elsewhere: 6).
   const macroEdgeCounts = new Map<string, number>()
   const macroEdges: LayoutEdge[] = []
