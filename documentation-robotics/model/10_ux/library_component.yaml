@@ -502,14 +502,14 @@ ux.librarycomponent.checkbox:
     category: heimdall-inputs
     label: Checkbox
   source_reference:
-    provenance: manual
+    provenance: extracted
     locations:
       - file: src/components/Checkbox.tsx
         symbol: Checkbox
   metadata:
     created_at: 2026-12-21T16:14:58.748Z
-    updated_at: 2026-12-21T16:14:58.748Z
-    version: 1
+    updated_at: 2026-12-21T16:38:05.641Z
+    version: 2
 ux.librarycomponent.chip:
   id: 360b4d29-1539-48a3-8873-307570187c9d
   path: ux.librarycomponent.chip
@@ -685,20 +685,20 @@ ux.librarycomponent.empty-state:
   type: librarycomponent
   layer_id: ux
   name: EmptyState
-  description: 'Centred empty state for a list, panel or page: optional `icon`, `title`, `description` (nodes allowed) and `action` (a Button or an anchor), in the voice rules. `compact` fits a table cell or panel; `role="status"` where it replaces loaded content.'
+  description: 'Centred empty state for a list, panel or page: optional `icon` (an icon name or an element), `title`, `description` (nodes allowed) and `action` (a Button or an anchor), in the library voice (terse, no exclamation marks). `compact` draws it smaller for a table cell or panel. `role="status"` is the default, which a screen reader may announce when it appears; a caller passes `role` to change it, or keeps a persistent live region around the slot when the announcement matters. A plain anchor as the action takes the link colour in both canvases; an anchor with its own class keeps its styling.'
   attributes:
     type: feedback
     category: heimdall-data-display
     label: EmptyState
   source_reference:
-    provenance: manual
+    provenance: extracted
     locations:
       - file: src/components/EmptyState.tsx
         symbol: EmptyState
   metadata:
     created_at: 2026-12-21T16:14:58.748Z
-    updated_at: 2026-12-21T16:14:58.748Z
-    version: 1
+    updated_at: 2026-12-21T16:38:05.641Z
+    version: 2
 ux.librarycomponent.entity-picker:
   id: b8816576-66e6-4594-a8e0-773b09505e79
   path: ux.librarycomponent.entity-picker
