@@ -170,3 +170,10 @@ body.dark-canvas .shell-layout__content {
 .shell-layout[data-mobile="false"] .shell-layout__mobile-menu-toggle {
   display: none;
 }
+
+/* The app mark leading the topbar when there is no sidebar. */
+.shell-layout__app-mark {
+  display: flex;
+  align-items: center;
+  flex-shrink: 0;
+}

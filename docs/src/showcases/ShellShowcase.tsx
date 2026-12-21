@@ -221,8 +221,8 @@ export function ShellLayoutShowcase() {
       <ShowcaseSection label="Props">
         <PropsTable>
           <PropRow name="titlebar" type="TitlebarProps & { hide? }" description="Titlebar slot — fixed header row above all content. Pass hide: true to omit." />
-          <PropRow name="appTitle" type="AppTitleProps & { hide? }" description="App title slot — brand mark + name + version at top of sidebar. Pass hide: true to omit." />
-          <PropRow name="sidebar" type="SidebarProps & { hide? }" description="Sidebar slot. Pass hide: true to omit it." />
+          <PropRow name="appTitle" type="AppTitleProps & { hide? }" description="App title slot — brand mark + name + version at top of sidebar. Pass { hide: true } (no title needed) to omit; without a sidebar only its mark is drawn, at the start of the topbar." />
+          <PropRow name="sidebar" type="SidebarProps & { hide? } | false" description="Sidebar slot. Left out, false or { hide: true } (no sections needed) means no sidebar." />
           <PropRow name="topbar" type="TopbarProps & { hide? }" description="Topbar slot. Pass hide: true to omit it." />
           <PropRow name="statusbar" type="StatusbarProps & { hide? }" description="Statusbar slot. Pass hide: true to omit it." />
           <PropRow name="children" type="ReactNode" description="Canvas content rendered inside the main content area" />

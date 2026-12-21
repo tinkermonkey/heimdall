@@ -1,0 +1,43 @@
+{
+  "version": 1,
+  "changesetId": "changeset-1797867197480-zyg3z9v5r",
+  "changesetName": "extract-badeb22..182a817",
+  "gitHead": "182a81767fa703412096c8c669b548ae248821ce",
+  "since": "origin/main",
+  "base": "badeb227f3660881d6c5b2753ba82d26ed45a8b8",
+  "layers": null,
+  "writtenAt": "2026-12-21T15:33:18.179Z",
+  "staged": [
+    {
+      "id": "testing.testcasesketch.shell-layout-slots-a-hidden-sidebar-needs-no-sections-and-draws-no-app-title-rail",
+      "file": "src/components/__tests__/ShellLayout.test.tsx",
+      "symbol": "ShellLayout slots > a hidden sidebar needs no sections and draws no app title rail",
+      "name": "ShellLayout slots > a hidden sidebar needs no sections and draws no app title rail",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.shell-layout-chrome-no-sidebar-leaves-no-left-column-or-app-title-rail",
+      "file": "tests/shell-layout-chrome.spec.ts",
+      "symbol": "ShellLayout chrome > no sidebar leaves no left column or app title rail",
+      "name": "ShellLayout chrome > no sidebar leaves no left column or app title rail",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.shell-layout-chrome-the-app-mark-leads-the-topbar-named-for-the-app",
+      "file": "tests/shell-layout-chrome.spec.ts",
+      "symbol": "ShellLayout chrome > the app mark leads the topbar, named for the app",
+      "name": "ShellLayout chrome > the app mark leads the topbar, named for the app",
+      "origin": {
+        "by": "agent"
+      }
+    }
+  ],
+  "updated": [],
+  "candidateDeletes": [],
+  "suggestedLinks": [],
+  "suggestedDeletes": []
+}

@@ -33272,6 +33272,60 @@ testing.testcasesketch.shared-views-stay-beside-their-first-parent-through-refin
     created_at: 2026-12-15T17:54:36.509Z
     updated_at: 2026-12-15T17:54:36.509Z
     version: 1
+testing.testcasesketch.shell-layout-chrome-no-sidebar-leaves-no-left-column-or-app-title-rail:
+  id: 233c1a13-ec56-434e-adcd-1edb84199541
+  path: testing.testcasesketch.shell-layout-chrome-no-sidebar-leaves-no-left-column-or-app-title-rail
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: ShellLayout chrome > no sidebar leaves no left column or app title rail
+  attributes:
+    status: automated
+  source_reference:
+    provenance: manual
+    locations:
+      - file: tests/shell-layout-chrome.spec.ts
+        symbol: ShellLayout chrome > no sidebar leaves no left column or app title rail
+  metadata:
+    created_at: 2026-12-21T15:20:00.001Z
+    updated_at: 2026-12-21T15:20:00.001Z
+    version: 1
+testing.testcasesketch.shell-layout-chrome-the-app-mark-leads-the-topbar-named-for-the-app:
+  id: 605af3b1-cfcb-4d6f-9424-02f9a5163095
+  path: testing.testcasesketch.shell-layout-chrome-the-app-mark-leads-the-topbar-named-for-the-app
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: ShellLayout chrome > the app mark leads the topbar, named for the app
+  attributes:
+    status: automated
+  source_reference:
+    provenance: manual
+    locations:
+      - file: tests/shell-layout-chrome.spec.ts
+        symbol: ShellLayout chrome > the app mark leads the topbar, named for the app
+  metadata:
+    created_at: 2026-12-21T15:28:39.202Z
+    updated_at: 2026-12-21T15:28:39.202Z
+    version: 1
+testing.testcasesketch.shell-layout-slots-a-hidden-sidebar-needs-no-sections-and-draws-no-app-title-rail:
+  id: e416dc5a-fdfd-4ebc-86db-110284731bfc
+  path: testing.testcasesketch.shell-layout-slots-a-hidden-sidebar-needs-no-sections-and-draws-no-app-title-rail
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: ShellLayout slots > a hidden sidebar needs no sections and draws no app title rail
+  attributes:
+    status: automated
+  source_reference:
+    provenance: manual
+    locations:
+      - file: src/components/__tests__/ShellLayout.test.tsx
+        symbol: ShellLayout slots > a hidden sidebar needs no sections and draws no app title rail
+  metadata:
+    created_at: 2026-12-21T15:20:00.000Z
+    updated_at: 2026-12-21T15:20:00.000Z
+    version: 1
 testing.testcasesketch.small-page-maps-refine-their-views-beside-or-below-their-page:
   id: 4b54595c-dcfc-4b42-991a-ac3491be3004
   path: testing.testcasesketch.small-page-maps-refine-their-views-beside-or-below-their-page
