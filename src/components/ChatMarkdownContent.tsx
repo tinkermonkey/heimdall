@@ -4,10 +4,15 @@ import type { Components } from 'react-markdown'
 import remarkGfm from 'remark-gfm'
 import './ChatMarkdownContent.css'
 
-export interface ChatMarkdownContentProps {
+export type ChatMarkdownLinkTarget = '_blank' | '_self'
+
+export interface ChatMarkdownContentProps extends Omit<React.HTMLAttributes<HTMLDivElement>, 'children' | 'content'> {
   content: string
   isStreaming?: boolean
   className?: string
+  /** Where a link opens. `'_blank'` (the default, a new tab with `rel="noopener noreferrer"`), `'_self'` (stay in the page), or a
+   *  function of the link's `href` to choose per link, e.g. `(href) => (href?.startsWith('/') ? '_self' : '_blank')`. */
+  linkTarget?: ChatMarkdownLinkTarget | ((href: string | undefined) => ChatMarkdownLinkTarget)
   /** Optional syntax highlighter. Receives the raw code string and detected language.
    *  Return a React node — typically a SyntaxHighlighter element.
    *  When omitted, code blocks render as plain pre/code with Heimdall token styling. */
@@ -15,7 +20,7 @@ export interface ChatMarkdownContentProps {
 }
 
 export const ChatMarkdownContent = memo<ChatMarkdownContentProps>(
-  ({ content, isStreaming = false, className, syntaxHighlighter }) => {
+  ({ content, isStreaming = false, className, syntaxHighlighter, linkTarget = '_blank', ...rest }) => {
     const components = useMemo<Components>(
       () => ({
         p: ({ children }) => <p className="chat-markdown__p">{children}</p>,
@@ -32,16 +37,19 @@ export const ChatMarkdownContent = memo<ChatMarkdownContentProps>(
           <blockquote className="chat-markdown__blockquote">{children}</blockquote>
         ),
 
-        a: ({ children, href }) => (
-          <a
-            href={href}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="chat-markdown__link"
-          >
-            {children}
-          </a>
-        ),
+        a: ({ children, href }) => {
+          const target = typeof linkTarget === 'function' ? linkTarget(href) : linkTarget
+          return (
+            <a
+              href={href}
+              target={target}
+              rel={target === '_blank' ? 'noopener noreferrer' : undefined}
+              className="chat-markdown__link"
+            >
+              {children}
+            </a>
+          )
+        },
 
         table: ({ children }) => (
           <div className="chat-markdown__table-wrapper">
@@ -87,7 +95,7 @@ export const ChatMarkdownContent = memo<ChatMarkdownContentProps>(
         ),
         em: ({ children }) => <em className="chat-markdown__em">{children}</em>,
       }),
-      [syntaxHighlighter]
+      [syntaxHighlighter, linkTarget]
     )
 
     const rootClass = [
@@ -99,7 +107,7 @@ export const ChatMarkdownContent = memo<ChatMarkdownContentProps>(
       .join(' ')
 
     return (
-      <div className={rootClass} aria-busy={isStreaming || undefined}>
+      <div {...rest} className={rootClass} aria-busy={isStreaming || undefined}>
         <ReactMarkdown remarkPlugins={[remarkGfm]} components={components}>
           {content}
         </ReactMarkdown>

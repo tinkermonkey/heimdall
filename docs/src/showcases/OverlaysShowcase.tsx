@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { Modal, ConfirmDialog, Toast, CommandPalette, Button, Field, TextInput, Select } from '@tinkermonkey/heimdall-ui'
+import { Modal, ConfirmDialog, Toast, CommandPalette, Popover, Button, Field, TextInput, Select, type PopoverAlign } from '@tinkermonkey/heimdall-ui'
 import { PageHeader, ShowcaseSection, DemoRow, PropsTable, PropRow } from '../components/ShowcaseSection'
 
 export function ModalShowcase() {
@@ -262,6 +262,64 @@ export function CommandPaletteShowcase() {
           <PropRow name="Command.group" type="string" description="Optional section. Commands sharing a group render under one header, in first-appearance order." />
           <PropRow name="placeholder" type="string" def="'Search commands…'" description="Search input placeholder" />
           <PropRow name="emptyMessage" type="string" def="'No commands found'" description="Message shown when no commands match the search query" />
+        </PropsTable>
+      </ShowcaseSection>
+    </div>
+  )
+}
+
+function AlignDemo({ align, justify }: { align: PopoverAlign; justify: 'flex-start' | 'flex-end' | 'center' }) {
+  return (
+    <div style={{ width: 360, display: 'flex', justifyContent: justify, padding: 8, border: '1px dashed rgb(var(--canvas-border, 229 231 235))', borderRadius: 6 }}>
+      <Popover placement="bottom" align={align}>
+        <Popover.Trigger>
+          <Button variant="secondary" size="sm">align="{align}"</Button>
+        </Popover.Trigger>
+        <Popover.Panel aria-label={`Popover aligned to the ${align}`}>
+          <div style={{ padding: 12 }}>Panel aligned to the {align}</div>
+        </Popover.Panel>
+      </Popover>
+    </div>
+  )
+}
+
+export function PopoverShowcase() {
+  return (
+    <div>
+      <PageHeader name="Popover" description="Click-to-open, non-modal panel anchored to a trigger. A compound component: Popover, Popover.Trigger and Popover.Panel." />
+      <ShowcaseSection label="Placement" description="placement picks the side of the trigger the panel opens on; it flips to the opposite side at the viewport edge.">
+        <DemoRow>
+          {(['top', 'bottom', 'left', 'right'] as const).map(side => (
+            <div key={side} style={{ padding: '56px 120px' }}>
+              <Popover placement={side}>
+                <Popover.Trigger>
+                  <Button variant="secondary" size="sm">{side}</Button>
+                </Popover.Trigger>
+                <Popover.Panel aria-label={`Popover on the ${side}`}>
+                  <div style={{ padding: 12 }}>Opens {side}</div>
+                </Popover.Panel>
+              </Popover>
+            </div>
+          ))}
+        </DemoRow>
+      </ShowcaseSection>
+      <ShowcaseSection label="Alignment" description="align lines the panel's start or end edge up with the trigger's, for a trigger at the edge of a column. The default, center, centres the panel on the trigger. A start or end panel that would leave the viewport swaps to the other edge.">
+        <DemoRow>
+          <AlignDemo align="start" justify="flex-start" />
+          <AlignDemo align="center" justify="center" />
+          <AlignDemo align="end" justify="flex-end" />
+        </DemoRow>
+        <div style={{ height: 80 }} />
+      </ShowcaseSection>
+      <ShowcaseSection label="Props">
+        <PropsTable>
+          <PropRow name="placement" type="'top' | 'bottom' | 'left' | 'right'" def="'bottom'" description="Side of the trigger the panel opens on" />
+          <PropRow name="align" type="'start' | 'center' | 'end'" def="'center'" description="Which trigger edge the panel lines up with: start is the left edge (top for left and right placements), end the right edge (bottom)" />
+          <PropRow name="offset" type="number" def="8" description="Gap between trigger and panel in px" />
+          <PropRow name="open" type="boolean" description="Controlled open state; requires onOpenChange" />
+          <PropRow name="onOpenChange" type="(open: boolean) => void" description="Open-state change handler; required with open" />
+          <PropRow name="disableOutsideClick" type="boolean" def="false" description="Keep open on outside mousedown" />
+          <PropRow name="autoFocus" type="boolean" def="false" description="Focus the first focusable element in the panel on open" />
         </PropsTable>
       </ShowcaseSection>
     </div>
