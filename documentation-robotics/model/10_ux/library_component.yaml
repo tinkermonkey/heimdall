@@ -769,7 +769,7 @@ ux.librarycomponent.filter-dropdown:
   type: librarycomponent
   layer_id: ux
   name: FilterDropdown
-  description: "Compound dropdown for filter bars: a trigger with an eyebrow label and summary, and a panel of checkbox (multi) or radio (single) options. The opt-in searchable prop (with searchPlaceholder, searchAriaLabel and emptyMessage) adds a search input at the top of the panel that filters the options by label as you type: sections with no match hide, the empty message shows when nothing matches, options filtered out keep their selection, the input takes focus on open and keeps it while the mouse moves over options, and the query clears on close. A searchable panel is a dialog holding the listbox or radiogroup."
+  description: "Compound dropdown for filter bars: a trigger with an eyebrow label and summary, and a panel of checkbox (multi) or radio (single) options. The opt-in searchable prop (with searchPlaceholder, searchAriaLabel and emptyMessage) adds a search input at the top of the panel that filters the options by label as you type: sections with no match hide, the empty message shows when nothing matches, options filtered out keep their selection, the input takes focus on open and keeps it while the mouse moves over options, and the query clears on close. A searchable panel is a dialog holding the listbox or radiogroup. `open` / `onOpenChange` control the panel from outside and `defaultOpen` sets the starting state; the trigger, Escape, an outside click and a radio pick all call `onOpenChange`."
   attributes:
     type: input
     category: heimdall-inputs
@@ -781,8 +781,8 @@ ux.librarycomponent.filter-dropdown:
         symbol: FilterDropdown
   metadata:
     created_at: 2026-11-23T16:44:48.924Z
-    updated_at: 2026-11-23T16:44:48.924Z
-    version: 1
+    updated_at: 2026-12-21T18:13:04.262Z
+    version: 2
 ux.librarycomponent.follow-control:
   id: 3ee364f4-4a9d-4d26-b062-a3f5f889854f
   path: ux.librarycomponent.follow-control
@@ -1830,7 +1830,7 @@ ux.librarycomponent.row-menu:
   type: librarycomponent
   layer_id: ux
   name: RowMenu
-  description: Kebab trigger that opens a dropdown of row actions, with separators, danger and disabled items, and full keyboard navigation.
+  description: Kebab trigger that opens a dropdown of row actions, with separators, danger and disabled items, and full keyboard navigation. `open` / `onOpenChange` control it from outside (a long-press, right-click or shortcut can open it without touching the DOM) and `defaultOpen` sets the starting state; the trigger, Escape, an outside click and an action all call `onOpenChange`.
   attributes:
     type: navigation
     category: heimdall-page-patterns
@@ -1842,8 +1842,8 @@ ux.librarycomponent.row-menu:
         symbol: RowMenu
   metadata:
     created_at: 2026-11-23T16:44:48.925Z
-    updated_at: 2026-11-23T16:44:48.925Z
-    version: 1
+    updated_at: 2026-12-21T18:13:04.262Z
+    version: 2
 ux.librarycomponent.segmented-control:
   id: 717d9fe3-7f92-4b68-ac0f-0c65ce1b6f37
   path: ux.librarycomponent.segmented-control
@@ -1872,7 +1872,7 @@ ux.librarycomponent.select:
   type: librarycomponent
   layer_id: ux
   name: Select
-  description: Custom dropdown (not a native `<select>`) with single and multi-select modes, compound item children, icons, descriptions, separators and section titles. An item with value `''` is a real choice (selected, its label in the trigger). The trigger takes aria-*, `required`, `onBlur` and `onFocus`; test ids `<id>-trigger`, `-panel` and `-item-<value>`; items take `className` and data-* attributes.
+  description: Custom dropdown (not a native `<select>`) with single and multi-select modes, compound item children, icons, descriptions, separators and section titles. An item with value `''` is a real choice (selected, its label in the trigger). The trigger is a `<button role="combobox">` (the WAI-ARIA select-only combobox pattern, with aria-haspopup=listbox, aria-expanded and aria-controls to the listbox), so aria-required, aria-invalid and aria-errormessage are valid on it; a Select is named by aria-label, aria-labelledby or a label, not by its value. The trigger takes aria-*, `required`, `onBlur` and `onFocus`; test ids `<id>-trigger`, `-panel` and `-item-<value>`; items take `className` and data-* attributes. `open` / `onOpenChange` control the panel from outside and `defaultOpen` sets the starting state; the trigger, Escape, an outside click and a single-mode pick all call `onOpenChange`. A disabled Select does not open.
   attributes:
     type: input
     category: heimdall-inputs
@@ -1884,8 +1884,8 @@ ux.librarycomponent.select:
         symbol: Select
   metadata:
     created_at: 2026-11-23T16:44:48.923Z
-    updated_at: 2026-12-21T16:40:39.649Z
-    version: 2
+    updated_at: 2026-12-21T18:13:04.262Z
+    version: 3
 ux.librarycomponent.shell-layout:
   id: fb66b6e7-7a8f-4199-9489-8a99043fce5b
   path: ux.librarycomponent.shell-layout

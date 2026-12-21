@@ -341,6 +341,10 @@ test.describe('integration: FilterDropdown Component', () => {
     const radioPanel = panels.nth(1)
     await expect(radioPanel).toBeVisible()
 
+    // The panel focuses its first row as it opens; let that land before moving focus by hand, or it
+    // can move focus again between the key's down and up, and Space (which acts on key up) misses.
+    await expect(radioPanel.locator('.dropdown-item').nth(0)).toBeFocused()
+
     // Get second row and focus it
     const secondRow = radioPanel.locator('.dropdown-item').nth(1)
     await secondRow.focus()
@@ -362,6 +366,10 @@ test.describe('integration: FilterDropdown Component', () => {
     const panels = page.locator('.filter-dropdown__panel')
     const radioPanel = panels.nth(1)
     await expect(radioPanel).toBeVisible()
+
+    // The panel focuses its first row as it opens; let that land before moving focus by hand, or it
+    // can move focus again between the key's down and up, and Space (which acts on key up) misses.
+    await expect(radioPanel.locator('.dropdown-item').nth(0)).toBeFocused()
 
     // Get second row and focus it
     const secondRow = radioPanel.locator('.dropdown-item').nth(1)

@@ -459,7 +459,7 @@ application.applicationfunction.clustered-force-layout-algorithm:
   type: applicationfunction
   layer_id: application
   name: Clustered Force Layout Algorithm
-  description: "clusteredForceLayout(): opt-in nested-bubble layout — Louvain clustering + circle packing + a micro force pass per cluster + a macro force pass over cluster pseudo-nodes. A cluster that holds pinned nodes is laid out in the absolute frame around its pins (free members gravitate to the pins' centroid), its macro pseudo-node is pinned at the cluster's centre and the cluster is not rotated, so a pinned node is never torn from its cluster."
+  description: "clusteredForceLayout(): Louvain clusters, packClusters seeds each cluster, a micro forceLayout per cluster in its own local frame, then a macro forceLayout over one pseudo-node per cluster, with clusters oriented toward their neighbours and composed. A pinned node is laid out as a free node in its cluster's local frame and put back at its own coordinates at the end, so clusters whose pins sit close together stay apart as they were laid out (the pin is not pulled into its cluster, so a pin can end far from its cluster mates). The final clearOverlaps leaves no overlapping pair except two pinned nodes. Springs scale with degree and non-finite input is seeded, as in forceLayout."
   source_reference:
     provenance: extracted
     locations:
@@ -467,8 +467,8 @@ application.applicationfunction.clustered-force-layout-algorithm:
         symbol: clusteredForceLayout
   metadata:
     created_at: 2026-09-18T14:34:59.388Z
-    updated_at: 2026-12-21T15:56:15.531Z
-    version: 2
+    updated_at: 2026-12-21T18:14:09.867Z
+    version: 3
 application.applicationfunction.collapse-toggling:
   id: 43266904-5571-464f-8fe9-b8d16a3cb4da
   path: application.applicationfunction.collapse-toggling
@@ -503,6 +503,23 @@ application.applicationfunction.compound-layout-algorithm:
     created_at: 2026-12-04T17:44:22.686Z
     updated_at: 2026-12-21T15:53:08.976Z
     version: 2
+application.applicationfunction.controllable-open-state:
+  id: 8f13df48-f7aa-40e7-a6ef-6903f395d0e7
+  path: application.applicationfunction.controllable-open-state
+  spec_node_id: application.applicationfunction
+  type: applicationfunction
+  layer_id: application
+  name: Controllable Open State
+  description: "useControllableOpen({ open, defaultOpen, onOpenChange }): the open state of RowMenu, Select and FilterDropdown. A defined `open` controls it; otherwise the component holds it, starting at `defaultOpen`. Every request to open or close (trigger, Escape, outside click, item pick) calls `onOpenChange` once, and only when the state would change; controlled, the component stays as `open` says until the caller re-renders."
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: src/hooks/useControllableOpen.ts
+        symbol: useControllableOpen
+  metadata:
+    created_at: 2026-12-21T17:34:03.390Z
+    updated_at: 2026-12-21T17:34:03.390Z
+    version: 1
 application.applicationfunction.controlled-or-uncontrolled-state:
   id: cafc0238-f52c-4400-8a48-43cb66569985
   path: application.applicationfunction.controlled-or-uncontrolled-state
@@ -527,7 +544,7 @@ application.applicationfunction.dropdown-menu-keyboard-navigation:
   type: applicationfunction
   layer_id: application
   name: Dropdown Menu Keyboard Navigation
-  description: "useDropdownMenu(): open state, active item and keyboard navigation shared by Select, FilterDropdown, EntityPicker and RowMenu. A panel holding a [data-dropdown-search] input (FilterDropdown's searchable mode) keeps focus on that input when it opens; ArrowDown, ArrowUp and Tab move between the input and the items (ArrowDown from no focused item lands on the first, ArrowUp on the last), and Home and End are left to the input's caret. An item whose value is '' is a real item: it is listed, can be focused and is reached by the arrow keys, Home and End (nothing focused is null, not '')."
+  description: "useDropdownMenu(): active item and keyboard navigation shared by Select, FilterDropdown, EntityPicker and RowMenu, for an open state the caller owns (see Controllable Open State). A panel holding a [data-dropdown-search] input (FilterDropdown's searchable mode) keeps focus on that input when it opens; ArrowDown, ArrowUp and Tab move between the input and the items (ArrowDown from no focused item lands on the first, ArrowUp on the last), and Home and End are left to the input's caret. The position of an arrow key is the row that has focus, read from the key event, so it moves on from that row even before the open-time focus update has rendered (#692); with no row focused it falls back to the tracked item. An item whose value is '' is a real item: it is listed, can be focused and is reached by the arrow keys, Home and End (nothing focused is null, not '')."
   source_reference:
     provenance: extracted
     locations:
@@ -535,8 +552,8 @@ application.applicationfunction.dropdown-menu-keyboard-navigation:
         symbol: useDropdownMenu
   metadata:
     created_at: 2026-11-24T19:01:20.529Z
-    updated_at: 2026-12-21T16:40:39.651Z
-    version: 2
+    updated_at: 2026-12-21T18:13:04.262Z
+    version: 3
 application.applicationfunction.dropdown-placement:
   id: 719321be-bc59-4843-b4e0-a04bc17b9623
   path: application.applicationfunction.dropdown-placement

@@ -1,0 +1,49 @@
+{
+  "version": 1,
+  "changesetId": "changeset-1797876610334-shx1nlhln",
+  "changesetName": "extract-1d9e2d7..30b5f58",
+  "gitHead": "30b5f58d12c3fe7594af529b9fc52436c53e513f",
+  "since": "origin/main",
+  "base": "1d9e2d7d277425b7b116f1f7c2877094486add9e",
+  "layers": null,
+  "writtenAt": "2026-12-21T18:10:12.762Z",
+  "staged": [
+    {
+      "id": "testing.testcasesketch.clustered-force-layout-holds-every-pin-leaves-no-overlapping-pair-and-stays-finite-wherever-the-pin-4339ab7e",
+      "file": "src/utils/__tests__/graphLayout.test.ts",
+      "symbol": "clusteredForceLayout > holds every pin, leaves no overlapping pair and stays finite, wherever the pin is",
+      "name": "clusteredForceLayout > holds every pin, leaves no overlapping pair and stays finite, wherever the pin is",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.clustered-force-layout-with-pins-from-different-clusters-close-together-698-keeps-four-cliques-of-7feac699",
+      "file": "src/utils/__tests__/graphLayout.test.ts",
+      "symbol": "clusteredForceLayout with pins from different clusters close together (#698) > keeps four cliques of 10 with pins within 170 px from blending",
+      "name": "clusteredForceLayout with pins from different clusters close together (#698) > keeps four cliques of 10 with pins within 170 px from blending",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.clustered-force-layout-with-pins-from-different-clusters-close-together-698-keeps-two-cliques-with-653e79db",
+      "file": "src/utils/__tests__/graphLayout.test.ts",
+      "symbol": "clusteredForceLayout with pins from different clusters close together (#698) > keeps two cliques with pins 60 px apart from blending",
+      "name": "clusteredForceLayout with pins from different clusters close together (#698) > keeps two cliques with pins 60 px apart from blending",
+      "origin": {
+        "by": "agent"
+      }
+    }
+  ],
+  "updated": [],
+  "candidateDeletes": [
+    "testing.testcasesketch.clustered-force-layout-keeps-a-pinned-node-with-its-cluster-and-holds-every-pin",
+    "testing.testcasesketch.settle-overlaps-clears-stacked-boxes-and-holds-pins"
+  ],
+  "suggestedLinks": [],
+  "suggestedDeletes": [
+    "testing.testcasesketch.clustered-force-layout-keeps-a-pinned-node-with-its-cluster-and-holds-every-pin",
+    "testing.testcasesketch.settle-overlaps-clears-stacked-boxes-and-holds-pins"
+  ]
+}

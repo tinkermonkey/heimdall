@@ -2416,6 +2416,25 @@ testing.testcasesketch.cluster-order-keeps-each-community-together-within-its-la
     created_at: 2026-11-24T19:01:20.538Z
     updated_at: 2026-11-24T19:01:20.538Z
     version: 1
+testing.testcasesketch.clustered-force-layout-holds-every-pin-leaves-no-overlapping-pair-and-stays-finite-wherever-the-pin-4339ab7e:
+  id: 71611b73-7146-4144-a679-2808773e01e2
+  path: testing.testcasesketch.clustered-force-layout-holds-every-pin-leaves-no-overlapping-pair-and-stays-finite-wherever-the-pin-4339ab7e
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: clusteredForceLayout > holds every pin, leaves no overlapping pair and stays finite, wherever the pin is
+  attributes:
+    status: automated
+    description: "Two cliques joined by one edge with one member pinned at three places: the pin is held exactly, no pair of nodes overlaps and every position is finite. How far the pinned node's mates sit from it is not asserted."
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: src/utils/__tests__/graphLayout.test.ts
+        symbol: clusteredForceLayout > holds every pin, leaves no overlapping pair and stays finite, wherever the pin is
+  metadata:
+    created_at: 2026-12-21T18:08:23.028Z
+    updated_at: 2026-12-21T18:08:23.028Z
+    version: 1
 testing.testcasesketch.clustered-force-layout-keeps-a-400-leaf-star-finite:
   id: 05cfc6e1-5e1e-4734-b45b-5f43bbc97b01
   path: testing.testcasesketch.clustered-force-layout-keeps-a-400-leaf-star-finite
@@ -2435,24 +2454,43 @@ testing.testcasesketch.clustered-force-layout-keeps-a-400-leaf-star-finite:
     created_at: 2026-12-21T15:22:43.497Z
     updated_at: 2026-12-21T15:22:43.497Z
     version: 1
-testing.testcasesketch.clustered-force-layout-keeps-a-pinned-node-with-its-cluster-and-holds-every-pin:
-  id: 572216b1-dfef-42af-bd00-5510328acf34
-  path: testing.testcasesketch.clustered-force-layout-keeps-a-pinned-node-with-its-cluster-and-holds-every-pin
+testing.testcasesketch.clustered-force-layout-with-pins-from-different-clusters-close-together-698-keeps-four-cliques-of-7feac699:
+  id: 257d5e2e-a4fd-4bd9-9a19-fa04ed49bedd
+  path: testing.testcasesketch.clustered-force-layout-with-pins-from-different-clusters-close-together-698-keeps-four-cliques-of-7feac699
   spec_node_id: testing.testcasesketch
   type: testcasesketch
   layer_id: testing
-  name: clusteredForceLayout > keeps a pinned node with its cluster and holds every pin
+  name: clusteredForceLayout with pins from different clusters close together (#698) > keeps four cliques of 10 with pins within 170 px from blending
   attributes:
     status: automated
-    description: "Two cliques joined by one edge, one member of one clique pinned far from where the cluster pass would put it: the pin is held exactly, and the pinned node's cluster is laid out around it, not apart from it."
+    description: "Four cliques of 10 with one pin in each, within 170 px of one another: no more than 8 of 40 nodes have a node of another clique as their nearest neighbour (4 before #680, 40 with the pin pull), no node boxes overlap and every position is finite."
   source_reference:
     provenance: extracted
     locations:
       - file: src/utils/__tests__/graphLayout.test.ts
-        symbol: clusteredForceLayout > keeps a pinned node with its cluster and holds every pin
+        symbol: clusteredForceLayout with pins from different clusters close together (#698) > keeps four cliques of 10 with pins within 170 px from blending
   metadata:
-    created_at: 2026-12-21T15:22:43.497Z
-    updated_at: 2026-12-21T15:22:43.497Z
+    created_at: 2026-12-21T18:08:23.029Z
+    updated_at: 2026-12-21T18:08:23.029Z
+    version: 1
+testing.testcasesketch.clustered-force-layout-with-pins-from-different-clusters-close-together-698-keeps-two-cliques-with-653e79db:
+  id: 224dcd0e-a454-41a7-adf4-17e2862db676
+  path: testing.testcasesketch.clustered-force-layout-with-pins-from-different-clusters-close-together-698-keeps-two-cliques-with-653e79db
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: clusteredForceLayout with pins from different clusters close together (#698) > keeps two cliques with pins 60 px apart from blending
+  attributes:
+    status: automated
+    description: "Two cliques of 6 with one pin in each, 60 px apart: no more than 4 of 12 nodes have a node of the other clique as their nearest neighbour (2 before #680, 12 with the pin pull), the deepest cluster circle overlap is under 200 px (83 before, 472 with the pull), and no node boxes overlap."
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: src/utils/__tests__/graphLayout.test.ts
+        symbol: clusteredForceLayout with pins from different clusters close together (#698) > keeps two cliques with pins 60 px apart from blending
+  metadata:
+    created_at: 2026-12-21T18:08:23.029Z
+    updated_at: 2026-12-21T18:08:23.029Z
     version: 1
 testing.testcasesketch.clustered-view-bubble-packing-integration:
   id: fd17ad17-286f-4e1e-8a17-7b40455a3a53
