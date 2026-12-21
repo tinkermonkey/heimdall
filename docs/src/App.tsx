@@ -5,8 +5,8 @@ import { IntroductionShowcase } from './showcases/IntroductionShowcase'
 import { ColorsShowcase, TypographyShowcase, SpacingShowcase, RadiusShowcase, UtilitiesShowcase } from './showcases/FoundationShowcase'
 import { IconShowcase, ButtonShowcase, ChipShowcase, BadgeShowcase, VersionPillShowcase, SegmentedControlShowcase } from './showcases/PrimitivesShowcase'
 import { AvatarShowcase } from './showcases/AvatarShowcase'
-import { TextInputShowcase, TextAreaShowcase, NumberInputShowcase, SelectShowcase, TriStateShowcase, FieldShowcase } from './showcases/InputsShowcase'
-import { StatTileShowcase, StatGridShowcase, TableShowcase, KVGridShowcase } from './showcases/DataDisplayShowcase'
+import { TextInputShowcase, TextAreaShowcase, NumberInputShowcase, SelectShowcase, TriStateShowcase, CheckboxShowcase, FieldShowcase } from './showcases/InputsShowcase'
+import { StatTileShowcase, StatGridShowcase, TableShowcase, KVGridShowcase, EmptyStateShowcase } from './showcases/DataDisplayShowcase'
 import { NavItemShowcase, SidebarShowcase, TopbarShowcase, TabBarShowcase } from './showcases/NavigationShowcase'
 import { TitlebarShowcase, AppTitleShowcase, StatusbarShowcase, ShellLayoutShowcase } from './showcases/ShellShowcase'
 import { ModalShowcase, ConfirmDialogShowcase, ToastShowcase, CommandPaletteShowcase } from './showcases/OverlaysShowcase'
@@ -95,6 +95,7 @@ const SHOWCASE_MAP: Record<string, React.ComponentType> = {
   'number-input': NumberInputShowcase,
   select: SelectShowcase,
   'tri-state': TriStateShowcase,
+  checkbox: CheckboxShowcase,
   field: FieldShowcase,
   'filter-dropdown': FilterDropdownShowcase,
   // Data Display
@@ -102,6 +103,7 @@ const SHOWCASE_MAP: Record<string, React.ComponentType> = {
   'stat-grid': StatGridShowcase,
   table: TableShowcase,
   'kv-grid': KVGridShowcase,
+  'empty-state': EmptyStateShowcase,
   'inspector-panel': InspectorPanelShowcase,
   'inspector-panel-test': InspectorPanelTestPage,
   'hierarchy-tree': HierarchyComponentTestPage,
@@ -247,6 +249,7 @@ const NAV_SECTIONS: NavSection[] = [
       { id: 'number-input', label: 'NumberInput', icon: 'data' },
       { id: 'select', label: 'Select', icon: 'chevronDown' },
       { id: 'tri-state', label: 'TriState', icon: 'check' },
+      { id: 'checkbox', label: 'Checkbox', icon: 'check' },
       { id: 'field', label: 'Field', icon: 'layout' },
       { id: 'filter-dropdown', label: 'FilterDropdown', icon: 'filter' },
     ],
@@ -258,6 +261,7 @@ const NAV_SECTIONS: NavSection[] = [
       { id: 'stat-grid', label: 'StatGrid', icon: 'table' },
       { id: 'table', label: 'Table', icon: 'table' },
       { id: 'kv-grid', label: 'KVGrid', icon: 'data' },
+      { id: 'empty-state', label: 'EmptyState', icon: 'search' },
       { id: 'inspector-panel', label: 'InspectorPanel', icon: 'info' },
       { id: 'hierarchy-tree', label: 'HierarchyTree', icon: 'schema' },
       { id: 'cards-and-lists', label: 'Cards & Lists', icon: 'layout' },

@@ -5,6 +5,7 @@ import {
   NumberInput,
   Select,
   TriState,
+  Checkbox,
   Field,
   SegmentedControl,
   FilterDropdown,
@@ -111,6 +112,23 @@ export function BareTriState() {
         <Caption label="indeterminate"><TriState indeterminate /></Caption>
         <Caption label="disabled"><TriState disabled /></Caption>
         <Caption label="disabled checked"><TriState disabled defaultChecked /></Caption>
+      </AxisRow>
+    </BareSection>
+  )
+}
+
+export function BareCheckbox() {
+  return (
+    <BareSection name="Checkbox">
+      <AxisRow label="default">
+        <Checkbox label="Notify on failure" />
+      </AxisRow>
+      <AxisRow label="state">
+        <Caption label="unchecked"><Checkbox label="Unchecked" /></Caption>
+        <Caption label="checked"><Checkbox label="Checked" defaultChecked /></Caption>
+        <Caption label="indeterminate"><Checkbox label="Indeterminate" indeterminate /></Caption>
+        <Caption label="disabled"><Checkbox label="Disabled" disabled /></Caption>
+        <Caption label="disabled checked"><Checkbox label="Disabled checked" disabled defaultChecked /></Caption>
       </AxisRow>
     </BareSection>
   )
@@ -253,6 +271,7 @@ export function BareForms() {
       <BareNumberInput />
       <BareSelect />
       <BareTriState />
+      <BareCheckbox />
       <BareField />
       <BareSegmentedControl />
       <BareFilterDropdown />

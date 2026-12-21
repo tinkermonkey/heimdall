@@ -1025,6 +1025,13 @@ export function ProgressBarShowcase() {
           ))}
         </div>
       </ShowcaseSection>
+      <ShowcaseSection label="Indeterminate" description="For work of unknown length. No aria-valuenow; aria-busy is set. Still under prefers-reduced-motion.">
+        <div style={{ display: 'flex', flexDirection: 'column', gap: 16, maxWidth: 360 }}>
+          {(['cyan', 'emerald', 'amber', 'rose', 'violet', 'neutral'] as const).map((c) => (
+            <ProgressBar key={c} indeterminate color={c} label={`${c} working`} />
+          ))}
+        </div>
+      </ShowcaseSection>
       <ShowcaseSection label="Visible label">
         <div style={{ maxWidth: 360 }}>
           <ProgressBar percent={60} color="amber" label="3 of 5 criteria met" showLabel />
@@ -1032,7 +1039,8 @@ export function ProgressBarShowcase() {
       </ShowcaseSection>
       <ShowcaseSection label="Props">
         <PropsTable>
-          <PropRow name="percent" type="number" required description="Fill level from 0 to 100. NaN is treated as 0." />
+          <PropRow name="percent" type="number" required description="Fill level from 0 to 100. NaN is treated as 0. Not allowed with indeterminate." />
+          <PropRow name="indeterminate" type="boolean" def="false" description="Work of unknown length: the fill slides, with no aria-valuenow, aria-valuemin or aria-valuemax, and aria-busy." />
           <PropRow name="color" type="ProgressBarColor" def="'emerald'" description="StatusColor name: emerald, amber, rose, cyan, violet, or neutral." />
           <PropRow name="height" type="number" def="6" description="Track height in pixels." />
           <PropRow name="label" type="string" description="aria-label text for screen readers." />

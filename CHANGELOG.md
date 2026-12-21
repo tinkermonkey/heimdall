@@ -6,6 +6,16 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added
+
+- **`Checkbox` (#637).** A labelled checkbox: `checked` / `defaultChecked` / `onChange` / `label` / `disabled` / `indeterminate`. It draws `TriState`'s box inside a `<label>`, so a click on the text toggles it. `onChange` takes the native change event, as `TriState` and `TextInput` do (read `event.target.checked`), so `name` and `value` work in a plain form; `className` goes on the label, the ref and the other props on the input. Exported with `CheckboxProps`.
+
+- **`Toast` takes an `action`, and pauses on hover and focus (#637).** `action={{ label, onClick }}` draws one text button under the message; `onClick` does not dismiss the toast, the caller closes it. The auto-dismiss timer now pauses while the pointer is over the toast or focus is inside it, and resumes with the time that was left; `pauseOnInteraction={false}` keeps the old behaviour. `ToastAction` is exported.
+
+- **`ProgressBar` has an `indeterminate` state (#659).** For work of unknown length: the fill slides, there is no `aria-valuenow`, `aria-valuemin` or `aria-valuemax`, and `aria-busy` is set. Every colour works. Under `prefers-reduced-motion` the fill stops and shows as a still, dimmed bar across the track. `ProgressBarProps` is now a union: `percent` is required unless `indeterminate` is set, and is not allowed with it.
+
+- **`EmptyState` (#674).** The empty slot of a list, table, panel or page: an optional `icon` (an icon name or an element), `title`, `description` (nodes allowed) and `action` (a `Button` or an `<a href>`), centred in its box, with `compact` for a table cell or a panel and `role="status"` by default. Fits `Table`'s `emptyState`. Exported with `EmptyStateProps`.
+
 ### Changed
 
 - **`ShellLayout` draws no app title rail without a sidebar, and keeps the app's mark in the topbar (#609).** The title is the sidebar's header, so with no sidebar (left out, `false` or `{ hide: true }`) a given `appTitle` is no longer drawn on its own at the left of the main row: the topbar and canvas start at the left edge, and the app's mark (the amber mark, or `appTitle.mark`) leads the topbar, named for the app. The name and version are not drawn; with no topbar nothing is. An app with a sidebar is unchanged.
@@ -19,6 +29,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - **A hub bus's leads keep the router's clearance from other nodes (#589).** The lattice routes every line at least `clearance` (10 px) from a node it does not end on; drawing a hub bus as side-by-side leads (#546) then moved lines up to 9 px toward a node, inside that clearance, and only kept them out of the node's box. A bus whose leads would come within the clearance of a node is now drawn as its trunk. On #589's seeded 25-node graph (as drawn before #621) a lead ran 9 px from a node; no drawing in the visual suite changes.
 
 - **`ShellLayout`'s `sidebar` and `appTitle` need no required props when hidden (#608, #609).** `sidebar={{ hide: true }}` no longer needs `sections: []`, and `appTitle={{ hide: true }}` no longer needs a `title` that is never shown. `sidebar` also accepts `false`, and left out means no sidebar, as before. A slot that is not hidden still needs its required props.
+
+- **`Toast`'s timer no longer restarts when `onClose` changes identity (#637).** An inline `onClose` in a parent that re-rendered often kept postponing the dismissal; the timer now reads the latest `onClose` and restarts only when `isOpen` or `duration` changes.
 
 ## [0.25.0]
 

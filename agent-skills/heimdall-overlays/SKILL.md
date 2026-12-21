@@ -157,6 +157,8 @@ import { Toast } from '@tinkermonkey/heimdall-ui'
 | `variant` | `ToastVariant` (`'success' \| 'error' \| 'warning' \| 'info'`) | `'info'` | Icon, color and ARIA role preset |
 | `icon` | `IconName` | — | Overrides the variant icon |
 | `duration` | `number` | `4000` | Auto-dismiss delay in ms; `0` disables |
+| `action` | `ToastAction` (`{ label: string; onClick: () => void }`) | — | One text button under the message. It does not dismiss the toast; close it from `onClick` |
+| `pauseOnInteraction` | `boolean` | `true` | Pauses the auto-dismiss timer while the pointer is over the toast or focus is inside it; it resumes with the time left |
 | `...divProps` | | | Remaining props spread onto the root `<div>` |
 
 ### Usage
@@ -192,12 +194,24 @@ import { Toast } from '@tinkermonkey/heimdall-ui'
 </div>
 ```
 
+```tsx
+// An action: undo, then close
+<Toast
+  isOpen={deleted}
+  onClose={() => setDeleted(false)}
+  title="Deleted cls_organism"
+  subtitle="47 individuals were unlinked."
+  action={{ label: 'Undo', onClick: () => { restore(); setDeleted(false) } }}
+/>
+```
+
 ### Gotchas
 
 - Position it yourself: the root is `position: relative` with `max-width: 400px`. Pass `style` for one toast, or wrap several in a fixed flex column.
 - Variant icons: success `check`, error `x`, warning `alert`, info `info`. Colors: emerald, rose, amber, cyan.
 - `error` and `warning` render `role="alert"` with `aria-live="assertive"`; the others `role="status"` with `aria-live="polite"`.
-- The auto-dismiss timer restarts whenever `onClose` changes identity. An inline arrow in a parent that re-renders often keeps postponing the dismissal; pass a stable callback (`useCallback`).
+- The timer reads the latest `onClose`, so an inline arrow does not restart it. It restarts when `isOpen` or `duration` changes.
+- Hover or focus pauses the timer (`pauseOnInteraction`); moving the pointer out, or focus out of the toast, resumes it with the time that was left, not a full `duration`. Pass `pauseOnInteraction={false}` for the old behaviour.
 - `duration={0}` keeps the toast open until the dismiss button is clicked. The dismiss button always renders.
 - There is no queue. Manage which toasts are open in your own state.
 
