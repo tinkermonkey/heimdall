@@ -1,0 +1,14 @@
+id: changeset-1797867197480-zyg3z9v5r
+name: extract-badeb22..182a817
+description: "As-built record of the ShellLayout no-sidebar change (#608, #609), to verify the shell-layout-no-sidebar-608-609 plan"
+created: 2026-12-21T15:33:17.498Z
+modified: 2026-12-21T15:34:45.823Z
+status: recorded
+baseSnapshot: v2:sha256:ac3726d684e18e683de7a7b1ba741c1e9e1e9b7d6e661394d70c60bd88dde490
+origin:
+  kind: extract
+purpose: verification
+verifies: changeset-1797866388942-2nayzcjzf
+scope:
+  since: origin/main
+  codeCommit: 182a81767fa703412096c8c669b548ae248821ce

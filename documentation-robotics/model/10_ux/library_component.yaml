@@ -1851,7 +1851,7 @@ ux.librarycomponent.shell-layout:
   type: librarycomponent
   layer_id: ux
   name: ShellLayout
-  description: "Full-viewport IDE chrome: optional Titlebar on top, Sidebar (with AppTitle) on the left, Topbar above a scrolling canvas `<main>` (the containing block for a page's absolutely positioned content, so the document never scrolls under the shell), optional Statusbar at the bottom, and a drawer-based sidebar below a mobile breakpoint."
+  description: "Full-viewport IDE chrome: optional Titlebar on top, Sidebar (with AppTitle) on the left, Topbar above a scrolling canvas `<main>` (the containing block for a page's absolutely positioned content, so the document never scrolls under the shell), optional Statusbar at the bottom, and a drawer-based sidebar below a mobile breakpoint. Without a sidebar (`sidebar` left out, `false`, or `{ hide: true }` with no `sections`) there is no left column and no app title rail: the app's mark leads the topbar instead, named for the app, and the name and version are not drawn; `appTitle` needs no `title` when hidden (#608, #609)."
   attributes:
     type: layout
     category: heimdall-shell
@@ -1863,8 +1863,8 @@ ux.librarycomponent.shell-layout:
         symbol: ShellLayout
   metadata:
     created_at: 2026-11-23T16:44:48.924Z
-    updated_at: 2026-11-23T16:44:48.924Z
-    version: 1
+    updated_at: 2026-12-21T15:34:43.278Z
+    version: 2
 ux.librarycomponent.side-by-side-diff:
   id: 7cc455fb-29b3-402a-84fc-e398f3961ccf
   path: ux.librarycomponent.side-by-side-diff

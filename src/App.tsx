@@ -20,6 +20,7 @@ import AdvancedOverlayComponentsTestPage from './test-pages/AdvancedOverlayCompo
 import FoundationTestPage from './test-pages/FoundationTestPage'
 import NavigationComponentTestPage from './test-pages/NavigationComponentTestPage'
 import SidebarUncontrolledTestPage from './test-pages/SidebarUncontrolledTestPage'
+import ShellLayoutChromeTestPage from './test-pages/ShellLayoutChromeTestPage'
 import SidebarNestedTestPage from './test-pages/SidebarNestedTestPage'
 import SidebarPassthroughTestPage from './test-pages/SidebarPassthroughTestPage'
 import InspectorEmptyStateTestPage from './test-pages/InspectorEmptyStateTestPage'
@@ -144,6 +145,10 @@ export default function App() {
 
   if (exampleParam === 'navigation') {
     return <NavigationComponentTestPage />
+  }
+
+  if (exampleParam === 'shell-layout-chrome') {
+    return <ShellLayoutChromeTestPage />
   }
 
   if (exampleParam === 'sidebar-uncontrolled') {

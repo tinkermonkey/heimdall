@@ -14,6 +14,15 @@ export interface AppTitleProps extends React.HTMLAttributes<HTMLDivElement> {
   action?: React.ReactNode
 }
 
+/** The mark slot of the brand row: the app's own logo, or the amber mark. Shared with ShellLayout, which draws it alone when there is no sidebar. */
+export function AppTitleMark({ mark }: { mark?: React.ReactNode }) {
+  return (
+    <div className={mark != null ? 'app-title__mark app-title__mark--custom' : 'app-title__mark'} aria-hidden="true">
+      {mark}
+    </div>
+  )
+}
+
 export const AppTitle = React.forwardRef<HTMLDivElement, AppTitleProps>(
   ({ title, version, collapsed = false, mark, action, className = '', 'aria-label': ariaLabel, ...props }, ref) => {
     const classNames = [
@@ -28,12 +37,7 @@ export const AppTitle = React.forwardRef<HTMLDivElement, AppTitleProps>(
 
     return (
       <div ref={ref} className={classNames} aria-label={computedLabel} role="banner" {...props}>
-        <div
-          className={mark != null ? 'app-title__mark app-title__mark--custom' : 'app-title__mark'}
-          aria-hidden="true"
-        >
-          {mark}
-        </div>
+        <AppTitleMark mark={mark} />
         {!collapsed && (
           <div className="app-title__text">
             <div className="app-title__name">{title}</div>

@@ -1885,6 +1885,25 @@ testing.testcoveragetarget.shell-framework-components:
     created_at: 2026-11-23T16:46:06.885Z
     updated_at: 2026-11-23T16:46:06.885Z
     version: 1
+testing.testcoveragetarget.shell-layout-chrome:
+  id: 2885da72-8764-4381-b20b-1abddb8c5c50
+  path: testing.testcoveragetarget.shell-layout-chrome
+  spec_node_id: testing.testcoveragetarget
+  type: testcoveragetarget
+  layer_id: testing
+  name: Shell Layout Chrome
+  description: "Playwright spec tests/shell-layout-chrome.spec.ts and Vitest tests src/components/__tests__/ShellLayout.test.tsx: ShellLayout with no sidebar."
+  attributes:
+    targetType: ui-component
+    priority: medium
+  source_reference:
+    provenance: manual
+    locations:
+      - file: tests/shell-layout-chrome.spec.ts
+  metadata:
+    created_at: 2026-12-21T15:19:59.998Z
+    updated_at: 2026-12-21T15:19:59.998Z
+    version: 1
 testing.testcoveragetarget.sidebar-passthrough-browser:
   id: 1acc16a0-4d58-4066-a7a8-803ea5c7b764
   path: testing.testcoveragetarget.sidebar-passthrough-browser
