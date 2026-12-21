@@ -127,8 +127,12 @@ export function galaxyBodyRadii(
 ): Map<string, number> {
   const scaled = new Map([...weightOf].map(([id, w]) => [id, Math.sqrt(Math.max(0, w))]))
   const ws = [...scaled.values()]
-  const lo = Math.min(...ws)
-  const hi = Math.max(...ws)
+  let lo = Infinity
+  let hi = -Infinity
+  for (const w of ws) {
+    lo = Math.min(lo, w)
+    hi = Math.max(hi, w)
+  }
   const minA = minRadius ** 2
   const maxA = maxRadius ** 2
   const radii = new Map<string, number>()
@@ -399,6 +403,9 @@ function buildLocalSystems(forest: Forest): Map<string, LocalSystem> {
         R = Math.max(R, Math.hypot(q.x, q.y) + radiusOf(mid))
       }
     })
+    // A child's system now lives, placed, inside this one; dropping it keeps memory linear in the
+    // node count rather than quadratic (a 10,000-node chain held ~50 million points: heap OOM, #569).
+    for (const kid of kids) out.delete(kid)
     out.set(id, { pts, R })
   }
   return out

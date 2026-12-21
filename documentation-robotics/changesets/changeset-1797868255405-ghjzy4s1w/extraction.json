@@ -1,0 +1,124 @@
+{
+  "version": 1,
+  "changesetId": "changeset-1797868255405-ghjzy4s1w",
+  "changesetName": "extract-badeb22..13e8fbd",
+  "gitHead": "13e8fbdd927f19b0bd7d78a1c6d2ada93895ad8d",
+  "since": "origin/main",
+  "base": "badeb227f3660881d6c5b2753ba82d26ed45a8b8",
+  "layers": null,
+  "writtenAt": "2026-12-21T15:51:56.420Z",
+  "staged": [
+    {
+      "id": "testing.testcasesketch.a-i-node-chain-breaks-a-structural-cycle-as-long-as-the-chain",
+      "file": "src/utils/deepTrees.test.ts",
+      "symbol": "a %i-node chain > breaks a structural cycle as long as the chain",
+      "name": "a %i-node chain > breaks a structural cycle as long as the chain",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.a-i-node-chain-builds-the-structural-forest-and-its-descendant-closure",
+      "file": "src/utils/deepTrees.test.ts",
+      "symbol": "a %i-node chain > builds the structural forest and its descendant closure",
+      "name": "a %i-node chain > builds the structural forest and its descendant closure",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.a-i-node-chain-lays-out-a-chain-of-nested-groups-in-compound",
+      "file": "src/utils/deepTrees.test.ts",
+      "symbol": "a %i-node chain > lays out a chain of nested groups in compound",
+      "name": "a %i-node chain > lays out a chain of nested groups in compound",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.a-i-node-chain-lays-out-in-compound-with-finite-positions-and-a-route-per-edge",
+      "file": "src/utils/deepTrees.test.ts",
+      "symbol": "a %i-node chain > lays out in compound with finite positions and a route per edge",
+      "name": "a %i-node chain > lays out in compound with finite positions and a route per edge",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.a-i-node-chain-lays-out-in-galaxy-with-finite-positions",
+      "file": "src/utils/deepTrees.test.ts",
+      "symbol": "a %i-node chain > lays out in galaxy with finite positions",
+      "name": "a %i-node chain > lays out in galaxy with finite positions",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.a-i-node-chain-lays-out-in-radial-tree-with-finite-positions",
+      "file": "src/utils/deepTrees.test.ts",
+      "symbol": "a %i-node chain > lays out in radial-tree with finite positions",
+      "name": "a %i-node chain > lays out in radial-tree with finite positions",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.a-node-with-very-many-children-builds-the-forest-and-its-descendant-closure-no-spread-of-the-child-9ae08a1f",
+      "file": "src/utils/deepTrees.test.ts",
+      "symbol": "a node with very many children > builds the forest and its descendant closure (no spread of the child list into push)",
+      "name": "a node with very many children > builds the forest and its descendant closure (no spread of the child list into push)",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.compound-with-very-many-layers-or-very-wide-layers-lays-out-one-wide-layer-no-spread-into-math-max",
+      "file": "src/utils/deepTrees.test.ts",
+      "symbol": "compound with very many layers or very wide layers > lays out one wide layer (no spread into Math.max)",
+      "name": "compound with very many layers or very wide layers > lays out one wide layer (no spread into Math.max)",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.output-on-existing-small-inputs-is-unchanged-build-structural-forest-structural-descendants-and-68bb2656",
+      "file": "src/utils/deepTrees.test.ts",
+      "symbol": "output on existing small inputs is unchanged > buildStructuralForest, structuralDescendants and galaxyGroupMap",
+      "name": "output on existing small inputs is unchanged > buildStructuralForest, structuralDescendants and galaxyGroupMap",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.output-on-existing-small-inputs-is-unchanged-compound-layout-groups-a-cycle-a-wrapped-layer-routes",
+      "file": "src/utils/deepTrees.test.ts",
+      "symbol": "output on existing small inputs is unchanged > compoundLayout (groups, a cycle, a wrapped layer, routes)",
+      "name": "output on existing small inputs is unchanged > compoundLayout (groups, a cycle, a wrapped layer, routes)",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.output-on-existing-small-inputs-is-unchanged-galaxy-layout",
+      "file": "src/utils/deepTrees.test.ts",
+      "symbol": "output on existing small inputs is unchanged > galaxyLayout",
+      "name": "output on existing small inputs is unchanged > galaxyLayout",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.output-on-existing-small-inputs-is-unchanged-radial-tree-layout",
+      "file": "src/utils/deepTrees.test.ts",
+      "symbol": "output on existing small inputs is unchanged > radialTreeLayout",
+      "name": "output on existing small inputs is unchanged > radialTreeLayout",
+      "origin": {
+        "by": "agent"
+      }
+    }
+  ],
+  "updated": [],
+  "candidateDeletes": [],
+  "suggestedLinks": [],
+  "suggestedDeletes": []
+}

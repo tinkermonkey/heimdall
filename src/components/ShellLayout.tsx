@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from 'react'
-import { AppTitle, AppTitleProps } from './AppTitle'
+import { AppTitleMark, AppTitleProps } from './AppTitle'
 import { Titlebar, TitlebarProps } from './Titlebar'
 import { Statusbar, StatusbarProps } from './Statusbar'
 import { Sidebar, SidebarProps } from './Sidebar'
@@ -13,11 +13,16 @@ import './ShellLayout.css'
 // Link targets that still open in this tab (or its frame tree).
 const SAME_TAB_TARGETS = new Set(['_self', '_parent', '_top'])
 
+// A slot's props, or `{ hide: true }` alone: a hidden slot needs none of its required props.
+type ShellSlot<P> = (P & { hide?: boolean }) | (Partial<P> & { hide: true })
+
 export interface ShellLayoutProps extends React.HTMLAttributes<HTMLDivElement> {
   titlebar?: TitlebarProps & { hide?: boolean }
-  appTitle?: AppTitleProps & { hide?: boolean }
+  /** Brand row at the top of the sidebar column. With no sidebar only its mark is drawn, at the start of the topbar. */
+  appTitle?: ShellSlot<AppTitleProps>
   topbar?: TopbarProps & { hide?: boolean }
-  sidebar?: SidebarProps & { hide?: boolean }
+  /** Left navigation. Left out, `false` or `{ hide: true }` means no sidebar (and no app title); `sections` is not needed then. */
+  sidebar?: ShellSlot<SidebarProps> | false
   statusbar?: StatusbarProps & { hide?: boolean }
   /** Mobile breakpoint in pixels (default: 768, matching Topbar/Statusbar and ADR-2/ADR-4). Set to false to disable mobile sidebar overlay behavior. */
   mobileBreakpoint?: number | false
@@ -59,14 +64,15 @@ export const ShellLayout = React.forwardRef<HTMLDivElement, ShellLayoutProps>(
     const { hide: _titlebarHide, ...titlebarProps } = titlebar ?? {} as TitlebarProps & { hide?: boolean }
     const renderTitlebar = titlebar && !titlebar.hide
 
-    const { hide: _appTitleHide, ...appTitleProps } = appTitle ?? {} as AppTitleProps & { hide?: boolean }
-    const renderAppTitle = appTitle && !appTitle.hide
+    // The app title is the sidebar's header: it is drawn only inside a sidebar.
+    const { hide: _appTitleHide, ...appTitleProps } = (appTitle || {}) as AppTitleProps & { hide?: boolean }
+    const renderAppTitle = !!appTitle && !appTitle.hide && !!appTitleProps.title
 
     const { hide: _topbarHide, ...topbarProps } = topbar ?? {} as TopbarProps & { hide?: boolean }
     const renderTopbar = topbar && !topbar.hide
 
-    const { hide: _sidebarHide, ...sidebarProps } = sidebar ?? {} as SidebarProps & { hide?: boolean }
-    const renderSidebar = sidebar && !sidebar.hide
+    const { hide: _sidebarHide, ...sidebarProps } = (sidebar || {}) as SidebarProps & { hide?: boolean }
+    const renderSidebar = !!sidebar && !sidebar.hide
 
     const { hide: _statusbarHide, ...statusbarProps } = statusbar ?? {} as StatusbarProps & { hide?: boolean }
     const renderStatusbar = statusbar && !statusbar.hide
@@ -102,6 +108,15 @@ export const ShellLayout = React.forwardRef<HTMLDivElement, ShellLayoutProps>(
         }
       : sidebarProps
 
+    // Without a sidebar the brand row has no column to sit in: its mark leads the topbar instead,
+    // named for the app. The name and version are not drawn.
+    const appMark =
+      !renderSidebar && renderAppTitle ? (
+        <div className="shell-layout__app-mark" role="img" aria-label={appTitleProps.title}>
+          <AppTitleMark mark={appTitleProps.mark} />
+        </div>
+      ) : null
+
     const mobileMenuToggle = isMobile && renderSidebar && (
       <button
         type="button"
@@ -119,6 +134,7 @@ export const ShellLayout = React.forwardRef<HTMLDivElement, ShellLayoutProps>(
           mobileBreakpoint: topbarProps.mobileBreakpoint ?? mobileBreakpoint,
           leadingContent: (
             <>
+              {appMark}
               {isMobile && mobileMenuToggle}
               {topbarProps?.leadingContent}
             </>
@@ -130,18 +146,14 @@ export const ShellLayout = React.forwardRef<HTMLDivElement, ShellLayoutProps>(
       <div ref={ref} className={classNames} data-mobile={mobileMatch} {...props}>
         {renderTitlebar && <Titlebar {...titlebarProps} />}
         <div className="shell-layout__main">
-          {renderSidebar ? (
-            !isMobile && (
-              <div className="shell-layout__sidebar-col">
-                <Sidebar
-                  {...sidebarPropsWithMobileOverrides}
-                  appTitle={renderAppTitle ? appTitleProps : sidebarPropsWithMobileOverrides.appTitle}
-                />
-              </div>
-            )
-          ) : renderAppTitle ? (
-            <AppTitle {...appTitleProps} />
-          ) : null}
+          {renderSidebar && !isMobile && (
+            <div className="shell-layout__sidebar-col">
+              <Sidebar
+                {...sidebarPropsWithMobileOverrides}
+                appTitle={renderAppTitle ? appTitleProps : sidebarPropsWithMobileOverrides.appTitle}
+              />
+            </div>
+          )}
           <div className="shell-layout__content">
             {renderTopbar && <Topbar {...topbarPropsWithMobileMenu} />}
             {!renderTopbar && isMobile && mobileMenuToggle && (

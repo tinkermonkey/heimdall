@@ -43,10 +43,16 @@ export function buildStructuralForest(nodeIds: readonly string[], edges: readonl
   const rootIds = new Set(uniqueNodeIds.filter(id => !parentOf.has(id)))
   const roots: string[] = Array.from(rootIds)
   const visited = new Set<string>()
-  const visit = (id: string): void => {
-    if (visited.has(id)) return
-    visited.add(id)
-    for (const child of childrenOf.get(id) ?? []) visit(child)
+  // Explicit stack, not recursion: a chain of a few thousand nodes overflowed the call stack (#569).
+  // Only which nodes get visited matters here, not the order.
+  const visit = (start: string): void => {
+    const stack = [start]
+    while (stack.length > 0) {
+      const id = stack.pop()!
+      if (visited.has(id)) continue
+      visited.add(id)
+      for (const child of childrenOf.get(id) ?? []) stack.push(child)
+    }
   }
   roots.forEach(visit)
 
@@ -101,7 +107,8 @@ export function structuralDescendants(id: string, childrenOf: ReadonlyMap<string
     const next = queue[head++]
     if (result.has(next)) continue
     result.add(next)
-    queue.push(...(childrenOf.get(next) ?? []))
+    // A loop, not push(...children): spreading a very wide node's child list overflows the stack.
+    for (const child of childrenOf.get(next) ?? []) queue.push(child)
   }
   return result
 }
