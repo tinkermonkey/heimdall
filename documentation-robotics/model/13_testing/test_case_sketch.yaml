@@ -2455,6 +2455,294 @@ testing.testcasesketch.color-literal-check-rejects-a-component-literal:
     created_at: 2026-11-24T21:49:32.045Z
     updated_at: 2026-11-24T21:49:32.045Z
     version: 1
+testing.testcasesketch.command-palette-filter-a-filter-function-decides-per-command:
+  id: 70381aa0-939f-436c-ae93-ddaaad53633b
+  path: testing.testcasesketch.command-palette-filter-a-filter-function-decides-per-command
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: CommandPalette filter > a filter function decides per command
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: src/components/__tests__/CommandPalette.test.tsx
+        symbol: CommandPalette filter > a filter function decides per command
+  metadata:
+    created_at: 2026-12-21T17:02:20.166Z
+    updated_at: 2026-12-21T17:02:20.166Z
+    version: 1
+testing.testcasesketch.command-palette-filter-a-list-that-shrinks-under-the-selection-keeps-one-row-selected-and-enter-f30cd32f:
+  id: d07300fb-bacb-428a-a9ff-8356f7fbb987
+  path: testing.testcasesketch.command-palette-filter-a-list-that-shrinks-under-the-selection-keeps-one-row-selected-and-enter-f30cd32f
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: CommandPalette filter > a list that shrinks under the selection keeps one row selected, and Enter runs it
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: src/components/__tests__/CommandPalette.test.tsx
+        symbol: CommandPalette filter > a list that shrinks under the selection keeps one row selected, and Enter runs it
+  metadata:
+    created_at: 2026-12-21T17:02:20.167Z
+    updated_at: 2026-12-21T17:02:20.167Z
+    version: 1
+testing.testcasesketch.command-palette-filter-filter-false-lists-every-command-as-given-whatever-is-typed:
+  id: 658744cd-40bf-4083-84e7-049d910b3055
+  path: testing.testcasesketch.command-palette-filter-filter-false-lists-every-command-as-given-whatever-is-typed
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: CommandPalette filter > filter={false} lists every command as given, whatever is typed
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: src/components/__tests__/CommandPalette.test.tsx
+        symbol: CommandPalette filter > filter={false} lists every command as given, whatever is typed
+  metadata:
+    created_at: 2026-12-21T17:02:20.167Z
+    updated_at: 2026-12-21T17:02:20.167Z
+    version: 1
+testing.testcasesketch.command-palette-filter-the-built-in-filter-reads-string-labels-descriptions-and-search-text-not-884d1e8d:
+  id: ef86cf33-3ba6-4690-b4d2-5448b7d50665
+  path: testing.testcasesketch.command-palette-filter-the-built-in-filter-reads-string-labels-descriptions-and-search-text-not-884d1e8d
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: CommandPalette filter > the built-in filter reads string labels, descriptions and searchText, not nodes
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: src/components/__tests__/CommandPalette.test.tsx
+        symbol: CommandPalette filter > the built-in filter reads string labels, descriptions and searchText, not nodes
+  metadata:
+    created_at: 2026-12-21T17:02:20.167Z
+    updated_at: 2026-12-21T17:02:20.167Z
+    version: 1
+testing.testcasesketch.command-palette-items-and-attributes-draws-a-node-label-and-description-as-given:
+  id: f097d3b8-9703-41d7-a92f-183562d7866a
+  path: testing.testcasesketch.command-palette-items-and-attributes-draws-a-node-label-and-description-as-given
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: CommandPalette items and attributes > draws a node label and description as given
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: src/components/__tests__/CommandPalette.test.tsx
+        symbol: CommandPalette items and attributes > draws a node label and description as given
+  metadata:
+    created_at: 2026-12-21T17:02:20.167Z
+    updated_at: 2026-12-21T17:02:20.167Z
+    version: 1
+testing.testcasesketch.command-palette-items-and-attributes-draws-nothing-while-closed-whatever-the-query:
+  id: 5f4d9a84-1dc1-4876-bd4f-33e701740ff9
+  path: testing.testcasesketch.command-palette-items-and-attributes-draws-nothing-while-closed-whatever-the-query
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: CommandPalette items and attributes > draws nothing while closed, whatever the query
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: src/components/__tests__/CommandPalette.test.tsx
+        symbol: CommandPalette items and attributes > draws nothing while closed, whatever the query
+  metadata:
+    created_at: 2026-12-21T17:02:20.167Z
+    updated_at: 2026-12-21T17:02:20.167Z
+    version: 1
+testing.testcasesketch.command-palette-items-and-attributes-forwards-class-name-and-attributes-to-the-dialog-which-keeps-e590cc1f:
+  id: d15dc8b9-fe63-42f1-9f1c-082497fda88a
+  path: testing.testcasesketch.command-palette-items-and-attributes-forwards-class-name-and-attributes-to-the-dialog-which-keeps-e590cc1f
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: CommandPalette items and attributes > forwards className and attributes to the dialog, which keeps its own class and role
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: src/components/__tests__/CommandPalette.test.tsx
+        symbol: CommandPalette items and attributes > forwards className and attributes to the dialog, which keeps its own class and role
+  metadata:
+    created_at: 2026-12-21T17:02:20.167Z
+    updated_at: 2026-12-21T17:02:20.167Z
+    version: 1
+testing.testcasesketch.command-palette-items-and-attributes-names-the-dialog-by-its-title-unless-the-app-gives-aria-label:
+  id: a398fb63-db3f-4956-a0ea-416b92c55fdb
+  path: testing.testcasesketch.command-palette-items-and-attributes-names-the-dialog-by-its-title-unless-the-app-gives-aria-label
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: CommandPalette items and attributes > names the dialog by its title unless the app gives aria-label
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: src/components/__tests__/CommandPalette.test.tsx
+        symbol: CommandPalette items and attributes > names the dialog by its title unless the app gives aria-label
+  metadata:
+    created_at: 2026-12-21T17:07:19.252Z
+    updated_at: 2026-12-21T17:07:19.252Z
+    version: 1
+testing.testcasesketch.command-palette-items-and-attributes-puts-test-ids-on-the-dialog-the-input-each-item-and-the-empty-f16ec9e8:
+  id: b7c606b8-635b-47eb-a1d8-1ee6175161f5
+  path: testing.testcasesketch.command-palette-items-and-attributes-puts-test-ids-on-the-dialog-the-input-each-item-and-the-empty-f16ec9e8
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: CommandPalette items and attributes > puts test ids on the dialog, the input, each item and the empty message
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: src/components/__tests__/CommandPalette.test.tsx
+        symbol: CommandPalette items and attributes > puts test ids on the dialog, the input, each item and the empty message
+  metadata:
+    created_at: 2026-12-21T17:02:20.167Z
+    updated_at: 2026-12-21T17:02:20.167Z
+    version: 1
+testing.testcasesketch.command-palette-query-keeps-its-own-text-when-uncontrolled-and-reports-each-change:
+  id: f0602079-03b4-4366-ac67-985836b8195d
+  path: testing.testcasesketch.command-palette-query-keeps-its-own-text-when-uncontrolled-and-reports-each-change
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: CommandPalette query > keeps its own text when uncontrolled, and reports each change
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: src/components/__tests__/CommandPalette.test.tsx
+        symbol: CommandPalette query > keeps its own text when uncontrolled, and reports each change
+  metadata:
+    created_at: 2026-12-21T17:02:20.167Z
+    updated_at: 2026-12-21T17:02:20.167Z
+    version: 1
+testing.testcasesketch.command-palette-query-leaves-a-controlled-query-to-the-app-when-it-closes-or-a-command-is-chosen:
+  id: b102bf74-004b-4b8d-9303-a70d51da6f76
+  path: testing.testcasesketch.command-palette-query-leaves-a-controlled-query-to-the-app-when-it-closes-or-a-command-is-chosen
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: CommandPalette query > leaves a controlled query to the app when it closes or a command is chosen
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: src/components/__tests__/CommandPalette.test.tsx
+        symbol: CommandPalette query > leaves a controlled query to the app when it closes or a command is chosen
+  metadata:
+    created_at: 2026-12-21T17:02:20.167Z
+    updated_at: 2026-12-21T17:02:20.167Z
+    version: 1
+testing.testcasesketch.command-palette-query-moves-the-selection-back-to-the-first-match-when-the-app-sets-a-new-query:
+  id: 004f5043-45f9-446a-a6d1-4d1c1c70a6b0
+  path: testing.testcasesketch.command-palette-query-moves-the-selection-back-to-the-first-match-when-the-app-sets-a-new-query
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: CommandPalette query > moves the selection back to the first match when the app sets a new query
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: src/components/__tests__/CommandPalette.test.tsx
+        symbol: CommandPalette query > moves the selection back to the first match when the app sets a new query
+  metadata:
+    created_at: 2026-12-21T17:02:20.167Z
+    updated_at: 2026-12-21T17:02:20.167Z
+    version: 1
+testing.testcasesketch.command-palette-query-returns-an-uncontrolled-query-to-default-query-when-it-closes-and-when-a-9fda132a:
+  id: 94f38262-3f24-4839-a31e-bd95b7908f82
+  path: testing.testcasesketch.command-palette-query-returns-an-uncontrolled-query-to-default-query-when-it-closes-and-when-a-9fda132a
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: CommandPalette query > returns an uncontrolled query to defaultQuery when it closes, and when a command is chosen
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: src/components/__tests__/CommandPalette.test.tsx
+        symbol: CommandPalette query > returns an uncontrolled query to defaultQuery when it closes, and when a command is chosen
+  metadata:
+    created_at: 2026-12-21T17:02:20.167Z
+    updated_at: 2026-12-21T17:02:20.167Z
+    version: 1
+testing.testcasesketch.command-palette-query-shows-the-query-it-is-given-when-controlled-and-does-not-store-what-is-typed:
+  id: c9102834-cae6-4e55-9675-c17a665038f7
+  path: testing.testcasesketch.command-palette-query-shows-the-query-it-is-given-when-controlled-and-does-not-store-what-is-typed
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: CommandPalette query > shows the query it is given when controlled, and does not store what is typed
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: src/components/__tests__/CommandPalette.test.tsx
+        symbol: CommandPalette query > shows the query it is given when controlled, and does not store what is typed
+  metadata:
+    created_at: 2026-12-21T17:02:20.167Z
+    updated_at: 2026-12-21T17:02:20.167Z
+    version: 1
+testing.testcasesketch.command-palette-query-starts-with-default-query-and-filters-by-it:
+  id: 5eb57db6-1a3b-4e1f-a338-d55cac080ae9
+  path: testing.testcasesketch.command-palette-query-starts-with-default-query-and-filters-by-it
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: CommandPalette query > starts with defaultQuery and filters by it
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: src/components/__tests__/CommandPalette.test.tsx
+        symbol: CommandPalette query > starts with defaultQuery and filters by it
+  metadata:
+    created_at: 2026-12-21T17:02:20.167Z
+    updated_at: 2026-12-21T17:02:20.167Z
+    version: 1
+testing.testcasesketch.command-palette-query-takes-the-current-default-query-when-it-opens-not-the-one-it-was-mounted-with:
+  id: e9f1c8e4-c314-45bb-83ef-c67f14eb8ef4
+  path: testing.testcasesketch.command-palette-query-takes-the-current-default-query-when-it-opens-not-the-one-it-was-mounted-with
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: CommandPalette query > takes the current defaultQuery when it opens, not the one it was mounted with
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: src/components/__tests__/CommandPalette.test.tsx
+        symbol: CommandPalette query > takes the current defaultQuery when it opens, not the one it was mounted with
+  metadata:
+    created_at: 2026-12-21T17:07:19.251Z
+    updated_at: 2026-12-21T17:07:19.251Z
+    version: 1
 testing.testcasesketch.compound-with-very-many-layers-or-very-wide-layers-lays-out-one-wide-layer-no-spread-into-math-max:
   id: a199f6a5-0cbf-4447-9fc8-f203cb2974b6
   path: testing.testcasesketch.compound-with-very-many-layers-or-very-wide-layers-lays-out-one-wide-layer-no-spread-into-math-max
@@ -2994,6 +3282,42 @@ testing.testcasesketch.compute-tooltip-position-uses-the-least-overflowing-side-
   metadata:
     created_at: 2026-11-24T19:01:20.532Z
     updated_at: 2026-11-24T19:01:20.532Z
+    version: 1
+testing.testcasesketch.controlled-search-command-palette-opens-with-a-query-reports-keystrokes-and-shows-highlighted-6329d758:
+  id: 8409ee0f-ec2a-4ca3-a820-52879725ca24
+  path: testing.testcasesketch.controlled-search-command-palette-opens-with-a-query-reports-keystrokes-and-shows-highlighted-6329d758
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: Controlled search > CommandPalette opens with a query, reports keystrokes and shows highlighted results from the page
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: tests/controlled-search.spec.ts
+        symbol: Controlled search > CommandPalette opens with a query, reports keystrokes and shows highlighted results from the page
+  metadata:
+    created_at: 2026-12-21T17:02:20.168Z
+    updated_at: 2026-12-21T17:02:20.168Z
+    version: 1
+testing.testcasesketch.controlled-search-topbar-search-is-cleared-submitted-and-focused-by-the-page:
+  id: d64b33f3-223f-4e41-9c7b-9f559e75ee39
+  path: testing.testcasesketch.controlled-search-topbar-search-is-cleared-submitted-and-focused-by-the-page
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: Controlled search > Topbar search is cleared, submitted and focused by the page
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: tests/controlled-search.spec.ts
+        symbol: Controlled search > Topbar search is cleared, submitted and focused by the page
+  metadata:
+    created_at: 2026-12-21T17:02:20.168Z
+    updated_at: 2026-12-21T17:02:20.168Z
     version: 1
 testing.testcasesketch.create-projector-farther-points-have-larger-depth-and-smaller-scale-perspective-divide:
   id: 043ef977-f551-4481-b7b1-315d6b37ab3c
@@ -34715,6 +35039,168 @@ testing.testcasesketch.toast-auto-dismiss-still-calls-the-handlers-the-caller-pa
   metadata:
     created_at: 2026-12-21T16:25:59.756Z
     updated_at: 2026-12-21T16:25:59.756Z
+    version: 1
+testing.testcasesketch.topbar-search-carries-a-default-test-id-and-takes-attributes-through-search-input-props:
+  id: a0fff5d9-b03e-4fc0-9d59-4ea342474cb3
+  path: testing.testcasesketch.topbar-search-carries-a-default-test-id-and-takes-attributes-through-search-input-props
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: Topbar search > carries a default test id and takes attributes through searchInputProps
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: src/components/__tests__/Topbar.test.tsx
+        symbol: Topbar search > carries a default test id and takes attributes through searchInputProps
+  metadata:
+    created_at: 2026-12-21T17:02:20.167Z
+    updated_at: 2026-12-21T17:02:20.167Z
+    version: 1
+testing.testcasesketch.topbar-search-draws-no-search-box-without-a-search-prop-and-draws-it-for-any-of-them:
+  id: b5b204a7-0a5e-40b4-bb97-a2bc9dee2b02
+  path: testing.testcasesketch.topbar-search-draws-no-search-box-without-a-search-prop-and-draws-it-for-any-of-them
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: Topbar search > draws no search box without a search prop, and draws it for any of them
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: src/components/__tests__/Topbar.test.tsx
+        symbol: Topbar search > draws no search box without a search prop, and draws it for any of them
+  metadata:
+    created_at: 2026-12-21T17:02:20.167Z
+    updated_at: 2026-12-21T17:02:20.167Z
+    version: 1
+testing.testcasesketch.topbar-search-keeps-the-placeholder-as-the-accessible-name-by-default:
+  id: eb0c2418-b3df-453a-a05e-293ddc1ac098
+  path: testing.testcasesketch.topbar-search-keeps-the-placeholder-as-the-accessible-name-by-default
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: Topbar search > keeps the placeholder as the accessible name by default
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: src/components/__tests__/Topbar.test.tsx
+        symbol: Topbar search > keeps the placeholder as the accessible name by default
+  metadata:
+    created_at: 2026-12-21T17:02:20.167Z
+    updated_at: 2026-12-21T17:02:20.167Z
+    version: 1
+testing.testcasesketch.topbar-search-leaves-an-uncontrolled-input-to-the-browser-a-default-value-no-value-prop:
+  id: 18323998-092f-481b-a766-4fceffc9994e
+  path: testing.testcasesketch.topbar-search-leaves-an-uncontrolled-input-to-the-browser-a-default-value-no-value-prop
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: "Topbar search > leaves an uncontrolled input to the browser: a default value, no value prop"
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: src/components/__tests__/Topbar.test.tsx
+        symbol: "Topbar search > leaves an uncontrolled input to the browser: a default value, no value prop"
+  metadata:
+    created_at: 2026-12-21T17:02:20.167Z
+    updated_at: 2026-12-21T17:02:20.167Z
+    version: 1
+testing.testcasesketch.topbar-search-reports-each-change-to-on-search-and-a-controlled-field-shows-what-the-app-passes-back:
+  id: f438f312-c9b9-42d3-b760-d1b2327d4378
+  path: testing.testcasesketch.topbar-search-reports-each-change-to-on-search-and-a-controlled-field-shows-what-the-app-passes-back
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: Topbar search > reports each change to onSearch, and a controlled field shows what the app passes back
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: src/components/__tests__/Topbar.test.tsx
+        symbol: Topbar search > reports each change to onSearch, and a controlled field shows what the app passes back
+  metadata:
+    created_at: 2026-12-21T17:02:20.167Z
+    updated_at: 2026-12-21T17:02:20.167Z
+    version: 1
+testing.testcasesketch.topbar-search-runs-search-input-props-on-key-down-first-and-its-prevent-default-cancels-the-submit:
+  id: 2b996058-c3d8-47ea-bae8-b9ea6802d880
+  path: testing.testcasesketch.topbar-search-runs-search-input-props-on-key-down-first-and-its-prevent-default-cancels-the-submit
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: Topbar search > runs searchInputProps.onKeyDown first, and its preventDefault cancels the submit
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: src/components/__tests__/Topbar.test.tsx
+        symbol: Topbar search > runs searchInputProps.onKeyDown first, and its preventDefault cancels the submit
+  metadata:
+    created_at: 2026-12-21T17:02:20.167Z
+    updated_at: 2026-12-21T17:02:20.167Z
+    version: 1
+testing.testcasesketch.topbar-search-search-ref-reaches-the-input-so-it-can-be-focused:
+  id: 3db5870c-ccee-4546-bc15-e0262520025e
+  path: testing.testcasesketch.topbar-search-search-ref-reaches-the-input-so-it-can-be-focused
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: Topbar search > searchRef reaches the input, so it can be focused
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: src/components/__tests__/Topbar.test.tsx
+        symbol: Topbar search > searchRef reaches the input, so it can be focused
+  metadata:
+    created_at: 2026-12-21T17:02:20.168Z
+    updated_at: 2026-12-21T17:02:20.168Z
+    version: 1
+testing.testcasesketch.topbar-search-shows-search-value-and-default-search-value:
+  id: 288526e9-7387-48a1-be2d-3d208dbfaafc
+  path: testing.testcasesketch.topbar-search-shows-search-value-and-default-search-value
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: Topbar search > shows searchValue and defaultSearchValue
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: src/components/__tests__/Topbar.test.tsx
+        symbol: Topbar search > shows searchValue and defaultSearchValue
+  metadata:
+    created_at: 2026-12-21T17:02:20.168Z
+    updated_at: 2026-12-21T17:02:20.168Z
+    version: 1
+testing.testcasesketch.topbar-search-submits-the-typed-text-on-enter-not-on-other-keys-or-while-an-ime-composes:
+  id: ee3c4c05-ca03-4f70-aa57-93d897ced12e
+  path: testing.testcasesketch.topbar-search-submits-the-typed-text-on-enter-not-on-other-keys-or-while-an-ime-composes
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: Topbar search > submits the typed text on Enter, not on other keys or while an IME composes
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: src/components/__tests__/Topbar.test.tsx
+        symbol: Topbar search > submits the typed text on Enter, not on other keys or while an IME composes
+  metadata:
+    created_at: 2026-12-21T17:02:20.168Z
+    updated_at: 2026-12-21T17:02:20.168Z
     version: 1
 testing.testcasesketch.tween-math-ease-in-out-cubic-is-symmetric-and-pinned-at-the-ends:
   id: 86ba913b-36b7-4216-893d-e061515b3b56

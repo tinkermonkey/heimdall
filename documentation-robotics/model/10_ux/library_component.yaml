@@ -538,7 +538,7 @@ ux.librarycomponent.command-palette:
   type: librarycomponent
   layer_id: ux
   name: CommandPalette
-  description: Keyboard-driven command launcher with substring search and optional groups.
+  description: Keyboard-driven command launcher with optional groups. The query can be controlled (`query` / `onQueryChange` / `defaultQuery`, which an uncontrolled palette takes each time it opens), the built-in substring filter (`defaultCommandFilter`, matching string labels, descriptions and `searchText`) can be replaced or switched off (`filter`), labels and descriptions can be nodes, a new query puts the selection on the first match and the selection stays on a row when the list shrinks, and attributes and test ids reach the dialog, input and items.
   attributes:
     type: navigation
     category: heimdall-overlays
@@ -550,8 +550,8 @@ ux.librarycomponent.command-palette:
         symbol: CommandPalette
   metadata:
     created_at: 2026-11-23T16:44:48.924Z
-    updated_at: 2026-11-23T16:44:48.924Z
-    version: 1
+    updated_at: 2026-12-21T17:13:41.477Z
+    version: 2
 ux.librarycomponent.config-tile:
   id: f4e9154e-393a-4a4b-bf08-e2f0b9e5eb65
   path: ux.librarycomponent.config-tile
@@ -2313,7 +2313,7 @@ ux.librarycomponent.topbar:
   type: librarycomponent
   layer_id: ux
   name: Topbar
-  description: 48px bar above the canvas with breadcrumbs, a leading slot, an optional search box with a shortcut hint, and a right-side actions slot.
+  description: 48px bar above the canvas with breadcrumbs, a leading slot, an optional search box with a shortcut hint, and a right-side actions slot. The search box is drawn for any search prop; its input can be controlled (`searchValue` / `defaultSearchValue`), submitted with Enter (`onSearchSubmit`) and focused through `searchRef`; `searchInputProps` reaches the input, which carries `data-testid="topbar-search"` by default.
   attributes:
     type: navigation
     category: heimdall-navigation
@@ -2325,8 +2325,8 @@ ux.librarycomponent.topbar:
         symbol: Topbar
   metadata:
     created_at: 2026-11-23T16:44:48.924Z
-    updated_at: 2026-11-23T16:44:48.924Z
-    version: 1
+    updated_at: 2026-12-21T17:13:41.477Z
+    version: 2
 ux.librarycomponent.topology-node:
   id: c2606c59-9f4d-4e22-83e6-7b8e242b86ae
   path: ux.librarycomponent.topology-node
