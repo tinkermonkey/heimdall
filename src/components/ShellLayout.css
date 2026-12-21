@@ -1,31 +1,120 @@
+/* ShellLayout is an ordinary page: it is at least the viewport tall, grows with its content, and the
+   window scrolls (so scroll restoration, find in page and keyboard scrolling are the browser's own).
+   The chrome stays in view with `position: sticky`. A page that wants a region exactly the viewport
+   tall, whose parts scroll themselves, is `<ShellPage mode="fill">` (see below).
+
+   `--shell-height` is the shell's height (its minimum, or its height in fill mode): `100dvh` by default
+   (`100vh` where unsupported). Set it on the shell to embed it in a smaller box. */
+
+/* The height of each part of the chrome that is present, 0 when absent. `--shell-sticky-top` (titlebar
+   plus topbar) is the offset for an app's own `position: sticky` elements inside the canvas, and the
+   root's scroll-padding keeps anchors, scrollIntoView and focus out from under the sticky chrome. */
+:root:has(.shell-layout > .titlebar) {
+  --shell-titlebar-h: 48px;
+}
+
+:root:has(.shell-layout__content > .topbar) {
+  --shell-topbar-h: 48px;
+}
+
+:root:has(.shell-layout__content > .shell-layout__mobile-header) {
+  --shell-topbar-h: 56px;
+}
+
+:root:has(.shell-layout > .statusbar) {
+  --shell-statusbar-h: 27px;
+}
+
+:root:has(.shell-layout) {
+  --shell-sticky-top: calc(var(--shell-titlebar-h, 0px) + var(--shell-topbar-h, 0px));
+  scroll-padding-top: var(--shell-sticky-top);
+  scroll-padding-bottom: var(--shell-statusbar-h, 0px);
+  /* Overscroll and the area past a short page show the shell, never white. */
+  background: rgb(var(--shell-bg));
+}
+
+:root:has(body.dark-canvas .shell-layout) {
+  background: rgb(var(--shell-bg-2));
+}
+
 .shell-layout {
+  --shell-height: 100vh;
   display: flex;
   flex-direction: column;
-  height: 100vh;
-  overflow: hidden;
+  min-height: var(--shell-height);
   background: rgb(var(--shell-bg));
+}
+
+@supports (height: 100dvh) {
+  .shell-layout {
+    --shell-height: 100dvh;
+  }
+}
+
+.shell-layout > .titlebar,
+.shell-layout > .statusbar,
+.shell-layout__content > .topbar,
+.shell-layout__content > .shell-layout__mobile-header {
+  position: sticky;
+  z-index: 20;
+}
+
+.shell-layout > .titlebar {
+  top: 0;
+}
+
+.shell-layout > .statusbar {
+  bottom: 0;
+}
+
+.shell-layout__sidebar-col,
+.shell-layout__content > .topbar,
+.shell-layout__content > .shell-layout__mobile-header {
+  top: var(--shell-titlebar-h, 0px);
+}
+
+/* The canvas's rounded top-left corner scrolls away with the page; the sticky bar redraws it, so the
+   page never meets the chrome with a square edge. */
+.shell-layout__content > .topbar::after,
+.shell-layout__content > .shell-layout__mobile-header::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: calc(100% + 1px); /* below the bar's 1px bottom border, where the canvas starts */
+  width: 8px;
+  height: 8px;
+  pointer-events: none;
+  background: radial-gradient(circle at 100% 100%, transparent 7.5px, rgb(var(--shell-bg)) 8px);
+}
+
+body.dark-canvas .shell-layout__content > .topbar::after,
+body.dark-canvas .shell-layout__content > .shell-layout__mobile-header::after {
+  background: radial-gradient(circle at 100% 100%, transparent 7.5px, rgb(var(--shell-bg-2)) 8px);
 }
 
 .shell-layout__main {
   display: flex;
-  flex: 1;
-  overflow: hidden;
+  flex: 1 0 auto;
 }
 
+/* The sidebar stays beside the page: sticky, the height of the window under the titlebar and above the
+   statusbar, with its own nav scrolling inside it. */
 .shell-layout__sidebar-col {
   display: flex;
   flex-direction: column;
   flex-shrink: 0;
+  position: sticky;
+  align-self: flex-start;
+  z-index: 20;
+  height: calc(var(--shell-height) - var(--shell-titlebar-h, 0px) - var(--shell-statusbar-h, 0px));
   overflow: hidden;
-  align-self: stretch;
-  min-height: 0;
 }
 
 .shell-layout__content {
   display: flex;
   flex-direction: column;
   flex: 1;
-  overflow: hidden;
+  min-width: 0;
   background: rgb(var(--shell-bg));
 }
 
@@ -33,10 +122,12 @@ body.dark-canvas .shell-layout__content {
   background: rgb(var(--shell-bg-2));
 }
 
+/* The canvas is a plain block, padded, as tall as its page; it is at least as tall as the room left so
+   the surface reaches the statusbar on a short page. It is the containing block for a page's absolutely
+   positioned content. */
 .shell-layout__canvas {
-  flex: 1;
-  overflow: auto;
-  /* Containing block for a page's absolutely positioned content, so it scrolls with the canvas and never the document. */
+  flex: 1 0 auto;
+  min-width: 0;
   position: relative;
   background: rgb(var(--canvas-bg));
   padding: 22px 26px 32px;
@@ -49,29 +140,48 @@ body.dark-canvas .shell-layout__content {
   }
 }
 
-
 @media (max-width: 640px) {
   .shell-layout__canvas {
     padding: 14px 16px 24px;
   }
 }
 
-.shell-layout__canvas::-webkit-scrollbar {
-  width: 8px;
-  height: 8px;
+/* <ShellPage mode="fill">: an edge-to-edge page. The shell is exactly the viewport tall (so the window
+   does not scroll), the canvas has no padding, and the page fills what the chrome leaves; its own
+   regions scroll (`flex: 1; min-height: 0` on each). Only a direct child of the canvas counts. */
+.shell-layout:has(> .shell-layout__main > .shell-layout__content > .shell-layout__canvas > .shell-page--fill) {
+  height: var(--shell-height);
+  overflow: clip;
 }
 
-.shell-layout__canvas::-webkit-scrollbar-track {
-  background: rgb(var(--canvas-bg));
+.shell-layout:has(> .shell-layout__main > .shell-layout__content > .shell-layout__canvas > .shell-page--fill) > .shell-layout__main {
+  flex: 1 1 0;
+  min-height: 0;
 }
 
-.shell-layout__canvas::-webkit-scrollbar-thumb {
-  background: rgb(var(--canvas-border));
-  border-radius: 4px;
+.shell-layout:has(> .shell-layout__main > .shell-layout__content > .shell-layout__canvas > .shell-page--fill) .shell-layout__content {
+  min-height: 0;
 }
 
-.shell-layout__canvas::-webkit-scrollbar-thumb:hover {
-  background: rgb(var(--canvas-border-strong));
+.shell-layout__canvas:has(> .shell-page--fill) {
+  display: flex;
+  flex-direction: column;
+  flex: 1 1 0;
+  min-height: 0;
+  padding: 0;
+}
+
+.shell-page--fill {
+  display: flex;
+  flex-direction: column;
+  flex: 1 1 0;
+  min-height: 0;
+  min-width: 0;
+}
+
+/* A direct child of a fill page keeps its height; the one that should shrink says `flex: 1; min-height: 0`. */
+:where(.shell-page--fill) > * {
+  flex-shrink: 0;
 }
 
 .shell-layout__mobile-menu-toggle {
@@ -102,6 +212,7 @@ body.dark-canvas .shell-layout__content {
 .shell-layout__mobile-header {
   display: flex;
   align-items: center;
+  box-sizing: border-box;
   height: 56px;
   padding: 0 14px;
   border-bottom: 1px solid rgb(var(--shell-border));

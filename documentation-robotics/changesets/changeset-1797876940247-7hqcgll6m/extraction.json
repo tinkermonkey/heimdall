@@ -1,0 +1,97 @@
+{
+  "version": 1,
+  "changesetId": "changeset-1797876940247-7hqcgll6m",
+  "changesetName": "extract-1d9e2d7..a182b93",
+  "gitHead": "a182b93cadce01e3d499c42b5e2e807c41d75a8c",
+  "since": "origin/main",
+  "base": "1d9e2d7d277425b7b116f1f7c2877094486add9e",
+  "layers": null,
+  "writtenAt": "2026-12-21T18:15:40.809Z",
+  "staged": [
+    {
+      "id": "testing.testcasesketch.shell-layout-document-flow-shell-sticky-top-is-the-chrome-above-the-page-and-a-sticky-table-header-29d4d7c7",
+      "file": "tests/shell-scroll.spec.ts",
+      "symbol": "ShellLayout document flow > --shell-sticky-top is the chrome above the page, and a sticky table header sits under it (${size.name})",
+      "name": "ShellLayout document flow > --shell-sticky-top is the chrome above the page, and a sticky table header sits under it (${size.name})",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.shell-layout-document-flow-a-fill-page-is-exactly-the-window-edge-to-edge-and-its-regions-scroll-on-8c687f88",
+      "file": "tests/shell-scroll.spec.ts",
+      "symbol": "ShellLayout document flow > a fill page is exactly the window, edge to edge, and its regions scroll on their own (${size.name})",
+      "name": "ShellLayout document flow > a fill page is exactly the window, edge to edge, and its regions scroll on their own (${size.name})",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.shell-layout-document-flow-a-long-page-scrolled-sticky-chrome-and-table-header",
+      "file": "tests/shell-scroll.spec.ts",
+      "symbol": "ShellLayout document flow > a long page scrolled: sticky chrome and table header",
+      "name": "ShellLayout document flow > a long page scrolled: sticky chrome and table header",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.shell-layout-document-flow-a-long-page-scrolls-the-window-not-the-canvas-and-the-chrome-stays-in-8cd4173a",
+      "file": "tests/shell-scroll.spec.ts",
+      "symbol": "ShellLayout document flow > a long page scrolls the window, not the canvas, and the chrome stays in view (${size.name})",
+      "name": "ShellLayout document flow > a long page scrolls the window, not the canvas, and the chrome stays in view (${size.name})",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.shell-layout-document-flow-a-short-page-fills-the-window-to-the-statusbar-without-scrolling-it-size-54c9dd9d",
+      "file": "tests/shell-scroll.spec.ts",
+      "symbol": "ShellLayout document flow > a short page fills the window to the statusbar without scrolling it (${size.name})",
+      "name": "ShellLayout document flow > a short page fills the window to the statusbar without scrolling it (${size.name})",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.shell-layout-document-flow-on-a-phone-the-sidebar-is-the-drawer-and-the-mobile-header-sticks",
+      "file": "tests/shell-scroll.spec.ts",
+      "symbol": "ShellLayout document flow > on a phone the sidebar is the drawer and the mobile header sticks",
+      "name": "ShellLayout document flow > on a phone the sidebar is the drawer and the mobile header sticks",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.shell-layout-document-flow-scroll-into-view-and-anchors-land-between-the-topbar-and-the-statusbar-cc3a5445",
+      "file": "tests/shell-scroll.spec.ts",
+      "symbol": "ShellLayout document flow > scrollIntoView and anchors land between the topbar and the statusbar (${size.name})",
+      "name": "ShellLayout document flow > scrollIntoView and anchors land between the topbar and the statusbar (${size.name})",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.shell-layout-document-flow-the-sidebar-column-is-full-height-beside-a-short-page",
+      "file": "tests/shell-scroll.spec.ts",
+      "symbol": "ShellLayout document flow > the sidebar column is full height beside a short page",
+      "name": "ShellLayout document flow > the sidebar column is full height beside a short page",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.shell-layout-document-flow-the-sidebar-stays-beside-a-long-page-expanded-and-collapsed-desktop",
+      "file": "tests/shell-scroll.spec.ts",
+      "symbol": "ShellLayout document flow > the sidebar stays beside a long page, expanded and collapsed (desktop)",
+      "name": "ShellLayout document flow > the sidebar stays beside a long page, expanded and collapsed (desktop)",
+      "origin": {
+        "by": "agent"
+      }
+    }
+  ],
+  "updated": [],
+  "candidateDeletes": [],
+  "suggestedLinks": [],
+  "suggestedDeletes": []
+}

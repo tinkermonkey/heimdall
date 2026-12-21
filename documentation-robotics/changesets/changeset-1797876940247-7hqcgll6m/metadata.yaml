@@ -1,0 +1,14 @@
+id: changeset-1797876940247-7hqcgll6m
+name: extract-1d9e2d7..a182b93
+description: "As-built record for the ShellLayout document-flow rework (#610, PR #688): the new shell-scroll test cases, checked against the plan shell-document-flow-610."
+created: 2026-12-21T18:15:40.263Z
+modified: 2026-12-21T18:19:20.909Z
+status: recorded
+baseSnapshot: v2:sha256:a461f6feddcf6f87edbd702dd24cfd6a64e85b9d761665eee647618d99b9574d
+origin:
+  kind: extract
+purpose: verification
+verifies: changeset-1797876859854-nfuloyhh0
+scope:
+  since: origin/main
+  codeCommit: a182b93cadce01e3d499c42b5e2e807c41d75a8c

@@ -1,0 +1,18 @@
+id: changeset-1797869462525-nlu4e8n1h
+name: shell-scroll-first-610
+description: |-
+  ShellLayout's canvas works out of the box for full-height pages: it stays the padded scroller, becomes a flex column, and a new `ShellPage` (`mode="fill"`) opts an edge-to-edge page out of the padding and scrolling (#610).
+
+  **In scope:**
+  - New `ux.librarycomponent.shell-page` (`ShellPage`, `mode: 'scroll' | 'fill'`).
+  - `ux.librarycomponent.shell-layout`: canvas is a flex column with a zero-specificity no-shrink rule for direct children; fill pages via `:has(> .shell-page--fill)`; `100dvh` with a `100vh` fallback; `overflow: clip` on the shell boxes (and Panel, Table); `scrollbar-gutter: stable` on the scroll region.
+  - Tests: Vitest for ShellPage, Playwright spec for the scroll model at desktop and mobile sizes.
+
+  **Out of scope:** flipping the default to fill (Austin chose scroll by default); Sidebar, Topbar, Statusbar internals; downstream app migrations.
+created: 2026-12-21T16:11:02.612Z
+modified: 2026-12-21T16:33:36.143Z
+status: committed
+baseSnapshot: v2:sha256:f5f6951624dff9b67938e925625ea05afb5e5779a51dc76ae32493592405d3cf
+origin:
+  kind: plan
+purpose: plan

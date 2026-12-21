@@ -1,0 +1,18 @@
+id: changeset-1797876859854-nfuloyhh0
+name: shell-document-flow-610
+description: |-
+  ShellLayout is an ordinary page: the window scrolls and the chrome sticks, replacing the fixed-height scrolling canvas (#610, PR #688).
+
+  **In scope:**
+  - `ux.librarycomponent.shell-layout`: min-height 100dvh, no fixed height, no scroll container; titlebar, topbar, mobile header, statusbar and sidebar column sticky; `--shell-sticky-top`, `--shell-height` and root scroll-padding; canvas a plain block; no scrollbar gutter.
+  - `ux.librarycomponent.shell-page`: `fill` makes the shell exactly the window tall (a shell-level `:has()` switch); `scroll` is an ordinary block.
+  - Testing: `testing.testcoveragetarget.shell-scroll-model` and its test sketches, rewritten for document flow.
+
+  **Done when:** the descriptions say what the code does, the old canvas-scroller test sketches are replaced by the document-flow ones, and verify matches the build.
+created: 2026-12-21T18:14:19.961Z
+modified: 2026-12-21T18:19:20.857Z
+status: committed
+baseSnapshot: v2:sha256:a461f6feddcf6f87edbd702dd24cfd6a64e85b9d761665eee647618d99b9574d
+origin:
+  kind: plan
+purpose: plan
