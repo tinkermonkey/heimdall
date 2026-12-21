@@ -1,0 +1,8 @@
+.pv { padding: 22px; background: rgb(var(--canvas-bg-2)); height: 100vh; box-sizing: border-box; }
+.pv-panel { margin-top: 30px; border: 1px solid rgb(var(--canvas-border)); border-radius: var(--radius-md); background: rgb(var(--canvas-bg)); overflow: hidden; }
+.pv-head { display: flex; align-items: center; gap: 8px; padding: 8px 12px; border-bottom: 1px solid rgb(var(--canvas-border)); }
+.pv-eyebrow { font-family: var(--font-mono); font-size: 10px; letter-spacing: 0.1em; color: rgb(var(--canvas-fg-3)); }
+.pv-title { font-family: var(--font-mono); font-size: 13px; font-weight: 600; color: rgb(var(--canvas-fg-1)); }
+.pv-actions { margin-left: auto; }
+.pv-body { padding: 16px 12px 40px; font-size: 13px; color: rgb(var(--canvas-fg-2)); }
+.pv-body code { font-family: var(--font-mono); }
