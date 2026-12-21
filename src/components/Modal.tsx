@@ -29,10 +29,17 @@ export interface ModalProps extends React.HTMLAttributes<HTMLDivElement> {
    * action is running; `onClose` is still the app's to call.
    */
   dismissible?: boolean
+  /**
+   * A CSS selector, resolved inside the dialog, for the element that takes focus when the modal opens
+   * (e.g. `'input[name="email"]'`). Left out, or when nothing matches or the match is disabled, the
+   * first focusable element (the close button, or the first control in a modal without one) takes it.
+   * Focus still returns to where it was when the modal closes.
+   */
+  initialFocus?: string
 }
 
 export const Modal = React.forwardRef<HTMLDivElement, ModalProps>(
-  ({ open, isOpen: isOpenAlias, onClose, title, subtitle, children, footer, hintFooter, size = 'md', dismissible = true, className = '', ...props }, ref) => {
+  ({ open, isOpen: isOpenAlias, onClose, title, subtitle, children, footer, hintFooter, size = 'md', dismissible = true, initialFocus, className = '', ...props }, ref) => {
     const isOpen = open ?? isOpenAlias ?? false
     const titleId = React.useId()
     const backdropRef = useRef<HTMLDivElement>(null)
@@ -42,7 +49,7 @@ export const Modal = React.forwardRef<HTMLDivElement, ModalProps>(
 
     const portal = useOverlayPortal({ mounted: isOpen, open: isOpen, baseZIndex: 200 })
 
-    useFocusTrap(modalRef, isOpen && portal.ready)
+    useFocusTrap(modalRef, isOpen && portal.ready, { initialFocus })
     useBodyOverflow(isOpen)
 
     // Registered even when not dismissible: the modal is still the topmost overlay, so Escape stops here.

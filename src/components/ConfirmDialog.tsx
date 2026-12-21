@@ -88,6 +88,7 @@ export const ConfirmDialog = React.forwardRef<HTMLDivElement, ConfirmDialogProps
         title={title}
         subtitle={subtitle}
         dismissible={!loading}
+        initialFocus={gated ? '.confirm-dialog__typed input' : undefined}
         aria-busy={loading || undefined}
         {...props}
       >
