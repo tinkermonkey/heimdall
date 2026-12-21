@@ -286,7 +286,7 @@ ux.librarycomponent.button:
   type: librarycomponent
   layer_id: ux
   name: Button
-  description: Standard action button with six variants and two sizes.
+  description: "Standard action button with six variants and two sizes. With `href` it is a link: an `<a>` with the same classes, variants, sizes and icon form, typed as a button/link union like NavItem; a disabled link is `aria-disabled`, `tabIndex=-1` and its click is prevented. `onClick` is passed through untouched; the ref covers both elements."
   attributes:
     type: input
     category: heimdall-primitives
@@ -298,8 +298,8 @@ ux.librarycomponent.button:
         symbol: Button
   metadata:
     created_at: 2026-11-23T16:44:48.923Z
-    updated_at: 2026-11-23T16:44:48.923Z
-    version: 1
+    updated_at: 2026-12-21T16:40:39.649Z
+    version: 2
 ux.librarycomponent.calendar:
   id: 335096c7-991b-4945-bbec-e56029211c05
   path: ux.librarycomponent.calendar
@@ -1305,7 +1305,7 @@ ux.librarycomponent.lineage-rail:
   type: librarycomponent
   layer_id: ux
   name: LineageRail
-  description: Horizontal chain of chips joined by arrows, showing the lineage of a dataset, run, or entity. The first node is styled as the head.
+  description: Horizontal chain of chips joined by arrows, showing the lineage of a dataset, run, or entity. The first node is styled as the head. A node can take `href` (a real `<a>` inside the chip; a plain click still calls `onClick`, a modifier click does not), a `variant` tone from Chip's variants, and `attributes` (data-* and aria-*) set on its link or chip.
   attributes:
     type: display
     category: heimdall-observability
@@ -1317,8 +1317,8 @@ ux.librarycomponent.lineage-rail:
         symbol: LineageRail
   metadata:
     created_at: 2026-11-23T16:44:48.925Z
-    updated_at: 2026-11-23T16:44:48.925Z
-    version: 1
+    updated_at: 2026-12-21T16:40:39.649Z
+    version: 2
 ux.librarycomponent.link-category-filter:
   id: 5d6cf0ae-bdbc-4eb9-a13b-40656f08ea54
   path: ux.librarycomponent.link-category-filter
@@ -1767,7 +1767,7 @@ ux.librarycomponent.result-card:
   type: librarycomponent
   layer_id: ux
   name: ResultCard
-  description: "Search or retrieval result: source, version, relevance score bar, snippet, provenance and row actions."
+  description: "Search or retrieval result: source, version, relevance score bar, snippet, provenance and row actions. An action with `href` (and optional `target`, `rel`) renders as a link through Button's link form; its `onClick` runs for plain clicks only."
   attributes:
     type: display
     category: heimdall-data-display
@@ -1779,8 +1779,8 @@ ux.librarycomponent.result-card:
         symbol: ResultCard
   metadata:
     created_at: 2026-11-23T16:44:48.925Z
-    updated_at: 2026-11-23T16:44:48.925Z
-    version: 1
+    updated_at: 2026-12-21T16:40:39.649Z
+    version: 2
 ux.librarycomponent.row-menu:
   id: d6a2ba56-8513-4084-9aed-270eb9838da1
   path: ux.librarycomponent.row-menu
@@ -1830,7 +1830,7 @@ ux.librarycomponent.select:
   type: librarycomponent
   layer_id: ux
   name: Select
-  description: Custom dropdown (not a native `<select>`) with single and multi-select modes, compound item children, icons, descriptions, separators and section titles.
+  description: Custom dropdown (not a native `<select>`) with single and multi-select modes, compound item children, icons, descriptions, separators and section titles. An item with value `''` is a real choice (selected, its label in the trigger). The trigger takes aria-*, `required`, `onBlur` and `onFocus`; test ids `<id>-trigger`, `-panel` and `-item-<value>`; items take `className` and data-* attributes.
   attributes:
     type: input
     category: heimdall-inputs
@@ -1842,8 +1842,8 @@ ux.librarycomponent.select:
         symbol: Select
   metadata:
     created_at: 2026-11-23T16:44:48.923Z
-    updated_at: 2026-11-23T16:44:48.923Z
-    version: 1
+    updated_at: 2026-12-21T16:40:39.649Z
+    version: 2
 ux.librarycomponent.shell-layout:
   id: fb66b6e7-7a8f-4199-9489-8a99043fce5b
   path: ux.librarycomponent.shell-layout
@@ -2082,7 +2082,7 @@ ux.librarycomponent.tab-bar:
   type: librarycomponent
   layer_id: ux
   name: TabBar
-  description: Canvas-surface horizontal tab strip with an amber underline on the active tab, optional count chips, and roving-focus keyboard navigation.
+  description: Canvas-surface horizontal tab strip with an amber underline on the active tab, optional count chips, and roving-focus keyboard navigation. A tab with `href` renders as `<a role="tab">` (aria-selected, aria-current on the active one); a plain click calls `onSelectTab(id, event)`, a modifier click does not, and arrow keys behave as before.
   attributes:
     type: navigation
     category: heimdall-navigation
@@ -2094,8 +2094,8 @@ ux.librarycomponent.tab-bar:
         symbol: TabBar
   metadata:
     created_at: 2026-11-23T16:44:48.924Z
-    updated_at: 2026-11-23T16:44:48.924Z
-    version: 1
+    updated_at: 2026-12-21T16:40:39.649Z
+    version: 2
 ux.librarycomponent.table:
   id: 262f2428-6615-4f5b-a3a2-7f3cf11f8a95
   path: ux.librarycomponent.table
@@ -2103,7 +2103,7 @@ ux.librarycomponent.table:
   type: librarycomponent
   layer_id: ux
   name: Table
-  description: Generic data table with sortable headers, checkbox selection, clickable rows and custom cell rendering.
+  description: "Generic data table with sortable headers, checkbox selection, clickable rows and custom cell rendering. `rowHref(row, index)` makes a row a real link: an anchor in its first cell that covers the row, keyboard-focusable in place of the row; `onRowClick` is still called for a plain click and skipped for a modifier click."
   attributes:
     type: table
     category: heimdall-data-display
@@ -2115,8 +2115,8 @@ ux.librarycomponent.table:
         symbol: Table
   metadata:
     created_at: 2026-11-23T16:44:48.924Z
-    updated_at: 2026-11-23T16:44:48.924Z
-    version: 1
+    updated_at: 2026-12-21T16:40:39.649Z
+    version: 2
 ux.librarycomponent.text-area:
   id: 9bf89ebb-620b-4ee0-86cf-0cd404574973
   path: ux.librarycomponent.text-area

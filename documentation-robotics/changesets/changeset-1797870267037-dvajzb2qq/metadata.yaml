@@ -1,0 +1,14 @@
+id: changeset-1797870267037-dvajzb2qq
+name: extract-6dee258..f7e996e
+description: "As-built record of PR 599-real-links-and-select: href link forms on Button, LineageRail, TabBar, Table, ResultCard; Select empty choice, aria and test ids; useDropdownMenu empty-value fix"
+created: 2026-12-21T16:24:27.087Z
+modified: 2026-12-21T16:40:40.400Z
+status: recorded
+baseSnapshot: v2:sha256:f9bd8f372287bfe605421ba5b692de520eacdfd9cc3fc67b5adb394ba984c0ed
+origin:
+  kind: extract
+purpose: verification
+verifies: changeset-1797868892211-68wtmxo00
+scope:
+  since: 6dee258
+  codeCommit: f7e996e070e165098977e1e2c9a0e9729d99066b
