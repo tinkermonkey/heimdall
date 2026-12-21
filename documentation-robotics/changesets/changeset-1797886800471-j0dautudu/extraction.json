@@ -1,0 +1,106 @@
+{
+  "version": 1,
+  "changesetId": "changeset-1797886800471-j0dautudu",
+  "changesetName": "extract-ea4f24d..d66e178",
+  "gitHead": "d66e178885610cc9aa5d23fee225060bb6df2940",
+  "since": "origin/main",
+  "base": "ea4f24dd39e2cd88873ef09d57ebcc21b8d0954b",
+  "layers": null,
+  "writtenAt": "2026-12-21T21:00:33.719Z",
+  "staged": [
+    {
+      "id": "testing.testcasesketch.shell-layout-root-styling-in-server-html-leaves-the-colours-and-the-padding-out-of-the-stylesheet-230e1c19",
+      "file": "src/components/__tests__/ShellLayout.test.tsx",
+      "symbol": "ShellLayout root styling in server HTML > leaves the colours and the padding out of the stylesheet, which has no rule for the root",
+      "name": "ShellLayout root styling in server HTML > leaves the colours and the padding out of the stylesheet, which has no rule for the root",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.shell-layout-root-styling-in-server-html-puts-the-nonce-on-the-style",
+      "file": "src/components/__tests__/ShellLayout.test.tsx",
+      "symbol": "ShellLayout root styling in server HTML > puts the nonce on the <style>",
+      "name": "ShellLayout root styling in server HTML > puts the nonce on the <style>",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.shell-layout-root-styling-in-server-html-renders-none-for-a-shell-given-a-height-and-none-from-a-d5552ef9",
+      "file": "src/components/__tests__/ShellLayout.test.tsx",
+      "symbol": "ShellLayout root styling in server HTML > renders none for a shell given a height, and none from a nested shell of one",
+      "name": "ShellLayout root styling in server HTML > renders none for a shell given a height, and none from a nested shell of one",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.shell-layout-root-styling-in-server-html-renders-the-root-rules-in-the-html-a-page-level-shell-3517a503",
+      "file": "src/components/__tests__/ShellLayout.test.tsx",
+      "symbol": "ShellLayout root styling in server HTML > renders the root rules in the HTML a page-level shell serves",
+      "name": "ShellLayout root styling in server HTML > renders the root rules in the HTML a page-level shell serves",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.shell-layout-root-styling-in-server-html-sets-the-padding-from-the-chrome-the-shell-draws",
+      "file": "src/components/__tests__/ShellLayout.test.tsx",
+      "symbol": "ShellLayout root styling in server HTML > sets the padding from the chrome the shell draws",
+      "name": "ShellLayout root styling in server HTML > sets the padding from the chrome the shell draws",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.focus-into-the-sticky-chrome-keeps-the-window-where-it-is-a-scroll-the-user-or-the-app-makes-after-f8501cd6",
+      "file": "tests/shell-focus-chrome.spec.ts",
+      "symbol": "Focus into the sticky chrome keeps the window where it is > a scroll the user or the app makes after focus enters the chrome is not put back",
+      "name": "Focus into the sticky chrome keeps the window where it is > a scroll the user or the app makes after focus enters the chrome is not put back",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.focus-into-the-sticky-chrome-keeps-the-window-where-it-is-a-sidebar-item-takes-focus-without-4ef69c9c",
+      "file": "tests/shell-focus-chrome.spec.ts",
+      "symbol": "Focus into the sticky chrome keeps the window where it is > a sidebar item takes focus without scrolling the window",
+      "name": "Focus into the sticky chrome keeps the window where it is > a sidebar item takes focus without scrolling the window",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.focus-into-the-sticky-chrome-keeps-the-window-where-it-is-a-topbar-statusbar-or-nested-shell-in-the-172b2e9c",
+      "file": "tests/shell-focus-chrome.spec.ts",
+      "symbol": "Focus into the sticky chrome keeps the window where it is > a Topbar, Statusbar or nested shell in the canvas is scrolled into view, not held where it was",
+      "name": "Focus into the sticky chrome keeps the window where it is > a Topbar, Statusbar or nested shell in the canvas is scrolled into view, not held where it was",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.focus-into-the-sticky-chrome-keeps-the-window-where-it-is-focus-into-the-content-still-clears-the-d334c9fd",
+      "file": "tests/shell-focus-chrome.spec.ts",
+      "symbol": "Focus into the sticky chrome keeps the window where it is > focus into the content still clears the chrome (the scroll-padding stays)",
+      "name": "Focus into the sticky chrome keeps the window where it is > focus into the content still clears the chrome (the scroll-padding stays)",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.focus-into-the-sticky-chrome-keeps-the-window-where-it-is-tab-and-shifttab-into-the-chrome-keep-the-f7d29410",
+      "file": "tests/shell-focus-chrome.spec.ts",
+      "symbol": "Focus into the sticky chrome keeps the window where it is > Tab and Shift+Tab into the chrome keep the scroll position",
+      "name": "Focus into the sticky chrome keeps the window where it is > Tab and Shift+Tab into the chrome keep the scroll position",
+      "origin": {
+        "by": "agent"
+      }
+    }
+  ],
+  "updated": [],
+  "candidateDeletes": [],
+  "suggestedLinks": [],
+  "suggestedDeletes": []
+}

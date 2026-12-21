@@ -194,7 +194,7 @@ test.describe('ShellLayout chrome variables and the page root', () => {
     page.evaluate(() => {
       const cs = getComputedStyle(document.documentElement)
       return {
-        marked: document.documentElement.hasAttribute('data-shell-page'),
+        marked: document.querySelector('style[data-shell-root]') !== null,
         scrollPaddingTop: cs.scrollPaddingTop,
         scrollPaddingBottom: cs.scrollPaddingBottom,
         background: cs.backgroundColor,
@@ -239,7 +239,7 @@ test.describe('ShellLayout chrome variables and the page root', () => {
       const found: string[] = []
       const walk = (list: CSSRuleList) => {
         for (const rule of Array.from(list)) {
-          if ('selectorText' in rule && /:root:has\(/.test((rule as CSSStyleRule).selectorText)) found.push((rule as CSSStyleRule).selectorText)
+          if ('selectorText' in rule && /:root:has\(/.test((rule as CSSStyleRule).selectorText) && /--shell-(titlebar|topbar|statusbar|sticky)/.test((rule as CSSStyleRule).cssText)) found.push((rule as CSSStyleRule).selectorText)
           if ('cssRules' in rule) walk((rule as CSSGroupingRule).cssRules)
         }
       }

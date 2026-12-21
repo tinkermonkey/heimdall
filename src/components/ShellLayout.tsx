@@ -22,8 +22,37 @@ const STATUSBAR_HEIGHT = 27
 // What `--shell-height` is in ShellLayout.css when the app does not set it: the shell fills the window.
 const FULL_WINDOW_HEIGHTS = new Set(['100dvh', '100vh'])
 
-// Shells that fill the window and are mounted now. The root is marked while there is one.
-let pageShellCount = 0
+// The frames after focus moves into the chrome in which the window's scroll is held where it was,
+// for a browser that scrolls after `focusin` (WebKit).
+const GUARD_FRAMES = 4
+
+// The shell's own sticky parts: not a nested shell's, nor a Topbar, Titlebar or Statusbar the app puts in
+// the canvas. Focus moving into one of them while the page is scrolled is kept from scrolling the window.
+const OWN_STICKY_CHROME = [
+  ':scope > .titlebar',
+  ':scope > .statusbar',
+  ':scope > .shell-layout__main > .shell-layout__sidebar-col',
+  ':scope > .shell-layout__main > .shell-layout__content > .topbar',
+  ':scope > .shell-layout__main > .shell-layout__content > .shell-layout__mobile-header',
+].join(', ')
+
+// What the user does that can scroll the window on purpose; the held scroll is let go at each.
+const INTENT_EVENTS = ['pointerdown', 'keydown', 'wheel', 'touchstart', 'click'] as const
+
+// What a page-level shell sets on the page's root: scroll-padding for its sticky chrome, and its colours
+// for the window (overscroll, the area past a short page, the scrollbar). The values are numbers and
+// design tokens, so the string is safe as the <style>'s text.
+function rootRules(stickyTop: string, statusbarHeight: number): string {
+  return (
+    `:root{scroll-padding-top:${stickyTop};scroll-padding-bottom:${statusbarHeight}px;` +
+    // Overscroll and the area past a short page show the shell, never white. The scrollbar is the
+    // shell's colours on the root's background; `body` resets it, so the canvas's own scrollers and
+    // the overlays in portals keep the platform's.
+    'background:rgb(var(--shell-bg));scrollbar-color:rgb(var(--shell-border-2)) transparent}' +
+    ':root:has(> body.dark-canvas){background:rgb(var(--shell-bg-2))}' +
+    ':where(:root) body{scrollbar-color:auto}'
+  )
+}
 
 // A slot's props, or `{ hide: true }` alone: a hidden slot needs none of its required props.
 type ShellSlot<P> = (P & { hide?: boolean }) | (Partial<P> & { hide: true })
@@ -38,6 +67,8 @@ export interface ShellLayoutProps extends React.HTMLAttributes<HTMLDivElement> {
   statusbar?: StatusbarProps & { hide?: boolean }
   /** Mobile breakpoint in pixels (default: 768, matching Topbar/Statusbar and ADR-2/ADR-4). Set to false to disable mobile sidebar overlay behavior. */
   mobileBreakpoint?: number | false
+  /** CSP nonce for the `<style>` a page-level shell renders for the window's scroll-padding and colours. */
+  nonce?: string
 }
 
 export const ShellLayout = React.forwardRef<HTMLDivElement, ShellLayoutProps>(
@@ -52,6 +83,7 @@ export const ShellLayout = React.forwardRef<HTMLDivElement, ShellLayoutProps>(
       className = '',
       style,
       mobileBreakpoint = 768,
+      nonce,
       ...props
     },
     ref
@@ -106,29 +138,77 @@ export const ShellLayout = React.forwardRef<HTMLDivElement, ShellLayoutProps>(
       '--shell-sticky-top': stickyTop,
     } as React.CSSProperties
 
-    // A shell that fills the window (`--shell-height` is its default) is the page: it keeps scroll
-    // anchors clear of its sticky chrome and styles the window. One given a height (embedded in a
-    // box, nested in another shell) leaves the page around it alone.
+    // A shell that fills the window (no `--shell-height`) is the page: it keeps scroll anchors clear of
+    // its sticky chrome and styles the window, with a <style> it renders (so the rules are in server
+    // HTML, #715). One given a height (embedded in a box, nested in another shell) leaves the page
+    // around it alone. The `style` prop says so on the server; a `--shell-height` from a class is
+    // only known once the shell is in the browser, so it is read then and the <style> comes out.
     const heightOverride = (style as Record<string, unknown> | undefined)?.['--shell-height']
+    const [heightFromClass, setHeightFromClass] = useState(false)
+    // Not a layout effect: it warns when a page is rendered to a string in the browser (a hydration
+    // test, a static site), and the first paint of a shell sized by a class is the rare case.
     useEffect(() => {
-      const shell = shellRef.current
-      if (!shell) return
-      const height = getComputedStyle(shell).getPropertyValue('--shell-height').trim()
-      if (!FULL_WINDOW_HEIGHTS.has(height)) return
+      const height = getComputedStyle(shellRef.current as HTMLDivElement).getPropertyValue('--shell-height').trim()
+      // Empty: ShellLayout.css is not applied (yet), so nothing says the shell is embedded.
+      setHeightFromClass(height !== '' && !FULL_WINDOW_HEIGHTS.has(height))
+    }, [heightOverride, className])
+    const isPageShell =
+      (heightOverride === undefined || FULL_WINDOW_HEIGHTS.has(String(heightOverride).trim())) && !heightFromClass
 
-      const root = document.documentElement
-      const previous = { top: root.style.scrollPaddingTop, bottom: root.style.scrollPaddingBottom }
-      pageShellCount++
-      root.setAttribute('data-shell-page', '')
-      root.style.scrollPaddingTop = stickyTop
-      root.style.scrollPaddingBottom = `${statusbarHeight}px`
-      return () => {
-        pageShellCount--
-        if (pageShellCount === 0) root.removeAttribute('data-shell-page')
-        root.style.scrollPaddingTop = previous.top
-        root.style.scrollPaddingBottom = previous.bottom
+    // The root's scroll-padding (above) makes the browser see the sticky chrome, stuck at the window's
+    // edge, as inside the padded edge and out of view: focus that moves into it (Tab, Shift+Tab,
+    // `element.focus()`) scrolls the window to the top (#713). No CSS on the chrome undoes that
+    // (`scroll-margin` on it changes nothing in Chromium or WebKit), and the padding is needed for the
+    // content, so the scroll is put back.
+    //   - Chromium (and Firefox, if it follows) scroll before `focusin`: the position is remembered from
+    //     the last scroll and restored in `focusin`.
+    //   - WebKit scrolls after `focusin`, over a few frames: when `focusin` finds the window not yet
+    //     moved, the scrolls of the next few frames are put back, until the user scrolls, presses a key
+    //     or clicks.
+    // `settled` follows scroll events, which arrive a frame after the scroll: a `scrollTo()` made in the
+    // same task as the `focus()` into the chrome is not seen yet, and is undone.
+    useEffect(() => {
+      if (!isPageShell) return
+      const shell = shellRef.current as HTMLDivElement
+      let settled = window.scrollY
+      let guardFrames = 0
+      const restore = () => window.scrollTo({ left: window.scrollX, top: settled, behavior: 'instant' })
+      const onScroll = () => {
+        if (guardFrames === 0) settled = window.scrollY
+        else if (window.scrollY !== settled) restore()
       }
-    }, [stickyTop, statusbarHeight, heightOverride, className])
+      const onIntent = () => {
+        if (guardFrames === 0) return
+        guardFrames = 0
+        settled = window.scrollY
+      }
+      const onFocusIn = (event: FocusEvent) => {
+        const target = event.target
+        if (!(target instanceof Element)) return
+        const own = shell.querySelectorAll(OWN_STICKY_CHROME)
+        if (!Array.from(own).some((el) => el.contains(target))) return
+        if (window.scrollY !== settled) {
+          // Already scrolled by the focus: put it back, nothing more is coming.
+          restore()
+          return
+        }
+        if (settled === 0 || guardFrames > 0) return
+        guardFrames = GUARD_FRAMES
+        const tick = () => {
+          guardFrames = Math.max(0, guardFrames - 1)
+          if (guardFrames > 0) requestAnimationFrame(tick)
+        }
+        requestAnimationFrame(tick)
+      }
+      window.addEventListener('scroll', onScroll, { passive: true })
+      shell.addEventListener('focusin', onFocusIn)
+      for (const type of INTENT_EVENTS) window.addEventListener(type, onIntent, { capture: true, passive: true })
+      return () => {
+        window.removeEventListener('scroll', onScroll)
+        shell.removeEventListener('focusin', onFocusIn)
+        for (const type of INTENT_EVENTS) window.removeEventListener(type, onIntent, { capture: true })
+      }
+    }, [isPageShell])
 
     const handleSidebarSelect = (itemId: string, event: React.MouseEvent<HTMLAnchorElement | HTMLButtonElement>) => {
       try {
@@ -228,6 +308,9 @@ export const ShellLayout = React.forwardRef<HTMLDivElement, ShellLayoutProps>(
             {...statusbarProps}
             mobileBreakpoint={statusbarProps.mobileBreakpoint ?? mobileBreakpoint}
           />
+        )}
+        {isPageShell && (
+          <style data-shell-root="" nonce={nonce} dangerouslySetInnerHTML={{ __html: rootRules(stickyTop, statusbarHeight) }} />
         )}
 
         {isMobile && renderSidebar && (

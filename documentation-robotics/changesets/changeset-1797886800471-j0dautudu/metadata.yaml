@@ -1,0 +1,14 @@
+id: changeset-1797886800471-j0dautudu
+name: extract-ea4f24d..d66e178
+description: "As-built record for PR #717: page-level ShellLayout root <style> (#715) and focus handler (#713)"
+created: 2026-12-21T21:00:00.492Z
+modified: 2026-12-21T21:25:08.932Z
+status: recorded
+baseSnapshot: v2:sha256:eb38668a49e48d58d7d6579b07864c3c45217fde89d8d2c35acd4bfba4fa8fee
+origin:
+  kind: extract
+purpose: verification
+verifies: changeset-1797884596579-s7zahjozy
+scope:
+  since: origin/main
+  codeCommit: d66e178885610cc9aa5d23fee225060bb6df2940

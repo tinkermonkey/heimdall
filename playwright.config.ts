@@ -76,6 +76,9 @@ export default defineConfig({
         deviceScaleFactor: 1,
       },
     },
+    // Browsers scroll for focus in their own ways: these specs run in all three.
+    { name: 'firefox', testMatch: /shell-focus-chrome\.spec\.ts/, use: { ...devices['Desktop Firefox'], deviceScaleFactor: 1 } },
+    { name: 'webkit', testMatch: /shell-focus-chrome\.spec\.ts/, use: { ...devices['Desktop Safari'], deviceScaleFactor: 1 } },
   ],
 
   // Docker/Container configuration for OS-level rendering consistency (ADR-005)

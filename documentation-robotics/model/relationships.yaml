@@ -13491,6 +13491,48 @@
   layer: testing
   targetLayer: ux
   category: structural
+- source: testing.testcasesketch.shell-focus-chrome-a-key-press-after-focus-enters-the-chrome-scrolls-the-window-and-is-not-put-back
+  target: ux.librarycomponent.shell-layout
+  predicate: tests
+  layer: testing
+  targetLayer: ux
+  category: structural
+- source: testing.testcasesketch.shell-focus-chrome-a-sidebar-item-takes-focus-without-scrolling-the-window
+  target: ux.librarycomponent.shell-layout
+  predicate: tests
+  layer: testing
+  targetLayer: ux
+  category: structural
+- source: testing.testcasesketch.shell-focus-chrome-a-topbar-statusbar-or-nested-shell-in-the-canvas-is-scrolled-into-view-not-held-c24d0559
+  target: ux.librarycomponent.shell-layout
+  predicate: tests
+  layer: testing
+  targetLayer: ux
+  category: structural
+- source: testing.testcasesketch.shell-focus-chrome-a-wheel-scroll-after-focus-enters-the-chrome-is-not-put-back
+  target: ux.librarycomponent.shell-layout
+  predicate: tests
+  layer: testing
+  targetLayer: ux
+  category: structural
+- source: testing.testcasesketch.shell-focus-chrome-element-focus-into-the-chrome-controls-keeps-the-scroll-position
+  target: ux.librarycomponent.shell-layout
+  predicate: tests
+  layer: testing
+  targetLayer: ux
+  category: structural
+- source: testing.testcasesketch.shell-focus-chrome-focus-into-the-content-still-clears-the-chrome-the-scroll-padding-stays
+  target: ux.librarycomponent.shell-layout
+  predicate: tests
+  layer: testing
+  targetLayer: ux
+  category: structural
+- source: testing.testcasesketch.shell-focus-chrome-tab-and-shifttab-into-the-chrome-keep-the-scroll-position
+  target: ux.librarycomponent.shell-layout
+  predicate: tests
+  layer: testing
+  targetLayer: ux
+  category: structural
 - source: testing.testcasesketch.shell-layout-chrome-no-sidebar-leaves-no-left-column-or-app-title-rail
   target: ux.librarycomponent.shell-layout
   predicate: tests
@@ -13595,6 +13637,36 @@
   category: structural
 - source: testing.testcasesketch.shell-page-renders-as-a-direct-child-of-the-canvas
   target: ux.librarycomponent.shell-page
+  predicate: tests
+  layer: testing
+  targetLayer: ux
+  category: structural
+- source: testing.testcasesketch.shell-root-styling-in-server-html-leaves-the-colours-and-the-padding-out-of-the-stylesheet-which-1e4c677a
+  target: ux.librarycomponent.shell-layout
+  predicate: tests
+  layer: testing
+  targetLayer: ux
+  category: structural
+- source: testing.testcasesketch.shell-root-styling-in-server-html-puts-the-nonce-on-the-style
+  target: ux.librarycomponent.shell-layout
+  predicate: tests
+  layer: testing
+  targetLayer: ux
+  category: structural
+- source: testing.testcasesketch.shell-root-styling-in-server-html-renders-none-for-a-shell-given-a-height-and-none-from-a-nested-dd8948c0
+  target: ux.librarycomponent.shell-layout
+  predicate: tests
+  layer: testing
+  targetLayer: ux
+  category: structural
+- source: testing.testcasesketch.shell-root-styling-in-server-html-renders-the-root-rules-in-the-html-a-page-level-shell-serves
+  target: ux.librarycomponent.shell-layout
+  predicate: tests
+  layer: testing
+  targetLayer: ux
+  category: structural
+- source: testing.testcasesketch.shell-root-styling-in-server-html-sets-the-padding-from-the-chrome-the-shell-draws
+  target: ux.librarycomponent.shell-layout
   predicate: tests
   layer: testing
   targetLayer: ux
@@ -15042,6 +15114,11 @@
   category: structural
 - source: testing.testcoveragemodel.heimdall-ui-test-coverage
   target: testing.testcoveragetarget.server-rendering
+  predicate: composes
+  layer: testing
+  category: structural
+- source: testing.testcoveragemodel.heimdall-ui-test-coverage
+  target: testing.testcoveragetarget.shell-focus-chrome
   predicate: composes
   layer: testing
   category: structural
@@ -26484,6 +26561,31 @@
   layer: testing
   category: structural
 - source: testing.testcoveragetarget.server-rendering
+  target: testing.testcasesketch.shell-root-styling-in-server-html-leaves-the-colours-and-the-padding-out-of-the-stylesheet-which-1e4c677a
+  predicate: composes
+  layer: testing
+  category: structural
+- source: testing.testcoveragetarget.server-rendering
+  target: testing.testcasesketch.shell-root-styling-in-server-html-puts-the-nonce-on-the-style
+  predicate: composes
+  layer: testing
+  category: structural
+- source: testing.testcoveragetarget.server-rendering
+  target: testing.testcasesketch.shell-root-styling-in-server-html-renders-none-for-a-shell-given-a-height-and-none-from-a-nested-dd8948c0
+  predicate: composes
+  layer: testing
+  category: structural
+- source: testing.testcoveragetarget.server-rendering
+  target: testing.testcasesketch.shell-root-styling-in-server-html-renders-the-root-rules-in-the-html-a-page-level-shell-serves
+  predicate: composes
+  layer: testing
+  category: structural
+- source: testing.testcoveragetarget.server-rendering
+  target: testing.testcasesketch.shell-root-styling-in-server-html-sets-the-padding-from-the-chrome-the-shell-draws
+  predicate: composes
+  layer: testing
+  category: structural
+- source: testing.testcoveragetarget.server-rendering
   target: product.feature.server-side-rendering-support
   predicate: covers
   layer: testing
@@ -26521,6 +26623,47 @@
   category: structural
 - source: testing.testcoveragetarget.server-rendering
   target: ux.librarycomponent.version-timeline
+  predicate: covers
+  layer: testing
+  targetLayer: ux
+  category: structural
+- source: testing.testcoveragetarget.shell-focus-chrome
+  target: testing.testcasesketch.shell-focus-chrome-a-key-press-after-focus-enters-the-chrome-scrolls-the-window-and-is-not-put-back
+  predicate: composes
+  layer: testing
+  category: structural
+- source: testing.testcoveragetarget.shell-focus-chrome
+  target: testing.testcasesketch.shell-focus-chrome-a-sidebar-item-takes-focus-without-scrolling-the-window
+  predicate: composes
+  layer: testing
+  category: structural
+- source: testing.testcoveragetarget.shell-focus-chrome
+  target: testing.testcasesketch.shell-focus-chrome-a-topbar-statusbar-or-nested-shell-in-the-canvas-is-scrolled-into-view-not-held-c24d0559
+  predicate: composes
+  layer: testing
+  category: structural
+- source: testing.testcoveragetarget.shell-focus-chrome
+  target: testing.testcasesketch.shell-focus-chrome-a-wheel-scroll-after-focus-enters-the-chrome-is-not-put-back
+  predicate: composes
+  layer: testing
+  category: structural
+- source: testing.testcoveragetarget.shell-focus-chrome
+  target: testing.testcasesketch.shell-focus-chrome-element-focus-into-the-chrome-controls-keeps-the-scroll-position
+  predicate: composes
+  layer: testing
+  category: structural
+- source: testing.testcoveragetarget.shell-focus-chrome
+  target: testing.testcasesketch.shell-focus-chrome-focus-into-the-content-still-clears-the-chrome-the-scroll-padding-stays
+  predicate: composes
+  layer: testing
+  category: structural
+- source: testing.testcoveragetarget.shell-focus-chrome
+  target: testing.testcasesketch.shell-focus-chrome-tab-and-shifttab-into-the-chrome-keep-the-scroll-position
+  predicate: composes
+  layer: testing
+  category: structural
+- source: testing.testcoveragetarget.shell-focus-chrome
+  target: ux.librarycomponent.shell-layout
   predicate: covers
   layer: testing
   targetLayer: ux

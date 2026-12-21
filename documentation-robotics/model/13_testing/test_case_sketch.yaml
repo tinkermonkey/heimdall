@@ -36650,6 +36650,136 @@ testing.testcasesketch.shell-chrome-variables-the-root-goes-back-to-how-it-was-w
     created_at: 2026-12-21T19:43:00.693Z
     updated_at: 2026-12-21T19:43:00.693Z
     version: 1
+testing.testcasesketch.shell-focus-chrome-a-key-press-after-focus-enters-the-chrome-scrolls-the-window-and-is-not-put-back:
+  id: 2073c015-2221-409d-8ccc-9655ef860756
+  path: testing.testcasesketch.shell-focus-chrome-a-key-press-after-focus-enters-the-chrome-scrolls-the-window-and-is-not-put-back
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: shell focus chrome > a key press after focus enters the chrome scrolls the window, and is not put back
+  description: After focus enters the chrome, the End key scrolls the window and the position is not restored.
+  attributes:
+    status: automated
+  source_reference:
+    provenance: manual
+    locations:
+      - file: tests/shell-focus-chrome.spec.ts
+        symbol: Focus into the sticky chrome keeps the window where it is > a key press after focus enters the chrome scrolls the window, and is not put back
+  metadata:
+    created_at: 2026-12-21T20:55:21.947Z
+    updated_at: 2026-12-21T21:11:39.623Z
+    version: 1
+testing.testcasesketch.shell-focus-chrome-a-sidebar-item-takes-focus-without-scrolling-the-window:
+  id: ef74871a-8334-47d2-a0f3-adf15d132d82
+  path: testing.testcasesketch.shell-focus-chrome-a-sidebar-item-takes-focus-without-scrolling-the-window
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: shell focus chrome > a sidebar item takes focus without scrolling the window
+  attributes:
+    status: automated
+  source_reference:
+    provenance: manual
+    locations:
+      - file: tests/shell-focus-chrome.spec.ts
+        symbol: Focus into the sticky chrome keeps the window where it is > a sidebar item takes focus without scrolling the window
+  metadata:
+    created_at: 2026-12-21T20:42:57.940Z
+    updated_at: 2026-12-21T20:42:57.940Z
+    version: 1
+testing.testcasesketch.shell-focus-chrome-a-topbar-statusbar-or-nested-shell-in-the-canvas-is-scrolled-into-view-not-held-c24d0559:
+  id: 7928adbf-8fb3-4bec-806d-a222eb7b5859
+  path: testing.testcasesketch.shell-focus-chrome-a-topbar-statusbar-or-nested-shell-in-the-canvas-is-scrolled-into-view-not-held-c24d0559
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: shell focus chrome > a Topbar, Statusbar or nested shell in the canvas is scrolled into view, not held where it was
+  description: "Focus into a Topbar, Statusbar or nested ShellLayout the app puts in the canvas, below the fold, scrolls the window to it: only the page shell's own chrome is held."
+  attributes:
+    status: automated
+  source_reference:
+    provenance: manual
+    locations:
+      - file: tests/shell-focus-chrome.spec.ts
+        symbol: Focus into the sticky chrome keeps the window where it is > a Topbar, Statusbar or nested shell in the canvas is scrolled into view, not held where it was
+  metadata:
+    created_at: 2026-12-21T20:55:21.947Z
+    updated_at: 2026-12-21T20:55:21.947Z
+    version: 1
+testing.testcasesketch.shell-focus-chrome-a-wheel-scroll-after-focus-enters-the-chrome-is-not-put-back:
+  id: b51c0107-3092-4208-b4b2-6548d9651f78
+  path: testing.testcasesketch.shell-focus-chrome-a-wheel-scroll-after-focus-enters-the-chrome-is-not-put-back
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: shell focus chrome > a wheel scroll after focus enters the chrome is not put back
+  description: After focus enters the statusbar, a wheel scroll up moves the window and the position is not restored.
+  attributes:
+    status: automated
+  source_reference:
+    provenance: manual
+    locations:
+      - file: tests/shell-focus-chrome.spec.ts
+        symbol: Focus into the sticky chrome keeps the window where it is > a wheel scroll after focus enters the chrome is not put back
+  metadata:
+    created_at: 2026-12-21T21:11:42.096Z
+    updated_at: 2026-12-21T21:11:42.096Z
+    version: 1
+testing.testcasesketch.shell-focus-chrome-element-focus-into-the-chrome-controls-keeps-the-scroll-position:
+  id: 7a118860-9fac-43dd-b59e-01262fbd66f3
+  path: testing.testcasesketch.shell-focus-chrome-element-focus-into-the-chrome-controls-keeps-the-scroll-position
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: shell focus chrome > element.focus() into the chrome controls keeps the scroll position
+  description: "One test per control: the titlebar, topbar and statusbar button, with the window scrolled 300px."
+  attributes:
+    status: automated
+  source_reference:
+    provenance: manual
+    locations:
+      - file: tests/shell-focus-chrome.spec.ts
+        symbol: Focus into the sticky chrome keeps the window where it is > element.focus() on the ${testId.replace('-button', '')} control (scrolled ${SCROLLED}px)
+  metadata:
+    created_at: 2026-12-21T20:42:57.940Z
+    updated_at: 2026-12-21T20:42:57.940Z
+    version: 1
+testing.testcasesketch.shell-focus-chrome-focus-into-the-content-still-clears-the-chrome-the-scroll-padding-stays:
+  id: c072b921-db25-4d9c-a165-0a206661a433
+  path: testing.testcasesketch.shell-focus-chrome-focus-into-the-content-still-clears-the-chrome-the-scroll-padding-stays
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: shell focus chrome > focus into the content still clears the chrome (the scroll-padding stays)
+  attributes:
+    status: automated
+  source_reference:
+    provenance: manual
+    locations:
+      - file: tests/shell-focus-chrome.spec.ts
+        symbol: Focus into the sticky chrome keeps the window where it is > focus into the content still clears the chrome (the scroll-padding stays)
+  metadata:
+    created_at: 2026-12-21T20:42:57.940Z
+    updated_at: 2026-12-21T20:42:57.940Z
+    version: 1
+testing.testcasesketch.shell-focus-chrome-tab-and-shifttab-into-the-chrome-keep-the-scroll-position:
+  id: c2fe1ab9-8fab-4e61-a492-110d583bd760
+  path: testing.testcasesketch.shell-focus-chrome-tab-and-shifttab-into-the-chrome-keep-the-scroll-position
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: shell focus chrome > Tab and Shift+Tab into the chrome keep the scroll position
+  attributes:
+    status: automated
+  source_reference:
+    provenance: manual
+    locations:
+      - file: tests/shell-focus-chrome.spec.ts
+        symbol: Focus into the sticky chrome keeps the window where it is > Tab and Shift+Tab into the chrome keep the scroll position
+  metadata:
+    created_at: 2026-12-21T20:42:57.940Z
+    updated_at: 2026-12-21T20:42:57.940Z
+    version: 1
 testing.testcasesketch.shell-layout-chrome-no-sidebar-leaves-no-left-column-or-app-title-rail:
   id: 233c1a13-ec56-434e-adcd-1edb84199541
   path: testing.testcasesketch.shell-layout-chrome-no-sidebar-leaves-no-left-column-or-app-title-rail
@@ -36973,6 +37103,97 @@ testing.testcasesketch.shell-page-renders-as-a-direct-child-of-the-canvas:
   metadata:
     created_at: 2026-12-21T16:29:22.120Z
     updated_at: 2026-12-21T16:29:22.120Z
+    version: 1
+testing.testcasesketch.shell-root-styling-in-server-html-leaves-the-colours-and-the-padding-out-of-the-stylesheet-which-1e4c677a:
+  id: 5e2b7812-1e18-4d56-b513-44efc68d0839
+  path: testing.testcasesketch.shell-root-styling-in-server-html-leaves-the-colours-and-the-padding-out-of-the-stylesheet-which-1e4c677a
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: shell root styling in server HTML > leaves the colours and the padding out of the stylesheet, which has no rule for the root
+  attributes:
+    status: automated
+  source_reference:
+    provenance: manual
+    locations:
+      - file: src/components/__tests__/ShellLayout.test.tsx
+        symbol: ShellLayout root styling in server HTML > leaves the colours and the padding out of the stylesheet, which has no rule for the root
+  metadata:
+    created_at: 2026-12-21T20:42:57.941Z
+    updated_at: 2026-12-21T20:42:57.941Z
+    version: 1
+testing.testcasesketch.shell-root-styling-in-server-html-puts-the-nonce-on-the-style:
+  id: 6093132f-28eb-42f8-9efe-a7f980bb2e84
+  path: testing.testcasesketch.shell-root-styling-in-server-html-puts-the-nonce-on-the-style
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: shell root styling in server HTML > puts the nonce on the style
+  description: The nonce prop is on the style element the page shell renders.
+  attributes:
+    status: automated
+  source_reference:
+    provenance: manual
+    locations:
+      - file: src/components/__tests__/ShellLayout.test.tsx
+        symbol: ShellLayout root styling in server HTML > puts the nonce on the <style>
+  metadata:
+    created_at: 2026-12-21T20:55:21.947Z
+    updated_at: 2026-12-21T20:55:21.947Z
+    version: 1
+testing.testcasesketch.shell-root-styling-in-server-html-renders-none-for-a-shell-given-a-height-and-none-from-a-nested-dd8948c0:
+  id: 711eb4c4-9ca1-4e08-a24b-fffbcd096827
+  path: testing.testcasesketch.shell-root-styling-in-server-html-renders-none-for-a-shell-given-a-height-and-none-from-a-nested-dd8948c0
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: shell root styling in server HTML > renders none for a shell given a height, and none from a nested shell of one
+  attributes:
+    status: automated
+  source_reference:
+    provenance: manual
+    locations:
+      - file: src/components/__tests__/ShellLayout.test.tsx
+        symbol: ShellLayout root styling in server HTML > renders none for a shell given a height, and none from a nested shell of one
+  metadata:
+    created_at: 2026-12-21T20:42:57.941Z
+    updated_at: 2026-12-21T20:42:57.941Z
+    version: 1
+testing.testcasesketch.shell-root-styling-in-server-html-renders-the-root-rules-in-the-html-a-page-level-shell-serves:
+  id: 3849ab69-5676-4bf2-83be-f17161c70be0
+  path: testing.testcasesketch.shell-root-styling-in-server-html-renders-the-root-rules-in-the-html-a-page-level-shell-serves
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: shell root styling in server HTML > renders the root rules in the HTML a page-level shell serves
+  attributes:
+    status: automated
+  source_reference:
+    provenance: manual
+    locations:
+      - file: src/components/__tests__/ShellLayout.test.tsx
+        symbol: ShellLayout root styling in server HTML > renders the root rules in the HTML a page-level shell serves
+  metadata:
+    created_at: 2026-12-21T20:42:57.940Z
+    updated_at: 2026-12-21T20:42:57.940Z
+    version: 1
+testing.testcasesketch.shell-root-styling-in-server-html-sets-the-padding-from-the-chrome-the-shell-draws:
+  id: 4b9abe10-ceee-4399-b414-9f09c0271f17
+  path: testing.testcasesketch.shell-root-styling-in-server-html-sets-the-padding-from-the-chrome-the-shell-draws
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: shell root styling in server HTML > sets the padding from the chrome the shell draws
+  attributes:
+    status: automated
+  source_reference:
+    provenance: manual
+    locations:
+      - file: src/components/__tests__/ShellLayout.test.tsx
+        symbol: ShellLayout root styling in server HTML > sets the padding from the chrome the shell draws
+  metadata:
+    created_at: 2026-12-21T20:42:57.940Z
+    updated_at: 2026-12-21T20:42:57.940Z
     version: 1
 testing.testcasesketch.skeleton-aspect-ratio-sets-the-ratio-and-lets-the-height-follow-the-width:
   id: 71c7c52a-dfab-49b3-9c01-7b9ae010bf15

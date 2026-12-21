@@ -1,0 +1,14 @@
+id: changeset-1797888264721-t7b8yfkoq
+name: extract-ea4f24d..90f6f57
+description: "As-built record for PR #717 at 90f6f57"
+created: 2026-12-21T21:24:24.740Z
+modified: 2026-12-21T21:25:08.934Z
+status: recorded
+baseSnapshot: v2:sha256:eb38668a49e48d58d7d6579b07864c3c45217fde89d8d2c35acd4bfba4fa8fee
+origin:
+  kind: extract
+purpose: verification
+verifies: changeset-1797884596579-s7zahjozy
+scope:
+  since: origin/main
+  codeCommit: 90f6f5776ce6e49bb6bb845e6523bcb33e7629c6
