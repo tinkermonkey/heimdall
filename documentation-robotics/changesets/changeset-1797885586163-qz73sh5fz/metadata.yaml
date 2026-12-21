@@ -1,0 +1,15 @@
+id: changeset-1797885586163-qz73sh5fz
+name: confirm-dialog-focus-handoff-668
+description: |-
+  ConfirmDialog hands focus to Confirm when `loading` disables the typed-confirmation input that held it (review fix on #668), so Tab keeps cycling inside the dialog.
+
+  **In scope:** one test case sketch for the new Vitest case, tested against `ux.librarycomponent.confirm-dialog` and composed by `testing.testcoveragetarget.confirm-dialog-pending-state`.
+
+  **Done when:** the sketch is in the model with its source reference.
+created: 2026-12-21T20:39:46.205Z
+modified: 2026-12-21T20:42:06.573Z
+status: committed
+baseSnapshot: v2:sha256:e37141380f8c9b15e6391dcc88dcbb9aae461ff5d9e932684e7309b4726167cb
+origin:
+  kind: plan
+purpose: plan

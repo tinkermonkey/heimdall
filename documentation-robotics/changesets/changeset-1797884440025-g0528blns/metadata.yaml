@@ -1,0 +1,19 @@
+id: changeset-1797884440025-g0528blns
+name: confirm-dialog-pending-ssr-links-668-709
+description: |-
+  ConfirmDialog can show a running action, gate Confirm on typing a name, and refuse to close while it runs (#668); ChatMarkdownContent renders the same link `target` on the server and on a hydrating client (#709).
+
+  **In scope:**
+  - `ux.librarycomponent.modal`: new `dismissible` (default true); false makes Escape and a backdrop click do nothing and leaves the close button in place, dimmed and disabled.
+  - `ux.librarycomponent.confirm-dialog`: new `loading` (both buttons off, spinner on Confirm through Button `loading`, `aria-busy`, not dismissible), `confirmDisabled`, `confirmText` (a labelled mono `TextInput` gating Confirm and Enter, cleared on close). The default dialog is unchanged.
+  - `ux.librarycomponent.chat-markdown-content`: a same-origin absolute URL is decided after hydration (`useSyncExternalStore` with a server snapshot), so the first client render equals the server's.
+  - Tests: Vitest for each prop and for server render then hydrate; Playwright states of the dialog in both canvases.
+
+  **Done when:** a loading dialog cannot be closed by Escape, backdrop or ×; `confirmText` gates Confirm and Enter; the default dialog's snapshots do not move; a server-rendered then hydrated ChatMarkdownContent logs no mismatch.
+created: 2026-12-21T20:20:40.044Z
+modified: 2026-12-21T20:36:19.236Z
+status: committed
+baseSnapshot: v2:sha256:e864a07e357b8d484274aa7453deb46f8210c10b15ad965d7745bad2f1935b9c
+origin:
+  kind: plan
+purpose: plan

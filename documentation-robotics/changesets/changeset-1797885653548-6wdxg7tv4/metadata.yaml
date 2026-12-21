@@ -1,0 +1,14 @@
+id: changeset-1797885653548-6wdxg7tv4
+name: extract-f072c0d..6989893
+description: As-built record for the focus hand-off fix on ConfirmDialog (#668), verifying confirm-dialog-focus-handoff-668.
+created: 2026-12-21T20:40:53.568Z
+modified: 2026-12-21T20:42:07.413Z
+status: recorded
+baseSnapshot: v2:sha256:e37141380f8c9b15e6391dcc88dcbb9aae461ff5d9e932684e7309b4726167cb
+origin:
+  kind: extract
+purpose: verification
+verifies: changeset-1797885586163-qz73sh5fz
+scope:
+  since: origin/main
+  codeCommit: 69898936d2af8bf0a1ef0157abc58b4bed0f54b2

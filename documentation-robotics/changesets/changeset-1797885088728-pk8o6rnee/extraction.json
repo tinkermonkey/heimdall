@@ -1,0 +1,160 @@
+{
+  "version": 1,
+  "changesetId": "changeset-1797885088728-pk8o6rnee",
+  "changesetName": "extract-f072c0d..2b4ca9e",
+  "gitHead": "2b4ca9ef0f1818ce92fef620a81a009ce122b169",
+  "since": "origin/main",
+  "base": "f072c0da7df3d9c3ee717fa0bd0709703460320f",
+  "layers": null,
+  "writtenAt": "2026-12-21T20:31:29.829Z",
+  "staged": [
+    {
+      "id": "testing.testcasesketch.chat-markdown-content-hydration-709-a-same-origin-absolute-link-keeps-the-servers-target-through-3a42f2f0",
+      "file": "src/components/__tests__/chatMarkdownHydration.test.tsx",
+      "symbol": "ChatMarkdownContent hydration (#709) > a same-origin absolute link keeps the server's target through hydration and drops it after, with no mismatch",
+      "name": "ChatMarkdownContent hydration (#709) > a same-origin absolute link keeps the server's target through hydration and drops it after, with no mismatch",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.chat-markdown-content-hydration-709-hydrating-an-external-only-document-changes-none-of-the-html",
+      "file": "src/components/__tests__/chatMarkdownHydration.test.tsx",
+      "symbol": "ChatMarkdownContent hydration (#709) > hydrating an external-only document changes none of the HTML",
+      "name": "ChatMarkdownContent hydration (#709) > hydrating an external-only document changes none of the HTML",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.chat-markdown-content-hydration-709-relative-hash-and-external-links-render-the-same-on-the-server-01c29d04",
+      "file": "src/components/__tests__/chatMarkdownHydration.test.tsx",
+      "symbol": "ChatMarkdownContent hydration (#709) > relative, hash and external links render the same on the server and the client",
+      "name": "ChatMarkdownContent hydration (#709) > relative, hash and external links render the same on the server and the client",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.confirm-dialog-pending-state-668-an-empty-confirm-text-gates-nothing",
+      "file": "src/components/__tests__/confirmDialogPending.test.tsx",
+      "symbol": "ConfirmDialog pending state (#668) > an empty confirmText gates nothing",
+      "name": "ConfirmDialog pending state (#668) > an empty confirmText gates nothing",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.confirm-dialog-pending-state-668-closes-again-with-the-spinner-gone-once-loading-clears",
+      "file": "src/components/__tests__/confirmDialogPending.test.tsx",
+      "symbol": "ConfirmDialog pending state (#668) > closes again, with the spinner gone, once loading clears",
+      "name": "ConfirmDialog pending state (#668) > closes again, with the spinner gone, once loading clears",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.confirm-dialog-pending-state-668-confirm-disabled-disables-confirm-and-leaves-cancel",
+      "file": "src/components/__tests__/confirmDialogPending.test.tsx",
+      "symbol": "ConfirmDialog pending state (#668) > confirmDisabled disables Confirm and leaves Cancel",
+      "name": "ConfirmDialog pending state (#668) > confirmDisabled disables Confirm and leaves Cancel",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.confirm-dialog-pending-state-668-confirm-text-clears-when-the-dialog-closes",
+      "file": "src/components/__tests__/confirmDialogPending.test.tsx",
+      "symbol": "ConfirmDialog pending state (#668) > confirmText clears when the dialog closes",
+      "name": "ConfirmDialog pending state (#668) > confirmText clears when the dialog closes",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.confirm-dialog-pending-state-668-confirm-text-gates-confirm-and-enter-on-an-exact-match",
+      "file": "src/components/__tests__/confirmDialogPending.test.tsx",
+      "symbol": "ConfirmDialog pending state (#668) > confirmText gates Confirm and Enter on an exact match",
+      "name": "ConfirmDialog pending state (#668) > confirmText gates Confirm and Enter on an exact match",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.confirm-dialog-pending-state-668-confirm-text-stays-gated-by-confirm-disabled-and-by-loading-enter-21fd4d57",
+      "file": "src/components/__tests__/confirmDialogPending.test.tsx",
+      "symbol": "ConfirmDialog pending state (#668) > confirmText stays gated by confirmDisabled and by loading, Enter included",
+      "name": "ConfirmDialog pending state (#668) > confirmText stays gated by confirmDisabled and by loading, Enter included",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.confirm-dialog-pending-state-668-loading-disables-both-buttons-spins-confirm-sets-aria-busy-and-437b11f7",
+      "file": "src/components/__tests__/confirmDialogPending.test.tsx",
+      "symbol": "ConfirmDialog pending state (#668) > loading disables both buttons, spins Confirm, sets aria-busy and blocks closing",
+      "name": "ConfirmDialog pending state (#668) > loading disables both buttons, spins Confirm, sets aria-busy and blocks closing",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.confirm-dialog-pending-state-668-the-default-dialog-has-no-input-no-aria-busy-and-enabled-buttons",
+      "file": "src/components/__tests__/confirmDialogPending.test.tsx",
+      "symbol": "ConfirmDialog pending state (#668) > the default dialog has no input, no aria-busy and enabled buttons",
+      "name": "ConfirmDialog pending state (#668) > the default dialog has no input, no aria-busy and enabled buttons",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.modal-dismissible-668-a-modal-that-cannot-be-dismissed-still-takes-escape-so-an-overlay-under-it-a08320f5",
+      "file": "src/components/__tests__/modalDismissible.test.tsx",
+      "symbol": "Modal dismissible (#668) > a modal that cannot be dismissed still takes Escape, so an overlay under it stays open",
+      "name": "Modal dismissible (#668) > a modal that cannot be dismissed still takes Escape, so an overlay under it stays open",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.modal-dismissible-668-closes-on-escape-a-backdrop-click-and-the-close-button-by-default",
+      "file": "src/components/__tests__/modalDismissible.test.tsx",
+      "symbol": "Modal dismissible (#668) > closes on Escape, a backdrop click and the close button by default",
+      "name": "Modal dismissible (#668) > closes on Escape, a backdrop click and the close button by default",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.modal-dismissible-668-dismisses-again-once-dismissible-turns-back-on",
+      "file": "src/components/__tests__/modalDismissible.test.tsx",
+      "symbol": "Modal dismissible (#668) > dismisses again once dismissible turns back on",
+      "name": "Modal dismissible (#668) > dismisses again once dismissible turns back on",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.modal-dismissible-668-escape-and-a-backdrop-click-do-nothing-with-dismissible-false",
+      "file": "src/components/__tests__/modalDismissible.test.tsx",
+      "symbol": "Modal dismissible (#668) > Escape and a backdrop click do nothing with dismissible false",
+      "name": "Modal dismissible (#668) > Escape and a backdrop click do nothing with dismissible false",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.modal-dismissible-668-the-close-button-stays-dimmed-and-disabled-with-dismissible-false",
+      "file": "src/components/__tests__/modalDismissible.test.tsx",
+      "symbol": "Modal dismissible (#668) > the close button stays, dimmed and disabled, with dismissible false",
+      "name": "Modal dismissible (#668) > the close button stays, dimmed and disabled, with dismissible false",
+      "origin": {
+        "by": "agent"
+      }
+    }
+  ],
+  "updated": [],
+  "candidateDeletes": [],
+  "suggestedLinks": [],
+  "suggestedDeletes": []
+}

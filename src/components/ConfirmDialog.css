@@ -11,3 +11,14 @@
   justify-content: flex-end;
   align-items: center;
 }
+
+/* `confirmText`: a labelled input between the message and the buttons. */
+.confirm-dialog__typed {
+  margin-bottom: 20px;
+}
+
+.confirm-dialog__typed-text {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: rgb(var(--canvas-fg-1));
+}

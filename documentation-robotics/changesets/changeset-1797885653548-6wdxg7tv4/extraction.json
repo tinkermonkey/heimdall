@@ -1,0 +1,25 @@
+{
+  "version": 1,
+  "changesetId": "changeset-1797885653548-6wdxg7tv4",
+  "changesetName": "extract-f072c0d..6989893",
+  "gitHead": "69898936d2af8bf0a1ef0157abc58b4bed0f54b2",
+  "since": "origin/main",
+  "base": "f072c0da7df3d9c3ee717fa0bd0709703460320f",
+  "layers": null,
+  "writtenAt": "2026-12-21T20:40:54.556Z",
+  "staged": [
+    {
+      "id": "testing.testcasesketch.confirm-dialog-pending-state-668-hands-focus-to-confirm-when-loading-disables-the-input-that-held-it",
+      "file": "src/components/__tests__/confirmDialogPending.test.tsx",
+      "symbol": "ConfirmDialog pending state (#668) > hands focus to Confirm when loading disables the input that held it",
+      "name": "ConfirmDialog pending state (#668) > hands focus to Confirm when loading disables the input that held it",
+      "origin": {
+        "by": "agent"
+      }
+    }
+  ],
+  "updated": [],
+  "candidateDeletes": [],
+  "suggestedLinks": [],
+  "suggestedDeletes": []
+}

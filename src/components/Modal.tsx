@@ -6,6 +6,8 @@ import { useOverlayEscape } from '../hooks/useOverlayEscape'
 import { useOverlayPortal } from '../hooks/useOverlayPortal'
 import './Modal.css'
 
+const noop = () => {}
+
 export type ModalSize = 'sm' | 'md' | 'lg' | 'xl'
 
 export interface ModalProps extends React.HTMLAttributes<HTMLDivElement> {
@@ -20,10 +22,17 @@ export interface ModalProps extends React.HTMLAttributes<HTMLDivElement> {
   footer?: React.ReactNode
   hintFooter?: string
   size?: ModalSize
+  /**
+   * Whether the user can close the modal (default `true`). When `false`, Escape and a click on the
+   * backdrop do nothing and the close button stays in place, dimmed and disabled. A modal that cannot be
+   * dismissed still takes the Escape key, so it never closes an overlay under it. For a dialog whose
+   * action is running; `onClose` is still the app's to call.
+   */
+  dismissible?: boolean
 }
 
 export const Modal = React.forwardRef<HTMLDivElement, ModalProps>(
-  ({ open, isOpen: isOpenAlias, onClose, title, subtitle, children, footer, hintFooter, size = 'md', className = '', ...props }, ref) => {
+  ({ open, isOpen: isOpenAlias, onClose, title, subtitle, children, footer, hintFooter, size = 'md', dismissible = true, className = '', ...props }, ref) => {
     const isOpen = open ?? isOpenAlias ?? false
     const titleId = React.useId()
     const backdropRef = useRef<HTMLDivElement>(null)
@@ -36,10 +45,11 @@ export const Modal = React.forwardRef<HTMLDivElement, ModalProps>(
     useFocusTrap(modalRef, isOpen && portal.ready)
     useBodyOverflow(isOpen)
 
-    useOverlayEscape(isOpen, onClose)
+    // Registered even when not dismissible: the modal is still the topmost overlay, so Escape stops here.
+    useOverlayEscape(isOpen, dismissible ? onClose : noop)
 
     const handleBackdropClick = (e: React.MouseEvent) => {
-      if (e.target === backdropRef.current) {
+      if (dismissible && e.target === backdropRef.current) {
         onClose()
       }
     }
@@ -72,6 +82,7 @@ export const Modal = React.forwardRef<HTMLDivElement, ModalProps>(
                 type="button"
                 className="modal__close"
                 onClick={onClose}
+                disabled={!dismissible}
                 aria-label="Close dialog"
               >
                 <Icon name="x" size={14} />

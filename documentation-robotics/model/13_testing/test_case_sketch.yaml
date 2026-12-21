@@ -2434,6 +2434,60 @@ testing.testcasesketch.chat-markdown-content-default-link-target-696-opens-an-ex
     created_at: 2026-12-21T18:02:11.095Z
     updated_at: 2026-12-21T18:02:11.095Z
     version: 1
+testing.testcasesketch.chat-markdown-content-hydration-709-a-same-origin-absolute-link-keeps-the-servers-target-through-3a42f2f0:
+  id: 333f44bf-10cc-41d9-8f42-b6950a998090
+  path: testing.testcasesketch.chat-markdown-content-hydration-709-a-same-origin-absolute-link-keeps-the-servers-target-through-3a42f2f0
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: ChatMarkdownContent hydration (#709) > a same-origin absolute link keeps the server's target through hydration and drops it after, with no mismatch
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: src/components/__tests__/chatMarkdownHydration.test.tsx
+        symbol: ChatMarkdownContent hydration (#709) > a same-origin absolute link keeps the server's target through hydration and drops it after, with no mismatch
+  metadata:
+    created_at: 2026-12-21T20:20:54.134Z
+    updated_at: 2026-12-21T20:20:54.134Z
+    version: 1
+testing.testcasesketch.chat-markdown-content-hydration-709-hydrating-an-external-only-document-changes-none-of-the-html:
+  id: a974068b-ff15-49db-8dc9-c9df26c6a1a8
+  path: testing.testcasesketch.chat-markdown-content-hydration-709-hydrating-an-external-only-document-changes-none-of-the-html
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: ChatMarkdownContent hydration (#709) > hydrating an external-only document changes none of the HTML
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: src/components/__tests__/chatMarkdownHydration.test.tsx
+        symbol: ChatMarkdownContent hydration (#709) > hydrating an external-only document changes none of the HTML
+  metadata:
+    created_at: 2026-12-21T20:32:45.556Z
+    updated_at: 2026-12-21T20:32:45.556Z
+    version: 1
+testing.testcasesketch.chat-markdown-content-hydration-709-relative-hash-and-external-links-render-the-same-on-the-server-01c29d04:
+  id: 688f8cde-f21e-483e-96d1-fc1859efb4eb
+  path: testing.testcasesketch.chat-markdown-content-hydration-709-relative-hash-and-external-links-render-the-same-on-the-server-01c29d04
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: ChatMarkdownContent hydration (#709) > relative, hash and external links render the same on the server and the client
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: src/components/__tests__/chatMarkdownHydration.test.tsx
+        symbol: ChatMarkdownContent hydration (#709) > relative, hash and external links render the same on the server and the client
+  metadata:
+    created_at: 2026-12-21T20:20:54.134Z
+    updated_at: 2026-12-21T20:20:54.134Z
+    version: 1
 testing.testcasesketch.checkbox-checked-and-on-change-are-the-native-ones-the-change-event-is-passed-on:
   id: 516a7b10-8806-4987-810f-cb1529d7c853
   path: testing.testcasesketch.checkbox-checked-and-on-change-are-the-native-ones-the-change-event-is-passed-on
@@ -3682,6 +3736,168 @@ testing.testcasesketch.compute-tooltip-position-uses-the-least-overflowing-side-
   metadata:
     created_at: 2026-11-24T19:01:20.532Z
     updated_at: 2026-11-24T19:01:20.532Z
+    version: 1
+testing.testcasesketch.confirm-dialog-pending-state-668-an-empty-confirm-text-gates-nothing:
+  id: f62f15ae-9272-4e3d-990b-7b57020d2112
+  path: testing.testcasesketch.confirm-dialog-pending-state-668-an-empty-confirm-text-gates-nothing
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: ConfirmDialog pending state (#668) > an empty confirmText gates nothing
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: src/components/__tests__/confirmDialogPending.test.tsx
+        symbol: ConfirmDialog pending state (#668) > an empty confirmText gates nothing
+  metadata:
+    created_at: 2026-12-21T20:32:45.556Z
+    updated_at: 2026-12-21T20:32:45.556Z
+    version: 1
+testing.testcasesketch.confirm-dialog-pending-state-668-closes-again-with-the-spinner-gone-once-loading-clears:
+  id: ae6170ed-2424-4c37-9be1-8d0174e1ccc5
+  path: testing.testcasesketch.confirm-dialog-pending-state-668-closes-again-with-the-spinner-gone-once-loading-clears
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: ConfirmDialog pending state (#668) > closes again, with the spinner gone, once loading clears
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: src/components/__tests__/confirmDialogPending.test.tsx
+        symbol: ConfirmDialog pending state (#668) > closes again, with the spinner gone, once loading clears
+  metadata:
+    created_at: 2026-12-21T20:32:45.556Z
+    updated_at: 2026-12-21T20:32:45.556Z
+    version: 1
+testing.testcasesketch.confirm-dialog-pending-state-668-confirm-disabled-disables-confirm-and-leaves-cancel:
+  id: 8f616db9-28df-4234-af94-2003610964e6
+  path: testing.testcasesketch.confirm-dialog-pending-state-668-confirm-disabled-disables-confirm-and-leaves-cancel
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: ConfirmDialog pending state (#668) > confirmDisabled disables Confirm and leaves Cancel
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: src/components/__tests__/confirmDialogPending.test.tsx
+        symbol: ConfirmDialog pending state (#668) > confirmDisabled disables Confirm and leaves Cancel
+  metadata:
+    created_at: 2026-12-21T20:20:54.134Z
+    updated_at: 2026-12-21T20:20:54.134Z
+    version: 1
+testing.testcasesketch.confirm-dialog-pending-state-668-confirm-text-clears-when-the-dialog-closes:
+  id: 5fd101f7-0088-4b19-91ee-5c6625c43ac8
+  path: testing.testcasesketch.confirm-dialog-pending-state-668-confirm-text-clears-when-the-dialog-closes
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: ConfirmDialog pending state (#668) > confirmText clears when the dialog closes
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: src/components/__tests__/confirmDialogPending.test.tsx
+        symbol: ConfirmDialog pending state (#668) > confirmText clears when the dialog closes
+  metadata:
+    created_at: 2026-12-21T20:20:54.134Z
+    updated_at: 2026-12-21T20:20:54.134Z
+    version: 1
+testing.testcasesketch.confirm-dialog-pending-state-668-confirm-text-gates-confirm-and-enter-on-an-exact-match:
+  id: b751a885-af67-4315-adb1-34ef5a88fcbb
+  path: testing.testcasesketch.confirm-dialog-pending-state-668-confirm-text-gates-confirm-and-enter-on-an-exact-match
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: ConfirmDialog pending state (#668) > confirmText gates Confirm and Enter on an exact match
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: src/components/__tests__/confirmDialogPending.test.tsx
+        symbol: ConfirmDialog pending state (#668) > confirmText gates Confirm and Enter on an exact match
+  metadata:
+    created_at: 2026-12-21T20:20:54.134Z
+    updated_at: 2026-12-21T20:20:54.134Z
+    version: 1
+testing.testcasesketch.confirm-dialog-pending-state-668-confirm-text-stays-gated-by-confirm-disabled-and-by-loading-enter-21fd4d57:
+  id: 03b29e76-1c7c-4461-a61e-200c59f508a8
+  path: testing.testcasesketch.confirm-dialog-pending-state-668-confirm-text-stays-gated-by-confirm-disabled-and-by-loading-enter-21fd4d57
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: ConfirmDialog pending state (#668) > confirmText stays gated by confirmDisabled and by loading, Enter included
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: src/components/__tests__/confirmDialogPending.test.tsx
+        symbol: ConfirmDialog pending state (#668) > confirmText stays gated by confirmDisabled and by loading, Enter included
+  metadata:
+    created_at: 2026-12-21T20:32:45.557Z
+    updated_at: 2026-12-21T20:32:45.557Z
+    version: 1
+testing.testcasesketch.confirm-dialog-pending-state-668-hands-focus-to-confirm-when-loading-disables-the-input-that-held-it:
+  id: 40e4052c-2f11-436f-a1c9-5e021f32fa2a
+  path: testing.testcasesketch.confirm-dialog-pending-state-668-hands-focus-to-confirm-when-loading-disables-the-input-that-held-it
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: ConfirmDialog pending state (#668) > hands focus to Confirm when loading disables the input that held it
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: src/components/__tests__/confirmDialogPending.test.tsx
+        symbol: ConfirmDialog pending state (#668) > hands focus to Confirm when loading disables the input that held it
+  metadata:
+    created_at: 2026-12-21T20:39:50.820Z
+    updated_at: 2026-12-21T20:39:50.820Z
+    version: 1
+testing.testcasesketch.confirm-dialog-pending-state-668-loading-disables-both-buttons-spins-confirm-sets-aria-busy-and-437b11f7:
+  id: f551e7f8-b3b6-47a0-a801-f17605ed0ef7
+  path: testing.testcasesketch.confirm-dialog-pending-state-668-loading-disables-both-buttons-spins-confirm-sets-aria-busy-and-437b11f7
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: ConfirmDialog pending state (#668) > loading disables both buttons, spins Confirm, sets aria-busy and blocks closing
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: src/components/__tests__/confirmDialogPending.test.tsx
+        symbol: ConfirmDialog pending state (#668) > loading disables both buttons, spins Confirm, sets aria-busy and blocks closing
+  metadata:
+    created_at: 2026-12-21T20:20:54.134Z
+    updated_at: 2026-12-21T20:20:54.134Z
+    version: 1
+testing.testcasesketch.confirm-dialog-pending-state-668-the-default-dialog-has-no-input-no-aria-busy-and-enabled-buttons:
+  id: 52377217-df26-4983-a30c-0a7fa8b704c9
+  path: testing.testcasesketch.confirm-dialog-pending-state-668-the-default-dialog-has-no-input-no-aria-busy-and-enabled-buttons
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: ConfirmDialog pending state (#668) > the default dialog has no input, no aria-busy and enabled buttons
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: src/components/__tests__/confirmDialogPending.test.tsx
+        symbol: ConfirmDialog pending state (#668) > the default dialog has no input, no aria-busy and enabled buttons
+  metadata:
+    created_at: 2026-12-21T20:20:54.134Z
+    updated_at: 2026-12-21T20:20:54.134Z
     version: 1
 testing.testcasesketch.controlled-search-command-palette-opens-with-a-query-reports-keystrokes-and-shows-highlighted-6329d758:
   id: 8409ee0f-ec2a-4ca3-a820-52879725ca24
@@ -13270,6 +13486,78 @@ testing.testcasesketch.integration-chat-components-visual-regression-light-canva
   metadata:
     created_at: 2026-11-24T19:01:20.556Z
     updated_at: 2026-11-24T19:01:20.556Z
+    version: 1
+testing.testcasesketch.integration-confirm-dialog-states-behaviour-before-loading-escape-closes-the-dialog-as-it-always-did:
+  id: 1e59fa0c-6540-4a0c-80a8-ca37c15ec735
+  path: testing.testcasesketch.integration-confirm-dialog-states-behaviour-before-loading-escape-closes-the-dialog-as-it-always-did
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: "integration: ConfirmDialog states > behaviour > before loading, Escape closes the dialog as it always did"
+  attributes:
+    status: automated
+  source_reference:
+    provenance: manual
+    locations:
+      - file: tests/confirm-dialog-states.spec.ts
+        symbol: "integration: ConfirmDialog states > behaviour > before loading, Escape closes the dialog as it always did"
+  metadata:
+    created_at: 2026-12-21T20:32:45.557Z
+    updated_at: 2026-12-21T20:32:45.557Z
+    version: 1
+testing.testcasesketch.integration-confirm-dialog-states-behaviour-enter-confirms-only-once-the-name-matches:
+  id: 00a45b98-9747-4e0d-aacd-adef42f04cde
+  path: testing.testcasesketch.integration-confirm-dialog-states-behaviour-enter-confirms-only-once-the-name-matches
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: "integration: ConfirmDialog states > behaviour > Enter confirms only once the name matches"
+  attributes:
+    status: automated
+  source_reference:
+    provenance: manual
+    locations:
+      - file: tests/confirm-dialog-states.spec.ts
+        symbol: "integration: ConfirmDialog states > behaviour > Enter confirms only once the name matches"
+  metadata:
+    created_at: 2026-12-21T20:32:45.557Z
+    updated_at: 2026-12-21T20:32:45.557Z
+    version: 1
+testing.testcasesketch.integration-confirm-dialog-states-behaviour-while-loading-escape-the-backdrop-and-the-close-button-605dd356:
+  id: 9fdadae5-c09f-44fe-b73c-cb0389521e36
+  path: testing.testcasesketch.integration-confirm-dialog-states-behaviour-while-loading-escape-the-backdrop-and-the-close-button-605dd356
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: "integration: ConfirmDialog states > behaviour > while loading, Escape, the backdrop and the close button do nothing and the dialog stays"
+  attributes:
+    status: automated
+  source_reference:
+    provenance: manual
+    locations:
+      - file: tests/confirm-dialog-states.spec.ts
+        symbol: "integration: ConfirmDialog states > behaviour > while loading, Escape, the backdrop and the close button do nothing and the dialog stays"
+  metadata:
+    created_at: 2026-12-21T20:32:45.557Z
+    updated_at: 2026-12-21T20:32:45.557Z
+    version: 1
+testing.testcasesketch.integration-confirm-dialog-states-typed-empty-typed-matched-and-loading-snapshots-in-both-canvases:
+  id: bf0998c9-d05e-4926-a767-01657dac78ff
+  path: testing.testcasesketch.integration-confirm-dialog-states-typed-empty-typed-matched-and-loading-snapshots-in-both-canvases
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: "integration: ConfirmDialog states > typed empty, typed matched and loading snapshots in both canvases"
+  attributes:
+    status: automated
+  source_reference:
+    provenance: manual
+    locations:
+      - file: tests/confirm-dialog-states.spec.ts
+        symbol: "integration: ConfirmDialog states"
+  metadata:
+    created_at: 2026-12-21T20:20:54.134Z
+    updated_at: 2026-12-21T20:20:54.134Z
     version: 1
 testing.testcasesketch.integration-data-display-components-dark-canvas-hierarchy-tree-dark-snapshot:
   id: 67931cb2-b5b7-431e-af8d-e0301746fc01
@@ -30554,6 +30842,96 @@ testing.testcasesketch.matrix-window-with-no-overscan-ends-exactly-at-the-last-r
   metadata:
     created_at: 2026-11-24T19:01:20.538Z
     updated_at: 2026-11-24T19:01:20.538Z
+    version: 1
+testing.testcasesketch.modal-dismissible-668-a-modal-that-cannot-be-dismissed-still-takes-escape-so-an-overlay-under-it-a08320f5:
+  id: da37af4f-b63f-4504-8572-34f09be7ac43
+  path: testing.testcasesketch.modal-dismissible-668-a-modal-that-cannot-be-dismissed-still-takes-escape-so-an-overlay-under-it-a08320f5
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: Modal dismissible (#668) > a modal that cannot be dismissed still takes Escape, so an overlay under it stays open
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: src/components/__tests__/modalDismissible.test.tsx
+        symbol: Modal dismissible (#668) > a modal that cannot be dismissed still takes Escape, so an overlay under it stays open
+  metadata:
+    created_at: 2026-12-21T20:32:45.557Z
+    updated_at: 2026-12-21T20:32:45.557Z
+    version: 1
+testing.testcasesketch.modal-dismissible-668-closes-on-escape-a-backdrop-click-and-the-close-button-by-default:
+  id: 4b3112cb-8999-478e-bb54-cf9eeb38488f
+  path: testing.testcasesketch.modal-dismissible-668-closes-on-escape-a-backdrop-click-and-the-close-button-by-default
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: Modal dismissible (#668) > closes on Escape, a backdrop click and the close button by default
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: src/components/__tests__/modalDismissible.test.tsx
+        symbol: Modal dismissible (#668) > closes on Escape, a backdrop click and the close button by default
+  metadata:
+    created_at: 2026-12-21T20:20:54.133Z
+    updated_at: 2026-12-21T20:20:54.133Z
+    version: 1
+testing.testcasesketch.modal-dismissible-668-dismisses-again-once-dismissible-turns-back-on:
+  id: 129bb80d-9da5-4fbb-9cce-bd04368ae62b
+  path: testing.testcasesketch.modal-dismissible-668-dismisses-again-once-dismissible-turns-back-on
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: Modal dismissible (#668) > dismisses again once dismissible turns back on
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: src/components/__tests__/modalDismissible.test.tsx
+        symbol: Modal dismissible (#668) > dismisses again once dismissible turns back on
+  metadata:
+    created_at: 2026-12-21T20:32:45.557Z
+    updated_at: 2026-12-21T20:32:45.557Z
+    version: 1
+testing.testcasesketch.modal-dismissible-668-escape-and-a-backdrop-click-do-nothing-with-dismissible-false:
+  id: 3757c52c-c714-40a8-9c41-c3ef2e3e618c
+  path: testing.testcasesketch.modal-dismissible-668-escape-and-a-backdrop-click-do-nothing-with-dismissible-false
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: Modal dismissible (#668) > Escape and a backdrop click do nothing with dismissible false
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: src/components/__tests__/modalDismissible.test.tsx
+        symbol: Modal dismissible (#668) > Escape and a backdrop click do nothing with dismissible false
+  metadata:
+    created_at: 2026-12-21T20:20:54.133Z
+    updated_at: 2026-12-21T20:20:54.133Z
+    version: 1
+testing.testcasesketch.modal-dismissible-668-the-close-button-stays-dimmed-and-disabled-with-dismissible-false:
+  id: 32703b17-6ae4-49f3-a9fa-ecc7404e30f5
+  path: testing.testcasesketch.modal-dismissible-668-the-close-button-stays-dimmed-and-disabled-with-dismissible-false
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: Modal dismissible (#668) > the close button stays, dimmed and disabled, with dismissible false
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: src/components/__tests__/modalDismissible.test.tsx
+        symbol: Modal dismissible (#668) > the close button stays, dimmed and disabled, with dismissible false
+  metadata:
+    created_at: 2026-12-21T20:20:54.133Z
+    updated_at: 2026-12-21T20:20:54.133Z
     version: 1
 testing.testcasesketch.navigation-routes-pay-the-normal-crossing-cost:
   id: ff24cd7f-c272-4f51-8b42-7af9707bb288

@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import { Modal, ConfirmDialog, Toast, CommandPalette, Popover, Button, Field, TextInput, Select, type PopoverAlign } from '@tinkermonkey/heimdall-ui'
 import { PageHeader, ShowcaseSection, DemoRow, PropsTable, PropRow } from '../components/ShowcaseSection'
 
@@ -104,6 +104,7 @@ export function ModalShowcase() {
         <PropsTable>
           <PropRow name="open" type="boolean" description="Controls visibility" />
           <PropRow name="onClose" type="() => void" description="Called on Escape, backdrop click, or close button" />
+          <PropRow name="dismissible" type="boolean" def="true" description="When false, Escape and a backdrop click do nothing and the close button stays, dimmed and disabled" />
           <PropRow name="title" type="string" description="Header title text" />
           <PropRow name="subtitle" type="string" description="Secondary line below the title" />
           <PropRow name="size" type="'sm' | 'md' | 'lg' | 'xl'" def="'md'" description="Width preset: sm 360px, md 480px, lg 640px, xl 820px" />
@@ -119,7 +120,19 @@ export function ModalShowcase() {
 export function ConfirmDialogShowcase() {
   const [dangerOpen, setDangerOpen] = useState(false)
   const [primaryOpen, setPrimaryOpen] = useState(false)
+  const [typedOpen, setTypedOpen] = useState(false)
   const [lastAction, setLastAction] = useState<string | null>(null)
+  // Stands in for an app's async work: the dialog shows `loading` until it ends.
+  const [deleting, setDeleting] = useState(false)
+  useEffect(() => {
+    if (!deleting) return
+    const timer = setTimeout(() => {
+      setDeleting(false)
+      setTypedOpen(false)
+      setLastAction('Deleted cls_organism')
+    }, 2200)
+    return () => clearTimeout(timer)
+  }, [deleting])
 
   return (
     <div>
@@ -154,6 +167,20 @@ export function ConfirmDialogShowcase() {
           variant="primary"
         />
       </ShowcaseSection>
+      <ShowcaseSection label="Typed confirmation and pending state" description="confirmText keeps Confirm (and Enter) off until the name is typed. loading shows the action running: both buttons are off, Confirm spins, and Escape, the backdrop and the close button do nothing until it clears.">
+        <Button variant="danger" onClick={() => setTypedOpen(true)}>Delete with typed name</Button>
+        <ConfirmDialog
+          open={typedOpen}
+          loading={deleting}
+          onClose={() => setTypedOpen(false)}
+          onConfirm={() => setDeleting(true)}
+          title="Delete class"
+          subtitle="This cannot be undone"
+          message={<>Delete <code style={{ fontFamily: 'var(--font-mono, monospace)', fontSize: 12 }}>cls_organism</code>? 47 individuals will be unlinked.</>}
+          confirmLabel="Delete"
+          confirmText="cls_organism"
+        />
+      </ShowcaseSection>
       <ShowcaseSection label="Props">
         <PropsTable>
           <PropRow name="open" type="boolean" description="Controls visibility" />
@@ -165,6 +192,9 @@ export function ConfirmDialogShowcase() {
           <PropRow name="confirmLabel" type="string" def="'Confirm'" description="Confirm button label" />
           <PropRow name="cancelLabel" type="string" def="'Cancel'" description="Cancel button label" />
           <PropRow name="variant" type="'primary' | 'danger'" def="'danger'" description="Confirm button color" />
+          <PropRow name="loading" type="boolean" def="false" description="The action is running — both buttons off, spinner on Confirm, aria-busy, and the dialog cannot be closed" />
+          <PropRow name="confirmDisabled" type="boolean" def="false" description="Keeps Confirm off; Cancel still works" />
+          <PropRow name="confirmText" type="string" description="Adds a &quot;Type … to confirm&quot; input; Confirm and Enter wait until it matches exactly. Cleared on close" />
         </PropsTable>
       </ShowcaseSection>
     </div>

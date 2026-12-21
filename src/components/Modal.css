@@ -90,9 +90,15 @@
   flex: none;
 }
 
-.modal__close:hover {
+.modal__close:hover:not(:disabled) {
   background: rgb(var(--canvas-border));
   color: rgb(var(--canvas-fg-1));
+}
+
+/* Not dismissible (`dismissible={false}`): the button stays where it was, dimmed, and does nothing. */
+.modal__close:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
 }
 
 .modal__close:focus-visible {

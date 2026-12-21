@@ -1,4 +1,4 @@
-import React, { memo, useMemo, useRef } from 'react'
+import React, { memo, useMemo, useRef, useSyncExternalStore } from 'react'
 import ReactMarkdown from 'react-markdown'
 import type { Components } from 'react-markdown'
 import remarkGfm from 'remark-gfm'
@@ -6,16 +6,24 @@ import './ChatMarkdownContent.css'
 
 export type ChatMarkdownLinkTarget = '_blank' | '_self'
 
+// False for the server render and for hydration, true for every other client render (a client-only render
+// included, which decides at once). The same pattern as the overlay portal's `placed`.
+const noopSubscribe = () => () => {}
+const clientSnapshot = () => true
+const serverSnapshot = () => false
+
 /**
  * Whether a link stays in the app: a relative path (`/x`, `./x`, `x/y`), a `#hash` or `?query` link, or an absolute URL
  * on the page's own origin. Anything else (another origin, `mailto:`, a protocol-relative URL to another host) is external.
- * Where there is no `window` (server rendering) an absolute URL has nothing to compare with and counts as external.
+ * An absolute URL is compared with the page only on the client (`onClient`): a server has no page, so it counts the URL as
+ * external, and so does the first render of a hydrating client, which would otherwise draw a different `target` than the
+ * HTML it is adopting. The client's next render decides it properly.
  */
-function isInternalHref(href: string | undefined): boolean {
+function isInternalHref(href: string | undefined, onClient: boolean): boolean {
   if (!href) return true
   const isAbsolute = /^[a-z][a-z0-9+.-]*:/i.test(href) || href.startsWith('//')
   if (!isAbsolute) return true
-  if (typeof window === 'undefined' || !window.location) return false
+  if (!onClient || typeof window === 'undefined' || !window.location) return false
   try {
     return new URL(href, window.location.href).origin === window.location.origin
   } catch {
@@ -30,7 +38,10 @@ export interface ChatMarkdownContentProps extends Omit<React.HTMLAttributes<HTML
   /** Where a link opens. Left out, an internal link (a relative path, a `#hash`, or an absolute URL on the page's own origin)
    *  opens in the same tab with no `target`, and an external link opens a new tab with `rel="noopener noreferrer"`.
    *  `'_blank'` or `'_self'` applies to every link, or pass a function of the link's `href` to choose per link,
-   *  e.g. `(href) => (href?.startsWith('/docs') ? '_self' : '_blank')`. */
+   *  e.g. `(href) => (href?.startsWith('/docs') ? '_self' : '_blank')`.
+   *  A server render, and the first render of a hydrating client, take an absolute URL for external (they cannot tell
+   *  which origin the page is on), so the two draw the same `target`; the client then drops it for a same-origin one.
+   *  A `linkTarget` function runs on both sides: one that reads `window` must answer alike on both, or hydration reports it. */
   linkTarget?: ChatMarkdownLinkTarget | ((href: string | undefined) => ChatMarkdownLinkTarget)
   /** Optional syntax highlighter. Receives the raw code string and detected language.
    *  Return a React node — typically a SyntaxHighlighter element.
@@ -44,6 +55,10 @@ export const ChatMarkdownContent = memo<ChatMarkdownContentProps>(
     // which would remount the whole document on every parent render, a streamed token included.
     const linkTargetRef = useRef(linkTarget)
     linkTargetRef.current = linkTarget
+    // Read through a ref for the same reason; a change of it re-renders this component, and with it every link.
+    const onClient = useSyncExternalStore(noopSubscribe, clientSnapshot, serverSnapshot)
+    const onClientRef = useRef(onClient)
+    onClientRef.current = onClient
     const components = useMemo<Components>(
       () => ({
         p: ({ children }) => <p className="chat-markdown__p">{children}</p>,
@@ -63,7 +78,7 @@ export const ChatMarkdownContent = memo<ChatMarkdownContentProps>(
         a: ({ children, href }) => {
           const choose = linkTargetRef.current
           const target =
-            typeof choose === 'function' ? choose(href) : choose ?? (isInternalHref(href) ? undefined : '_blank')
+            typeof choose === 'function' ? choose(href) : choose ?? (isInternalHref(href, onClientRef.current) ? undefined : '_blank')
           return (
             <a
               href={href}

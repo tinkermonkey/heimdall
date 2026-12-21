@@ -5770,6 +5770,24 @@
   layer: testing
   targetLayer: ux
   category: structural
+- source: testing.testcasesketch.chat-markdown-content-hydration-709-a-same-origin-absolute-link-keeps-the-servers-target-through-3a42f2f0
+  target: ux.librarycomponent.chat-markdown-content
+  predicate: tests
+  layer: testing
+  targetLayer: ux
+  category: structural
+- source: testing.testcasesketch.chat-markdown-content-hydration-709-hydrating-an-external-only-document-changes-none-of-the-html
+  target: ux.librarycomponent.chat-markdown-content
+  predicate: tests
+  layer: testing
+  targetLayer: ux
+  category: structural
+- source: testing.testcasesketch.chat-markdown-content-hydration-709-relative-hash-and-external-links-render-the-same-on-the-server-01c29d04
+  target: ux.librarycomponent.chat-markdown-content
+  predicate: tests
+  layer: testing
+  targetLayer: ux
+  category: structural
 - source: testing.testcasesketch.checkbox-checked-and-on-change-are-the-native-ones-the-change-event-is-passed-on
   target: ux.librarycomponent.checkbox
   predicate: tests
@@ -6153,6 +6171,60 @@
   predicate: tests
   layer: testing
   targetLayer: application
+  category: structural
+- source: testing.testcasesketch.confirm-dialog-pending-state-668-an-empty-confirm-text-gates-nothing
+  target: ux.librarycomponent.confirm-dialog
+  predicate: tests
+  layer: testing
+  targetLayer: ux
+  category: structural
+- source: testing.testcasesketch.confirm-dialog-pending-state-668-closes-again-with-the-spinner-gone-once-loading-clears
+  target: ux.librarycomponent.confirm-dialog
+  predicate: tests
+  layer: testing
+  targetLayer: ux
+  category: structural
+- source: testing.testcasesketch.confirm-dialog-pending-state-668-confirm-disabled-disables-confirm-and-leaves-cancel
+  target: ux.librarycomponent.confirm-dialog
+  predicate: tests
+  layer: testing
+  targetLayer: ux
+  category: structural
+- source: testing.testcasesketch.confirm-dialog-pending-state-668-confirm-text-clears-when-the-dialog-closes
+  target: ux.librarycomponent.confirm-dialog
+  predicate: tests
+  layer: testing
+  targetLayer: ux
+  category: structural
+- source: testing.testcasesketch.confirm-dialog-pending-state-668-confirm-text-gates-confirm-and-enter-on-an-exact-match
+  target: ux.librarycomponent.confirm-dialog
+  predicate: tests
+  layer: testing
+  targetLayer: ux
+  category: structural
+- source: testing.testcasesketch.confirm-dialog-pending-state-668-confirm-text-stays-gated-by-confirm-disabled-and-by-loading-enter-21fd4d57
+  target: ux.librarycomponent.confirm-dialog
+  predicate: tests
+  layer: testing
+  targetLayer: ux
+  category: structural
+- source: testing.testcasesketch.confirm-dialog-pending-state-668-hands-focus-to-confirm-when-loading-disables-the-input-that-held-it
+  target: ux.librarycomponent.confirm-dialog
+  predicate: tests
+  layer: testing
+  targetLayer: ux
+  category: structural
+- source: testing.testcasesketch.confirm-dialog-pending-state-668-loading-disables-both-buttons-spins-confirm-sets-aria-busy-and-437b11f7
+  target: ux.librarycomponent.confirm-dialog
+  predicate: tests
+  layer: testing
+  targetLayer: ux
+  category: structural
+- source: testing.testcasesketch.confirm-dialog-pending-state-668-the-default-dialog-has-no-input-no-aria-busy-and-enabled-buttons
+  target: ux.librarycomponent.confirm-dialog
+  predicate: tests
+  layer: testing
+  targetLayer: ux
   category: structural
 - source: testing.testcasesketch.controlled-search-command-palette-opens-with-a-query-reports-keystrokes-and-shows-highlighted-6329d758
   target: ux.librarycomponent.command-palette
@@ -8256,6 +8328,36 @@
   category: structural
 - source: testing.testcasesketch.integration-chart-components-status-timeline-segment-rects-use-semantic-status-colors
   target: ux.librarycomponent.status-timeline
+  predicate: tests
+  layer: testing
+  targetLayer: ux
+  category: structural
+- source: testing.testcasesketch.integration-confirm-dialog-states-behaviour-before-loading-escape-closes-the-dialog-as-it-always-did
+  target: ux.librarycomponent.confirm-dialog
+  predicate: tests
+  layer: testing
+  targetLayer: ux
+  category: structural
+- source: testing.testcasesketch.integration-confirm-dialog-states-behaviour-enter-confirms-only-once-the-name-matches
+  target: ux.librarycomponent.confirm-dialog
+  predicate: tests
+  layer: testing
+  targetLayer: ux
+  category: structural
+- source: testing.testcasesketch.integration-confirm-dialog-states-behaviour-while-loading-escape-the-backdrop-and-the-close-button-605dd356
+  target: ux.librarycomponent.confirm-dialog
+  predicate: tests
+  layer: testing
+  targetLayer: ux
+  category: structural
+- source: testing.testcasesketch.integration-confirm-dialog-states-behaviour-while-loading-escape-the-backdrop-and-the-close-button-605dd356
+  target: ux.librarycomponent.modal
+  predicate: tests
+  layer: testing
+  targetLayer: ux
+  category: structural
+- source: testing.testcasesketch.integration-confirm-dialog-states-typed-empty-typed-matched-and-loading-snapshots-in-both-canvases
+  target: ux.librarycomponent.confirm-dialog
   predicate: tests
   layer: testing
   targetLayer: ux
@@ -10964,6 +11066,36 @@
   predicate: tests
   layer: testing
   targetLayer: application
+  category: structural
+- source: testing.testcasesketch.modal-dismissible-668-a-modal-that-cannot-be-dismissed-still-takes-escape-so-an-overlay-under-it-a08320f5
+  target: ux.librarycomponent.modal
+  predicate: tests
+  layer: testing
+  targetLayer: ux
+  category: structural
+- source: testing.testcasesketch.modal-dismissible-668-closes-on-escape-a-backdrop-click-and-the-close-button-by-default
+  target: ux.librarycomponent.modal
+  predicate: tests
+  layer: testing
+  targetLayer: ux
+  category: structural
+- source: testing.testcasesketch.modal-dismissible-668-dismisses-again-once-dismissible-turns-back-on
+  target: ux.librarycomponent.modal
+  predicate: tests
+  layer: testing
+  targetLayer: ux
+  category: structural
+- source: testing.testcasesketch.modal-dismissible-668-escape-and-a-backdrop-click-do-nothing-with-dismissible-false
+  target: ux.librarycomponent.modal
+  predicate: tests
+  layer: testing
+  targetLayer: ux
+  category: structural
+- source: testing.testcasesketch.modal-dismissible-668-the-close-button-stays-dimmed-and-disabled-with-dismissible-false
+  target: ux.librarycomponent.modal
+  predicate: tests
+  layer: testing
+  targetLayer: ux
   category: structural
 - source: testing.testcasesketch.navigation-routes-pay-the-normal-crossing-cost
   target: application.applicationfunction.orthogonal-channel-edge-routing
@@ -14432,6 +14564,11 @@
   layer: testing
   category: structural
 - source: testing.testcoveragemodel.heimdall-ui-test-coverage
+  target: testing.testcoveragetarget.chat-markdown-hydration
+  predicate: composes
+  layer: testing
+  category: structural
+- source: testing.testcoveragemodel.heimdall-ui-test-coverage
   target: testing.testcoveragetarget.compound-graph-with-cards-and-wrapped-labels
   predicate: composes
   layer: testing
@@ -14443,6 +14580,11 @@
   category: structural
 - source: testing.testcoveragemodel.heimdall-ui-test-coverage
   target: testing.testcoveragetarget.compound-layout-browser
+  predicate: composes
+  layer: testing
+  category: structural
+- source: testing.testcoveragemodel.heimdall-ui-test-coverage
+  target: testing.testcoveragetarget.confirm-dialog-pending-state
   predicate: composes
   layer: testing
   category: structural
@@ -16837,6 +16979,27 @@
   layer: testing
   targetLayer: ux
   category: structural
+- source: testing.testcoveragetarget.chat-markdown-hydration
+  target: testing.testcasesketch.chat-markdown-content-hydration-709-a-same-origin-absolute-link-keeps-the-servers-target-through-3a42f2f0
+  predicate: composes
+  layer: testing
+  category: structural
+- source: testing.testcoveragetarget.chat-markdown-hydration
+  target: testing.testcasesketch.chat-markdown-content-hydration-709-hydrating-an-external-only-document-changes-none-of-the-html
+  predicate: composes
+  layer: testing
+  category: structural
+- source: testing.testcoveragetarget.chat-markdown-hydration
+  target: testing.testcasesketch.chat-markdown-content-hydration-709-relative-hash-and-external-links-render-the-same-on-the-server-01c29d04
+  predicate: composes
+  layer: testing
+  category: structural
+- source: testing.testcoveragetarget.chat-markdown-hydration
+  target: ux.librarycomponent.chat-markdown-content
+  predicate: covers
+  layer: testing
+  targetLayer: ux
+  category: structural
 - source: testing.testcoveragetarget.collapse-toggling
   target: testing.testcasesketch.graph-canvas-on-toggle-collapse-a-leaf-node-reports-nothing-and-offers-no-control
   predicate: composes
@@ -16913,6 +17076,108 @@
   category: structural
 - source: testing.testcoveragetarget.compound-layout-browser
   target: ux.librarycomponent.graph-canvas-ux
+  predicate: covers
+  layer: testing
+  targetLayer: ux
+  category: structural
+- source: testing.testcoveragetarget.confirm-dialog-pending-state
+  target: testing.testcasesketch.confirm-dialog-pending-state-668-an-empty-confirm-text-gates-nothing
+  predicate: composes
+  layer: testing
+  category: structural
+- source: testing.testcoveragetarget.confirm-dialog-pending-state
+  target: testing.testcasesketch.confirm-dialog-pending-state-668-closes-again-with-the-spinner-gone-once-loading-clears
+  predicate: composes
+  layer: testing
+  category: structural
+- source: testing.testcoveragetarget.confirm-dialog-pending-state
+  target: testing.testcasesketch.confirm-dialog-pending-state-668-confirm-disabled-disables-confirm-and-leaves-cancel
+  predicate: composes
+  layer: testing
+  category: structural
+- source: testing.testcoveragetarget.confirm-dialog-pending-state
+  target: testing.testcasesketch.confirm-dialog-pending-state-668-confirm-text-clears-when-the-dialog-closes
+  predicate: composes
+  layer: testing
+  category: structural
+- source: testing.testcoveragetarget.confirm-dialog-pending-state
+  target: testing.testcasesketch.confirm-dialog-pending-state-668-confirm-text-gates-confirm-and-enter-on-an-exact-match
+  predicate: composes
+  layer: testing
+  category: structural
+- source: testing.testcoveragetarget.confirm-dialog-pending-state
+  target: testing.testcasesketch.confirm-dialog-pending-state-668-confirm-text-stays-gated-by-confirm-disabled-and-by-loading-enter-21fd4d57
+  predicate: composes
+  layer: testing
+  category: structural
+- source: testing.testcoveragetarget.confirm-dialog-pending-state
+  target: testing.testcasesketch.confirm-dialog-pending-state-668-hands-focus-to-confirm-when-loading-disables-the-input-that-held-it
+  predicate: composes
+  layer: testing
+  category: structural
+- source: testing.testcoveragetarget.confirm-dialog-pending-state
+  target: testing.testcasesketch.confirm-dialog-pending-state-668-loading-disables-both-buttons-spins-confirm-sets-aria-busy-and-437b11f7
+  predicate: composes
+  layer: testing
+  category: structural
+- source: testing.testcoveragetarget.confirm-dialog-pending-state
+  target: testing.testcasesketch.confirm-dialog-pending-state-668-the-default-dialog-has-no-input-no-aria-busy-and-enabled-buttons
+  predicate: composes
+  layer: testing
+  category: structural
+- source: testing.testcoveragetarget.confirm-dialog-pending-state
+  target: testing.testcasesketch.integration-confirm-dialog-states-behaviour-before-loading-escape-closes-the-dialog-as-it-always-did
+  predicate: composes
+  layer: testing
+  category: structural
+- source: testing.testcoveragetarget.confirm-dialog-pending-state
+  target: testing.testcasesketch.integration-confirm-dialog-states-behaviour-enter-confirms-only-once-the-name-matches
+  predicate: composes
+  layer: testing
+  category: structural
+- source: testing.testcoveragetarget.confirm-dialog-pending-state
+  target: testing.testcasesketch.integration-confirm-dialog-states-behaviour-while-loading-escape-the-backdrop-and-the-close-button-605dd356
+  predicate: composes
+  layer: testing
+  category: structural
+- source: testing.testcoveragetarget.confirm-dialog-pending-state
+  target: testing.testcasesketch.integration-confirm-dialog-states-typed-empty-typed-matched-and-loading-snapshots-in-both-canvases
+  predicate: composes
+  layer: testing
+  category: structural
+- source: testing.testcoveragetarget.confirm-dialog-pending-state
+  target: testing.testcasesketch.modal-dismissible-668-a-modal-that-cannot-be-dismissed-still-takes-escape-so-an-overlay-under-it-a08320f5
+  predicate: composes
+  layer: testing
+  category: structural
+- source: testing.testcoveragetarget.confirm-dialog-pending-state
+  target: testing.testcasesketch.modal-dismissible-668-closes-on-escape-a-backdrop-click-and-the-close-button-by-default
+  predicate: composes
+  layer: testing
+  category: structural
+- source: testing.testcoveragetarget.confirm-dialog-pending-state
+  target: testing.testcasesketch.modal-dismissible-668-dismisses-again-once-dismissible-turns-back-on
+  predicate: composes
+  layer: testing
+  category: structural
+- source: testing.testcoveragetarget.confirm-dialog-pending-state
+  target: testing.testcasesketch.modal-dismissible-668-escape-and-a-backdrop-click-do-nothing-with-dismissible-false
+  predicate: composes
+  layer: testing
+  category: structural
+- source: testing.testcoveragetarget.confirm-dialog-pending-state
+  target: testing.testcasesketch.modal-dismissible-668-the-close-button-stays-dimmed-and-disabled-with-dismissible-false
+  predicate: composes
+  layer: testing
+  category: structural
+- source: testing.testcoveragetarget.confirm-dialog-pending-state
+  target: ux.librarycomponent.confirm-dialog
+  predicate: covers
+  layer: testing
+  targetLayer: ux
+  category: structural
+- source: testing.testcoveragetarget.confirm-dialog-pending-state
+  target: ux.librarycomponent.modal
   predicate: covers
   layer: testing
   targetLayer: ux
