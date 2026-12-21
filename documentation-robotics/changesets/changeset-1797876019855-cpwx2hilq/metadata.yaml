@@ -1,0 +1,18 @@
+id: changeset-1797876019855-cpwx2hilq
+name: revert-cluster-pin-pull-698
+description: |-
+  force-clustered no longer blends clusters whose pins sit close together (#698, a regression from #680).
+
+  **In scope:**
+  - `application.applicationfunction.clustered-force-layout-algorithm`: undo #680's pin-pull only. A cluster that holds pinned nodes is laid out again in its own local frame like any other cluster (the pin is a free node in that frame), composed and oriented with the others, and each pin is put back at its own coordinates at the end; the final `clearOverlaps` keeps the layout free of overlapping pairs. The #567 NaN fix, the degree-scaled springs and the no-overlap pass stay. Pinned members therefore sit as far from their pin as they did before #680 (a follow-up issue holds the goal of members near their pin without blending clusters).
+  - A unit test per scenario (two cliques with pins 60 px apart; four cliques with pins within 170 px) asserts clusters stay apart as well as before #680.
+  - The #680 unit tests that assert members sit near their pin are removed or relaxed.
+
+  **Out of scope:** members near their pin without blending clusters (follow-up issue), #573.
+created: 2026-12-21T18:00:19.941Z
+modified: 2026-12-21T18:14:11.331Z
+status: committed
+baseSnapshot: v2:sha256:0544640e69e4c58ef14c9cdc2a6479b7167ea02e9e8ba29f49f60d6ed769b735
+origin:
+  kind: plan
+purpose: plan

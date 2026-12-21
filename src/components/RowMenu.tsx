@@ -1,8 +1,9 @@
-import React, { useCallback, useEffect, useImperativeHandle, useRef, useState } from 'react'
+import React, { useCallback, useEffect, useImperativeHandle, useRef } from 'react'
 import './RowMenu.css'
 import { Icon, type IconName } from './Icon'
 import { useDropdownMenu } from '../hooks/useDropdownMenu'
 import { useDropdownPortal } from '../hooks/useDropdownPortal'
+import { useControllableOpen } from '../hooks/useControllableOpen'
 import type { DropdownPlacement } from './dropdownPlacement'
 
 export type RowMenuAction =
@@ -32,6 +33,15 @@ export interface RowMenuProps
    *  scrolling / overflow-hidden ancestors can't clip it. The panel flips when
    *  there's no room. Default `true`; `false` renders it in place. */
   portal?: boolean
+  /** Controlled open state. With it the caller owns whether the menu is open (a long-press, a
+   *  right-click or a shortcut can open it): the menu follows `open` and asks to change through
+   *  `onOpenChange`. */
+  open?: boolean
+  /** Starting state when `open` is not given. Default `false`. */
+  defaultOpen?: boolean
+  /** Called with `true` or `false` when the trigger, Escape, an outside click or an action asks to
+   *  open or close the menu (also when `open` is controlled, where the menu waits for the new `open`). */
+  onOpenChange?: (open: boolean) => void
 }
 
 const isSeparator = (action: RowMenuAction): action is { type: 'separator' } =>
@@ -47,17 +57,20 @@ export const RowMenu = React.forwardRef<HTMLDivElement, RowMenuProps>(
       triggerLabel = 'Menu',
       placement = 'bottom-start',
       portal = true,
+      open,
+      defaultOpen,
+      onOpenChange,
       className,
       ...props
     },
     ref
   ) => {
-    const [isOpen, setIsOpen] = useState(false)
+    const [isOpen, setOpen] = useControllableOpen({ open, defaultOpen, onOpenChange })
     const containerRef = useRef<HTMLDivElement>(null)
     const panelRef = useRef<HTMLDivElement>(null)
     const triggerRef = useRef<HTMLButtonElement>(null)
 
-    const handleClose = useCallback(() => setIsOpen(false), [])
+    const handleClose = useCallback(() => setOpen(false), [setOpen])
 
     const { focusedValue, setFocusedValue } = useDropdownMenu({
       triggerRef,
@@ -79,9 +92,9 @@ export const RowMenu = React.forwardRef<HTMLDivElement, RowMenuProps>(
     const handleActionClick = useCallback(
       (actionId: string) => {
         onAction(actionId)
-        setIsOpen(false)
+        setOpen(false)
       },
-      [onAction]
+      [onAction, setOpen]
     )
 
     return (
@@ -95,7 +108,7 @@ export const RowMenu = React.forwardRef<HTMLDivElement, RowMenuProps>(
           ref={triggerRef}
           type="button"
           className="row-menu__trigger"
-          onClick={() => setIsOpen((o) => !o)}
+          onClick={() => setOpen(!isOpen)}
           aria-label={triggerLabel}
           aria-haspopup="menu"
           aria-expanded={isOpen}

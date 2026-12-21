@@ -10,6 +10,7 @@ import {
   type EntityPickerResult,
   type KeyValueRow,
   type OrderedItem,
+  type RowMenuAction,
   type RelationshipBuilderValue,
 } from '@tinkermonkey/heimdall-ui'
 import { PageHeader, ShowcaseSection, PropsTable, PropRow } from '../components/ShowcaseSection'
@@ -274,6 +275,22 @@ export function RelationshipBuilderShowcase() {
   )
 }
 
+function ControlledRowMenuTile({ actions, onAction }: { actions: RowMenuAction[]; onAction: (id: string) => void }) {
+  const [open, setOpen] = useState(false)
+  return (
+    <div
+      onContextMenu={e => {
+        e.preventDefault()
+        setOpen(true)
+      }}
+      style={{ display: 'flex', gap: 16, alignItems: 'center', padding: '8px 12px', border: '1px solid rgb(var(--canvas-border, 229 231 235))', borderRadius: 6, maxWidth: 360 }}
+    >
+      <span style={{ fontSize: 13, color: fg2, flex: 1, fontFamily: 'var(--font-mono)' }}>record_12346 · {open ? 'open' : 'closed'}</span>
+      <RowMenu open={open} onOpenChange={setOpen} actions={actions} onAction={onAction} triggerLabel="Actions for record_12346" />
+    </div>
+  )
+}
+
 export function RowMenuShowcase() {
   const [lastAction, setLastAction] = useState<string | null>(null)
 
@@ -296,6 +313,9 @@ export function RowMenuShowcase() {
         {lastAction && (
           <div style={{ marginTop: 8, fontSize: 12, color: fg2 }}>Last action: <em>{lastAction}</em></div>
         )}
+      </ShowcaseSection>
+      <ShowcaseSection label="Opened from outside" description="Controlled open: right-click the tile to open its menu. The trigger and the tile share one open state, and onOpenChange reports Escape, an outside click and a pick.">
+        <ControlledRowMenuTile actions={actions} onAction={setLastAction} />
       </ShowcaseSection>
       <ShowcaseSection label="Custom trigger label" description="triggerLabel is announced to screen readers and sets the menu's accessible name.">
         <RowMenu
@@ -338,6 +358,9 @@ export function RowMenuShowcase() {
           <PropRow name="triggerIcon" type="IconName" def="moreVertical" description="Icon used for the default trigger button." />
           <PropRow name="triggerLabel" type="string" def='"Menu"' description="Accessible label for the trigger button and menu. Announced by screen readers." />
           <PropRow name="portal" type="boolean" def="true" description="Render the panel in a portal on document.body (position: fixed) so scrolling or overflow: hidden ancestors can't clip it. false renders it in place." />
+          <PropRow name="open" type="boolean" description="Controlled open state, so a long-press, right-click or shortcut can open the menu without clicking the trigger." />
+          <PropRow name="defaultOpen" type="boolean" def="false" description="Starting state when open is not given." />
+          <PropRow name="onOpenChange" type="(open: boolean) => void" description="Called with the next state when the trigger, Escape, an outside click or an action asks to open or close the menu, once per change. Controlled, the menu waits for the new open." />
         </PropsTable>
       </ShowcaseSection>
     </div>

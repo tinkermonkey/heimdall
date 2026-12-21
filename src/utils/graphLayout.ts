@@ -1053,13 +1053,11 @@ export function clusteredForceLayout(
   // outgrows (forceLayout's nodeMargin spacing is much looser than
   // d3.pack's tight packing).
   //
-  // A cluster that holds pinned nodes can't be laid out in a local frame: a pin is an absolute
-  // coordinate. It is laid out in the absolute frame instead, with the pins fixed, its other nodes
-  // seeded round the pins and gravitating to their centroid, so the cluster forms around its
-  // pins. Its macro pseudo-node is then fixed at the cluster's centre and the cluster is not
-  // rotated or mirrored (see `fixed` below), so every pin lands where it was put and its cluster
-  // is where its pins are. (The pins used to be laid out with their cluster as if free, then
-  // restored to their coordinates afterwards, which left them apart from it.)
+  // Pinned nodes are laid out with their cluster as free nodes (a local frame can't honor an
+  // absolute coordinate) and put back at their own coordinates at the end. A pin can then end
+  // apart from the cluster it belongs to, but the clusters stay where the macro pass put them,
+  // apart from each other: laying a cluster out round its pins instead (#572, #680) piled the
+  // clusters of pins that sit close together on top of one another (#698).
   const intraEdges = new Map<string, LayoutEdge[]>()
   for (const edge of edges) {
     if (!nodeMap.has(edge.source) || !nodeMap.has(edge.target)) continue
@@ -1070,25 +1068,17 @@ export function clusteredForceLayout(
   }
   const local = new Map<string, Map<string, { x: number; y: number }>>()
   const footprint = new Map<string, number>()
-  // Centre, in the drawing's own frame, of each cluster that holds a pin.
-  const fixed = new Map<string, { x: number; y: number }>()
   for (const [g, members] of membersByGroup) {
     const groupCircle = circles.get(g)
-    const pins = members.filter(isPin)
-    let anchor = { x: 0, y: 0 }
-    if (pins.length > 0) {
-      anchor = { x: pins.reduce((sum, n) => sum + n.x, 0) / pins.length, y: pins.reduce((sum, n) => sum + n.y, 0) / pins.length }
-    }
     const seeded = members.map(n => {
       const c = circles.get(n.id)
-      const pinned = isPin(n)
       return {
         ...n,
-        pinned,
-        gravityTarget: pins.length > 0 ? anchor : undefined,
+        pinned: false,
+        gravityTarget: undefined,
         gravityStrength: undefined,
-        x: pinned ? n.x : anchor.x + (c && groupCircle && c !== groupCircle ? c.x - groupCircle.x : 0),
-        y: pinned ? n.y : anchor.y + (c && groupCircle && c !== groupCircle ? c.y - groupCircle.y : 0),
+        x: c && groupCircle && c !== groupCircle ? c.x - groupCircle.x : 0,
+        y: c && groupCircle && c !== groupCircle ? c.y - groupCircle.y : 0,
       }
     })
     const pos = runForceLayout(seeded, intraEdges.get(g) ?? [], options)
@@ -1104,7 +1094,6 @@ export function clusteredForceLayout(
     }
     const cx = (minX + maxX) / 2
     const cy = (minY + maxY) / 2
-    if (pins.length > 0) fixed.set(g, { x: cx, y: cy })
     let r = 0
     for (const n of members) {
       const p = pos.get(n.id)!
@@ -1118,23 +1107,10 @@ export function clusteredForceLayout(
 
   // Macro pass — one pseudo-node per group, sized to its real micro-pass
   // footprint, seeded at its packed position.
-  // A cluster with pins is fixed where its pins put it. The packed circles are in their own frame,
-  // so the other clusters are seeded shifted by the mean offset of the fixed ones from their
-  // circles, which starts them round the fixed clusters rather than across the drawing.
-  let shiftX = 0
-  let shiftY = 0
-  for (const [g, center] of fixed) {
-    const circle = circles.get(g) ?? { x: 0, y: 0 }
-    shiftX += (center.x - circle.x) / fixed.size
-    shiftY += (center.y - circle.y) / fixed.size
-  }
   const macroNodes: LayoutNode[] = [...membersByGroup.keys()].map(g => {
     const circle = circles.get(g) ?? { x: 0, y: 0 }
     const r = footprint.get(g)!
-    const center = fixed.get(g)
-    return center
-      ? { id: g, x: center.x, y: center.y, width: r * 2, height: r * 2, pinned: true }
-      : { id: g, x: circle.x + shiftX, y: circle.y + shiftY, width: r * 2, height: r * 2 }
+    return { id: g, x: circle.x, y: circle.y, width: r * 2, height: r * 2 }
   })
   // One macro LayoutEdge per real cross-cluster edge, capped per cluster
   // pair. Real connections between two clusters should pull them together
@@ -1177,7 +1153,7 @@ export function clusteredForceLayout(
   }
   const macroPositions = runForceLayout(macroNodes, macroEdges, macroOptions)
 
-  orientClusters(local, macroPositions, edges, groupOf, nodeMap, fixed)
+  orientClusters(local, macroPositions, edges, groupOf, nodeMap)
 
   // Compose: each cluster's local layout translated to its macro position.
   const positions = new Map<string, { x: number; y: number }>()
@@ -1185,12 +1161,12 @@ export function clusteredForceLayout(
     const center = macroPositions.get(g)!
     for (const [id, p] of pos) positions.set(id, { x: center.x + p.x, y: center.y + p.y })
   }
-  // The pins' own coordinates, exactly: composing a fixed cluster adds and subtracts its centre.
+  // Pinned nodes go back to their own coordinates.
   for (const n of nodes) if (isPin(n)) positions.set(n.id, { x: n.x, y: n.y })
 
   // Macro spacing uses square boxes around each cluster's circle, so clusters
-  // shouldn't overlap; this only resolves residue (a fixed cluster's own pins
-  // overlapping its neighbours, a pair of pins that overlap each other stays).
+  // shouldn't overlap; this only resolves residue (a pin put back on a neighbouring cluster's
+  // nodes; a pair of pins that overlap each other stays).
   clearOverlaps(nodes.map(n => ({ ...n, pinned: isPin(n) })), positions)
 
   const clusterBoundaries = boundingCirclesByGroup(nodes, positions, leafToTop, radiusOf)
@@ -1211,8 +1187,7 @@ function orientClusters(
   centers: Map<string, { x: number; y: number }>,
   edges: readonly LayoutEdge[],
   groupOf: (id: string) => string,
-  nodeMap: Map<string, LayoutNode>,
-  fixed: ReadonlyMap<string, unknown>
+  nodeMap: Map<string, LayoutNode>
 ): void {
   // Cross-cluster edges grouped by the cluster on each end: [own node, other node, other cluster].
   const crossByGroup = new Map<string, Array<[string, string, string]>>()
@@ -1234,8 +1209,6 @@ function orientClusters(
 
   for (let sweep = 0; sweep < ORIENT_SWEEPS; sweep++) {
     for (const [g, cross] of crossByGroup) {
-      // A cluster with pins stays as laid out around them.
-      if (fixed.has(g)) continue
       const pos = local.get(g)!
       if (pos.size < 2) continue
       const c = centers.get(g)!

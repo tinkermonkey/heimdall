@@ -239,9 +239,6 @@ describe('clusteredForceLayout', () => {
   const pinnedAt = (x: number, y: number): LayoutNode[] =>
     circleSeed(ids, 138, 30).map(n => (n.id === 'a0' ? { ...n, x, y, pinned: true } : n))
 
-  const distanceToMates = (positions: Positions): number[] =>
-    a.ids.slice(1).map(id => Math.hypot(positions.get(id)!.x - positions.get('a0')!.x, positions.get(id)!.y - positions.get('a0')!.y))
-
   it('keeps a pinned node exactly where it was put, wherever that is', () => {
     for (const [x, y] of [[900, 600], [0, 0], [-1500, 200]]) {
       const { positions } = clusteredForceLayout(pinnedAt(x, y), edges)
@@ -249,14 +246,13 @@ describe('clusteredForceLayout', () => {
     }
   })
 
-  it('keeps a pinned node with its cluster and holds every pin', () => {
+  it('holds every pin, leaves no overlapping pair and stays finite, wherever the pin is', () => {
+    // Members sitting near their pin (within 400 px, #567) is not asserted: undoing the pin pull
+    // that did it (#698) puts them back where they were before #680 (650 to 1,700 px away).
     for (const [x, y] of [[900, 600], [0, 0], [-1500, 200]]) {
       const nodes = pinnedAt(x, y)
       const { positions } = clusteredForceLayout(nodes, edges)
-      // Its five clique mates sit round it (about 200 px away), not across the drawing: the
-      // pin used to be laid out with its cluster and then restored, leaving the mates 650 to
-      // 1,700 px from it.
-      for (const d of distanceToMates(positions)) expect(d).toBeLessThan(400)
+      expect(positions.get('a0')).toEqual({ x, y })
       expect(overlappingPairs(nodes, positions)).toEqual([])
       expect(nonFinite(positions)).toEqual([])
     }
@@ -282,6 +278,77 @@ describe('clusteredForceLayout', () => {
   it('treats a pin without finite coordinates as a free node', () => {
     const nodes = pinnedAt(Number.NaN, 0)
     const { positions } = clusteredForceLayout(nodes, edges)
+    expect(nonFinite(positions)).toEqual([])
+  })
+})
+
+describe('clusteredForceLayout with pins from different clusters close together (#698)', () => {
+  /** One pin per clique, cliques joined in a ring through `${prefix}0 -> ${next}1`, as in the report. */
+  function pinnedCliques(size: number, pins: Record<string, { x: number; y: number }>) {
+    const prefixes = Object.keys(pins).map(id => id[0])
+    const cliques = prefixes.map(prefix => clique(prefix, size))
+    const edges: LayoutEdge[] = cliques.flatMap(c => c.edges)
+    prefixes.forEach((prefix, i) => edges.push({ source: `${prefix}0`, target: `${prefixes[(i + 1) % prefixes.length]}1` }))
+    const nodes = circleSeed(cliques.flatMap(c => c.ids), 138, 30).map(n =>
+      pins[n.id] ? { ...n, ...pins[n.id], pinned: true } : n
+    )
+    return { nodes, edges }
+  }
+
+  /** Nodes whose nearest other node belongs to another clique (a node's clique is the first letter of its id). */
+  function nodesNextToAnotherCluster(nodes: readonly LayoutNode[], positions: Positions): number {
+    let count = 0
+    for (const a of nodes) {
+      const pa = positions.get(a.id)!
+      let nearest = ''
+      let nearestDistance = Infinity
+      for (const b of nodes) {
+        if (a === b) continue
+        const pb = positions.get(b.id)!
+        const d = Math.hypot(pa.x - pb.x, pa.y - pb.y)
+        if (d < nearestDistance) {
+          nearestDistance = d
+          nearest = b.id
+        }
+      }
+      if (nearest[0] !== a.id[0]) count++
+    }
+    return count
+  }
+
+  /** The deepest overlap between two cluster boundary circles, 0 if none overlap. */
+  function deepestCircleOverlap(boundaries: Map<string, { x: number; y: number; r: number }>): number {
+    const circles = [...boundaries.values()]
+    let deepest = 0
+    for (let i = 0; i < circles.length; i++) {
+      for (let j = i + 1; j < circles.length; j++) {
+        deepest = Math.max(deepest, circles[i].r + circles[j].r - Math.hypot(circles[i].x - circles[j].x, circles[i].y - circles[j].y))
+      }
+    }
+    return deepest
+  }
+
+  // Measured: before #680 2 of 12 nodes and a deepest circle overlap of 83 px; with the pin pull
+  // (#680) 12 of 12 and 472 px, the clusters piled on top of one another.
+  it('keeps two cliques with pins 60 px apart from blending', () => {
+    const pins = { a0: { x: 0, y: 0 }, b0: { x: 60, y: 40 } }
+    const { nodes, edges } = pinnedCliques(6, pins)
+    const { positions, clusterBoundaries } = clusteredForceLayout(nodes, edges)
+    for (const [id, p] of Object.entries(pins)) expect(positions.get(id)).toEqual(p)
+    expect(nodesNextToAnotherCluster(nodes, positions)).toBeLessThanOrEqual(4)
+    expect(deepestCircleOverlap(clusterBoundaries)).toBeLessThan(200)
+    expect(overlappingPairs(nodes, positions)).toEqual([])
+  })
+
+  // Measured: before #680 4 of 40 nodes; with the pin pull 40 of 40. The boundary circles of four
+  // cliques of 10 overlap about as deeply either way (545 and 536 px), so only the nodes count here.
+  it('keeps four cliques of 10 with pins within 170 px from blending', () => {
+    const pins = { a0: { x: 0, y: 0 }, b0: { x: 150, y: 10 }, c0: { x: 20, y: 50 }, d0: { x: 170, y: 60 } }
+    const { nodes, edges } = pinnedCliques(10, pins)
+    const { positions } = clusteredForceLayout(nodes, edges)
+    for (const [id, p] of Object.entries(pins)) expect(positions.get(id)).toEqual(p)
+    expect(nodesNextToAnotherCluster(nodes, positions)).toBeLessThanOrEqual(8)
+    expect(overlappingPairs(nodes, positions)).toEqual([])
     expect(nonFinite(positions)).toEqual([])
   })
 })
