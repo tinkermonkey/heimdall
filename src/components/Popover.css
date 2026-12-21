@@ -50,3 +50,31 @@
   top: 50%;
   transform: translateY(-50%);
 }
+
+/* Alignment: line the panel's start or end edge up with the trigger's, along the side
+   it is not placed on. The two-class selectors beat the centring above. */
+.popover-panel--top.popover-panel--align-start,
+.popover-panel--bottom.popover-panel--align-start {
+  left: 0;
+  transform: none;
+}
+
+.popover-panel--top.popover-panel--align-end,
+.popover-panel--bottom.popover-panel--align-end {
+  left: auto;
+  right: 0;
+  transform: none;
+}
+
+.popover-panel--left.popover-panel--align-start,
+.popover-panel--right.popover-panel--align-start {
+  top: 0;
+  transform: none;
+}
+
+.popover-panel--left.popover-panel--align-end,
+.popover-panel--right.popover-panel--align-end {
+  top: auto;
+  bottom: 0;
+  transform: none;
+}

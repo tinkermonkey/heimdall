@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useRef, useState } from 'react'
 import {
   ChatMessage,
   ToolBlock,
@@ -6,7 +6,9 @@ import {
   ChatDivider,
   ChatSuggestions,
   ChatComposer,
+  ChatMarkdownContent,
   ChatContainer,
+  Button,
   type BotTab,
   type Attachment,
   type ContextItem,
@@ -233,6 +235,8 @@ export function ChatComposerShowcase() {
   const [value, setValue] = useState('')
   const [context, setContext] = useState<ContextItem[]>([{ id: 'schema', label: 'schema.json' }])
   const [attachments, setAttachments] = useState<Attachment[]>([])
+  const [plain, setPlain] = useState('')
+  const plainInput = useRef<HTMLTextAreaElement>(null)
 
   return (
     <div>
@@ -248,6 +252,19 @@ export function ChatComposerShowcase() {
           onAttachmentChange={items => setAttachments(items)}
           placeholder="Ask something..."
         />
+      </ShowcaseSection>
+      <ShowcaseSection label="allowAttachments={false} — a chat that takes no attachments, focused through inputRef" description="The attach button and file input are left out. inputRef reaches the textarea, so an app can focus it without querying the DOM.">
+        <ChatComposer
+          value={plain}
+          onChange={setPlain}
+          onSubmit={() => setPlain('')}
+          allowAttachments={false}
+          inputRef={plainInput}
+          placeholder="Ask something..."
+        />
+        <div style={{ marginTop: 8 }}>
+          <Button variant="secondary" size="sm" onClick={() => plainInput.current?.focus()}>Focus the input</Button>
+        </div>
       </ShowcaseSection>
       <ShowcaseSection label="scopeLabel — active bot context">
         <ChatComposer
@@ -289,6 +306,33 @@ export function ChatComposerShowcase() {
           <PropRow name="label" type="string" def="'Message'" description="Accessible aria-label for the textarea" />
           <PropRow name="disabled" type="boolean" def="false" description="Disables the textarea, attach button, and send button" />
           <PropRow name="loading" type="boolean" def="false" description="Disables the send button while a response is in progress" />
+          <PropRow name="allowAttachments" type="boolean" def="true" description="Show the attach button and its file input; false for a chat that takes no attachments" />
+          <PropRow name="inputRef" type="Ref<HTMLTextAreaElement>" description="Ref to the message textarea, to focus it without querying the DOM" />
+        </PropsTable>
+      </ShowcaseSection>
+    </div>
+  )
+}
+
+export function ChatMarkdownContentShowcase() {
+  const content = 'See [the schema notes](/notes/schema) and the [Markdown spec](https://spec.commonmark.org).'
+  return (
+    <div>
+      <PageHeader name="ChatMarkdownContent" description="Renders a GitHub-flavored Markdown string with Heimdall chat typography. The standard renderer for model output, and for notes outside chat." />
+      <ShowcaseSection label="Links" description="Every link opens in a new tab by default. linkTarget keeps a link in the page: '_self' for all of them, or a function of the href.">
+        <div style={{ display: 'flex', flexDirection: 'column', gap: 12, maxWidth: 520 }}>
+          <ChatMarkdownContent content={content} />
+          <ChatMarkdownContent content={content} linkTarget={(href) => (href?.startsWith('/') ? '_self' : '_blank')} />
+        </div>
+      </ShowcaseSection>
+      <ShowcaseSection label="Props">
+        <PropsTable>
+          <PropRow name="content" type="string" description="Markdown source" />
+          <PropRow name="isStreaming" type="boolean" def="false" description="Blinking cursor after the last block; sets aria-busy" />
+          <PropRow name="linkTarget" type="'_blank' | '_self' | (href) => '_blank' | '_self'" def="'_blank'" description="Where links open; '_blank' adds rel=&quot;noopener noreferrer&quot;" />
+          <PropRow name="syntaxHighlighter" type="(code: string, language: string) => ReactNode" description="Replaces fenced code blocks that declare a language" />
+          <PropRow name="className" type="string" description="Extra class on the root" />
+          <PropRow name="...divProps" type="HTMLAttributes<HTMLDivElement>" description="id, data-testid, aria-* and other attributes land on the root element" />
         </PropsTable>
       </ShowcaseSection>
     </div>

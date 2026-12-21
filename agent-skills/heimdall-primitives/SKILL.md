@@ -68,6 +68,8 @@ export function IconGallery() {
 }
 ```
 
+Glyphs for what apps otherwise import from `lucide-react` or `@heroicons/react`: `externalLink`, `arrowUpRight`, `checkCircle`, `alertCircle`, `crosshair`, `globe`, `network`, `gitMerge`, `cpu`, `mapPin`, `grid`, `pin`, `bookmark`, `wand`.
+
 Representative keys: `dashboard`, `schema`, `pipeline`, `graph`, `search`, `plus`, `x`, `chevronDown`, `settings`, `trash`, `filter`, `clock`, `folder`, `gitBranch`, `code`, `zoomIn`, `maximize`, `bar-chart`. Read `Object.keys(ICONS)` for the current set rather than relying on a copied list.
 
 - Type data-driven icon fields as `IconName` so typos fail at compile time.

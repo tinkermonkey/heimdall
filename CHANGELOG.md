@@ -8,6 +8,16 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
+- **`Popover` takes `align`: `'start' | 'center' | 'end'` (#666).** The panel lines up with the trigger's start edge (left; top for a `left` or `right` placement), its end edge (right; bottom), or is centred on it, which is the default and today's drawing. A start or end panel that would leave the viewport on that axis swaps to the other edge. New type `PopoverAlign`.
+
+- **`Drawer` takes `headerAction`, `footer` and `hideClose`, and `title` takes a node (#667).** `headerAction` sits in the header before the close button; `footer` is pinned below the scrolling body; `hideClose` leaves out the close button (Escape and the backdrop still close it). `title` is now a `ReactNode` drawn inside the `<h2>` that names the dialog, so a name with a chip or an editable title works. `isOpen` is unchanged; a drawer with a string `title` draws as before.
+
+- **`ChatComposer` takes `allowAttachments` and `inputRef` (#669).** `allowAttachments={false}` leaves out the attach button and its file input (default `true`, as before). `inputRef` is a `Ref<HTMLTextAreaElement>` for the message textarea, so an app can focus it without querying the DOM.
+
+- **14 icons for glyphs apps import from other libraries (#673).** `externalLink`, `arrowUpRight`, `checkCircle`, `alertCircle`, `crosshair`, `globe`, `network`, `gitMerge`, `cpu`, `mapPin`, `grid`, `pin`, `bookmark` and `wand`, in the Lucide style of the rest of `ICONS`.
+
+- **`ChatMarkdownContent` takes `linkTarget` and forwards other attributes to its root (#677).** `linkTarget` is `'_blank'` (default, as before, with `rel="noopener noreferrer"`), `'_self'` to keep every link in the page, or a function of the `href` to choose per link. `id`, `data-*`, `aria-*`, `style` and handlers now land on the root `<div>`. New type `ChatMarkdownLinkTarget`.
+
 - **`Checkbox` (#637).** A labelled checkbox: `checked` / `defaultChecked` / `onChange` / `label` / `disabled` / `indeterminate`. It draws `TriState`'s box inside a `<label>`, so a click on the text toggles it. `onChange` takes the native change event, as `TriState` and `TextInput` do (read `event.target.checked`), so `name` and `value` work in a plain form; `className` goes on the label, the ref and the other props on the input. Exported with `CheckboxProps`.
 
 - **`Toast` takes an `action`, and pauses on hover and focus (#637).** `action={{ label, onClick }}` draws one text button under the message; `onClick` does not dismiss the toast, the caller closes it. The auto-dismiss timer now pauses while the pointer is over the toast or focus is inside it, and resumes with the time that was left; `pauseOnInteraction={false}` keeps the old behaviour. `ToastAction` is exported.
@@ -18,7 +28,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Changed
 
+- **`PageHeader` actions wrap under the title on a narrow canvas instead of crushing it (#678).** The text block keeps about 240px (or its content's width if that is less); when the title and the actions don't fit side by side, the actions drop to the next row, right-aligned. A header wide enough for both is drawn as before.
+
 - **`ProgressBarProps` is now a union (#659).** `percent` is required unless `indeterminate` is set, and is not allowed with it. A type that `extends` `ProgressBarProps` as an interface no longer compiles (use an intersection type), `Omit<ProgressBarProps, …>` no longer keeps the pairing, and `percent` with a non-literal `indeterminate: boolean` matches neither branch (spread `{ percent }` or `{ indeterminate: true }` by case). Existing `<ProgressBar percent={…} />` calls are unchanged.
+
 - **`ShellLayout` draws no app title rail without a sidebar, and keeps the app's mark in the topbar (#609).** The title is the sidebar's header, so with no sidebar (left out, `false` or `{ hide: true }`) a given `appTitle` is no longer drawn on its own at the left of the main row: the topbar and canvas start at the left edge, and the app's mark (the amber mark, or `appTitle.mark`) leads the topbar, named for the app. The name and version are not drawn; with no topbar nothing is. An app with a sidebar is unchanged.
 
 ### Fixed
