@@ -6,6 +6,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Fixed
+
+- **Deep trees no longer overflow the call stack in `radial-tree`, `galaxy`, orthogonal or `compound` (#569).** `radialTreeLayout` threw "Maximum call stack size exceeded" on a 3,000-node chain, and `buildStructuralForest` (which feeds galaxy, radial-tree and orthogonal) and compound's layering did the same on deeper ones. All three now walk with an explicit stack, and so does compound's group nesting, so a 3,000- and a 10,000-node chain lay out in `radial-tree`, `galaxy` and `compound` with finite positions. Also fixed in passing: `structuralDescendants` no longer spreads a wide node's child list into `push`, and `Math.max(...layer)`, `Math.max(...layerCross)` and `galaxyBodyRadii`'s `Math.min`/`Math.max` over every node no longer spread an unbounded array into an argument list. Galaxy no longer keeps every subtree's placed points after its parent has taken them: a 10,000-node chain held about 50 million points and ran the heap out of memory. No drawing changes; output on existing inputs is identical. Galaxy and compound stay quadratic in a chain's length (a 10,000-node chain takes seconds to tens of seconds).
+
 ## [0.25.0]
 
 The orthogonal layout's port rule and page-map routing. Every edge end's side, order and spacing now comes from one port step before routing, for both routers, so attachment points follow one rule. Page maps are placed by their page tree, packed onto shelves, and route with fewer bends and crossings. A pinned drag keeps the other nodes where they are, and re-running a pinned layout with nothing moved moves no node. Orthogonal drawings change appearance (numbers under Changed and Fixed). New, all optional: `OrthogonalLayoutOptions.drawnGrid` and a third argument to `OrthogonalLayout.layout()`, plus `stats.stackedEnds`, `stats.portClashes`, `stats.anchorGrid`, `stats.heldPin` and `stats.anchorRetry`. Deprecated: `sidePorts`, which no longer has any effect.
