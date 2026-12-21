@@ -23,6 +23,7 @@ import NavigationComponentTestPage from './test-pages/NavigationComponentTestPag
 import SidebarUncontrolledTestPage from './test-pages/SidebarUncontrolledTestPage'
 import ControlledSearchTestPage from './test-pages/ControlledSearchTestPage'
 import ShellLayoutChromeTestPage from './test-pages/ShellLayoutChromeTestPage'
+import SlotsAlignmentIconsTestPage from './test-pages/SlotsAlignmentIconsTestPage'
 import SidebarNestedTestPage from './test-pages/SidebarNestedTestPage'
 import SidebarPassthroughTestPage from './test-pages/SidebarPassthroughTestPage'
 import InspectorEmptyStateTestPage from './test-pages/InspectorEmptyStateTestPage'
@@ -159,6 +160,10 @@ export default function App() {
 
   if (exampleParam === 'controlled-search') {
     return <ControlledSearchTestPage />
+  }
+
+  if (exampleParam === 'slots-alignment-icons') {
+    return <SlotsAlignmentIconsTestPage />
   }
 
   if (exampleParam === 'sidebar-uncontrolled') {

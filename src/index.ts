@@ -69,6 +69,7 @@ export {
   type PopoverTriggerProps,
   type PopoverPanelProps,
   type PopoverPlacement,
+  type PopoverAlign,
 } from './components/Popover'
 export { CommandPalette, defaultCommandFilter, type Command, type CommandFilter, type CommandPaletteProps } from './components/CommandPalette'
 export { Panel, type PanelProps } from './components/Panel'
@@ -137,7 +138,7 @@ export { ChatDivider, type ChatDividerProps } from './components/ChatDivider'
 export { ChatSuggestions, type ChatSuggestionsProps } from './components/ChatSuggestions'
 export { ChatComposer, type ChatComposerProps, type ContextItem, type Attachment } from './components/ChatComposer'
 export { ChatContainer, type ChatContainerProps, type BotTab } from './components/ChatContainer'
-export { ChatMarkdownContent, type ChatMarkdownContentProps } from './components/ChatMarkdownContent'
+export { ChatMarkdownContent, type ChatMarkdownContentProps, type ChatMarkdownLinkTarget } from './components/ChatMarkdownContent'
 export { EntityPicker, type EntityPickerProps, type EntityPickerResult } from './components/EntityPicker'
 export { KeyValueEditor, type KeyValueEditorProps, type KeyValueRow } from './components/KeyValueEditor'
 export { OrderedList, type OrderedListProps, type OrderedItem } from './components/OrderedList'

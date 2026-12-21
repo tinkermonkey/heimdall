@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react'
-import { Panel, Drawer, SplitPane, PaneRail, Button, Icon, type PaneRailMark } from '@tinkermonkey/heimdall-ui'
+import { Panel, Drawer, SplitPane, PaneRail, Button, Chip, Icon, type PaneRailMark } from '@tinkermonkey/heimdall-ui'
 import { PageHeader, ShowcaseSection, DemoRow, PropsTable, PropRow } from '../components/ShowcaseSection'
 
 const border = 'rgb(var(--canvas-border, 229 231 235))'
@@ -76,6 +76,7 @@ export function DrawerShowcase() {
   const [leftOpen, setLeftOpen] = useState(false)
   const [wideOpen, setWideOpen] = useState(false)
   const [noTitleOpen, setNoTitleOpen] = useState(false)
+  const [slotsOpen, setSlotsOpen] = useState(false)
 
   return (
     <div>
@@ -110,14 +111,43 @@ export function DrawerShowcase() {
           <Button variant="secondary" onClick={() => setNoTitleOpen(true)}>Drawer without title</Button>
         </DemoRow>
         <Drawer isOpen={noTitleOpen} onClose={() => setNoTitleOpen(false)}>
-          <div style={{ color: fg2, fontSize: 13 }}>Omit the title prop for a header-free drawer. The close button is always present.</div>
+          <div style={{ color: fg2, fontSize: 13 }}>Omit the title prop for a drawer with no header title. The close button is present unless hideClose is set.</div>
+        </Drawer>
+      </ShowcaseSection>
+      <ShowcaseSection label="Header actions, node title and footer" description="title takes a node, headerAction sits before the close button, and footer is pinned below the scrolling body. aria-labelledby names the title node. hideClose leaves out the close button for a drawer whose actions carry their own.">
+        <DemoRow>
+          <Button variant="secondary" onClick={() => setSlotsOpen(true)}>Drawer with slots</Button>
+        </DemoRow>
+        <Drawer
+          isOpen={slotsOpen}
+          onClose={() => setSlotsOpen(false)}
+          width="420px"
+          title={<>Edit <Chip form="id-tag">cls_organism</Chip></>}
+          headerAction={
+            <>
+              <Button variant="ghost" size="sm">Revert</Button>
+              <Button variant="danger" size="sm">Delete</Button>
+            </>
+          }
+          footer={
+            <>
+              <span style={{ flex: 1, fontSize: 12, color: fg3 }}>Saved 2m ago</span>
+              <Button variant="ghost" size="sm" onClick={() => setSlotsOpen(false)}>Cancel</Button>
+              <Button size="sm">Save</Button>
+            </>
+          }
+        >
+          <div style={{ color: fg2, fontSize: 13 }}>The body scrolls; the footer stays pinned below it.</div>
         </Drawer>
       </ShowcaseSection>
       <ShowcaseSection label="Props">
         <PropsTable>
           <PropRow name="isOpen" type="boolean" description="Controls visibility" />
           <PropRow name="onClose" type="() => void" description="Called on Escape or backdrop click" />
-          <PropRow name="title" type="string" description="Header title — omit to render without a header title" />
+          <PropRow name="title" type="ReactNode" description="Header title and the dialog's accessible name — a string, or inline content such as a name and a chip. Omit to render without a header title" />
+          <PropRow name="headerAction" type="ReactNode" description="Actions in the header, before the close button" />
+          <PropRow name="footer" type="ReactNode" description="Pinned below the scrolling body" />
+          <PropRow name="hideClose" type="boolean" def="false" description="Leave out the close button; Escape and a backdrop click still close the drawer" />
           <PropRow name="position" type="'left' | 'right'" def="'right'" description="Edge the drawer slides in from" />
           <PropRow name="width" type="string" def="'320px'" description="Drawer width (any CSS length)" />
           <PropRow name="children" type="ReactNode" description="Drawer body" />

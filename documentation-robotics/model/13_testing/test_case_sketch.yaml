@@ -25518,6 +25518,114 @@ testing.testcasesketch.integration-shell-framework-components-topbar-and-tab-bar
     created_at: 2026-11-24T19:01:20.584Z
     updated_at: 2026-11-24T19:01:20.584Z
     version: 1
+testing.testcasesketch.integration-slots-alignment-and-icons-chat-composer-turns-the-attach-button-off-and-focuses-through-048e52ed:
+  id: bb92e078-5387-4307-83df-338f7e4539e1
+  path: testing.testcasesketch.integration-slots-alignment-and-icons-chat-composer-turns-the-attach-button-off-and-focuses-through-048e52ed
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: "integration: Slots, alignment and icons > ChatComposer turns the attach button off and focuses through inputRef"
+  attributes:
+    status: automated
+  source_reference:
+    provenance: manual
+    locations:
+      - file: tests/slots-alignment-icons.spec.ts
+        symbol: "integration: Slots, alignment and icons > ChatComposer turns the attach button off and focuses through inputRef"
+  metadata:
+    created_at: 2026-12-21T16:22:04.284Z
+    updated_at: 2026-12-21T16:44:27.432Z
+    version: 2
+testing.testcasesketch.integration-slots-alignment-and-icons-chat-markdown-content-keeps-a-link-in-the-page-and-forwards-a31e8b41:
+  id: 3433a6cb-5163-411c-845c-78626bdcfeb3
+  path: testing.testcasesketch.integration-slots-alignment-and-icons-chat-markdown-content-keeps-a-link-in-the-page-and-forwards-a31e8b41
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: "integration: Slots, alignment and icons > ChatMarkdownContent keeps a link in the page and forwards attributes to its root"
+  attributes:
+    status: automated
+  source_reference:
+    provenance: manual
+    locations:
+      - file: tests/slots-alignment-icons.spec.ts
+        symbol: "integration: Slots, alignment and icons > ChatMarkdownContent keeps a link in the page and forwards attributes to its root"
+  metadata:
+    created_at: 2026-12-21T16:22:04.285Z
+    updated_at: 2026-12-21T16:44:27.432Z
+    version: 2
+testing.testcasesketch.integration-slots-alignment-and-icons-drawer-renders-header-actions-a-node-title-and-a-footer-and-41b63659:
+  id: 5f1d87ba-1c94-4e56-b3f7-32ad307189de
+  path: testing.testcasesketch.integration-slots-alignment-and-icons-drawer-renders-header-actions-a-node-title-and-a-footer-and-41b63659
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: "integration: Slots, alignment and icons > Drawer renders header actions, a node title and a footer, and names itself by the title"
+  attributes:
+    status: automated
+  source_reference:
+    provenance: manual
+    locations:
+      - file: tests/slots-alignment-icons.spec.ts
+        symbol: "integration: Slots, alignment and icons > Drawer renders header actions, a node title and a footer, and names itself by the title"
+  metadata:
+    created_at: 2026-12-21T16:22:04.284Z
+    updated_at: 2026-12-21T16:44:27.432Z
+    version: 2
+testing.testcasesketch.integration-slots-alignment-and-icons-icon-renders-the-glyphs-apps-import-from-other-libraries:
+  id: f558463a-fb09-42d1-a543-7e82dadd68a3
+  path: testing.testcasesketch.integration-slots-alignment-and-icons-icon-renders-the-glyphs-apps-import-from-other-libraries
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: "integration: Slots, alignment and icons > Icon renders the glyphs apps import from other libraries"
+  attributes:
+    status: automated
+  source_reference:
+    provenance: manual
+    locations:
+      - file: tests/slots-alignment-icons.spec.ts
+        symbol: "integration: Slots, alignment and icons > Icon renders the glyphs apps import from other libraries"
+  metadata:
+    created_at: 2026-12-21T16:22:04.284Z
+    updated_at: 2026-12-21T16:44:27.432Z
+    version: 2
+testing.testcasesketch.integration-slots-alignment-and-icons-page-header-wraps-its-actions-under-the-title-on-a-narrow-efdf3820:
+  id: 4355f856-a695-4265-8df4-73bbc22cde04
+  path: testing.testcasesketch.integration-slots-alignment-and-icons-page-header-wraps-its-actions-under-the-title-on-a-narrow-efdf3820
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: "integration: Slots, alignment and icons > PageHeader wraps its actions under the title on a narrow canvas"
+  attributes:
+    status: automated
+  source_reference:
+    provenance: manual
+    locations:
+      - file: tests/slots-alignment-icons.spec.ts
+        symbol: "integration: Slots, alignment and icons > PageHeader wraps its actions under the title on a narrow canvas"
+  metadata:
+    created_at: 2026-12-21T16:22:04.285Z
+    updated_at: 2026-12-21T16:44:27.432Z
+    version: 2
+testing.testcasesketch.integration-slots-alignment-and-icons-popover-align-lines-the-panel-up-with-the-triggers-start-or-47f9d798:
+  id: 5102625b-1718-4e77-b209-85cde4fa11d4
+  path: testing.testcasesketch.integration-slots-alignment-and-icons-popover-align-lines-the-panel-up-with-the-triggers-start-or-47f9d798
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: "integration: Slots, alignment and icons > Popover align lines the panel up with the trigger's start or end edge"
+  attributes:
+    status: automated
+  source_reference:
+    provenance: manual
+    locations:
+      - file: tests/slots-alignment-icons.spec.ts
+        symbol: "integration: Slots, alignment and icons > Popover align lines the panel up with the trigger's start or end edge"
+  metadata:
+    created_at: 2026-12-21T16:22:04.284Z
+    updated_at: 2026-12-21T16:44:27.432Z
+    version: 2
 testing.testcasesketch.integration-text-fields-on-a-touch-screen-every-text-field-on-the-example-page-is-at-least-16px:
   id: e468f078-49fd-43d8-8915-25d1be7ff777
   path: testing.testcasesketch.integration-text-fields-on-a-touch-screen-every-text-field-on-the-example-page-is-at-least-16px

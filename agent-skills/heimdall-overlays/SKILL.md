@@ -292,6 +292,7 @@ import { Popover } from '@tinkermonkey/heimdall-ui'
 | ---- | ---- | ------- | ----------- |
 | `children` | `ReactNode` | required | `Popover.Trigger` and `Popover.Panel` |
 | `placement` | `PopoverPlacement` (`'top' \| 'bottom' \| 'left' \| 'right'`) | `'bottom'` | Preferred side; flips at viewport edge |
+| `align` | `PopoverAlign` (`'start' \| 'center' \| 'end'`) | `'center'` | Which trigger edge the panel lines up with: `start` = left edge (top for `left`/`right`), `end` = right edge (bottom). A start or end panel that would leave the viewport swaps to the other edge |
 | `offset` | `number` | `8` | Gap between trigger and panel in px |
 | `open` | `boolean` | — | Controlled open state; requires `onOpenChange` |
 | `onOpenChange` | `(open: boolean) => void` | — | Open-state change handler; required with `open` |
@@ -311,6 +312,16 @@ import { Popover } from '@tinkermonkey/heimdall-ui'
       <code>cls_organism</code> · 47 individuals
     </div>
   </Popover.Panel>
+</Popover>
+```
+
+```tsx
+// A trigger at the right end of a column: the panel opens leftward from it, inside the column
+<Popover placement="bottom" align="end">
+  <Popover.Trigger>
+    <Button variant="secondary" size="sm">Change</Button>
+  </Popover.Trigger>
+  <Popover.Panel aria-label="Pick a base">…</Popover.Panel>
 </Popover>
 ```
 
@@ -363,7 +374,7 @@ The floating `role="dialog"` panel. Renders nothing while closed.
 - Closes on Escape (focus returns to the trigger) and on any mousedown outside the wrapper unless `disableOutsideClick`. Escape is stopped at the wrapper, so a Popover inside a Modal closes without closing the Modal.
 - Tab wraps inside the open panel. Focus moves into the panel only with `autoFocus`.
 - The panel has no padding; add your own. It uses shell colors (dark) in both canvas modes, `min-width: 200px`, `max-width: 360px`, `z-index: 1000`.
-- The panel is `position: absolute` in an inline-flex wrapper, so `overflow: hidden`/`auto` ancestors (Panel, Modal) clip it. Edge handling only flips to the opposite side.
+- The panel is `position: absolute` in an inline-flex wrapper, so `overflow: hidden`/`auto` ancestors (Panel, Modal) clip it. Edge handling only flips to the opposite side (and, for `align` start or end, to the other edge). A centred panel (the default) is not moved to stay inside the viewport.
 - Remounts panel content on every open; keep form state outside the panel if it must persist.
 
 ---
@@ -547,7 +558,10 @@ import { Drawer } from '@tinkermonkey/heimdall-ui'
 | `isOpen` | `boolean` | required | Shows the drawer when true |
 | `onClose` | `() => void` | required | Escape, backdrop click, or close button |
 | `children` | `ReactNode` | required | Drawer body |
-| `title` | `string` | — | Header title; close button renders regardless |
+| `title` | `ReactNode` | — | Header title and the dialog's accessible name (`aria-labelledby`). A string or inline content (a name, a chip, an editable title) inside the `<h2>` |
+| `headerAction` | `ReactNode` | — | Actions in the header, before the close button |
+| `footer` | `ReactNode` | — | Pinned below the scrolling body (a button row, an autosave status) |
+| `hideClose` | `boolean` | `false` | Leave out the close button, for a drawer whose actions carry their own. Escape and a backdrop click still close it |
 | `position` | `'left' \| 'right'` | `'right'` | Edge it slides in from |
 | `width` | `string` | `'320px'` | Any CSS length |
 | `keepMounted` | `boolean` | `false` | Hide instead of unmount when closed |
@@ -577,10 +591,35 @@ import { Drawer } from '@tinkermonkey/heimdall-ui'
 </Drawer>
 ```
 
+```tsx
+<Drawer
+  isOpen={open}
+  onClose={() => setOpen(false)}
+  title={<>Edit <Chip form="id-tag">cls_organism</Chip></>}
+  headerAction={
+    <>
+      <Button variant="ghost" size="sm">Revert</Button>
+      <Button variant="danger" size="sm">Delete</Button>
+    </>
+  }
+  footer={
+    <>
+      <span className="autosave">Saved 2m ago</span>
+      <Button size="sm" onClick={save}>Save</Button>
+    </>
+  }
+>
+  …
+</Drawer>
+```
+
 ### Gotchas
 
-- Modal behavior: backdrop, Tab trapped inside, body scroll locked, focus moved to the first focusable element (the close button) on open. Use `DetailDrawer` for a non-modal panel.
-- The close button always renders; without `title` the header shrinks to a right-aligned close button.
+- Modal behavior: backdrop, Tab trapped inside, body scroll locked, focus moved to the first focusable element on open (the first control in `headerAction` if there is one, else the close button). Use `DetailDrawer` for a non-modal panel.
+- The close button renders unless `hideClose` is set; without `title` the header shrinks to a right-aligned row of `headerAction` and the close button. With `hideClose`, no title and no `headerAction`, there is no header at all.
+- A `title` node sits inside an `<h2>`, so give it inline content only (`span`, chip, `input`), not headings or blocks.
+- `hideClose` with no `headerAction` leaves nothing focusable in the header; put a focusable control in the body or footer, or the focus trap has nothing to land on (Escape and the backdrop still close it).
+- `footer` is a flex row with an 8px gap; put `flex: 1` on an element in it to push the buttons right.
 - Without `keepMounted` the drawer unmounts on close and children lose state. With `keepMounted` it stays in the DOM under a `display: none` backdrop, so inputs and scroll position survive.
 - `style` replaces the inline `width` style; set width through `width`, not `style.width`.
 - `width` is not responsive; use `min(…, 100vw)` on narrow screens.

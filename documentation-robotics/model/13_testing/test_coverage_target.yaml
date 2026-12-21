@@ -1962,6 +1962,26 @@ testing.testcoveragetarget.sidebar-passthrough-browser:
     created_at: 2026-12-04T21:38:32.782Z
     updated_at: 2026-12-04T21:38:32.782Z
     version: 1
+testing.testcoveragetarget.slots-alignment-and-icons:
+  id: e576d900-a3d1-422c-91a9-bc12c4158cc3
+  path: testing.testcoveragetarget.slots-alignment-and-icons
+  spec_node_id: testing.testcoveragetarget
+  type: testcoveragetarget
+  layer_id: testing
+  name: Slots, alignment and icons
+  description: "Playwright spec tests/slots-alignment-icons.spec.ts (#666, #667, #669, #673, #677, #678)."
+  attributes:
+    targetType: ui-component
+    priority: medium
+  source_reference:
+    provenance: manual
+    locations:
+      - file: tests/slots-alignment-icons.spec.ts
+        symbol: "integration: Slots, alignment and icons"
+  metadata:
+    created_at: 2026-12-21T16:21:55.413Z
+    updated_at: 2026-12-21T16:21:55.413Z
+    version: 1
 testing.testcoveragetarget.static-site-link-variants:
   id: 60c38d9b-2fec-41ca-960e-5fc59b60ed37
   path: testing.testcoveragetarget.static-site-link-variants

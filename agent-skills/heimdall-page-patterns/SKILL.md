@@ -60,7 +60,7 @@ import { PageHeader } from '@tinkermonkey/heimdall-ui'
 - The root has `role="banner"`. A page that also renders `Titlebar` (also `role="banner"` by default) gets two banner landmarks; pass `role="region"` and an `aria-label` to override.
 - A plain-string `eyebrow` is uppercased and letter-spaced by CSS. Element children (chips, spans) keep their own casing, so mixed eyebrows can be passed as a fragment; items are laid out in a row with a 10px gap.
 - `idChip` renders inside the `<h1>`, so its text is part of the heading's accessible name.
-- No responsive stacking: title and actions stay side by side; the text block shrinks (`min-width: 0`) while actions never shrink.
+- On a narrow canvas the actions wrap under the title block, right-aligned, instead of squeezing it: the text block keeps about 240px (or its content's width, if that is less) and the actions never shrink. No prop is needed. Title and actions stay side by side whenever the text block would keep that width.
 
 ---
 

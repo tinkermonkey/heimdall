@@ -370,7 +370,7 @@ ux.librarycomponent.chat-composer:
   type: librarycomponent
   layer_id: ux
   name: ChatComposer
-  description: Controlled message input with context chips, attachment chips, a file picker and a send button.
+  description: Controlled message input with context chips, attachment chips, a file picker and a send button. `allowAttachments={false}` leaves out the attach button and file input; `inputRef` reaches the textarea so an app can focus it (#669).
   attributes:
     type: input
     category: heimdall-chat
@@ -382,8 +382,8 @@ ux.librarycomponent.chat-composer:
         symbol: ChatComposer
   metadata:
     created_at: 2026-11-23T16:44:48.925Z
-    updated_at: 2026-11-23T16:44:48.925Z
-    version: 1
+    updated_at: 2026-12-21T16:37:55.914Z
+    version: 2
 ux.librarycomponent.chat-container:
   id: bca445a3-6cd5-432e-9aab-a4d3992f575e
   path: ux.librarycomponent.chat-container
@@ -433,7 +433,7 @@ ux.librarycomponent.chat-markdown-content:
   type: librarycomponent
   layer_id: ux
   name: ChatMarkdownContent
-  description: Renders a markdown string (GitHub-flavored) with Heimdall chat typography; the standard renderer for model output in a message body.
+  description: Renders a markdown string (GitHub-flavored) with Heimdall chat typography; the standard renderer for model output in a message body. `linkTarget` (`_blank` by default, `_self`, or a function of the href) lets an app keep a link in the page, and other attributes (`data-testid`, `aria-*`, `id`) reach the root (#677).
   attributes:
     type: display
     category: heimdall-chat
@@ -445,8 +445,8 @@ ux.librarycomponent.chat-markdown-content:
         symbol: ChatMarkdownContent
   metadata:
     created_at: 2026-11-23T16:44:48.925Z
-    updated_at: 2026-11-23T16:44:48.925Z
-    version: 1
+    updated_at: 2026-12-21T16:37:55.914Z
+    version: 2
 ux.librarycomponent.chat-message:
   id: 829f8f1d-fa50-4da5-83ed-19adf319ce98
   path: ux.librarycomponent.chat-message
@@ -664,7 +664,7 @@ ux.librarycomponent.drawer:
   type: librarycomponent
   layer_id: ux
   name: Drawer
-  description: Modal slide-in side panel with backdrop, optional title, and configurable edge and width.
+  description: Modal slide-in side panel with backdrop, optional title, and configurable edge and width. `title` is a node, `headerAction` sits before the close button, `footer` is pinned below the scrolling body and `hideClose` drops the close button; `aria-labelledby` names the title node (#667).
   attributes:
     type: layout
     category: heimdall-overlays
@@ -676,8 +676,8 @@ ux.librarycomponent.drawer:
         symbol: Drawer
   metadata:
     created_at: 2026-11-23T16:44:48.924Z
-    updated_at: 2026-11-23T16:44:48.924Z
-    version: 1
+    updated_at: 2026-12-21T16:37:55.914Z
+    version: 2
 ux.librarycomponent.empty-state:
   id: 67d7d3fb-c67f-4825-b752-4dc90c471de5
   path: ux.librarycomponent.empty-state
@@ -1118,7 +1118,7 @@ ux.librarycomponent.icon:
   type: librarycomponent
   layer_id: ux
   name: Icon
-  description: Renders a named outline icon from the Heimdall icon set. Use it for every icon; never paste raw SVG.
+  description: "Renders a named outline icon from the Heimdall icon set. Use it for every icon; never paste raw SVG. Includes the glyphs apps otherwise import from other icon libraries: `externalLink`, `arrowUpRight`, `checkCircle`, `alertCircle`, `crosshair`, `globe`, `network`, `gitMerge`, `cpu`, `mapPin`, `grid`, `pin`, `bookmark`, `wand` (#673)."
   attributes:
     type: display
     category: heimdall-primitives
@@ -1130,8 +1130,8 @@ ux.librarycomponent.icon:
         symbol: Icon
   metadata:
     created_at: 2026-11-23T16:44:48.923Z
-    updated_at: 2026-11-23T16:44:48.923Z
-    version: 1
+    updated_at: 2026-12-21T16:37:55.914Z
+    version: 2
 ux.librarycomponent.inspector-panel:
   id: 47986451-3db5-4eb4-86c4-a047791ff6a4
   path: ux.librarycomponent.inspector-panel
@@ -1557,7 +1557,7 @@ ux.librarycomponent.page-header:
   type: librarycomponent
   layer_id: ux
   name: PageHeader
-  description: "Page title block: `<h1>` title with optional eyebrow row, identifier chip, subtitle, and right-aligned action slot."
+  description: "Page title block: `<h1>` title with optional eyebrow row, identifier chip, subtitle, and right-aligned action slot. The text block keeps at least 240px; on a narrower canvas the actions wrap under it, right-aligned (#678)."
   attributes:
     type: layout
     category: heimdall-page-patterns
@@ -1569,8 +1569,8 @@ ux.librarycomponent.page-header:
         symbol: PageHeader
   metadata:
     created_at: 2026-11-23T16:44:48.924Z
-    updated_at: 2026-11-23T16:44:48.924Z
-    version: 1
+    updated_at: 2026-12-21T16:37:55.914Z
+    version: 2
 ux.librarycomponent.pane-rail:
   id: c24aeb60-0dfb-4896-858c-74b8afc887aa
   path: ux.librarycomponent.pane-rail
@@ -1662,7 +1662,7 @@ ux.librarycomponent.popover:
   type: librarycomponent
   layer_id: ux
   name: Popover
-  description: "Click-to-open non-modal panel anchored to a trigger. Compound component: `Popover` + `Popover.Trigger` + `Popover.Panel`."
+  description: "Click-to-open non-modal panel anchored to a trigger. Compound component: `Popover` + `Popover.Trigger` + `Popover.Panel`. `placement` picks the side; `align` (`start` | `center` | `end`, default `center`) picks which edge of the trigger the panel lines up with, and a start or end panel that would leave the viewport swaps to the other edge (#666)."
   attributes:
     type: layout
     category: heimdall-overlays
@@ -1674,8 +1674,8 @@ ux.librarycomponent.popover:
         symbol: Popover
   metadata:
     created_at: 2026-11-23T16:44:48.924Z
-    updated_at: 2026-11-23T16:44:48.924Z
-    version: 1
+    updated_at: 2026-12-21T16:37:55.914Z
+    version: 2
 ux.librarycomponent.predicate-label-control:
   id: c43e9d5e-b98f-4d50-b50d-1dc14a0b0186
   path: ux.librarycomponent.predicate-label-control
