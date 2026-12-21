@@ -1840,6 +1840,24 @@ testing.testcasesketch.bus-leads-546-draws-a-real-hub-bus-as-packed-non-crossing
     created_at: 2026-12-14T21:23:25.169Z
     updated_at: 2026-12-14T21:23:25.169Z
     version: 1
+testing.testcasesketch.bus-leads-546-keeps-the-trunk-when-a-lead-would-come-within-the-clearance-of-a-node-it-does-not-end-c3a5be3e:
+  id: 0d69827d-f1ff-4d76-9d88-8c542031b0aa
+  path: testing.testcasesketch.bus-leads-546-keeps-the-trunk-when-a-lead-would-come-within-the-clearance-of-a-node-it-does-not-end-c3a5be3e
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: busLeads (#546) > keeps the trunk when a lead would come within the clearance of a node it does not end on (#589)
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: src/utils/__tests__/orthogonalBus.test.ts
+        symbol: busLeads (#546) > keeps the trunk when a lead would come within the clearance of a node it does not end on (#589)
+  metadata:
+    created_at: 2026-12-21T15:38:43.675Z
+    updated_at: 2026-12-21T15:38:43.675Z
+    version: 1
 testing.testcasesketch.camera-helpers-clamp-camera-clamps-pitch-and-zoom-only:
   id: 7138ea49-9bf5-4f92-a415-6c60f64d84fd
   path: testing.testcasesketch.camera-helpers-clamp-camera-clamps-pitch-and-zoom-only
@@ -29509,18 +29527,18 @@ testing.testcasesketch.orthogonal-layout-fans-a-pages-views-to-its-right-in-the-
   spec_node_id: testing.testcasesketch
   type: testcasesketch
   layer_id: testing
-  name: orthogonalLayout > fans a page's views to its right in the same row (ux-navigation shape)
+  name: orthogonalLayout > fans a page's views to its right in the same row in the layered placement (ux-navigation shape)
   attributes:
     status: automated
   source_reference:
     provenance: extracted
     locations:
       - file: src/utils/__tests__/orthogonalLayout.test.ts
-        symbol: orthogonalLayout > fans a page's views to its right in the same row (ux-navigation shape)
+        symbol: orthogonalLayout > fans a page's views to its right in the same row in the layered placement (ux-navigation shape)
   metadata:
     created_at: 2026-11-24T19:01:20.541Z
-    updated_at: 2026-11-24T19:01:20.541Z
-    version: 1
+    updated_at: 2026-12-21T15:41:28.730Z
+    version: 2
 testing.testcasesketch.orthogonal-layout-golden-output-keeps-a-layout-whose-rows-are-longer-than-8-the-insertion-search-a15b5bcb:
   id: 57fcdd68-3888-4ae2-ae3e-a692e4bb5602
   path: testing.testcasesketch.orthogonal-layout-golden-output-keeps-a-layout-whose-rows-are-longer-than-8-the-insertion-search-a15b5bcb
@@ -30598,6 +30616,24 @@ testing.testcasesketch.orthogonal-layout-routes-navigation-routes-last-and-keeps
   metadata:
     created_at: 2026-11-24T19:01:20.542Z
     updated_at: 2026-11-24T19:01:20.542Z
+    version: 1
+testing.testcasesketch.orthogonal-layout-routes-no-edge-within-the-clearance-of-a-node-it-does-not-end-on-on-a-seeded-f886532c:
+  id: 4553ea33-b3cb-40e1-807a-d3e872147461
+  path: testing.testcasesketch.orthogonal-layout-routes-no-edge-within-the-clearance-of-a-node-it-does-not-end-on-on-a-seeded-f886532c
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: orthogonalLayout > routes no edge within the clearance of a node it does not end on, on a seeded random graph (#589)
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: src/utils/__tests__/orthogonalLayout.test.ts
+        symbol: orthogonalLayout > routes no edge within the clearance of a node it does not end on, on a seeded random graph (#589)
+  metadata:
+    created_at: 2026-12-21T15:38:43.675Z
+    updated_at: 2026-12-21T15:38:43.675Z
     version: 1
 testing.testcasesketch.orthogonal-layout-shares-one-trunk-per-parent-with-bus-tree-edges-and-reports-the-groups:
   id: d33bb05e-944d-41a2-82bb-e6cbec9391e6
@@ -31725,6 +31761,24 @@ testing.testcasesketch.polyline-to-routed-edge-anchors-the-label-on-the-longest-
   metadata:
     created_at: 2026-11-24T19:01:20.544Z
     updated_at: 2026-11-24T19:01:20.544Z
+    version: 1
+testing.testcasesketch.polyline-to-routed-edge-makes-no-path-for-a-missing-or-degenerate-route-so-graph-canvas-draws-none-50c75f64:
+  id: fb51fee0-d72e-4afa-933c-3c0ee9dcb33c
+  path: testing.testcasesketch.polyline-to-routed-edge-makes-no-path-for-a-missing-or-degenerate-route-so-graph-canvas-draws-none-50c75f64
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: polylineToRoutedEdge > makes no path for a missing or degenerate route, so GraphCanvas draws none (#570)
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: src/utils/channelRouter.test.ts
+        symbol: polylineToRoutedEdge > makes no path for a missing or degenerate route, so GraphCanvas draws none (#570)
+  metadata:
+    created_at: 2026-12-21T15:38:43.675Z
+    updated_at: 2026-12-21T15:38:43.675Z
     version: 1
 testing.testcasesketch.prune-samples-keeps-the-sample-before-the-window-so-release-velocity-is-unchanged:
   id: 89e909a7-e585-4ad0-982a-6f546cc8fa3f

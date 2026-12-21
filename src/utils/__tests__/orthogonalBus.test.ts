@@ -166,10 +166,12 @@ describe('busLeads (#546)', () => {
   const hubOf = new Map([[0, 0]])
 
   const g = BUS_LEAD_GAP
+  // orthogonalLayout's default clearance.
+  const CLEARANCE = 10
   const bendsOf = (r: Point[]) => Math.max(0, r.length - 2)
 
   it('packs the members side by side, one line width apart, each meeting the hub on its own lane', () => {
-    const out = busLeads(trunk, [0, 0, 0], hubOf, boxes, ends)
+    const out = busLeads(trunk, [0, 0, 0], hubOf, boxes, ends, CLEARANCE)
     // The member that runs straight on stays on the routed line; the others run beside it, on the
     // side they turn off to, and peel off where they leave.
     expect(out[0]).toEqual([P(0, 0), P(200, 0)])
@@ -181,7 +183,7 @@ describe('busLeads (#546)', () => {
 
   it('draws an incoming bus the same way, each lead ending on the hub', () => {
     const rev = trunk.map(r => [...r].reverse())
-    const out = busLeads(rev, [0, 0, 0], hubOf, boxes, ends.map(([a, b]) => [b, a] as [number, number]))
+    const out = busLeads(rev, [0, 0, 0], hubOf, boxes, ends.map(([a, b]) => [b, a] as [number, number]), CLEARANCE)
     expect(out.map(r => r[r.length - 1])).toEqual([P(0, 0), P(0, -g), P(0, g)])
     expect(out[1]).toEqual([P(300, -80), P(100, -80), P(100, -g), P(0, -g)])
   })
@@ -190,7 +192,7 @@ describe('busLeads (#546)', () => {
     // Two more members turn up, at 60 and 140: the earliest to leave runs outermost.
     const more: Point[][] = [...trunk, [P(0, 0), P(60, 0), P(60, -120), P(300, -120)], [P(0, 0), P(140, 0), P(140, -40), P(300, -40)]]
     const bx = [...boxes, { x: 330, y: -120, hw: 30, hh: 10 }, { x: 330, y: -40, hw: 30, hh: 10 }]
-    const out = busLeads(more, [0, 0, 0, 0, 0], hubOf, bx, [...ends, [0, 4], [0, 5]])
+    const out = busLeads(more, [0, 0, 0, 0, 0], hubOf, bx, [...ends, [0, 4], [0, 5]], CLEARANCE)
     expect(out[3][0]).toEqual(P(0, -3 * g))
     expect(out[1][0]).toEqual(P(0, -2 * g))
     expect(out[4][0]).toEqual(P(0, -g))
@@ -203,18 +205,27 @@ describe('busLeads (#546)', () => {
     const short = { x: -50, y: 0, hw: 50, hh: 8 }
     const ups: Point[][] = [[P(0, 0), P(200, 0)], ...[60, 100, 140].map(x => [P(0, 0), P(x, 0), P(x, -80)])]
     const bx = [short, { x: 230, y: 0, hw: 30, hh: 10 }, ...[60, 100, 140].map(x => ({ x, y: -90, hw: 15, hh: 10 }))]
-    const out = busLeads(ups, [0, 0, 0, 0], hubOf, bx, [[0, 1], [0, 2], [0, 3], [0, 4]])
+    const out = busLeads(ups, [0, 0, 0, 0], hubOf, bx, [[0, 1], [0, 2], [0, 3], [0, 4]], CLEARANCE)
     // The earliest to turn off runs outermost.
     expect(out.slice(1).map(r => r[0].y)).toEqual([-3 * BUS_LEAD_MIN_GAP, -2 * BUS_LEAD_MIN_GAP, -BUS_LEAD_MIN_GAP])
   })
 
   it('keeps the trunk when a lead would run along an edge outside the bus', () => {
-    const blocked = busLeads([...trunk, [P(20, g + 1), P(90, g + 1)]], [0, 0, 0, undefined], hubOf, boxes, [...ends, [1, 2]])
+    const blocked = busLeads([...trunk, [P(20, g + 1), P(90, g + 1)]], [0, 0, 0, undefined], hubOf, boxes, [...ends, [1, 2]], CLEARANCE)
     expect(blocked.slice(0, 3)).toEqual(trunk)
   })
 
+  it('keeps the trunk when a lead would come within the clearance of a node it does not end on (#589)', () => {
+    // A node above the trunk, 11.5 px clear of it: the routed line keeps the 10 px clearance, but the
+    // lead turning up would run 3 px (or, packed, 2 px) nearer, inside it.
+    const near = { x: 50, y: -16.5, hw: 20, hh: 5 }
+    expect(busLeads(trunk, [0, 0, 0], hubOf, [...boxes, near], ends, CLEARANCE)).toEqual(trunk)
+    // With no clearance to keep, only the 2 px guard applies and the leads are drawn.
+    expect(busLeads(trunk, [0, 0, 0], hubOf, [...boxes, near], ends, 0)[1][0]).toEqual(P(0, -g))
+  })
+
   it('leaves routes in no hub bus alone', () => {
-    expect(busLeads(trunk, [0, 0, 0], new Map(), boxes, ends)).toEqual(trunk)
+    expect(busLeads(trunk, [0, 0, 0], new Map(), boxes, ends, CLEARANCE)).toEqual(trunk)
   })
 
   it('draws a real hub bus as packed, non-crossing leads that each end on the hub', () => {

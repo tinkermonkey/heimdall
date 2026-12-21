@@ -23,10 +23,12 @@ export interface RoutedEdge {
 
 /**
  * Wraps a precomputed orthogonal polyline (e.g. from utils/orthogonalLayout) in the RoutedEdge
- * shape GraphCanvas renders: SVG path, label midpoint and end angle. Returns null for anything shorter than two points.
+ * shape GraphCanvas renders: SVG path, label midpoint and end angle. Returns null for a route with
+ * nothing to draw: fewer than two points, or no length (every point the same, #570), so GraphCanvas
+ * makes no path for it.
  */
 export function polylineToRoutedEdge(points: readonly Point[]): RoutedEdge | null {
-  if (points.length < 2) return null
+  if (points.length < 2 || points.every(p => p.x === points[0].x && p.y === points[0].y)) return null
   const pts = points.map(p => ({ x: p.x, y: p.y }))
   const d = pointsToPathString(pts)
   // Label anchors: three points on every segment (its midpoint, then 30% and 70% along it),
