@@ -428,7 +428,7 @@ export function FieldShowcase() {
       </ShowcaseSection>
       <ShowcaseSection
         label="Linking"
-        description="Field gives its single element child an id (the label's htmlFor points at it), aria-describedby naming the hint and the error, aria-invalid with an error and aria-required with required. A prop the control sets itself wins; its own aria-describedby is kept ahead of Field's. The hint sits outside the label, so it is not part of the control's name, and the error is a polite live region. A Select gets the id and description only: its trigger is a button, which cannot be aria-invalid or aria-required (set Select's own error and required)."
+        description="Field gives its single element child an id (the label's htmlFor points at it), aria-describedby naming the hint and the error, aria-invalid with an error and aria-required with required. A prop the control sets itself wins; its own aria-describedby is kept ahead of Field's. The hint sits outside the label, so it is not part of the control's name, and the error is a polite live region."
       >
         <DemoGrid cols={2} gap={16}>
           <DemoCard label="Labelled, described, invalid">

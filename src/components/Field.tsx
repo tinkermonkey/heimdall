@@ -1,5 +1,4 @@
 import React from 'react'
-import { Select } from './Select'
 import './Field.css'
 
 export interface FieldProps extends React.HTMLAttributes<HTMLDivElement> {
@@ -42,18 +41,12 @@ export const Field = React.forwardRef<HTMLDivElement, FieldProps>(
       .filter(Boolean)
       .join(' ')
 
-    // A Select's trigger is a button, which cannot be `aria-invalid` or `aria-required` (#690): it gets
-    // the id and description only, and keeps its own `error` and `required` props for the rest.
     const linked = control
       ? React.cloneElement(control, {
           id: controlId,
           'aria-describedby': describedBy || undefined,
-          ...(control.type === Select
-            ? {}
-            : {
-                'aria-invalid': control.props['aria-invalid'] ?? (error ? true : undefined),
-                'aria-required': control.props['aria-required'] ?? (required ? true : undefined),
-              }),
+          'aria-invalid': control.props['aria-invalid'] ?? (error ? true : undefined),
+          'aria-required': control.props['aria-required'] ?? (required ? true : undefined),
         })
       : children
 

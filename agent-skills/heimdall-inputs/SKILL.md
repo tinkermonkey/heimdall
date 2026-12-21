@@ -430,7 +430,6 @@ import { Field } from '@tinkermonkey/heimdall-ui'
 - Field gives its single element child `id`, `aria-describedby` (the hint, then the error), `aria-invalid` (with `error`) and `aria-required` (with `required`). It needs one element as `children`; the control (or a component that passes these props on to it) must take them. `TextInput`, `TextArea`, `NumberInput` and `Select` do.
 - A prop the control sets itself wins (its own `id`, `aria-invalid={false}`), and its own `aria-describedby` is kept ahead of Field's. `htmlFor` and `errorId` override the generated ids.
 - With several children, or a wrapper that hides the control, nothing is linked: pass `htmlFor` and `errorId` and wire `id` and `aria-describedby` on the control yourself.
-- `Select`: the trigger is a button, which cannot carry `aria-invalid` or `aria-required` (#690), so Field gives a `Select` the `id` and `aria-describedby` only. Pass `error` and `required` to the `Select` itself for its own state.
 - `disabled` only dims the text. Set `disabled` on the child input too.
 - `error` on `Field` does not style the child; also pass `error` to the input.
 - `hint` renders without a `label` too, in a row of its own.

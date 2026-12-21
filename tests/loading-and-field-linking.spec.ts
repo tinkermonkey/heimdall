@@ -165,13 +165,15 @@ test.describe('loading states and field linking', () => {
       await expect(number).toHaveAttribute('aria-invalid', 'true')
     })
 
-    test('a Select trigger is labelled and described, and Field adds no aria-invalid to it', async ({ page }) => {
+    test('a Select trigger is labelled, described and invalid', async ({ page }) => {
       const field = page.getByTestId('field-select')
       const trigger = field.locator('.select__trigger')
       const id = await trigger.getAttribute('id')
       expect(id).toBeTruthy()
       await expect(field.locator('label')).toHaveAttribute('for', id!)
       await expect(trigger).toHaveAccessibleDescription('pick one Choose a verdict')
+      await expect(trigger).toHaveAttribute('role', 'combobox')
+      await expect(trigger).toHaveAttribute('aria-invalid', 'true')
     })
 
     test('the error is a polite live region', async ({ page }) => {

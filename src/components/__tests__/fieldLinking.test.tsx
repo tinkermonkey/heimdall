@@ -191,16 +191,17 @@ describe('Field linking', () => {
       expect(attr(trigger, 'button', 'aria-describedby')?.split(' ')).toHaveLength(2)
     })
 
-    it('is not given aria-invalid or aria-required, which a button cannot carry (#690)', () => {
+    it('is given aria-invalid and aria-required, which its combobox trigger can carry (#690)', () => {
       const trigger = tagOf(select(), 'button')
-      expect(trigger).not.toContain('aria-invalid')
-      expect(trigger).not.toContain('aria-required')
+      expect(trigger).toContain('role="combobox"')
+      expect(trigger).toContain('aria-invalid="true"')
+      expect(trigger).toContain('aria-required="true"')
     })
 
-    it('still sets them itself from its own `error` and `required` props', () => {
+    it('still sets them itself from its own `error` and `required` props when Field has neither', () => {
       const trigger = tagOf(
         renderToStaticMarkup(
-          <Field label="Verdict" error="Required">
+          <Field label="Verdict">
             <Select error required>
               <Select.Item value="a">A</Select.Item>
             </Select>
