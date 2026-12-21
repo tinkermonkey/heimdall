@@ -750,7 +750,7 @@ application.applicationfunction.focus-trap:
   type: applicationfunction
   layer_id: application
   name: Focus Trap
-  description: "useFocusTrap(): keeps keyboard focus inside an open modal surface (Modal, Drawer, CommandPalette) and restores it on close."
+  description: "useFocusTrap(): keeps keyboard focus inside an open modal surface (Modal, Drawer, CommandPalette) and restores it on close. `initialFocus` is a boolean, or a CSS selector resolved inside the trapped element for the element that takes focus on open; a missing, disabled or unfocusable match falls back to the first focusable element, and focus return is unchanged (#718)."
   source_reference:
     provenance: extracted
     locations:
@@ -758,8 +758,8 @@ application.applicationfunction.focus-trap:
         symbol: useFocusTrap
   metadata:
     created_at: 2026-11-23T16:44:40.174Z
-    updated_at: 2026-11-23T16:44:40.174Z
-    version: 1
+    updated_at: 2026-12-21T21:03:36.762Z
+    version: 2
 application.applicationfunction.follow-depth-labelling:
   id: f3528192-a1be-406c-a226-4fa8ad6240d0
   path: application.applicationfunction.follow-depth-labelling

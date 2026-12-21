@@ -6172,6 +6172,30 @@
   layer: testing
   targetLayer: application
   category: structural
+- source: testing.testcasesketch.confirm-dialog-opening-focus-718-falls-back-to-the-first-focusable-element-when-a-typed-dialog-24fc6f4f
+  target: ux.librarycomponent.confirm-dialog
+  predicate: tests
+  layer: testing
+  targetLayer: ux
+  category: structural
+- source: testing.testcasesketch.confirm-dialog-opening-focus-718-lets-a-caller-aim-initial-focus-elsewhere
+  target: ux.librarycomponent.confirm-dialog
+  predicate: tests
+  layer: testing
+  targetLayer: ux
+  category: structural
+- source: testing.testcasesketch.confirm-dialog-opening-focus-718-opens-a-dialog-without-confirm-text-as-it-always-did-with-focus-on-42266de7
+  target: ux.librarycomponent.confirm-dialog
+  predicate: tests
+  layer: testing
+  targetLayer: ux
+  category: structural
+- source: testing.testcasesketch.confirm-dialog-opening-focus-718-opens-a-typed-dialog-with-focus-in-the-input
+  target: ux.librarycomponent.confirm-dialog
+  predicate: tests
+  layer: testing
+  targetLayer: ux
+  category: structural
 - source: testing.testcasesketch.confirm-dialog-pending-state-668-an-empty-confirm-text-gates-nothing
   target: ux.librarycomponent.confirm-dialog
   predicate: tests
@@ -8328,6 +8352,12 @@
   category: structural
 - source: testing.testcasesketch.integration-chart-components-status-timeline-segment-rects-use-semantic-status-colors
   target: ux.librarycomponent.status-timeline
+  predicate: tests
+  layer: testing
+  targetLayer: ux
+  category: structural
+- source: testing.testcasesketch.integration-confirm-dialog-states-behaviour-a-typed-dialog-opens-with-focus-in-the-input-and-enter-1cc9ee83
+  target: ux.librarycomponent.confirm-dialog
   predicate: tests
   layer: testing
   targetLayer: ux
@@ -11096,6 +11126,42 @@
   predicate: tests
   layer: testing
   targetLayer: ux
+  category: structural
+- source: testing.testcasesketch.modal-initial-focus-718-falls-back-to-the-first-focusable-element-when-the-match-is-disabled
+  target: application.applicationfunction.focus-trap
+  predicate: tests
+  layer: testing
+  targetLayer: application
+  category: structural
+- source: testing.testcasesketch.modal-initial-focus-718-falls-back-to-the-first-focusable-element-when-the-selector-matches-nothing
+  target: application.applicationfunction.focus-trap
+  predicate: tests
+  layer: testing
+  targetLayer: application
+  category: structural
+- source: testing.testcasesketch.modal-initial-focus-718-focuses-the-element-a-selector-names
+  target: application.applicationfunction.focus-trap
+  predicate: tests
+  layer: testing
+  targetLayer: application
+  category: structural
+- source: testing.testcasesketch.modal-initial-focus-718-focuses-the-element-a-selector-names
+  target: ux.librarycomponent.modal
+  predicate: tests
+  layer: testing
+  targetLayer: ux
+  category: structural
+- source: testing.testcasesketch.modal-initial-focus-718-focuses-the-first-focusable-element-the-close-button-by-default
+  target: ux.librarycomponent.modal
+  predicate: tests
+  layer: testing
+  targetLayer: ux
+  category: structural
+- source: testing.testcasesketch.modal-initial-focus-718-gives-focus-back-to-the-opener-when-the-modal-closes
+  target: application.applicationfunction.focus-trap
+  predicate: tests
+  layer: testing
+  targetLayer: application
   category: structural
 - source: testing.testcasesketch.navigation-routes-pay-the-normal-crossing-cost
   target: application.applicationfunction.orthogonal-channel-edge-routing
@@ -14860,6 +14926,11 @@
   category: structural
 - source: testing.testcoveragemodel.heimdall-ui-test-coverage
   target: testing.testcoveragetarget.map-canvas
+  predicate: composes
+  layer: testing
+  category: structural
+- source: testing.testcoveragemodel.heimdall-ui-test-coverage
+  target: testing.testcoveragetarget.modal-initial-focus
   predicate: composes
   layer: testing
   category: structural
@@ -23917,6 +23988,74 @@
   category: structural
 - source: testing.testcoveragetarget.map-canvas
   target: ux.librarycomponent.select
+  predicate: covers
+  layer: testing
+  targetLayer: ux
+  category: structural
+- source: testing.testcoveragetarget.modal-initial-focus
+  target: testing.testcasesketch.confirm-dialog-opening-focus-718-falls-back-to-the-first-focusable-element-when-a-typed-dialog-24fc6f4f
+  predicate: composes
+  layer: testing
+  category: structural
+- source: testing.testcoveragetarget.modal-initial-focus
+  target: testing.testcasesketch.confirm-dialog-opening-focus-718-lets-a-caller-aim-initial-focus-elsewhere
+  predicate: composes
+  layer: testing
+  category: structural
+- source: testing.testcoveragetarget.modal-initial-focus
+  target: testing.testcasesketch.confirm-dialog-opening-focus-718-opens-a-dialog-without-confirm-text-as-it-always-did-with-focus-on-42266de7
+  predicate: composes
+  layer: testing
+  category: structural
+- source: testing.testcoveragetarget.modal-initial-focus
+  target: testing.testcasesketch.confirm-dialog-opening-focus-718-opens-a-typed-dialog-with-focus-in-the-input
+  predicate: composes
+  layer: testing
+  category: structural
+- source: testing.testcoveragetarget.modal-initial-focus
+  target: testing.testcasesketch.integration-confirm-dialog-states-behaviour-a-typed-dialog-opens-with-focus-in-the-input-and-enter-1cc9ee83
+  predicate: composes
+  layer: testing
+  category: structural
+- source: testing.testcoveragetarget.modal-initial-focus
+  target: testing.testcasesketch.modal-initial-focus-718-falls-back-to-the-first-focusable-element-when-the-match-is-disabled
+  predicate: composes
+  layer: testing
+  category: structural
+- source: testing.testcoveragetarget.modal-initial-focus
+  target: testing.testcasesketch.modal-initial-focus-718-falls-back-to-the-first-focusable-element-when-the-selector-matches-nothing
+  predicate: composes
+  layer: testing
+  category: structural
+- source: testing.testcoveragetarget.modal-initial-focus
+  target: testing.testcasesketch.modal-initial-focus-718-focuses-the-element-a-selector-names
+  predicate: composes
+  layer: testing
+  category: structural
+- source: testing.testcoveragetarget.modal-initial-focus
+  target: testing.testcasesketch.modal-initial-focus-718-focuses-the-first-focusable-element-the-close-button-by-default
+  predicate: composes
+  layer: testing
+  category: structural
+- source: testing.testcoveragetarget.modal-initial-focus
+  target: testing.testcasesketch.modal-initial-focus-718-gives-focus-back-to-the-opener-when-the-modal-closes
+  predicate: composes
+  layer: testing
+  category: structural
+- source: testing.testcoveragetarget.modal-initial-focus
+  target: application.applicationfunction.focus-trap
+  predicate: covers
+  layer: testing
+  targetLayer: application
+  category: structural
+- source: testing.testcoveragetarget.modal-initial-focus
+  target: ux.librarycomponent.confirm-dialog
+  predicate: covers
+  layer: testing
+  targetLayer: ux
+  category: structural
+- source: testing.testcoveragetarget.modal-initial-focus
+  target: ux.librarycomponent.modal
   predicate: covers
   layer: testing
   targetLayer: ux

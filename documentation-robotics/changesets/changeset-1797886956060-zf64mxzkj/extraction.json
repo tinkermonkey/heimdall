@@ -1,0 +1,106 @@
+{
+  "version": 1,
+  "changesetId": "changeset-1797886956060-zf64mxzkj",
+  "changesetName": "extract-ea4f24d..718",
+  "gitHead": "f229fd2cd891e0ff7430956302e60f23c8a5b0c9",
+  "since": "origin/main",
+  "base": "ea4f24dd39e2cd88873ef09d57ebcc21b8d0954b",
+  "layers": null,
+  "writtenAt": "2026-12-21T21:02:51.856Z",
+  "staged": [
+    {
+      "id": "testing.testcasesketch.confirm-dialog-opening-focus-718-falls-back-to-the-first-focusable-element-when-a-typed-dialog-24fc6f4f",
+      "file": "src/components/__tests__/modalInitialFocus.test.tsx",
+      "symbol": "ConfirmDialog opening focus (#718) > falls back to the first focusable element when a typed dialog opens already loading",
+      "name": "ConfirmDialog opening focus (#718) > falls back to the first focusable element when a typed dialog opens already loading",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.confirm-dialog-opening-focus-718-lets-a-caller-aim-initial-focus-elsewhere",
+      "file": "src/components/__tests__/modalInitialFocus.test.tsx",
+      "symbol": "ConfirmDialog opening focus (#718) > lets a caller aim initialFocus elsewhere",
+      "name": "ConfirmDialog opening focus (#718) > lets a caller aim initialFocus elsewhere",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.confirm-dialog-opening-focus-718-opens-a-dialog-without-confirm-text-as-it-always-did-with-focus-on-42266de7",
+      "file": "src/components/__tests__/modalInitialFocus.test.tsx",
+      "symbol": "ConfirmDialog opening focus (#718) > opens a dialog without confirmText as it always did, with focus on the close button",
+      "name": "ConfirmDialog opening focus (#718) > opens a dialog without confirmText as it always did, with focus on the close button",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.confirm-dialog-opening-focus-718-opens-a-typed-dialog-with-focus-in-the-input",
+      "file": "src/components/__tests__/modalInitialFocus.test.tsx",
+      "symbol": "ConfirmDialog opening focus (#718) > opens a typed dialog with focus in the input",
+      "name": "ConfirmDialog opening focus (#718) > opens a typed dialog with focus in the input",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.modal-initial-focus-718-falls-back-to-the-first-focusable-element-when-the-match-is-disabled",
+      "file": "src/components/__tests__/modalInitialFocus.test.tsx",
+      "symbol": "Modal initialFocus (#718) > falls back to the first focusable element when the match is disabled",
+      "name": "Modal initialFocus (#718) > falls back to the first focusable element when the match is disabled",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.modal-initial-focus-718-falls-back-to-the-first-focusable-element-when-the-selector-matches-nothing",
+      "file": "src/components/__tests__/modalInitialFocus.test.tsx",
+      "symbol": "Modal initialFocus (#718) > falls back to the first focusable element when the selector matches nothing",
+      "name": "Modal initialFocus (#718) > falls back to the first focusable element when the selector matches nothing",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.modal-initial-focus-718-focuses-the-element-a-selector-names",
+      "file": "src/components/__tests__/modalInitialFocus.test.tsx",
+      "symbol": "Modal initialFocus (#718) > focuses the element a selector names",
+      "name": "Modal initialFocus (#718) > focuses the element a selector names",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.modal-initial-focus-718-focuses-the-first-focusable-element-the-close-button-by-default",
+      "file": "src/components/__tests__/modalInitialFocus.test.tsx",
+      "symbol": "Modal initialFocus (#718) > focuses the first focusable element, the close button, by default",
+      "name": "Modal initialFocus (#718) > focuses the first focusable element, the close button, by default",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.modal-initial-focus-718-gives-focus-back-to-the-opener-when-the-modal-closes",
+      "file": "src/components/__tests__/modalInitialFocus.test.tsx",
+      "symbol": "Modal initialFocus (#718) > gives focus back to the opener when the modal closes",
+      "name": "Modal initialFocus (#718) > gives focus back to the opener when the modal closes",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.integration-confirm-dialog-states-behaviour-a-typed-dialog-opens-with-focus-in-the-input-and-enter-1cc9ee83",
+      "file": "tests/confirm-dialog-states.spec.ts",
+      "symbol": "integration: ConfirmDialog states > behaviour > a typed dialog opens with focus in the input, and Enter there confirms once the name matches",
+      "name": "integration: ConfirmDialog states > behaviour > a typed dialog opens with focus in the input, and Enter there confirms once the name matches",
+      "origin": {
+        "by": "agent"
+      }
+    }
+  ],
+  "updated": [],
+  "candidateDeletes": [],
+  "suggestedLinks": [],
+  "suggestedDeletes": []
+}
