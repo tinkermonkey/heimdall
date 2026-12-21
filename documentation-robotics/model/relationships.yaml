@@ -3476,6 +3476,11 @@
   predicate: realizes
   layer: motivation
   category: structural
+- source: motivation.requirement.galaxy-canvases-keep-separate-layout-state
+  target: motivation.goal.layout-algorithms-that-scale-to-large-dense-and-pathological-graphs
+  predicate: realizes
+  layer: motivation
+  category: structural
 - source: motivation.requirement.galaxy-keeps-orbits-even-over-round-systems
   target: motivation.goal.readable-layout-for-structurally-complex-graphs
   predicate: realizes
@@ -6337,6 +6342,12 @@
   predicate: tests
   layer: testing
   targetLayer: data-model
+  category: structural
+- source: testing.testcasesketch.galaxy-layout-session-571-the-layout-does-not-depend-on-which-session-it-runs-in-or-what-ran-before
+  target: application.applicationfunction.galaxy-live-simulation-step
+  predicate: tests
+  layer: testing
+  targetLayer: application
   category: structural
 - source: testing.testcasesketch.galaxy-layout-session-571-the-layout-does-not-depend-on-which-session-it-runs-in-or-what-ran-before
   target: application.applicationfunction.galaxy-radial-orbit-layout-algorithm
@@ -12637,6 +12648,11 @@
   layer: testing
   category: structural
 - source: testing.testcoveragemodel.heimdall-graph-layout-test-coverage
+  target: testing.testcoveragetarget.galaxy-layout-session
+  predicate: composes
+  layer: testing
+  category: structural
+- source: testing.testcoveragemodel.heimdall-graph-layout-test-coverage
   target: testing.testcoveragetarget.galaxy-live-drag
   predicate: composes
   layer: testing
@@ -13098,6 +13114,11 @@
   category: structural
 - source: testing.testcoveragemodel.heimdall-ui-test-coverage
   target: testing.testcoveragetarget.galaxy-layout-collapse-and-expand
+  predicate: composes
+  layer: testing
+  category: structural
+- source: testing.testcoveragemodel.heimdall-ui-test-coverage
+  target: testing.testcoveragetarget.galaxy-layout-session
   predicate: composes
   layer: testing
   category: structural
@@ -17114,6 +17135,49 @@
   category: structural
 - source: testing.testcoveragetarget.galaxy-layout-collapse-and-expand
   target: ux.librarycomponent.topology-node
+  predicate: covers
+  layer: testing
+  targetLayer: ux
+  category: structural
+- source: testing.testcoveragetarget.galaxy-layout-session
+  target: testing.testcasesketch.galaxy-layout-session-571-a-call-with-no-session-uses-one-shared-default-so-existing-callers-behave-214315e7
+  predicate: composes
+  layer: testing
+  category: structural
+- source: testing.testcoveragetarget.galaxy-layout-session
+  target: testing.testcasesketch.galaxy-layout-session-571-canvases-that-share-one-session-evict-each-other-as-the-module-wide-cache-4794aafd
+  predicate: composes
+  layer: testing
+  category: structural
+- source: testing.testcoveragetarget.galaxy-layout-session
+  target: testing.testcasesketch.galaxy-layout-session-571-each-canvas-keeps-its-own-cache-while-the-other-lays-out-in-between
+  predicate: composes
+  layer: testing
+  category: structural
+- source: testing.testcoveragetarget.galaxy-layout-session
+  target: testing.testcasesketch.galaxy-layout-session-571-each-canvas-keeps-its-own-settling-state-while-the-other-steps-in-between
+  predicate: composes
+  layer: testing
+  category: structural
+- source: testing.testcoveragetarget.galaxy-layout-session
+  target: testing.testcasesketch.galaxy-layout-session-571-the-layout-does-not-depend-on-which-session-it-runs-in-or-what-ran-before
+  predicate: composes
+  layer: testing
+  category: structural
+- source: testing.testcoveragetarget.galaxy-layout-session
+  target: application.applicationservice.galaxy-layout
+  predicate: covers
+  layer: testing
+  targetLayer: application
+  category: structural
+- source: testing.testcoveragetarget.galaxy-layout-session
+  target: application.applicationservice.live-galaxy-simulation-service
+  predicate: covers
+  layer: testing
+  targetLayer: application
+  category: structural
+- source: testing.testcoveragetarget.galaxy-layout-session
+  target: ux.librarycomponent.graph-canvas-ux
   predicate: covers
   layer: testing
   targetLayer: ux
