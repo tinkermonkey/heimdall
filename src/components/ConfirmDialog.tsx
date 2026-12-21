@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react'
+import React, { useEffect, useRef, useState } from 'react'
 import { Modal } from './Modal'
 import { Button } from './Button'
 import { Field } from './Field'
@@ -66,6 +66,17 @@ export const ConfirmDialog = React.forwardRef<HTMLDivElement, ConfirmDialogProps
       if (!shown) setTyped('')
     }, [shown])
 
+    // Pressing Enter in the input starts the action, and `loading` then disables the input the focus was in.
+    // A browser drops focus to the page behind the dialog when that happens, so it is handed to Confirm
+    // (which stays focusable while loading) and Tab keeps cycling inside the dialog.
+    const inputRef = useRef<HTMLInputElement>(null)
+    const confirmRef = useRef<HTMLButtonElement | HTMLAnchorElement>(null)
+    useEffect(() => {
+      if (!loading) return
+      const active = document.activeElement
+      if (!active || active === document.body || active === inputRef.current) confirmRef.current?.focus()
+    }, [loading])
+
     const gated = !!confirmText
     const confirmBlocked = confirmDisabled || (gated && typed !== confirmText)
 
@@ -91,6 +102,7 @@ export const ConfirmDialog = React.forwardRef<HTMLDivElement, ConfirmDialogProps
             }
           >
             <TextInput
+              ref={inputRef}
               mono
               value={typed}
               disabled={loading}
@@ -110,7 +122,7 @@ export const ConfirmDialog = React.forwardRef<HTMLDivElement, ConfirmDialogProps
             {cancelLabel}
           </Button>
           {/* While loading, Confirm is `loading` (aria-disabled, still focusable) rather than `disabled`, so focus stays on it. */}
-          <Button variant={variant} size="sm" onClick={onConfirm} loading={loading} disabled={!loading && confirmBlocked}>
+          <Button ref={confirmRef} variant={variant} size="sm" onClick={onConfirm} loading={loading} disabled={!loading && confirmBlocked}>
             {confirmLabel}
           </Button>
         </div>

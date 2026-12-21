@@ -52,6 +52,14 @@ describe('ConfirmDialog pending state (#668)', () => {
     expect(onClose).not.toHaveBeenCalled()
   })
 
+  it('hands focus to Confirm when loading disables the input that held it', () => {
+    const view = mount(dialog({ confirmText: 'cls_organism' }))
+    input()!.focus()
+    expect(document.activeElement).toBe(input())
+    view.render(dialog({ confirmText: 'cls_organism', loading: true }))
+    expect(document.activeElement).toBe(buttons().confirm)
+  })
+
   it('closes again, with the spinner gone, once loading clears', () => {
     const onClose = vi.fn()
     const view = mount(dialog({ loading: true, onClose }))
