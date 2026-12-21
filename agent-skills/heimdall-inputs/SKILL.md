@@ -155,11 +155,11 @@ Single mode is the default. `value` / `defaultValue` / `onChange` apply only to 
 | `placeholder` | `string` | `'Select…'` | Trigger text when nothing is selected |
 | `error` | `boolean` | `false` | Rose border; sets `aria-invalid` on the trigger |
 | `disabled` | `boolean` | `false` | Disable the trigger; panel cannot open |
-| `id` | `string` | — | id on the trigger button (pair with `Field htmlFor`) |
+| `id` | `string` | — | id on the trigger (pair with `Field htmlFor`, which names it) |
 | `name` | `string` | — | Emits hidden inputs for native form submission |
 | `className` | `string` | `''` | Extra class on the root `<div>` |
-| `ariaLabel` | `string` | — | `aria-label` on the trigger button (or pass `aria-label`) |
-| `aria-describedby` | `string` | — | Set on the trigger, like `aria-labelledby`, `aria-errormessage` and the rest of `aria-*`. `aria-haspopup`, `aria-expanded` and `aria-controls` stay Select's own |
+| `ariaLabel` | `string` | — | `aria-label` on the trigger (or pass `aria-label`) |
+| `aria-describedby` | `string` | — | Set on the trigger, like `aria-labelledby`, `aria-errormessage` and the rest of `aria-*`. `role`, `aria-haspopup`, `aria-expanded` and `aria-controls` stay Select's own |
 | `required` | `boolean` | `false` | Sets `aria-required` on the trigger (no native validation) |
 | `onBlur` | `(event: FocusEvent) => void` | — | Focus leaving the Select (trigger and open panel); moving between trigger and panel does not call it |
 | `onFocus` | `(event: FocusEvent) => void` | — | Focus entering the trigger from outside the Select |
@@ -167,8 +167,13 @@ Single mode is the default. `value` / `defaultValue` / `onChange` apply only to 
 | `data-testid` | `string` | — | Test id on the root `<div>`; the trigger gets `<id>-trigger`, the panel `<id>-panel`, each item `<id>-item-<value>` |
 | `placement` | `DropdownPlacement` | `'bottom-start'` | Panel side and edge alignment |
 | `portal` | `boolean` | `true` | Render the panel in a portal on `document.body` (`position: fixed`); `false` renders it in place |
+| `open` | `boolean` | — | Controlled open state: the caller decides whether the panel is open (a shortcut or a long-press can open it). A disabled Select stays closed |
+| `defaultOpen` | `boolean` | `false` | Starting state when `open` is not given |
+| `onOpenChange` | `(open: boolean) => void` | — | Called with the next state when the trigger, Escape, an outside click or a single-mode pick asks to open or close the panel, once per change; controlled, the panel waits for the new `open`. Not called for a change the caller made through `open` |
 
 `DropdownPlacement` is `'bottom-start' | 'bottom-end' | 'top-start' | 'top-end'`: `top`/`bottom` is the side the panel opens to, `start`/`end` is the trigger edge it aligns with.
+
+The trigger is a `<button role="combobox">` (the WAI-ARIA select-only combobox pattern) with `aria-haspopup="listbox"`, `aria-expanded` and `aria-controls` pointing at the listbox, which is what makes `aria-required`, `aria-invalid` and `aria-errormessage` valid on it. A combobox takes its name from `aria-label`, `aria-labelledby` or a `<label>` (`Field`'s `htmlFor` does it), never from the value it shows: always give a Select one. Find it with `getByRole('combobox')`, not `getByRole('button')`; `.select__trigger` and `<id>-trigger` are unchanged.
 
 ### Usage
 
@@ -202,6 +207,16 @@ Single mode is the default. `value` / `defaultValue` / `onChange` apply only to 
     <Select.Item value="archive" icon="hardDrive" disabled>Archive</Select.Item>
   </Select>
 </Field>
+```
+
+```tsx
+// Opened from outside: a keyboard shortcut, not just the trigger
+const [open, setOpen] = useState(false)
+useHotkey('g', () => setOpen(true))
+<Select open={open} onOpenChange={setOpen} placeholder="Go to…" onChange={navigate}>
+  <Select.Item value="graph">Graph</Select.Item>
+  <Select.Item value="logs">Logs</Select.Item>
+</Select>
 ```
 
 ```tsx
@@ -457,6 +472,9 @@ import type { DropdownPlacement } from '@tinkermonkey/heimdall-ui'
 | `searchPlaceholder` | `string` | `'Search...'` | Placeholder of the search input |
 | `searchAriaLabel` | `string` | `'Search options'` | Accessible name of the search input |
 | `emptyMessage` | `string` | `'No options match.'` | Shown in the panel when no option matches |
+| `open` | `boolean` | — | Controlled open state: the caller decides whether the panel is open |
+| `defaultOpen` | `boolean` | `false` | Starting state when `open` is not given |
+| `onOpenChange` | `(open: boolean) => void` | — | Called with the next state when the trigger, Escape, an outside click or a radio pick asks to open or close the panel, once per change; controlled, the panel waits for the new `open` |
 | `children` | `ReactNode` | required | `FilterDropdown.Trigger` and `FilterDropdown.Panel` |
 
 ### Usage

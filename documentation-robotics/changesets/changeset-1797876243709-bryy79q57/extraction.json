@@ -1,0 +1,43 @@
+{
+  "version": 1,
+  "changesetId": "changeset-1797876243709-bryy79q57",
+  "changesetName": "as-built-controlled-open-menus",
+  "gitHead": "43d51d1e2327ca1e38e43a610f7b371a9e62e254",
+  "since": "origin/main",
+  "base": "88303b431cd905733f99cb7d1082b73b2442e949",
+  "layers": null,
+  "writtenAt": "2026-12-21T18:04:04.976Z",
+  "staged": [
+    {
+      "id": "testing.testcoveragetarget.controlled-open-unit-tests",
+      "file": "src/components/__tests__/controlledOpen.test.tsx",
+      "symbol": "$name open state",
+      "name": "Controlled Open Unit Tests",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcoveragetarget.controlled-open-states",
+      "file": "tests/controlled-open.spec.ts",
+      "symbol": "controlled open",
+      "name": "Controlled Open States",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "application.applicationfunction.controllable-open-state",
+      "file": "src/hooks/useControllableOpen.ts",
+      "symbol": "useControllableOpen",
+      "name": "Controllable Open State",
+      "origin": {
+        "by": "agent"
+      }
+    }
+  ],
+  "updated": [],
+  "candidateDeletes": [],
+  "suggestedLinks": [],
+  "suggestedDeletes": []
+}

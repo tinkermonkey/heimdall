@@ -12,6 +12,7 @@ import './FilterDropdown.css'
 import { Icon } from './Icon'
 import { useDropdownMenu } from '../hooks/useDropdownMenu'
 import { useDropdownPortal, type UseDropdownPortalReturn } from '../hooks/useDropdownPortal'
+import { useControllableOpen } from '../hooks/useControllableOpen'
 import type { DropdownPlacement } from './dropdownPlacement'
 import { matchesQuery, useIsomorphicLayoutEffect } from './filterDropdownSearch'
 
@@ -68,6 +69,14 @@ export interface FilterDropdownProps {
   searchAriaLabel?: string
   /** Shown in the panel when no option matches the query. */
   emptyMessage?: string
+  /** Controlled open state. With it the caller owns whether the panel is open: the dropdown follows
+   *  `open` and asks to change through `onOpenChange`. */
+  open?: boolean
+  /** Starting state when `open` is not given. Default `false`. */
+  defaultOpen?: boolean
+  /** Called with `true` or `false` when the trigger, Escape, an outside click or a radio pick asks to
+   *  open or close the panel (also when `open` is controlled, where the panel waits for the new `open`). */
+  onOpenChange?: (open: boolean) => void
 }
 
 const FilterDropdownComponent = React.forwardRef<HTMLDivElement, FilterDropdownProps>(
@@ -85,10 +94,13 @@ const FilterDropdownComponent = React.forwardRef<HTMLDivElement, FilterDropdownP
       searchPlaceholder = 'Search...',
       searchAriaLabel = 'Search options',
       emptyMessage = 'No options match.',
+      open,
+      defaultOpen,
+      onOpenChange,
     },
     ref
   ) => {
-    const [isOpen, setIsOpen] = useState(false)
+    const [isOpen, setOpen] = useControllableOpen({ open, defaultOpen, onOpenChange })
     const [query, setQuery] = useState('')
     const labelId = useId()
     const isControlled = value !== undefined
@@ -98,7 +110,7 @@ const FilterDropdownComponent = React.forwardRef<HTMLDivElement, FilterDropdownP
     const panelRef = useRef<HTMLDivElement>(null)
     const rootRef = useRef<HTMLDivElement>(null)
 
-    const handleClose = useCallback(() => setIsOpen(false), [])
+    const handleClose = useCallback(() => setOpen(false), [setOpen])
 
     // A search starts fresh each time the panel opens.
     useEffect(() => {
@@ -114,9 +126,7 @@ const FilterDropdownComponent = React.forwardRef<HTMLDivElement, FilterDropdownP
 
     const floating = useDropdownPortal({ anchorRef: rootRef, panelRef, isOpen, placement, portal })
 
-    const handleOpenChange = useCallback((open: boolean) => {
-      setIsOpen(open)
-    }, [])
+    const handleOpenChange = setOpen
 
     const handleValueChange = useCallback(
       (itemValue: string, selected: boolean) => {
@@ -132,9 +142,9 @@ const FilterDropdownComponent = React.forwardRef<HTMLDivElement, FilterDropdownP
         if (!isControlled) setInternalValues(nextValues)
         onChange?.(Array.from(nextValues))
 
-        if (mode === 'radio' && selected) setIsOpen(false)
+        if (mode === 'radio' && selected) setOpen(false)
       },
-      [selectedValues, mode, onChange, isControlled]
+      [selectedValues, mode, onChange, isControlled, setOpen]
     )
 
     const contextValue: FilterDropdownContextValue = {

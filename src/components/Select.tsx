@@ -12,6 +12,7 @@ import './Select.css'
 import { Icon, type IconName } from './Icon'
 import { useDropdownMenu } from '../hooks/useDropdownMenu'
 import { useDropdownPortal } from '../hooks/useDropdownPortal'
+import { useControllableOpen } from '../hooks/useControllableOpen'
 import type { DropdownPlacement } from './dropdownPlacement'
 
 type Mode = 'single' | 'multi'
@@ -90,6 +91,14 @@ type SelectBaseProps = SelectAriaProps & {
    *  scrolling / overflow-hidden ancestors can't clip it. The panel flips when
    *  there's no room. Default `true`; `false` renders it in place. */
   portal?: boolean
+  /** Controlled open state. With it the caller owns whether the panel is open: the Select follows
+   *  `open` and asks to change through `onOpenChange`. A disabled Select stays closed. */
+  open?: boolean
+  /** Starting state when `open` is not given. Default `false`. */
+  defaultOpen?: boolean
+  /** Called with `true` or `false` when the trigger, Escape, an outside click or a pick asks to open
+   *  or close the panel (also when `open` is controlled, where the panel waits for the new `open`). */
+  onOpenChange?: (open: boolean) => void
 }
 
 export type SelectProps = (SelectSingleProps | SelectMultiProps) & SelectBaseProps
@@ -110,6 +119,9 @@ const SelectComponent = React.forwardRef<HTMLButtonElement, SelectProps>(
       children,
       placement = 'bottom-start',
       portal = true,
+      open,
+      defaultOpen,
+      onOpenChange,
     } = props
     const dataTestId = props['data-testid']
     // The caller's aria-* go on the trigger; the ones Select sets itself are applied after them.
@@ -160,7 +172,9 @@ const SelectComponent = React.forwardRef<HTMLButtonElement, SelectProps>(
       return isControlledMulti ? new Set(props.values ?? []) : internalMulti
     }, [mode, isControlledSingle, isControlledMulti, props.value, props.values, internalSingle, internalMulti, hasEmptyItem])
 
-    const [isOpen, setIsOpen] = useState(false)
+    const [openState, setOpen] = useControllableOpen({ open, defaultOpen, onOpenChange })
+    // A disabled Select never shows its panel.
+    const isOpen = openState && !disabled
     const triggerRef = useRef<HTMLButtonElement>(null)
     const panelRef = useRef<HTMLDivElement>(null)
     const rootRef = useRef<HTMLDivElement>(null)
@@ -168,14 +182,14 @@ const SelectComponent = React.forwardRef<HTMLButtonElement, SelectProps>(
     const panelId = React.useId()
 
     const handleOpenChange = useCallback(
-      (open: boolean) => {
+      (next: boolean) => {
         if (disabled) return
-        setIsOpen(open)
+        setOpen(next)
       },
-      [disabled]
+      [disabled, setOpen]
     )
 
-    const handleClose = useCallback(() => setIsOpen(false), [])
+    const handleClose = useCallback(() => setOpen(false), [setOpen])
 
     const { focusedValue, setFocusedValue } = useDropdownMenu({
       triggerRef,
@@ -199,7 +213,7 @@ const SelectComponent = React.forwardRef<HTMLButtonElement, SelectProps>(
         if (mode === 'single') {
           if (!isControlledSingle) setInternalSingle(value)
           props.onChange?.(value)
-          setIsOpen(false)
+          setOpen(false)
         } else {
           const next = new Set(selectedValues)
           if (next.has(value)) next.delete(value)
@@ -208,7 +222,7 @@ const SelectComponent = React.forwardRef<HTMLButtonElement, SelectProps>(
           props.onValuesChange?.(Array.from(next))
         }
       },
-      [mode, isControlledSingle, isControlledMulti, selectedValues, props]
+      [mode, isControlledSingle, isControlledMulti, selectedValues, props, setOpen]
     )
 
     const ctx: SelectContextValue = {
@@ -284,6 +298,9 @@ const SelectComponent = React.forwardRef<HTMLButtonElement, SelectProps>(
             className="select__trigger"
             data-testid={dataTestId ? `${dataTestId}-trigger` : undefined}
             {...ariaProps}
+            // The select-only combobox pattern: a button that is a combobox for a listbox, which is
+            // also what makes aria-required, aria-invalid and aria-errormessage valid on it.
+            role="combobox"
             aria-haspopup="listbox"
             aria-expanded={isOpen}
             aria-controls={panelId}

@@ -1,0 +1,14 @@
+id: changeset-1797876243709-bryy79q57
+name: as-built-controlled-open-menus
+description: "As-built record of the #611/#692/#690 build (controlled open on RowMenu, Select, FilterDropdown; arrow keys follow the focused row; Select trigger is a combobox), verifying plan controlled-open-menus-611-692. Never landed."
+created: 2026-12-21T18:04:03.762Z
+modified: 2026-12-21T18:13:07.168Z
+status: recorded
+baseSnapshot: v2:sha256:74f04c227cb5ea53de2e58eb414cd245b0854e04afa34d9b9e39d87551d82b77
+origin:
+  kind: extract
+purpose: verification
+verifies: changeset-1797874430247-ymyq4q899
+scope:
+  since: origin/main
+  codeCommit: 43d51d1e2327ca1e38e43a610f7b371a9e62e254
