@@ -1,0 +1,367 @@
+{
+  "version": 1,
+  "changesetId": "changeset-1797870412563-geyeezz20",
+  "changesetName": "extract-0fe7987..9f7cd0f",
+  "gitHead": "9f7cd0fd07b83cb4e60d7f077e84089f2bb29dec",
+  "since": "0fe7987f4b5595b104688383b74adf9f61230089",
+  "base": "0fe7987f4b5595b104688383b74adf9f61230089",
+  "layers": null,
+  "writtenAt": "2026-12-21T16:27:57.969Z",
+  "staged": [
+    {
+      "id": "testing.testcasesketch.checkbox-checked-and-on-change-are-the-native-ones-the-change-event-is-passed-on",
+      "file": "src/components/__tests__/Checkbox.test.tsx",
+      "symbol": "Checkbox > checked and onChange are the native ones: the change event is passed on",
+      "name": "Checkbox > checked and onChange are the native ones: the change event is passed on",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.checkbox-class-name-goes-on-the-label-the-ref-name-and-value-go-on-the-input",
+      "file": "src/components/__tests__/Checkbox.test.tsx",
+      "symbol": "Checkbox > className goes on the label; the ref, name and value go on the input",
+      "name": "Checkbox > className goes on the label; the ref, name and value go on the input",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.checkbox-default-checked-leaves-the-state-to-the-browser",
+      "file": "src/components/__tests__/Checkbox.test.tsx",
+      "symbol": "Checkbox > defaultChecked leaves the state to the browser",
+      "name": "Checkbox > defaultChecked leaves the state to the browser",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.checkbox-disabled-disables-the-box-and-marks-the-label",
+      "file": "src/components/__tests__/Checkbox.test.tsx",
+      "symbol": "Checkbox > disabled disables the box and marks the label",
+      "name": "Checkbox > disabled disables the box and marks the label",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.checkbox-draws-a-native-checkbox-inside-a-label-that-holds-the-label-text",
+      "file": "src/components/__tests__/Checkbox.test.tsx",
+      "symbol": "Checkbox > draws a native checkbox inside a label that holds the label text",
+      "name": "Checkbox > draws a native checkbox inside a label that holds the label text",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.checkbox-indeterminate-shows-the-dash-aria-checked-mixed-and-the-dom-flag",
+      "file": "src/components/__tests__/Checkbox.test.tsx",
+      "symbol": "Checkbox > indeterminate shows the dash: aria-checked mixed and the DOM flag",
+      "name": "Checkbox > indeterminate shows the dash: aria-checked mixed and the DOM flag",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.empty-state-compact-is-a-class-and-the-icon-is-drawn-smaller",
+      "file": "src/components/__tests__/EmptyState.test.tsx",
+      "symbol": "EmptyState > compact is a class, and the icon is drawn smaller",
+      "name": "EmptyState > compact is a class, and the icon is drawn smaller",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.empty-state-draws-only-the-parts-it-is-given",
+      "file": "src/components/__tests__/EmptyState.test.tsx",
+      "symbol": "EmptyState > draws only the parts it is given",
+      "name": "EmptyState > draws only the parts it is given",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.empty-state-draws-the-title-description-and-action-in-that-order-with-role-status",
+      "file": "src/components/__tests__/EmptyState.test.tsx",
+      "symbol": "EmptyState > draws the title, description and action in that order, with role status",
+      "name": "EmptyState > draws the title, description and action in that order, with role status",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.empty-state-icon-is-a-name-or-an-element-hidden-from-assistive-technology",
+      "file": "src/components/__tests__/EmptyState.test.tsx",
+      "symbol": "EmptyState > icon is a name or an element, hidden from assistive technology",
+      "name": "EmptyState > icon is a name or an element, hidden from assistive technology",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.empty-state-role-class-names-and-other-props-reach-the-root",
+      "file": "src/components/__tests__/EmptyState.test.tsx",
+      "symbol": "EmptyState > role, class names and other props reach the root",
+      "name": "EmptyState > role, class names and other props reach the root",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.progress-bar-a-determinate-bar-reports-its-clamped-value",
+      "file": "src/components/__tests__/ProgressBar.test.tsx",
+      "symbol": "ProgressBar > a determinate bar reports its clamped value",
+      "name": "ProgressBar > a determinate bar reports its clamped value",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.progress-bar-an-indeterminate-bar-has-no-value-attributes-is-busy-and-is-named-by-its-label",
+      "file": "src/components/__tests__/ProgressBar.test.tsx",
+      "symbol": "ProgressBar > an indeterminate bar has no value attributes, is busy and is named by its label",
+      "name": "ProgressBar > an indeterminate bar has no value attributes, is busy and is named by its label",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.progress-bar-every-colour-and-the-height-label-and-class-names-carry-over-to-the-indeterminate-bar",
+      "file": "src/components/__tests__/ProgressBar.test.tsx",
+      "symbol": "ProgressBar > every colour and the height, label and class names carry over to the indeterminate bar",
+      "name": "ProgressBar > every colour and the height, label and class names carry over to the indeterminate bar",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.progress-bar-percent-is-required-unless-indeterminate-and-not-allowed-with-it",
+      "file": "src/components/__tests__/ProgressBar.test.tsx",
+      "symbol": "ProgressBar > percent is required unless indeterminate, and not allowed with it",
+      "name": "ProgressBar > percent is required unless indeterminate, and not allowed with it",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.progress-bar-the-stylesheet-slides-the-fill-and-holds-it-still-under-prefers-reduced-motion",
+      "file": "src/components/__tests__/ProgressBar.test.tsx",
+      "symbol": "ProgressBar > the stylesheet slides the fill and holds it still under prefers-reduced-motion",
+      "name": "ProgressBar > the stylesheet slides the fill and holds it still under prefers-reduced-motion",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.toast-action-draws-no-action-button-without-one",
+      "file": "src/components/__tests__/Toast.test.tsx",
+      "symbol": "Toast action > draws no action button without one",
+      "name": "Toast action > draws no action button without one",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.toast-action-draws-one-text-button-under-the-message-and-calls-its-on-click-without-closing",
+      "file": "src/components/__tests__/Toast.test.tsx",
+      "symbol": "Toast action > draws one text button under the message and calls its onClick without closing",
+      "name": "Toast action > draws one text button under the message and calls its onClick without closing",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.toast-auto-dismiss-a-new-on-close-each-render-does-not-restart-the-timer",
+      "file": "src/components/__tests__/Toast.test.tsx",
+      "symbol": "Toast auto-dismiss > a new onClose each render does not restart the timer",
+      "name": "Toast auto-dismiss > a new onClose each render does not restart the timer",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.toast-auto-dismiss-closes-after-the-duration-and-never-with-duration-0",
+      "file": "src/components/__tests__/Toast.test.tsx",
+      "symbol": "Toast auto-dismiss > closes after the duration, and never with duration 0",
+      "name": "Toast auto-dismiss > closes after the duration, and never with duration 0",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.toast-auto-dismiss-opening-again-starts-a-full-duration-even-after-a-pause",
+      "file": "src/components/__tests__/Toast.test.tsx",
+      "symbol": "Toast auto-dismiss > opening again starts a full duration, even after a pause",
+      "name": "Toast auto-dismiss > opening again starts a full duration, even after a pause",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.toast-auto-dismiss-pause-on-interaction-false-keeps-the-timer-running",
+      "file": "src/components/__tests__/Toast.test.tsx",
+      "symbol": "Toast auto-dismiss > pauseOnInteraction={false} keeps the timer running",
+      "name": "Toast auto-dismiss > pauseOnInteraction={false} keeps the timer running",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.toast-auto-dismiss-pauses-while-focus-is-inside-and-resumes-when-it-leaves-the-toast",
+      "file": "src/components/__tests__/Toast.test.tsx",
+      "symbol": "Toast auto-dismiss > pauses while focus is inside, and resumes when it leaves the toast",
+      "name": "Toast auto-dismiss > pauses while focus is inside, and resumes when it leaves the toast",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.toast-auto-dismiss-pauses-while-hovered-and-resumes-with-the-time-that-was-left",
+      "file": "src/components/__tests__/Toast.test.tsx",
+      "symbol": "Toast auto-dismiss > pauses while hovered and resumes with the time that was left",
+      "name": "Toast auto-dismiss > pauses while hovered and resumes with the time that was left",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.toast-auto-dismiss-stays-paused-while-either-the-pointer-or-focus-is-in-it",
+      "file": "src/components/__tests__/Toast.test.tsx",
+      "symbol": "Toast auto-dismiss > stays paused while either the pointer or focus is in it",
+      "name": "Toast auto-dismiss > stays paused while either the pointer or focus is in it",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.toast-auto-dismiss-still-calls-the-handlers-the-caller-passed",
+      "file": "src/components/__tests__/Toast.test.tsx",
+      "symbol": "Toast auto-dismiss > still calls the handlers the caller passed",
+      "name": "Toast auto-dismiss > still calls the handlers the caller passed",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.feedback-states-checkbox-toast-action-indeterminate-progress-bar-empty-state-checkbox-a-click-on-3fb34762",
+      "file": "tests/feedback-states.spec.ts",
+      "symbol": "Feedback states: Checkbox, Toast action, indeterminate ProgressBar, EmptyState > Checkbox: a click on the label toggles it, and indeterminate follows the selection",
+      "name": "Feedback states: Checkbox, Toast action, indeterminate ProgressBar, EmptyState > Checkbox: a click on the label toggles it, and indeterminate follows the selection",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.feedback-states-checkbox-toast-action-indeterminate-progress-bar-empty-state-checkbox-keyboard-c60b3fe7",
+      "file": "tests/feedback-states.spec.ts",
+      "symbol": "Feedback states: Checkbox, Toast action, indeterminate ProgressBar, EmptyState > Checkbox: keyboard focus draws the focus ring",
+      "name": "Feedback states: Checkbox, Toast action, indeterminate ProgressBar, EmptyState > Checkbox: keyboard focus draws the focus ring",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.feedback-states-checkbox-toast-action-indeterminate-progress-bar-empty-state-checkbox-states-match-7c60ca8a",
+      "file": "tests/feedback-states.spec.ts",
+      "symbol": "Feedback states: Checkbox, Toast action, indeterminate ProgressBar, EmptyState > Checkbox: states match the snapshot in both canvases",
+      "name": "Feedback states: Checkbox, Toast action, indeterminate ProgressBar, EmptyState > Checkbox: states match the snapshot in both canvases",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.feedback-states-checkbox-toast-action-indeterminate-progress-bar-empty-state-empty-state-centred-in-27f9917b",
+      "file": "tests/feedback-states.spec.ts",
+      "symbol": "Feedback states: Checkbox, Toast action, indeterminate ProgressBar, EmptyState > EmptyState: centred in its box, with role status",
+      "name": "Feedback states: Checkbox, Toast action, indeterminate ProgressBar, EmptyState > EmptyState: centred in its box, with role status",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.feedback-states-checkbox-toast-action-indeterminate-progress-bar-empty-state-empty-state-page-panel-63962b4e",
+      "file": "tests/feedback-states.spec.ts",
+      "symbol": "Feedback states: Checkbox, Toast action, indeterminate ProgressBar, EmptyState > EmptyState: page, panel, table cell and title-only match the snapshot in both canvases",
+      "name": "Feedback states: Checkbox, Toast action, indeterminate ProgressBar, EmptyState > EmptyState: page, panel, table cell and title-only match the snapshot in both canvases",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.feedback-states-checkbox-toast-action-indeterminate-progress-bar-empty-state-progress-bar-an-3b26087b",
+      "file": "tests/feedback-states.spec.ts",
+      "symbol": "Feedback states: Checkbox, Toast action, indeterminate ProgressBar, EmptyState > ProgressBar: an indeterminate bar slides and carries no value attributes",
+      "name": "Feedback states: Checkbox, Toast action, indeterminate ProgressBar, EmptyState > ProgressBar: an indeterminate bar slides and carries no value attributes",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.feedback-states-checkbox-toast-action-indeterminate-progress-bar-empty-state-progress-bar-55d73db3",
+      "file": "tests/feedback-states.spec.ts",
+      "symbol": "Feedback states: Checkbox, Toast action, indeterminate ProgressBar, EmptyState > ProgressBar: indeterminate bars match the snapshot in both canvases",
+      "name": "Feedback states: Checkbox, Toast action, indeterminate ProgressBar, EmptyState > ProgressBar: indeterminate bars match the snapshot in both canvases",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.feedback-states-checkbox-toast-action-indeterminate-progress-bar-empty-state-progress-bar-under-23049eb8",
+      "file": "tests/feedback-states.spec.ts",
+      "symbol": "Feedback states: Checkbox, Toast action, indeterminate ProgressBar, EmptyState > ProgressBar: under reduced motion the indeterminate bar is still",
+      "name": "Feedback states: Checkbox, Toast action, indeterminate ProgressBar, EmptyState > ProgressBar: under reduced motion the indeterminate bar is still",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.feedback-states-checkbox-toast-action-indeterminate-progress-bar-empty-state-toast-an-action-b6f07f30",
+      "file": "tests/feedback-states.spec.ts",
+      "symbol": "Feedback states: Checkbox, Toast action, indeterminate ProgressBar, EmptyState > Toast: an action matches the snapshot in both canvases",
+      "name": "Feedback states: Checkbox, Toast action, indeterminate ProgressBar, EmptyState > Toast: an action matches the snapshot in both canvases",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.feedback-states-checkbox-toast-action-indeterminate-progress-bar-empty-state-toast-hover-or-focus-ae36432e",
+      "file": "tests/feedback-states.spec.ts",
+      "symbol": "Feedback states: Checkbox, Toast action, indeterminate ProgressBar, EmptyState > Toast: hover or focus keeps it open past its duration, and it closes after",
+      "name": "Feedback states: Checkbox, Toast action, indeterminate ProgressBar, EmptyState > Toast: hover or focus keeps it open past its duration, and it closes after",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.feedback-states-checkbox-toast-action-indeterminate-progress-bar-empty-state-toast-the-action-runs-c3a93940",
+      "file": "tests/feedback-states.spec.ts",
+      "symbol": "Feedback states: Checkbox, Toast action, indeterminate ProgressBar, EmptyState > Toast: the action runs its handler and leaves the toast open",
+      "name": "Feedback states: Checkbox, Toast action, indeterminate ProgressBar, EmptyState > Toast: the action runs its handler and leaves the toast open",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "ux.librarycomponent.checkbox",
+      "file": "src/components/Checkbox.tsx",
+      "symbol": "Checkbox",
+      "name": "Checkbox",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "ux.librarycomponent.empty-state",
+      "file": "src/components/EmptyState.tsx",
+      "symbol": "EmptyState",
+      "name": "EmptyState",
+      "origin": {
+        "by": "agent"
+      }
+    }
+  ],
+  "updated": [],
+  "candidateDeletes": [],
+  "suggestedLinks": [],
+  "suggestedDeletes": []
+}

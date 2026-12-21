@@ -1,0 +1,17 @@
+id: changeset-1797871032794-6a4xafqgf
+name: close-model-gaps-reviewing-pr-686
+description: |-
+  Close model gaps found reviewing PR #686.
+
+  **In scope:**
+  - `ux.librarycomponent.empty-state`: the description says `role="status"` is the default, a caller can override it, and the announcement is not guaranteed; a plain anchor action is styled, one with its own class is not.
+  - `ux.librarycomponent.checkbox` and `.empty-state`: provenance `extracted`, as the code symbols exist.
+
+  **Done when:** the two elements read as the code does.
+created: 2026-12-21T16:37:12.811Z
+modified: 2026-12-21T16:38:05.724Z
+status: committed
+baseSnapshot: v2:sha256:87f7c7e4061044b1e87530e348c8baa0ba7645a5a46e452e9ee89d363f61aca6
+origin:
+  kind: plan
+purpose: plan

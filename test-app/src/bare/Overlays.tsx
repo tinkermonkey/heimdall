@@ -109,6 +109,7 @@ export function BareToast() {
           variant={open === 'default' ? undefined : open}
           title={`${open} toast`}
           subtitle="Default styling demo."
+          action={{ label: 'Undo', onClick: () => setOpen(null) }}
           duration={0}
         />
       )}

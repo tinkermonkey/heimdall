@@ -4,8 +4,7 @@ import type { StatusColor } from './statusColors'
 
 export type ProgressBarColor = StatusColor
 
-export interface ProgressBarProps extends React.HTMLAttributes<HTMLDivElement> {
-  percent: number
+interface ProgressBarBaseProps extends React.HTMLAttributes<HTMLDivElement> {
   color?: ProgressBarColor
   height?: number
   /** Accessible name of the bar (aria-label); also drawn above the bar when `showLabel` is set. */
@@ -14,24 +13,44 @@ export interface ProgressBarProps extends React.HTMLAttributes<HTMLDivElement> {
   showLabel?: boolean
 }
 
+export type ProgressBarProps = ProgressBarBaseProps &
+  (
+    | {
+        /** How far along the work is, 0 to 100. */
+        percent: number
+        indeterminate?: false
+      }
+    | {
+        /**
+         * For work of unknown length: the fill slides (and stops, shown still and dimmed, under `prefers-reduced-motion`), and the bar
+         * has no `aria-valuenow`, `aria-valuemin` or `aria-valuemax` (ARIA asks for none when the value is
+         * unknown) but `aria-busy`. Name it with `label`.
+         */
+        indeterminate: true
+        percent?: never
+      }
+  )
+
 export const ProgressBar = React.forwardRef<HTMLDivElement, ProgressBarProps>(
-  ({ percent, color = 'emerald', height = 6, label, showLabel = false, className = '', ...rest }, ref) => {
-    const clampedPercent = Number.isNaN(percent) ? 0 : Math.min(Math.max(percent, 0), 100)
+  ({ percent, indeterminate = false, color = 'emerald', height = 6, label, showLabel = false, className = '', ...rest }, ref) => {
+    const clampedPercent = percent === undefined || Number.isNaN(percent) ? 0 : Math.min(Math.max(percent, 0), 100)
     const colorClass = `progress-bar--${color}`
 
     const bar = (
       <div
         ref={ref}
-        className={`progress-bar ${colorClass} ${className}`.trim()}
+        className={['progress-bar', colorClass, indeterminate && 'progress-bar--indeterminate', className]
+          .filter(Boolean)
+          .join(' ')}
         style={{ height: `${height}px` }}
         role="progressbar"
-        aria-valuenow={clampedPercent}
-        aria-valuemin={0}
-        aria-valuemax={100}
+        {...(indeterminate
+          ? { 'aria-busy': true }
+          : { 'aria-valuenow': clampedPercent, 'aria-valuemin': 0, 'aria-valuemax': 100 })}
         aria-label={label}
         {...rest}
       >
-        <div className="progress-bar__fill" style={{ width: `${clampedPercent}%` }} />
+        <div className="progress-bar__fill" style={indeterminate ? undefined : { width: `${clampedPercent}%` }} />
       </div>
     )
 

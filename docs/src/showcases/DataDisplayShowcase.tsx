@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { StatTile, StatGrid, Table, Chip, KVGrid, type Column, type KVGridRow } from '@tinkermonkey/heimdall-ui'
+import { StatTile, StatGrid, Table, Chip, KVGrid, EmptyState, Button, Panel, type Column, type KVGridRow } from '@tinkermonkey/heimdall-ui'
 import { PageHeader, ShowcaseSection, DemoGrid, PropsTable, PropRow } from '../components/ShowcaseSection'
 
 export function StatTileShowcase() {
@@ -247,6 +247,49 @@ export function KVGridShowcase() {
         <PropsTable>
           <PropRow name="rows" type="KVGridRow[]" description="Array of {key, value} pairs. Keys are rendered monospace uppercase; values preserve input formatting." />
           <PropRow name="keyWidth" type="number | string" def="130" description="Width of the key column. Accepts a pixel number or any CSS length string (e.g. '25%')." />
+        </PropsTable>
+      </ShowcaseSection>
+    </div>
+  )
+}
+
+export function EmptyStateShowcase() {
+  return (
+    <div>
+      <PageHeader name="EmptyState" description="The empty slot of a list, table, panel or page: an optional icon, a title, a line of text and one action, centred in the box that holds it. role=status." />
+      <ShowcaseSection label="Page" description="Full size, in a box with a height.">
+        <div style={{ height: 280, border: '1px solid rgb(var(--canvas-border))', borderRadius: 8 }}>
+          <EmptyState
+            icon="pipeline"
+            title="No pipelines yet."
+            description="A pipeline runs its steps in order on every push."
+            action={<Button size="sm" onClick={() => undefined}>New pipeline</Button>}
+          />
+        </div>
+      </ShowcaseSection>
+      <ShowcaseSection label="Panel" description="compact fits a panel.">
+        <div style={{ maxWidth: 420 }}>
+          <Panel title="Recent runs">
+            <EmptyState compact icon="clock" title="No runs in the last 7 days." description="Runs appear here once a pipeline has run." />
+          </Panel>
+        </div>
+      </ShowcaseSection>
+      <ShowcaseSection label="Table" description="In Table's emptyState slot.">
+        <Table
+          columns={[{ key: 'name', label: 'Name' }, { key: 'kind', label: 'Kind' }]}
+          data={[] as { name: string; kind: string }[]}
+          rowKey="name"
+          emptyState={<EmptyState compact title="No individuals match these filters." action={<a href="#clear">Clear filters</a>} />}
+        />
+      </ShowcaseSection>
+      <ShowcaseSection label="Props">
+        <PropsTable>
+          <PropRow name="icon" type="IconName | ReactElement" description="An icon name, or an element, above the title." />
+          <PropRow name="title" type="ReactNode" description="What is empty, in a few words." />
+          <PropRow name="description" type="ReactNode" description="One line on why, or what to do next." />
+          <PropRow name="action" type="ReactNode" description="A Button, or an anchor with an href." />
+          <PropRow name="compact" type="boolean" def="false" description="Smaller padding and type, for a table cell or a panel." />
+          <PropRow name="role" type="string" def="'status'" description="Passed to the root div." />
         </PropsTable>
       </ShowcaseSection>
     </div>
