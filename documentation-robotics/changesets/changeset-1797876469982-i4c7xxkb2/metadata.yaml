@@ -1,0 +1,14 @@
+id: changeset-1797876469982-i4c7xxkb2
+name: extract-1d9e2d7..8ea8a89
+description: "As-built record of the open-prop and internal-link-target build (#684, #696), to verify the plan open-prop-and-internal-links-684-696."
+created: 2026-12-21T18:07:49.996Z
+modified: 2026-12-21T18:14:51.772Z
+status: recorded
+baseSnapshot: v2:sha256:0544640e69e4c58ef14c9cdc2a6479b7167ea02e9e8ba29f49f60d6ed769b735
+origin:
+  kind: extract
+purpose: verification
+verifies: changeset-1797876087964-bjm1aku8f
+scope:
+  since: origin/main
+  codeCommit: 8ea8a89ce9f90a59b5618a512f1926755d6d86e2

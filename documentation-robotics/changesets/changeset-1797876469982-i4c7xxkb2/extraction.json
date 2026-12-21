@@ -1,0 +1,201 @@
+{
+  "version": 1,
+  "changesetId": "changeset-1797876469982-i4c7xxkb2",
+  "changesetName": "extract-1d9e2d7..8ea8a89",
+  "gitHead": "8ea8a89ce9f90a59b5618a512f1926755d6d86e2",
+  "since": "origin/main",
+  "base": "1d9e2d7d277425b7b116f1f7c2877094486add9e",
+  "layers": null,
+  "writtenAt": "2026-12-21T18:10:05.120Z",
+  "staged": [
+    {
+      "id": "testing.testcasesketch.chat-markdown-content-default-link-target-696-a-function-link-target-chooses-per-href-and-replaces-a16cd256",
+      "file": "src/components/__tests__/ChatMarkdownContent.test.tsx",
+      "symbol": "ChatMarkdownContent default link target (#696) > a function linkTarget chooses per href and replaces the default",
+      "name": "ChatMarkdownContent default link target (#696) > a function linkTarget chooses per href and replaces the default",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.chat-markdown-content-default-link-target-696-a-string-link-target-applies-to-every-link-internal-eb28af96",
+      "file": "src/components/__tests__/ChatMarkdownContent.test.tsx",
+      "symbol": "ChatMarkdownContent default link target (#696) > a string linkTarget applies to every link, internal and external",
+      "name": "ChatMarkdownContent default link target (#696) > a string linkTarget applies to every link, internal and external",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.chat-markdown-content-default-link-target-696-does-not-crash-where-there-is-no-window-server-8f3bcb58",
+      "file": "src/components/__tests__/ChatMarkdownContent.test.tsx",
+      "symbol": "ChatMarkdownContent default link target (#696) > does not crash where there is no window (server rendering): relative stays, absolute counts as external",
+      "name": "ChatMarkdownContent default link target (#696) > does not crash where there is no window (server rendering): relative stays, absolute counts as external",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.chat-markdown-content-default-link-target-696-opens-a-hash-link-in-the-same-tab",
+      "file": "src/components/__tests__/ChatMarkdownContent.test.tsx",
+      "symbol": "ChatMarkdownContent default link target (#696) > opens a hash link in the same tab",
+      "name": "ChatMarkdownContent default link target (#696) > opens a hash link in the same tab",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.chat-markdown-content-default-link-target-696-opens-a-relative-path-in-the-same-tab-no-target-no-rel",
+      "file": "src/components/__tests__/ChatMarkdownContent.test.tsx",
+      "symbol": "ChatMarkdownContent default link target (#696) > opens a relative path in the same tab: no target, no rel",
+      "name": "ChatMarkdownContent default link target (#696) > opens a relative path in the same tab: no target, no rel",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.chat-markdown-content-default-link-target-696-opens-a-same-origin-absolute-url-in-the-same-tab",
+      "file": "src/components/__tests__/ChatMarkdownContent.test.tsx",
+      "symbol": "ChatMarkdownContent default link target (#696) > opens a same-origin absolute URL in the same tab",
+      "name": "ChatMarkdownContent default link target (#696) > opens a same-origin absolute URL in the same tab",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.chat-markdown-content-default-link-target-696-opens-an-external-url-in-a-new-tab-with-relnoopener-32886d8a",
+      "file": "src/components/__tests__/ChatMarkdownContent.test.tsx",
+      "symbol": "ChatMarkdownContent default link target (#696) > opens an external URL in a new tab with rel=\"noopener noreferrer\"",
+      "name": "ChatMarkdownContent default link target (#696) > opens an external URL in a new tab with rel=\"noopener noreferrer\"",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.integration-advanced-overlay-components-command-palette-component-should-render-when-open-is-true",
+      "file": "tests/overlay-advanced.spec.ts",
+      "symbol": "integration: Advanced Overlay Components > CommandPalette Component > should render when open is true",
+      "name": "integration: Advanced Overlay Components > CommandPalette Component > should render when open is true",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.integration-advanced-overlay-components-drawer-component-should-render-when-open-is-true",
+      "file": "tests/overlay-advanced.spec.ts",
+      "symbol": "integration: Advanced Overlay Components > Drawer Component > should render when open is true",
+      "name": "integration: Advanced Overlay Components > Drawer Component > should render when open is true",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.integration-overlay-components-modal-component-should-render-when-open-is-true",
+      "file": "tests/overlay-components.spec.ts",
+      "symbol": "integration: Overlay Components > Modal Component > should render when open is true",
+      "name": "integration: Overlay Components > Modal Component > should render when open is true",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.integration-overlay-components-toast-component-should-render-when-open-is-true",
+      "file": "tests/overlay-components.spec.ts",
+      "symbol": "integration: Overlay Components > Toast Component > should render when open is true",
+      "name": "integration: Overlay Components > Toast Component > should render when open is true",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.integration-workspace-switcher-dialog-should-not-be-visible-when-open-is-false",
+      "file": "tests/workspace-switcher-dialog.spec.ts",
+      "symbol": "integration: WorkspaceSwitcherDialog > should not be visible when open is false",
+      "name": "integration: WorkspaceSwitcherDialog > should not be visible when open is false",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.integration-workspace-switcher-dialog-should-render-when-open-is-true",
+      "file": "tests/workspace-switcher-dialog.spec.ts",
+      "symbol": "integration: WorkspaceSwitcherDialog > should render when open is true",
+      "name": "integration: WorkspaceSwitcherDialog > should render when open is true",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.chat-markdown-content-default-link-target-696-does-not-crash-where-window-has-no-location",
+      "file": "src/components/__tests__/ChatMarkdownContent.test.tsx",
+      "symbol": "ChatMarkdownContent default link target (#696) > does not crash where window has no location",
+      "name": "ChatMarkdownContent default link target (#696) > does not crash where window has no location",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.s-open-state-684-is-hidden-by-open-false-and-by-leaving-both-props-out",
+      "file": "src/components/__tests__/openProp.test.tsx",
+      "symbol": "%s open state (#684) > is hidden by `open={false}` and by leaving both props out",
+      "name": "%s open state (#684) > is hidden by `open={false}` and by leaving both props out",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.s-open-state-684-is-shown-by-open",
+      "file": "src/components/__tests__/openProp.test.tsx",
+      "symbol": "%s open state (#684) > is shown by `open`",
+      "name": "%s open state (#684) > is shown by `open`",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.s-open-state-684-lets-open-win-when-both-are-given",
+      "file": "src/components/__tests__/openProp.test.tsx",
+      "symbol": "%s open state (#684) > lets `open` win when both are given",
+      "name": "%s open state (#684) > lets `open` win when both are given",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.s-open-state-684-still-works-with-the-deprecated-is-open",
+      "file": "src/components/__tests__/openProp.test.tsx",
+      "symbol": "%s open state (#684) > still works with the deprecated `isOpen`",
+      "name": "%s open state (#684) > still works with the deprecated `isOpen`",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.s-open-state-684-warns-about-nothing-and-leaves-neither-prop-on-the-dom",
+      "file": "src/components/__tests__/openProp.test.tsx",
+      "symbol": "%s open state (#684) > warns about nothing and leaves neither prop on the DOM",
+      "name": "%s open state (#684) > warns about nothing and leaves neither prop on the DOM",
+      "origin": {
+        "by": "agent"
+      }
+    }
+  ],
+  "updated": [],
+  "candidateDeletes": [
+    "testing.testcasesketch.integration-advanced-overlay-components-command-palette-component-should-render-when-is-open-is-true",
+    "testing.testcasesketch.integration-advanced-overlay-components-drawer-component-should-render-when-is-open-is-true",
+    "testing.testcasesketch.integration-overlay-components-modal-component-should-render-when-is-open-is-true",
+    "testing.testcasesketch.integration-overlay-components-toast-component-should-render-when-is-open-is-true",
+    "testing.testcasesketch.integration-workspace-switcher-dialog-should-not-be-visible-when-is-open-is-false",
+    "testing.testcasesketch.integration-workspace-switcher-dialog-should-render-when-is-open-is-true"
+  ],
+  "suggestedLinks": [],
+  "suggestedDeletes": [
+    "testing.testcasesketch.integration-advanced-overlay-components-command-palette-component-should-render-when-is-open-is-true",
+    "testing.testcasesketch.integration-advanced-overlay-components-drawer-component-should-render-when-is-open-is-true",
+    "testing.testcasesketch.integration-overlay-components-modal-component-should-render-when-is-open-is-true",
+    "testing.testcasesketch.integration-overlay-components-toast-component-should-render-when-is-open-is-true",
+    "testing.testcasesketch.integration-workspace-switcher-dialog-should-not-be-visible-when-is-open-is-false",
+    "testing.testcasesketch.integration-workspace-switcher-dialog-should-render-when-is-open-is-true"
+  ]
+}
