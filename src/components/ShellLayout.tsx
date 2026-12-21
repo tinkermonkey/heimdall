@@ -1,4 +1,4 @@
-import React, { useEffect, useImperativeHandle, useLayoutEffect, useRef, useState } from 'react'
+import React, { useEffect, useImperativeHandle, useRef, useState } from 'react'
 import { AppTitleMark, AppTitleProps } from './AppTitle'
 import { Titlebar, TitlebarProps } from './Titlebar'
 import { Statusbar, StatusbarProps } from './Statusbar'
@@ -21,9 +21,6 @@ const STATUSBAR_HEIGHT = 27
 
 // What `--shell-height` is in ShellLayout.css when the app does not set it: the shell fills the window.
 const FULL_WINDOW_HEIGHTS = new Set(['100dvh', '100vh'])
-
-// useLayoutEffect warns during server rendering; the effect only matters in the browser.
-const useIsomorphicLayoutEffect = typeof window !== 'undefined' ? useLayoutEffect : useEffect
 
 // The frames after focus moves into the chrome in which the window's scroll is held where it was,
 // for a browser that scrolls after `focusin` (WebKit).
@@ -148,8 +145,9 @@ export const ShellLayout = React.forwardRef<HTMLDivElement, ShellLayoutProps>(
     // only known once the shell is in the browser, so it is read then and the <style> comes out.
     const heightOverride = (style as Record<string, unknown> | undefined)?.['--shell-height']
     const [heightFromClass, setHeightFromClass] = useState(false)
-    // A layout effect, so a shell sized by a class drops the <style> before the first paint.
-    useIsomorphicLayoutEffect(() => {
+    // Not a layout effect: it warns when a page is rendered to a string in the browser (a hydration
+    // test, a static site), and the first paint of a shell sized by a class is the rare case.
+    useEffect(() => {
       const height = getComputedStyle(shellRef.current as HTMLDivElement).getPropertyValue('--shell-height').trim()
       // Empty: ShellLayout.css is not applied (yet), so nothing says the shell is embedded.
       setHeightFromClass(height !== '' && !FULL_WINDOW_HEIGHTS.has(height))

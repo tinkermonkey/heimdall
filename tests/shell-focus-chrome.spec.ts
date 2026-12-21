@@ -105,19 +105,30 @@ test.describe('Focus into the sticky chrome keeps the window where it is', () =>
     }
   })
 
-  test('a scroll the user or the app makes after focus enters the chrome is not put back', async ({ page }) => {
+  test('a key press after focus enters the chrome scrolls the window, and is not put back', async ({ page }) => {
     await open(page)
     await scrollTo(page, SCROLLED)
     await page.evaluate(() => (document.querySelector('[data-testid="topbar-button"]') as HTMLElement).focus())
-    // The click of a link or a key press ends the hold on the position at once: the scroll it makes stays.
     await page.keyboard.press('End')
     await expect.poll(() => scrollY(page)).toBeGreaterThan(SCROLLED)
-    await page.evaluate(() => (document.querySelector('[data-testid="topbar-button"]') as HTMLElement).blur())
-    await scrollTo(page, SCROLLED)
+    // Wait for the scroll to come to rest, then it is where the key took it.
+    await expect.poll(async () => {
+      const a = await scrollY(page)
+      await settle(page)
+      return a === (await scrollY(page))
+    }).toBe(true)
+    expect(await scrollY(page)).toBeGreaterThan(SCROLLED + 100)
+  })
+
+  test('a wheel scroll after focus enters the chrome is not put back', async ({ page }) => {
+    await open(page)
+    await scrollTo(page, 1000)
     await page.evaluate(() => (document.querySelector('[data-testid="statusbar-button"]') as HTMLElement).focus())
+    await settle(page)
+    expect(await scrollY(page)).toBe(1000)
     await page.mouse.move(640, 400)
-    await page.mouse.wheel(0, -200)
-    await expect.poll(() => scrollY(page)).toBeLessThan(SCROLLED)
+    await page.mouse.wheel(0, -400)
+    await expect.poll(() => scrollY(page)).toBeLessThan(1000)
   })
 
   test('focus into the content still clears the chrome (the scroll-padding stays)', async ({ page }) => {
