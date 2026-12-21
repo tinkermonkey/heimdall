@@ -31041,6 +31041,24 @@ testing.testcasesketch.modal-initial-focus-718-falls-back-to-the-first-focusable
     created_at: 2026-12-21T20:59:28.854Z
     updated_at: 2026-12-21T20:59:28.854Z
     version: 1
+testing.testcasesketch.modal-initial-focus-718-falls-back-to-the-first-focusable-element-when-the-selector-is-not-valid-css:
+  id: 5d9bae91-c314-437e-8604-33b52c5f2ad6
+  path: testing.testcasesketch.modal-initial-focus-718-falls-back-to-the-first-focusable-element-when-the-selector-is-not-valid-css
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: Modal initialFocus (#718) > falls back to the first focusable element when the selector is not valid CSS
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: src/components/__tests__/modalInitialFocus.test.tsx
+        symbol: Modal initialFocus (#718) > falls back to the first focusable element when the selector is not valid CSS
+  metadata:
+    created_at: 2026-12-21T21:04:15.133Z
+    updated_at: 2026-12-21T21:04:15.133Z
+    version: 1
 testing.testcasesketch.modal-initial-focus-718-falls-back-to-the-first-focusable-element-when-the-selector-matches-nothing:
   id: 38fdfe0c-efba-4092-818f-eef6f6c12f54
   path: testing.testcasesketch.modal-initial-focus-718-falls-back-to-the-first-focusable-element-when-the-selector-matches-nothing
