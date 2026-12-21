@@ -6,6 +6,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.25.0]
+
+The orthogonal layout's port rule and page-map routing. Every edge end's side, order and spacing now comes from one port step before routing, for both routers, so attachment points follow one rule. Page maps are placed by their page tree, packed onto shelves, and route with fewer bends and crossings. A pinned drag keeps the other nodes where they are, and re-running a pinned layout with nothing moved moves no node. Orthogonal drawings change appearance (numbers under Changed and Fixed). New, all optional: `OrthogonalLayoutOptions.drawnGrid` and a third argument to `OrthogonalLayout.layout()`, plus `stats.stackedEnds`, `stats.portClashes`, `stats.anchorGrid`, `stats.heldPin` and `stats.anchorRetry`. Deprecated: `sidePorts`, which no longer has any effect.
+
 ### Added
 
 - **`OrthogonalLayoutOptions.drawnGrid`, and a third argument to `OrthogonalLayout.layout(nodes, edges, drawnGrid?)` (#606).** The `grid` of the run whose output comes back as pins. A re-run with every node pinned on its lines, and a pin off the base lattice's lines, reads them on it, so it moves no node; see Fixed. Optional: without it a layout is read as before. Pass it only with the same nodes at the same sizes as the run that drew it. It belongs to one run: the `OrthogonalLayout` constructor ignores it, so a kept engine never reads a stale grid. `GraphCanvas` keeps its last orthogonal run's grid and passes it back, with no new prop, only when every node is pinned where that run put it at the same sizes; a drag, a resize or a changed node set gets none. `stats.anchorGrid` is `'drawn'` when it was read.
