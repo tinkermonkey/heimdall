@@ -1,0 +1,70 @@
+{
+  "version": 1,
+  "changesetId": "changeset-1797868769693-9qvx0t4rm",
+  "changesetName": "extract-6dee258..d4adbf7",
+  "gitHead": "d4adbf72bad3d7f62a94178173dab6dc87e0b04f",
+  "since": "origin/main",
+  "base": "6dee258eeef49f7e4623859460411f84448f39d7",
+  "layers": null,
+  "writtenAt": "2026-12-21T16:00:19.380Z",
+  "staged": [
+    {
+      "id": "data-model.schemadefinition.galaxy-layout-session",
+      "file": "src/utils/galaxyLayout.ts",
+      "symbol": "GalaxyLayoutSession",
+      "name": "GalaxyLayoutSession",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.galaxy-layout-session-571-a-call-with-no-session-uses-one-shared-default-so-existing-callers-behave-214315e7",
+      "file": "src/utils/__tests__/galaxyLayoutSession.test.ts",
+      "symbol": "GalaxyLayoutSession (#571) > a call with no session uses one shared default, so existing callers behave as before",
+      "name": "GalaxyLayoutSession (#571) > a call with no session uses one shared default, so existing callers behave as before",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.galaxy-layout-session-571-canvases-that-share-one-session-evict-each-other-as-the-module-wide-cache-4794aafd",
+      "file": "src/utils/__tests__/galaxyLayoutSession.test.ts",
+      "symbol": "GalaxyLayoutSession (#571) > canvases that share one session evict each other, as the module-wide cache did",
+      "name": "GalaxyLayoutSession (#571) > canvases that share one session evict each other, as the module-wide cache did",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.galaxy-layout-session-571-each-canvas-keeps-its-own-cache-while-the-other-lays-out-in-between",
+      "file": "src/utils/__tests__/galaxyLayoutSession.test.ts",
+      "symbol": "GalaxyLayoutSession (#571) > each canvas keeps its own cache while the other lays out in between",
+      "name": "GalaxyLayoutSession (#571) > each canvas keeps its own cache while the other lays out in between",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.galaxy-layout-session-571-each-canvas-keeps-its-own-settling-state-while-the-other-steps-in-between",
+      "file": "src/utils/__tests__/galaxyLayoutSession.test.ts",
+      "symbol": "GalaxyLayoutSession (#571) > each canvas keeps its own settling state while the other steps in between",
+      "name": "GalaxyLayoutSession (#571) > each canvas keeps its own settling state while the other steps in between",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.galaxy-layout-session-571-the-layout-does-not-depend-on-which-session-it-runs-in-or-what-ran-before",
+      "file": "src/utils/__tests__/galaxyLayoutSession.test.ts",
+      "symbol": "GalaxyLayoutSession (#571) > the layout does not depend on which session it runs in or what ran before",
+      "name": "GalaxyLayoutSession (#571) > the layout does not depend on which session it runs in or what ran before",
+      "origin": {
+        "by": "agent"
+      }
+    }
+  ],
+  "updated": [],
+  "candidateDeletes": [],
+  "suggestedLinks": [],
+  "suggestedDeletes": []
+}

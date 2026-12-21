@@ -347,7 +347,7 @@ export {
   type ClusteredLayoutOptions,
   type ClusteredLayoutResult,
 } from './utils/graphLayout'
-export { galaxyLayout, type GalaxyLayoutNode, type GalaxyLayoutEdge, type GalaxyLayoutOptions } from './utils/galaxyLayout'
+export { galaxyLayout, GalaxyLayoutSession, type GalaxyLayoutNode, type GalaxyLayoutEdge, type GalaxyLayoutOptions } from './utils/galaxyLayout'
 export { organicLayout, type OrganicLayoutOptions, type OrganicLayoutResult, type OrganicLayoutStats } from './utils/organicLayout'
 export { compoundLayout, type CompoundNode, type CompoundEdge, type CompoundLayoutOptions, type CompoundLayoutResult, type CompoundGroupRect } from './utils/compoundLayout'
 export { orthogonalLayout, OrthogonalLayout, type OrthogonalLayoutEdge, type OrthogonalLayoutOptions, type OrthogonalLayoutResult, type OrthogonalLayoutStats } from './utils/orthogonalLayout'
