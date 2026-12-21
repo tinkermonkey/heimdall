@@ -264,7 +264,7 @@ motivation.requirement.layout-traversals-do-not-recurse-on-graph-depth:
   type: requirement
   layer_id: motivation
   name: Layout Traversals Do Not Recurse on Graph Depth
-  description: "A layout engine walks a graph with explicit stacks and loops, never call-stack recursion over node depth, and never spreads an unbounded array into Math.max/Math.min: a 3,000- or 10,000-node chain lays out with finite positions in radial-tree, galaxy and compound (heimdall #569)."
+  description: "The radial-tree, galaxy and compound layouts, and buildStructuralForest (which galaxy, radial-tree and orthogonal share), walk a graph with explicit stacks and loops, never call-stack recursion over node depth, and never spread an unbounded array into Math.max/Math.min or push: a 3,000- or 10,000-node chain lays out with finite positions in radial-tree, galaxy and compound (heimdall #569). Other engines are not yet held to it."
   attributes:
     requirementType: non-functional
     priority: high
@@ -275,8 +275,8 @@ motivation.requirement.layout-traversals-do-not-recurse-on-graph-depth:
         symbol: buildStructuralForest
   metadata:
     created_at: 2026-12-21T15:39:43.262Z
-    updated_at: 2026-12-21T15:39:43.262Z
-    version: 1
+    updated_at: 2026-12-21T15:57:52.297Z
+    version: 2
 motivation.requirement.live-galaxy-drag-stays-interactive:
   id: ca6e0d10-d925-415c-aa3c-686001f6226b
   path: motivation.requirement.live-galaxy-drag-stays-interactive
