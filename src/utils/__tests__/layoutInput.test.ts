@@ -192,4 +192,18 @@ describe('every layout engine on a graph with duplicate ids, duplicate edges, se
     expect([...clusteredForceLayout(nodes, edges).positions]).toEqual([...clusteredForceLayout(nodes, once).positions])
     expect([...organicLayout(nodes, edges).positions]).toEqual([...organicLayout(nodes, once).positions])
   })
+
+  it('keeps force-clustered\'s own repeated macro edges: a clean graph with five edges between two clusters draws as before', () => {
+    // clusteredForceLayout repeats a macro edge once per real cross-cluster edge, so clusters joined
+    // by more edges pull harder; cleaning its internal passes would merge them. Golden from origin/main
+    // (1d9e2d7), before #573.
+    const ns: LayoutNode[] = []
+    const es: { source: string; target: string }[] = []
+    for (const c of ['a', 'b', 'c']) for (let i = 0; i < 6; i++) ns.push({ id: `${c}${i}`, x: NaN, y: NaN, width: 80, height: 30 })
+    for (const c of ['a', 'b', 'c']) for (let i = 0; i < 6; i++) for (let j = i + 1; j < 6; j++) es.push({ source: `${c}${i}`, target: `${c}${j}` })
+    for (let i = 0; i < 5; i++) es.push({ source: `a${i}`, target: `b${i}` })
+    es.push({ source: 'a5', target: 'c0' })
+    const r = clusteredForceLayout(ns, es).positions
+    expect(['a0', 'a1', 'a2', 'a3'].map(id => [Math.round(r.get(id)!.x), Math.round(r.get(id)!.y)])).toEqual([[-280, 60], [-161, 95], [-203, -33], [-385, 102]])
+  })
 })

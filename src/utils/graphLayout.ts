@@ -136,12 +136,25 @@ function cappedStep(vx: number, vy: number, max: number): { x: number; y: number
 }
 
 export function forceLayout(
-  rawNodes: readonly LayoutNode[],
-  rawEdges: readonly LayoutEdge[],
+  nodes: readonly LayoutNode[],
+  edges: readonly LayoutEdge[],
   options: ForceLayoutOptions = {}
 ): Map<string, { x: number; y: number }> {
   // Duplicate ids, duplicate edges, self-loops and unplaced pins: see layoutInput.ts.
-  const { nodes: input, edges } = cleanLayoutGraph(rawNodes, rawEdges)
+  const clean = cleanLayoutGraph(nodes, edges)
+  return runForceLayout(clean.nodes, clean.edges, options)
+}
+
+/**
+ * forceLayout on input that is already clean. clusteredForceLayout runs its passes through this, not
+ * forceLayout: its macro pass repeats an edge on purpose (one per real cross-cluster edge, up to
+ * MACRO_EDGE_CAP) so better-connected clusters pull harder, and cleaning would merge the repeats.
+ */
+function runForceLayout(
+  input: readonly LayoutNode[],
+  edges: readonly LayoutEdge[],
+  options: ForceLayoutOptions
+): Map<string, { x: number; y: number }> {
   const {
     iterations = 300,
     springLength = 160,
@@ -1078,7 +1091,7 @@ export function clusteredForceLayout(
         y: pinned ? n.y : anchor.y + (c && groupCircle && c !== groupCircle ? c.y - groupCircle.y : 0),
       }
     })
-    const pos = forceLayout(seeded, intraEdges.get(g) ?? [], options)
+    const pos = runForceLayout(seeded, intraEdges.get(g) ?? [], options)
     // Recenter on the bounding box so the macro pass's pseudo-node center
     // matches the drawn cluster.
     let minX = Infinity, maxX = -Infinity, minY = Infinity, maxY = -Infinity
@@ -1162,7 +1175,7 @@ export function clusteredForceLayout(
     // full cluster-width apart. A fixed gap keeps them distinct but close.
     nodeMargin: options.macro?.nodeMargin ?? MACRO_CLUSTER_GAP,
   }
-  const macroPositions = forceLayout(macroNodes, macroEdges, macroOptions)
+  const macroPositions = runForceLayout(macroNodes, macroEdges, macroOptions)
 
   orientClusters(local, macroPositions, edges, groupOf, nodeMap, fixed)
 
