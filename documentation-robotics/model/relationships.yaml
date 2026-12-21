@@ -12509,25 +12509,55 @@
   layer: testing
   targetLayer: ux
   category: structural
-- source: testing.testcasesketch.shell-layout-scroll-model-a-fill-page-is-edge-to-edge-and-its-regions-scroll-on-their-own
+- source: testing.testcasesketch.shell-layout-document-flow-a-fill-page-is-exactly-the-window-edge-to-edge-and-its-regions-scroll-on-498f5927
   target: ux.librarycomponent.shell-page
   predicate: tests
   layer: testing
   targetLayer: ux
   category: structural
-- source: testing.testcasesketch.shell-layout-scroll-model-a-header-and-a-body-fill-the-canvas-without-overflowing
+- source: testing.testcasesketch.shell-layout-document-flow-a-long-page-scrolled-sticky-chrome-and-table-header
   target: ux.librarycomponent.shell-layout
   predicate: tests
   layer: testing
   targetLayer: ux
   category: structural
-- source: testing.testcasesketch.shell-layout-scroll-model-a-sticky-table-header-sticks-to-the-canvas-scroller
+- source: testing.testcasesketch.shell-layout-document-flow-a-long-page-scrolls-the-window-not-the-canvas-and-the-chrome-stays-in-43998259
   target: ux.librarycomponent.shell-layout
   predicate: tests
   layer: testing
   targetLayer: ux
   category: structural
-- source: testing.testcasesketch.shell-layout-scroll-model-direct-children-keep-their-height-and-the-canvas-scrolls
+- source: testing.testcasesketch.shell-layout-document-flow-a-short-page-fills-the-window-to-the-statusbar-without-scrolling-it
+  target: ux.librarycomponent.shell-layout
+  predicate: tests
+  layer: testing
+  targetLayer: ux
+  category: structural
+- source: testing.testcasesketch.shell-layout-document-flow-on-a-phone-the-sidebar-is-the-drawer-and-the-mobile-header-sticks
+  target: ux.librarycomponent.shell-layout
+  predicate: tests
+  layer: testing
+  targetLayer: ux
+  category: structural
+- source: testing.testcasesketch.shell-layout-document-flow-scroll-into-view-and-anchors-land-between-the-topbar-and-the-statusbar
+  target: ux.librarycomponent.shell-layout
+  predicate: tests
+  layer: testing
+  targetLayer: ux
+  category: structural
+- source: testing.testcasesketch.shell-layout-document-flow-shell-sticky-top-is-the-chrome-above-the-page-and-a-sticky-table-header-0b1ef0a4
+  target: ux.librarycomponent.shell-layout
+  predicate: tests
+  layer: testing
+  targetLayer: ux
+  category: structural
+- source: testing.testcasesketch.shell-layout-document-flow-the-sidebar-column-is-full-height-beside-a-short-page
+  target: ux.librarycomponent.shell-layout
+  predicate: tests
+  layer: testing
+  targetLayer: ux
+  category: structural
+- source: testing.testcasesketch.shell-layout-document-flow-the-sidebar-stays-beside-a-long-page-expanded-and-collapsed-desktop
   target: ux.librarycomponent.shell-layout
   predicate: tests
   layer: testing
@@ -24967,22 +24997,47 @@
   targetLayer: ux
   category: structural
 - source: testing.testcoveragetarget.shell-scroll-model
-  target: testing.testcasesketch.shell-layout-scroll-model-a-fill-page-is-edge-to-edge-and-its-regions-scroll-on-their-own
+  target: testing.testcasesketch.shell-layout-document-flow-a-fill-page-is-exactly-the-window-edge-to-edge-and-its-regions-scroll-on-498f5927
   predicate: composes
   layer: testing
   category: structural
 - source: testing.testcoveragetarget.shell-scroll-model
-  target: testing.testcasesketch.shell-layout-scroll-model-a-header-and-a-body-fill-the-canvas-without-overflowing
+  target: testing.testcasesketch.shell-layout-document-flow-a-long-page-scrolled-sticky-chrome-and-table-header
   predicate: composes
   layer: testing
   category: structural
 - source: testing.testcoveragetarget.shell-scroll-model
-  target: testing.testcasesketch.shell-layout-scroll-model-a-sticky-table-header-sticks-to-the-canvas-scroller
+  target: testing.testcasesketch.shell-layout-document-flow-a-long-page-scrolls-the-window-not-the-canvas-and-the-chrome-stays-in-43998259
   predicate: composes
   layer: testing
   category: structural
 - source: testing.testcoveragetarget.shell-scroll-model
-  target: testing.testcasesketch.shell-layout-scroll-model-direct-children-keep-their-height-and-the-canvas-scrolls
+  target: testing.testcasesketch.shell-layout-document-flow-a-short-page-fills-the-window-to-the-statusbar-without-scrolling-it
+  predicate: composes
+  layer: testing
+  category: structural
+- source: testing.testcoveragetarget.shell-scroll-model
+  target: testing.testcasesketch.shell-layout-document-flow-on-a-phone-the-sidebar-is-the-drawer-and-the-mobile-header-sticks
+  predicate: composes
+  layer: testing
+  category: structural
+- source: testing.testcoveragetarget.shell-scroll-model
+  target: testing.testcasesketch.shell-layout-document-flow-scroll-into-view-and-anchors-land-between-the-topbar-and-the-statusbar
+  predicate: composes
+  layer: testing
+  category: structural
+- source: testing.testcoveragetarget.shell-scroll-model
+  target: testing.testcasesketch.shell-layout-document-flow-shell-sticky-top-is-the-chrome-above-the-page-and-a-sticky-table-header-0b1ef0a4
+  predicate: composes
+  layer: testing
+  category: structural
+- source: testing.testcoveragetarget.shell-scroll-model
+  target: testing.testcasesketch.shell-layout-document-flow-the-sidebar-column-is-full-height-beside-a-short-page
+  predicate: composes
+  layer: testing
+  category: structural
+- source: testing.testcoveragetarget.shell-scroll-model
+  target: testing.testcasesketch.shell-layout-document-flow-the-sidebar-stays-beside-a-long-page-expanded-and-collapsed-desktop
   predicate: composes
   layer: testing
   category: structural
