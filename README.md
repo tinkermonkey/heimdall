@@ -69,7 +69,7 @@ mkdir -p .claude/skills && for d in node_modules/@tinkermonkey/heimdall-ui/agent
 | `heimdall-inputs` | TextInput, TextArea, NumberInput, Select, TriState, Field, FilterDropdown, EntityPicker, KeyValueEditor, OrderedList, RelationshipBuilder |
 | `heimdall-data-display` | StatTile, StatGrid, Table, KVGrid, InspectorPanel, ResultCard, AssetCard, AssetGrid, MapCanvas |
 | `heimdall-navigation` | NavItem, Sidebar, Topbar, TabBar |
-| `heimdall-shell` | AppTitle, Titlebar, Statusbar, ShellLayout |
+| `heimdall-shell` | AppTitle, Titlebar, Statusbar, ShellLayout, ShellPage |
 | `heimdall-overlays` | Modal, ConfirmDialog, Toast, Tooltip, Popover, CommandPalette, WorkspaceSwitcherDialog, Drawer |
 | `heimdall-layout` | Panel, SplitPane, PaneRail, `useMediaQuery` |
 | `heimdall-charts` | ChartWrapper, Sparkline, LineChart, BarChart, BarV, BarH, StackedBar, Donut, Heatmap, StatusTimeline, ProgressBar, MetricRow |

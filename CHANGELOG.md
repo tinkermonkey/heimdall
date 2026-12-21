@@ -6,7 +6,18 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added
+
+- **`ShellPage`, a page in `ShellLayout`'s canvas that declares how it sits there (#610).** `<ShellPage mode="fill">` makes a page edge to edge: the canvas drops its padding and scrolling, the page fills it exactly, and the page's own regions scroll, with no `calc(100vh - …)` and no app CSS on `.shell-layout__*`. The default, `mode="scroll"`, is the canvas as it is. The page declares its mode, so a route can switch it, and it is pure CSS (`.shell-layout__canvas:has(> .shell-page--fill)`), so server rendering and hydration are unchanged. Exported with `ShellPageProps`; `heimdall-shell` skill and the docs' ShellLayout page cover it.
+
 ### Changed
+
+- **`ShellLayout`'s canvas is a flex column, so a body under a page header fills the rest (#610).** `.shell-layout__canvas` stays the padded scroller; it is now `display: flex; flex-direction: column`, so a body with `flex: 1; min-height: 0` fits the window and scrolls inside itself instead of overflowing. A direct child keeps its height (`:where(.shell-layout__canvas) > * { flex-shrink: 0 }`, zero specificity), so a `Panel` or `Table` is never squashed. A page that relied on the canvas being a block: a direct child with `margin: auto` or `align-self` behaves as in any flex column; the padding, scrolling and `position: relative` are unchanged.
+
+- **`ShellLayout` reserves the canvas's scrollbar width with `scrollbar-gutter: stable` (#610).** Content no longer jumps 8px when a page grows past the screen. On a page that does not scroll the canvas is 8px narrower than before (the custom 8px scrollbar's width), so a page measured to the canvas's width moves; visual baselines of a component in a shell, shot at the canvas's width, are 8px narrower. A fill `ShellPage` has no gutter.
+
+- **`ShellLayout` is `100dvh` (`100vh` where unsupported), and its boxes clip with `overflow: clip` (#610).** On a phone the shell no longer runs under the address bar, so the statusbar stays on screen. The shell's boxes (`.shell-layout`, `__main`, `__content`) use `overflow: clip` after the `hidden` fallback, so focus or a script cannot scroll them; `Panel` and `Table` clip their rounded corners the same way. A sticky `th` inside a `Table` sticks to the canvas scroller.
+
 
 - **`ShellLayout` draws no app title rail without a sidebar, and keeps the app's mark in the topbar (#609).** The title is the sidebar's header, so with no sidebar (left out, `false` or `{ hide: true }`) a given `appTitle` is no longer drawn on its own at the left of the main row: the topbar and canvas start at the left edge, and the app's mark (the amber mark, or `appTitle.mark`) leads the topbar, named for the app. The name and version are not drawn; with no topbar nothing is. An app with a sidebar is unchanged.
 

@@ -1,4 +1,4 @@
-import { AppTitle, Titlebar, Statusbar, ShellLayout, Icon, type StatusbarItem } from '@tinkermonkey/heimdall-ui'
+import { AppTitle, Titlebar, Statusbar, ShellLayout, ShellPage, SplitPane, Icon, type StatusbarItem } from '@tinkermonkey/heimdall-ui'
 import { PageHeader, ShowcaseSection, PropsTable, PropRow } from '../components/ShowcaseSection'
 
 const border = 'rgb(var(--canvas-border, 229 231 235))'
@@ -226,6 +226,41 @@ export function ShellLayoutShowcase() {
           <PropRow name="topbar" type="TopbarProps & { hide? }" description="Topbar slot. Pass hide: true to omit it." />
           <PropRow name="statusbar" type="StatusbarProps & { hide? }" description="Statusbar slot. Pass hide: true to omit it." />
           <PropRow name="children" type="ReactNode" description="Canvas content rendered inside the main content area" />
+        </PropsTable>
+      </ShowcaseSection>
+      <ShowcaseSection label="Full-height pages" description="The canvas is a padded scroller and a flex column. A body under a page header takes flex: 1 with min-height: 0 and scrolls inside itself, so the page fits the window with no calc(100vh - ...). A direct child keeps its height.">
+        <div style={{ border: `1px solid ${border}`, borderRadius: 8, overflow: 'hidden', height: 320 }}>
+          <ShellLayout sidebar={false} appTitle={{ title: 'Heimdall' }} topbar={{ breadcrumbs: [{ label: 'Results' }] }}>
+            <div style={{ fontWeight: 600, height: 32, flexShrink: 0 }}>Page header</div>
+            <div style={{ flex: 1, minHeight: 0, overflow: 'auto', border: `1px solid ${border}`, borderRadius: 8 }}>
+              {Array.from({ length: 30 }, (_, i) => (
+                <div key={i} style={{ padding: '8px 12px', fontFamily: 'var(--font-mono)', fontSize: 12, borderBottom: `1px solid ${border}` }}>result_{String(i + 1).padStart(2, '0')}</div>
+              ))}
+            </div>
+          </ShellLayout>
+        </div>
+      </ShowcaseSection>
+      <ShowcaseSection label="ShellPage fill" description='A page that is edge to edge (a board, a chat, a split view) wraps itself in <ShellPage mode="fill">: the canvas drops its padding and scrolling, and the page&#39;s own regions scroll. The page declares it, so a route can switch it; no app styles .shell-layout__* classes.'>
+        <div style={{ border: `1px solid ${border}`, borderRadius: 8, overflow: 'hidden', height: 320 }}>
+          <ShellLayout sidebar={false} appTitle={{ title: 'Heimdall' }} topbar={{ breadcrumbs: [{ label: 'Board' }] }}>
+            <ShellPage mode="fill">
+              <div style={{ padding: '0 16px', height: 36, flexShrink: 0, display: 'flex', alignItems: 'center', fontWeight: 600, borderBottom: `1px solid ${border}` }}>Page header</div>
+              <div style={{ flex: 1, minHeight: 0 }}>
+                <SplitPane
+                  first={<div style={{ height: '100%', overflow: 'auto', padding: 12 }}>{Array.from({ length: 30 }, (_, i) => <div key={i} style={{ fontFamily: 'var(--font-mono)', fontSize: 12, padding: '4px 0' }}>result_{String(i + 1).padStart(2, '0')}</div>)}</div>}
+                  second={<div style={{ height: '100%', overflow: 'auto', padding: 12 }}>Detail pane</div>}
+                  initialSplitPercent={60}
+                  minSize={80}
+                />
+              </div>
+            </ShellPage>
+          </ShellLayout>
+        </div>
+      </ShowcaseSection>
+      <ShowcaseSection label="ShellPage props">
+        <PropsTable>
+          <PropRow name="mode" type="'scroll' | 'fill'" description="scroll (default): a block in the padded, scrolling canvas. fill: no padding or scrolling; the page fills the canvas and its own regions scroll. Must be a direct child of ShellLayout." />
+          <PropRow name="...divProps" type="HTMLAttributes<HTMLDivElement>" description="Remaining props are spread onto the div (ref forwarded)." />
         </PropsTable>
       </ShowcaseSection>
     </div>

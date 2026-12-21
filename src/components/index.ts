@@ -49,6 +49,7 @@ export { Titlebar, type TitlebarProps } from './Titlebar'
 export { Statusbar, type StatusbarProps } from './Statusbar'
 
 export { ShellLayout, type ShellLayoutProps } from './ShellLayout'
+export { ShellPage, type ShellPageProps } from './ShellPage'
 
 export { Modal, type ModalProps } from './Modal'
 
