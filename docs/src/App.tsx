@@ -3,7 +3,7 @@ import { ShellLayout, Icon, type IconName } from '@tinkermonkey/heimdall-ui'
 
 import { IntroductionShowcase } from './showcases/IntroductionShowcase'
 import { ColorsShowcase, TypographyShowcase, SpacingShowcase, RadiusShowcase, UtilitiesShowcase } from './showcases/FoundationShowcase'
-import { IconShowcase, ButtonShowcase, ChipShowcase, BadgeShowcase, VersionPillShowcase, SegmentedControlShowcase } from './showcases/PrimitivesShowcase'
+import { IconShowcase, SkeletonShowcase, ButtonShowcase, ChipShowcase, BadgeShowcase, VersionPillShowcase, SegmentedControlShowcase } from './showcases/PrimitivesShowcase'
 import { AvatarShowcase } from './showcases/AvatarShowcase'
 import { TextInputShowcase, TextAreaShowcase, NumberInputShowcase, SelectShowcase, TriStateShowcase, CheckboxShowcase, FieldShowcase } from './showcases/InputsShowcase'
 import { StatTileShowcase, StatGridShowcase, TableShowcase, KVGridShowcase, EmptyStateShowcase } from './showcases/DataDisplayShowcase'
@@ -81,6 +81,7 @@ const SHOWCASE_MAP: Record<string, React.ComponentType> = {
   foundation: FoundationTestPage,
   // Primitives
   icon: IconShowcase,
+  skeleton: SkeletonShowcase,
   avatar: AvatarShowcase,
   'avatar-test': AvatarTestPage,
   button: ButtonShowcase,
@@ -235,6 +236,7 @@ const NAV_SECTIONS: NavSection[] = [
     title: 'Primitives',
     items: [
       { id: 'icon', label: 'Icon', icon: 'star' },
+      { id: 'skeleton', label: 'Skeleton', icon: 'layout' },
       { id: 'avatar', label: 'Avatar', icon: 'user' },
       { id: 'button', label: 'Button', icon: 'component' },
       { id: 'chip', label: 'Chip', icon: 'filter' },

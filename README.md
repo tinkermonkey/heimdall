@@ -65,7 +65,7 @@ mkdir -p .claude/skills && for d in node_modules/@tinkermonkey/heimdall-ui/agent
 
 | Skill | Covers |
 | ----- | ------ |
-| `heimdall-primitives` | Icon, Avatar, Button, Chip, Badge, StatusBadge, VersionPill, SegmentedControl |
+| `heimdall-primitives` | Icon, Skeleton, Avatar, Button, Chip, Badge, StatusBadge, VersionPill, SegmentedControl |
 | `heimdall-inputs` | TextInput, TextArea, NumberInput, Select, TriState, Checkbox, Field, FilterDropdown, EntityPicker, KeyValueEditor, OrderedList, RelationshipBuilder |
 | `heimdall-data-display` | StatTile, StatGrid, Table, KVGrid, InspectorPanel, ResultCard, AssetCard, AssetGrid, MapCanvas, EmptyState |
 | `heimdall-navigation` | NavItem, Sidebar, Topbar, TabBar |

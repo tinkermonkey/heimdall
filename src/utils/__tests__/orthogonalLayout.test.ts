@@ -1,6 +1,6 @@
 import { describe, it, expect } from 'vitest'
 import { orthogonalLayout, keepLattice, keepChannel, rowPairCrossings, type OrthogonalLayoutEdge } from '../orthogonalLayout'
-import { drawingScore, refineGrid, stressSeed, WORK_LIMIT } from '../orthogonalRefine'
+import { drawingStats, refineGrid, stressSeed, WORK_LIMIT } from '../orthogonalRefine'
 import { lastPlacement, lastPlacementWork } from '../orthogonalLayout'
 import type { LayoutNode, LayoutEdge } from '../graphLayout'
 import type { Point } from '../graph'
@@ -811,7 +811,7 @@ describe('orthogonalLayout grid refinement (placement run, 2026-11-06)', () => {
     const at = new Map(ids.map((id, i) => [id, i]))
     const ends = edges.map(e => (at.has(e.source) && at.has(e.target) && e.source !== e.target ? [at.get(e.source)!, at.get(e.target)!] as [number, number] : null))
     const col = Int32Array.from(ids.map(id => cellOf(r, id).c)), row = Int32Array.from(ids.map(id => cellOf(r, id).r))
-    return drawingScore(r.routes, ends, col, row, r.cell.w, r.cell.h)
+    return drawingStats(r.routes, ends, col, row, r.cell.w, r.cell.h).score
   }
   // Sparse graphs with leaves (the DR layers' shape: about one edge per node, a few hubs).
   const leafy = (seed: number) => {

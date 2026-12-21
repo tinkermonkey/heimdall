@@ -1,6 +1,6 @@
 ---
 name: heimdall-primitives
-description: Heimdall component guide for Primitives: Icon, Avatar, Button, Chip, Badge, StatusBadge, VersionPill, SegmentedControl
+description: Heimdall component guide for Primitives: Icon, Skeleton, Avatar, Button, Chip, Badge, StatusBadge, VersionPill, SegmentedControl
 ---
 
 Import all components from `@tinkermonkey/heimdall-ui`. Import the CSS once at your app entry point:
@@ -23,6 +23,7 @@ import { Icon } from '@tinkermonkey/heimdall-ui'
 | ---- | ---- | ------- | ----------- |
 | `name` | `IconName` | required | Key of the `ICONS` map |
 | `size` | `number` | `24` | Width and height in pixels |
+| `spin` | `boolean` | `false` | Turns the icon, one turn a second, for the `spinner` glyph; still under `prefers-reduced-motion` |
 | `...svgProps` | | | Remaining props spread onto the root `<svg>` |
 
 ### Usage
@@ -30,6 +31,11 @@ import { Icon } from '@tinkermonkey/heimdall-ui'
 ```tsx
 // Minimal
 <Icon name="settings" size={16} />
+```
+
+```tsx
+// A spinner that turns (stops under prefers-reduced-motion)
+<Icon name="spinner" size={16} spin />
 ```
 
 ```tsx
@@ -45,7 +51,7 @@ import { Icon } from '@tinkermonkey/heimdall-ui'
 - `aria-hidden` is set automatically unless `aria-label` is passed. `aria-label` alone does not add a role; pass `role="img"` for standalone icons that convey meaning.
 - An unknown name (e.g. from untyped data cast to `IconName`) logs a console warning and renders nothing.
 - Stroke-only (`fill="none"`, `stroke="currentColor"`, width 1.75): set color through the parent's or the icon's text color.
-- `spinner` and `loading` are static glyphs. Add a rotation animation yourself if they should spin.
+- `spinner` and `loading` are static glyphs; pass `spin` to turn one. `spin` is a plain rotation, so it reads best on `spinner` (a 270° arc). Under `prefers-reduced-motion` it does not turn and the arc stays as a still mark.
 - Inside a `Button`, the button's CSS forces every child `<svg>` to 14×14 with stroke width 2, so `size` has no visible effect there.
 
 ## Icon map
@@ -74,6 +80,45 @@ Representative keys: `dashboard`, `schema`, `pipeline`, `graph`, `search`, `plus
 
 - Type data-driven icon fields as `IconName` so typos fail at compile time.
 - Adding an icon to the library means adding a key and path string to `ICONS` in `src/components/Icon.tsx`; consumers cannot register icons at runtime.
+
+---
+
+## Skeleton
+
+A loading placeholder: a block on `canvas-surface-2` with a slow sweep, hidden from assistive technology.
+
+```tsx
+import { Skeleton } from '@tinkermonkey/heimdall-ui'
+```
+
+### Props
+
+| Prop | Type | Default | Description |
+| ---- | ---- | ------- | ----------- |
+| `width` | `number \| string` | the container's width | A number is px; a string is any CSS length |
+| `height` | `number \| string` | `'1em'` | A number is px; a string is any CSS length. `auto` when `aspectRatio` is set |
+| `aspectRatio` | `number \| string` | — | CSS `aspect-ratio` (`1.5`, `'16 / 9'`); set `width` and leave `height` out |
+| `radius` | `number \| string` | `var(--radius-sm)` | Corner radius; `'50%'` for a circle |
+| `className` | `string` | — | Additional class names |
+| `...divProps` | | | Remaining props spread onto the root `<div>` |
+
+### Usage
+
+```tsx
+// A text block, an avatar and an image while a card loads
+<div aria-busy="true">
+  <Skeleton width={48} height={48} radius="50%" />
+  <Skeleton height={14} />
+  <Skeleton width="60%" height={12} />
+  <Skeleton width={160} aspectRatio="16 / 9" radius={8} />
+</div>
+```
+
+### Gotchas
+
+- It is `aria-hidden`, so a screen reader hears nothing: mark the region that is loading `aria-busy="true"` and announce the load some other way (a `role="status"` line, or a loading `Button`).
+- The sweep is a slow, ease-in-out pass over the block; under `prefers-reduced-motion` it does not sweep and the block is still.
+- With no `height` and no `aspectRatio` the block is `1em` tall, which is a line of text at the surrounding font size.
 
 ---
 
@@ -147,7 +192,8 @@ import { Button } from '@tinkermonkey/heimdall-ui'
 | `icon` | `boolean` | — | Square button for icon-only use |
 | `children` | `ReactNode` | required | Label, icon, or both |
 | `href` | `string` | — | Renders an `<a href>` with the same classes; the rest are anchor props (`target`, `rel`, `download`, ...) and the `ref` is the anchor. Typed as a union: `ButtonProps` (button) or `ButtonLinkProps` (link), `ButtonAnyProps` for both |
-| `disabled` | `boolean` | `false` | Native `disabled`; on a link, `aria-disabled` with `tabIndex={-1}` |
+| `loading` | `boolean` | `false` | Work is under way: a spinner is drawn over the label (which keeps its place, so the width does not change), with `aria-busy` and `aria-disabled`; clicks are ignored. On a link, `tabIndex={-1}` and no `href` |
+| `disabled` | `boolean` | `false` | Native `disabled`; on a link, `aria-disabled` with `tabIndex={-1}` and no `href`. Wins over `loading` |
 | `type` | `'button' \| 'submit' \| 'reset'` | `'button'` | Native button type (button form only) |
 | `...buttonProps` | | | Remaining props spread onto the root `<button>` (or `<a>` with `href`) |
 
@@ -167,6 +213,12 @@ import { Button } from '@tinkermonkey/heimdall-ui'
 <Button variant="danger" onClick={() => deleteClass('cls_organism')}>Delete</Button>
 <Button variant="link">View lineage</Button>
 <Button type="submit" disabled>Unavailable</Button>
+```
+
+```tsx
+// Loading: the click is ignored while the request runs, and the button keeps its size
+<Button loading={saving} onClick={save}>Save</Button>
+<Button href="/export" loading={exporting} variant="secondary">Export</Button>
 ```
 
 ```tsx
@@ -197,7 +249,10 @@ import { Button } from '@tinkermonkey/heimdall-ui'
 - `link` drops height, padding and border; it is underlined text in `accent-primary-deep`.
 - Disabled buttons use `opacity: 0.5` and `pointer-events: none`, so tooltips or hover handlers on a disabled button never fire. Wrap it if a tooltip is needed.
 - A link-form Button passes `onClick` through untouched, so it is called for modifier and middle clicks too. Use `isPlainLinkClick(event)` (exported, with its opposite `isModifiedClick`) before routing client-side; otherwise cmd/ctrl-click stops opening a new tab. Other components with `href` (TabBar, Table `rowHref`, LineageRail, ResultCard actions, NavItem, Sidebar) call their own callback for plain clicks only.
-- A disabled link is `aria-disabled` with `tabIndex={-1}` and does not navigate; there is no native `disabled` on an anchor.
+- A disabled or loading link is `aria-disabled` with `tabIndex={-1}` and has no `href` (it keeps `role="link"`), so a click, a middle click and "open in new tab" all do nothing; there is no native `disabled` on an anchor.
+- A loading button is not natively `disabled`: it stays focusable, so focus is not lost when `loading` turns on, and its `onClick` is not called and the click is cancelled (a `type="submit"` button does not submit). `aria-busy` tells assistive technology; announce the result (a toast, a `role="status"` line) when it ends.
+- While loading, the label stays in the layout but is not drawn, so the button does not change width; give it a label that names the action ("Save"), not "Saving…". Under `prefers-reduced-motion` the spinner does not turn.
+- A loading button is not faded like a disabled one.
 
 ---
 

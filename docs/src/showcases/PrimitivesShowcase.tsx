@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { ICONS, Icon, Button, Chip, Badge, StatusBadge, VersionPill, SegmentedControl, type IconName } from '@tinkermonkey/heimdall-ui'
+import { ICONS, Icon, Skeleton, Button, Chip, Badge, StatusBadge, VersionPill, SegmentedControl, type IconName } from '@tinkermonkey/heimdall-ui'
 import { PageHeader, ShowcaseSection, DemoRow, PropsTable, PropRow } from '../components/ShowcaseSection'
 
 const ICON_NAMES = Object.keys(ICONS) as IconName[]
@@ -23,6 +23,15 @@ export function IconShowcase() {
           ))}
         </DemoRow>
       </ShowcaseSection>
+      <ShowcaseSection label="Spin" description="spin turns the icon, one turn a second, for the spinner glyph. It stops under prefers-reduced-motion.">
+        <DemoRow>
+          <Icon name="spinner" size={16} spin />
+          <Icon name="spinner" size={24} spin />
+          <span style={{ color: 'rgb(var(--status-cyan))', display: 'inline-flex' }}>
+            <Icon name="spinner" size={24} spin />
+          </span>
+        </DemoRow>
+      </ShowcaseSection>
       <ShowcaseSection label="All icons" description="Each icon is named as a key in the ICONS map. Use `name` to reference it.">
         <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(88px, 1fr))', gap: 6 }}>
           {ICON_NAMES.map(name => (
@@ -37,7 +46,39 @@ export function IconShowcase() {
         <PropsTable>
           <PropRow name="name" type="IconName" description="Key from the ICONS map" />
           <PropRow name="size" type="number" def="24" description="Width and height in px" />
+          <PropRow name="spin" type="boolean" def="false" description="Turns the icon, one turn a second; still under prefers-reduced-motion. For the spinner glyph" />
           <PropRow name="aria-label" type="string" description="Accessible label; omit when icon is decorative (aria-hidden applied automatically)" />
+          <PropRow name="className" type="string" description="Additional CSS class names" />
+        </PropsTable>
+      </ShowcaseSection>
+    </div>
+  )
+}
+
+export function SkeletonShowcase() {
+  return (
+    <div>
+      <PageHeader name="Skeleton" description="Loading placeholder: a block on canvas-surface-2 with a slow sweep, hidden from assistive technology. The sweep stops under prefers-reduced-motion." />
+      <ShowcaseSection label="Lines" description="The default is the width of its container and 1em tall.">
+        <div style={{ display: 'flex', flexDirection: 'column', gap: 8, maxWidth: 420 }}>
+          <Skeleton />
+          <Skeleton width="60%" height={12} />
+          <Skeleton width={120} height={12} />
+        </div>
+      </ShowcaseSection>
+      <ShowcaseSection label="Shapes" description="radius makes a circle with 50%; aspectRatio with a width sets the height.">
+        <DemoRow>
+          <Skeleton width={48} height={48} radius="50%" />
+          <Skeleton width={160} aspectRatio="16 / 9" radius={8} />
+          <Skeleton width={96} aspectRatio={1} radius={0} />
+        </DemoRow>
+      </ShowcaseSection>
+      <ShowcaseSection label="Props">
+        <PropsTable>
+          <PropRow name="width" type="number | string" description="A number is px; a string is any CSS length. Default: the width of the container" />
+          <PropRow name="height" type="number | string" def="'1em'" description="A number is px; a string is any CSS length. auto when aspectRatio is set" />
+          <PropRow name="aspectRatio" type="number | string" description="CSS aspect-ratio, such as 1.5 or '16 / 9'. Set width and leave height out" />
+          <PropRow name="radius" type="number | string" def="var(--radius-sm)" description="Corner radius; '50%' for a circle" />
           <PropRow name="className" type="string" description="Additional CSS class names" />
         </PropsTable>
       </ShowcaseSection>
@@ -48,7 +89,7 @@ export function IconShowcase() {
 export function ButtonShowcase() {
   return (
     <div>
-      <PageHeader name="Button" description="Primary interactive element. Six variants, two sizes. Accepts any button HTML attributes, or anchor attributes with href (a link that looks the same)." />
+      <PageHeader name="Button" description="Primary interactive element. Six variants, two sizes, a loading state. Accepts any button HTML attributes, or anchor attributes with href (a link that looks the same)." />
       <ShowcaseSection label="Variants">
         <DemoRow>
           <Button variant="primary">Primary</Button>
@@ -89,6 +130,16 @@ export function ButtonShowcase() {
           <Button variant="danger" disabled>Danger</Button>
         </DemoRow>
       </ShowcaseSection>
+      <ShowcaseSection label="Loading" description="loading puts a spinner over the label, which keeps its place, so the button keeps its width. The button is aria-busy and aria-disabled, takes no click and keeps focus. A loading link also has no href, so it cannot be followed.">
+        <DemoRow>
+          <Button variant="primary" loading>Save</Button>
+          <Button variant="accent" loading>Run pipeline</Button>
+          <Button variant="secondary" loading>Cancel</Button>
+          <Button variant="ghost" size="sm" loading>Refresh</Button>
+          <Button variant="ghost" icon aria-label="Refresh" loading><Icon name="zap" size={14} /></Button>
+          <Button href="#loading" variant="secondary" loading>Open</Button>
+        </DemoRow>
+      </ShowcaseSection>
       <ShowcaseSection
         label="Link form (href)"
         description="With href a Button is an <a> with the same variants, sizes and icon form: it opens in a new tab on cmd/ctrl-click and shows its address. onClick sees every click; to route client-side, call preventDefault after isPlainLinkClick."
@@ -104,11 +155,12 @@ export function ButtonShowcase() {
       </ShowcaseSection>
       <ShowcaseSection label="Props">
         <PropsTable>
-          <PropRow name="href" type="string" description="Renders an <a href> with the same classes; the remaining props are anchor props (target, rel, download, ...). Typed as a union with the button form (ButtonLinkProps). A disabled link is aria-disabled, leaves the tab order and does not navigate. The ref is the anchor." />
+          <PropRow name="href" type="string" description="Renders an <a href> with the same classes; the remaining props are anchor props (target, rel, download, ...). Typed as a union with the button form (ButtonLinkProps). A disabled or loading link is aria-disabled, leaves the tab order and has no href, so nothing can open it. The ref is the anchor." />
           <PropRow name="variant" type="'primary' | 'accent' | 'secondary' | 'ghost' | 'danger' | 'link'" def="'primary'" description="Visual style" />
           <PropRow name="size" type="'sm' | 'md'" def="'md'" description="Height: md=34px sm=28px" />
           <PropRow name="icon" type="boolean" description="Constrains button to a square (equal width/height) for icon-only use" />
-          <PropRow name="disabled" type="boolean" description="Native disabled attribute; on a link, aria-disabled with tabIndex -1" />
+          <PropRow name="loading" type="boolean" def="false" description="Spinner over the label, aria-busy and aria-disabled; clicks are ignored and the width does not change. On a link, tabIndex -1 and no href" />
+          <PropRow name="disabled" type="boolean" description="Native disabled attribute; on a link, aria-disabled with tabIndex -1 and no href. Wins over loading" />
           <PropRow name="children" type="ReactNode" description="Button label and/or icon" />
           <PropRow name="className" type="string" description="Additional CSS class names" />
         </PropsTable>

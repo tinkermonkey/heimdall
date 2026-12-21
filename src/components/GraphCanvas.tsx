@@ -27,7 +27,7 @@ import {
   type Point,
   type EdgeAnchor,
 } from "../utils/graph";
-import { polylineToRoutedEdge, onBusBranch, type RoutedEdge } from "../utils/channelRouter";
+import { polylineToRoutedEdge, onBusBranch, type RoutedEdge } from "../utils/routedEdge";
 import { busBranches, busBandHeads } from "../utils/orthogonalBus";
 import {
   forceLayout,
@@ -2444,20 +2444,15 @@ export const GraphCanvas = React.forwardRef<HTMLDivElement, GraphCanvasProps>(
             pinned: n.x !== undefined && n.y !== undefined,
           }));
           if (layout === "compound") {
-            const seenIds = new Set<string>();
-            const compoundNodes = [];
-            for (const n of nodes) {
-              if (seenIds.has(n.id)) continue;
-              seenIds.add(n.id);
-              compoundNodes.push({
-                id: n.id,
-                parentId: n.parentId,
-                // An open group is not measured: its width is the room its label (and collapse
-                // button) needs, and it grows to fit its children.
-                width: openGroupIds.has(n.id) ? groupLabelWidth(n.label, hasCollapseToggle) : dims.get(n.id)?.width ?? DEFAULT_NODE_W,
-                height: openGroupIds.has(n.id) ? 0 : dims.get(n.id)?.height ?? DEFAULT_NODE_H,
-              });
-            }
+            // A duplicate id is the engine's to drop (layoutInput.ts: the first copy is kept).
+            const compoundNodes = nodes.map((n) => ({
+              id: n.id,
+              parentId: n.parentId,
+              // An open group is not measured: its width is the room its label (and collapse
+              // button) needs, and it grows to fit its children.
+              width: openGroupIds.has(n.id) ? groupLabelWidth(n.label, hasCollapseToggle) : dims.get(n.id)?.width ?? DEFAULT_NODE_W,
+              height: openGroupIds.has(n.id) ? 0 : dims.get(n.id)?.height ?? DEFAULT_NODE_H,
+            }));
             const edgeList = edges ?? [];
             const result = compoundLayout(
               compoundNodes,

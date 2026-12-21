@@ -1,0 +1,36 @@
+.skeleton {
+  position: relative;
+  display: block;
+  height: 1em;
+  border-radius: var(--radius-sm);
+  background: rgb(var(--canvas-surface-2));
+  overflow: hidden;
+}
+
+/* The sweep: a soft band that crosses the block, then rests before the next pass. */
+.skeleton::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, transparent, rgb(var(--canvas-border-strong) / 0.6), transparent);
+  transform: translateX(-100%);
+  animation: skeleton-sweep 1.8s ease-in-out infinite;
+}
+
+@keyframes skeleton-sweep {
+  0% {
+    transform: translateX(-100%);
+  }
+  60%,
+  100% {
+    transform: translateX(100%);
+  }
+}
+
+/* Reduced motion: no sweep. The block stays a still placeholder. */
+@media (prefers-reduced-motion: reduce) {
+  .skeleton::after {
+    animation: none;
+    display: none;
+  }
+}

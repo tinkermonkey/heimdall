@@ -79,7 +79,7 @@ const MAX_SEED_NEIGHBOURS = 12
 // Label room. GraphCanvas centres an edge's label pill on one of its straight segments. On a
 // horizontal segment the pill's width must fit (a 13-character predicate: 6.2 px a character + 14,
 // about 96 px); on a vertical one only its height (LABEL_RUN_V). An edge with no segment long
-// enough costs LABEL_WEIGHT in drawingScore; in the refinement a straight edge between horizontally
+// enough costs LABEL_WEIGHT in drawingStats; in the refinement a straight edge between horizontally
 // adjacent cards whose gap is under LABEL_RUN costs PROXY_LABEL_WEIGHT.
 const LABEL_RUN = 96
 const LABEL_RUN_V = 32
@@ -573,18 +573,11 @@ export function separateRoots(inp: RefineInput): boolean {
 }
 
 /**
- * The same score on a routed drawing (the candidates' comparison in orthogonalLayout): proper
- * crossings between segments of distinct edges, bends, length in cells and the fit term over the
- * whole placement. Routes are merged polylines; dropped edges (null ends) are skipped.
- */
-export function drawingScore(routes: Array<Array<{ x: number; y: number }>>, ends: Array<[number, number] | null>, col: Int32Array, row: Int32Array, cw: number, ch: number): number {
-  return drawingStats(routes, ends, col, row, cw, ch).score
-}
-
-/**
- * drawingScore's parts, and how many of the vision's per-drawing bars the drawing breaks (item 2:
- * mean bends <= 1, no edge over 4 bends; item 3: crossings <= max(2, 0.1 per edge)). The candidates
- * in orthogonalLayout rank by broken bars first, then by score.
+ * The score on a routed drawing (the candidates' comparison in orthogonalLayout): proper crossings between segments of
+ * distinct edges, bends, length in cells and the fit term over the whole placement, and how many of the vision's
+ * per-drawing bars the drawing breaks (item 2: mean bends <= 1, no edge over 4 bends; item 3: crossings <= max(2, 0.1
+ * per edge)). The candidates in orthogonalLayout rank by broken bars first, then by score. Routes are merged
+ * polylines; dropped edges (null ends) are skipped.
  */
 export function drawingStats(routes: Array<Array<{ x: number; y: number }>>, ends: Array<[number, number] | null>, col: Int32Array, row: Int32Array, cw: number, ch: number): { score: number; crossings: number; bends: number; maxBends: number; barsBroken: number; drawn: number } {
   type S = { e: number; h: boolean; at: number; lo: number; hi: number }

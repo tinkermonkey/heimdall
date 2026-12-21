@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest'
-import { polylineToRoutedEdge } from './channelRouter'
+import { polylineToRoutedEdge } from './routedEdge'
 
 describe('polylineToRoutedEdge', () => {
   it('anchors the label on the longest straight segment, never on a bend corner', () => {

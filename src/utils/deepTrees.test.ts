@@ -19,6 +19,11 @@ const finite = (p: { x: number; y: number } | undefined): boolean =>
 // parent's frame; compound routes each edge over a grid of the whole graph's box lines): a
 // 10,000-node chain takes seconds, not milliseconds.
 const SLOW = 180_000
+// Every other test here takes a second or two at most on an idle machine (10,000-node radial tree and
+// nested groups: about 1.3 s), but a loaded runner (a full run beside other work, CI shards) can
+// stretch that past Vitest's 5 s default (#708): a budget for a loaded machine, not a claim about
+// the engines' speed.
+const LOADED = 60_000
 
 describe.each([3_000, 10_000])('a %i-node chain', (n) => {
   const ids = chainIds(n)
@@ -31,14 +36,14 @@ describe.each([3_000, 10_000])('a %i-node chain', (n) => {
     expect(structuralDescendants('n0', forest.childrenOf).size).toBe(n - 1)
     const { leafToGroup } = galaxyGroupMap(forest.roots, forest.childrenOf)
     expect(leafToGroup.size).toBe(n)
-  })
+  }, LOADED)
 
   it('breaks a structural cycle as long as the chain', () => {
     const closed = [...edges, { source: ids[n - 1], target: ids[0], structural: true }]
     const forest = buildStructuralForest(ids, closed)
     expect(forest.roots).toHaveLength(1)
     expect(structuralDescendants(forest.roots[0], forest.childrenOf).size).toBe(n - 1)
-  })
+  }, LOADED)
 
   it('lays out in radial-tree with finite positions', () => {
     const nodes: LayoutNode[] = ids.map((id) => ({ id, x: 0, y: 0, width: 40, height: 24 }))
@@ -49,7 +54,7 @@ describe.each([3_000, 10_000])('a %i-node chain', (n) => {
     for (const id of ids) expect(finite(out.positions.get(id))).toBe(true)
     expect(out.ringGeometry).toHaveLength(n - 1)
     for (const t of out.trunkBoundaries.values()) expect(Number.isFinite(t.r)).toBe(true)
-  })
+  }, LOADED)
 
   it('lays out in galaxy with finite positions', () => {
     const nodes: GalaxyLayoutNode[] = ids.map((id) => ({ id, width: 40, height: 24 }))
@@ -79,7 +84,7 @@ describe.each([3_000, 10_000])('a %i-node chain', (n) => {
     for (const g of out.groups.values()) {
       expect(Number.isFinite(g.x) && Number.isFinite(g.y) && Number.isFinite(g.width) && Number.isFinite(g.height)).toBe(true)
     }
-  })
+  }, LOADED)
 })
 
 describe('a node with very many children', () => {
@@ -91,7 +96,7 @@ describe('a node with very many children', () => {
     const forest = buildStructuralForest(ids, edges)
     expect(structuralDescendants('root', forest.childrenOf).size).toBe(n + 1)
     expect(structuralDescendants('c0', forest.childrenOf).size).toBe(0)
-  })
+  }, LOADED)
 })
 
 describe('compound with very many layers or very wide layers', () => {
@@ -101,7 +106,7 @@ describe('compound with very many layers or very wide layers', () => {
     const out = compoundLayout(nodes, [], { maxPerLayer: n })
     expect(out.positions.size).toBe(n)
     expect(finite(out.positions.get(`w${n - 1}`))).toBe(true)
-  })
+  }, LOADED)
 })
 
 // The same inputs must draw the same pictures after the traversals went iterative: these goldens
@@ -143,7 +148,7 @@ describe('output on existing small inputs is unchanged', () => {
         "roots": "r s t lone x",
       }
     `)
-  })
+  }, LOADED)
 
   it('radialTreeLayout', () => {
     const nodes: LayoutNode[] = treeIds.map((id, i) => ({ id, x: 0, y: 0, width: 60 + (i % 3) * 10, height: 28 }))
@@ -161,12 +166,12 @@ describe('output on existing small inputs is unchanged', () => {
         "trunks": "r:-216.753,-7.573,673.593 s:671.294,-7.573,202.455 t:570.947,392.253,197.772 lone:493.812,-206.822,52.379 x:533.177,-456.617,188.498",
       }
     `)
-  })
+  }, LOADED)
 
   it('galaxyLayout', () => {
     const nodes: GalaxyLayoutNode[] = treeIds.map((id, i) => ({ id, width: 60 + (i % 3) * 10, height: 28 }))
     expect(pts(galaxyLayout(nodes, treeEdges))).toMatchInlineSnapshot(`"r:-182.036,-28.959 a:-350.923,-28.959 a1:-475.02,95.137 a1x:-591.878,95.137 a1xx:-675.99,24.291 a1y:-351.137,95.137 a2:-263.325,-116.558 b:-78.726,-88.605 b1:34.151,-68.485 c:-129.345,62.305 t:529.741,-28.959 leaf:408.2,-28.959 u:644.397,-28.959 s:451.671,310.291 s1:327.789,310.291 x:443.183,-349.29 y:330.916,-349.29 lone:239.28,-510.924"`)
-  })
+  }, LOADED)
 
   it('compoundLayout (groups, a cycle, a wrapped layer, routes)', () => {
     const leaf = (id: string, parentId?: string): CompoundNode => ({ id, parentId, width: 90, height: 34 })
@@ -210,5 +215,5 @@ describe('output on existing small inputs is unchanged', () => {
         "routes": "228,34 228,186 173,186 173,342.5 227.5,342.5 /  /  /  /  / 228,343 228,407 / 228,441 228,525 / 183,542 161,542 161,142 228,142 228,34 / 183,17 45,17 45,98 / 228,34 228,115 244,115 / 183,17 167,17 167,98 / 273,17 411,17 411,98 / 183,17 106,17 106,196 / 228,34 228,196 / 273,17 350,17 350,196 / 167,132 167,424 183,424 /  / ",
       }
     `)
-  })
+  }, LOADED)
 })

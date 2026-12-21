@@ -6,6 +6,7 @@ import './styles/utilities.css'
 import './tokens/theme.css'
 
 export { ICONS, Icon, type IconName, type IconProps } from './components/Icon'
+export { Skeleton, type SkeletonProps } from './components/Skeleton'
 export { Avatar, type AvatarProps, type AvatarSize, type AvatarShape } from './components/Avatar'
 export {
   Button,

@@ -1,0 +1,18 @@
+id: changeset-1797879240549-hk72wyvel
+name: 574-remove-dead-layout-code
+description: |-
+  Remove the dead and redundant layout code left by #419, the bus work and #573's shared cleaning step (#574), and give every test on the 10,000-node chain a timeout a loaded runner can meet (#708). No drawing changes.
+
+  **In scope:**
+  - `channelRouter.ts` renamed `routedEdge.ts` (it only wraps a polyline and anchors labels); its two `polylineToRoutedEdge` test sketches and the `onBusBranch` location of `application.applicationfunction.bus-member-label-branches` follow.
+  - `drawingScore` removed (a wrapper over `drawingStats`); `portOffsets` shared by the lattice and the engine; `buildSprings`, organic Stage 0, compound's byId and lifted null check, the orthogonal engine's own dropped-edge counter and GraphCanvas's compound `seenIds` lose the guards the cleaning step made redundant.
+  - Public API kept and marked deprecated in the CHANGELOG, not removed: `LayoutNode.gravityTarget` / `gravityStrength`, `OrthogonalLayoutOptions.busTreeEdges`, `radialTreeLayout`'s unused `_edges` argument. Descriptions of `data-model.schemadefinition.layout-node`, `.orthogonal-layout-options` and `application.applicationfunction.radial-tree-layout-algorithm` say so.
+
+  **Done when:** unit tests pass, the graph Playwright specs' baselines are unchanged, and the model's source references name files that exist.
+created: 2026-12-21T18:54:00.572Z
+modified: 2026-12-21T19:08:06.923Z
+status: committed
+baseSnapshot: v2:sha256:18d6d9b2c1edff227d80ead2a127a291680d2bd43e54d0a4297744035291b912
+origin:
+  kind: plan
+purpose: plan
