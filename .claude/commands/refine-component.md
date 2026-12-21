@@ -71,7 +71,7 @@ With the information from Phase 1, evaluate the component across these 6 dimensi
 - Are all props typed precisely? No `any`, no `object`, no `ReactNode` where a specific union would be better?
 - Does the component extend the appropriate HTML element's props (e.g., `React.ButtonHTMLAttributes<HTMLButtonElement>`) so all native attributes pass through?
 - Are all exported types actually exported from `src/index.ts`?
-- Are prop names consistent with other Heimdall components (e.g., `isOpen` not `open`, `onClose` not `handleClose`)?
+- Are prop names consistent with other Heimdall components (e.g., open state is `open` / `onOpenChange` / `defaultOpen`, never `isOpen`; `onClose` not `handleClose`)?
 
 #### Dimension 2: Defaults
 - Do defaults represent the most common use case?
