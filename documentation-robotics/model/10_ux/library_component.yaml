@@ -1872,7 +1872,7 @@ ux.librarycomponent.shell-page:
   type: librarycomponent
   layer_id: ux
   name: ShellPage
-  description: 'A page region inside ShellLayout''s canvas, declared by the page itself: `mode="scroll"` (default) is an ordinary block in the padded scrolling canvas; `mode="fill"` turns the canvas''s padding and scrolling off and fills it edge to edge, so the page''s own regions scroll (#610).'
+  description: 'A page region inside ShellLayout''s canvas, declared by the page itself: `mode="scroll"` (default) is an ordinary block in the padded scrolling canvas; `mode="fill"` turns the canvas''s padding and scrolling off and fills it edge to edge, so the page''s own regions scroll (#610). It must be a direct child of ShellLayout: the rule is CSS-only (`.shell-layout__canvas:has(> .shell-page--fill)`), so server rendering and hydration are unchanged, and it needs `:has()` (Chrome 105, Safari 15.4, Firefox 121); without it the page still fills but the canvas keeps its padding and scrolls.'
   attributes:
     type: layout
     category: heimdall-shell
@@ -1884,8 +1884,8 @@ ux.librarycomponent.shell-page:
         symbol: ShellPage
   metadata:
     created_at: 2026-12-21T16:11:16.819Z
-    updated_at: 2026-12-21T16:11:16.819Z
-    version: 1
+    updated_at: 2026-12-21T16:37:55.339Z
+    version: 2
 ux.librarycomponent.side-by-side-diff:
   id: 7cc455fb-29b3-402a-84fc-e398f3961ccf
   path: ux.librarycomponent.side-by-side-diff

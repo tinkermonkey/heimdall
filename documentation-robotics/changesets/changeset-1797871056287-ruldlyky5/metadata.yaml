@@ -1,0 +1,10 @@
+id: changeset-1797871056287-ruldlyky5
+name: shell-page-descriptions-610
+description: "Review fixes for PR #688: ShellPage's description names its direct-child and :has() constraints, and the app-shell elements name ShellPage (#610)."
+created: 2026-12-21T16:37:36.302Z
+modified: 2026-12-21T16:37:55.515Z
+status: committed
+baseSnapshot: v2:sha256:cfd4c07691047ad7c860c9405381a80da2b76bbe7468ab0b7c98b0c72f76de3a
+origin:
+  kind: plan
+purpose: plan
