@@ -274,7 +274,7 @@ function crossings(route: readonly Point[], others: readonly (readonly Point[])[
   return n
 }
 
-/** A lead is clear when its ends meet their boxes' sides, it stays 2 px off every other node box and runs within 4 px along no edge outside its group. */
+/** A lead is clear when its ends meet their boxes' sides, it keeps `clearance` (at least 2 px) off every node box it does not end on (#589) and runs within 4 px along no edge outside its group. */
 function clear(lead: readonly Point[], boxes: readonly BusLeadBox[], ends: [number, number], others: readonly (readonly Point[])[], clearance: number): boolean {
   // Its far end, moved along the target's side with its lane, must still meet that side.
   const onSide = (p: Point, b: BusLeadBox) => (Math.abs(Math.abs(p.x - b.x) - b.hw) < 0.5 && Math.abs(p.y - b.y) <= b.hh - 2)
