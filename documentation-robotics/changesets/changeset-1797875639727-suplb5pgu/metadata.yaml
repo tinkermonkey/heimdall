@@ -1,0 +1,19 @@
+id: changeset-1797875639727-suplb5pgu
+name: 573-clean-layout-input
+description: |-
+  Every layout engine runs on one cleaned, deterministic graph (heimdall #573).
+
+  **In scope:**
+  - A shared cleaning step, `cleanLayoutGraph` in `src/utils/layoutInput.ts`: keeps the first copy of a duplicate node id, drops self-loops and edges with an unknown end, merges repeats of a source→target pair (keeps the first), treats a node without finite x/y as unplaced (never pinned). Called at the top of forceLayout, clusteredForceLayout, organicLayout, OrthogonalLayout.layout, galaxyLayout/galaxySimulationStep, radialTreeLayout and compoundLayout. Routing engines (orthogonal, compound) keep parallel edges, since each is drawn, and return routes index-aligned with the input.
+  - `compareText`: a fixed-locale (`en`) collator for label ordering in layered/layout.ts, laneLayout.ts and the other label sorts.
+  - Louvain synthetic cluster ids get a prefix no input id starts with.
+  - A cross-engine Vitest test: finite positions for every node and a repeatable result, for a graph with duplicate ids, duplicate edges, self-loops and a hub.
+
+  **Done when:** the cross-engine test passes for force, force-clustered, organic, orthogonal, galaxy, radial-tree, compound and layer-lanes, and existing goldens and graph baselines hold.
+created: 2026-12-21T17:53:59.803Z
+modified: 2026-12-21T18:19:30.944Z
+status: committed
+baseSnapshot: v2:sha256:0544640e69e4c58ef14c9cdc2a6479b7167ea02e9e8ba29f49f60d6ed769b735
+origin:
+  kind: plan
+purpose: plan

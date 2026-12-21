@@ -28,6 +28,7 @@ import { GraphToolbar, type GraphToolbarPosition } from './GraphToolbar'
 import type { BranchMapCenteredItem } from './BranchMap'
 import './BranchMap.css'
 import './BranchMapCentered.css'
+import { compareText } from '../utils/layoutInput'
 
 /** The centered layout of `BranchMap` (`layout="centered"`): one project, its trunk down the middle and a lane beside it for every line. */
 export interface BranchMapCenteredProps extends Omit<React.HTMLAttributes<HTMLDivElement>, 'onSelect'> {
@@ -396,7 +397,7 @@ export const CenteredBranchMap = React.forwardRef<HTMLDivElement, BranchMapCente
         const at = anchorOf(item.id)
         if (at) list.push({ id: item.id, x: at.x, y: at.y, rank: item.kind === 'lane' ? 0 : 1 })
       }
-      list.sort((a, b) => a.y - b.y || a.rank - b.rank || a.x - b.x || a.id.localeCompare(b.id))
+      list.sort((a, b) => a.y - b.y || a.rank - b.rank || a.x - b.x || compareText(a.id, b.id))
       return { list, where: new Map(list.map((n, i) => [n.id, i])) }
     }, [index, anchorOf])
 

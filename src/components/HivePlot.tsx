@@ -11,6 +11,7 @@ import { layerPaletteColor } from '../utils/layered/buildLayeredIndex'
 import type { LinkEmphasis } from '../utils/layered/emphasis'
 import type { BuildLayeredIndexOptions, IndexedLink, IndexedNode } from '../utils/layered/types'
 import './HivePlot.css'
+import { compareText } from '../utils/layoutInput'
 
 export interface HivePlotInteractions {
   /** Click, Enter or Space on a node selects it (again clears); Escape clears. Default true. */
@@ -233,7 +234,7 @@ export const HivePlot = React.forwardRef<HTMLDivElement, HivePlotProps>(
 
     // Nodes along each axis, inner to outer: the keyboard's arrow-key order.
     const axisOrder = useMemo(
-      () => hive.axes.map((ax) => [...nodesOnAxis.get(ax.layerId)!].sort((a, b) => hive.radiusOf.get(a)! - hive.radiusOf.get(b)! || a.localeCompare(b))),
+      () => hive.axes.map((ax) => [...nodesOnAxis.get(ax.layerId)!].sort((a, b) => hive.radiusOf.get(a)! - hive.radiusOf.get(b)! || compareText(a, b))),
       [hive, nodesOnAxis],
     )
 
@@ -339,7 +340,7 @@ export const HivePlot = React.forwardRef<HTMLDivElement, HivePlotProps>(
         for (const l of visibleAxes) {
           l.nodeIds
             .map((id) => index.nodeById.get(id)!)
-            .sort((a, b) => b.degree - a.degree || a.label.localeCompare(b.label))
+            .sort((a, b) => b.degree - a.degree || compareText(a.label, b.label))
             .slice(0, axisLabels)
             .forEach((n) => set.add(n.id))
         }
@@ -398,7 +399,7 @@ export const HivePlot = React.forwardRef<HTMLDivElement, HivePlotProps>(
     const baseLabels = useMemo(() => {
       const ids = [...labeled].filter((id) => hive.radiusOf.has(id))
       const prio = (id: string) => (id === selectedId ? -2 : (reach.hopOf.get(id) ?? 99))
-      ids.sort((a, b) => prio(a) - prio(b) || index.nodeById.get(b)!.degree - index.nodeById.get(a)!.degree || a.localeCompare(b))
+      ids.sort((a, b) => prio(a) - prio(b) || index.nodeById.get(b)!.degree - index.nodeById.get(a)!.degree || compareText(a, b))
       const placed: (PlacedLabel & { id: string })[] = []
       for (const id of ids) {
         const best = bestLabel(id, placed)

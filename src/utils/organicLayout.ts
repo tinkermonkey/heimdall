@@ -1,5 +1,6 @@
 import { Delaunay } from 'd3-delaunay'
 import type { LayoutNode, LayoutEdge } from './graphLayout'
+import { cleanLayoutGraph } from './layoutInput'
 
 /**
  * Organic layout — phase-1 proof of concept of the engine described in
@@ -168,10 +169,13 @@ function growFactor(a: Box, b: Box, gap: number): number {
 // ─── main ────────────────────────────────────────────────────────────────────
 
 export function organicLayout(
-  nodes: readonly LayoutNode[],
-  edges: readonly OrganicLayoutEdge[],
+  rawNodes: readonly LayoutNode[],
+  rawEdges: readonly OrganicLayoutEdge[],
   options: OrganicLayoutOptions = {},
 ): OrganicLayoutResult {
+  // Duplicate ids (the first copy is kept), duplicate edges, self-loops and unplaced pins: see
+  // layoutInput.ts. A repeated A->B edge is merged into the first, its length and label included.
+  const { nodes, edges } = cleanLayoutGraph(rawNodes, rawEdges)
   const L = (options.preferredEdgeLength ?? 160) * (1.25 - 0.5 * Math.min(1, Math.max(0, options.compactness ?? 0.5)))
   const gap = options.minimumNodeDistance ?? 24
   const maxIterations = options.maxIterations ?? 300
