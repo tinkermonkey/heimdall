@@ -234,9 +234,32 @@ export function ToastShowcase() {
   )
 }
 
+const ENTITIES = ['life.organism', 'life.individual', 'life.population', 'schema.class', 'schema.relation']
+
+// A match with its highlight drawn: a node label, filtered by the app rather than by the palette.
+function highlight(text: string, query: string) {
+  const at = query ? text.toLowerCase().indexOf(query.toLowerCase()) : -1
+  if (at < 0) return text
+  return (
+    <>
+      {text.slice(0, at)}
+      <mark>{text.slice(at, at + query.length)}</mark>
+      {text.slice(at + query.length)}
+    </>
+  )
+}
+
 export function CommandPaletteShowcase() {
   const [open, setOpen] = useState(false)
   const [lastCommand, setLastCommand] = useState<string | null>(null)
+  const [entityOpen, setEntityOpen] = useState(false)
+  const [query, setQuery] = useState('')
+  const entityCommands = ENTITIES.filter((id) => id.includes(query.toLowerCase())).map((id) => ({
+    id,
+    label: highlight(id, query),
+    icon: 'data' as const,
+    onSelect: () => setLastCommand(id),
+  }))
 
   const commands = [
     { id: 'open-graph', label: 'Graph view', description: 'Switch to graph visualization', icon: 'graph' as const, group: 'Navigate', onSelect: () => setLastCommand('Graph view') },
@@ -249,7 +272,7 @@ export function CommandPaletteShowcase() {
 
   return (
     <div>
-      <PageHeader name="CommandPalette" description="⌘K-style command launcher. Fuzzy-filters a list of commands. Keyboard navigable (↑↓ Enter Escape)." />
+      <PageHeader name="CommandPalette" description="⌘K-style command launcher. Filters a list of commands by substring, or lists what the app gives it. Keyboard navigable (↑↓ Enter Escape)." />
       <ShowcaseSection label="Interactive demo">
         <DemoRow>
           <Button onClick={() => setOpen(true)}>
@@ -269,11 +292,38 @@ export function CommandPaletteShowcase() {
           placeholder="Search or run command…"
         />
       </ShowcaseSection>
+      <ShowcaseSection label="Controlled query, app-side filtering and node labels">
+        <DemoRow>
+          <Button
+            onClick={() => {
+              setQuery('life')
+              setEntityOpen(true)
+            }}
+          >
+            Open with the query "life"
+          </Button>
+        </DemoRow>
+        <CommandPalette
+          isOpen={entityOpen}
+          onClose={() => setEntityOpen(false)}
+          commands={entityCommands}
+          query={query}
+          onQueryChange={setQuery}
+          filter={false}
+          placeholder="Search entities…"
+        />
+      </ShowcaseSection>
       <ShowcaseSection label="Props">
         <PropsTable>
           <PropRow name="isOpen" type="boolean" description="Controls visibility" />
           <PropRow name="onClose" type="() => void" description="Called on Escape or backdrop click" />
-          <PropRow name="commands" type="Command[]" description="Array of { id, label, description?, icon?, group?, onSelect }" />
+          <PropRow name="commands" type="Command[]" description="Array of { id, label, description?, searchText?, icon?, group?, onSelect }. label and description can be nodes" />
+          <PropRow name="Command.searchText" type="string" description="Matched by the built-in filter; needed when label is a node" />
+          <PropRow name="query" type="string" description="Controls the search text. The palette calls onQueryChange and shows what you pass back; clear it yourself on close" />
+          <PropRow name="defaultQuery" type="string" def="''" description="Starting text when uncontrolled: taken each time the palette opens, and again on close and after a selection" />
+          <PropRow name="onQueryChange" type="(query: string) => void" description="Called on every change of the input" />
+          <PropRow name="filter" type="false | (command, query) => boolean" description="false lists commands as given (the app filters); a function decides per command; left out, the built-in substring match applies" />
+          <PropRow name="...divProps" type="HTMLAttributes<HTMLDivElement>" description="className, data-testid and aria-* go on the role=dialog element (data-testid='command-palette' by default)" />
           <PropRow name="Command.group" type="string" description="Optional section. Commands sharing a group render under one header, in first-appearance order." />
           <PropRow name="placeholder" type="string" def="'Search commands…'" description="Search input placeholder" />
           <PropRow name="emptyMessage" type="string" def="'No commands found'" description="Message shown when no commands match the search query" />

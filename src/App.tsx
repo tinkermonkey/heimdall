@@ -21,6 +21,7 @@ import AdvancedOverlayComponentsTestPage from './test-pages/AdvancedOverlayCompo
 import FoundationTestPage from './test-pages/FoundationTestPage'
 import NavigationComponentTestPage from './test-pages/NavigationComponentTestPage'
 import SidebarUncontrolledTestPage from './test-pages/SidebarUncontrolledTestPage'
+import ControlledSearchTestPage from './test-pages/ControlledSearchTestPage'
 import ShellLayoutChromeTestPage from './test-pages/ShellLayoutChromeTestPage'
 import SlotsAlignmentIconsTestPage from './test-pages/SlotsAlignmentIconsTestPage'
 import SidebarNestedTestPage from './test-pages/SidebarNestedTestPage'
@@ -157,6 +158,10 @@ export default function App() {
 
   if (exampleParam === 'shell-layout-chrome') {
     return <ShellLayoutChromeTestPage />
+  }
+
+  if (exampleParam === 'controlled-search') {
+    return <ControlledSearchTestPage />
   }
 
   if (exampleParam === 'slots-alignment-icons') {

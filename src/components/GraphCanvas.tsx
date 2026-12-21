@@ -32,6 +32,7 @@ import { busBranches, busBandHeads } from "../utils/orthogonalBus";
 import {
   forceLayout,
   clusteredForceLayout,
+  finitePositions,
 } from "../utils/graphLayout";
 import { organicLayout } from "../utils/organicLayout";
 import { orthogonalLayout, type OrthogonalLayout, type OrthogonalLayoutEdge } from "../utils/orthogonalLayout";
@@ -2624,6 +2625,11 @@ export const GraphCanvas = React.forwardRef<HTMLDivElement, GraphCanvasProps>(
             const radiusOf = galaxyBoundaryRadiusOf;
             boundaries = galaxySystemCircles(positions, leafToGroup, radiusOf);
           }
+          // An engine can fail to settle a node (a hub of very high degree once left every node NaN),
+          // and a position that isn't finite reaches the viewport fit and every transform: a node
+          // without one is drawn where it started. (Boundaries and routes above come from the engines'
+          // own output; the force engines no longer emit a non-finite position.)
+          positions = finitePositions(positions, layoutNodes);
         } catch (error) {
           setLayoutComputing(false);
           setLayoutError(error);

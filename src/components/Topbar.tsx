@@ -11,7 +11,25 @@ export interface BreadcrumbItem {
 export interface TopbarProps extends React.HTMLAttributes<HTMLDivElement> {
   breadcrumbs?: BreadcrumbItem[]
   searchPlaceholder?: string
+  /** Called with the text on every change of the search input. The search box is drawn when this,
+   *  `onSearchSubmit` or `searchValue` / `defaultSearchValue` is given. */
   onSearch?: (query: string) => void
+  /** The search text, to control it: the input shows what you pass and `onSearch` reports each change,
+   *  so an app clears the field with `searchValue=""`. Left out, the input keeps its own text. */
+  searchValue?: string
+  /** The search text the input starts with (uncontrolled). */
+  defaultSearchValue?: string
+  /** Called with the text when Enter is pressed in the search input (not while an IME is composing). */
+  onSearchSubmit?: (query: string) => void
+  /** Ref to the search `<input>`, to focus it from a shortcut. It is null while the box is not drawn
+   *  (no search props, or a viewport at or below `mobileBreakpoint`). */
+  searchRef?: React.Ref<HTMLInputElement>
+  /** Other attributes for the search `<input>` (`data-testid`, `aria-*`, `name`, `autoFocus`, `className`, handlers).
+   *  `onKeyDown` runs before the Enter handling and can cancel it with `preventDefault()`. Its `type`, `value`
+   *  and `onChange` are the Topbar's: use `searchValue` and `onSearch`. */
+  searchInputProps?: Omit<React.InputHTMLAttributes<HTMLInputElement>, 'type' | 'value' | 'defaultValue' | 'onChange'> & {
+    [attribute: `data-${string}`]: string | number | boolean | undefined
+  }
   /** Content rendered before the breadcrumbs (e.g. workspace switcher pill). */
   leadingContent?: React.ReactNode
   /** Optional keyboard-shortcut glyph rendered inside the search box on the right. */
@@ -26,6 +44,11 @@ export const Topbar = React.forwardRef<HTMLDivElement, TopbarProps>(
       breadcrumbs,
       searchPlaceholder = 'Search…',
       onSearch,
+      searchValue,
+      defaultSearchValue,
+      onSearchSubmit,
+      searchRef,
+      searchInputProps,
       leadingContent,
       searchHint,
       children,
@@ -43,6 +66,12 @@ export const Topbar = React.forwardRef<HTMLDivElement, TopbarProps>(
     const isMobile = mobileMatch === true
     const classNames = ['topbar', className].filter(Boolean).join(' ')
     const lastIndex = breadcrumbs ? breadcrumbs.length - 1 : -1
+    const hasSearch =
+      onSearch !== undefined ||
+      onSearchSubmit !== undefined ||
+      searchValue !== undefined ||
+      defaultSearchValue !== undefined
+    const { className: searchClassName, onKeyDown: searchKeyDown, ...searchRest } = searchInputProps ?? {}
 
     return (
       <div ref={ref} className={classNames} data-mobile={mobileMatch} {...props}>
@@ -85,14 +114,25 @@ export const Topbar = React.forwardRef<HTMLDivElement, TopbarProps>(
         </div>
 
         <div className="topbar__actions">
-          {onSearch && !isMobile && (
+          {hasSearch && !isMobile && (
             <div className="topbar__search-wrap">
               <input
-                type="search"
+                data-testid="topbar-search"
                 placeholder={searchPlaceholder}
                 aria-label={searchPlaceholder}
-                className="topbar__search"
-                onChange={e => onSearch(e.target.value)}
+                {...searchRest}
+                ref={searchRef}
+                type="search"
+                className={['topbar__search', searchClassName].filter(Boolean).join(' ')}
+                value={searchValue}
+                defaultValue={searchValue === undefined ? defaultSearchValue : undefined}
+                onChange={e => onSearch?.(e.target.value)}
+                onKeyDown={e => {
+                  searchKeyDown?.(e)
+                  if (e.key === 'Enter' && !e.defaultPrevented && !e.nativeEvent.isComposing) {
+                    onSearchSubmit?.(e.currentTarget.value)
+                  }
+                }}
               />
               {searchHint && <span className="topbar__search-hint">{searchHint}</span>}
             </div>
