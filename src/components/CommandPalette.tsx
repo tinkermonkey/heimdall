@@ -6,8 +6,13 @@ import { useBodyOverflow } from '../hooks/useBodyOverflow'
 
 export interface Command {
   id: string
-  label: string
-  description?: string
+  /** A string, or a node (a match with its highlight drawn, a status chip). The built-in filter reads it
+   *  only when it is a string; give `searchText` for a node. */
+  label: React.ReactNode
+  description?: React.ReactNode
+  /** Text the built-in filter matches in addition to a string `label` and `description`.
+   *  Required for the built-in filter to find a command whose `label` is a node. */
+  searchText?: string
   icon?: IconName
   /** Optional section the command belongs to (e.g. 'Recent', 'Navigate', 'Actions').
    *  Commands sharing a group render under one header, in first-appearance order. */
@@ -15,17 +20,57 @@ export interface Command {
   onSelect: () => void
 }
 
-export interface CommandPaletteProps {
+/** Decides whether a command is listed for the current query (`filter` on `CommandPalette`). */
+export type CommandFilter = (command: Command, query: string) => boolean
+
+/** The built-in filter: every command for an empty query, else a case-insensitive substring match on a string
+ *  `label`, a string `description` and `searchText`. */
+export const defaultCommandFilter: CommandFilter = (cmd, query) => {
+  if (query === '') return true
+  const q = query.toLowerCase()
+  return [cmd.label, cmd.description, cmd.searchText].some(
+    (part) => typeof part === 'string' && part.toLowerCase().includes(q)
+  )
+}
+
+export interface CommandPaletteProps extends React.HTMLAttributes<HTMLDivElement> {
   isOpen: boolean
   onClose: () => void
   commands?: Command[]
   placeholder?: string
   emptyMessage?: string
+  /** The search text, to control it. The palette then never stores it: it calls `onQueryChange` on each
+   *  keystroke and shows what you pass back. Clear it yourself when the palette closes or a command is chosen. */
+  query?: string
+  /** The search text the palette starts with, and returns to when it closes or a command is chosen (uncontrolled). */
+  defaultQuery?: string
+  /** Called with the new text on every change of the input. */
+  onQueryChange?: (query: string) => void
+  /** `false` lists every command in `commands` as given (the app filters, for example on a server);
+   *  a function decides per command; left out, the built-in substring match applies. */
+  filter?: false | CommandFilter
 }
 
 export const CommandPalette = React.forwardRef<HTMLDivElement, CommandPaletteProps>(
-  ({ isOpen, onClose, commands = [], placeholder = 'Search commands…', emptyMessage = 'No commands found' }, ref) => {
-    const [search, setSearch] = useState('')
+  (
+    {
+      isOpen,
+      onClose,
+      commands = [],
+      placeholder = 'Search commands…',
+      emptyMessage = 'No commands found',
+      query,
+      defaultQuery = '',
+      onQueryChange,
+      filter,
+      className = '',
+      ...props
+    },
+    ref
+  ) => {
+    const isControlled = query !== undefined
+    const [internalQuery, setInternalQuery] = useState(defaultQuery)
+    const search = isControlled ? query : internalQuery
     const [selectedIndex, setSelectedIndex] = useState(0)
     const inputRef = useRef<HTMLInputElement>(null)
     const paletteRef = useRef<HTMLDivElement>(null)
@@ -38,12 +83,18 @@ export const CommandPalette = React.forwardRef<HTMLDivElement, CommandPalettePro
     useBodyOverflow(isOpen)
 
     const filtered = useMemo(() => {
-      const q = search.toLowerCase()
-      return commands.filter((cmd) =>
-        cmd.label.toLowerCase().includes(q) ||
-        (cmd.description?.toLowerCase().includes(q) ?? false)
-      )
-    }, [commands, search])
+      if (filter === false) return commands
+      const matches = filter ?? defaultCommandFilter
+      return commands.filter((cmd) => matches(cmd, search))
+    }, [commands, search, filter])
+
+    // Results can shrink under the selection (typing, or the app swapping the list): keep it on a row.
+    const activeIndex = Math.min(selectedIndex, Math.max(filtered.length - 1, 0))
+    const activeCommand = filtered[activeIndex]
+
+    const resetQuery = () => {
+      if (!isControlled) setInternalQuery(defaultQuery)
+    }
 
     // Group the flat filtered list for rendering while preserving each command's
     // flat index, so keyboard navigation (selectedIndex) stays correct across groups.
@@ -64,10 +115,16 @@ export const CommandPalette = React.forwardRef<HTMLDivElement, CommandPalettePro
       if (isOpen) {
         setTimeout(() => inputRef.current?.focus(), 0)
       } else {
-        setSearch('')
+        if (!isControlled) setInternalQuery(defaultQuery)
         setSelectedIndex(0)
       }
+      // The reset runs when the palette opens or closes, not when the default changes.
     }, [isOpen])
+
+    // A new query (typed, or set by the app) starts the selection at the first match.
+    useEffect(() => {
+      setSelectedIndex(0)
+    }, [search])
 
     useEffect(() => {
       const handleKeyDown = (e: KeyboardEvent) => {
@@ -78,26 +135,26 @@ export const CommandPalette = React.forwardRef<HTMLDivElement, CommandPalettePro
         } else if (e.key === 'ArrowDown') {
           e.preventDefault()
           if (filtered.length > 0) {
-            setSelectedIndex((i) => (i + 1) % filtered.length)
+            setSelectedIndex(() => (activeIndex + 1) % filtered.length)
           }
         } else if (e.key === 'ArrowUp') {
           e.preventDefault()
           if (filtered.length > 0) {
-            setSelectedIndex((i) => (i - 1 + filtered.length) % filtered.length)
+            setSelectedIndex(() => (activeIndex - 1 + filtered.length) % filtered.length)
           }
         } else if (e.key === 'Enter') {
           e.preventDefault()
-          if (filtered[selectedIndex]) {
-            filtered[selectedIndex].onSelect()
+          if (activeCommand) {
+            activeCommand.onSelect()
             onClose()
-            setSearch('')
+            resetQuery()
           }
         }
       }
 
       document.addEventListener('keydown', handleKeyDown)
       return () => document.removeEventListener('keydown', handleKeyDown)
-    }, [isOpen, onClose, filtered, selectedIndex])
+    }, [isOpen, onClose, filtered, activeCommand, activeIndex])
 
     const handleBackdropClick = (e: React.MouseEvent) => {
       if (e.target === e.currentTarget) {
@@ -114,10 +171,12 @@ export const CommandPalette = React.forwardRef<HTMLDivElement, CommandPalettePro
         onClick={handleBackdropClick}
       >
         <div
-          className="command-palette"
+          data-testid="command-palette"
           role="dialog"
           aria-modal="true"
           aria-labelledby={titleId}
+          {...props}
+          className={['command-palette', className].filter(Boolean).join(' ')}
         >
           <span id={titleId} className="command-palette__sr-title">Command palette</span>
           <div className="command-palette__header">
@@ -129,21 +188,22 @@ export const CommandPalette = React.forwardRef<HTMLDivElement, CommandPalettePro
               aria-autocomplete="list"
               aria-expanded={true}
               aria-controls={listboxId}
-              aria-activedescendant={filtered[selectedIndex] ? `${listboxId}-${filtered[selectedIndex].id}` : undefined}
+              aria-activedescendant={activeCommand ? `${listboxId}-${activeCommand.id}` : undefined}
               aria-label={placeholder}
               className="command-palette__input"
+              data-testid="command-palette-input"
               placeholder={placeholder}
               value={search}
               onChange={(e) => {
-                setSearch(e.target.value)
-                setSelectedIndex(0)
+                if (!isControlled) setInternalQuery(e.target.value)
+                onQueryChange?.(e.target.value)
               }}
             />
           </div>
 
           <div id={listboxId} role="listbox" className="command-palette__list">
             {filtered.length === 0 ? (
-              <div className="command-palette__empty">{emptyMessage}</div>
+              <div className="command-palette__empty" data-testid="command-palette-empty">{emptyMessage}</div>
             ) : (
               groups.map((group) => (
                 <div key={group.name ?? '__ungrouped'} className="command-palette__group" role="group">
@@ -156,14 +216,15 @@ export const CommandPalette = React.forwardRef<HTMLDivElement, CommandPalettePro
                       type="button"
                       id={`${listboxId}-${cmd.id}`}
                       role="option"
-                      aria-selected={index === selectedIndex}
-                      className={['command-palette__item', index === selectedIndex && 'command-palette__item--selected']
+                      aria-selected={index === activeIndex}
+                      data-testid={`command-palette-item-${cmd.id}`}
+                      className={['command-palette__item', index === activeIndex && 'command-palette__item--selected']
                         .filter(Boolean)
                         .join(' ')}
                       onClick={() => {
                         cmd.onSelect()
                         onClose()
-                        setSearch('')
+                        resetQuery()
                       }}
                     >
                       {cmd.icon && <Icon name={cmd.icon} size={16} />}

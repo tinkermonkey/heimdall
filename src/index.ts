@@ -70,7 +70,7 @@ export {
   type PopoverPanelProps,
   type PopoverPlacement,
 } from './components/Popover'
-export { CommandPalette, type Command, type CommandPaletteProps } from './components/CommandPalette'
+export { CommandPalette, defaultCommandFilter, type Command, type CommandFilter, type CommandPaletteProps } from './components/CommandPalette'
 export { Panel, type PanelProps } from './components/Panel'
 export { Drawer, type DrawerProps } from './components/Drawer'
 export { SplitPane, type SplitPaneProps } from './components/SplitPane'

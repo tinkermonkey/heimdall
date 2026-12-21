@@ -385,14 +385,20 @@ import { CommandPalette } from '@tinkermonkey/heimdall-ui'
 | `commands` | `Command[]` | `[]` | Available commands |
 | `placeholder` | `string` | `'Search commands…'` | Input placeholder and aria-label |
 | `emptyMessage` | `string` | `'No commands found'` | Shown when nothing matches |
+| `query` | `string` | — | Controls the search text. The palette stores nothing then: it calls `onQueryChange` and shows what you pass back |
+| `defaultQuery` | `string` | `''` | Starting text when uncontrolled; the text returns to it on close and after a selection |
+| `onQueryChange` | `(query: string) => void` | — | Called on every change of the input |
+| `filter` | `false \| (command: Command, query: string) => boolean` | built-in substring match | `false` lists `commands` as given (the app filters, e.g. on a server); a function decides per command |
+| `...divProps` | | | `className`, `data-testid`, `aria-*` and other attributes go on the `role="dialog"` element (`data-testid="command-palette"` by default). The ref stays on the backdrop |
 
 ### Data types
 
 ```ts
 interface Command {
   id: string          // unique; used in element ids
-  label: string
-  description?: string
+  label: ReactNode    // a node can draw a highlighted match
+  description?: ReactNode
+  searchText?: string // matched by the built-in filter; needed when label is a node
   icon?: IconName
   group?: string      // section header; groups render in first-appearance order
   onSelect: () => void
@@ -440,11 +446,14 @@ useEffect(() => {
 
 - No built-in shortcut: bind ⌘K / Ctrl+K yourself (as above).
 - Selecting a command (click or Enter) calls `onSelect()` and then `onClose()`; do not close it again in `onSelect`.
-- Search is a case-insensitive substring match on `label` and `description` only, not `group`.
-- ArrowUp/ArrowDown wrap around; typing resets the selection to the first match. The search and selection reset when the palette closes.
+- The built-in search is a case-insensitive substring match on a string `label`, a string `description` and `searchText`, not `group`. A node `label` or `description` is not read: give `searchText`, or filter yourself with `filter`.
+- `defaultCommandFilter(command, query)` is the built-in match, exported to wrap in your own `filter` (for example, to match `group` too).
+- Open it with a query and read each keystroke without the DOM: `query` + `onQueryChange`. Set `query` before `isOpen` goes true; clear it yourself on close or after a selection (a controlled query is never reset by the palette). For results from elsewhere (a server), pass `filter={false}` and the matching `commands`.
+- Test ids: `command-palette` (dialog), `command-palette-input`, `command-palette-item-<id>`, `command-palette-empty`.
+- ArrowUp/ArrowDown wrap around; a new query (typed or set by you) puts the selection on the first match, and it stays on a row when the list shrinks. An uncontrolled search and the selection reset when the palette closes.
 - Commands are grouped by first appearance of each `group`; ungrouped commands form a header-less section in their position. Keyboard order follows the `commands` array, so keep each group's commands contiguous.
 - `id` must be unique; it builds the option element ids used by `aria-activedescendant`.
-- Focus moves to the input on open; Tab is trapped and body scroll is locked. No `className`/`style` passthrough.
+- Focus moves to the input on open; Tab is trapped and body scroll is locked.
 
 ---
 
