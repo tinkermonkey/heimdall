@@ -8,7 +8,10 @@ import './Modal.css'
 export type ModalSize = 'sm' | 'md' | 'lg' | 'xl'
 
 export interface ModalProps extends React.HTMLAttributes<HTMLDivElement> {
-  isOpen: boolean
+  /** Whether the modal is shown. */
+  open?: boolean
+  /** @deprecated Use `open`. Kept as an alias until the next major; `open` wins when both are given. */
+  isOpen?: boolean
   onClose: () => void
   title?: string
   subtitle?: string
@@ -19,7 +22,8 @@ export interface ModalProps extends React.HTMLAttributes<HTMLDivElement> {
 }
 
 export const Modal = React.forwardRef<HTMLDivElement, ModalProps>(
-  ({ isOpen, onClose, title, subtitle, children, footer, hintFooter, size = 'md', className = '', ...props }, ref) => {
+  ({ open, isOpen: isOpenAlias, onClose, title, subtitle, children, footer, hintFooter, size = 'md', className = '', ...props }, ref) => {
+    const isOpen = open ?? isOpenAlias ?? false
     const titleId = React.useId()
     const backdropRef = useRef<HTMLDivElement>(null)
     const modalRef = useRef<HTMLDivElement>(null)

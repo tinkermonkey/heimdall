@@ -226,14 +226,14 @@ export default function AdvancedOverlayComponentsTestPage() {
       </div>
 
       <CommandPalette
-        isOpen={paletteOpen}
+        open={paletteOpen}
         onClose={() => setPaletteOpen(false)}
         commands={commands}
         placeholder="Search commands..."
       />
 
       <Drawer
-        isOpen={drawerOpen}
+        open={drawerOpen}
         onClose={() => setDrawerOpen(false)}
         title="Drawer Title"
         position="right"

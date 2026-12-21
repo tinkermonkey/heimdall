@@ -1,0 +1,14 @@
+id: changeset-1797876610334-shx1nlhln
+name: extract-1d9e2d7..30b5f58
+description: As-built record of the force-clustered pin-pull revert (#698), to verify the plan
+created: 2026-12-21T18:10:10.357Z
+modified: 2026-12-21T18:14:13.885Z
+status: recorded
+baseSnapshot: v2:sha256:0544640e69e4c58ef14c9cdc2a6479b7167ea02e9e8ba29f49f60d6ed769b735
+origin:
+  kind: extract
+purpose: verification
+verifies: changeset-1797876019855-cpwx2hilq
+scope:
+  since: origin/main
+  codeCommit: 30b5f58d12c3fe7594af529b9fc52436c53e513f

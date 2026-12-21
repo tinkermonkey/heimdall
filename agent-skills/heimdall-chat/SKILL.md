@@ -502,7 +502,7 @@ import { ChatMarkdownContent } from '@tinkermonkey/heimdall-ui'
 | `isStreaming` | `boolean` | `false` | Blinking cursor after the last block; sets `aria-busy` |
 | `className` | `string` | — | Extra class on the root `<div>` |
 | `syntaxHighlighter` | `(code: string, language: string) => ReactNode` | — | Replaces fenced code blocks that declare a language |
-| `linkTarget` | `'_blank' \| '_self' \| (href: string \| undefined) => '_blank' \| '_self'` | `'_blank'` | Where links open. `'_blank'` adds `rel="noopener noreferrer"`; `'_self'` keeps the link in the page. A function chooses per `href` |
+| `linkTarget` | `'_blank' \| '_self' \| (href: string \| undefined) => '_blank' \| '_self'` | internal: same tab; external: `'_blank'` | Where links open. Left out, an internal link (relative path, `#hash`, or same-origin absolute URL) has no `target` and an external one opens a new tab. A string applies to every link; a function chooses per `href`. `'_blank'` adds `rel="noopener noreferrer"` |
 | `...divProps` | | | Remaining props (`id`, `data-testid`, `aria-*`, `style`, handlers) spread onto the root `<div>` |
 
 ### Usage
@@ -541,7 +541,7 @@ function StreamingReply({ text, done }: { text: string; done: boolean }) {
 
 - Raw HTML in `content` is not rendered; it appears as literal text. There is no option to enable it.
 - URLs pass through react-markdown's default URL transform: `http`, `https`, `mailto`, `irc`, `ircs`, `xmpp` and relative URLs are kept; other protocols (`javascript:`, `data:`, …) become empty.
-- By default every link opens in a new tab with `rel="noopener noreferrer"`, including relative and `#` links such as footnote references. For an app's own links pass `linkTarget`: `(href) => (href?.startsWith('/') || href?.startsWith('#') ? '_self' : '_blank')`.
+- By default an internal link (a relative path such as `/notes/a` or `./a`, a `#hash` such as a footnote reference, or an absolute URL on the page's own origin) opens in the same tab and has no `target` attribute. An external link opens in a new tab with `target="_blank"` and `rel="noopener noreferrer"`. Same-origin is read from `window.location`; where there is no `window` (server rendering) an absolute URL counts as external, so a same-origin absolute URL can render with `target="_blank"` on the server and without it after hydration. Pass `linkTarget` to override: `'_blank'` to open every link in a new tab (the behaviour before 0.26.0), `'_self'` to keep every link in the page, or a function of the `href`.
 - Fenced code without a language tag goes through the inline-code path and gets no `<pre>`, so its line breaks collapse. Always tag fences (` ```text ` for plain output).
 - The language is matched with `language-(\w+)`, so `c++` is passed as `c` and `objective-c` as `objective`.
 - `syntaxHighlighter` output replaces the whole block, so it must render its own `<pre>`. The code string has its trailing newline removed. Inline code is never passed to it.

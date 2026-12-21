@@ -1,0 +1,19 @@
+id: changeset-1797876087964-bjm1aku8f
+name: open-prop-and-internal-links-684-696
+description: |-
+  Open state is named `open` on the six overlays, and ChatMarkdownContent opens internal links in the same tab (#684, #696; milestone 0.26.0).
+
+  **In scope:**
+  - `ux.librarycomponent.modal`, `confirm-dialog`, `drawer`, `command-palette`, `toast`, `workspace-switcher-dialog`: take `open`; `isOpen` stays as a `@deprecated` alias and `open` wins when both are given; no console warning; `onClose` unchanged. Nothing is drawn differently, so no snapshot changes.
+  - `ux.librarycomponent.chat-markdown-content`: default link target is per link. An internal link (relative path, `#hash`, same-origin absolute URL) has no `target`; an external link keeps `target="_blank"` and `rel="noopener noreferrer"`. `linkTarget` (a string or a function of the href) still overrides it and is read through a ref.
+  - Six Playwright test sketches whose titles said `isOpen` are renamed to `open`.
+  - Vitest sketches for the `open` alias on each overlay and for each link-target case.
+
+  **Done when:** the model says what the code does after the PR, and `changeset_verify` against the as-built record finds nothing missing.
+created: 2026-12-21T18:01:27.993Z
+modified: 2026-12-21T18:14:51.708Z
+status: committed
+baseSnapshot: v2:sha256:0544640e69e4c58ef14c9cdc2a6479b7167ea02e9e8ba29f49f60d6ed769b735
+origin:
+  kind: plan
+purpose: plan

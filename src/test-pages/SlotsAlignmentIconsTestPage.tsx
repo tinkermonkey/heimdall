@@ -98,7 +98,7 @@ export default function SlotsAlignmentIconsTestPage() {
           </Button>
         </div>
         <Drawer
-          isOpen={drawer === 'slots'}
+          open={drawer === 'slots'}
           onClose={() => setDrawer(null)}
           width="420px"
           title={
@@ -129,7 +129,7 @@ export default function SlotsAlignmentIconsTestPage() {
           <p style={{ margin: 0 }}>The body scrolls; the footer stays pinned below it.</p>
         </Drawer>
         <Drawer
-          isOpen={drawer === 'bare'}
+          open={drawer === 'bare'}
           onClose={() => setDrawer(null)}
           width="320px"
           title="Own actions"

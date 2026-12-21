@@ -5656,6 +5656,54 @@
   layer: testing
   targetLayer: application
   category: structural
+- source: testing.testcasesketch.chat-markdown-content-default-link-target-696-a-function-link-target-chooses-per-href-and-replaces-a16cd256
+  target: ux.librarycomponent.chat-markdown-content
+  predicate: tests
+  layer: testing
+  targetLayer: ux
+  category: structural
+- source: testing.testcasesketch.chat-markdown-content-default-link-target-696-a-string-link-target-applies-to-every-link-internal-eb28af96
+  target: ux.librarycomponent.chat-markdown-content
+  predicate: tests
+  layer: testing
+  targetLayer: ux
+  category: structural
+- source: testing.testcasesketch.chat-markdown-content-default-link-target-696-does-not-crash-where-there-is-no-window-server-8f3bcb58
+  target: ux.librarycomponent.chat-markdown-content
+  predicate: tests
+  layer: testing
+  targetLayer: ux
+  category: structural
+- source: testing.testcasesketch.chat-markdown-content-default-link-target-696-does-not-crash-where-window-has-no-location
+  target: ux.librarycomponent.chat-markdown-content
+  predicate: tests
+  layer: testing
+  targetLayer: ux
+  category: structural
+- source: testing.testcasesketch.chat-markdown-content-default-link-target-696-opens-a-hash-link-in-the-same-tab
+  target: ux.librarycomponent.chat-markdown-content
+  predicate: tests
+  layer: testing
+  targetLayer: ux
+  category: structural
+- source: testing.testcasesketch.chat-markdown-content-default-link-target-696-opens-a-relative-path-in-the-same-tab-no-target-no-rel
+  target: ux.librarycomponent.chat-markdown-content
+  predicate: tests
+  layer: testing
+  targetLayer: ux
+  category: structural
+- source: testing.testcasesketch.chat-markdown-content-default-link-target-696-opens-a-same-origin-absolute-url-in-the-same-tab
+  target: ux.librarycomponent.chat-markdown-content
+  predicate: tests
+  layer: testing
+  targetLayer: ux
+  category: structural
+- source: testing.testcasesketch.chat-markdown-content-default-link-target-696-opens-an-external-url-in-a-new-tab-with-relnoopener-32886d8a
+  target: ux.librarycomponent.chat-markdown-content
+  predicate: tests
+  layer: testing
+  targetLayer: ux
+  category: structural
 - source: testing.testcasesketch.checkbox-checked-and-on-change-are-the-native-ones-the-change-event-is-passed-on
   target: ux.librarycomponent.checkbox
   predicate: tests
@@ -5758,13 +5806,25 @@
   layer: testing
   targetLayer: application
   category: structural
+- source: testing.testcasesketch.clustered-force-layout-holds-every-pin-leaves-no-overlapping-pair-and-stays-finite-wherever-the-pin-4339ab7e
+  target: application.applicationfunction.clustered-force-layout-algorithm
+  predicate: tests
+  layer: testing
+  targetLayer: application
+  category: structural
 - source: testing.testcasesketch.clustered-force-layout-keeps-a-400-leaf-star-finite
   target: application.applicationfunction.clustered-force-layout-algorithm
   predicate: tests
   layer: testing
   targetLayer: application
   category: structural
-- source: testing.testcasesketch.clustered-force-layout-keeps-a-pinned-node-with-its-cluster-and-holds-every-pin
+- source: testing.testcasesketch.clustered-force-layout-with-pins-from-different-clusters-close-together-698-keeps-four-cliques-of-7feac699
+  target: application.applicationfunction.clustered-force-layout-algorithm
+  predicate: tests
+  layer: testing
+  targetLayer: application
+  category: structural
+- source: testing.testcasesketch.clustered-force-layout-with-pins-from-different-clusters-close-together-698-keeps-two-cliques-with-653e79db
   target: application.applicationfunction.clustered-force-layout-algorithm
   predicate: tests
   layer: testing
@@ -9856,13 +9916,13 @@
   layer: testing
   targetLayer: ux
   category: structural
-- source: testing.testcasesketch.integration-workspace-switcher-dialog-should-not-be-visible-when-is-open-is-false
+- source: testing.testcasesketch.integration-workspace-switcher-dialog-should-not-be-visible-when-open-is-false
   target: ux.librarycomponent.workspace-switcher-dialog
   predicate: tests
   layer: testing
   targetLayer: ux
   category: structural
-- source: testing.testcasesketch.integration-workspace-switcher-dialog-should-render-when-is-open-is-true
+- source: testing.testcasesketch.integration-workspace-switcher-dialog-should-render-when-open-is-true
   target: ux.librarycomponent.workspace-switcher-dialog
   predicate: tests
   layer: testing
@@ -12795,6 +12855,186 @@
   layer: testing
   targetLayer: application
   category: structural
+- source: testing.testcasesketch.s-open-state-684-is-hidden-by-open-false-and-by-leaving-both-props-out
+  target: ux.librarycomponent.command-palette
+  predicate: tests
+  layer: testing
+  targetLayer: ux
+  category: structural
+- source: testing.testcasesketch.s-open-state-684-is-hidden-by-open-false-and-by-leaving-both-props-out
+  target: ux.librarycomponent.confirm-dialog
+  predicate: tests
+  layer: testing
+  targetLayer: ux
+  category: structural
+- source: testing.testcasesketch.s-open-state-684-is-hidden-by-open-false-and-by-leaving-both-props-out
+  target: ux.librarycomponent.drawer
+  predicate: tests
+  layer: testing
+  targetLayer: ux
+  category: structural
+- source: testing.testcasesketch.s-open-state-684-is-hidden-by-open-false-and-by-leaving-both-props-out
+  target: ux.librarycomponent.modal
+  predicate: tests
+  layer: testing
+  targetLayer: ux
+  category: structural
+- source: testing.testcasesketch.s-open-state-684-is-hidden-by-open-false-and-by-leaving-both-props-out
+  target: ux.librarycomponent.toast
+  predicate: tests
+  layer: testing
+  targetLayer: ux
+  category: structural
+- source: testing.testcasesketch.s-open-state-684-is-hidden-by-open-false-and-by-leaving-both-props-out
+  target: ux.librarycomponent.workspace-switcher-dialog
+  predicate: tests
+  layer: testing
+  targetLayer: ux
+  category: structural
+- source: testing.testcasesketch.s-open-state-684-is-shown-by-open
+  target: ux.librarycomponent.command-palette
+  predicate: tests
+  layer: testing
+  targetLayer: ux
+  category: structural
+- source: testing.testcasesketch.s-open-state-684-is-shown-by-open
+  target: ux.librarycomponent.confirm-dialog
+  predicate: tests
+  layer: testing
+  targetLayer: ux
+  category: structural
+- source: testing.testcasesketch.s-open-state-684-is-shown-by-open
+  target: ux.librarycomponent.drawer
+  predicate: tests
+  layer: testing
+  targetLayer: ux
+  category: structural
+- source: testing.testcasesketch.s-open-state-684-is-shown-by-open
+  target: ux.librarycomponent.modal
+  predicate: tests
+  layer: testing
+  targetLayer: ux
+  category: structural
+- source: testing.testcasesketch.s-open-state-684-is-shown-by-open
+  target: ux.librarycomponent.toast
+  predicate: tests
+  layer: testing
+  targetLayer: ux
+  category: structural
+- source: testing.testcasesketch.s-open-state-684-is-shown-by-open
+  target: ux.librarycomponent.workspace-switcher-dialog
+  predicate: tests
+  layer: testing
+  targetLayer: ux
+  category: structural
+- source: testing.testcasesketch.s-open-state-684-lets-open-win-when-both-are-given
+  target: ux.librarycomponent.command-palette
+  predicate: tests
+  layer: testing
+  targetLayer: ux
+  category: structural
+- source: testing.testcasesketch.s-open-state-684-lets-open-win-when-both-are-given
+  target: ux.librarycomponent.confirm-dialog
+  predicate: tests
+  layer: testing
+  targetLayer: ux
+  category: structural
+- source: testing.testcasesketch.s-open-state-684-lets-open-win-when-both-are-given
+  target: ux.librarycomponent.drawer
+  predicate: tests
+  layer: testing
+  targetLayer: ux
+  category: structural
+- source: testing.testcasesketch.s-open-state-684-lets-open-win-when-both-are-given
+  target: ux.librarycomponent.modal
+  predicate: tests
+  layer: testing
+  targetLayer: ux
+  category: structural
+- source: testing.testcasesketch.s-open-state-684-lets-open-win-when-both-are-given
+  target: ux.librarycomponent.toast
+  predicate: tests
+  layer: testing
+  targetLayer: ux
+  category: structural
+- source: testing.testcasesketch.s-open-state-684-lets-open-win-when-both-are-given
+  target: ux.librarycomponent.workspace-switcher-dialog
+  predicate: tests
+  layer: testing
+  targetLayer: ux
+  category: structural
+- source: testing.testcasesketch.s-open-state-684-still-works-with-the-deprecated-is-open
+  target: ux.librarycomponent.command-palette
+  predicate: tests
+  layer: testing
+  targetLayer: ux
+  category: structural
+- source: testing.testcasesketch.s-open-state-684-still-works-with-the-deprecated-is-open
+  target: ux.librarycomponent.confirm-dialog
+  predicate: tests
+  layer: testing
+  targetLayer: ux
+  category: structural
+- source: testing.testcasesketch.s-open-state-684-still-works-with-the-deprecated-is-open
+  target: ux.librarycomponent.drawer
+  predicate: tests
+  layer: testing
+  targetLayer: ux
+  category: structural
+- source: testing.testcasesketch.s-open-state-684-still-works-with-the-deprecated-is-open
+  target: ux.librarycomponent.modal
+  predicate: tests
+  layer: testing
+  targetLayer: ux
+  category: structural
+- source: testing.testcasesketch.s-open-state-684-still-works-with-the-deprecated-is-open
+  target: ux.librarycomponent.toast
+  predicate: tests
+  layer: testing
+  targetLayer: ux
+  category: structural
+- source: testing.testcasesketch.s-open-state-684-still-works-with-the-deprecated-is-open
+  target: ux.librarycomponent.workspace-switcher-dialog
+  predicate: tests
+  layer: testing
+  targetLayer: ux
+  category: structural
+- source: testing.testcasesketch.s-open-state-684-warns-about-nothing-and-leaves-neither-prop-on-the-dom
+  target: ux.librarycomponent.command-palette
+  predicate: tests
+  layer: testing
+  targetLayer: ux
+  category: structural
+- source: testing.testcasesketch.s-open-state-684-warns-about-nothing-and-leaves-neither-prop-on-the-dom
+  target: ux.librarycomponent.confirm-dialog
+  predicate: tests
+  layer: testing
+  targetLayer: ux
+  category: structural
+- source: testing.testcasesketch.s-open-state-684-warns-about-nothing-and-leaves-neither-prop-on-the-dom
+  target: ux.librarycomponent.drawer
+  predicate: tests
+  layer: testing
+  targetLayer: ux
+  category: structural
+- source: testing.testcasesketch.s-open-state-684-warns-about-nothing-and-leaves-neither-prop-on-the-dom
+  target: ux.librarycomponent.modal
+  predicate: tests
+  layer: testing
+  targetLayer: ux
+  category: structural
+- source: testing.testcasesketch.s-open-state-684-warns-about-nothing-and-leaves-neither-prop-on-the-dom
+  target: ux.librarycomponent.toast
+  predicate: tests
+  layer: testing
+  targetLayer: ux
+  category: structural
+- source: testing.testcasesketch.s-open-state-684-warns-about-nothing-and-leaves-neither-prop-on-the-dom
+  target: ux.librarycomponent.workspace-switcher-dialog
+  predicate: tests
+  layer: testing
+  targetLayer: ux
+  category: structural
 - source: testing.testcasesketch.sanitize-layered-graph-explorer-snapshot-checks-the-view-labels-and-stack-camera
   target: application.applicationfunction.explorer-snapshot-sanitizing
   predicate: tests
@@ -14626,7 +14866,7 @@
   layer: testing
   category: structural
 - source: testing.testcoveragetarget.advanced-overlays
-  target: testing.testcasesketch.integration-advanced-overlay-components-command-palette-component-should-render-when-is-open-is-true
+  target: testing.testcasesketch.integration-advanced-overlay-components-command-palette-component-should-render-when-open-is-true
   predicate: composes
   layer: testing
   category: structural
@@ -14666,7 +14906,7 @@
   layer: testing
   category: structural
 - source: testing.testcoveragetarget.advanced-overlays
-  target: testing.testcasesketch.integration-advanced-overlay-components-drawer-component-should-render-when-is-open-is-true
+  target: testing.testcasesketch.integration-advanced-overlay-components-drawer-component-should-render-when-open-is-true
   predicate: composes
   layer: testing
   category: structural
@@ -17489,12 +17729,22 @@
   layer: testing
   category: structural
 - source: testing.testcoveragetarget.force-force-clustered-layout-algorithms
+  target: testing.testcasesketch.clustered-force-layout-holds-every-pin-leaves-no-overlapping-pair-and-stays-finite-wherever-the-pin-4339ab7e
+  predicate: composes
+  layer: testing
+  category: structural
+- source: testing.testcoveragetarget.force-force-clustered-layout-algorithms
   target: testing.testcasesketch.clustered-force-layout-keeps-a-400-leaf-star-finite
   predicate: composes
   layer: testing
   category: structural
 - source: testing.testcoveragetarget.force-force-clustered-layout-algorithms
-  target: testing.testcasesketch.clustered-force-layout-keeps-a-pinned-node-with-its-cluster-and-holds-every-pin
+  target: testing.testcasesketch.clustered-force-layout-with-pins-from-different-clusters-close-together-698-keeps-four-cliques-of-7feac699
+  predicate: composes
+  layer: testing
+  category: structural
+- source: testing.testcoveragetarget.force-force-clustered-layout-algorithms
+  target: testing.testcasesketch.clustered-force-layout-with-pins-from-different-clusters-close-together-698-keeps-two-cliques-with-653e79db
   predicate: composes
   layer: testing
   category: structural
@@ -23803,7 +24053,7 @@
   layer: testing
   category: structural
 - source: testing.testcoveragetarget.overlay-components
-  target: testing.testcasesketch.integration-overlay-components-modal-component-should-render-when-is-open-is-true
+  target: testing.testcasesketch.integration-overlay-components-modal-component-should-render-when-open-is-true
   predicate: composes
   layer: testing
   category: structural
@@ -23923,7 +24173,7 @@
   layer: testing
   category: structural
 - source: testing.testcoveragetarget.overlay-components
-  target: testing.testcasesketch.integration-overlay-components-toast-component-should-render-when-is-open-is-true
+  target: testing.testcasesketch.integration-overlay-components-toast-component-should-render-when-open-is-true
   predicate: composes
   layer: testing
   category: structural
@@ -26199,12 +26449,12 @@
   layer: testing
   category: structural
 - source: testing.testcoveragetarget.workspace-switcher-dialog
-  target: testing.testcasesketch.integration-workspace-switcher-dialog-should-not-be-visible-when-is-open-is-false
+  target: testing.testcasesketch.integration-workspace-switcher-dialog-should-not-be-visible-when-open-is-false
   predicate: composes
   layer: testing
   category: structural
 - source: testing.testcoveragetarget.workspace-switcher-dialog
-  target: testing.testcasesketch.integration-workspace-switcher-dialog-should-render-when-is-open-is-true
+  target: testing.testcasesketch.integration-workspace-switcher-dialog-should-render-when-open-is-true
   predicate: composes
   layer: testing
   category: structural

@@ -13,7 +13,10 @@ export interface Workspace {
 }
 
 export interface WorkspaceSwitcherDialogProps {
-  isOpen: boolean
+  /** Whether the dialog is shown. */
+  open?: boolean
+  /** @deprecated Use `open`. Kept as an alias until the next major; `open` wins when both are given. */
+  isOpen?: boolean
   onClose: () => void
   title?: string
   current?: Workspace
@@ -45,6 +48,7 @@ function ActionTile({ icon, title, description, onClick }: ActionTileProps) {
 
 export const WorkspaceSwitcherDialog = React.forwardRef<HTMLDivElement, WorkspaceSwitcherDialogProps>(
   ({
+    open,
     isOpen,
     onClose,
     title = 'Switch Workspace',
@@ -59,7 +63,7 @@ export const WorkspaceSwitcherDialog = React.forwardRef<HTMLDivElement, Workspac
     return (
       <Modal
         ref={ref}
-        isOpen={isOpen}
+        open={open ?? isOpen ?? false}
         onClose={onClose}
         title={title}
         size="lg"

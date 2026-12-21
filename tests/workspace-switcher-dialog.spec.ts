@@ -16,7 +16,7 @@ test.describe('integration: WorkspaceSwitcherDialog', () => {
     await freezeAnimations(page)
   })
 
-  test('should render when isOpen is true', async ({ page }) => {
+  test('should render when open is true', async ({ page }) => {
     // Click the button to open the dialog
     await page.click('button:has-text("Open Workspace Switcher")')
 
@@ -115,7 +115,7 @@ test.describe('integration: WorkspaceSwitcherDialog', () => {
     await expect(modal).not.toBeVisible()
   })
 
-  test('should not be visible when isOpen is false', async ({ page }) => {
+  test('should not be visible when open is false', async ({ page }) => {
     // Dialog should not be visible initially
     const modal = page.locator('[role="dialog"]')
     await expect(modal).not.toBeVisible()

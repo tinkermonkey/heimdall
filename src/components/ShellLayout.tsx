@@ -173,7 +173,7 @@ export const ShellLayout = React.forwardRef<HTMLDivElement, ShellLayoutProps>(
 
         {isMobile && renderSidebar && (
           <Drawer
-            isOpen={mobileMenuOpen}
+            open={mobileMenuOpen}
             onClose={() => setMobileMenuOpen(false)}
             position="left"
             width="280px"

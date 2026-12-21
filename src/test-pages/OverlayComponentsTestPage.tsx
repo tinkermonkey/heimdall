@@ -305,7 +305,7 @@ export default function OverlayComponentsTestPage() {
       </section>
 
       <Modal
-        isOpen={modalOpen}
+        open={modalOpen}
         onClose={() => setModalOpen(false)}
         title="Create class"
         subtitle='Add to concept scheme "taxonomy"'
@@ -326,7 +326,7 @@ export default function OverlayComponentsTestPage() {
       </Modal>
 
       <ConfirmDialog
-        isOpen={confirmOpen}
+        open={confirmOpen}
         onClose={() => setConfirmOpen(false)}
         onConfirm={() => {
           console.log('Confirmed delete')
@@ -343,7 +343,7 @@ export default function OverlayComponentsTestPage() {
       />
 
       <Toast
-        isOpen={toastOpen}
+        open={toastOpen}
         onClose={() => setToastOpen(false)}
         title={toastVariant === 'success' ? 'Success' : toastVariant === 'error' ? 'Error' : toastVariant === 'warning' ? 'Warning' : 'Info'}
         subtitle="Operation completed"
@@ -352,7 +352,7 @@ export default function OverlayComponentsTestPage() {
       />
 
       <WorkspaceSwitcherDialog
-        isOpen={workspaceSwitcherOpen}
+        open={workspaceSwitcherOpen}
         onClose={() => setWorkspaceSwitcherOpen(false)}
         current={currentWorkspace}
         recent={recentWorkspaces}

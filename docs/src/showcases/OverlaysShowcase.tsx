@@ -14,7 +14,7 @@ export function ModalShowcase() {
       <ShowcaseSection label="Basic modal">
         <Button onClick={() => setOpen(true)}>Open modal</Button>
         <Modal
-          isOpen={open}
+          open={open}
           onClose={() => setOpen(false)}
           title="Confirm action"
           subtitle="This cannot be undone"
@@ -33,7 +33,7 @@ export function ModalShowcase() {
       <ShowcaseSection label="Form modal">
         <Button onClick={() => setFormOpen(true)}>Open form modal</Button>
         <Modal
-          isOpen={formOpen}
+          open={formOpen}
           onClose={() => setFormOpen(false)}
           title="Create class"
           footer={
@@ -65,7 +65,7 @@ export function ModalShowcase() {
           <Button variant="ghost" size="sm" onClick={() => setSizeOpen(true)}>Open lg modal</Button>
         </DemoRow>
         <Modal
-          isOpen={sizeOpen}
+          open={sizeOpen}
           onClose={() => setSizeOpen(false)}
           title="Large modal"
           subtitle="size='lg' — 640px wide"
@@ -85,7 +85,7 @@ export function ModalShowcase() {
       <ShowcaseSection label="Hint footer">
         <Button variant="ghost" size="sm" onClick={() => setHintOpen(true)}>Open modal with hint</Button>
         <Modal
-          isOpen={hintOpen}
+          open={hintOpen}
           onClose={() => setHintOpen(false)}
           title="Keyboard shortcut"
           hintFooter="Press Escape to dismiss"
@@ -100,22 +100,9 @@ export function ModalShowcase() {
           </p>
         </Modal>
       </ShowcaseSection>
-      <ShowcaseSection label="Action and pause" description="Hover the toast or tab into it: the timer pauses and resumes with the time left. The action does not close the toast.">
-        <DemoRow>
-          <Button variant="ghost" size="sm" onClick={() => show('action')}>Show with action</Button>
-        </DemoRow>
-        <Toast
-          isOpen={!!toasts.action}
-          onClose={() => hide('action')}
-          title="Deleted cls_organism"
-          subtitle="47 individuals were unlinked."
-          action={{ label: 'Undo', onClick: () => hide('action') }}
-          style={{ position: 'fixed', bottom: 24, right: 24, zIndex: 9999 }}
-        />
-      </ShowcaseSection>
       <ShowcaseSection label="Props">
         <PropsTable>
-          <PropRow name="isOpen" type="boolean" description="Controls visibility" />
+          <PropRow name="open" type="boolean" description="Controls visibility" />
           <PropRow name="onClose" type="() => void" description="Called on Escape, backdrop click, or close button" />
           <PropRow name="title" type="string" description="Header title text" />
           <PropRow name="subtitle" type="string" description="Secondary line below the title" />
@@ -148,7 +135,7 @@ export function ConfirmDialogShowcase() {
           </div>
         )}
         <ConfirmDialog
-          isOpen={dangerOpen}
+          open={dangerOpen}
           onClose={() => setDangerOpen(false)}
           onConfirm={() => { setLastAction('Deleted cls_organism'); setDangerOpen(false) }}
           title="Delete class"
@@ -158,7 +145,7 @@ export function ConfirmDialogShowcase() {
           variant="danger"
         />
         <ConfirmDialog
-          isOpen={primaryOpen}
+          open={primaryOpen}
           onClose={() => setPrimaryOpen(false)}
           onConfirm={() => { setLastAction('Deployment confirmed'); setPrimaryOpen(false) }}
           title="Deploy to production"
@@ -169,7 +156,7 @@ export function ConfirmDialogShowcase() {
       </ShowcaseSection>
       <ShowcaseSection label="Props">
         <PropsTable>
-          <PropRow name="isOpen" type="boolean" description="Controls visibility" />
+          <PropRow name="open" type="boolean" description="Controls visibility" />
           <PropRow name="onClose" type="() => void" description="Cancel handler — called on Escape, backdrop click, or Cancel button" />
           <PropRow name="onConfirm" type="() => void" description="Confirm handler — caller is responsible for closing the dialog" />
           <PropRow name="title" type="string" description="Dialog title" />
@@ -208,7 +195,7 @@ export function ToastShowcase() {
         {variants.map(v => (
           <Toast
             key={v.key}
-            isOpen={!!toasts[v.key]}
+            open={!!toasts[v.key]}
             onClose={() => hide(v.key)}
             title={v.title}
             subtitle={v.subtitle}
@@ -217,9 +204,22 @@ export function ToastShowcase() {
           />
         ))}
       </ShowcaseSection>
+      <ShowcaseSection label="Action and pause" description="Hover the toast or tab into it: the timer pauses and resumes with the time left. The action does not close the toast.">
+        <DemoRow>
+          <Button variant="ghost" size="sm" onClick={() => show('action')}>Show with action</Button>
+        </DemoRow>
+        <Toast
+          open={!!toasts.action}
+          onClose={() => hide('action')}
+          title="Deleted cls_organism"
+          subtitle="47 individuals were unlinked."
+          action={{ label: 'Undo', onClick: () => hide('action') }}
+          style={{ position: 'fixed', bottom: 24, right: 24, zIndex: 9999 }}
+        />
+      </ShowcaseSection>
       <ShowcaseSection label="Props">
         <PropsTable>
-          <PropRow name="isOpen" type="boolean" description="Controls visibility" />
+          <PropRow name="open" type="boolean" description="Controls visibility" />
           <PropRow name="onClose" type="() => void" description="Called on dismiss or after duration" />
           <PropRow name="title" type="string" description="Primary message" />
           <PropRow name="subtitle" type="string" description="Secondary detail line" />
@@ -286,7 +286,7 @@ export function CommandPaletteShowcase() {
           </div>
         )}
         <CommandPalette
-          isOpen={open}
+          open={open}
           onClose={() => setOpen(false)}
           commands={commands}
           placeholder="Search or run command…"
@@ -304,7 +304,7 @@ export function CommandPaletteShowcase() {
           </Button>
         </DemoRow>
         <CommandPalette
-          isOpen={entityOpen}
+          open={entityOpen}
           onClose={() => setEntityOpen(false)}
           commands={entityCommands}
           query={query}
@@ -315,7 +315,7 @@ export function CommandPaletteShowcase() {
       </ShowcaseSection>
       <ShowcaseSection label="Props">
         <PropsTable>
-          <PropRow name="isOpen" type="boolean" description="Controls visibility" />
+          <PropRow name="open" type="boolean" description="Controls visibility" />
           <PropRow name="onClose" type="() => void" description="Called on Escape or backdrop click" />
           <PropRow name="commands" type="Command[]" description="Array of { id, label, description?, searchText?, icon?, group?, onSelect }. label and description can be nodes" />
           <PropRow name="Command.searchText" type="string" description="Matched by the built-in filter; needed when label is a node" />
