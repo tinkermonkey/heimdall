@@ -1,0 +1,10 @@
+id: changeset-1797890529172-ibeo9sbxt
+name: Agent image installs Firefox and WebKit
+description: Dockerfile.agent installs Chromium, Firefox and WebKit with their system libraries (#721), so the firefox and webkit Playwright projects run in the agent container. Only the image's description changes.
+created: 2026-12-21T22:02:09.194Z
+modified: 2026-12-21T22:04:14.142Z
+status: committed
+baseSnapshot: v2:sha256:5c9f41d9d3e866342637ca8f44ef38161a2f88c5547fe082d0014bd2a6eda452
+origin:
+  kind: plan
+purpose: plan
