@@ -1,0 +1,79 @@
+{
+  "version": 1,
+  "changesetId": "changeset-1797870999491-10ekgi729",
+  "changesetName": "extract-slots-alignment-icons",
+  "gitHead": "9252ec88e778f8ec2ae01a7c53dea442bc1ea562",
+  "since": "origin/main",
+  "base": "0fe7987f4b5595b104688383b74adf9f61230089",
+  "layers": null,
+  "writtenAt": "2026-12-21T16:36:40.022Z",
+  "staged": [
+    {
+      "id": "testing.testcoveragetarget.slots-alignment-and-icons",
+      "file": "tests/slots-alignment-icons.spec.ts",
+      "symbol": "integration: Slots, alignment and icons",
+      "name": "Slots, alignment and icons",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.integration-slots-alignment-and-icons-chat-composer-turns-the-attach-button-off-and-focuses-through-048e52ed",
+      "file": "tests/slots-alignment-icons.spec.ts",
+      "symbol": "integration: Slots, alignment and icons > ChatComposer turns the attach button off and focuses through inputRef",
+      "name": "integration: Slots, alignment and icons > ChatComposer turns the attach button off and focuses through inputRef",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.integration-slots-alignment-and-icons-chat-markdown-content-keeps-a-link-in-the-page-and-forwards-a31e8b41",
+      "file": "tests/slots-alignment-icons.spec.ts",
+      "symbol": "integration: Slots, alignment and icons > ChatMarkdownContent keeps a link in the page and forwards attributes to its root",
+      "name": "integration: Slots, alignment and icons > ChatMarkdownContent keeps a link in the page and forwards attributes to its root",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.integration-slots-alignment-and-icons-drawer-renders-header-actions-a-node-title-and-a-footer-and-41b63659",
+      "file": "tests/slots-alignment-icons.spec.ts",
+      "symbol": "integration: Slots, alignment and icons > Drawer renders header actions, a node title and a footer, and names itself by the title",
+      "name": "integration: Slots, alignment and icons > Drawer renders header actions, a node title and a footer, and names itself by the title",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.integration-slots-alignment-and-icons-icon-renders-the-glyphs-apps-import-from-other-libraries",
+      "file": "tests/slots-alignment-icons.spec.ts",
+      "symbol": "integration: Slots, alignment and icons > Icon renders the glyphs apps import from other libraries",
+      "name": "integration: Slots, alignment and icons > Icon renders the glyphs apps import from other libraries",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.integration-slots-alignment-and-icons-page-header-wraps-its-actions-under-the-title-on-a-narrow-efdf3820",
+      "file": "tests/slots-alignment-icons.spec.ts",
+      "symbol": "integration: Slots, alignment and icons > PageHeader wraps its actions under the title on a narrow canvas",
+      "name": "integration: Slots, alignment and icons > PageHeader wraps its actions under the title on a narrow canvas",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.integration-slots-alignment-and-icons-popover-align-lines-the-panel-up-with-the-triggers-start-or-47f9d798",
+      "file": "tests/slots-alignment-icons.spec.ts",
+      "symbol": "integration: Slots, alignment and icons > Popover align lines the panel up with the trigger's start or end edge",
+      "name": "integration: Slots, alignment and icons > Popover align lines the panel up with the trigger's start or end edge",
+      "origin": {
+        "by": "agent"
+      }
+    }
+  ],
+  "updated": [],
+  "candidateDeletes": [],
+  "suggestedLinks": [],
+  "suggestedDeletes": []
+}
