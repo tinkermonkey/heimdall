@@ -204,7 +204,7 @@ const right: StatusbarItem[] = [
 
 ## ShellLayout
 
-Full-viewport IDE chrome: optional Titlebar on top, Sidebar (with AppTitle) on the left, Topbar above a scrolling canvas `<main>`, optional Statusbar at the bottom, and a drawer-based sidebar below a mobile breakpoint.
+Full-viewport IDE chrome: optional Titlebar on top, Sidebar (with AppTitle) on the left, Topbar above a scrolling canvas `<main>`, optional Statusbar at the bottom, and a drawer-based sidebar below a mobile breakpoint. An app with no sidebar leaves it out.
 
 ```tsx
 import { ShellLayout } from '@tinkermonkey/heimdall-ui'
@@ -215,9 +215,9 @@ import { ShellLayout } from '@tinkermonkey/heimdall-ui'
 | Prop | Type | Default | Description |
 | ---- | ---- | ------- | ----------- |
 | `titlebar` | `TitlebarProps & { hide?: boolean }` | — | Full-width bar above everything |
-| `appTitle` | `AppTitleProps & { hide?: boolean }` | — | Brand; becomes the sidebar header |
+| `appTitle` | `AppTitleProps & { hide?: boolean }`, or `{ hide: true }` alone | — | Brand; becomes the sidebar header. With no sidebar only its mark is drawn, at the start of the topbar |
 | `topbar` | `TopbarProps & { hide?: boolean }` | — | Bar above the canvas |
-| `sidebar` | `SidebarProps & { hide?: boolean }` | — | Left navigation column |
+| `sidebar` | `SidebarProps & { hide?: boolean }`, `{ hide: true }` alone, or `false` | — | Left navigation column. Left out, `false` or `{ hide: true }` means no sidebar; `sections` is not needed then |
 | `statusbar` | `StatusbarProps & { hide?: boolean }` | — | Full-width bar below everything |
 | `mobileBreakpoint` | `number \| false` | `768` | Max-width in px for drawer mode; `false` disables |
 | `children` | `ReactNode` | — | Canvas content, rendered inside `<main>` |
@@ -246,6 +246,17 @@ import { ShellLayout } from '@tinkermonkey/heimdall-ui'
   topbar={{ breadcrumbs: [{ label: 'Dashboard' }] }}
 >
   <DashboardPage />
+</ShellLayout>
+```
+
+```tsx
+// An app with no sidebar: its mark leads the topbar
+<ShellLayout
+  appTitle={{ title: 'Image board' }}
+  sidebar={{ hide: true }}
+  topbar={{ breadcrumbs: [{ label: 'Board' }] }}
+>
+  <BoardPage />
 </ShellLayout>
 ```
 
@@ -314,8 +325,8 @@ import { ShellLayout } from '@tinkermonkey/heimdall-ui'
 - The root is `height: 100vh; overflow: hidden`. `<main>` is the scroll container; do not add another page-level scroller. To embed the shell in a smaller box, override the height with `className` or `style`.
 - The canvas already has padding (`22px 26px 32px`, `18px 20px 28px` at ≤1024px, `14px 16px 24px` at ≤640px) and an 8px top-left radius. Do not add outer padding or a `<main>` of your own. The canvas is `position: relative` and the one scroller, so an absolutely positioned element in a page is positioned against it and scrolls with it; the document itself never scrolls.
 - A region renders only when its config object is passed and `hide` is not `true`; `hide` is stripped before props reach the child. Topbar actions go in the `children` key of the `topbar` config.
-- `appTitle` with a sidebar becomes the sidebar's header (it overrides `sidebar.appTitle`), the collapse toggle moves into its action slot, and its `collapsed` follows the sidebar. Without a sidebar it renders on its own at the left of the main row, beside the topbar and canvas.
-- ShellLayout holds no collapse state. Pass `collapsed` and `onCollapse` in the `sidebar` config, or the toggle does nothing.
+- `appTitle` with a sidebar becomes the sidebar's header (it overrides `sidebar.appTitle`), the collapse toggle moves into its action slot, and its `collapsed` follows the sidebar. Without a sidebar (`sidebar` left out, `false`, or `{ hide: true }`) there is no left rail: only its `mark` is drawn, at the start of the topbar (named for the app, `role="img"`), and the name and version are not, so put the name in the breadcrumb. With no topbar nothing is drawn. `appTitle={{ hide: true }}` needs no `title`.
+- ShellLayout holds no collapse state: the sidebar's toggle works on its own (seed it with `defaultCollapsed`), or pass `collapsed` and `onCollapse` in the `sidebar` config to control it.
 - At or below `mobileBreakpoint` (viewport `max-width`):
   - The sidebar column is removed. A menu button (`aria-label="Open sidebar menu"`) is prepended to the topbar's `leadingContent`, or shown in a 56px header row when there is no topbar.
   - The button opens a 280px left `Drawer` holding the sidebar with `collapsed` forced to `false` and `showCollapseToggle` forced to `false`. Focus is trapped, Escape and backdrop clicks close it, and body scroll is locked. The drawer stays mounted, so expansion state survives.

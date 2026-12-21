@@ -6,6 +6,14 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Changed
+
+- **`ShellLayout` draws no app title rail without a sidebar, and keeps the app's mark in the topbar (#609).** The title is the sidebar's header, so with no sidebar (left out, `false` or `{ hide: true }`) a given `appTitle` is no longer drawn on its own at the left of the main row: the topbar and canvas start at the left edge, and the app's mark (the amber mark, or `appTitle.mark`) leads the topbar, named for the app. The name and version are not drawn; with no topbar nothing is. An app with a sidebar is unchanged.
+
+### Fixed
+
+- **`ShellLayout`'s `sidebar` and `appTitle` need no required props when hidden (#608, #609).** `sidebar={{ hide: true }}` no longer needs `sections: []`, and `appTitle={{ hide: true }}` no longer needs a `title` that is never shown. `sidebar` also accepts `false`, and left out means no sidebar, as before. A slot that is not hidden still needs its required props.
+
 ## [0.25.0]
 
 The orthogonal layout's port rule and page-map routing. Every edge end's side, order and spacing now comes from one port step before routing, for both routers, so attachment points follow one rule. Page maps are placed by their page tree, packed onto shelves, and route with fewer bends and crossings. A pinned drag keeps the other nodes where they are, and re-running a pinned layout with nothing moved moves no node. Orthogonal drawings change appearance (numbers under Changed and Fixed). New, all optional: `OrthogonalLayoutOptions.drawnGrid` and a third argument to `OrthogonalLayout.layout()`, plus `stats.stackedEnds`, `stats.portClashes`, `stats.anchorGrid`, `stats.heldPin` and `stats.anchorRetry`. Deprecated: `sidePorts`, which no longer has any effect.
