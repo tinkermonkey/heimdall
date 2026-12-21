@@ -1,4 +1,5 @@
 import React from 'react'
+import './Icon.css'
 
 export const ICONS = {
   dashboard: 'M3 3 L10 3 L10 10 L3 10 Z M14 3 L21 3 L21 10 L14 10 Z M14 14 L21 14 L21 21 L14 21 Z M3 14 L10 14 L10 21 L3 21 Z',
@@ -105,10 +106,12 @@ export type IconName = keyof typeof ICONS
 export interface IconProps extends Omit<React.SVGAttributes<SVGSVGElement>, 'name'> {
   name: IconName
   size?: number
+  /** Turns the icon (one turn a second), for the `spinner` glyph. Stops under `prefers-reduced-motion`. */
+  spin?: boolean
 }
 
 export const Icon = React.forwardRef<SVGSVGElement, IconProps>(
-  ({ name, size = 24, className = '', 'aria-label': ariaLabel, ...props }, ref) => {
+  ({ name, size = 24, spin = false, className = '', 'aria-label': ariaLabel, ...props }, ref) => {
     const pathData = ICONS[name]
 
     if (!pathData) {
@@ -129,7 +132,7 @@ export const Icon = React.forwardRef<SVGSVGElement, IconProps>(
         strokeLinejoin="round"
         aria-hidden={ariaLabel ? undefined : true}
         aria-label={ariaLabel}
-        className={className}
+        className={[spin && 'icon--spin', className].filter(Boolean).join(' ')}
         {...props}
       >
         <path d={pathData} />

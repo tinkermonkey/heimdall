@@ -67,6 +67,7 @@ import KanbanBoardTestPage from './test-pages/KanbanBoardTestPage'
 import MapCanvasTestPage from './test-pages/MapCanvasTestPage'
 import LineageRailTestPage from './test-pages/LineageRailTestPage'
 import LinksAndSelectTestPage from './test-pages/LinksAndSelectTestPage'
+import LoadingAndFieldLinkingTestPage from './test-pages/LoadingAndFieldLinkingTestPage'
 import ControlledOpenTestPage from './test-pages/ControlledOpenTestPage'
 import PaneRailTestPage from './test-pages/PaneRailTestPage'
 import DiffViewerTestPage from './test-pages/DiffViewerTestPage'
@@ -195,6 +196,10 @@ export default function App() {
 
   if (exampleParam === 'links-and-select') {
     return <LinksAndSelectTestPage />
+  }
+
+  if (exampleParam === 'loading-and-field-linking') {
+    return <LoadingAndFieldLinkingTestPage />
   }
 
   if (exampleParam === 'static-links') {

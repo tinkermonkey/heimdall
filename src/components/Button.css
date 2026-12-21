@@ -28,6 +28,30 @@
   cursor: not-allowed;
 }
 
+/* Loading: the spinner sits over the label, which keeps its place (and so the button its width) but
+   is not drawn. Not faded like a disabled button: work is under way. */
+.btn--loading,
+.btn--loading[aria-disabled='true'] {
+  position: relative;
+  opacity: 1;
+}
+
+.btn__spinner {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.btn__content {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  opacity: 0;
+}
+
 /* Link form (`href`): the same box as the button, without the link underline that an app's own
    `a` / `a:hover` rules would add. The `link` variant keeps its own underline. */
 a.btn,

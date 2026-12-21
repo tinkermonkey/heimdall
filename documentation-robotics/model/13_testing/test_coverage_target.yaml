@@ -1575,6 +1575,25 @@ testing.testcoveragetarget.links-and-select-states:
     created_at: 2026-12-21T16:02:05.088Z
     updated_at: 2026-12-21T16:02:05.088Z
     version: 1
+testing.testcoveragetarget.loading-states-and-field-linking:
+  id: e54d7fdb-a7f8-475c-bcb2-21a57a095c63
+  path: testing.testcoveragetarget.loading-states-and-field-linking
+  spec_node_id: testing.testcoveragetarget
+  type: testcoveragetarget
+  layer_id: testing
+  name: Loading states and field linking
+  description: "Vitest src/components/__tests__/{loadingStates,fieldLinking}.test.tsx and Playwright spec tests/loading-and-field-linking.spec.ts: Icon spin, Skeleton, Button loading in both forms, and Field's id, description, invalid and required links, in light and dark canvas and with and without reduced motion."
+  attributes:
+    targetType: ui-component
+    priority: high
+  source_reference:
+    provenance: manual
+    locations:
+      - file: tests/loading-and-field-linking.spec.ts
+  metadata:
+    created_at: 2026-12-21T17:59:55.372Z
+    updated_at: 2026-12-21T17:59:55.372Z
+    version: 1
 testing.testcoveragetarget.map-canvas:
   id: 94e9290b-d4ba-4c1e-b302-713d29df0bac
   path: testing.testcoveragetarget.map-canvas

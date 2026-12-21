@@ -1984,6 +1984,186 @@ testing.testcasesketch.bus-leads-546-keeps-the-trunk-when-a-lead-would-come-with
     created_at: 2026-12-21T15:38:43.675Z
     updated_at: 2026-12-21T15:38:43.675Z
     version: 1
+testing.testcasesketch.button-loading-calls-on-click-again-when-loading-ends:
+  id: 9f91085c-64ea-47bb-8da7-2e9717229172
+  path: testing.testcasesketch.button-loading-calls-on-click-again-when-loading-ends
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: Button loading > calls onClick again when loading ends
+  attributes:
+    status: automated
+  source_reference:
+    provenance: manual
+    locations:
+      - file: src/components/__tests__/loadingStates.test.tsx
+        symbol: Button loading > calls onClick again when loading ends
+  metadata:
+    created_at: 2026-12-21T17:59:39.737Z
+    updated_at: 2026-12-21T17:59:39.737Z
+    version: 1
+testing.testcasesketch.button-loading-does-not-call-on-click-and-cancels-the-click-so-a-submit-button-does-not-submit:
+  id: e809fa8c-b2a0-456d-9d8a-eebcb1701289
+  path: testing.testcasesketch.button-loading-does-not-call-on-click-and-cancels-the-click-so-a-submit-button-does-not-submit
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: Button loading > does not call onClick, and cancels the click (so a submit button does not submit)
+  attributes:
+    status: automated
+  source_reference:
+    provenance: manual
+    locations:
+      - file: src/components/__tests__/loadingStates.test.tsx
+        symbol: Button loading > does not call onClick, and cancels the click (so a submit button does not submit)
+  metadata:
+    created_at: 2026-12-21T17:59:39.737Z
+    updated_at: 2026-12-21T17:59:39.737Z
+    version: 1
+testing.testcasesketch.button-loading-draws-a-spinning-icon-over-the-label-and-marks-the-button-busy-and-aria-disabled:
+  id: fc99de7e-b2fb-4d50-a0b7-d530a18f5b79
+  path: testing.testcasesketch.button-loading-draws-a-spinning-icon-over-the-label-and-marks-the-button-busy-and-aria-disabled
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: Button loading > draws a spinning icon over the label, and marks the button busy and aria-disabled
+  attributes:
+    status: automated
+  source_reference:
+    provenance: manual
+    locations:
+      - file: src/components/__tests__/loadingStates.test.tsx
+        symbol: Button loading > draws a spinning icon over the label, and marks the button busy and aria-disabled
+  metadata:
+    created_at: 2026-12-21T17:59:39.737Z
+    updated_at: 2026-12-21T17:59:39.737Z
+    version: 1
+testing.testcasesketch.button-loading-draws-the-label-as-it-did-without-it:
+  id: 13e19979-473e-4871-9fb2-51d82046cdc6
+  path: testing.testcasesketch.button-loading-draws-the-label-as-it-did-without-it
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: Button loading > draws the label as it did without it
+  attributes:
+    status: automated
+  source_reference:
+    provenance: manual
+    locations:
+      - file: src/components/__tests__/loadingStates.test.tsx
+        symbol: Button loading > draws the label as it did without it
+  metadata:
+    created_at: 2026-12-21T17:59:39.737Z
+    updated_at: 2026-12-21T17:59:39.737Z
+    version: 1
+testing.testcasesketch.button-loading-keeps-every-variant-size-and-the-icon-form:
+  id: 78f6e8eb-c3c8-4c90-bea0-c12d688e4c73
+  path: testing.testcasesketch.button-loading-keeps-every-variant-size-and-the-icon-form
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: Button loading > keeps every variant, size and the icon form
+  attributes:
+    status: automated
+  source_reference:
+    provenance: manual
+    locations:
+      - file: src/components/__tests__/loadingStates.test.tsx
+        symbol: Button loading > keeps every variant, size and the icon form
+  metadata:
+    created_at: 2026-12-21T17:59:39.737Z
+    updated_at: 2026-12-21T17:59:39.737Z
+    version: 1
+testing.testcasesketch.button-loading-leaves-disabled-in-charge-a-disabled-loading-button-is-natively-disabled-and-busy:
+  id: ebdd6785-5279-426e-a5cd-ae6c4ad550e7
+  path: testing.testcasesketch.button-loading-leaves-disabled-in-charge-a-disabled-loading-button-is-natively-disabled-and-busy
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: "Button loading > leaves disabled in charge: a disabled loading button is natively disabled, and busy"
+  attributes:
+    status: automated
+  source_reference:
+    provenance: manual
+    locations:
+      - file: src/components/__tests__/loadingStates.test.tsx
+        symbol: "Button loading > leaves disabled in charge: a disabled loading button is natively disabled, and busy"
+  metadata:
+    created_at: 2026-12-21T17:59:39.737Z
+    updated_at: 2026-12-21T17:59:39.737Z
+    version: 1
+testing.testcasesketch.button-loading-link-form-a-disabled-link-has-no-href-either:
+  id: c7e522b6-0f89-4473-a0ed-fe4167440596
+  path: testing.testcasesketch.button-loading-link-form-a-disabled-link-has-no-href-either
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: Button loading > link form > a disabled link has no href either
+  attributes:
+    status: automated
+  source_reference:
+    provenance: manual
+    locations:
+      - file: src/components/__tests__/loadingStates.test.tsx
+        symbol: Button loading > link form > a disabled link has no href either
+  metadata:
+    created_at: 2026-12-21T17:59:39.737Z
+    updated_at: 2026-12-21T17:59:39.737Z
+    version: 1
+testing.testcasesketch.button-loading-link-form-does-not-navigate-and-does-not-call-on-click:
+  id: 768b44b6-b76a-47cd-95c1-a06925baf7fa
+  path: testing.testcasesketch.button-loading-link-form-does-not-navigate-and-does-not-call-on-click
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: Button loading > link form > does not navigate and does not call onClick
+  attributes:
+    status: automated
+  source_reference:
+    provenance: manual
+    locations:
+      - file: src/components/__tests__/loadingStates.test.tsx
+        symbol: Button loading > link form > does not navigate and does not call onClick
+  metadata:
+    created_at: 2026-12-21T17:59:39.737Z
+    updated_at: 2026-12-21T17:59:39.737Z
+    version: 1
+testing.testcasesketch.button-loading-link-form-is-an-ordinary-link-again-when-loading-ends:
+  id: 239847a2-2584-459d-a984-901a28e9c84c
+  path: testing.testcasesketch.button-loading-link-form-is-an-ordinary-link-again-when-loading-ends
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: Button loading > link form > is an ordinary link again when loading ends
+  attributes:
+    status: automated
+  source_reference:
+    provenance: manual
+    locations:
+      - file: src/components/__tests__/loadingStates.test.tsx
+        symbol: Button loading > link form > is an ordinary link again when loading ends
+  metadata:
+    created_at: 2026-12-21T17:59:39.737Z
+    updated_at: 2026-12-21T17:59:39.737Z
+    version: 1
+testing.testcasesketch.button-loading-link-form-is-busy-aria-disabled-out-of-the-tab-order-and-has-no-href-to-follow:
+  id: 2669ede1-37df-4705-a302-5dfb8556bf90
+  path: testing.testcasesketch.button-loading-link-form-is-busy-aria-disabled-out-of-the-tab-order-and-has-no-href-to-follow
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: Button loading > link form > is busy, aria-disabled, out of the tab order and has no href to follow
+  attributes:
+    status: automated
+  source_reference:
+    provenance: manual
+    locations:
+      - file: src/components/__tests__/loadingStates.test.tsx
+        symbol: Button loading > link form > is busy, aria-disabled, out of the tab order and has no href to follow
+  metadata:
+    created_at: 2026-12-21T17:59:39.737Z
+    updated_at: 2026-12-21T17:59:39.737Z
+    version: 1
 testing.testcasesketch.camera-helpers-clamp-camera-clamps-pitch-and-zoom-only:
   id: 7138ea49-9bf5-4f92-a415-6c60f64d84fd
   path: testing.testcasesketch.camera-helpers-clamp-camera-clamps-pitch-and-zoom-only
@@ -4370,6 +4550,312 @@ testing.testcasesketch.feedback-states-checkbox-toast-action-indeterminate-progr
   metadata:
     created_at: 2026-12-21T16:25:59.757Z
     updated_at: 2026-12-21T16:25:59.757Z
+    version: 1
+testing.testcasesketch.field-linking-adds-nothing-without-a-hint-or-an-error:
+  id: 1e1366e2-81c4-462c-85aa-7674f052c47b
+  path: testing.testcasesketch.field-linking-adds-nothing-without-a-hint-or-an-error
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: Field linking > adds nothing without a hint or an error
+  attributes:
+    status: automated
+  source_reference:
+    provenance: manual
+    locations:
+      - file: src/components/__tests__/fieldLinking.test.tsx
+        symbol: Field linking > adds nothing without a hint or an error
+  metadata:
+    created_at: 2026-12-21T17:59:39.736Z
+    updated_at: 2026-12-21T17:59:39.736Z
+    version: 1
+testing.testcasesketch.field-linking-announces-the-error-politely-and-not-before-there-is-one:
+  id: 9d0c668c-ca5c-4187-914b-d5bb60591fef
+  path: testing.testcasesketch.field-linking-announces-the-error-politely-and-not-before-there-is-one
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: Field linking > announces the error politely, and not before there is one
+  attributes:
+    status: automated
+  source_reference:
+    provenance: manual
+    locations:
+      - file: src/components/__tests__/fieldLinking.test.tsx
+        symbol: Field linking > announces the error politely, and not before there is one
+  metadata:
+    created_at: 2026-12-21T17:59:39.736Z
+    updated_at: 2026-12-21T17:59:39.736Z
+    version: 1
+testing.testcasesketch.field-linking-describes-by-the-hint-alone-without-an-error-and-marks-nothing-invalid:
+  id: ffa23493-73ac-48ab-b94c-82b1c4aa01c8
+  path: testing.testcasesketch.field-linking-describes-by-the-hint-alone-without-an-error-and-marks-nothing-invalid
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: Field linking > describes by the hint alone without an error, and marks nothing invalid
+  attributes:
+    status: automated
+  source_reference:
+    provenance: manual
+    locations:
+      - file: src/components/__tests__/fieldLinking.test.tsx
+        symbol: Field linking > describes by the hint alone without an error, and marks nothing invalid
+  metadata:
+    created_at: 2026-12-21T17:59:39.736Z
+    updated_at: 2026-12-21T17:59:39.736Z
+    version: 1
+testing.testcasesketch.field-linking-describes-the-control-by-the-hint-then-the-error-each-by-the-id-of-its-element:
+  id: 05886b2a-6c5f-4dcd-9d8d-1e3a2fef170d
+  path: testing.testcasesketch.field-linking-describes-the-control-by-the-hint-then-the-error-each-by-the-id-of-its-element
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: Field linking > describes the control by the hint, then the error, each by the id of its element
+  attributes:
+    status: automated
+  source_reference:
+    provenance: manual
+    locations:
+      - file: src/components/__tests__/fieldLinking.test.tsx
+        symbol: Field linking > describes the control by the hint, then the error, each by the id of its element
+  metadata:
+    created_at: 2026-12-21T17:59:39.736Z
+    updated_at: 2026-12-21T17:59:39.736Z
+    version: 1
+testing.testcasesketch.field-linking-does-not-point-the-label-at-anything-when-there-is-no-control-to-link:
+  id: 43421910-0eb5-4f95-b067-37b7f07aca61
+  path: testing.testcasesketch.field-linking-does-not-point-the-label-at-anything-when-there-is-no-control-to-link
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: Field linking > does not point the label at anything when there is no control to link
+  attributes:
+    status: automated
+  source_reference:
+    provenance: manual
+    locations:
+      - file: src/components/__tests__/fieldLinking.test.tsx
+        symbol: Field linking > does not point the label at anything when there is no control to link
+  metadata:
+    created_at: 2026-12-21T17:59:39.737Z
+    updated_at: 2026-12-21T17:59:39.737Z
+    version: 1
+testing.testcasesketch.field-linking-draws-a-hint-without-a-label:
+  id: da273c4f-5af1-4148-b493-9a6444bf4e7a
+  path: testing.testcasesketch.field-linking-draws-a-hint-without-a-label
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: Field linking > draws a hint without a label
+  attributes:
+    status: automated
+  source_reference:
+    provenance: manual
+    locations:
+      - file: src/components/__tests__/fieldLinking.test.tsx
+        symbol: Field linking > draws a hint without a label
+  metadata:
+    created_at: 2026-12-21T17:59:39.737Z
+    updated_at: 2026-12-21T17:59:39.737Z
+    version: 1
+testing.testcasesketch.field-linking-draws-the-hint-outside-the-label-so-it-is-not-part-of-the-controls-name:
+  id: 53af9067-b780-4326-bcde-5e21fd6ce4d0
+  path: testing.testcasesketch.field-linking-draws-the-hint-outside-the-label-so-it-is-not-part-of-the-controls-name
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: Field linking > draws the hint outside the label, so it is not part of the control's name
+  attributes:
+    status: automated
+  source_reference:
+    provenance: manual
+    locations:
+      - file: src/components/__tests__/fieldLinking.test.tsx
+        symbol: Field linking > draws the hint outside the label, so it is not part of the control's name
+  metadata:
+    created_at: 2026-12-21T17:59:39.737Z
+    updated_at: 2026-12-21T17:59:39.737Z
+    version: 1
+testing.testcasesketch.field-linking-field-labelname-errorrequiredtext-input-field-labelled-described-by-the-error-aria-7835fdc8:
+  id: dfd51bc9-cec2-4ab1-9f2e-0f46a48a2c45
+  path: testing.testcasesketch.field-linking-field-labelname-errorrequiredtext-input-field-labelled-described-by-the-error-aria-7835fdc8
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: 'Field linking > <Field label="Name" error="Required"><TextInput /></Field>: labelled, described by the error, aria-invalid'
+  attributes:
+    status: automated
+  source_reference:
+    provenance: manual
+    locations:
+      - file: src/components/__tests__/fieldLinking.test.tsx
+        symbol: 'Field linking > <Field label="Name" error="Required"><TextInput /></Field>: labelled, described by the error, aria-invalid'
+  metadata:
+    created_at: 2026-12-21T17:59:39.736Z
+    updated_at: 2026-12-21T17:59:39.736Z
+    version: 1
+testing.testcasesketch.field-linking-gives-every-field-its-own-ids:
+  id: 74a38b85-ed48-4a42-a26e-44ded0c91718
+  path: testing.testcasesketch.field-linking-gives-every-field-its-own-ids
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: Field linking > gives every Field its own ids
+  attributes:
+    status: automated
+  source_reference:
+    provenance: manual
+    locations:
+      - file: src/components/__tests__/fieldLinking.test.tsx
+        symbol: Field linking > gives every Field its own ids
+  metadata:
+    created_at: 2026-12-21T17:59:39.737Z
+    updated_at: 2026-12-21T17:59:39.737Z
+    version: 1
+testing.testcasesketch.field-linking-html-for-sets-the-controls-id-and-error-id-the-errors:
+  id: e1d972b2-d2b6-43da-b45b-d12ee0398a4a
+  path: testing.testcasesketch.field-linking-html-for-sets-the-controls-id-and-error-id-the-errors
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: Field linking > htmlFor sets the control's id and errorId the error's
+  attributes:
+    status: automated
+  source_reference:
+    provenance: manual
+    locations:
+      - file: src/components/__tests__/fieldLinking.test.tsx
+        symbol: Field linking > htmlFor sets the control's id and errorId the error's
+  metadata:
+    created_at: 2026-12-21T17:59:39.737Z
+    updated_at: 2026-12-21T17:59:39.737Z
+    version: 1
+testing.testcasesketch.field-linking-keeps-the-controls-own-aria-describedby-aria-invalid-and-aria-required:
+  id: 190fb6a6-1d5a-49fe-8095-9744ce5a9125
+  path: testing.testcasesketch.field-linking-keeps-the-controls-own-aria-describedby-aria-invalid-and-aria-required
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: Field linking > keeps the control's own aria-describedby, aria-invalid and aria-required
+  attributes:
+    status: automated
+  source_reference:
+    provenance: manual
+    locations:
+      - file: src/components/__tests__/fieldLinking.test.tsx
+        symbol: Field linking > keeps the control's own aria-describedby, aria-invalid and aria-required
+  metadata:
+    created_at: 2026-12-21T17:59:39.737Z
+    updated_at: 2026-12-21T17:59:39.737Z
+    version: 1
+testing.testcasesketch.field-linking-leaves-children-that-are-not-one-element-as-they-are:
+  id: 2cc63b27-bfd5-41eb-8515-8edb895fc8e0
+  path: testing.testcasesketch.field-linking-leaves-children-that-are-not-one-element-as-they-are
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: Field linking > leaves children that are not one element as they are
+  attributes:
+    status: automated
+  source_reference:
+    provenance: manual
+    locations:
+      - file: src/components/__tests__/fieldLinking.test.tsx
+        symbol: Field linking > leaves children that are not one element as they are
+  metadata:
+    created_at: 2026-12-21T17:59:39.737Z
+    updated_at: 2026-12-21T17:59:39.737Z
+    version: 1
+testing.testcasesketch.field-linking-s-picks-it-up:
+  id: 00f86189-09b0-42a9-ab54-2d9736ca5b4a
+  path: testing.testcasesketch.field-linking-s-picks-it-up
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: Field linking > %s picks it up
+  attributes:
+    status: automated
+  source_reference:
+    provenance: manual
+    locations:
+      - file: src/components/__tests__/fieldLinking.test.tsx
+        symbol: Field linking > %s picks it up
+  metadata:
+    created_at: 2026-12-21T17:59:39.735Z
+    updated_at: 2026-12-21T17:59:39.735Z
+    version: 1
+testing.testcasesketch.field-linking-select-is-given-aria-invalid-and-aria-required-which-its-combobox-trigger-can-carry-e6fd3efc:
+  id: 3e24f930-48d9-4648-ac1d-53ddb652b0ef
+  path: testing.testcasesketch.field-linking-select-is-given-aria-invalid-and-aria-required-which-its-combobox-trigger-can-carry-e6fd3efc
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: Field linking > Select > is given aria-invalid and aria-required, which its combobox trigger can carry (#690)
+  attributes:
+    status: automated
+  source_reference:
+    provenance: manual
+    locations:
+      - file: src/components/__tests__/fieldLinking.test.tsx
+        symbol: Field linking > Select > is given aria-invalid and aria-required, which its combobox trigger can carry (#690)
+  metadata:
+    created_at: 2026-12-21T17:59:39.737Z
+    updated_at: 2026-12-21T18:30:16.082Z
+    version: 1
+testing.testcasesketch.field-linking-select-still-sets-them-itself-from-its-own-error-and-required-props-when-field-has-06f95f12:
+  id: 76652ae9-986b-424d-bd75-f2003e572a7d
+  path: testing.testcasesketch.field-linking-select-still-sets-them-itself-from-its-own-error-and-required-props-when-field-has-06f95f12
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: Field linking > Select > still sets them itself from its own `error` and `required` props when Field has neither
+  attributes:
+    status: automated
+  source_reference:
+    provenance: manual
+    locations:
+      - file: src/components/__tests__/fieldLinking.test.tsx
+        symbol: Field linking > Select > still sets them itself from its own `error` and `required` props when Field has neither
+  metadata:
+    created_at: 2026-12-21T17:59:39.737Z
+    updated_at: 2026-12-21T18:30:16.151Z
+    version: 1
+testing.testcasesketch.field-linking-select-takes-the-id-and-the-description-on-its-trigger-and-the-label-points-at-it:
+  id: e06fd8d2-1950-4196-bfca-b9e08473a9e5
+  path: testing.testcasesketch.field-linking-select-takes-the-id-and-the-description-on-its-trigger-and-the-label-points-at-it
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: Field linking > Select > takes the id and the description on its trigger, and the label points at it
+  attributes:
+    status: automated
+  source_reference:
+    provenance: manual
+    locations:
+      - file: src/components/__tests__/fieldLinking.test.tsx
+        symbol: Field linking > Select > takes the id and the description on its trigger, and the label points at it
+  metadata:
+    created_at: 2026-12-21T17:59:39.737Z
+    updated_at: 2026-12-21T17:59:39.737Z
+    version: 1
+testing.testcasesketch.field-linking-takes-the-id-the-control-already-has:
+  id: 5ef9f926-cb55-4323-a63e-8afb690dfac6
+  path: testing.testcasesketch.field-linking-takes-the-id-the-control-already-has
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: Field linking > takes the id the control already has
+  attributes:
+    status: automated
+  source_reference:
+    provenance: manual
+    locations:
+      - file: src/components/__tests__/fieldLinking.test.tsx
+        symbol: Field linking > takes the id the control already has
+  metadata:
+    created_at: 2026-12-21T17:59:39.737Z
+    updated_at: 2026-12-21T17:59:39.737Z
     version: 1
 testing.testcasesketch.filter-bar-names-the-search-input-from-search-aria-label:
   id: 1f1bb97c-a42f-47f3-9e81-782b70db22c4
@@ -9400,6 +9886,42 @@ testing.testcasesketch.house-branch-map-adapter-the-2026-11-25-snapshot-maps-eve
   metadata:
     created_at: 2026-11-25T23:24:53.588Z
     updated_at: 2026-11-25T23:24:53.588Z
+    version: 1
+testing.testcasesketch.icon-spin-adds-the-spin-class-next-to-the-callers-own:
+  id: 3810c5fe-8a81-4640-b521-c22c863dae87
+  path: testing.testcasesketch.icon-spin-adds-the-spin-class-next-to-the-callers-own
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: Icon spin > adds the spin class, next to the caller's own
+  attributes:
+    status: automated
+  source_reference:
+    provenance: manual
+    locations:
+      - file: src/components/__tests__/loadingStates.test.tsx
+        symbol: Icon spin > adds the spin class, next to the caller's own
+  metadata:
+    created_at: 2026-12-21T17:59:39.737Z
+    updated_at: 2026-12-21T17:59:39.737Z
+    version: 1
+testing.testcasesketch.icon-spin-leaves-the-class-off-without-it:
+  id: ebecede4-3f51-4c56-bef3-a368c080bc2a
+  path: testing.testcasesketch.icon-spin-leaves-the-class-off-without-it
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: Icon spin > leaves the class off without it
+  attributes:
+    status: automated
+  source_reference:
+    provenance: manual
+    locations:
+      - file: src/components/__tests__/loadingStates.test.tsx
+        symbol: Icon spin > leaves the class off without it
+  metadata:
+    created_at: 2026-12-21T17:59:39.737Z
+    updated_at: 2026-12-21T17:59:39.737Z
     version: 1
 testing.testcasesketch.integration-advanced-overlay-components-command-palette-component-should-auto-focus-input-on-open:
   id: 419e1d0c-ca4d-43be-a9ca-12523c5cc393
@@ -29363,6 +29885,276 @@ testing.testcasesketch.link-edge-metadata-maps-a-link-to-graph-edge-inspector-me
     created_at: 2026-11-24T19:01:20.538Z
     updated_at: 2026-11-24T19:01:20.538Z
     version: 1
+testing.testcasesketch.loading-states-and-field-linking-button-loading-a-loading-link-has-no-href-to-follow-and-does-not-2449854f:
+  id: 4fc79c60-fa0a-41cc-8df6-c3b24cac03ac
+  path: testing.testcasesketch.loading-states-and-field-linking-button-loading-a-loading-link-has-no-href-to-follow-and-does-not-2449854f
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: loading states and field linking > Button loading > a loading link has no href to follow and does not navigate
+  attributes:
+    status: automated
+  source_reference:
+    provenance: manual
+    locations:
+      - file: tests/loading-and-field-linking.spec.ts
+        symbol: loading states and field linking > Button loading > a loading link has no href to follow and does not navigate
+  metadata:
+    created_at: 2026-12-21T17:59:39.738Z
+    updated_at: 2026-12-21T17:59:39.738Z
+    version: 1
+testing.testcasesketch.loading-states-and-field-linking-button-loading-does-not-take-a-click-from-the-pointer-or-the-196aebb7:
+  id: a6f4f353-8038-48ed-81df-d9cead8dbf4e
+  path: testing.testcasesketch.loading-states-and-field-linking-button-loading-does-not-take-a-click-from-the-pointer-or-the-196aebb7
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: loading states and field linking > Button loading > does not take a click, from the pointer or the keyboard, and keeps focus
+  attributes:
+    status: automated
+  source_reference:
+    provenance: manual
+    locations:
+      - file: tests/loading-and-field-linking.spec.ts
+        symbol: loading states and field linking > Button loading > does not take a click, from the pointer or the keyboard, and keeps focus
+  metadata:
+    created_at: 2026-12-21T17:59:39.738Z
+    updated_at: 2026-12-21T17:59:39.738Z
+    version: 1
+testing.testcasesketch.loading-states-and-field-linking-button-loading-is-busy-and-aria-disabled-and-still-named-by-its-3885bbd6:
+  id: 11f363f1-bf52-4f44-9227-2f4b2387b63a
+  path: testing.testcasesketch.loading-states-and-field-linking-button-loading-is-busy-and-aria-disabled-and-still-named-by-its-3885bbd6
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: loading states and field linking > Button loading > is busy and aria-disabled, and still named by its label
+  attributes:
+    status: automated
+  source_reference:
+    provenance: manual
+    locations:
+      - file: tests/loading-and-field-linking.spec.ts
+        symbol: loading states and field linking > Button loading > is busy and aria-disabled, and still named by its label
+  metadata:
+    created_at: 2026-12-21T17:59:39.738Z
+    updated_at: 2026-12-21T17:59:39.738Z
+    version: 1
+testing.testcasesketch.loading-states-and-field-linking-button-loading-keeps-the-width-of-the-idle-button-in-every-variant-e02b02de:
+  id: 1d1b481a-88ec-4020-a323-26daf76d9f4b
+  path: testing.testcasesketch.loading-states-and-field-linking-button-loading-keeps-the-width-of-the-idle-button-in-every-variant-e02b02de
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: loading states and field linking > Button loading > keeps the width of the idle button, in every variant and size
+  attributes:
+    status: automated
+  source_reference:
+    provenance: manual
+    locations:
+      - file: tests/loading-and-field-linking.spec.ts
+        symbol: loading states and field linking > Button loading > keeps the width of the idle button, in every variant and size
+  metadata:
+    created_at: 2026-12-21T17:59:39.738Z
+    updated_at: 2026-12-21T17:59:39.738Z
+    version: 1
+testing.testcasesketch.loading-states-and-field-linking-button-loading-turns-loading-on-from-a-click-and-off-again:
+  id: 300e9918-7700-4e9c-a300-bbad6c944e5f
+  path: testing.testcasesketch.loading-states-and-field-linking-button-loading-turns-loading-on-from-a-click-and-off-again
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: loading states and field linking > Button loading > turns loading on from a click and off again
+  attributes:
+    status: automated
+  source_reference:
+    provenance: manual
+    locations:
+      - file: tests/loading-and-field-linking.spec.ts
+        symbol: loading states and field linking > Button loading > turns loading on from a click and off again
+  metadata:
+    created_at: 2026-12-21T17:59:39.738Z
+    updated_at: 2026-12-21T17:59:39.738Z
+    version: 1
+testing.testcasesketch.loading-states-and-field-linking-field-linking-a-select-trigger-is-labelled-described-and-invalid:
+  id: a8dfa62e-e753-4880-bd4b-d27f7aceceec
+  path: testing.testcasesketch.loading-states-and-field-linking-field-linking-a-select-trigger-is-labelled-described-and-invalid
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: loading states and field linking > Field linking > a Select trigger is labelled, described and invalid
+  attributes:
+    status: automated
+  source_reference:
+    provenance: manual
+    locations:
+      - file: tests/loading-and-field-linking.spec.ts
+        symbol: loading states and field linking > Field linking > a Select trigger is labelled, described and invalid
+  metadata:
+    created_at: 2026-12-21T17:59:39.738Z
+    updated_at: 2026-12-21T18:30:16.342Z
+    version: 1
+testing.testcasesketch.loading-states-and-field-linking-field-linking-clicking-the-label-focuses-the-control:
+  id: a29e8835-8b99-4192-85f2-285a2b87ac3c
+  path: testing.testcasesketch.loading-states-and-field-linking-field-linking-clicking-the-label-focuses-the-control
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: loading states and field linking > Field linking > clicking the label focuses the control
+  attributes:
+    status: automated
+  source_reference:
+    provenance: manual
+    locations:
+      - file: tests/loading-and-field-linking.spec.ts
+        symbol: loading states and field linking > Field linking > clicking the label focuses the control
+  metadata:
+    created_at: 2026-12-21T17:59:39.738Z
+    updated_at: 2026-12-21T17:59:39.738Z
+    version: 1
+testing.testcasesketch.loading-states-and-field-linking-field-linking-text-area-and-number-input-pick-it-up:
+  id: 01380588-941d-457b-82fe-f68cb32bae19
+  path: testing.testcasesketch.loading-states-and-field-linking-field-linking-text-area-and-number-input-pick-it-up
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: loading states and field linking > Field linking > TextArea and NumberInput pick it up
+  attributes:
+    status: automated
+  source_reference:
+    provenance: manual
+    locations:
+      - file: tests/loading-and-field-linking.spec.ts
+        symbol: loading states and field linking > Field linking > TextArea and NumberInput pick it up
+  metadata:
+    created_at: 2026-12-21T17:59:39.738Z
+    updated_at: 2026-12-21T17:59:39.738Z
+    version: 1
+testing.testcasesketch.loading-states-and-field-linking-field-linking-the-error-is-a-polite-live-region:
+  id: 7b29b4e2-8a64-4102-97b8-2e82ddad6656
+  path: testing.testcasesketch.loading-states-and-field-linking-field-linking-the-error-is-a-polite-live-region
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: loading states and field linking > Field linking > the error is a polite live region
+  attributes:
+    status: automated
+  source_reference:
+    provenance: manual
+    locations:
+      - file: tests/loading-and-field-linking.spec.ts
+        symbol: loading states and field linking > Field linking > the error is a polite live region
+  metadata:
+    created_at: 2026-12-21T17:59:39.738Z
+    updated_at: 2026-12-21T17:59:39.738Z
+    version: 1
+testing.testcasesketch.loading-states-and-field-linking-field-linking-the-input-is-labelled-described-by-the-hint-and-the-f095b98b:
+  id: 2f989a16-7816-484b-ad01-44bd5adc51bd
+  path: testing.testcasesketch.loading-states-and-field-linking-field-linking-the-input-is-labelled-described-by-the-hint-and-the-f095b98b
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: loading states and field linking > Field linking > the input is labelled, described by the hint and the error, and invalid
+  attributes:
+    status: automated
+  source_reference:
+    provenance: manual
+    locations:
+      - file: tests/loading-and-field-linking.spec.ts
+        symbol: loading states and field linking > Field linking > the input is labelled, described by the hint and the error, and invalid
+  metadata:
+    created_at: 2026-12-21T17:59:39.738Z
+    updated_at: 2026-12-21T17:59:39.738Z
+    version: 1
+testing.testcasesketch.loading-states-and-field-linking-field-linking-the-label-does-not-carry-the-hint:
+  id: 2120aa24-405f-4364-a43c-faeddf388c85
+  path: testing.testcasesketch.loading-states-and-field-linking-field-linking-the-label-does-not-carry-the-hint
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: loading states and field linking > Field linking > the label does not carry the hint
+  attributes:
+    status: automated
+  source_reference:
+    provenance: manual
+    locations:
+      - file: tests/loading-and-field-linking.spec.ts
+        symbol: loading states and field linking > Field linking > the label does not carry the hint
+  metadata:
+    created_at: 2026-12-21T17:59:39.738Z
+    updated_at: 2026-12-21T17:59:39.738Z
+    version: 1
+testing.testcasesketch.loading-states-and-field-linking-skeleton-is-hidden-from-assistive-technology-and-takes-its-size-c54f3dee:
+  id: 9d164ffb-f0a9-4d7e-980d-a39309f8eca5
+  path: testing.testcasesketch.loading-states-and-field-linking-skeleton-is-hidden-from-assistive-technology-and-takes-its-size-c54f3dee
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: loading states and field linking > Skeleton > is hidden from assistive technology and takes its size from the props
+  attributes:
+    status: automated
+  source_reference:
+    provenance: manual
+    locations:
+      - file: tests/loading-and-field-linking.spec.ts
+        symbol: loading states and field linking > Skeleton > is hidden from assistive technology and takes its size from the props
+  metadata:
+    created_at: 2026-12-21T17:59:39.739Z
+    updated_at: 2026-12-21T17:59:39.739Z
+    version: 1
+testing.testcasesketch.loading-states-and-field-linking-with-motion-the-spinner-turns-and-the-skeleton-sweeps-an-icon-012c3d79:
+  id: 2bcfcbab-cd44-4bce-ae87-c152b670fa4c
+  path: testing.testcasesketch.loading-states-and-field-linking-with-motion-the-spinner-turns-and-the-skeleton-sweeps-an-icon-012c3d79
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: loading states and field linking > with motion > the spinner turns and the skeleton sweeps; an icon without `spin` is still
+  attributes:
+    status: automated
+  source_reference:
+    provenance: manual
+    locations:
+      - file: tests/loading-and-field-linking.spec.ts
+        symbol: loading states and field linking > with motion > the spinner turns and the skeleton sweeps; an icon without `spin` is still
+  metadata:
+    created_at: 2026-12-21T17:59:39.739Z
+    updated_at: 2026-12-21T17:59:39.739Z
+    version: 1
+testing.testcasesketch.loading-states-and-field-linking-with-reduced-motion-nothing-turns-or-sweeps:
+  id: 9551a7ea-6b90-4ef4-a139-eb73aec38e96
+  path: testing.testcasesketch.loading-states-and-field-linking-with-reduced-motion-nothing-turns-or-sweeps
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: loading states and field linking > with reduced motion > nothing turns or sweeps
+  attributes:
+    status: automated
+  source_reference:
+    provenance: manual
+    locations:
+      - file: tests/loading-and-field-linking.spec.ts
+        symbol: loading states and field linking > with reduced motion > nothing turns or sweeps
+  metadata:
+    created_at: 2026-12-21T17:59:39.739Z
+    updated_at: 2026-12-21T17:59:39.739Z
+    version: 1
+testing.testcasesketch.loading-states-and-field-linking-with-reduced-motion-section-matches-the-snapshot-in-both-canvases:
+  id: 065828a2-8d17-4074-ac53-636c4a511ddc
+  path: testing.testcasesketch.loading-states-and-field-linking-with-reduced-motion-section-matches-the-snapshot-in-both-canvases
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: loading states and field linking > with reduced motion > ${section} matches the snapshot in both canvases
+  attributes:
+    status: automated
+  source_reference:
+    provenance: manual
+    locations:
+      - file: tests/loading-and-field-linking.spec.ts
+        symbol: loading states and field linking > with reduced motion > ${section} matches the snapshot in both canvases
+  metadata:
+    created_at: 2026-12-21T17:59:39.739Z
+    updated_at: 2026-12-21T17:59:39.739Z
+    version: 1
 testing.testcasesketch.lone-pages-go-in-a-block-after-the-page-trees:
   id: c8572feb-f3eb-44bc-8d81-a2cabf1a2129
   path: testing.testcasesketch.lone-pages-go-in-a-block-after-the-page-trees
@@ -35209,6 +36001,96 @@ testing.testcasesketch.shell-page-renders-as-a-direct-child-of-the-canvas:
   metadata:
     created_at: 2026-12-21T16:29:22.120Z
     updated_at: 2026-12-21T16:29:22.120Z
+    version: 1
+testing.testcasesketch.skeleton-aspect-ratio-sets-the-ratio-and-lets-the-height-follow-the-width:
+  id: 71c7c52a-dfab-49b3-9c01-7b9ae010bf15
+  path: testing.testcasesketch.skeleton-aspect-ratio-sets-the-ratio-and-lets-the-height-follow-the-width
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: Skeleton > aspectRatio sets the ratio and lets the height follow the width
+  attributes:
+    status: automated
+  source_reference:
+    provenance: manual
+    locations:
+      - file: src/components/__tests__/loadingStates.test.tsx
+        symbol: Skeleton > aspectRatio sets the ratio and lets the height follow the width
+  metadata:
+    created_at: 2026-12-21T17:59:39.737Z
+    updated_at: 2026-12-21T17:59:39.737Z
+    version: 1
+testing.testcasesketch.skeleton-is-hidden-from-assistive-technology:
+  id: 1fdb43e9-8114-4156-ac35-435cb4c051cb
+  path: testing.testcasesketch.skeleton-is-hidden-from-assistive-technology
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: Skeleton > is hidden from assistive technology
+  attributes:
+    status: automated
+  source_reference:
+    provenance: manual
+    locations:
+      - file: src/components/__tests__/loadingStates.test.tsx
+        symbol: Skeleton > is hidden from assistive technology
+  metadata:
+    created_at: 2026-12-21T17:59:39.738Z
+    updated_at: 2026-12-21T17:59:39.738Z
+    version: 1
+testing.testcasesketch.skeleton-radius-sets-the-corner-radius:
+  id: 0d590ba7-4b36-49ba-adda-1d269f2a9a38
+  path: testing.testcasesketch.skeleton-radius-sets-the-corner-radius
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: Skeleton > radius sets the corner radius
+  attributes:
+    status: automated
+  source_reference:
+    provenance: manual
+    locations:
+      - file: src/components/__tests__/loadingStates.test.tsx
+        symbol: Skeleton > radius sets the corner radius
+  metadata:
+    created_at: 2026-12-21T17:59:39.738Z
+    updated_at: 2026-12-21T17:59:39.738Z
+    version: 1
+testing.testcasesketch.skeleton-takes-a-class-name-a-style-and-other-attributes-onto-the-block:
+  id: 3eccd2bb-adff-4081-92c2-4d26df9c4025
+  path: testing.testcasesketch.skeleton-takes-a-class-name-a-style-and-other-attributes-onto-the-block
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: Skeleton > takes a class name, a style and other attributes onto the block
+  attributes:
+    status: automated
+  source_reference:
+    provenance: manual
+    locations:
+      - file: src/components/__tests__/loadingStates.test.tsx
+        symbol: Skeleton > takes a class name, a style and other attributes onto the block
+  metadata:
+    created_at: 2026-12-21T17:59:39.738Z
+    updated_at: 2026-12-21T17:59:39.738Z
+    version: 1
+testing.testcasesketch.skeleton-width-and-height-a-number-is-px-a-string-is-any-css-length:
+  id: 7cba0213-e63e-4f0f-ac73-4ff9c126fdb6
+  path: testing.testcasesketch.skeleton-width-and-height-a-number-is-px-a-string-is-any-css-length
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: "Skeleton > width and height: a number is px, a string is any CSS length"
+  attributes:
+    status: automated
+  source_reference:
+    provenance: manual
+    locations:
+      - file: src/components/__tests__/loadingStates.test.tsx
+        symbol: "Skeleton > width and height: a number is px, a string is any CSS length"
+  metadata:
+    created_at: 2026-12-21T17:59:39.738Z
+    updated_at: 2026-12-21T17:59:39.738Z
     version: 1
 testing.testcasesketch.small-page-maps-refine-their-views-beside-or-below-their-page:
   id: 4b54595c-dcfc-4b42-991a-ac3491be3004

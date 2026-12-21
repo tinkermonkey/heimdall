@@ -1,0 +1,466 @@
+{
+  "version": 1,
+  "changesetId": "changeset-1797875874753-vldur8wnv",
+  "changesetName": "extract-88303b4..d1ba359",
+  "gitHead": "9d0029a6ad9231b8035edb6ba7a14d4953e0d0d4",
+  "since": "origin/main",
+  "base": "88303b431cd905733f99cb7d1082b73b2442e949",
+  "layers": null,
+  "writtenAt": "2026-12-21T17:58:54.541Z",
+  "staged": [
+    {
+      "id": "testing.testcasesketch.field-linking-s-picks-it-up",
+      "file": "src/components/__tests__/fieldLinking.test.tsx",
+      "symbol": "Field linking > %s picks it up",
+      "name": "Field linking > %s picks it up",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.field-linking-field-labelname-errorrequiredtext-input-field-labelled-described-by-the-error-aria-7835fdc8",
+      "file": "src/components/__tests__/fieldLinking.test.tsx",
+      "symbol": "Field linking > <Field label=\"Name\" error=\"Required\"><TextInput /></Field>: labelled, described by the error, aria-invalid",
+      "name": "Field linking > <Field label=\"Name\" error=\"Required\"><TextInput /></Field>: labelled, described by the error, aria-invalid",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.field-linking-adds-nothing-without-a-hint-or-an-error",
+      "file": "src/components/__tests__/fieldLinking.test.tsx",
+      "symbol": "Field linking > adds nothing without a hint or an error",
+      "name": "Field linking > adds nothing without a hint or an error",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.field-linking-announces-the-error-politely-and-not-before-there-is-one",
+      "file": "src/components/__tests__/fieldLinking.test.tsx",
+      "symbol": "Field linking > announces the error politely, and not before there is one",
+      "name": "Field linking > announces the error politely, and not before there is one",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.field-linking-describes-by-the-hint-alone-without-an-error-and-marks-nothing-invalid",
+      "file": "src/components/__tests__/fieldLinking.test.tsx",
+      "symbol": "Field linking > describes by the hint alone without an error, and marks nothing invalid",
+      "name": "Field linking > describes by the hint alone without an error, and marks nothing invalid",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.field-linking-describes-the-control-by-the-hint-then-the-error-each-by-the-id-of-its-element",
+      "file": "src/components/__tests__/fieldLinking.test.tsx",
+      "symbol": "Field linking > describes the control by the hint, then the error, each by the id of its element",
+      "name": "Field linking > describes the control by the hint, then the error, each by the id of its element",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.field-linking-does-not-point-the-label-at-anything-when-there-is-no-control-to-link",
+      "file": "src/components/__tests__/fieldLinking.test.tsx",
+      "symbol": "Field linking > does not point the label at anything when there is no control to link",
+      "name": "Field linking > does not point the label at anything when there is no control to link",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.field-linking-draws-a-hint-without-a-label",
+      "file": "src/components/__tests__/fieldLinking.test.tsx",
+      "symbol": "Field linking > draws a hint without a label",
+      "name": "Field linking > draws a hint without a label",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.field-linking-draws-the-hint-outside-the-label-so-it-is-not-part-of-the-controls-name",
+      "file": "src/components/__tests__/fieldLinking.test.tsx",
+      "symbol": "Field linking > draws the hint outside the label, so it is not part of the control's name",
+      "name": "Field linking > draws the hint outside the label, so it is not part of the control's name",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.field-linking-gives-every-field-its-own-ids",
+      "file": "src/components/__tests__/fieldLinking.test.tsx",
+      "symbol": "Field linking > gives every Field its own ids",
+      "name": "Field linking > gives every Field its own ids",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.field-linking-html-for-sets-the-controls-id-and-error-id-the-errors",
+      "file": "src/components/__tests__/fieldLinking.test.tsx",
+      "symbol": "Field linking > htmlFor sets the control's id and errorId the error's",
+      "name": "Field linking > htmlFor sets the control's id and errorId the error's",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.field-linking-keeps-the-controls-own-aria-describedby-aria-invalid-and-aria-required",
+      "file": "src/components/__tests__/fieldLinking.test.tsx",
+      "symbol": "Field linking > keeps the control's own aria-describedby, aria-invalid and aria-required",
+      "name": "Field linking > keeps the control's own aria-describedby, aria-invalid and aria-required",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.field-linking-leaves-children-that-are-not-one-element-as-they-are",
+      "file": "src/components/__tests__/fieldLinking.test.tsx",
+      "symbol": "Field linking > leaves children that are not one element as they are",
+      "name": "Field linking > leaves children that are not one element as they are",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.field-linking-select-is-not-given-aria-invalid-or-aria-required-which-a-button-cannot-carry-690",
+      "file": "src/components/__tests__/fieldLinking.test.tsx",
+      "symbol": "Field linking > Select > is not given aria-invalid or aria-required, which a button cannot carry (#690)",
+      "name": "Field linking > Select > is not given aria-invalid or aria-required, which a button cannot carry (#690)",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.field-linking-select-still-sets-them-itself-from-its-own-error-and-required-props",
+      "file": "src/components/__tests__/fieldLinking.test.tsx",
+      "symbol": "Field linking > Select > still sets them itself from its own `error` and `required` props",
+      "name": "Field linking > Select > still sets them itself from its own `error` and `required` props",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.field-linking-select-takes-the-id-and-the-description-on-its-trigger-and-the-label-points-at-it",
+      "file": "src/components/__tests__/fieldLinking.test.tsx",
+      "symbol": "Field linking > Select > takes the id and the description on its trigger, and the label points at it",
+      "name": "Field linking > Select > takes the id and the description on its trigger, and the label points at it",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.field-linking-takes-the-id-the-control-already-has",
+      "file": "src/components/__tests__/fieldLinking.test.tsx",
+      "symbol": "Field linking > takes the id the control already has",
+      "name": "Field linking > takes the id the control already has",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.button-loading-calls-on-click-again-when-loading-ends",
+      "file": "src/components/__tests__/loadingStates.test.tsx",
+      "symbol": "Button loading > calls onClick again when loading ends",
+      "name": "Button loading > calls onClick again when loading ends",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.button-loading-does-not-call-on-click-and-cancels-the-click-so-a-submit-button-does-not-submit",
+      "file": "src/components/__tests__/loadingStates.test.tsx",
+      "symbol": "Button loading > does not call onClick, and cancels the click (so a submit button does not submit)",
+      "name": "Button loading > does not call onClick, and cancels the click (so a submit button does not submit)",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.button-loading-draws-a-spinning-icon-over-the-label-and-marks-the-button-busy-and-aria-disabled",
+      "file": "src/components/__tests__/loadingStates.test.tsx",
+      "symbol": "Button loading > draws a spinning icon over the label, and marks the button busy and aria-disabled",
+      "name": "Button loading > draws a spinning icon over the label, and marks the button busy and aria-disabled",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.button-loading-draws-the-label-as-it-did-without-it",
+      "file": "src/components/__tests__/loadingStates.test.tsx",
+      "symbol": "Button loading > draws the label as it did without it",
+      "name": "Button loading > draws the label as it did without it",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.button-loading-keeps-every-variant-size-and-the-icon-form",
+      "file": "src/components/__tests__/loadingStates.test.tsx",
+      "symbol": "Button loading > keeps every variant, size and the icon form",
+      "name": "Button loading > keeps every variant, size and the icon form",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.button-loading-leaves-disabled-in-charge-a-disabled-loading-button-is-natively-disabled-and-busy",
+      "file": "src/components/__tests__/loadingStates.test.tsx",
+      "symbol": "Button loading > leaves disabled in charge: a disabled loading button is natively disabled, and busy",
+      "name": "Button loading > leaves disabled in charge: a disabled loading button is natively disabled, and busy",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.button-loading-link-form-a-disabled-link-has-no-href-either",
+      "file": "src/components/__tests__/loadingStates.test.tsx",
+      "symbol": "Button loading > link form > a disabled link has no href either",
+      "name": "Button loading > link form > a disabled link has no href either",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.button-loading-link-form-does-not-navigate-and-does-not-call-on-click",
+      "file": "src/components/__tests__/loadingStates.test.tsx",
+      "symbol": "Button loading > link form > does not navigate and does not call onClick",
+      "name": "Button loading > link form > does not navigate and does not call onClick",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.button-loading-link-form-is-an-ordinary-link-again-when-loading-ends",
+      "file": "src/components/__tests__/loadingStates.test.tsx",
+      "symbol": "Button loading > link form > is an ordinary link again when loading ends",
+      "name": "Button loading > link form > is an ordinary link again when loading ends",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.button-loading-link-form-is-busy-aria-disabled-out-of-the-tab-order-and-has-no-href-to-follow",
+      "file": "src/components/__tests__/loadingStates.test.tsx",
+      "symbol": "Button loading > link form > is busy, aria-disabled, out of the tab order and has no href to follow",
+      "name": "Button loading > link form > is busy, aria-disabled, out of the tab order and has no href to follow",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.icon-spin-adds-the-spin-class-next-to-the-callers-own",
+      "file": "src/components/__tests__/loadingStates.test.tsx",
+      "symbol": "Icon spin > adds the spin class, next to the caller's own",
+      "name": "Icon spin > adds the spin class, next to the caller's own",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.icon-spin-leaves-the-class-off-without-it",
+      "file": "src/components/__tests__/loadingStates.test.tsx",
+      "symbol": "Icon spin > leaves the class off without it",
+      "name": "Icon spin > leaves the class off without it",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.skeleton-aspect-ratio-sets-the-ratio-and-lets-the-height-follow-the-width",
+      "file": "src/components/__tests__/loadingStates.test.tsx",
+      "symbol": "Skeleton > aspectRatio sets the ratio and lets the height follow the width",
+      "name": "Skeleton > aspectRatio sets the ratio and lets the height follow the width",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.skeleton-is-hidden-from-assistive-technology",
+      "file": "src/components/__tests__/loadingStates.test.tsx",
+      "symbol": "Skeleton > is hidden from assistive technology",
+      "name": "Skeleton > is hidden from assistive technology",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.skeleton-radius-sets-the-corner-radius",
+      "file": "src/components/__tests__/loadingStates.test.tsx",
+      "symbol": "Skeleton > radius sets the corner radius",
+      "name": "Skeleton > radius sets the corner radius",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.skeleton-takes-a-class-name-a-style-and-other-attributes-onto-the-block",
+      "file": "src/components/__tests__/loadingStates.test.tsx",
+      "symbol": "Skeleton > takes a class name, a style and other attributes onto the block",
+      "name": "Skeleton > takes a class name, a style and other attributes onto the block",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.skeleton-width-and-height-a-number-is-px-a-string-is-any-css-length",
+      "file": "src/components/__tests__/loadingStates.test.tsx",
+      "symbol": "Skeleton > width and height: a number is px, a string is any CSS length",
+      "name": "Skeleton > width and height: a number is px, a string is any CSS length",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.loading-states-and-field-linking-button-loading-a-loading-link-has-no-href-to-follow-and-does-not-2449854f",
+      "file": "tests/loading-and-field-linking.spec.ts",
+      "symbol": "loading states and field linking > Button loading > a loading link has no href to follow and does not navigate",
+      "name": "loading states and field linking > Button loading > a loading link has no href to follow and does not navigate",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.loading-states-and-field-linking-button-loading-does-not-take-a-click-from-the-pointer-or-the-196aebb7",
+      "file": "tests/loading-and-field-linking.spec.ts",
+      "symbol": "loading states and field linking > Button loading > does not take a click, from the pointer or the keyboard, and keeps focus",
+      "name": "loading states and field linking > Button loading > does not take a click, from the pointer or the keyboard, and keeps focus",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.loading-states-and-field-linking-button-loading-is-busy-and-aria-disabled-and-still-named-by-its-3885bbd6",
+      "file": "tests/loading-and-field-linking.spec.ts",
+      "symbol": "loading states and field linking > Button loading > is busy and aria-disabled, and still named by its label",
+      "name": "loading states and field linking > Button loading > is busy and aria-disabled, and still named by its label",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.loading-states-and-field-linking-button-loading-keeps-the-width-of-the-idle-button-in-every-variant-e02b02de",
+      "file": "tests/loading-and-field-linking.spec.ts",
+      "symbol": "loading states and field linking > Button loading > keeps the width of the idle button, in every variant and size",
+      "name": "loading states and field linking > Button loading > keeps the width of the idle button, in every variant and size",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.loading-states-and-field-linking-button-loading-turns-loading-on-from-a-click-and-off-again",
+      "file": "tests/loading-and-field-linking.spec.ts",
+      "symbol": "loading states and field linking > Button loading > turns loading on from a click and off again",
+      "name": "loading states and field linking > Button loading > turns loading on from a click and off again",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.loading-states-and-field-linking-field-linking-a-select-trigger-is-labelled-and-described-and-field-62ede048",
+      "file": "tests/loading-and-field-linking.spec.ts",
+      "symbol": "loading states and field linking > Field linking > a Select trigger is labelled and described, and Field adds no aria-invalid to it",
+      "name": "loading states and field linking > Field linking > a Select trigger is labelled and described, and Field adds no aria-invalid to it",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.loading-states-and-field-linking-field-linking-clicking-the-label-focuses-the-control",
+      "file": "tests/loading-and-field-linking.spec.ts",
+      "symbol": "loading states and field linking > Field linking > clicking the label focuses the control",
+      "name": "loading states and field linking > Field linking > clicking the label focuses the control",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.loading-states-and-field-linking-field-linking-text-area-and-number-input-pick-it-up",
+      "file": "tests/loading-and-field-linking.spec.ts",
+      "symbol": "loading states and field linking > Field linking > TextArea and NumberInput pick it up",
+      "name": "loading states and field linking > Field linking > TextArea and NumberInput pick it up",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.loading-states-and-field-linking-field-linking-the-error-is-a-polite-live-region",
+      "file": "tests/loading-and-field-linking.spec.ts",
+      "symbol": "loading states and field linking > Field linking > the error is a polite live region",
+      "name": "loading states and field linking > Field linking > the error is a polite live region",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.loading-states-and-field-linking-field-linking-the-input-is-labelled-described-by-the-hint-and-the-f095b98b",
+      "file": "tests/loading-and-field-linking.spec.ts",
+      "symbol": "loading states and field linking > Field linking > the input is labelled, described by the hint and the error, and invalid",
+      "name": "loading states and field linking > Field linking > the input is labelled, described by the hint and the error, and invalid",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.loading-states-and-field-linking-field-linking-the-label-does-not-carry-the-hint",
+      "file": "tests/loading-and-field-linking.spec.ts",
+      "symbol": "loading states and field linking > Field linking > the label does not carry the hint",
+      "name": "loading states and field linking > Field linking > the label does not carry the hint",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.loading-states-and-field-linking-skeleton-is-hidden-from-assistive-technology-and-takes-its-size-c54f3dee",
+      "file": "tests/loading-and-field-linking.spec.ts",
+      "symbol": "loading states and field linking > Skeleton > is hidden from assistive technology and takes its size from the props",
+      "name": "loading states and field linking > Skeleton > is hidden from assistive technology and takes its size from the props",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.loading-states-and-field-linking-with-motion-the-spinner-turns-and-the-skeleton-sweeps-an-icon-012c3d79",
+      "file": "tests/loading-and-field-linking.spec.ts",
+      "symbol": "loading states and field linking > with motion > the spinner turns and the skeleton sweeps; an icon without `spin` is still",
+      "name": "loading states and field linking > with motion > the spinner turns and the skeleton sweeps; an icon without `spin` is still",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.loading-states-and-field-linking-with-reduced-motion-section-matches-the-snapshot-in-both-canvases",
+      "file": "tests/loading-and-field-linking.spec.ts",
+      "symbol": "loading states and field linking > with reduced motion > ${section} matches the snapshot in both canvases",
+      "name": "loading states and field linking > with reduced motion > ${section} matches the snapshot in both canvases",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.loading-states-and-field-linking-with-reduced-motion-nothing-turns-or-sweeps",
+      "file": "tests/loading-and-field-linking.spec.ts",
+      "symbol": "loading states and field linking > with reduced motion > nothing turns or sweeps",
+      "name": "loading states and field linking > with reduced motion > nothing turns or sweeps",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "ux.librarycomponent.skeleton",
+      "file": "src/components/Skeleton.tsx",
+      "symbol": "Skeleton",
+      "name": "Skeleton",
+      "origin": {
+        "by": "agent"
+      }
+    }
+  ],
+  "updated": [],
+  "candidateDeletes": [],
+  "suggestedLinks": [],
+  "suggestedDeletes": []
+}

@@ -390,7 +390,7 @@ import { Checkbox } from '@tinkermonkey/heimdall-ui'
 
 ## Field
 
-Layout wrapper that adds a label, required marker, inline hint and error message around any input.
+Layout wrapper that adds a label, required marker, inline hint and error message around any input, and links them to it.
 
 ```tsx
 import { Field } from '@tinkermonkey/heimdall-ui'
@@ -401,50 +401,38 @@ import { Field } from '@tinkermonkey/heimdall-ui'
 | Prop | Type | Default | Description |
 | ---- | ---- | ------- | ----------- |
 | `label` | `ReactNode` | — | Label above the input; omitted when empty |
-| `htmlFor` | `string` | — | `for` on the label; match the input `id` |
-| `required` | `boolean` | `false` | Rose asterisk after the label |
+| `htmlFor` | `string` | the child's `id`, else generated | The control's `id`, which the label points at |
+| `required` | `boolean` | `false` | Rose asterisk after the label (hidden from assistive technology); sets `aria-required` on the control |
 | `disabled` | `boolean` | `false` | Dims label, hint and error to 45% |
-| `error` | `ReactNode` | — | Rose message below the input |
-| `errorId` | `string` | — | `id` on the error element |
-| `hint` | `ReactNode` | — | Secondary text right-aligned in the label row |
-| `children` | `ReactNode` | required | The input element(s) |
+| `error` | `ReactNode` | — | Rose message below the input, announced politely; sets `aria-invalid` on the control |
+| `errorId` | `string` | generated | `id` of the error element, which the control's `aria-describedby` names |
+| `hint` | `ReactNode` | — | Secondary text right-aligned in the label row, outside the label; named by `aria-describedby` |
+| `children` | `ReactNode` | required | The control. A single element child is linked; any other children are drawn as they are |
 | `...divProps` | | | Remaining props spread onto the root `<div>` |
 
 ### Usage
 
 ```tsx
-<Field label="Display name">
-  <TextInput placeholder="Enter name…" />
+// Labelled, described by the error and aria-invalid, with no other props
+<Field label="Name" error="Required">
+  <TextInput />
 </Field>
 ```
 
 ```tsx
-<Field
-  label="Identifier"
-  htmlFor="class-id"
-  hint="Cannot be changed after creation"
-  required
-  error={idError}
-  errorId="class-id-error"
->
-  <TextInput
-    id="class-id"
-    placeholder="cls_organism"
-    mono
-    error={Boolean(idError)}
-    aria-invalid={Boolean(idError)}
-    aria-describedby={idError ? 'class-id-error' : undefined}
-  />
+<Field label="Identifier" hint="Cannot be changed after creation" required error={idError}>
+  <TextInput placeholder="cls_organism" mono error={Boolean(idError)} />
 </Field>
 ```
 
 ### Gotchas
 
-- `Field` does not generate ids or wire ARIA. Pass matching `htmlFor` / `id`, and set `aria-describedby={errorId}` on the input yourself.
+- Field gives its single element child `id`, `aria-describedby` (the hint, then the error), `aria-invalid` (with `error`) and `aria-required` (with `required`). It needs one element as `children`; the control (or a component that passes these props on to it) must take them. `TextInput`, `TextArea`, `NumberInput` and `Select` do.
+- A prop the control sets itself wins (its own `id`, `aria-invalid={false}`), and its own `aria-describedby` is kept ahead of Field's. `htmlFor` and `errorId` override the generated ids.
+- With several children, or a wrapper that hides the control, nothing is linked: pass `htmlFor` and `errorId` and wire `id` and `aria-describedby` on the control yourself.
 - `disabled` only dims the text. Set `disabled` on the child input too.
-- `hint` renders only when `label` is set, because it lives inside the label row.
 - `error` on `Field` does not style the child; also pass `error` to the input.
-- With `Select`, pass `id` to the `Select` so `htmlFor` targets its trigger button.
+- `hint` renders without a `label` too, in a row of its own.
 
 ---
 
