@@ -272,7 +272,7 @@ describe('Table rowHref (#656)', () => {
     const root = render(<Table {...base} onRowClick={onRowClick} />)
     const row = root.findAll((n) => n.type === 'tr' && n.props['data-row-key'] === 'r1')[0]
     row.props.onClick(click())
-    expect(onRowClick).toHaveBeenCalledWith(data[0], 'r1', undefined)
+    expect(onRowClick).toHaveBeenCalledWith(data[0], 'r1')
     row.props.onKeyDown({ key: 'Enter', preventDefault: () => {} })
     expect(onRowClick).toHaveBeenCalledTimes(2)
   })

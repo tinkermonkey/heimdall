@@ -375,9 +375,9 @@ function SelectItem({ value, icon, description, disabled = false, className, chi
       role="option"
       aria-selected={isSelected}
       tabIndex={isFocused ? 0 : -1}
-      data-dropdown-item={value}
       data-testid={testId ? `${testId}-item-${value}` : undefined}
       {...attributes}
+      data-dropdown-item={value}
       data-disabled={disabled || undefined}
       disabled={disabled}
       onClick={() => onValueChange(value)}
@@ -448,9 +448,9 @@ function SelectCheckboxItem({ value, description, disabled = false, className, c
       role="option"
       aria-selected={isSelected}
       tabIndex={isFocused ? 0 : -1}
-      data-dropdown-item={value}
       data-testid={testId ? `${testId}-item-${value}` : undefined}
       {...attributes}
+      data-dropdown-item={value}
       data-disabled={disabled || undefined}
       disabled={disabled}
       onClick={() => onValueChange(value)}

@@ -188,7 +188,8 @@ const TableInner = React.forwardRef(
                   onClick={onRowClick ? (e) => {
                     const onLink = isLink && (e.target as Element | null)?.closest?.('.table__row-link')
                     if (onLink && isModifiedClick(e)) return
-                    onRowClick(row, rowKeyValue, isLink ? e : undefined)
+                    if (isLink) onRowClick(row, rowKeyValue, e)
+                    else onRowClick(row, rowKeyValue)
                   } : undefined}
                   onKeyDown={ownsKeyboard ? (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); onRowClick(row, rowKeyValue) } } : undefined}
                   tabIndex={ownsKeyboard ? 0 : undefined}

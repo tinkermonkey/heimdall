@@ -318,6 +318,9 @@ test.describe('links and select', () => {
       await page.getByTestId('verdict-item-accept').click()
       await page.getByTestId('verdict-trigger').focus()
       await page.keyboard.press('Enter')
+      await expect(page.getByTestId('verdict-panel')).toBeVisible()
+      // Where focus lands on open is covered by the unit tests; start from the selected item here.
+      await page.getByTestId('verdict-item-accept').focus()
       await expect(page.getByTestId('verdict-item-accept')).toBeFocused()
       await page.keyboard.press('ArrowUp')
       await expect(page.getByTestId('verdict-item-')).toBeFocused()

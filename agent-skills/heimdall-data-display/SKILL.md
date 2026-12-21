@@ -225,6 +225,7 @@ function HostTable() {
 - Selection is fully controlled: without `onSelectRows`, checkboxes do not change. Select-all goes indeterminate when some rows are selected, and selects every row in `data` (keys from `rowKey`).
 - With `onRowClick`, rows get `tabIndex={0}` and Enter/Space trigger the click. Clicking a checkbox does not fire `onRowClick`.
 - With `rowHref`, a linked row is not a tab stop itself: its anchor is (Enter follows the link). Other buttons and links in the row stay clickable above the covering anchor. A row `rowHref` returns `undefined` for keeps the `onRowClick` behaviour.
+- The `rowHref` anchor wraps the first data cell's content and gives the link its name, so that column's `render` must return text or non-interactive content (no links or buttons: they would nest inside the anchor), and a first cell with no text is a link with no name. Put actions in another column.
 - When `data` is empty and `emptyState` is unset, the body renders nothing — no placeholder row.
 - `className` is the only DOM prop accepted; `TableProps` does not extend table attributes. A `ref` is forwarded to the `<table>`.
 - The table has `overflow: hidden` and `width: 100%`; wrap it in a scroll container for wide data.

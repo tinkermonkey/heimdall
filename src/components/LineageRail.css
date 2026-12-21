@@ -94,7 +94,7 @@ body.dark-canvas .lineage-rail .lineage-rail__node--link {
   outline: none;
 }
 
-.lineage-rail .lineage-rail__node--link:focus-within {
+.lineage-rail .lineage-rail__node--link:has(.lineage-rail__link:focus-visible) {
   box-shadow: var(--focus-ring);
 }
 
