@@ -251,6 +251,17 @@ export function TabBarShowcase() {
           onSelectTab={setActive3}
         />
       </ShowcaseSection>
+      <ShowcaseSection label="Links (href)" description="A tab with href is an <a role=tab>: it opens in a new tab on cmd/ctrl-click. A plain click calls onSelectTab with the event, then follows the link unless it calls preventDefault. Arrow keys work as before.">
+        <TabBar
+          tabs={[
+            { id: 'overview', label: 'Overview', href: '#overview' },
+            { id: 'classes', label: 'Classes', count: 12, href: '#classes' },
+            { id: 'archived', label: 'Archived', href: '#archived', disabled: true },
+          ]}
+          activeTabId={active1}
+          onSelectTab={setActive1}
+        />
+      </ShowcaseSection>
       <ShowcaseSection label="Count chips" description="Chips render automatically for tabs with count values using the id-tag form.">
         <DemoRow>
           <Chip form="id-tag">248</Chip>
@@ -263,7 +274,7 @@ export function TabBarShowcase() {
         <PropsTable>
           <PropRow name="tabs" type="Tab[]" description="Array of tab descriptor objects." />
           <PropRow name="activeTabId" type="string" description="ID of the currently active tab." />
-          <PropRow name="onSelectTab" type="(id: string) => void" description="Called when the user selects a tab." />
+          <PropRow name="onSelectTab" type="(id: string, event?: MouseEvent) => void" description="Called when the user selects a tab. For a tab with href, a click also gives the event and plain clicks only; call event.preventDefault() to route client-side. Arrow keys call it with no event." />
           <PropRow name="className" type="string" description="Additional class names applied to the root element." />
         </PropsTable>
       </ShowcaseSection>
@@ -273,6 +284,7 @@ export function TabBarShowcase() {
           <PropRow name="label" type="string" description="Display label shown in the tab." />
           <PropRow name="count" type="number" description="Optional count badge rendered as a Chip." />
           <PropRow name="disabled" type="boolean" description="When true the tab is non-interactive and skipped by keyboard navigation." />
+          <PropRow name="href" type="string" description="Renders the tab as an <a role=&quot;tab&quot; href>. A modifier or middle click opens it in a new tab without calling onSelectTab." />
         </PropsTable>
       </ShowcaseSection>
     </div>

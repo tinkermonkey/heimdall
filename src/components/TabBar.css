@@ -29,6 +29,15 @@
   position: relative;
 }
 
+/* Link form (`href`): the same box as the button, without the link underline that an app's own
+   `a` / `a:hover` rules would add. */
+a.tab-bar__tab,
+a.tab-bar__tab:hover,
+a.tab-bar__tab:focus-visible {
+  box-sizing: border-box;
+  text-decoration: none;
+}
+
 .tab-bar__tab:hover:not(.tab-bar__tab--disabled) {
   color: rgb(var(--canvas-fg-1));
   background: rgb(var(--canvas-bg-2));
@@ -44,6 +53,11 @@
   color: rgb(var(--canvas-fg-3));
   cursor: not-allowed;
   opacity: 0.5;
+}
+
+/* A disabled link tab can't be opened in a new tab or from the context menu either. */
+a.tab-bar__tab--disabled {
+  pointer-events: none;
 }
 
 .tab-bar__tab--active {

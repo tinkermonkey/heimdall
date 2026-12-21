@@ -1,6 +1,7 @@
 import React, { useState, useRef, useEffect } from 'react'
 import './Table.css'
 import { Icon } from './Icon'
+import { isModifiedClick } from '../utils/linkClick'
 
 export interface Column<T> {
   key: keyof T
@@ -17,7 +18,13 @@ export interface TableProps<T extends Record<string, any>> {
   selectable?: boolean
   selectedRows?: (string | number)[]
   onSelectRows?: (rowKeys: (string | number)[]) => void
-  onRowClick?: (row: T, rowKey: string | number) => void
+  /** Called when a row is activated. For a row with `rowHref`, plain clicks only (a modifier or
+   *  middle click opens the link in a new tab); a link row's click also gives the `event`, and
+   *  `event.preventDefault()` stops the browser following the link, e.g. to route client-side. */
+  onRowClick?: (row: T, rowKey: string | number, event?: React.MouseEvent<HTMLElement>) => void
+  /** Make a row a link: an `<a href>` in its first cell that covers the whole row, in place of the
+   *  row's own tab stop. Return `undefined` for a row with no link. */
+  rowHref?: (row: T, index: number) => string | undefined
   onSort?: (key: string, direction: 'asc' | 'desc' | null) => void
   emptyState?: React.ReactNode
   className?: string
@@ -33,6 +40,7 @@ const TableInner = React.forwardRef(
       selectedRows = [],
       onSelectRows,
       onRowClick,
+      rowHref,
       onSort,
       emptyState,
       className = '',
@@ -162,7 +170,11 @@ const TableInner = React.forwardRef(
             data.map((row, index) => {
               const rowKeyValue = getRowKey(row, index)
               const isSelected = selectedRows.includes(rowKeyValue)
-              const isClickable = !!onRowClick
+              const href = rowHref?.(row, index)
+              const isLink = href !== undefined
+              const isClickable = !!onRowClick || isLink
+              // A link row's anchor is its tab stop and takes Enter itself; its click bubbles here.
+              const ownsKeyboard = !!onRowClick && !isLink
               return (
                 <tr
                   key={rowKeyValue}
@@ -171,10 +183,15 @@ const TableInner = React.forwardRef(
                     'table__row',
                     isSelected ? 'table__row--selected' : '',
                     isClickable ? 'table__row--clickable' : '',
+                    isLink ? 'table__row--linked' : '',
                   ].filter(Boolean).join(' ')}
-                  onClick={isClickable ? () => onRowClick(row, rowKeyValue) : undefined}
-                  onKeyDown={isClickable ? (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); onRowClick(row, rowKeyValue) } } : undefined}
-                  tabIndex={isClickable ? 0 : undefined}
+                  onClick={onRowClick ? (e) => {
+                    const onLink = isLink && (e.target as Element | null)?.closest?.('.table__row-link')
+                    if (onLink && isModifiedClick(e)) return
+                    onRowClick(row, rowKeyValue, isLink ? e : undefined)
+                  } : undefined}
+                  onKeyDown={ownsKeyboard ? (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); onRowClick(row, rowKeyValue) } } : undefined}
+                  tabIndex={ownsKeyboard ? 0 : undefined}
                 >
                   {selectable && (
                     <td className="table__cell table__cell--checkbox">
@@ -188,11 +205,16 @@ const TableInner = React.forwardRef(
                       />
                     </td>
                   )}
-                  {columns.map(column => (
-                    <td key={`${rowKeyValue}-${String(column.key)}`} className="table__cell">
-                      {column.render ? column.render(row[column.key as keyof T], row, index) : row[column.key as keyof T]}
-                    </td>
-                  ))}
+                  {columns.map((column, columnIndex) => {
+                    const cell = column.render ? column.render(row[column.key as keyof T], row, index) : row[column.key as keyof T]
+                    return (
+                      <td key={`${rowKeyValue}-${String(column.key)}`} className="table__cell">
+                        {isLink && columnIndex === 0 ? (
+                          <a className="table__row-link" href={href}>{cell}</a>
+                        ) : cell}
+                      </td>
+                    )
+                  })}
                 </tr>
               )
             })

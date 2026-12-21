@@ -26,6 +26,7 @@ interface SelectContextValue {
   setFocusedValue: (value: string | null) => void
   registerItem: (value: string, label: ReactNode) => () => void
   panelRef: React.RefObject<HTMLDivElement>
+  testId?: string
 }
 
 const SelectContext = createContext<SelectContextValue | undefined>(undefined)
@@ -58,7 +59,13 @@ type SelectMultiProps = {
   onChange?: never
 }
 
-type SelectBaseProps = {
+/** `aria-*` attributes the trigger takes from the caller; the ones Select sets itself are left out. */
+type SelectAriaProps = Omit<
+  React.AriaAttributes,
+  'aria-haspopup' | 'aria-expanded' | 'aria-controls' | 'aria-activedescendant' | 'aria-multiselectable'
+>
+
+type SelectBaseProps = SelectAriaProps & {
   placeholder?: string
   error?: boolean
   disabled?: boolean
@@ -66,7 +73,16 @@ type SelectBaseProps = {
   name?: string
   className?: string
   ariaLabel?: string
+  /** Marks the trigger `aria-required`; a Select has no native form validation. */
+  required?: boolean
+  /** Called when focus leaves the trigger for somewhere outside the open panel (opening the panel
+   *  and choosing an item don't call it). */
+  onBlur?: React.FocusEventHandler<HTMLElement>
+  /** Called when the trigger takes focus from outside the panel. */
+  onFocus?: React.FocusEventHandler<HTMLElement>
   children: ReactNode
+  /** Test id of the root. The trigger is `<id>-trigger`, the panel `<id>-panel` and each item
+   *  `<id>-item-<value>`, unless an item sets its own `data-testid`. */
   'data-testid'?: string
   /** Where the dropdown panel opens relative to the trigger. */
   placement?: DropdownPlacement
@@ -88,11 +104,18 @@ const SelectComponent = React.forwardRef<HTMLButtonElement, SelectProps>(
       name,
       className = '',
       ariaLabel,
+      required = false,
+      onBlur,
+      onFocus,
       children,
       placement = 'bottom-start',
       portal = true,
     } = props
     const dataTestId = props['data-testid']
+    // The caller's aria-* go on the trigger; the ones Select sets itself are applied after them.
+    const ariaProps = Object.fromEntries(
+      Object.entries(props).filter(([key]) => key.startsWith('aria-')),
+    ) as SelectAriaProps
 
     const mode: Mode = props.multiple ? 'multi' : 'single'
 
@@ -105,21 +128,6 @@ const SelectComponent = React.forwardRef<HTMLButtonElement, SelectProps>(
     const [internalMulti, setInternalMulti] = useState<Set<string>>(
       () => new Set(mode === 'multi' ? props.defaultValues ?? [] : [])
     )
-
-    const selectedValues = useMemo(() => {
-      if (mode === 'single') {
-        const v = isControlledSingle ? props.value ?? '' : internalSingle
-        return v ? new Set([v]) : new Set<string>()
-      }
-      return isControlledMulti ? new Set(props.values ?? []) : internalMulti
-    }, [mode, isControlledSingle, isControlledMulti, props.value, props.values, internalSingle, internalMulti])
-
-    const [isOpen, setIsOpen] = useState(false)
-    const triggerRef = useRef<HTMLButtonElement>(null)
-    const panelRef = useRef<HTMLDivElement>(null)
-    const rootRef = useRef<HTMLDivElement>(null)
-    // Links trigger and panel; the panel is portalled out of the root.
-    const panelId = React.useId()
 
     // Item registry: tracks value -> label so the trigger can render the label.
     const [items, setItems] = useState<Map<string, ReactNode>>(new Map())
@@ -139,6 +147,25 @@ const SelectComponent = React.forwardRef<HTMLButtonElement, SelectProps>(
         })
       }
     }, [])
+
+    // An item with value '' is a choice of its own ("None"): '' reads as selected only when such an
+    // item exists, else it means nothing is selected and the trigger shows the placeholder.
+    const hasEmptyItem = items.has('')
+
+    const selectedValues = useMemo(() => {
+      if (mode === 'single') {
+        const v = isControlledSingle ? props.value ?? '' : internalSingle
+        return v || hasEmptyItem ? new Set([v]) : new Set<string>()
+      }
+      return isControlledMulti ? new Set(props.values ?? []) : internalMulti
+    }, [mode, isControlledSingle, isControlledMulti, props.value, props.values, internalSingle, internalMulti, hasEmptyItem])
+
+    const [isOpen, setIsOpen] = useState(false)
+    const triggerRef = useRef<HTMLButtonElement>(null)
+    const panelRef = useRef<HTMLDivElement>(null)
+    const rootRef = useRef<HTMLDivElement>(null)
+    // Links trigger and panel; the panel is portalled out of the root.
+    const panelId = React.useId()
 
     const handleOpenChange = useCallback(
       (open: boolean) => {
@@ -161,9 +188,9 @@ const SelectComponent = React.forwardRef<HTMLButtonElement, SelectProps>(
 
     // Seed the focused row to the currently selected value when opening.
     useEffect(() => {
-      if (isOpen && selectedValues.size > 0 && !focusedValue) {
+      if (isOpen && selectedValues.size > 0 && focusedValue === null) {
         const first = selectedValues.values().next().value as string | undefined
-        if (first) setFocusedValue(first)
+        if (first !== undefined) setFocusedValue(first)
       }
     }, [isOpen, selectedValues, focusedValue, setFocusedValue])
 
@@ -194,6 +221,7 @@ const SelectComponent = React.forwardRef<HTMLButtonElement, SelectProps>(
       setFocusedValue,
       registerItem,
       panelRef,
+      testId: dataTestId,
     }
 
     const triggerLabel = useMemo(() => {
@@ -231,6 +259,9 @@ const SelectComponent = React.forwardRef<HTMLButtonElement, SelectProps>(
           ))
         : null
 
+    // Focus moving between the trigger and the open panel stays inside the Select.
+    const isInPanel = (node: EventTarget | null) => !!node && !!panelRef.current?.contains(node as Node)
+
     const setRefs = (node: HTMLButtonElement | null) => {
       ;(triggerRef as React.MutableRefObject<HTMLButtonElement | null>).current = node
       if (typeof ref === 'function') ref(node)
@@ -251,14 +282,23 @@ const SelectComponent = React.forwardRef<HTMLButtonElement, SelectProps>(
             id={id}
             type="button"
             className="select__trigger"
+            data-testid={dataTestId ? `${dataTestId}-trigger` : undefined}
+            {...ariaProps}
             aria-haspopup="listbox"
             aria-expanded={isOpen}
             aria-controls={panelId}
-            aria-invalid={error || undefined}
-            aria-label={ariaLabel}
+            aria-invalid={error ? true : ariaProps['aria-invalid']}
+            aria-label={ariaLabel ?? ariaProps['aria-label']}
+            aria-required={required ? true : ariaProps['aria-required']}
             disabled={disabled}
             onClick={() => handleOpenChange(!isOpen)}
             onKeyDown={handleTriggerKeyDown}
+            onBlur={(e) => {
+              if (!isInPanel(e.relatedTarget)) onBlur?.(e)
+            }}
+            onFocus={(e) => {
+              if (!isInPanel(e.relatedTarget)) onFocus?.(e)
+            }}
           >
             {triggerLabel}
             <Icon
@@ -272,6 +312,7 @@ const SelectComponent = React.forwardRef<HTMLButtonElement, SelectProps>(
             <div
               ref={panelRef}
               id={panelId}
+              data-testid={dataTestId ? `${dataTestId}-panel` : undefined}
               role="listbox"
               aria-multiselectable={mode === 'multi' ? true : undefined}
               className={`dropdown-panel ${floating.className} select__panel`}
@@ -293,15 +334,21 @@ SelectComponent.displayName = 'Select'
    Select.Item
    -------------------------------------------------------------------------- */
 
-export interface SelectItemProps {
+/** `data-*` attributes set on an item's row, such as `{ 'data-testid': 'verdict-none' }`. */
+type SelectItemAttributes = { [K in `data-${string}`]?: string | number | boolean }
+
+export type SelectItemProps = {
+  /** The item's value. `''` makes it a choice of its own, such as "None": selected when the
+   *  Select's value is `''`, and its label shows in the trigger. */
   value: string
   icon?: IconName
   description?: ReactNode
   disabled?: boolean
+  className?: string
   children: ReactNode
-}
+} & SelectItemAttributes
 
-function SelectItem({ value, icon, description, disabled = false, children }: SelectItemProps) {
+function SelectItem({ value, icon, description, disabled = false, className, children, ...attributes }: SelectItemProps) {
   const {
     selectedValues,
     onValueChange,
@@ -309,6 +356,7 @@ function SelectItem({ value, icon, description, disabled = false, children }: Se
     setFocusedValue,
     registerItem,
     mode,
+    testId,
   } = useSelectContext('Select.Item')
   const rowRef = useRef<HTMLButtonElement>(null)
   const isSelected = selectedValues.has(value)
@@ -328,6 +376,8 @@ function SelectItem({ value, icon, description, disabled = false, children }: Se
       aria-selected={isSelected}
       tabIndex={isFocused ? 0 : -1}
       data-dropdown-item={value}
+      data-testid={testId ? `${testId}-item-${value}` : undefined}
+      {...attributes}
       data-disabled={disabled || undefined}
       disabled={disabled}
       onClick={() => onValueChange(value)}
@@ -337,6 +387,7 @@ function SelectItem({ value, icon, description, disabled = false, children }: Se
         isSelected && 'dropdown-item--selected',
         isFocused && 'dropdown-item--focused',
         disabled && 'dropdown-item--disabled',
+        className,
       ]
         .filter(Boolean)
         .join(' ')}
@@ -363,20 +414,22 @@ function SelectItem({ value, icon, description, disabled = false, children }: Se
    Select.CheckboxItem
    -------------------------------------------------------------------------- */
 
-export interface SelectCheckboxItemProps {
+export type SelectCheckboxItemProps = {
   value: string
   description?: ReactNode
   disabled?: boolean
+  className?: string
   children: ReactNode
-}
+} & SelectItemAttributes
 
-function SelectCheckboxItem({ value, description, disabled = false, children }: SelectCheckboxItemProps) {
+function SelectCheckboxItem({ value, description, disabled = false, className, children, ...attributes }: SelectCheckboxItemProps) {
   const {
     selectedValues,
     onValueChange,
     focusedValue,
     setFocusedValue,
     registerItem,
+    testId,
   } = useSelectContext('Select.CheckboxItem')
   const rowRef = useRef<HTMLButtonElement>(null)
   const isSelected = selectedValues.has(value)
@@ -396,6 +449,8 @@ function SelectCheckboxItem({ value, description, disabled = false, children }: 
       aria-selected={isSelected}
       tabIndex={isFocused ? 0 : -1}
       data-dropdown-item={value}
+      data-testid={testId ? `${testId}-item-${value}` : undefined}
+      {...attributes}
       data-disabled={disabled || undefined}
       disabled={disabled}
       onClick={() => onValueChange(value)}
@@ -404,6 +459,7 @@ function SelectCheckboxItem({ value, description, disabled = false, children }: 
         'dropdown-item',
         isFocused && 'dropdown-item--focused',
         disabled && 'dropdown-item--disabled',
+        className,
       ]
         .filter(Boolean)
         .join(' ')}

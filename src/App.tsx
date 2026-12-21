@@ -61,6 +61,7 @@ import CalendarTestPage from './test-pages/CalendarTestPage'
 import KanbanBoardTestPage from './test-pages/KanbanBoardTestPage'
 import MapCanvasTestPage from './test-pages/MapCanvasTestPage'
 import LineageRailTestPage from './test-pages/LineageRailTestPage'
+import LinksAndSelectTestPage from './test-pages/LinksAndSelectTestPage'
 import PaneRailTestPage from './test-pages/PaneRailTestPage'
 import DiffViewerTestPage from './test-pages/DiffViewerTestPage'
 import VersionTimelineTestPage from './test-pages/VersionTimelineTestPage'
@@ -160,6 +161,10 @@ export default function App() {
 
   if (exampleParam === 'inspector-empty-state') {
     return <InspectorEmptyStateTestPage />
+  }
+
+  if (exampleParam === 'links-and-select') {
+    return <LinksAndSelectTestPage />
   }
 
   if (exampleParam === 'static-links') {

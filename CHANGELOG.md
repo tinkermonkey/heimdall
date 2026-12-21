@@ -6,7 +6,21 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added
+
+- **`href` on Button, LineageRail nodes, TabBar tabs, Table rows and ResultCard actions (#655, #599, #656).** One pattern, the one NavItem, Sidebar and QuickAccessGrid already use: with `href` the element is a real `<a href>` (new tab on cmd/ctrl-click, address on hover, copy link), and a component's own callback is called for a plain primary click only, so a router calls `preventDefault()` there and navigates. `Button` takes `href` (and `target`, `rel` and the rest of the anchor props), keeps every variant, size and the icon form, and a disabled link is `aria-disabled`, leaves the tab order and does not navigate; its `onClick` and `ref` are the anchor's (`ButtonLinkProps`, `ButtonAnyProps`). `LineageNode` takes `href`, `variant` (a Chip tone: cyan, amber, emerald, rose, violet; `neutral` keeps the rail's look) and `attributes` (`data-*`/`aria-*`, such as `data-testid`, on the node's link); its `onClick` gets the event. `Tab.href` renders `<a role="tab">`; `onSelectTab(id, event?)` gets the event for a link tab. `Table` takes `rowHref(row, index)`, an anchor in the first cell that covers the row; `onRowClick(row, key, event?)` gets the event for a linked row. `ResultCard` actions can be `{ label, href, onClick?, target?, rel? }` (`ResultCardAction`, `ResultCardButtonAction`, `ResultCardLinkAction`; `rel` defaults to `noopener noreferrer` for `_blank`). A button-form component or action behaves as before and is called with the same arguments. There is no `as` or link-component prop: a router app uses `onClick` and `preventDefault`.
+
+- **`isPlainLinkClick` and `isModifiedClick` are exported.** The helpers the link forms use to tell a plain click from a cmd/ctrl/shift/alt or non-primary click, for an app that routes from `onClick`.
+
+- **Select takes `aria-*`, `required`, `onBlur`/`onFocus`, item `className` and `data-*`, and test ids (#660).** Any `aria-*` prop (`aria-describedby`, `aria-labelledby`, `aria-errormessage`) is set on the trigger, after Select's own `aria-haspopup`, `aria-expanded` and `aria-controls`; `aria-label` works next to `ariaLabel`. `required` sets `aria-required`. `onBlur` is called when focus leaves the Select (trigger and open panel) and `onFocus` when it enters the trigger; moving between trigger and panel calls neither. `Select.Item` and `Select.CheckboxItem` take `className` and `data-*`. From `data-testid="verdict"` on the root: the trigger is `verdict-trigger`, the panel `verdict-panel` and each item `verdict-item-<value>` (an item's own `data-testid` wins).
+
+### Changed
+
+- **A Select item with value `''` is a choice of its own (#660): its label now shows in the trigger instead of the placeholder.** `<Select.Item value="">None</Select.Item>` is selected while the value is `''`, shows "None" in the trigger and a check in the panel, and can be picked and reached by keyboard. Before, an item with value `''` was never selected and could not be focused, and the trigger showed the placeholder. A Select with no item whose value is `''` is unchanged: `''` still means nothing is selected and the placeholder shows. Nothing in the library uses an empty item. If your Select has `<Select.Item value="">` and relied on the placeholder showing, give it the label you want shown.
+
 ### Fixed
+
+- **`useDropdownMenu` skips no item whose value is `''` (#660).** The hook Select, FilterDropdown, RowMenu and EntityPicker share dropped `''` from its list of items and treated a focused `''` as nothing focused, so arrow keys, Home and End skipped such an item and opening did not focus it. It now takes `null` for nothing focused.
 
 - **The orthogonal layout returns an empty route for an edge it drops (#570).** A self-loop, or an edge with an unknown end, came back as the route `[{x:0,y:0},{x:0,y:0}]`, and `GraphCanvas` wrapped it into a path at the canvas origin. Its route is now `[]` (still counted in `stats.droppedEdges`), and `polylineToRoutedEdge` makes no path for a route with fewer than two points or no length. A self-loop is omitted rather than drawn as a loop: a loop needs a port and a lane the router never planned. `GraphCanvas` draws such an edge as every other layout draws it.
 

@@ -7,7 +7,16 @@ import './tokens/theme.css'
 
 export { ICONS, Icon, type IconName, type IconProps } from './components/Icon'
 export { Avatar, type AvatarProps, type AvatarSize, type AvatarShape } from './components/Avatar'
-export { Button, type ButtonProps, type Variant as ButtonVariant, type Size as ButtonSize } from './components/Button'
+export {
+  Button,
+  type ButtonProps,
+  type ButtonLinkProps,
+  type ButtonAnyProps,
+  type Variant as ButtonVariant,
+  type Size as ButtonSize,
+} from './components/Button'
+// The click check behind every `href` form: plain click (the callback runs) vs modifier or middle click (the browser opens a tab)
+export { isPlainLinkClick, isModifiedClick } from './utils/linkClick'
 export { Chip, type ChipProps, type ChipVariant, type ChipForm } from './components/Chip'
 export { Badge, StatusBadge, type BadgeProps, type BadgeColor, type StatusBadgeProps } from './components/Badge'
 export { TextInput, type TextInputProps } from './components/TextInput'
@@ -381,7 +390,7 @@ export {
 } from './utils/graph'
 export { HierarchyRow, type HierarchyRowProps, type HierarchyKind, type HierarchyDomain } from './components/HierarchyRow'
 export { HierarchyTree, type HierarchyTreeProps } from './components/HierarchyTree'
-export { LineageRail, type LineageRailProps, type LineageNode } from './components/LineageRail'
+export { LineageRail, type LineageRailProps, type LineageNode, type LineageNodeAttributes } from './components/LineageRail'
 export { usePanZoom, type UsePanZoomOptions, type UsePanZoomReturn } from './hooks/usePanZoom'
 // Layered graphs: the shared framework behind the layered views (layer stack, lanes, matrix, hive)
 export {
@@ -541,7 +550,14 @@ export {
   type HeatmapDataPoint,
 } from './components/MapCanvas'
 export { MiniCalendar, type MiniCalendarProps } from './components/MiniCalendar'
-export { ResultCard, type ResultCardProps, type ResultCardProvenance } from './components/ResultCard'
+export {
+  ResultCard,
+  type ResultCardProps,
+  type ResultCardProvenance,
+  type ResultCardAction,
+  type ResultCardButtonAction,
+  type ResultCardLinkAction,
+} from './components/ResultCard'
 
 // Observability — OTel trace viewer + adapters
 export { TraceViewer, type TraceViewerProps } from './components/TraceViewer'
