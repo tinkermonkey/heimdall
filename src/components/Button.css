@@ -21,10 +21,35 @@
   box-shadow: var(--focus-ring);
 }
 
-.btn:disabled {
+.btn:disabled,
+.btn[aria-disabled='true'] {
   opacity: 0.5;
   pointer-events: none;
   cursor: not-allowed;
+}
+
+/* Link form (`href`): the same box as the button, without the link underline that an app's own
+   `a` / `a:hover` rules would add. The `link` variant keeps its own underline. */
+a.btn,
+a.btn:hover,
+a.btn:focus-visible {
+  box-sizing: border-box;
+  text-decoration: none;
+}
+
+/* Light primary sets no colour on hover, so an app's `a:hover` colour would show through. */
+a.btn.btn--primary:hover {
+  color: white;
+}
+
+body.dark-canvas a.btn.btn--primary:hover {
+  color: rgb(var(--canvas-bg));
+}
+
+a.btn.btn--link,
+a.btn.btn--link:hover,
+a.btn.btn--link:focus-visible {
+  text-decoration: underline;
 }
 
 .btn svg {

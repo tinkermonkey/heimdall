@@ -33,7 +33,7 @@ export function useDropdownMenu({
     if (!panel) return []
     return Array.from(panel.querySelectorAll<HTMLElement>(itemSelector))
       .map((el) => el.getAttribute('data-dropdown-item'))
-      .filter((v): v is string => v !== null && v.length > 0)
+      .filter((v): v is string => v !== null)
   }, [panelRef, itemSelector])
 
   // Initialize focus on open; restore trigger focus on close.
@@ -44,7 +44,7 @@ export function useDropdownMenu({
       // its first item.
       if (!panelRef.current?.querySelector(SEARCH_SELECTOR)) {
         const items = getItems()
-        setFocusedValue((prev) => (prev && items.includes(prev) ? prev : items[0] ?? null))
+        setFocusedValue((prev) => (prev !== null && items.includes(prev) ? prev : items[0] ?? null))
       }
     } else if (!isOpen && wasOpenRef.current) {
       wasOpenRef.current = false
@@ -92,7 +92,7 @@ export function useDropdownMenu({
       const items = getItems()
       if (items.length === 0) return
 
-      let currentIndex = items.indexOf(focusedValue ?? '')
+      let currentIndex = focusedValue === null ? -1 : items.indexOf(focusedValue)
       // If focusedValue doesn't match any item, use the first item
       if (currentIndex < 0) currentIndex = 0
       const lastIndex = items.length - 1

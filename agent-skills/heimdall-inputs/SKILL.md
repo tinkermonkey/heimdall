@@ -158,9 +158,13 @@ Single mode is the default. `value` / `defaultValue` / `onChange` apply only to 
 | `id` | `string` | — | id on the trigger button (pair with `Field htmlFor`) |
 | `name` | `string` | — | Emits hidden inputs for native form submission |
 | `className` | `string` | `''` | Extra class on the root `<div>` |
-| `ariaLabel` | `string` | — | `aria-label` on the trigger button |
+| `ariaLabel` | `string` | — | `aria-label` on the trigger button (or pass `aria-label`) |
+| `aria-describedby` | `string` | — | Set on the trigger, like `aria-labelledby`, `aria-errormessage` and the rest of `aria-*`. `aria-haspopup`, `aria-expanded` and `aria-controls` stay Select's own |
+| `required` | `boolean` | `false` | Sets `aria-required` on the trigger (no native validation) |
+| `onBlur` | `(event: FocusEvent) => void` | — | Focus leaving the Select (trigger and open panel); moving between trigger and panel does not call it |
+| `onFocus` | `(event: FocusEvent) => void` | — | Focus entering the trigger from outside the Select |
 | `children` | `ReactNode` | required | `Select.Item`, `Select.CheckboxItem`, etc. |
-| `data-testid` | `string` | — | Test id on the root `<div>` |
+| `data-testid` | `string` | — | Test id on the root `<div>`; the trigger gets `<id>-trigger`, the panel `<id>-panel`, each item `<id>-item-<value>` |
 | `placement` | `DropdownPlacement` | `'bottom-start'` | Panel side and edge alignment |
 | `portal` | `boolean` | `true` | Render the panel in a portal on `document.body` (`position: fixed`); `false` renders it in place |
 
@@ -231,6 +235,7 @@ Option row. Shows a trailing check when selected in single mode. Use in single m
 | `icon` | `IconName` | — | Leading icon (any key of `ICONS`) |
 | `description` | `ReactNode` | — | Secondary line under the label |
 | `disabled` | `boolean` | `false` | Not selectable; skipped by arrow keys |
+| `className` | `string` | — | Extra class on the item row |
 | `children` | `ReactNode` | required | Label; also shown in the trigger when selected |
 
 #### Select.CheckboxItem
@@ -242,6 +247,7 @@ Option row with a leading checkbox. Use with `multiple`.
 | `value` | `string` | required | Value toggled on click |
 | `description` | `ReactNode` | — | Secondary line under the label |
 | `disabled` | `boolean` | `false` | Not selectable; skipped by arrow keys |
+| `className` | `string` | — | Extra class on the item row |
 | `children` | `ReactNode` | required | Label; also shown in the trigger when selected |
 
 #### Select.Separator
@@ -260,8 +266,8 @@ Monospace uppercase eyebrow heading inside the panel.
 
 - Not a native `<select>`: `onChange` receives the value string, not an event. Do not write `e.target.value`.
 - Native `<option>` children do nothing. Use `Select.Item` / `Select.CheckboxItem`.
-- Remaining HTML attributes are not spread anywhere; only the props listed above are accepted. Use `ariaLabel` (camelCase), not `aria-label`.
-- Single mode closes the panel on pick and cannot be cleared from the UI; re-picking the selected item fires `onChange` again with the same value. Provide an explicit "none" item if clearing is needed.
+- Other HTML attributes are not spread; only the props listed above and `aria-*` are accepted, set on the trigger button. Items also accept `data-*` attributes, set on the item row (a `data-testid` there replaces the derived `<id>-item-<value>`).
+- Single mode closes the panel on pick and cannot be cleared from the UI; re-picking the selected item fires `onChange` again with the same value. Provide an explicit "none" item if clearing is needed: `<Select.Item value="">None</Select.Item>` is a real choice, selected while the value is `''`, and its label shows in the trigger instead of the placeholder. Without such an item `''` still means nothing is selected and the placeholder shows.
 - Multi mode keeps the panel open and toggles values. The trigger shows the first selected label plus `+N`.
 - The trigger shows the selected item's `children`; a value with no matching item shows the raw value string.
 - Controlled mode (`value` / `values` defined) ignores internal state; update it in the change handler or the selection will not move.

@@ -527,7 +527,7 @@ application.applicationfunction.dropdown-menu-keyboard-navigation:
   type: applicationfunction
   layer_id: application
   name: Dropdown Menu Keyboard Navigation
-  description: "useDropdownMenu(): open state, active item and keyboard navigation shared by Select, FilterDropdown, EntityPicker and RowMenu. A panel holding a [data-dropdown-search] input (FilterDropdown's searchable mode) keeps focus on that input when it opens; ArrowDown, ArrowUp and Tab move between the input and the items (ArrowDown from no focused item lands on the first, ArrowUp on the last), and Home and End are left to the input's caret."
+  description: "useDropdownMenu(): open state, active item and keyboard navigation shared by Select, FilterDropdown, EntityPicker and RowMenu. A panel holding a [data-dropdown-search] input (FilterDropdown's searchable mode) keeps focus on that input when it opens; ArrowDown, ArrowUp and Tab move between the input and the items (ArrowDown from no focused item lands on the first, ArrowUp on the last), and Home and End are left to the input's caret. An item whose value is '' is a real item: it is listed, can be focused and is reached by the arrow keys, Home and End (nothing focused is null, not '')."
   source_reference:
     provenance: extracted
     locations:
@@ -535,8 +535,8 @@ application.applicationfunction.dropdown-menu-keyboard-navigation:
         symbol: useDropdownMenu
   metadata:
     created_at: 2026-11-24T19:01:20.529Z
-    updated_at: 2026-11-24T19:01:20.529Z
-    version: 1
+    updated_at: 2026-12-21T16:40:39.651Z
+    version: 2
 application.applicationfunction.dropdown-placement:
   id: 719321be-bc59-4843-b4e0-a04bc17b9623
   path: application.applicationfunction.dropdown-placement
@@ -1636,7 +1636,7 @@ application.applicationfunction.plain-link-click-detection:
   type: applicationfunction
   layer_id: application
   name: Plain Link Click Detection
-  description: "isPlainLinkClick() / isModifiedClick(): lets href-rendering components (NavItem, Sidebar, QuickAccessTile) run onClick for a plain click and leave modified clicks (new tab, new window) to the browser."
+  description: "isPlainLinkClick() / isModifiedClick(): lets href-rendering components (NavItem, Sidebar, QuickAccessTile, LineageRail, TabBar, Table, ResultCard) run their callback for a plain click and leave modified clicks (new tab, new window) to the browser. Exported from the package so an app's router link can make the same check before calling preventDefault."
   source_reference:
     provenance: extracted
     locations:
@@ -1644,8 +1644,8 @@ application.applicationfunction.plain-link-click-detection:
         symbol: isPlainLinkClick
   metadata:
     created_at: 2026-11-23T16:44:40.173Z
-    updated_at: 2026-11-23T16:44:40.173Z
-    version: 1
+    updated_at: 2026-12-21T16:40:39.649Z
+    version: 2
 application.applicationfunction.programmatic-viewport-move-reporting:
   id: b29f8762-36cb-42f5-b182-4e15dad607e9
   path: application.applicationfunction.programmatic-viewport-move-reporting

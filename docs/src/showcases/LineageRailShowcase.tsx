@@ -60,6 +60,18 @@ export function LineageRailShowcase() {
         </DemoRow>
       </ShowcaseSection>
 
+      <ShowcaseSection label="Links, tones and attributes" description="A node with href is a real link inside its chip. variant tints it with a Chip tone; attributes sets data-* and aria-* on the link.">
+        <DemoRow>
+          <LineageRail
+            nodes={[
+              { label: 'prop_3', href: '#prop_3', attributes: { 'data-testid': 'node-prop_3' } },
+              { label: 'prop_2 open', href: '#prop_2', variant: 'amber' },
+              { label: 'prop_1 done', href: '#prop_1', variant: 'neutral' },
+            ]}
+          />
+        </DemoRow>
+      </ShowcaseSection>
+
       <ShowcaseSection label="Empty State">
         <DemoRow>
           <LineageRail nodes={[]} />
@@ -127,8 +139,23 @@ export function LineageRailShowcase() {
           />
           <PropRow
             name="onClick"
-            type="() => void"
-            description="Optional click handler; stage becomes clickable when provided"
+            type="(event?: MouseEvent) => void"
+            description="Optional click handler; stage becomes clickable when provided. With href, plain clicks only (a modifier or middle click opens a new tab); call event.preventDefault() to route client-side."
+          />
+          <PropRow
+            name="href"
+            type="string"
+            description="Renders the node as an <a href> inside its chip, so it opens in a new tab and shows its address"
+          />
+          <PropRow
+            name="variant"
+            type="ChipVariant"
+            description="A tone from Chip's variants (cyan, amber, emerald, rose, violet). neutral, the default, keeps the rail's own look and the head tint; any other tone replaces it."
+          />
+          <PropRow
+            name="attributes"
+            type="LineageNodeAttributes"
+            description="data-* and aria-* attributes, such as { 'data-testid': 'node-a' }, set on the node's link (or on its chip without href)"
           />
         </PropsTable>
       </ShowcaseSection>

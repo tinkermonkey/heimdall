@@ -210,6 +210,22 @@ export function SelectShowcase() {
           </DemoCard>
         </DemoGrid>
       </ShowcaseSection>
+      <ShowcaseSection label="Empty choice" description="An item with value '' is a choice of its own: selected when the value is '', its label shows in the trigger. Without such an item, '' still means nothing is selected and the trigger shows the placeholder.">
+        <DemoGrid cols={2} gap={12}>
+          <DemoCard label="None item">
+            <Select
+              placeholder="Choose…"
+              data-testid="verdict"
+              aria-label="Verdict"
+              defaultValue=""
+            >
+              <Select.Item value="">None</Select.Item>
+              <Select.Item value="accept">Accept</Select.Item>
+              <Select.Item value="reject">Reject</Select.Item>
+            </Select>
+          </DemoCard>
+        </DemoGrid>
+      </ShowcaseSection>
       <DropdownPortalSection panelClass=".select__panel" example="<Select portal={false}>…</Select>" />
       <ShowcaseSection label="Props">
         <PropsTable>
@@ -221,9 +237,21 @@ export function SelectShowcase() {
           <PropRow name="defaultValues" type="string[]" description="Uncontrolled multi values" />
           <PropRow name="onValuesChange" type="(values: string[]) => void" description="Multi-mode values change" />
           <PropRow name="placeholder" type="string" def='"Select…"' description="Trigger text when no value" />
+          <PropRow name="aria-*" type="string | boolean" description="aria-describedby, aria-labelledby, aria-errormessage, aria-required and the rest are set on the trigger button. Those Select sets itself (aria-haspopup, aria-expanded, aria-controls) stay as they are." />
+          <PropRow name="required" type="boolean" def="false" description="Sets aria-required on the trigger. A Select has no native form validation." />
+          <PropRow name="onBlur / onFocus" type="(event: FocusEvent) => void" description="Called when focus leaves or enters the trigger from outside the open panel; opening the panel and choosing an item don't call them. What a form library needs to mark the field touched." />
+          <PropRow name="data-testid" type="string" description="Test id of the root; the trigger is <id>-trigger, the panel <id>-panel and each item <id>-item-<value>, unless an item sets its own data-testid" />
           <PropRow name="error" type="boolean" def="false" description="Error state — rose border + aria-invalid" />
           <PropRow name="disabled" type="boolean" def="false" description="Disable the trigger" />
           <PropRow name="portal" type="boolean" def="true" description="Render the panel in a portal on document.body (position: fixed) so scrolling or overflow: hidden ancestors can't clip it. false renders it in place." />
+        </PropsTable>
+      </ShowcaseSection>
+      <ShowcaseSection label="Select.Item and Select.CheckboxItem props">
+        <PropsTable>
+          <PropRow name="value" type="string" description="The item's value. '' makes it the empty choice (see above)." required />
+          <PropRow name="className" type="string" description="Added to the item's row" />
+          <PropRow name="data-*" type="string" description="Data attributes, such as data-testid, set on the item's row" />
+          <PropRow name="icon / description / disabled" type="" description="As in the examples above (icon is on Select.Item only)" />
         </PropsTable>
       </ShowcaseSection>
     </div>

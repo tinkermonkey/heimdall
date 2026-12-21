@@ -73,6 +73,68 @@ body.dark-canvas .lineage-rail .lineage-rail__node--interactive:hover {
   box-shadow: var(--focus-ring);
 }
 
+/* Link node (`href`): the chip is the list item and the anchor fills it, so the whole chip is the
+   link. The anchor takes the chip's padding; it takes the chip's colour and has no underline
+   whatever an app's own `a` rules say. */
+.lineage-rail .lineage-rail__node--link,
+body.dark-canvas .lineage-rail .lineage-rail__node--link {
+  padding: 0;
+}
+
+.lineage-rail .lineage-rail__link,
+.lineage-rail .lineage-rail__link:hover,
+.lineage-rail .lineage-rail__link:focus-visible {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 8px;
+  border-radius: inherit;
+  color: inherit;
+  text-decoration: none;
+  outline: none;
+}
+
+.lineage-rail .lineage-rail__node--link:has(.lineage-rail__link:focus-visible) {
+  box-shadow: var(--focus-ring);
+}
+
+/* Tone (`variant`): replaces the neutral look and the head tint with the chip's semantic colours,
+   which flip on dark canvas by themselves. */
+.lineage-rail .lineage-rail__node--tone-cyan,
+body.dark-canvas .lineage-rail .lineage-rail__node--tone-cyan {
+  background-color: rgb(var(--semantic-cyan-bg));
+  border-color: rgb(var(--semantic-cyan-border));
+  color: rgb(var(--semantic-cyan-fg));
+}
+
+.lineage-rail .lineage-rail__node--tone-amber,
+body.dark-canvas .lineage-rail .lineage-rail__node--tone-amber {
+  background-color: rgb(var(--semantic-amber-bg));
+  border-color: rgb(var(--semantic-amber-border));
+  color: rgb(var(--semantic-amber-fg));
+}
+
+.lineage-rail .lineage-rail__node--tone-violet,
+body.dark-canvas .lineage-rail .lineage-rail__node--tone-violet {
+  background-color: rgb(var(--semantic-violet-bg));
+  border-color: rgb(var(--semantic-violet-border));
+  color: rgb(var(--semantic-violet-fg));
+}
+
+.lineage-rail .lineage-rail__node--tone-emerald,
+body.dark-canvas .lineage-rail .lineage-rail__node--tone-emerald {
+  background-color: rgb(var(--semantic-emerald-bg));
+  border-color: rgb(var(--semantic-emerald-border));
+  color: rgb(var(--semantic-emerald-fg));
+}
+
+.lineage-rail .lineage-rail__node--tone-rose,
+body.dark-canvas .lineage-rail .lineage-rail__node--tone-rose {
+  background-color: rgb(var(--semantic-rose-bg));
+  border-color: rgb(var(--semantic-rose-border));
+  color: rgb(var(--semantic-rose-fg));
+}
+
 /* Label text */
 .lineage-rail__label {
   display: inline;

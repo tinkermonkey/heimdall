@@ -1497,6 +1497,44 @@ testing.testcoveragetarget.lineage-rail:
     created_at: 2026-11-23T16:46:06.885Z
     updated_at: 2026-11-23T16:46:06.885Z
     version: 1
+testing.testcoveragetarget.link-forms-unit-tests:
+  id: a7894723-07b3-4c53-98b4-72592226dc4b
+  path: testing.testcoveragetarget.link-forms-unit-tests
+  spec_node_id: testing.testcoveragetarget
+  type: testcoveragetarget
+  layer_id: testing
+  name: Link forms unit tests
+  description: "Vitest src/components/__tests__/hrefLinks.test.tsx: href renders an anchor, plain and modified clicks, disabled links, attribute forwarding, in Button, LineageRail, TabBar, Table and ResultCard."
+  attributes:
+    targetType: ui-component
+    priority: high
+  source_reference:
+    provenance: manual
+    locations:
+      - file: src/components/__tests__/hrefLinks.test.tsx
+  metadata:
+    created_at: 2026-12-21T16:02:05.086Z
+    updated_at: 2026-12-21T16:02:05.086Z
+    version: 1
+testing.testcoveragetarget.links-and-select-states:
+  id: ddd7f249-1d3b-4d56-a041-67d52242457f
+  path: testing.testcoveragetarget.links-and-select-states
+  spec_node_id: testing.testcoveragetarget
+  type: testcoveragetarget
+  layer_id: testing
+  name: Links and select states
+  description: "Playwright spec tests/links-and-select.spec.ts: link forms next to their button forms in light and dark canvas, and the Select empty choice, by real clicks."
+  attributes:
+    targetType: ui-component
+    priority: high
+  source_reference:
+    provenance: manual
+    locations:
+      - file: tests/links-and-select.spec.ts
+  metadata:
+    created_at: 2026-12-21T16:02:05.088Z
+    updated_at: 2026-12-21T16:02:05.088Z
+    version: 1
 testing.testcoveragetarget.map-canvas:
   id: 94e9290b-d4ba-4c1e-b302-713d29df0bac
   path: testing.testcoveragetarget.map-canvas
@@ -1884,6 +1922,25 @@ testing.testcoveragetarget.responsive-shell:
   metadata:
     created_at: 2026-11-23T16:46:06.885Z
     updated_at: 2026-11-23T16:46:06.885Z
+    version: 1
+testing.testcoveragetarget.select-empty-choice-and-aria-unit-tests:
+  id: 757c2f38-e101-4d4e-938f-6e4ec0e20f98
+  path: testing.testcoveragetarget.select-empty-choice-and-aria-unit-tests
+  spec_node_id: testing.testcoveragetarget
+  type: testcoveragetarget
+  layer_id: testing
+  name: Select empty choice and aria unit tests
+  description: "Vitest src/components/__tests__/Select.test.tsx: the empty choice, aria pass-through, required, test ids and item attributes."
+  attributes:
+    targetType: ui-component
+    priority: high
+  source_reference:
+    provenance: manual
+    locations:
+      - file: src/components/__tests__/Select.test.tsx
+  metadata:
+    created_at: 2026-12-21T16:02:05.088Z
+    updated_at: 2026-12-21T16:02:05.088Z
     version: 1
 testing.testcoveragetarget.server-rendering:
   id: 7ee13110-c132-4d79-9e67-73ad9f61dc41

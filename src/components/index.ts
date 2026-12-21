@@ -1,6 +1,6 @@
 export { Icon, type IconName, type IconProps } from './Icon'
 
-export { Button, type ButtonProps, type Variant, type Size } from './Button'
+export { Button, type ButtonProps, type ButtonLinkProps, type ButtonAnyProps, type Variant, type Size } from './Button'
 
 export { Chip, type ChipProps, type ChipVariant, type ChipForm } from './Chip'
 

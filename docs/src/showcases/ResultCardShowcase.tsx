@@ -92,6 +92,21 @@ export function ResultCardShowcase() {
         </div>
       </ShowcaseSection>
 
+      <ShowcaseSection label="Link actions" description="An action with href is a real link styled as the action. onClick is optional and runs for plain clicks only.">
+        <div style={{ maxWidth: '600px' }}>
+          <ResultCard
+            domain="software"
+            source="heimdall/design-system"
+            snippet="Components are standard functional React with TypeScript..."
+            actions={[
+              { label: 'Open source', href: '#source' },
+              { label: 'Open file', icon: 'link', href: '#file', target: '_blank' },
+              { label: 'Copy', icon: 'copy', onClick: () => alert('Copied') },
+            ]}
+          />
+        </div>
+      </ShowcaseSection>
+
       <ShowcaseSection label="All Domains">
         <div style={{ display: 'flex', flexDirection: 'column', gap: '12px' }}>
           {['software', 'life', 'climate', 'data', 'infrastructure'].map((domain, index) => {
@@ -171,8 +186,8 @@ export function ResultCardShowcase() {
           <PropRow name="onOpen" type="() => void" description="Fired when card is clicked or Enter/Space pressed" />
           <PropRow
             name="actions"
-            type="Array<{ label, icon?, onClick }>"
-            description="Array of action buttons with label, optional icon, and onClick handler"
+            type="Array<{ label, icon?, onClick } | { label, icon?, href, onClick?, target?, rel? }>"
+            description="Array of actions with label and optional icon. With href an action is a link (target and rel as on an anchor; rel defaults to noopener noreferrer for _blank) and onClick is optional, called for plain clicks only; without it, onClick is required"
           />
           <PropRow name="selected" type="boolean" def="false" description="When true, renders with amber highlight" />
         </PropsTable>

@@ -176,6 +176,15 @@ export function TableShowcase() {
           {lastClicked ? `Last clicked: ${lastClicked}` : 'Click a row'}
         </div>
       </ShowcaseSection>
+      <ShowcaseSection label="With row links (rowHref)" description="rowHref makes each row a real link: an anchor in the first cell that covers the row, so cmd/ctrl-click opens a new tab. onRowClick is still called for a plain click.">
+        <Table
+          columns={columns}
+          data={HOSTS}
+          rowKey="id"
+          rowHref={(row) => `#host-${row.id}`}
+          onRowClick={(row) => setLastClicked(row.name)}
+        />
+      </ShowcaseSection>
       <ShowcaseSection label="Empty state">
         <Table
           columns={columns}
@@ -192,7 +201,8 @@ export function TableShowcase() {
           <PropRow name="selectable" type="boolean" def="false" description="Show checkbox column for row selection" />
           <PropRow name="selectedRows" type="(string | number)[]" description="Controlled selection state" />
           <PropRow name="onSelectRows" type="(keys) => void" description="Selection change handler" />
-          <PropRow name="onRowClick" type="(row, key) => void" description="Row click handler — makes rows keyboard-focusable and shows pointer cursor" />
+          <PropRow name="onRowClick" type="(row, key, event?) => void" description="Row click handler — makes rows keyboard-focusable and shows pointer cursor. For a row with rowHref, plain clicks only, with the event; call event.preventDefault() to route client-side." />
+          <PropRow name="rowHref" type="(row, index) => string | undefined" description="Makes a row a link: an anchor in its first cell covers the row and is its tab stop, in place of the row's own. Return undefined for a row with no link. The anchor wraps the first cell's content and names the link: keep that cell to text, with no links or buttons in it." />
           <PropRow name="onSort" type="(key, dir) => void" description="Sort change handler" />
           <PropRow name="emptyState" type="ReactNode" description="Content shown when data is empty" />
           <PropRow name="className" type="string" description="Additional CSS class on the table element" />

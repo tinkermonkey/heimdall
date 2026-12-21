@@ -323,7 +323,7 @@ import { TabBar } from '@tinkermonkey/heimdall-ui'
 | ---- | ---- | ------- | ----------- |
 | `tabs` | `Tab[]` | `[]` | Tab definitions, in display order |
 | `activeTabId` | `string` | `''` | Id of the selected tab |
-| `onSelectTab` | `(tabId: string) => void` | — | Click or arrow/Home/End key selection |
+| `onSelectTab` | `(tabId: string, event?: MouseEvent) => void` | — | Click or arrow/Home/End key selection. For a tab with `href`, a click passes the event and plain clicks only; keys pass none |
 | `...divProps` | | | Remaining props spread onto the root `<div role="tablist">` (ref forwarded) |
 
 ### Data types
@@ -336,6 +336,7 @@ import { TabBar } from '@tinkermonkey/heimdall-ui'
 | `label` | `string` | Display text; does not wrap |
 | `count` | `number` | Renders an `id-tag` Chip; `0` still renders |
 | `disabled` | `boolean` | Not clickable; skipped by keyboard navigation |
+| `href` | `string` | Renders the tab as `<a role="tab" href>`: cmd/ctrl-click opens a new tab without calling `onSelectTab`; a plain click calls it, then follows the link unless it calls `event.preventDefault()` |
 
 ### Usage
 
@@ -366,6 +367,21 @@ import { TabBar } from '@tinkermonkey/heimdall-ui'
   />
   <div role="tabpanel">{activeTabId === 'running' ? <RunningServices /> : <AllServices />}</div>
 </>
+```
+
+```tsx
+// Tabs that are links; route client-side on a plain click
+<TabBar
+  tabs={[
+    { id: 'overview', label: 'Overview', href: '/classes/cls_organism' },
+    { id: 'history', label: 'History', href: '/classes/cls_organism/history' },
+  ]}
+  activeTabId={activeTabId}
+  onSelectTab={(id, event) => {
+    event?.preventDefault()
+    navigate(tabHref(id))
+  }}
+/>
 ```
 
 ### Gotchas

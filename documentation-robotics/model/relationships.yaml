@@ -13525,6 +13525,16 @@
   layer: testing
   category: structural
 - source: testing.testcoveragemodel.heimdall-ui-test-coverage
+  target: testing.testcoveragetarget.link-forms-unit-tests
+  predicate: composes
+  layer: testing
+  category: structural
+- source: testing.testcoveragemodel.heimdall-ui-test-coverage
+  target: testing.testcoveragetarget.links-and-select-states
+  predicate: composes
+  layer: testing
+  category: structural
+- source: testing.testcoveragemodel.heimdall-ui-test-coverage
   target: testing.testcoveragetarget.map-canvas
   predicate: composes
   layer: testing
@@ -13611,6 +13621,11 @@
   category: structural
 - source: testing.testcoveragemodel.heimdall-ui-test-coverage
   target: testing.testcoveragetarget.responsive-shell
+  predicate: composes
+  layer: testing
+  category: structural
+- source: testing.testcoveragemodel.heimdall-ui-test-coverage
+  target: testing.testcoveragetarget.select-empty-choice-and-aria-unit-tests
   predicate: composes
   layer: testing
   category: structural
@@ -21732,6 +21747,78 @@
   layer: testing
   targetLayer: ux
   category: structural
+- source: testing.testcoveragetarget.link-forms-unit-tests
+  target: application.applicationfunction.plain-link-click-detection
+  predicate: covers
+  layer: testing
+  targetLayer: application
+  category: structural
+- source: testing.testcoveragetarget.link-forms-unit-tests
+  target: ux.librarycomponent.button
+  predicate: covers
+  layer: testing
+  targetLayer: ux
+  category: structural
+- source: testing.testcoveragetarget.link-forms-unit-tests
+  target: ux.librarycomponent.lineage-rail
+  predicate: covers
+  layer: testing
+  targetLayer: ux
+  category: structural
+- source: testing.testcoveragetarget.link-forms-unit-tests
+  target: ux.librarycomponent.result-card
+  predicate: covers
+  layer: testing
+  targetLayer: ux
+  category: structural
+- source: testing.testcoveragetarget.link-forms-unit-tests
+  target: ux.librarycomponent.tab-bar
+  predicate: covers
+  layer: testing
+  targetLayer: ux
+  category: structural
+- source: testing.testcoveragetarget.link-forms-unit-tests
+  target: ux.librarycomponent.table
+  predicate: covers
+  layer: testing
+  targetLayer: ux
+  category: structural
+- source: testing.testcoveragetarget.links-and-select-states
+  target: ux.librarycomponent.button
+  predicate: covers
+  layer: testing
+  targetLayer: ux
+  category: structural
+- source: testing.testcoveragetarget.links-and-select-states
+  target: ux.librarycomponent.lineage-rail
+  predicate: covers
+  layer: testing
+  targetLayer: ux
+  category: structural
+- source: testing.testcoveragetarget.links-and-select-states
+  target: ux.librarycomponent.result-card
+  predicate: covers
+  layer: testing
+  targetLayer: ux
+  category: structural
+- source: testing.testcoveragetarget.links-and-select-states
+  target: ux.librarycomponent.select
+  predicate: covers
+  layer: testing
+  targetLayer: ux
+  category: structural
+- source: testing.testcoveragetarget.links-and-select-states
+  target: ux.librarycomponent.tab-bar
+  predicate: covers
+  layer: testing
+  targetLayer: ux
+  category: structural
+- source: testing.testcoveragetarget.links-and-select-states
+  target: ux.librarycomponent.table
+  predicate: covers
+  layer: testing
+  targetLayer: ux
+  category: structural
 - source: testing.testcoveragetarget.map-canvas
   target: testing.testcasesketch.integration-map-canvas-component-grid-fallback-rendering-should-fill-entire-canvas-area-with-grid
   predicate: composes
@@ -24176,6 +24263,12 @@
   category: structural
 - source: testing.testcoveragetarget.responsive-shell
   target: ux.librarycomponent.topbar
+  predicate: covers
+  layer: testing
+  targetLayer: ux
+  category: structural
+- source: testing.testcoveragetarget.select-empty-choice-and-aria-unit-tests
+  target: ux.librarycomponent.select
   predicate: covers
   layer: testing
   targetLayer: ux
