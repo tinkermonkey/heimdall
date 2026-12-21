@@ -489,6 +489,27 @@ ux.librarycomponent.chat-suggestions:
     created_at: 2026-11-23T16:44:48.924Z
     updated_at: 2026-11-23T16:44:48.924Z
     version: 1
+ux.librarycomponent.checkbox:
+  id: 1f0fb233-84ef-462a-9e3b-fd1764e676b7
+  path: ux.librarycomponent.checkbox
+  spec_node_id: ux.librarycomponent
+  type: librarycomponent
+  layer_id: ux
+  name: Checkbox
+  description: "Labelled checkbox: `checked` / `defaultChecked` / `onChange` (the native change event, as TriState and TextInput) / `label` / `disabled` / `indeterminate`. Renders TriState's input inside a `<label>`, so a click on the label toggles it; `className` goes on the label, the rest and the ref on the input."
+  attributes:
+    type: input
+    category: heimdall-inputs
+    label: Checkbox
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: src/components/Checkbox.tsx
+        symbol: Checkbox
+  metadata:
+    created_at: 2026-12-21T16:14:58.748Z
+    updated_at: 2026-12-21T16:38:05.641Z
+    version: 2
 ux.librarycomponent.chip:
   id: 360b4d29-1539-48a3-8873-307570187c9d
   path: ux.librarycomponent.chip
@@ -657,6 +678,27 @@ ux.librarycomponent.drawer:
     created_at: 2026-11-23T16:44:48.924Z
     updated_at: 2026-11-23T16:44:48.924Z
     version: 1
+ux.librarycomponent.empty-state:
+  id: 67d7d3fb-c67f-4825-b752-4dc90c471de5
+  path: ux.librarycomponent.empty-state
+  spec_node_id: ux.librarycomponent
+  type: librarycomponent
+  layer_id: ux
+  name: EmptyState
+  description: 'Centred empty state for a list, panel or page: optional `icon` (an icon name or an element), `title`, `description` (nodes allowed) and `action` (a Button or an anchor), in the library voice (terse, no exclamation marks). `compact` draws it smaller for a table cell or panel. `role="status"` is the default, which a screen reader may announce when it appears; a caller passes `role` to change it, or keeps a persistent live region around the slot when the announcement matters. A plain anchor as the action takes the link colour in both canvases; an anchor with its own class keeps its styling.'
+  attributes:
+    type: feedback
+    category: heimdall-data-display
+    label: EmptyState
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: src/components/EmptyState.tsx
+        symbol: EmptyState
+  metadata:
+    created_at: 2026-12-21T16:14:58.748Z
+    updated_at: 2026-12-21T16:38:05.641Z
+    version: 2
 ux.librarycomponent.entity-picker:
   id: b8816576-66e6-4594-a8e0-773b09505e79
   path: ux.librarycomponent.entity-picker
@@ -1662,7 +1704,7 @@ ux.librarycomponent.progress-bar:
   type: librarycomponent
   layer_id: ux
   name: ProgressBar
-  description: Thin horizontal fill bar for progress, quota or utilization, with `role="progressbar"`.
+  description: 'Thin horizontal fill bar for progress, quota or utilization, with `role="progressbar"`. `indeterminate` is for work of unknown length: the fill slides, there is no `aria-valuenow`, `aria-valuemin` or `aria-valuemax`, `aria-busy` is set, and the fill is still under `prefers-reduced-motion`; every colour stays available.'
   attributes:
     type: chart
     category: heimdall-charts
@@ -1674,8 +1716,8 @@ ux.librarycomponent.progress-bar:
         symbol: ProgressBar
   metadata:
     created_at: 2026-11-23T16:44:48.924Z
-    updated_at: 2026-11-23T16:44:48.924Z
-    version: 1
+    updated_at: 2026-12-21T16:31:03.676Z
+    version: 2
 ux.librarycomponent.quick-access-grid:
   id: 75b29ca1-a2c4-4213-8e29-38147e8fe363
   path: ux.librarycomponent.quick-access-grid
@@ -2208,7 +2250,7 @@ ux.librarycomponent.toast:
   type: librarycomponent
   layer_id: ux
   name: Toast
-  description: Single dismissible notification with optional auto-dismiss. Does not position itself.
+  description: Single dismissible notification with optional auto-dismiss. Does not position itself. `action={{ label, onClick }}` draws one text button under the message; onClick does not dismiss, the caller closes it. The auto-dismiss timer pauses while the pointer is over the toast or focus is inside it (`pauseOnInteraction`, on by default) and resumes with the time that was left.
   attributes:
     type: feedback
     category: heimdall-overlays
@@ -2220,8 +2262,8 @@ ux.librarycomponent.toast:
         symbol: Toast
   metadata:
     created_at: 2026-11-23T16:44:48.924Z
-    updated_at: 2026-11-23T16:44:48.924Z
-    version: 1
+    updated_at: 2026-12-21T16:31:03.676Z
+    version: 2
 ux.librarycomponent.tool-block:
   id: a3828801-b1d7-418f-91f5-e4faff5c13f9
   path: ux.librarycomponent.tool-block

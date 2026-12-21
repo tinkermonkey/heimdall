@@ -459,7 +459,7 @@ describe('orthogonalLayout channel router (graphs the lattice router cannot rout
         expect(Math.abs(q.y - p.y)).toBeLessThanOrEqual(halfGap(r.grid.y.indexOf(q.y), r.grid.y) + 0.5)
       }
     }
-  }, 90_000)
+  }, 60_000)
 
   it('lets bus members share only with each other on the channel path', () => {
     const { nodes, edges } = hubGraph(60, 120, 9)

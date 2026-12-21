@@ -1,0 +1,10 @@
+id: changeset-1797871029631-lmdmcd7yc
+name: galaxy-layout-session-571-followups
+description: "Close model gaps found reviewing PR #687: the session requirement realizes the layout goal, the last session test also tests galaxySimulationStep, and the new test file has a coverage target composed by the coverage models."
+created: 2026-12-21T16:37:09.648Z
+modified: 2026-12-21T16:37:34.607Z
+status: committed
+baseSnapshot: v2:sha256:6de00c2983d13c3b6a2abb3b112b30e749bcf0e70bd2f19d964bb8464380f985
+origin:
+  kind: plan
+purpose: plan

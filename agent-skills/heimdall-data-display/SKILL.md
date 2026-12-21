@@ -1,6 +1,6 @@
 ---
 name: heimdall-data-display
-description: Heimdall component guide for Data Display: StatTile, StatGrid, Table, KVGrid, InspectorPanel, ResultCard, AssetCard, AssetGrid, MapCanvas
+description: Heimdall component guide for Data Display: StatTile, StatGrid, Table, KVGrid, InspectorPanel, ResultCard, AssetCard, AssetGrid, MapCanvas, EmptyState
 ---
 
 Import all components from `@tinkermonkey/heimdall-ui`. Import the CSS once at your app entry point:
@@ -732,3 +732,49 @@ function SiteMap({ pins, track, density }: { pins: MapPin[]; track: MapTrackPoin
 - The map is focusable (`role="application"`): `+`/`-` zoom in or out by a factor of 1.2 about the view centre, arrow keys pan 20px. Wheel and pinch zoom anchor on the pointer. Passing `onKeyDown` or `onPointerDown` through the spread replaces the built-in keyboard and drag handling.
 - `children` are not rendered; overlay your own controls from a positioned parent instead.
 - The track line is always cyan. The heatmap draws 8–12px circles, alpha 0.12–1 by value, with a "Density" legend; the track mode shows a "Track" legend.
+
+---
+
+## EmptyState
+
+The empty slot of a list, table, panel or page: an optional icon, a title, a line of text and one action, centred in the box that holds it.
+
+```tsx
+import { EmptyState } from '@tinkermonkey/heimdall-ui'
+```
+
+### Props
+
+| Prop | Type | Default | Description |
+| ---- | ---- | ------- | ----------- |
+| `icon` | `IconName \| React.ReactElement` | — | An icon name, or an element, drawn above the title in a bordered square |
+| `title` | `React.ReactNode` | — | What is empty, in a few words |
+| `description` | `React.ReactNode` | — | One line on why, or what to do next; nodes allowed |
+| `action` | `React.ReactNode` | — | A `Button`, or an `<a href>` |
+| `compact` | `boolean` | `false` | Smaller padding and type, for a table cell or a panel |
+| `...divProps` | | | Remaining props spread onto the root `<div>`; `role` defaults to `"status"` |
+
+### Usage
+
+```tsx
+<Table columns={columns} data={[]} emptyState={<EmptyState compact title="No individuals match these filters." />} />
+```
+
+```tsx
+<Panel title="Pipelines">
+  <EmptyState
+    icon="pipeline"
+    title="No pipelines yet."
+    description="A pipeline runs its steps in order on every push."
+    action={<Button size="sm" onClick={openCreate}>New pipeline</Button>}
+  />
+</Panel>
+```
+
+### Gotchas
+
+- It fills the width of its container and centres in it; give a full-page one a parent with a height.
+- Write the title as a statement, not a greeting: "No individuals match these filters." Terse, no exclamation marks.
+- It has `role="status"`, which a screen reader may announce when it appears; support for announcing a live region that is inserted already holding its text varies. If the announcement matters, keep a persistent `role="status"` container around the slot and render the `EmptyState` inside it. Pass `role` to change the default.
+
+- `icon` is `aria-hidden`; the title carries the meaning. The title is a `<div>`, not a heading, so it adds nothing to the page outline.

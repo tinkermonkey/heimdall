@@ -97,3 +97,36 @@
   outline: none;
   box-shadow: var(--focus-ring);
 }
+
+.toast__action {
+  background: none;
+  border: none;
+  padding: 0;
+  margin-top: 6px;
+  display: block;
+  cursor: pointer;
+  font: inherit;
+  font-size: 12px;
+  font-weight: var(--font-weight-medium);
+  /* amber-700 passes on the light canvas; amber-400 on the dark one (as links do). */
+  color: rgb(var(--accent-primary-deep));
+  border-radius: 2px;
+  transition: color 80ms ease;
+}
+
+.toast__action:hover {
+  color: rgb(var(--accent-primary-hover));
+}
+
+body.dark-canvas .toast__action {
+  color: rgb(var(--accent-primary));
+}
+
+body.dark-canvas .toast__action:hover {
+  color: rgb(var(--accent-primary-hover));
+}
+
+.toast__action:focus-visible {
+  outline: none;
+  box-shadow: var(--focus-ring);
+}

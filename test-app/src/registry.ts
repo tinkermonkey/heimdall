@@ -15,6 +15,7 @@ import {
   BareNumberInput,
   BareSelect,
   BareTriState,
+  BareCheckbox,
   BareField,
   BareSegmentedControl,
   BareFilterDropdown,
@@ -27,6 +28,7 @@ import {
   BareMetricRow,
   BareKVGrid,
   BareProgressBar,
+  BareEmptyState,
   BareLineageRail,
 } from './bare/DataDisplay'
 import {
@@ -140,6 +142,7 @@ export const BARE_MAP: Record<string, React.ComponentType> = {
   'number-input': BareNumberInput,
   select: BareSelect,
   'tri-state': BareTriState,
+  checkbox: BareCheckbox,
   field: BareField,
   'segmented-control': BareSegmentedControl,
   'filter-dropdown': BareFilterDropdown,
@@ -150,6 +153,7 @@ export const BARE_MAP: Record<string, React.ComponentType> = {
   'metric-row': BareMetricRow,
   'kv-grid': BareKVGrid,
   'progress-bar': BareProgressBar,
+  'empty-state': BareEmptyState,
   'lineage-rail': BareLineageRail,
   // Navigation
   'nav-item': BareNavItem,
@@ -242,6 +246,7 @@ export const NAV_SECTIONS: SidebarSection[] = [
       { id: 'number-input', label: 'NumberInput', icon: 'data' },
       { id: 'select', label: 'Select', icon: 'chevronDown' },
       { id: 'tri-state', label: 'TriState', icon: 'check' },
+      { id: 'checkbox', label: 'Checkbox', icon: 'check' },
       { id: 'field', label: 'Field', icon: 'layout' },
       { id: 'segmented-control', label: 'SegmentedControl', icon: 'component' },
       { id: 'filter-dropdown', label: 'FilterDropdown', icon: 'filter' },
@@ -256,6 +261,7 @@ export const NAV_SECTIONS: SidebarSection[] = [
       { id: 'metric-row', label: 'MetricRow', icon: 'bar-chart' },
       { id: 'kv-grid', label: 'KVGrid', icon: 'data' },
       { id: 'progress-bar', label: 'ProgressBar', icon: 'trending-up' },
+      { id: 'empty-state', label: 'EmptyState', icon: 'search' },
       { id: 'lineage-rail', label: 'LineageRail', icon: 'arrowRight' },
     ],
   },

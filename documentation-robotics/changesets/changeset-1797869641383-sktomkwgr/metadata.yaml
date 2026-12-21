@@ -1,0 +1,22 @@
+id: changeset-1797869641383-sktomkwgr
+name: checkbox-toast-progress-empty-637-659-674
+description: |-
+  Loading, progress and empty states (#637, #659, #674).
+
+  **In scope:**
+  - New `ux.librarycomponent.checkbox`: `Checkbox` (checked / defaultChecked / onChange / label / disabled / indeterminate), styled by TriState's `.tri-state` input.
+  - `ux.librarycomponent.toast`: new `action={{ label, onClick }}`; the auto-dismiss timer pauses on hover and focus (`pauseOnInteraction`, default on) and resumes with the time left.
+  - `ux.librarycomponent.progress-bar`: new `indeterminate` (no aria-valuenow/min/max, aria-busy, sliding fill, still under prefers-reduced-motion).
+  - New `ux.librarycomponent.empty-state`: `EmptyState` (icon, title, description, action, compact; role=status).
+  - Playwright test cases in a new `tests/feedback-states.spec.ts`, both canvases.
+
+  **Out of scope:** Toast `isOpen` naming (#684), a Toast provider (#671), loading Button / Skeleton (#672).
+
+  **Done when:** the four component elements say what was built, the new test cases are modelled and test the components, and source references match the code.
+created: 2026-12-21T16:14:01.467Z
+modified: 2026-12-21T16:31:06.710Z
+status: committed
+baseSnapshot: v2:sha256:0c1ab80dd9f5de569ba18cc561c276149b9c44edecf862eb15a73776a6cdf422
+origin:
+  kind: plan
+purpose: plan

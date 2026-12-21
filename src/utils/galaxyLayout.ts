@@ -542,10 +542,11 @@ function applyPins(nodes: readonly GalaxyLayoutNode[], forest: Forest, base: Rea
 // changes when the structure, sizes or options do, and the pinned target only when a pin moves, so
 // both are cached (one entry each) instead of rebuilt per frame — arrangeToAspect alone is
 // quadratic in galaxy count (300 ms/frame at 500 roots before this).
-let baseCache: { key: string; edges: readonly GalaxyLayoutEdge[]; home: Map<string, { x: number; y: number }> } | undefined
-/** `job` is the pinned target's overlap separation while it is still unfinished (live simulation
- *  spreads it over frames); `home` holds its progress so far. */
-let pinnedCache: { key: string; edges: readonly GalaxyLayoutEdge[]; home: Map<string, { x: number; y: number }>; job?: SeparationJob } | undefined
+//
+// That state belongs to one canvas (#571): it used to be module-wide, so two live galaxy canvases
+// evicted each other's cache every frame and galaxySimulationSettling() reported whichever called
+// last. It now lives in a GalaxyLayoutSession; calls that pass none share one default session,
+// which keeps the old module-wide behaviour for callers that never asked for more.
 
 /**
  * Pair checks of pinned-overlap separation a live-simulation tick may spend before it returns the
@@ -558,21 +559,53 @@ let pinnedCache: { key: string; edges: readonly GalaxyLayoutEdge[]; home: Map<st
  */
 export const GALAXY_LIVE_SEPARATION_BUDGET = 50_000
 
-/** What the most recent galaxyLayout / galaxySimulationStep call spent on pinned-overlap
- *  separation, and whether it left that separation unfinished. */
-let lastSeparation: SeparationStats & { pending: boolean } = { passes: 0, pairChecks: 0, pending: false }
+/**
+ * The layout state of one galaxy canvas: the pin-free construction, the pinned target with its
+ * unfinished overlap separation, and what the last call spent on separation. Give each canvas its
+ * own and pass it as the last argument of galaxyLayout / galaxySimulationStep (and as
+ * `useGalaxySimulation`'s `session`), so canvases never evict each other's cache or read each
+ * other's settling flag. Holds nothing a caller needs to read; the results are the same with any
+ * session, only the reuse between calls differs.
+ */
+export class GalaxyLayoutSession {
+  /** @internal */
+  baseCache: { key: string; edges: readonly GalaxyLayoutEdge[]; home: Map<string, { x: number; y: number }> } | undefined
+  /** `job` is the pinned target's overlap separation while it is still unfinished (live simulation
+   *  spreads it over frames); `home` holds its progress so far. @internal */
+  pinnedCache: { key: string; edges: readonly GalaxyLayoutEdge[]; home: Map<string, { x: number; y: number }>; job?: SeparationJob } | undefined
+  /** What this session's most recent call spent on pinned-overlap separation, and whether it left
+   *  that separation unfinished. @internal */
+  lastSeparation: SeparationStats & { pending: boolean } = { passes: 0, pairChecks: 0, pending: false }
 
-/** Separation work the most recent galaxyLayout / galaxySimulationStep call did (zero when nothing
- *  was pinned or the pinned target was cached). For tests and benchmarks. */
-export function galaxyLastSeparationWork(): SeparationStats {
-  return { passes: lastSeparation.passes, pairChecks: lastSeparation.pairChecks }
+  /** Separation work this session's most recent galaxyLayout / galaxySimulationStep call did (zero
+   *  when nothing was pinned or the pinned target was cached). For tests and benchmarks. */
+  lastSeparationWork(): SeparationStats {
+    return { passes: this.lastSeparation.passes, pairChecks: this.lastSeparation.pairChecks }
+  }
+
+  /** True when this session's most recent galaxySimulationStep returned a pinned target whose
+   *  separation it hadn't finished: the target keeps changing on the next ticks, so the simulation
+   *  loop shouldn't count itself idle yet. */
+  get settling(): boolean {
+    return this.lastSeparation.pending
+  }
 }
 
-/** True when the most recent galaxySimulationStep returned a pinned target whose separation it
- *  hadn't finished: the target keeps changing on the next ticks, so the simulation loop shouldn't
- *  count itself idle yet. */
-export function galaxySimulationSettling(): boolean {
-  return lastSeparation.pending
+/** The session calls use when they pass none: one for the whole module, as the cache used to be. */
+const defaultGalaxySession = new GalaxyLayoutSession()
+
+/** Separation work the most recent galaxyLayout / galaxySimulationStep call on `session` (default:
+ *  the shared one) did (zero when nothing was pinned or the pinned target was cached). For tests
+ *  and benchmarks. */
+export function galaxyLastSeparationWork(session: GalaxyLayoutSession = defaultGalaxySession): SeparationStats {
+  return session.lastSeparationWork()
+}
+
+/** True when the most recent galaxySimulationStep on `session` (default: the shared one) returned
+ *  a pinned target whose separation it hadn't finished: the target keeps changing on the next
+ *  ticks, so the simulation loop shouldn't count itself idle yet. */
+export function galaxySimulationSettling(session: GalaxyLayoutSession = defaultGalaxySession): boolean {
+  return session.settling
 }
 
 function structureKey(nodes: readonly GalaxyLayoutNode[], options: GalaxyLayoutOptions, startAngle: number): string {
@@ -589,31 +622,34 @@ function computeHome(
   forest: Forest,
   options: GalaxyLayoutOptions,
   startAngle: number,
+  session: GalaxyLayoutSession,
   separationBudget = Infinity
 ): Map<string, { x: number; y: number }> {
-  lastSeparation = { passes: 0, pairChecks: 0, pending: false }
+  session.lastSeparation = { passes: 0, pairChecks: 0, pending: false }
   const key = structureKey(nodes, options, startAngle)
-  if (!baseCache || baseCache.key !== key || baseCache.edges !== edges) {
-    baseCache = { key, edges, home: computeBaseHome(forest, startAngle, options.aspectRatio) }
-    pinnedCache = undefined
+  if (!session.baseCache || session.baseCache.key !== key || session.baseCache.edges !== edges) {
+    session.baseCache = { key, edges, home: computeBaseHome(forest, startAngle, options.aspectRatio) }
+    session.pinnedCache = undefined
   }
+  const baseCache = session.baseCache
   const pins = nodes.filter(n => n.pinned && n.x !== undefined && n.y !== undefined)
   if (pins.length === 0) return new Map(baseCache.home)
   const pinKey = pins.map(n => `${n.id}@${n.x},${n.y}`).join(';')
-  if (!pinnedCache || pinnedCache.key !== pinKey || pinnedCache.edges !== edges) {
+  if (!session.pinnedCache || session.pinnedCache.key !== pinKey || session.pinnedCache.edges !== edges) {
     const home = applyPins(nodes, forest, baseCache.home)
     // Pins can push a dragged system into its neighbours: resolve that on the TARGET (pinned nodes
     // fixed). Separating the moving positions every tick fought the pull toward home forever.
     const margin = forest.gap / 2
     const padded: LayoutNode[] = nodes.map(n => ({ id: n.id, width: n.width + margin, height: n.height + margin, pinned: n.pinned, x: 0, y: 0 }))
-    pinnedCache = { key: pinKey, edges, home, job: new SeparationJob(padded, home, FINAL_CLEANUP_MAX_PASSES) }
+    session.pinnedCache = { key: pinKey, edges, home, job: new SeparationJob(padded, home, FINAL_CLEANUP_MAX_PASSES) }
   }
+  const pinnedCache = session.pinnedCache
   const job = pinnedCache.job
   if (job) {
     const before = { ...job.stats }
     const done = job.run(separationBudget)
     if (done) pinnedCache.job = undefined
-    lastSeparation = { passes: job.stats.passes - before.passes, pairChecks: job.stats.pairChecks - before.pairChecks, pending: !done }
+    session.lastSeparation = { passes: job.stats.passes - before.passes, pairChecks: job.stats.pairChecks - before.pairChecks, pending: !done }
   }
   return new Map(pinnedCache.home)
 }
@@ -639,17 +675,19 @@ export function resolveAspectRatioScale(
  * result; with pins, to galaxyLayout's result for the same pins. Resolving overlaps a moved pin
  * causes is capped at GALAXY_LIVE_SEPARATION_BUDGET per tick and finishes over the following
  * ticks (see galaxySimulationSettling), so a drag frame's cost stays bounded on large graphs.
+ * `session` holds the caches and the settling flag; give each canvas its own (see GalaxyLayoutSession).
  */
 export function galaxySimulationStep(
   nodes: readonly GalaxyLayoutNode[],
   edges: readonly GalaxyLayoutEdge[],
   prevPositions: Map<string, { x: number; y: number }> | undefined,
-  options: GalaxyLayoutOptions = {}
+  options: GalaxyLayoutOptions = {},
+  session: GalaxyLayoutSession = defaultGalaxySession
 ): Map<string, { x: number; y: number }> {
   const { startAngle = Math.PI, homeStrength = 0.18 } = options
   if (nodes.length === 0) return new Map()
   const forest = buildForest(nodes, edges, options)
-  const home = computeHome(nodes, edges, forest, options, startAngle, GALAXY_LIVE_SEPARATION_BUDGET)
+  const home = computeHome(nodes, edges, forest, options, startAngle, session, GALAXY_LIVE_SEPARATION_BUDGET)
   const pos = new Map<string, { x: number; y: number }>()
   for (const node of nodes) {
     const h = home.get(node.id)!
@@ -667,17 +705,19 @@ export function galaxySimulationStep(
  * Positions nodes as galaxies: see the file header for the construction. Only `structural` edges
  * shape the hierarchy; other edges are layout-irrelevant (callers still render them — see
  * GraphCanvas's isStructuralEdge prop). A node with no structural parent (including one connected
- * only by non-structural edges, or not at all) is the root of its own galaxy.
+ * only by non-structural edges, or not at all) is the root of its own galaxy. `session` holds the
+ * caches reused across calls; give each canvas its own (see GalaxyLayoutSession).
  */
 export function galaxyLayout(
   nodes: readonly GalaxyLayoutNode[],
   edges: readonly GalaxyLayoutEdge[],
-  options: GalaxyLayoutOptions = {}
+  options: GalaxyLayoutOptions = {},
+  session: GalaxyLayoutSession = defaultGalaxySession
 ): Map<string, { x: number; y: number }> {
   const { startAngle = Math.PI } = options
   if (nodes.length === 0) return new Map()
   const forest = buildForest(nodes, edges, options)
-  return computeHome(nodes, edges, forest, options, startAngle)
+  return computeHome(nodes, edges, forest, options, startAngle, session)
 }
 
 /**

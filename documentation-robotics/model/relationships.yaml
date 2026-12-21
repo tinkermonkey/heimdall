@@ -1483,6 +1483,12 @@
   targetLayer: data-model
   category: structural
 - source: application.applicationfunction.galaxy-live-simulation-step
+  target: data-model.schemadefinition.galaxy-layout-session
+  predicate: accesses
+  layer: application
+  targetLayer: data-model
+  category: structural
+- source: application.applicationfunction.galaxy-live-simulation-step
   target: application.applicationfunction.galaxy-aspect-ratio-resolution
   predicate: depends-on
   layer: application
@@ -1528,6 +1534,12 @@
   category: structural
 - source: application.applicationfunction.galaxy-radial-orbit-layout-algorithm
   target: data-model.schemadefinition.galaxy-layout-options
+  predicate: accesses
+  layer: application
+  targetLayer: data-model
+  category: structural
+- source: application.applicationfunction.galaxy-radial-orbit-layout-algorithm
+  target: data-model.schemadefinition.galaxy-layout-session
   predicate: accesses
   layer: application
   targetLayer: data-model
@@ -3224,6 +3236,17 @@
   predicate: references
   layer: data-model
   category: structural
+- source: data-model.schemadefinition.galaxy-layout-session
+  target: data-model.schemadefinition.galaxy-layout-edge
+  predicate: references
+  layer: data-model
+  category: structural
+- source: data-model.schemadefinition.galaxy-layout-session
+  target: motivation.requirement.galaxy-canvases-keep-separate-layout-state
+  predicate: satisfies
+  layer: data-model
+  targetLayer: motivation
+  category: structural
 - source: data-model.schemadefinition.graph-edge-data-shape
   target: data-model.schemadefinition.edge-geometry
   predicate: references
@@ -3450,6 +3473,11 @@
   category: structural
 - source: motivation.requirement.every-public-export-is-documented-for-agents
   target: motivation.goal.consistent-component-library-for-data-dense-ide-style-applications
+  predicate: realizes
+  layer: motivation
+  category: structural
+- source: motivation.requirement.galaxy-canvases-keep-separate-layout-state
+  target: motivation.goal.layout-algorithms-that-scale-to-large-dense-and-pathological-graphs
   predicate: realizes
   layer: motivation
   category: structural
@@ -5553,6 +5581,42 @@
   layer: testing
   targetLayer: application
   category: structural
+- source: testing.testcasesketch.checkbox-checked-and-on-change-are-the-native-ones-the-change-event-is-passed-on
+  target: ux.librarycomponent.checkbox
+  predicate: tests
+  layer: testing
+  targetLayer: ux
+  category: structural
+- source: testing.testcasesketch.checkbox-class-name-goes-on-the-label-the-ref-name-and-value-go-on-the-input
+  target: ux.librarycomponent.checkbox
+  predicate: tests
+  layer: testing
+  targetLayer: ux
+  category: structural
+- source: testing.testcasesketch.checkbox-default-checked-leaves-the-state-to-the-browser
+  target: ux.librarycomponent.checkbox
+  predicate: tests
+  layer: testing
+  targetLayer: ux
+  category: structural
+- source: testing.testcasesketch.checkbox-disabled-disables-the-box-and-marks-the-label
+  target: ux.librarycomponent.checkbox
+  predicate: tests
+  layer: testing
+  targetLayer: ux
+  category: structural
+- source: testing.testcasesketch.checkbox-draws-a-native-checkbox-inside-a-label-that-holds-the-label-text
+  target: ux.librarycomponent.checkbox
+  predicate: tests
+  layer: testing
+  targetLayer: ux
+  category: structural
+- source: testing.testcasesketch.checkbox-indeterminate-shows-the-dash-aria-checked-mixed-and-the-dom-flag
+  target: ux.librarycomponent.checkbox
+  predicate: tests
+  layer: testing
+  targetLayer: ux
+  category: structural
 - source: testing.testcasesketch.checkcolors-font-family-rule-fails-on-s
   target: motivation.requirement.a-mirror-can-restyle-the-library-from-one-file
   predicate: satisfies
@@ -5889,6 +5953,36 @@
   layer: testing
   targetLayer: application
   category: structural
+- source: testing.testcasesketch.empty-state-compact-is-a-class-and-the-icon-is-drawn-smaller
+  target: ux.librarycomponent.empty-state
+  predicate: tests
+  layer: testing
+  targetLayer: ux
+  category: structural
+- source: testing.testcasesketch.empty-state-draws-only-the-parts-it-is-given
+  target: ux.librarycomponent.empty-state
+  predicate: tests
+  layer: testing
+  targetLayer: ux
+  category: structural
+- source: testing.testcasesketch.empty-state-draws-the-title-description-and-action-in-that-order-with-role-status
+  target: ux.librarycomponent.empty-state
+  predicate: tests
+  layer: testing
+  targetLayer: ux
+  category: structural
+- source: testing.testcasesketch.empty-state-icon-is-a-name-or-an-element-hidden-from-assistive-technology
+  target: ux.librarycomponent.empty-state
+  predicate: tests
+  layer: testing
+  targetLayer: ux
+  category: structural
+- source: testing.testcasesketch.empty-state-role-class-names-and-other-props-reach-the-root
+  target: ux.librarycomponent.empty-state
+  predicate: tests
+  layer: testing
+  targetLayer: ux
+  category: structural
 - source: testing.testcasesketch.extend-bounding-box-by-rects-grows-to-take-in-a-centre-anchored-rect-past-the-box
   target: application.applicationfunction.extend-bounding-box-by-rects
   predicate: tests
@@ -5906,6 +6000,72 @@
   predicate: tests
   layer: testing
   targetLayer: application
+  category: structural
+- source: testing.testcasesketch.feedback-states-checkbox-toast-action-indeterminate-progress-bar-empty-state-checkbox-a-click-on-3fb34762
+  target: ux.librarycomponent.checkbox
+  predicate: tests
+  layer: testing
+  targetLayer: ux
+  category: structural
+- source: testing.testcasesketch.feedback-states-checkbox-toast-action-indeterminate-progress-bar-empty-state-checkbox-keyboard-c60b3fe7
+  target: ux.librarycomponent.checkbox
+  predicate: tests
+  layer: testing
+  targetLayer: ux
+  category: structural
+- source: testing.testcasesketch.feedback-states-checkbox-toast-action-indeterminate-progress-bar-empty-state-checkbox-states-match-7c60ca8a
+  target: ux.librarycomponent.checkbox
+  predicate: tests
+  layer: testing
+  targetLayer: ux
+  category: structural
+- source: testing.testcasesketch.feedback-states-checkbox-toast-action-indeterminate-progress-bar-empty-state-empty-state-centred-in-27f9917b
+  target: ux.librarycomponent.empty-state
+  predicate: tests
+  layer: testing
+  targetLayer: ux
+  category: structural
+- source: testing.testcasesketch.feedback-states-checkbox-toast-action-indeterminate-progress-bar-empty-state-empty-state-page-panel-63962b4e
+  target: ux.librarycomponent.empty-state
+  predicate: tests
+  layer: testing
+  targetLayer: ux
+  category: structural
+- source: testing.testcasesketch.feedback-states-checkbox-toast-action-indeterminate-progress-bar-empty-state-progress-bar-55d73db3
+  target: ux.librarycomponent.progress-bar
+  predicate: tests
+  layer: testing
+  targetLayer: ux
+  category: structural
+- source: testing.testcasesketch.feedback-states-checkbox-toast-action-indeterminate-progress-bar-empty-state-progress-bar-an-3b26087b
+  target: ux.librarycomponent.progress-bar
+  predicate: tests
+  layer: testing
+  targetLayer: ux
+  category: structural
+- source: testing.testcasesketch.feedback-states-checkbox-toast-action-indeterminate-progress-bar-empty-state-progress-bar-under-23049eb8
+  target: ux.librarycomponent.progress-bar
+  predicate: tests
+  layer: testing
+  targetLayer: ux
+  category: structural
+- source: testing.testcasesketch.feedback-states-checkbox-toast-action-indeterminate-progress-bar-empty-state-toast-an-action-b6f07f30
+  target: ux.librarycomponent.toast
+  predicate: tests
+  layer: testing
+  targetLayer: ux
+  category: structural
+- source: testing.testcasesketch.feedback-states-checkbox-toast-action-indeterminate-progress-bar-empty-state-toast-hover-or-focus-ae36432e
+  target: ux.librarycomponent.toast
+  predicate: tests
+  layer: testing
+  targetLayer: ux
+  category: structural
+- source: testing.testcasesketch.feedback-states-checkbox-toast-action-indeterminate-progress-bar-empty-state-toast-the-action-runs-c3a93940
+  target: ux.librarycomponent.toast
+  predicate: tests
+  layer: testing
+  targetLayer: ux
   category: structural
 - source: testing.testcasesketch.filter-bar-names-the-search-input-from-search-aria-label
   target: ux.librarycomponent.filter-bar
@@ -6266,6 +6426,72 @@
   predicate: tests
   layer: testing
   targetLayer: application
+  category: structural
+- source: testing.testcasesketch.galaxy-layout-session-571-a-call-with-no-session-uses-one-shared-default-so-existing-callers-behave-214315e7
+  target: application.applicationfunction.galaxy-live-simulation-step
+  predicate: tests
+  layer: testing
+  targetLayer: application
+  category: structural
+- source: testing.testcasesketch.galaxy-layout-session-571-a-call-with-no-session-uses-one-shared-default-so-existing-callers-behave-214315e7
+  target: data-model.schemadefinition.galaxy-layout-session
+  predicate: tests
+  layer: testing
+  targetLayer: data-model
+  category: structural
+- source: testing.testcasesketch.galaxy-layout-session-571-canvases-that-share-one-session-evict-each-other-as-the-module-wide-cache-4794aafd
+  target: application.applicationfunction.galaxy-live-simulation-step
+  predicate: tests
+  layer: testing
+  targetLayer: application
+  category: structural
+- source: testing.testcasesketch.galaxy-layout-session-571-canvases-that-share-one-session-evict-each-other-as-the-module-wide-cache-4794aafd
+  target: data-model.schemadefinition.galaxy-layout-session
+  predicate: tests
+  layer: testing
+  targetLayer: data-model
+  category: structural
+- source: testing.testcasesketch.galaxy-layout-session-571-each-canvas-keeps-its-own-cache-while-the-other-lays-out-in-between
+  target: application.applicationfunction.galaxy-live-simulation-step
+  predicate: tests
+  layer: testing
+  targetLayer: application
+  category: structural
+- source: testing.testcasesketch.galaxy-layout-session-571-each-canvas-keeps-its-own-cache-while-the-other-lays-out-in-between
+  target: data-model.schemadefinition.galaxy-layout-session
+  predicate: tests
+  layer: testing
+  targetLayer: data-model
+  category: structural
+- source: testing.testcasesketch.galaxy-layout-session-571-each-canvas-keeps-its-own-settling-state-while-the-other-steps-in-between
+  target: application.applicationfunction.galaxy-live-simulation-step
+  predicate: tests
+  layer: testing
+  targetLayer: application
+  category: structural
+- source: testing.testcasesketch.galaxy-layout-session-571-each-canvas-keeps-its-own-settling-state-while-the-other-steps-in-between
+  target: data-model.schemadefinition.galaxy-layout-session
+  predicate: tests
+  layer: testing
+  targetLayer: data-model
+  category: structural
+- source: testing.testcasesketch.galaxy-layout-session-571-the-layout-does-not-depend-on-which-session-it-runs-in-or-what-ran-before
+  target: application.applicationfunction.galaxy-live-simulation-step
+  predicate: tests
+  layer: testing
+  targetLayer: application
+  category: structural
+- source: testing.testcasesketch.galaxy-layout-session-571-the-layout-does-not-depend-on-which-session-it-runs-in-or-what-ran-before
+  target: application.applicationfunction.galaxy-radial-orbit-layout-algorithm
+  predicate: tests
+  layer: testing
+  targetLayer: application
+  category: structural
+- source: testing.testcasesketch.galaxy-layout-session-571-the-layout-does-not-depend-on-which-session-it-runs-in-or-what-ran-before
+  target: data-model.schemadefinition.galaxy-layout-session
+  predicate: tests
+  layer: testing
+  targetLayer: data-model
   category: structural
 - source: testing.testcasesketch.galaxy-layout-the-layout-is-deterministic
   target: application.applicationservice.galaxy-layout
@@ -11528,6 +11754,36 @@
   layer: testing
   targetLayer: ux
   category: structural
+- source: testing.testcasesketch.progress-bar-a-determinate-bar-reports-its-clamped-value
+  target: ux.librarycomponent.progress-bar
+  predicate: tests
+  layer: testing
+  targetLayer: ux
+  category: structural
+- source: testing.testcasesketch.progress-bar-an-indeterminate-bar-has-no-value-attributes-is-busy-and-is-named-by-its-label
+  target: ux.librarycomponent.progress-bar
+  predicate: tests
+  layer: testing
+  targetLayer: ux
+  category: structural
+- source: testing.testcasesketch.progress-bar-every-colour-and-the-height-label-and-class-names-carry-over-to-the-indeterminate-bar
+  target: ux.librarycomponent.progress-bar
+  predicate: tests
+  layer: testing
+  targetLayer: ux
+  category: structural
+- source: testing.testcasesketch.progress-bar-percent-is-required-unless-indeterminate-and-not-allowed-with-it
+  target: ux.librarycomponent.progress-bar
+  predicate: tests
+  layer: testing
+  targetLayer: ux
+  category: structural
+- source: testing.testcasesketch.progress-bar-the-stylesheet-slides-the-fill-and-holds-it-still-under-prefers-reduced-motion
+  target: ux.librarycomponent.progress-bar
+  predicate: tests
+  layer: testing
+  targetLayer: ux
+  category: structural
 - source: testing.testcasesketch.prune-samples-keeps-the-sample-before-the-window-so-release-velocity-is-unchanged
   target: application.applicationfunction.pan-inertia-glide
   predicate: tests
@@ -12176,6 +12432,66 @@
   layer: testing
   targetLayer: product
   category: structural
+- source: testing.testcasesketch.toast-action-draws-no-action-button-without-one
+  target: ux.librarycomponent.toast
+  predicate: tests
+  layer: testing
+  targetLayer: ux
+  category: structural
+- source: testing.testcasesketch.toast-action-draws-one-text-button-under-the-message-and-calls-its-on-click-without-closing
+  target: ux.librarycomponent.toast
+  predicate: tests
+  layer: testing
+  targetLayer: ux
+  category: structural
+- source: testing.testcasesketch.toast-auto-dismiss-a-new-on-close-each-render-does-not-restart-the-timer
+  target: ux.librarycomponent.toast
+  predicate: tests
+  layer: testing
+  targetLayer: ux
+  category: structural
+- source: testing.testcasesketch.toast-auto-dismiss-closes-after-the-duration-and-never-with-duration-0
+  target: ux.librarycomponent.toast
+  predicate: tests
+  layer: testing
+  targetLayer: ux
+  category: structural
+- source: testing.testcasesketch.toast-auto-dismiss-opening-again-starts-a-full-duration-even-after-a-pause
+  target: ux.librarycomponent.toast
+  predicate: tests
+  layer: testing
+  targetLayer: ux
+  category: structural
+- source: testing.testcasesketch.toast-auto-dismiss-pause-on-interaction-false-keeps-the-timer-running
+  target: ux.librarycomponent.toast
+  predicate: tests
+  layer: testing
+  targetLayer: ux
+  category: structural
+- source: testing.testcasesketch.toast-auto-dismiss-pauses-while-focus-is-inside-and-resumes-when-it-leaves-the-toast
+  target: ux.librarycomponent.toast
+  predicate: tests
+  layer: testing
+  targetLayer: ux
+  category: structural
+- source: testing.testcasesketch.toast-auto-dismiss-pauses-while-hovered-and-resumes-with-the-time-that-was-left
+  target: ux.librarycomponent.toast
+  predicate: tests
+  layer: testing
+  targetLayer: ux
+  category: structural
+- source: testing.testcasesketch.toast-auto-dismiss-stays-paused-while-either-the-pointer-or-focus-is-in-it
+  target: ux.librarycomponent.toast
+  predicate: tests
+  layer: testing
+  targetLayer: ux
+  category: structural
+- source: testing.testcasesketch.toast-auto-dismiss-still-calls-the-handlers-the-caller-passed
+  target: ux.librarycomponent.toast
+  predicate: tests
+  layer: testing
+  targetLayer: ux
+  category: structural
 - source: testing.testcasesketch.tween-math-ease-in-out-cubic-is-symmetric-and-pinned-at-the-ends
   target: application.applicationservice.tween-animation-hooks
   predicate: tests
@@ -12550,6 +12866,11 @@
   category: structural
 - source: testing.testcoveragemodel.heimdall-graph-layout-test-coverage
   target: testing.testcoveragetarget.galaxy-layout-collapse-and-expand
+  predicate: composes
+  layer: testing
+  category: structural
+- source: testing.testcoveragemodel.heimdall-graph-layout-test-coverage
+  target: testing.testcoveragetarget.galaxy-layout-session
   predicate: composes
   layer: testing
   category: structural
@@ -12999,6 +13320,11 @@
   layer: testing
   category: structural
 - source: testing.testcoveragemodel.heimdall-ui-test-coverage
+  target: testing.testcoveragetarget.feedback-states
+  predicate: composes
+  layer: testing
+  category: structural
+- source: testing.testcoveragemodel.heimdall-ui-test-coverage
   target: testing.testcoveragetarget.filter-dropdown
   predicate: composes
   layer: testing
@@ -13015,6 +13341,11 @@
   category: structural
 - source: testing.testcoveragemodel.heimdall-ui-test-coverage
   target: testing.testcoveragetarget.galaxy-layout-collapse-and-expand
+  predicate: composes
+  layer: testing
+  category: structural
+- source: testing.testcoveragemodel.heimdall-ui-test-coverage
+  target: testing.testcoveragetarget.galaxy-layout-session
   predicate: composes
   layer: testing
   category: structural
@@ -15920,6 +16251,215 @@
   layer: testing
   targetLayer: ux
   category: structural
+- source: testing.testcoveragetarget.feedback-states
+  target: testing.testcasesketch.checkbox-checked-and-on-change-are-the-native-ones-the-change-event-is-passed-on
+  predicate: composes
+  layer: testing
+  category: structural
+- source: testing.testcoveragetarget.feedback-states
+  target: testing.testcasesketch.checkbox-class-name-goes-on-the-label-the-ref-name-and-value-go-on-the-input
+  predicate: composes
+  layer: testing
+  category: structural
+- source: testing.testcoveragetarget.feedback-states
+  target: testing.testcasesketch.checkbox-default-checked-leaves-the-state-to-the-browser
+  predicate: composes
+  layer: testing
+  category: structural
+- source: testing.testcoveragetarget.feedback-states
+  target: testing.testcasesketch.checkbox-disabled-disables-the-box-and-marks-the-label
+  predicate: composes
+  layer: testing
+  category: structural
+- source: testing.testcoveragetarget.feedback-states
+  target: testing.testcasesketch.checkbox-draws-a-native-checkbox-inside-a-label-that-holds-the-label-text
+  predicate: composes
+  layer: testing
+  category: structural
+- source: testing.testcoveragetarget.feedback-states
+  target: testing.testcasesketch.checkbox-indeterminate-shows-the-dash-aria-checked-mixed-and-the-dom-flag
+  predicate: composes
+  layer: testing
+  category: structural
+- source: testing.testcoveragetarget.feedback-states
+  target: testing.testcasesketch.empty-state-compact-is-a-class-and-the-icon-is-drawn-smaller
+  predicate: composes
+  layer: testing
+  category: structural
+- source: testing.testcoveragetarget.feedback-states
+  target: testing.testcasesketch.empty-state-draws-only-the-parts-it-is-given
+  predicate: composes
+  layer: testing
+  category: structural
+- source: testing.testcoveragetarget.feedback-states
+  target: testing.testcasesketch.empty-state-draws-the-title-description-and-action-in-that-order-with-role-status
+  predicate: composes
+  layer: testing
+  category: structural
+- source: testing.testcoveragetarget.feedback-states
+  target: testing.testcasesketch.empty-state-icon-is-a-name-or-an-element-hidden-from-assistive-technology
+  predicate: composes
+  layer: testing
+  category: structural
+- source: testing.testcoveragetarget.feedback-states
+  target: testing.testcasesketch.empty-state-role-class-names-and-other-props-reach-the-root
+  predicate: composes
+  layer: testing
+  category: structural
+- source: testing.testcoveragetarget.feedback-states
+  target: testing.testcasesketch.feedback-states-checkbox-toast-action-indeterminate-progress-bar-empty-state-checkbox-a-click-on-3fb34762
+  predicate: composes
+  layer: testing
+  category: structural
+- source: testing.testcoveragetarget.feedback-states
+  target: testing.testcasesketch.feedback-states-checkbox-toast-action-indeterminate-progress-bar-empty-state-checkbox-keyboard-c60b3fe7
+  predicate: composes
+  layer: testing
+  category: structural
+- source: testing.testcoveragetarget.feedback-states
+  target: testing.testcasesketch.feedback-states-checkbox-toast-action-indeterminate-progress-bar-empty-state-checkbox-states-match-7c60ca8a
+  predicate: composes
+  layer: testing
+  category: structural
+- source: testing.testcoveragetarget.feedback-states
+  target: testing.testcasesketch.feedback-states-checkbox-toast-action-indeterminate-progress-bar-empty-state-empty-state-centred-in-27f9917b
+  predicate: composes
+  layer: testing
+  category: structural
+- source: testing.testcoveragetarget.feedback-states
+  target: testing.testcasesketch.feedback-states-checkbox-toast-action-indeterminate-progress-bar-empty-state-empty-state-page-panel-63962b4e
+  predicate: composes
+  layer: testing
+  category: structural
+- source: testing.testcoveragetarget.feedback-states
+  target: testing.testcasesketch.feedback-states-checkbox-toast-action-indeterminate-progress-bar-empty-state-progress-bar-55d73db3
+  predicate: composes
+  layer: testing
+  category: structural
+- source: testing.testcoveragetarget.feedback-states
+  target: testing.testcasesketch.feedback-states-checkbox-toast-action-indeterminate-progress-bar-empty-state-progress-bar-an-3b26087b
+  predicate: composes
+  layer: testing
+  category: structural
+- source: testing.testcoveragetarget.feedback-states
+  target: testing.testcasesketch.feedback-states-checkbox-toast-action-indeterminate-progress-bar-empty-state-progress-bar-under-23049eb8
+  predicate: composes
+  layer: testing
+  category: structural
+- source: testing.testcoveragetarget.feedback-states
+  target: testing.testcasesketch.feedback-states-checkbox-toast-action-indeterminate-progress-bar-empty-state-toast-an-action-b6f07f30
+  predicate: composes
+  layer: testing
+  category: structural
+- source: testing.testcoveragetarget.feedback-states
+  target: testing.testcasesketch.feedback-states-checkbox-toast-action-indeterminate-progress-bar-empty-state-toast-hover-or-focus-ae36432e
+  predicate: composes
+  layer: testing
+  category: structural
+- source: testing.testcoveragetarget.feedback-states
+  target: testing.testcasesketch.feedback-states-checkbox-toast-action-indeterminate-progress-bar-empty-state-toast-the-action-runs-c3a93940
+  predicate: composes
+  layer: testing
+  category: structural
+- source: testing.testcoveragetarget.feedback-states
+  target: testing.testcasesketch.progress-bar-a-determinate-bar-reports-its-clamped-value
+  predicate: composes
+  layer: testing
+  category: structural
+- source: testing.testcoveragetarget.feedback-states
+  target: testing.testcasesketch.progress-bar-an-indeterminate-bar-has-no-value-attributes-is-busy-and-is-named-by-its-label
+  predicate: composes
+  layer: testing
+  category: structural
+- source: testing.testcoveragetarget.feedback-states
+  target: testing.testcasesketch.progress-bar-every-colour-and-the-height-label-and-class-names-carry-over-to-the-indeterminate-bar
+  predicate: composes
+  layer: testing
+  category: structural
+- source: testing.testcoveragetarget.feedback-states
+  target: testing.testcasesketch.progress-bar-percent-is-required-unless-indeterminate-and-not-allowed-with-it
+  predicate: composes
+  layer: testing
+  category: structural
+- source: testing.testcoveragetarget.feedback-states
+  target: testing.testcasesketch.progress-bar-the-stylesheet-slides-the-fill-and-holds-it-still-under-prefers-reduced-motion
+  predicate: composes
+  layer: testing
+  category: structural
+- source: testing.testcoveragetarget.feedback-states
+  target: testing.testcasesketch.toast-action-draws-no-action-button-without-one
+  predicate: composes
+  layer: testing
+  category: structural
+- source: testing.testcoveragetarget.feedback-states
+  target: testing.testcasesketch.toast-action-draws-one-text-button-under-the-message-and-calls-its-on-click-without-closing
+  predicate: composes
+  layer: testing
+  category: structural
+- source: testing.testcoveragetarget.feedback-states
+  target: testing.testcasesketch.toast-auto-dismiss-a-new-on-close-each-render-does-not-restart-the-timer
+  predicate: composes
+  layer: testing
+  category: structural
+- source: testing.testcoveragetarget.feedback-states
+  target: testing.testcasesketch.toast-auto-dismiss-closes-after-the-duration-and-never-with-duration-0
+  predicate: composes
+  layer: testing
+  category: structural
+- source: testing.testcoveragetarget.feedback-states
+  target: testing.testcasesketch.toast-auto-dismiss-opening-again-starts-a-full-duration-even-after-a-pause
+  predicate: composes
+  layer: testing
+  category: structural
+- source: testing.testcoveragetarget.feedback-states
+  target: testing.testcasesketch.toast-auto-dismiss-pause-on-interaction-false-keeps-the-timer-running
+  predicate: composes
+  layer: testing
+  category: structural
+- source: testing.testcoveragetarget.feedback-states
+  target: testing.testcasesketch.toast-auto-dismiss-pauses-while-focus-is-inside-and-resumes-when-it-leaves-the-toast
+  predicate: composes
+  layer: testing
+  category: structural
+- source: testing.testcoveragetarget.feedback-states
+  target: testing.testcasesketch.toast-auto-dismiss-pauses-while-hovered-and-resumes-with-the-time-that-was-left
+  predicate: composes
+  layer: testing
+  category: structural
+- source: testing.testcoveragetarget.feedback-states
+  target: testing.testcasesketch.toast-auto-dismiss-stays-paused-while-either-the-pointer-or-focus-is-in-it
+  predicate: composes
+  layer: testing
+  category: structural
+- source: testing.testcoveragetarget.feedback-states
+  target: testing.testcasesketch.toast-auto-dismiss-still-calls-the-handlers-the-caller-passed
+  predicate: composes
+  layer: testing
+  category: structural
+- source: testing.testcoveragetarget.feedback-states
+  target: ux.librarycomponent.checkbox
+  predicate: covers
+  layer: testing
+  targetLayer: ux
+  category: structural
+- source: testing.testcoveragetarget.feedback-states
+  target: ux.librarycomponent.empty-state
+  predicate: covers
+  layer: testing
+  targetLayer: ux
+  category: structural
+- source: testing.testcoveragetarget.feedback-states
+  target: ux.librarycomponent.progress-bar
+  predicate: covers
+  layer: testing
+  targetLayer: ux
+  category: structural
+- source: testing.testcoveragetarget.feedback-states
+  target: ux.librarycomponent.toast
+  predicate: covers
+  layer: testing
+  targetLayer: ux
+  category: structural
 - source: testing.testcoveragetarget.filter-dropdown
   target: testing.testcasesketch.filter-dropdown-search-matcher-falls-back-to-the-value-when-the-label-has-no-text
   predicate: composes
@@ -17046,6 +17586,49 @@
   category: structural
 - source: testing.testcoveragetarget.galaxy-layout-collapse-and-expand
   target: ux.librarycomponent.topology-node
+  predicate: covers
+  layer: testing
+  targetLayer: ux
+  category: structural
+- source: testing.testcoveragetarget.galaxy-layout-session
+  target: testing.testcasesketch.galaxy-layout-session-571-a-call-with-no-session-uses-one-shared-default-so-existing-callers-behave-214315e7
+  predicate: composes
+  layer: testing
+  category: structural
+- source: testing.testcoveragetarget.galaxy-layout-session
+  target: testing.testcasesketch.galaxy-layout-session-571-canvases-that-share-one-session-evict-each-other-as-the-module-wide-cache-4794aafd
+  predicate: composes
+  layer: testing
+  category: structural
+- source: testing.testcoveragetarget.galaxy-layout-session
+  target: testing.testcasesketch.galaxy-layout-session-571-each-canvas-keeps-its-own-cache-while-the-other-lays-out-in-between
+  predicate: composes
+  layer: testing
+  category: structural
+- source: testing.testcoveragetarget.galaxy-layout-session
+  target: testing.testcasesketch.galaxy-layout-session-571-each-canvas-keeps-its-own-settling-state-while-the-other-steps-in-between
+  predicate: composes
+  layer: testing
+  category: structural
+- source: testing.testcoveragetarget.galaxy-layout-session
+  target: testing.testcasesketch.galaxy-layout-session-571-the-layout-does-not-depend-on-which-session-it-runs-in-or-what-ran-before
+  predicate: composes
+  layer: testing
+  category: structural
+- source: testing.testcoveragetarget.galaxy-layout-session
+  target: application.applicationservice.galaxy-layout
+  predicate: covers
+  layer: testing
+  targetLayer: application
+  category: structural
+- source: testing.testcoveragetarget.galaxy-layout-session
+  target: application.applicationservice.live-galaxy-simulation-service
+  predicate: covers
+  layer: testing
+  targetLayer: application
+  category: structural
+- source: testing.testcoveragetarget.galaxy-layout-session
+  target: ux.librarycomponent.graph-canvas-ux
   predicate: covers
   layer: testing
   targetLayer: ux
@@ -25062,6 +25645,29 @@
   layer: ux
   targetLayer: motivation
   category: structural
+- source: ux.librarycomponent.checkbox
+  target: technology.systemsoftware.web-browser
+  predicate: depends-on
+  layer: ux
+  targetLayer: technology
+  category: structural
+- source: ux.librarycomponent.checkbox
+  target: motivation.principle.every-component-color-comes-from-a-token
+  predicate: satisfies
+  layer: ux
+  targetLayer: motivation
+  category: structural
+- source: ux.librarycomponent.checkbox
+  target: motivation.principle.two-surface-shell-and-canvas
+  predicate: satisfies
+  layer: ux
+  targetLayer: motivation
+  category: structural
+- source: ux.librarycomponent.checkbox
+  target: ux.librarycomponent.tri-state
+  predicate: uses
+  layer: ux
+  category: structural
 - source: ux.librarycomponent.chip
   target: technology.systemsoftware.web-browser
   predicate: depends-on
@@ -25214,6 +25820,29 @@
   predicate: satisfies
   layer: ux
   targetLayer: motivation
+  category: structural
+- source: ux.librarycomponent.empty-state
+  target: technology.systemsoftware.web-browser
+  predicate: depends-on
+  layer: ux
+  targetLayer: technology
+  category: structural
+- source: ux.librarycomponent.empty-state
+  target: motivation.principle.every-component-color-comes-from-a-token
+  predicate: satisfies
+  layer: ux
+  targetLayer: motivation
+  category: structural
+- source: ux.librarycomponent.empty-state
+  target: motivation.principle.two-surface-shell-and-canvas
+  predicate: satisfies
+  layer: ux
+  targetLayer: motivation
+  category: structural
+- source: ux.librarycomponent.empty-state
+  target: ux.librarycomponent.icon
+  predicate: uses
+  layer: ux
   category: structural
 - source: ux.librarycomponent.entity-picker
   target: ux.librarycomponent.chip
@@ -27314,6 +27943,11 @@
   layer: ux
   category: structural
 - source: ux.uxlibrary.heimdall-ui
+  target: ux.librarycomponent.checkbox
+  predicate: aggregates
+  layer: ux
+  category: structural
+- source: ux.uxlibrary.heimdall-ui
   target: ux.librarycomponent.chip
   predicate: aggregates
   layer: ux
@@ -27350,6 +27984,11 @@
   category: structural
 - source: ux.uxlibrary.heimdall-ui
   target: ux.librarycomponent.drawer
+  predicate: aggregates
+  layer: ux
+  category: structural
+- source: ux.uxlibrary.heimdall-ui
+  target: ux.librarycomponent.empty-state
   predicate: aggregates
   layer: ux
   category: structural

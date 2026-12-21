@@ -1,0 +1,24 @@
+/* Checkbox — a label around TriState's box (`.tri-state`, which draws the box, tick and dash). */
+.checkbox {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  cursor: pointer;
+  font-size: var(--text-sm);
+  line-height: 1.4;
+  color: rgb(var(--canvas-fg-1));
+}
+
+.checkbox__label {
+  min-width: 0;
+}
+
+.checkbox--disabled {
+  cursor: not-allowed;
+  color: rgb(var(--canvas-fg-3));
+}
+
+/* Hovering the label text lights the box the way hovering the box does. */
+.checkbox:hover .tri-state:not(:disabled) {
+  border-color: rgb(var(--accent-primary));
+}

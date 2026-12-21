@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { TextInput, TextArea, NumberInput, Select, TriState, Field } from '@tinkermonkey/heimdall-ui'
+import { TextInput, TextArea, NumberInput, Select, TriState, Checkbox, Field } from '@tinkermonkey/heimdall-ui'
 import { PageHeader, ShowcaseSection, DemoRow, DemoGrid, DemoCard, PropsTable, PropRow } from '../components/ShowcaseSection'
 
 /** Portal section shared by the dropdown pages (behaviour change in 0.11). */
@@ -311,6 +311,65 @@ export function TriStateShowcase() {
         <PropsTable>
           <PropRow name="indeterminate" type="boolean" def="false" description="Shows the minus/dash indeterminate state" />
           <PropRow name="...InputHTMLAttributes" type="" description="All native checkbox input attributes (checked, onChange, disabled, etc.)" />
+        </PropsTable>
+      </ShowcaseSection>
+    </div>
+  )
+}
+
+export function CheckboxShowcase() {
+  const [notify, setNotify] = useState(true)
+  const [selected, setSelected] = useState<string[]>(['a'])
+  const rows = ['a', 'b', 'c']
+  return (
+    <div>
+      <PageHeader name="Checkbox" description="Labelled checkbox. Draws TriState's box inside a label, so a click on the text toggles it. checked, defaultChecked and onChange are the native input's." />
+      <ShowcaseSection label="States">
+        <DemoRow gap={24}>
+          <Checkbox label="Unchecked" />
+          <Checkbox label="Checked" defaultChecked />
+          <Checkbox label="Indeterminate" indeterminate />
+        </DemoRow>
+      </ShowcaseSection>
+      <ShowcaseSection label="Disabled">
+        <DemoRow gap={24}>
+          <Checkbox label="Unchecked" disabled />
+          <Checkbox label="Checked" disabled defaultChecked />
+          <Checkbox label="Indeterminate" disabled indeterminate />
+        </DemoRow>
+      </ShowcaseSection>
+      <ShowcaseSection label="Controlled">
+        <Checkbox label="Notify on failure" checked={notify} onChange={(e) => setNotify(e.target.checked)} />
+      </ShowcaseSection>
+      <ShowcaseSection label="Select all" description="indeterminate is derived from the selection.">
+        <div style={{ display: 'flex', flexDirection: 'column', gap: 8 }}>
+          <Checkbox
+            label="Select all"
+            checked={selected.length === rows.length}
+            indeterminate={selected.length > 0 && selected.length < rows.length}
+            onChange={(e) => setSelected(e.target.checked ? rows : [])}
+          />
+          {rows.map((r) => (
+            <div key={r} style={{ paddingLeft: 22 }}>
+              <Checkbox
+                label={`row_${r}`}
+                checked={selected.includes(r)}
+                onChange={(e) => setSelected((s) => (e.target.checked ? [...s, r] : s.filter((x) => x !== r)))}
+              />
+            </div>
+          ))}
+        </div>
+      </ShowcaseSection>
+      <ShowcaseSection label="Props">
+        <PropsTable>
+          <PropRow name="label" type="ReactNode" description="Text beside the box. Without one, pass aria-label." />
+          <PropRow name="checked" type="boolean" description="Controlled state; pair with onChange." />
+          <PropRow name="defaultChecked" type="boolean" description="Initial state when uncontrolled." />
+          <PropRow name="onChange" type="ChangeEventHandler<HTMLInputElement>" description="Called with the native change event: read event.target.checked." />
+          <PropRow name="disabled" type="boolean" def="false" description="Dims the box and the label and blocks clicks." />
+          <PropRow name="indeterminate" type="boolean" def="false" description="Shows the dash; sets aria-checked to mixed." />
+          <PropRow name="className" type="string" description="Class names for the wrapping label." />
+          <PropRow name="...InputHTMLAttributes" type="" description="Everything else goes onto the input (name, value, id, aria-*)." />
         </PropsTable>
       </ShowcaseSection>
     </div>

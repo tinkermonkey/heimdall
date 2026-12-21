@@ -591,6 +591,25 @@ testing.testcoveragetarget.edge-label-placement-and-styling:
     created_at: 2026-09-18T14:40:55.989Z
     updated_at: 2026-09-18T14:40:55.989Z
     version: 1
+testing.testcoveragetarget.feedback-states:
+  id: 02021187-a496-4814-8ac7-22a1da9748b0
+  path: testing.testcoveragetarget.feedback-states
+  spec_node_id: testing.testcoveragetarget
+  type: testcoveragetarget
+  layer_id: testing
+  name: Feedback States
+  description: "Playwright spec tests/feedback-states.spec.ts and Vitest tests src/components/__tests__/{Checkbox,Toast,ProgressBar,EmptyState}.test.tsx: Checkbox, Toast action and pause, indeterminate ProgressBar, EmptyState."
+  attributes:
+    targetType: ui-component
+    priority: medium
+  source_reference:
+    provenance: manual
+    locations:
+      - file: tests/feedback-states.spec.ts
+  metadata:
+    created_at: 2026-12-21T16:15:09.400Z
+    updated_at: 2026-12-21T16:15:09.400Z
+    version: 1
 testing.testcoveragetarget.filter-dropdown:
   id: 5da27ce2-56c4-40ee-9c66-8da174d68e1a
   path: testing.testcoveragetarget.filter-dropdown
@@ -705,6 +724,25 @@ testing.testcoveragetarget.galaxy-layout-collapse-and-expand:
   metadata:
     created_at: 2026-11-23T16:46:06.884Z
     updated_at: 2026-11-23T16:46:06.884Z
+    version: 1
+testing.testcoveragetarget.galaxy-layout-session:
+  id: bc67a9c5-0d68-450f-a335-9ba3414f8303
+  path: testing.testcoveragetarget.galaxy-layout-session
+  spec_node_id: testing.testcoveragetarget
+  type: testcoveragetarget
+  layer_id: testing
+  name: Galaxy Layout Session
+  description: Vitest unit test src/utils/__tests__/galaxyLayoutSession.test.ts.
+  attributes:
+    targetType: application-component
+    priority: medium
+  source_reference:
+    provenance: manual
+    locations:
+      - file: src/utils/__tests__/galaxyLayoutSession.test.ts
+  metadata:
+    created_at: 2026-12-21T16:37:17.300Z
+    updated_at: 2026-12-21T16:37:17.300Z
     version: 1
 testing.testcoveragetarget.galaxy-live-drag:
   id: e1406650-9195-4058-a7e2-907298a250b4
