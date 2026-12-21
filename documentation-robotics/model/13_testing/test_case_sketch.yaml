@@ -4584,41 +4584,41 @@ testing.testcasesketch.field-linking-s-picks-it-up:
     created_at: 2026-12-21T17:59:39.735Z
     updated_at: 2026-12-21T17:59:39.735Z
     version: 1
-testing.testcasesketch.field-linking-select-is-not-given-aria-invalid-or-aria-required-which-a-button-cannot-carry-690:
-  id: c7782230-92aa-4460-986e-61dec90c088b
-  path: testing.testcasesketch.field-linking-select-is-not-given-aria-invalid-or-aria-required-which-a-button-cannot-carry-690
+testing.testcasesketch.field-linking-select-is-given-aria-invalid-and-aria-required-which-its-combobox-trigger-can-carry-e6fd3efc:
+  id: 3e24f930-48d9-4648-ac1d-53ddb652b0ef
+  path: testing.testcasesketch.field-linking-select-is-given-aria-invalid-and-aria-required-which-its-combobox-trigger-can-carry-e6fd3efc
   spec_node_id: testing.testcasesketch
   type: testcasesketch
   layer_id: testing
-  name: Field linking > Select > is not given aria-invalid or aria-required, which a button cannot carry (#690)
+  name: Field linking > Select > is given aria-invalid and aria-required, which its combobox trigger can carry (#690)
   attributes:
     status: automated
   source_reference:
     provenance: manual
     locations:
       - file: src/components/__tests__/fieldLinking.test.tsx
-        symbol: Field linking > Select > is not given aria-invalid or aria-required, which a button cannot carry (#690)
+        symbol: Field linking > Select > is given aria-invalid and aria-required, which its combobox trigger can carry (#690)
   metadata:
     created_at: 2026-12-21T17:59:39.737Z
-    updated_at: 2026-12-21T17:59:39.737Z
+    updated_at: 2026-12-21T18:30:16.082Z
     version: 1
-testing.testcasesketch.field-linking-select-still-sets-them-itself-from-its-own-error-and-required-props:
-  id: 428d5ca8-bfbf-4173-b73c-84e73edf8795
-  path: testing.testcasesketch.field-linking-select-still-sets-them-itself-from-its-own-error-and-required-props
+testing.testcasesketch.field-linking-select-still-sets-them-itself-from-its-own-error-and-required-props-when-field-has-06f95f12:
+  id: 76652ae9-986b-424d-bd75-f2003e572a7d
+  path: testing.testcasesketch.field-linking-select-still-sets-them-itself-from-its-own-error-and-required-props-when-field-has-06f95f12
   spec_node_id: testing.testcasesketch
   type: testcasesketch
   layer_id: testing
-  name: Field linking > Select > still sets them itself from its own `error` and `required` props
+  name: Field linking > Select > still sets them itself from its own `error` and `required` props when Field has neither
   attributes:
     status: automated
   source_reference:
     provenance: manual
     locations:
       - file: src/components/__tests__/fieldLinking.test.tsx
-        symbol: Field linking > Select > still sets them itself from its own `error` and `required` props
+        symbol: Field linking > Select > still sets them itself from its own `error` and `required` props when Field has neither
   metadata:
     created_at: 2026-12-21T17:59:39.737Z
-    updated_at: 2026-12-21T17:59:39.737Z
+    updated_at: 2026-12-21T18:30:16.151Z
     version: 1
 testing.testcasesketch.field-linking-select-takes-the-id-and-the-description-on-its-trigger-and-the-label-points-at-it:
   id: e06fd8d2-1950-4196-bfca-b9e08473a9e5
@@ -29774,23 +29774,23 @@ testing.testcasesketch.loading-states-and-field-linking-button-loading-turns-loa
     created_at: 2026-12-21T17:59:39.738Z
     updated_at: 2026-12-21T17:59:39.738Z
     version: 1
-testing.testcasesketch.loading-states-and-field-linking-field-linking-a-select-trigger-is-labelled-and-described-and-field-62ede048:
-  id: 8e5ddbee-3376-4c27-83e0-a61f9335d0a7
-  path: testing.testcasesketch.loading-states-and-field-linking-field-linking-a-select-trigger-is-labelled-and-described-and-field-62ede048
+testing.testcasesketch.loading-states-and-field-linking-field-linking-a-select-trigger-is-labelled-described-and-invalid:
+  id: a8dfa62e-e753-4880-bd4b-d27f7aceceec
+  path: testing.testcasesketch.loading-states-and-field-linking-field-linking-a-select-trigger-is-labelled-described-and-invalid
   spec_node_id: testing.testcasesketch
   type: testcasesketch
   layer_id: testing
-  name: loading states and field linking > Field linking > a Select trigger is labelled and described, and Field adds no aria-invalid to it
+  name: loading states and field linking > Field linking > a Select trigger is labelled, described and invalid
   attributes:
     status: automated
   source_reference:
     provenance: manual
     locations:
       - file: tests/loading-and-field-linking.spec.ts
-        symbol: loading states and field linking > Field linking > a Select trigger is labelled and described, and Field adds no aria-invalid to it
+        symbol: loading states and field linking > Field linking > a Select trigger is labelled, described and invalid
   metadata:
     created_at: 2026-12-21T17:59:39.738Z
-    updated_at: 2026-12-21T17:59:39.738Z
+    updated_at: 2026-12-21T18:30:16.342Z
     version: 1
 testing.testcasesketch.loading-states-and-field-linking-field-linking-clicking-the-label-focuses-the-control:
   id: a29e8835-8b99-4192-85f2-285a2b87ac3c

@@ -1,0 +1,10 @@
+id: changeset-1797877796244-v7ze7vv2p
+name: field-select-combobox-690
+description: "Field no longer special-cases Select: with the Select trigger a combobox (#690, merged in #700), Field passes it aria-invalid and aria-required like any control, and Field.tsx no longer imports Select. Drops the Field uses Select relationship and the Select clause in Field's description."
+created: 2026-12-21T18:29:56.260Z
+modified: 2026-12-21T18:44:35.686Z
+status: committed
+baseSnapshot: v2:sha256:2523f17395f611fbedef85bfbf84b888ddbeeecf5911f0171f421fbc5ce5c548
+origin:
+  kind: plan
+purpose: plan

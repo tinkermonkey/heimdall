@@ -727,7 +727,7 @@ ux.librarycomponent.field:
   type: librarycomponent
   layer_id: ux
   name: Field
-  description: "Layout wrapper that adds a label, required marker, inline hint and error message around any input, and links them to it: it generates the control's `id` and passes `id`, `aria-describedby` (hint and error), `aria-invalid` and `aria-required` to its single child element (`htmlFor` and `errorId` stay as overrides). The hint sits beside the label, outside it, so it is not part of the control's name; the error is a polite live region. A Select child gets `id` and `aria-describedby` only, until its trigger role allows `aria-invalid` and `aria-required` (#690)."
+  description: "Layout wrapper that adds a label, required marker, inline hint and error message around any input, and links them to it: it generates the control's `id` and passes `id`, `aria-describedby` (hint and error), `aria-invalid` and `aria-required` to its single child element (`htmlFor` and `errorId` stay as overrides). The hint sits beside the label, outside it, so it is not part of the control's name; the error is a polite live region. A Select child takes them like any control, its trigger being a combobox (#690)."
   attributes:
     type: form
     category: heimdall-inputs
@@ -739,8 +739,8 @@ ux.librarycomponent.field:
         symbol: Field
   metadata:
     created_at: 2026-11-23T16:44:48.923Z
-    updated_at: 2026-12-21T18:14:02.292Z
-    version: 2
+    updated_at: 2026-12-21T18:44:33.696Z
+    version: 3
 ux.librarycomponent.filter-bar:
   id: bba00bc3-f6c4-436e-b652-d2fb6a7b709c
   path: ux.librarycomponent.filter-bar

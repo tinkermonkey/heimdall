@@ -6340,25 +6340,25 @@
   layer: testing
   targetLayer: ux
   category: structural
-- source: testing.testcasesketch.field-linking-select-is-not-given-aria-invalid-or-aria-required-which-a-button-cannot-carry-690
+- source: testing.testcasesketch.field-linking-select-is-given-aria-invalid-and-aria-required-which-its-combobox-trigger-can-carry-e6fd3efc
   target: ux.librarycomponent.field
   predicate: tests
   layer: testing
   targetLayer: ux
   category: structural
-- source: testing.testcasesketch.field-linking-select-is-not-given-aria-invalid-or-aria-required-which-a-button-cannot-carry-690
+- source: testing.testcasesketch.field-linking-select-is-given-aria-invalid-and-aria-required-which-its-combobox-trigger-can-carry-e6fd3efc
   target: ux.librarycomponent.select
   predicate: tests
   layer: testing
   targetLayer: ux
   category: structural
-- source: testing.testcasesketch.field-linking-select-still-sets-them-itself-from-its-own-error-and-required-props
+- source: testing.testcasesketch.field-linking-select-still-sets-them-itself-from-its-own-error-and-required-props-when-field-has-06f95f12
   target: ux.librarycomponent.field
   predicate: tests
   layer: testing
   targetLayer: ux
   category: structural
-- source: testing.testcasesketch.field-linking-select-still-sets-them-itself-from-its-own-error-and-required-props
+- source: testing.testcasesketch.field-linking-select-still-sets-them-itself-from-its-own-error-and-required-props-when-field-has-06f95f12
   target: ux.librarycomponent.select
   predicate: tests
   layer: testing
@@ -10659,7 +10659,7 @@
   layer: testing
   targetLayer: ux
   category: structural
-- source: testing.testcasesketch.loading-states-and-field-linking-field-linking-a-select-trigger-is-labelled-and-described-and-field-62ede048
+- source: testing.testcasesketch.loading-states-and-field-linking-field-linking-a-select-trigger-is-labelled-described-and-invalid
   target: ux.librarycomponent.field
   predicate: tests
   layer: testing
@@ -22720,12 +22720,12 @@
   layer: testing
   category: structural
 - source: testing.testcoveragetarget.loading-states-and-field-linking
-  target: testing.testcasesketch.field-linking-select-is-not-given-aria-invalid-or-aria-required-which-a-button-cannot-carry-690
+  target: testing.testcasesketch.field-linking-select-is-given-aria-invalid-and-aria-required-which-its-combobox-trigger-can-carry-e6fd3efc
   predicate: composes
   layer: testing
   category: structural
 - source: testing.testcoveragetarget.loading-states-and-field-linking
-  target: testing.testcasesketch.field-linking-select-still-sets-them-itself-from-its-own-error-and-required-props
+  target: testing.testcasesketch.field-linking-select-still-sets-them-itself-from-its-own-error-and-required-props-when-field-has-06f95f12
   predicate: composes
   layer: testing
   category: structural
@@ -22775,7 +22775,7 @@
   layer: testing
   category: structural
 - source: testing.testcoveragetarget.loading-states-and-field-linking
-  target: testing.testcasesketch.loading-states-and-field-linking-field-linking-a-select-trigger-is-labelled-and-described-and-field-62ede048
+  target: testing.testcasesketch.loading-states-and-field-linking-field-linking-a-select-trigger-is-labelled-described-and-invalid
   predicate: composes
   layer: testing
   category: structural
@@ -27069,11 +27069,6 @@
   predicate: satisfies
   layer: ux
   targetLayer: motivation
-  category: structural
-- source: ux.librarycomponent.field
-  target: ux.librarycomponent.select
-  predicate: uses
-  layer: ux
   category: structural
 - source: ux.librarycomponent.filter-bar
   target: ux.librarycomponent.chip
