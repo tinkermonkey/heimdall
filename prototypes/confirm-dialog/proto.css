@@ -1,0 +1,6 @@
+.proto-typed { display: flex; flex-direction: column; gap: 6px; margin: 0 0 20px; }
+.proto-typed__label { font-size: 13px; color: rgb(var(--canvas-fg-2)); }
+.proto-typed__label code { font-family: var(--font-mono); color: rgb(var(--canvas-fg-1)); }
+.proto-locked .modal__close { opacity: 0.35; pointer-events: none; }
+.proto-spin { display: inline-flex; margin-right: 6px; animation: proto-spin 0.9s linear infinite; }
+@keyframes proto-spin { to { transform: rotate(360deg); } }
