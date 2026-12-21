@@ -480,6 +480,26 @@ data-model.schemadefinition.galaxy-layout-options:
     created_at: 2026-09-18T14:34:07.744Z
     updated_at: 2026-09-18T14:34:07.744Z
     version: 1
+data-model.schemadefinition.galaxy-layout-session:
+  id: 533df1ac-106d-49b3-93f1-e3fbccce0117
+  path: data-model.schemadefinition.galaxy-layout-session
+  spec_node_id: data-model.schemadefinition
+  type: schemadefinition
+  layer_id: data-model
+  name: GalaxyLayoutSession
+  description: "The layout state of one galaxy canvas: the pin-free base construction, the pinned target with its unfinished overlap separation, and what the last call spent on separation (and whether it left some pending). A GraphCanvas owns one; galaxyLayout, galaxySimulationStep and useGalaxySimulation take it as an optional last argument, and without one use a shared default session, so canvases that pass none still share state as before."
+  attributes:
+    title: GalaxyLayoutSession
+    type: object
+  source_reference:
+    provenance: manual
+    locations:
+      - file: src/utils/galaxyLayout.ts
+        symbol: GalaxyLayoutSession
+  metadata:
+    created_at: 2026-12-21T15:53:45.947Z
+    updated_at: 2026-12-21T15:53:45.947Z
+    version: 1
 data-model.schemadefinition.graph-edge-data-shape:
   id: d5069e0e-9f76-4b87-a97a-9852d788a6fd
   path: data-model.schemadefinition.graph-edge-data-shape
