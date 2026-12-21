@@ -5,6 +5,7 @@ import { louvainCluster, type ClusterTreeNode } from '../graphClustering'
 import { linkPredicateLabel } from './labels'
 import { orderAcrossLayers } from './layout'
 import type { IndexedLink, IndexedNode, LayeredIndex } from './types'
+import { compareText } from '../layoutInput'
 
 /**
  * Row and column order for `order="cluster"`: within each layer, Louvain communities over that
@@ -15,7 +16,7 @@ import type { IndexedLink, IndexedNode, LayeredIndex } from './types'
  */
 export function clusterOrder(index: LayeredIndex): string[] {
   const byDegree = (a: IndexedNode, b: IndexedNode) =>
-    b.degree - a.degree || a.label.localeCompare(b.label) || (a.id < b.id ? -1 : a.id > b.id ? 1 : 0)
+    b.degree - a.degree || compareText(a.label, b.label) || (a.id < b.id ? -1 : a.id > b.id ? 1 : 0)
   const base = orderAcrossLayers(index, null, byDegree)
   const pos = new Map(base.map((id, i) => [id, i]))
   const layerOf = (id: string) => index.nodeById.get(id)!.layerId

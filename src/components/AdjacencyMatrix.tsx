@@ -25,6 +25,7 @@ import {
 import type { LinkEmphasis } from '../utils/layered/emphasis'
 import type { BuildLayeredIndexOptions, IndexedLink, IndexedNode, LayeredIndex } from '../utils/layered/types'
 import './AdjacencyMatrix.css'
+import { compareText } from '../utils/layoutInput'
 
 export interface AdjacencyMatrixProps extends Omit<React.HTMLAttributes<HTMLDivElement>, 'onSelect'> {
   /** State from `useLayeredGraph`. Unset: the enclosing `LayeredGraphContext`, else the matrix builds its own from `nodes`, `edges` and `layering`. */
@@ -226,7 +227,7 @@ export const AdjacencyMatrix = React.forwardRef<HTMLDivElement, AdjacencyMatrixP
         if (!cell.code) continue
         for (const l of cell.links) for (const p of l.predicates) if (!seen.has(p)) seen.set(p, index.predicateCodes.get(p) ?? '')
       }
-      return [...seen].sort((a, b) => a[0].localeCompare(b[0]))
+      return [...seen].sort((a, b) => compareText(a[0], b[0]))
     }, [cells, index])
 
     const nodeLabelClass = (node: IndexedNode) => {

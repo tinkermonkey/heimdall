@@ -11,6 +11,7 @@ import type { Point } from './graph'
 import { cubicCurve, placeEdgeLabels, quadCurve, type EdgeCurve, type LabelBox, type PlacedEdgeLabel } from './layered/edgeLabels'
 import { orderWithinLayers, type LayerLayoutResult, type NodeOrder } from './layered/layout'
 import type { LayeredIndex } from './layered/types'
+import { compareText } from './layoutInput'
 
 export type LaneOrientation = 'horizontal' | 'vertical'
 
@@ -133,7 +134,7 @@ export function layoutLanes(index: LayeredIndex, layout: LayerLayoutResult | nul
   const orientation = input.orientation ?? 'horizontal'
   // Default order: along the lane's own axis of the coupled solve (x for rows, y for columns),
   // so nodes linked across layers sit at similar positions; `degree` without a layout.
-  const coupledY: NodeOrder = (a, b) => (layout?.coupled.get(a.id)?.y ?? 0) - (layout?.coupled.get(b.id)?.y ?? 0) || a.label.localeCompare(b.label)
+  const coupledY: NodeOrder = (a, b) => (layout?.coupled.get(a.id)?.y ?? 0) - (layout?.coupled.get(b.id)?.y ?? 0) || compareText(a.label, b.label)
   const order = input.order ?? (layout ? (orientation === 'vertical' ? coupledY : 'coupled-x') : 'degree')
   const hidden = new Set(input.hiddenLayers ?? [])
   const perLayer = orderWithinLayers(index, layout, order)

@@ -1443,6 +1443,8 @@ Nodes are `LayoutNode`: `{ id, x, y, width, height, pinned? }`. `width`/`height`
 
 `HierarchyEdge` and `GalaxyLayoutEdge` are `{ source, target, structural: boolean }` (source = parent). `dims` is a `Map<id, { width, height }>`. `GalaxyLayoutNode` is `{ id, width, height, x?, y?, pinned?, weight?, radius? }`, where `radius` is the true radius of a round body; a `LayoutNode` also fits.
 
+Every engine cleans its input the same way first (`cleanLayoutGraph`, `src/utils/layoutInput.ts`): a duplicate node id keeps its first copy, self-loops and edges with an unknown end are dropped (a routing engine returns `[]` for them), a repeated `source -> target` edge is merged into the first (a reverse edge is kept; `orthogonalLayout` and `compoundLayout` keep parallel edges and route each), and a node whose `x` or `y` is not finite is unplaced, never pinned. So pass `NaN` (or leave `x`/`y` out for galaxy) for a node the engine should place. Each engine returns a finite position for every node id and the same result for the same input.
+
 Options:
 
 - **`OrganicLayoutOptions`**: `preferredEdgeLength` (160), `minimumNodeDistance` (24), `compactness` 0-1 (0.5), `componentSpacing` (40), `maxIterations` (300), `tolerance` (1e-4), `scope` (`'auto' | 'all' | 'affected'`), `affectedIds`. An edge `label` is the label box `{ width, height, offset? }`, reserved between its endpoints. Re-running on its own output is a no-op; after changing the graph, name the nodes to re-settle in `affectedIds` or pass `scope: 'all'`.

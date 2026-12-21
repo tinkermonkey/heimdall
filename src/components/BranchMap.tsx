@@ -24,6 +24,7 @@ import type { Point } from '../utils/graph'
 import { GraphToolbar, type GraphToolbarPosition } from './GraphToolbar'
 import { CenteredBranchMap, type BranchMapCenteredProps } from './BranchMapCentered'
 import './BranchMap.css'
+import { compareText } from '../utils/layoutInput'
 
 /** Something drawn on the map, as passed to `onSelect`, `onHoverChange` and `renderTooltip`. */
 export type BranchMapItem =
@@ -445,7 +446,7 @@ const ColumnsBranchMap = React.forwardRef<HTMLDivElement, BranchMapProps>(
           const r = l.run
           out.push({ id: l.id, x: r ? r.x : (l.points[0]?.x ?? g.trunkX), y: r ? r.y1 : l.y1 })
         }
-        return out.sort((a, b) => a.y - b.y || a.x - b.x || a.id.localeCompare(b.id))
+        return out.sort((a, b) => a.y - b.y || a.x - b.x || compareText(a.id, b.id))
       })
       const where = new Map<string, [number, number]>()
       cols.forEach((col, gi) => col.forEach((n, i) => where.set(n.id, [gi, i])))
