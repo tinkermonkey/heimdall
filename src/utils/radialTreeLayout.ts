@@ -132,13 +132,21 @@ export function radialTreeLayout(
 
   const layoutTrunk = (rootId: string): TrunkLayout => {
     interface Datum { id: string; children?: Datum[] }
+    // Pre-order walk on an explicit stack, not recursion: a chain of a few thousand nodes
+    // overflowed the call stack (#569). A node's children are filtered against `seen` when the node
+    // is expanded, and each child is expanded in order after the previous one's whole subtree.
     const seen = new Set<string>()
-    const build = (id: string): Datum => {
-      seen.add(id)
-      const children = (forest.childrenOf.get(id) ?? []).filter(c => !seen.has(c))
-      return { id, children: children.length > 0 ? children.map(build) : undefined }
+    const top: Datum = { id: rootId }
+    const pending: Datum[] = [top]
+    while (pending.length > 0) {
+      const datum = pending.pop()!
+      seen.add(datum.id)
+      const children = (forest.childrenOf.get(datum.id) ?? []).filter(c => !seen.has(c))
+      if (children.length === 0) continue
+      datum.children = children.map(id => ({ id }))
+      for (let i = datum.children.length - 1; i >= 0; i--) pending.push(datum.children[i])
     }
-    const root = hierarchy(build(rootId))
+    const root = hierarchy(top)
 
     // Angles from d3.tree() on a unit radius. Separation is proportional to the space two
     // neighbors need, divided by depth since deeper rings have more circumference per radian.
@@ -159,7 +167,11 @@ export function radialTreeLayout(
     })
 
     const ringRadii: number[] = [0]
-    const maxHalfDiag = (depth: number) => Math.max(...byDepth[depth].map(n => halfDiagonal(n.id)))
+    const maxHalfDiag = (depth: number) => {
+      let max = -Infinity
+      for (const n of byDepth[depth]) max = Math.max(max, halfDiagonal(n.id))
+      return max
+    }
     for (let depth = 1; depth < byDepth.length; depth++) {
       let r = ringRadii[depth - 1] + maxHalfDiag(depth - 1) + maxHalfDiag(depth) + ringSpacing
       const ring = [...byDepth[depth]].sort((p, q) => p.angle - q.angle)

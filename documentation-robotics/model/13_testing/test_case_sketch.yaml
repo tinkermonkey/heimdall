@@ -1,3 +1,129 @@
+testing.testcasesketch.a-i-node-chain-breaks-a-structural-cycle-as-long-as-the-chain:
+  id: 6d7a57ec-a3d4-4b83-90de-58cc6e4fb97b
+  path: testing.testcasesketch.a-i-node-chain-breaks-a-structural-cycle-as-long-as-the-chain
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: a %i-node chain > breaks a structural cycle as long as the chain
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: src/utils/deepTrees.test.ts
+        symbol: a %i-node chain > breaks a structural cycle as long as the chain
+  metadata:
+    created_at: 2026-12-21T15:52:24.112Z
+    updated_at: 2026-12-21T15:52:24.112Z
+    version: 1
+testing.testcasesketch.a-i-node-chain-builds-the-structural-forest-and-its-descendant-closure:
+  id: 39c39fa9-8bb3-4afb-b220-26c4b0a3e604
+  path: testing.testcasesketch.a-i-node-chain-builds-the-structural-forest-and-its-descendant-closure
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: a %i-node chain > builds the structural forest and its descendant closure
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: src/utils/deepTrees.test.ts
+        symbol: a %i-node chain > builds the structural forest and its descendant closure
+  metadata:
+    created_at: 2026-12-21T15:52:24.112Z
+    updated_at: 2026-12-21T15:52:24.112Z
+    version: 1
+testing.testcasesketch.a-i-node-chain-lays-out-a-chain-of-nested-groups-in-compound:
+  id: 559a85d3-db11-4194-995d-3de4e311ce54
+  path: testing.testcasesketch.a-i-node-chain-lays-out-a-chain-of-nested-groups-in-compound
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: a %i-node chain > lays out a chain of nested groups in compound
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: src/utils/deepTrees.test.ts
+        symbol: a %i-node chain > lays out a chain of nested groups in compound
+  metadata:
+    created_at: 2026-12-21T15:52:24.113Z
+    updated_at: 2026-12-21T15:52:24.113Z
+    version: 1
+testing.testcasesketch.a-i-node-chain-lays-out-in-compound-with-finite-positions-and-a-route-per-edge:
+  id: 98a8f9c5-81b3-4144-b8cf-5e153e59c8c8
+  path: testing.testcasesketch.a-i-node-chain-lays-out-in-compound-with-finite-positions-and-a-route-per-edge
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: a %i-node chain > lays out in compound with finite positions and a route per edge
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: src/utils/deepTrees.test.ts
+        symbol: a %i-node chain > lays out in compound with finite positions and a route per edge
+  metadata:
+    created_at: 2026-12-21T15:52:24.113Z
+    updated_at: 2026-12-21T15:52:24.113Z
+    version: 1
+testing.testcasesketch.a-i-node-chain-lays-out-in-galaxy-with-finite-positions:
+  id: e508baae-949d-47c6-8009-f64bb4146d9b
+  path: testing.testcasesketch.a-i-node-chain-lays-out-in-galaxy-with-finite-positions
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: a %i-node chain > lays out in galaxy with finite positions
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: src/utils/deepTrees.test.ts
+        symbol: a %i-node chain > lays out in galaxy with finite positions
+  metadata:
+    created_at: 2026-12-21T15:52:24.113Z
+    updated_at: 2026-12-21T15:52:24.113Z
+    version: 1
+testing.testcasesketch.a-i-node-chain-lays-out-in-radial-tree-with-finite-positions:
+  id: 3049696b-7c96-488b-a07b-2271677b6f98
+  path: testing.testcasesketch.a-i-node-chain-lays-out-in-radial-tree-with-finite-positions
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: a %i-node chain > lays out in radial-tree with finite positions
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: src/utils/deepTrees.test.ts
+        symbol: a %i-node chain > lays out in radial-tree with finite positions
+  metadata:
+    created_at: 2026-12-21T15:52:24.113Z
+    updated_at: 2026-12-21T15:52:24.113Z
+    version: 1
+testing.testcasesketch.a-node-with-very-many-children-builds-the-forest-and-its-descendant-closure-no-spread-of-the-child-9ae08a1f:
+  id: f0dc85f8-3abf-4e5a-b05e-fc03d4361f14
+  path: testing.testcasesketch.a-node-with-very-many-children-builds-the-forest-and-its-descendant-closure-no-spread-of-the-child-9ae08a1f
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: a node with very many children > builds the forest and its descendant closure (no spread of the child list into push)
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: src/utils/deepTrees.test.ts
+        symbol: a node with very many children > builds the forest and its descendant closure (no spread of the child list into push)
+  metadata:
+    created_at: 2026-12-21T15:52:24.113Z
+    updated_at: 2026-12-21T15:52:24.113Z
+    version: 1
 testing.testcasesketch.adjacency-matrix-aggregatelayer-a-cross-layer-cell-toggles-the-layer-pair-filter-a-diagonal-cell-or-56bd1c22:
   id: 36a53389-609e-4095-ac9e-65325f9d55c8
   path: testing.testcasesketch.adjacency-matrix-aggregatelayer-a-cross-layer-cell-toggles-the-layer-pair-filter-a-diagonal-cell-or-56bd1c22
@@ -2220,6 +2346,24 @@ testing.testcasesketch.color-literal-check-rejects-a-component-literal:
   metadata:
     created_at: 2026-11-24T21:49:32.045Z
     updated_at: 2026-11-24T21:49:32.045Z
+    version: 1
+testing.testcasesketch.compound-with-very-many-layers-or-very-wide-layers-lays-out-one-wide-layer-no-spread-into-math-max:
+  id: a199f6a5-0cbf-4447-9fc8-f203cb2974b6
+  path: testing.testcasesketch.compound-with-very-many-layers-or-very-wide-layers-lays-out-one-wide-layer-no-spread-into-math-max
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: compound with very many layers or very wide layers > lays out one wide layer (no spread into Math.max)
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: src/utils/deepTrees.test.ts
+        symbol: compound with very many layers or very wide layers > lays out one wide layer (no spread into Math.max)
+  metadata:
+    created_at: 2026-12-21T15:52:24.113Z
+    updated_at: 2026-12-21T15:52:24.113Z
     version: 1
 testing.testcasesketch.compute-dropdown-position-anchors-a-top-panel-that-is-shorter-than-its-content-to-the-available-de6cb29b:
   id: 9007a2c9-00d4-40a3-a11e-4a9fb238b1df
@@ -30688,6 +30832,78 @@ testing.testcasesketch.otlp-and-x-ray-normalize-to-the-same-shape-both-yield-spa
   metadata:
     created_at: 2026-11-24T19:01:20.585Z
     updated_at: 2026-11-24T19:01:20.585Z
+    version: 1
+testing.testcasesketch.output-on-existing-small-inputs-is-unchanged-build-structural-forest-structural-descendants-and-68bb2656:
+  id: 13b8e39a-d55f-4cf2-b7e3-4fc023f0fc45
+  path: testing.testcasesketch.output-on-existing-small-inputs-is-unchanged-build-structural-forest-structural-descendants-and-68bb2656
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: output on existing small inputs is unchanged > buildStructuralForest, structuralDescendants and galaxyGroupMap
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: src/utils/deepTrees.test.ts
+        symbol: output on existing small inputs is unchanged > buildStructuralForest, structuralDescendants and galaxyGroupMap
+  metadata:
+    created_at: 2026-12-21T15:52:24.113Z
+    updated_at: 2026-12-21T15:52:24.113Z
+    version: 1
+testing.testcasesketch.output-on-existing-small-inputs-is-unchanged-compound-layout-groups-a-cycle-a-wrapped-layer-routes:
+  id: abed2e73-00f3-4189-a361-ea2a86d45362
+  path: testing.testcasesketch.output-on-existing-small-inputs-is-unchanged-compound-layout-groups-a-cycle-a-wrapped-layer-routes
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: output on existing small inputs is unchanged > compoundLayout (groups, a cycle, a wrapped layer, routes)
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: src/utils/deepTrees.test.ts
+        symbol: output on existing small inputs is unchanged > compoundLayout (groups, a cycle, a wrapped layer, routes)
+  metadata:
+    created_at: 2026-12-21T15:52:24.113Z
+    updated_at: 2026-12-21T15:52:24.113Z
+    version: 1
+testing.testcasesketch.output-on-existing-small-inputs-is-unchanged-galaxy-layout:
+  id: f7c775a6-52c8-47fb-9be4-6b25c39dda98
+  path: testing.testcasesketch.output-on-existing-small-inputs-is-unchanged-galaxy-layout
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: output on existing small inputs is unchanged > galaxyLayout
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: src/utils/deepTrees.test.ts
+        symbol: output on existing small inputs is unchanged > galaxyLayout
+  metadata:
+    created_at: 2026-12-21T15:52:24.113Z
+    updated_at: 2026-12-21T15:52:24.113Z
+    version: 1
+testing.testcasesketch.output-on-existing-small-inputs-is-unchanged-radial-tree-layout:
+  id: c5f6e094-68b7-4d84-a36f-6c3fb93fff42
+  path: testing.testcasesketch.output-on-existing-small-inputs-is-unchanged-radial-tree-layout
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: output on existing small inputs is unchanged > radialTreeLayout
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: src/utils/deepTrees.test.ts
+        symbol: output on existing small inputs is unchanged > radialTreeLayout
+  metadata:
+    created_at: 2026-12-21T15:52:24.113Z
+    updated_at: 2026-12-21T15:52:24.113Z
     version: 1
 testing.testcasesketch.page-map-fixtures-meet-the-survey-bars:
   id: e0f596d0-2841-4ece-89e3-9f1fd68e47a7
