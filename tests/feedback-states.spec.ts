@@ -12,11 +12,8 @@ test.describe('Feedback states: Checkbox, Toast action, indeterminate ProgressBa
     await assertFontsLoaded(page)
   })
 
-  // A frozen page shows the sliding fill part-way along the track, not off its left end.
-  const freeze = async (page: Page) => {
-    await freezeAnimations(page)
-    await page.addStyleTag({ content: '.progress-bar--indeterminate .progress-bar__fill { animation-delay: -0.7s !important; }' })
-  }
+  // The screenshot shows the sliding fill at rest, at the start of the track.
+  const freeze = (page: Page) => freezeAnimations(page)
 
   const bothCanvases = async (page: Page, selector: string, name: string) => {
     const target = page.locator(selector)

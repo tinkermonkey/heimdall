@@ -748,5 +748,6 @@ import { EmptyState } from '@tinkermonkey/heimdall-ui'
 
 - It fills the width of its container and centres in it; give a full-page one a parent with a height.
 - Write the title as a statement, not a greeting: "No individuals match these filters." Terse, no exclamation marks.
-- It has `role="status"`, so a screen reader announces it when it replaces loaded content. Pass `role` to change that.
+- It has `role="status"`, which a screen reader may announce when it appears; support for announcing a live region that is inserted already holding its text varies. If the announcement matters, keep a persistent `role="status"` container around the slot and render the `EmptyState` inside it. Pass `role` to change the default.
+
 - `icon` is `aria-hidden`; the title carries the meaning. The title is a `<div>`, not a heading, so it adds nothing to the page outline.

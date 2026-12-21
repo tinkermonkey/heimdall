@@ -67,9 +67,10 @@
   margin-top: 6px;
 }
 
-/* An action that is a link takes the link colour whatever reset the app loads (amber-700 on the light
-   canvas, amber-400 on the dark one, as base links do). */
-.empty-state__action a {
+/* A plain link as the action takes the link colour whatever reset the app loads (amber-700 on the light
+   canvas, amber-400 on the dark one, as base links do). A link with its own class (a router Link, a
+   button-styled anchor) keeps its own styling. */
+.empty-state__action a:not([class]) {
   color: rgb(var(--accent-primary-deep));
   font-size: 13px;
   font-weight: var(--font-weight-medium);
@@ -77,19 +78,19 @@
   border-radius: 2px;
 }
 
-.empty-state__action a:hover {
+.empty-state__action a:not([class]):hover {
   color: rgb(var(--accent-primary-hover));
 }
 
-.empty-state__action a:focus-visible {
+.empty-state__action a:not([class]):focus-visible {
   outline: none;
   box-shadow: var(--focus-ring);
 }
 
-body.dark-canvas .empty-state__action a {
+body.dark-canvas .empty-state__action a:not([class]) {
   color: rgb(var(--accent-primary));
 }
 
-body.dark-canvas .empty-state__action a:hover {
+body.dark-canvas .empty-state__action a:not([class]):hover {
   color: rgb(var(--accent-primary-hover));
 }

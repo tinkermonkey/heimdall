@@ -17,8 +17,9 @@ export interface EmptyStateProps extends Omit<React.HTMLAttributes<HTMLDivElemen
 
 /**
  * The empty slot of a list, table, panel or page: an optional icon, a title, a line of text and one
- * action, centred in the box that holds it. `role="status"` by default, so a screen reader hears it
- * when it replaces loaded content; pass `role` to change that.
+ * action, centred in the box that holds it. `role="status"` by default, which a screen reader may
+ * announce when it appears; pass `role` to change that, or keep a persistent live region around the
+ * slot when the announcement matters.
  */
 export const EmptyState = React.forwardRef<HTMLDivElement, EmptyStateProps>(
   ({ icon, title, description, action, compact = false, className = '', ...props }, ref) => {

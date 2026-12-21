@@ -12,12 +12,13 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 - **`Toast` takes an `action`, and pauses on hover and focus (#637).** `action={{ label, onClick }}` draws one text button under the message; `onClick` does not dismiss the toast, the caller closes it. The auto-dismiss timer now pauses while the pointer is over the toast or focus is inside it, and resumes with the time that was left; `pauseOnInteraction={false}` keeps the old behaviour. `ToastAction` is exported.
 
-- **`ProgressBar` has an `indeterminate` state (#659).** For work of unknown length: the fill slides, there is no `aria-valuenow`, `aria-valuemin` or `aria-valuemax`, and `aria-busy` is set. Every colour works. Under `prefers-reduced-motion` the fill stops and shows as a still, dimmed bar across the track. `ProgressBarProps` is now a union: `percent` is required unless `indeterminate` is set, and is not allowed with it.
+- **`ProgressBar` has an `indeterminate` state (#659).** For work of unknown length: the fill slides, there is no `aria-valuenow`, `aria-valuemin` or `aria-valuemax`, and `aria-busy` is set. Every colour works. Under `prefers-reduced-motion` the fill stops and shows as a still, dimmed bar across the track.
 
 - **`EmptyState` (#674).** The empty slot of a list, table, panel or page: an optional `icon` (an icon name or an element), `title`, `description` (nodes allowed) and `action` (a `Button` or an `<a href>`), centred in its box, with `compact` for a table cell or a panel and `role="status"` by default. Fits `Table`'s `emptyState`. Exported with `EmptyStateProps`.
 
 ### Changed
 
+- **`ProgressBarProps` is now a union (#659).** `percent` is required unless `indeterminate` is set, and is not allowed with it. A type that `extends` `ProgressBarProps` as an interface no longer compiles (use an intersection type), `Omit<ProgressBarProps, …>` no longer keeps the pairing, and `percent` with a non-literal `indeterminate: boolean` matches neither branch (spread `{ percent }` or `{ indeterminate: true }` by case). Existing `<ProgressBar percent={…} />` calls are unchanged.
 - **`ShellLayout` draws no app title rail without a sidebar, and keeps the app's mark in the topbar (#609).** The title is the sidebar's header, so with no sidebar (left out, `false` or `{ hide: true }`) a given `appTitle` is no longer drawn on its own at the left of the main row: the topbar and canvas start at the left edge, and the app's mark (the amber mark, or `appTitle.mark`) leads the topbar, named for the app. The name and version are not drawn; with no topbar nothing is. An app with a sidebar is unchanged.
 
 ### Fixed

@@ -22,7 +22,7 @@ export type ProgressBarProps = ProgressBarBaseProps &
       }
     | {
         /**
-         * For work of unknown length: the fill slides (still under `prefers-reduced-motion`), and the bar
+         * For work of unknown length: the fill slides (and stops, shown still and dimmed, under `prefers-reduced-motion`), and the bar
          * has no `aria-valuenow`, `aria-valuemin` or `aria-valuemax` (ARIA asks for none when the value is
          * unknown) but `aria-busy`. Name it with `label`.
          */

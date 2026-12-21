@@ -17,3 +17,8 @@
   cursor: not-allowed;
   color: rgb(var(--canvas-fg-3));
 }
+
+/* Hovering the label text lights the box the way hovering the box does. */
+.checkbox:hover .tri-state:not(:disabled) {
+  border-color: rgb(var(--accent-primary));
+}

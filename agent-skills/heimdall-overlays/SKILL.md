@@ -211,7 +211,7 @@ import { Toast } from '@tinkermonkey/heimdall-ui'
 - Variant icons: success `check`, error `x`, warning `alert`, info `info`. Colors: emerald, rose, amber, cyan.
 - `error` and `warning` render `role="alert"` with `aria-live="assertive"`; the others `role="status"` with `aria-live="polite"`.
 - The timer reads the latest `onClose`, so an inline arrow does not restart it. It restarts when `isOpen` or `duration` changes.
-- Hover or focus pauses the timer (`pauseOnInteraction`); moving the pointer out, or focus out of the toast, resumes it with the time that was left, not a full `duration`. Pass `pauseOnInteraction={false}` for the old behaviour.
+- Hover or focus pauses the timer (`pauseOnInteraction`); moving the pointer out, or focus out of the toast, resumes it with the time that was left, not a full `duration`. Pass `pauseOnInteraction={false}` for the old behaviour. A pointer click on the action also leaves focus inside the toast, so it stays paused until focus moves; a toast with an action is best given a longer `duration` or `duration={0}` with the caller closing it, since a keyboard user may not reach the action in 4 seconds.
 - `duration={0}` keeps the toast open until the dismiss button is clicked. The dismiss button always renders.
 - There is no queue. Manage which toasts are open in your own state.
 

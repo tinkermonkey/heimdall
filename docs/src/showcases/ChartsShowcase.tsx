@@ -1025,7 +1025,7 @@ export function ProgressBarShowcase() {
           ))}
         </div>
       </ShowcaseSection>
-      <ShowcaseSection label="Indeterminate" description="For work of unknown length. No aria-valuenow; aria-busy is set. Still under prefers-reduced-motion.">
+      <ShowcaseSection label="Indeterminate" description="For work of unknown length. No aria-valuenow; aria-busy is set. The fill stops sliding under prefers-reduced-motion.">
         <div style={{ display: 'flex', flexDirection: 'column', gap: 16, maxWidth: 360 }}>
           {(['cyan', 'emerald', 'amber', 'rose', 'violet', 'neutral'] as const).map((c) => (
             <ProgressBar key={c} indeterminate color={c} label={`${c} working`} />
