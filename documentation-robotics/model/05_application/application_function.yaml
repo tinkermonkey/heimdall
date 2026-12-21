@@ -503,6 +503,23 @@ application.applicationfunction.compound-layout-algorithm:
     created_at: 2026-12-04T17:44:22.686Z
     updated_at: 2026-12-21T15:53:08.976Z
     version: 2
+application.applicationfunction.controllable-open-state:
+  id: 8f13df48-f7aa-40e7-a6ef-6903f395d0e7
+  path: application.applicationfunction.controllable-open-state
+  spec_node_id: application.applicationfunction
+  type: applicationfunction
+  layer_id: application
+  name: Controllable Open State
+  description: "useControllableOpen({ open, defaultOpen, onOpenChange }): the open state of RowMenu, Select and FilterDropdown. A defined `open` controls it; otherwise the component holds it, starting at `defaultOpen`. Every request to open or close (trigger, Escape, outside click, item pick) calls `onOpenChange` once, and only when the state would change; controlled, the component stays as `open` says until the caller re-renders."
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: src/hooks/useControllableOpen.ts
+        symbol: useControllableOpen
+  metadata:
+    created_at: 2026-12-21T17:34:03.390Z
+    updated_at: 2026-12-21T17:34:03.390Z
+    version: 1
 application.applicationfunction.controlled-or-uncontrolled-state:
   id: cafc0238-f52c-4400-8a48-43cb66569985
   path: application.applicationfunction.controlled-or-uncontrolled-state
@@ -527,7 +544,7 @@ application.applicationfunction.dropdown-menu-keyboard-navigation:
   type: applicationfunction
   layer_id: application
   name: Dropdown Menu Keyboard Navigation
-  description: "useDropdownMenu(): open state, active item and keyboard navigation shared by Select, FilterDropdown, EntityPicker and RowMenu. A panel holding a [data-dropdown-search] input (FilterDropdown's searchable mode) keeps focus on that input when it opens; ArrowDown, ArrowUp and Tab move between the input and the items (ArrowDown from no focused item lands on the first, ArrowUp on the last), and Home and End are left to the input's caret. An item whose value is '' is a real item: it is listed, can be focused and is reached by the arrow keys, Home and End (nothing focused is null, not '')."
+  description: "useDropdownMenu(): active item and keyboard navigation shared by Select, FilterDropdown, EntityPicker and RowMenu, for an open state the caller owns (see Controllable Open State). A panel holding a [data-dropdown-search] input (FilterDropdown's searchable mode) keeps focus on that input when it opens; ArrowDown, ArrowUp and Tab move between the input and the items (ArrowDown from no focused item lands on the first, ArrowUp on the last), and Home and End are left to the input's caret. The position of an arrow key is the row that has focus, read from the key event, so it moves on from that row even before the open-time focus update has rendered (#692); with no row focused it falls back to the tracked item. An item whose value is '' is a real item: it is listed, can be focused and is reached by the arrow keys, Home and End (nothing focused is null, not '')."
   source_reference:
     provenance: extracted
     locations:
@@ -535,8 +552,8 @@ application.applicationfunction.dropdown-menu-keyboard-navigation:
         symbol: useDropdownMenu
   metadata:
     created_at: 2026-11-24T19:01:20.529Z
-    updated_at: 2026-12-21T16:40:39.651Z
-    version: 2
+    updated_at: 2026-12-21T18:13:04.262Z
+    version: 3
 application.applicationfunction.dropdown-placement:
   id: 719321be-bc59-4843-b4e0-a04bc17b9623
   path: application.applicationfunction.dropdown-placement

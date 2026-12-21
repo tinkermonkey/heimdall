@@ -419,6 +419,46 @@ testing.testcoveragetarget.compound-layout-browser:
     created_at: 2026-12-04T17:44:22.687Z
     updated_at: 2026-12-04T17:44:22.687Z
     version: 1
+testing.testcoveragetarget.controlled-open-states:
+  id: 4f0435c9-d2e9-4a4b-a0ee-42d8958fa9a5
+  path: testing.testcoveragetarget.controlled-open-states
+  spec_node_id: testing.testcoveragetarget
+  type: testcoveragetarget
+  layer_id: testing
+  name: Controlled open states
+  description: "Playwright spec tests/controlled-open.spec.ts on ?example=controlled-open: a right-click, a key press and a button open RowMenu, Select and FilterDropdown from outside, and the rows take focus, in a real browser."
+  attributes:
+    targetType: ui-component
+    priority: high
+  source_reference:
+    provenance: manual
+    locations:
+      - file: tests/controlled-open.spec.ts
+        symbol: controlled open
+  metadata:
+    created_at: 2026-12-21T17:34:03.390Z
+    updated_at: 2026-12-21T17:34:03.390Z
+    version: 1
+testing.testcoveragetarget.controlled-open-unit-tests:
+  id: b871024d-2d90-41f6-84fe-e94211b3f533
+  path: testing.testcoveragetarget.controlled-open-unit-tests
+  spec_node_id: testing.testcoveragetarget
+  type: testcoveragetarget
+  layer_id: testing
+  name: Controlled open unit tests
+  description: "Vitest src/components/__tests__/controlledOpen.test.tsx: controlled and uncontrolled open on RowMenu, Select and FilterDropdown, onOpenChange on trigger, Escape, outside click and item pick, a disabled Select staying closed, multi and checkbox modes staying open after a pick, useControllableOpen itself, and useDropdownMenu taking its arrow-key position from the focused row (#692). Focus on open and close is covered by tests/controlled-open.spec.ts."
+  attributes:
+    targetType: ui-component
+    priority: high
+  source_reference:
+    provenance: manual
+    locations:
+      - file: src/components/__tests__/controlledOpen.test.tsx
+        symbol: $name open state
+  metadata:
+    created_at: 2026-12-21T17:34:03.390Z
+    updated_at: 2026-12-21T17:34:03.390Z
+    version: 1
 testing.testcoveragetarget.dark-canvas-semantic-tokens:
   id: c4fc8ad1-9814-4002-99e2-5aa0c9024dac
   path: testing.testcoveragetarget.dark-canvas-semantic-tokens
@@ -1930,7 +1970,7 @@ testing.testcoveragetarget.select-empty-choice-and-aria-unit-tests:
   type: testcoveragetarget
   layer_id: testing
   name: Select empty choice and aria unit tests
-  description: "Vitest src/components/__tests__/Select.test.tsx: the empty choice, aria pass-through, required, test ids and item attributes."
+  description: "Vitest src/components/__tests__/Select.test.tsx: the empty choice, aria pass-through, required, test ids and item attributes, and the trigger's role=combobox with aria-controls and only the aria-* attributes that role supports (#690)."
   attributes:
     targetType: ui-component
     priority: high
@@ -1940,8 +1980,8 @@ testing.testcoveragetarget.select-empty-choice-and-aria-unit-tests:
       - file: src/components/__tests__/Select.test.tsx
   metadata:
     created_at: 2026-12-21T16:02:05.088Z
-    updated_at: 2026-12-21T16:02:05.088Z
-    version: 1
+    updated_at: 2026-12-21T18:13:04.262Z
+    version: 2
 testing.testcoveragetarget.server-rendering:
   id: 7ee13110-c132-4d79-9e67-73ad9f61dc41
   path: testing.testcoveragetarget.server-rendering

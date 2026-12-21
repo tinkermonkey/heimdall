@@ -1,0 +1,19 @@
+id: changeset-1797874430247-ymyq4q899
+name: controlled-open-menus-611-692
+description: |-
+  RowMenu, Select and FilterDropdown can be opened and closed from outside through a controlled `open` / `onOpenChange` (and an uncontrolled `defaultOpen`), with every close path (Escape, outside click, item pick, trigger) calling `onOpenChange` (#611). The dropdown keyboard hook takes its position from the focused row, so Arrow Down moves from where focus is even before the open-time focus update has rendered (#692). Select's trigger becomes `role="combobox"` (the select-only combobox pattern) so aria-required, aria-invalid and aria-errormessage are valid on it (#690, decided by Austin 2026-12-21).
+
+  **In scope:**
+  - `ux.librarycomponent.row-menu`, `ux.librarycomponent.select`, `ux.librarycomponent.filter-dropdown`: new props `open`, `defaultOpen`, `onOpenChange`; Select's trigger role.
+  - New `application.applicationfunction.controllable-open-state` (`useControllableOpen`), used by the three.
+  - `application.applicationfunction.dropdown-menu-keyboard-navigation`: keyboard position follows the focused row.
+  - Tests: Vitest for controlled and uncontrolled open on each and the ARIA attributes of the trigger, Playwright `tests/controlled-open.spec.ts`.
+
+  **Done when:** the three components open from a prop and report every change; Arrow Down moves focus to the next row in checkbox and radio mode; the Select trigger is a combobox; nothing existing is renamed (`isOpen` aliases are #684).
+created: 2026-12-21T17:33:50.282Z
+modified: 2026-12-21T18:13:05.105Z
+status: committed
+baseSnapshot: v2:sha256:74f04c227cb5ea53de2e58eb414cd245b0854e04afa34d9b9e39d87551d82b77
+origin:
+  kind: plan
+purpose: plan

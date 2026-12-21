@@ -192,6 +192,11 @@
   layer: application
   category: structural
 - source: application.applicationcomponent.heimdall-ui-library-module
+  target: application.applicationfunction.controllable-open-state
+  predicate: assigned-to
+  layer: application
+  category: structural
+- source: application.applicationcomponent.heimdall-ui-library-module
   target: application.applicationfunction.controlled-or-uncontrolled-state
   predicate: assigned-to
   layer: application
@@ -1272,6 +1277,11 @@
   predicate: satisfies
   layer: application
   targetLayer: motivation
+  category: structural
+- source: application.applicationfunction.controllable-open-state
+  target: application.applicationservice.form-input-components
+  predicate: realizes
+  layer: application
   category: structural
 - source: application.applicationfunction.controlled-or-uncontrolled-state
   target: application.applicationservice.controllable-state-hook
@@ -13513,6 +13523,16 @@
   layer: testing
   category: structural
 - source: testing.testcoveragemodel.heimdall-ui-test-coverage
+  target: testing.testcoveragetarget.controlled-open-states
+  predicate: composes
+  layer: testing
+  category: structural
+- source: testing.testcoveragemodel.heimdall-ui-test-coverage
+  target: testing.testcoveragetarget.controlled-open-unit-tests
+  predicate: composes
+  layer: testing
+  category: structural
+- source: testing.testcoveragemodel.heimdall-ui-test-coverage
   target: testing.testcoveragetarget.dark-canvas-semantic-tokens
   predicate: composes
   layer: testing
@@ -15954,6 +15974,42 @@
   category: structural
 - source: testing.testcoveragetarget.compound-layout-browser
   target: ux.librarycomponent.graph-canvas-ux
+  predicate: covers
+  layer: testing
+  targetLayer: ux
+  category: structural
+- source: testing.testcoveragetarget.controlled-open-states
+  target: ux.librarycomponent.filter-dropdown
+  predicate: covers
+  layer: testing
+  targetLayer: ux
+  category: structural
+- source: testing.testcoveragetarget.controlled-open-states
+  target: ux.librarycomponent.row-menu
+  predicate: covers
+  layer: testing
+  targetLayer: ux
+  category: structural
+- source: testing.testcoveragetarget.controlled-open-states
+  target: ux.librarycomponent.select
+  predicate: covers
+  layer: testing
+  targetLayer: ux
+  category: structural
+- source: testing.testcoveragetarget.controlled-open-unit-tests
+  target: ux.librarycomponent.filter-dropdown
+  predicate: covers
+  layer: testing
+  targetLayer: ux
+  category: structural
+- source: testing.testcoveragetarget.controlled-open-unit-tests
+  target: ux.librarycomponent.row-menu
+  predicate: covers
+  layer: testing
+  targetLayer: ux
+  category: structural
+- source: testing.testcoveragetarget.controlled-open-unit-tests
+  target: ux.librarycomponent.select
   predicate: covers
   layer: testing
   targetLayer: ux
