@@ -1429,7 +1429,7 @@ import {
 } from '@tinkermonkey/heimdall-ui'
 ```
 
-Nodes are `LayoutNode`: `{ id, x, y, width, height, pinned? }`. `width`/`height` are the rendered box size. Pass `x: NaN, y: NaN` for a node with no position yet (except `forceLayout`, below). `organicLayout`, `orthogonalLayout`, `galaxyLayout`, `forceLayout` and `clusteredForceLayout` hold a node with `pinned: true` and finite `x`/`y`; `radialTreeLayout` ignores input positions.
+Nodes are `LayoutNode`: `{ id, x, y, width, height, pinned? }`. `width`/`height` are the rendered box size. Pass `x: NaN, y: NaN` for a node with no position yet (`forceLayout` seeds one on a circle). `organicLayout`, `orthogonalLayout`, `galaxyLayout`, `forceLayout` and `clusteredForceLayout` hold a node with `pinned: true` and finite `x`/`y`; `radialTreeLayout` ignores input positions.
 
 | Function | Signature | Returns |
 | -------- | --------- | ------- |
@@ -1452,7 +1452,7 @@ Options:
 - **`RadialTreeLayoutOptions`**: `ringSpacing` (80), `nodeSeparationGap` (12), `trunkPadding` (6). Build `forest` with `buildStructuralForest(allNodeIds, edges)` over the full node list, so collapsed nodes keep their slots.
 - **`UxNavLayoutOptions`**: `rowSpacing` (80), `columnSpacing` (60), `viewFanGap` (40), `viewSpacing` (20), `trunkSpacing` (120), `maxRowWidth` (1024). A view with several parent pages appears once per parent, keyed `viewId:parentId`.
 - **`GalaxyLayoutOptions`**: `nodeSpread` (0.6, a multiple of the median body radius, at least 12 px), `nodeMargin` (px; replaces that gap), `startAngle` (π, 9 o'clock), `aspectRatio`, `homeStrength`. `settleCycles`, `separateGroups` and `resolvedAspectScale` are deprecated and ignored.
-- **`ForceLayoutOptions`**: `iterations` (300), `springLength` (160), `springStrength` (0.04), `repulsion` (8000), `damping` (0.85), `centerStrength` (0.005), `collisionStrength` (0.3), `nodeMargin` (each node's width). `forceLayout` starts from the given `x`/`y`, which must be finite: seed unpositioned nodes yourself (GraphCanvas uses a circle). `NaN` propagates to the output.
+- **`ForceLayoutOptions`**: `iterations` (300), `springLength` (160), `springStrength` (0.04), `repulsion` (8000), `damping` (0.85), `centerStrength` (0.005), `collisionStrength` (0.3), `nodeMargin` (each node's width). `forceLayout` starts from the given `x`/`y`; a node without finite ones is seeded on a circle and is free, even if pinned. Springs scale with degree (`springStrength` divided by the lesser degree of an edge's two ends), so a hub of any degree is stable, and no pair of nodes overlaps in the result unless both are pinned. `clusteredForceLayout` lays out a cluster that holds pinned nodes around them, in the drawing's own frame, without rotating it.
 - **`ClusteredLayoutOptions`**: every `ForceLayoutOptions` field, plus `clusterPadding` (number or `(depth) => number`) and `macro` (force options for the cluster-to-cluster pass). Seeds its own positions from a Louvain clustering; `clusterBoundaries` is one `{ x, y, r }` per top-level cluster.
 
 ```ts

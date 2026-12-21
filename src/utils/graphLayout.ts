@@ -50,8 +50,91 @@ export interface ForceLayoutOptions {
   nodeMargin?: number
 }
 
+// Where a node with no finite coordinates starts (GraphCanvas seeds the same circle).
+const SEED_RADIUS = 120
+// A node never moves further than this many spring lengths in one step.
+const MAX_STEP_FACTOR = 2
+
+interface Spring {
+  src: LayoutNode
+  tgt: LayoutNode
+  /** Share of the spring's pull on the source end, and on the target end. */
+  srcStrength: number
+  tgtStrength: number
+}
+
+/**
+ * The simulation's springs, one per edge, scaled by degree the way d3-force scales its links: an
+ * edge's strength is springStrength / min(degree of its two ends), and the pull is shared between
+ * the ends by their degrees (a hub takes a small share, a leaf a large one; two ends of equal
+ * degree take it equally, each at springStrength / degree). A node's total spring stiffness then
+ * stays about springStrength however many edges it has. With a flat strength per edge a node of
+ * degree k has stiffness k * springStrength, and under the damped update below that diverges
+ * once k passes about 4.35 / springStrength (109 at the defaults): a 400-leaf star's hub grew
+ * 12x per step and every position ended NaN.
+ *
+ * A degree counts every edge between two known, distinct nodes, a repeated edge included (a
+ * duplicate adds degree, so it softens its own spring rather than doubling it). Edges to an
+ * unknown id, self-loops and edges between two pinned nodes pull nothing.
+ */
+function buildSprings(
+  edges: readonly LayoutEdge[],
+  nodeMap: ReadonlyMap<string, LayoutNode>,
+  springStrength: number
+): Spring[] {
+  const degree = new Map<string, number>()
+  const known: Array<[LayoutNode, LayoutNode]> = []
+  for (const edge of edges) {
+    const src = nodeMap.get(edge.source)
+    const tgt = nodeMap.get(edge.target)
+    if (!src || !tgt || src === tgt) continue
+    known.push([src, tgt])
+    degree.set(src.id, (degree.get(src.id) ?? 0) + 1)
+    degree.set(tgt.id, (degree.get(tgt.id) ?? 0) + 1)
+  }
+  const springs: Spring[] = []
+  for (const [src, tgt] of known) {
+    if (src.pinned && tgt.pinned) continue
+    const ds = degree.get(src.id)!
+    const dt = degree.get(tgt.id)!
+    const strength = springStrength / Math.min(ds, dt)
+    springs.push({ src, tgt, srcStrength: (strength * 2 * dt) / (ds + dt), tgtStrength: (strength * 2 * ds) / (ds + dt) })
+  }
+  return springs
+}
+
+function applySprings(
+  springs: readonly Spring[],
+  pos: Map<string, { x: number; y: number }>,
+  vx: Map<string, number>,
+  vy: Map<string, number>,
+  restLength: (a: LayoutNode, b: LayoutNode) => number
+): void {
+  for (const { src, tgt, srcStrength, tgtStrength } of springs) {
+    const ps = pos.get(src.id)!
+    const pt = pos.get(tgt.id)!
+    const dx = pt.x - ps.x || 0.1
+    const dy = pt.y - ps.y || 0.1
+    const dist = Math.max(Math.hypot(dx, dy), 1)
+    const stretch = dist - restLength(src, tgt)
+    const ux = dx / dist
+    const uy = dy / dist
+    if (!src.pinned) { vx.set(src.id, vx.get(src.id)! + ux * srcStrength * stretch); vy.set(src.id, vy.get(src.id)! + uy * srcStrength * stretch) }
+    if (!tgt.pinned) { vx.set(tgt.id, vx.get(tgt.id)! - ux * tgtStrength * stretch); vy.set(tgt.id, vy.get(tgt.id)! - uy * tgtStrength * stretch) }
+  }
+}
+
+/** The step (vx, vy) limited to length `max`; a step that is not finite is no step. */
+function cappedStep(vx: number, vy: number, max: number): { x: number; y: number } {
+  const speed = Math.hypot(vx, vy)
+  if (!Number.isFinite(speed)) return { x: 0, y: 0 }
+  if (speed <= max) return { x: vx, y: vy }
+  const scale = max / speed
+  return { x: vx * scale, y: vy * scale }
+}
+
 export function forceLayout(
-  nodes: readonly LayoutNode[],
+  input: readonly LayoutNode[],
   edges: readonly LayoutEdge[],
   options: ForceLayoutOptions = {}
 ): Map<string, { x: number; y: number }> {
@@ -66,7 +149,21 @@ export function forceLayout(
     nodeMargin,
   } = options
 
-  if (nodes.length === 0) return new Map()
+  if (input.length === 0) return new Map()
+
+  // A node without finite coordinates is seeded on a circle (as GraphCanvas seeds nodes that carry
+  // none) and is free, even if marked pinned: there is no position to hold, and a NaN would spread
+  // to every node it meets.
+  const nodes = input.map((n, i) => {
+    if (Number.isFinite(n.x) && Number.isFinite(n.y)) return n
+    const angle = (2 * Math.PI * i) / input.length
+    return {
+      ...n,
+      x: Number.isFinite(n.x) ? n.x : Math.cos(angle) * SEED_RADIUS,
+      y: Number.isFinite(n.y) ? n.y : Math.sin(angle) * SEED_RADIUS,
+      pinned: false,
+    }
+  })
 
   // See ForceLayoutOptions.nodeMargin. undefined -> each node's own width; a number -> that
   // fixed margin for every node.
@@ -93,6 +190,11 @@ export function forceLayout(
     nodes.map(n => [n.id, { x: n.x, y: n.y }])
   )
   const nodeMap = new Map(nodes.map(n => [n.id, n]))
+  const springs = buildSprings(edges, nodeMap, springStrength)
+  // No node moves further than this in one step: a hub's springs, a dense overlap's collision
+  // pushes or coincident nodes' repulsion can each grow a velocity past anything a layout means
+  // by it, and an uncapped one only ever grows (see buildSprings).
+  const maxStep = Math.max(springLength, 1) * MAX_STEP_FACTOR
 
   for (let iter = 0; iter < iterations; iter++) {
     // Repulsion between all node pairs
@@ -139,21 +241,7 @@ export function forceLayout(
     }
 
     // Spring forces along edges
-    for (const edge of edges) {
-      const src = nodeMap.get(edge.source)
-      const tgt = nodeMap.get(edge.target)
-      if (!src || !tgt || (src.pinned && tgt.pinned)) continue
-      const ps = pos.get(src.id)!
-      const pt = pos.get(tgt.id)!
-      const dx = pt.x - ps.x || 0.1
-      const dy = pt.y - ps.y || 0.1
-      const dist = Math.max(Math.hypot(dx, dy), 1)
-      const force = springStrength * (dist - restLength(src, tgt))
-      const fx = (dx / dist) * force
-      const fy = (dy / dist) * force
-      if (!src.pinned) { vx.set(src.id, vx.get(src.id)! + fx); vy.set(src.id, vy.get(src.id)! + fy) }
-      if (!tgt.pinned) { vx.set(tgt.id, vx.get(tgt.id)! - fx); vy.set(tgt.id, vy.get(tgt.id)! - fy) }
-    }
+    applySprings(springs, pos, vx, vy, restLength)
 
     // Center gravity + damping + position update
     for (const node of nodes) {
@@ -162,15 +250,25 @@ export function forceLayout(
       const gx = node.gravityTarget?.x ?? 0
       const gy = node.gravityTarget?.y ?? 0
       const gStrength = node.gravityStrength ?? 1
-      const nvx = (vx.get(node.id)! - (p.x - gx) * centerStrength * gStrength) * damping
-      const nvy = (vy.get(node.id)! - (p.y - gy) * centerStrength * gStrength) * damping
-      vx.set(node.id, nvx)
-      vy.set(node.id, nvy)
-      pos.set(node.id, { x: p.x + nvx, y: p.y + nvy })
+      const step = cappedStep(
+        (vx.get(node.id)! - (p.x - gx) * centerStrength * gStrength) * damping,
+        (vy.get(node.id)! - (p.y - gy) * centerStrength * gStrength) * damping,
+        maxStep
+      )
+      vx.set(node.id, step.x)
+      vy.set(node.id, step.y)
+      pos.set(node.id, { x: p.x + step.x, y: p.y + step.y })
     }
   }
 
-  resolveOverlaps(nodes, edges, pos, vx, vy, nodeMap, { restLength, springStrength, damping })
+  resolveOverlaps(nodes, springs, pos, vx, vy, { restLength, damping, maxStep })
+
+  // Whatever the step cap let through, nothing non-finite leaves: a node falls back to where it
+  // started.
+  for (const n of nodes) {
+    const p = pos.get(n.id)!
+    if (!Number.isFinite(p.x) || !Number.isFinite(p.y)) pos.set(n.id, { x: n.x, y: n.y })
+  }
 
   return pos
 }
@@ -200,10 +298,9 @@ export function forceLayout(
 // node into a new marginal overlap, so full convergence takes noticeably more passes than a
 // single pair would. It's still bounded and each pass is O(n²) but cheap; the loop exits as soon
 // as a pass finds nothing to fix, so this only costs extra time in that dense-overlap case, never
-// in the common one. In rare, extreme cases (verified: 18 large cards in one dense hub-and-spoke
-// topology) a single sub-pixel-to-few-pixel sliver of overlap can still survive even this budget —
-// increasing it further empirically stopped helping past this point, suggesting a genuine
-// two-pair oscillation rather than a budget shortfall; harmless in practice but worth knowing.
+// in the common one. Past the budget the passes can be cycling (football: 80 and 82 pairs, over and
+// over), so a larger budget stops helping; what is left goes to settleOverlaps, which ends with no
+// pair overlapping (clearOverlaps runs both).
 const OVERLAP_RESOLUTION_CYCLES = 40
 const RELAXATION_STEPS_PER_CYCLE = 3
 // Exported so other layout engines sharing separationPass (see below) use the same budget
@@ -214,21 +311,141 @@ const SEPARATION_STEP_CAP = 6
 
 function resolveOverlaps(
   nodes: readonly LayoutNode[],
-  edges: readonly LayoutEdge[],
+  springs: readonly Spring[],
   pos: Map<string, { x: number; y: number }>,
   vx: Map<string, number>,
   vy: Map<string, number>,
-  nodeMap: Map<string, LayoutNode>,
-  options: { restLength: (a: LayoutNode, b: LayoutNode) => number; springStrength: number; damping: number }
+  options: { restLength: (a: LayoutNode, b: LayoutNode) => number; damping: number; maxStep: number }
 ): void {
   for (let cycle = 0; cycle < OVERLAP_RESOLUTION_CYCLES; cycle++) {
     separationPass(nodes, pos)
     for (let r = 0; r < RELAXATION_STEPS_PER_CYCLE; r++) {
-      relaxationStep(nodes, edges, pos, vx, vy, nodeMap, options)
+      relaxationStep(nodes, springs, pos, vx, vy, options)
     }
   }
+  clearOverlaps(nodes, pos)
+}
+
+/**
+ * Leaves no overlapping pair, for nodes that aren't pinned together: repeats capped separation
+ * passes until one finds nothing to fix or FINAL_CLEANUP_MAX_PASSES have run, then settles what
+ * is left (see settleOverlaps). Shared by every force engine's last step.
+ */
+export function clearOverlaps(nodes: readonly LayoutNode[], pos: Map<string, { x: number; y: number }>): void {
   for (let pass = 0; pass < FINAL_CLEANUP_MAX_PASSES; pass++) {
-    if (!separationPass(nodes, pos)) break
+    if (!separationPass(nodes, pos)) return
+  }
+  settleOverlaps(nodes, pos)
+}
+
+const SETTLE_PASSES = 1500
+// Each overlapping pair is pushed apart by this multiple of its overlap in total (split between the
+// two nodes, or all on the free one of a pinned pair). Above 1, a push also covers part of the
+// pushes of the pair's other neighbours that cancel it, which is what lets a dense, fully
+// squeezed block of boxes open up; 1.5 clears football in about 700 passes where 1 needed over
+// 3000, and moves nodes less than 2 does (which clears it in 30 passes, but moves one node 105 px).
+const SETTLE_OVERSHOOT = 1.5
+// Clear space left between two boxes a settling push has just separated, so the pair doesn't read
+// as overlapping again through rounding.
+const SETTLE_GAP = 0.01
+
+const boxesOverlap = (a: LayoutNode, pa: { x: number; y: number }, b: LayoutNode, pb: { x: number; y: number }): boolean =>
+  (a.width + b.width) / 2 - Math.abs(pb.x - pa.x) > 0 && (a.height + b.height) / 2 - Math.abs(pb.y - pa.y) > 0
+
+/**
+ * Resolves the overlaps that separationPass's capped passes leave, so that no pair of nodes overlaps
+ * unless both are pinned. Those passes cap every push and spring-relaxation steps in between pull
+ * connected nodes back into each other, so a dense, crowded set of boxes ends with pairs that
+ * overlap and passes that swing between two states: on football (138 by 30 cards) 81 pairs, up to
+ * 16 px deep, remained after 400 passes, and more passes alternated between 80 and 82. Two steps,
+ * each moving only nodes that overlap, so the converged layout is kept everywhere else:
+ *
+ *   1. Uncapped passes that push every overlapping pair apart along its smaller-overlap axis by
+ *      SETTLE_OVERSHOOT times its overlap, until none overlaps or `passes` have run. Each pass
+ *      works from the positions the one before left; the pushes spread through a dense block as
+ *      far as they have to, which is a few tens of px on football.
+ *   2. A node still overlapping (a budget run out, or a squeeze between nodes that stay) is moved
+ *      to the nearest spot of an outward spiral where its box overlaps none, which always
+ *      exists. A placed node overlaps nothing, so one sweep leaves no pair overlapping.
+ *
+ * Returns whether no overlap is left; false only when two pinned nodes overlap.
+ */
+export function settleOverlaps(
+  nodes: readonly LayoutNode[],
+  pos: Map<string, { x: number; y: number }>,
+  passes = SETTLE_PASSES
+): boolean {
+  const n = nodes.length
+  const x = Float64Array.from(nodes, node => pos.get(node.id)!.x)
+  const y = Float64Array.from(nodes, node => pos.get(node.id)!.y)
+  const moveX = new Float64Array(n)
+  const moveY = new Float64Array(n)
+  let overlapping = true
+  for (let pass = 0; pass < passes && overlapping; pass++) {
+    overlapping = false
+    for (let i = 0; i < n; i++) {
+      for (let j = i + 1; j < n; j++) {
+        const a = nodes[i]
+        const b = nodes[j]
+        if (a.pinned && b.pinned) continue
+        const dx = x[j] - x[i]
+        const dy = y[j] - y[i]
+        const overlapX = (a.width + b.width) / 2 - Math.abs(dx)
+        const overlapY = (a.height + b.height) / 2 - Math.abs(dy)
+        if (!(overlapX > 0 && overlapY > 0)) continue
+        overlapping = true
+        // Along the axis that needs the least movement, pushing the pair away from each other.
+        const pushX = overlapX < overlapY ? (overlapX + SETTLE_GAP) * SETTLE_OVERSHOOT * (dx >= 0 ? 1 : -1) : 0
+        const pushY = overlapX < overlapY ? 0 : (overlapY + SETTLE_GAP) * SETTLE_OVERSHOOT * (dy >= 0 ? 1 : -1)
+        const share = a.pinned || b.pinned ? 1 : 0.5
+        if (!a.pinned) { moveX[i] -= pushX * share; moveY[i] -= pushY * share }
+        if (!b.pinned) { moveX[j] += pushX * share; moveY[j] += pushY * share }
+      }
+    }
+    if (!overlapping) break
+    for (let i = 0; i < n; i++) {
+      x[i] += moveX[i]
+      y[i] += moveY[i]
+      moveX[i] = 0
+      moveY[i] = 0
+    }
+  }
+  nodes.forEach((node, i) => pos.set(node.id, { x: x[i], y: y[i] }))
+
+  let clear = true
+  for (let i = 0; i < n; i++) {
+    for (let j = i + 1; j < n; j++) {
+      const a = nodes[i]
+      const b = nodes[j]
+      if (!boxesOverlap(a, pos.get(a.id)!, b, pos.get(b.id)!)) continue
+      if (a.pinned && b.pinned) { clear = false; continue }
+      placeClear(b.pinned ? a : b, nodes, pos)
+    }
+  }
+  return clear
+}
+
+/** Moves `node` to the nearest point of an outward spiral round its position where its box
+ *  overlaps no other node's. */
+function placeClear(node: LayoutNode, nodes: readonly LayoutNode[], pos: Map<string, { x: number; y: number }>): void {
+  const from = pos.get(node.id)!
+  const step = Math.max(Math.min(node.width, node.height) / 4, 1)
+  // Past this radius every point is clear of every other node.
+  let reach = Math.hypot(node.width, node.height)
+  for (const other of nodes) {
+    const p = pos.get(other.id)!
+    reach = Math.max(reach, Math.hypot(p.x - from.x, p.y - from.y) + Math.hypot(other.width, other.height) + Math.hypot(node.width, node.height))
+  }
+  for (let ring = 1; ring * step <= reach + step; ring++) {
+    const points = 8 * ring
+    for (let k = 0; k < points; k++) {
+      const angle = (2 * Math.PI * k) / points
+      const at = { x: from.x + Math.cos(angle) * ring * step, y: from.y + Math.sin(angle) * ring * step }
+      if (nodes.every(other => other === node || !boxesOverlap(node, at, other, pos.get(other.id)!))) {
+        pos.set(node.id, at)
+        return
+      }
+    }
   }
 }
 
@@ -640,38 +857,44 @@ export function separateUntilClear(nodes: readonly LayoutNode[], pos: Map<string
 // overlaps' original equilibrium.
 function relaxationStep(
   nodes: readonly LayoutNode[],
-  edges: readonly LayoutEdge[],
+  springs: readonly Spring[],
   pos: Map<string, { x: number; y: number }>,
   vx: Map<string, number>,
   vy: Map<string, number>,
-  nodeMap: Map<string, LayoutNode>,
-  { restLength, springStrength, damping }: { restLength: (a: LayoutNode, b: LayoutNode) => number; springStrength: number; damping: number }
+  { restLength, damping, maxStep }: { restLength: (a: LayoutNode, b: LayoutNode) => number; damping: number; maxStep: number }
 ): void {
-  for (const edge of edges) {
-    const src = nodeMap.get(edge.source)
-    const tgt = nodeMap.get(edge.target)
-    if (!src || !tgt || (src.pinned && tgt.pinned)) continue
-    const ps = pos.get(src.id)!
-    const pt = pos.get(tgt.id)!
-    const dx = pt.x - ps.x || 0.1
-    const dy = pt.y - ps.y || 0.1
-    const dist = Math.max(Math.hypot(dx, dy), 1)
-    const force = springStrength * (dist - restLength(src, tgt))
-    const fx = (dx / dist) * force
-    const fy = (dy / dist) * force
-    if (!src.pinned) { vx.set(src.id, vx.get(src.id)! + fx); vy.set(src.id, vy.get(src.id)! + fy) }
-    if (!tgt.pinned) { vx.set(tgt.id, vx.get(tgt.id)! - fx); vy.set(tgt.id, vy.get(tgt.id)! - fy) }
-  }
+  applySprings(springs, pos, vx, vy, restLength)
   for (const node of nodes) {
     if (node.pinned) continue
     const p = pos.get(node.id)!
-    const nvx = vx.get(node.id)! * damping
-    const nvy = vy.get(node.id)! * damping
-    vx.set(node.id, nvx)
-    vy.set(node.id, nvy)
-    pos.set(node.id, { x: p.x + nvx, y: p.y + nvy })
+    const step = cappedStep(vx.get(node.id)! * damping, vy.get(node.id)! * damping, maxStep)
+    vx.set(node.id, step.x)
+    vy.set(node.id, step.y)
+    pos.set(node.id, { x: p.x + step.x, y: p.y + step.y })
   }
 }
+
+/**
+ * `positions` with any non-finite coordinate replaced by the node's own starting point (or 0 where
+ * that is not finite either), so a layout engine's failure to settle a node draws it where it was
+ * instead of putting NaN into the drawing's transforms, viewport fit and edge routes. Returns the
+ * same map when every position is finite.
+ */
+export function finitePositions(
+  positions: Map<string, { x: number; y: number }>,
+  nodes: readonly { id: string; x: number; y: number }[]
+): Map<string, { x: number; y: number }> {
+  const isFinitePoint = (p: { x: number; y: number }): boolean => Number.isFinite(p.x) && Number.isFinite(p.y)
+  let repaired: Map<string, { x: number; y: number }> | undefined
+  for (const node of nodes) {
+    const p = positions.get(node.id)
+    if (!p || isFinitePoint(p)) continue
+    repaired ??= new Map(positions)
+    repaired.set(node.id, { x: Number.isFinite(node.x) ? node.x : 0, y: Number.isFinite(node.y) ? node.y : 0 })
+  }
+  return repaired ?? positions
+}
+
 // ─── Opt-in clustering: nested bubble-packing + a two-level force pass ────
 //
 // forceLayout() above treats every node as equally repelled from every
@@ -785,6 +1008,8 @@ export function clusteredForceLayout(
   const leafToTop = collectLeafToTopCluster(topClusters)
   // A node Louvain left outside every top-level cluster (e.g. a single-node graph) is its own group.
   const groupOf = (id: string): string => leafToTop.get(id) ?? id
+  // A pin needs coordinates to hold: a pinned node without finite ones is free (as in forceLayout).
+  const isPin = (n: LayoutNode): boolean => Boolean(n.pinned) && Number.isFinite(n.x) && Number.isFinite(n.y)
   const membersByGroup = new Map<string, LayoutNode[]>()
   for (const n of nodes) {
     const g = groupOf(n.id)
@@ -804,8 +1029,13 @@ export function clusteredForceLayout(
   // outgrows (forceLayout's nodeMargin spacing is much looser than
   // d3.pack's tight packing).
   //
-  // Pinned nodes are laid out with their cluster here and restored to their
-  // fixed position at the end (local frames can't honor absolute coordinates).
+  // A cluster that holds pinned nodes can't be laid out in a local frame: a pin is an absolute
+  // coordinate. It is laid out in the absolute frame instead, with the pins fixed, its other nodes
+  // seeded round the pins and gravitating to their centroid, so the cluster forms around its
+  // pins. Its macro pseudo-node is then fixed at the cluster's centre and the cluster is not
+  // rotated or mirrored (see `fixed` below), so every pin lands where it was put and its cluster
+  // is where its pins are. (The pins used to be laid out with their cluster as if free, then
+  // restored to their coordinates afterwards, which left them apart from it.)
   const intraEdges = new Map<string, LayoutEdge[]>()
   for (const edge of edges) {
     if (!nodeMap.has(edge.source) || !nodeMap.has(edge.target)) continue
@@ -816,17 +1046,25 @@ export function clusteredForceLayout(
   }
   const local = new Map<string, Map<string, { x: number; y: number }>>()
   const footprint = new Map<string, number>()
+  // Centre, in the drawing's own frame, of each cluster that holds a pin.
+  const fixed = new Map<string, { x: number; y: number }>()
   for (const [g, members] of membersByGroup) {
     const groupCircle = circles.get(g)
+    const pins = members.filter(isPin)
+    let anchor = { x: 0, y: 0 }
+    if (pins.length > 0) {
+      anchor = { x: pins.reduce((sum, n) => sum + n.x, 0) / pins.length, y: pins.reduce((sum, n) => sum + n.y, 0) / pins.length }
+    }
     const seeded = members.map(n => {
       const c = circles.get(n.id)
+      const pinned = isPin(n)
       return {
         ...n,
-        pinned: false,
-        gravityTarget: undefined,
+        pinned,
+        gravityTarget: pins.length > 0 ? anchor : undefined,
         gravityStrength: undefined,
-        x: c && groupCircle && c !== groupCircle ? c.x - groupCircle.x : 0,
-        y: c && groupCircle && c !== groupCircle ? c.y - groupCircle.y : 0,
+        x: pinned ? n.x : anchor.x + (c && groupCircle && c !== groupCircle ? c.x - groupCircle.x : 0),
+        y: pinned ? n.y : anchor.y + (c && groupCircle && c !== groupCircle ? c.y - groupCircle.y : 0),
       }
     })
     const pos = forceLayout(seeded, intraEdges.get(g) ?? [], options)
@@ -842,6 +1080,7 @@ export function clusteredForceLayout(
     }
     const cx = (minX + maxX) / 2
     const cy = (minY + maxY) / 2
+    if (pins.length > 0) fixed.set(g, { x: cx, y: cy })
     let r = 0
     for (const n of members) {
       const p = pos.get(n.id)!
@@ -855,10 +1094,23 @@ export function clusteredForceLayout(
 
   // Macro pass — one pseudo-node per group, sized to its real micro-pass
   // footprint, seeded at its packed position.
+  // A cluster with pins is fixed where its pins put it. The packed circles are in their own frame,
+  // so the other clusters are seeded shifted by the mean offset of the fixed ones from their
+  // circles, which starts them round the fixed clusters rather than across the drawing.
+  let shiftX = 0
+  let shiftY = 0
+  for (const [g, center] of fixed) {
+    const circle = circles.get(g) ?? { x: 0, y: 0 }
+    shiftX += (center.x - circle.x) / fixed.size
+    shiftY += (center.y - circle.y) / fixed.size
+  }
   const macroNodes: LayoutNode[] = [...membersByGroup.keys()].map(g => {
     const circle = circles.get(g) ?? { x: 0, y: 0 }
     const r = footprint.get(g)!
-    return { id: g, x: circle.x, y: circle.y, width: r * 2, height: r * 2 }
+    const center = fixed.get(g)
+    return center
+      ? { id: g, x: center.x, y: center.y, width: r * 2, height: r * 2, pinned: true }
+      : { id: g, x: circle.x + shiftX, y: circle.y + shiftY, width: r * 2, height: r * 2 }
   })
   // One macro LayoutEdge per real cross-cluster edge, capped per cluster
   // pair — more real connections between two clusters should still pull
@@ -902,7 +1154,7 @@ export function clusteredForceLayout(
   }
   const macroPositions = forceLayout(macroNodes, macroEdges, macroOptions)
 
-  orientClusters(local, macroPositions, edges, groupOf, nodeMap)
+  orientClusters(local, macroPositions, edges, groupOf, nodeMap, fixed)
 
   // Compose: each cluster's local layout translated to its macro position.
   const positions = new Map<string, { x: number; y: number }>()
@@ -910,13 +1162,13 @@ export function clusteredForceLayout(
     const center = macroPositions.get(g)!
     for (const [id, p] of pos) positions.set(id, { x: center.x + p.x, y: center.y + p.y })
   }
-  for (const n of nodes) if (n.pinned) positions.set(n.id, { x: n.x, y: n.y })
+  // The pins' own coordinates, exactly: composing a fixed cluster adds and subtracts its centre.
+  for (const n of nodes) if (isPin(n)) positions.set(n.id, { x: n.x, y: n.y })
 
   // Macro spacing uses square boxes around each cluster's circle, so clusters
-  // shouldn't overlap; this only resolves pinned-node or edge-case residue.
-  for (let pass = 0; pass < FINAL_CLEANUP_MAX_PASSES; pass++) {
-    if (!separationPass(nodes, positions)) break
-  }
+  // shouldn't overlap; this only resolves residue (a fixed cluster's own pins
+  // overlapping its neighbours, a pair of pins that overlap each other stays).
+  clearOverlaps(nodes.map(n => ({ ...n, pinned: isPin(n) })), positions)
 
   const clusterBoundaries = boundingCirclesByGroup(nodes, positions, leafToTop, radiusOf)
   return { positions, clusterBoundaries }
@@ -936,7 +1188,8 @@ function orientClusters(
   centers: Map<string, { x: number; y: number }>,
   edges: readonly LayoutEdge[],
   groupOf: (id: string) => string,
-  nodeMap: Map<string, LayoutNode>
+  nodeMap: Map<string, LayoutNode>,
+  fixed: ReadonlyMap<string, unknown>
 ): void {
   // Cross-cluster edges grouped by the cluster on each end: [own node, other node, other cluster].
   const crossByGroup = new Map<string, Array<[string, string, string]>>()
@@ -958,6 +1211,8 @@ function orientClusters(
 
   for (let sweep = 0; sweep < ORIENT_SWEEPS; sweep++) {
     for (const [g, cross] of crossByGroup) {
+      // A cluster with pins stays as laid out around them.
+      if (fixed.has(g)) continue
       const pos = local.get(g)!
       if (pos.size < 2) continue
       const c = centers.get(g)!
