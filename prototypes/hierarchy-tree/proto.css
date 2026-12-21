@@ -1,0 +1,16 @@
+.pt { padding: 14px 10px; background: rgb(var(--canvas-bg)); min-height: 100vh; box-sizing: border-box; }
+.pt--narrow .hierarchy-row { grid-template-columns: minmax(0, 1fr); padding: 3px 0; }
+.pt--narrow .hierarchy-row__pill { max-width: 100%; min-width: 0; }
+.pt--narrow .hierarchy-row__label { overflow: hidden; text-overflow: ellipsis; }
+.pt-eyebrow { font-family: var(--font-mono); font-size: 10px; letter-spacing: 0.1em; text-transform: uppercase; color: rgb(var(--canvas-fg-3)); margin: 0 0 10px 4px; }
+/* proposed additions */
+.hierarchy-row__chevron { display: inline-flex; width: 16px; height: 16px; align-items: center; justify-content: center; color: rgb(var(--canvas-fg-3)); border-radius: var(--radius-sm); flex: none; margin-left: -20px; margin-right: 4px; }
+.hierarchy-row__chevron:hover { background: rgb(var(--canvas-bg-2)); color: rgb(var(--canvas-fg-1)); }
+.hierarchy-row__chevron--open svg { transform: rotate(90deg); }
+.hierarchy-row__chevron svg { transition: transform 120ms ease; }
+.hierarchy-row--more .hierarchy-row__pill { border-style: dashed; background: transparent; }
+.hierarchy-row--more .hierarchy-row__label { font-weight: 400; color: rgb(var(--semantic-cyan-fg)); }
+.hierarchy-row--more .hierarchy-row__swatch { display: none; }
+.hierarchy-row--leaf .hierarchy-row__label { font-weight: 500; }
+.pt-focus { box-shadow: var(--focus-ring); }
+.pt:not(.pt--narrow) .hierarchy-row { grid-template-columns: 330px 1fr; }
