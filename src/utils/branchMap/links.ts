@@ -8,6 +8,7 @@
  * plain vertical-horizontal-vertical step instead.
  */
 import type { Point } from '../graph'
+import { compareText } from '../layoutInput'
 
 export interface LinkBox {
   x: number
@@ -222,7 +223,7 @@ export function linkLabelPoint(points: readonly Point[]): Point {
 
 /** The keyboard order of links: top to bottom by where the label sits, then left to right, then by id. */
 export function orderLinks<T extends { id: string; mid: Point }>(links: readonly T[]): T[] {
-  return [...links].sort((a, b) => a.mid.y - b.mid.y || a.mid.x - b.mid.x || a.id.localeCompare(b.id))
+  return [...links].sort((a, b) => a.mid.y - b.mid.y || a.mid.x - b.mid.x || compareText(a.id, b.id))
 }
 
 /** A link's accessible name: "Depends on: <from> → <to>" or "Provides: <from> → <to>", then its label. */

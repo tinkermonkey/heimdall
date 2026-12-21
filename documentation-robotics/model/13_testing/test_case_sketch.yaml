@@ -2110,6 +2110,150 @@ testing.testcasesketch.channel-room-of-630-never-narrows-a-channel-below-the-lan
     created_at: 2026-12-15T22:05:24.383Z
     updated_at: 2026-12-15T22:05:24.383Z
     version: 1
+testing.testcasesketch.chat-markdown-content-default-link-target-696-a-function-link-target-chooses-per-href-and-replaces-a16cd256:
+  id: b9f14bba-dde6-464a-8278-bff072b07ed9
+  path: testing.testcasesketch.chat-markdown-content-default-link-target-696-a-function-link-target-chooses-per-href-and-replaces-a16cd256
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: ChatMarkdownContent default link target (#696) > a function linkTarget chooses per href and replaces the default
+  attributes:
+    status: automated
+  source_reference:
+    provenance: manual
+    locations:
+      - file: src/components/__tests__/ChatMarkdownContent.test.tsx
+        symbol: ChatMarkdownContent default link target (#696) > a function linkTarget chooses per href and replaces the default
+  metadata:
+    created_at: 2026-12-21T18:02:11.095Z
+    updated_at: 2026-12-21T18:02:11.095Z
+    version: 1
+testing.testcasesketch.chat-markdown-content-default-link-target-696-a-string-link-target-applies-to-every-link-internal-eb28af96:
+  id: 176666cd-6a5d-4041-b2b6-453c2806ca3d
+  path: testing.testcasesketch.chat-markdown-content-default-link-target-696-a-string-link-target-applies-to-every-link-internal-eb28af96
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: ChatMarkdownContent default link target (#696) > a string linkTarget applies to every link, internal and external
+  attributes:
+    status: automated
+  source_reference:
+    provenance: manual
+    locations:
+      - file: src/components/__tests__/ChatMarkdownContent.test.tsx
+        symbol: ChatMarkdownContent default link target (#696) > a string linkTarget applies to every link, internal and external
+  metadata:
+    created_at: 2026-12-21T18:02:11.095Z
+    updated_at: 2026-12-21T18:02:11.095Z
+    version: 1
+testing.testcasesketch.chat-markdown-content-default-link-target-696-does-not-crash-where-there-is-no-window-server-8f3bcb58:
+  id: b09bdc3d-268d-4430-8fb9-ffb8206ad57d
+  path: testing.testcasesketch.chat-markdown-content-default-link-target-696-does-not-crash-where-there-is-no-window-server-8f3bcb58
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: "ChatMarkdownContent default link target (#696) > does not crash where there is no window (server rendering): relative stays, absolute counts as external"
+  attributes:
+    status: automated
+  source_reference:
+    provenance: manual
+    locations:
+      - file: src/components/__tests__/ChatMarkdownContent.test.tsx
+        symbol: "ChatMarkdownContent default link target (#696) > does not crash where there is no window (server rendering): relative stays, absolute counts as external"
+  metadata:
+    created_at: 2026-12-21T18:02:11.096Z
+    updated_at: 2026-12-21T18:02:11.096Z
+    version: 1
+testing.testcasesketch.chat-markdown-content-default-link-target-696-does-not-crash-where-window-has-no-location:
+  id: f8b16bd9-2fd8-4804-aa07-256f48d3a60b
+  path: testing.testcasesketch.chat-markdown-content-default-link-target-696-does-not-crash-where-window-has-no-location
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: ChatMarkdownContent default link target (#696) > does not crash where window has no location
+  attributes:
+    status: automated
+  source_reference:
+    provenance: manual
+    locations:
+      - file: src/components/__tests__/ChatMarkdownContent.test.tsx
+        symbol: ChatMarkdownContent default link target (#696) > does not crash where window has no location
+  metadata:
+    created_at: 2026-12-21T18:08:52.452Z
+    updated_at: 2026-12-21T18:08:52.452Z
+    version: 1
+testing.testcasesketch.chat-markdown-content-default-link-target-696-opens-a-hash-link-in-the-same-tab:
+  id: a80bca95-cdf8-410d-a191-d54dbc21605c
+  path: testing.testcasesketch.chat-markdown-content-default-link-target-696-opens-a-hash-link-in-the-same-tab
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: ChatMarkdownContent default link target (#696) > opens a hash link in the same tab
+  attributes:
+    status: automated
+  source_reference:
+    provenance: manual
+    locations:
+      - file: src/components/__tests__/ChatMarkdownContent.test.tsx
+        symbol: ChatMarkdownContent default link target (#696) > opens a hash link in the same tab
+  metadata:
+    created_at: 2026-12-21T18:02:11.095Z
+    updated_at: 2026-12-21T18:02:11.095Z
+    version: 1
+testing.testcasesketch.chat-markdown-content-default-link-target-696-opens-a-relative-path-in-the-same-tab-no-target-no-rel:
+  id: 50f1418a-7c7b-487b-9df5-010e611fe5c3
+  path: testing.testcasesketch.chat-markdown-content-default-link-target-696-opens-a-relative-path-in-the-same-tab-no-target-no-rel
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: "ChatMarkdownContent default link target (#696) > opens a relative path in the same tab: no target, no rel"
+  attributes:
+    status: automated
+  source_reference:
+    provenance: manual
+    locations:
+      - file: src/components/__tests__/ChatMarkdownContent.test.tsx
+        symbol: "ChatMarkdownContent default link target (#696) > opens a relative path in the same tab: no target, no rel"
+  metadata:
+    created_at: 2026-12-21T18:02:11.095Z
+    updated_at: 2026-12-21T18:02:11.095Z
+    version: 1
+testing.testcasesketch.chat-markdown-content-default-link-target-696-opens-a-same-origin-absolute-url-in-the-same-tab:
+  id: f70cdb2e-e374-46ad-8eb0-63951e69b495
+  path: testing.testcasesketch.chat-markdown-content-default-link-target-696-opens-a-same-origin-absolute-url-in-the-same-tab
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: ChatMarkdownContent default link target (#696) > opens a same-origin absolute URL in the same tab
+  attributes:
+    status: automated
+  source_reference:
+    provenance: manual
+    locations:
+      - file: src/components/__tests__/ChatMarkdownContent.test.tsx
+        symbol: ChatMarkdownContent default link target (#696) > opens a same-origin absolute URL in the same tab
+  metadata:
+    created_at: 2026-12-21T18:02:11.095Z
+    updated_at: 2026-12-21T18:02:11.095Z
+    version: 1
+testing.testcasesketch.chat-markdown-content-default-link-target-696-opens-an-external-url-in-a-new-tab-with-relnoopener-32886d8a:
+  id: 1b7f4c74-bd43-42f2-9518-8c04433fbf97
+  path: testing.testcasesketch.chat-markdown-content-default-link-target-696-opens-an-external-url-in-a-new-tab-with-relnoopener-32886d8a
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: ChatMarkdownContent default link target (#696) > opens an external URL in a new tab with rel="noopener noreferrer"
+  attributes:
+    status: automated
+  source_reference:
+    provenance: manual
+    locations:
+      - file: src/components/__tests__/ChatMarkdownContent.test.tsx
+        symbol: ChatMarkdownContent default link target (#696) > opens an external URL in a new tab with rel="noopener noreferrer"
+  metadata:
+    created_at: 2026-12-21T18:02:11.095Z
+    updated_at: 2026-12-21T18:02:11.095Z
+    version: 1
 testing.testcasesketch.checkbox-checked-and-on-change-are-the-native-ones-the-change-event-is-passed-on:
   id: 516a7b10-8806-4987-810f-cb1529d7c853
   path: testing.testcasesketch.checkbox-checked-and-on-change-are-the-native-ones-the-change-event-is-passed-on
@@ -3883,6 +4027,25 @@ testing.testcasesketch.empty-state-role-class-names-and-other-props-reach-the-ro
   metadata:
     created_at: 2026-12-21T16:25:59.756Z
     updated_at: 2026-12-21T16:25:59.756Z
+    version: 1
+testing.testcasesketch.every-layout-engine-on-a-graph-with-duplicate-ids-duplicate-edges-self-loops-and-a-hub-573:
+  id: 3fbfdd57-c462-4b07-a112-a0dc5a7ec6e2
+  path: testing.testcasesketch.every-layout-engine-on-a-graph-with-duplicate-ids-duplicate-edges-self-loops-and-a-hub-573
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: every layout engine on a graph with duplicate ids, duplicate edges, self-loops and a hub (#573)
+  description: Lays out one dirty graph (a duplicate id, a thrice-repeated edge, a reverse edge, self-loops, an unknown end, a 40-leaf hub, pins) in force, force-clustered, organic, orthogonal, galaxy (static and live), radial-tree, compound and layer-lanes; checks a finite position for every node and the same result on a second run, that repeats are merged, the first copy wins and pins hold, and that force-clustered's own repeated macro edges are kept.
+  attributes:
+    status: implemented
+  source_reference:
+    provenance: manual
+    locations:
+      - file: src/utils/__tests__/layoutInput.test.ts
+        symbol: every layout engine on a graph with duplicate ids, duplicate edges, self-loops and a hub (#573)
+  metadata:
+    created_at: 2026-12-21T18:19:16.729Z
+    updated_at: 2026-12-21T18:19:16.729Z
     version: 1
 testing.testcasesketch.extend-bounding-box-by-circles-covers-several-circles-at-once-and-skips-non-finite-ones:
   id: 3147d1ff-7030-4993-bc2f-c9c540b07204
@@ -9346,23 +9509,23 @@ testing.testcasesketch.integration-advanced-overlay-components-command-palette-c
     created_at: 2026-11-24T19:01:20.578Z
     updated_at: 2026-11-24T19:01:20.578Z
     version: 1
-testing.testcasesketch.integration-advanced-overlay-components-command-palette-component-should-render-when-is-open-is-true:
-  id: f5678d93-e7dd-423f-bd06-77d4082ba9bd
-  path: testing.testcasesketch.integration-advanced-overlay-components-command-palette-component-should-render-when-is-open-is-true
+testing.testcasesketch.integration-advanced-overlay-components-command-palette-component-should-render-when-open-is-true:
+  id: 8818f912-72c7-4934-af0e-cd80b61901ee
+  path: testing.testcasesketch.integration-advanced-overlay-components-command-palette-component-should-render-when-open-is-true
   spec_node_id: testing.testcasesketch
   type: testcasesketch
   layer_id: testing
-  name: "integration: Advanced Overlay Components > CommandPalette Component > should render when isOpen is true"
+  name: "integration: Advanced Overlay Components > CommandPalette Component > should render when open is true"
   attributes:
     status: automated
   source_reference:
     provenance: extracted
     locations:
       - file: tests/overlay-advanced.spec.ts
-        symbol: "integration: Advanced Overlay Components > CommandPalette Component > should render when isOpen is true"
+        symbol: "integration: Advanced Overlay Components > CommandPalette Component > should render when open is true"
   metadata:
     created_at: 2026-11-24T19:01:20.578Z
-    updated_at: 2026-11-24T19:01:20.578Z
+    updated_at: 2026-12-21T18:01:50.681Z
     version: 1
 testing.testcasesketch.integration-advanced-overlay-components-dark-canvas-command-palette-dark-snapshot:
   id: 92b9a1e3-5050-408f-b9d6-10a4c5bb8595
@@ -9490,23 +9653,23 @@ testing.testcasesketch.integration-advanced-overlay-components-drawer-component-
     created_at: 2026-11-24T19:01:20.578Z
     updated_at: 2026-11-24T19:01:20.578Z
     version: 1
-testing.testcasesketch.integration-advanced-overlay-components-drawer-component-should-render-when-is-open-is-true:
-  id: 03ce4196-5405-4aaf-9fa8-e8351162941f
-  path: testing.testcasesketch.integration-advanced-overlay-components-drawer-component-should-render-when-is-open-is-true
+testing.testcasesketch.integration-advanced-overlay-components-drawer-component-should-render-when-open-is-true:
+  id: 71b333de-cc82-4f88-a6ef-04d94863274b
+  path: testing.testcasesketch.integration-advanced-overlay-components-drawer-component-should-render-when-open-is-true
   spec_node_id: testing.testcasesketch
   type: testcasesketch
   layer_id: testing
-  name: "integration: Advanced Overlay Components > Drawer Component > should render when isOpen is true"
+  name: "integration: Advanced Overlay Components > Drawer Component > should render when open is true"
   attributes:
     status: automated
   source_reference:
     provenance: extracted
     locations:
       - file: tests/overlay-advanced.spec.ts
-        symbol: "integration: Advanced Overlay Components > Drawer Component > should render when isOpen is true"
+        symbol: "integration: Advanced Overlay Components > Drawer Component > should render when open is true"
   metadata:
     created_at: 2026-11-24T19:01:20.578Z
-    updated_at: 2026-11-24T19:01:20.578Z
+    updated_at: 2026-12-21T18:01:51.467Z
     version: 1
 testing.testcasesketch.integration-advanced-overlay-components-drawer-component-should-support-different-positions-left-686b3a50:
   id: 43fef02f-f5bf-416d-8ef7-4bfb2b69b09a
@@ -21853,23 +22016,23 @@ testing.testcasesketch.integration-overlay-components-modal-component-should-loc
     created_at: 2026-11-24T19:01:20.579Z
     updated_at: 2026-11-24T19:01:20.579Z
     version: 1
-testing.testcasesketch.integration-overlay-components-modal-component-should-render-when-is-open-is-true:
-  id: 3eb87da0-ffb8-4d6d-b6af-dc3ce40e7489
-  path: testing.testcasesketch.integration-overlay-components-modal-component-should-render-when-is-open-is-true
+testing.testcasesketch.integration-overlay-components-modal-component-should-render-when-open-is-true:
+  id: 3349716d-b186-4847-b77b-c57e12a922c5
+  path: testing.testcasesketch.integration-overlay-components-modal-component-should-render-when-open-is-true
   spec_node_id: testing.testcasesketch
   type: testcasesketch
   layer_id: testing
-  name: "integration: Overlay Components > Modal Component > should render when isOpen is true"
+  name: "integration: Overlay Components > Modal Component > should render when open is true"
   attributes:
     status: automated
   source_reference:
     provenance: extracted
     locations:
       - file: tests/overlay-components.spec.ts
-        symbol: "integration: Overlay Components > Modal Component > should render when isOpen is true"
+        symbol: "integration: Overlay Components > Modal Component > should render when open is true"
   metadata:
     created_at: 2026-11-24T19:01:20.579Z
-    updated_at: 2026-11-24T19:01:20.579Z
+    updated_at: 2026-12-21T18:01:52.410Z
     version: 1
 testing.testcasesketch.integration-overlay-components-modal-component-should-restore-body-overflow-when-closed:
   id: 1b08e4e5-a83b-4a83-b1fc-597e4ca1cdcd
@@ -22285,23 +22448,23 @@ testing.testcasesketch.integration-overlay-components-toast-component-should-dis
     created_at: 2026-11-24T19:01:20.579Z
     updated_at: 2026-11-24T19:01:20.579Z
     version: 1
-testing.testcasesketch.integration-overlay-components-toast-component-should-render-when-is-open-is-true:
-  id: 48066950-9b2e-41cc-9a02-c137e85c47ee
-  path: testing.testcasesketch.integration-overlay-components-toast-component-should-render-when-is-open-is-true
+testing.testcasesketch.integration-overlay-components-toast-component-should-render-when-open-is-true:
+  id: 354ab037-17a2-4b54-90ee-5386b2b3a86b
+  path: testing.testcasesketch.integration-overlay-components-toast-component-should-render-when-open-is-true
   spec_node_id: testing.testcasesketch
   type: testcasesketch
   layer_id: testing
-  name: "integration: Overlay Components > Toast Component > should render when isOpen is true"
+  name: "integration: Overlay Components > Toast Component > should render when open is true"
   attributes:
     status: automated
   source_reference:
     provenance: extracted
     locations:
       - file: tests/overlay-components.spec.ts
-        symbol: "integration: Overlay Components > Toast Component > should render when isOpen is true"
+        symbol: "integration: Overlay Components > Toast Component > should render when open is true"
   metadata:
     created_at: 2026-11-24T19:01:20.579Z
-    updated_at: 2026-11-24T19:01:20.579Z
+    updated_at: 2026-12-21T18:01:55.037Z
     version: 1
 testing.testcasesketch.integration-overlay-components-toast-component-should-support-different-variants-with-appropriate-b0a788c9:
   id: c6bbddc0-288d-45f3-9133-6ded5c5edfcb
@@ -26551,41 +26714,41 @@ testing.testcasesketch.integration-workspace-switcher-dialog-should-display-titl
     created_at: 2026-11-24T19:01:20.588Z
     updated_at: 2026-11-24T19:01:20.588Z
     version: 1
-testing.testcasesketch.integration-workspace-switcher-dialog-should-not-be-visible-when-is-open-is-false:
-  id: 3fc7ee7e-90a1-4f00-becd-ce84dec77415
-  path: testing.testcasesketch.integration-workspace-switcher-dialog-should-not-be-visible-when-is-open-is-false
+testing.testcasesketch.integration-workspace-switcher-dialog-should-not-be-visible-when-open-is-false:
+  id: ad07f452-0b28-4bbc-b02c-0523b0be2837
+  path: testing.testcasesketch.integration-workspace-switcher-dialog-should-not-be-visible-when-open-is-false
   spec_node_id: testing.testcasesketch
   type: testcasesketch
   layer_id: testing
-  name: "integration: WorkspaceSwitcherDialog > should not be visible when isOpen is false"
+  name: "integration: WorkspaceSwitcherDialog > should not be visible when open is false"
   attributes:
     status: automated
   source_reference:
     provenance: extracted
     locations:
       - file: tests/workspace-switcher-dialog.spec.ts
-        symbol: "integration: WorkspaceSwitcherDialog > should not be visible when isOpen is false"
+        symbol: "integration: WorkspaceSwitcherDialog > should not be visible when open is false"
   metadata:
     created_at: 2026-11-24T19:01:20.588Z
-    updated_at: 2026-11-24T19:01:20.588Z
+    updated_at: 2026-12-21T18:01:55.926Z
     version: 1
-testing.testcasesketch.integration-workspace-switcher-dialog-should-render-when-is-open-is-true:
-  id: 618760eb-e5cf-4969-a5ac-6d2bb89ca277
-  path: testing.testcasesketch.integration-workspace-switcher-dialog-should-render-when-is-open-is-true
+testing.testcasesketch.integration-workspace-switcher-dialog-should-render-when-open-is-true:
+  id: 097ae558-8b43-4fa9-aaa8-4bf7d8da95e0
+  path: testing.testcasesketch.integration-workspace-switcher-dialog-should-render-when-open-is-true
   spec_node_id: testing.testcasesketch
   type: testcasesketch
   layer_id: testing
-  name: "integration: WorkspaceSwitcherDialog > should render when isOpen is true"
+  name: "integration: WorkspaceSwitcherDialog > should render when open is true"
   attributes:
     status: automated
   source_reference:
     provenance: extracted
     locations:
       - file: tests/workspace-switcher-dialog.spec.ts
-        symbol: "integration: WorkspaceSwitcherDialog > should render when isOpen is true"
+        symbol: "integration: WorkspaceSwitcherDialog > should render when open is true"
   metadata:
     created_at: 2026-11-24T19:01:20.588Z
-    updated_at: 2026-11-24T19:01:20.588Z
+    updated_at: 2026-12-21T18:01:56.479Z
     version: 1
 testing.testcasesketch.integration-workspace-switcher-dialog-visual-snapshot-of-workspace-switcher-dialog:
   id: c0535b4a-c382-44dc-90e4-bff241dc1efc
@@ -29309,6 +29472,25 @@ testing.testcasesketch.longest-increasing-returns-a-valid-longest-run-on-a-shuff
   metadata:
     created_at: 2026-11-24T19:01:20.537Z
     updated_at: 2026-11-24T19:01:20.537Z
+    version: 1
+testing.testcasesketch.louvain-cluster-ids-never-name-a-real-node:
+  id: 6c6f2225-94e6-45c6-a4c8-d7b3f3735420
+  path: testing.testcasesketch.louvain-cluster-ids-never-name-a-real-node
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: Louvain cluster ids never name a real node
+  description: "louvainCluster on ids that look like cluster ids (cluster-root, cluster-L0-a): no root or cluster id equals a node id, all ids are unique, and clusterIdPrefix keeps cluster- when no id starts with it."
+  attributes:
+    status: implemented
+  source_reference:
+    provenance: manual
+    locations:
+      - file: src/utils/__tests__/layoutInput.test.ts
+        symbol: Louvain cluster ids
+  metadata:
+    created_at: 2026-12-21T18:19:16.730Z
+    updated_at: 2026-12-21T18:19:16.730Z
     version: 1
 testing.testcasesketch.louvain-cluster-puts-a-hub-and-its-leaves-in-one-cluster:
   id: 9835d37a-9273-4e30-95df-4535679d006a
@@ -34376,6 +34558,96 @@ testing.testcasesketch.row-pair-crossings-matches-the-pairwise-count-on-random-r
   metadata:
     created_at: 2026-11-24T19:01:20.543Z
     updated_at: 2026-11-24T19:01:20.543Z
+    version: 1
+testing.testcasesketch.s-open-state-684-is-hidden-by-open-false-and-by-leaving-both-props-out:
+  id: 21f95c00-02d1-42d8-b27c-560590b5a4ea
+  path: testing.testcasesketch.s-open-state-684-is-hidden-by-open-false-and-by-leaving-both-props-out
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: "%s open state (#684) > is hidden by `open={false}` and by leaving both props out"
+  attributes:
+    status: automated
+  source_reference:
+    provenance: manual
+    locations:
+      - file: src/components/__tests__/openProp.test.tsx
+        symbol: "%s open state (#684) > is hidden by `open={false}` and by leaving both props out"
+  metadata:
+    created_at: 2026-12-21T18:08:52.452Z
+    updated_at: 2026-12-21T18:08:52.452Z
+    version: 1
+testing.testcasesketch.s-open-state-684-is-shown-by-open:
+  id: 1286b443-98b0-498f-b74d-0590570165b1
+  path: testing.testcasesketch.s-open-state-684-is-shown-by-open
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: "%s open state (#684) > is shown by `open`"
+  attributes:
+    status: automated
+  source_reference:
+    provenance: manual
+    locations:
+      - file: src/components/__tests__/openProp.test.tsx
+        symbol: "%s open state (#684) > is shown by `open`"
+  metadata:
+    created_at: 2026-12-21T18:08:52.452Z
+    updated_at: 2026-12-21T18:08:52.452Z
+    version: 1
+testing.testcasesketch.s-open-state-684-lets-open-win-when-both-are-given:
+  id: 06dc23f7-bcce-42df-af33-5bfa0c60a903
+  path: testing.testcasesketch.s-open-state-684-lets-open-win-when-both-are-given
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: "%s open state (#684) > lets `open` win when both are given"
+  attributes:
+    status: automated
+  source_reference:
+    provenance: manual
+    locations:
+      - file: src/components/__tests__/openProp.test.tsx
+        symbol: "%s open state (#684) > lets `open` win when both are given"
+  metadata:
+    created_at: 2026-12-21T18:08:52.452Z
+    updated_at: 2026-12-21T18:08:52.452Z
+    version: 1
+testing.testcasesketch.s-open-state-684-still-works-with-the-deprecated-is-open:
+  id: 7330a905-6511-426e-a4da-875c22dd55a4
+  path: testing.testcasesketch.s-open-state-684-still-works-with-the-deprecated-is-open
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: "%s open state (#684) > still works with the deprecated `isOpen`"
+  attributes:
+    status: automated
+  source_reference:
+    provenance: manual
+    locations:
+      - file: src/components/__tests__/openProp.test.tsx
+        symbol: "%s open state (#684) > still works with the deprecated `isOpen`"
+  metadata:
+    created_at: 2026-12-21T18:08:52.452Z
+    updated_at: 2026-12-21T18:08:52.452Z
+    version: 1
+testing.testcasesketch.s-open-state-684-warns-about-nothing-and-leaves-neither-prop-on-the-dom:
+  id: 367c9b89-d133-455b-982f-950ab140ec36
+  path: testing.testcasesketch.s-open-state-684-warns-about-nothing-and-leaves-neither-prop-on-the-dom
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: "%s open state (#684) > warns about nothing and leaves neither prop on the DOM"
+  attributes:
+    status: automated
+  source_reference:
+    provenance: manual
+    locations:
+      - file: src/components/__tests__/openProp.test.tsx
+        symbol: "%s open state (#684) > warns about nothing and leaves neither prop on the DOM"
+  metadata:
+    created_at: 2026-12-21T18:08:52.452Z
+    updated_at: 2026-12-21T18:08:52.452Z
     version: 1
 testing.testcasesketch.sanitize-layered-graph-explorer-snapshot-checks-the-view-labels-and-stack-camera:
   id: 7a8c7156-bfd4-4cbb-ba58-25ab63fe5bec

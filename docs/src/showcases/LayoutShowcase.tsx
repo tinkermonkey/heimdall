@@ -87,7 +87,7 @@ export function DrawerShowcase() {
           <Button variant="secondary" onClick={() => setLeftOpen(true)}>Left drawer</Button>
           <Button variant="ghost" onClick={() => setWideOpen(true)}>Wide right (480px)</Button>
         </DemoRow>
-        <Drawer isOpen={rightOpen} onClose={() => setRightOpen(false)} title="Record details" position="right">
+        <Drawer open={rightOpen} onClose={() => setRightOpen(false)} title="Record details" position="right">
           <div style={{ padding: '0 0 16px', color: fg2, fontSize: 13, lineHeight: 1.65 }}>
             <div style={{ marginBottom: 16, borderBottom: `1px solid ${border}`, paddingBottom: 16 }}>
               <div style={{ fontFamily: 'var(--font-mono, monospace)', fontSize: 10, textTransform: 'uppercase', letterSpacing: '0.08em', color: fg3, marginBottom: 4 }}>Identifier</div>
@@ -99,10 +99,10 @@ export function DrawerShowcase() {
             </div>
           </div>
         </Drawer>
-        <Drawer isOpen={leftOpen} onClose={() => setLeftOpen(false)} title="Navigation" position="left">
+        <Drawer open={leftOpen} onClose={() => setLeftOpen(false)} title="Navigation" position="left">
           <div style={{ color: fg2, fontSize: 13 }}>Left drawer content — typically secondary navigation or filters.</div>
         </Drawer>
-        <Drawer isOpen={wideOpen} onClose={() => setWideOpen(false)} title="Wide drawer" position="right" width="480px">
+        <Drawer open={wideOpen} onClose={() => setWideOpen(false)} title="Wide drawer" position="right" width="480px">
           <div style={{ color: fg2, fontSize: 13 }}>Wide drawer — pass a custom width prop for form-heavy or multi-column content.</div>
         </Drawer>
       </ShowcaseSection>
@@ -110,7 +110,7 @@ export function DrawerShowcase() {
         <DemoRow>
           <Button variant="secondary" onClick={() => setNoTitleOpen(true)}>Drawer without title</Button>
         </DemoRow>
-        <Drawer isOpen={noTitleOpen} onClose={() => setNoTitleOpen(false)}>
+        <Drawer open={noTitleOpen} onClose={() => setNoTitleOpen(false)}>
           <div style={{ color: fg2, fontSize: 13 }}>Omit the title prop for a drawer with no header title. The close button is present unless hideClose is set.</div>
         </Drawer>
       </ShowcaseSection>
@@ -119,7 +119,7 @@ export function DrawerShowcase() {
           <Button variant="secondary" onClick={() => setSlotsOpen(true)}>Drawer with slots</Button>
         </DemoRow>
         <Drawer
-          isOpen={slotsOpen}
+          open={slotsOpen}
           onClose={() => setSlotsOpen(false)}
           width="420px"
           title={<>Edit <Chip form="id-tag">cls_organism</Chip></>}
@@ -142,7 +142,7 @@ export function DrawerShowcase() {
       </ShowcaseSection>
       <ShowcaseSection label="Props">
         <PropsTable>
-          <PropRow name="isOpen" type="boolean" description="Controls visibility" />
+          <PropRow name="open" type="boolean" description="Controls visibility" />
           <PropRow name="onClose" type="() => void" description="Called on Escape or backdrop click" />
           <PropRow name="title" type="ReactNode" description="Header title and the dialog's accessible name — a string, or inline content such as a name and a chip. Omit to render without a header title" />
           <PropRow name="headerAction" type="ReactNode" description="Actions in the header, before the close button" />

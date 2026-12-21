@@ -1,6 +1,7 @@
 import { hierarchy, tree as d3tree, packSiblings, type HierarchyNode } from 'd3-hierarchy'
 import { type HierarchyEdge, type StructuralForest } from './graphHierarchy'
 import { separationPass, type LayoutNode } from './graphLayout'
+import { cleanLayoutGraph } from './layoutInput'
 
 export interface RadialTreeLayoutOptions {
   /**
@@ -55,7 +56,7 @@ const COUSIN_SEPARATION = 1.5
  * 4. Global separation pass (safety net; a no-op when the analytic placement is clean)
  * 5. Recompute trunk boundaries in case the separation pass moved anything outward
  *
- * @param visibleNodes - Only currently visible (non-collapsed) nodes for placement
+ * @param rawNodes - Only currently visible (non-collapsed) nodes for placement
  * @param edges - Unused; accepted for API consistency with other layout functions
  * @param dims - Measured dimensions per node. Nodes missing from it (e.g. hidden inside a collapsed
  *   subtree, so never measured) are sized as the largest measured node.
@@ -63,7 +64,7 @@ const COUSIN_SEPARATION = 1.5
  * @param options - Layout configuration
  */
 export function radialTreeLayout(
-  visibleNodes: readonly LayoutNode[],
+  rawNodes: readonly LayoutNode[],
   _edges: readonly HierarchyEdge[],
   dims: ReadonlyMap<string, { width: number; height: number }>,
   fullForest: StructuralForest,
@@ -81,6 +82,9 @@ export function radialTreeLayout(
     ringGeometry: [],
   }
 
+  // Duplicate ids: the first copy is kept (layoutInput.ts). Edges are not read: the forest, built
+  // by buildStructuralForest, already ignores self-loops, unknown ends and repeated edges.
+  const visibleNodes = cleanLayoutGraph(rawNodes, []).nodes
   if (visibleNodes.length === 0) return result
 
   const forest = fullForest

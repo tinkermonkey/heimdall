@@ -319,17 +319,17 @@ export function ChatMarkdownContentShowcase() {
   return (
     <div>
       <PageHeader name="ChatMarkdownContent" description="Renders a GitHub-flavored Markdown string with Heimdall chat typography. The standard renderer for model output, and for notes outside chat." />
-      <ShowcaseSection label="Links" description="Every link opens in a new tab by default. linkTarget keeps a link in the page: '_self' for all of them, or a function of the href.">
+      <ShowcaseSection label="Links" description="A relative, #hash or same-origin link opens in the same tab and an external link in a new one. linkTarget overrides that: '_blank' or '_self' for every link, or a function of the href.">
         <div style={{ display: 'flex', flexDirection: 'column', gap: 12, maxWidth: 520 }}>
           <ChatMarkdownContent content={content} />
-          <ChatMarkdownContent content={content} linkTarget={(href) => (href?.startsWith('/') ? '_self' : '_blank')} />
+          <ChatMarkdownContent content={content} linkTarget="_blank" />
         </div>
       </ShowcaseSection>
       <ShowcaseSection label="Props">
         <PropsTable>
           <PropRow name="content" type="string" description="Markdown source" />
           <PropRow name="isStreaming" type="boolean" def="false" description="Blinking cursor after the last block; sets aria-busy" />
-          <PropRow name="linkTarget" type="'_blank' | '_self' | (href) => '_blank' | '_self'" def="'_blank'" description="Where links open; '_blank' adds rel=&quot;noopener noreferrer&quot;" />
+          <PropRow name="linkTarget" type="'_blank' | '_self' | (href) => '_blank' | '_self'" def="internal: same tab; external: '_blank'" description="Where links open. Left out, an internal link has no target and an external one opens a new tab; '_blank' adds rel=&quot;noopener noreferrer&quot;" />
           <PropRow name="syntaxHighlighter" type="(code: string, language: string) => ReactNode" description="Replaces fenced code blocks that declare a language" />
           <PropRow name="className" type="string" description="Extra class on the root" />
           <PropRow name="...divProps" type="HTMLAttributes<HTMLDivElement>" description="id, data-testid, aria-* and other attributes land on the root element" />

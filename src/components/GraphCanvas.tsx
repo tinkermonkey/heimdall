@@ -2430,12 +2430,14 @@ export const GraphCanvas = React.forwardRef<HTMLDivElement, GraphCanvasProps>(
         let rings: RingGeometry[] = [];
         let groups: ReadonlyMap<string, GraphGroupRect> = NO_GROUPS;
         try {
-          const layoutNodes = visibleNodes.map((n, i) => ({
+          // One convention for every engine (layoutInput.ts): a node without explicit coordinates is
+          // unplaced (NaN) and each engine places it its own way ('force' seeds it on a circle,
+          // 'organic' and 'orthogonal' solve it cold, 'galaxy' computes its home from the hierarchy);
+          // a node with them is pinned there.
+          const layoutNodes = visibleNodes.map((n) => ({
             id: n.id,
-            // Nodes without explicit coords start on a circle so 'force'/'force-clustered' converge
-            // cleanly. 'galaxy' ignores this seed — its home position is computed from the hierarchy.
-            x: n.x ?? Math.cos((2 * Math.PI * i) / visibleNodes.length) * 120,
-            y: n.y ?? Math.sin((2 * Math.PI * i) / visibleNodes.length) * 120,
+            x: n.x ?? NaN,
+            y: n.y ?? NaN,
             width: dims.get(n.id)?.width ?? DEFAULT_NODE_W,
             height: dims.get(n.id)?.height ?? DEFAULT_NODE_H,
             pinned: n.x !== undefined && n.y !== undefined,
@@ -2493,18 +2495,9 @@ export const GraphCanvas = React.forwardRef<HTMLDivElement, GraphCanvasProps>(
               ...(e.label ? organicLabelHints(e.label, dims.get(e.sourceId), dims.get(e.targetId), edgeLabelMaxWidth) : {}),
             }));
             // organicLayout reads node x/y as a sketch only when at least 70% of nodes have
-            // coordinates and the placed nodes already honor its post-conditions; nodes without
-            // explicit coordinates get NaN (not the circle seed above) so a first render is always a
-            // cold, MDS-seeded solve, and a node the caller positioned is pinned and held exactly.
-            const organicNodes = visibleNodes.map((n) => ({
-              id: n.id,
-              x: n.x ?? NaN,
-              y: n.y ?? NaN,
-              width: dims.get(n.id)?.width ?? DEFAULT_NODE_W,
-              height: dims.get(n.id)?.height ?? DEFAULT_NODE_H,
-              pinned: n.x !== undefined && n.y !== undefined,
-            }));
-            positions = organicLayout(organicNodes, layoutEdges, {
+            // coordinates and the placed nodes already honor its post-conditions, so a first render
+            // is always a cold, MDS-seeded solve, and a node the caller positioned is pinned and held exactly.
+            positions = organicLayout(layoutNodes, layoutEdges, {
               minimumNodeDistance: nodeMargin,
             }).positions;
           } else if (layout === "orthogonal") {

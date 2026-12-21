@@ -40,6 +40,7 @@ import {
 import type { Point } from '../utils/graph'
 import type { BuildLayeredIndexOptions, IndexedNode } from '../utils/layered/types'
 import './LayerStack.css'
+import { compareText } from '../utils/layoutInput'
 
 /** Which direct manipulation the scene accepts. Every kind defaults to on. */
 export interface LayerStackInteractions {
@@ -1018,7 +1019,7 @@ export const LayerStack = React.forwardRef<LayerStackHandle, LayerStackProps>(
     const nodesByLayer = useMemo(() => {
       const m = new Map<string, IndexedNode[]>()
       for (const l of visibleLayers) {
-        m.set(l.id, l.nodeIds.map((id) => index.nodeById.get(id)!).sort((a, b) => a.label.localeCompare(b.label)))
+        m.set(l.id, l.nodeIds.map((id) => index.nodeById.get(id)!).sort((a, b) => compareText(a.label, b.label)))
       }
       return m
     }, [visibleLayers, index])

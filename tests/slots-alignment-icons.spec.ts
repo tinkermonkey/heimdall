@@ -123,13 +123,14 @@ test.describe('integration: Slots, alignment and icons', () => {
   test('ChatMarkdownContent keeps a link in the page and forwards attributes to its root', async ({ page }) => {
     await open(page)
 
-    // Default output is unchanged: every link opens a new tab.
+    // Default: an internal link stays in the tab (no target, no rel), an external one opens a new tab.
     const defaults = page.getByTestId('md-default')
-    await expect(defaults.getByRole('link', { name: 'internal' })).toHaveAttribute('target', '_blank')
-    await expect(defaults.getByRole('link', { name: 'internal' })).toHaveAttribute('rel', 'noopener noreferrer')
+    expect(await defaults.getByRole('link', { name: 'internal' }).getAttribute('target')).toBeNull()
+    expect(await defaults.getByRole('link', { name: 'internal' }).getAttribute('rel')).toBeNull()
     await expect(defaults.getByRole('link', { name: 'external' })).toHaveAttribute('target', '_blank')
+    await expect(defaults.getByRole('link', { name: 'external' })).toHaveAttribute('rel', 'noopener noreferrer')
 
-    // linkTarget as a function of the href: internal links stay, external ones open a tab.
+    // linkTarget as a function of the href replaces the default.
     const byHref = page.getByTestId('md-by-href')
     await expect(byHref.getByRole('link', { name: 'internal' })).toHaveAttribute('target', '_self')
     expect(await byHref.getByRole('link', { name: 'internal' }).getAttribute('rel')).toBeNull()

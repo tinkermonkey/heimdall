@@ -8,6 +8,7 @@ import { busLeads } from './orthogonalBus'
 import { planAndRoute, planPorts, type PortPlan } from './orthogonalPorts'
 import { drawingStats, crossingBar, MAX_BENDS_BAR } from './orthogonalRefine'
 import { AnchorSnap, channelRoomOf, gridAxis, packedChannels, placeSketch, tableAxis, uniformAxis, uniformPitch, type AnchorGridKind, type Axis } from './orthogonalSnap'
+import { cleanLayoutGraph, perInputEdge } from './layoutInput'
 
 /**
  * The engine's modules (#630): this file orchestrates one call (`runOrthogonalLayout`: normalize, place, snap, route,
@@ -928,7 +929,11 @@ export class OrthogonalLayout<N extends LayoutNode = LayoutNode, E extends Ortho
    * Places and routes the graph. Routes come back index-aligned with `edges`. `drawnGrid`: the `grid`
    * of the run whose positions come back as pins, read as OrthogonalLayoutOptions.drawnGrid (#606).
    */
-  layout(nodes: readonly N[], edges: readonly E[], drawnGrid?: OrthogonalLayoutResult['grid']): OrthogonalLayoutResult {
+  layout(rawNodes: readonly N[], rawEdges: readonly E[], drawnGrid?: OrthogonalLayoutResult['grid']): OrthogonalLayoutResult {
+    // Duplicate ids (the first copy is kept), self-loops, unknown ends and unplaced pins: see
+    // layoutInput.ts. Parallel edges are kept: each is routed and drawn as its own line.
+    const clean = cleanLayoutGraph(rawNodes, rawEdges, { parallelEdges: 'keep' })
+    const { nodes, edges } = clean
     const byId = new Map<string, N>()
     for (const nd of nodes) byId.set(nd.id, nd)
     const classified = edges.map(e => ({
@@ -940,7 +945,16 @@ export class OrthogonalLayout<N extends LayoutNode = LayoutNode, E extends Ortho
     const options = this.resolveOptions()
     const isPageNode = (id: string) => { const nd = byId.get(id); return nd ? this.isPageNode(nd) : true }
     // The drawn grid is this run's argument only: a constructor's would outlive the run that drew it.
-    return layoutAnchored(nodes, classified, { ...options, isPageNode, drawnGrid })
+    const result = layoutAnchored(nodes, classified, { ...options, isPageNode, drawnGrid })
+    if (edges === rawEdges) return result
+    // Back to one route (and bus group) per input edge; an edge the cleaning dropped gets an empty route (#570).
+    const dropped = clean.edgeIndex.filter(i => i < 0).length
+    return {
+      ...result,
+      routes: perInputEdge(result.routes, clean.edgeIndex, r => r, () => []),
+      groups: clean.edgeIndex.map(i => (i < 0 ? undefined : result.groups[i])),
+      stats: { ...result.stats, droppedEdges: result.stats.droppedEdges + dropped },
+    }
   }
 }
 

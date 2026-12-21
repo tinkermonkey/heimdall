@@ -84,7 +84,7 @@ export default function ControlledSearchTestPage() {
         <div data-testid="chosen">{chosen}</div>
       </div>
       <CommandPalette
-        isOpen={open}
+        open={open}
         onClose={() => setOpen(false)}
         commands={commands}
         query={query}
