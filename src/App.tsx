@@ -69,6 +69,7 @@ import LineageRailTestPage from './test-pages/LineageRailTestPage'
 import LinksAndSelectTestPage from './test-pages/LinksAndSelectTestPage'
 import LoadingAndFieldLinkingTestPage from './test-pages/LoadingAndFieldLinkingTestPage'
 import ControlledOpenTestPage from './test-pages/ControlledOpenTestPage'
+import ConfirmDialogStatesTestPage from './test-pages/ConfirmDialogStatesTestPage'
 import PaneRailTestPage from './test-pages/PaneRailTestPage'
 import DiffViewerTestPage from './test-pages/DiffViewerTestPage'
 import VersionTimelineTestPage from './test-pages/VersionTimelineTestPage'
@@ -192,6 +193,10 @@ export default function App() {
 
   if (exampleParam === 'controlled-open') {
     return <ControlledOpenTestPage />
+  }
+
+  if (exampleParam === 'confirm-dialog-states') {
+    return <ConfirmDialogStatesTestPage />
   }
 
   if (exampleParam === 'links-and-select') {

@@ -1,0 +1,14 @@
+id: changeset-1797885088728-pk8o6rnee
+name: extract-f072c0d..2b4ca9e
+description: "As-built record of the ConfirmDialog loading, confirmDisabled and confirmText, Modal dismissible and ChatMarkdownContent hydration build (#668, #709), to verify the confirm-dialog-pending-ssr-links-668-709 plan."
+created: 2026-12-21T20:31:28.748Z
+modified: 2026-12-21T20:36:19.383Z
+status: recorded
+baseSnapshot: v2:sha256:e864a07e357b8d484274aa7453deb46f8210c10b15ad965d7745bad2f1935b9c
+origin:
+  kind: extract
+purpose: verification
+verifies: changeset-1797884440025-g0528blns
+scope:
+  since: origin/main
+  codeCommit: 2b4ca9ef0f1818ce92fef620a81a009ce122b169

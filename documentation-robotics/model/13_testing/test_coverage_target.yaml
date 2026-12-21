@@ -321,6 +321,25 @@ testing.testcoveragetarget.chat-components:
     created_at: 2026-11-23T16:46:06.884Z
     updated_at: 2026-11-23T16:46:06.884Z
     version: 1
+testing.testcoveragetarget.chat-markdown-hydration:
+  id: b7f90c77-26ef-4522-b2e4-50ddb87e3410
+  path: testing.testcoveragetarget.chat-markdown-hydration
+  spec_node_id: testing.testcoveragetarget
+  type: testcoveragetarget
+  layer_id: testing
+  name: Chat Markdown Hydration
+  description: "Vitest src/components/__tests__/chatMarkdownHydration.test.tsx: a server-rendered ChatMarkdownContent hydrates with no mismatch (#709)."
+  attributes:
+    targetType: ui-component
+    priority: medium
+  source_reference:
+    provenance: manual
+    locations:
+      - file: src/components/__tests__/chatMarkdownHydration.test.tsx
+  metadata:
+    created_at: 2026-12-21T20:20:54.133Z
+    updated_at: 2026-12-21T20:20:54.133Z
+    version: 1
 testing.testcoveragetarget.collapse-toggling:
   id: 62433803-4b4b-41d1-996b-ac88812915d2
   path: testing.testcoveragetarget.collapse-toggling
@@ -418,6 +437,27 @@ testing.testcoveragetarget.compound-layout-browser:
   metadata:
     created_at: 2026-12-04T17:44:22.687Z
     updated_at: 2026-12-04T17:44:22.687Z
+    version: 1
+testing.testcoveragetarget.confirm-dialog-pending-state:
+  id: 9897cf38-3aa0-4541-b5fb-6b33f4f53a2f
+  path: testing.testcoveragetarget.confirm-dialog-pending-state
+  spec_node_id: testing.testcoveragetarget
+  type: testcoveragetarget
+  layer_id: testing
+  name: Confirm Dialog Pending State
+  description: "Vitest src/components/__tests__/modalDismissible.test.tsx and confirmDialogPending.test.tsx, and Playwright tests/confirm-dialog-states.spec.ts: loading, confirmDisabled, confirmText and dismissible (#668)."
+  attributes:
+    targetType: ui-component
+    priority: high
+  source_reference:
+    provenance: manual
+    locations:
+      - file: src/components/__tests__/modalDismissible.test.tsx
+      - file: src/components/__tests__/confirmDialogPending.test.tsx
+      - file: tests/confirm-dialog-states.spec.ts
+  metadata:
+    created_at: 2026-12-21T20:20:54.133Z
+    updated_at: 2026-12-21T20:20:54.133Z
     version: 1
 testing.testcoveragetarget.controlled-open-states:
   id: 4f0435c9-d2e9-4a4b-a0ee-42d8958fa9a5

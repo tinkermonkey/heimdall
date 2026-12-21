@@ -433,7 +433,7 @@ ux.librarycomponent.chat-markdown-content:
   type: librarycomponent
   layer_id: ux
   name: ChatMarkdownContent
-  description: 'Renders a markdown string (GitHub-flavored) with Heimdall chat typography; the standard renderer for model output in a message body. Links are chosen per link: an internal link (a relative path, a `#hash`, a link with no href, or an absolute URL on the page''s own origin, read from `window.location`) opens in the same tab with no `target`, an external link opens a new tab with `rel="noopener noreferrer"` (#696). With no `window` (server rendering) an absolute URL counts as external. `linkTarget` (`_blank`, `_self`, or a function of the href) overrides that for every link and is read through a ref, and other attributes (`data-testid`, `aria-*`, `id`) reach the root (#677).'
+  description: 'Renders a markdown string (GitHub-flavored) with Heimdall chat typography; the standard renderer for model output in a message body. Links are chosen per link: an internal link (a relative path, a `#hash`, a link with no href, or an absolute URL on the page''s own origin, read from `window.location`) opens in the same tab with no `target`, an external link opens a new tab with `rel="noopener noreferrer"` (#696). An absolute URL is compared with the page''s origin only once the component is on the client: server rendering, and the first render of a hydrating client, count it as external, so both sides draw the same `target` and hydration reports no mismatch; a client-only render decides at once (#709). `linkTarget` (`_blank`, `_self`, or a function of the href) overrides that for every link and is read through a ref, and other attributes (`data-testid`, `aria-*`, `id`) reach the root (#677).'
   attributes:
     type: display
     category: heimdall-chat
@@ -445,8 +445,8 @@ ux.librarycomponent.chat-markdown-content:
         symbol: ChatMarkdownContent
   metadata:
     created_at: 2026-11-23T16:44:48.925Z
-    updated_at: 2026-12-21T18:14:50.235Z
-    version: 3
+    updated_at: 2026-12-21T20:36:16.692Z
+    version: 4
 ux.librarycomponent.chat-message:
   id: 829f8f1d-fa50-4da5-83ed-19adf319ce98
   path: ux.librarycomponent.chat-message
@@ -580,7 +580,7 @@ ux.librarycomponent.confirm-dialog:
   type: librarycomponent
   layer_id: ux
   name: ConfirmDialog
-  description: Two-button confirmation built on `Modal`, so it renders in the same body portal (#706). Remaining props spread onto the dialog div through Modal (#473). Shown by `open`; `isOpen` is a deprecated alias and `open` wins when both are given (#684).
+  description: 'Two-button confirmation built on `Modal`, so it renders in the same body portal (#706). Remaining props spread onto the dialog div through Modal (#473). Shown by `open`; `isOpen` is a deprecated alias and `open` wins when both are given (#684). `loading` (#668): both buttons are off, Confirm shows Button''s spinner, the dialog is `aria-busy` and not `dismissible`, so Escape, a backdrop click and the close button do nothing until the app clears it. `confirmDisabled` holds Confirm off. `confirmText` adds a labelled mono TextInput ("Type <text> to confirm") that keeps Confirm off until the input equals it exactly; Enter in the input confirms once it matches, and the input clears when the dialog closes. The app keeps owning the async work; with none of the three set the dialog is unchanged.'
   attributes:
     type: feedback
     category: heimdall-overlays
@@ -592,8 +592,8 @@ ux.librarycomponent.confirm-dialog:
         symbol: ConfirmDialog
   metadata:
     created_at: 2026-11-23T16:44:48.924Z
-    updated_at: 2026-12-21T20:03:50.682Z
-    version: 3
+    updated_at: 2026-12-21T20:36:16.692Z
+    version: 4
 ux.librarycomponent.detail-drawer:
   id: ae6fd621-3875-413f-905f-d18f8e823413
   path: ux.librarycomponent.detail-drawer
@@ -1473,7 +1473,7 @@ ux.librarycomponent.modal:
   type: librarycomponent
   layer_id: ux
   name: Modal
-  description: General-purpose dialog with header, body, footer, and optional hint strip. Shown by `open`; `isOpen` is a deprecated alias and `open` wins when both are given (#684). Renders in a portal on document.body (useOverlayPortal), so one opened from a sticky shell slot is above the chrome; it stacks in open order above an earlier Drawer, and its focus trap starts once it is in place (#706).
+  description: "General-purpose dialog with header, body, footer, and optional hint strip. Shown by `open`; `isOpen` is a deprecated alias and `open` wins when both are given (#684). Renders in a portal on document.body (useOverlayPortal), so one opened from a sticky shell slot is above the chrome; it stacks in open order above an earlier Drawer, and its focus trap starts once it is in place (#706). `dismissible` (default true): false makes Escape and a backdrop click do nothing (a non-dismissible modal still holds its place in the Escape order, so it never lets one through to an overlay under it) and leaves the close button in place, dimmed and disabled (#668)."
   attributes:
     type: layout
     category: heimdall-overlays
@@ -1485,8 +1485,8 @@ ux.librarycomponent.modal:
         symbol: Modal
   metadata:
     created_at: 2026-11-23T16:44:48.924Z
-    updated_at: 2026-12-21T20:03:50.682Z
-    version: 3
+    updated_at: 2026-12-21T20:36:16.692Z
+    version: 4
 ux.librarycomponent.nav-item:
   id: dc8ad8b8-0fb9-4ea7-b23b-4f18ff92157e
   path: ux.librarycomponent.nav-item
