@@ -237,7 +237,11 @@ export function SelectShowcase() {
           <PropRow name="defaultValues" type="string[]" description="Uncontrolled multi values" />
           <PropRow name="onValuesChange" type="(values: string[]) => void" description="Multi-mode values change" />
           <PropRow name="placeholder" type="string" def='"Select…"' description="Trigger text when no value" />
-          <PropRow name="aria-*" type="string | boolean" description="aria-describedby, aria-labelledby, aria-errormessage, aria-required and the rest are set on the trigger button. Those Select sets itself (aria-haspopup, aria-expanded, aria-controls) stay as they are." />
+          <PropRow name="aria-*" type="string | boolean" description="aria-describedby, aria-labelledby, aria-errormessage, aria-required and the rest are set on the trigger. Those Select sets itself (role, aria-haspopup, aria-expanded, aria-controls) stay as they are." />
+          <PropRow name="trigger role" type="combobox" description="The trigger is a button with role=combobox (the select-only combobox pattern), which is what allows aria-required, aria-invalid and aria-errormessage on it. Name it with aria-label, aria-labelledby or a label (Field htmlFor); find it with getByRole('combobox')." />
+          <PropRow name="open" type="boolean" description="Controlled open state, so a shortcut or long-press can open the panel. A disabled Select stays closed." />
+          <PropRow name="defaultOpen" type="boolean" def="false" description="Starting state when open is not given." />
+          <PropRow name="onOpenChange" type="(open: boolean) => void" description="Called with the next state when the trigger, Escape, an outside click or a single-mode pick asks to open or close the panel, once per change. Controlled, the panel waits for the new open." />
           <PropRow name="required" type="boolean" def="false" description="Sets aria-required on the trigger. A Select has no native form validation." />
           <PropRow name="onBlur / onFocus" type="(event: FocusEvent) => void" description="Called when focus leaves or enters the trigger from outside the open panel; opening the panel and choosing an item don't call them. What a form library needs to mark the field touched." />
           <PropRow name="data-testid" type="string" description="Test id of the root; the trigger is <id>-trigger, the panel <id>-panel and each item <id>-item-<value>, unless an item sets its own data-testid" />
