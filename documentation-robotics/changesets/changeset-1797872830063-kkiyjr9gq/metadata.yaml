@@ -1,0 +1,14 @@
+id: changeset-1797872830063-kkiyjr9gq
+name: extract-75c02eb..91c24b9
+description: "As-built record of the CommandPalette and Topbar search control changes (#657, #658) after review fixes, to verify the palette-topbar-controlled-657-658 plan."
+created: 2026-12-21T17:07:10.094Z
+modified: 2026-12-21T17:13:43.542Z
+status: recorded
+baseSnapshot: v2:sha256:22925b05c5b4a2f33e0105bf4bd379532efaa0250323fdb21cf13eb5ab4992c4
+origin:
+  kind: extract
+purpose: verification
+verifies: changeset-1797872049687-gdu8skru9
+scope:
+  since: 75c02eb
+  codeCommit: 91c24b9a05b40cb1abe0f1222d7d742b23444be6
