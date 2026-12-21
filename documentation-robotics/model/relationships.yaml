@@ -11864,6 +11864,24 @@
   layer: testing
   targetLayer: application
   category: structural
+- source: testing.testcasesketch.shell-layout-chrome-no-sidebar-leaves-no-left-column-or-app-title-rail
+  target: ux.librarycomponent.shell-layout
+  predicate: tests
+  layer: testing
+  targetLayer: ux
+  category: structural
+- source: testing.testcasesketch.shell-layout-chrome-the-app-mark-leads-the-topbar-named-for-the-app
+  target: ux.librarycomponent.shell-layout
+  predicate: tests
+  layer: testing
+  targetLayer: ux
+  category: structural
+- source: testing.testcasesketch.shell-layout-slots-a-hidden-sidebar-needs-no-sections-and-draws-no-app-title-rail
+  target: ux.librarycomponent.shell-layout
+  predicate: tests
+  layer: testing
+  targetLayer: ux
+  category: structural
 - source: testing.testcasesketch.small-page-maps-refine-their-views-beside-or-below-their-page
   target: motivation.requirement.orthogonal-page-maps-meet-the-survey-bars
   predicate: satisfies
@@ -23600,6 +23618,27 @@
   category: structural
 - source: testing.testcoveragetarget.shell-framework-components
   target: ux.librarycomponent.topbar
+  predicate: covers
+  layer: testing
+  targetLayer: ux
+  category: structural
+- source: testing.testcoveragetarget.shell-layout-chrome
+  target: testing.testcasesketch.shell-layout-chrome-no-sidebar-leaves-no-left-column-or-app-title-rail
+  predicate: composes
+  layer: testing
+  category: structural
+- source: testing.testcoveragetarget.shell-layout-chrome
+  target: testing.testcasesketch.shell-layout-chrome-the-app-mark-leads-the-topbar-named-for-the-app
+  predicate: composes
+  layer: testing
+  category: structural
+- source: testing.testcoveragetarget.shell-layout-chrome
+  target: testing.testcasesketch.shell-layout-slots-a-hidden-sidebar-needs-no-sections-and-draws-no-app-title-rail
+  predicate: composes
+  layer: testing
+  category: structural
+- source: testing.testcoveragetarget.shell-layout-chrome
+  target: ux.librarycomponent.shell-layout
   predicate: covers
   layer: testing
   targetLayer: ux

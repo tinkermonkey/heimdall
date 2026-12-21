@@ -1,0 +1,17 @@
+id: changeset-1797866388942-2nayzcjzf
+name: shell-layout-no-sidebar-608-609
+description: |-
+  ShellLayout can be used without a sidebar (#608, #609). #610 (canvas padding and scroll) is out of this plan.
+
+  **In scope:**
+  - `ux.librarycomponent.shell-layout`: `sidebar` accepts `{ hide: true }` without `sections`, `false`, or left out (no sidebar); with no sidebar the app title's left rail is not drawn and the app's mark leads the topbar; `appTitle` needs no `title` when hidden.
+  - Tests: Vitest unit test of the slot types and rendering; Playwright spec on a new ShellLayout chrome test page (no sidebar, the mark in the topbar).
+
+  **Out of scope:** Sidebar, AppTitle and Topbar themselves; mobile drawer behaviour; the canvas's padding and scrolling (#610, investigated separately); no prop removed or made required.
+created: 2026-12-21T15:19:48.965Z
+modified: 2026-12-21T15:34:45.701Z
+status: committed
+baseSnapshot: v2:sha256:ac3726d684e18e683de7a7b1ba741c1e9e1e9b7d6e661394d70c60bd88dde490
+origin:
+  kind: plan
+purpose: plan
