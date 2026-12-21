@@ -1,0 +1,14 @@
+id: changeset-1797870999491-10ekgi729
+name: extract-slots-alignment-icons
+description: "As-built record of the slots, alignment and icons PR (#666, #667, #669, #673, #677, #678), verifying its plan."
+created: 2026-12-21T16:36:39.509Z
+modified: 2026-12-21T16:37:58.978Z
+status: recorded
+baseSnapshot: v2:sha256:0c1ab80dd9f5de569ba18cc561c276149b9c44edecf862eb15a73776a6cdf422
+origin:
+  kind: extract
+purpose: verification
+verifies: changeset-1797870096717-34mwc7qrc
+scope:
+  since: origin/main
+  codeCommit: 9252ec88e778f8ec2ae01a7c53dea442bc1ea562

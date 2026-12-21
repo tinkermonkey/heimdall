@@ -5,10 +5,18 @@ import { useFocusTrap } from '../hooks/useFocusTrap'
 import { useBodyOverflow } from '../hooks/useBodyOverflow'
 import { useOverlayEscape } from '../hooks/useOverlayEscape'
 
-export interface DrawerProps extends React.HTMLAttributes<HTMLDivElement> {
+export interface DrawerProps extends Omit<React.HTMLAttributes<HTMLDivElement>, 'title'> {
   isOpen: boolean
   onClose: () => void
-  title?: string
+  /** The drawer's heading and its accessible name. A string, or a node of inline content (a name, an
+   *  editable title, a status chip): it renders inside the `<h2>` that `aria-labelledby` points at. */
+  title?: React.ReactNode
+  /** Actions in the header, before the close button. */
+  headerAction?: React.ReactNode
+  /** Pinned below the scrolling body (a button row, an autosave status). */
+  footer?: React.ReactNode
+  /** Leave out the close button, for a drawer whose actions carry their own. Escape and a backdrop click still close it. Default: false. */
+  hideClose?: boolean
   position?: 'left' | 'right'
   width?: string
   children: React.ReactNode
@@ -16,7 +24,7 @@ export interface DrawerProps extends React.HTMLAttributes<HTMLDivElement> {
 }
 
 export const Drawer = React.forwardRef<HTMLDivElement, DrawerProps>(
-  ({ isOpen, onClose, title, position = 'right', width = '320px', children, className = '', keepMounted = false, ...props }, ref) => {
+  ({ isOpen, onClose, title, headerAction, footer, hideClose = false, position = 'right', width = '320px', children, className = '', keepMounted = false, ...props }, ref) => {
     const titleId = React.useId()
     const drawerRef = useRef<HTMLDivElement>(null)
 
@@ -26,6 +34,9 @@ export const Drawer = React.forwardRef<HTMLDivElement, DrawerProps>(
     useBodyOverflow(isOpen)
 
     useOverlayEscape(isOpen, onClose)
+
+    const hasTitle = title != null && title !== false && title !== ''
+    const showHeader = hasTitle || Boolean(headerAction) || !hideClose
 
     const handleBackdropClick = (e: React.MouseEvent) => {
       if (e.target === e.currentTarget) {
@@ -49,22 +60,28 @@ export const Drawer = React.forwardRef<HTMLDivElement, DrawerProps>(
           style={{ width }}
           role="dialog"
           aria-modal={isOpen}
-          aria-labelledby={title ? titleId : undefined}
+          aria-labelledby={hasTitle ? titleId : undefined}
           data-open={isOpen ? 'true' : 'false'}
           {...props}
         >
-          <div className={['drawer__header', !title ? 'drawer__header--no-title' : ''].filter(Boolean).join(' ')}>
-            {title && <h2 id={titleId} className="drawer__title">{title}</h2>}
-            <button
-              type="button"
-              className="drawer__close"
-              onClick={onClose}
-              aria-label="Close drawer"
-            >
-              <Icon name="x" size={14} />
-            </button>
-          </div>
+          {showHeader && (
+            <div className={['drawer__header', !hasTitle ? 'drawer__header--no-title' : ''].filter(Boolean).join(' ')}>
+              {hasTitle && <h2 id={titleId} className="drawer__title">{title}</h2>}
+              {headerAction && <div className="drawer__header-action">{headerAction}</div>}
+              {!hideClose && (
+                <button
+                  type="button"
+                  className="drawer__close"
+                  onClick={onClose}
+                  aria-label="Close drawer"
+                >
+                  <Icon name="x" size={14} />
+                </button>
+              )}
+            </div>
+          )}
           <div className="drawer__body">{children}</div>
+          {footer && <div className="drawer__footer">{footer}</div>}
         </div>
       </div>
     )

@@ -13640,6 +13640,11 @@
   layer: testing
   category: structural
 - source: testing.testcoveragemodel.heimdall-ui-test-coverage
+  target: testing.testcoveragetarget.slots-alignment-and-icons
+  predicate: composes
+  layer: testing
+  category: structural
+- source: testing.testcoveragemodel.heimdall-ui-test-coverage
   target: testing.testcoveragetarget.static-site-link-variants
   predicate: composes
   layer: testing
@@ -24519,6 +24524,72 @@
   category: structural
 - source: testing.testcoveragetarget.sidebar-passthrough-browser
   target: ux.librarycomponent.sidebar
+  predicate: covers
+  layer: testing
+  targetLayer: ux
+  category: structural
+- source: testing.testcoveragetarget.slots-alignment-and-icons
+  target: testing.testcasesketch.integration-slots-alignment-and-icons-chat-composer-turns-the-attach-button-off-and-focuses-through-048e52ed
+  predicate: composes
+  layer: testing
+  category: structural
+- source: testing.testcoveragetarget.slots-alignment-and-icons
+  target: testing.testcasesketch.integration-slots-alignment-and-icons-chat-markdown-content-keeps-a-link-in-the-page-and-forwards-a31e8b41
+  predicate: composes
+  layer: testing
+  category: structural
+- source: testing.testcoveragetarget.slots-alignment-and-icons
+  target: testing.testcasesketch.integration-slots-alignment-and-icons-drawer-renders-header-actions-a-node-title-and-a-footer-and-41b63659
+  predicate: composes
+  layer: testing
+  category: structural
+- source: testing.testcoveragetarget.slots-alignment-and-icons
+  target: testing.testcasesketch.integration-slots-alignment-and-icons-icon-renders-the-glyphs-apps-import-from-other-libraries
+  predicate: composes
+  layer: testing
+  category: structural
+- source: testing.testcoveragetarget.slots-alignment-and-icons
+  target: testing.testcasesketch.integration-slots-alignment-and-icons-page-header-wraps-its-actions-under-the-title-on-a-narrow-efdf3820
+  predicate: composes
+  layer: testing
+  category: structural
+- source: testing.testcoveragetarget.slots-alignment-and-icons
+  target: testing.testcasesketch.integration-slots-alignment-and-icons-popover-align-lines-the-panel-up-with-the-triggers-start-or-47f9d798
+  predicate: composes
+  layer: testing
+  category: structural
+- source: testing.testcoveragetarget.slots-alignment-and-icons
+  target: ux.librarycomponent.chat-composer
+  predicate: covers
+  layer: testing
+  targetLayer: ux
+  category: structural
+- source: testing.testcoveragetarget.slots-alignment-and-icons
+  target: ux.librarycomponent.chat-markdown-content
+  predicate: covers
+  layer: testing
+  targetLayer: ux
+  category: structural
+- source: testing.testcoveragetarget.slots-alignment-and-icons
+  target: ux.librarycomponent.drawer
+  predicate: covers
+  layer: testing
+  targetLayer: ux
+  category: structural
+- source: testing.testcoveragetarget.slots-alignment-and-icons
+  target: ux.librarycomponent.icon
+  predicate: covers
+  layer: testing
+  targetLayer: ux
+  category: structural
+- source: testing.testcoveragetarget.slots-alignment-and-icons
+  target: ux.librarycomponent.page-header
+  predicate: covers
+  layer: testing
+  targetLayer: ux
+  category: structural
+- source: testing.testcoveragetarget.slots-alignment-and-icons
+  target: ux.librarycomponent.popover
   predicate: covers
   layer: testing
   targetLayer: ux

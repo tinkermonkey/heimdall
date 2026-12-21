@@ -2,13 +2,20 @@
   display: flex;
   align-items: flex-end;
   justify-content: space-between;
-  gap: 24px;
+  /* On a canvas too narrow for the title and the actions, the actions wrap onto
+     their own row under it instead of squeezing the title. */
+  flex-wrap: wrap;
+  gap: 12px 24px;
 }
 
 .page-header__text {
   display: flex;
   flex-direction: column;
   gap: 8px;
+  /* The actions wrap under the text once it would shrink below 240px. It grows only to its content's
+     width, so a wide header looks as it always has, and the actions (margin-left: auto) stay at the right. */
+  flex: 1 1 240px;
+  max-width: max-content;
   min-width: 0;
 }
 
@@ -51,6 +58,8 @@
   align-items: center;
   gap: 8px;
   flex-shrink: 0;
+  /* Right-aligned, on the title's row or under it. */
+  margin-left: auto;
 }
 
 .page-header__subtitle {

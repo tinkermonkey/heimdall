@@ -1,4 +1,4 @@
-import React, { useRef, useEffect } from 'react'
+import React, { useRef, useEffect, useCallback } from 'react'
 import './ChatComposer.css'
 import { Button } from './Button'
 import { Icon } from './Icon'
@@ -37,6 +37,10 @@ export interface ChatComposerProps
   label?: string
   accept?: string
   enterBehavior?: 'send' | 'newline'
+  /** Show the attach button and its file input. Set `false` for a chat that takes no attachments. Default: true. */
+  allowAttachments?: boolean
+  /** Ref to the message `<textarea>`, to focus it (`inputRef.current?.focus()`) without querying the DOM. */
+  inputRef?: React.Ref<HTMLTextAreaElement>
 }
 
 export const ChatComposer = React.forwardRef<HTMLDivElement, ChatComposerProps>(
@@ -56,12 +60,26 @@ export const ChatComposer = React.forwardRef<HTMLDivElement, ChatComposerProps>(
       label = 'Message',
       accept,
       enterBehavior = 'send',
+      allowAttachments = true,
+      inputRef,
       className,
       ...props
     },
     ref
   ) => {
-    const textareaRef = useRef<HTMLTextAreaElement>(null)
+    const textareaRef = useRef<HTMLTextAreaElement | null>(null)
+    // One ref callback for the composer's own use and the caller's `inputRef`.
+    const setTextarea = useCallback(
+      (node: HTMLTextAreaElement | null) => {
+        textareaRef.current = node
+        if (typeof inputRef === 'function') {
+          inputRef(node)
+        } else if (inputRef) {
+          ;(inputRef as React.MutableRefObject<HTMLTextAreaElement | null>).current = node
+        }
+      },
+      [inputRef]
+    )
     const fileInputRef = useRef<HTMLInputElement>(null)
 
     useEffect(() => {
@@ -161,7 +179,7 @@ export const ChatComposer = React.forwardRef<HTMLDivElement, ChatComposerProps>(
 
         <div className="chat-composer__input-wrapper">
           <textarea
-            ref={textareaRef}
+            ref={setTextarea}
             className="chat-composer__input"
             placeholder={placeholder}
             value={value}
@@ -181,24 +199,28 @@ export const ChatComposer = React.forwardRef<HTMLDivElement, ChatComposerProps>(
               )}
             </div>
             <div className="chat-composer__footer-end">
-              <input
-                ref={fileInputRef}
-                type="file"
-                multiple
-                accept={accept}
-                onChange={handleFileSelect}
-                className="chat-composer__file-input"
-                aria-label="Attach files"
-              />
-              <button
-                className="chat-composer__attach-button"
-                onClick={() => fileInputRef.current?.click()}
-                type="button"
-                aria-label="Attach files"
-                disabled={disabled}
-              >
-                <Icon name="paperclip" size={12} />
-              </button>
+              {allowAttachments && (
+                <>
+                  <input
+                    ref={fileInputRef}
+                    type="file"
+                    multiple
+                    accept={accept}
+                    onChange={handleFileSelect}
+                    className="chat-composer__file-input"
+                    aria-label="Attach files"
+                  />
+                  <button
+                    className="chat-composer__attach-button"
+                    onClick={() => fileInputRef.current?.click()}
+                    type="button"
+                    aria-label="Attach files"
+                    disabled={disabled}
+                  >
+                    <Icon name="paperclip" size={12} />
+                  </button>
+                </>
+              )}
               <Button
                 variant="primary"
                 size="sm"

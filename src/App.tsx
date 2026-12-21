@@ -22,6 +22,7 @@ import FoundationTestPage from './test-pages/FoundationTestPage'
 import NavigationComponentTestPage from './test-pages/NavigationComponentTestPage'
 import SidebarUncontrolledTestPage from './test-pages/SidebarUncontrolledTestPage'
 import ShellLayoutChromeTestPage from './test-pages/ShellLayoutChromeTestPage'
+import SlotsAlignmentIconsTestPage from './test-pages/SlotsAlignmentIconsTestPage'
 import SidebarNestedTestPage from './test-pages/SidebarNestedTestPage'
 import SidebarPassthroughTestPage from './test-pages/SidebarPassthroughTestPage'
 import InspectorEmptyStateTestPage from './test-pages/InspectorEmptyStateTestPage'
@@ -155,6 +156,10 @@ export default function App() {
 
   if (exampleParam === 'shell-layout-chrome') {
     return <ShellLayoutChromeTestPage />
+  }
+
+  if (exampleParam === 'slots-alignment-icons') {
+    return <SlotsAlignmentIconsTestPage />
   }
 
   if (exampleParam === 'sidebar-uncontrolled') {
