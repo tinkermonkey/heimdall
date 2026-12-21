@@ -6208,6 +6208,12 @@
   layer: testing
   targetLayer: ux
   category: structural
+- source: testing.testcasesketch.confirm-dialog-pending-state-668-hands-focus-to-confirm-when-loading-disables-the-input-that-held-it
+  target: ux.librarycomponent.confirm-dialog
+  predicate: tests
+  layer: testing
+  targetLayer: ux
+  category: structural
 - source: testing.testcasesketch.confirm-dialog-pending-state-668-loading-disables-both-buttons-spins-confirm-sets-aria-busy-and-437b11f7
   target: ux.librarycomponent.confirm-dialog
   predicate: tests
@@ -17101,6 +17107,11 @@
   category: structural
 - source: testing.testcoveragetarget.confirm-dialog-pending-state
   target: testing.testcasesketch.confirm-dialog-pending-state-668-confirm-text-stays-gated-by-confirm-disabled-and-by-loading-enter-21fd4d57
+  predicate: composes
+  layer: testing
+  category: structural
+- source: testing.testcoveragetarget.confirm-dialog-pending-state
+  target: testing.testcasesketch.confirm-dialog-pending-state-668-hands-focus-to-confirm-when-loading-disables-the-input-that-held-it
   predicate: composes
   layer: testing
   category: structural

@@ -3845,6 +3845,24 @@ testing.testcasesketch.confirm-dialog-pending-state-668-confirm-text-stays-gated
     created_at: 2026-12-21T20:32:45.557Z
     updated_at: 2026-12-21T20:32:45.557Z
     version: 1
+testing.testcasesketch.confirm-dialog-pending-state-668-hands-focus-to-confirm-when-loading-disables-the-input-that-held-it:
+  id: 40e4052c-2f11-436f-a1c9-5e021f32fa2a
+  path: testing.testcasesketch.confirm-dialog-pending-state-668-hands-focus-to-confirm-when-loading-disables-the-input-that-held-it
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: ConfirmDialog pending state (#668) > hands focus to Confirm when loading disables the input that held it
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: src/components/__tests__/confirmDialogPending.test.tsx
+        symbol: ConfirmDialog pending state (#668) > hands focus to Confirm when loading disables the input that held it
+  metadata:
+    created_at: 2026-12-21T20:39:50.820Z
+    updated_at: 2026-12-21T20:39:50.820Z
+    version: 1
 testing.testcasesketch.confirm-dialog-pending-state-668-loading-disables-both-buttons-spins-confirm-sets-aria-busy-and-437b11f7:
   id: f551e7f8-b3b6-47a0-a801-f17605ed0ef7
   path: testing.testcasesketch.confirm-dialog-pending-state-668-loading-disables-both-buttons-spins-confirm-sets-aria-busy-and-437b11f7
