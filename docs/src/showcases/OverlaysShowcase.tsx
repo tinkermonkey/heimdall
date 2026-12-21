@@ -320,7 +320,7 @@ export function CommandPaletteShowcase() {
           <PropRow name="commands" type="Command[]" description="Array of { id, label, description?, searchText?, icon?, group?, onSelect }. label and description can be nodes" />
           <PropRow name="Command.searchText" type="string" description="Matched by the built-in filter; needed when label is a node" />
           <PropRow name="query" type="string" description="Controls the search text. The palette calls onQueryChange and shows what you pass back; clear it yourself on close" />
-          <PropRow name="defaultQuery" type="string" def="''" description="Starting text when uncontrolled; the text returns to it on close and after a selection" />
+          <PropRow name="defaultQuery" type="string" def="''" description="Starting text when uncontrolled: taken each time the palette opens, and again on close and after a selection" />
           <PropRow name="onQueryChange" type="(query: string) => void" description="Called on every change of the input" />
           <PropRow name="filter" type="false | (command, query) => boolean" description="false lists commands as given (the app filters); a function decides per command; left out, the built-in substring match applies" />
           <PropRow name="...divProps" type="HTMLAttributes<HTMLDivElement>" description="className, data-testid and aria-* go on the role=dialog element (data-testid='command-palette' by default)" />

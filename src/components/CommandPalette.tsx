@@ -71,6 +71,14 @@ export const CommandPalette = React.forwardRef<HTMLDivElement, CommandPalettePro
     const isControlled = query !== undefined
     const [internalQuery, setInternalQuery] = useState(defaultQuery)
     const search = isControlled ? query : internalQuery
+
+    // The palette stays mounted while closed, so an uncontrolled query takes the current defaultQuery
+    // when it opens (adjusted during render, so the old text never paints).
+    const [wasOpen, setWasOpen] = useState(isOpen)
+    if (isOpen !== wasOpen) {
+      setWasOpen(isOpen)
+      if (isOpen && !isControlled) setInternalQuery(defaultQuery)
+    }
     const [selectedIndex, setSelectedIndex] = useState(0)
     const inputRef = useRef<HTMLInputElement>(null)
     const paletteRef = useRef<HTMLDivElement>(null)
@@ -174,7 +182,7 @@ export const CommandPalette = React.forwardRef<HTMLDivElement, CommandPalettePro
           data-testid="command-palette"
           role="dialog"
           aria-modal="true"
-          aria-labelledby={titleId}
+          aria-labelledby={props['aria-label'] ? undefined : titleId}
           {...props}
           className={['command-palette', className].filter(Boolean).join(' ')}
         >

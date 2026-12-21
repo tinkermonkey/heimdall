@@ -101,6 +101,14 @@ describe('CommandPalette query', () => {
     expect(input(r).props.value).toBe('open')
   })
 
+  it('takes the current defaultQuery when it opens, not the one it was mounted with', () => {
+    const { r, onClose } = mount({ isOpen: false, defaultQuery: '' })
+    act(() => r.update(<CommandPalette isOpen={false} onClose={onClose} commands={commands} defaultQuery="export" />))
+    act(() => r.update(<CommandPalette isOpen onClose={onClose} commands={commands} defaultQuery="export" />))
+    expect(input(r).props.value).toBe('export')
+    expect(ids(r)).toEqual(['command-palette-item-c'])
+  })
+
   it('leaves a controlled query to the app when it closes or a command is chosen', () => {
     const onQueryChange = vi.fn()
     const { r } = mount({ query: 'export', onQueryChange })
@@ -188,6 +196,16 @@ describe('CommandPalette items and attributes', () => {
     expect(dialog).toContain('id="p"')
     expect(dialog).toContain('aria-modal="true"')
     expect(html).not.toContain('data-testid="command-palette"')
+  })
+
+  it('names the dialog by its title unless the app gives aria-label', () => {
+    const plain = renderToStaticMarkup(<CommandPalette isOpen onClose={() => {}} />).match(/<div[^>]*role="dialog"[^>]*>/)![0]
+    expect(plain).toContain('aria-labelledby=')
+    const named = renderToStaticMarkup(<CommandPalette isOpen onClose={() => {}} aria-label="Find an entity" />).match(
+      /<div[^>]*role="dialog"[^>]*>/
+    )![0]
+    expect(named).toContain('aria-label="Find an entity"')
+    expect(named).not.toContain('aria-labelledby')
   })
 
   it('draws nothing while closed, whatever the query', () => {

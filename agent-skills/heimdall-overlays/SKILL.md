@@ -386,10 +386,10 @@ import { CommandPalette } from '@tinkermonkey/heimdall-ui'
 | `placeholder` | `string` | `'Search commands…'` | Input placeholder and aria-label |
 | `emptyMessage` | `string` | `'No commands found'` | Shown when nothing matches |
 | `query` | `string` | — | Controls the search text. The palette stores nothing then: it calls `onQueryChange` and shows what you pass back |
-| `defaultQuery` | `string` | `''` | Starting text when uncontrolled; the text returns to it on close and after a selection |
+| `defaultQuery` | `string` | `''` | Starting text when uncontrolled: taken each time the palette opens, and again on close and after a selection |
 | `onQueryChange` | `(query: string) => void` | — | Called on every change of the input |
 | `filter` | `false \| (command: Command, query: string) => boolean` | built-in substring match | `false` lists `commands` as given (the app filters, e.g. on a server); a function decides per command |
-| `...divProps` | | | `className`, `data-testid`, `aria-*` and other attributes go on the `role="dialog"` element (`data-testid="command-palette"` by default). The ref stays on the backdrop |
+| `...divProps` | | | `className`, `data-testid`, `aria-*` and other attributes go on the `role="dialog"` element (`data-testid="command-palette"` by default; an `aria-label` replaces its `aria-labelledby` title). The ref stays on the backdrop |
 
 ### Data types
 
