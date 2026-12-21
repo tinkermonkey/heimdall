@@ -1,0 +1,18 @@
+id: changeset-1797872049687-gdu8skru9
+name: palette-topbar-controlled-657-658
+description: |-
+  CommandPalette's query, filtering and items, and Topbar's search input, can be controlled, submitted and focused without the DOM (#657, #658).
+
+  **In scope:**
+  - `ux.librarycomponent.command-palette`: `query` / `onQueryChange` / `defaultQuery` (as EntityPicker; uncontrolled, taken each time it opens); `filter` (false or a (command, query) function); `Command.label`/`description` accept nodes (+ `searchText` for the default filter); root attributes forwarded to the dialog; data-testids on the input and each item.
+  - `ux.librarycomponent.topbar`: `searchValue` / `defaultSearchValue` (with the existing `onSearch` on every change), `onSearchSubmit` on Enter, `searchRef`, `searchInputProps` (data-testid and other input attributes).
+  - 27 test case sketches: Vitest cases for CommandPalette (`CommandPalette.test.tsx`) and Topbar (`Topbar.test.tsx`), and two Playwright cases in `tests/controlled-search.spec.ts`; each tests its component and sits in the advanced-overlays or shell-framework-components coverage target.
+
+  **Out of scope:** renaming CommandPalette's `isOpen` (#684). All additive and backward compatible.
+created: 2026-12-21T16:54:09.701Z
+modified: 2026-12-21T17:13:43.423Z
+status: committed
+baseSnapshot: v2:sha256:f5f9ea4ec51955f60337fb967a83771c8e6ab446f1937d9af0412aad5c292ae8
+origin:
+  kind: plan
+purpose: plan

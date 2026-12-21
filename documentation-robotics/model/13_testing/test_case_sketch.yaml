@@ -1,3 +1,129 @@
+testing.testcasesketch.a-i-node-chain-breaks-a-structural-cycle-as-long-as-the-chain:
+  id: 6d7a57ec-a3d4-4b83-90de-58cc6e4fb97b
+  path: testing.testcasesketch.a-i-node-chain-breaks-a-structural-cycle-as-long-as-the-chain
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: a %i-node chain > breaks a structural cycle as long as the chain
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: src/utils/deepTrees.test.ts
+        symbol: a %i-node chain > breaks a structural cycle as long as the chain
+  metadata:
+    created_at: 2026-12-21T15:52:24.112Z
+    updated_at: 2026-12-21T15:52:24.112Z
+    version: 1
+testing.testcasesketch.a-i-node-chain-builds-the-structural-forest-and-its-descendant-closure:
+  id: 39c39fa9-8bb3-4afb-b220-26c4b0a3e604
+  path: testing.testcasesketch.a-i-node-chain-builds-the-structural-forest-and-its-descendant-closure
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: a %i-node chain > builds the structural forest and its descendant closure
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: src/utils/deepTrees.test.ts
+        symbol: a %i-node chain > builds the structural forest and its descendant closure
+  metadata:
+    created_at: 2026-12-21T15:52:24.112Z
+    updated_at: 2026-12-21T15:52:24.112Z
+    version: 1
+testing.testcasesketch.a-i-node-chain-lays-out-a-chain-of-nested-groups-in-compound:
+  id: 559a85d3-db11-4194-995d-3de4e311ce54
+  path: testing.testcasesketch.a-i-node-chain-lays-out-a-chain-of-nested-groups-in-compound
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: a %i-node chain > lays out a chain of nested groups in compound
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: src/utils/deepTrees.test.ts
+        symbol: a %i-node chain > lays out a chain of nested groups in compound
+  metadata:
+    created_at: 2026-12-21T15:52:24.113Z
+    updated_at: 2026-12-21T15:52:24.113Z
+    version: 1
+testing.testcasesketch.a-i-node-chain-lays-out-in-compound-with-finite-positions-and-a-route-per-edge:
+  id: 98a8f9c5-81b3-4144-b8cf-5e153e59c8c8
+  path: testing.testcasesketch.a-i-node-chain-lays-out-in-compound-with-finite-positions-and-a-route-per-edge
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: a %i-node chain > lays out in compound with finite positions and a route per edge
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: src/utils/deepTrees.test.ts
+        symbol: a %i-node chain > lays out in compound with finite positions and a route per edge
+  metadata:
+    created_at: 2026-12-21T15:52:24.113Z
+    updated_at: 2026-12-21T15:52:24.113Z
+    version: 1
+testing.testcasesketch.a-i-node-chain-lays-out-in-galaxy-with-finite-positions:
+  id: e508baae-949d-47c6-8009-f64bb4146d9b
+  path: testing.testcasesketch.a-i-node-chain-lays-out-in-galaxy-with-finite-positions
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: a %i-node chain > lays out in galaxy with finite positions
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: src/utils/deepTrees.test.ts
+        symbol: a %i-node chain > lays out in galaxy with finite positions
+  metadata:
+    created_at: 2026-12-21T15:52:24.113Z
+    updated_at: 2026-12-21T15:52:24.113Z
+    version: 1
+testing.testcasesketch.a-i-node-chain-lays-out-in-radial-tree-with-finite-positions:
+  id: 3049696b-7c96-488b-a07b-2271677b6f98
+  path: testing.testcasesketch.a-i-node-chain-lays-out-in-radial-tree-with-finite-positions
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: a %i-node chain > lays out in radial-tree with finite positions
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: src/utils/deepTrees.test.ts
+        symbol: a %i-node chain > lays out in radial-tree with finite positions
+  metadata:
+    created_at: 2026-12-21T15:52:24.113Z
+    updated_at: 2026-12-21T15:52:24.113Z
+    version: 1
+testing.testcasesketch.a-node-with-very-many-children-builds-the-forest-and-its-descendant-closure-no-spread-of-the-child-9ae08a1f:
+  id: f0dc85f8-3abf-4e5a-b05e-fc03d4361f14
+  path: testing.testcasesketch.a-node-with-very-many-children-builds-the-forest-and-its-descendant-closure-no-spread-of-the-child-9ae08a1f
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: a node with very many children > builds the forest and its descendant closure (no spread of the child list into push)
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: src/utils/deepTrees.test.ts
+        symbol: a node with very many children > builds the forest and its descendant closure (no spread of the child list into push)
+  metadata:
+    created_at: 2026-12-21T15:52:24.113Z
+    updated_at: 2026-12-21T15:52:24.113Z
+    version: 1
 testing.testcasesketch.adjacency-matrix-aggregatelayer-a-cross-layer-cell-toggles-the-layer-pair-filter-a-diagonal-cell-or-56bd1c22:
   id: 36a53389-609e-4095-ac9e-65325f9d55c8
   path: testing.testcasesketch.adjacency-matrix-aggregatelayer-a-cross-layer-cell-toggles-the-layer-pair-filter-a-diagonal-cell-or-56bd1c22
@@ -1984,6 +2110,114 @@ testing.testcasesketch.channel-room-of-630-never-narrows-a-channel-below-the-lan
     created_at: 2026-12-15T22:05:24.383Z
     updated_at: 2026-12-15T22:05:24.383Z
     version: 1
+testing.testcasesketch.checkbox-checked-and-on-change-are-the-native-ones-the-change-event-is-passed-on:
+  id: 516a7b10-8806-4987-810f-cb1529d7c853
+  path: testing.testcasesketch.checkbox-checked-and-on-change-are-the-native-ones-the-change-event-is-passed-on
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: "Checkbox > checked and onChange are the native ones: the change event is passed on"
+  attributes:
+    status: automated
+  source_reference:
+    provenance: manual
+    locations:
+      - file: src/components/__tests__/Checkbox.test.tsx
+        symbol: "Checkbox > checked and onChange are the native ones: the change event is passed on"
+  metadata:
+    created_at: 2026-12-21T16:25:59.755Z
+    updated_at: 2026-12-21T16:25:59.755Z
+    version: 1
+testing.testcasesketch.checkbox-class-name-goes-on-the-label-the-ref-name-and-value-go-on-the-input:
+  id: ed4a912f-cc5b-4408-aff3-8aaa49b9dab8
+  path: testing.testcasesketch.checkbox-class-name-goes-on-the-label-the-ref-name-and-value-go-on-the-input
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: Checkbox > className goes on the label; the ref, name and value go on the input
+  attributes:
+    status: automated
+  source_reference:
+    provenance: manual
+    locations:
+      - file: src/components/__tests__/Checkbox.test.tsx
+        symbol: Checkbox > className goes on the label; the ref, name and value go on the input
+  metadata:
+    created_at: 2026-12-21T16:25:59.756Z
+    updated_at: 2026-12-21T16:25:59.756Z
+    version: 1
+testing.testcasesketch.checkbox-default-checked-leaves-the-state-to-the-browser:
+  id: dfc03850-cfd3-4ee0-af1f-b0d5cd8d15b4
+  path: testing.testcasesketch.checkbox-default-checked-leaves-the-state-to-the-browser
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: Checkbox > defaultChecked leaves the state to the browser
+  attributes:
+    status: automated
+  source_reference:
+    provenance: manual
+    locations:
+      - file: src/components/__tests__/Checkbox.test.tsx
+        symbol: Checkbox > defaultChecked leaves the state to the browser
+  metadata:
+    created_at: 2026-12-21T16:25:59.755Z
+    updated_at: 2026-12-21T16:25:59.755Z
+    version: 1
+testing.testcasesketch.checkbox-disabled-disables-the-box-and-marks-the-label:
+  id: 3a68dcd1-e2b7-4639-b0c2-f8cb99c59f5f
+  path: testing.testcasesketch.checkbox-disabled-disables-the-box-and-marks-the-label
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: Checkbox > disabled disables the box and marks the label
+  attributes:
+    status: automated
+  source_reference:
+    provenance: manual
+    locations:
+      - file: src/components/__tests__/Checkbox.test.tsx
+        symbol: Checkbox > disabled disables the box and marks the label
+  metadata:
+    created_at: 2026-12-21T16:25:59.755Z
+    updated_at: 2026-12-21T16:25:59.755Z
+    version: 1
+testing.testcasesketch.checkbox-draws-a-native-checkbox-inside-a-label-that-holds-the-label-text:
+  id: a317b352-cbbc-41e6-844f-17762f8eff29
+  path: testing.testcasesketch.checkbox-draws-a-native-checkbox-inside-a-label-that-holds-the-label-text
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: Checkbox > draws a native checkbox inside a label that holds the label text
+  attributes:
+    status: automated
+  source_reference:
+    provenance: manual
+    locations:
+      - file: src/components/__tests__/Checkbox.test.tsx
+        symbol: Checkbox > draws a native checkbox inside a label that holds the label text
+  metadata:
+    created_at: 2026-12-21T16:25:59.755Z
+    updated_at: 2026-12-21T16:25:59.755Z
+    version: 1
+testing.testcasesketch.checkbox-indeterminate-shows-the-dash-aria-checked-mixed-and-the-dom-flag:
+  id: d1480147-91fc-4463-95e0-84c2e26c23ff
+  path: testing.testcasesketch.checkbox-indeterminate-shows-the-dash-aria-checked-mixed-and-the-dom-flag
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: "Checkbox > indeterminate shows the dash: aria-checked mixed and the DOM flag"
+  attributes:
+    status: automated
+  source_reference:
+    provenance: manual
+    locations:
+      - file: src/components/__tests__/Checkbox.test.tsx
+        symbol: "Checkbox > indeterminate shows the dash: aria-checked mixed and the DOM flag"
+  metadata:
+    created_at: 2026-12-21T16:25:59.756Z
+    updated_at: 2026-12-21T16:25:59.756Z
+    version: 1
 testing.testcasesketch.checkcolors-font-family-rule-fails-on-s:
   id: 14ccb3b4-b07f-4cf4-8da2-4af7e6607690
   path: testing.testcasesketch.checkcolors-font-family-rule-fails-on-s
@@ -2258,6 +2492,312 @@ testing.testcasesketch.color-literal-check-rejects-a-component-literal:
   metadata:
     created_at: 2026-11-24T21:49:32.045Z
     updated_at: 2026-11-24T21:49:32.045Z
+    version: 1
+testing.testcasesketch.command-palette-filter-a-filter-function-decides-per-command:
+  id: 70381aa0-939f-436c-ae93-ddaaad53633b
+  path: testing.testcasesketch.command-palette-filter-a-filter-function-decides-per-command
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: CommandPalette filter > a filter function decides per command
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: src/components/__tests__/CommandPalette.test.tsx
+        symbol: CommandPalette filter > a filter function decides per command
+  metadata:
+    created_at: 2026-12-21T17:02:20.166Z
+    updated_at: 2026-12-21T17:02:20.166Z
+    version: 1
+testing.testcasesketch.command-palette-filter-a-list-that-shrinks-under-the-selection-keeps-one-row-selected-and-enter-f30cd32f:
+  id: d07300fb-bacb-428a-a9ff-8356f7fbb987
+  path: testing.testcasesketch.command-palette-filter-a-list-that-shrinks-under-the-selection-keeps-one-row-selected-and-enter-f30cd32f
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: CommandPalette filter > a list that shrinks under the selection keeps one row selected, and Enter runs it
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: src/components/__tests__/CommandPalette.test.tsx
+        symbol: CommandPalette filter > a list that shrinks under the selection keeps one row selected, and Enter runs it
+  metadata:
+    created_at: 2026-12-21T17:02:20.167Z
+    updated_at: 2026-12-21T17:02:20.167Z
+    version: 1
+testing.testcasesketch.command-palette-filter-filter-false-lists-every-command-as-given-whatever-is-typed:
+  id: 658744cd-40bf-4083-84e7-049d910b3055
+  path: testing.testcasesketch.command-palette-filter-filter-false-lists-every-command-as-given-whatever-is-typed
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: CommandPalette filter > filter={false} lists every command as given, whatever is typed
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: src/components/__tests__/CommandPalette.test.tsx
+        symbol: CommandPalette filter > filter={false} lists every command as given, whatever is typed
+  metadata:
+    created_at: 2026-12-21T17:02:20.167Z
+    updated_at: 2026-12-21T17:02:20.167Z
+    version: 1
+testing.testcasesketch.command-palette-filter-the-built-in-filter-reads-string-labels-descriptions-and-search-text-not-884d1e8d:
+  id: ef86cf33-3ba6-4690-b4d2-5448b7d50665
+  path: testing.testcasesketch.command-palette-filter-the-built-in-filter-reads-string-labels-descriptions-and-search-text-not-884d1e8d
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: CommandPalette filter > the built-in filter reads string labels, descriptions and searchText, not nodes
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: src/components/__tests__/CommandPalette.test.tsx
+        symbol: CommandPalette filter > the built-in filter reads string labels, descriptions and searchText, not nodes
+  metadata:
+    created_at: 2026-12-21T17:02:20.167Z
+    updated_at: 2026-12-21T17:02:20.167Z
+    version: 1
+testing.testcasesketch.command-palette-items-and-attributes-draws-a-node-label-and-description-as-given:
+  id: f097d3b8-9703-41d7-a92f-183562d7866a
+  path: testing.testcasesketch.command-palette-items-and-attributes-draws-a-node-label-and-description-as-given
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: CommandPalette items and attributes > draws a node label and description as given
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: src/components/__tests__/CommandPalette.test.tsx
+        symbol: CommandPalette items and attributes > draws a node label and description as given
+  metadata:
+    created_at: 2026-12-21T17:02:20.167Z
+    updated_at: 2026-12-21T17:02:20.167Z
+    version: 1
+testing.testcasesketch.command-palette-items-and-attributes-draws-nothing-while-closed-whatever-the-query:
+  id: 5f4d9a84-1dc1-4876-bd4f-33e701740ff9
+  path: testing.testcasesketch.command-palette-items-and-attributes-draws-nothing-while-closed-whatever-the-query
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: CommandPalette items and attributes > draws nothing while closed, whatever the query
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: src/components/__tests__/CommandPalette.test.tsx
+        symbol: CommandPalette items and attributes > draws nothing while closed, whatever the query
+  metadata:
+    created_at: 2026-12-21T17:02:20.167Z
+    updated_at: 2026-12-21T17:02:20.167Z
+    version: 1
+testing.testcasesketch.command-palette-items-and-attributes-forwards-class-name-and-attributes-to-the-dialog-which-keeps-e590cc1f:
+  id: d15dc8b9-fe63-42f1-9f1c-082497fda88a
+  path: testing.testcasesketch.command-palette-items-and-attributes-forwards-class-name-and-attributes-to-the-dialog-which-keeps-e590cc1f
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: CommandPalette items and attributes > forwards className and attributes to the dialog, which keeps its own class and role
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: src/components/__tests__/CommandPalette.test.tsx
+        symbol: CommandPalette items and attributes > forwards className and attributes to the dialog, which keeps its own class and role
+  metadata:
+    created_at: 2026-12-21T17:02:20.167Z
+    updated_at: 2026-12-21T17:02:20.167Z
+    version: 1
+testing.testcasesketch.command-palette-items-and-attributes-names-the-dialog-by-its-title-unless-the-app-gives-aria-label:
+  id: a398fb63-db3f-4956-a0ea-416b92c55fdb
+  path: testing.testcasesketch.command-palette-items-and-attributes-names-the-dialog-by-its-title-unless-the-app-gives-aria-label
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: CommandPalette items and attributes > names the dialog by its title unless the app gives aria-label
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: src/components/__tests__/CommandPalette.test.tsx
+        symbol: CommandPalette items and attributes > names the dialog by its title unless the app gives aria-label
+  metadata:
+    created_at: 2026-12-21T17:07:19.252Z
+    updated_at: 2026-12-21T17:07:19.252Z
+    version: 1
+testing.testcasesketch.command-palette-items-and-attributes-puts-test-ids-on-the-dialog-the-input-each-item-and-the-empty-f16ec9e8:
+  id: b7c606b8-635b-47eb-a1d8-1ee6175161f5
+  path: testing.testcasesketch.command-palette-items-and-attributes-puts-test-ids-on-the-dialog-the-input-each-item-and-the-empty-f16ec9e8
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: CommandPalette items and attributes > puts test ids on the dialog, the input, each item and the empty message
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: src/components/__tests__/CommandPalette.test.tsx
+        symbol: CommandPalette items and attributes > puts test ids on the dialog, the input, each item and the empty message
+  metadata:
+    created_at: 2026-12-21T17:02:20.167Z
+    updated_at: 2026-12-21T17:02:20.167Z
+    version: 1
+testing.testcasesketch.command-palette-query-keeps-its-own-text-when-uncontrolled-and-reports-each-change:
+  id: f0602079-03b4-4366-ac67-985836b8195d
+  path: testing.testcasesketch.command-palette-query-keeps-its-own-text-when-uncontrolled-and-reports-each-change
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: CommandPalette query > keeps its own text when uncontrolled, and reports each change
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: src/components/__tests__/CommandPalette.test.tsx
+        symbol: CommandPalette query > keeps its own text when uncontrolled, and reports each change
+  metadata:
+    created_at: 2026-12-21T17:02:20.167Z
+    updated_at: 2026-12-21T17:02:20.167Z
+    version: 1
+testing.testcasesketch.command-palette-query-leaves-a-controlled-query-to-the-app-when-it-closes-or-a-command-is-chosen:
+  id: b102bf74-004b-4b8d-9303-a70d51da6f76
+  path: testing.testcasesketch.command-palette-query-leaves-a-controlled-query-to-the-app-when-it-closes-or-a-command-is-chosen
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: CommandPalette query > leaves a controlled query to the app when it closes or a command is chosen
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: src/components/__tests__/CommandPalette.test.tsx
+        symbol: CommandPalette query > leaves a controlled query to the app when it closes or a command is chosen
+  metadata:
+    created_at: 2026-12-21T17:02:20.167Z
+    updated_at: 2026-12-21T17:02:20.167Z
+    version: 1
+testing.testcasesketch.command-palette-query-moves-the-selection-back-to-the-first-match-when-the-app-sets-a-new-query:
+  id: 004f5043-45f9-446a-a6d1-4d1c1c70a6b0
+  path: testing.testcasesketch.command-palette-query-moves-the-selection-back-to-the-first-match-when-the-app-sets-a-new-query
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: CommandPalette query > moves the selection back to the first match when the app sets a new query
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: src/components/__tests__/CommandPalette.test.tsx
+        symbol: CommandPalette query > moves the selection back to the first match when the app sets a new query
+  metadata:
+    created_at: 2026-12-21T17:02:20.167Z
+    updated_at: 2026-12-21T17:02:20.167Z
+    version: 1
+testing.testcasesketch.command-palette-query-returns-an-uncontrolled-query-to-default-query-when-it-closes-and-when-a-9fda132a:
+  id: 94f38262-3f24-4839-a31e-bd95b7908f82
+  path: testing.testcasesketch.command-palette-query-returns-an-uncontrolled-query-to-default-query-when-it-closes-and-when-a-9fda132a
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: CommandPalette query > returns an uncontrolled query to defaultQuery when it closes, and when a command is chosen
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: src/components/__tests__/CommandPalette.test.tsx
+        symbol: CommandPalette query > returns an uncontrolled query to defaultQuery when it closes, and when a command is chosen
+  metadata:
+    created_at: 2026-12-21T17:02:20.167Z
+    updated_at: 2026-12-21T17:02:20.167Z
+    version: 1
+testing.testcasesketch.command-palette-query-shows-the-query-it-is-given-when-controlled-and-does-not-store-what-is-typed:
+  id: c9102834-cae6-4e55-9675-c17a665038f7
+  path: testing.testcasesketch.command-palette-query-shows-the-query-it-is-given-when-controlled-and-does-not-store-what-is-typed
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: CommandPalette query > shows the query it is given when controlled, and does not store what is typed
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: src/components/__tests__/CommandPalette.test.tsx
+        symbol: CommandPalette query > shows the query it is given when controlled, and does not store what is typed
+  metadata:
+    created_at: 2026-12-21T17:02:20.167Z
+    updated_at: 2026-12-21T17:02:20.167Z
+    version: 1
+testing.testcasesketch.command-palette-query-starts-with-default-query-and-filters-by-it:
+  id: 5eb57db6-1a3b-4e1f-a338-d55cac080ae9
+  path: testing.testcasesketch.command-palette-query-starts-with-default-query-and-filters-by-it
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: CommandPalette query > starts with defaultQuery and filters by it
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: src/components/__tests__/CommandPalette.test.tsx
+        symbol: CommandPalette query > starts with defaultQuery and filters by it
+  metadata:
+    created_at: 2026-12-21T17:02:20.167Z
+    updated_at: 2026-12-21T17:02:20.167Z
+    version: 1
+testing.testcasesketch.command-palette-query-takes-the-current-default-query-when-it-opens-not-the-one-it-was-mounted-with:
+  id: e9f1c8e4-c314-45bb-83ef-c67f14eb8ef4
+  path: testing.testcasesketch.command-palette-query-takes-the-current-default-query-when-it-opens-not-the-one-it-was-mounted-with
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: CommandPalette query > takes the current defaultQuery when it opens, not the one it was mounted with
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: src/components/__tests__/CommandPalette.test.tsx
+        symbol: CommandPalette query > takes the current defaultQuery when it opens, not the one it was mounted with
+  metadata:
+    created_at: 2026-12-21T17:07:19.251Z
+    updated_at: 2026-12-21T17:07:19.251Z
+    version: 1
+testing.testcasesketch.compound-with-very-many-layers-or-very-wide-layers-lays-out-one-wide-layer-no-spread-into-math-max:
+  id: a199f6a5-0cbf-4447-9fc8-f203cb2974b6
+  path: testing.testcasesketch.compound-with-very-many-layers-or-very-wide-layers-lays-out-one-wide-layer-no-spread-into-math-max
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: compound with very many layers or very wide layers > lays out one wide layer (no spread into Math.max)
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: src/utils/deepTrees.test.ts
+        symbol: compound with very many layers or very wide layers > lays out one wide layer (no spread into Math.max)
+  metadata:
+    created_at: 2026-12-21T15:52:24.113Z
+    updated_at: 2026-12-21T15:52:24.113Z
     version: 1
 testing.testcasesketch.compute-dropdown-position-anchors-a-top-panel-that-is-shorter-than-its-content-to-the-available-de6cb29b:
   id: 9007a2c9-00d4-40a3-a11e-4a9fb238b1df
@@ -2781,6 +3321,42 @@ testing.testcasesketch.compute-tooltip-position-uses-the-least-overflowing-side-
     created_at: 2026-11-24T19:01:20.532Z
     updated_at: 2026-11-24T19:01:20.532Z
     version: 1
+testing.testcasesketch.controlled-search-command-palette-opens-with-a-query-reports-keystrokes-and-shows-highlighted-6329d758:
+  id: 8409ee0f-ec2a-4ca3-a820-52879725ca24
+  path: testing.testcasesketch.controlled-search-command-palette-opens-with-a-query-reports-keystrokes-and-shows-highlighted-6329d758
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: Controlled search > CommandPalette opens with a query, reports keystrokes and shows highlighted results from the page
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: tests/controlled-search.spec.ts
+        symbol: Controlled search > CommandPalette opens with a query, reports keystrokes and shows highlighted results from the page
+  metadata:
+    created_at: 2026-12-21T17:02:20.168Z
+    updated_at: 2026-12-21T17:02:20.168Z
+    version: 1
+testing.testcasesketch.controlled-search-topbar-search-is-cleared-submitted-and-focused-by-the-page:
+  id: d64b33f3-223f-4e41-9c7b-9f559e75ee39
+  path: testing.testcasesketch.controlled-search-topbar-search-is-cleared-submitted-and-focused-by-the-page
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: Controlled search > Topbar search is cleared, submitted and focused by the page
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: tests/controlled-search.spec.ts
+        symbol: Controlled search > Topbar search is cleared, submitted and focused by the page
+  metadata:
+    created_at: 2026-12-21T17:02:20.168Z
+    updated_at: 2026-12-21T17:02:20.168Z
+    version: 1
 testing.testcasesketch.create-projector-farther-points-have-larger-depth-and-smaller-scale-perspective-divide:
   id: 043ef977-f551-4481-b7b1-315d6b37ab3c
   path: testing.testcasesketch.create-projector-farther-points-have-larger-depth-and-smaller-scale-perspective-divide
@@ -3180,6 +3756,96 @@ testing.testcasesketch.emphasis-styles-categories-by-position-with-overrides:
     created_at: 2026-11-24T19:01:20.536Z
     updated_at: 2026-11-24T19:01:20.536Z
     version: 1
+testing.testcasesketch.empty-state-compact-is-a-class-and-the-icon-is-drawn-smaller:
+  id: 9c448cf0-0444-4ca5-8d95-4a6139a67798
+  path: testing.testcasesketch.empty-state-compact-is-a-class-and-the-icon-is-drawn-smaller
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: EmptyState > compact is a class, and the icon is drawn smaller
+  attributes:
+    status: automated
+  source_reference:
+    provenance: manual
+    locations:
+      - file: src/components/__tests__/EmptyState.test.tsx
+        symbol: EmptyState > compact is a class, and the icon is drawn smaller
+  metadata:
+    created_at: 2026-12-21T16:25:59.756Z
+    updated_at: 2026-12-21T16:25:59.756Z
+    version: 1
+testing.testcasesketch.empty-state-draws-only-the-parts-it-is-given:
+  id: 0c1b1c80-d5d0-4898-a44c-ae3a79391b61
+  path: testing.testcasesketch.empty-state-draws-only-the-parts-it-is-given
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: EmptyState > draws only the parts it is given
+  attributes:
+    status: automated
+  source_reference:
+    provenance: manual
+    locations:
+      - file: src/components/__tests__/EmptyState.test.tsx
+        symbol: EmptyState > draws only the parts it is given
+  metadata:
+    created_at: 2026-12-21T16:25:59.756Z
+    updated_at: 2026-12-21T16:25:59.756Z
+    version: 1
+testing.testcasesketch.empty-state-draws-the-title-description-and-action-in-that-order-with-role-status:
+  id: 494af34e-1700-46d7-8609-77836915573d
+  path: testing.testcasesketch.empty-state-draws-the-title-description-and-action-in-that-order-with-role-status
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: EmptyState > draws the title, description and action in that order, with role status
+  attributes:
+    status: automated
+  source_reference:
+    provenance: manual
+    locations:
+      - file: src/components/__tests__/EmptyState.test.tsx
+        symbol: EmptyState > draws the title, description and action in that order, with role status
+  metadata:
+    created_at: 2026-12-21T16:25:59.756Z
+    updated_at: 2026-12-21T16:25:59.756Z
+    version: 1
+testing.testcasesketch.empty-state-icon-is-a-name-or-an-element-hidden-from-assistive-technology:
+  id: f0a81f34-994e-41e2-b753-4a5a189bf3de
+  path: testing.testcasesketch.empty-state-icon-is-a-name-or-an-element-hidden-from-assistive-technology
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: EmptyState > icon is a name or an element, hidden from assistive technology
+  attributes:
+    status: automated
+  source_reference:
+    provenance: manual
+    locations:
+      - file: src/components/__tests__/EmptyState.test.tsx
+        symbol: EmptyState > icon is a name or an element, hidden from assistive technology
+  metadata:
+    created_at: 2026-12-21T16:25:59.756Z
+    updated_at: 2026-12-21T16:25:59.756Z
+    version: 1
+testing.testcasesketch.empty-state-role-class-names-and-other-props-reach-the-root:
+  id: e79c2a80-0879-4d67-9c26-6b1bef6442bb
+  path: testing.testcasesketch.empty-state-role-class-names-and-other-props-reach-the-root
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: EmptyState > role, class names and other props reach the root
+  attributes:
+    status: automated
+  source_reference:
+    provenance: manual
+    locations:
+      - file: src/components/__tests__/EmptyState.test.tsx
+        symbol: EmptyState > role, class names and other props reach the root
+  metadata:
+    created_at: 2026-12-21T16:25:59.756Z
+    updated_at: 2026-12-21T16:25:59.756Z
+    version: 1
 testing.testcasesketch.extend-bounding-box-by-circles-covers-several-circles-at-once-and-skips-non-finite-ones:
   id: 3147d1ff-7030-4993-bc2f-c9c540b07204
   path: testing.testcasesketch.extend-bounding-box-by-circles-covers-several-circles-at-once-and-skips-non-finite-ones
@@ -3305,6 +3971,204 @@ testing.testcasesketch.extend-bounding-box-by-rects-skips-non-finite-rects:
   metadata:
     created_at: 2026-12-12T02:49:04.654Z
     updated_at: 2026-12-12T02:49:04.654Z
+    version: 1
+testing.testcasesketch.feedback-states-checkbox-toast-action-indeterminate-progress-bar-empty-state-checkbox-a-click-on-3fb34762:
+  id: beb70e66-14ee-49e5-8938-f6b17f6f0eab
+  path: testing.testcasesketch.feedback-states-checkbox-toast-action-indeterminate-progress-bar-empty-state-checkbox-a-click-on-3fb34762
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: "Feedback states: Checkbox, Toast action, indeterminate ProgressBar, EmptyState > Checkbox: a click on the label toggles it, and indeterminate follows the selection"
+  attributes:
+    status: automated
+  source_reference:
+    provenance: manual
+    locations:
+      - file: tests/feedback-states.spec.ts
+        symbol: "Feedback states: Checkbox, Toast action, indeterminate ProgressBar, EmptyState > Checkbox: a click on the label toggles it, and indeterminate follows the selection"
+  metadata:
+    created_at: 2026-12-21T16:25:59.756Z
+    updated_at: 2026-12-21T16:25:59.756Z
+    version: 1
+testing.testcasesketch.feedback-states-checkbox-toast-action-indeterminate-progress-bar-empty-state-checkbox-keyboard-c60b3fe7:
+  id: ba4a3403-a8f5-4264-9826-6e5e82b3ed95
+  path: testing.testcasesketch.feedback-states-checkbox-toast-action-indeterminate-progress-bar-empty-state-checkbox-keyboard-c60b3fe7
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: "Feedback states: Checkbox, Toast action, indeterminate ProgressBar, EmptyState > Checkbox: keyboard focus draws the focus ring"
+  attributes:
+    status: automated
+  source_reference:
+    provenance: manual
+    locations:
+      - file: tests/feedback-states.spec.ts
+        symbol: "Feedback states: Checkbox, Toast action, indeterminate ProgressBar, EmptyState > Checkbox: keyboard focus draws the focus ring"
+  metadata:
+    created_at: 2026-12-21T16:25:59.757Z
+    updated_at: 2026-12-21T16:25:59.757Z
+    version: 1
+testing.testcasesketch.feedback-states-checkbox-toast-action-indeterminate-progress-bar-empty-state-checkbox-states-match-7c60ca8a:
+  id: b5d7c00f-6b67-4ba4-b285-66546d93923d
+  path: testing.testcasesketch.feedback-states-checkbox-toast-action-indeterminate-progress-bar-empty-state-checkbox-states-match-7c60ca8a
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: "Feedback states: Checkbox, Toast action, indeterminate ProgressBar, EmptyState > Checkbox: states match the snapshot in both canvases"
+  attributes:
+    status: automated
+  source_reference:
+    provenance: manual
+    locations:
+      - file: tests/feedback-states.spec.ts
+        symbol: "Feedback states: Checkbox, Toast action, indeterminate ProgressBar, EmptyState > Checkbox: states match the snapshot in both canvases"
+  metadata:
+    created_at: 2026-12-21T16:25:59.756Z
+    updated_at: 2026-12-21T16:25:59.756Z
+    version: 1
+testing.testcasesketch.feedback-states-checkbox-toast-action-indeterminate-progress-bar-empty-state-empty-state-centred-in-27f9917b:
+  id: 04230bf8-5eda-411c-a47f-ef592f9dec23
+  path: testing.testcasesketch.feedback-states-checkbox-toast-action-indeterminate-progress-bar-empty-state-empty-state-centred-in-27f9917b
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: "Feedback states: Checkbox, Toast action, indeterminate ProgressBar, EmptyState > EmptyState: centred in its box, with role status"
+  attributes:
+    status: automated
+  source_reference:
+    provenance: manual
+    locations:
+      - file: tests/feedback-states.spec.ts
+        symbol: "Feedback states: Checkbox, Toast action, indeterminate ProgressBar, EmptyState > EmptyState: centred in its box, with role status"
+  metadata:
+    created_at: 2026-12-21T16:25:59.757Z
+    updated_at: 2026-12-21T16:25:59.757Z
+    version: 1
+testing.testcasesketch.feedback-states-checkbox-toast-action-indeterminate-progress-bar-empty-state-empty-state-page-panel-63962b4e:
+  id: 2dea682b-c8b5-4a2c-970c-05ba223b105a
+  path: testing.testcasesketch.feedback-states-checkbox-toast-action-indeterminate-progress-bar-empty-state-empty-state-page-panel-63962b4e
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: "Feedback states: Checkbox, Toast action, indeterminate ProgressBar, EmptyState > EmptyState: page, panel, table cell and title-only match the snapshot in both canvases"
+  attributes:
+    status: automated
+  source_reference:
+    provenance: manual
+    locations:
+      - file: tests/feedback-states.spec.ts
+        symbol: "Feedback states: Checkbox, Toast action, indeterminate ProgressBar, EmptyState > EmptyState: page, panel, table cell and title-only match the snapshot in both canvases"
+  metadata:
+    created_at: 2026-12-21T16:25:59.757Z
+    updated_at: 2026-12-21T16:25:59.757Z
+    version: 1
+testing.testcasesketch.feedback-states-checkbox-toast-action-indeterminate-progress-bar-empty-state-progress-bar-55d73db3:
+  id: 304af293-c664-4df1-9c49-f5d3bbacbabb
+  path: testing.testcasesketch.feedback-states-checkbox-toast-action-indeterminate-progress-bar-empty-state-progress-bar-55d73db3
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: "Feedback states: Checkbox, Toast action, indeterminate ProgressBar, EmptyState > ProgressBar: indeterminate bars match the snapshot in both canvases"
+  attributes:
+    status: automated
+  source_reference:
+    provenance: manual
+    locations:
+      - file: tests/feedback-states.spec.ts
+        symbol: "Feedback states: Checkbox, Toast action, indeterminate ProgressBar, EmptyState > ProgressBar: indeterminate bars match the snapshot in both canvases"
+  metadata:
+    created_at: 2026-12-21T16:25:59.757Z
+    updated_at: 2026-12-21T16:25:59.757Z
+    version: 1
+testing.testcasesketch.feedback-states-checkbox-toast-action-indeterminate-progress-bar-empty-state-progress-bar-an-3b26087b:
+  id: 5f151b6d-6bc3-45e5-99e9-8fdf9b752783
+  path: testing.testcasesketch.feedback-states-checkbox-toast-action-indeterminate-progress-bar-empty-state-progress-bar-an-3b26087b
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: "Feedback states: Checkbox, Toast action, indeterminate ProgressBar, EmptyState > ProgressBar: an indeterminate bar slides and carries no value attributes"
+  attributes:
+    status: automated
+  source_reference:
+    provenance: manual
+    locations:
+      - file: tests/feedback-states.spec.ts
+        symbol: "Feedback states: Checkbox, Toast action, indeterminate ProgressBar, EmptyState > ProgressBar: an indeterminate bar slides and carries no value attributes"
+  metadata:
+    created_at: 2026-12-21T16:25:59.757Z
+    updated_at: 2026-12-21T16:25:59.757Z
+    version: 1
+testing.testcasesketch.feedback-states-checkbox-toast-action-indeterminate-progress-bar-empty-state-progress-bar-under-23049eb8:
+  id: 55b33c8f-f83c-4972-be42-d5569db200c6
+  path: testing.testcasesketch.feedback-states-checkbox-toast-action-indeterminate-progress-bar-empty-state-progress-bar-under-23049eb8
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: "Feedback states: Checkbox, Toast action, indeterminate ProgressBar, EmptyState > ProgressBar: under reduced motion the indeterminate bar is still"
+  attributes:
+    status: automated
+  source_reference:
+    provenance: manual
+    locations:
+      - file: tests/feedback-states.spec.ts
+        symbol: "Feedback states: Checkbox, Toast action, indeterminate ProgressBar, EmptyState > ProgressBar: under reduced motion the indeterminate bar is still"
+  metadata:
+    created_at: 2026-12-21T16:25:59.757Z
+    updated_at: 2026-12-21T16:25:59.757Z
+    version: 1
+testing.testcasesketch.feedback-states-checkbox-toast-action-indeterminate-progress-bar-empty-state-toast-an-action-b6f07f30:
+  id: d5353699-b1bd-42e0-b449-491bf4f1e718
+  path: testing.testcasesketch.feedback-states-checkbox-toast-action-indeterminate-progress-bar-empty-state-toast-an-action-b6f07f30
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: "Feedback states: Checkbox, Toast action, indeterminate ProgressBar, EmptyState > Toast: an action matches the snapshot in both canvases"
+  attributes:
+    status: automated
+  source_reference:
+    provenance: manual
+    locations:
+      - file: tests/feedback-states.spec.ts
+        symbol: "Feedback states: Checkbox, Toast action, indeterminate ProgressBar, EmptyState > Toast: an action matches the snapshot in both canvases"
+  metadata:
+    created_at: 2026-12-21T16:25:59.757Z
+    updated_at: 2026-12-21T16:25:59.757Z
+    version: 1
+testing.testcasesketch.feedback-states-checkbox-toast-action-indeterminate-progress-bar-empty-state-toast-hover-or-focus-ae36432e:
+  id: 77403c8e-30db-47ae-b8b8-addaca70df6d
+  path: testing.testcasesketch.feedback-states-checkbox-toast-action-indeterminate-progress-bar-empty-state-toast-hover-or-focus-ae36432e
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: "Feedback states: Checkbox, Toast action, indeterminate ProgressBar, EmptyState > Toast: hover or focus keeps it open past its duration, and it closes after"
+  attributes:
+    status: automated
+  source_reference:
+    provenance: manual
+    locations:
+      - file: tests/feedback-states.spec.ts
+        symbol: "Feedback states: Checkbox, Toast action, indeterminate ProgressBar, EmptyState > Toast: hover or focus keeps it open past its duration, and it closes after"
+  metadata:
+    created_at: 2026-12-21T16:25:59.757Z
+    updated_at: 2026-12-21T16:25:59.757Z
+    version: 1
+testing.testcasesketch.feedback-states-checkbox-toast-action-indeterminate-progress-bar-empty-state-toast-the-action-runs-c3a93940:
+  id: a35adfce-6db1-4b75-b701-063058ef54e2
+  path: testing.testcasesketch.feedback-states-checkbox-toast-action-indeterminate-progress-bar-empty-state-toast-the-action-runs-c3a93940
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: "Feedback states: Checkbox, Toast action, indeterminate ProgressBar, EmptyState > Toast: the action runs its handler and leaves the toast open"
+  attributes:
+    status: automated
+  source_reference:
+    provenance: manual
+    locations:
+      - file: tests/feedback-states.spec.ts
+        symbol: "Feedback states: Checkbox, Toast action, indeterminate ProgressBar, EmptyState > Toast: the action runs its handler and leaves the toast open"
+  metadata:
+    created_at: 2026-12-21T16:25:59.757Z
+    updated_at: 2026-12-21T16:25:59.757Z
     version: 1
 testing.testcasesketch.filter-bar-names-the-search-input-from-search-aria-label:
   id: 1f1bb97c-a42f-47f3-9e81-782b70db22c4
@@ -4700,6 +5564,96 @@ testing.testcasesketch.galaxy-layout-respects-pinned-nodes-their-position-never-
   metadata:
     created_at: 2026-11-24T19:01:20.562Z
     updated_at: 2026-11-24T19:01:20.562Z
+    version: 1
+testing.testcasesketch.galaxy-layout-session-571-a-call-with-no-session-uses-one-shared-default-so-existing-callers-behave-214315e7:
+  id: fc2ddd7e-983f-437e-ba06-45e32e2e6001
+  path: testing.testcasesketch.galaxy-layout-session-571-a-call-with-no-session-uses-one-shared-default-so-existing-callers-behave-214315e7
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: GalaxyLayoutSession (#571) > a call with no session uses one shared default, so existing callers behave as before
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: src/utils/__tests__/galaxyLayoutSession.test.ts
+        symbol: GalaxyLayoutSession (#571) > a call with no session uses one shared default, so existing callers behave as before
+  metadata:
+    created_at: 2026-12-21T16:31:09.307Z
+    updated_at: 2026-12-21T16:31:09.307Z
+    version: 1
+testing.testcasesketch.galaxy-layout-session-571-canvases-that-share-one-session-evict-each-other-as-the-module-wide-cache-4794aafd:
+  id: a038e7e5-8eb8-4b7a-a50d-09071aa57d98
+  path: testing.testcasesketch.galaxy-layout-session-571-canvases-that-share-one-session-evict-each-other-as-the-module-wide-cache-4794aafd
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: GalaxyLayoutSession (#571) > canvases that share one session evict each other, as the module-wide cache did
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: src/utils/__tests__/galaxyLayoutSession.test.ts
+        symbol: GalaxyLayoutSession (#571) > canvases that share one session evict each other, as the module-wide cache did
+  metadata:
+    created_at: 2026-12-21T16:31:09.307Z
+    updated_at: 2026-12-21T16:31:09.307Z
+    version: 1
+testing.testcasesketch.galaxy-layout-session-571-each-canvas-keeps-its-own-cache-while-the-other-lays-out-in-between:
+  id: f658b9e5-b859-4588-9b81-8fd9b9e4f32a
+  path: testing.testcasesketch.galaxy-layout-session-571-each-canvas-keeps-its-own-cache-while-the-other-lays-out-in-between
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: GalaxyLayoutSession (#571) > each canvas keeps its own cache while the other lays out in between
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: src/utils/__tests__/galaxyLayoutSession.test.ts
+        symbol: GalaxyLayoutSession (#571) > each canvas keeps its own cache while the other lays out in between
+  metadata:
+    created_at: 2026-12-21T16:31:09.306Z
+    updated_at: 2026-12-21T16:31:09.306Z
+    version: 1
+testing.testcasesketch.galaxy-layout-session-571-each-canvas-keeps-its-own-settling-state-while-the-other-steps-in-between:
+  id: eacd5e4a-c564-48ed-b01d-b3dadc963bac
+  path: testing.testcasesketch.galaxy-layout-session-571-each-canvas-keeps-its-own-settling-state-while-the-other-steps-in-between
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: GalaxyLayoutSession (#571) > each canvas keeps its own settling state while the other steps in between
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: src/utils/__tests__/galaxyLayoutSession.test.ts
+        symbol: GalaxyLayoutSession (#571) > each canvas keeps its own settling state while the other steps in between
+  metadata:
+    created_at: 2026-12-21T16:31:09.305Z
+    updated_at: 2026-12-21T16:31:09.305Z
+    version: 1
+testing.testcasesketch.galaxy-layout-session-571-the-layout-does-not-depend-on-which-session-it-runs-in-or-what-ran-before:
+  id: 2df9dbd3-1a20-45ce-b502-76edcec04f96
+  path: testing.testcasesketch.galaxy-layout-session-571-the-layout-does-not-depend-on-which-session-it-runs-in-or-what-ran-before
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: GalaxyLayoutSession (#571) > the layout does not depend on which session it runs in or what ran before
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: src/utils/__tests__/galaxyLayoutSession.test.ts
+        symbol: GalaxyLayoutSession (#571) > the layout does not depend on which session it runs in or what ran before
+  metadata:
+    created_at: 2026-12-21T16:31:09.307Z
+    updated_at: 2026-12-21T16:31:09.307Z
     version: 1
 testing.testcasesketch.galaxy-layout-the-layout-is-deterministic:
   id: 591f7627-2068-49c6-b145-6d2935cd326f
@@ -24659,6 +25613,114 @@ testing.testcasesketch.integration-shell-framework-components-topbar-and-tab-bar
     created_at: 2026-11-24T19:01:20.584Z
     updated_at: 2026-11-24T19:01:20.584Z
     version: 1
+testing.testcasesketch.integration-slots-alignment-and-icons-chat-composer-turns-the-attach-button-off-and-focuses-through-048e52ed:
+  id: bb92e078-5387-4307-83df-338f7e4539e1
+  path: testing.testcasesketch.integration-slots-alignment-and-icons-chat-composer-turns-the-attach-button-off-and-focuses-through-048e52ed
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: "integration: Slots, alignment and icons > ChatComposer turns the attach button off and focuses through inputRef"
+  attributes:
+    status: automated
+  source_reference:
+    provenance: manual
+    locations:
+      - file: tests/slots-alignment-icons.spec.ts
+        symbol: "integration: Slots, alignment and icons > ChatComposer turns the attach button off and focuses through inputRef"
+  metadata:
+    created_at: 2026-12-21T16:22:04.284Z
+    updated_at: 2026-12-21T16:44:27.432Z
+    version: 2
+testing.testcasesketch.integration-slots-alignment-and-icons-chat-markdown-content-keeps-a-link-in-the-page-and-forwards-a31e8b41:
+  id: 3433a6cb-5163-411c-845c-78626bdcfeb3
+  path: testing.testcasesketch.integration-slots-alignment-and-icons-chat-markdown-content-keeps-a-link-in-the-page-and-forwards-a31e8b41
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: "integration: Slots, alignment and icons > ChatMarkdownContent keeps a link in the page and forwards attributes to its root"
+  attributes:
+    status: automated
+  source_reference:
+    provenance: manual
+    locations:
+      - file: tests/slots-alignment-icons.spec.ts
+        symbol: "integration: Slots, alignment and icons > ChatMarkdownContent keeps a link in the page and forwards attributes to its root"
+  metadata:
+    created_at: 2026-12-21T16:22:04.285Z
+    updated_at: 2026-12-21T16:44:27.432Z
+    version: 2
+testing.testcasesketch.integration-slots-alignment-and-icons-drawer-renders-header-actions-a-node-title-and-a-footer-and-41b63659:
+  id: 5f1d87ba-1c94-4e56-b3f7-32ad307189de
+  path: testing.testcasesketch.integration-slots-alignment-and-icons-drawer-renders-header-actions-a-node-title-and-a-footer-and-41b63659
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: "integration: Slots, alignment and icons > Drawer renders header actions, a node title and a footer, and names itself by the title"
+  attributes:
+    status: automated
+  source_reference:
+    provenance: manual
+    locations:
+      - file: tests/slots-alignment-icons.spec.ts
+        symbol: "integration: Slots, alignment and icons > Drawer renders header actions, a node title and a footer, and names itself by the title"
+  metadata:
+    created_at: 2026-12-21T16:22:04.284Z
+    updated_at: 2026-12-21T16:44:27.432Z
+    version: 2
+testing.testcasesketch.integration-slots-alignment-and-icons-icon-renders-the-glyphs-apps-import-from-other-libraries:
+  id: f558463a-fb09-42d1-a543-7e82dadd68a3
+  path: testing.testcasesketch.integration-slots-alignment-and-icons-icon-renders-the-glyphs-apps-import-from-other-libraries
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: "integration: Slots, alignment and icons > Icon renders the glyphs apps import from other libraries"
+  attributes:
+    status: automated
+  source_reference:
+    provenance: manual
+    locations:
+      - file: tests/slots-alignment-icons.spec.ts
+        symbol: "integration: Slots, alignment and icons > Icon renders the glyphs apps import from other libraries"
+  metadata:
+    created_at: 2026-12-21T16:22:04.284Z
+    updated_at: 2026-12-21T16:44:27.432Z
+    version: 2
+testing.testcasesketch.integration-slots-alignment-and-icons-page-header-wraps-its-actions-under-the-title-on-a-narrow-efdf3820:
+  id: 4355f856-a695-4265-8df4-73bbc22cde04
+  path: testing.testcasesketch.integration-slots-alignment-and-icons-page-header-wraps-its-actions-under-the-title-on-a-narrow-efdf3820
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: "integration: Slots, alignment and icons > PageHeader wraps its actions under the title on a narrow canvas"
+  attributes:
+    status: automated
+  source_reference:
+    provenance: manual
+    locations:
+      - file: tests/slots-alignment-icons.spec.ts
+        symbol: "integration: Slots, alignment and icons > PageHeader wraps its actions under the title on a narrow canvas"
+  metadata:
+    created_at: 2026-12-21T16:22:04.285Z
+    updated_at: 2026-12-21T16:44:27.432Z
+    version: 2
+testing.testcasesketch.integration-slots-alignment-and-icons-popover-align-lines-the-panel-up-with-the-triggers-start-or-47f9d798:
+  id: 5102625b-1718-4e77-b209-85cde4fa11d4
+  path: testing.testcasesketch.integration-slots-alignment-and-icons-popover-align-lines-the-panel-up-with-the-triggers-start-or-47f9d798
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: "integration: Slots, alignment and icons > Popover align lines the panel up with the trigger's start or end edge"
+  attributes:
+    status: automated
+  source_reference:
+    provenance: manual
+    locations:
+      - file: tests/slots-alignment-icons.spec.ts
+        symbol: "integration: Slots, alignment and icons > Popover align lines the panel up with the trigger's start or end edge"
+  metadata:
+    created_at: 2026-12-21T16:22:04.284Z
+    updated_at: 2026-12-21T16:44:27.432Z
+    version: 2
 testing.testcasesketch.integration-text-fields-on-a-touch-screen-every-text-field-on-the-example-page-is-at-least-16px:
   id: e468f078-49fd-43d8-8915-25d1be7ff777
   path: testing.testcasesketch.integration-text-fields-on-a-touch-screen-every-text-field-on-the-example-page-is-at-least-16px
@@ -30803,6 +31865,78 @@ testing.testcasesketch.otlp-and-x-ray-normalize-to-the-same-shape-both-yield-spa
     created_at: 2026-11-24T19:01:20.585Z
     updated_at: 2026-11-24T19:01:20.585Z
     version: 1
+testing.testcasesketch.output-on-existing-small-inputs-is-unchanged-build-structural-forest-structural-descendants-and-68bb2656:
+  id: 13b8e39a-d55f-4cf2-b7e3-4fc023f0fc45
+  path: testing.testcasesketch.output-on-existing-small-inputs-is-unchanged-build-structural-forest-structural-descendants-and-68bb2656
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: output on existing small inputs is unchanged > buildStructuralForest, structuralDescendants and galaxyGroupMap
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: src/utils/deepTrees.test.ts
+        symbol: output on existing small inputs is unchanged > buildStructuralForest, structuralDescendants and galaxyGroupMap
+  metadata:
+    created_at: 2026-12-21T15:52:24.113Z
+    updated_at: 2026-12-21T15:52:24.113Z
+    version: 1
+testing.testcasesketch.output-on-existing-small-inputs-is-unchanged-compound-layout-groups-a-cycle-a-wrapped-layer-routes:
+  id: abed2e73-00f3-4189-a361-ea2a86d45362
+  path: testing.testcasesketch.output-on-existing-small-inputs-is-unchanged-compound-layout-groups-a-cycle-a-wrapped-layer-routes
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: output on existing small inputs is unchanged > compoundLayout (groups, a cycle, a wrapped layer, routes)
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: src/utils/deepTrees.test.ts
+        symbol: output on existing small inputs is unchanged > compoundLayout (groups, a cycle, a wrapped layer, routes)
+  metadata:
+    created_at: 2026-12-21T15:52:24.113Z
+    updated_at: 2026-12-21T15:52:24.113Z
+    version: 1
+testing.testcasesketch.output-on-existing-small-inputs-is-unchanged-galaxy-layout:
+  id: f7c775a6-52c8-47fb-9be4-6b25c39dda98
+  path: testing.testcasesketch.output-on-existing-small-inputs-is-unchanged-galaxy-layout
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: output on existing small inputs is unchanged > galaxyLayout
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: src/utils/deepTrees.test.ts
+        symbol: output on existing small inputs is unchanged > galaxyLayout
+  metadata:
+    created_at: 2026-12-21T15:52:24.113Z
+    updated_at: 2026-12-21T15:52:24.113Z
+    version: 1
+testing.testcasesketch.output-on-existing-small-inputs-is-unchanged-radial-tree-layout:
+  id: c5f6e094-68b7-4d84-a36f-6c3fb93fff42
+  path: testing.testcasesketch.output-on-existing-small-inputs-is-unchanged-radial-tree-layout
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: output on existing small inputs is unchanged > radialTreeLayout
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: src/utils/deepTrees.test.ts
+        symbol: output on existing small inputs is unchanged > radialTreeLayout
+  metadata:
+    created_at: 2026-12-21T15:52:24.113Z
+    updated_at: 2026-12-21T15:52:24.113Z
+    version: 1
 testing.testcasesketch.pack-clusters-packs-the-star-cluster-without-overlap:
   id: 1465f0eb-80d7-45fb-b8f5-2dca1d148805
   path: testing.testcasesketch.pack-clusters-packs-the-star-cluster-without-overlap
@@ -31912,6 +33046,96 @@ testing.testcasesketch.polyline-to-routed-edge-makes-no-path-for-a-missing-or-de
   metadata:
     created_at: 2026-12-21T15:38:43.675Z
     updated_at: 2026-12-21T15:38:43.675Z
+    version: 1
+testing.testcasesketch.progress-bar-a-determinate-bar-reports-its-clamped-value:
+  id: 41a2c572-c55b-4ad3-b6e2-5610cf804686
+  path: testing.testcasesketch.progress-bar-a-determinate-bar-reports-its-clamped-value
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: ProgressBar > a determinate bar reports its clamped value
+  attributes:
+    status: automated
+  source_reference:
+    provenance: manual
+    locations:
+      - file: src/components/__tests__/ProgressBar.test.tsx
+        symbol: ProgressBar > a determinate bar reports its clamped value
+  metadata:
+    created_at: 2026-12-21T16:25:59.756Z
+    updated_at: 2026-12-21T16:25:59.756Z
+    version: 1
+testing.testcasesketch.progress-bar-an-indeterminate-bar-has-no-value-attributes-is-busy-and-is-named-by-its-label:
+  id: d248964a-f994-473f-9e9b-3518e132f196
+  path: testing.testcasesketch.progress-bar-an-indeterminate-bar-has-no-value-attributes-is-busy-and-is-named-by-its-label
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: ProgressBar > an indeterminate bar has no value attributes, is busy and is named by its label
+  attributes:
+    status: automated
+  source_reference:
+    provenance: manual
+    locations:
+      - file: src/components/__tests__/ProgressBar.test.tsx
+        symbol: ProgressBar > an indeterminate bar has no value attributes, is busy and is named by its label
+  metadata:
+    created_at: 2026-12-21T16:25:59.756Z
+    updated_at: 2026-12-21T16:25:59.756Z
+    version: 1
+testing.testcasesketch.progress-bar-every-colour-and-the-height-label-and-class-names-carry-over-to-the-indeterminate-bar:
+  id: 9b16ceb9-93b5-4d3d-be6c-6d0686bc50c4
+  path: testing.testcasesketch.progress-bar-every-colour-and-the-height-label-and-class-names-carry-over-to-the-indeterminate-bar
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: ProgressBar > every colour and the height, label and class names carry over to the indeterminate bar
+  attributes:
+    status: automated
+  source_reference:
+    provenance: manual
+    locations:
+      - file: src/components/__tests__/ProgressBar.test.tsx
+        symbol: ProgressBar > every colour and the height, label and class names carry over to the indeterminate bar
+  metadata:
+    created_at: 2026-12-21T16:25:59.756Z
+    updated_at: 2026-12-21T16:25:59.756Z
+    version: 1
+testing.testcasesketch.progress-bar-percent-is-required-unless-indeterminate-and-not-allowed-with-it:
+  id: 13374e9e-a8c1-4f82-86c0-c3b536a5b335
+  path: testing.testcasesketch.progress-bar-percent-is-required-unless-indeterminate-and-not-allowed-with-it
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: ProgressBar > percent is required unless indeterminate, and not allowed with it
+  attributes:
+    status: automated
+  source_reference:
+    provenance: manual
+    locations:
+      - file: src/components/__tests__/ProgressBar.test.tsx
+        symbol: ProgressBar > percent is required unless indeterminate, and not allowed with it
+  metadata:
+    created_at: 2026-12-21T16:25:59.756Z
+    updated_at: 2026-12-21T16:25:59.756Z
+    version: 1
+testing.testcasesketch.progress-bar-the-stylesheet-slides-the-fill-and-holds-it-still-under-prefers-reduced-motion:
+  id: b5b7d1c6-84bb-43fb-94e6-d575da8961f3
+  path: testing.testcasesketch.progress-bar-the-stylesheet-slides-the-fill-and-holds-it-still-under-prefers-reduced-motion
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: ProgressBar > the stylesheet slides the fill and holds it still under prefers-reduced-motion
+  attributes:
+    status: automated
+  source_reference:
+    provenance: manual
+    locations:
+      - file: src/components/__tests__/ProgressBar.test.tsx
+        symbol: ProgressBar > the stylesheet slides the fill and holds it still under prefers-reduced-motion
+  metadata:
+    created_at: 2026-12-21T16:25:59.756Z
+    updated_at: 2026-12-21T16:25:59.756Z
     version: 1
 testing.testcasesketch.prune-samples-keeps-the-sample-before-the-window-so-release-velocity-is-unchanged:
   id: 89e909a7-e585-4ad0-982a-6f546cc8fa3f
@@ -33424,6 +34648,60 @@ testing.testcasesketch.shared-views-stay-beside-their-first-parent-through-refin
     created_at: 2026-12-15T17:54:36.509Z
     updated_at: 2026-12-15T17:54:36.509Z
     version: 1
+testing.testcasesketch.shell-layout-chrome-no-sidebar-leaves-no-left-column-or-app-title-rail:
+  id: 233c1a13-ec56-434e-adcd-1edb84199541
+  path: testing.testcasesketch.shell-layout-chrome-no-sidebar-leaves-no-left-column-or-app-title-rail
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: ShellLayout chrome > no sidebar leaves no left column or app title rail
+  attributes:
+    status: automated
+  source_reference:
+    provenance: manual
+    locations:
+      - file: tests/shell-layout-chrome.spec.ts
+        symbol: ShellLayout chrome > no sidebar leaves no left column or app title rail
+  metadata:
+    created_at: 2026-12-21T15:20:00.001Z
+    updated_at: 2026-12-21T15:20:00.001Z
+    version: 1
+testing.testcasesketch.shell-layout-chrome-the-app-mark-leads-the-topbar-named-for-the-app:
+  id: 605af3b1-cfcb-4d6f-9424-02f9a5163095
+  path: testing.testcasesketch.shell-layout-chrome-the-app-mark-leads-the-topbar-named-for-the-app
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: ShellLayout chrome > the app mark leads the topbar, named for the app
+  attributes:
+    status: automated
+  source_reference:
+    provenance: manual
+    locations:
+      - file: tests/shell-layout-chrome.spec.ts
+        symbol: ShellLayout chrome > the app mark leads the topbar, named for the app
+  metadata:
+    created_at: 2026-12-21T15:28:39.202Z
+    updated_at: 2026-12-21T15:28:39.202Z
+    version: 1
+testing.testcasesketch.shell-layout-slots-a-hidden-sidebar-needs-no-sections-and-draws-no-app-title-rail:
+  id: e416dc5a-fdfd-4ebc-86db-110284731bfc
+  path: testing.testcasesketch.shell-layout-slots-a-hidden-sidebar-needs-no-sections-and-draws-no-app-title-rail
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: ShellLayout slots > a hidden sidebar needs no sections and draws no app title rail
+  attributes:
+    status: automated
+  source_reference:
+    provenance: manual
+    locations:
+      - file: src/components/__tests__/ShellLayout.test.tsx
+        symbol: ShellLayout slots > a hidden sidebar needs no sections and draws no app title rail
+  metadata:
+    created_at: 2026-12-21T15:20:00.000Z
+    updated_at: 2026-12-21T15:20:00.000Z
+    version: 1
 testing.testcasesketch.small-page-maps-refine-their-views-beside-or-below-their-page:
   id: 4b54595c-dcfc-4b42-991a-ac3491be3004
   path: testing.testcasesketch.small-page-maps-refine-their-views-beside-or-below-their-page
@@ -33841,6 +35119,348 @@ testing.testcasesketch.theme-override-ships-after-the-tokens:
   metadata:
     created_at: 2026-11-24T21:49:32.045Z
     updated_at: 2026-11-24T21:49:32.045Z
+    version: 1
+testing.testcasesketch.toast-action-draws-no-action-button-without-one:
+  id: 3287f871-5b90-4158-88ce-cf8c632d5837
+  path: testing.testcasesketch.toast-action-draws-no-action-button-without-one
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: Toast action > draws no action button without one
+  attributes:
+    status: automated
+  source_reference:
+    provenance: manual
+    locations:
+      - file: src/components/__tests__/Toast.test.tsx
+        symbol: Toast action > draws no action button without one
+  metadata:
+    created_at: 2026-12-21T16:25:59.756Z
+    updated_at: 2026-12-21T16:25:59.756Z
+    version: 1
+testing.testcasesketch.toast-action-draws-one-text-button-under-the-message-and-calls-its-on-click-without-closing:
+  id: 22d007fb-7f22-4ba2-9824-a409acaa3c0b
+  path: testing.testcasesketch.toast-action-draws-one-text-button-under-the-message-and-calls-its-on-click-without-closing
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: Toast action > draws one text button under the message and calls its onClick without closing
+  attributes:
+    status: automated
+  source_reference:
+    provenance: manual
+    locations:
+      - file: src/components/__tests__/Toast.test.tsx
+        symbol: Toast action > draws one text button under the message and calls its onClick without closing
+  metadata:
+    created_at: 2026-12-21T16:25:59.756Z
+    updated_at: 2026-12-21T16:25:59.756Z
+    version: 1
+testing.testcasesketch.toast-auto-dismiss-a-new-on-close-each-render-does-not-restart-the-timer:
+  id: 5556b46c-d1f7-4c75-945e-f9970b690c58
+  path: testing.testcasesketch.toast-auto-dismiss-a-new-on-close-each-render-does-not-restart-the-timer
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: Toast auto-dismiss > a new onClose each render does not restart the timer
+  attributes:
+    status: automated
+  source_reference:
+    provenance: manual
+    locations:
+      - file: src/components/__tests__/Toast.test.tsx
+        symbol: Toast auto-dismiss > a new onClose each render does not restart the timer
+  metadata:
+    created_at: 2026-12-21T16:25:59.756Z
+    updated_at: 2026-12-21T16:25:59.756Z
+    version: 1
+testing.testcasesketch.toast-auto-dismiss-closes-after-the-duration-and-never-with-duration-0:
+  id: d46fcd12-0f20-4928-9f61-1bee683290d8
+  path: testing.testcasesketch.toast-auto-dismiss-closes-after-the-duration-and-never-with-duration-0
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: Toast auto-dismiss > closes after the duration, and never with duration 0
+  attributes:
+    status: automated
+  source_reference:
+    provenance: manual
+    locations:
+      - file: src/components/__tests__/Toast.test.tsx
+        symbol: Toast auto-dismiss > closes after the duration, and never with duration 0
+  metadata:
+    created_at: 2026-12-21T16:25:59.756Z
+    updated_at: 2026-12-21T16:25:59.756Z
+    version: 1
+testing.testcasesketch.toast-auto-dismiss-opening-again-starts-a-full-duration-even-after-a-pause:
+  id: d73414ac-47b6-4f03-8688-0f8221bebbe0
+  path: testing.testcasesketch.toast-auto-dismiss-opening-again-starts-a-full-duration-even-after-a-pause
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: Toast auto-dismiss > opening again starts a full duration, even after a pause
+  attributes:
+    status: automated
+  source_reference:
+    provenance: manual
+    locations:
+      - file: src/components/__tests__/Toast.test.tsx
+        symbol: Toast auto-dismiss > opening again starts a full duration, even after a pause
+  metadata:
+    created_at: 2026-12-21T16:25:59.756Z
+    updated_at: 2026-12-21T16:25:59.756Z
+    version: 1
+testing.testcasesketch.toast-auto-dismiss-pause-on-interaction-false-keeps-the-timer-running:
+  id: 14e449aa-2ce7-4564-9899-81228ec30e6a
+  path: testing.testcasesketch.toast-auto-dismiss-pause-on-interaction-false-keeps-the-timer-running
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: Toast auto-dismiss > pauseOnInteraction={false} keeps the timer running
+  attributes:
+    status: automated
+  source_reference:
+    provenance: manual
+    locations:
+      - file: src/components/__tests__/Toast.test.tsx
+        symbol: Toast auto-dismiss > pauseOnInteraction={false} keeps the timer running
+  metadata:
+    created_at: 2026-12-21T16:25:59.756Z
+    updated_at: 2026-12-21T16:25:59.756Z
+    version: 1
+testing.testcasesketch.toast-auto-dismiss-pauses-while-focus-is-inside-and-resumes-when-it-leaves-the-toast:
+  id: 25726461-9e2d-43ba-9d4c-3dc3c31cac25
+  path: testing.testcasesketch.toast-auto-dismiss-pauses-while-focus-is-inside-and-resumes-when-it-leaves-the-toast
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: Toast auto-dismiss > pauses while focus is inside, and resumes when it leaves the toast
+  attributes:
+    status: automated
+  source_reference:
+    provenance: manual
+    locations:
+      - file: src/components/__tests__/Toast.test.tsx
+        symbol: Toast auto-dismiss > pauses while focus is inside, and resumes when it leaves the toast
+  metadata:
+    created_at: 2026-12-21T16:25:59.756Z
+    updated_at: 2026-12-21T16:25:59.756Z
+    version: 1
+testing.testcasesketch.toast-auto-dismiss-pauses-while-hovered-and-resumes-with-the-time-that-was-left:
+  id: 5f49f5e8-edad-48b3-9647-0ee8e9773f69
+  path: testing.testcasesketch.toast-auto-dismiss-pauses-while-hovered-and-resumes-with-the-time-that-was-left
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: Toast auto-dismiss > pauses while hovered and resumes with the time that was left
+  attributes:
+    status: automated
+  source_reference:
+    provenance: manual
+    locations:
+      - file: src/components/__tests__/Toast.test.tsx
+        symbol: Toast auto-dismiss > pauses while hovered and resumes with the time that was left
+  metadata:
+    created_at: 2026-12-21T16:25:59.756Z
+    updated_at: 2026-12-21T16:25:59.756Z
+    version: 1
+testing.testcasesketch.toast-auto-dismiss-stays-paused-while-either-the-pointer-or-focus-is-in-it:
+  id: 5a0f42d1-71fb-4a94-9054-c71d22cae5f4
+  path: testing.testcasesketch.toast-auto-dismiss-stays-paused-while-either-the-pointer-or-focus-is-in-it
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: Toast auto-dismiss > stays paused while either the pointer or focus is in it
+  attributes:
+    status: automated
+  source_reference:
+    provenance: manual
+    locations:
+      - file: src/components/__tests__/Toast.test.tsx
+        symbol: Toast auto-dismiss > stays paused while either the pointer or focus is in it
+  metadata:
+    created_at: 2026-12-21T16:25:59.756Z
+    updated_at: 2026-12-21T16:25:59.756Z
+    version: 1
+testing.testcasesketch.toast-auto-dismiss-still-calls-the-handlers-the-caller-passed:
+  id: 739687b0-5c5e-4840-ae7d-fc531889b6db
+  path: testing.testcasesketch.toast-auto-dismiss-still-calls-the-handlers-the-caller-passed
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: Toast auto-dismiss > still calls the handlers the caller passed
+  attributes:
+    status: automated
+  source_reference:
+    provenance: manual
+    locations:
+      - file: src/components/__tests__/Toast.test.tsx
+        symbol: Toast auto-dismiss > still calls the handlers the caller passed
+  metadata:
+    created_at: 2026-12-21T16:25:59.756Z
+    updated_at: 2026-12-21T16:25:59.756Z
+    version: 1
+testing.testcasesketch.topbar-search-carries-a-default-test-id-and-takes-attributes-through-search-input-props:
+  id: a0fff5d9-b03e-4fc0-9d59-4ea342474cb3
+  path: testing.testcasesketch.topbar-search-carries-a-default-test-id-and-takes-attributes-through-search-input-props
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: Topbar search > carries a default test id and takes attributes through searchInputProps
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: src/components/__tests__/Topbar.test.tsx
+        symbol: Topbar search > carries a default test id and takes attributes through searchInputProps
+  metadata:
+    created_at: 2026-12-21T17:02:20.167Z
+    updated_at: 2026-12-21T17:02:20.167Z
+    version: 1
+testing.testcasesketch.topbar-search-draws-no-search-box-without-a-search-prop-and-draws-it-for-any-of-them:
+  id: b5b204a7-0a5e-40b4-bb97-a2bc9dee2b02
+  path: testing.testcasesketch.topbar-search-draws-no-search-box-without-a-search-prop-and-draws-it-for-any-of-them
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: Topbar search > draws no search box without a search prop, and draws it for any of them
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: src/components/__tests__/Topbar.test.tsx
+        symbol: Topbar search > draws no search box without a search prop, and draws it for any of them
+  metadata:
+    created_at: 2026-12-21T17:02:20.167Z
+    updated_at: 2026-12-21T17:02:20.167Z
+    version: 1
+testing.testcasesketch.topbar-search-keeps-the-placeholder-as-the-accessible-name-by-default:
+  id: eb0c2418-b3df-453a-a05e-293ddc1ac098
+  path: testing.testcasesketch.topbar-search-keeps-the-placeholder-as-the-accessible-name-by-default
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: Topbar search > keeps the placeholder as the accessible name by default
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: src/components/__tests__/Topbar.test.tsx
+        symbol: Topbar search > keeps the placeholder as the accessible name by default
+  metadata:
+    created_at: 2026-12-21T17:02:20.167Z
+    updated_at: 2026-12-21T17:02:20.167Z
+    version: 1
+testing.testcasesketch.topbar-search-leaves-an-uncontrolled-input-to-the-browser-a-default-value-no-value-prop:
+  id: 18323998-092f-481b-a766-4fceffc9994e
+  path: testing.testcasesketch.topbar-search-leaves-an-uncontrolled-input-to-the-browser-a-default-value-no-value-prop
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: "Topbar search > leaves an uncontrolled input to the browser: a default value, no value prop"
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: src/components/__tests__/Topbar.test.tsx
+        symbol: "Topbar search > leaves an uncontrolled input to the browser: a default value, no value prop"
+  metadata:
+    created_at: 2026-12-21T17:02:20.167Z
+    updated_at: 2026-12-21T17:02:20.167Z
+    version: 1
+testing.testcasesketch.topbar-search-reports-each-change-to-on-search-and-a-controlled-field-shows-what-the-app-passes-back:
+  id: f438f312-c9b9-42d3-b760-d1b2327d4378
+  path: testing.testcasesketch.topbar-search-reports-each-change-to-on-search-and-a-controlled-field-shows-what-the-app-passes-back
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: Topbar search > reports each change to onSearch, and a controlled field shows what the app passes back
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: src/components/__tests__/Topbar.test.tsx
+        symbol: Topbar search > reports each change to onSearch, and a controlled field shows what the app passes back
+  metadata:
+    created_at: 2026-12-21T17:02:20.167Z
+    updated_at: 2026-12-21T17:02:20.167Z
+    version: 1
+testing.testcasesketch.topbar-search-runs-search-input-props-on-key-down-first-and-its-prevent-default-cancels-the-submit:
+  id: 2b996058-c3d8-47ea-bae8-b9ea6802d880
+  path: testing.testcasesketch.topbar-search-runs-search-input-props-on-key-down-first-and-its-prevent-default-cancels-the-submit
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: Topbar search > runs searchInputProps.onKeyDown first, and its preventDefault cancels the submit
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: src/components/__tests__/Topbar.test.tsx
+        symbol: Topbar search > runs searchInputProps.onKeyDown first, and its preventDefault cancels the submit
+  metadata:
+    created_at: 2026-12-21T17:02:20.167Z
+    updated_at: 2026-12-21T17:02:20.167Z
+    version: 1
+testing.testcasesketch.topbar-search-search-ref-reaches-the-input-so-it-can-be-focused:
+  id: 3db5870c-ccee-4546-bc15-e0262520025e
+  path: testing.testcasesketch.topbar-search-search-ref-reaches-the-input-so-it-can-be-focused
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: Topbar search > searchRef reaches the input, so it can be focused
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: src/components/__tests__/Topbar.test.tsx
+        symbol: Topbar search > searchRef reaches the input, so it can be focused
+  metadata:
+    created_at: 2026-12-21T17:02:20.168Z
+    updated_at: 2026-12-21T17:02:20.168Z
+    version: 1
+testing.testcasesketch.topbar-search-shows-search-value-and-default-search-value:
+  id: 288526e9-7387-48a1-be2d-3d208dbfaafc
+  path: testing.testcasesketch.topbar-search-shows-search-value-and-default-search-value
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: Topbar search > shows searchValue and defaultSearchValue
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: src/components/__tests__/Topbar.test.tsx
+        symbol: Topbar search > shows searchValue and defaultSearchValue
+  metadata:
+    created_at: 2026-12-21T17:02:20.168Z
+    updated_at: 2026-12-21T17:02:20.168Z
+    version: 1
+testing.testcasesketch.topbar-search-submits-the-typed-text-on-enter-not-on-other-keys-or-while-an-ime-composes:
+  id: ee3c4c05-ca03-4f70-aa57-93d897ced12e
+  path: testing.testcasesketch.topbar-search-submits-the-typed-text-on-enter-not-on-other-keys-or-while-an-ime-composes
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: Topbar search > submits the typed text on Enter, not on other keys or while an IME composes
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: src/components/__tests__/Topbar.test.tsx
+        symbol: Topbar search > submits the typed text on Enter, not on other keys or while an IME composes
+  metadata:
+    created_at: 2026-12-21T17:02:20.168Z
+    updated_at: 2026-12-21T17:02:20.168Z
     version: 1
 testing.testcasesketch.tween-math-ease-in-out-cubic-is-symmetric-and-pinned-at-the-ends:
   id: 86ba913b-36b7-4216-893d-e061515b3b56

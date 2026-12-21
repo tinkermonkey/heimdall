@@ -286,7 +286,7 @@ ux.librarycomponent.button:
   type: librarycomponent
   layer_id: ux
   name: Button
-  description: Standard action button with six variants and two sizes.
+  description: "Standard action button with six variants and two sizes. With `href` it is a link: an `<a>` with the same classes, variants, sizes and icon form, typed as a button/link union like NavItem; a disabled link is `aria-disabled`, `tabIndex=-1` and its click is prevented. `onClick` is passed through untouched; the ref covers both elements."
   attributes:
     type: input
     category: heimdall-primitives
@@ -298,8 +298,8 @@ ux.librarycomponent.button:
         symbol: Button
   metadata:
     created_at: 2026-11-23T16:44:48.923Z
-    updated_at: 2026-11-23T16:44:48.923Z
-    version: 1
+    updated_at: 2026-12-21T16:40:39.649Z
+    version: 2
 ux.librarycomponent.calendar:
   id: 335096c7-991b-4945-bbec-e56029211c05
   path: ux.librarycomponent.calendar
@@ -370,7 +370,7 @@ ux.librarycomponent.chat-composer:
   type: librarycomponent
   layer_id: ux
   name: ChatComposer
-  description: Controlled message input with context chips, attachment chips, a file picker and a send button.
+  description: Controlled message input with context chips, attachment chips, a file picker and a send button. `allowAttachments={false}` leaves out the attach button and file input; `inputRef` reaches the textarea so an app can focus it (#669).
   attributes:
     type: input
     category: heimdall-chat
@@ -382,8 +382,8 @@ ux.librarycomponent.chat-composer:
         symbol: ChatComposer
   metadata:
     created_at: 2026-11-23T16:44:48.925Z
-    updated_at: 2026-11-23T16:44:48.925Z
-    version: 1
+    updated_at: 2026-12-21T16:37:55.914Z
+    version: 2
 ux.librarycomponent.chat-container:
   id: bca445a3-6cd5-432e-9aab-a4d3992f575e
   path: ux.librarycomponent.chat-container
@@ -433,7 +433,7 @@ ux.librarycomponent.chat-markdown-content:
   type: librarycomponent
   layer_id: ux
   name: ChatMarkdownContent
-  description: Renders a markdown string (GitHub-flavored) with Heimdall chat typography; the standard renderer for model output in a message body.
+  description: Renders a markdown string (GitHub-flavored) with Heimdall chat typography; the standard renderer for model output in a message body. `linkTarget` (`_blank` by default, `_self`, or a function of the href) lets an app keep a link in the page, and other attributes (`data-testid`, `aria-*`, `id`) reach the root (#677).
   attributes:
     type: display
     category: heimdall-chat
@@ -445,8 +445,8 @@ ux.librarycomponent.chat-markdown-content:
         symbol: ChatMarkdownContent
   metadata:
     created_at: 2026-11-23T16:44:48.925Z
-    updated_at: 2026-11-23T16:44:48.925Z
-    version: 1
+    updated_at: 2026-12-21T16:37:55.914Z
+    version: 2
 ux.librarycomponent.chat-message:
   id: 829f8f1d-fa50-4da5-83ed-19adf319ce98
   path: ux.librarycomponent.chat-message
@@ -489,6 +489,27 @@ ux.librarycomponent.chat-suggestions:
     created_at: 2026-11-23T16:44:48.924Z
     updated_at: 2026-11-23T16:44:48.924Z
     version: 1
+ux.librarycomponent.checkbox:
+  id: 1f0fb233-84ef-462a-9e3b-fd1764e676b7
+  path: ux.librarycomponent.checkbox
+  spec_node_id: ux.librarycomponent
+  type: librarycomponent
+  layer_id: ux
+  name: Checkbox
+  description: "Labelled checkbox: `checked` / `defaultChecked` / `onChange` (the native change event, as TriState and TextInput) / `label` / `disabled` / `indeterminate`. Renders TriState's input inside a `<label>`, so a click on the label toggles it; `className` goes on the label, the rest and the ref on the input."
+  attributes:
+    type: input
+    category: heimdall-inputs
+    label: Checkbox
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: src/components/Checkbox.tsx
+        symbol: Checkbox
+  metadata:
+    created_at: 2026-12-21T16:14:58.748Z
+    updated_at: 2026-12-21T16:38:05.641Z
+    version: 2
 ux.librarycomponent.chip:
   id: 360b4d29-1539-48a3-8873-307570187c9d
   path: ux.librarycomponent.chip
@@ -517,7 +538,7 @@ ux.librarycomponent.command-palette:
   type: librarycomponent
   layer_id: ux
   name: CommandPalette
-  description: Keyboard-driven command launcher with substring search and optional groups.
+  description: Keyboard-driven command launcher with optional groups. The query can be controlled (`query` / `onQueryChange` / `defaultQuery`, which an uncontrolled palette takes each time it opens), the built-in substring filter (`defaultCommandFilter`, matching string labels, descriptions and `searchText`) can be replaced or switched off (`filter`), labels and descriptions can be nodes, a new query puts the selection on the first match and the selection stays on a row when the list shrinks, and attributes and test ids reach the dialog, input and items.
   attributes:
     type: navigation
     category: heimdall-overlays
@@ -529,8 +550,8 @@ ux.librarycomponent.command-palette:
         symbol: CommandPalette
   metadata:
     created_at: 2026-11-23T16:44:48.924Z
-    updated_at: 2026-11-23T16:44:48.924Z
-    version: 1
+    updated_at: 2026-12-21T17:13:41.477Z
+    version: 2
 ux.librarycomponent.config-tile:
   id: f4e9154e-393a-4a4b-bf08-e2f0b9e5eb65
   path: ux.librarycomponent.config-tile
@@ -643,7 +664,7 @@ ux.librarycomponent.drawer:
   type: librarycomponent
   layer_id: ux
   name: Drawer
-  description: Modal slide-in side panel with backdrop, optional title, and configurable edge and width.
+  description: Modal slide-in side panel with backdrop, optional title, and configurable edge and width. `title` is a node, `headerAction` sits before the close button, `footer` is pinned below the scrolling body and `hideClose` drops the close button; `aria-labelledby` names the title node (#667).
   attributes:
     type: layout
     category: heimdall-overlays
@@ -655,8 +676,29 @@ ux.librarycomponent.drawer:
         symbol: Drawer
   metadata:
     created_at: 2026-11-23T16:44:48.924Z
-    updated_at: 2026-11-23T16:44:48.924Z
-    version: 1
+    updated_at: 2026-12-21T16:37:55.914Z
+    version: 2
+ux.librarycomponent.empty-state:
+  id: 67d7d3fb-c67f-4825-b752-4dc90c471de5
+  path: ux.librarycomponent.empty-state
+  spec_node_id: ux.librarycomponent
+  type: librarycomponent
+  layer_id: ux
+  name: EmptyState
+  description: 'Centred empty state for a list, panel or page: optional `icon` (an icon name or an element), `title`, `description` (nodes allowed) and `action` (a Button or an anchor), in the library voice (terse, no exclamation marks). `compact` draws it smaller for a table cell or panel. `role="status"` is the default, which a screen reader may announce when it appears; a caller passes `role` to change it, or keeps a persistent live region around the slot when the announcement matters. A plain anchor as the action takes the link colour in both canvases; an anchor with its own class keeps its styling.'
+  attributes:
+    type: feedback
+    category: heimdall-data-display
+    label: EmptyState
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: src/components/EmptyState.tsx
+        symbol: EmptyState
+  metadata:
+    created_at: 2026-12-21T16:14:58.748Z
+    updated_at: 2026-12-21T16:38:05.641Z
+    version: 2
 ux.librarycomponent.entity-picker:
   id: b8816576-66e6-4594-a8e0-773b09505e79
   path: ux.librarycomponent.entity-picker
@@ -1076,7 +1118,7 @@ ux.librarycomponent.icon:
   type: librarycomponent
   layer_id: ux
   name: Icon
-  description: Renders a named outline icon from the Heimdall icon set. Use it for every icon; never paste raw SVG.
+  description: "Renders a named outline icon from the Heimdall icon set. Use it for every icon; never paste raw SVG. Includes the glyphs apps otherwise import from other icon libraries: `externalLink`, `arrowUpRight`, `checkCircle`, `alertCircle`, `crosshair`, `globe`, `network`, `gitMerge`, `cpu`, `mapPin`, `grid`, `pin`, `bookmark`, `wand` (#673)."
   attributes:
     type: display
     category: heimdall-primitives
@@ -1088,8 +1130,8 @@ ux.librarycomponent.icon:
         symbol: Icon
   metadata:
     created_at: 2026-11-23T16:44:48.923Z
-    updated_at: 2026-11-23T16:44:48.923Z
-    version: 1
+    updated_at: 2026-12-21T16:37:55.914Z
+    version: 2
 ux.librarycomponent.inspector-panel:
   id: 47986451-3db5-4eb4-86c4-a047791ff6a4
   path: ux.librarycomponent.inspector-panel
@@ -1305,7 +1347,7 @@ ux.librarycomponent.lineage-rail:
   type: librarycomponent
   layer_id: ux
   name: LineageRail
-  description: Horizontal chain of chips joined by arrows, showing the lineage of a dataset, run, or entity. The first node is styled as the head.
+  description: Horizontal chain of chips joined by arrows, showing the lineage of a dataset, run, or entity. The first node is styled as the head. A node can take `href` (a real `<a>` inside the chip; a plain click still calls `onClick`, a modifier click does not), a `variant` tone from Chip's variants, and `attributes` (data-* and aria-*) set on its link or chip.
   attributes:
     type: display
     category: heimdall-observability
@@ -1317,8 +1359,8 @@ ux.librarycomponent.lineage-rail:
         symbol: LineageRail
   metadata:
     created_at: 2026-11-23T16:44:48.925Z
-    updated_at: 2026-11-23T16:44:48.925Z
-    version: 1
+    updated_at: 2026-12-21T16:40:39.649Z
+    version: 2
 ux.librarycomponent.link-category-filter:
   id: 5d6cf0ae-bdbc-4eb9-a13b-40656f08ea54
   path: ux.librarycomponent.link-category-filter
@@ -1515,7 +1557,7 @@ ux.librarycomponent.page-header:
   type: librarycomponent
   layer_id: ux
   name: PageHeader
-  description: "Page title block: `<h1>` title with optional eyebrow row, identifier chip, subtitle, and right-aligned action slot."
+  description: "Page title block: `<h1>` title with optional eyebrow row, identifier chip, subtitle, and right-aligned action slot. The text block keeps at least 240px; on a narrower canvas the actions wrap under it, right-aligned (#678)."
   attributes:
     type: layout
     category: heimdall-page-patterns
@@ -1527,8 +1569,8 @@ ux.librarycomponent.page-header:
         symbol: PageHeader
   metadata:
     created_at: 2026-11-23T16:44:48.924Z
-    updated_at: 2026-11-23T16:44:48.924Z
-    version: 1
+    updated_at: 2026-12-21T16:37:55.914Z
+    version: 2
 ux.librarycomponent.pane-rail:
   id: c24aeb60-0dfb-4896-858c-74b8afc887aa
   path: ux.librarycomponent.pane-rail
@@ -1620,7 +1662,7 @@ ux.librarycomponent.popover:
   type: librarycomponent
   layer_id: ux
   name: Popover
-  description: "Click-to-open non-modal panel anchored to a trigger. Compound component: `Popover` + `Popover.Trigger` + `Popover.Panel`."
+  description: "Click-to-open non-modal panel anchored to a trigger. Compound component: `Popover` + `Popover.Trigger` + `Popover.Panel`. `placement` picks the side; `align` (`start` | `center` | `end`, default `center`) picks which edge of the trigger the panel lines up with, and a start or end panel that would leave the viewport swaps to the other edge (#666)."
   attributes:
     type: layout
     category: heimdall-overlays
@@ -1632,8 +1674,8 @@ ux.librarycomponent.popover:
         symbol: Popover
   metadata:
     created_at: 2026-11-23T16:44:48.924Z
-    updated_at: 2026-11-23T16:44:48.924Z
-    version: 1
+    updated_at: 2026-12-21T16:37:55.914Z
+    version: 2
 ux.librarycomponent.predicate-label-control:
   id: c43e9d5e-b98f-4d50-b50d-1dc14a0b0186
   path: ux.librarycomponent.predicate-label-control
@@ -1662,7 +1704,7 @@ ux.librarycomponent.progress-bar:
   type: librarycomponent
   layer_id: ux
   name: ProgressBar
-  description: Thin horizontal fill bar for progress, quota or utilization, with `role="progressbar"`.
+  description: 'Thin horizontal fill bar for progress, quota or utilization, with `role="progressbar"`. `indeterminate` is for work of unknown length: the fill slides, there is no `aria-valuenow`, `aria-valuemin` or `aria-valuemax`, `aria-busy` is set, and the fill is still under `prefers-reduced-motion`; every colour stays available.'
   attributes:
     type: chart
     category: heimdall-charts
@@ -1674,8 +1716,8 @@ ux.librarycomponent.progress-bar:
         symbol: ProgressBar
   metadata:
     created_at: 2026-11-23T16:44:48.924Z
-    updated_at: 2026-11-23T16:44:48.924Z
-    version: 1
+    updated_at: 2026-12-21T16:31:03.676Z
+    version: 2
 ux.librarycomponent.quick-access-grid:
   id: 75b29ca1-a2c4-4213-8e29-38147e8fe363
   path: ux.librarycomponent.quick-access-grid
@@ -1767,7 +1809,7 @@ ux.librarycomponent.result-card:
   type: librarycomponent
   layer_id: ux
   name: ResultCard
-  description: "Search or retrieval result: source, version, relevance score bar, snippet, provenance and row actions."
+  description: "Search or retrieval result: source, version, relevance score bar, snippet, provenance and row actions. An action with `href` (and optional `target`, `rel`) renders as a link through Button's link form; its `onClick` runs for plain clicks only."
   attributes:
     type: display
     category: heimdall-data-display
@@ -1779,8 +1821,8 @@ ux.librarycomponent.result-card:
         symbol: ResultCard
   metadata:
     created_at: 2026-11-23T16:44:48.925Z
-    updated_at: 2026-11-23T16:44:48.925Z
-    version: 1
+    updated_at: 2026-12-21T16:40:39.649Z
+    version: 2
 ux.librarycomponent.row-menu:
   id: d6a2ba56-8513-4084-9aed-270eb9838da1
   path: ux.librarycomponent.row-menu
@@ -1830,7 +1872,7 @@ ux.librarycomponent.select:
   type: librarycomponent
   layer_id: ux
   name: Select
-  description: Custom dropdown (not a native `<select>`) with single and multi-select modes, compound item children, icons, descriptions, separators and section titles.
+  description: Custom dropdown (not a native `<select>`) with single and multi-select modes, compound item children, icons, descriptions, separators and section titles. An item with value `''` is a real choice (selected, its label in the trigger). The trigger takes aria-*, `required`, `onBlur` and `onFocus`; test ids `<id>-trigger`, `-panel` and `-item-<value>`; items take `className` and data-* attributes.
   attributes:
     type: input
     category: heimdall-inputs
@@ -1842,8 +1884,8 @@ ux.librarycomponent.select:
         symbol: Select
   metadata:
     created_at: 2026-11-23T16:44:48.923Z
-    updated_at: 2026-11-23T16:44:48.923Z
-    version: 1
+    updated_at: 2026-12-21T16:40:39.649Z
+    version: 2
 ux.librarycomponent.shell-layout:
   id: fb66b6e7-7a8f-4199-9489-8a99043fce5b
   path: ux.librarycomponent.shell-layout
@@ -1851,7 +1893,7 @@ ux.librarycomponent.shell-layout:
   type: librarycomponent
   layer_id: ux
   name: ShellLayout
-  description: "Full-viewport IDE chrome: optional Titlebar on top, Sidebar (with AppTitle) on the left, Topbar above a scrolling canvas `<main>` (the containing block for a page's absolutely positioned content, so the document never scrolls under the shell), optional Statusbar at the bottom, and a drawer-based sidebar below a mobile breakpoint."
+  description: "Full-viewport IDE chrome: optional Titlebar on top, Sidebar (with AppTitle) on the left, Topbar above a scrolling canvas `<main>` (the containing block for a page's absolutely positioned content, so the document never scrolls under the shell), optional Statusbar at the bottom, and a drawer-based sidebar below a mobile breakpoint. Without a sidebar (`sidebar` left out, `false`, or `{ hide: true }` with no `sections`) there is no left column and no app title rail: the app's mark leads the topbar instead, named for the app, and the name and version are not drawn; `appTitle` needs no `title` when hidden (#608, #609)."
   attributes:
     type: layout
     category: heimdall-shell
@@ -1863,8 +1905,8 @@ ux.librarycomponent.shell-layout:
         symbol: ShellLayout
   metadata:
     created_at: 2026-11-23T16:44:48.924Z
-    updated_at: 2026-11-23T16:44:48.924Z
-    version: 1
+    updated_at: 2026-12-21T15:34:43.278Z
+    version: 2
 ux.librarycomponent.side-by-side-diff:
   id: 7cc455fb-29b3-402a-84fc-e398f3961ccf
   path: ux.librarycomponent.side-by-side-diff
@@ -2082,7 +2124,7 @@ ux.librarycomponent.tab-bar:
   type: librarycomponent
   layer_id: ux
   name: TabBar
-  description: Canvas-surface horizontal tab strip with an amber underline on the active tab, optional count chips, and roving-focus keyboard navigation.
+  description: Canvas-surface horizontal tab strip with an amber underline on the active tab, optional count chips, and roving-focus keyboard navigation. A tab with `href` renders as `<a role="tab">` (aria-selected, aria-current on the active one); a plain click calls `onSelectTab(id, event)`, a modifier click does not, and arrow keys behave as before.
   attributes:
     type: navigation
     category: heimdall-navigation
@@ -2094,8 +2136,8 @@ ux.librarycomponent.tab-bar:
         symbol: TabBar
   metadata:
     created_at: 2026-11-23T16:44:48.924Z
-    updated_at: 2026-11-23T16:44:48.924Z
-    version: 1
+    updated_at: 2026-12-21T16:40:39.649Z
+    version: 2
 ux.librarycomponent.table:
   id: 262f2428-6615-4f5b-a3a2-7f3cf11f8a95
   path: ux.librarycomponent.table
@@ -2103,7 +2145,7 @@ ux.librarycomponent.table:
   type: librarycomponent
   layer_id: ux
   name: Table
-  description: Generic data table with sortable headers, checkbox selection, clickable rows and custom cell rendering.
+  description: "Generic data table with sortable headers, checkbox selection, clickable rows and custom cell rendering. `rowHref(row, index)` makes a row a real link: an anchor in its first cell that covers the row, keyboard-focusable in place of the row; `onRowClick` is still called for a plain click and skipped for a modifier click."
   attributes:
     type: table
     category: heimdall-data-display
@@ -2115,8 +2157,8 @@ ux.librarycomponent.table:
         symbol: Table
   metadata:
     created_at: 2026-11-23T16:44:48.924Z
-    updated_at: 2026-11-23T16:44:48.924Z
-    version: 1
+    updated_at: 2026-12-21T16:40:39.649Z
+    version: 2
 ux.librarycomponent.text-area:
   id: 9bf89ebb-620b-4ee0-86cf-0cd404574973
   path: ux.librarycomponent.text-area
@@ -2208,7 +2250,7 @@ ux.librarycomponent.toast:
   type: librarycomponent
   layer_id: ux
   name: Toast
-  description: Single dismissible notification with optional auto-dismiss. Does not position itself.
+  description: Single dismissible notification with optional auto-dismiss. Does not position itself. `action={{ label, onClick }}` draws one text button under the message; onClick does not dismiss, the caller closes it. The auto-dismiss timer pauses while the pointer is over the toast or focus is inside it (`pauseOnInteraction`, on by default) and resumes with the time that was left.
   attributes:
     type: feedback
     category: heimdall-overlays
@@ -2220,8 +2262,8 @@ ux.librarycomponent.toast:
         symbol: Toast
   metadata:
     created_at: 2026-11-23T16:44:48.924Z
-    updated_at: 2026-11-23T16:44:48.924Z
-    version: 1
+    updated_at: 2026-12-21T16:31:03.676Z
+    version: 2
 ux.librarycomponent.tool-block:
   id: a3828801-b1d7-418f-91f5-e4faff5c13f9
   path: ux.librarycomponent.tool-block
@@ -2271,7 +2313,7 @@ ux.librarycomponent.topbar:
   type: librarycomponent
   layer_id: ux
   name: Topbar
-  description: 48px bar above the canvas with breadcrumbs, a leading slot, an optional search box with a shortcut hint, and a right-side actions slot.
+  description: 48px bar above the canvas with breadcrumbs, a leading slot, an optional search box with a shortcut hint, and a right-side actions slot. The search box is drawn for any search prop; its input can be controlled (`searchValue` / `defaultSearchValue`), submitted with Enter (`onSearchSubmit`) and focused through `searchRef`; `searchInputProps` reaches the input, which carries `data-testid="topbar-search"` by default.
   attributes:
     type: navigation
     category: heimdall-navigation
@@ -2283,8 +2325,8 @@ ux.librarycomponent.topbar:
         symbol: Topbar
   metadata:
     created_at: 2026-11-23T16:44:48.924Z
-    updated_at: 2026-11-23T16:44:48.924Z
-    version: 1
+    updated_at: 2026-12-21T17:13:41.477Z
+    version: 2
 ux.librarycomponent.topology-node:
   id: c2606c59-9f4d-4e22-83e6-7b8e242b86ae
   path: ux.librarycomponent.topology-node

@@ -591,6 +591,25 @@ testing.testcoveragetarget.edge-label-placement-and-styling:
     created_at: 2026-09-18T14:40:55.989Z
     updated_at: 2026-09-18T14:40:55.989Z
     version: 1
+testing.testcoveragetarget.feedback-states:
+  id: 02021187-a496-4814-8ac7-22a1da9748b0
+  path: testing.testcoveragetarget.feedback-states
+  spec_node_id: testing.testcoveragetarget
+  type: testcoveragetarget
+  layer_id: testing
+  name: Feedback States
+  description: "Playwright spec tests/feedback-states.spec.ts and Vitest tests src/components/__tests__/{Checkbox,Toast,ProgressBar,EmptyState}.test.tsx: Checkbox, Toast action and pause, indeterminate ProgressBar, EmptyState."
+  attributes:
+    targetType: ui-component
+    priority: medium
+  source_reference:
+    provenance: manual
+    locations:
+      - file: tests/feedback-states.spec.ts
+  metadata:
+    created_at: 2026-12-21T16:15:09.400Z
+    updated_at: 2026-12-21T16:15:09.400Z
+    version: 1
 testing.testcoveragetarget.filter-dropdown:
   id: 5da27ce2-56c4-40ee-9c66-8da174d68e1a
   path: testing.testcoveragetarget.filter-dropdown
@@ -705,6 +724,25 @@ testing.testcoveragetarget.galaxy-layout-collapse-and-expand:
   metadata:
     created_at: 2026-11-23T16:46:06.884Z
     updated_at: 2026-11-23T16:46:06.884Z
+    version: 1
+testing.testcoveragetarget.galaxy-layout-session:
+  id: bc67a9c5-0d68-450f-a335-9ba3414f8303
+  path: testing.testcoveragetarget.galaxy-layout-session
+  spec_node_id: testing.testcoveragetarget
+  type: testcoveragetarget
+  layer_id: testing
+  name: Galaxy Layout Session
+  description: Vitest unit test src/utils/__tests__/galaxyLayoutSession.test.ts.
+  attributes:
+    targetType: application-component
+    priority: medium
+  source_reference:
+    provenance: manual
+    locations:
+      - file: src/utils/__tests__/galaxyLayoutSession.test.ts
+  metadata:
+    created_at: 2026-12-21T16:37:17.300Z
+    updated_at: 2026-12-21T16:37:17.300Z
     version: 1
 testing.testcoveragetarget.galaxy-live-drag:
   id: e1406650-9195-4058-a7e2-907298a250b4
@@ -1459,6 +1497,44 @@ testing.testcoveragetarget.lineage-rail:
     created_at: 2026-11-23T16:46:06.885Z
     updated_at: 2026-11-23T16:46:06.885Z
     version: 1
+testing.testcoveragetarget.link-forms-unit-tests:
+  id: a7894723-07b3-4c53-98b4-72592226dc4b
+  path: testing.testcoveragetarget.link-forms-unit-tests
+  spec_node_id: testing.testcoveragetarget
+  type: testcoveragetarget
+  layer_id: testing
+  name: Link forms unit tests
+  description: "Vitest src/components/__tests__/hrefLinks.test.tsx: href renders an anchor, plain and modified clicks, disabled links, attribute forwarding, in Button, LineageRail, TabBar, Table and ResultCard."
+  attributes:
+    targetType: ui-component
+    priority: high
+  source_reference:
+    provenance: manual
+    locations:
+      - file: src/components/__tests__/hrefLinks.test.tsx
+  metadata:
+    created_at: 2026-12-21T16:02:05.086Z
+    updated_at: 2026-12-21T16:02:05.086Z
+    version: 1
+testing.testcoveragetarget.links-and-select-states:
+  id: ddd7f249-1d3b-4d56-a041-67d52242457f
+  path: testing.testcoveragetarget.links-and-select-states
+  spec_node_id: testing.testcoveragetarget
+  type: testcoveragetarget
+  layer_id: testing
+  name: Links and select states
+  description: "Playwright spec tests/links-and-select.spec.ts: link forms next to their button forms in light and dark canvas, and the Select empty choice, by real clicks."
+  attributes:
+    targetType: ui-component
+    priority: high
+  source_reference:
+    provenance: manual
+    locations:
+      - file: tests/links-and-select.spec.ts
+  metadata:
+    created_at: 2026-12-21T16:02:05.088Z
+    updated_at: 2026-12-21T16:02:05.088Z
+    version: 1
 testing.testcoveragetarget.map-canvas:
   id: 94e9290b-d4ba-4c1e-b302-713d29df0bac
   path: testing.testcoveragetarget.map-canvas
@@ -1847,6 +1923,25 @@ testing.testcoveragetarget.responsive-shell:
     created_at: 2026-11-23T16:46:06.885Z
     updated_at: 2026-11-23T16:46:06.885Z
     version: 1
+testing.testcoveragetarget.select-empty-choice-and-aria-unit-tests:
+  id: 757c2f38-e101-4d4e-938f-6e4ec0e20f98
+  path: testing.testcoveragetarget.select-empty-choice-and-aria-unit-tests
+  spec_node_id: testing.testcoveragetarget
+  type: testcoveragetarget
+  layer_id: testing
+  name: Select empty choice and aria unit tests
+  description: "Vitest src/components/__tests__/Select.test.tsx: the empty choice, aria pass-through, required, test ids and item attributes."
+  attributes:
+    targetType: ui-component
+    priority: high
+  source_reference:
+    provenance: manual
+    locations:
+      - file: src/components/__tests__/Select.test.tsx
+  metadata:
+    created_at: 2026-12-21T16:02:05.088Z
+    updated_at: 2026-12-21T16:02:05.088Z
+    version: 1
 testing.testcoveragetarget.server-rendering:
   id: 7ee13110-c132-4d79-9e67-73ad9f61dc41
   path: testing.testcoveragetarget.server-rendering
@@ -1885,6 +1980,25 @@ testing.testcoveragetarget.shell-framework-components:
     created_at: 2026-11-23T16:46:06.885Z
     updated_at: 2026-11-23T16:46:06.885Z
     version: 1
+testing.testcoveragetarget.shell-layout-chrome:
+  id: 2885da72-8764-4381-b20b-1abddb8c5c50
+  path: testing.testcoveragetarget.shell-layout-chrome
+  spec_node_id: testing.testcoveragetarget
+  type: testcoveragetarget
+  layer_id: testing
+  name: Shell Layout Chrome
+  description: "Playwright spec tests/shell-layout-chrome.spec.ts and Vitest tests src/components/__tests__/ShellLayout.test.tsx: ShellLayout with no sidebar."
+  attributes:
+    targetType: ui-component
+    priority: medium
+  source_reference:
+    provenance: manual
+    locations:
+      - file: tests/shell-layout-chrome.spec.ts
+  metadata:
+    created_at: 2026-12-21T15:19:59.998Z
+    updated_at: 2026-12-21T15:19:59.998Z
+    version: 1
 testing.testcoveragetarget.sidebar-passthrough-browser:
   id: 1acc16a0-4d58-4066-a7a8-803ea5c7b764
   path: testing.testcoveragetarget.sidebar-passthrough-browser
@@ -1904,6 +2018,26 @@ testing.testcoveragetarget.sidebar-passthrough-browser:
   metadata:
     created_at: 2026-12-04T21:38:32.782Z
     updated_at: 2026-12-04T21:38:32.782Z
+    version: 1
+testing.testcoveragetarget.slots-alignment-and-icons:
+  id: e576d900-a3d1-422c-91a9-bc12c4158cc3
+  path: testing.testcoveragetarget.slots-alignment-and-icons
+  spec_node_id: testing.testcoveragetarget
+  type: testcoveragetarget
+  layer_id: testing
+  name: Slots, alignment and icons
+  description: "Playwright spec tests/slots-alignment-icons.spec.ts (#666, #667, #669, #673, #677, #678)."
+  attributes:
+    targetType: ui-component
+    priority: medium
+  source_reference:
+    provenance: manual
+    locations:
+      - file: tests/slots-alignment-icons.spec.ts
+        symbol: "integration: Slots, alignment and icons"
+  metadata:
+    created_at: 2026-12-21T16:21:55.413Z
+    updated_at: 2026-12-21T16:21:55.413Z
     version: 1
 testing.testcoveragetarget.static-site-link-variants:
   id: 60c38d9b-2fec-41ca-960e-5fc59b60ed37

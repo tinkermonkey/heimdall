@@ -1,5 +1,5 @@
-import { useState } from 'react'
-import { NavItem, Sidebar, Topbar, TabBar, Icon, Chip } from '@tinkermonkey/heimdall-ui'
+import { useRef, useState } from 'react'
+import { NavItem, Sidebar, Topbar, TabBar, Icon, Chip, Button } from '@tinkermonkey/heimdall-ui'
 import { PageHeader, ShowcaseSection, DemoRow, PropsTable, PropRow } from '../components/ShowcaseSection'
 
 const border = 'rgb(var(--canvas-border, 229 231 235))'
@@ -155,6 +155,9 @@ export function SidebarShowcase() {
 }
 
 export function TopbarShowcase() {
+  const [search, setSearch] = useState('')
+  const [submitted, setSubmitted] = useState<string | null>(null)
+  const searchRef = useRef<HTMLInputElement>(null)
   return (
     <div>
       <PageHeader name="Topbar" description="Bar above the canvas with breadcrumb navigation and an optional search input." />
@@ -189,6 +192,24 @@ export function TopbarShowcase() {
           />
         </div>
       </ShowcaseSection>
+      <ShowcaseSection label="Controlled search: clear, submit, focus">
+        <div style={{ border: `1px solid ${border}`, borderRadius: 8, overflow: 'hidden' }}>
+          <Topbar
+            breadcrumbs={[{ label: 'Individuals' }]}
+            searchPlaceholder="Filter individuals…"
+            searchValue={search}
+            onSearch={setSearch}
+            onSearchSubmit={setSubmitted}
+            searchRef={searchRef}
+          >
+            <Button variant="ghost" size="sm" onClick={() => setSearch('')}>Clear</Button>
+            <Button variant="ghost" size="sm" onClick={() => searchRef.current?.focus()}>Focus</Button>
+          </Topbar>
+        </div>
+        <div style={{ marginTop: 10, fontSize: 12 }}>
+          Submitted with Enter: {submitted ?? 'nothing yet'}
+        </div>
+      </ShowcaseSection>
       <ShowcaseSection label="With children (custom actions)">
         <div style={{ border: `1px solid ${border}`, borderRadius: 8, overflow: 'hidden' }}>
           <Topbar breadcrumbs={[{ label: 'Pipelines' }]}>
@@ -200,7 +221,12 @@ export function TopbarShowcase() {
         <PropsTable>
           <PropRow name="breadcrumbs" type="BreadcrumbItem[]" description="Breadcrumb items. href renders an anchor; onClick renders a button; neither renders a static span." />
           <PropRow name="searchPlaceholder" type="string" def="'Search…'" description="Placeholder text for the search input" />
-          <PropRow name="onSearch" type="(query: string) => void" description="Passing this prop renders the search input" />
+          <PropRow name="onSearch" type="(query: string) => void" description="Called on every change of the search input. The input is drawn when this, onSearchSubmit, searchValue or defaultSearchValue is given" />
+          <PropRow name="searchValue" type="string" description="Controls the search text; clear it with searchValue=''" />
+          <PropRow name="defaultSearchValue" type="string" description="Starting text when uncontrolled" />
+          <PropRow name="onSearchSubmit" type="(query: string) => void" description="Called on Enter in the search input" />
+          <PropRow name="searchRef" type="Ref<HTMLInputElement>" description="The search input, to focus it from a shortcut" />
+          <PropRow name="searchInputProps" type="InputHTMLAttributes" description="Other attributes for the search input (data-testid, name, aria-*, className, onKeyDown)" />
           <PropRow name="children" type="ReactNode" description="Custom actions rendered in the right slot" />
         </PropsTable>
       </ShowcaseSection>
@@ -251,6 +277,17 @@ export function TabBarShowcase() {
           onSelectTab={setActive3}
         />
       </ShowcaseSection>
+      <ShowcaseSection label="Links (href)" description="A tab with href is an <a role=tab>: it opens in a new tab on cmd/ctrl-click. A plain click calls onSelectTab with the event, then follows the link unless it calls preventDefault. Arrow keys work as before.">
+        <TabBar
+          tabs={[
+            { id: 'overview', label: 'Overview', href: '#overview' },
+            { id: 'classes', label: 'Classes', count: 12, href: '#classes' },
+            { id: 'archived', label: 'Archived', href: '#archived', disabled: true },
+          ]}
+          activeTabId={active1}
+          onSelectTab={setActive1}
+        />
+      </ShowcaseSection>
       <ShowcaseSection label="Count chips" description="Chips render automatically for tabs with count values using the id-tag form.">
         <DemoRow>
           <Chip form="id-tag">248</Chip>
@@ -263,7 +300,7 @@ export function TabBarShowcase() {
         <PropsTable>
           <PropRow name="tabs" type="Tab[]" description="Array of tab descriptor objects." />
           <PropRow name="activeTabId" type="string" description="ID of the currently active tab." />
-          <PropRow name="onSelectTab" type="(id: string) => void" description="Called when the user selects a tab." />
+          <PropRow name="onSelectTab" type="(id: string, event?: MouseEvent) => void" description="Called when the user selects a tab. For a tab with href, a click also gives the event and plain clicks only; call event.preventDefault() to route client-side. Arrow keys call it with no event." />
           <PropRow name="className" type="string" description="Additional class names applied to the root element." />
         </PropsTable>
       </ShowcaseSection>
@@ -273,6 +310,7 @@ export function TabBarShowcase() {
           <PropRow name="label" type="string" description="Display label shown in the tab." />
           <PropRow name="count" type="number" description="Optional count badge rendered as a Chip." />
           <PropRow name="disabled" type="boolean" description="When true the tab is non-interactive and skipped by keyboard navigation." />
+          <PropRow name="href" type="string" description="Renders the tab as an <a role=&quot;tab&quot; href>. A modifier or middle click opens it in a new tab without calling onSelectTab." />
         </PropsTable>
       </ShowcaseSection>
     </div>

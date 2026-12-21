@@ -1,6 +1,6 @@
 ---
 name: heimdall-inputs
-description: Heimdall component guide for Inputs: TextInput, TextArea, NumberInput, Select, TriState, Field, FilterDropdown, EntityPicker, KeyValueEditor, OrderedList, RelationshipBuilder
+description: Heimdall component guide for Inputs: TextInput, TextArea, NumberInput, Select, TriState, Checkbox, Field, FilterDropdown, EntityPicker, KeyValueEditor, OrderedList, RelationshipBuilder
 ---
 
 Import all components from `@tinkermonkey/heimdall-ui`. Import the CSS once at your app entry point:
@@ -158,9 +158,13 @@ Single mode is the default. `value` / `defaultValue` / `onChange` apply only to 
 | `id` | `string` | — | id on the trigger button (pair with `Field htmlFor`) |
 | `name` | `string` | — | Emits hidden inputs for native form submission |
 | `className` | `string` | `''` | Extra class on the root `<div>` |
-| `ariaLabel` | `string` | — | `aria-label` on the trigger button |
+| `ariaLabel` | `string` | — | `aria-label` on the trigger button (or pass `aria-label`) |
+| `aria-describedby` | `string` | — | Set on the trigger, like `aria-labelledby`, `aria-errormessage` and the rest of `aria-*`. `aria-haspopup`, `aria-expanded` and `aria-controls` stay Select's own |
+| `required` | `boolean` | `false` | Sets `aria-required` on the trigger (no native validation) |
+| `onBlur` | `(event: FocusEvent) => void` | — | Focus leaving the Select (trigger and open panel); moving between trigger and panel does not call it |
+| `onFocus` | `(event: FocusEvent) => void` | — | Focus entering the trigger from outside the Select |
 | `children` | `ReactNode` | required | `Select.Item`, `Select.CheckboxItem`, etc. |
-| `data-testid` | `string` | — | Test id on the root `<div>` |
+| `data-testid` | `string` | — | Test id on the root `<div>`; the trigger gets `<id>-trigger`, the panel `<id>-panel`, each item `<id>-item-<value>` |
 | `placement` | `DropdownPlacement` | `'bottom-start'` | Panel side and edge alignment |
 | `portal` | `boolean` | `true` | Render the panel in a portal on `document.body` (`position: fixed`); `false` renders it in place |
 
@@ -231,6 +235,7 @@ Option row. Shows a trailing check when selected in single mode. Use in single m
 | `icon` | `IconName` | — | Leading icon (any key of `ICONS`) |
 | `description` | `ReactNode` | — | Secondary line under the label |
 | `disabled` | `boolean` | `false` | Not selectable; skipped by arrow keys |
+| `className` | `string` | — | Extra class on the item row |
 | `children` | `ReactNode` | required | Label; also shown in the trigger when selected |
 
 #### Select.CheckboxItem
@@ -242,6 +247,7 @@ Option row with a leading checkbox. Use with `multiple`.
 | `value` | `string` | required | Value toggled on click |
 | `description` | `ReactNode` | — | Secondary line under the label |
 | `disabled` | `boolean` | `false` | Not selectable; skipped by arrow keys |
+| `className` | `string` | — | Extra class on the item row |
 | `children` | `ReactNode` | required | Label; also shown in the trigger when selected |
 
 #### Select.Separator
@@ -260,8 +266,8 @@ Monospace uppercase eyebrow heading inside the panel.
 
 - Not a native `<select>`: `onChange` receives the value string, not an event. Do not write `e.target.value`.
 - Native `<option>` children do nothing. Use `Select.Item` / `Select.CheckboxItem`.
-- Remaining HTML attributes are not spread anywhere; only the props listed above are accepted. Use `ariaLabel` (camelCase), not `aria-label`.
-- Single mode closes the panel on pick and cannot be cleared from the UI; re-picking the selected item fires `onChange` again with the same value. Provide an explicit "none" item if clearing is needed.
+- Other HTML attributes are not spread; only the props listed above and `aria-*` are accepted, set on the trigger button. Items also accept `data-*` attributes, set on the item row (a `data-testid` there replaces the derived `<id>-item-<value>`).
+- Single mode closes the panel on pick and cannot be cleared from the UI; re-picking the selected item fires `onChange` again with the same value. Provide an explicit "none" item if clearing is needed: `<Select.Item value="">None</Select.Item>` is a real choice, selected while the value is `''`, and its label shows in the trigger instead of the placeholder. Without such an item `''` still means nothing is selected and the placeholder shows.
 - Multi mode keeps the panel open and toggles values. The trigger shows the first selected label plus `+N`.
 - The trigger shows the selected item's `children`; a value with no matching item shows the raw value string.
 - Controlled mode (`value` / `values` defined) ignores internal state; update it in the change handler or the selection will not move.
@@ -312,7 +318,58 @@ import { TriState } from '@tinkermonkey/heimdall-ui'
 - Clicking clears the native indeterminate flag, but the effect only re-applies it when the prop changes. Derive `indeterminate` from data (as above) or reset it in `onChange`, otherwise the dash and the prop disagree.
 - `aria-checked` is computed (`mixed` when indeterminate, otherwise from `checked`); pass `aria-checked` to override.
 - `type` cannot be changed. Forwards `ref` to the `<input>`.
-- Renders no label text; wrap it in a `<label>` or pass `aria-label`.
+- Renders no label text; wrap it in a `<label>` or pass `aria-label`. For a box with its label text, use `Checkbox`.
+
+---
+
+## Checkbox
+
+A labelled checkbox. Draws TriState's box inside a `<label>`, so a click on the text toggles it. `checked` / `defaultChecked` / `onChange` are the native input's.
+
+```tsx
+import { Checkbox } from '@tinkermonkey/heimdall-ui'
+```
+
+### Props
+
+| Prop | Type | Default | Description |
+| ---- | ---- | ------- | ----------- |
+| `label` | `React.ReactNode` | — | Text beside the box; clicking it toggles the checkbox. Without one, pass `aria-label` |
+| `checked` | `boolean` | — | Controlled state; pair it with `onChange` |
+| `defaultChecked` | `boolean` | — | Initial state when uncontrolled |
+| `onChange` | `React.ChangeEventHandler<HTMLInputElement>` | — | Called with the native change event; read `event.target.checked` |
+| `disabled` | `boolean` | `false` | Dims the box and the label and blocks clicks |
+| `indeterminate` | `boolean` | `false` | Shows the dash; sets `aria-checked="mixed"` |
+| `className` | `string` | — | Class names for the wrapping `<label>` |
+| `...inputProps` | | | Remaining props spread onto the `<input type="checkbox">` (`name`, `value`, `id`, `aria-*`; `type` is omitted) |
+
+### Usage
+
+```tsx
+<Checkbox label="Notify on failure" checked={notify} onChange={(e) => setNotify(e.target.checked)} />
+```
+
+```tsx
+// Uncontrolled, in a form
+<Checkbox name="archive" label="Archive after export" defaultChecked />
+```
+
+```tsx
+// Select-all over a list of rows
+<Checkbox
+  label="Select all"
+  checked={selectedIds.length === rowIds.length}
+  indeterminate={selectedIds.length > 0 && selectedIds.length < rowIds.length}
+  onChange={(e) => setSelectedIds(e.target.checked ? rowIds : [])}
+/>
+```
+
+### Gotchas
+
+- `onChange` takes the change event, as `TriState`, `TextInput` and the native input do, not the boolean; this keeps `name`, `value` and `form` working in a plain form.
+- Derive `indeterminate` from data (as above). A click clears the native flag, and the prop is only re-applied when it changes.
+- `className` styles the label; the input takes the rest of the props and the `ref`.
+- `disabled` also stops the label's click.
 
 ---
 

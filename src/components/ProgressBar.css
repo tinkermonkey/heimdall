@@ -57,3 +57,28 @@
   overflow: hidden;
   text-overflow: ellipsis;
 }
+
+/* Indeterminate: a segment slides across the track. The track clips it (overflow: hidden). */
+.progress-bar--indeterminate .progress-bar__fill {
+  width: 40%;
+  transition: none;
+  animation: progress-bar-slide 1.4s ease-in-out infinite;
+}
+
+@keyframes progress-bar-slide {
+  from {
+    transform: translateX(-100%);
+  }
+  to {
+    transform: translateX(250%);
+  }
+}
+
+/* Reduced motion: no sliding. The fill stays as a still, partial bar across the track. */
+@media (prefers-reduced-motion: reduce) {
+  .progress-bar--indeterminate .progress-bar__fill {
+    width: 100%;
+    opacity: 0.45;
+    animation: none;
+  }
+}

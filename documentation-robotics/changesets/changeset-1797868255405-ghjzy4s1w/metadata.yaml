@@ -1,0 +1,14 @@
+id: changeset-1797868255405-ghjzy4s1w
+name: extract-badeb22..13e8fbd
+description: "As-built record of #569: deep trees iterative in radial-tree, structural forest, compound; galaxy memory fix."
+created: 2026-12-21T15:50:55.420Z
+modified: 2026-12-21T15:53:10.751Z
+status: recorded
+baseSnapshot: v2:sha256:ac3726d684e18e683de7a7b1ba741c1e9e1e9b7d6e661394d70c60bd88dde490
+origin:
+  kind: extract
+purpose: verification
+verifies: changeset-1797867563404-whrv8wbhk
+scope:
+  since: origin/main
+  codeCommit: 13e8fbdd927f19b0bd7d78a1c6d2ada93895ad8d

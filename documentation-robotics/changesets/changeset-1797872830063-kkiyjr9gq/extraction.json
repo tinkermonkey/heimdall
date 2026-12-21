@@ -1,0 +1,261 @@
+{
+  "version": 1,
+  "changesetId": "changeset-1797872830063-kkiyjr9gq",
+  "changesetName": "extract-75c02eb..91c24b9",
+  "gitHead": "91c24b9a05b40cb1abe0f1222d7d742b23444be6",
+  "since": "75c02eb",
+  "base": "75c02ebba269cd28c44e47580b216463b06fd3e9",
+  "layers": null,
+  "writtenAt": "2026-12-21T17:07:11.089Z",
+  "staged": [
+    {
+      "id": "testing.testcasesketch.command-palette-filter-a-filter-function-decides-per-command",
+      "file": "src/components/__tests__/CommandPalette.test.tsx",
+      "symbol": "CommandPalette filter > a filter function decides per command",
+      "name": "CommandPalette filter > a filter function decides per command",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.command-palette-filter-a-list-that-shrinks-under-the-selection-keeps-one-row-selected-and-enter-f30cd32f",
+      "file": "src/components/__tests__/CommandPalette.test.tsx",
+      "symbol": "CommandPalette filter > a list that shrinks under the selection keeps one row selected, and Enter runs it",
+      "name": "CommandPalette filter > a list that shrinks under the selection keeps one row selected, and Enter runs it",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.command-palette-filter-filter-false-lists-every-command-as-given-whatever-is-typed",
+      "file": "src/components/__tests__/CommandPalette.test.tsx",
+      "symbol": "CommandPalette filter > filter={false} lists every command as given, whatever is typed",
+      "name": "CommandPalette filter > filter={false} lists every command as given, whatever is typed",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.command-palette-filter-the-built-in-filter-reads-string-labels-descriptions-and-search-text-not-884d1e8d",
+      "file": "src/components/__tests__/CommandPalette.test.tsx",
+      "symbol": "CommandPalette filter > the built-in filter reads string labels, descriptions and searchText, not nodes",
+      "name": "CommandPalette filter > the built-in filter reads string labels, descriptions and searchText, not nodes",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.command-palette-items-and-attributes-draws-a-node-label-and-description-as-given",
+      "file": "src/components/__tests__/CommandPalette.test.tsx",
+      "symbol": "CommandPalette items and attributes > draws a node label and description as given",
+      "name": "CommandPalette items and attributes > draws a node label and description as given",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.command-palette-items-and-attributes-draws-nothing-while-closed-whatever-the-query",
+      "file": "src/components/__tests__/CommandPalette.test.tsx",
+      "symbol": "CommandPalette items and attributes > draws nothing while closed, whatever the query",
+      "name": "CommandPalette items and attributes > draws nothing while closed, whatever the query",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.command-palette-items-and-attributes-forwards-class-name-and-attributes-to-the-dialog-which-keeps-e590cc1f",
+      "file": "src/components/__tests__/CommandPalette.test.tsx",
+      "symbol": "CommandPalette items and attributes > forwards className and attributes to the dialog, which keeps its own class and role",
+      "name": "CommandPalette items and attributes > forwards className and attributes to the dialog, which keeps its own class and role",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.command-palette-items-and-attributes-names-the-dialog-by-its-title-unless-the-app-gives-aria-label",
+      "file": "src/components/__tests__/CommandPalette.test.tsx",
+      "symbol": "CommandPalette items and attributes > names the dialog by its title unless the app gives aria-label",
+      "name": "CommandPalette items and attributes > names the dialog by its title unless the app gives aria-label",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.command-palette-items-and-attributes-puts-test-ids-on-the-dialog-the-input-each-item-and-the-empty-f16ec9e8",
+      "file": "src/components/__tests__/CommandPalette.test.tsx",
+      "symbol": "CommandPalette items and attributes > puts test ids on the dialog, the input, each item and the empty message",
+      "name": "CommandPalette items and attributes > puts test ids on the dialog, the input, each item and the empty message",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.command-palette-query-keeps-its-own-text-when-uncontrolled-and-reports-each-change",
+      "file": "src/components/__tests__/CommandPalette.test.tsx",
+      "symbol": "CommandPalette query > keeps its own text when uncontrolled, and reports each change",
+      "name": "CommandPalette query > keeps its own text when uncontrolled, and reports each change",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.command-palette-query-leaves-a-controlled-query-to-the-app-when-it-closes-or-a-command-is-chosen",
+      "file": "src/components/__tests__/CommandPalette.test.tsx",
+      "symbol": "CommandPalette query > leaves a controlled query to the app when it closes or a command is chosen",
+      "name": "CommandPalette query > leaves a controlled query to the app when it closes or a command is chosen",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.command-palette-query-moves-the-selection-back-to-the-first-match-when-the-app-sets-a-new-query",
+      "file": "src/components/__tests__/CommandPalette.test.tsx",
+      "symbol": "CommandPalette query > moves the selection back to the first match when the app sets a new query",
+      "name": "CommandPalette query > moves the selection back to the first match when the app sets a new query",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.command-palette-query-returns-an-uncontrolled-query-to-default-query-when-it-closes-and-when-a-9fda132a",
+      "file": "src/components/__tests__/CommandPalette.test.tsx",
+      "symbol": "CommandPalette query > returns an uncontrolled query to defaultQuery when it closes, and when a command is chosen",
+      "name": "CommandPalette query > returns an uncontrolled query to defaultQuery when it closes, and when a command is chosen",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.command-palette-query-shows-the-query-it-is-given-when-controlled-and-does-not-store-what-is-typed",
+      "file": "src/components/__tests__/CommandPalette.test.tsx",
+      "symbol": "CommandPalette query > shows the query it is given when controlled, and does not store what is typed",
+      "name": "CommandPalette query > shows the query it is given when controlled, and does not store what is typed",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.command-palette-query-starts-with-default-query-and-filters-by-it",
+      "file": "src/components/__tests__/CommandPalette.test.tsx",
+      "symbol": "CommandPalette query > starts with defaultQuery and filters by it",
+      "name": "CommandPalette query > starts with defaultQuery and filters by it",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.command-palette-query-takes-the-current-default-query-when-it-opens-not-the-one-it-was-mounted-with",
+      "file": "src/components/__tests__/CommandPalette.test.tsx",
+      "symbol": "CommandPalette query > takes the current defaultQuery when it opens, not the one it was mounted with",
+      "name": "CommandPalette query > takes the current defaultQuery when it opens, not the one it was mounted with",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.topbar-search-carries-a-default-test-id-and-takes-attributes-through-search-input-props",
+      "file": "src/components/__tests__/Topbar.test.tsx",
+      "symbol": "Topbar search > carries a default test id and takes attributes through searchInputProps",
+      "name": "Topbar search > carries a default test id and takes attributes through searchInputProps",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.topbar-search-draws-no-search-box-without-a-search-prop-and-draws-it-for-any-of-them",
+      "file": "src/components/__tests__/Topbar.test.tsx",
+      "symbol": "Topbar search > draws no search box without a search prop, and draws it for any of them",
+      "name": "Topbar search > draws no search box without a search prop, and draws it for any of them",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.topbar-search-keeps-the-placeholder-as-the-accessible-name-by-default",
+      "file": "src/components/__tests__/Topbar.test.tsx",
+      "symbol": "Topbar search > keeps the placeholder as the accessible name by default",
+      "name": "Topbar search > keeps the placeholder as the accessible name by default",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.topbar-search-leaves-an-uncontrolled-input-to-the-browser-a-default-value-no-value-prop",
+      "file": "src/components/__tests__/Topbar.test.tsx",
+      "symbol": "Topbar search > leaves an uncontrolled input to the browser: a default value, no value prop",
+      "name": "Topbar search > leaves an uncontrolled input to the browser: a default value, no value prop",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.topbar-search-reports-each-change-to-on-search-and-a-controlled-field-shows-what-the-app-passes-back",
+      "file": "src/components/__tests__/Topbar.test.tsx",
+      "symbol": "Topbar search > reports each change to onSearch, and a controlled field shows what the app passes back",
+      "name": "Topbar search > reports each change to onSearch, and a controlled field shows what the app passes back",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.topbar-search-runs-search-input-props-on-key-down-first-and-its-prevent-default-cancels-the-submit",
+      "file": "src/components/__tests__/Topbar.test.tsx",
+      "symbol": "Topbar search > runs searchInputProps.onKeyDown first, and its preventDefault cancels the submit",
+      "name": "Topbar search > runs searchInputProps.onKeyDown first, and its preventDefault cancels the submit",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.topbar-search-search-ref-reaches-the-input-so-it-can-be-focused",
+      "file": "src/components/__tests__/Topbar.test.tsx",
+      "symbol": "Topbar search > searchRef reaches the input, so it can be focused",
+      "name": "Topbar search > searchRef reaches the input, so it can be focused",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.topbar-search-shows-search-value-and-default-search-value",
+      "file": "src/components/__tests__/Topbar.test.tsx",
+      "symbol": "Topbar search > shows searchValue and defaultSearchValue",
+      "name": "Topbar search > shows searchValue and defaultSearchValue",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.topbar-search-submits-the-typed-text-on-enter-not-on-other-keys-or-while-an-ime-composes",
+      "file": "src/components/__tests__/Topbar.test.tsx",
+      "symbol": "Topbar search > submits the typed text on Enter, not on other keys or while an IME composes",
+      "name": "Topbar search > submits the typed text on Enter, not on other keys or while an IME composes",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.controlled-search-command-palette-opens-with-a-query-reports-keystrokes-and-shows-highlighted-6329d758",
+      "file": "tests/controlled-search.spec.ts",
+      "symbol": "Controlled search > CommandPalette opens with a query, reports keystrokes and shows highlighted results from the page",
+      "name": "Controlled search > CommandPalette opens with a query, reports keystrokes and shows highlighted results from the page",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.controlled-search-topbar-search-is-cleared-submitted-and-focused-by-the-page",
+      "file": "tests/controlled-search.spec.ts",
+      "symbol": "Controlled search > Topbar search is cleared, submitted and focused by the page",
+      "name": "Controlled search > Topbar search is cleared, submitted and focused by the page",
+      "origin": {
+        "by": "agent"
+      }
+    }
+  ],
+  "updated": [],
+  "candidateDeletes": [],
+  "suggestedLinks": [
+    "testing.testcasesketch.command-palette-filter-the-built-in-filter-reads-string-labels-descriptions-and-search-text-not-884d1e8d::tests::ux.librarycomponent.command-palette"
+  ],
+  "suggestedDeletes": []
+}

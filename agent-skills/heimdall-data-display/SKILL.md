@@ -1,6 +1,6 @@
 ---
 name: heimdall-data-display
-description: Heimdall component guide for Data Display: StatTile, StatGrid, Table, KVGrid, InspectorPanel, ResultCard, AssetCard, AssetGrid, MapCanvas
+description: Heimdall component guide for Data Display: StatTile, StatGrid, Table, KVGrid, InspectorPanel, ResultCard, AssetCard, AssetGrid, MapCanvas, EmptyState
 ---
 
 Import all components from `@tinkermonkey/heimdall-ui`. Import the CSS once at your app entry point:
@@ -118,7 +118,8 @@ import { Table, type Column } from '@tinkermonkey/heimdall-ui'
 | `selectable` | `boolean` | `false` | Adds a checkbox column and select-all header |
 | `selectedRows` | `(string \| number)[]` | `[]` | Selected row keys (controlled) |
 | `onSelectRows` | `(rowKeys: (string \| number)[]) => void` | — | Called with the next selected keys |
-| `onRowClick` | `(row: T, rowKey: string \| number) => void` | — | Makes rows clickable and focusable |
+| `onRowClick` | `(row: T, rowKey: string \| number, event?: MouseEvent) => void` | — | Makes rows clickable and focusable. For a row with `rowHref`, called for plain clicks only, with the event |
+| `rowHref` | `(row: T, index: number) => string \| undefined` | — | Makes a row a real link: an anchor in the first data cell covers the row and is its tab stop. Return `undefined` for a row with no link |
 | `onSort` | `(key: string, direction: 'asc' \| 'desc' \| null) => void` | — | Called when a sortable header is activated |
 | `emptyState` | `ReactNode` | — | Single full-width row shown when `data` is empty |
 | `className` | `string` | `''` | Extra class on the `<table>` |
@@ -204,11 +205,27 @@ function HostTable() {
 }
 ```
 
+```tsx
+// Rows that are links: cmd/ctrl-click opens a new tab; a plain click calls onRowClick, then follows the link
+<Table
+  columns={columns}
+  data={hosts}
+  rowKey="id"
+  rowHref={(host) => `/hosts/${host.id}`}
+  onRowClick={(host, _key, event) => {
+    event?.preventDefault() // route client-side instead of following the link
+    navigate(`/hosts/${host.id}`)
+  }}
+/>
+```
+
 ### Gotchas
 
 - **The table never sorts `data`.** It only tracks which header is active and draws the arrow; sort the array yourself in `onSort`. Clicking the same header cycles asc → desc → none (`direction: null`).
 - Selection is fully controlled: without `onSelectRows`, checkboxes do not change. Select-all goes indeterminate when some rows are selected, and selects every row in `data` (keys from `rowKey`).
 - With `onRowClick`, rows get `tabIndex={0}` and Enter/Space trigger the click. Clicking a checkbox does not fire `onRowClick`.
+- With `rowHref`, a linked row is not a tab stop itself: its anchor is (Enter follows the link). Other buttons and links in the row stay clickable above the covering anchor. A row `rowHref` returns `undefined` for keeps the `onRowClick` behaviour.
+- The `rowHref` anchor wraps the first data cell's content and gives the link its name, so that column's `render` must return text or non-interactive content (no links or buttons: they would nest inside the anchor), and a first cell with no text is a link with no name. Put actions in another column.
 - When `data` is empty and `emptyState` is unset, the body renders nothing — no placeholder row.
 - `className` is the only DOM prop accepted; `TableProps` does not extend table attributes. A `ref` is forwarded to the `<table>`.
 - The table has `overflow: hidden` and `width: 100%`; wrap it in a scroll container for wide data.
@@ -402,12 +419,22 @@ import { ResultCard, type ResultCardProvenance } from '@tinkermonkey/heimdall-ui
 | `version` | `string` | — | Shown in a `VersionPill` after the source |
 | `score` | `number` | — | Relevance 0–1; shows value and bar |
 | `provenance` | `ResultCardProvenance` | — | Collection / document / section footer |
-| `actions` | `Array<{ label: string; icon?: IconName; onClick: () => void }>` | — | Ghost buttons in the footer |
+| `actions` | `ResultCardAction[]` | — | Ghost buttons in the footer; an action with `href` is a link (see Data types) |
 | `onOpen` | `() => void` | — | Makes the card clickable and focusable |
 | `selected` | `boolean` | `false` | Amber border and raised background |
 | `...divProps` | | | Remaining props spread onto the root `<div>` |
 
 ### Data types
+
+`ResultCardAction` (exported) is a button action or a link action:
+
+| Field | Type | Description |
+| ----- | ---- | ----------- |
+| `label` | `string` | Button text |
+| `icon` | `IconName` | Leading icon |
+| `onClick` | `() => void` | Button action: required, called with no arguments |
+| `href` | `string` | Link action: renders a link-form Button. `onClick` is then optional, gets the event and runs for plain clicks only |
+| `target`, `rel` | `string` | Link action only; `rel` defaults to `noopener noreferrer` for `target="_blank"` |
 
 `ResultCardProvenance` (exported):
 
@@ -705,3 +732,49 @@ function SiteMap({ pins, track, density }: { pins: MapPin[]; track: MapTrackPoin
 - The map is focusable (`role="application"`): `+`/`-` zoom in or out by a factor of 1.2 about the view centre, arrow keys pan 20px. Wheel and pinch zoom anchor on the pointer. Passing `onKeyDown` or `onPointerDown` through the spread replaces the built-in keyboard and drag handling.
 - `children` are not rendered; overlay your own controls from a positioned parent instead.
 - The track line is always cyan. The heatmap draws 8–12px circles, alpha 0.12–1 by value, with a "Density" legend; the track mode shows a "Track" legend.
+
+---
+
+## EmptyState
+
+The empty slot of a list, table, panel or page: an optional icon, a title, a line of text and one action, centred in the box that holds it.
+
+```tsx
+import { EmptyState } from '@tinkermonkey/heimdall-ui'
+```
+
+### Props
+
+| Prop | Type | Default | Description |
+| ---- | ---- | ------- | ----------- |
+| `icon` | `IconName \| React.ReactElement` | — | An icon name, or an element, drawn above the title in a bordered square |
+| `title` | `React.ReactNode` | — | What is empty, in a few words |
+| `description` | `React.ReactNode` | — | One line on why, or what to do next; nodes allowed |
+| `action` | `React.ReactNode` | — | A `Button`, or an `<a href>` |
+| `compact` | `boolean` | `false` | Smaller padding and type, for a table cell or a panel |
+| `...divProps` | | | Remaining props spread onto the root `<div>`; `role` defaults to `"status"` |
+
+### Usage
+
+```tsx
+<Table columns={columns} data={[]} emptyState={<EmptyState compact title="No individuals match these filters." />} />
+```
+
+```tsx
+<Panel title="Pipelines">
+  <EmptyState
+    icon="pipeline"
+    title="No pipelines yet."
+    description="A pipeline runs its steps in order on every push."
+    action={<Button size="sm" onClick={openCreate}>New pipeline</Button>}
+  />
+</Panel>
+```
+
+### Gotchas
+
+- It fills the width of its container and centres in it; give a full-page one a parent with a height.
+- Write the title as a statement, not a greeting: "No individuals match these filters." Terse, no exclamation marks.
+- It has `role="status"`, which a screen reader may announce when it appears; support for announcing a live region that is inserted already holding its text varies. If the announcement matters, keep a persistent `role="status"` container around the slot and render the `EmptyState` inside it. Pass `role` to change the default.
+
+- `icon` is `aria-hidden`; the title carries the meaning. The title is a `<div>`, not a heading, so it adds nothing to the page outline.

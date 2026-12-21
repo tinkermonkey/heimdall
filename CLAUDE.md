@@ -41,7 +41,7 @@ pgrep -fl "vite" 2>/dev/null
 
 If a server is already running, use its existing port rather than starting a new instance. Only start a new server if none is found.
 
-Playwright does not use that server: `playwright.config.ts` starts (or reuses) its own on port 5199 with `--strictPort`, so a local `npm test` never screenshots whatever else holds 5173.
+Playwright does not use that server: `playwright.config.ts` starts (or reuses) its own with `--strictPort`, so a local `npm test` never screenshots whatever else holds 5173. The port is per checkout, so parallel worktrees never reuse each other's server: CI uses 5199; locally it is a stable hash of the checkout path in 5200–5999. Set `PLAYWRIGHT_PORT=<port>` to pick one yourself (it wins everywhere, CI included).
 
 ## Repository Structure
 
@@ -73,7 +73,7 @@ A sample by category. The full list (more than 100 components) is the barrel in 
 
 **Primitives:** `Icon`, `Button`, `Chip`, `Badge` / `StatusBadge`
 
-**Inputs:** `TextInput`, `TextArea`, `NumberInput`, `Select`, `TriState`, `Field` (label/error wrapper)
+**Inputs:** `TextInput`, `TextArea`, `NumberInput`, `Select`, `TriState`, `Checkbox`, `Field` (label/error wrapper)
 
 **Data display:** `StatTile`, `StatGrid`, `Table`
 

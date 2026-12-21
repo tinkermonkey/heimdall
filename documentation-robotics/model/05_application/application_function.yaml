@@ -493,7 +493,7 @@ application.applicationfunction.compound-layout-algorithm:
   type: applicationfunction
   layer_id: application
   name: Compound Layout Algorithm
-  description: "compoundLayout(): recursive bottom-up layered placement of children inside groups sized to fit, then A* orthogonal routing that avoids nodes and prefers not to cross unrelated groups; collapsed groups are leaves."
+  description: "compoundLayout(): iterative bottom-up layered placement of children inside groups sized to fit (no call-stack recursion on nesting depth or layer count), then A* orthogonal routing that avoids nodes and prefers not to cross unrelated groups; collapsed groups are leaves."
   source_reference:
     provenance: manual
     locations:
@@ -501,8 +501,8 @@ application.applicationfunction.compound-layout-algorithm:
         symbol: compoundLayout
   metadata:
     created_at: 2026-12-04T17:44:22.686Z
-    updated_at: 2026-12-04T17:44:22.686Z
-    version: 1
+    updated_at: 2026-12-21T15:53:08.976Z
+    version: 2
 application.applicationfunction.controlled-or-uncontrolled-state:
   id: cafc0238-f52c-4400-8a48-43cb66569985
   path: application.applicationfunction.controlled-or-uncontrolled-state
@@ -527,7 +527,7 @@ application.applicationfunction.dropdown-menu-keyboard-navigation:
   type: applicationfunction
   layer_id: application
   name: Dropdown Menu Keyboard Navigation
-  description: "useDropdownMenu(): open state, active item and keyboard navigation shared by Select, FilterDropdown, EntityPicker and RowMenu. A panel holding a [data-dropdown-search] input (FilterDropdown's searchable mode) keeps focus on that input when it opens; ArrowDown, ArrowUp and Tab move between the input and the items (ArrowDown from no focused item lands on the first, ArrowUp on the last), and Home and End are left to the input's caret."
+  description: "useDropdownMenu(): open state, active item and keyboard navigation shared by Select, FilterDropdown, EntityPicker and RowMenu. A panel holding a [data-dropdown-search] input (FilterDropdown's searchable mode) keeps focus on that input when it opens; ArrowDown, ArrowUp and Tab move between the input and the items (ArrowDown from no focused item lands on the first, ArrowUp on the last), and Home and End are left to the input's caret. An item whose value is '' is a real item: it is listed, can be focused and is reached by the arrow keys, Home and End (nothing focused is null, not '')."
   source_reference:
     provenance: extracted
     locations:
@@ -535,8 +535,8 @@ application.applicationfunction.dropdown-menu-keyboard-navigation:
         symbol: useDropdownMenu
   metadata:
     created_at: 2026-11-24T19:01:20.529Z
-    updated_at: 2026-11-24T19:01:20.529Z
-    version: 1
+    updated_at: 2026-12-21T16:40:39.651Z
+    version: 2
 application.applicationfunction.dropdown-placement:
   id: 719321be-bc59-4843-b4e0-a04bc17b9623
   path: application.applicationfunction.dropdown-placement
@@ -1653,7 +1653,7 @@ application.applicationfunction.plain-link-click-detection:
   type: applicationfunction
   layer_id: application
   name: Plain Link Click Detection
-  description: "isPlainLinkClick() / isModifiedClick(): lets href-rendering components (NavItem, Sidebar, QuickAccessTile) run onClick for a plain click and leave modified clicks (new tab, new window) to the browser."
+  description: "isPlainLinkClick() / isModifiedClick(): lets href-rendering components (NavItem, Sidebar, QuickAccessTile, LineageRail, TabBar, Table, ResultCard) run their callback for a plain click and leave modified clicks (new tab, new window) to the browser. Exported from the package so an app's router link can make the same check before calling preventDefault."
   source_reference:
     provenance: extracted
     locations:
@@ -1661,8 +1661,8 @@ application.applicationfunction.plain-link-click-detection:
         symbol: isPlainLinkClick
   metadata:
     created_at: 2026-11-23T16:44:40.173Z
-    updated_at: 2026-11-23T16:44:40.173Z
-    version: 1
+    updated_at: 2026-12-21T16:40:39.649Z
+    version: 2
 application.applicationfunction.programmatic-viewport-move-reporting:
   id: b29f8762-36cb-42f5-b182-4e15dad607e9
   path: application.applicationfunction.programmatic-viewport-move-reporting
@@ -1687,7 +1687,7 @@ application.applicationfunction.radial-tree-layout-algorithm:
   type: applicationfunction
   layer_id: application
   name: Radial Tree Layout Algorithm
-  description: "radialTreeLayout(): per-trunk sizing, d3.tree()-based polar placement of descendants on depth rings, trunk packing (d3 packSiblings), and a global separation pass."
+  description: "radialTreeLayout(): per-trunk sizing, d3.tree()-based polar placement of descendants on depth rings, trunk packing (d3 packSiblings), and a global separation pass. Builds each trunk's tree with an explicit stack, so a chain of any depth lays out."
   source_reference:
     provenance: extracted
     locations:
@@ -1695,8 +1695,8 @@ application.applicationfunction.radial-tree-layout-algorithm:
         symbol: radialTreeLayout
   metadata:
     created_at: 2026-09-18T14:35:00.940Z
-    updated_at: 2026-09-18T14:35:00.940Z
-    version: 1
+    updated_at: 2026-12-21T15:53:08.976Z
+    version: 2
 application.applicationfunction.reach-relationship-listing:
   id: 0ef98053-db97-45ec-bf8e-efd56cb7e241
   path: application.applicationfunction.reach-relationship-listing
@@ -1772,7 +1772,7 @@ application.applicationfunction.structural-forest-construction:
   type: applicationfunction
   layer_id: application
   name: Structural Forest Construction
-  description: "buildStructuralForest(): derives a parent/child forest from structural edges only, breaking structural cycles by promoting one node per cycle to a root. Shared by galaxyLayout, radialTreeLayout, uxNavLayout, and GraphCanvas's collapse/expand logic."
+  description: "buildStructuralForest(): derives a parent/child forest from structural edges only, breaking structural cycles by promoting one node per cycle to a root; walks the forest iteratively, so a chain of any depth builds. Shared by galaxyLayout, radialTreeLayout, uxNavLayout, and GraphCanvas's collapse/expand logic."
   source_reference:
     provenance: extracted
     locations:
@@ -1780,8 +1780,8 @@ application.applicationfunction.structural-forest-construction:
         symbol: buildStructuralForest
   metadata:
     created_at: 2026-09-18T14:35:01.913Z
-    updated_at: 2026-09-18T14:35:01.913Z
-    version: 1
+    updated_at: 2026-12-21T15:53:08.976Z
+    version: 2
 application.applicationfunction.tooltip-placement:
   id: e29f6722-145e-42e7-9abc-d7a782c39ad6
   path: application.applicationfunction.tooltip-placement

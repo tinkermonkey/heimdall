@@ -64,6 +64,16 @@ export function PageHeaderShowcase() {
           actions={<Button variant="primary" size="sm">Create Entity</Button>}
         />
       </ShowcaseSection>
+      <ShowcaseSection label="Narrow canvas — actions wrap" description="The text block keeps about 240px. When the title and the actions don't fit, the actions wrap onto the next row, right-aligned, instead of squeezing the title. No prop needed.">
+        <div style={{ width: 480, maxWidth: '100%', border: '1px solid rgb(var(--canvas-border, 229 231 235))', borderRadius: 6, padding: '12px 16px' }}>
+          <HPageHeader
+            eyebrow="ARCHITECTURE"
+            title="Production deployment canvas for the platform services"
+            subtitle="Services and where they run"
+            actions={['Fit', 'Layout', 'Filter', 'Export', 'Share'].map(label => <Button key={label} variant="secondary" size="sm">{label}</Button>)}
+          />
+        </div>
+      </ShowcaseSection>
       <ShowcaseSection label="Minimal (eyebrow + title)">
         <HPageHeader eyebrow="CONFIG" title="Settings" />
       </ShowcaseSection>
@@ -76,7 +86,7 @@ export function PageHeaderShowcase() {
           <PropRow name="title" type="string" description="Primary page title" />
           <PropRow name="idChip" type="string" description="Identifier rendered as a monospace chip beside the title" />
           <PropRow name="subtitle" type="string" description="Secondary description line below title" />
-          <PropRow name="actions" type="ReactNode" description="Action slot — right-aligned, baseline-aligned to the bottom of the text block" />
+          <PropRow name="actions" type="ReactNode" description="Action slot — right-aligned, baseline-aligned to the bottom of the text block; wraps under the text block on a narrow canvas" />
         </PropsTable>
       </ShowcaseSection>
     </div>

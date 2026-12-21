@@ -58,6 +58,7 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
+  gap: 8px;
   padding: 16px;
   border-bottom: 1px solid rgb(var(--canvas-border));
 }
@@ -69,13 +70,23 @@
 }
 
 .drawer__title {
+  flex: 1;
+  min-width: 0;
   font-size: 15.5px;
   font-weight: var(--font-weight-semibold);
   color: rgb(var(--canvas-fg-1));
   margin: 0;
 }
 
+.drawer__header-action {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-shrink: 0;
+}
+
 .drawer__close {
+  flex-shrink: 0;
   width: 24px;
   height: 24px;
   border-radius: var(--radius-md);
@@ -102,4 +113,14 @@
   flex: 1;
   padding: 16px;
   overflow-y: auto;
+}
+
+/* Pinned below the scrolling body, as the modal's footer is. */
+.drawer__footer {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 12px 16px;
+  border-top: 1px solid rgb(var(--canvas-border));
+  background: rgb(var(--canvas-card));
 }

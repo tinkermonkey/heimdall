@@ -1,0 +1,10 @@
+id: changeset-1797873298204-x3b4vk3fm
+name: playwright-port-per-worktree-694
+description: Playwright's test server takes a port per checkout instead of the fixed 5199 (#694). Only the Test Page Host App description names the port.
+created: 2026-12-21T17:14:58.225Z
+modified: 2026-12-21T17:15:18.157Z
+status: committed
+baseSnapshot: v2:sha256:f689825c4ab1287dc975c00a8a9bbedec4d637c2b141418c29756667fc0a6a0a
+origin:
+  kind: plan
+purpose: plan

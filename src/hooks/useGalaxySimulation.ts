@@ -1,5 +1,5 @@
-import { useCallback, useEffect, useRef } from 'react'
-import { galaxySimulationStep, galaxySimulationSettling, type GalaxyLayoutNode, type GalaxyLayoutEdge, type GalaxyLayoutOptions } from '../utils/galaxyLayout'
+import { useCallback, useEffect, useRef, useState } from 'react'
+import { galaxySimulationStep, GalaxyLayoutSession, type GalaxyLayoutNode, type GalaxyLayoutEdge, type GalaxyLayoutOptions } from '../utils/galaxyLayout'
 
 export interface UseGalaxySimulationOptions {
   /** Only ticks while true — GraphCanvas passes `liveSimulation && layout === 'galaxy'`. Flipping
@@ -22,6 +22,10 @@ export interface UseGalaxySimulationOptions {
    *  false when it stops (it settled, or `active` went false). Only on changes. Read through a
    *  ref, so an inline callback is fine. */
   onRunningChange?: (running: boolean) => void
+  /** The canvas's layout cache and settling flag. Pass the one the canvas's static `galaxyLayout`
+   *  calls use so the two share their cache; omitted, the hook keeps one of its own, so two live
+   *  canvases never read each other's settling state. */
+  session?: GalaxyLayoutSession
 }
 
 export interface UseGalaxySimulationReturn {
@@ -56,7 +60,11 @@ export function useGalaxySimulation({
   onTick,
   initialPositions,
   onRunningChange,
+  session: sessionProp,
 }: UseGalaxySimulationOptions): UseGalaxySimulationReturn {
+  const [ownSession] = useState(() => new GalaxyLayoutSession())
+  const sessionRef = useRef(sessionProp ?? ownSession)
+  sessionRef.current = sessionProp ?? ownSession
   const inputsRef = useRef({ nodes, edges, options })
   const onTickRef = useRef(onTick)
   const positionsRef = useRef<Map<string, { x: number; y: number }> | undefined>(undefined)
@@ -82,7 +90,7 @@ export function useGalaxySimulation({
   const tick = useCallback(() => {
     const { nodes: n, edges: e, options: o } = inputsRef.current
     const prev = positionsRef.current
-    const next = galaxySimulationStep(n, e, prev, o)
+    const next = galaxySimulationStep(n, e, prev, o, sessionRef.current)
 
     let maxDelta = 0
     if (prev) {
@@ -101,7 +109,7 @@ export function useGalaxySimulation({
 
     // A pinned target still being separated (galaxySimulationStep spreads that work over ticks)
     // keeps changing, so the loop isn't idle yet however little this frame moved.
-    idleFramesRef.current = maxDelta < SETTLE_EPSILON && !galaxySimulationSettling() ? idleFramesRef.current + 1 : 0
+    idleFramesRef.current = maxDelta < SETTLE_EPSILON && !sessionRef.current.settling ? idleFramesRef.current + 1 : 0
 
     if (idleFramesRef.current >= IDLE_FRAMES_THRESHOLD) {
       rafRef.current = null

@@ -1,6 +1,6 @@
 ---
 name: heimdall-graph
-description: Heimdall component guide for Graph: GraphCanvas (layout modes, popovers, tooltips, custom node and edge renderers), GraphNode, GraphNodeCard, GraphEdge, GraphEdgeShape, GraphToolbar, GraphCollapseControl, GraphInspector, GraphEdgeInspector, DetailDrawer, TopologyNode, HierarchyRow, HierarchyTree, LayeredGraphContext, LayerStack, AdjacencyMatrix, HivePlot, BranchMap, FollowControl, PredicateLabelControl, PlaneLayoutControl, LinkCategoryFilter, LayerList, LayerPairList, BridgeNodeList, ReachInspector, LayeredGraphExplorer, ViewSwitcher, CameraControls, OrthogonalLayout (the class behind orthogonalLayout(), for subclassing, and GraphCanvas layoutEngine), pageRouteReveal (the page-route revealEdges rule), plus useGraphCanvas, usePanZoom, useLayeredGraph, the headless layout engines, the edge geometry utilities and the layered graph framework
+description: Heimdall component guide for Graph: GraphCanvas (layout modes, popovers, tooltips, custom node and edge renderers), GraphNode, GraphNodeCard, GraphEdge, GraphEdgeShape, GraphToolbar, GraphCollapseControl, GraphInspector, GraphEdgeInspector, DetailDrawer, TopologyNode, HierarchyRow, HierarchyTree, LayeredGraphContext, LayerStack, AdjacencyMatrix, HivePlot, BranchMap, FollowControl, PredicateLabelControl, PlaneLayoutControl, LinkCategoryFilter, LayerList, LayerPairList, BridgeNodeList, ReachInspector, LayeredGraphExplorer, ViewSwitcher, CameraControls, OrthogonalLayout (the class behind orthogonalLayout(), for subclassing, and GraphCanvas layoutEngine), GalaxyLayoutSession (the layout state of one galaxy canvas), pageRouteReveal (the page-route revealEdges rule), plus useGraphCanvas, usePanZoom, useLayeredGraph, the headless layout engines, the edge geometry utilities and the layered graph framework
 ---
 
 Import all components from `@tinkermonkey/heimdall-ui`. Import the CSS once at your app entry point:
@@ -1437,7 +1437,7 @@ Nodes are `LayoutNode`: `{ id, x, y, width, height, pinned? }`. `width`/`height`
 | `orthogonalLayout` | `(nodes, edges: { source, target, structural?, navigationRoute? }[], options?: OrthogonalLayoutOptions)` | `{ positions, routes, groups, grid, cell, origin, stats }` |
 | `compoundLayout` | `(nodes: { id, parentId?, width, height }[], edges: { source, target }[], options?: CompoundLayoutOptions)` | `{ positions, groups, routes }` |
 | `radialTreeLayout` | `(nodes, edges: HierarchyEdge[], dims, forest: StructuralForest, options?: RadialTreeLayoutOptions)` | `{ positions, trunkBoundaries, ringGeometry }` |
-| `galaxyLayout` | `(nodes: GalaxyLayoutNode[], edges: GalaxyLayoutEdge[], options?: GalaxyLayoutOptions)` | `Map<id, { x, y }>` |
+| `galaxyLayout` | `(nodes: GalaxyLayoutNode[], edges: GalaxyLayoutEdge[], options?: GalaxyLayoutOptions, session?: GalaxyLayoutSession)` | `Map<id, { x, y }>` |
 | `forceLayout` | `(nodes, edges: { source, target }[], options?: ForceLayoutOptions)` | `Map<id, { x, y }>` |
 | `clusteredForceLayout` | `(nodes, edges: { source, target }[], options?: ClusteredLayoutOptions)` | `{ positions, clusterBoundaries }` |
 
@@ -1515,6 +1515,21 @@ const reveal = useMemo(() => pageRouteReveal({ isPageNode: id => pageIds.has(id)
   fitView
 />
 ```
+
+## GalaxyLayoutSession
+
+The reuse state of one galaxy canvas: the pin-free construction, the pinned target with its unfinished overlap separation, and whether the last live tick left separation pending. `galaxyLayout(nodes, edges, options, session)`, `galaxySimulationStep(nodes, edges, prev, options, session)` and `useGalaxySimulation({ session })` read and write it. The layout is the same with any session; only the reuse between calls differs.
+
+```tsx
+const session = new GalaxyLayoutSession()
+const start = galaxyLayout(nodes, edges, {}, session)
+const next = galaxySimulationStep(nodes, edges, start, {}, session)
+session.settling // true while a pinned drag's separation is unfinished
+```
+
+- Give each canvas its own. `GraphCanvas` creates one per instance. Calls that pass none share one default session, so two canvases driven that way evict each other's cache and read each other's `settling`.
+- `session.settling` and `session.lastSeparationWork()` (`{ passes, pairChecks }`) are for the simulation loop, tests and benchmarks; `galaxySimulationSettling(session?)` and `galaxyLastSeparationWork(session?)` read the same values.
+- `useGalaxySimulation` keeps a session of its own when given none.
 
 ## Hierarchy and clustering utilities
 

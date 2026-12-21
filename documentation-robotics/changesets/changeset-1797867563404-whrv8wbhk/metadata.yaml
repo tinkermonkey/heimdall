@@ -1,0 +1,10 @@
+id: changeset-1797867563404-whrv8wbhk
+name: 569 deep trees iterative
+description: "Make radial-tree, the structural forest and compound layout traverse iteratively so a 3,000- or 10,000-node chain lays out (heimdall #569). Output unchanged on existing inputs."
+created: 2026-12-21T15:39:23.420Z
+modified: 2026-12-21T15:53:10.441Z
+status: committed
+baseSnapshot: v2:sha256:ac3726d684e18e683de7a7b1ba741c1e9e1e9b7d6e661394d70c60bd88dde490
+origin:
+  kind: plan
+purpose: plan

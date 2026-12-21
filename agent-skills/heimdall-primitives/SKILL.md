@@ -68,6 +68,8 @@ export function IconGallery() {
 }
 ```
 
+Glyphs for what apps otherwise import from `lucide-react` or `@heroicons/react`: `externalLink`, `arrowUpRight`, `checkCircle`, `alertCircle`, `crosshair`, `globe`, `network`, `gitMerge`, `cpu`, `mapPin`, `grid`, `pin`, `bookmark`, `wand`.
+
 Representative keys: `dashboard`, `schema`, `pipeline`, `graph`, `search`, `plus`, `x`, `chevronDown`, `settings`, `trash`, `filter`, `clock`, `folder`, `gitBranch`, `code`, `zoomIn`, `maximize`, `bar-chart`. Read `Object.keys(ICONS)` for the current set rather than relying on a copied list.
 
 - Type data-driven icon fields as `IconName` so typos fail at compile time.
@@ -130,7 +132,7 @@ import { Avatar } from '@tinkermonkey/heimdall-ui'
 
 ## Button
 
-Standard action button with six variants and two sizes.
+Standard action button with six variants and two sizes. With `href` it is a real link (`<a>`) that looks the same.
 
 ```tsx
 import { Button } from '@tinkermonkey/heimdall-ui'
@@ -144,8 +146,10 @@ import { Button } from '@tinkermonkey/heimdall-ui'
 | `size` | `'sm' \| 'md'` | `'md'` | Height: md=34px, sm=28px |
 | `icon` | `boolean` | — | Square button for icon-only use |
 | `children` | `ReactNode` | required | Label, icon, or both |
-| `type` | `'button' \| 'submit' \| 'reset'` | `'button'` | Native button type |
-| `...buttonProps` | | | Remaining props spread onto the root `<button>` |
+| `href` | `string` | — | Renders an `<a href>` with the same classes; the rest are anchor props (`target`, `rel`, `download`, ...) and the `ref` is the anchor. Typed as a union: `ButtonProps` (button) or `ButtonLinkProps` (link), `ButtonAnyProps` for both |
+| `disabled` | `boolean` | `false` | Native `disabled`; on a link, `aria-disabled` with `tabIndex={-1}` |
+| `type` | `'button' \| 'submit' \| 'reset'` | `'button'` | Native button type (button form only) |
+| `...buttonProps` | | | Remaining props spread onto the root `<button>` (or `<a>` with `href`) |
 
 ### Usage
 
@@ -165,6 +169,25 @@ import { Button } from '@tinkermonkey/heimdall-ui'
 <Button type="submit" disabled>Unavailable</Button>
 ```
 
+```tsx
+// Link form: opens in a new tab on cmd/ctrl-click, shows its address, same look as the button
+<Button href="/classes/cls_organism" variant="secondary">Open class</Button>
+<Button href="https://example.com/spec" target="_blank" variant="link">Spec</Button>
+
+// Client-side routing: onClick sees every click; route only on a plain one
+<Button
+  href="/classes"
+  onClick={(e) => {
+    if (isPlainLinkClick(e)) {
+      e.preventDefault()
+      navigate('/classes')
+    }
+  }}
+>
+  Classes
+</Button>
+```
+
 ### Gotchas
 
 - `type` defaults to `'button'`, not `'submit'`; set `type="submit"` explicitly inside forms.
@@ -173,6 +196,8 @@ import { Button } from '@tinkermonkey/heimdall-ui'
 - `secondary` and `ghost` currently render identically (transparent, bordered). `primary` is near-black on light canvas and amber on dark canvas; `accent` is amber-700 in both.
 - `link` drops height, padding and border; it is underlined text in `accent-primary-deep`.
 - Disabled buttons use `opacity: 0.5` and `pointer-events: none`, so tooltips or hover handlers on a disabled button never fire. Wrap it if a tooltip is needed.
+- A link-form Button passes `onClick` through untouched, so it is called for modifier and middle clicks too. Use `isPlainLinkClick(event)` (exported, with its opposite `isModifiedClick`) before routing client-side; otherwise cmd/ctrl-click stops opening a new tab. Other components with `href` (TabBar, Table `rowHref`, LineageRail, ResultCard actions, NavItem, Sidebar) call their own callback for plain clicks only.
+- A disabled link is `aria-disabled` with `tabIndex={-1}` and does not navigate; there is no native `disabled` on an anchor.
 
 ---
 

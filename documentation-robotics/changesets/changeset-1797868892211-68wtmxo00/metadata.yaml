@@ -1,0 +1,27 @@
+id: changeset-1797868892211-68wtmxo00
+name: real-links-and-select-599-655-656-660
+description: |-
+  Real links where an onClick is offered, and a Select that can be described, validated and tested (#599, #655, #656, #660).
+
+  **Pattern:** `href?: string` on the item or prop; with it the element is an `<a href>` wearing the same classes. A component's own callback runs for a plain primary click only (`isPlainLinkClick`) and the browser follows the link unless the callback calls `preventDefault`; a modifier or middle click skips the callback. Button, like NavItem, passes `onClick` through untouched. No `as`/`linkComponent`: a router navigates from `onClick` with `preventDefault`, and `isPlainLinkClick` is now exported for that check.
+
+  **In scope:**
+  - `ux.librarycomponent.button`: link form (`href`), typed as a button/link union, `aria-disabled` + `tabIndex=-1` + click prevented when disabled; ref covers both elements.
+  - `ux.librarycomponent.lineage-rail`: node `href` (an `<a>` inside the chip), `variant` tone from Chip's variants, `attributes` (data-* / aria-*) forwarded per node.
+  - `ux.librarycomponent.tab-bar`: `Tab.href` (`<a role=tab>`); `onSelectTab` gets the click event.
+  - `ux.librarycomponent.table`: `rowHref(row, index)` renders an anchor in the first cell that covers the row; `onRowClick` still called.
+  - `ux.librarycomponent.result-card`: action `href` (with `target` / `rel`), built on Button's link form.
+  - `ux.librarycomponent.select`: an item with value `''` is selectable and its label shows in the trigger (visible change); aria-* pass-through, `required`, `onBlur`, `onFocus` on the trigger; `${testid}-trigger`, `-panel`, `-item-<value>` test ids; `className` and `data-*` on items.
+  - `application.applicationfunction.plain-link-click-detection`: now used by the six components and exported publicly.
+  - Vitest unit coverage and a Playwright spec for the new states.
+
+  **Not in scope:** controlled open (#611), Field linking (#661), Chip pressable form (#617).
+
+  **Done when:** each component's description says what was built, the new tests are in the model and cover the components, and source references match the code.
+created: 2026-12-21T16:01:32.232Z
+modified: 2026-12-21T16:40:40.337Z
+status: committed
+baseSnapshot: v2:sha256:f9bd8f372287bfe605421ba5b692de520eacdfd9cc3fc67b5adb394ba984c0ed
+origin:
+  kind: plan
+purpose: plan

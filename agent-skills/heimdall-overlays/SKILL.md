@@ -157,6 +157,8 @@ import { Toast } from '@tinkermonkey/heimdall-ui'
 | `variant` | `ToastVariant` (`'success' \| 'error' \| 'warning' \| 'info'`) | `'info'` | Icon, color and ARIA role preset |
 | `icon` | `IconName` | — | Overrides the variant icon |
 | `duration` | `number` | `4000` | Auto-dismiss delay in ms; `0` disables |
+| `action` | `ToastAction` (`{ label: string; onClick: () => void }`) | — | One text button under the message. It does not dismiss the toast; close it from `onClick` |
+| `pauseOnInteraction` | `boolean` | `true` | Pauses the auto-dismiss timer while the pointer is over the toast or focus is inside it; it resumes with the time left |
 | `...divProps` | | | Remaining props spread onto the root `<div>` |
 
 ### Usage
@@ -192,12 +194,24 @@ import { Toast } from '@tinkermonkey/heimdall-ui'
 </div>
 ```
 
+```tsx
+// An action: undo, then close
+<Toast
+  isOpen={deleted}
+  onClose={() => setDeleted(false)}
+  title="Deleted cls_organism"
+  subtitle="47 individuals were unlinked."
+  action={{ label: 'Undo', onClick: () => { restore(); setDeleted(false) } }}
+/>
+```
+
 ### Gotchas
 
 - Position it yourself: the root is `position: relative` with `max-width: 400px`. Pass `style` for one toast, or wrap several in a fixed flex column.
 - Variant icons: success `check`, error `x`, warning `alert`, info `info`. Colors: emerald, rose, amber, cyan.
 - `error` and `warning` render `role="alert"` with `aria-live="assertive"`; the others `role="status"` with `aria-live="polite"`.
-- The auto-dismiss timer restarts whenever `onClose` changes identity. An inline arrow in a parent that re-renders often keeps postponing the dismissal; pass a stable callback (`useCallback`).
+- The timer reads the latest `onClose`, so an inline arrow does not restart it. It restarts when `isOpen` or `duration` changes.
+- Hover or focus pauses the timer (`pauseOnInteraction`); moving the pointer out, or focus out of the toast, resumes it with the time that was left, not a full `duration`. Pass `pauseOnInteraction={false}` for the old behaviour. A pointer click on the action also leaves focus inside the toast, so it stays paused until focus moves; a toast with an action is best given a longer `duration` or `duration={0}` with the caller closing it, since a keyboard user may not reach the action in 4 seconds.
 - `duration={0}` keeps the toast open until the dismiss button is clicked. The dismiss button always renders.
 - There is no queue. Manage which toasts are open in your own state.
 
@@ -278,6 +292,7 @@ import { Popover } from '@tinkermonkey/heimdall-ui'
 | ---- | ---- | ------- | ----------- |
 | `children` | `ReactNode` | required | `Popover.Trigger` and `Popover.Panel` |
 | `placement` | `PopoverPlacement` (`'top' \| 'bottom' \| 'left' \| 'right'`) | `'bottom'` | Preferred side; flips at viewport edge |
+| `align` | `PopoverAlign` (`'start' \| 'center' \| 'end'`) | `'center'` | Which trigger edge the panel lines up with: `start` = left edge (top for `left`/`right`), `end` = right edge (bottom). A start or end panel that would leave the viewport swaps to the other edge |
 | `offset` | `number` | `8` | Gap between trigger and panel in px |
 | `open` | `boolean` | — | Controlled open state; requires `onOpenChange` |
 | `onOpenChange` | `(open: boolean) => void` | — | Open-state change handler; required with `open` |
@@ -297,6 +312,16 @@ import { Popover } from '@tinkermonkey/heimdall-ui'
       <code>cls_organism</code> · 47 individuals
     </div>
   </Popover.Panel>
+</Popover>
+```
+
+```tsx
+// A trigger at the right end of a column: the panel opens leftward from it, inside the column
+<Popover placement="bottom" align="end">
+  <Popover.Trigger>
+    <Button variant="secondary" size="sm">Change</Button>
+  </Popover.Trigger>
+  <Popover.Panel aria-label="Pick a base">…</Popover.Panel>
 </Popover>
 ```
 
@@ -349,7 +374,7 @@ The floating `role="dialog"` panel. Renders nothing while closed.
 - Closes on Escape (focus returns to the trigger) and on any mousedown outside the wrapper unless `disableOutsideClick`. Escape is stopped at the wrapper, so a Popover inside a Modal closes without closing the Modal.
 - Tab wraps inside the open panel. Focus moves into the panel only with `autoFocus`.
 - The panel has no padding; add your own. It uses shell colors (dark) in both canvas modes, `min-width: 200px`, `max-width: 360px`, `z-index: 1000`.
-- The panel is `position: absolute` in an inline-flex wrapper, so `overflow: hidden`/`auto` ancestors (Panel, Modal) clip it. Edge handling only flips to the opposite side.
+- The panel is `position: absolute` in an inline-flex wrapper, so `overflow: hidden`/`auto` ancestors (Panel, Modal) clip it. Edge handling only flips to the opposite side (and, for `align` start or end, to the other edge). A centred panel (the default) is not moved to stay inside the viewport.
 - Remounts panel content on every open; keep form state outside the panel if it must persist.
 
 ---
@@ -371,14 +396,20 @@ import { CommandPalette } from '@tinkermonkey/heimdall-ui'
 | `commands` | `Command[]` | `[]` | Available commands |
 | `placeholder` | `string` | `'Search commands…'` | Input placeholder and aria-label |
 | `emptyMessage` | `string` | `'No commands found'` | Shown when nothing matches |
+| `query` | `string` | — | Controls the search text. The palette stores nothing then: it calls `onQueryChange` and shows what you pass back |
+| `defaultQuery` | `string` | `''` | Starting text when uncontrolled: taken each time the palette opens, and again on close and after a selection |
+| `onQueryChange` | `(query: string) => void` | — | Called on every change of the input |
+| `filter` | `false \| (command: Command, query: string) => boolean` | built-in substring match | `false` lists `commands` as given (the app filters, e.g. on a server); a function decides per command |
+| `...divProps` | | | `className`, `data-testid`, `aria-*` and other attributes go on the `role="dialog"` element (`data-testid="command-palette"` by default; an `aria-label` replaces its `aria-labelledby` title). The ref stays on the backdrop |
 
 ### Data types
 
 ```ts
 interface Command {
   id: string          // unique; used in element ids
-  label: string
-  description?: string
+  label: ReactNode    // a node can draw a highlighted match
+  description?: ReactNode
+  searchText?: string // matched by the built-in filter; needed when label is a node
   icon?: IconName
   group?: string      // section header; groups render in first-appearance order
   onSelect: () => void
@@ -426,11 +457,14 @@ useEffect(() => {
 
 - No built-in shortcut: bind ⌘K / Ctrl+K yourself (as above).
 - Selecting a command (click or Enter) calls `onSelect()` and then `onClose()`; do not close it again in `onSelect`.
-- Search is a case-insensitive substring match on `label` and `description` only, not `group`.
-- ArrowUp/ArrowDown wrap around; typing resets the selection to the first match. The search and selection reset when the palette closes.
+- The built-in search is a case-insensitive substring match on a string `label`, a string `description` and `searchText`, not `group`. A node `label` or `description` is not read: give `searchText`, or filter yourself with `filter`.
+- `defaultCommandFilter(command, query)` is the built-in match, exported to wrap in your own `filter` (for example, to match `group` too).
+- Open it with a query and read each keystroke without the DOM: `query` + `onQueryChange`. Set `query` before `isOpen` goes true; clear it yourself on close or after a selection (a controlled query is never reset by the palette). For results from elsewhere (a server), pass `filter={false}` and the matching `commands`.
+- Test ids: `command-palette` (dialog), `command-palette-input`, `command-palette-item-<id>`, `command-palette-empty`.
+- ArrowUp/ArrowDown wrap around; a new query (typed or set by you) puts the selection on the first match, and it stays on a row when the list shrinks. An uncontrolled search and the selection reset when the palette closes.
 - Commands are grouped by first appearance of each `group`; ungrouped commands form a header-less section in their position. Keyboard order follows the `commands` array, so keep each group's commands contiguous.
 - `id` must be unique; it builds the option element ids used by `aria-activedescendant`.
-- Focus moves to the input on open; Tab is trapped and body scroll is locked. No `className`/`style` passthrough.
+- Focus moves to the input on open; Tab is trapped and body scroll is locked.
 
 ---
 
@@ -524,7 +558,10 @@ import { Drawer } from '@tinkermonkey/heimdall-ui'
 | `isOpen` | `boolean` | required | Shows the drawer when true |
 | `onClose` | `() => void` | required | Escape, backdrop click, or close button |
 | `children` | `ReactNode` | required | Drawer body |
-| `title` | `string` | — | Header title; close button renders regardless |
+| `title` | `ReactNode` | — | Header title and the dialog's accessible name (`aria-labelledby`). A string or inline content (a name, a chip, an editable title) inside the `<h2>` |
+| `headerAction` | `ReactNode` | — | Actions in the header, before the close button |
+| `footer` | `ReactNode` | — | Pinned below the scrolling body (a button row, an autosave status) |
+| `hideClose` | `boolean` | `false` | Leave out the close button, for a drawer whose actions carry their own. Escape and a backdrop click still close it |
 | `position` | `'left' \| 'right'` | `'right'` | Edge it slides in from |
 | `width` | `string` | `'320px'` | Any CSS length |
 | `keepMounted` | `boolean` | `false` | Hide instead of unmount when closed |
@@ -554,10 +591,35 @@ import { Drawer } from '@tinkermonkey/heimdall-ui'
 </Drawer>
 ```
 
+```tsx
+<Drawer
+  isOpen={open}
+  onClose={() => setOpen(false)}
+  title={<>Edit <Chip form="id-tag">cls_organism</Chip></>}
+  headerAction={
+    <>
+      <Button variant="ghost" size="sm">Revert</Button>
+      <Button variant="danger" size="sm">Delete</Button>
+    </>
+  }
+  footer={
+    <>
+      <span className="autosave">Saved 2m ago</span>
+      <Button size="sm" onClick={save}>Save</Button>
+    </>
+  }
+>
+  …
+</Drawer>
+```
+
 ### Gotchas
 
-- Modal behavior: backdrop, Tab trapped inside, body scroll locked, focus moved to the first focusable element (the close button) on open. Use `DetailDrawer` for a non-modal panel.
-- The close button always renders; without `title` the header shrinks to a right-aligned close button.
+- Modal behavior: backdrop, Tab trapped inside, body scroll locked, focus moved to the first focusable element on open (the first control in `headerAction` if there is one, else the close button). Use `DetailDrawer` for a non-modal panel.
+- The close button renders unless `hideClose` is set; without `title` the header shrinks to a right-aligned row of `headerAction` and the close button. With `hideClose`, no title and no `headerAction`, there is no header at all.
+- A `title` node sits inside an `<h2>`, so give it inline content only (`span`, chip, `input`), not headings or blocks.
+- `hideClose` with no `headerAction` leaves nothing focusable in the header; put a focusable control in the body or footer, or the focus trap has nothing to land on (Escape and the backdrop still close it).
+- `footer` is a flex row with an 8px gap; put `flex: 1` on an element in it to push the buttons right.
 - Without `keepMounted` the drawer unmounts on close and children lose state. With `keepMounted` it stays in the DOM under a `display: none` backdrop, so inputs and scroll position survive.
 - `style` replaces the inline `width` style; set width through `width`, not `style.width`.
 - `width` is not responsive; use `min(…, 100vw)` on narrow screens.
