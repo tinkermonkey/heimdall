@@ -32,6 +32,7 @@ import { busBranches, busBandHeads } from "../utils/orthogonalBus";
 import {
   forceLayout,
   clusteredForceLayout,
+  finitePositions,
 } from "../utils/graphLayout";
 import { organicLayout } from "../utils/organicLayout";
 import { orthogonalLayout, type OrthogonalLayout, type OrthogonalLayoutEdge } from "../utils/orthogonalLayout";
@@ -43,6 +44,7 @@ import {
   galaxyEffectiveWeights,
   galaxyBodyRadii,
   galaxySystemCircles,
+  GalaxyLayoutSession,
   GALAXY_UNWEIGHTED_MIN_RADIUS,
   type GalaxyLayoutNode,
 } from "../utils/galaxyLayout";
@@ -1773,6 +1775,10 @@ export const GraphCanvas = React.forwardRef<HTMLDivElement, GraphCanvasProps>(
     // live-simulation button. Internal/uncontrolled, like locked/isFullscreen.
     const [liveSimulation, setLiveSimulation] = useState(false);
     const liveActive = liveSimulation && layout === "galaxy";
+    // This canvas's galaxy layout cache and settling flag (#571). One per canvas, shared by its
+    // static galaxyLayout calls and its live simulation, never with another canvas.
+    const galaxySessionRef = useRef<GalaxyLayoutSession | null>(null);
+    if (galaxySessionRef.current === null) galaxySessionRef.current = new GalaxyLayoutSession();
     // Read-only guard for the engine-layout effect below (not a dependency of it — see there for
     // why) so the static one-shot galaxy computation knows to skip while the live hook owns
     // computedPositions instead, without toggling liveSimulation itself re-triggering that effect.
@@ -2605,6 +2611,7 @@ export const GraphCanvas = React.forwardRef<HTMLDivElement, GraphCanvasProps>(
                 nodeMargin,
                 aspectRatio: galaxyAspectRatioRef.current,
               },
+              galaxySessionRef.current!,
             );
             // galaxyLayout has no "cluster" concept of its own to return boundaries from (unlike
             // clusteredForceLayout), so build one here from `forest`. One boundary per root would be
@@ -2618,6 +2625,11 @@ export const GraphCanvas = React.forwardRef<HTMLDivElement, GraphCanvasProps>(
             const radiusOf = galaxyBoundaryRadiusOf;
             boundaries = galaxySystemCircles(positions, leafToGroup, radiusOf);
           }
+          // An engine can fail to settle a node (a hub of very high degree once left every node NaN),
+          // and a position that isn't finite reaches the viewport fit and every transform: a node
+          // without one is drawn where it started. (Boundaries and routes above come from the engines'
+          // own output; the force engines no longer emit a non-finite position.)
+          positions = finitePositions(positions, layoutNodes);
         } catch (error) {
           setLayoutComputing(false);
           setLayoutError(error);
@@ -2759,6 +2771,7 @@ export const GraphCanvas = React.forwardRef<HTMLDivElement, GraphCanvasProps>(
       onTick: handleLiveTick,
       initialPositions: computedPositions,
       onRunningChange: setSimulationRunning,
+      session: galaxySessionRef.current!,
     });
 
     const layoutState: GraphLayoutState = layoutComputing
@@ -3279,10 +3292,12 @@ export const GraphCanvas = React.forwardRef<HTMLDivElement, GraphCanvasProps>(
         target: e.targetId,
         structural: safeIsStructuralEdge(isStructuralEdge, e),
       }));
-      const positions = galaxyLayout(layoutNodes, layoutEdges, {
-        nodeMargin,
-        aspectRatio: galaxyAspectRatio,
-      });
+      const positions = galaxyLayout(
+        layoutNodes,
+        layoutEdges,
+        { nodeMargin, aspectRatio: galaxyAspectRatio },
+        galaxySessionRef.current!,
+      );
       setComputedPositions(positions);
 
       // Boundary circles must track the reshaped positions too — same computation the static

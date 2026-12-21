@@ -1,11 +1,8 @@
 import { test, expect } from '@playwright/test'
 import { forceLayout, type LayoutNode, type LayoutEdge } from '../src/utils/graphLayout'
 
-// Every pixel of true overlap is measured against a tiny tolerance rather than requiring exactly
-// zero: graphLayout.ts documents (see FINAL_CLEANUP_MAX_PASSES) that in rare, extreme cases a
-// sub-pixel-to-few-pixel sliver of overlap can survive even a generous cleanup budget — this
-// tolerance is deliberately smaller than anything a real layout should visibly show.
-const OVERLAP_TOLERANCE = 3
+// No tolerance: forceLayout ends with no pair of boxes overlapping (clearOverlaps).
+const OVERLAP_TOLERANCE = 0
 
 function maxOverlap(nodes: readonly LayoutNode[], positions: Map<string, { x: number; y: number }>): number {
   let worst = 0

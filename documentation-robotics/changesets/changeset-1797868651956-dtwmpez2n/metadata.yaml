@@ -1,0 +1,10 @@
+id: changeset-1797868651956-dtwmpez2n
+name: close model gaps found reviewing PR 681
+description: "Narrow the traversal requirement to the engines the PR fixed and say what changed in galaxy (PR #681, #569)."
+created: 2026-12-21T15:57:31.985Z
+modified: 2026-12-21T15:57:52.335Z
+status: committed
+baseSnapshot: v2:sha256:994855aec8a59ef37776ca7d6cb75c484a83306b20d83bb442cff5f7209d57ea
+origin:
+  kind: plan
+purpose: plan

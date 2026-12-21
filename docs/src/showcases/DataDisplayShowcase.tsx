@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { StatTile, StatGrid, Table, Chip, KVGrid, type Column, type KVGridRow } from '@tinkermonkey/heimdall-ui'
+import { StatTile, StatGrid, Table, Chip, KVGrid, EmptyState, Button, Panel, type Column, type KVGridRow } from '@tinkermonkey/heimdall-ui'
 import { PageHeader, ShowcaseSection, DemoGrid, PropsTable, PropRow } from '../components/ShowcaseSection'
 
 export function StatTileShowcase() {
@@ -176,6 +176,15 @@ export function TableShowcase() {
           {lastClicked ? `Last clicked: ${lastClicked}` : 'Click a row'}
         </div>
       </ShowcaseSection>
+      <ShowcaseSection label="With row links (rowHref)" description="rowHref makes each row a real link: an anchor in the first cell that covers the row, so cmd/ctrl-click opens a new tab. onRowClick is still called for a plain click.">
+        <Table
+          columns={columns}
+          data={HOSTS}
+          rowKey="id"
+          rowHref={(row) => `#host-${row.id}`}
+          onRowClick={(row) => setLastClicked(row.name)}
+        />
+      </ShowcaseSection>
       <ShowcaseSection label="Empty state">
         <Table
           columns={columns}
@@ -192,7 +201,8 @@ export function TableShowcase() {
           <PropRow name="selectable" type="boolean" def="false" description="Show checkbox column for row selection" />
           <PropRow name="selectedRows" type="(string | number)[]" description="Controlled selection state" />
           <PropRow name="onSelectRows" type="(keys) => void" description="Selection change handler" />
-          <PropRow name="onRowClick" type="(row, key) => void" description="Row click handler — makes rows keyboard-focusable and shows pointer cursor" />
+          <PropRow name="onRowClick" type="(row, key, event?) => void" description="Row click handler — makes rows keyboard-focusable and shows pointer cursor. For a row with rowHref, plain clicks only, with the event; call event.preventDefault() to route client-side." />
+          <PropRow name="rowHref" type="(row, index) => string | undefined" description="Makes a row a link: an anchor in its first cell covers the row and is its tab stop, in place of the row's own. Return undefined for a row with no link. The anchor wraps the first cell's content and names the link: keep that cell to text, with no links or buttons in it." />
           <PropRow name="onSort" type="(key, dir) => void" description="Sort change handler" />
           <PropRow name="emptyState" type="ReactNode" description="Content shown when data is empty" />
           <PropRow name="className" type="string" description="Additional CSS class on the table element" />
@@ -247,6 +257,49 @@ export function KVGridShowcase() {
         <PropsTable>
           <PropRow name="rows" type="KVGridRow[]" description="Array of {key, value} pairs. Keys are rendered monospace uppercase; values preserve input formatting." />
           <PropRow name="keyWidth" type="number | string" def="130" description="Width of the key column. Accepts a pixel number or any CSS length string (e.g. '25%')." />
+        </PropsTable>
+      </ShowcaseSection>
+    </div>
+  )
+}
+
+export function EmptyStateShowcase() {
+  return (
+    <div>
+      <PageHeader name="EmptyState" description="The empty slot of a list, table, panel or page: an optional icon, a title, a line of text and one action, centred in the box that holds it. role=status." />
+      <ShowcaseSection label="Page" description="Full size, in a box with a height.">
+        <div style={{ height: 280, border: '1px solid rgb(var(--canvas-border))', borderRadius: 8 }}>
+          <EmptyState
+            icon="pipeline"
+            title="No pipelines yet."
+            description="A pipeline runs its steps in order on every push."
+            action={<Button size="sm" onClick={() => undefined}>New pipeline</Button>}
+          />
+        </div>
+      </ShowcaseSection>
+      <ShowcaseSection label="Panel" description="compact fits a panel.">
+        <div style={{ maxWidth: 420 }}>
+          <Panel title="Recent runs">
+            <EmptyState compact icon="clock" title="No runs in the last 7 days." description="Runs appear here once a pipeline has run." />
+          </Panel>
+        </div>
+      </ShowcaseSection>
+      <ShowcaseSection label="Table" description="In Table's emptyState slot.">
+        <Table
+          columns={[{ key: 'name', label: 'Name' }, { key: 'kind', label: 'Kind' }]}
+          data={[] as { name: string; kind: string }[]}
+          rowKey="name"
+          emptyState={<EmptyState compact title="No individuals match these filters." action={<a href="#clear">Clear filters</a>} />}
+        />
+      </ShowcaseSection>
+      <ShowcaseSection label="Props">
+        <PropsTable>
+          <PropRow name="icon" type="IconName | ReactElement" description="An icon name, or an element, above the title." />
+          <PropRow name="title" type="ReactNode" description="What is empty, in a few words." />
+          <PropRow name="description" type="ReactNode" description="One line on why, or what to do next." />
+          <PropRow name="action" type="ReactNode" description="A Button, or an anchor with an href." />
+          <PropRow name="compact" type="boolean" def="false" description="Smaller padding and type, for a table cell or a panel." />
+          <PropRow name="role" type="string" def="'status'" description="Passed to the root div." />
         </PropsTable>
       </ShowcaseSection>
     </div>

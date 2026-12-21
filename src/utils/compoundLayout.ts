@@ -4,7 +4,8 @@ import type { Point } from './graph'
  * Compound layout: a graph whose nodes contain other nodes (`parentId`), laid out as nested
  * rectangles. Used by GraphCanvas `layout="compound"`.
  *
- * Placement is recursive and bottom-up. A group's children are arranged as layers (longest-path
+ * Placement is bottom-up, deepest group first (no call-stack recursion, so nesting and chains of any
+ * depth lay out). A group's children are arranged as layers (longest-path
  * layering of the edges between them, back edges ignored, rows ordered by barycenter sweeps); an
  * edge between nodes in different subtrees is lifted to the two children of their lowest common
  * ancestor that contain them, so it shapes the layer order where the subtrees meet. The group is
@@ -160,12 +161,15 @@ export function compoundLayout(
 
   // ── Placement ────────────────────────────────────────────────────────────────
   const placed = new Map<string, Placed>()
+  /** What `place` returned for each open group (the top level is `undefined`), before the group
+   *  grew to its own label. Groups are placed deepest first, so a group's children are done. */
+  const placedRaw = new Map<string | undefined, Placed>()
   const place = (groupId: string | undefined): Placed => {
     const items = (kids.get(groupId) ?? []).slice()
     const sizes = new Map<string, { w: number; h: number }>()
     for (const id of items) {
       if (isOpenGroup(id)) {
-        const p = place(id)
+        const p = placedRaw.get(id)!
         const n = byId.get(id)!
         const grown = { w: Math.max(p.w, n.width), h: Math.max(p.h, n.height) }
         // A group grown past its content (a wide label) keeps the content centred.
@@ -205,12 +209,12 @@ export function compoundLayout(
     const mainOf = (id: string) => (flowDown ? sizes.get(id)!.h : sizes.get(id)!.w)
     const crossOf = (id: string) => (flowDown ? sizes.get(id)!.w : sizes.get(id)!.h)
     const layerCross = layers.map((l) => l.reduce((s, i) => s + crossOf(items[i]), 0) + opt.nodeGap * Math.max(0, l.length - 1))
-    const maxCross = Math.max(0, ...layerCross)
+    const maxCross = layerCross.reduce((m, c) => Math.max(m, c), 0)
     const offsets = new Map<string, { x: number; y: number }>()
     let main = 0
     layers.forEach((layer, li) => {
       let cross = (maxCross - layerCross[li]) / 2
-      const thick = Math.max(...layer.map((i) => mainOf(items[i])))
+      const thick = layer.reduce((m, i) => Math.max(m, mainOf(items[i])), -Infinity)
       for (const i of layer) {
         const id = items[i]
         // Centre each item in its layer's thickness.
@@ -229,31 +233,51 @@ export function compoundLayout(
     for (const [id, o] of offsets) children.set(id, { x: o.x + opt.padding, y: o.y + opt.padding + opt.headerHeight })
     return { w: cw + 2 * opt.padding, h: ch + 2 * opt.padding + opt.headerHeight, children }
   }
-  const root = place(undefined)
+  // Not recursive: nesting can go any depth, and a chain of a few thousand groups overflowed the
+  // call stack (#569). Every group is listed after the group that holds it; placing the list
+  // backwards puts each group's children first.
+  const groupOrder: Array<string | undefined> = []
+  const open: Array<string | undefined> = [undefined]
+  while (open.length > 0) {
+    const groupId = open.pop()
+    groupOrder.push(groupId)
+    for (const id of kids.get(groupId) ?? []) if (isOpenGroup(id)) open.push(id)
+  }
+  for (let i = groupOrder.length - 1; i >= 0; i--) placedRaw.set(groupOrder[i], place(groupOrder[i]))
+  const root = placedRaw.get(undefined)!
 
   const positions = new Map<string, { x: number; y: number }>()
   const groups = new Map<string, CompoundGroupRect>()
   const leafBoxes = new Map<string, Box>()
   const groupBoxes = new Map<string, Box>()
-  const settle = (p: Placed, ox: number, oy: number, depth: number): void => {
-    for (const [id, off] of p.children ?? []) {
-      const x = ox + off.x
-      const y = oy + off.y
-      if (isOpenGroup(id)) {
-        const child = placed.get(id)!
-        groups.set(id, { id, x: x + child.w / 2, y: y + child.h / 2, width: child.w, height: child.h, depth })
-        groupBoxes.set(id, { l: x, t: y, r: x + child.w, b: y + child.h })
-        settle(child, x, y, depth + 1)
-      } else {
-        const n = byId.get(id)!
-        const w = Math.max(1, n.width)
-        const h = Math.max(1, n.height)
-        positions.set(id, { x: x + w / 2, y: y + h / 2 })
-        leafBoxes.set(id, { l: x, t: y, r: x + w, b: y + h })
-      }
+  // Depth first in child order, on an explicit stack of the groups being walked (not recursion, as
+  // above): a group is recorded before its children, and its children before its next sibling.
+  const walking: Array<{ entries: Iterator<[string, { x: number; y: number }]>; ox: number; oy: number; depth: number }> = [
+    { entries: (root.children ?? new Map()).entries(), ox: 0, oy: 0, depth: 0 },
+  ]
+  while (walking.length > 0) {
+    const frame = walking[walking.length - 1]
+    const step = frame.entries.next()
+    if (step.done) {
+      walking.pop()
+      continue
+    }
+    const [id, off] = step.value
+    const x = frame.ox + off.x
+    const y = frame.oy + off.y
+    if (isOpenGroup(id)) {
+      const child = placed.get(id)!
+      groups.set(id, { id, x: x + child.w / 2, y: y + child.h / 2, width: child.w, height: child.h, depth: frame.depth })
+      groupBoxes.set(id, { l: x, t: y, r: x + child.w, b: y + child.h })
+      walking.push({ entries: (child.children ?? new Map()).entries(), ox: x, oy: y, depth: frame.depth + 1 })
+    } else {
+      const n = byId.get(id)!
+      const w = Math.max(1, n.width)
+      const h = Math.max(1, n.height)
+      positions.set(id, { x: x + w / 2, y: y + h / 2 })
+      leafBoxes.set(id, { l: x, t: y, r: x + w, b: y + h })
     }
   }
-  settle(root, 0, 0, 0)
 
   // ── Routing ──────────────────────────────────────────────────────────────────
   const boxOf = (id: string): Box | undefined => leafBoxes.get(id) ?? groupBoxes.get(id)
@@ -277,14 +301,27 @@ function layerItems(count: number, arcs: ReadonlyArray<readonly [number, number]
   // Longest-path layering; an arc closing a cycle (found by DFS) is ignored.
   const state = new Array<number>(count).fill(0)
   const keep: Array<[number, number]> = []
-  const dfs = (u: number): void => {
-    state[u] = 1
-    for (const v of succ[u]) {
+  // An explicit stack of (node, next successor to read), not recursion: a chain of a few thousand
+  // nodes overflowed the call stack (#569). The arcs kept, and their order, are the recursive DFS's.
+  const nextArc = new Array<number>(count).fill(0)
+  const dfs = (start: number): void => {
+    const stack = [start]
+    state[start] = 1
+    while (stack.length > 0) {
+      const u = stack[stack.length - 1]
+      if (nextArc[u] === succ[u].length) {
+        state[u] = 2
+        stack.pop()
+        continue
+      }
+      const v = succ[u][nextArc[u]++]
       if (state[v] === 1) continue
       keep.push([u, v])
-      if (state[v] === 0) dfs(v)
+      if (state[v] === 0) {
+        state[v] = 1
+        stack.push(v)
+      }
     }
-    state[u] = 2
   }
   for (let i = 0; i < count; i++) if (state[i] === 0) dfs(i)
   const layer = new Array<number>(count).fill(0)
@@ -302,7 +339,8 @@ function layerItems(count: number, arcs: ReadonlyArray<readonly [number, number]
       if (--indeg[v] === 0) queue.push(v)
     }
   }
-  const depth = Math.max(...layer) + 1
+  let depth = 1
+  for (const l of layer) depth = Math.max(depth, l + 1)
   let rows: number[][] = Array.from({ length: depth }, () => [])
   for (let i = 0; i < count; i++) rows[layer[i]].push(i)
 
@@ -384,10 +422,12 @@ function routeEdge(
   unrelatedGroups.forEach(addBox)
   addBox(boxA)
   addBox(boxB)
+  const straight = (): Point[] => clipEnds([pa, pb], leafBoxes.has(a) ? boxA : undefined, leafBoxes.has(b) ? boxB : undefined)
+  // Checked on the sets, before the sorts: on a big graph every edge is straight, and sorting two
+  // lists of the whole graph's lines per edge was most of the layout's time.
+  if (xsSet.size * ysSet.size > MAX_GRID_VERTICES) return straight()
   const xs = [...xsSet].sort((p, q) => p - q)
   const ys = [...ysSet].sort((p, q) => p - q)
-  const straight = (): Point[] => clipEnds([pa, pb], leafBoxes.has(a) ? boxA : undefined, leafBoxes.has(b) ? boxB : undefined)
-  if (xs.length * ys.length > MAX_GRID_VERTICES) return straight()
 
   const nx = xs.length
   const ny = ys.length

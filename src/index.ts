@@ -7,7 +7,16 @@ import './tokens/theme.css'
 
 export { ICONS, Icon, type IconName, type IconProps } from './components/Icon'
 export { Avatar, type AvatarProps, type AvatarSize, type AvatarShape } from './components/Avatar'
-export { Button, type ButtonProps, type Variant as ButtonVariant, type Size as ButtonSize } from './components/Button'
+export {
+  Button,
+  type ButtonProps,
+  type ButtonLinkProps,
+  type ButtonAnyProps,
+  type Variant as ButtonVariant,
+  type Size as ButtonSize,
+} from './components/Button'
+// The click check behind every `href` form: plain click (the callback runs) vs modifier or middle click (the browser opens a tab)
+export { isPlainLinkClick, isModifiedClick } from './utils/linkClick'
 export { Chip, type ChipProps, type ChipVariant, type ChipForm } from './components/Chip'
 export { Badge, StatusBadge, type BadgeProps, type BadgeColor, type StatusBadgeProps } from './components/Badge'
 export { TextInput, type TextInputProps } from './components/TextInput'
@@ -21,6 +30,7 @@ export {
   type SelectSectionTitleProps,
 } from './components/Select'
 export { TriState, type TriStateProps } from './components/TriState'
+export { Checkbox, type CheckboxProps } from './components/Checkbox'
 export { Field, type FieldProps } from './components/Field'
 export { StatTile, type StatTileProps } from './components/StatTile'
 export { StatGrid, type StatGridProps } from './components/StatGrid'
@@ -61,7 +71,7 @@ export {
   type FilterDropdownCheckboxProps,
   type FilterDropdownRadioProps,
 } from './components/FilterDropdown'
-export { Toast, type ToastProps, type ToastVariant } from './components/Toast'
+export { Toast, type ToastProps, type ToastVariant, type ToastAction } from './components/Toast'
 export { Tooltip, type TooltipProps, type TooltipPlacement } from './components/Tooltip'
 export {
   Popover,
@@ -69,8 +79,9 @@ export {
   type PopoverTriggerProps,
   type PopoverPanelProps,
   type PopoverPlacement,
+  type PopoverAlign,
 } from './components/Popover'
-export { CommandPalette, type Command, type CommandPaletteProps } from './components/CommandPalette'
+export { CommandPalette, defaultCommandFilter, type Command, type CommandFilter, type CommandPaletteProps } from './components/CommandPalette'
 export { Panel, type PanelProps } from './components/Panel'
 export { Drawer, type DrawerProps } from './components/Drawer'
 export { SplitPane, type SplitPaneProps } from './components/SplitPane'
@@ -103,6 +114,7 @@ export type { StatusColor } from './components/statusColors'
 export type { DropdownPlacement } from './components/dropdownPlacement'
 export { containsAcrossPortals } from './hooks/useDropdownPortal'
 export { ProgressBar, type ProgressBarColor, type ProgressBarProps } from './components/ProgressBar'
+export { EmptyState, type EmptyStateProps } from './components/EmptyState'
 export { MetricRow, type MetricRowProps } from './components/MetricRow'
 export { PageHeader, type PageHeaderProps } from './components/PageHeader'
 export { FilterBar, type FilterBarProps, type FilterChip } from './components/FilterBar'
@@ -136,7 +148,7 @@ export { ChatDivider, type ChatDividerProps } from './components/ChatDivider'
 export { ChatSuggestions, type ChatSuggestionsProps } from './components/ChatSuggestions'
 export { ChatComposer, type ChatComposerProps, type ContextItem, type Attachment } from './components/ChatComposer'
 export { ChatContainer, type ChatContainerProps, type BotTab } from './components/ChatContainer'
-export { ChatMarkdownContent, type ChatMarkdownContentProps } from './components/ChatMarkdownContent'
+export { ChatMarkdownContent, type ChatMarkdownContentProps, type ChatMarkdownLinkTarget } from './components/ChatMarkdownContent'
 export { EntityPicker, type EntityPickerProps, type EntityPickerResult } from './components/EntityPicker'
 export { KeyValueEditor, type KeyValueEditorProps, type KeyValueRow } from './components/KeyValueEditor'
 export { OrderedList, type OrderedListProps, type OrderedItem } from './components/OrderedList'
@@ -346,7 +358,7 @@ export {
   type ClusteredLayoutOptions,
   type ClusteredLayoutResult,
 } from './utils/graphLayout'
-export { galaxyLayout, type GalaxyLayoutNode, type GalaxyLayoutEdge, type GalaxyLayoutOptions } from './utils/galaxyLayout'
+export { galaxyLayout, GalaxyLayoutSession, type GalaxyLayoutNode, type GalaxyLayoutEdge, type GalaxyLayoutOptions } from './utils/galaxyLayout'
 export { organicLayout, type OrganicLayoutOptions, type OrganicLayoutResult, type OrganicLayoutStats } from './utils/organicLayout'
 export { compoundLayout, type CompoundNode, type CompoundEdge, type CompoundLayoutOptions, type CompoundLayoutResult, type CompoundGroupRect } from './utils/compoundLayout'
 export { orthogonalLayout, OrthogonalLayout, type OrthogonalLayoutEdge, type OrthogonalLayoutOptions, type OrthogonalLayoutResult, type OrthogonalLayoutStats } from './utils/orthogonalLayout'
@@ -382,7 +394,7 @@ export {
 } from './utils/graph'
 export { HierarchyRow, type HierarchyRowProps, type HierarchyKind, type HierarchyDomain } from './components/HierarchyRow'
 export { HierarchyTree, type HierarchyTreeProps } from './components/HierarchyTree'
-export { LineageRail, type LineageRailProps, type LineageNode } from './components/LineageRail'
+export { LineageRail, type LineageRailProps, type LineageNode, type LineageNodeAttributes } from './components/LineageRail'
 export { usePanZoom, type UsePanZoomOptions, type UsePanZoomReturn } from './hooks/usePanZoom'
 // Layered graphs: the shared framework behind the layered views (layer stack, lanes, matrix, hive)
 export {
@@ -542,7 +554,14 @@ export {
   type HeatmapDataPoint,
 } from './components/MapCanvas'
 export { MiniCalendar, type MiniCalendarProps } from './components/MiniCalendar'
-export { ResultCard, type ResultCardProps, type ResultCardProvenance } from './components/ResultCard'
+export {
+  ResultCard,
+  type ResultCardProps,
+  type ResultCardProvenance,
+  type ResultCardAction,
+  type ResultCardButtonAction,
+  type ResultCardLinkAction,
+} from './components/ResultCard'
 
 // Observability — OTel trace viewer + adapters
 export { TraceViewer, type TraceViewerProps } from './components/TraceViewer'

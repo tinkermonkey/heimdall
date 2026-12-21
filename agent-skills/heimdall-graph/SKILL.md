@@ -1,6 +1,6 @@
 ---
 name: heimdall-graph
-description: Heimdall component guide for Graph: GraphCanvas (layout modes, popovers, tooltips, custom node and edge renderers), GraphNode, GraphNodeCard, GraphEdge, GraphEdgeShape, GraphToolbar, GraphCollapseControl, GraphInspector, GraphEdgeInspector, DetailDrawer, TopologyNode, HierarchyRow, HierarchyTree, LayeredGraphContext, LayerStack, AdjacencyMatrix, HivePlot, BranchMap, FollowControl, PredicateLabelControl, PlaneLayoutControl, LinkCategoryFilter, LayerList, LayerPairList, BridgeNodeList, ReachInspector, LayeredGraphExplorer, ViewSwitcher, CameraControls, OrthogonalLayout (the class behind orthogonalLayout(), for subclassing, and GraphCanvas layoutEngine), pageRouteReveal (the page-route revealEdges rule), plus useGraphCanvas, usePanZoom, useLayeredGraph, the headless layout engines, the edge geometry utilities and the layered graph framework
+description: Heimdall component guide for Graph: GraphCanvas (layout modes, popovers, tooltips, custom node and edge renderers), GraphNode, GraphNodeCard, GraphEdge, GraphEdgeShape, GraphToolbar, GraphCollapseControl, GraphInspector, GraphEdgeInspector, DetailDrawer, TopologyNode, HierarchyRow, HierarchyTree, LayeredGraphContext, LayerStack, AdjacencyMatrix, HivePlot, BranchMap, FollowControl, PredicateLabelControl, PlaneLayoutControl, LinkCategoryFilter, LayerList, LayerPairList, BridgeNodeList, ReachInspector, LayeredGraphExplorer, ViewSwitcher, CameraControls, OrthogonalLayout (the class behind orthogonalLayout(), for subclassing, and GraphCanvas layoutEngine), GalaxyLayoutSession (the layout state of one galaxy canvas), pageRouteReveal (the page-route revealEdges rule), plus useGraphCanvas, usePanZoom, useLayeredGraph, the headless layout engines, the edge geometry utilities and the layered graph framework
 ---
 
 Import all components from `@tinkermonkey/heimdall-ui`. Import the CSS once at your app entry point:
@@ -1429,7 +1429,7 @@ import {
 } from '@tinkermonkey/heimdall-ui'
 ```
 
-Nodes are `LayoutNode`: `{ id, x, y, width, height, pinned? }`. `width`/`height` are the rendered box size. Pass `x: NaN, y: NaN` for a node with no position yet (except `forceLayout`, below). `organicLayout`, `orthogonalLayout`, `galaxyLayout`, `forceLayout` and `clusteredForceLayout` hold a node with `pinned: true` and finite `x`/`y`; `radialTreeLayout` ignores input positions.
+Nodes are `LayoutNode`: `{ id, x, y, width, height, pinned? }`. `width`/`height` are the rendered box size. Pass `x: NaN, y: NaN` for a node with no position yet (`forceLayout` seeds one on a circle). `organicLayout`, `orthogonalLayout`, `galaxyLayout`, `forceLayout` and `clusteredForceLayout` hold a node with `pinned: true` and finite `x`/`y`; `radialTreeLayout` ignores input positions.
 
 | Function | Signature | Returns |
 | -------- | --------- | ------- |
@@ -1437,7 +1437,7 @@ Nodes are `LayoutNode`: `{ id, x, y, width, height, pinned? }`. `width`/`height`
 | `orthogonalLayout` | `(nodes, edges: { source, target, structural?, navigationRoute? }[], options?: OrthogonalLayoutOptions)` | `{ positions, routes, groups, grid, cell, origin, stats }` |
 | `compoundLayout` | `(nodes: { id, parentId?, width, height }[], edges: { source, target }[], options?: CompoundLayoutOptions)` | `{ positions, groups, routes }` |
 | `radialTreeLayout` | `(nodes, edges: HierarchyEdge[], dims, forest: StructuralForest, options?: RadialTreeLayoutOptions)` | `{ positions, trunkBoundaries, ringGeometry }` |
-| `galaxyLayout` | `(nodes: GalaxyLayoutNode[], edges: GalaxyLayoutEdge[], options?: GalaxyLayoutOptions)` | `Map<id, { x, y }>` |
+| `galaxyLayout` | `(nodes: GalaxyLayoutNode[], edges: GalaxyLayoutEdge[], options?: GalaxyLayoutOptions, session?: GalaxyLayoutSession)` | `Map<id, { x, y }>` |
 | `forceLayout` | `(nodes, edges: { source, target }[], options?: ForceLayoutOptions)` | `Map<id, { x, y }>` |
 | `clusteredForceLayout` | `(nodes, edges: { source, target }[], options?: ClusteredLayoutOptions)` | `{ positions, clusterBoundaries }` |
 
@@ -1452,7 +1452,7 @@ Options:
 - **`RadialTreeLayoutOptions`**: `ringSpacing` (80), `nodeSeparationGap` (12), `trunkPadding` (6). Build `forest` with `buildStructuralForest(allNodeIds, edges)` over the full node list, so collapsed nodes keep their slots.
 - **`UxNavLayoutOptions`**: `rowSpacing` (80), `columnSpacing` (60), `viewFanGap` (40), `viewSpacing` (20), `trunkSpacing` (120), `maxRowWidth` (1024). A view with several parent pages appears once per parent, keyed `viewId:parentId`.
 - **`GalaxyLayoutOptions`**: `nodeSpread` (0.6, a multiple of the median body radius, at least 12 px), `nodeMargin` (px; replaces that gap), `startAngle` (π, 9 o'clock), `aspectRatio`, `homeStrength`. `settleCycles`, `separateGroups` and `resolvedAspectScale` are deprecated and ignored.
-- **`ForceLayoutOptions`**: `iterations` (300), `springLength` (160), `springStrength` (0.04), `repulsion` (8000), `damping` (0.85), `centerStrength` (0.005), `collisionStrength` (0.3), `nodeMargin` (each node's width). `forceLayout` starts from the given `x`/`y`, which must be finite: seed unpositioned nodes yourself (GraphCanvas uses a circle). `NaN` propagates to the output.
+- **`ForceLayoutOptions`**: `iterations` (300), `springLength` (160), `springStrength` (0.04), `repulsion` (8000), `damping` (0.85), `centerStrength` (0.005), `collisionStrength` (0.3), `nodeMargin` (each node's width). `forceLayout` starts from the given `x`/`y`; a node without finite ones is seeded on a circle and is free, even if pinned. Springs scale with degree (`springStrength` divided by the lesser degree of an edge's two ends), so a hub of any degree is stable, and no pair of nodes overlaps in the result unless both are pinned. `clusteredForceLayout` lays out a cluster that holds pinned nodes around them, in the drawing's own frame, without rotating it.
 - **`ClusteredLayoutOptions`**: every `ForceLayoutOptions` field, plus `clusterPadding` (number or `(depth) => number`) and `macro` (force options for the cluster-to-cluster pass). Seeds its own positions from a Louvain clustering; `clusterBoundaries` is one `{ x, y, r }` per top-level cluster.
 
 ```ts
@@ -1515,6 +1515,21 @@ const reveal = useMemo(() => pageRouteReveal({ isPageNode: id => pageIds.has(id)
   fitView
 />
 ```
+
+## GalaxyLayoutSession
+
+The reuse state of one galaxy canvas: the pin-free construction, the pinned target with its unfinished overlap separation, and whether the last live tick left separation pending. `galaxyLayout(nodes, edges, options, session)`, `galaxySimulationStep(nodes, edges, prev, options, session)` and `useGalaxySimulation({ session })` read and write it. The layout is the same with any session; only the reuse between calls differs.
+
+```tsx
+const session = new GalaxyLayoutSession()
+const start = galaxyLayout(nodes, edges, {}, session)
+const next = galaxySimulationStep(nodes, edges, start, {}, session)
+session.settling // true while a pinned drag's separation is unfinished
+```
+
+- Give each canvas its own. `GraphCanvas` creates one per instance. Calls that pass none share one default session, so two canvases driven that way evict each other's cache and read each other's `settling`.
+- `session.settling` and `session.lastSeparationWork()` (`{ passes, pairChecks }`) are for the simulation loop, tests and benchmarks; `galaxySimulationSettling(session?)` and `galaxyLastSeparationWork(session?)` read the same values.
+- `useGalaxySimulation` keeps a session of its own when given none.
 
 ## Hierarchy and clustering utilities
 

@@ -103,6 +103,35 @@ body.dark-canvas .table__row:hover {
   box-shadow: var(--focus-ring);
 }
 
+/* Link row (`rowHref`): the anchor sits in the first cell and its ::after covers the row, so a click
+   anywhere on the row follows the link. Links, buttons and inputs in the other cells stay above it. */
+.table__row--linked {
+  position: relative;
+}
+
+a.table__row-link,
+a.table__row-link:hover,
+a.table__row-link:focus-visible {
+  color: inherit;
+  text-decoration: none;
+  outline: none;
+}
+
+.table__row-link::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+}
+
+.table__row-link:focus-visible::after {
+  box-shadow: var(--focus-ring);
+}
+
+.table__row--linked .table__cell :where(a:not(.table__row-link), button, input, select, textarea, label) {
+  position: relative;
+  z-index: 1;
+}
+
 .table__cell--empty {
   text-align: center;
   color: rgb(var(--canvas-fg-3));

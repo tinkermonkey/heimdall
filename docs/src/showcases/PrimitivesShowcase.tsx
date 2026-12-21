@@ -48,7 +48,7 @@ export function IconShowcase() {
 export function ButtonShowcase() {
   return (
     <div>
-      <PageHeader name="Button" description="Primary interactive element. Six variants, two sizes. Accepts any button HTML attributes." />
+      <PageHeader name="Button" description="Primary interactive element. Six variants, two sizes. Accepts any button HTML attributes, or anchor attributes with href (a link that looks the same)." />
       <ShowcaseSection label="Variants">
         <DemoRow>
           <Button variant="primary">Primary</Button>
@@ -89,12 +89,26 @@ export function ButtonShowcase() {
           <Button variant="danger" disabled>Danger</Button>
         </DemoRow>
       </ShowcaseSection>
+      <ShowcaseSection
+        label="Link form (href)"
+        description="With href a Button is an <a> with the same variants, sizes and icon form: it opens in a new tab on cmd/ctrl-click and shows its address. onClick sees every click; to route client-side, call preventDefault after isPlainLinkClick."
+      >
+        <DemoRow>
+          <Button href="#primary" variant="primary">Primary</Button>
+          <Button href="#secondary" variant="secondary">Secondary</Button>
+          <Button href="#ghost" variant="ghost" size="sm">Ghost, small</Button>
+          <Button href="#link" variant="link">Link</Button>
+          <Button href="#icon" variant="ghost" icon aria-label="Add"><Icon name="plus" size={14} /></Button>
+          <Button href="#disabled" variant="secondary" disabled>Disabled link</Button>
+        </DemoRow>
+      </ShowcaseSection>
       <ShowcaseSection label="Props">
         <PropsTable>
+          <PropRow name="href" type="string" description="Renders an <a href> with the same classes; the remaining props are anchor props (target, rel, download, ...). Typed as a union with the button form (ButtonLinkProps). A disabled link is aria-disabled, leaves the tab order and does not navigate. The ref is the anchor." />
           <PropRow name="variant" type="'primary' | 'accent' | 'secondary' | 'ghost' | 'danger' | 'link'" def="'primary'" description="Visual style" />
           <PropRow name="size" type="'sm' | 'md'" def="'md'" description="Height: md=34px sm=28px" />
           <PropRow name="icon" type="boolean" description="Constrains button to a square (equal width/height) for icon-only use" />
-          <PropRow name="disabled" type="boolean" description="Native disabled attribute" />
+          <PropRow name="disabled" type="boolean" description="Native disabled attribute; on a link, aria-disabled with tabIndex -1" />
           <PropRow name="children" type="ReactNode" description="Button label and/or icon" />
           <PropRow name="className" type="string" description="Additional CSS class names" />
         </PropsTable>

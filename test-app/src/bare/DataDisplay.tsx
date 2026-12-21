@@ -5,6 +5,8 @@ import {
   MetricRow,
   KVGrid,
   ProgressBar,
+  EmptyState,
+  Button,
   LineageRail,
   type ProgressBarColor,
   type Column,
@@ -201,6 +203,33 @@ export function BareKVGrid() {
   )
 }
 
+export function BareEmptyState() {
+  return (
+    <BareSection name="EmptyState">
+      <AxisRow label="default" align="stretch">
+        <div style={{ width: 420 }}>
+          <EmptyState title="No individuals match these filters." />
+        </div>
+      </AxisRow>
+      <AxisRow label="full" align="stretch">
+        <div style={{ width: 420 }}>
+          <EmptyState
+            icon="search"
+            title="No individuals match these filters."
+            description="Clear a filter to see more."
+            action={<Button size="sm" variant="secondary">Clear filters</Button>}
+          />
+        </div>
+      </AxisRow>
+      <AxisRow label="compact" align="stretch">
+        <div style={{ width: 420 }}>
+          <EmptyState compact icon="search" title="No results." description="Try a shorter query." />
+        </div>
+      </AxisRow>
+    </BareSection>
+  )
+}
+
 export function BareProgressBar() {
   return (
     <BareSection name="ProgressBar">
@@ -214,6 +243,15 @@ export function BareProgressBar() {
           <Caption key={c} label={c}>
             <div style={{ width: 240 }}>
               <ProgressBar percent={64} color={c} />
+            </div>
+          </Caption>
+        ))}
+      </AxisRow>
+      <AxisRow label="indeterminate" align="stretch">
+        {STATUS_COLORS.map(c => (
+          <Caption key={c} label={c}>
+            <div style={{ width: 240 }}>
+              <ProgressBar indeterminate color={c} label={`${c} working`} />
             </div>
           </Caption>
         ))}
@@ -296,6 +334,7 @@ export function BareDataDisplay() {
       <BareMetricRow />
       <BareKVGrid />
       <BareProgressBar />
+      <BareEmptyState />
       <BareLineageRail />
     </div>
   )

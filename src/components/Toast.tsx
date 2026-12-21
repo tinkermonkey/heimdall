@@ -1,4 +1,4 @@
-import React, { useEffect } from 'react'
+import React, { useCallback, useEffect, useRef, useState } from 'react'
 import './Toast.css'
 import { Icon, IconName } from './Icon'
 
@@ -11,7 +11,20 @@ export interface ToastProps extends React.HTMLAttributes<HTMLDivElement> {
   subtitle?: string
   variant?: ToastVariant
   icon?: IconName
+  /** Milliseconds before `onClose` is called; 0 keeps the toast until it is dismissed. Default 4000. */
   duration?: number
+  /** One text button under the message. `onClick` does not dismiss the toast: the caller closes it. */
+  action?: ToastAction
+  /**
+   * Pauses the auto-dismiss timer while the pointer is over the toast or focus is inside it, and
+   * resumes with the time that was left. On by default.
+   */
+  pauseOnInteraction?: boolean
+}
+
+export interface ToastAction {
+  label: string
+  onClick: () => void
 }
 
 const variantIcons: Record<ToastVariant, IconName> = {
@@ -37,15 +50,76 @@ export const Toast = React.forwardRef<HTMLDivElement, ToastProps>(
     variant = 'info',
     icon,
     duration = 4000,
+    action,
+    pauseOnInteraction = true,
     className = '',
+    onMouseEnter,
+    onMouseLeave,
+    onFocus,
+    onBlur,
     ...props
   }, ref) => {
+    const [hovered, setHovered] = useState(false)
+    const [focused, setFocused] = useState(false)
+    const paused = pauseOnInteraction && (hovered || focused)
+
+    // The latest onClose, so a caller's inline handler does not restart the timer on every render.
+    const onCloseRef = useRef(onClose)
+    onCloseRef.current = onClose
+
+    // Time left on the timer; a pause keeps it, a new open or a new duration starts it over.
+    const remaining = useRef(duration)
     useEffect(() => {
-      if (isOpen && duration) {
-        const timer = setTimeout(onClose, duration)
-        return () => clearTimeout(timer)
+      remaining.current = duration
+    }, [isOpen, duration])
+
+    useEffect(() => {
+      if (!isOpen || !duration || paused) return
+      const startedAt = Date.now()
+      const timer = setTimeout(() => onCloseRef.current(), remaining.current)
+      return () => {
+        clearTimeout(timer)
+        remaining.current = Math.max(0, remaining.current - (Date.now() - startedAt))
       }
-    }, [isOpen, duration, onClose])
+    }, [isOpen, duration, paused])
+
+    // A toast that closes while the pointer or focus was in it is not hovered or focused when it opens again.
+    useEffect(() => {
+      if (!isOpen) {
+        setHovered(false)
+        setFocused(false)
+      }
+    }, [isOpen])
+
+    const handleMouseEnter = useCallback(
+      (event: React.MouseEvent<HTMLDivElement>) => {
+        setHovered(true)
+        onMouseEnter?.(event)
+      },
+      [onMouseEnter]
+    )
+    const handleMouseLeave = useCallback(
+      (event: React.MouseEvent<HTMLDivElement>) => {
+        setHovered(false)
+        onMouseLeave?.(event)
+      },
+      [onMouseLeave]
+    )
+    const handleFocus = useCallback(
+      (event: React.FocusEvent<HTMLDivElement>) => {
+        setFocused(true)
+        onFocus?.(event)
+      },
+      [onFocus]
+    )
+    const handleBlur = useCallback(
+      (event: React.FocusEvent<HTMLDivElement>) => {
+        // Focus moving between the toast's own buttons is still focus inside it.
+        if (!event.currentTarget.contains(event.relatedTarget as Node | null)) setFocused(false)
+        onBlur?.(event)
+      },
+      [onBlur]
+    )
 
     if (!isOpen) return null
 
@@ -60,6 +134,10 @@ export const Toast = React.forwardRef<HTMLDivElement, ToastProps>(
         aria-live={variant === 'error' || variant === 'warning' ? 'assertive' : 'polite'}
         aria-atomic="true"
         {...props}
+        onMouseEnter={handleMouseEnter}
+        onMouseLeave={handleMouseLeave}
+        onFocus={handleFocus}
+        onBlur={handleBlur}
       >
         <div className={`toast__icon toast__icon--${color}`}>
           <Icon name={iconName} size={12} />
@@ -67,6 +145,11 @@ export const Toast = React.forwardRef<HTMLDivElement, ToastProps>(
         <div className="toast__content">
           {title && <div className="toast__title">{title}</div>}
           {subtitle && <div className="toast__subtitle">{subtitle}</div>}
+          {action && (
+            <button type="button" className="toast__action" onClick={action.onClick}>
+              {action.label}
+            </button>
+          )}
         </div>
         <button
           type="button"

@@ -5,15 +5,15 @@ import { IntroductionShowcase } from './showcases/IntroductionShowcase'
 import { ColorsShowcase, TypographyShowcase, SpacingShowcase, RadiusShowcase, UtilitiesShowcase } from './showcases/FoundationShowcase'
 import { IconShowcase, ButtonShowcase, ChipShowcase, BadgeShowcase, VersionPillShowcase, SegmentedControlShowcase } from './showcases/PrimitivesShowcase'
 import { AvatarShowcase } from './showcases/AvatarShowcase'
-import { TextInputShowcase, TextAreaShowcase, NumberInputShowcase, SelectShowcase, TriStateShowcase, FieldShowcase } from './showcases/InputsShowcase'
-import { StatTileShowcase, StatGridShowcase, TableShowcase, KVGridShowcase } from './showcases/DataDisplayShowcase'
+import { TextInputShowcase, TextAreaShowcase, NumberInputShowcase, SelectShowcase, TriStateShowcase, CheckboxShowcase, FieldShowcase } from './showcases/InputsShowcase'
+import { StatTileShowcase, StatGridShowcase, TableShowcase, KVGridShowcase, EmptyStateShowcase } from './showcases/DataDisplayShowcase'
 import { NavItemShowcase, SidebarShowcase, TopbarShowcase, TabBarShowcase } from './showcases/NavigationShowcase'
 import { TitlebarShowcase, AppTitleShowcase, StatusbarShowcase, ShellLayoutShowcase } from './showcases/ShellShowcase'
-import { ModalShowcase, ConfirmDialogShowcase, ToastShowcase, CommandPaletteShowcase } from './showcases/OverlaysShowcase'
+import { ModalShowcase, ConfirmDialogShowcase, ToastShowcase, CommandPaletteShowcase, PopoverShowcase } from './showcases/OverlaysShowcase'
 import { PanelShowcase, DrawerShowcase, SplitPaneShowcase, PaneRailShowcase } from './showcases/LayoutShowcase'
 import { ChartsOverviewShowcase, SparklineShowcase, LineChartShowcase, BarVShowcase, BarHShowcase, StackedBarShowcase, DonutShowcase, HeatmapShowcase, StatusTimelineShowcase, BarChartShowcase, ProgressBarShowcase, MetricRowShowcase, ChartWrapperShowcase } from './showcases/ChartsShowcase'
 import { PageHeaderShowcase, FilterBarShowcase, ActivityTimelineShowcase, AlertStripShowcase, QuickAccessGridShowcase } from './showcases/PagePatternsShowcase'
-import { ChatMessageShowcase, ToolBlockShowcase, ThinkingBlockShowcase, ChatDividerShowcase, ChatSuggestionsShowcase, ChatComposerShowcase, ChatContainerShowcase } from './showcases/ChatShowcase'
+import { ChatMessageShowcase, ToolBlockShowcase, ThinkingBlockShowcase, ChatDividerShowcase, ChatSuggestionsShowcase, ChatComposerShowcase, ChatMarkdownContentShowcase, ChatContainerShowcase } from './showcases/ChatShowcase'
 import { EntityPickerShowcase, KeyValueEditorShowcase, OrderedListShowcase, RelationshipBuilderShowcase, RowMenuShowcase, PipelineCardShowcase, FormCalloutShowcase } from './showcases/FormsComplexShowcase'
 import { GraphNodeShowcase, GraphCanvasShowcase, GraphInspectorShowcase, GraphEdgeInspectorShowcase, TopologyNodeShowcase, GraphEdgeShowcase } from './showcases/GraphShowcase'
 import { GraphLayoutsShowcase } from './showcases/GraphLayoutsShowcase'
@@ -95,6 +95,7 @@ const SHOWCASE_MAP: Record<string, React.ComponentType> = {
   'number-input': NumberInputShowcase,
   select: SelectShowcase,
   'tri-state': TriStateShowcase,
+  checkbox: CheckboxShowcase,
   field: FieldShowcase,
   'filter-dropdown': FilterDropdownShowcase,
   // Data Display
@@ -102,6 +103,7 @@ const SHOWCASE_MAP: Record<string, React.ComponentType> = {
   'stat-grid': StatGridShowcase,
   table: TableShowcase,
   'kv-grid': KVGridShowcase,
+  'empty-state': EmptyStateShowcase,
   'inspector-panel': InspectorPanelShowcase,
   'inspector-panel-test': InspectorPanelTestPage,
   'hierarchy-tree': HierarchyComponentTestPage,
@@ -134,6 +136,7 @@ const SHOWCASE_MAP: Record<string, React.ComponentType> = {
   'confirm-dialog': ConfirmDialogShowcase,
   toast: ToastShowcase,
   'command-palette': CommandPaletteShowcase,
+  popover: PopoverShowcase,
   'workspace-switcher-dialog': WorkspaceSwitcherDialogShowcase,
   overlays: OverlayComponentsTestPage,
   'advanced-overlays': AdvancedOverlayComponentsTestPage,
@@ -178,6 +181,7 @@ const SHOWCASE_MAP: Record<string, React.ComponentType> = {
   'chat-divider': ChatDividerShowcase,
   'chat-suggestions': ChatSuggestionsShowcase,
   'chat-composer': ChatComposerShowcase,
+  'chat-markdown-content': ChatMarkdownContentShowcase,
   'chat-container': ChatContainerShowcase,
   'chat': ChatShowcase,
   // Complex Inputs
@@ -247,6 +251,7 @@ const NAV_SECTIONS: NavSection[] = [
       { id: 'number-input', label: 'NumberInput', icon: 'data' },
       { id: 'select', label: 'Select', icon: 'chevronDown' },
       { id: 'tri-state', label: 'TriState', icon: 'check' },
+      { id: 'checkbox', label: 'Checkbox', icon: 'check' },
       { id: 'field', label: 'Field', icon: 'layout' },
       { id: 'filter-dropdown', label: 'FilterDropdown', icon: 'filter' },
     ],
@@ -258,6 +263,7 @@ const NAV_SECTIONS: NavSection[] = [
       { id: 'stat-grid', label: 'StatGrid', icon: 'table' },
       { id: 'table', label: 'Table', icon: 'table' },
       { id: 'kv-grid', label: 'KVGrid', icon: 'data' },
+      { id: 'empty-state', label: 'EmptyState', icon: 'search' },
       { id: 'inspector-panel', label: 'InspectorPanel', icon: 'info' },
       { id: 'hierarchy-tree', label: 'HierarchyTree', icon: 'schema' },
       { id: 'cards-and-lists', label: 'Cards & Lists', icon: 'layout' },
@@ -295,6 +301,7 @@ const NAV_SECTIONS: NavSection[] = [
       { id: 'confirm-dialog', label: 'ConfirmDialog', icon: 'alert' },
       { id: 'toast', label: 'Toast', icon: 'bell' },
       { id: 'command-palette', label: 'CommandPalette', icon: 'search' },
+      { id: 'popover', label: 'Popover', icon: 'pin' },
       { id: 'workspace-switcher-dialog', label: 'WorkspaceSwitcherDialog', icon: 'layout' },
     ],
   },
@@ -346,6 +353,7 @@ const NAV_SECTIONS: NavSection[] = [
       { id: 'chat-divider', label: 'ChatDivider', icon: 'slash' },
       { id: 'chat-suggestions', label: 'ChatSuggestions', icon: 'star' },
       { id: 'chat-composer', label: 'ChatComposer', icon: 'edit' },
+      { id: 'chat-markdown-content', label: 'ChatMarkdownContent', icon: 'code' },
       { id: 'chat-container', label: 'ChatContainer', icon: 'layout' },
     ],
   },

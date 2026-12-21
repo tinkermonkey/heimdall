@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { Modal, ConfirmDialog, Toast, CommandPalette, Button, Field, TextInput, Select } from '@tinkermonkey/heimdall-ui'
+import { Modal, ConfirmDialog, Toast, CommandPalette, Popover, Button, Field, TextInput, Select, type PopoverAlign } from '@tinkermonkey/heimdall-ui'
 import { PageHeader, ShowcaseSection, DemoRow, PropsTable, PropRow } from '../components/ShowcaseSection'
 
 export function ModalShowcase() {
@@ -99,6 +99,19 @@ export function ModalShowcase() {
             The <code style={{ fontFamily: 'var(--font-mono)', fontSize: 12 }}>hintFooter</code> prop renders a monospace hint strip below the footer — useful for keyboard shortcuts or contextual guidance.
           </p>
         </Modal>
+      </ShowcaseSection>
+      <ShowcaseSection label="Action and pause" description="Hover the toast or tab into it: the timer pauses and resumes with the time left. The action does not close the toast.">
+        <DemoRow>
+          <Button variant="ghost" size="sm" onClick={() => show('action')}>Show with action</Button>
+        </DemoRow>
+        <Toast
+          isOpen={!!toasts.action}
+          onClose={() => hide('action')}
+          title="Deleted cls_organism"
+          subtitle="47 individuals were unlinked."
+          action={{ label: 'Undo', onClick: () => hide('action') }}
+          style={{ position: 'fixed', bottom: 24, right: 24, zIndex: 9999 }}
+        />
       </ShowcaseSection>
       <ShowcaseSection label="Props">
         <PropsTable>
@@ -213,15 +226,40 @@ export function ToastShowcase() {
           <PropRow name="variant" type="'success' | 'error' | 'warning' | 'info'" def="'info'" description="Color and icon" />
           <PropRow name="duration" type="number" def="4000" description="Auto-dismiss delay in ms. Pass 0 to disable." />
           <PropRow name="icon" type="IconName" description="Override the default variant icon" />
+          <PropRow name="action" type="{ label: string; onClick: () => void }" description="One text button under the message. Does not dismiss the toast." />
+          <PropRow name="pauseOnInteraction" type="boolean" def="true" description="Pauses the auto-dismiss timer while hovered or focused; resumes with the time left." />
         </PropsTable>
       </ShowcaseSection>
     </div>
   )
 }
 
+const ENTITIES = ['life.organism', 'life.individual', 'life.population', 'schema.class', 'schema.relation']
+
+// A match with its highlight drawn: a node label, filtered by the app rather than by the palette.
+function highlight(text: string, query: string) {
+  const at = query ? text.toLowerCase().indexOf(query.toLowerCase()) : -1
+  if (at < 0) return text
+  return (
+    <>
+      {text.slice(0, at)}
+      <mark>{text.slice(at, at + query.length)}</mark>
+      {text.slice(at + query.length)}
+    </>
+  )
+}
+
 export function CommandPaletteShowcase() {
   const [open, setOpen] = useState(false)
   const [lastCommand, setLastCommand] = useState<string | null>(null)
+  const [entityOpen, setEntityOpen] = useState(false)
+  const [query, setQuery] = useState('')
+  const entityCommands = ENTITIES.filter((id) => id.includes(query.toLowerCase())).map((id) => ({
+    id,
+    label: highlight(id, query),
+    icon: 'data' as const,
+    onSelect: () => setLastCommand(id),
+  }))
 
   const commands = [
     { id: 'open-graph', label: 'Graph view', description: 'Switch to graph visualization', icon: 'graph' as const, group: 'Navigate', onSelect: () => setLastCommand('Graph view') },
@@ -234,7 +272,7 @@ export function CommandPaletteShowcase() {
 
   return (
     <div>
-      <PageHeader name="CommandPalette" description="⌘K-style command launcher. Fuzzy-filters a list of commands. Keyboard navigable (↑↓ Enter Escape)." />
+      <PageHeader name="CommandPalette" description="⌘K-style command launcher. Filters a list of commands by substring, or lists what the app gives it. Keyboard navigable (↑↓ Enter Escape)." />
       <ShowcaseSection label="Interactive demo">
         <DemoRow>
           <Button onClick={() => setOpen(true)}>
@@ -254,14 +292,99 @@ export function CommandPaletteShowcase() {
           placeholder="Search or run command…"
         />
       </ShowcaseSection>
+      <ShowcaseSection label="Controlled query, app-side filtering and node labels">
+        <DemoRow>
+          <Button
+            onClick={() => {
+              setQuery('life')
+              setEntityOpen(true)
+            }}
+          >
+            Open with the query "life"
+          </Button>
+        </DemoRow>
+        <CommandPalette
+          isOpen={entityOpen}
+          onClose={() => setEntityOpen(false)}
+          commands={entityCommands}
+          query={query}
+          onQueryChange={setQuery}
+          filter={false}
+          placeholder="Search entities…"
+        />
+      </ShowcaseSection>
       <ShowcaseSection label="Props">
         <PropsTable>
           <PropRow name="isOpen" type="boolean" description="Controls visibility" />
           <PropRow name="onClose" type="() => void" description="Called on Escape or backdrop click" />
-          <PropRow name="commands" type="Command[]" description="Array of { id, label, description?, icon?, group?, onSelect }" />
+          <PropRow name="commands" type="Command[]" description="Array of { id, label, description?, searchText?, icon?, group?, onSelect }. label and description can be nodes" />
+          <PropRow name="Command.searchText" type="string" description="Matched by the built-in filter; needed when label is a node" />
+          <PropRow name="query" type="string" description="Controls the search text. The palette calls onQueryChange and shows what you pass back; clear it yourself on close" />
+          <PropRow name="defaultQuery" type="string" def="''" description="Starting text when uncontrolled: taken each time the palette opens, and again on close and after a selection" />
+          <PropRow name="onQueryChange" type="(query: string) => void" description="Called on every change of the input" />
+          <PropRow name="filter" type="false | (command, query) => boolean" description="false lists commands as given (the app filters); a function decides per command; left out, the built-in substring match applies" />
+          <PropRow name="...divProps" type="HTMLAttributes<HTMLDivElement>" description="className, data-testid and aria-* go on the role=dialog element (data-testid='command-palette' by default)" />
           <PropRow name="Command.group" type="string" description="Optional section. Commands sharing a group render under one header, in first-appearance order." />
           <PropRow name="placeholder" type="string" def="'Search commands…'" description="Search input placeholder" />
           <PropRow name="emptyMessage" type="string" def="'No commands found'" description="Message shown when no commands match the search query" />
+        </PropsTable>
+      </ShowcaseSection>
+    </div>
+  )
+}
+
+function AlignDemo({ align, justify }: { align: PopoverAlign; justify: 'flex-start' | 'flex-end' | 'center' }) {
+  return (
+    <div style={{ width: 360, display: 'flex', justifyContent: justify, padding: 8, border: '1px dashed rgb(var(--canvas-border, 229 231 235))', borderRadius: 6 }}>
+      <Popover placement="bottom" align={align}>
+        <Popover.Trigger>
+          <Button variant="secondary" size="sm">align="{align}"</Button>
+        </Popover.Trigger>
+        <Popover.Panel aria-label={`Popover aligned to the ${align}`}>
+          <div style={{ padding: 12 }}>Panel aligned to the {align}</div>
+        </Popover.Panel>
+      </Popover>
+    </div>
+  )
+}
+
+export function PopoverShowcase() {
+  return (
+    <div>
+      <PageHeader name="Popover" description="Click-to-open, non-modal panel anchored to a trigger. A compound component: Popover, Popover.Trigger and Popover.Panel." />
+      <ShowcaseSection label="Placement" description="placement picks the side of the trigger the panel opens on; it flips to the opposite side at the viewport edge.">
+        <DemoRow>
+          {(['top', 'bottom', 'left', 'right'] as const).map(side => (
+            <div key={side} style={{ padding: '56px 120px' }}>
+              <Popover placement={side}>
+                <Popover.Trigger>
+                  <Button variant="secondary" size="sm">{side}</Button>
+                </Popover.Trigger>
+                <Popover.Panel aria-label={`Popover on the ${side}`}>
+                  <div style={{ padding: 12 }}>Opens {side}</div>
+                </Popover.Panel>
+              </Popover>
+            </div>
+          ))}
+        </DemoRow>
+      </ShowcaseSection>
+      <ShowcaseSection label="Alignment" description="align lines the panel's start or end edge up with the trigger's, for a trigger at the edge of a column. The default, center, centres the panel on the trigger. A start or end panel that would leave the viewport swaps to the other edge.">
+        <DemoRow>
+          <AlignDemo align="start" justify="flex-start" />
+          <AlignDemo align="center" justify="center" />
+          <AlignDemo align="end" justify="flex-end" />
+        </DemoRow>
+        <div style={{ height: 80 }} />
+      </ShowcaseSection>
+      <ShowcaseSection label="Props">
+        <PropsTable>
+          <PropRow name="placement" type="'top' | 'bottom' | 'left' | 'right'" def="'bottom'" description="Side of the trigger the panel opens on" />
+          <PropRow name="align" type="'start' | 'center' | 'end'" def="'center'" description="Which trigger edge the panel lines up with: start is the left edge (top for left and right placements), end the right edge (bottom)" />
+          <PropRow name="offset" type="number" def="8" description="Gap between trigger and panel in px" />
+          <PropRow name="open" type="boolean" description="Controlled open state; requires onOpenChange" />
+          <PropRow name="onOpenChange" type="(open: boolean) => void" description="Open-state change handler; required with open" />
+          <PropRow name="disableOutsideClick" type="boolean" def="false" description="Keep open on outside mousedown" />
+          <PropRow name="autoFocus" type="boolean" def="false" description="Focus the first focusable element in the panel on open" />
         </PropsTable>
       </ShowcaseSection>
     </div>

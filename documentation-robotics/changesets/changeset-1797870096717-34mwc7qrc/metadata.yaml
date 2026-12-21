@@ -1,0 +1,22 @@
+id: changeset-1797870096717-34mwc7qrc
+name: slots-alignment-icons-666-667-669-673-677-678
+description: |-
+  Slots, alignment and icons (0.26.0): six small, additive component changes found in apps' own workarounds.
+
+  - `Popover` gets `align` (`start` | `center` | `end`, default `center`) (#666).
+  - `Drawer` gets `title` as a node, `headerAction`, `footer` and `hideClose` (#667).
+  - `ChatComposer` gets `allowAttachments` (default true) and `inputRef` (#669).
+  - `Icon` gets fourteen glyphs apps import from other libraries (#673).
+  - `ChatMarkdownContent` gets `linkTarget` and forwards attributes to its root (#677).
+  - `PageHeader` wraps its actions under the title on a narrow canvas (#678).
+
+  **In scope:** `ux.librarycomponent.popover`, `drawer`, `chat-composer`, `chat-markdown-content`, `page-header`, `icon` (descriptions), and a test coverage target with a test case sketch per Playwright test in `tests/slots-alignment-icons.spec.ts`.
+
+  **Done when:** the six components' descriptions say what they now do; the new spec's tests are in the model and linked to the components they cover.
+created: 2026-12-21T16:21:36.789Z
+modified: 2026-12-21T16:37:57.782Z
+status: committed
+baseSnapshot: v2:sha256:0c1ab80dd9f5de569ba18cc561c276149b9c44edecf862eb15a73776a6cdf422
+origin:
+  kind: plan
+purpose: plan

@@ -442,7 +442,7 @@ application.applicationfunction.cluster-circle-packing:
   type: applicationfunction
   layer_id: application
   name: Cluster Circle Packing
-  description: "packClusters(): wraps d3-hierarchy's pack() to turn a Louvain dendrogram into concrete non-overlapping nested circles sized to each leaf's real bounding box."
+  description: "packClusters(): wraps d3-hierarchy's pack() to turn a Louvain dendrogram into concrete non-overlapping nested circles sized to each leaf's real bounding box. A leaf whose radius is not a finite positive number packs as radius 0, so one bad size cannot make every circle NaN."
   source_reference:
     provenance: extracted
     locations:
@@ -450,8 +450,8 @@ application.applicationfunction.cluster-circle-packing:
         symbol: packClusters
   metadata:
     created_at: 2026-09-18T14:35:01.589Z
-    updated_at: 2026-09-18T14:35:01.589Z
-    version: 1
+    updated_at: 2026-12-21T15:56:15.535Z
+    version: 2
 application.applicationfunction.clustered-force-layout-algorithm:
   id: 34cb4fde-5404-4ffc-bbb6-668b7d78e8af
   path: application.applicationfunction.clustered-force-layout-algorithm
@@ -459,7 +459,7 @@ application.applicationfunction.clustered-force-layout-algorithm:
   type: applicationfunction
   layer_id: application
   name: Clustered Force Layout Algorithm
-  description: "clusteredForceLayout(): opt-in nested-bubble layout — Louvain clustering + circle packing + a macro force pass over cluster pseudo-nodes + a micro force pass over real nodes gravity-biased toward their cluster centroid."
+  description: "clusteredForceLayout(): opt-in nested-bubble layout — Louvain clustering + circle packing + a micro force pass per cluster + a macro force pass over cluster pseudo-nodes. A cluster that holds pinned nodes is laid out in the absolute frame around its pins (free members gravitate to the pins' centroid), its macro pseudo-node is pinned at the cluster's centre and the cluster is not rotated, so a pinned node is never torn from its cluster."
   source_reference:
     provenance: extracted
     locations:
@@ -467,8 +467,8 @@ application.applicationfunction.clustered-force-layout-algorithm:
         symbol: clusteredForceLayout
   metadata:
     created_at: 2026-09-18T14:34:59.388Z
-    updated_at: 2026-09-18T14:34:59.388Z
-    version: 1
+    updated_at: 2026-12-21T15:56:15.531Z
+    version: 2
 application.applicationfunction.collapse-toggling:
   id: 43266904-5571-464f-8fe9-b8d16a3cb4da
   path: application.applicationfunction.collapse-toggling
@@ -493,7 +493,7 @@ application.applicationfunction.compound-layout-algorithm:
   type: applicationfunction
   layer_id: application
   name: Compound Layout Algorithm
-  description: "compoundLayout(): recursive bottom-up layered placement of children inside groups sized to fit, then A* orthogonal routing that avoids nodes and prefers not to cross unrelated groups; collapsed groups are leaves."
+  description: "compoundLayout(): iterative bottom-up layered placement of children inside groups sized to fit (no call-stack recursion on nesting depth or layer count), then A* orthogonal routing that avoids nodes and prefers not to cross unrelated groups; collapsed groups are leaves."
   source_reference:
     provenance: manual
     locations:
@@ -501,8 +501,8 @@ application.applicationfunction.compound-layout-algorithm:
         symbol: compoundLayout
   metadata:
     created_at: 2026-12-04T17:44:22.686Z
-    updated_at: 2026-12-04T17:44:22.686Z
-    version: 1
+    updated_at: 2026-12-21T15:53:08.976Z
+    version: 2
 application.applicationfunction.controlled-or-uncontrolled-state:
   id: cafc0238-f52c-4400-8a48-43cb66569985
   path: application.applicationfunction.controlled-or-uncontrolled-state
@@ -527,7 +527,7 @@ application.applicationfunction.dropdown-menu-keyboard-navigation:
   type: applicationfunction
   layer_id: application
   name: Dropdown Menu Keyboard Navigation
-  description: "useDropdownMenu(): open state, active item and keyboard navigation shared by Select, FilterDropdown, EntityPicker and RowMenu. A panel holding a [data-dropdown-search] input (FilterDropdown's searchable mode) keeps focus on that input when it opens; ArrowDown, ArrowUp and Tab move between the input and the items (ArrowDown from no focused item lands on the first, ArrowUp on the last), and Home and End are left to the input's caret."
+  description: "useDropdownMenu(): open state, active item and keyboard navigation shared by Select, FilterDropdown, EntityPicker and RowMenu. A panel holding a [data-dropdown-search] input (FilterDropdown's searchable mode) keeps focus on that input when it opens; ArrowDown, ArrowUp and Tab move between the input and the items (ArrowDown from no focused item lands on the first, ArrowUp on the last), and Home and End are left to the input's caret. An item whose value is '' is a real item: it is listed, can be focused and is reached by the arrow keys, Home and End (nothing focused is null, not '')."
   source_reference:
     provenance: extracted
     locations:
@@ -535,8 +535,8 @@ application.applicationfunction.dropdown-menu-keyboard-navigation:
         symbol: useDropdownMenu
   metadata:
     created_at: 2026-11-24T19:01:20.529Z
-    updated_at: 2026-11-24T19:01:20.529Z
-    version: 1
+    updated_at: 2026-12-21T16:40:39.651Z
+    version: 2
 application.applicationfunction.dropdown-placement:
   id: 719321be-bc59-4843-b4e0-a04bc17b9623
   path: application.applicationfunction.dropdown-placement
@@ -692,6 +692,23 @@ application.applicationfunction.filter-dropdown-search-matching:
     created_at: 2026-12-13T14:31:39.145Z
     updated_at: 2026-12-13T14:31:39.145Z
     version: 1
+application.applicationfunction.finite-position-repair:
+  id: cd00791c-7bae-447b-8673-49396e101e5c
+  path: application.applicationfunction.finite-position-repair
+  spec_node_id: application.applicationfunction
+  type: applicationfunction
+  layer_id: application
+  name: Finite Position Repair
+  description: "finitePositions(): replaces any non-finite coordinate in an engine's positions with the node's own starting point (0 where that is not finite either), and returns the same map when every position is finite. GraphCanvas runs it after every engine layout so a node an engine failed to settle is drawn where it started instead of putting NaN into the viewport fit and edge routes."
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: src/utils/graphLayout.ts
+        symbol: finitePositions
+  metadata:
+    created_at: 2026-12-21T15:53:17.327Z
+    updated_at: 2026-12-21T15:53:17.327Z
+    version: 1
 application.applicationfunction.fixed-clock-date-formatting:
   id: 33bc582d-2f05-4106-b40c-47ce16038844
   path: application.applicationfunction.fixed-clock-date-formatting
@@ -750,7 +767,7 @@ application.applicationfunction.force-directed-layout-algorithm:
   type: applicationfunction
   layer_id: application
   name: Force-Directed Layout Algorithm
-  description: "forceLayout(): spring/repulsion/collision/center-gravity simulation placing nodes without explicit coordinates, followed by a capped-displacement overlap-resolution post-process (resolveOverlaps/separationPass)."
+  description: "forceLayout(): spring/repulsion/collision/center-gravity simulation placing nodes without explicit coordinates. Each edge's spring is scaled by degree, d3-force style (1/min(degree of its two ends), the pull shared between the ends by their degrees), and each node's step is capped, so a hub of any degree stays stable; a non-finite input position is seeded on a circle and no non-finite position leaves. Followed by a capped-displacement overlap-resolution post-process (resolveOverlaps/separationPass) and a sequential settle (settleOverlaps) that clears the pairs the capped passes cycle on."
   source_reference:
     provenance: extracted
     locations:
@@ -758,8 +775,8 @@ application.applicationfunction.force-directed-layout-algorithm:
         symbol: forceLayout
   metadata:
     created_at: 2026-09-18T14:34:59.089Z
-    updated_at: 2026-09-18T14:34:59.089Z
-    version: 1
+    updated_at: 2026-12-21T15:56:15.531Z
+    version: 2
 application.applicationfunction.galaxy-aspect-ratio-resolution:
   id: b282da87-7e86-4d7b-be20-cebe198cde3c
   path: application.applicationfunction.galaxy-aspect-ratio-resolution
@@ -1166,7 +1183,7 @@ application.applicationfunction.node-overlap-separation-pass:
   type: applicationfunction
   layer_id: application
   name: Node Overlap Separation Pass
-  description: "separationPass(): pushes every currently-overlapping node pair apart along the least-movement axis, capped per node — shared post-process reused by forceLayout, galaxyLayout, and radialTreeLayout."
+  description: "separationPass(): pushes every currently-overlapping node pair apart along the least-movement axis, capped per node — shared post-process reused by forceLayout, galaxyLayout, and radialTreeLayout (unchanged). clearOverlaps(): the last step of forceLayout and clusteredForceLayout; repeats capped separationPass runs until none overlaps or the pass budget is spent, then calls settleOverlaps. settleOverlaps(): for the pairs the capped passes leave (they can cycle on a dense graph), uncapped passes that push each overlapping pair apart along its smaller-overlap axis by 1.5 times its overlap, then a move of any node still overlapping to the nearest free spot of an outward spiral; only nodes that overlap move, and only two pinned nodes can end overlapping."
   source_reference:
     provenance: extracted
     locations:
@@ -1174,8 +1191,8 @@ application.applicationfunction.node-overlap-separation-pass:
         symbol: separationPass
   metadata:
     created_at: 2026-09-18T14:35:02.268Z
-    updated_at: 2026-09-18T14:35:02.268Z
-    version: 1
+    updated_at: 2026-12-21T15:56:15.531Z
+    version: 2
 application.applicationfunction.node-pointer-handling:
   id: 144d6ec6-128c-4fa8-b2dd-a61624b87f59
   path: application.applicationfunction.node-pointer-handling
@@ -1636,7 +1653,7 @@ application.applicationfunction.plain-link-click-detection:
   type: applicationfunction
   layer_id: application
   name: Plain Link Click Detection
-  description: "isPlainLinkClick() / isModifiedClick(): lets href-rendering components (NavItem, Sidebar, QuickAccessTile) run onClick for a plain click and leave modified clicks (new tab, new window) to the browser."
+  description: "isPlainLinkClick() / isModifiedClick(): lets href-rendering components (NavItem, Sidebar, QuickAccessTile, LineageRail, TabBar, Table, ResultCard) run their callback for a plain click and leave modified clicks (new tab, new window) to the browser. Exported from the package so an app's router link can make the same check before calling preventDefault."
   source_reference:
     provenance: extracted
     locations:
@@ -1644,8 +1661,8 @@ application.applicationfunction.plain-link-click-detection:
         symbol: isPlainLinkClick
   metadata:
     created_at: 2026-11-23T16:44:40.173Z
-    updated_at: 2026-11-23T16:44:40.173Z
-    version: 1
+    updated_at: 2026-12-21T16:40:39.649Z
+    version: 2
 application.applicationfunction.programmatic-viewport-move-reporting:
   id: b29f8762-36cb-42f5-b182-4e15dad607e9
   path: application.applicationfunction.programmatic-viewport-move-reporting
@@ -1670,7 +1687,7 @@ application.applicationfunction.radial-tree-layout-algorithm:
   type: applicationfunction
   layer_id: application
   name: Radial Tree Layout Algorithm
-  description: "radialTreeLayout(): per-trunk sizing, d3.tree()-based polar placement of descendants on depth rings, trunk packing (d3 packSiblings), and a global separation pass."
+  description: "radialTreeLayout(): per-trunk sizing, d3.tree()-based polar placement of descendants on depth rings, trunk packing (d3 packSiblings), and a global separation pass. Builds each trunk's tree with an explicit stack, so a chain of any depth lays out."
   source_reference:
     provenance: extracted
     locations:
@@ -1678,8 +1695,8 @@ application.applicationfunction.radial-tree-layout-algorithm:
         symbol: radialTreeLayout
   metadata:
     created_at: 2026-09-18T14:35:00.940Z
-    updated_at: 2026-09-18T14:35:00.940Z
-    version: 1
+    updated_at: 2026-12-21T15:53:08.976Z
+    version: 2
 application.applicationfunction.reach-relationship-listing:
   id: 0ef98053-db97-45ec-bf8e-efd56cb7e241
   path: application.applicationfunction.reach-relationship-listing
@@ -1755,7 +1772,7 @@ application.applicationfunction.structural-forest-construction:
   type: applicationfunction
   layer_id: application
   name: Structural Forest Construction
-  description: "buildStructuralForest(): derives a parent/child forest from structural edges only, breaking structural cycles by promoting one node per cycle to a root. Shared by galaxyLayout, radialTreeLayout, uxNavLayout, and GraphCanvas's collapse/expand logic."
+  description: "buildStructuralForest(): derives a parent/child forest from structural edges only, breaking structural cycles by promoting one node per cycle to a root; walks the forest iteratively, so a chain of any depth builds. Shared by galaxyLayout, radialTreeLayout, uxNavLayout, and GraphCanvas's collapse/expand logic."
   source_reference:
     provenance: extracted
     locations:
@@ -1763,8 +1780,8 @@ application.applicationfunction.structural-forest-construction:
         symbol: buildStructuralForest
   metadata:
     created_at: 2026-09-18T14:35:01.913Z
-    updated_at: 2026-09-18T14:35:01.913Z
-    version: 1
+    updated_at: 2026-12-21T15:53:08.976Z
+    version: 2
 application.applicationfunction.tooltip-placement:
   id: e29f6722-145e-42e7-9abc-d7a782c39ad6
   path: application.applicationfunction.tooltip-placement

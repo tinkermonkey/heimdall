@@ -16,12 +16,15 @@ import HierarchyComponentTestPage from './test-pages/HierarchyComponentTestPage'
 import ShellFrameworkTestPage from './test-pages/ShellFrameworkTestPage'
 import AppTitleMarkTestPage from './test-pages/AppTitleMarkTestPage'
 import OverlayComponentsTestPage from './test-pages/OverlayComponentsTestPage'
+import FeedbackStatesTestPage from './test-pages/FeedbackStatesTestPage'
 import AdvancedOverlayComponentsTestPage from './test-pages/AdvancedOverlayComponentsTestPage'
 import FoundationTestPage from './test-pages/FoundationTestPage'
 import NavigationComponentTestPage from './test-pages/NavigationComponentTestPage'
 import SidebarUncontrolledTestPage from './test-pages/SidebarUncontrolledTestPage'
+import ControlledSearchTestPage from './test-pages/ControlledSearchTestPage'
 import ShellLayoutChromeTestPage from './test-pages/ShellLayoutChromeTestPage'
 import ShellScrollTestPage from './test-pages/ShellScrollTestPage'
+import SlotsAlignmentIconsTestPage from './test-pages/SlotsAlignmentIconsTestPage'
 import SidebarNestedTestPage from './test-pages/SidebarNestedTestPage'
 import SidebarPassthroughTestPage from './test-pages/SidebarPassthroughTestPage'
 import InspectorEmptyStateTestPage from './test-pages/InspectorEmptyStateTestPage'
@@ -63,6 +66,7 @@ import CalendarTestPage from './test-pages/CalendarTestPage'
 import KanbanBoardTestPage from './test-pages/KanbanBoardTestPage'
 import MapCanvasTestPage from './test-pages/MapCanvasTestPage'
 import LineageRailTestPage from './test-pages/LineageRailTestPage'
+import LinksAndSelectTestPage from './test-pages/LinksAndSelectTestPage'
 import PaneRailTestPage from './test-pages/PaneRailTestPage'
 import DiffViewerTestPage from './test-pages/DiffViewerTestPage'
 import VersionTimelineTestPage from './test-pages/VersionTimelineTestPage'
@@ -136,6 +140,10 @@ export default function App() {
     return <AppTitleMarkTestPage />
   }
 
+  if (exampleParam === 'feedback-states') {
+    return <FeedbackStatesTestPage />
+  }
+
   if (exampleParam === 'overlays') {
     return <OverlayComponentsTestPage />
   }
@@ -156,6 +164,14 @@ export default function App() {
     return <ShellLayoutChromeTestPage />
   }
 
+  if (exampleParam === 'controlled-search') {
+    return <ControlledSearchTestPage />
+  }
+
+  if (exampleParam === 'slots-alignment-icons') {
+    return <SlotsAlignmentIconsTestPage />
+  }
+
   if (exampleParam === 'sidebar-uncontrolled') {
     return <SidebarUncontrolledTestPage />
   }
@@ -170,6 +186,10 @@ export default function App() {
 
   if (exampleParam === 'inspector-empty-state') {
     return <InspectorEmptyStateTestPage />
+  }
+
+  if (exampleParam === 'links-and-select') {
+    return <LinksAndSelectTestPage />
   }
 
   if (exampleParam === 'static-links') {

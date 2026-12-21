@@ -4,12 +4,39 @@ import { Button } from './Button'
 import { ProgressBar } from './ProgressBar'
 import { VersionPill } from './VersionPill'
 import { Icon, type IconName } from './Icon'
+import { isPlainLinkClick } from '../utils/linkClick'
 
 export interface ResultCardProvenance {
   collection?: string
   document?: string
   section?: string
 }
+
+interface ResultCardActionBase {
+  label: string
+  icon?: IconName
+}
+
+/** An action that is a button. */
+export interface ResultCardButtonAction extends ResultCardActionBase {
+  onClick: () => void
+  href?: undefined
+}
+
+/**
+ * An action that is a link: an `<a href>` styled as the action. `onClick` is optional and runs for
+ * plain clicks only; call `event.preventDefault()` there to route client-side. A card with `onOpen`
+ * is not opened by a click on an action.
+ */
+export interface ResultCardLinkAction extends ResultCardActionBase {
+  href: string
+  onClick?: (event: React.MouseEvent<HTMLElement>) => void
+  /** `_blank` opens a new tab; `rel` then defaults to `noopener noreferrer`. */
+  target?: string
+  rel?: string
+}
+
+export type ResultCardAction = ResultCardButtonAction | ResultCardLinkAction
 
 export interface ResultCardProps extends React.HTMLAttributes<HTMLDivElement> {
   domain: string
@@ -19,11 +46,7 @@ export interface ResultCardProps extends React.HTMLAttributes<HTMLDivElement> {
   provenance?: ResultCardProvenance
   score?: number
   onOpen?: () => void
-  actions?: Array<{
-    label: string
-    icon?: IconName
-    onClick: () => void
-  }>
+  actions?: ResultCardAction[]
   selected?: boolean
 }
 
@@ -128,25 +151,44 @@ export const ResultCard = React.forwardRef<HTMLDivElement, ResultCardProps>(
 
         {actions && actions.length > 0 && (
           <div className="result-card__actions">
-            {actions.map((action, index) => (
-              <Button
-                key={index}
-                variant="ghost"
-                size="sm"
-                icon={!!action.icon}
-                title={action.label}
-                onClick={(e) => {
-                  e.stopPropagation()
-                  action.onClick()
-                }}
-              >
-                {action.icon ? (
-                  <Icon name={action.icon} size={16} />
-                ) : (
-                  action.label
-                )}
-              </Button>
-            ))}
+            {actions.map((action, index) => {
+              const content = action.icon ? <Icon name={action.icon} size={16} /> : action.label
+              if (action.href !== undefined) {
+                return (
+                  <Button
+                    key={index}
+                    variant="ghost"
+                    size="sm"
+                    icon={!!action.icon}
+                    title={action.label}
+                    href={action.href}
+                    target={action.target}
+                    rel={action.rel ?? (action.target === '_blank' ? 'noopener noreferrer' : undefined)}
+                    onClick={(e) => {
+                      e.stopPropagation()
+                      if (isPlainLinkClick(e)) action.onClick?.(e)
+                    }}
+                  >
+                    {content}
+                  </Button>
+                )
+              }
+              return (
+                <Button
+                  key={index}
+                  variant="ghost"
+                  size="sm"
+                  icon={!!action.icon}
+                  title={action.label}
+                  onClick={(e) => {
+                    e.stopPropagation()
+                    action.onClick()
+                  }}
+                >
+                  {content}
+                </Button>
+              )
+            })}
           </div>
         )}
       </div>

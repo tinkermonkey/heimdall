@@ -1,0 +1,23 @@
+id: changeset-1797866522769-gifsh9q0j
+name: force-hubs-pins-567
+description: |-
+  force and force-clustered hold on any graph (#567, #568, #572).
+
+  **In scope:**
+  - `application.applicationfunction.force-directed-layout-algorithm`: springs scale with degree, d3-force style (strength 1/min(degree of the two ends), pull shared by the ends' degrees), each step is capped, nodes without finite coordinates are seeded on a circle, and a non-finite result falls back to the node's start; a settling pass after the capped cleanup leaves no overlapping pair (#567, #568).
+  - `application.applicationfunction.clustered-force-layout-algorithm`: a cluster that holds pinned nodes is laid out in the drawing's own frame around its pins, its macro pseudo-node is pinned at the cluster's centre and the cluster is not rotated, so pinned nodes stay with their cluster (#572); its final cleanup is `clearOverlaps`.
+  - `application.applicationfunction.node-overlap-separation-pass`: new exported `clearOverlaps` (capped passes, then `settleOverlaps`) and `settleOverlaps` beside `separationPass`, run last by forceLayout and clusteredForceLayout. `separationPass` itself is unchanged, so galaxy and radial-tree drawings do not change (impact showed both depend on it).
+  - `application.applicationfunction.finite-position-repair` (new): `finitePositions`, which `GraphCanvas` runs after every engine layout so a node an engine failed to settle is drawn where it started instead of passing NaN to the viewport fit. No prop changes.
+  - `application.applicationfunction.cluster-circle-packing`: `packClusters` packs a node whose radius is not finite as 0.
+  - New unit tests (Vitest) for forceLayout, clusteredForceLayout, louvainCluster, packClusters and settleOverlaps, including a 400-leaf star.
+
+  Determinism (`layout-output-is-deterministic-for-a-given-input`) is kept: no randomness or clock in any new step.
+
+  **Out of scope:** a shared graph-cleaning step (dedupe ids and edges), #573.
+created: 2026-12-21T15:22:02.800Z
+modified: 2026-12-21T15:56:17.038Z
+status: committed
+baseSnapshot: v2:sha256:ac3726d684e18e683de7a7b1ba741c1e9e1e9b7d6e661394d70c60bd88dde490
+origin:
+  kind: plan
+purpose: plan
