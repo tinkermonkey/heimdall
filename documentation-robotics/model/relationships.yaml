@@ -5698,13 +5698,25 @@
   layer: testing
   targetLayer: application
   category: structural
+- source: testing.testcasesketch.clustered-force-layout-holds-every-pin-leaves-no-overlapping-pair-and-stays-finite-wherever-the-pin-4339ab7e
+  target: application.applicationfunction.clustered-force-layout-algorithm
+  predicate: tests
+  layer: testing
+  targetLayer: application
+  category: structural
 - source: testing.testcasesketch.clustered-force-layout-keeps-a-400-leaf-star-finite
   target: application.applicationfunction.clustered-force-layout-algorithm
   predicate: tests
   layer: testing
   targetLayer: application
   category: structural
-- source: testing.testcasesketch.clustered-force-layout-keeps-a-pinned-node-with-its-cluster-and-holds-every-pin
+- source: testing.testcasesketch.clustered-force-layout-with-pins-from-different-clusters-close-together-698-keeps-four-cliques-of-7feac699
+  target: application.applicationfunction.clustered-force-layout-algorithm
+  predicate: tests
+  layer: testing
+  targetLayer: application
+  category: structural
+- source: testing.testcasesketch.clustered-force-layout-with-pins-from-different-clusters-close-together-698-keeps-two-cliques-with-653e79db
   target: application.applicationfunction.clustered-force-layout-algorithm
   predicate: tests
   layer: testing
@@ -17118,12 +17130,22 @@
   layer: testing
   category: structural
 - source: testing.testcoveragetarget.force-force-clustered-layout-algorithms
+  target: testing.testcasesketch.clustered-force-layout-holds-every-pin-leaves-no-overlapping-pair-and-stays-finite-wherever-the-pin-4339ab7e
+  predicate: composes
+  layer: testing
+  category: structural
+- source: testing.testcoveragetarget.force-force-clustered-layout-algorithms
   target: testing.testcasesketch.clustered-force-layout-keeps-a-400-leaf-star-finite
   predicate: composes
   layer: testing
   category: structural
 - source: testing.testcoveragetarget.force-force-clustered-layout-algorithms
-  target: testing.testcasesketch.clustered-force-layout-keeps-a-pinned-node-with-its-cluster-and-holds-every-pin
+  target: testing.testcasesketch.clustered-force-layout-with-pins-from-different-clusters-close-together-698-keeps-four-cliques-of-7feac699
+  predicate: composes
+  layer: testing
+  category: structural
+- source: testing.testcoveragetarget.force-force-clustered-layout-algorithms
+  target: testing.testcasesketch.clustered-force-layout-with-pins-from-different-clusters-close-together-698-keeps-two-cliques-with-653e79db
   predicate: composes
   layer: testing
   category: structural
