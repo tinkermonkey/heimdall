@@ -1,0 +1,79 @@
+{
+  "version": 1,
+  "changesetId": "changeset-1797870590808-aikz99yun",
+  "changesetName": "extract-10a2252..8a3f16d",
+  "gitHead": "8a3f16def561a376dcc1d984be638182f4993fa7",
+  "since": "origin/main",
+  "base": "10a2252c0f048576fcd3207eff65d3fe847eba93",
+  "layers": null,
+  "writtenAt": "2026-12-21T16:30:11.572Z",
+  "staged": [
+    {
+      "id": "testing.testcasesketch.shell-page-mode-picks-the-class-and-scroll-is-the-default",
+      "file": "src/components/__tests__/ShellPage.test.tsx",
+      "symbol": "ShellPage > mode picks the class, and scroll is the default",
+      "name": "ShellPage > mode picks the class, and scroll is the default",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.shell-page-renders-as-a-direct-child-of-the-canvas",
+      "file": "src/components/__tests__/ShellPage.test.tsx",
+      "symbol": "ShellPage > renders as a direct child of the canvas",
+      "name": "ShellPage > renders as a direct child of the canvas",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.shell-layout-scroll-model-a-fill-page-is-edge-to-edge-and-its-regions-scroll-on-their-own-size-name",
+      "file": "tests/shell-scroll.spec.ts",
+      "symbol": "ShellLayout scroll model > a fill page is edge to edge and its regions scroll on their own (${size.name})",
+      "name": "ShellLayout scroll model > a fill page is edge to edge and its regions scroll on their own (${size.name})",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.shell-layout-scroll-model-a-header-and-a-body-fill-the-canvas-without-overflowing-size-name",
+      "file": "tests/shell-scroll.spec.ts",
+      "symbol": "ShellLayout scroll model > a header and a body fill the canvas without overflowing (${size.name})",
+      "name": "ShellLayout scroll model > a header and a body fill the canvas without overflowing (${size.name})",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.shell-layout-scroll-model-a-sticky-table-header-sticks-to-the-canvas-scroller-size-name",
+      "file": "tests/shell-scroll.spec.ts",
+      "symbol": "ShellLayout scroll model > a sticky table header sticks to the canvas scroller (${size.name})",
+      "name": "ShellLayout scroll model > a sticky table header sticks to the canvas scroller (${size.name})",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.shell-layout-scroll-model-direct-children-keep-their-height-and-the-canvas-scrolls-size-name",
+      "file": "tests/shell-scroll.spec.ts",
+      "symbol": "ShellLayout scroll model > direct children keep their height and the canvas scrolls (${size.name})",
+      "name": "ShellLayout scroll model > direct children keep their height and the canvas scrolls (${size.name})",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "ux.librarycomponent.shell-page",
+      "file": "src/components/ShellPage.tsx",
+      "symbol": "ShellPage",
+      "name": "ShellPage",
+      "origin": {
+        "by": "agent"
+      }
+    }
+  ],
+  "updated": [],
+  "candidateDeletes": [],
+  "suggestedLinks": [],
+  "suggestedDeletes": []
+}

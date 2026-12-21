@@ -1904,6 +1904,25 @@ testing.testcoveragetarget.shell-layout-chrome:
     created_at: 2026-12-21T15:19:59.998Z
     updated_at: 2026-12-21T15:19:59.998Z
     version: 1
+testing.testcoveragetarget.shell-scroll-model:
+  id: 0a11d545-cda9-41fa-8b76-0c665ee7099e
+  path: testing.testcoveragetarget.shell-scroll-model
+  spec_node_id: testing.testcoveragetarget
+  type: testcoveragetarget
+  layer_id: testing
+  name: Shell Scroll Model
+  description: "Playwright spec tests/shell-scroll.spec.ts and Vitest tests src/components/__tests__/ShellPage.test.tsx: ShellLayout's canvas as a flex column, and fill pages."
+  attributes:
+    targetType: ui-component
+    priority: high
+  source_reference:
+    provenance: manual
+    locations:
+      - file: tests/shell-scroll.spec.ts
+  metadata:
+    created_at: 2026-12-21T16:11:16.820Z
+    updated_at: 2026-12-21T16:11:16.820Z
+    version: 1
 testing.testcoveragetarget.sidebar-passthrough-browser:
   id: 1acc16a0-4d58-4066-a7a8-803ea5c7b764
   path: testing.testcoveragetarget.sidebar-passthrough-browser

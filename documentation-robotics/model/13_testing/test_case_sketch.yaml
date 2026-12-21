@@ -33308,6 +33308,86 @@ testing.testcasesketch.shell-layout-chrome-the-app-mark-leads-the-topbar-named-f
     created_at: 2026-12-21T15:28:39.202Z
     updated_at: 2026-12-21T15:28:39.202Z
     version: 1
+testing.testcasesketch.shell-layout-scroll-model-a-fill-page-is-edge-to-edge-and-its-regions-scroll-on-their-own:
+  id: f1bee7d2-22ab-41b8-96cb-3fe5bc12376e
+  path: testing.testcasesketch.shell-layout-scroll-model-a-fill-page-is-edge-to-edge-and-its-regions-scroll-on-their-own
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: ShellLayout scroll model > a fill page is edge to edge and its regions scroll on their own
+  attributes:
+    status: automated
+  source_reference:
+    provenance: manual
+    locations:
+      - file: tests/shell-scroll.spec.ts
+        symbol: ShellLayout scroll model > a fill page is edge to edge and its regions scroll on their own
+      - file: tests/shell-scroll.spec.ts
+        symbol: ShellLayout scroll model > a fill page is edge to edge and its regions scroll on their own (${size.name})
+  metadata:
+    created_at: 2026-12-21T16:11:16.822Z
+    updated_at: 2026-12-21T16:11:16.822Z
+    version: 1
+testing.testcasesketch.shell-layout-scroll-model-a-header-and-a-body-fill-the-canvas-without-overflowing:
+  id: 755c6bed-c3e4-4c0c-9fba-1106000d88c7
+  path: testing.testcasesketch.shell-layout-scroll-model-a-header-and-a-body-fill-the-canvas-without-overflowing
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: ShellLayout scroll model > a header and a body fill the canvas without overflowing
+  attributes:
+    status: automated
+  source_reference:
+    provenance: manual
+    locations:
+      - file: tests/shell-scroll.spec.ts
+        symbol: ShellLayout scroll model > a header and a body fill the canvas without overflowing
+      - file: tests/shell-scroll.spec.ts
+        symbol: ShellLayout scroll model > a header and a body fill the canvas without overflowing (${size.name})
+  metadata:
+    created_at: 2026-12-21T16:11:16.821Z
+    updated_at: 2026-12-21T16:11:16.821Z
+    version: 1
+testing.testcasesketch.shell-layout-scroll-model-a-sticky-table-header-sticks-to-the-canvas-scroller:
+  id: bcb058be-5fca-43d8-95a5-a489b2a09a68
+  path: testing.testcasesketch.shell-layout-scroll-model-a-sticky-table-header-sticks-to-the-canvas-scroller
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: ShellLayout scroll model > a sticky table header sticks to the canvas scroller
+  attributes:
+    status: automated
+  source_reference:
+    provenance: manual
+    locations:
+      - file: tests/shell-scroll.spec.ts
+        symbol: ShellLayout scroll model > a sticky table header sticks to the canvas scroller
+      - file: tests/shell-scroll.spec.ts
+        symbol: ShellLayout scroll model > a sticky table header sticks to the canvas scroller (${size.name})
+  metadata:
+    created_at: 2026-12-21T16:11:16.821Z
+    updated_at: 2026-12-21T16:11:16.821Z
+    version: 1
+testing.testcasesketch.shell-layout-scroll-model-direct-children-keep-their-height-and-the-canvas-scrolls:
+  id: 67c1bb3b-7bab-4247-bba6-8adbbbb410c4
+  path: testing.testcasesketch.shell-layout-scroll-model-direct-children-keep-their-height-and-the-canvas-scrolls
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: ShellLayout scroll model > direct children keep their height and the canvas scrolls
+  attributes:
+    status: automated
+  source_reference:
+    provenance: manual
+    locations:
+      - file: tests/shell-scroll.spec.ts
+        symbol: ShellLayout scroll model > direct children keep their height and the canvas scrolls
+      - file: tests/shell-scroll.spec.ts
+        symbol: ShellLayout scroll model > direct children keep their height and the canvas scrolls (${size.name})
+  metadata:
+    created_at: 2026-12-21T16:11:16.821Z
+    updated_at: 2026-12-21T16:11:16.821Z
+    version: 1
 testing.testcasesketch.shell-layout-slots-a-hidden-sidebar-needs-no-sections-and-draws-no-app-title-rail:
   id: e416dc5a-fdfd-4ebc-86db-110284731bfc
   path: testing.testcasesketch.shell-layout-slots-a-hidden-sidebar-needs-no-sections-and-draws-no-app-title-rail
@@ -33325,6 +33405,42 @@ testing.testcasesketch.shell-layout-slots-a-hidden-sidebar-needs-no-sections-and
   metadata:
     created_at: 2026-12-21T15:20:00.000Z
     updated_at: 2026-12-21T15:20:00.000Z
+    version: 1
+testing.testcasesketch.shell-page-mode-picks-the-class-and-scroll-is-the-default:
+  id: 59feb947-8f06-475e-9536-60f44fe941ee
+  path: testing.testcasesketch.shell-page-mode-picks-the-class-and-scroll-is-the-default
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: ShellPage > mode picks the class, and scroll is the default
+  attributes:
+    status: automated
+  source_reference:
+    provenance: manual
+    locations:
+      - file: src/components/__tests__/ShellPage.test.tsx
+        symbol: ShellPage > mode picks the class, and scroll is the default
+  metadata:
+    created_at: 2026-12-21T16:11:16.821Z
+    updated_at: 2026-12-21T16:11:16.821Z
+    version: 1
+testing.testcasesketch.shell-page-renders-as-a-direct-child-of-the-canvas:
+  id: a2cc7e09-a278-4be9-b8f4-41f1166695f9
+  path: testing.testcasesketch.shell-page-renders-as-a-direct-child-of-the-canvas
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: ShellPage > renders as a direct child of the canvas
+  attributes:
+    status: automated
+  source_reference:
+    provenance: manual
+    locations:
+      - file: src/components/__tests__/ShellPage.test.tsx
+        symbol: ShellPage > renders as a direct child of the canvas
+  metadata:
+    created_at: 2026-12-21T16:29:22.120Z
+    updated_at: 2026-12-21T16:29:22.120Z
     version: 1
 testing.testcasesketch.small-page-maps-refine-their-views-beside-or-below-their-page:
   id: 4b54595c-dcfc-4b42-991a-ac3491be3004
