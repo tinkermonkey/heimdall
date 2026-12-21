@@ -1,0 +1,10 @@
+id: changeset-1797892924404-llir77g42
+name: house-milestones-2026-12-21-release-0-26-0
+description: "Mirror the Heimdall House milestones into the model for the 0.26.0 release PR (#653). Adds product.milestone '0.26.0 — Layout engines hold on any graph, shell fixes' (active; House reaches it after the publish). Status change: '0.25.0 — Node-side port rule and page-map routing (Heimdall)': active → completed (House: reached 2026-12-21). No other element changes."
+created: 2026-12-21T22:42:04.422Z
+modified: 2026-12-21T22:43:15.099Z
+status: committed
+baseSnapshot: v2:sha256:a3494c01ad8614639b02e7b277442f356926bed36b028143698c9fb1312312b6
+origin:
+  kind: plan
+purpose: plan
