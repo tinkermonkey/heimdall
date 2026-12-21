@@ -1,0 +1,15 @@
+id: changeset-1797887051637-4851nxj5t
+name: initial-focus-invalid-selector-718
+description: |-
+  `initialFocus` given a selector that is not valid CSS falls back to the first focusable element instead of throwing (review fix on #718).
+
+  **In scope:** one test case sketch for the new Vitest case, tested against `application.applicationfunction.focus-trap` and composed by `testing.testcoveragetarget.modal-initial-focus`.
+
+  **Done when:** the sketch is in the model with its source reference.
+created: 2026-12-21T21:04:11.659Z
+modified: 2026-12-21T21:04:56.797Z
+status: committed
+baseSnapshot: v2:sha256:b70befc026a55a40517272ec5ea23efac8cdb6160c633e989de72253405f8661
+origin:
+  kind: plan
+purpose: plan

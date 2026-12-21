@@ -15,8 +15,13 @@ export interface UseFocusTrapOptions {
    * Focus the first focusable element when the trap activates. Default: true in 'modal' mode,
    * false in 'popup' mode. Doing this here, in the same effect whose cleanup restores focus,
    * keeps the hand-off correct when React StrictMode re-runs the effect on mount.
+   *
+   * A string is a CSS selector, resolved inside the trapped element, for the element to focus instead of
+   * the first one (e.g. `'.my-dialog input'`). When nothing matches it, the selector is not valid CSS, or the match is disabled or not
+   * focusable, the first focusable element takes the focus as it would without a selector. Focus still
+   * returns to the previously focused element when the trap releases.
    */
-  initialFocus?: boolean
+  initialFocus?: boolean | string
 }
 
 export function useFocusTrap(
@@ -64,7 +69,15 @@ export function useFocusTrap(
 
     const initialFocusableElements = getFocusableElements()
     if (initialFocusableElements.length > 0 && initialFocus) {
-      initialFocusableElements[0].focus()
+      let preferred: HTMLElement | undefined
+      if (typeof initialFocus === 'string') {
+        try {
+          preferred = initialFocusableElements.find((el) => el.matches(initialFocus))
+        } catch {
+          // Not a valid selector: the first focusable element takes the focus, as with no match.
+        }
+      }
+      ;(preferred ?? initialFocusableElements[0]).focus()
     }
 
     ref.current.addEventListener('keydown', handleKeyDown)

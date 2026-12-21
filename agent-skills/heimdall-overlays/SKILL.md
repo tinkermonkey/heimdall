@@ -31,6 +31,7 @@ import { Modal } from '@tinkermonkey/heimdall-ui'
 | `isOpen` | `boolean` | — | Deprecated alias for `open`; `open` wins when both are given |
 | `onClose` | `() => void` | required | Called on Escape, backdrop click, or close button |
 | `dismissible` | `boolean` | `true` | When `false`, Escape and a backdrop click do nothing and the close button stays, dimmed and disabled |
+| `initialFocus` | `string` | — | A CSS selector, resolved inside the dialog, for the element that takes focus on open (e.g. `'input[name="email"]'`). Left out, or when nothing matches or the match is disabled, the first focusable element takes it |
 | `title` | `string` | — | Header title; header renders only when set |
 | `subtitle` | `string` | — | Secondary line below title |
 | `children` | `ReactNode` | required | Modal body |
@@ -76,6 +77,7 @@ import { Modal } from '@tinkermonkey/heimdall-ui'
 - The header, including the close button, renders only when `title` is set. Without `title` the only close paths are Escape and backdrop click.
 - On open, focus moves to the first focusable element. With a `title`, that is the header close button, not the first form field. Focus returns to the previously focused element on close.
 - Tab is trapped inside the dialog and body scroll is locked while open.
+- Focus goes to the first focusable element when the dialog opens (the close button, whenever `title` is set) and returns to the element that opened it on close. Set `initialFocus` to a selector to start somewhere else, such as the first field of a form; it is a selector, not a ref, so it works for a control inside a child component. `useFocusTrap` takes the same selector as its `initialFocus` option.
 - Backdrop click closes only when the click lands on the backdrop itself, not on the dialog.
 - `dismissible={false}` is for a dialog whose action is running (`ConfirmDialog` sets it for `loading`). It stops the user's close paths only: `onClose` is still yours to call, and it still holds its place in the Escape order, so Escape never reaches an overlay under it. The close button needs `title`, like any header.
 - Escape closes only the topmost open overlay. Modal, ConfirmDialog and Drawer share one stack ordered by when they opened, so a Modal over a Drawer (or two modals) closes one at a time on Escape. A Popover or `DetailDrawer` is not on the stack.
@@ -166,7 +168,7 @@ const [deleting, setDeleting] = useState(false)
 - The app owns the async work. Set `loading` when `onConfirm` starts it and clear it (or close the dialog) when it ends; while `loading` nothing the user does closes the dialog.
 - `confirmText` is matched exactly, so ask for an identifier (`cls_organism`), not a sentence. An empty string gates nothing. The input and its label are the dialog's own; there is no prop for the label text.
 - `onClose` covers Cancel, Escape, backdrop click and the header close button; it does not close by itself either.
-- Inherits Modal behavior: focus trap, scroll lock, and initial focus on the header close button when `title` is set (otherwise on the Cancel button).
+- Inherits Modal behavior: focus trap, scroll lock, and initial focus on the header close button. With `confirmText` focus starts in the typed input instead; a `initialFocus` selector of your own wins. When `loading` starts while focus is in the input, focus moves to Confirm.
 - Remaining props (`data-testid`, `className`, `style`, `aria-*`) go to the dialog `<div role="dialog">`, as on Modal.
 
 ---

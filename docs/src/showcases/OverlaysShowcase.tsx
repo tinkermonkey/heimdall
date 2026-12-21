@@ -105,6 +105,7 @@ export function ModalShowcase() {
           <PropRow name="open" type="boolean" description="Controls visibility" />
           <PropRow name="onClose" type="() => void" description="Called on Escape, backdrop click, or close button" />
           <PropRow name="dismissible" type="boolean" def="true" description="When false, Escape and a backdrop click do nothing and the close button stays, dimmed and disabled" />
+          <PropRow name="initialFocus" type="string" description="CSS selector, inside the dialog, for the element that takes focus on open; the first focusable element when left out or when nothing matches" />
           <PropRow name="title" type="string" description="Header title text" />
           <PropRow name="subtitle" type="string" description="Secondary line below the title" />
           <PropRow name="size" type="'sm' | 'md' | 'lg' | 'xl'" def="'md'" description="Width preset: sm 360px, md 480px, lg 640px, xl 820px" />
@@ -167,7 +168,7 @@ export function ConfirmDialogShowcase() {
           variant="primary"
         />
       </ShowcaseSection>
-      <ShowcaseSection label="Typed confirmation and pending state" description="confirmText keeps Confirm (and Enter) off until the name is typed. loading shows the action running: both buttons are off, Confirm spins, and Escape, the backdrop and the close button do nothing until it clears.">
+      <ShowcaseSection label="Typed confirmation and pending state" description="confirmText keeps Confirm (and Enter) off until the name is typed, and the dialog opens with focus in the input. loading shows the action running: both buttons are off, Confirm spins, and Escape, the backdrop and the close button do nothing until it clears.">
         <Button variant="danger" onClick={() => setTypedOpen(true)}>Delete with typed name</Button>
         <ConfirmDialog
           open={typedOpen}

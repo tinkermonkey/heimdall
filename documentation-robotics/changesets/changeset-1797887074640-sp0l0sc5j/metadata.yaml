@@ -1,0 +1,14 @@
+id: changeset-1797887074640-sp0l0sc5j
+name: extract-ea4f24d..718-fix
+description: As-built record for the invalid-selector fallback (#718), verifying initial-focus-invalid-selector-718.
+created: 2026-12-21T21:04:34.661Z
+modified: 2026-12-21T21:04:56.853Z
+status: recorded
+baseSnapshot: v2:sha256:b70befc026a55a40517272ec5ea23efac8cdb6160c633e989de72253405f8661
+origin:
+  kind: extract
+purpose: verification
+verifies: changeset-1797887051637-4851nxj5t
+scope:
+  since: origin/main
+  codeCommit: 4be22e302496acb1cb85f4a8bfbcc73c3af1a415
