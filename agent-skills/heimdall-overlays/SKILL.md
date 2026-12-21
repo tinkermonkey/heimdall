@@ -595,6 +595,7 @@ import { Drawer } from '@tinkermonkey/heimdall-ui'
 - Modal behavior: backdrop, Tab trapped inside, body scroll locked, focus moved to the first focusable element on open (the first control in `headerAction` if there is one, else the close button). Use `DetailDrawer` for a non-modal panel.
 - The close button renders unless `hideClose` is set; without `title` the header shrinks to a right-aligned row of `headerAction` and the close button. With `hideClose`, no title and no `headerAction`, there is no header at all.
 - A `title` node sits inside an `<h2>`, so give it inline content only (`span`, chip, `input`), not headings or blocks.
+- `hideClose` with no `headerAction` leaves nothing focusable in the header; put a focusable control in the body or footer, or the focus trap has nothing to land on (Escape and the backdrop still close it).
 - `footer` is a flex row with an 8px gap; put `flex: 1` on an element in it to push the buttons right.
 - Without `keepMounted` the drawer unmounts on close and children lose state. With `keepMounted` it stays in the DOM under a `display: none` backdrop, so inputs and scroll position survive.
 - `style` replaces the inline `width` style; set width through `width`, not `style.width`.

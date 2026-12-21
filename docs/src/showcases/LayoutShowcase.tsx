@@ -111,7 +111,7 @@ export function DrawerShowcase() {
           <Button variant="secondary" onClick={() => setNoTitleOpen(true)}>Drawer without title</Button>
         </DemoRow>
         <Drawer isOpen={noTitleOpen} onClose={() => setNoTitleOpen(false)}>
-          <div style={{ color: fg2, fontSize: 13 }}>Omit the title prop for a header-free drawer. The close button is always present.</div>
+          <div style={{ color: fg2, fontSize: 13 }}>Omit the title prop for a drawer with no header title. The close button is present unless hideClose is set.</div>
         </Drawer>
       </ShowcaseSection>
       <ShowcaseSection label="Header actions, node title and footer" description="title takes a node, headerAction sits before the close button, and footer is pinned below the scrolling body. aria-labelledby names the title node. hideClose leaves out the close button for a drawer whose actions carry their own.">

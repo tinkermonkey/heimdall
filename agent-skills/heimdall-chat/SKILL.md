@@ -545,6 +545,7 @@ function StreamingReply({ text, done }: { text: string; done: boolean }) {
 - Fenced code without a language tag goes through the inline-code path and gets no `<pre>`, so its line breaks collapse. Always tag fences (` ```text ` for plain output).
 - The language is matched with `language-(\w+)`, so `c++` is passed as `c` and `objective-c` as `objective`.
 - `syntaxHighlighter` output replaces the whole block, so it must render its own `<pre>`. The code string has its trailing newline removed. Inline code is never passed to it.
+- `linkTarget` as an inline function is fine: it is read on each render without rebuilding the renderer map.
 - The component is memoized and rebuilds its renderer map when `syntaxHighlighter` changes identity; define it at module level or wrap it in `useCallback`.
 - It takes no `ref`; attributes land on the root `<div>`, which has no wrapper around it.
 - With `isStreaming`, the cursor attaches after the last top-level block, so it appears after a table or code block, not inside it.

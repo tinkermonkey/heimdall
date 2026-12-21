@@ -1,4 +1,4 @@
-import React, { memo, useMemo } from 'react'
+import React, { memo, useMemo, useRef } from 'react'
 import ReactMarkdown from 'react-markdown'
 import type { Components } from 'react-markdown'
 import remarkGfm from 'remark-gfm'
@@ -21,6 +21,10 @@ export interface ChatMarkdownContentProps extends Omit<React.HTMLAttributes<HTML
 
 export const ChatMarkdownContent = memo<ChatMarkdownContentProps>(
   ({ content, isStreaming = false, className, syntaxHighlighter, linkTarget = '_blank', ...rest }) => {
+    // Read through a ref so an inline `linkTarget` function (a new identity every render) doesn't rebuild the renderer map,
+    // which would remount the whole document on every parent render, a streamed token included.
+    const linkTargetRef = useRef(linkTarget)
+    linkTargetRef.current = linkTarget
     const components = useMemo<Components>(
       () => ({
         p: ({ children }) => <p className="chat-markdown__p">{children}</p>,
@@ -38,7 +42,8 @@ export const ChatMarkdownContent = memo<ChatMarkdownContentProps>(
         ),
 
         a: ({ children, href }) => {
-          const target = typeof linkTarget === 'function' ? linkTarget(href) : linkTarget
+          const choose = linkTargetRef.current
+          const target = typeof choose === 'function' ? choose(href) : choose
           return (
             <a
               href={href}
@@ -95,7 +100,7 @@ export const ChatMarkdownContent = memo<ChatMarkdownContentProps>(
         ),
         em: ({ children }) => <em className="chat-markdown__em">{children}</em>,
       }),
-      [syntaxHighlighter, linkTarget]
+      [syntaxHighlighter]
     )
 
     const rootClass = [
