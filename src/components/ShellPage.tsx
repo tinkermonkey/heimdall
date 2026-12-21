@@ -3,9 +3,10 @@ import './ShellLayout.css'
 
 export interface ShellPageProps extends React.HTMLAttributes<HTMLDivElement> {
   /**
-   * `'scroll'` (default): an ordinary block in ShellLayout's padded, scrolling canvas.
-   * `'fill'`: turns the canvas's padding and scrolling off and fills it edge to edge, so the page's own
-   * regions scroll (`flex: 1; min-height: 0` on each). Must be a direct child of `ShellLayout`.
+   * `'scroll'` (default): an ordinary block in ShellLayout's padded canvas; the window scrolls.
+   * `'fill'`: the shell is exactly the window tall and the page fills the canvas edge to edge, with no
+   * padding, so the page's own regions scroll (`flex: 1; min-height: 0` on each). Must be a direct child
+   * of `ShellLayout`.
    */
   mode?: 'scroll' | 'fill'
 }

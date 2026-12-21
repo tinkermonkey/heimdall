@@ -1,3 +1,4 @@
+import type React from 'react'
 import { useState } from 'react'
 import { Sidebar, type SidebarSection } from '../components/Sidebar'
 import { ShellLayout } from '../components/ShellLayout'
@@ -35,6 +36,7 @@ export default function SidebarUncontrolledTestPage() {
       </div>
       <div data-testid="shell-uncontrolled" style={{ height: 420, position: 'relative', overflow: 'hidden' }}>
         <ShellLayout
+          style={{ '--shell-height': '420px' } as React.CSSProperties}
           sidebar={{ sections, activeItemId: 'dashboard' }}
           topbar={{ breadcrumbs: [{ label: 'Dashboard' }] }}
           statusbar={{ right: <span>uncontrolled</span> }}

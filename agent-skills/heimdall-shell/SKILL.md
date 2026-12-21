@@ -204,7 +204,7 @@ const right: StatusbarItem[] = [
 
 ## ShellLayout
 
-Full-viewport IDE chrome: optional Titlebar on top, Sidebar (with AppTitle) on the left, Topbar above a scrolling canvas `<main>`, optional Statusbar at the bottom, and a drawer-based sidebar below a mobile breakpoint. An app with no sidebar leaves it out.
+IDE chrome as an ordinary web page: optional Titlebar on top, Sidebar (with AppTitle) on the left, Topbar above the canvas `<main>`, optional Statusbar at the bottom, and a drawer-based sidebar below a mobile breakpoint. The shell is at least the window tall and grows with its page, the window scrolls, and the chrome stays in view (`position: sticky`). An app with no sidebar leaves it out.
 
 ```tsx
 import { ShellLayout } from '@tinkermonkey/heimdall-ui'
@@ -322,10 +322,13 @@ import { ShellLayout } from '@tinkermonkey/heimdall-ui'
 
 ### Gotchas
 
-- The root is `height: 100vh` (`100dvh` where supported, so a phone's address bar does not push the statusbar off screen) with `overflow: clip`. `<main>` is the scroll container; do not add another page-level scroller. To embed the shell in a smaller box, override the height with `className` or `style`.
-- The canvas already has padding (`22px 26px 32px`, `18px 20px 28px` at ≤1024px, `14px 16px 24px` at ≤640px) and an 8px top-left radius. Do not add outer padding or a `<main>` of your own. The canvas is `position: relative` and the one scroller, so an absolutely positioned element in a page is positioned against it and scrolls with it; the document itself never scrolls.
-- The canvas is a flex column, and a direct child keeps its height (`flex-shrink: 0`, at zero specificity, so a page's own `flex` wins). Under a page header, a body that fills the rest takes `flex: 1; min-height: 0` and scrolls inside itself (`overflow: auto`) or holds a `height: 100%` component such as `SplitPane` or `GraphCanvas`. Never `calc(100vh - …)`: the shell's chrome changes, the calc does not. The canvas reserves its scrollbar's width (`scrollbar-gutter: stable`), so content does not shift when a page grows past the screen.
-- A page that is edge to edge (a board, a chat, a split view) wraps itself in `<ShellPage mode="fill">`, not CSS on `.shell-layout__*`: see ShellPage below. Never select `.shell-layout__canvas` or another `.shell-layout__*` class from an app.
+- **Document flow.** The root is `min-height: 100dvh` (`100vh` where unsupported) and has no fixed height: it is as tall as its page, and the window scrolls, so the browser's own scroll restoration, find in page and keyboard scrolling work. Do not give the canvas a height or make it a scroller, and do not set `overflow: hidden` or a fixed height on `html`, `body`, `#root` or a wrapper around the shell (a `height: 100vh` wrapper clips the grown shell: use `min-height`). To embed the shell in a smaller box, set `--shell-height` on it (`style={{ '--shell-height': '320px' }}`); give the box `overflow: auto` if the page is taller, and the chrome sticks to that box.
+- **The chrome is sticky.** The titlebar sticks to the top, the topbar (or the 56px mobile header) under it, the statusbar to the bottom, and the sidebar column sits beside the page for the window's height between the titlebar and statusbar, its nav scrolling inside itself. The shell sets `--shell-sticky-top` (titlebar plus topbar height; 0 when absent) on the root: use `top: var(--shell-sticky-top)` for your own sticky elements inside the canvas (a table header, a toolbar), not `top: 0`, which hides them under the topbar. The root also gets `scroll-padding-top` and `scroll-padding-bottom` for the chrome, so anchors, `scrollIntoView` and focus land between the topbar and statusbar. The chrome sits at z-index 20, under Modal, Drawer, Toast and dropdowns.
+- The canvas already has padding (`22px 26px 32px`, `18px 20px 28px` at ≤1024px, `14px 16px 24px` at ≤640px) and an 8px top-left radius. Do not add outer padding or a `<main>` of your own. It is a plain block (normal margin collapsing and `margin: auto`), `position: relative`, as tall as its page and at least as tall as the room left, so a short page still reaches the statusbar. An absolutely positioned element in a page is positioned against it; the page grows to hold it.
+- Anything with `height: 100%` (`SplitPane`, `GraphCanvas`, `BranchMap`, `MapCanvas`, `PaneRail`, `KanbanBoard`, `TraceViewer`, `LogStream`, `InspectorPanel`, `Calendar`), and `DetailDrawer` (positioned against the canvas), needs a parent with a height. In document flow the canvas has none, so a page built on them is `<ShellPage mode="fill">`: see ShellPage below. Never `calc(100vh - …)`: the shell's chrome changes, the calc does not.
+- A `Panel` or `Table` clips its content with `overflow: hidden`, which makes it the scroll container a `position: sticky` descendant sticks to, so a sticky table header inside one never sticks. Set `overflow: clip` on the Table or Panel (it clips without becoming a scroller).
+- A page that is edge to edge or needs a region the height of the window (a board, a map, a chat, a split view) wraps itself in `<ShellPage mode="fill">`, not CSS on `.shell-layout__*`. Never select `.shell-layout__canvas` or another `.shell-layout__*` class from an app.
+- **Migrating from the fixed-height canvas** (before this, the canvas was a fixed-height scroller): move a page that was a fixed-height region (absolutely positioned against the canvas, or `height: 100%`) into `<ShellPage mode="fill">`; replace `top: 0` on sticky elements inside the canvas with `top: var(--shell-sticky-top)`; delete `html, body, #root { height: 100% }`, `body { overflow: hidden }`, any `overflow: visible` workaround that let a sticky header escape the canvas, and any rule on `.shell-layout__canvas`; read window scroll (`window.scrollY`, `scrollTo`) where code read the canvas's `scrollTop`.
 - A region renders only when its config object is passed and `hide` is not `true`; `hide` is stripped before props reach the child. Topbar actions go in the `children` key of the `topbar` config.
 - `appTitle` with a sidebar becomes the sidebar's header (it overrides `sidebar.appTitle`), the collapse toggle moves into its action slot, and its `collapsed` follows the sidebar. Without a sidebar (`sidebar` left out, `false`, or `{ hide: true }`) there is no left rail: only its `mark` is drawn, at the start of the topbar (named for the app, `role="img"`), and the name and version are not, so put the name in the breadcrumb. With no topbar nothing is drawn. `appTitle={{ hide: true }}` needs no `title`.
 - ShellLayout holds no collapse state: the sidebar's toggle works on its own (seed it with `defaultCollapsed`), or pass `collapsed` and `onCollapse` in the `sidebar` config to control it.
@@ -342,7 +345,7 @@ import { ShellLayout } from '@tinkermonkey/heimdall-ui'
 
 ## ShellPage
 
-A page inside `ShellLayout`'s canvas that declares how it sits there. The default, `mode="scroll"`, is the canvas as it is: padded, and scrolling when the page is taller than the window. `mode="fill"` makes the page edge to edge: the canvas drops its padding and its scrolling, the page fills the canvas exactly, and the page's own regions scroll. The page declares this itself, so a route can switch it (a chat that is edge to edge, a settings page that scrolls) with nothing on the shell.
+A page inside `ShellLayout`'s canvas that declares how it sits there. The default, `mode="scroll"`, is the canvas as it is: a padded block as tall as the page, with the window scrolling. `mode="fill"` makes the page a region exactly the window tall (less the chrome), edge to edge: the shell is the window's height, the canvas drops its padding, the page fills it, and the page's own regions scroll. The page declares this itself, so a route can switch it (a chat that is edge to edge, a settings page that scrolls) with nothing on the shell. Switching resets the window's scroll position to the top.
 
 ```tsx
 import { ShellPage } from '@tinkermonkey/heimdall-ui'
@@ -352,7 +355,7 @@ import { ShellPage } from '@tinkermonkey/heimdall-ui'
 
 | Prop | Type | Default | Description |
 | ---- | ---- | ------- | ----------- |
-| `mode` | `'scroll' \| 'fill'` | `'scroll'` | `'fill'` removes the canvas's padding and scrolling and fills it; it must be a direct child of `ShellLayout` |
+| `mode` | `'scroll' \| 'fill'` | `'scroll'` | `'fill'` makes the shell exactly the window tall and the page fill the canvas edge to edge, with no padding; it must be a direct child of `ShellLayout` |
 | `...divProps` | | | Remaining props spread onto the `<div>` (ref forwarded) |
 
 ### Usage
@@ -380,7 +383,7 @@ import { ShellPage } from '@tinkermonkey/heimdall-ui'
 ### Gotchas
 
 - A fill page is a flex column. Give each region that should take the rest of the height `flex: 1; min-height: 0` (and `min-width: 0` in a row); without `min-height: 0` a region grows to its content and the page overflows instead of scrolling inside it.
-- A direct child of a page keeps its natural height (`flex-shrink: 0`, zero specificity), so a header strip stays as tall as it is.
+- A direct child of a fill page keeps its natural height (`flex-shrink: 0`, zero specificity), so a header strip stays as tall as it is.
 - A fill page has no padding: give a region its own if it needs it. The canvas's rounded top-left corner stays.
-- The edge-to-edge rule matches only a direct child (`.shell-layout__canvas:has(> .shell-page--fill)`), so wrap the whole page, not a part of it. It needs `:has()` (Chrome 105, Safari 15.4, Firefox 121). Where `:has()` is missing the page still fills, but the canvas keeps its padding and scrolls.
-- `mode="scroll"` adds nothing but a flex-column wrapper: use it to give the page a ref or class, or leave the wrapper out and put the content straight in `ShellLayout`.
+- The shell switches to the window's height when its canvas has a `.shell-page--fill` child, so wrap the whole page, not a part of it; a `display: contents` wrapper hides it. It needs `:has()` (Chrome 105, Safari 15.4, Firefox 121); where `:has()` is missing a fill page does not get the window's height and its regions collapse.
+- `mode="scroll"` adds nothing but a block wrapper: use it to give the page a ref or class, or leave the wrapper out and put the content straight in `ShellLayout`.

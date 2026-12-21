@@ -15,7 +15,7 @@ export default function AppTitleMarkTestPage() {
         <AppTitle title="Custom mark" version="v0.1.0" mark={<Icon name="star" size={20} style={{ color: 'rgb(var(--accent-primary))' }} />} />
         <AppTitle title="Custom mark" collapsed mark={<Icon name="star" size={20} style={{ color: 'rgb(var(--accent-primary))' }} />} />
       </div>
-      {/* Visually hidden, absolutely positioned far below the fold: with an unpositioned canvas it extends the document. */}
+      {/* Visually hidden, absolutely positioned far below the fold: the canvas is its containing block, so the page grows to hold it. */}
       <div
         data-testid="canvas-probe"
         style={{ position: 'absolute', top: '300vh', left: 0, width: 1, height: 1, overflow: 'hidden' }}
