@@ -1,0 +1,25 @@
+{
+  "version": 1,
+  "changesetId": "changeset-1797887074640-sp0l0sc5j",
+  "changesetName": "extract-ea4f24d..718-fix",
+  "gitHead": "4be22e302496acb1cb85f4a8bfbcc73c3af1a415",
+  "since": "origin/main",
+  "base": "ea4f24dd39e2cd88873ef09d57ebcc21b8d0954b",
+  "layers": null,
+  "writtenAt": "2026-12-21T21:04:35.319Z",
+  "staged": [
+    {
+      "id": "testing.testcasesketch.modal-initial-focus-718-falls-back-to-the-first-focusable-element-when-the-selector-is-not-valid-css",
+      "file": "src/components/__tests__/modalInitialFocus.test.tsx",
+      "symbol": "Modal initialFocus (#718) > falls back to the first focusable element when the selector is not valid CSS",
+      "name": "Modal initialFocus (#718) > falls back to the first focusable element when the selector is not valid CSS",
+      "origin": {
+        "by": "agent"
+      }
+    }
+  ],
+  "updated": [],
+  "candidateDeletes": [],
+  "suggestedLinks": [],
+  "suggestedDeletes": []
+}

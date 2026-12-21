@@ -4,7 +4,7 @@ import { applyDarkCanvasMode, assertFontsLoaded, freezeAnimations, loadSelfHoste
 // ConfirmDialog `confirmText` and `loading`, and Modal `dismissible` (#668). Page:
 // src/test-pages/ConfirmDialogStatesTestPage.tsx (?example=confirm-dialog-states): a dialog open on load that
 // asks for "cls_organism", and whose Confirm starts work that never ends. The default dialog's snapshots are
-// overlay-components.spec.ts's and do not change. Screenshots are taken with reduced motion, so the spinner sits still.
+// overlay-components.spec.ts's and do not change. The dialog opens with focus in the input (#718). Screenshots are taken with reduced motion, so the spinner sits still.
 
 test.use({ reducedMotion: 'reduce' })
 
@@ -30,6 +30,8 @@ test.describe('integration: ConfirmDialog states', () => {
 
       test('typed empty: Confirm is off until the name is typed', async ({ page }) => {
         await expect(confirm(page)).toBeDisabled()
+        // Focus starts in the input (#718), so the snapshot shows its ring.
+        await expect(input(page)).toBeFocused()
         await expect(page).toHaveScreenshot(`confirm-dialog-typed-empty-${canvas}.png`, { maxDiffPixelRatio: 0.01 })
       })
 
@@ -50,6 +52,13 @@ test.describe('integration: ConfirmDialog states', () => {
 
   test.describe('behaviour', () => {
     test.beforeEach(async ({ page }) => open(page))
+
+    test('a typed dialog opens with focus in the input, and Enter there confirms once the name matches', async ({ page }) => {
+      await expect(input(page)).toBeFocused()
+      await page.keyboard.type('cls_organism')
+      await page.keyboard.press('Enter')
+      await expect(page.getByTestId('log')).toHaveText('confirm')
+    })
 
     test('Enter confirms only once the name matches', async ({ page }) => {
       await input(page).fill('cls_organ')

@@ -3737,6 +3737,78 @@ testing.testcasesketch.compute-tooltip-position-uses-the-least-overflowing-side-
     created_at: 2026-11-24T19:01:20.532Z
     updated_at: 2026-11-24T19:01:20.532Z
     version: 1
+testing.testcasesketch.confirm-dialog-opening-focus-718-falls-back-to-the-first-focusable-element-when-a-typed-dialog-24fc6f4f:
+  id: 32e54981-efbc-437f-baea-3895e94df73e
+  path: testing.testcasesketch.confirm-dialog-opening-focus-718-falls-back-to-the-first-focusable-element-when-a-typed-dialog-24fc6f4f
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: ConfirmDialog opening focus (#718) > falls back to the first focusable element when a typed dialog opens already loading
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: src/components/__tests__/modalInitialFocus.test.tsx
+        symbol: ConfirmDialog opening focus (#718) > falls back to the first focusable element when a typed dialog opens already loading
+  metadata:
+    created_at: 2026-12-21T20:59:28.854Z
+    updated_at: 2026-12-21T20:59:28.854Z
+    version: 1
+testing.testcasesketch.confirm-dialog-opening-focus-718-lets-a-caller-aim-initial-focus-elsewhere:
+  id: 52eda0c1-834c-4890-9fe2-4099e3ca93f1
+  path: testing.testcasesketch.confirm-dialog-opening-focus-718-lets-a-caller-aim-initial-focus-elsewhere
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: ConfirmDialog opening focus (#718) > lets a caller aim initialFocus elsewhere
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: src/components/__tests__/modalInitialFocus.test.tsx
+        symbol: ConfirmDialog opening focus (#718) > lets a caller aim initialFocus elsewhere
+  metadata:
+    created_at: 2026-12-21T20:59:28.854Z
+    updated_at: 2026-12-21T20:59:28.854Z
+    version: 1
+testing.testcasesketch.confirm-dialog-opening-focus-718-opens-a-dialog-without-confirm-text-as-it-always-did-with-focus-on-42266de7:
+  id: 863ea6d2-ed19-4449-9cfb-1d138e5d3b9d
+  path: testing.testcasesketch.confirm-dialog-opening-focus-718-opens-a-dialog-without-confirm-text-as-it-always-did-with-focus-on-42266de7
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: ConfirmDialog opening focus (#718) > opens a dialog without confirmText as it always did, with focus on the close button
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: src/components/__tests__/modalInitialFocus.test.tsx
+        symbol: ConfirmDialog opening focus (#718) > opens a dialog without confirmText as it always did, with focus on the close button
+  metadata:
+    created_at: 2026-12-21T20:59:28.854Z
+    updated_at: 2026-12-21T20:59:28.854Z
+    version: 1
+testing.testcasesketch.confirm-dialog-opening-focus-718-opens-a-typed-dialog-with-focus-in-the-input:
+  id: 52d12823-48af-4bb1-ac17-4b24e6b03bf8
+  path: testing.testcasesketch.confirm-dialog-opening-focus-718-opens-a-typed-dialog-with-focus-in-the-input
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: ConfirmDialog opening focus (#718) > opens a typed dialog with focus in the input
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: src/components/__tests__/modalInitialFocus.test.tsx
+        symbol: ConfirmDialog opening focus (#718) > opens a typed dialog with focus in the input
+  metadata:
+    created_at: 2026-12-21T20:59:28.854Z
+    updated_at: 2026-12-21T20:59:28.854Z
+    version: 1
 testing.testcasesketch.confirm-dialog-pending-state-668-an-empty-confirm-text-gates-nothing:
   id: f62f15ae-9272-4e3d-990b-7b57020d2112
   path: testing.testcasesketch.confirm-dialog-pending-state-668-an-empty-confirm-text-gates-nothing
@@ -13486,6 +13558,24 @@ testing.testcasesketch.integration-chat-components-visual-regression-light-canva
   metadata:
     created_at: 2026-11-24T19:01:20.556Z
     updated_at: 2026-11-24T19:01:20.556Z
+    version: 1
+testing.testcasesketch.integration-confirm-dialog-states-behaviour-a-typed-dialog-opens-with-focus-in-the-input-and-enter-1cc9ee83:
+  id: e361479a-8d98-4d43-aa89-3db6b7db0ab4
+  path: testing.testcasesketch.integration-confirm-dialog-states-behaviour-a-typed-dialog-opens-with-focus-in-the-input-and-enter-1cc9ee83
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: "integration: ConfirmDialog states > behaviour > a typed dialog opens with focus in the input, and Enter there confirms once the name matches"
+  attributes:
+    status: automated
+  source_reference:
+    provenance: manual
+    locations:
+      - file: tests/confirm-dialog-states.spec.ts
+        symbol: "integration: ConfirmDialog states > behaviour > a typed dialog opens with focus in the input, and Enter there confirms once the name matches"
+  metadata:
+    created_at: 2026-12-21T20:59:28.854Z
+    updated_at: 2026-12-21T20:59:28.854Z
     version: 1
 testing.testcasesketch.integration-confirm-dialog-states-behaviour-before-loading-escape-closes-the-dialog-as-it-always-did:
   id: 1e59fa0c-6540-4a0c-80a8-ca37c15ec735
@@ -30932,6 +31022,114 @@ testing.testcasesketch.modal-dismissible-668-the-close-button-stays-dimmed-and-d
   metadata:
     created_at: 2026-12-21T20:20:54.133Z
     updated_at: 2026-12-21T20:20:54.133Z
+    version: 1
+testing.testcasesketch.modal-initial-focus-718-falls-back-to-the-first-focusable-element-when-the-match-is-disabled:
+  id: 0f27bb47-dc94-4b1f-aa62-a1baf554c89e
+  path: testing.testcasesketch.modal-initial-focus-718-falls-back-to-the-first-focusable-element-when-the-match-is-disabled
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: Modal initialFocus (#718) > falls back to the first focusable element when the match is disabled
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: src/components/__tests__/modalInitialFocus.test.tsx
+        symbol: Modal initialFocus (#718) > falls back to the first focusable element when the match is disabled
+  metadata:
+    created_at: 2026-12-21T20:59:28.854Z
+    updated_at: 2026-12-21T20:59:28.854Z
+    version: 1
+testing.testcasesketch.modal-initial-focus-718-falls-back-to-the-first-focusable-element-when-the-selector-is-not-valid-css:
+  id: 5d9bae91-c314-437e-8604-33b52c5f2ad6
+  path: testing.testcasesketch.modal-initial-focus-718-falls-back-to-the-first-focusable-element-when-the-selector-is-not-valid-css
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: Modal initialFocus (#718) > falls back to the first focusable element when the selector is not valid CSS
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: src/components/__tests__/modalInitialFocus.test.tsx
+        symbol: Modal initialFocus (#718) > falls back to the first focusable element when the selector is not valid CSS
+  metadata:
+    created_at: 2026-12-21T21:04:15.133Z
+    updated_at: 2026-12-21T21:04:15.133Z
+    version: 1
+testing.testcasesketch.modal-initial-focus-718-falls-back-to-the-first-focusable-element-when-the-selector-matches-nothing:
+  id: 38fdfe0c-efba-4092-818f-eef6f6c12f54
+  path: testing.testcasesketch.modal-initial-focus-718-falls-back-to-the-first-focusable-element-when-the-selector-matches-nothing
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: Modal initialFocus (#718) > falls back to the first focusable element when the selector matches nothing
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: src/components/__tests__/modalInitialFocus.test.tsx
+        symbol: Modal initialFocus (#718) > falls back to the first focusable element when the selector matches nothing
+  metadata:
+    created_at: 2026-12-21T20:59:28.854Z
+    updated_at: 2026-12-21T20:59:28.854Z
+    version: 1
+testing.testcasesketch.modal-initial-focus-718-focuses-the-element-a-selector-names:
+  id: 8274bf2d-47d0-42a2-be0b-fd4185c02c63
+  path: testing.testcasesketch.modal-initial-focus-718-focuses-the-element-a-selector-names
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: Modal initialFocus (#718) > focuses the element a selector names
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: src/components/__tests__/modalInitialFocus.test.tsx
+        symbol: Modal initialFocus (#718) > focuses the element a selector names
+  metadata:
+    created_at: 2026-12-21T20:59:28.854Z
+    updated_at: 2026-12-21T20:59:28.854Z
+    version: 1
+testing.testcasesketch.modal-initial-focus-718-focuses-the-first-focusable-element-the-close-button-by-default:
+  id: b5858d6b-ca4a-4d66-a5ff-ed12469cf784
+  path: testing.testcasesketch.modal-initial-focus-718-focuses-the-first-focusable-element-the-close-button-by-default
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: Modal initialFocus (#718) > focuses the first focusable element, the close button, by default
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: src/components/__tests__/modalInitialFocus.test.tsx
+        symbol: Modal initialFocus (#718) > focuses the first focusable element, the close button, by default
+  metadata:
+    created_at: 2026-12-21T20:59:28.854Z
+    updated_at: 2026-12-21T20:59:28.854Z
+    version: 1
+testing.testcasesketch.modal-initial-focus-718-gives-focus-back-to-the-opener-when-the-modal-closes:
+  id: ae941a96-55ed-434a-a0aa-d9627c6d27a5
+  path: testing.testcasesketch.modal-initial-focus-718-gives-focus-back-to-the-opener-when-the-modal-closes
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: Modal initialFocus (#718) > gives focus back to the opener when the modal closes
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: src/components/__tests__/modalInitialFocus.test.tsx
+        symbol: Modal initialFocus (#718) > gives focus back to the opener when the modal closes
+  metadata:
+    created_at: 2026-12-21T20:59:28.854Z
+    updated_at: 2026-12-21T20:59:28.854Z
     version: 1
 testing.testcasesketch.navigation-routes-pay-the-normal-crossing-cost:
   id: ff24cd7f-c272-4f51-8b42-7af9707bb288

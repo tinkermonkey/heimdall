@@ -1,0 +1,19 @@
+id: changeset-1797886659288-2aftgqybm
+name: confirm-dialog-initial-focus-718
+description: |-
+  A ConfirmDialog with `confirmText` opens with focus in its input, not on the close button (#718). Modal and `useFocusTrap` get an `initialFocus` selector to choose the element that takes focus on open.
+
+  **In scope:**
+  - `application.applicationfunction.focus-trap`: `initialFocus` takes a CSS selector (inside the trapped element) as well as a boolean; a missing, disabled or unfocusable match falls back to the first focusable element; focus return is unchanged.
+  - `ux.librarycomponent.modal`: new `initialFocus` prop (a selector), passed to the trap. Left out, the first focusable element takes focus as before.
+  - `ux.librarycomponent.confirm-dialog`: with `confirmText` it points `initialFocus` at the input; a caller can override it. Other dialogs keep their focus order.
+  - Tests: Vitest for the selector, the fallbacks, focus return and the typed dialog; the typed-empty Playwright snapshots move (focus ring from × to the input).
+
+  **Done when:** a typed dialog opens with focus in the input; every other dialog opens with focus where it did; no baseline but the two typed-empty ones moves.
+created: 2026-12-21T20:57:39.308Z
+modified: 2026-12-21T21:03:38.507Z
+status: committed
+baseSnapshot: v2:sha256:eb38668a49e48d58d7d6579b07864c3c45217fde89d8d2c35acd4bfba4fa8fee
+origin:
+  kind: plan
+purpose: plan

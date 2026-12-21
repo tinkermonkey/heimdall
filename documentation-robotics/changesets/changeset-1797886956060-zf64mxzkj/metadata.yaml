@@ -1,0 +1,14 @@
+id: changeset-1797886956060-zf64mxzkj
+name: extract-ea4f24d..718
+description: As-built record of the initialFocus build (#718), verifying confirm-dialog-initial-focus-718.
+created: 2026-12-21T21:02:36.078Z
+modified: 2026-12-21T21:03:38.566Z
+status: recorded
+baseSnapshot: v2:sha256:eb38668a49e48d58d7d6579b07864c3c45217fde89d8d2c35acd4bfba4fa8fee
+origin:
+  kind: extract
+purpose: verification
+verifies: changeset-1797886659288-2aftgqybm
+scope:
+  since: origin/main
+  codeCommit: f229fd2cd891e0ff7430956302e60f23c8a5b0c9
