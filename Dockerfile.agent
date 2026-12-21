@@ -7,6 +7,7 @@ USER root
 
 # ============================================================================
 # Playwright/Chromium system dependencies + font rendering consistency
+# (Firefox's and WebKit's libraries come with their install, below)
 # ============================================================================
 RUN apt-get update -qq && \
     apt-get install -y --no-install-recommends \
@@ -99,10 +100,19 @@ RUN --mount=type=cache,target=/root/.npm \
     rm -rf /tmp/heimdall-manifests
 
 # ============================================================================
-# Install Playwright Chromium browser
+# Install the Playwright browsers: Chromium, Firefox and WebKit, with their
+# system libraries (the `firefox` and `webkit` projects in playwright.config.ts
+# run tests/shell-focus-chrome.spec.ts). Same command as the CI workflows
+# (.github/workflows/ci.yml): 900 s because WebKit's libraries are a ~140 MB
+# apt download, and if apt fails, the browsers alone are installed.
 # ============================================================================
-RUN PLAYWRIGHT_BROWSERS_PATH=/opt/playwright-browsers \
-    npx --prefix /opt/deps playwright install chromium
+RUN export PLAYWRIGHT_BROWSERS_PATH=/opt/playwright-browsers && \
+    { timeout 900 npx --prefix /opt/deps playwright install --with-deps chromium firefox webkit || { \
+        echo "WARNING: apt dependencies failed to install; installing the browsers only" >&2 && \
+        npx --prefix /opt/deps playwright install chromium firefox webkit; \
+    }; } && \
+    apt-get clean && \
+    rm -rf /var/lib/apt/lists/*
 
 # ============================================================================
 # Fix ownership of pre-installed dependencies and browser cache

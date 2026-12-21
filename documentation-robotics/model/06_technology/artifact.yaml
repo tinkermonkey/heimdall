@@ -259,7 +259,7 @@ technology.artifact.heimdall-agent-environment-image:
   type: artifact
   layer_id: technology
   name: Heimdall Agent Environment Image
-  description: "Dockerfile.agent: container image for coding agents working on this repo, with Playwright/Chromium system libraries, fonts and pinned locale and TZ for consistent screenshots."
+  description: "Dockerfile.agent: container image for coding agents working on this repo, with the Playwright browsers (Chromium, Firefox and WebKit) and their system libraries, fonts and pinned locale and TZ for consistent screenshots; the chromium, firefox and webkit Playwright projects run in it."
   attributes:
     artifactType: container-image
   source_reference:
@@ -268,8 +268,8 @@ technology.artifact.heimdall-agent-environment-image:
       - file: Dockerfile.agent
   metadata:
     created_at: 2026-11-24T19:01:20.530Z
-    updated_at: 2026-11-24T19:01:20.530Z
-    version: 1
+    updated_at: 2026-12-21T22:04:14.086Z
+    version: 2
 technology.artifact.heimdall-ui-package:
   id: f4ff6b31-1ce8-420d-9737-0e40bcc8ed60
   path: technology.artifact.heimdall-ui-package
