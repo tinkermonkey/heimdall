@@ -151,3 +151,47 @@ describe('Select test ids and item attributes', () => {
     expect(b.props['data-kind']).toBe('second')
   })
 })
+
+// The trigger is a select-only combobox (#690): role="combobox" is what makes aria-required,
+// aria-invalid and aria-errormessage valid on it. The repo has no axe dependency, so this is the
+// equivalent check of axe's `aria-allowed-attr` and `aria-valid-attr-value` for this one element.
+describe('Select trigger role', () => {
+  // The WAI-ARIA 1.2 combobox role's supported attributes, and the global ones.
+  const comboboxAttributes = new Set([
+    'aria-activedescendant', 'aria-autocomplete', 'aria-controls', 'aria-expanded', 'aria-haspopup',
+    'aria-readonly', 'aria-required', 'aria-invalid', 'aria-errormessage',
+    'aria-label', 'aria-labelledby', 'aria-describedby', 'aria-description', 'aria-details',
+    'aria-disabled', 'aria-busy', 'aria-hidden', 'aria-live', 'aria-atomic', 'aria-relevant',
+    'aria-controls', 'aria-current', 'aria-flowto', 'aria-keyshortcuts', 'aria-owns', 'aria-roledescription',
+  ])
+
+  it('is a combobox for a listbox, and does not change with state', () => {
+    for (const props of [{}, { error: true }, { disabled: true }, { multiple: true }]) {
+      const { root } = render(noneSelect(props))
+      expect(trigger(root).props.role).toBe('combobox')
+      expect(trigger(root).props['aria-haspopup']).toBe('listbox')
+    }
+  })
+
+  it('points aria-controls at the listbox, which is always rendered', () => {
+    const { root } = render(noneSelect())
+    const listbox = root.find((n) => n.props.role === 'listbox')
+    expect(trigger(root).props['aria-controls']).toBe(listbox.props.id)
+    expect(listbox.props.id).toBeTruthy()
+  })
+
+  it('puts only attributes the combobox role supports on a required Select with an error', () => {
+    const { root } = render(
+      noneSelect({ required: true, error: true, 'aria-errormessage': 'verdict-error', 'aria-describedby': 'verdict-hint', ariaLabel: 'Verdict' }),
+    )
+    const t = trigger(root)
+    expect(t.props['aria-required']).toBe(true)
+    expect(t.props['aria-invalid']).toBe(true)
+    expect(t.props['aria-errormessage']).toBe('verdict-error')
+    const used = Object.keys(t.props).filter((k) => k.startsWith('aria-'))
+    expect(used.filter((k) => !comboboxAttributes.has(k))).toEqual([])
+    // aria-expanded is always a boolean on a combobox, and an accessible name is set.
+    expect(typeof t.props['aria-expanded']).toBe('boolean')
+    expect(t.props['aria-label']).toBe('Verdict')
+  })
+})

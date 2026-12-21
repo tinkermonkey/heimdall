@@ -92,16 +92,21 @@ export function useDropdownMenu({
       const items = getItems()
       if (items.length === 0) return
 
-      let currentIndex = focusedValue === null ? -1 : items.indexOf(focusedValue)
-      // If focusedValue doesn't match any item, use the first item
-      if (currentIndex < 0) currentIndex = 0
-      const lastIndex = items.length - 1
       const target = e.target as HTMLElement | null
       const targetIsItem = target?.hasAttribute('data-dropdown-item')
       const targetIsSearch = target?.hasAttribute('data-dropdown-search')
       const search = panel?.querySelector<HTMLElement>(SEARCH_SELECTOR)
+      // The row that has focus is the position: focusedValue is state, and trails focus for a render
+      // after the panel opens, so a key pressed in that window must not read it as "nothing focused"
+      // (#692). With no row focused (the trigger, the search input), fall back to the tracked item.
+      const targetValue = targetIsItem ? target?.getAttribute('data-dropdown-item') ?? null : null
+      const position = targetValue !== null && items.includes(targetValue) ? targetValue : focusedValue
+      let currentIndex = position === null ? -1 : items.indexOf(position)
+      // If the position doesn't match any item, use the first item
+      if (currentIndex < 0) currentIndex = 0
+      const lastIndex = items.length - 1
       // Nothing focused yet (focus is on the search input): the first or last item.
-      const fromNothing = focusedValue === null
+      const fromNothing = position === null
 
       // Back from the first item to the search input.
       const backToSearch = () => {
