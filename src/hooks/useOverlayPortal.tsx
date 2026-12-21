@@ -1,4 +1,4 @@
-import { useEffect, useId, useLayoutEffect, useRef, useState, type ReactNode } from 'react'
+import { useEffect, useId, useLayoutEffect, useRef, useState, useSyncExternalStore, type ReactNode } from 'react'
 import { createPortal } from 'react-dom'
 import { registerPortalOwner } from './useDropdownPortal'
 
@@ -15,20 +15,24 @@ export const OVERLAY_PORTAL_ATTR = 'data-overlay-portal'
  */
 export const OVERLAY_ROOT_ATTR = 'data-overlay-root'
 
-// Open overlays stack in the order they opened: each takes the next z-index above its base, and the
-// count starts again when none is open.
-let openOverlays = 0
-let topLayer = 0
+// Open overlays stack in the order they opened: each takes the layer above the highest one open now,
+// so a Drawer that stays open doesn't push every later Modal higher.
+const openLayers = new Set<number>()
 
 function acquireLayer(): number {
-  if (openOverlays === 0) topLayer = 0
-  openOverlays++
-  return ++topLayer
+  const layer = Math.max(0, ...openLayers) + 1
+  openLayers.add(layer)
+  return layer
 }
 
-function releaseLayer() {
-  openOverlays--
+function releaseLayer(layer: number) {
+  openLayers.delete(layer)
 }
+
+// False for the server render and for hydration, true for every other client render.
+const noopSubscribe = () => () => {}
+const clientSnapshot = () => true
+const serverSnapshot = () => false
 
 /**
  * Where an overlay opened from `anchor` renders: the fullscreen element when it holds the anchor
@@ -67,10 +71,13 @@ export interface UseOverlayPortalReturn {
  * topbar or sidebar) can't trap an overlay that isn't its descendant: a Modal opened from a chrome
  * slot sits above the rest of the shell.
  *
- * Nothing touches `document` during render. Server rendering and the first client render draw an
- * open overlay in place, so the server's HTML has it and hydration matches; a layout effect then
- * moves it into the portal before paint. An overlay that opens later goes straight to the portal,
- * drawn once, in the same frame it opens.
+ * Nothing touches `document` during render. Server rendering and hydration draw an open overlay in
+ * place, so the server's HTML has it and hydration matches; a layout effect then moves it into the
+ * portal before paint. An overlay that mounts or opens later on the client goes straight to the
+ * portal, so its children mount once.
+ *
+ * The portal's contents live in one container element per overlay, which is moved between hosts
+ * (a fullscreen change) rather than re-created, so the overlay keeps its state and listeners.
  *
  * Overlays opened inside a fullscreen element or a `[data-overlay-root]` render in it, because
  * `document.body` is hidden or covered there.
@@ -83,38 +90,49 @@ export function useOverlayPortal({ mounted, open, baseZIndex }: UseOverlayPortal
   const anchorRef = useRef<HTMLSpanElement>(null)
   const [host, setHost] = useState<Element | null>(null)
   const [layer, setLayer] = useState(0)
-
-  // False for the server render and the first client render, which draw the overlay in place (the
-  // same markup, so hydration matches); a layout effect sets it before the browser paints.
-  const [placed, setPlaced] = useState(false)
-  useIsomorphicLayoutEffect(() => setPlaced(true), [])
+  const placed = useSyncExternalStore(noopSubscribe, clientSnapshot, serverSnapshot)
+  // The element the overlay renders into; it is attached to the host while the overlay is mounted.
+  const [container] = useState<HTMLElement | null>(() => {
+    if (typeof document === 'undefined') return null
+    const el = document.createElement('div')
+    el.style.display = 'contents'
+    return el
+  })
 
   useIsomorphicLayoutEffect(() => {
-    if (!mounted || !placed) {
+    if (!mounted || !placed || !container) {
       setHost(null)
       return
     }
-    const resolve = () => setHost(resolveHost(anchorRef.current))
+    const resolve = () => {
+      const next = resolveHost(anchorRef.current)
+      if (container.parentElement !== next) next.appendChild(container)
+      setHost(next)
+    }
     resolve()
     document.addEventListener('fullscreenchange', resolve)
-    return () => document.removeEventListener('fullscreenchange', resolve)
-  }, [mounted, placed])
+    return () => {
+      document.removeEventListener('fullscreenchange', resolve)
+      container.remove()
+    }
+  }, [mounted, placed, container])
 
   useIsomorphicLayoutEffect(() => {
     if (!open) {
       setLayer(0)
       return
     }
-    setLayer(acquireLayer())
-    return releaseLayer
+    const acquired = acquireLayer()
+    setLayer(acquired)
+    return () => releaseLayer(acquired)
   }, [open])
 
   useIsomorphicLayoutEffect(() => {
     const anchor = anchorRef.current
-    const root = host?.querySelector(`[${OVERLAY_PORTAL_ATTR}="${id}"]`)
+    const root = container?.querySelector(`[${OVERLAY_PORTAL_ATTR}="${id}"]`)
     if (!anchor || !root) return
     return registerPortalOwner(root, anchor)
-  }, [host, id])
+  }, [host, id, container])
 
   return {
     ready: mounted && placed && host !== null,
@@ -126,7 +144,7 @@ export function useOverlayPortal({ mounted, open, baseZIndex }: UseOverlayPortal
       return (
         <>
           <span ref={anchorRef} hidden data-overlay-anchor="" />
-          {host ? createPortal(overlay, host) : null}
+          {host && container ? createPortal(overlay, container) : null}
         </>
       )
     },

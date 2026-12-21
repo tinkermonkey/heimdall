@@ -28,6 +28,10 @@ const topAt = (page: Page, selector: string, within: string) =>
     [selector, within],
   )
 
+/** The overlay's root is in its portal container, which is a child of body. */
+const onBody = (page: Page, selector: string) =>
+  page.evaluate((sel) => document.querySelector(sel)!.parentElement?.parentElement === document.body, selector)
+
 const activeIn = (page: Page, selector: string) =>
   page.evaluate((sel) => !!document.activeElement?.closest(sel), selector)
 
@@ -39,7 +43,7 @@ test.describe('overlays render in a portal', () => {
     const modal = page.getByTestId('modal')
     await expect(modal).toBeVisible()
 
-    expect(await page.evaluate(() => document.querySelector('.modal-backdrop')!.parentElement === document.body)).toBe(true)
+    expect(await onBody(page, '.modal-backdrop')).toBe(true)
     for (const chrome of ['.titlebar', '.topbar', '.statusbar']) {
       expect(await topAt(page, chrome, '.modal-backdrop'), chrome).toBe(true)
     }
@@ -110,16 +114,31 @@ test.describe('overlays render in a portal', () => {
     expect((await zs()).modal).toBe(first)
   })
 
-  test('the CommandPalette is above the chrome and a Modal, and focuses its input', async ({ page }) => {
+  test('the CommandPalette is above the chrome, and focuses its input', async ({ page }) => {
     await open(page)
     await page.getByTestId('open-palette').click()
     await expect(page.getByTestId('command-palette')).toBeVisible()
     await expect(page.getByTestId('command-palette-input')).toBeFocused()
-    expect(await page.evaluate(() => document.querySelector('.command-palette-backdrop')!.parentElement === document.body)).toBe(true)
+    expect(await onBody(page, '.command-palette-backdrop')).toBe(true)
     expect(await topAt(page, '.titlebar', '.command-palette-backdrop')).toBe(true)
     await page.keyboard.press('Escape')
     await expect(page.getByTestId('command-palette')).toHaveCount(0)
     await expect(page.getByTestId('open-palette')).toBeFocused()
+  })
+
+  test('the CommandPalette opened over a Modal is above it', async ({ page }) => {
+    await open(page)
+    await page.getByTestId('open-modal').click()
+    await expect(page.getByTestId('modal')).toBeVisible()
+    // The topbar button is under the Modal's backdrop: send the click itself.
+    await page.getByTestId('open-palette').dispatchEvent('click')
+    await expect(page.getByTestId('command-palette')).toBeVisible()
+    const zs = await page.evaluate(() => ({
+      modal: Number(getComputedStyle(document.querySelector('.modal-backdrop')!).zIndex),
+      palette: Number(getComputedStyle(document.querySelector('.command-palette-backdrop')!).zIndex),
+    }))
+    expect(zs.palette).toBeGreaterThan(zs.modal)
+    expect(await topAt(page, '.command-palette', '.command-palette-backdrop')).toBe(true)
   })
 
   test('a click in a Modal opened from a Popover does not close the Popover', async ({ page }) => {
@@ -135,11 +154,44 @@ test.describe('overlays render in a portal', () => {
     await expect(page.getByTestId('popover-modal')).toHaveCount(0)
   })
 
+  test('a Modal opened from a Popover in the canvas is above the Popover', async ({ page }) => {
+    await open(page, 'variant=long&titlebar=1&canvaspopover=1')
+    await page.getByTestId('canvas-open-popover').click()
+    await expect(page.locator('.popover-panel')).toBeVisible()
+    await page.getByTestId('canvas-open-modal-from-popover').click()
+    await expect(page.getByTestId('canvas-popover-modal')).toBeVisible()
+    // The Popover stays open, and the Modal's backdrop and dialog are over its panel.
+    await expect(page.locator('.popover-panel')).toBeVisible()
+    expect(await topAt(page, '.popover-panel', '.modal-backdrop')).toBe(true)
+    expect(await topAt(page, '[data-testid="canvas-popover-modal-button"]', '.modal')).toBe(true)
+  })
+
   test('a Modal opened from an embedded shell is still on the body, above everything', async ({ page }) => {
     await open(page, 'variant=nested&overlays=1')
     await page.getByTestId('inner-open-modal').click()
     await expect(page.getByTestId('inner-modal')).toBeVisible()
-    expect(await page.evaluate(() => document.querySelector('.modal-backdrop')!.parentElement === document.body)).toBe(true)
+    expect(await onBody(page, '.modal-backdrop')).toBe(true)
     expect(await topAt(page, '[data-testid="inner-shell"] .titlebar', '.modal-backdrop')).toBe(true)
+  })
+
+  test('in a fullscreen element a Modal renders in it, and moves to body, as the same element, when fullscreen ends', async ({ page }) => {
+    await page.setViewportSize(SIZE)
+    await page.goto('/?example=fullscreen-container-ref')
+    await page.waitForLoadState('networkidle')
+    await page.locator('[aria-label="Fullscreen"]').click()
+    await expect(page.locator('[aria-label="Exit fullscreen"]')).toBeVisible()
+
+    await page.getByTestId('open-modal').click()
+    const modal = page.getByTestId('over-graph-modal')
+    await expect(modal).toBeVisible()
+    expect(await page.evaluate(() => document.fullscreenElement?.contains(document.querySelector('.modal-backdrop')) ?? false)).toBe(true)
+
+    // Mark the dialog's element: re-parenting must move it, not rebuild it.
+    await modal.evaluate((el) => ((el as unknown as { __mark: number }).__mark = 1))
+    await page.evaluate(() => document.exitFullscreen())
+    await expect(page.locator('[aria-label="Fullscreen"]')).toBeVisible()
+    await expect(modal).toBeVisible()
+    expect(await modal.evaluate((el) => (el as unknown as { __mark?: number }).__mark)).toBe(1)
+    expect(await onBody(page, '.modal-backdrop')).toBe(true)
   })
 })

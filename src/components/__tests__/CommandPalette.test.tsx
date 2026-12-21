@@ -24,9 +24,18 @@ const press = (key: string) =>
 beforeEach(() => {
   vi.useFakeTimers()
   keyHandlers = new Set()
+  const body = {
+    style: {},
+    contains: () => false,
+    querySelector: () => null,
+    appendChild: (el: { parentElement: unknown }) => {
+      el.parentElement = body
+    },
+  }
   ;(globalThis as { document?: unknown }).document = {
     activeElement: null,
-    body: { style: {}, contains: () => false, querySelector: () => null },
+    body,
+    createElement: () => ({ style: {}, parentElement: null, remove: () => {}, querySelector: () => null }),
     documentElement: { clientWidth: 1000 },
     fullscreenElement: null,
     addEventListener: (type: string, h: Handler) => type === 'keydown' && keyHandlers.add(h),

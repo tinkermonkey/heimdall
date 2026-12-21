@@ -19,7 +19,7 @@ import { Table } from '../components/Table'
 //   embedded     no page-level shell at all: only a ShellLayout in a box (`--shell-height: 300px`) on a plain page
 // `?sidebar=expanded|collapsed` shows a sidebar (default none, as an app with the sidebar hidden);
 // `?titlebar=1` adds a titlebar; `?topbar=none` leaves the topbar out (on a phone the menu button then sits
-// in the mobile header). `?overlays=1` puts buttons in the titlebar and topbar that open a CommandPalette, a
+// in the mobile header). `?canvaspopover=1` adds a Popover to the canvas (not a sticky slot). `?overlays=1` puts buttons in the titlebar and topbar that open a CommandPalette, a
 // Modal and a Drawer from the chrome slots; the Drawer has a button that opens a Modal over it (the page is
 // long, so the window scrolls and the sticky chrome is what an overlay has to cover).
 type Variant = 'short' | 'long' | 'fill' | 'fill-split' | 'nested' | 'embedded'
@@ -143,17 +143,17 @@ function OverlayButtons({ prefix = '', modalOnly = false }: { prefix?: string; m
   )
 }
 
-function PopoverMenu() {
+function PopoverMenu({ prefix = '' }: { prefix?: string }) {
   const [modal, setModal] = useState(false)
   return (
     <Popover>
       <Popover.Trigger>
-        <Button data-testid="open-popover" size="sm">More</Button>
+        <Button data-testid={`${prefix}open-popover`} size="sm">More</Button>
       </Popover.Trigger>
       <Popover.Panel aria-label="More">
-        <Button data-testid="open-modal-from-popover" size="sm" onClick={() => setModal(true)}>Open modal</Button>
-        <Modal open={modal} onClose={() => setModal(false)} title="From the popover" data-testid="popover-modal">
-          <button type="button" data-testid="popover-modal-button">Inside the dialog</button>
+        <Button data-testid={`${prefix}open-modal-from-popover`} size="sm" onClick={() => setModal(true)}>Open modal</Button>
+        <Modal open={modal} onClose={() => setModal(false)} title="From the popover" data-testid={`${prefix}popover-modal`}>
+          <button type="button" data-testid={`${prefix}popover-modal-button`}>Inside the dialog</button>
         </Modal>
       </Popover.Panel>
     </Popover>
@@ -213,6 +213,12 @@ export default function ShellScrollTestPage() {
       }
       statusbar={{ left: <span>ready</span> }}
     >
+      {/* A Popover in the canvas (not in a sticky slot): its panel is in the page's stacking context. */}
+      {q.get('canvaspopover') === '1' && (
+        <div style={{ padding: '8px 26px' }}>
+          <PopoverMenu prefix="canvas-" />
+        </div>
+      )}
       <Page variant={variant} />
     </ShellLayout>
   )
