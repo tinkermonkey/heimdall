@@ -88,6 +88,12 @@ Icon spec: Lucide-style outline, 24×24 viewBox, `stroke-width: 1.75`, `currentC
 - No bouncy easing, no transforms on press, no ripple effects
 - Status pulse (live indicator): `1.6s ease-out infinite`, scale `0.6→1.4` + opacity `0.5→0` on an absolutely-positioned glow circle behind a solid dot
 
+## Prop Naming for State
+
+- Boolean state is `x` / `onXChange` / `defaultX`: the controlled value, the change callback, the uncontrolled starting value.
+- Open state is `open` / `onOpenChange` / `defaultOpen`. Never name it `isOpen`. `Modal`, `ConfirmDialog`, `Drawer`, `CommandPalette`, `Toast` and `WorkspaceSwitcherDialog` take `open`; `isOpen` is a `@deprecated` alias they still accept, and `open` wins when both are given.
+- Dialogs keep `onClose` (a request to close). A new component with its own open state adds `onOpenChange` and `defaultOpen`.
+
 ## Core Components
 
 ### Buttons (`.btn`)

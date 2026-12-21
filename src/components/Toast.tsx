@@ -5,7 +5,10 @@ import { Icon, IconName } from './Icon'
 export type ToastVariant = 'success' | 'error' | 'warning' | 'info'
 
 export interface ToastProps extends React.HTMLAttributes<HTMLDivElement> {
-  isOpen: boolean
+  /** Whether the toast is shown. */
+  open?: boolean
+  /** @deprecated Use `open`. Kept as an alias until the next major; `open` wins when both are given. */
+  isOpen?: boolean
   onClose: () => void
   title?: string
   subtitle?: string
@@ -43,7 +46,8 @@ const variantColors: Record<ToastVariant, string> = {
 
 export const Toast = React.forwardRef<HTMLDivElement, ToastProps>(
   ({
-    isOpen,
+    open,
+    isOpen: isOpenAlias,
     onClose,
     title,
     subtitle,
@@ -59,6 +63,7 @@ export const Toast = React.forwardRef<HTMLDivElement, ToastProps>(
     onBlur,
     ...props
   }, ref) => {
+    const isOpen = open ?? isOpenAlias ?? false
     const [hovered, setHovered] = useState(false)
     const [focused, setFocused] = useState(false)
     const paused = pauseOnInteraction && (hovered || focused)

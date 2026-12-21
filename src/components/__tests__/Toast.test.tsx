@@ -11,7 +11,7 @@ const rootOf = (r: ReactTestRenderer) => r.root.findAll((n) => n.type === 'div' 
 const mount = (props: Partial<ToastProps> = {}, onClose = vi.fn()) => {
   let r!: ReactTestRenderer
   act(() => {
-    r = create(<Toast isOpen onClose={onClose} title="Saved" {...props} />)
+    r = create(<Toast open onClose={onClose} title="Saved" {...props} />)
   })
   return { r, onClose }
 }
@@ -107,7 +107,7 @@ describe('Toast auto-dismiss', () => {
     const second = vi.fn()
     const { r } = mount({ duration: 1000 }, first)
     advance(600)
-    act(() => r.update(<Toast isOpen onClose={second} title="Saved" duration={1000} />))
+    act(() => r.update(<Toast open onClose={second} title="Saved" duration={1000} />))
     advance(399)
     expect(second).not.toHaveBeenCalled()
     advance(1)
@@ -119,8 +119,8 @@ describe('Toast auto-dismiss', () => {
     const { r, onClose } = mount({ duration: 1000 })
     advance(900)
     act(() => rootOf(r).props.onMouseEnter({}))
-    act(() => r.update(<Toast isOpen={false} onClose={onClose} title="Saved" duration={1000} />))
-    act(() => r.update(<Toast isOpen onClose={onClose} title="Saved" duration={1000} />))
+    act(() => r.update(<Toast open={false} onClose={onClose} title="Saved" duration={1000} />))
+    act(() => r.update(<Toast open onClose={onClose} title="Saved" duration={1000} />))
     advance(999)
     expect(onClose).not.toHaveBeenCalled()
     advance(1)

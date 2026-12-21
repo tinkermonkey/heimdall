@@ -60,15 +60,15 @@ export default function FeedbackStatesTestPage() {
       <div id="toast-states" style={section}>
         <div style={eyebrow}>Toast</div>
         {/* animation: none, so a frozen page shows the toast and not its first slide-in frame. */}
-        <Toast isOpen onClose={() => undefined} title="Deleted cls_organism" subtitle="47 individuals were unlinked." variant="success" duration={0} style={{ animation: 'none' }} action={{ label: 'Undo', onClick: () => setUndone((n) => n + 1) }} data-testid="toast-action" />
-        <Toast isOpen onClose={() => undefined} title="Sync failed" subtitle="svc_ingest timed out after 30s." variant="error" duration={0} style={{ animation: 'none' }} action={{ label: 'Retry', onClick: () => undefined }} />
-        <Toast isOpen onClose={() => undefined} title="Schema updated" variant="info" duration={0} style={{ animation: 'none' }} />
+        <Toast open onClose={() => undefined} title="Deleted cls_organism" subtitle="47 individuals were unlinked." variant="success" duration={0} style={{ animation: 'none' }} action={{ label: 'Undo', onClick: () => setUndone((n) => n + 1) }} data-testid="toast-action" />
+        <Toast open onClose={() => undefined} title="Sync failed" subtitle="svc_ingest timed out after 30s." variant="error" duration={0} style={{ animation: 'none' }} action={{ label: 'Retry', onClick: () => undefined }} />
+        <Toast open onClose={() => undefined} title="Schema updated" variant="info" duration={0} style={{ animation: 'none' }} />
         <div data-testid="undone" style={{ fontFamily: mono, fontSize: 11, color: 'rgb(var(--canvas-fg-2))' }}>undone: {undone}</div>
         <div>
           <Button variant="secondary" size="sm" onClick={() => setLive(true)} data-testid="show-live">Show live toast</Button>
         </div>
         <Toast
-          isOpen={live}
+          open={live}
           onClose={() => setLive(false)}
           title="Pipeline complete"
           variant="info"

@@ -48,7 +48,7 @@ describe('Popover align (#666)', () => {
 })
 
 const drawer = (props: Partial<DrawerProps> = {}) =>
-  renderToStaticMarkup(h(Drawer, { isOpen: true, onClose: () => {}, children: h('p', null, 'body'), ...props }))
+  renderToStaticMarkup(h(Drawer, { open: true, onClose: () => {}, children: h('p', null, 'body'), ...props }))
 
 describe('Drawer slots (#667)', () => {
   it('keeps today\'s markup with a string title and nothing else', () => {
@@ -129,9 +129,9 @@ const markdown = (props: Record<string, unknown> = {}) =>
   )
 
 describe('ChatMarkdownContent links and attributes (#677)', () => {
-  it('opens every link in a new tab by default, as before', () => {
+  it('opens an internal link in the same tab and an external one in a new tab by default (#696)', () => {
     const html = markdown()
-    expect(html).toContain('<a href="/notes/a" target="_blank" rel="noopener noreferrer" class="chat-markdown__link">in</a>')
+    expect(html).toContain('<a href="/notes/a" class="chat-markdown__link">in</a>')
     expect(html).toContain('<a href="https://example.com" target="_blank" rel="noopener noreferrer" class="chat-markdown__link">out</a>')
   })
 

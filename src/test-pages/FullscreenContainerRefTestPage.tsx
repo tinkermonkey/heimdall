@@ -75,7 +75,7 @@ export default function FullscreenContainerRefTestPage() {
           detail drawer
         </div>
       </div>
-      <Modal isOpen={modalOpen} onClose={() => setModalOpen(false)} title="Over the graph" data-testid="over-graph-modal">
+      <Modal open={modalOpen} onClose={() => setModalOpen(false)} title="Over the graph" data-testid="over-graph-modal">
         A dialog opened over the graph. Escape closes it before the maximized view.
       </Modal>
     </div>

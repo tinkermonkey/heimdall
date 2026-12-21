@@ -48,7 +48,7 @@ const mount = (props: Partial<CommandPaletteProps> = {}) => {
   const onClose = vi.fn()
   let r!: ReactTestRenderer
   act(() => {
-    r = create(<CommandPalette isOpen onClose={onClose} commands={commands} {...props} />, { createNodeMock: nodeMock })
+    r = create(<CommandPalette open onClose={onClose} commands={commands} {...props} />, { createNodeMock: nodeMock })
   })
   return { r, onClose }
 }
@@ -82,7 +82,7 @@ describe('CommandPalette query', () => {
     type(r, 'settingsx')
     expect(onQueryChange).toHaveBeenCalledWith('settingsx')
     expect(input(r).props.value).toBe('settings') // the app has not passed the new text back
-    act(() => r.update(<CommandPalette isOpen onClose={() => {}} commands={commands} query="" onQueryChange={onQueryChange} />))
+    act(() => r.update(<CommandPalette open onClose={() => {}} commands={commands} query="" onQueryChange={onQueryChange} />))
     expect(input(r).props.value).toBe('')
     expect(ids(r)).toHaveLength(3)
   })
@@ -96,15 +96,15 @@ describe('CommandPalette query', () => {
     expect(input(r).props.value).toBe('open')
 
     type(r, 'graph')
-    act(() => r.update(<CommandPalette isOpen={false} onClose={onClose} commands={commands} defaultQuery="open" />))
-    act(() => r.update(<CommandPalette isOpen onClose={onClose} commands={commands} defaultQuery="open" />))
+    act(() => r.update(<CommandPalette open={false} onClose={onClose} commands={commands} defaultQuery="open" />))
+    act(() => r.update(<CommandPalette open onClose={onClose} commands={commands} defaultQuery="open" />))
     expect(input(r).props.value).toBe('open')
   })
 
   it('takes the current defaultQuery when it opens, not the one it was mounted with', () => {
-    const { r, onClose } = mount({ isOpen: false, defaultQuery: '' })
-    act(() => r.update(<CommandPalette isOpen={false} onClose={onClose} commands={commands} defaultQuery="export" />))
-    act(() => r.update(<CommandPalette isOpen onClose={onClose} commands={commands} defaultQuery="export" />))
+    const { r, onClose } = mount({ open: false, defaultQuery: '' })
+    act(() => r.update(<CommandPalette open={false} onClose={onClose} commands={commands} defaultQuery="export" />))
+    act(() => r.update(<CommandPalette open onClose={onClose} commands={commands} defaultQuery="export" />))
     expect(input(r).props.value).toBe('export')
     expect(ids(r)).toEqual(['command-palette-item-c'])
   })
@@ -122,7 +122,7 @@ describe('CommandPalette query', () => {
     const { r } = mount({ query: '' })
     press('ArrowDown')
     expect(r.root.findByProps({ 'data-testid': 'command-palette-item-b' }).props['aria-selected']).toBe(true)
-    act(() => r.update(<CommandPalette isOpen onClose={() => {}} commands={commands} query="o" />))
+    act(() => r.update(<CommandPalette open onClose={() => {}} commands={commands} query="o" />))
     // "o" matches Graph view (description "Open"), Open settings and Export data: first is selected.
     expect(r.root.findByProps({ 'data-testid': 'command-palette-item-a' }).props['aria-selected']).toBe(true)
   })
@@ -146,7 +146,7 @@ describe('CommandPalette filter', () => {
     const { r } = mount({ filter: false })
     press('ArrowDown')
     press('ArrowDown') // third row
-    act(() => r.update(<CommandPalette isOpen onClose={() => {}} commands={commands.slice(0, 1)} filter={false} />))
+    act(() => r.update(<CommandPalette open onClose={() => {}} commands={commands.slice(0, 1)} filter={false} />))
     expect(r.root.findByProps({ 'data-testid': 'command-palette-item-a' }).props['aria-selected']).toBe(true)
     press('Enter')
     expect(select.a).toHaveBeenCalledTimes(1)
@@ -167,7 +167,7 @@ describe('CommandPalette items and attributes', () => {
   it('draws a node label and description as given', () => {
     const html = renderToStaticMarkup(
       <CommandPalette
-        isOpen
+        open
         onClose={() => {}}
         commands={[{ id: 'x', label: <>Gra<mark>ph</mark></>, description: <em>the graph</em>, onSelect: () => {} }]}
       />
@@ -177,17 +177,17 @@ describe('CommandPalette items and attributes', () => {
   })
 
   it('puts test ids on the dialog, the input, each item and the empty message', () => {
-    const html = renderToStaticMarkup(<CommandPalette isOpen onClose={() => {}} commands={commands} />)
+    const html = renderToStaticMarkup(<CommandPalette open onClose={() => {}} commands={commands} />)
     expect(html).toContain('data-testid="command-palette"')
     expect(html).toContain('data-testid="command-palette-input"')
     expect(html).toContain('data-testid="command-palette-item-a"')
-    const empty = renderToStaticMarkup(<CommandPalette isOpen onClose={() => {}} commands={[]} />)
+    const empty = renderToStaticMarkup(<CommandPalette open onClose={() => {}} commands={[]} />)
     expect(empty).toContain('data-testid="command-palette-empty"')
   })
 
   it('forwards className and attributes to the dialog, which keeps its own class and role', () => {
     const html = renderToStaticMarkup(
-      <CommandPalette isOpen onClose={() => {}} className="mine" data-testid="studio-palette" aria-describedby="hint" id="p" />
+      <CommandPalette open onClose={() => {}} className="mine" data-testid="studio-palette" aria-describedby="hint" id="p" />
     )
     const dialog = html.match(/<div[^>]*role="dialog"[^>]*>/)![0]
     expect(dialog).toContain('class="command-palette mine"')
@@ -199,9 +199,9 @@ describe('CommandPalette items and attributes', () => {
   })
 
   it('names the dialog by its title unless the app gives aria-label', () => {
-    const plain = renderToStaticMarkup(<CommandPalette isOpen onClose={() => {}} />).match(/<div[^>]*role="dialog"[^>]*>/)![0]
+    const plain = renderToStaticMarkup(<CommandPalette open onClose={() => {}} />).match(/<div[^>]*role="dialog"[^>]*>/)![0]
     expect(plain).toContain('aria-labelledby=')
-    const named = renderToStaticMarkup(<CommandPalette isOpen onClose={() => {}} aria-label="Find an entity" />).match(
+    const named = renderToStaticMarkup(<CommandPalette open onClose={() => {}} aria-label="Find an entity" />).match(
       /<div[^>]*role="dialog"[^>]*>/
     )![0]
     expect(named).toContain('aria-label="Find an entity"')
@@ -209,6 +209,6 @@ describe('CommandPalette items and attributes', () => {
   })
 
   it('draws nothing while closed, whatever the query', () => {
-    expect(renderToStaticMarkup(<CommandPalette isOpen={false} onClose={() => {}} query="x" />)).toBe('')
+    expect(renderToStaticMarkup(<CommandPalette open={false} onClose={() => {}} query="x" />)).toBe('')
   })
 })

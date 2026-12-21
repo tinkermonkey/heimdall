@@ -11,6 +11,8 @@ import '@tinkermonkey/heimdall-ui/css'
 
 None of these overlays use a portal. Modal, ConfirmDialog, CommandPalette, WorkspaceSwitcherDialog and Drawer render in place with `position: fixed`, so an ancestor with `transform`, `filter` or `contain` breaks their positioning. Tooltip and Popover position absolutely inside their own wrapper, so an ancestor with `overflow: hidden` or `overflow: auto` clips them.
 
+Modal, ConfirmDialog, Toast, CommandPalette, WorkspaceSwitcherDialog and Drawer take their open state as `open`. `isOpen` still works as a deprecated alias and will go in a later major release; when both are passed, `open` wins, and there is no console warning. Use `open` in new code.
+
 For a non-modal side panel that leaves the page interactive, use `DetailDrawer` (documented in the `heimdall-graph` skill) instead of `Drawer`.
 
 ## Modal
@@ -25,7 +27,8 @@ import { Modal } from '@tinkermonkey/heimdall-ui'
 
 | Prop | Type | Default | Description |
 | ---- | ---- | ------- | ----------- |
-| `isOpen` | `boolean` | required | Renders the modal when true |
+| `open` | `boolean` | required | Renders the modal when true |
+| `isOpen` | `boolean` | — | Deprecated alias for `open`; `open` wins when both are given |
 | `onClose` | `() => void` | required | Called on Escape, backdrop click, or close button |
 | `title` | `string` | — | Header title; header renders only when set |
 | `subtitle` | `string` | — | Secondary line below title |
@@ -38,14 +41,14 @@ import { Modal } from '@tinkermonkey/heimdall-ui'
 ### Usage
 
 ```tsx
-<Modal isOpen={open} onClose={() => setOpen(false)} title="Create class">
+<Modal open={open} onClose={() => setOpen(false)} title="Create class">
   <p>Modal body content.</p>
 </Modal>
 ```
 
 ```tsx
 <Modal
-  isOpen={open}
+  open={open}
   onClose={() => setOpen(false)}
   title="Import data"
   subtitle="428 individuals · last synced 2m ago"
@@ -67,7 +70,7 @@ import { Modal } from '@tinkermonkey/heimdall-ui'
 
 ### Gotchas
 
-- Fully controlled: the modal never closes itself. Every close path calls `onClose`; you set `isOpen` to false.
+- Fully controlled: the modal never closes itself. Every close path calls `onClose`; you set `open` to false.
 - Returns `null` when closed, so body state (form inputs) resets on every open.
 - The header, including the close button, renders only when `title` is set. Without `title` the only close paths are Escape and backdrop click.
 - On open, focus moves to the first focusable element. With a `title`, that is the header close button, not the first form field. Focus returns to the previously focused element on close.
@@ -91,7 +94,8 @@ import { ConfirmDialog } from '@tinkermonkey/heimdall-ui'
 
 | Prop | Type | Default | Description |
 | ---- | ---- | ------- | ----------- |
-| `isOpen` | `boolean` | required | Renders the dialog when true |
+| `open` | `boolean` | required | Renders the dialog when true |
+| `isOpen` | `boolean` | — | Deprecated alias for `open`; `open` wins when both are given |
 | `onClose` | `() => void` | required | Cancel button, Escape, backdrop, close button |
 | `onConfirm` | `() => void` | required | Confirm button handler |
 | `title` | `string` | — | Dialog title; header renders only when set |
@@ -106,7 +110,7 @@ import { ConfirmDialog } from '@tinkermonkey/heimdall-ui'
 
 ```tsx
 <ConfirmDialog
-  isOpen={open}
+  open={open}
   onClose={() => setOpen(false)}
   onConfirm={() => { deleteClass('cls_organism'); setOpen(false) }}
   title="Delete class"
@@ -117,7 +121,7 @@ import { ConfirmDialog } from '@tinkermonkey/heimdall-ui'
 
 ```tsx
 <ConfirmDialog
-  isOpen={open}
+  open={open}
   onClose={() => setOpen(false)}
   onConfirm={() => { deploy(); setOpen(false) }}
   title="Deploy to production"
@@ -131,7 +135,7 @@ import { ConfirmDialog } from '@tinkermonkey/heimdall-ui'
 
 ### Gotchas
 
-- `onConfirm` does not close the dialog. Set `isOpen` to false inside the handler.
+- `onConfirm` does not close the dialog. Set `open` to false inside the handler.
 - `onClose` covers Cancel, Escape, backdrop click and the header close button; it does not close by itself either.
 - Inherits Modal behavior: focus trap, scroll lock, and initial focus on the header close button when `title` is set (otherwise on the Cancel button).
 - Remaining props (`data-testid`, `className`, `style`, `aria-*`) go to the dialog `<div role="dialog">`, as on Modal.
@@ -150,7 +154,8 @@ import { Toast } from '@tinkermonkey/heimdall-ui'
 
 | Prop | Type | Default | Description |
 | ---- | ---- | ------- | ----------- |
-| `isOpen` | `boolean` | required | Renders the toast when true |
+| `open` | `boolean` | required | Renders the toast when true |
+| `isOpen` | `boolean` | — | Deprecated alias for `open`; `open` wins when both are given |
 | `onClose` | `() => void` | required | Called on auto-dismiss or dismiss button |
 | `title` | `string` | — | Primary message |
 | `subtitle` | `string` | — | Secondary detail |
@@ -165,7 +170,7 @@ import { Toast } from '@tinkermonkey/heimdall-ui'
 
 ```tsx
 <Toast
-  isOpen={toastOpen}
+  open={toastOpen}
   onClose={() => setToastOpen(false)}
   title="Pipeline complete"
   variant="success"
@@ -177,7 +182,7 @@ import { Toast } from '@tinkermonkey/heimdall-ui'
 // Stacked toasts: fixed container, error stays until dismissed
 <div style={{ position: 'fixed', bottom: 24, right: 24, display: 'flex', flexDirection: 'column', gap: 8, zIndex: 300 }}>
   <Toast
-    isOpen={syncFailed}
+    open={syncFailed}
     onClose={closeSyncToast}
     title="Sync failed"
     subtitle="svc_ingest timed out after 30s."
@@ -185,7 +190,7 @@ import { Toast } from '@tinkermonkey/heimdall-ui'
     duration={0}
   />
   <Toast
-    isOpen={pulling}
+    open={pulling}
     onClose={closePullToast}
     title="Pulling image"
     subtitle="registry/svc_ingest:4f3a"
@@ -197,7 +202,7 @@ import { Toast } from '@tinkermonkey/heimdall-ui'
 ```tsx
 // An action: undo, then close
 <Toast
-  isOpen={deleted}
+  open={deleted}
   onClose={() => setDeleted(false)}
   title="Deleted cls_organism"
   subtitle="47 individuals were unlinked."
@@ -210,7 +215,7 @@ import { Toast } from '@tinkermonkey/heimdall-ui'
 - Position it yourself: the root is `position: relative` with `max-width: 400px`. Pass `style` for one toast, or wrap several in a fixed flex column.
 - Variant icons: success `check`, error `x`, warning `alert`, info `info`. Colors: emerald, rose, amber, cyan.
 - `error` and `warning` render `role="alert"` with `aria-live="assertive"`; the others `role="status"` with `aria-live="polite"`.
-- The timer reads the latest `onClose`, so an inline arrow does not restart it. It restarts when `isOpen` or `duration` changes.
+- The timer reads the latest `onClose`, so an inline arrow does not restart it. It restarts when `open` or `duration` changes.
 - Hover or focus pauses the timer (`pauseOnInteraction`); moving the pointer out, or focus out of the toast, resumes it with the time that was left, not a full `duration`. Pass `pauseOnInteraction={false}` for the old behaviour. A pointer click on the action also leaves focus inside the toast, so it stays paused until focus moves; a toast with an action is best given a longer `duration` or `duration={0}` with the caller closing it, since a keyboard user may not reach the action in 4 seconds.
 - `duration={0}` keeps the toast open until the dismiss button is clicked. The dismiss button always renders.
 - There is no queue. Manage which toasts are open in your own state.
@@ -391,7 +396,8 @@ import { CommandPalette } from '@tinkermonkey/heimdall-ui'
 
 | Prop | Type | Default | Description |
 | ---- | ---- | ------- | ----------- |
-| `isOpen` | `boolean` | required | Renders the palette when true |
+| `open` | `boolean` | required | Renders the palette when true |
+| `isOpen` | `boolean` | — | Deprecated alias for `open`; `open` wins when both are given |
 | `onClose` | `() => void` | required | Escape, backdrop click, or after a selection |
 | `commands` | `Command[]` | `[]` | Available commands |
 | `placeholder` | `string` | `'Search commands…'` | Input placeholder and aria-label |
@@ -420,7 +426,7 @@ interface Command {
 
 ```tsx
 <CommandPalette
-  isOpen={paletteOpen}
+  open={paletteOpen}
   onClose={() => setPaletteOpen(false)}
   commands={[
     { id: 'create_class', label: 'Create class', icon: 'plus', onSelect: () => navigate('/schema/new') },
@@ -445,7 +451,7 @@ useEffect(() => {
 }, [])
 
 <CommandPalette
-  isOpen={paletteOpen}
+  open={paletteOpen}
   onClose={() => setPaletteOpen(false)}
   commands={commands}
   placeholder="Search or run command…"
@@ -459,7 +465,7 @@ useEffect(() => {
 - Selecting a command (click or Enter) calls `onSelect()` and then `onClose()`; do not close it again in `onSelect`.
 - The built-in search is a case-insensitive substring match on a string `label`, a string `description` and `searchText`, not `group`. A node `label` or `description` is not read: give `searchText`, or filter yourself with `filter`.
 - `defaultCommandFilter(command, query)` is the built-in match, exported to wrap in your own `filter` (for example, to match `group` too).
-- Open it with a query and read each keystroke without the DOM: `query` + `onQueryChange`. Set `query` before `isOpen` goes true; clear it yourself on close or after a selection (a controlled query is never reset by the palette). For results from elsewhere (a server), pass `filter={false}` and the matching `commands`.
+- Open it with a query and read each keystroke without the DOM: `query` + `onQueryChange`. Set `query` before `open` goes true; clear it yourself on close or after a selection (a controlled query is never reset by the palette). For results from elsewhere (a server), pass `filter={false}` and the matching `commands`.
 - Test ids: `command-palette` (dialog), `command-palette-input`, `command-palette-item-<id>`, `command-palette-empty`.
 - ArrowUp/ArrowDown wrap around; a new query (typed or set by you) puts the selection on the first match, and it stays on a row when the list shrinks. An uncontrolled search and the selection reset when the palette closes.
 - Commands are grouped by first appearance of each `group`; ungrouped commands form a header-less section in their position. Keyboard order follows the `commands` array, so keep each group's commands contiguous.
@@ -480,7 +486,8 @@ import { WorkspaceSwitcherDialog } from '@tinkermonkey/heimdall-ui'
 
 | Prop | Type | Default | Description |
 | ---- | ---- | ------- | ----------- |
-| `isOpen` | `boolean` | required | Renders the dialog when true |
+| `open` | `boolean` | required | Renders the dialog when true |
+| `isOpen` | `boolean` | — | Deprecated alias for `open`; `open` wins when both are given |
 | `onClose` | `() => void` | required | Escape, backdrop, or close button |
 | `onPickRecent` | `(workspace: Workspace) => void` | required | Recent workspace clicked |
 | `title` | `string` | `'Switch Workspace'` | Dialog heading |
@@ -506,7 +513,7 @@ interface Workspace {
 
 ```tsx
 <WorkspaceSwitcherDialog
-  isOpen={open}
+  open={open}
   onClose={() => setOpen(false)}
   recent={workspaces}
   onPickRecent={ws => { switchWorkspace(ws.id); setOpen(false) }}
@@ -520,7 +527,7 @@ const workspaces: Workspace[] = [
 ]
 
 <WorkspaceSwitcherDialog
-  isOpen={open}
+  open={open}
   onClose={() => setOpen(false)}
   title="Switch workspace"
   current={workspaces[0]}
@@ -534,7 +541,7 @@ const workspaces: Workspace[] = [
 
 ### Gotchas
 
-- None of the callbacks close the dialog; set `isOpen` to false yourself.
+- None of the callbacks close the dialog; set `open` to false yourself.
 - Each action tile renders only when its callback is provided; with none, the tile row is omitted.
 - The "open" badge goes on the `recent` entry whose `id` equals `current.id`. `current` is not rendered on its own, so include it in `recent` to show it.
 - An empty `recent` hides the "Recent" section entirely; there is no empty-state message.
@@ -555,7 +562,8 @@ import { Drawer } from '@tinkermonkey/heimdall-ui'
 
 | Prop | Type | Default | Description |
 | ---- | ---- | ------- | ----------- |
-| `isOpen` | `boolean` | required | Shows the drawer when true |
+| `open` | `boolean` | required | Shows the drawer when true |
+| `isOpen` | `boolean` | — | Deprecated alias for `open`; `open` wins when both are given |
 | `onClose` | `() => void` | required | Escape, backdrop click, or close button |
 | `children` | `ReactNode` | required | Drawer body |
 | `title` | `ReactNode` | — | Header title and the dialog's accessible name (`aria-labelledby`). A string or inline content (a name, a chip, an editable title) inside the `<h2>` |
@@ -570,14 +578,14 @@ import { Drawer } from '@tinkermonkey/heimdall-ui'
 ### Usage
 
 ```tsx
-<Drawer isOpen={open} onClose={() => setOpen(false)} title="Record details">
+<Drawer open={open} onClose={() => setOpen(false)} title="Record details">
   <KVGrid rows={[{ key: 'Identifier', value: <code>cls_4f3a</code> }]} />
 </Drawer>
 ```
 
 ```tsx
 <Drawer
-  isOpen={filtersOpen}
+  open={filtersOpen}
   onClose={() => setFiltersOpen(false)}
   title="Filters"
   position="left"
@@ -593,7 +601,7 @@ import { Drawer } from '@tinkermonkey/heimdall-ui'
 
 ```tsx
 <Drawer
-  isOpen={open}
+  open={open}
   onClose={() => setOpen(false)}
   title={<>Edit <Chip form="id-tag">cls_organism</Chip></>}
   headerAction={

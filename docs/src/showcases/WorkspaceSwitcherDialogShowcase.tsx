@@ -28,7 +28,7 @@ export function WorkspaceSwitcherDialogShowcase() {
           Open Workspace Switcher
         </Button>
         <WorkspaceSwitcherDialog
-          isOpen={open}
+          open={open}
           onClose={() => setOpen(false)}
           current={CURRENT_WORKSPACE}
           recent={SAMPLE_WORKSPACES}
@@ -57,7 +57,7 @@ export function WorkspaceSwitcherDialogShowcase() {
           Open (no clone)
         </Button>
         <WorkspaceSwitcherDialog
-          isOpen={openNoGit}
+          open={openNoGit}
           onClose={() => setOpenNoGit(false)}
           current={CURRENT_WORKSPACE}
           recent={SAMPLE_WORKSPACES}
@@ -71,7 +71,7 @@ export function WorkspaceSwitcherDialogShowcase() {
       </ShowcaseSection>
       <ShowcaseSection label="Props">
         <PropsTable>
-          <PropRow name="isOpen" type="boolean" description="Whether the dialog is visible" />
+          <PropRow name="open" type="boolean" description="Whether the dialog is visible" />
           <PropRow name="onClose" type="() => void" description="Called when user closes the dialog" />
           <PropRow name="title" type="string" def='"Switch Workspace"' description="Dialog heading text" />
           <PropRow name="current" type="Workspace" description="Optional currently active workspace — highlighted with open badge" />
