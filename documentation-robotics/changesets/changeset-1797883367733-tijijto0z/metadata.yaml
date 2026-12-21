@@ -1,0 +1,14 @@
+id: changeset-1797883367733-tijijto0z
+name: extract-b5943b0..7a15da2
+description: "As-built record of the shell follow-ups (#705, #706, #707), after review fixes"
+created: 2026-12-21T20:02:47.757Z
+modified: 2026-12-21T20:03:52.456Z
+status: recorded
+baseSnapshot: v2:sha256:6c91561868bcd47ac4014d80ac9d645cf3e07eb5f779b3c7807d5f7e73884ccb
+origin:
+  kind: extract
+purpose: verification
+verifies: changeset-1797880675427-hwx1a15li
+scope:
+  since: origin/main
+  codeCommit: 7a15da2aa0e658fe0799a0b045d5c5b4d650e593

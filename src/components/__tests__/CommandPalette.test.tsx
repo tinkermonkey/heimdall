@@ -6,6 +6,12 @@ import { renderToStaticMarkup } from 'react-dom/server'
 import { act, create, type ReactTestRenderer } from 'react-test-renderer'
 import { CommandPalette, defaultCommandFilter, type Command, type CommandPaletteProps } from '../CommandPalette'
 
+// react-test-renderer has no DOM to portal into: the palette's portal passes its children through.
+vi.mock('react-dom', async (importOriginal) => ({
+  ...(await importOriginal<typeof import('react-dom')>()),
+  createPortal: (children: unknown) => children,
+}))
+
 ;(globalThis as { IS_REACT_ACT_ENVIRONMENT?: boolean }).IS_REACT_ACT_ENVIRONMENT = true
 
 type Handler = (e: { key: string; preventDefault: () => void }) => void
@@ -18,9 +24,20 @@ const press = (key: string) =>
 beforeEach(() => {
   vi.useFakeTimers()
   keyHandlers = new Set()
+  const body = {
+    style: {},
+    contains: () => false,
+    querySelector: () => null,
+    appendChild: (el: { parentElement: unknown }) => {
+      el.parentElement = body
+    },
+  }
   ;(globalThis as { document?: unknown }).document = {
     activeElement: null,
-    body: { style: {}, contains: () => false },
+    body,
+    createElement: () => ({ style: {}, parentElement: null, remove: () => {}, querySelector: () => null }),
+    documentElement: { clientWidth: 1000 },
+    fullscreenElement: null,
     addEventListener: (type: string, h: Handler) => type === 'keydown' && keyHandlers.add(h),
     removeEventListener: (type: string, h: Handler) => type === 'keydown' && keyHandlers.delete(h),
   }
@@ -35,6 +52,7 @@ const nodeMock = () => ({
   addEventListener: () => {},
   removeEventListener: () => {},
   querySelectorAll: () => [],
+  closest: () => null,
 })
 
 const select = { a: vi.fn(), b: vi.fn(), c: vi.fn() }

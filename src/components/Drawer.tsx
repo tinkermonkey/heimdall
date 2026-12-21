@@ -4,6 +4,7 @@ import { Icon } from './Icon'
 import { useFocusTrap } from '../hooks/useFocusTrap'
 import { useBodyOverflow } from '../hooks/useBodyOverflow'
 import { useOverlayEscape } from '../hooks/useOverlayEscape'
+import { useOverlayPortal } from '../hooks/useOverlayPortal'
 
 export interface DrawerProps extends Omit<React.HTMLAttributes<HTMLDivElement>, 'title'> {
   /** Whether the drawer is shown. */
@@ -34,7 +35,9 @@ export const Drawer = React.forwardRef<HTMLDivElement, DrawerProps>(
 
     useImperativeHandle(ref, () => drawerRef.current as HTMLDivElement)
 
-    useFocusTrap(drawerRef, isOpen)
+    const portal = useOverlayPortal({ mounted: keepMounted || isOpen, open: isOpen, baseZIndex: 200 })
+
+    useFocusTrap(drawerRef, isOpen && portal.ready)
     useBodyOverflow(isOpen)
 
     useOverlayEscape(isOpen, onClose)
@@ -52,11 +55,12 @@ export const Drawer = React.forwardRef<HTMLDivElement, DrawerProps>(
       return null
     }
 
-    return (
+    return portal.renderOverlay(
       <div
         className="drawer-backdrop"
         onClick={isOpen ? handleBackdropClick : undefined}
-        style={{ display: isOpen ? 'block' : 'none' }}
+        style={{ display: isOpen ? 'block' : 'none', zIndex: portal.zIndex }}
+        {...portal.overlayProps}
       >
         <div
           ref={drawerRef}

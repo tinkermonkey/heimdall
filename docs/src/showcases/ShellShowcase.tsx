@@ -263,7 +263,7 @@ export function ShellLayoutShowcase() {
           </ShellLayout>
         </div>
       </ShowcaseSection>
-      <ShowcaseSection label="Migrating to document flow" description="Before, the canvas was a fixed-height scroller. Move a page that used it as a fixed-height region (anything absolutely positioned against the canvas, or with height: 100%) into ShellPage mode=&quot;fill&quot;. Put a sticky element's offset at var(--shell-sticky-top) instead of 0. Remove html/body/#root height: 100% and body overflow: hidden, and any fixed-height wrapper around the shell. A Panel or Table clips its content with overflow: hidden, so a sticky header inside one needs overflow: clip on it.">
+      <ShowcaseSection label="Migrating to document flow" description="Before, the canvas was a fixed-height scroller. Move a page that used it as a fixed-height region (anything absolutely positioned against the canvas, or with height: 100%) into ShellPage mode=&quot;fill&quot;. Put a sticky element's offset at var(--shell-sticky-top) instead of 0. Remove html/body/#root height: 100% and body overflow: hidden, and any fixed-height wrapper around the shell. A sticky header inside a Panel or Table needs no workaround: they clip with overflow: clip, so they do not take the sticky element in as a scroller. Remove any overflow: visible or overflow: clip override you added for one.">
         <div />
       </ShowcaseSection>
       <ShowcaseSection label="ShellPage props">

@@ -417,6 +417,11 @@
   layer: application
   category: structural
 - source: application.applicationcomponent.heimdall-ui-library-module
+  target: application.applicationfunction.overlay-portal
+  predicate: assigned-to
+  layer: application
+  category: structural
+- source: application.applicationcomponent.heimdall-ui-library-module
   target: application.applicationfunction.pan-and-zoom-viewport-control
   predicate: assigned-to
   layer: application
@@ -2417,6 +2422,16 @@
   layer: application
   category: structural
 - source: application.applicationfunction.overlay-escape-stack
+  target: application.applicationservice.overlay-components
+  predicate: realizes
+  layer: application
+  category: structural
+- source: application.applicationfunction.overlay-portal
+  target: application.applicationfunction.dropdown-portal-and-outside-click-containment
+  predicate: depends-on
+  layer: application
+  category: structural
+- source: application.applicationfunction.overlay-portal
   target: application.applicationservice.overlay-components
   predicate: realizes
   layer: application
@@ -11994,6 +12009,90 @@
   layer: testing
   targetLayer: application
   category: structural
+- source: testing.testcasesketch.overlay-portal-a-click-in-a-modal-opened-from-a-popover-does-not-close-the-popover
+  target: ux.librarycomponent.modal
+  predicate: tests
+  layer: testing
+  targetLayer: ux
+  category: structural
+- source: testing.testcasesketch.overlay-portal-a-modal-opened-from-a-drawer-stacks-above-it-and-escape-closes-one-at-a-time
+  target: ux.librarycomponent.drawer
+  predicate: tests
+  layer: testing
+  targetLayer: ux
+  category: structural
+- source: testing.testcasesketch.overlay-portal-a-modal-opened-from-a-popover-in-the-canvas-is-above-the-popover
+  target: ux.librarycomponent.modal
+  predicate: tests
+  layer: testing
+  targetLayer: ux
+  category: structural
+- source: testing.testcasesketch.overlay-portal-a-modal-opened-from-an-embedded-shell-is-still-on-the-body-above-everything
+  target: ux.librarycomponent.modal
+  predicate: tests
+  layer: testing
+  targetLayer: ux
+  category: structural
+- source: testing.testcasesketch.overlay-portal-a-modal-opened-from-the-topbar-is-a-child-of-body-and-covers-the-whole-shell-chrome-abb9f099
+  target: application.applicationfunction.overlay-portal
+  predicate: tests
+  layer: testing
+  targetLayer: application
+  category: structural
+- source: testing.testcasesketch.overlay-portal-a-modal-opened-from-the-topbar-is-a-child-of-body-and-covers-the-whole-shell-chrome-abb9f099
+  target: ux.librarycomponent.modal
+  predicate: tests
+  layer: testing
+  targetLayer: ux
+  category: structural
+- source: testing.testcasesketch.overlay-portal-focus-goes-into-the-dialog-stays-in-it-and-returns-to-the-button-that-opened-it
+  target: ux.librarycomponent.modal
+  predicate: tests
+  layer: testing
+  targetLayer: ux
+  category: structural
+- source: testing.testcasesketch.overlay-portal-in-a-fullscreen-element-a-modal-renders-in-it-and-moves-to-body-as-the-same-element-47ef68ab
+  target: ux.librarycomponent.modal
+  predicate: tests
+  layer: testing
+  targetLayer: ux
+  category: structural
+- source: testing.testcasesketch.overlay-portal-the-command-palette-is-above-the-chrome-and-focuses-its-input
+  target: ux.librarycomponent.command-palette
+  predicate: tests
+  layer: testing
+  targetLayer: ux
+  category: structural
+- source: testing.testcasesketch.overlay-portal-the-command-palette-opened-over-a-modal-is-above-it
+  target: ux.librarycomponent.command-palette
+  predicate: tests
+  layer: testing
+  targetLayer: ux
+  category: structural
+- source: testing.testcasesketch.overlay-portal-the-stacking-order-starts-over-once-every-overlay-is-closed
+  target: ux.librarycomponent.modal
+  predicate: tests
+  layer: testing
+  targetLayer: ux
+  category: structural
+- source: testing.testcasesketch.overlay-scroll-lock-a-modal-over-a-drawer-pads-once-and-the-last-one-closing-restores-the-body
+  target: ux.librarycomponent.modal
+  predicate: tests
+  layer: testing
+  targetLayer: ux
+  category: structural
+- source: testing.testcasesketch.overlay-scroll-lock-the-body-takes-the-scrollbar-width-as-padding-while-a-modal-is-open-and-gives-31a7ad83
+  target: application.applicationfunction.body-scroll-lock
+  predicate: tests
+  layer: testing
+  targetLayer: application
+  category: structural
+- source: testing.testcasesketch.overlay-scroll-lock-the-body-takes-the-scrollbar-width-as-padding-while-a-modal-is-open-and-gives-31a7ad83
+  target: ux.librarycomponent.modal
+  predicate: tests
+  layer: testing
+  targetLayer: ux
+  category: structural
 - source: testing.testcasesketch.pack-clusters-packs-the-star-cluster-without-overlap
   target: application.applicationfunction.cluster-circle-packing
   predicate: tests
@@ -13152,6 +13251,42 @@
   layer: testing
   targetLayer: application
   category: structural
+- source: testing.testcasesketch.shell-chrome-variables-a-page-level-shell-has-its-heights-on-its-own-element-and-sets-the-roots-40bb261f
+  target: ux.librarycomponent.shell-layout
+  predicate: tests
+  layer: testing
+  targetLayer: ux
+  category: structural
+- source: testing.testcasesketch.shell-chrome-variables-a-shell-given-a-height-embedded-in-a-box-no-page-level-shell-leaves-the-fee4feb0
+  target: ux.librarycomponent.shell-layout
+  predicate: tests
+  layer: testing
+  targetLayer: ux
+  category: structural
+- source: testing.testcasesketch.shell-chrome-variables-a-shell-inside-the-page-has-chrome-heights-of-its-own-and-leaves-the-outer-8a8e9e9d
+  target: ux.librarycomponent.shell-layout
+  predicate: tests
+  layer: testing
+  targetLayer: ux
+  category: structural
+- source: testing.testcasesketch.shell-chrome-variables-the-dark-canvas-takes-the-shells-second-background-for-the-root
+  target: ux.librarycomponent.shell-layout
+  predicate: tests
+  layer: testing
+  targetLayer: ux
+  category: structural
+- source: testing.testcasesketch.shell-chrome-variables-the-offsets-come-from-the-shell-not-from-a-has-rule-on-the-root
+  target: ux.librarycomponent.shell-layout
+  predicate: tests
+  layer: testing
+  targetLayer: ux
+  category: structural
+- source: testing.testcasesketch.shell-chrome-variables-the-root-goes-back-to-how-it-was-when-the-page-level-shell-unmounts-and-is-89867db1
+  target: ux.librarycomponent.shell-layout
+  predicate: tests
+  layer: testing
+  targetLayer: ux
+  category: structural
 - source: testing.testcasesketch.shell-layout-chrome-no-sidebar-leaves-no-left-column-or-app-title-rail
   target: ux.librarycomponent.shell-layout
   predicate: tests
@@ -13159,6 +13294,30 @@
   targetLayer: ux
   category: structural
 - source: testing.testcasesketch.shell-layout-chrome-the-app-mark-leads-the-topbar-named-for-the-app
+  target: ux.librarycomponent.shell-layout
+  predicate: tests
+  layer: testing
+  targetLayer: ux
+  category: structural
+- source: testing.testcasesketch.shell-layout-chrome-variables-gives-each-shell-its-own-a-nested-one-included
+  target: ux.librarycomponent.shell-layout
+  predicate: tests
+  layer: testing
+  targetLayer: ux
+  category: structural
+- source: testing.testcasesketch.shell-layout-chrome-variables-has-no-stylesheet-rule-that-sets-them-on-the-pages-root-with-has
+  target: ux.librarycomponent.shell-layout
+  predicate: tests
+  layer: testing
+  targetLayer: ux
+  category: structural
+- source: testing.testcasesketch.shell-layout-chrome-variables-keeps-the-apps-own-style-which-wins-over-the-variables-and-an-5d3c11fb
+  target: ux.librarycomponent.shell-layout
+  predicate: tests
+  layer: testing
+  targetLayer: ux
+  category: structural
+- source: testing.testcasesketch.shell-layout-chrome-variables-sets-the-heights-of-the-parts-present-and-0px-for-the-parts-absent-on-83ef1167
   target: ux.librarycomponent.shell-layout
   predicate: tests
   layer: testing
@@ -13496,6 +13655,30 @@
   category: structural
 - source: testing.testcasesketch.two-u-leads-to-one-node-in-one-gap-nest-instead-of-crossing
   target: application.applicationfunction.orthogonal-port-plan
+  predicate: tests
+  layer: testing
+  targetLayer: application
+  category: structural
+- source: testing.testcasesketch.use-body-overflow-adds-no-padding-for-an-overlay-scrollbar-which-takes-no-width
+  target: application.applicationfunction.body-scroll-lock
+  predicate: tests
+  layer: testing
+  targetLayer: application
+  category: structural
+- source: testing.testcasesketch.use-body-overflow-hides-the-overflow-and-pads-the-body-by-the-scrollbar-it-removed-then-puts-both-4eb4081b
+  target: application.applicationfunction.body-scroll-lock
+  predicate: tests
+  layer: testing
+  targetLayer: application
+  category: structural
+- source: testing.testcasesketch.use-body-overflow-pads-once-for-locks-that-overlap-and-lets-go-with-the-last
+  target: application.applicationfunction.body-scroll-lock
+  predicate: tests
+  layer: testing
+  targetLayer: application
+  category: structural
+- source: testing.testcasesketch.use-body-overflow-pads-only-for-the-width-the-lock-released-none-when-the-window-keeps-its-scrollbar
+  target: application.applicationfunction.body-scroll-lock
   predicate: tests
   layer: testing
   targetLayer: application
@@ -14570,6 +14753,16 @@
   category: structural
 - source: testing.testcoveragemodel.heimdall-ui-test-coverage
   target: testing.testcoveragetarget.overlay-components
+  predicate: composes
+  layer: testing
+  category: structural
+- source: testing.testcoveragemodel.heimdall-ui-test-coverage
+  target: testing.testcoveragetarget.overlay-portal
+  predicate: composes
+  layer: testing
+  category: structural
+- source: testing.testcoveragemodel.heimdall-ui-test-coverage
+  target: testing.testcoveragetarget.overlay-scroll-lock
   predicate: composes
   layer: testing
   category: structural
@@ -24388,6 +24581,128 @@
   layer: testing
   targetLayer: ux
   category: structural
+- source: testing.testcoveragetarget.overlay-portal
+  target: testing.testcasesketch.overlay-portal-a-click-in-a-modal-opened-from-a-popover-does-not-close-the-popover
+  predicate: composes
+  layer: testing
+  category: structural
+- source: testing.testcoveragetarget.overlay-portal
+  target: testing.testcasesketch.overlay-portal-a-modal-opened-from-a-drawer-stacks-above-it-and-escape-closes-one-at-a-time
+  predicate: composes
+  layer: testing
+  category: structural
+- source: testing.testcoveragetarget.overlay-portal
+  target: testing.testcasesketch.overlay-portal-a-modal-opened-from-a-popover-in-the-canvas-is-above-the-popover
+  predicate: composes
+  layer: testing
+  category: structural
+- source: testing.testcoveragetarget.overlay-portal
+  target: testing.testcasesketch.overlay-portal-a-modal-opened-from-an-embedded-shell-is-still-on-the-body-above-everything
+  predicate: composes
+  layer: testing
+  category: structural
+- source: testing.testcoveragetarget.overlay-portal
+  target: testing.testcasesketch.overlay-portal-a-modal-opened-from-the-topbar-is-a-child-of-body-and-covers-the-whole-shell-chrome-abb9f099
+  predicate: composes
+  layer: testing
+  category: structural
+- source: testing.testcoveragetarget.overlay-portal
+  target: testing.testcasesketch.overlay-portal-focus-goes-into-the-dialog-stays-in-it-and-returns-to-the-button-that-opened-it
+  predicate: composes
+  layer: testing
+  category: structural
+- source: testing.testcoveragetarget.overlay-portal
+  target: testing.testcasesketch.overlay-portal-in-a-fullscreen-element-a-modal-renders-in-it-and-moves-to-body-as-the-same-element-47ef68ab
+  predicate: composes
+  layer: testing
+  category: structural
+- source: testing.testcoveragetarget.overlay-portal
+  target: testing.testcasesketch.overlay-portal-the-command-palette-is-above-the-chrome-and-focuses-its-input
+  predicate: composes
+  layer: testing
+  category: structural
+- source: testing.testcoveragetarget.overlay-portal
+  target: testing.testcasesketch.overlay-portal-the-command-palette-opened-over-a-modal-is-above-it
+  predicate: composes
+  layer: testing
+  category: structural
+- source: testing.testcoveragetarget.overlay-portal
+  target: testing.testcasesketch.overlay-portal-the-stacking-order-starts-over-once-every-overlay-is-closed
+  predicate: composes
+  layer: testing
+  category: structural
+- source: testing.testcoveragetarget.overlay-portal
+  target: ux.librarycomponent.command-palette
+  predicate: covers
+  layer: testing
+  targetLayer: ux
+  category: structural
+- source: testing.testcoveragetarget.overlay-portal
+  target: ux.librarycomponent.drawer
+  predicate: covers
+  layer: testing
+  targetLayer: ux
+  category: structural
+- source: testing.testcoveragetarget.overlay-portal
+  target: ux.librarycomponent.modal
+  predicate: covers
+  layer: testing
+  targetLayer: ux
+  category: structural
+- source: testing.testcoveragetarget.overlay-portal
+  target: ux.librarycomponent.popover
+  predicate: covers
+  layer: testing
+  targetLayer: ux
+  category: structural
+- source: testing.testcoveragetarget.overlay-scroll-lock
+  target: testing.testcasesketch.overlay-scroll-lock-a-modal-over-a-drawer-pads-once-and-the-last-one-closing-restores-the-body
+  predicate: composes
+  layer: testing
+  category: structural
+- source: testing.testcoveragetarget.overlay-scroll-lock
+  target: testing.testcasesketch.overlay-scroll-lock-the-body-takes-the-scrollbar-width-as-padding-while-a-modal-is-open-and-gives-31a7ad83
+  predicate: composes
+  layer: testing
+  category: structural
+- source: testing.testcoveragetarget.overlay-scroll-lock
+  target: testing.testcasesketch.use-body-overflow-adds-no-padding-for-an-overlay-scrollbar-which-takes-no-width
+  predicate: composes
+  layer: testing
+  category: structural
+- source: testing.testcoveragetarget.overlay-scroll-lock
+  target: testing.testcasesketch.use-body-overflow-hides-the-overflow-and-pads-the-body-by-the-scrollbar-it-removed-then-puts-both-4eb4081b
+  predicate: composes
+  layer: testing
+  category: structural
+- source: testing.testcoveragetarget.overlay-scroll-lock
+  target: testing.testcasesketch.use-body-overflow-pads-once-for-locks-that-overlap-and-lets-go-with-the-last
+  predicate: composes
+  layer: testing
+  category: structural
+- source: testing.testcoveragetarget.overlay-scroll-lock
+  target: testing.testcasesketch.use-body-overflow-pads-only-for-the-width-the-lock-released-none-when-the-window-keeps-its-scrollbar
+  predicate: composes
+  layer: testing
+  category: structural
+- source: testing.testcoveragetarget.overlay-scroll-lock
+  target: ux.librarycomponent.drawer
+  predicate: covers
+  layer: testing
+  targetLayer: ux
+  category: structural
+- source: testing.testcoveragetarget.overlay-scroll-lock
+  target: ux.librarycomponent.modal
+  predicate: covers
+  layer: testing
+  targetLayer: ux
+  category: structural
+- source: testing.testcoveragetarget.overlay-scroll-lock
+  target: ux.librarycomponent.shell-layout
+  predicate: covers
+  layer: testing
+  targetLayer: ux
+  category: structural
 - source: testing.testcoveragetarget.page-pattern-components
   target: testing.testcasesketch.filter-bar-names-the-search-input-from-search-aria-label
   predicate: composes
@@ -26016,6 +26331,56 @@
   predicate: covers
   layer: testing
   targetLayer: ux
+  category: structural
+- source: testing.testcoveragetarget.shell-scroll-model
+  target: testing.testcasesketch.shell-chrome-variables-a-page-level-shell-has-its-heights-on-its-own-element-and-sets-the-roots-40bb261f
+  predicate: composes
+  layer: testing
+  category: structural
+- source: testing.testcoveragetarget.shell-scroll-model
+  target: testing.testcasesketch.shell-chrome-variables-a-shell-given-a-height-embedded-in-a-box-no-page-level-shell-leaves-the-fee4feb0
+  predicate: composes
+  layer: testing
+  category: structural
+- source: testing.testcoveragetarget.shell-scroll-model
+  target: testing.testcasesketch.shell-chrome-variables-a-shell-inside-the-page-has-chrome-heights-of-its-own-and-leaves-the-outer-8a8e9e9d
+  predicate: composes
+  layer: testing
+  category: structural
+- source: testing.testcoveragetarget.shell-scroll-model
+  target: testing.testcasesketch.shell-chrome-variables-the-dark-canvas-takes-the-shells-second-background-for-the-root
+  predicate: composes
+  layer: testing
+  category: structural
+- source: testing.testcoveragetarget.shell-scroll-model
+  target: testing.testcasesketch.shell-chrome-variables-the-offsets-come-from-the-shell-not-from-a-has-rule-on-the-root
+  predicate: composes
+  layer: testing
+  category: structural
+- source: testing.testcoveragetarget.shell-scroll-model
+  target: testing.testcasesketch.shell-chrome-variables-the-root-goes-back-to-how-it-was-when-the-page-level-shell-unmounts-and-is-89867db1
+  predicate: composes
+  layer: testing
+  category: structural
+- source: testing.testcoveragetarget.shell-scroll-model
+  target: testing.testcasesketch.shell-layout-chrome-variables-gives-each-shell-its-own-a-nested-one-included
+  predicate: composes
+  layer: testing
+  category: structural
+- source: testing.testcoveragetarget.shell-scroll-model
+  target: testing.testcasesketch.shell-layout-chrome-variables-has-no-stylesheet-rule-that-sets-them-on-the-pages-root-with-has
+  predicate: composes
+  layer: testing
+  category: structural
+- source: testing.testcoveragetarget.shell-scroll-model
+  target: testing.testcasesketch.shell-layout-chrome-variables-keeps-the-apps-own-style-which-wins-over-the-variables-and-an-5d3c11fb
+  predicate: composes
+  layer: testing
+  category: structural
+- source: testing.testcoveragetarget.shell-scroll-model
+  target: testing.testcasesketch.shell-layout-chrome-variables-sets-the-heights-of-the-parts-present-and-0px-for-the-parts-absent-on-83ef1167
+  predicate: composes
+  layer: testing
   category: structural
 - source: testing.testcoveragetarget.shell-scroll-model
   target: testing.testcasesketch.shell-layout-document-flow-a-fill-page-is-exactly-the-window-edge-to-edge-and-its-regions-scroll-on-498f5927

@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react'
+import React, { useEffect, useImperativeHandle, useRef, useState } from 'react'
 import { AppTitleMark, AppTitleProps } from './AppTitle'
 import { Titlebar, TitlebarProps } from './Titlebar'
 import { Statusbar, StatusbarProps } from './Statusbar'
@@ -12,6 +12,18 @@ import './ShellLayout.css'
 
 // Link targets that still open in this tab (or its frame tree).
 const SAME_TAB_TARGETS = new Set(['_self', '_parent', '_top'])
+
+// The chrome's heights, in px, as drawn by Titlebar, Topbar (and the mobile header) and Statusbar.
+const TITLEBAR_HEIGHT = 48
+const TOPBAR_HEIGHT = 48
+const MOBILE_HEADER_HEIGHT = 56
+const STATUSBAR_HEIGHT = 27
+
+// What `--shell-height` is in ShellLayout.css when the app does not set it: the shell fills the window.
+const FULL_WINDOW_HEIGHTS = new Set(['100dvh', '100vh'])
+
+// Shells that fill the window and are mounted now. The root is marked while there is one.
+let pageShellCount = 0
 
 // A slot's props, or `{ hide: true }` alone: a hidden slot needs none of its required props.
 type ShellSlot<P> = (P & { hide?: boolean }) | (Partial<P> & { hide: true })
@@ -38,12 +50,15 @@ export const ShellLayout = React.forwardRef<HTMLDivElement, ShellLayoutProps>(
       statusbar,
       children,
       className = '',
+      style,
       mobileBreakpoint = 768,
       ...props
     },
     ref
   ) => {
     const [mobileMenuOpen, setMobileMenuOpen] = useState(false)
+    const shellRef = useRef<HTMLDivElement>(null)
+    useImperativeHandle(ref, () => shellRef.current as HTMLDivElement)
 
     // undefined until the client knows (server render, hydration). The server HTML is the desktop
     // layout with data-mobile off, so ShellLayout.css's @media (max-width: 768px) rules hide the
@@ -76,6 +91,44 @@ export const ShellLayout = React.forwardRef<HTMLDivElement, ShellLayoutProps>(
 
     const { hide: _statusbarHide, ...statusbarProps } = statusbar ?? {} as StatusbarProps & { hide?: boolean }
     const renderStatusbar = statusbar && !statusbar.hide
+
+    // This shell's own chrome heights, on its own element (see ShellLayout.css): known from the props
+    // and the viewport, so they are the same in server HTML and need no :has() on the page.
+    const showMobileHeader = !renderTopbar && isMobile && renderSidebar
+    const titlebarHeight = renderTitlebar ? TITLEBAR_HEIGHT : 0
+    const topbarHeight = renderTopbar ? TOPBAR_HEIGHT : showMobileHeader ? MOBILE_HEADER_HEIGHT : 0
+    const statusbarHeight = renderStatusbar ? STATUSBAR_HEIGHT : 0
+    const stickyTop = `calc(${titlebarHeight}px + ${topbarHeight}px)`
+    const chromeVars = {
+      '--shell-titlebar-h': `${titlebarHeight}px`,
+      '--shell-topbar-h': `${topbarHeight}px`,
+      '--shell-statusbar-h': `${statusbarHeight}px`,
+      '--shell-sticky-top': stickyTop,
+    } as React.CSSProperties
+
+    // A shell that fills the window (`--shell-height` is its default) is the page: it keeps scroll
+    // anchors clear of its sticky chrome and styles the window. One given a height (embedded in a
+    // box, nested in another shell) leaves the page around it alone.
+    const heightOverride = (style as Record<string, unknown> | undefined)?.['--shell-height']
+    useEffect(() => {
+      const shell = shellRef.current
+      if (!shell) return
+      const height = getComputedStyle(shell).getPropertyValue('--shell-height').trim()
+      if (!FULL_WINDOW_HEIGHTS.has(height)) return
+
+      const root = document.documentElement
+      const previous = { top: root.style.scrollPaddingTop, bottom: root.style.scrollPaddingBottom }
+      pageShellCount++
+      root.setAttribute('data-shell-page', '')
+      root.style.scrollPaddingTop = stickyTop
+      root.style.scrollPaddingBottom = `${statusbarHeight}px`
+      return () => {
+        pageShellCount--
+        if (pageShellCount === 0) root.removeAttribute('data-shell-page')
+        root.style.scrollPaddingTop = previous.top
+        root.style.scrollPaddingBottom = previous.bottom
+      }
+    }, [stickyTop, statusbarHeight, heightOverride, className])
 
     const handleSidebarSelect = (itemId: string, event: React.MouseEvent<HTMLAnchorElement | HTMLButtonElement>) => {
       try {
@@ -143,7 +196,13 @@ export const ShellLayout = React.forwardRef<HTMLDivElement, ShellLayoutProps>(
       : topbarProps
 
     return (
-      <div ref={ref} className={classNames} data-mobile={mobileMatch} {...props}>
+      <div
+        ref={shellRef}
+        className={classNames}
+        style={{ ...chromeVars, ...style }}
+        data-mobile={mobileMatch}
+        {...props}
+      >
         {renderTitlebar && <Titlebar {...titlebarProps} />}
         <div className="shell-layout__main">
           {renderSidebar && !isMobile && (

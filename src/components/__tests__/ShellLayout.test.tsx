@@ -3,6 +3,8 @@
 // The types are checked by `tsc --noEmit`: a line that must not compile carries @ts-expect-error.
 import { describe, expect, it } from 'vitest'
 import { createElement as h } from 'react'
+import { readFileSync } from 'node:fs'
+import { resolve } from 'node:path'
 import { renderToString } from 'react-dom/server'
 import { ShellLayout, type ShellLayoutProps } from '../ShellLayout'
 
@@ -52,5 +54,63 @@ describe('ShellLayout slots', () => {
     // @ts-expect-error an app title that is not hidden still needs its title
     const needsTitle: ShellLayoutProps = { appTitle: { version: 'v1' } }
     expect([needsSections, needsTitle]).toHaveLength(2)
+  })
+})
+
+// The chrome's heights are set by each shell on its own element (#705): they are in the server's HTML,
+// per shell, and no stylesheet rule reaches for the page's root with :has().
+describe('ShellLayout chrome variables', () => {
+  const shellStyle = (html: string) => /<div class="shell-layout[^"]*"[^>]*style="([^"]*)"/.exec(html)?.[1] ?? ''
+  const full = {
+    titlebar: { title: 'App' },
+    topbar: { breadcrumbs: [{ label: 'Board' }] },
+    statusbar: { left: 'ok' },
+  } as ShellLayoutProps
+
+  it('sets the heights of the parts present, and 0px for the parts absent, on the shell itself', () => {
+    const style = shellStyle(render(full))
+    expect(style).toContain('--shell-titlebar-h:48px')
+    expect(style).toContain('--shell-topbar-h:48px')
+    expect(style).toContain('--shell-statusbar-h:27px')
+    expect(style).toContain('--shell-sticky-top:calc(48px + 48px)')
+
+    const bare = shellStyle(render({ topbar: full.topbar }))
+    expect(bare).toContain('--shell-titlebar-h:0px')
+    expect(bare).toContain('--shell-topbar-h:48px')
+    expect(bare).toContain('--shell-statusbar-h:0px')
+    expect(bare).toContain('--shell-sticky-top:calc(0px + 48px)')
+
+    const none = shellStyle(render({}))
+    expect(none).toContain('--shell-topbar-h:0px')
+    expect(none).toContain('--shell-sticky-top:calc(0px + 0px)')
+  })
+
+  it('keeps the app\'s own style, which wins over the variables, and an embedded height', () => {
+    const embedded = render({
+      ...full,
+      style: { '--shell-height': '420px', '--shell-sticky-top': '10px', color: 'red' } as React.CSSProperties,
+    })
+    const style = shellStyle(embedded)
+    expect(style).toContain('--shell-height:420px')
+    expect(style).toContain('color:red')
+    // Later in the style attribute, so it is the one the browser takes.
+    expect(style.lastIndexOf('--shell-sticky-top:10px')).toBeGreaterThan(style.indexOf('--shell-sticky-top:calc'))
+    expect(style).toContain('--shell-titlebar-h:48px')
+  })
+
+  it('gives each shell its own, a nested one included', () => {
+    const inner = renderToString(
+      h(ShellLayout, { topbar: full.topbar }, h(ShellLayout, { ...full, style: { '--shell-height': '300px' } as React.CSSProperties }, 'inner'))
+    )
+    const styles = [...inner.matchAll(/<div class="shell-layout[^"]*"[^>]*style="([^"]*)"/g)].map((m) => m[1])
+    expect(styles).toHaveLength(2)
+    expect(styles[0]).toContain('--shell-titlebar-h:0px')
+    expect(styles[1]).toContain('--shell-titlebar-h:48px')
+  })
+
+  it('has no stylesheet rule that sets them on the page\'s root with :has()', () => {
+    const css = readFileSync(resolve(__dirname, '../ShellLayout.css'), 'utf8')
+    expect(css).not.toMatch(/:root:has\(/)
+    expect(css).not.toMatch(/^:root[^{]*\{[^}]*--shell-(titlebar|topbar|statusbar)-h/m)
   })
 })

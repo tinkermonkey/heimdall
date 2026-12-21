@@ -107,7 +107,7 @@ application.applicationfunction.body-scroll-lock:
   type: applicationfunction
   layer_id: application
   name: Body Scroll Lock
-  description: "useBodyOverflow(): locks body scrolling while a modal overlay is open."
+  description: "useBodyOverflow(): ref-counted lock of the window's scroll while a modal overlay is open. Hides the body's overflow and pads the body by the width of the scrollbar the lock released (measured, so nothing for an overlay scrollbar), so the page and the sticky shell chrome do not jump (#707); restores overflow and padding-right when the last lock lets go."
   source_reference:
     provenance: extracted
     locations:
@@ -115,8 +115,8 @@ application.applicationfunction.body-scroll-lock:
         symbol: useBodyOverflow
   metadata:
     created_at: 2026-11-23T16:44:40.174Z
-    updated_at: 2026-11-23T16:44:40.174Z
-    version: 1
+    updated_at: 2026-12-21T20:03:50.682Z
+    version: 2
 application.applicationfunction.branch-map-label-placement:
   id: 32362735-cf60-4334-96a5-14153be11cfb
   path: application.applicationfunction.branch-map-label-placement
@@ -578,7 +578,7 @@ application.applicationfunction.dropdown-portal-and-outside-click-containment:
   type: applicationfunction
   layer_id: application
   name: Dropdown Portal and Outside-Click Containment
-  description: "useDropdownPortal() and containsAcrossPortals(): renders dropdown panels in a body portal and treats clicks inside any nested portal as inside the owning control."
+  description: "useDropdownPortal() and containsAcrossPortals(): renders dropdown panels in a body portal and treats clicks inside any nested portal (a dropdown panel, or a Modal, Drawer or CommandPalette from useOverlayPortal) as inside the owning component, so an outside-click handler does not dismiss it. registerPortalOwner() records a portalled root's owner."
   source_reference:
     provenance: extracted
     locations:
@@ -588,8 +588,8 @@ application.applicationfunction.dropdown-portal-and-outside-click-containment:
         symbol: containsAcrossPortals
   metadata:
     created_at: 2026-11-23T16:44:40.173Z
-    updated_at: 2026-11-23T16:44:40.173Z
-    version: 1
+    updated_at: 2026-12-21T20:03:50.682Z
+    version: 2
 application.applicationfunction.edge-label-clear-position-search:
   id: e1c32e43-29cd-49e6-a636-48876fbbd4f7
   path: application.applicationfunction.edge-label-clear-position-search
@@ -1596,6 +1596,23 @@ application.applicationfunction.overlay-escape-stack:
   metadata:
     created_at: 2026-12-12T02:24:43.166Z
     updated_at: 2026-12-12T02:24:43.166Z
+    version: 1
+application.applicationfunction.overlay-portal:
+  id: 55f15c85-346b-42bf-be8b-0bf7b9f27a7e
+  path: application.applicationfunction.overlay-portal
+  spec_node_id: application.applicationfunction
+  type: applicationfunction
+  layer_id: application
+  name: Overlay Portal
+  description: "useOverlayPortal(): renders Modal, Drawer and CommandPalette in a portal on document.body (or in the fullscreen element, or a [data-overlay-root] ancestor such as GraphCanvas's maximized view), so a dialog opened from a sticky shell slot is not under the chrome (#706). The overlay renders into one container element per overlay, which is moved between hosts when fullscreen starts or ends, so it keeps its state and focus-trap listeners. Nothing touches document during render: the server render and hydration draw an open overlay in place, a layout effect then moves it into the portal before paint, and an overlay that mounts or opens later on the client goes straight to the portal. Open overlays take the layer above the highest one open, from a base z-index (200, or 1000 for the palette); the Popover panel is below them (190). `ready` says the overlay is in place, so the focus trap starts then. The overlay root is registered as owned by its anchor, so containsAcrossPortals counts it as inside the component that rendered it."
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: src/hooks/useOverlayPortal.tsx
+        symbol: useOverlayPortal
+  metadata:
+    created_at: 2026-12-21T19:42:13.059Z
+    updated_at: 2026-12-21T19:42:13.059Z
     version: 1
 application.applicationfunction.page-route-reveal-rule:
   id: 0b1dfdad-453c-4387-97b7-241439e3bf43

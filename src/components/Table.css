@@ -5,7 +5,13 @@
   font-size: 13px;
   border: 1px solid rgb(var(--canvas-border));
   border-radius: var(--radius-lg);
+  /* `clip` clips like `hidden` but does not make this box a scroll container, so a `position: sticky`
+     descendant (a table header) sticks to the window, not to this box. `clip` leaves a flex item's
+     automatic minimum size alone, which `hidden` set to 0: keep that. */
   overflow: hidden;
+  overflow: clip;
+  min-width: 0;
+  min-height: 0;
 }
 
 .table__head {

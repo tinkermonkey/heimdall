@@ -1,4 +1,10 @@
+import { useState } from 'react'
 import { ShellLayout } from '../components/ShellLayout'
+import { Button } from '../components/Button'
+import { Modal } from '../components/Modal'
+import { Drawer } from '../components/Drawer'
+import { CommandPalette } from '../components/CommandPalette'
+import { Popover } from '../components/Popover'
 import { ShellPage } from '../components/ShellPage'
 import { SplitPane } from '../components/SplitPane'
 import { Panel } from '../components/Panel'
@@ -9,10 +15,14 @@ import { Table } from '../components/Table'
 //   long         a Panel and a Table taller than the window; the table header is sticky under the topbar
 //   fill         <ShellPage mode="fill">: a header strip and two regions that scroll on their own
 //   fill-split   <ShellPage mode="fill"> around a SplitPane that is `height: 100%` of its body
+//   nested       a short page with a ShellLayout of its own in it (`--shell-height: 300px`), with its own chrome
+//   embedded     no page-level shell at all: only a ShellLayout in a box (`--shell-height: 300px`) on a plain page
 // `?sidebar=expanded|collapsed` shows a sidebar (default none, as an app with the sidebar hidden);
 // `?titlebar=1` adds a titlebar; `?topbar=none` leaves the topbar out (on a phone the menu button then sits
-// in the mobile header).
-type Variant = 'short' | 'long' | 'fill' | 'fill-split'
+// in the mobile header). `?canvaspopover=1` adds a Popover to the canvas (not a sticky slot). `?overlays=1` puts buttons in the titlebar and topbar that open a CommandPalette, a
+// Modal and a Drawer from the chrome slots; the Drawer has a button that opens a Modal over it (the page is
+// long, so the window scrolls and the sticky chrome is what an overlay has to cover).
+type Variant = 'short' | 'long' | 'fill' | 'fill-split' | 'nested' | 'embedded'
 
 const rows = Array.from({ length: 60 }, (_, i) => `result_${String(i + 1).padStart(2, '0')}`)
 const data = rows.map((id, i) => ({ id, size: (i + 1) * 12, kind: i % 2 ? 'png' : 'jpg' }))
@@ -37,6 +47,13 @@ const region = (testId: string, extra?: React.CSSProperties) => (
 
 function Page({ variant }: { variant: Variant }) {
   switch (variant) {
+    case 'nested':
+      return (
+        <ShellPage>
+          {header}
+          <Inner overlays />
+        </ShellPage>
+      )
     case 'short':
       return (
         <ShellPage>
@@ -47,7 +64,7 @@ function Page({ variant }: { variant: Variant }) {
     case 'long':
       return (
         <ShellPage>
-          <style>{`.sticky-table { overflow: clip } .sticky-table .table__header { position: sticky; top: var(--shell-sticky-top); z-index: 1; background: rgb(var(--canvas-card)) }`}</style>
+          <style>{`.sticky-table .table__header { position: sticky; top: var(--shell-sticky-top); z-index: 1; background: rgb(var(--canvas-card)) }`}</style>
           {header}
           <Panel title="Results" data-testid="long-panel">Pinned results</Panel>
           <div style={{ height: 16 }} />
@@ -82,6 +99,79 @@ function Page({ variant }: { variant: Variant }) {
   }
 }
 
+function Inner({ overlays }: { overlays: boolean }) {
+  return (
+    <ShellLayout
+      data-testid="inner-shell"
+      style={{ '--shell-height': variantHeight } as React.CSSProperties}
+      titlebar={{ left: <span>Inner titlebar</span> }}
+      topbar={{ breadcrumbs: [{ label: 'Inner' }], children: overlays ? <OverlayButtons prefix="inner-" modalOnly /> : undefined }}
+      statusbar={{ left: <span>inner</span> }}
+    >
+      <p style={{ margin: 0 }}>An embedded shell.</p>
+    </ShellLayout>
+  )
+}
+const variantHeight = '300px'
+
+function OverlayButtons({ prefix = '', modalOnly = false }: { prefix?: string; modalOnly?: boolean }) {
+  const [modal, setModal] = useState(false)
+  const [drawer, setDrawer] = useState(false)
+  const [palette, setPalette] = useState(false)
+  return (
+    <>
+      <Button data-testid={`${prefix}open-modal`} size="sm" onClick={() => setModal(true)}>Open modal</Button>
+      {!modalOnly && <Button data-testid="open-drawer" size="sm" onClick={() => setDrawer(true)}>Open drawer</Button>}
+      {!modalOnly && <PopoverMenu />}
+      {!modalOnly && <Button data-testid="open-palette" size="sm" onClick={() => setPalette(true)}>Open palette</Button>}
+      <Modal open={modal} onClose={() => setModal(false)} title="Confirm export" data-testid={`${prefix}modal`}>
+        <input data-testid={`${prefix}modal-input`} aria-label="Name" defaultValue="export_01" />
+      </Modal>
+      {!modalOnly && (
+        <Drawer open={drawer} onClose={() => setDrawer(false)} title="Filters" data-testid="drawer">
+          <DrawerBody />
+        </Drawer>
+      )}
+      {!modalOnly && (
+        <CommandPalette
+          open={palette}
+          onClose={() => setPalette(false)}
+          commands={[{ id: 'go', label: 'Go to board', onSelect: () => {} }]}
+        />
+      )}
+    </>
+  )
+}
+
+function PopoverMenu({ prefix = '' }: { prefix?: string }) {
+  const [modal, setModal] = useState(false)
+  return (
+    <Popover>
+      <Popover.Trigger>
+        <Button data-testid={`${prefix}open-popover`} size="sm">More</Button>
+      </Popover.Trigger>
+      <Popover.Panel aria-label="More">
+        <Button data-testid={`${prefix}open-modal-from-popover`} size="sm" onClick={() => setModal(true)}>Open modal</Button>
+        <Modal open={modal} onClose={() => setModal(false)} title="From the popover" data-testid={`${prefix}popover-modal`}>
+          <button type="button" data-testid={`${prefix}popover-modal-button`}>Inside the dialog</button>
+        </Modal>
+      </Popover.Panel>
+    </Popover>
+  )
+}
+
+function DrawerBody() {
+  const [modal, setModal] = useState(false)
+  return (
+    <>
+      <Button data-testid="open-modal-from-drawer" size="sm" onClick={() => setModal(true)}>Open modal</Button>
+      <Modal open={modal} onClose={() => setModal(false)} title="From the drawer" data-testid="drawer-modal">
+        Opened from inside the drawer.
+      </Modal>
+    </>
+  )
+}
+
 const sections = [
   {
     title: 'Board',
@@ -94,18 +184,52 @@ const sections = [
 ]
 
 export default function ShellScrollTestPage() {
+  const [shown, setShown] = useState(true)
   const q = new URLSearchParams(window.location.search)
   const variant = (q.get('variant') ?? 'short') as Variant
   const sidebar = q.get('sidebar')
-  return (
+  const overlays = q.get('overlays') === '1'
+  const toggle = q.get('toggle') === '1'
+  if (variant === 'embedded') {
+    return (
+      <div data-testid="plain-page" style={{ padding: 24, background: 'rgb(var(--canvas-bg))', minHeight: '100vh' }}>
+        <Inner overlays={overlays} />
+      </div>
+    )
+  }
+  const shell = (
     <ShellLayout
       sidebar={sidebar ? { sections, activeItemId: 'board', collapsed: sidebar === 'collapsed', onCollapse: () => {} } : false}
       appTitle={{ title: 'Image board' }}
-      titlebar={q.get('titlebar') ? { left: <span style={{ color: 'rgb(var(--shell-fg-2))', fontSize: 13 }}>Image board</span> } : undefined}
-      topbar={q.get('topbar') === 'none' ? undefined : { breadcrumbs: [{ label: 'Image board' }, { label: 'Board' }] }}
+      titlebar={
+        q.get('titlebar')
+          ? { left: <span style={{ color: 'rgb(var(--shell-fg-2))', fontSize: 13 }}>Image board</span> }
+          : undefined
+      }
+      topbar={
+        q.get('topbar') === 'none'
+          ? undefined
+          : { breadcrumbs: [{ label: 'Image board' }, { label: 'Board' }], children: overlays ? <OverlayButtons /> : undefined }
+      }
       statusbar={{ left: <span>ready</span> }}
     >
+      {/* A Popover in the canvas (not in a sticky slot): its panel is in the page's stacking context. */}
+      {q.get('canvaspopover') === '1' && (
+        <div style={{ padding: '8px 26px' }}>
+          <PopoverMenu prefix="canvas-" />
+        </div>
+      )}
       <Page variant={variant} />
     </ShellLayout>
+  )
+  if (!toggle) return shell
+  // `?toggle=1`: a button outside the shell mounts and unmounts it, for the page root's clean-up.
+  return (
+    <>
+      <button type="button" data-testid="toggle-shell" style={{ position: 'fixed', right: 4, bottom: 40, zIndex: 5 }} onClick={() => setShown((v) => !v)}>
+        toggle shell
+      </button>
+      {shown && shell}
+    </>
   )
 }

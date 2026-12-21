@@ -32949,6 +32949,222 @@ testing.testcasesketch.output-on-existing-small-inputs-is-unchanged-radial-tree-
     created_at: 2026-12-21T15:52:24.113Z
     updated_at: 2026-12-21T15:52:24.113Z
     version: 1
+testing.testcasesketch.overlay-portal-a-click-in-a-modal-opened-from-a-popover-does-not-close-the-popover:
+  id: 8872da4a-e778-488e-aa32-89210ff581a7
+  path: testing.testcasesketch.overlay-portal-a-click-in-a-modal-opened-from-a-popover-does-not-close-the-popover
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: overlay portal > a click in a Modal opened from a Popover does not close the Popover
+  attributes:
+    status: automated
+  source_reference:
+    provenance: manual
+    locations:
+      - file: tests/overlay-portal.spec.ts
+        symbol: overlays render in a portal > a click in a Modal opened from a Popover does not close the Popover
+  metadata:
+    created_at: 2026-12-21T19:43:00.692Z
+    updated_at: 2026-12-21T19:43:00.692Z
+    version: 1
+testing.testcasesketch.overlay-portal-a-modal-opened-from-a-drawer-stacks-above-it-and-escape-closes-one-at-a-time:
+  id: 44747634-d224-418d-bb43-237a063670cf
+  path: testing.testcasesketch.overlay-portal-a-modal-opened-from-a-drawer-stacks-above-it-and-escape-closes-one-at-a-time
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: overlay portal > a Modal opened from a Drawer stacks above it, and Escape closes one at a time
+  attributes:
+    status: automated
+  source_reference:
+    provenance: manual
+    locations:
+      - file: tests/overlay-portal.spec.ts
+        symbol: overlays render in a portal > a Modal opened from a Drawer stacks above it, and Escape closes one at a time
+  metadata:
+    created_at: 2026-12-21T19:43:00.692Z
+    updated_at: 2026-12-21T19:43:00.692Z
+    version: 1
+testing.testcasesketch.overlay-portal-a-modal-opened-from-a-popover-in-the-canvas-is-above-the-popover:
+  id: af32526a-dc17-42ce-889a-ce69ce3d900d
+  path: testing.testcasesketch.overlay-portal-a-modal-opened-from-a-popover-in-the-canvas-is-above-the-popover
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: overlay portal > a Modal opened from a Popover in the canvas is above the Popover
+  attributes:
+    status: automated
+  source_reference:
+    provenance: manual
+    locations:
+      - file: tests/overlay-portal.spec.ts
+        symbol: overlays render in a portal > a Modal opened from a Popover in the canvas is above the Popover
+  metadata:
+    created_at: 2026-12-21T20:02:14.301Z
+    updated_at: 2026-12-21T20:02:14.301Z
+    version: 1
+testing.testcasesketch.overlay-portal-a-modal-opened-from-an-embedded-shell-is-still-on-the-body-above-everything:
+  id: 6752fbc5-85ec-4202-b020-18d6649fde5c
+  path: testing.testcasesketch.overlay-portal-a-modal-opened-from-an-embedded-shell-is-still-on-the-body-above-everything
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: overlay portal > a Modal opened from an embedded shell is still on the body, above everything
+  attributes:
+    status: automated
+  source_reference:
+    provenance: manual
+    locations:
+      - file: tests/overlay-portal.spec.ts
+        symbol: overlays render in a portal > a Modal opened from an embedded shell is still on the body, above everything
+  metadata:
+    created_at: 2026-12-21T19:43:00.692Z
+    updated_at: 2026-12-21T19:43:00.692Z
+    version: 1
+testing.testcasesketch.overlay-portal-a-modal-opened-from-the-topbar-is-a-child-of-body-and-covers-the-whole-shell-chrome-abb9f099:
+  id: 47b2f863-4a22-4705-a021-5ee2279fc112
+  path: testing.testcasesketch.overlay-portal-a-modal-opened-from-the-topbar-is-a-child-of-body-and-covers-the-whole-shell-chrome-abb9f099
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: overlay portal > a Modal opened from the topbar is a child of body and covers the whole shell, chrome included
+  attributes:
+    status: automated
+  source_reference:
+    provenance: manual
+    locations:
+      - file: tests/overlay-portal.spec.ts
+        symbol: overlays render in a portal > a Modal opened from the topbar is a child of body and covers the whole shell, chrome included
+  metadata:
+    created_at: 2026-12-21T19:43:00.692Z
+    updated_at: 2026-12-21T19:43:00.692Z
+    version: 1
+testing.testcasesketch.overlay-portal-focus-goes-into-the-dialog-stays-in-it-and-returns-to-the-button-that-opened-it:
+  id: e43636d6-fdd9-4e45-8f81-81175332f84e
+  path: testing.testcasesketch.overlay-portal-focus-goes-into-the-dialog-stays-in-it-and-returns-to-the-button-that-opened-it
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: overlay portal > focus goes into the dialog, stays in it, and returns to the button that opened it
+  attributes:
+    status: automated
+  source_reference:
+    provenance: manual
+    locations:
+      - file: tests/overlay-portal.spec.ts
+        symbol: overlays render in a portal > focus goes into the dialog, stays in it, and returns to the button that opened it
+  metadata:
+    created_at: 2026-12-21T19:43:00.692Z
+    updated_at: 2026-12-21T19:43:00.692Z
+    version: 1
+testing.testcasesketch.overlay-portal-in-a-fullscreen-element-a-modal-renders-in-it-and-moves-to-body-as-the-same-element-47ef68ab:
+  id: 3ddaa4a2-bfdc-46ff-a67b-f41fcbe63aa8
+  path: testing.testcasesketch.overlay-portal-in-a-fullscreen-element-a-modal-renders-in-it-and-moves-to-body-as-the-same-element-47ef68ab
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: overlay portal > in a fullscreen element a Modal renders in it, and moves to body, as the same element, when fullscreen ends
+  attributes:
+    status: automated
+  source_reference:
+    provenance: manual
+    locations:
+      - file: tests/overlay-portal.spec.ts
+        symbol: overlays render in a portal > in a fullscreen element a Modal renders in it, and moves to body, as the same element, when fullscreen ends
+  metadata:
+    created_at: 2026-12-21T20:02:14.301Z
+    updated_at: 2026-12-21T20:02:14.301Z
+    version: 1
+testing.testcasesketch.overlay-portal-the-command-palette-is-above-the-chrome-and-focuses-its-input:
+  id: cfeb6e7d-7954-4159-9318-9190f2d265f0
+  path: testing.testcasesketch.overlay-portal-the-command-palette-is-above-the-chrome-and-focuses-its-input
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: overlay portal > the CommandPalette is above the chrome, and focuses its input
+  attributes:
+    status: automated
+  source_reference:
+    provenance: manual
+    locations:
+      - file: tests/overlay-portal.spec.ts
+        symbol: overlays render in a portal > the CommandPalette is above the chrome, and focuses its input
+  metadata:
+    created_at: 2026-12-21T20:03:30.490Z
+    updated_at: 2026-12-21T20:03:30.490Z
+    version: 1
+testing.testcasesketch.overlay-portal-the-command-palette-opened-over-a-modal-is-above-it:
+  id: 76f594bc-64db-482d-851f-b4d059ee7348
+  path: testing.testcasesketch.overlay-portal-the-command-palette-opened-over-a-modal-is-above-it
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: overlay portal > the CommandPalette opened over a Modal is above it
+  attributes:
+    status: automated
+  source_reference:
+    provenance: manual
+    locations:
+      - file: tests/overlay-portal.spec.ts
+        symbol: overlays render in a portal > the CommandPalette opened over a Modal is above it
+  metadata:
+    created_at: 2026-12-21T20:02:14.301Z
+    updated_at: 2026-12-21T20:02:14.301Z
+    version: 1
+testing.testcasesketch.overlay-portal-the-stacking-order-starts-over-once-every-overlay-is-closed:
+  id: f5e6f206-38b8-461d-832a-7569b4b71277
+  path: testing.testcasesketch.overlay-portal-the-stacking-order-starts-over-once-every-overlay-is-closed
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: overlay portal > the stacking order starts over once every overlay is closed
+  attributes:
+    status: automated
+  source_reference:
+    provenance: manual
+    locations:
+      - file: tests/overlay-portal.spec.ts
+        symbol: overlays render in a portal > the stacking order starts over once every overlay is closed
+  metadata:
+    created_at: 2026-12-21T19:43:00.692Z
+    updated_at: 2026-12-21T19:43:00.692Z
+    version: 1
+testing.testcasesketch.overlay-scroll-lock-a-modal-over-a-drawer-pads-once-and-the-last-one-closing-restores-the-body:
+  id: 1cce193c-cd93-4a62-bfe8-2f4485422b8c
+  path: testing.testcasesketch.overlay-scroll-lock-a-modal-over-a-drawer-pads-once-and-the-last-one-closing-restores-the-body
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: overlay scroll lock > a Modal over a Drawer pads once, and the last one closing restores the body
+  attributes:
+    status: automated
+  source_reference:
+    provenance: manual
+    locations:
+      - file: tests/overlay-scroll-lock.spec.ts
+        symbol: scroll lock keeps the page where it was > a Modal over a Drawer pads once, and the last one closing restores the body
+  metadata:
+    created_at: 2026-12-21T19:43:00.692Z
+    updated_at: 2026-12-21T19:43:00.692Z
+    version: 1
+testing.testcasesketch.overlay-scroll-lock-the-body-takes-the-scrollbar-width-as-padding-while-a-modal-is-open-and-gives-31a7ad83:
+  id: ac3936ce-0d28-4558-940c-1515e1e36223
+  path: testing.testcasesketch.overlay-scroll-lock-the-body-takes-the-scrollbar-width-as-padding-while-a-modal-is-open-and-gives-31a7ad83
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: overlay scroll lock > the body takes the scrollbar width as padding while a Modal is open, and gives it back
+  attributes:
+    status: automated
+  source_reference:
+    provenance: manual
+    locations:
+      - file: tests/overlay-scroll-lock.spec.ts
+        symbol: scroll lock keeps the page where it was > the body takes the scrollbar width as padding while a Modal is open, and gives it back
+  metadata:
+    created_at: 2026-12-21T19:43:00.692Z
+    updated_at: 2026-12-21T19:43:00.692Z
+    version: 1
 testing.testcasesketch.pack-clusters-packs-the-star-cluster-without-overlap:
   id: 1465f0eb-80d7-45fb-b8f5-2dca1d148805
   path: testing.testcasesketch.pack-clusters-packs-the-star-cluster-without-overlap
@@ -35750,6 +35966,114 @@ testing.testcasesketch.shared-views-stay-beside-their-first-parent-through-refin
     created_at: 2026-12-15T17:54:36.509Z
     updated_at: 2026-12-15T17:54:36.509Z
     version: 1
+testing.testcasesketch.shell-chrome-variables-a-page-level-shell-has-its-heights-on-its-own-element-and-sets-the-roots-40bb261f:
+  id: 02a59b23-d3e5-4e91-bf17-6f46bce7bdb9
+  path: testing.testcasesketch.shell-chrome-variables-a-page-level-shell-has-its-heights-on-its-own-element-and-sets-the-roots-40bb261f
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: shell chrome variables > a page-level shell has its heights on its own element and sets the root's scroll-padding, background and scrollbar
+  attributes:
+    status: automated
+  source_reference:
+    provenance: manual
+    locations:
+      - file: tests/shell-scroll.spec.ts
+        symbol: ShellLayout chrome variables and the page root > a page-level shell has its heights on its own element and sets the root's scroll-padding, background and scrollbar
+  metadata:
+    created_at: 2026-12-21T19:43:00.692Z
+    updated_at: 2026-12-21T19:43:00.692Z
+    version: 1
+testing.testcasesketch.shell-chrome-variables-a-shell-given-a-height-embedded-in-a-box-no-page-level-shell-leaves-the-fee4feb0:
+  id: 03a686b1-39ac-41e8-b88d-e675c3407e95
+  path: testing.testcasesketch.shell-chrome-variables-a-shell-given-a-height-embedded-in-a-box-no-page-level-shell-leaves-the-fee4feb0
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: shell chrome variables > a shell given a height (embedded in a box, no page-level shell) leaves the page's root untouched
+  attributes:
+    status: automated
+  source_reference:
+    provenance: manual
+    locations:
+      - file: tests/shell-scroll.spec.ts
+        symbol: ShellLayout chrome variables and the page root > a shell given a height (embedded in a box, no page-level shell) leaves the page's root untouched
+  metadata:
+    created_at: 2026-12-21T19:43:00.693Z
+    updated_at: 2026-12-21T19:43:00.693Z
+    version: 1
+testing.testcasesketch.shell-chrome-variables-a-shell-inside-the-page-has-chrome-heights-of-its-own-and-leaves-the-outer-8a8e9e9d:
+  id: 8504be77-fbd7-4382-beab-4661433e8588
+  path: testing.testcasesketch.shell-chrome-variables-a-shell-inside-the-page-has-chrome-heights-of-its-own-and-leaves-the-outer-8a8e9e9d
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: shell chrome variables > a shell inside the page has chrome heights of its own and leaves the outer shell and the root alone
+  attributes:
+    status: automated
+  source_reference:
+    provenance: manual
+    locations:
+      - file: tests/shell-scroll.spec.ts
+        symbol: ShellLayout chrome variables and the page root > a shell inside the page has chrome heights of its own and leaves the outer shell and the root alone
+  metadata:
+    created_at: 2026-12-21T19:43:00.693Z
+    updated_at: 2026-12-21T19:43:00.693Z
+    version: 1
+testing.testcasesketch.shell-chrome-variables-the-dark-canvas-takes-the-shells-second-background-for-the-root:
+  id: 5f81cc4b-a607-4d0b-ad67-0d131d7b6484
+  path: testing.testcasesketch.shell-chrome-variables-the-dark-canvas-takes-the-shells-second-background-for-the-root
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: shell chrome variables > the dark canvas takes the shell's second background for the root
+  attributes:
+    status: automated
+  source_reference:
+    provenance: manual
+    locations:
+      - file: tests/shell-scroll.spec.ts
+        symbol: ShellLayout chrome variables and the page root > the dark canvas takes the shell's second background for the root
+  metadata:
+    created_at: 2026-12-21T19:43:00.692Z
+    updated_at: 2026-12-21T19:43:00.692Z
+    version: 1
+testing.testcasesketch.shell-chrome-variables-the-offsets-come-from-the-shell-not-from-a-has-rule-on-the-root:
+  id: d033bbde-544c-44dc-9038-8ea4daf911b1
+  path: testing.testcasesketch.shell-chrome-variables-the-offsets-come-from-the-shell-not-from-a-has-rule-on-the-root
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: shell chrome variables > the offsets come from the shell, not from a :has() rule on the root
+  attributes:
+    status: automated
+  source_reference:
+    provenance: manual
+    locations:
+      - file: tests/shell-scroll.spec.ts
+        symbol: ShellLayout chrome variables and the page root > the offsets come from the shell, not from a :has() rule on the root
+  metadata:
+    created_at: 2026-12-21T19:43:00.692Z
+    updated_at: 2026-12-21T19:43:00.692Z
+    version: 1
+testing.testcasesketch.shell-chrome-variables-the-root-goes-back-to-how-it-was-when-the-page-level-shell-unmounts-and-is-89867db1:
+  id: f446776a-0540-4f86-8c0e-462f8cdd2927
+  path: testing.testcasesketch.shell-chrome-variables-the-root-goes-back-to-how-it-was-when-the-page-level-shell-unmounts-and-is-89867db1
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: shell chrome variables > the root goes back to how it was when the page-level shell unmounts, and is marked again when it returns
+  attributes:
+    status: automated
+  source_reference:
+    provenance: manual
+    locations:
+      - file: tests/shell-scroll.spec.ts
+        symbol: ShellLayout chrome variables and the page root > the root goes back to how it was when the page-level shell unmounts, and is marked again when it returns
+  metadata:
+    created_at: 2026-12-21T19:43:00.693Z
+    updated_at: 2026-12-21T19:43:00.693Z
+    version: 1
 testing.testcasesketch.shell-layout-chrome-no-sidebar-leaves-no-left-column-or-app-title-rail:
   id: 233c1a13-ec56-434e-adcd-1edb84199541
   path: testing.testcasesketch.shell-layout-chrome-no-sidebar-leaves-no-left-column-or-app-title-rail
@@ -35785,6 +36109,78 @@ testing.testcasesketch.shell-layout-chrome-the-app-mark-leads-the-topbar-named-f
   metadata:
     created_at: 2026-12-21T15:28:39.202Z
     updated_at: 2026-12-21T15:28:39.202Z
+    version: 1
+testing.testcasesketch.shell-layout-chrome-variables-gives-each-shell-its-own-a-nested-one-included:
+  id: 2a9be574-3931-4ee9-82db-c7ed43d852ac
+  path: testing.testcasesketch.shell-layout-chrome-variables-gives-each-shell-its-own-a-nested-one-included
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: ShellLayout chrome variables > gives each shell its own, a nested one included
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: src/components/__tests__/ShellLayout.test.tsx
+        symbol: ShellLayout chrome variables > gives each shell its own, a nested one included
+  metadata:
+    created_at: 2026-12-21T19:47:16.434Z
+    updated_at: 2026-12-21T19:47:16.434Z
+    version: 1
+testing.testcasesketch.shell-layout-chrome-variables-has-no-stylesheet-rule-that-sets-them-on-the-pages-root-with-has:
+  id: 66cab0db-cbe9-472f-a580-222f2f0b0549
+  path: testing.testcasesketch.shell-layout-chrome-variables-has-no-stylesheet-rule-that-sets-them-on-the-pages-root-with-has
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: ShellLayout chrome variables > has no stylesheet rule that sets them on the page's root with :has()
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: src/components/__tests__/ShellLayout.test.tsx
+        symbol: ShellLayout chrome variables > has no stylesheet rule that sets them on the page's root with :has()
+  metadata:
+    created_at: 2026-12-21T19:47:16.435Z
+    updated_at: 2026-12-21T19:47:16.435Z
+    version: 1
+testing.testcasesketch.shell-layout-chrome-variables-keeps-the-apps-own-style-which-wins-over-the-variables-and-an-5d3c11fb:
+  id: ea6385db-ff52-4c40-b824-754ef1284f0f
+  path: testing.testcasesketch.shell-layout-chrome-variables-keeps-the-apps-own-style-which-wins-over-the-variables-and-an-5d3c11fb
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: ShellLayout chrome variables > keeps the app's own style, which wins over the variables, and an embedded height
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: src/components/__tests__/ShellLayout.test.tsx
+        symbol: ShellLayout chrome variables > keeps the app's own style, which wins over the variables, and an embedded height
+  metadata:
+    created_at: 2026-12-21T19:47:16.435Z
+    updated_at: 2026-12-21T19:47:16.435Z
+    version: 1
+testing.testcasesketch.shell-layout-chrome-variables-sets-the-heights-of-the-parts-present-and-0px-for-the-parts-absent-on-83ef1167:
+  id: 9cf1213d-4c23-4ee3-8cb4-78c965de6064
+  path: testing.testcasesketch.shell-layout-chrome-variables-sets-the-heights-of-the-parts-present-and-0px-for-the-parts-absent-on-83ef1167
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: ShellLayout chrome variables > sets the heights of the parts present, and 0px for the parts absent, on the shell itself
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: src/components/__tests__/ShellLayout.test.tsx
+        symbol: ShellLayout chrome variables > sets the heights of the parts present, and 0px for the parts absent, on the shell itself
+  metadata:
+    created_at: 2026-12-21T19:47:16.435Z
+    updated_at: 2026-12-21T19:47:16.435Z
     version: 1
 testing.testcasesketch.shell-layout-document-flow-a-fill-page-is-exactly-the-window-edge-to-edge-and-its-regions-scroll-on-498f5927:
   id: a7eeced1-e684-4477-a53e-ef68b37a5bf8
@@ -36907,6 +37303,78 @@ testing.testcasesketch.two-u-leads-to-one-node-in-one-gap-nest-instead-of-crossi
   metadata:
     created_at: 2026-12-16T18:42:27.249Z
     updated_at: 2026-12-16T18:42:27.249Z
+    version: 1
+testing.testcasesketch.use-body-overflow-adds-no-padding-for-an-overlay-scrollbar-which-takes-no-width:
+  id: 52ee89f4-89fb-42b8-a9bd-594192caca4d
+  path: testing.testcasesketch.use-body-overflow-adds-no-padding-for-an-overlay-scrollbar-which-takes-no-width
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: useBodyOverflow > adds no padding for an overlay scrollbar, which takes no width
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: src/hooks/__tests__/useBodyOverflow.test.tsx
+        symbol: useBodyOverflow > adds no padding for an overlay scrollbar, which takes no width
+  metadata:
+    created_at: 2026-12-21T19:47:16.435Z
+    updated_at: 2026-12-21T19:47:16.435Z
+    version: 1
+testing.testcasesketch.use-body-overflow-hides-the-overflow-and-pads-the-body-by-the-scrollbar-it-removed-then-puts-both-4eb4081b:
+  id: 06a9e1bd-4f10-44f5-a698-56b50fa501e7
+  path: testing.testcasesketch.use-body-overflow-hides-the-overflow-and-pads-the-body-by-the-scrollbar-it-removed-then-puts-both-4eb4081b
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: useBodyOverflow > hides the overflow and pads the body by the scrollbar it removed, then puts both back
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: src/hooks/__tests__/useBodyOverflow.test.tsx
+        symbol: useBodyOverflow > hides the overflow and pads the body by the scrollbar it removed, then puts both back
+  metadata:
+    created_at: 2026-12-21T19:47:16.435Z
+    updated_at: 2026-12-21T19:47:16.435Z
+    version: 1
+testing.testcasesketch.use-body-overflow-pads-once-for-locks-that-overlap-and-lets-go-with-the-last:
+  id: 9ea67786-1568-4585-a78d-32836d7c6a5f
+  path: testing.testcasesketch.use-body-overflow-pads-once-for-locks-that-overlap-and-lets-go-with-the-last
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: useBodyOverflow > pads once for locks that overlap, and lets go with the last
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: src/hooks/__tests__/useBodyOverflow.test.tsx
+        symbol: useBodyOverflow > pads once for locks that overlap, and lets go with the last
+  metadata:
+    created_at: 2026-12-21T19:47:16.435Z
+    updated_at: 2026-12-21T19:47:16.435Z
+    version: 1
+testing.testcasesketch.use-body-overflow-pads-only-for-the-width-the-lock-released-none-when-the-window-keeps-its-scrollbar:
+  id: 7f25769e-ba51-4ba9-acb3-b02e1f9f739d
+  path: testing.testcasesketch.use-body-overflow-pads-only-for-the-width-the-lock-released-none-when-the-window-keeps-its-scrollbar
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: "useBodyOverflow > pads only for the width the lock released: none when the window keeps its scrollbar"
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: src/hooks/__tests__/useBodyOverflow.test.tsx
+        symbol: "useBodyOverflow > pads only for the width the lock released: none when the window keeps its scrollbar"
+  metadata:
+    created_at: 2026-12-21T19:47:16.435Z
+    updated_at: 2026-12-21T19:47:16.435Z
     version: 1
 testing.testcasesketch.use-controllable-holds-its-own-state-seeded-from-the-default-when-uncontrolled:
   id: 91ae6aeb-28f9-45e1-ac24-fcb209cd9928

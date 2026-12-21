@@ -188,16 +188,16 @@ test.describe('static sites: server render + hydration', () => {
     await expect(host.locator('.shell-layout__sidebar-col')).toHaveCount(0)
     await expect(host.locator('.topbar__search-wrap')).toHaveCount(0)
 
-    // A link in the mobile drawer closes it.
+    // A link in the mobile drawer closes it. The drawer is in a portal on body, not inside the host.
     await host.getByRole('button', { name: 'Open sidebar menu' }).click()
-    const drawer = host.locator('.drawer[data-open="true"]')
+    const drawer = page.locator('.drawer[data-open="true"]')
     await expect(drawer).toBeVisible()
     await drawer.locator('a.sidebar__item', { hasText: 'About' }).click()
     await expect(page.getByTestId('hydrated-selected')).toHaveText('about')
-    await expect(host.locator('.drawer[data-open="true"]')).toHaveCount(0)
+    await expect(page.locator('.drawer[data-open="true"]')).toHaveCount(0)
 
     await host.getByRole('button', { name: 'Open sidebar menu' }).click()
-    const openDrawer = host.locator('.drawer[data-open="true"]')
+    const openDrawer = page.locator('.drawer[data-open="true"]')
     await expect(openDrawer).toBeVisible()
     // Links that open elsewhere (target=_blank, a modifier click) leave the drawer open.
     const popups: Page[] = []
@@ -208,7 +208,7 @@ test.describe('static sites: server render + hydration', () => {
     await expect(page.getByTestId('hydrated-selected')).toHaveText('about')
     await Promise.all(popups.map((p) => p.close()))
     await openDrawer.getByTestId('hydrated-footer-link').click()
-    await expect(host.locator('.drawer[data-open="true"]')).toHaveCount(0)
+    await expect(page.locator('.drawer[data-open="true"]')).toHaveCount(0)
     await expect(page).toHaveURL(/#footer-link$/)
   })
 

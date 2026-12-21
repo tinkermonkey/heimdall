@@ -1,0 +1,19 @@
+id: changeset-1797880675427-hwx1a15li
+name: shell-follow-ups-705-706-707
+description: |-
+  Four shell follow-ups Austin approved after #688 (heimdall #705, #706, #707, and keeping `overflow: clip` in Panel and Table).
+
+  **In scope:**
+  - `ux.librarycomponent.panel`, `table`: keep `overflow: clip`, so a sticky header inside them sticks to the window.
+  - `ux.librarycomponent.modal`, `confirm-dialog`, `drawer`, `command-palette`: render in a portal (on `document.body`, or in the fullscreen element or maximized GraphCanvas that holds them), so an overlay opened from a chrome slot is not trapped under the sticky chrome (#706); stacked in open order; the focus trap starts once the overlay is in place; `containsAcrossPortals` sees them as inside the component that opened them.
+  - New `application.applicationfunction` for the overlay portal hook, and one for the body scroll lock (`useBodyOverflow` pads the body by the scrollbar width, so nothing jumps) (#707).
+  - `ux.librarycomponent.shell-layout`: sets the chrome heights and `--shell-sticky-top` on its own element; only a page-level shell (one not given `--shell-height`) sets the window's scroll-padding and background, and styles its scrollbar (#705, #707).
+
+  **Done when:** descriptions say what the code does, the new hooks are modelled and linked to the overlays and ShellLayout, and verify matches the build.
+created: 2026-12-21T19:17:55.450Z
+modified: 2026-12-21T20:03:52.393Z
+status: committed
+baseSnapshot: v2:sha256:e8ed6c03ba7d0e7467a3674da352713cbe13080d4ddc7df8561a6dc019b3bd14
+origin:
+  kind: plan
+purpose: plan

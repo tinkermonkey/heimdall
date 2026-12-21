@@ -1,0 +1,258 @@
+{
+  "version": 1,
+  "changesetId": "changeset-1797882328139-aon2wc47h",
+  "changesetName": "extract-789b6b7..de6175f",
+  "gitHead": "de6175fe5cc150c1b7f5854e8cd382a118b766b9",
+  "since": "origin/main",
+  "base": "789b6b7d04e5c80cfd4443685a9215c875825796",
+  "layers": null,
+  "writtenAt": "2026-12-21T19:46:37.767Z",
+  "staged": [
+    {
+      "id": "application.applicationfunction.use-overlay-portal",
+      "file": "src/hooks/useOverlayPortal.tsx",
+      "symbol": "useOverlayPortal",
+      "name": "useOverlayPortal",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcoveragetarget.overlays-render-in-a-portal",
+      "file": "tests/overlay-portal.spec.ts",
+      "symbol": "overlays render in a portal",
+      "name": "overlays render in a portal",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.overlays-render-in-a-portal-a-click-in-a-modal-opened-from-a-popover-does-not-close-the-popover",
+      "file": "tests/overlay-portal.spec.ts",
+      "symbol": "overlays render in a portal > a click in a Modal opened from a Popover does not close the Popover",
+      "name": "overlays render in a portal > a click in a Modal opened from a Popover does not close the Popover",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.overlays-render-in-a-portal-a-modal-opened-from-a-drawer-stacks-above-it-and-escape-closes-one-at-a-c461f3a2",
+      "file": "tests/overlay-portal.spec.ts",
+      "symbol": "overlays render in a portal > a Modal opened from a Drawer stacks above it, and Escape closes one at a time",
+      "name": "overlays render in a portal > a Modal opened from a Drawer stacks above it, and Escape closes one at a time",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.overlays-render-in-a-portal-a-modal-opened-from-an-embedded-shell-is-still-on-the-body-above-0a536191",
+      "file": "tests/overlay-portal.spec.ts",
+      "symbol": "overlays render in a portal > a Modal opened from an embedded shell is still on the body, above everything",
+      "name": "overlays render in a portal > a Modal opened from an embedded shell is still on the body, above everything",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.overlays-render-in-a-portal-a-modal-opened-from-the-topbar-is-a-child-of-body-and-covers-the-whole-1ab4f060",
+      "file": "tests/overlay-portal.spec.ts",
+      "symbol": "overlays render in a portal > a Modal opened from the topbar is a child of body and covers the whole shell, chrome included",
+      "name": "overlays render in a portal > a Modal opened from the topbar is a child of body and covers the whole shell, chrome included",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.overlays-render-in-a-portal-focus-goes-into-the-dialog-stays-in-it-and-returns-to-the-button-that-f2fb048b",
+      "file": "tests/overlay-portal.spec.ts",
+      "symbol": "overlays render in a portal > focus goes into the dialog, stays in it, and returns to the button that opened it",
+      "name": "overlays render in a portal > focus goes into the dialog, stays in it, and returns to the button that opened it",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.overlays-render-in-a-portal-the-command-palette-is-above-the-chrome-and-a-modal-and-focuses-its-943b7e7c",
+      "file": "tests/overlay-portal.spec.ts",
+      "symbol": "overlays render in a portal > the CommandPalette is above the chrome and a Modal, and focuses its input",
+      "name": "overlays render in a portal > the CommandPalette is above the chrome and a Modal, and focuses its input",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.overlays-render-in-a-portal-the-stacking-order-starts-over-once-every-overlay-is-closed",
+      "file": "tests/overlay-portal.spec.ts",
+      "symbol": "overlays render in a portal > the stacking order starts over once every overlay is closed",
+      "name": "overlays render in a portal > the stacking order starts over once every overlay is closed",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcoveragetarget.scroll-lock-keeps-the-page-where-it-was",
+      "file": "tests/overlay-scroll-lock.spec.ts",
+      "symbol": "scroll lock keeps the page where it was",
+      "name": "scroll lock keeps the page where it was",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.scroll-lock-keeps-the-page-where-it-was-a-modal-over-a-drawer-pads-once-and-the-last-one-closing-897d26d3",
+      "file": "tests/overlay-scroll-lock.spec.ts",
+      "symbol": "scroll lock keeps the page where it was > a Modal over a Drawer pads once, and the last one closing restores the body",
+      "name": "scroll lock keeps the page where it was > a Modal over a Drawer pads once, and the last one closing restores the body",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.scroll-lock-keeps-the-page-where-it-was-the-body-takes-the-scrollbar-width-as-padding-while-a-modal-07163cb0",
+      "file": "tests/overlay-scroll-lock.spec.ts",
+      "symbol": "scroll lock keeps the page where it was > the body takes the scrollbar width as padding while a Modal is open, and gives it back",
+      "name": "scroll lock keeps the page where it was > the body takes the scrollbar width as padding while a Modal is open, and gives it back",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.shell-layout-chrome-variables-and-the-page-root-a-page-level-shell-has-its-heights-on-its-own-afac4654",
+      "file": "tests/shell-scroll.spec.ts",
+      "symbol": "ShellLayout chrome variables and the page root > a page-level shell has its heights on its own element and sets the root's scroll-padding, background and scrollbar",
+      "name": "ShellLayout chrome variables and the page root > a page-level shell has its heights on its own element and sets the root's scroll-padding, background and scrollbar",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.shell-layout-chrome-variables-and-the-page-root-a-shell-given-a-height-embedded-in-a-box-no-page-7bceda2d",
+      "file": "tests/shell-scroll.spec.ts",
+      "symbol": "ShellLayout chrome variables and the page root > a shell given a height (embedded in a box, no page-level shell) leaves the page's root untouched",
+      "name": "ShellLayout chrome variables and the page root > a shell given a height (embedded in a box, no page-level shell) leaves the page's root untouched",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.shell-layout-chrome-variables-and-the-page-root-a-shell-inside-the-page-has-chrome-heights-of-its-110b43b3",
+      "file": "tests/shell-scroll.spec.ts",
+      "symbol": "ShellLayout chrome variables and the page root > a shell inside the page has chrome heights of its own and leaves the outer shell and the root alone",
+      "name": "ShellLayout chrome variables and the page root > a shell inside the page has chrome heights of its own and leaves the outer shell and the root alone",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.shell-layout-chrome-variables-and-the-page-root-the-dark-canvas-takes-the-shells-second-background-935e2a9a",
+      "file": "tests/shell-scroll.spec.ts",
+      "symbol": "ShellLayout chrome variables and the page root > the dark canvas takes the shell's second background for the root",
+      "name": "ShellLayout chrome variables and the page root > the dark canvas takes the shell's second background for the root",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.shell-layout-chrome-variables-and-the-page-root-the-offsets-come-from-the-shell-not-from-a-has-rule-2c9c9b50",
+      "file": "tests/shell-scroll.spec.ts",
+      "symbol": "ShellLayout chrome variables and the page root > the offsets come from the shell, not from a :has() rule on the root",
+      "name": "ShellLayout chrome variables and the page root > the offsets come from the shell, not from a :has() rule on the root",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.shell-layout-chrome-variables-and-the-page-root-the-root-goes-back-to-how-it-was-when-the-page-47269a4c",
+      "file": "tests/shell-scroll.spec.ts",
+      "symbol": "ShellLayout chrome variables and the page root > the root goes back to how it was when the page-level shell unmounts, and is marked again when it returns",
+      "name": "ShellLayout chrome variables and the page root > the root goes back to how it was when the page-level shell unmounts, and is marked again when it returns",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.shell-layout-chrome-variables-gives-each-shell-its-own-a-nested-one-included",
+      "file": "src/components/__tests__/ShellLayout.test.tsx",
+      "symbol": "ShellLayout chrome variables > gives each shell its own, a nested one included",
+      "name": "ShellLayout chrome variables > gives each shell its own, a nested one included",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.shell-layout-chrome-variables-has-no-stylesheet-rule-that-sets-them-on-the-pages-root-with-has",
+      "file": "src/components/__tests__/ShellLayout.test.tsx",
+      "symbol": "ShellLayout chrome variables > has no stylesheet rule that sets them on the page's root with :has()",
+      "name": "ShellLayout chrome variables > has no stylesheet rule that sets them on the page's root with :has()",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.shell-layout-chrome-variables-keeps-the-apps-own-style-which-wins-over-the-variables-and-an-5d3c11fb",
+      "file": "src/components/__tests__/ShellLayout.test.tsx",
+      "symbol": "ShellLayout chrome variables > keeps the app's own style, which wins over the variables, and an embedded height",
+      "name": "ShellLayout chrome variables > keeps the app's own style, which wins over the variables, and an embedded height",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.shell-layout-chrome-variables-sets-the-heights-of-the-parts-present-and-0px-for-the-parts-absent-on-83ef1167",
+      "file": "src/components/__tests__/ShellLayout.test.tsx",
+      "symbol": "ShellLayout chrome variables > sets the heights of the parts present, and 0px for the parts absent, on the shell itself",
+      "name": "ShellLayout chrome variables > sets the heights of the parts present, and 0px for the parts absent, on the shell itself",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.use-body-overflow-adds-no-padding-for-an-overlay-scrollbar-which-takes-no-width",
+      "file": "src/hooks/__tests__/useBodyOverflow.test.tsx",
+      "symbol": "useBodyOverflow > adds no padding for an overlay scrollbar, which takes no width",
+      "name": "useBodyOverflow > adds no padding for an overlay scrollbar, which takes no width",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.use-body-overflow-hides-the-overflow-and-pads-the-body-by-the-scrollbar-it-removed-then-puts-both-4eb4081b",
+      "file": "src/hooks/__tests__/useBodyOverflow.test.tsx",
+      "symbol": "useBodyOverflow > hides the overflow and pads the body by the scrollbar it removed, then puts both back",
+      "name": "useBodyOverflow > hides the overflow and pads the body by the scrollbar it removed, then puts both back",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.use-body-overflow-pads-once-for-locks-that-overlap-and-lets-go-with-the-last",
+      "file": "src/hooks/__tests__/useBodyOverflow.test.tsx",
+      "symbol": "useBodyOverflow > pads once for locks that overlap, and lets go with the last",
+      "name": "useBodyOverflow > pads once for locks that overlap, and lets go with the last",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.use-body-overflow-pads-only-for-the-width-the-lock-released-none-when-the-window-keeps-its-scrollbar",
+      "file": "src/hooks/__tests__/useBodyOverflow.test.tsx",
+      "symbol": "useBodyOverflow > pads only for the width the lock released: none when the window keeps its scrollbar",
+      "name": "useBodyOverflow > pads only for the width the lock released: none when the window keeps its scrollbar",
+      "origin": {
+        "by": "agent"
+      }
+    }
+  ],
+  "updated": [],
+  "candidateDeletes": [
+    "testing.testcoveragetarget.overlays-render-in-a-portal",
+    "testing.testcoveragetarget.scroll-lock-keeps-the-page-where-it-was"
+  ],
+  "suggestedLinks": [
+    "application.applicationfunction.use-overlay-portal::depends-on::application.applicationfunction.dropdown-portal-and-outside-click-containment"
+  ],
+  "suggestedDeletes": [
+    "testing.testcoveragetarget.overlays-render-in-a-portal",
+    "testing.testcoveragetarget.scroll-lock-keeps-the-page-where-it-was"
+  ]
+}

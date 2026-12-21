@@ -9,7 +9,7 @@ Import all components from `@tinkermonkey/heimdall-ui`. Import the CSS once at y
 import '@tinkermonkey/heimdall-ui/css'
 ```
 
-None of these overlays use a portal. Modal, ConfirmDialog, CommandPalette, WorkspaceSwitcherDialog and Drawer render in place with `position: fixed`, so an ancestor with `transform`, `filter` or `contain` breaks their positioning. Tooltip and Popover position absolutely inside their own wrapper, so an ancestor with `overflow: hidden` or `overflow: auto` clips them.
+Modal, ConfirmDialog, CommandPalette, WorkspaceSwitcherDialog and Drawer render in a portal on `document.body` (in the fullscreen element, or a maximized `GraphCanvas`, when opened from inside one), so an ancestor's `transform`, `filter`, `contain` or stacking context can't trap them, and one opened from a sticky shell slot is above the shell chrome. Open overlays stack in the order they opened (Modal and Drawer from z-index 200, CommandPalette from 1000), and a click inside one counts as inside the component that rendered it (`containsAcrossPortals`), so a Popover that opened a Modal stays open. Tooltip and Popover position absolutely inside their own wrapper, so an ancestor with `overflow: hidden` or `overflow: auto` clips them; a Popover panel sits below the overlays (z-index 190).
 
 Modal, ConfirmDialog, Toast, CommandPalette, WorkspaceSwitcherDialog and Drawer take their open state as `open`. `isOpen` still works as a deprecated alias and will go in a later major release; when both are passed, `open` wins, and there is no console warning. Use `open` in new code.
 

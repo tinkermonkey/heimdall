@@ -86,6 +86,7 @@ import type { BuildLayeredIndexOptions, IndexedLink, IndexedNode, LayeredIndex }
 import type { LinkEmphasis, NodeEmphasis } from "../utils/layered/emphasis";
 import { curveEndBoxes, laneBundleCurve, laneBundler, laneNavIndex, laneNavMove, laneNavTarget, layoutLanes, laneLinkCurve, retraceLaneGutters, routeLaneGutters, type LaneGutterTrack, laneTagRoom, laneTitleBox, placeLaneTags, retraceLabels, type LaneLayout, type LaneLayoutOptions, type LaneLinkCurve, type LaneNodeLabels, type LaneTagCandidate } from "../utils/laneLayout";
 import { containsAcrossPortals } from "../hooks/useDropdownPortal";
+import { OVERLAY_ROOT_ATTR } from "../hooks/useOverlayPortal";
 import "./Tooltip.css";
 import "./GraphCanvas.css";
 import "../styles/utilities.css";
@@ -2867,6 +2868,8 @@ export const GraphCanvas = React.forwardRef<HTMLDivElement, GraphCanvasProps>(
         zIndex: "2147483000",
       });
       target.setAttribute("data-graph-maximized", "");
+      // A Modal, Drawer or CommandPalette opened inside renders here, not on document.body under the pinned view.
+      target.setAttribute(OVERLAY_ROOT_ATTR, "");
       pendingFullscreenFitRef.current = true;
       const timeout = setTimeout(() => {
         pendingFullscreenFitRef.current = false;
@@ -2874,6 +2877,7 @@ export const GraphCanvas = React.forwardRef<HTMLDivElement, GraphCanvasProps>(
       return () => {
         clearTimeout(timeout);
         target.removeAttribute("data-graph-maximized");
+        target.removeAttribute(OVERLAY_ROOT_ATTR);
         if (saved === null) target.removeAttribute("style");
         else target.setAttribute("style", saved);
         pendingFullscreenFitRef.current = false;
