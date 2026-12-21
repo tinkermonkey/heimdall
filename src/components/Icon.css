@@ -1,0 +1,17 @@
+/* `spin`: one turn a second, linear. The `spinner` glyph is a 270° arc, so the turn reads as work in progress. */
+.icon--spin {
+  animation: icon-spin 1s linear infinite;
+}
+
+@keyframes icon-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* Reduced motion: no turning. The arc stays as a still mark. */
+@media (prefers-reduced-motion: reduce) {
+  .icon--spin {
+    animation: none;
+  }
+}

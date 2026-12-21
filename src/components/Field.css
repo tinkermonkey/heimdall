@@ -4,8 +4,16 @@
   gap: 6px;
 }
 
+.field__header {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+}
+
 .field__label {
   display: flex;
+  flex: 1;
+  min-width: 0;
   justify-content: space-between;
   align-items: baseline;
   font-size: 11.5px;
@@ -24,6 +32,9 @@
 }
 
 .field__hint {
+  margin-left: auto;
+  /* The label's tracking, which the hint had when it sat inside the label. */
+  letter-spacing: 0.005em;
   font-size: 10.5px;
   color: rgb(var(--canvas-fg-3));
   font-weight: var(--font-weight-normal);

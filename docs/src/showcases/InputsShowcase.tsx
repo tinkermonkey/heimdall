@@ -379,7 +379,7 @@ export function CheckboxShowcase() {
 export function FieldShowcase() {
   return (
     <div>
-      <PageHeader name="Field" description="Layout wrapper that adds a label, required marker, hint text, and error message to any input." />
+      <PageHeader name="Field" description="Layout wrapper that adds a label, required marker, hint text, and error message to any input, and links them to it: the control gets an id, aria-describedby, aria-invalid and aria-required with no extra props." />
       <ShowcaseSection label="Variants">
         <DemoGrid cols={2} gap={16}>
           <DemoCard label="With label">
@@ -422,16 +422,28 @@ export function FieldShowcase() {
           </DemoCard>
         </DemoGrid>
       </ShowcaseSection>
+      <ShowcaseSection
+        label="Linking"
+        description="Field gives its single element child an id (the label's htmlFor points at it), aria-describedby naming the hint and the error, aria-invalid with an error and aria-required with required. A prop the control sets itself wins; its own aria-describedby is kept ahead of Field's. The hint sits outside the label, so it is not part of the control's name, and the error is a polite live region. A Select gets the id and description only: its trigger is a button, which cannot be aria-invalid or aria-required (set Select's own error and required)."
+      >
+        <DemoGrid cols={2} gap={16}>
+          <DemoCard label="Labelled, described, invalid">
+            <Field label="Name" hint="40 characters" required error="Required">
+              <TextInput error placeholder="cls_organism" />
+            </Field>
+          </DemoCard>
+        </DemoGrid>
+      </ShowcaseSection>
       <ShowcaseSection label="Props">
         <PropsTable>
           <PropRow name="label" type="ReactNode" description="Label text rendered above the input" />
-          <PropRow name="htmlFor" type="string" description="Associates the label with an input by id" />
-          <PropRow name="required" type="boolean" def="false" description="Shows a red asterisk after the label" />
+          <PropRow name="htmlFor" type="string" description="The control's id, which the label points at. Default: the child's own id, else a generated one" />
+          <PropRow name="required" type="boolean" def="false" description="Shows a red asterisk after the label (hidden from assistive technology) and sets aria-required on the control" />
           <PropRow name="disabled" type="boolean" def="false" description="Dims label, hint, and error text at 45% opacity" />
-          <PropRow name="hint" type="ReactNode" description="Secondary text shown inline after the label" />
-          <PropRow name="error" type="ReactNode" description="Error message shown below the input in rose color" />
-          <PropRow name="errorId" type="string" description="id applied to the error element for aria-describedby wiring" />
-          <PropRow name="children" type="ReactNode" description="The input element" />
+          <PropRow name="hint" type="ReactNode" description="Secondary text shown beside the label, outside it; named by the control's aria-describedby" />
+          <PropRow name="error" type="ReactNode" description="Error message shown below the input in rose color, as a polite live region; sets aria-invalid on the control" />
+          <PropRow name="errorId" type="string" description="id of the error element, which the control's aria-describedby names. Default: generated" />
+          <PropRow name="children" type="ReactNode" description="The control. A single element child is linked; other children are drawn as they are" />
         </PropsTable>
       </ShowcaseSection>
     </div>
