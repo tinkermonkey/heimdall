@@ -1772,6 +1772,44 @@ testing.testcoveragetarget.overlay-components:
     created_at: 2026-11-23T16:46:06.885Z
     updated_at: 2026-11-23T16:46:06.885Z
     version: 1
+testing.testcoveragetarget.overlay-portal:
+  id: 1eb3eeaa-a63e-4cd8-ad11-c00556617a17
+  path: testing.testcoveragetarget.overlay-portal
+  spec_node_id: testing.testcoveragetarget
+  type: testcoveragetarget
+  layer_id: testing
+  name: Overlay Portal
+  description: "Playwright spec tests/overlay-portal.spec.ts: Modal, Drawer and CommandPalette in a portal on body, above the shell chrome, with focus, stacking and Popover containment."
+  attributes:
+    targetType: ui-component
+    priority: high
+  source_reference:
+    provenance: manual
+    locations:
+      - file: tests/overlay-portal.spec.ts
+  metadata:
+    created_at: 2026-12-21T19:42:13.059Z
+    updated_at: 2026-12-21T19:42:13.059Z
+    version: 1
+testing.testcoveragetarget.overlay-scroll-lock:
+  id: 8c30c4bc-280e-46d3-b42e-54ef75d798b3
+  path: testing.testcoveragetarget.overlay-scroll-lock
+  spec_node_id: testing.testcoveragetarget
+  type: testcoveragetarget
+  layer_id: testing
+  name: Overlay Scroll Lock
+  description: "Playwright spec tests/overlay-scroll-lock.spec.ts and Vitest tests src/hooks/__tests__/useBodyOverflow.test.tsx: the body is padded by the scrollbar width while an overlay locks scroll, once for overlapping locks, and the shell chrome does not move."
+  attributes:
+    targetType: ui-component
+    priority: medium
+  source_reference:
+    provenance: manual
+    locations:
+      - file: tests/overlay-scroll-lock.spec.ts
+  metadata:
+    created_at: 2026-12-21T19:42:13.060Z
+    updated_at: 2026-12-21T19:42:13.060Z
+    version: 1
 testing.testcoveragetarget.page-pattern-components:
   id: 54046971-9d6b-4f48-8ee2-8500bfa5d0b2
   path: testing.testcoveragetarget.page-pattern-components
@@ -2065,7 +2103,7 @@ testing.testcoveragetarget.shell-scroll-model:
   type: testcoveragetarget
   layer_id: testing
   name: Shell Scroll Model
-  description: "Playwright spec tests/shell-scroll.spec.ts and Vitest tests src/components/__tests__/ShellPage.test.tsx: ShellLayout as document flow (the window scrolls, the chrome is sticky, the sidebar column stays beside the page), and fill pages."
+  description: "Playwright spec tests/shell-scroll.spec.ts and Vitest tests src/components/__tests__/ShellPage.test.tsx and ShellLayout.test.tsx: ShellLayout as document flow (the window scrolls, the chrome is sticky, the sidebar column stays beside the page), the chrome variables on each shell and the page root of a page-level shell, and fill pages."
   attributes:
     targetType: ui-component
     priority: high
@@ -2075,8 +2113,8 @@ testing.testcoveragetarget.shell-scroll-model:
       - file: tests/shell-scroll.spec.ts
   metadata:
     created_at: 2026-12-21T16:11:16.820Z
-    updated_at: 2026-12-21T18:19:19.230Z
-    version: 2
+    updated_at: 2026-12-21T20:03:50.690Z
+    version: 3
 testing.testcoveragetarget.sidebar-passthrough-browser:
   id: 1acc16a0-4d58-4066-a7a8-803ea5c7b764
   path: testing.testcoveragetarget.sidebar-passthrough-browser
