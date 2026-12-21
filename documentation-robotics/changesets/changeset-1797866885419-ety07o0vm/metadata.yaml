@@ -1,0 +1,19 @@
+id: changeset-1797866885419-ety07o0vm
+name: orthogonal-dropped-edges-and-bus-lead-clearance
+description: |-
+  Orthogonal engine correct on any graph (heimdall #570, #589, the orthogonal note of #571).
+
+  **In scope:**
+  - `data-model.schemadefinition.orthogonal-layout-result`: a dropped edge (self-loop, unknown end) gets an empty route `[]`, not `[{x:0,y:0},{x:0,y:0}]` (#570). Self-loops are omitted rather than drawn as loops: a loop needs a port and lane the router never planned, and #573 will clean self-loops before every engine.
+  - GraphCanvas (`polylineToRoutedEdge`, `src/utils/channelRouter.ts`): a missing or zero-length route makes no path.
+  - `application.applicationfunction.bus-side-by-side-leads`: `busLeads` takes the router's clearance and keeps a group as its trunk when any lead would come within it of a node the lead does not end on (#589 root cause: the leads moved routed lattice lines up to 9 px toward a node, inside the 10 px clearance the lattice routed around).
+  - `OrthogonalLayout` class doc: says `layout()` records the last call's placement for the `@internal` test hooks (#571 note).
+
+  **Done when:** Vitest tests show dropped edges get `[]`, a degenerate route makes no path, the #589 repro graph has no route within 10 px of a node it doesn't end on with 0 fallbacks, and `busLeads` keeps a trunk whose leads would break the clearance.
+created: 2026-12-21T15:28:05.466Z
+modified: 2026-12-21T15:41:30.445Z
+status: committed
+baseSnapshot: v2:sha256:ac3726d684e18e683de7a7b1ba741c1e9e1e9b7d6e661394d70c60bd88dde490
+origin:
+  kind: plan
+purpose: plan

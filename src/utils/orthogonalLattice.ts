@@ -396,8 +396,8 @@ export function routeAll(
   }
   commits.forEach((c, ei) => { if (c) points[ei] = pathOf(c) })
 
-  // Dropped edges (self-loops, unknown endpoints) get a degenerate but finite two-point route.
-  edgeEnds.forEach((e, i) => { if (!e) points[i] = [{ x: 0, y: 0 }, { x: 0, y: 0 }] })
+  // Dropped edges (self-loops, unknown endpoints) are not drawn: their route stays empty (#570).
+  edgeEnds.forEach((e, i) => { if (!e) points[i] = [] })
   return { points, fallbacks, exceptions, offPlan, unreached }
 }
 

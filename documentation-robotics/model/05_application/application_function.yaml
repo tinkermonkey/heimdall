@@ -247,7 +247,7 @@ application.applicationfunction.bus-side-by-side-leads:
   type: applicationfunction
   layer_id: application
   name: Bus Side-by-Side Leads
-  description: "Draws each declared hub bus as packed side-by-side leads (heimdall #546, Austin's prototype option D). Each member runs on its own lane, BUS_LEAD_GAP (3 px, whole pixels so the band draws evenly) from its neighbour, from the hub's side to where it peels off, and ends on the hub; a lead keeps its routed bends and gains none. Under spacing pressure a band packs to BUS_LEAD_MIN_GAP (2 px) before it stays a trunk. busBandHeads measures each node side's pressure (band span plus one arrowhead over the side's length) and, past BUS_HEAD_PRESSURE (0.5), gives the band one shared arrowhead as wide as the band (Austin's option A), drawn by GraphEdgeShape from RoutedEdge.bandHead. Lanes are ordered by where members turn off (metro-line ordering) so no two leads cross; the lane that runs straight furthest (the spine) stays on the routed line. Guarded: every lead meets its boxes' sides, stays 2 px off other nodes, runs within 4 px of no outside edge, and crosses no edge more often than its routed line."
+  description: "Draws each declared hub bus as packed side-by-side leads (heimdall #546, Austin's prototype option D). Each member runs on its own lane, BUS_LEAD_GAP (3 px, whole pixels so the band draws evenly) from its neighbour, from the hub's side to where it peels off, and ends on the hub; a lead keeps its routed bends and gains none. Under spacing pressure a band packs to BUS_LEAD_MIN_GAP (2 px) before it stays a trunk. busBandHeads measures each node side's pressure (band span plus one arrowhead over the side's length) and, past BUS_HEAD_PRESSURE (0.5), gives the band one shared arrowhead as wide as the band (Austin's option A), drawn by GraphEdgeShape from RoutedEdge.bandHead. Lanes are ordered by where members turn off (metro-line ordering) so no two leads cross; the lane that runs straight furthest (the spine) stays on the routed line. Guarded: every lead meets its boxes' sides, keeps the router's clearance from every node it does not end on (#589: a lead moved a routed lattice line 9 px toward a node, inside the 10 px the router kept), runs within 4 px of no outside edge, and crosses no edge more often than its routed line."
   source_reference:
     provenance: manual
     locations:
@@ -259,8 +259,8 @@ application.applicationfunction.bus-side-by-side-leads:
         symbol: GraphEdgeShape
   metadata:
     created_at: 2026-12-12T15:40:07.194Z
-    updated_at: 2026-12-12T15:40:07.194Z
-    version: 1
+    updated_at: 2026-12-21T15:41:28.724Z
+    version: 2
 application.applicationfunction.canvas-pointer-handling:
   id: a6a5dc55-31af-464f-9eee-f00bae228f23
   path: application.applicationfunction.canvas-pointer-handling
