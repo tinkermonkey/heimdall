@@ -16,6 +16,7 @@ import HierarchyComponentTestPage from './test-pages/HierarchyComponentTestPage'
 import ShellFrameworkTestPage from './test-pages/ShellFrameworkTestPage'
 import AppTitleMarkTestPage from './test-pages/AppTitleMarkTestPage'
 import OverlayComponentsTestPage from './test-pages/OverlayComponentsTestPage'
+import FeedbackStatesTestPage from './test-pages/FeedbackStatesTestPage'
 import AdvancedOverlayComponentsTestPage from './test-pages/AdvancedOverlayComponentsTestPage'
 import FoundationTestPage from './test-pages/FoundationTestPage'
 import NavigationComponentTestPage from './test-pages/NavigationComponentTestPage'
@@ -133,6 +134,10 @@ export default function App() {
 
   if (exampleParam === 'app-title-mark') {
     return <AppTitleMarkTestPage />
+  }
+
+  if (exampleParam === 'feedback-states') {
+    return <FeedbackStatesTestPage />
   }
 
   if (exampleParam === 'overlays') {

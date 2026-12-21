@@ -1,6 +1,6 @@
 ---
 name: heimdall-inputs
-description: Heimdall component guide for Inputs: TextInput, TextArea, NumberInput, Select, TriState, Field, FilterDropdown, EntityPicker, KeyValueEditor, OrderedList, RelationshipBuilder
+description: Heimdall component guide for Inputs: TextInput, TextArea, NumberInput, Select, TriState, Checkbox, Field, FilterDropdown, EntityPicker, KeyValueEditor, OrderedList, RelationshipBuilder
 ---
 
 Import all components from `@tinkermonkey/heimdall-ui`. Import the CSS once at your app entry point:
@@ -312,7 +312,58 @@ import { TriState } from '@tinkermonkey/heimdall-ui'
 - Clicking clears the native indeterminate flag, but the effect only re-applies it when the prop changes. Derive `indeterminate` from data (as above) or reset it in `onChange`, otherwise the dash and the prop disagree.
 - `aria-checked` is computed (`mixed` when indeterminate, otherwise from `checked`); pass `aria-checked` to override.
 - `type` cannot be changed. Forwards `ref` to the `<input>`.
-- Renders no label text; wrap it in a `<label>` or pass `aria-label`.
+- Renders no label text; wrap it in a `<label>` or pass `aria-label`. For a box with its label text, use `Checkbox`.
+
+---
+
+## Checkbox
+
+A labelled checkbox. Draws TriState's box inside a `<label>`, so a click on the text toggles it. `checked` / `defaultChecked` / `onChange` are the native input's.
+
+```tsx
+import { Checkbox } from '@tinkermonkey/heimdall-ui'
+```
+
+### Props
+
+| Prop | Type | Default | Description |
+| ---- | ---- | ------- | ----------- |
+| `label` | `React.ReactNode` | — | Text beside the box; clicking it toggles the checkbox. Without one, pass `aria-label` |
+| `checked` | `boolean` | — | Controlled state; pair it with `onChange` |
+| `defaultChecked` | `boolean` | — | Initial state when uncontrolled |
+| `onChange` | `React.ChangeEventHandler<HTMLInputElement>` | — | Called with the native change event; read `event.target.checked` |
+| `disabled` | `boolean` | `false` | Dims the box and the label and blocks clicks |
+| `indeterminate` | `boolean` | `false` | Shows the dash; sets `aria-checked="mixed"` |
+| `className` | `string` | — | Class names for the wrapping `<label>` |
+| `...inputProps` | | | Remaining props spread onto the `<input type="checkbox">` (`name`, `value`, `id`, `aria-*`; `type` is omitted) |
+
+### Usage
+
+```tsx
+<Checkbox label="Notify on failure" checked={notify} onChange={(e) => setNotify(e.target.checked)} />
+```
+
+```tsx
+// Uncontrolled, in a form
+<Checkbox name="archive" label="Archive after export" defaultChecked />
+```
+
+```tsx
+// Select-all over a list of rows
+<Checkbox
+  label="Select all"
+  checked={selectedIds.length === rowIds.length}
+  indeterminate={selectedIds.length > 0 && selectedIds.length < rowIds.length}
+  onChange={(e) => setSelectedIds(e.target.checked ? rowIds : [])}
+/>
+```
+
+### Gotchas
+
+- `onChange` takes the change event, as `TriState`, `TextInput` and the native input do, not the boolean; this keeps `name`, `value` and `form` working in a plain form.
+- Derive `indeterminate` from data (as above). A click clears the native flag, and the prop is only re-applied when it changes.
+- `className` styles the label; the input takes the rest of the props and the `ref`.
+- `disabled` also stops the label's click.
 
 ---
 

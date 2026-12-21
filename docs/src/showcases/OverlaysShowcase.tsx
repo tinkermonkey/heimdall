@@ -100,6 +100,19 @@ export function ModalShowcase() {
           </p>
         </Modal>
       </ShowcaseSection>
+      <ShowcaseSection label="Action and pause" description="Hover the toast or tab into it: the timer pauses and resumes with the time left. The action does not close the toast.">
+        <DemoRow>
+          <Button variant="ghost" size="sm" onClick={() => show('action')}>Show with action</Button>
+        </DemoRow>
+        <Toast
+          isOpen={!!toasts.action}
+          onClose={() => hide('action')}
+          title="Deleted cls_organism"
+          subtitle="47 individuals were unlinked."
+          action={{ label: 'Undo', onClick: () => hide('action') }}
+          style={{ position: 'fixed', bottom: 24, right: 24, zIndex: 9999 }}
+        />
+      </ShowcaseSection>
       <ShowcaseSection label="Props">
         <PropsTable>
           <PropRow name="isOpen" type="boolean" description="Controls visibility" />
@@ -213,6 +226,8 @@ export function ToastShowcase() {
           <PropRow name="variant" type="'success' | 'error' | 'warning' | 'info'" def="'info'" description="Color and icon" />
           <PropRow name="duration" type="number" def="4000" description="Auto-dismiss delay in ms. Pass 0 to disable." />
           <PropRow name="icon" type="IconName" description="Override the default variant icon" />
+          <PropRow name="action" type="{ label: string; onClick: () => void }" description="One text button under the message. Does not dismiss the toast." />
+          <PropRow name="pauseOnInteraction" type="boolean" def="true" description="Pauses the auto-dismiss timer while hovered or focused; resumes with the time left." />
         </PropsTable>
       </ShowcaseSection>
     </div>
