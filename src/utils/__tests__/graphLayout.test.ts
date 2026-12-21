@@ -232,58 +232,56 @@ describe('clusteredForceLayout', () => {
     expect(overlappingPairs(nodes, clusteredForceLayout(nodes, edges).positions)).toEqual([])
   }, STAR_TIMEOUT)
 
-  describe('with a pinned node', () => {
-    const a = clique('a', 6)
-    const b = clique('b', 6)
-    const edges: LayoutEdge[] = [...a.edges, ...b.edges, { source: 'a0', target: 'b0' }]
-    const ids = [...a.ids, ...b.ids]
-    const pinnedAt = (x: number, y: number): LayoutNode[] =>
-      circleSeed(ids, 138, 30).map(n => (n.id === 'a0' ? { ...n, x, y, pinned: true } : n))
+  const a = clique('a', 6)
+  const b = clique('b', 6)
+  const edges: LayoutEdge[] = [...a.edges, ...b.edges, { source: 'a0', target: 'b0' }]
+  const ids = [...a.ids, ...b.ids]
+  const pinnedAt = (x: number, y: number): LayoutNode[] =>
+    circleSeed(ids, 138, 30).map(n => (n.id === 'a0' ? { ...n, x, y, pinned: true } : n))
 
-    const distanceToMates = (positions: Positions): number[] =>
-      a.ids.slice(1).map(id => Math.hypot(positions.get(id)!.x - positions.get('a0')!.x, positions.get(id)!.y - positions.get('a0')!.y))
+  const distanceToMates = (positions: Positions): number[] =>
+    a.ids.slice(1).map(id => Math.hypot(positions.get(id)!.x - positions.get('a0')!.x, positions.get(id)!.y - positions.get('a0')!.y))
 
-    it('keeps the pin exactly where it was put, wherever that is', () => {
-      for (const [x, y] of [[900, 600], [0, 0], [-1500, 200]]) {
-        const { positions } = clusteredForceLayout(pinnedAt(x, y), edges)
-        expect(positions.get('a0')).toEqual({ x, y })
-      }
-    })
+  it('keeps a pinned node exactly where it was put, wherever that is', () => {
+    for (const [x, y] of [[900, 600], [0, 0], [-1500, 200]]) {
+      const { positions } = clusteredForceLayout(pinnedAt(x, y), edges)
+      expect(positions.get('a0')).toEqual({ x, y })
+    }
+  })
 
-    it('keeps a pinned node with its cluster and holds every pin', () => {
-      for (const [x, y] of [[900, 600], [0, 0], [-1500, 200]]) {
-        const nodes = pinnedAt(x, y)
-        const { positions } = clusteredForceLayout(nodes, edges)
-        // Its five clique mates sit round it (about 200 px away), not across the drawing: the
-        // pin used to be laid out with its cluster and then restored, leaving the mates 650 to
-        // 1,700 px from it.
-        for (const d of distanceToMates(positions)) expect(d).toBeLessThan(400)
-        expect(overlappingPairs(nodes, positions)).toEqual([])
-        expect(nonFinite(positions)).toEqual([])
-      }
-    })
-
-    it('places the other cluster clear of the pinned one', () => {
-      const nodes = pinnedAt(900, 600)
-      const { positions, clusterBoundaries } = clusteredForceLayout(nodes, edges)
-      const boundaries = [...clusterBoundaries.values()]
-      expect(boundaries).toHaveLength(2)
-      const [first, second] = boundaries
-      // The two bubbles don't contain each other's centres.
-      expect(Math.hypot(first.x - second.x, first.y - second.y)).toBeGreaterThan(Math.min(first.r, second.r))
-      expect(positions.get('a0')).toEqual({ x: 900, y: 600 })
-    })
-
-    it('holds every node of a fully pinned graph where it is', () => {
-      const nodes = circleSeed(ids, 138, 30).map((n, i) => ({ ...n, x: i * 200, y: (i % 2) * 90, pinned: true }))
+  it('keeps a pinned node with its cluster and holds every pin', () => {
+    for (const [x, y] of [[900, 600], [0, 0], [-1500, 200]]) {
+      const nodes = pinnedAt(x, y)
       const { positions } = clusteredForceLayout(nodes, edges)
-      for (const n of nodes) expect(positions.get(n.id)).toEqual({ x: n.x, y: n.y })
-    })
-
-    it('treats a pin without finite coordinates as a free node', () => {
-      const nodes = pinnedAt(Number.NaN, 0)
-      const { positions } = clusteredForceLayout(nodes, edges)
+      // Its five clique mates sit round it (about 200 px away), not across the drawing: the
+      // pin used to be laid out with its cluster and then restored, leaving the mates 650 to
+      // 1,700 px from it.
+      for (const d of distanceToMates(positions)) expect(d).toBeLessThan(400)
+      expect(overlappingPairs(nodes, positions)).toEqual([])
       expect(nonFinite(positions)).toEqual([])
-    })
+    }
+  })
+
+  it('places the other cluster clear of the pinned one', () => {
+    const nodes = pinnedAt(900, 600)
+    const { positions, clusterBoundaries } = clusteredForceLayout(nodes, edges)
+    const boundaries = [...clusterBoundaries.values()]
+    expect(boundaries).toHaveLength(2)
+    const [first, second] = boundaries
+    // The two bubbles don't contain each other's centres.
+    expect(Math.hypot(first.x - second.x, first.y - second.y)).toBeGreaterThan(Math.min(first.r, second.r))
+    expect(positions.get('a0')).toEqual({ x: 900, y: 600 })
+  })
+
+  it('holds every node of a fully pinned graph where it is', () => {
+    const nodes = circleSeed(ids, 138, 30).map((n, i) => ({ ...n, x: i * 200, y: (i % 2) * 90, pinned: true }))
+    const { positions } = clusteredForceLayout(nodes, edges)
+    for (const n of nodes) expect(positions.get(n.id)).toEqual({ x: n.x, y: n.y })
+  })
+
+  it('treats a pin without finite coordinates as a free node', () => {
+    const nodes = pinnedAt(Number.NaN, 0)
+    const { positions } = clusteredForceLayout(nodes, edges)
+    expect(nonFinite(positions)).toEqual([])
   })
 })
