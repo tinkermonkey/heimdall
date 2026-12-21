@@ -112,6 +112,9 @@ export function FilterDropdownShowcase() {
           <PropRow name="defaultValue" type="string[]" description="Initial selected values for uncontrolled usage." />
           <PropRow name="onChange" type="(selectedValues: string[]) => void" description="Called when selection changes." />
           <PropRow name="className" type="string" description="Additional class on the root element." />
+          <PropRow name="open" type="boolean" description="Controlled open state, so a button or shortcut can open the panel." />
+          <PropRow name="defaultOpen" type="boolean" def="false" description="Starting state when open is not given." />
+          <PropRow name="onOpenChange" type="(open: boolean) => void" description="Called with the next state when the trigger, Escape, an outside click or a radio pick asks to open or close the panel, once per change. Controlled, the panel waits for the new open." />
           <PropRow name="portal" type="boolean" def="true" description="Render the panel in a portal on document.body (position: fixed) so scrolling or overflow: hidden ancestors can't clip it. false renders it in place." />
           <PropRow name="searchable" type="boolean" def="false" description="Put a search input at the top of the panel that filters Checkbox and Radio options by label. Filtered-out options keep their selection; the query clears on close." />
           <PropRow name="searchPlaceholder" type="string" def="'Search...'" description="Placeholder of the search input." />
