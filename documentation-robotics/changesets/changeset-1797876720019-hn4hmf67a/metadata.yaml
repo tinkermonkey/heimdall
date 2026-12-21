@@ -1,0 +1,14 @@
+id: changeset-1797876720019-hn4hmf67a
+name: extract-1d9e2d7..2f818a4
+description: "As-built record of #573 (shared layout input cleaning), verifying plan 573-clean-layout-input."
+created: 2026-12-21T18:12:00.039Z
+modified: 2026-12-21T18:19:30.992Z
+status: recorded
+baseSnapshot: v2:sha256:0544640e69e4c58ef14c9cdc2a6479b7167ea02e9e8ba29f49f60d6ed769b735
+origin:
+  kind: extract
+purpose: verification
+verifies: changeset-1797875639727-suplb5pgu
+scope:
+  since: origin/main
+  codeCommit: 2f818a4d0152a5b2ab22773d90f8b9950bce2ae2

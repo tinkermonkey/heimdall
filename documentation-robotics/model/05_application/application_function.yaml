@@ -818,7 +818,7 @@ application.applicationfunction.galaxy-radial-orbit-layout-algorithm:
   type: applicationfunction
   layer_id: application
   name: Galaxy Radial Orbit Layout Algorithm
-  description: "galaxyLayout(): positions nodes as a radial hierarchy of orbits from structural edges, settled over repeated galaxySimulationStep cycles, then group-separated so independent root subtrees don't overlap."
+  description: "galaxyLayout(): positions nodes as a radial hierarchy of orbits from structural edges, settled over repeated galaxySimulationStep cycles, then group-separated so independent root subtrees don't overlap. galaxyLayout and galaxySimulationStep clean their input with cleanLayoutGraph, parallel edges kept (cleanGalaxyInput); the caller's own edge array still keys the session cache (#573)."
   source_reference:
     provenance: extracted
     locations:
@@ -826,8 +826,8 @@ application.applicationfunction.galaxy-radial-orbit-layout-algorithm:
         symbol: galaxyLayout
   metadata:
     created_at: 2026-09-18T14:34:59.689Z
-    updated_at: 2026-09-18T14:34:59.689Z
-    version: 1
+    updated_at: 2026-12-21T18:19:29.403Z
+    version: 2
 application.applicationfunction.graph-canvas-context-lookup:
   id: ab921037-2870-463c-a874-05bad7833415
   path: application.applicationfunction.graph-canvas-context-lookup
@@ -1091,6 +1091,23 @@ application.applicationfunction.layered-reach-computation:
     created_at: 2026-11-23T16:44:40.173Z
     updated_at: 2026-11-23T16:44:40.173Z
     version: 1
+application.applicationfunction.layout-input-cleaning:
+  id: 7821cdb5-49bd-48cf-a647-a20d5e6b0d57
+  path: application.applicationfunction.layout-input-cleaning
+  spec_node_id: application.applicationfunction
+  type: applicationfunction
+  layer_id: application
+  name: Layout Input Cleaning
+  description: "cleanLayoutGraph() in src/utils/layoutInput.ts: the one step the engine layouts (force, force-clustered, organic, orthogonal, galaxy, radial-tree, compound) run on their input. Keeps the first copy of a duplicate node id, drops self-loops and edges with an unknown end, merges repeats of a source→target pair into the first (orthogonal, compound and galaxy keep parallel edges; the routing engines map their routes back to input order through edgeIndex), and treats a node without finite x/y as unplaced (never pinned). Returns the input arrays unchanged when there is nothing to clean. layer-lanes applies the same rules in buildLayeredIndex. compareText (a fixed 'en' collator) orders labels the same on every machine."
+  source_reference:
+    provenance: manual
+    locations:
+      - file: src/utils/layoutInput.ts
+        symbol: cleanLayoutGraph
+  metadata:
+    created_at: 2026-12-21T17:54:12.061Z
+    updated_at: 2026-12-21T17:54:12.061Z
+    version: 1
 application.applicationfunction.link-and-node-emphasis-styling:
   id: 60a1163a-a9fd-48d2-a55d-091e9a576429
   path: application.applicationfunction.link-and-node-emphasis-styling
@@ -1149,16 +1166,18 @@ application.applicationfunction.louvain-community-clustering:
   type: applicationfunction
   layer_id: application
   name: Louvain Community Clustering
-  description: "louvainCluster(): deterministic multi-level Louvain modularity clustering producing a nested dendrogram, used as the community structure clusteredForceLayout packs and lays out."
+  description: "louvainCluster(): deterministic multi-level Louvain modularity clustering producing a nested dendrogram, used as the community structure clusteredForceLayout packs and lays out. Synthetic cluster ids (<prefix>root, <prefix>L<level>-<smallest member>) use clusterIdPrefix(nodeIds): cluster-, with leading underscores added until no input id starts with it, so a cluster id never equals a real node id (#573)."
   source_reference:
     provenance: extracted
     locations:
       - file: src/utils/graphClustering.ts
         symbol: louvainCluster
+      - file: src/utils/graphClustering.ts
+        symbol: clusterIdPrefix
   metadata:
     created_at: 2026-09-18T14:35:01.275Z
-    updated_at: 2026-09-18T14:35:01.275Z
-    version: 1
+    updated_at: 2026-12-21T18:19:29.403Z
+    version: 2
 application.applicationfunction.node-click-selection:
   id: dd9d55f6-7cbc-4a7c-9f0e-7c837d951b20
   path: application.applicationfunction.node-click-selection

@@ -1,0 +1,39 @@
+{
+  "version": 1,
+  "changesetId": "changeset-1797876720019-hn4hmf67a",
+  "changesetName": "extract-1d9e2d7..2f818a4",
+  "gitHead": "2f818a4d0152a5b2ab22773d90f8b9950bce2ae2",
+  "since": "origin/main",
+  "base": "1d9e2d7d277425b7b116f1f7c2877094486add9e",
+  "layers": [
+    "application"
+  ],
+  "writtenAt": "2026-12-21T18:12:52.819Z",
+  "staged": [
+    {
+      "id": "application.applicationfunction.layout-input-cleaning",
+      "file": "src/utils/layoutInput.ts",
+      "symbol": "cleanLayoutGraph",
+      "name": "Layout Input Cleaning",
+      "origin": {
+        "by": "agent"
+      }
+    }
+  ],
+  "updated": [],
+  "candidateDeletes": [],
+  "suggestedLinks": [
+    "application.applicationfunction.adjacency-matrix-ordering::accesses::data-model.schemadefinition.cluster-tree-node",
+    "application.applicationfunction.adjacency-matrix-ordering::accesses::data-model.schemadefinition.layered-index",
+    "application.applicationfunction.centered-branch-map-view::depends-on::application.applicationfunction.layout-input-cleaning",
+    "application.applicationfunction.lane-layout-and-gutter-routing::accesses::data-model.schemadefinition.lane-layout",
+    "application.applicationfunction.lane-layout-and-gutter-routing::accesses::data-model.schemadefinition.layered-index",
+    "application.applicationfunction.layer-plane-layout::depends-on::application.applicationfunction.layout-input-cleaning",
+    "application.applicationfunction.layout-input-cleaning::realizes::application.applicationservice.orthogonal-layout",
+    "application.applicationfunction.organic-layout-algorithm::accesses::data-model.schemadefinition.layout-node",
+    "application.applicationfunction.organic-layout-algorithm::accesses::data-model.schemadefinition.organic-layout-stats",
+    "application.applicationfunction.reach-relationship-listing::accesses::data-model.schemadefinition.layered-graph-state",
+    "application.applicationservice.orthogonal-layout::serves::application.applicationfunction.orthogonal-layout-algorithm"
+  ],
+  "suggestedDeletes": []
+}

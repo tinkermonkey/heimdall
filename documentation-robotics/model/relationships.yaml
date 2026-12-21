@@ -1204,6 +1204,11 @@
   layer: application
   category: structural
 - source: application.applicationfunction.clustered-force-layout-algorithm
+  target: application.applicationfunction.layout-input-cleaning
+  predicate: depends-on
+  layer: application
+  category: structural
+- source: application.applicationfunction.clustered-force-layout-algorithm
   target: application.applicationfunction.louvain-community-clustering
   predicate: depends-on
   layer: application
@@ -1250,6 +1255,11 @@
   predicate: accesses
   layer: application
   targetLayer: data-model
+  category: structural
+- source: application.applicationfunction.compound-layout-algorithm
+  target: application.applicationfunction.layout-input-cleaning
+  predicate: depends-on
+  layer: application
   category: structural
 - source: application.applicationfunction.compound-layout-algorithm
   target: application.applicationservice.compound-layout
@@ -1414,6 +1424,11 @@
   targetLayer: data-model
   category: structural
 - source: application.applicationfunction.force-directed-layout-algorithm
+  target: application.applicationfunction.layout-input-cleaning
+  predicate: depends-on
+  layer: application
+  category: structural
+- source: application.applicationfunction.force-directed-layout-algorithm
   target: application.applicationfunction.node-overlap-separation-pass
   predicate: depends-on
   layer: application
@@ -1551,6 +1566,11 @@
   category: structural
 - source: application.applicationfunction.galaxy-radial-orbit-layout-algorithm
   target: application.applicationfunction.galaxy-live-simulation-step
+  predicate: depends-on
+  layer: application
+  category: structural
+- source: application.applicationfunction.galaxy-radial-orbit-layout-algorithm
+  target: application.applicationfunction.layout-input-cleaning
   predicate: depends-on
   layer: application
   category: structural
@@ -1868,6 +1888,17 @@
   predicate: realizes
   layer: application
   category: structural
+- source: application.applicationfunction.layout-input-cleaning
+  target: application.applicationservice.graph-layout-engine-service
+  predicate: realizes
+  layer: application
+  category: structural
+- source: application.applicationfunction.layout-input-cleaning
+  target: motivation.requirement.every-layout-engine-takes-one-cleaned-graph
+  predicate: satisfies
+  layer: application
+  targetLayer: motivation
+  category: structural
 - source: application.applicationfunction.link-and-node-emphasis-styling
   target: application.applicationservice.layered-graph-utilities
   predicate: realizes
@@ -1964,6 +1995,11 @@
   predicate: accesses
   layer: application
   targetLayer: data-model
+  category: structural
+- source: application.applicationfunction.organic-layout-algorithm
+  target: application.applicationfunction.layout-input-cleaning
+  predicate: depends-on
+  layer: application
   category: structural
 - source: application.applicationfunction.organic-layout-algorithm
   target: application.applicationservice.graph-layout-engine-service
@@ -2209,6 +2245,11 @@
   layer: application
   category: structural
 - source: application.applicationfunction.orthogonal-layout-algorithm
+  target: application.applicationfunction.layout-input-cleaning
+  predicate: depends-on
+  layer: application
+  category: structural
+- source: application.applicationfunction.orthogonal-layout-algorithm
   target: application.applicationfunction.orthogonal-anchor-snap-stage
   predicate: depends-on
   layer: application
@@ -2410,6 +2451,11 @@
   predicate: accesses
   layer: application
   targetLayer: data-model
+  category: structural
+- source: application.applicationfunction.radial-tree-layout-algorithm
+  target: application.applicationfunction.layout-input-cleaning
+  predicate: depends-on
+  layer: application
   category: structural
 - source: application.applicationfunction.radial-tree-layout-algorithm
   target: application.applicationfunction.node-overlap-separation-pass
@@ -3473,6 +3519,11 @@
   category: structural
 - source: motivation.requirement.every-exported-path-resolves-in-the-published-tarball
   target: motivation.goal.low-friction-adoption-in-any-react-toolchain
+  predicate: realizes
+  layer: motivation
+  category: structural
+- source: motivation.requirement.every-layout-engine-takes-one-cleaned-graph
+  target: motivation.principle.deterministic-reproducible-layout-output
   predicate: realizes
   layer: motivation
   category: structural
@@ -6107,6 +6158,18 @@
   predicate: tests
   layer: testing
   targetLayer: ux
+  category: structural
+- source: testing.testcasesketch.every-layout-engine-on-a-graph-with-duplicate-ids-duplicate-edges-self-loops-and-a-hub-573
+  target: motivation.requirement.every-layout-engine-takes-one-cleaned-graph
+  predicate: satisfies
+  layer: testing
+  targetLayer: motivation
+  category: structural
+- source: testing.testcasesketch.every-layout-engine-on-a-graph-with-duplicate-ids-duplicate-edges-self-loops-and-a-hub-573
+  target: application.applicationfunction.layout-input-cleaning
+  predicate: tests
+  layer: testing
+  targetLayer: application
   category: structural
 - source: testing.testcasesketch.extend-bounding-box-by-rects-grows-to-take-in-a-centre-anchored-rect-past-the-box
   target: application.applicationfunction.extend-bounding-box-by-rects
@@ -10465,6 +10528,12 @@
   category: structural
 - source: testing.testcasesketch.longest-increasing-returns-a-valid-longest-run-on-a-shuffled-sequence
   target: application.applicationfunction.painter-depth-reordering
+  predicate: tests
+  layer: testing
+  targetLayer: application
+  category: structural
+- source: testing.testcasesketch.louvain-cluster-ids-never-name-a-real-node
+  target: application.applicationfunction.louvain-community-clustering
   predicate: tests
   layer: testing
   targetLayer: application
