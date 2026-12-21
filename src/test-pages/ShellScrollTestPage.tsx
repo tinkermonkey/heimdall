@@ -47,7 +47,7 @@ function Page({ variant }: { variant: Variant }) {
     case 'long':
       return (
         <ShellPage>
-          <style>{`.sticky-table { overflow: clip } .sticky-table .table__header { position: sticky; top: var(--shell-sticky-top); z-index: 1 }`}</style>
+          <style>{`.sticky-table { overflow: clip } .sticky-table .table__header { position: sticky; top: var(--shell-sticky-top); z-index: 1; background: rgb(var(--canvas-card)) }`}</style>
           {header}
           <Panel title="Results" data-testid="long-panel">Pinned results</Panel>
           <div style={{ height: 16 }} />
