@@ -1,4 +1,5 @@
 import type { Point } from './graph'
+import { cleanLayoutGraph, perInputEdge } from './layoutInput'
 
 /**
  * Compound layout: a graph whose nodes contain other nodes (`parentId`), laid out as nested
@@ -126,10 +127,14 @@ export function resolveCompoundParents(nodes: ReadonlyArray<{ id: string; parent
 }
 
 export function compoundLayout(
-  nodes: readonly CompoundNode[],
-  edges: readonly CompoundEdge[],
+  rawNodes: readonly CompoundNode[],
+  rawEdges: readonly CompoundEdge[],
   options: CompoundLayoutOptions = {},
 ): CompoundLayoutResult {
+  // Duplicate ids (the first copy is kept), self-loops and unknown ends: see layoutInput.ts.
+  // Parallel edges are kept: each is routed (placement already counts a pair once, below).
+  const clean = cleanLayoutGraph(rawNodes, rawEdges, { parallelEdges: 'keep' })
+  const { nodes, edges } = clean
   const opt = { ...DEFAULTS, ...options }
   const collapsed = options.collapsed ?? new Set<string>()
   const byId = new Map<string, CompoundNode>()
@@ -289,7 +294,8 @@ export function compoundLayout(
     return routeEdge(a, b, leafBoxes, groupBoxes, ancestors, opt.headerHeight)
   })
 
-  return { positions, groups, routes }
+  // One route per input edge; an edge the cleaning dropped gets an empty one.
+  return { positions, groups, routes: edges === rawEdges ? routes : perInputEdge(routes, clean.edgeIndex, (r) => r, () => []) }
 }
 
 /** Layers (arrays of item indices) of `count` items under `arcs`, wrapped at `maxPerLayer`. */

@@ -1,5 +1,6 @@
 import { louvainCluster, type ClusterTreeNode } from './graphClustering.ts'
 import { packClusters } from './graphPacking.ts'
+import { cleanLayoutGraph } from './layoutInput.ts'
 
 export interface LayoutNode {
   id: string
@@ -74,9 +75,9 @@ interface Spring {
  * once k passes about 4.35 / springStrength (109 at the defaults): a 400-leaf star's hub grew
  * 12x per step and every position ended NaN.
  *
- * A degree counts every edge between two known, distinct nodes, a repeated edge included (a
- * duplicate adds degree, so it softens its own spring rather than doubling it). Edges to an
- * unknown id, self-loops and edges between two pinned nodes pull nothing.
+ * forceLayout cleans its input first (layoutInput.ts), so a repeated edge is already merged and
+ * self-loops and edges to an unknown id are gone; they are skipped here too, for a direct caller of
+ * this function. Edges between two pinned nodes pull nothing.
  */
 function buildSprings(
   edges: readonly LayoutEdge[],
@@ -135,9 +136,24 @@ function cappedStep(vx: number, vy: number, max: number): { x: number; y: number
 }
 
 export function forceLayout(
-  input: readonly LayoutNode[],
+  nodes: readonly LayoutNode[],
   edges: readonly LayoutEdge[],
   options: ForceLayoutOptions = {}
+): Map<string, { x: number; y: number }> {
+  // Duplicate ids, duplicate edges, self-loops and unplaced pins: see layoutInput.ts.
+  const clean = cleanLayoutGraph(nodes, edges)
+  return runForceLayout(clean.nodes, clean.edges, options)
+}
+
+/**
+ * forceLayout on input that is already clean. clusteredForceLayout runs its passes through this, not
+ * forceLayout: its macro pass repeats an edge on purpose (one per real cross-cluster edge, up to
+ * MACRO_EDGE_CAP) so better-connected clusters pull harder, and cleaning would merge the repeats.
+ */
+function runForceLayout(
+  input: readonly LayoutNode[],
+  edges: readonly LayoutEdge[],
+  options: ForceLayoutOptions
 ): Map<string, { x: number; y: number }> {
   const {
     iterations = 300,
@@ -996,10 +1012,12 @@ export interface ClusteredLayoutResult {
 }
 
 export function clusteredForceLayout(
-  nodes: readonly LayoutNode[],
-  edges: readonly LayoutEdge[],
+  rawNodes: readonly LayoutNode[],
+  rawEdges: readonly LayoutEdge[],
   options: ClusteredLayoutOptions = {}
 ): ClusteredLayoutResult {
+  // Duplicate ids, duplicate edges, self-loops and unplaced pins: see layoutInput.ts.
+  const { nodes, edges } = cleanLayoutGraph(rawNodes, rawEdges)
   if (nodes.length === 0) return { positions: new Map(), clusterBoundaries: new Map() }
 
   const nodeMap = new Map(nodes.map(n => [n.id, n]))
@@ -1063,7 +1081,7 @@ export function clusteredForceLayout(
         y: c && groupCircle && c !== groupCircle ? c.y - groupCircle.y : 0,
       }
     })
-    const pos = forceLayout(seeded, intraEdges.get(g) ?? [], options)
+    const pos = runForceLayout(seeded, intraEdges.get(g) ?? [], options)
     // Recenter on the bounding box so the macro pass's pseudo-node center
     // matches the drawn cluster.
     let minX = Infinity, maxX = -Infinity, minY = Infinity, maxY = -Infinity
@@ -1133,7 +1151,7 @@ export function clusteredForceLayout(
     // full cluster-width apart. A fixed gap keeps them distinct but close.
     nodeMargin: options.macro?.nodeMargin ?? MACRO_CLUSTER_GAP,
   }
-  const macroPositions = forceLayout(macroNodes, macroEdges, macroOptions)
+  const macroPositions = runForceLayout(macroNodes, macroEdges, macroOptions)
 
   orientClusters(local, macroPositions, edges, groupOf, nodeMap)
 

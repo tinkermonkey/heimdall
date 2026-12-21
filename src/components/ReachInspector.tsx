@@ -10,6 +10,7 @@ import { linkPredicateLabel } from '../utils/layered/labels'
 import type { IndexedLayer, IndexedNode } from '../utils/layered/types'
 import './LayeredGraphControls.css'
 import './ReachInspector.css'
+import { compareText } from '../utils/layoutInput'
 
 /** The selection's relationships, split the way `ReachInspector` lists them. */
 export interface ReachRelationships {
@@ -66,7 +67,7 @@ export function reachRelationships(graph: Pick<LayeredGraphState, 'index' | 'fil
     const deep = [...reach.hopOf.entries()]
       .filter(([, h]) => h >= 2)
       .map(([id, h]) => ({ n: index.nodeById.get(id)!, h }))
-      .sort((x, y) => x.h - y.h || x.n.layerRank - y.n.layerRank || x.n.label.localeCompare(y.n.label))
+      .sort((x, y) => x.h - y.h || x.n.layerRank - y.n.layerRank || compareText(x.n.label, y.n.label))
     for (const { n, h } of deep) {
       const v = reach.via.get(n.id)
       const from = v ? index.nodeById.get(v.fromId) : undefined

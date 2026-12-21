@@ -111,6 +111,21 @@ motivation.requirement.every-exported-path-resolves-in-the-published-tarball:
     created_at: 2026-11-24T19:01:20.527Z
     updated_at: 2026-11-24T19:01:20.527Z
     version: 1
+motivation.requirement.every-layout-engine-takes-one-cleaned-graph:
+  id: 89307ce8-fba5-4dfd-b987-c7f959b7a723
+  path: motivation.requirement.every-layout-engine-takes-one-cleaned-graph
+  spec_node_id: motivation.requirement
+  type: requirement
+  layer_id: motivation
+  name: Every Layout Engine Takes One Cleaned Graph
+  description: Every layout engine (force, force-clustered, organic, orthogonal, galaxy, radial-tree, compound, layer-lanes) treats duplicate node ids, duplicate edges, self-loops and unplaced nodes the same way, returns a finite position for every input node, and gives the same result for the same input on any machine (#573).
+  attributes:
+    requirementType: functional
+    priority: high
+  metadata:
+    created_at: 2026-12-21T17:54:12.061Z
+    updated_at: 2026-12-21T17:54:12.061Z
+    version: 1
 motivation.requirement.every-public-export-is-documented-for-agents:
   id: af104196-c722-4a9f-b9b3-ee29de81c7f6
   path: motivation.requirement.every-public-export-is-documented-for-agents

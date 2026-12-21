@@ -1,6 +1,7 @@
 import { packEnclose, packSiblings } from 'd3-hierarchy'
 import { SeparationJob, FINAL_CLEANUP_MAX_PASSES, type LayoutNode, type SeparationStats } from './graphLayout'
 import { buildStructuralForest, type HierarchyEdge } from './graphHierarchy'
+import { cleanLayoutGraph } from './layoutInput'
 
 /*
  * Galaxy layout — a weighted hierarchy drawn as nested orbital systems, after the original galaxy
@@ -678,16 +679,18 @@ export function resolveAspectRatioScale(
  * `session` holds the caches and the settling flag; give each canvas its own (see GalaxyLayoutSession).
  */
 export function galaxySimulationStep(
-  nodes: readonly GalaxyLayoutNode[],
-  edges: readonly GalaxyLayoutEdge[],
+  rawNodes: readonly GalaxyLayoutNode[],
+  rawEdges: readonly GalaxyLayoutEdge[],
   prevPositions: Map<string, { x: number; y: number }> | undefined,
   options: GalaxyLayoutOptions = {},
   session: GalaxyLayoutSession = defaultGalaxySession
 ): Map<string, { x: number; y: number }> {
   const { startAngle = Math.PI, homeStrength = 0.18 } = options
-  if (nodes.length === 0) return new Map()
+  if (rawNodes.length === 0) return new Map()
+  const { nodes, edges } = cleanGalaxyInput(rawNodes, rawEdges)
   const forest = buildForest(nodes, edges, options)
-  const home = computeHome(nodes, edges, forest, options, startAngle, session, GALAXY_LIVE_SEPARATION_BUDGET)
+  // The caller's own edge array keys the session's cache, so a cleaned copy never misses it.
+  const home = computeHome(nodes, rawEdges, forest, options, startAngle, session, GALAXY_LIVE_SEPARATION_BUDGET)
   const pos = new Map<string, { x: number; y: number }>()
   for (const node of nodes) {
     const h = home.get(node.id)!
@@ -709,15 +712,30 @@ export function galaxySimulationStep(
  * caches reused across calls; give each canvas its own (see GalaxyLayoutSession).
  */
 export function galaxyLayout(
-  nodes: readonly GalaxyLayoutNode[],
-  edges: readonly GalaxyLayoutEdge[],
+  rawNodes: readonly GalaxyLayoutNode[],
+  rawEdges: readonly GalaxyLayoutEdge[],
   options: GalaxyLayoutOptions = {},
   session: GalaxyLayoutSession = defaultGalaxySession
 ): Map<string, { x: number; y: number }> {
   const { startAngle = Math.PI } = options
-  if (nodes.length === 0) return new Map()
+  if (rawNodes.length === 0) return new Map()
+  const { nodes, edges } = cleanGalaxyInput(rawNodes, rawEdges)
   const forest = buildForest(nodes, edges, options)
-  return computeHome(nodes, edges, forest, options, startAngle, session)
+  // The caller's own edge array keys the session's cache, so a cleaned copy never misses it.
+  return computeHome(nodes, rawEdges, forest, options, startAngle, session)
+}
+
+/**
+ * Duplicate ids (the first copy is kept), self-loops, unknown ends and unplaced pins: see
+ * layoutInput.ts. Parallel edges are kept, since only structural edges shape a galaxy and
+ * buildStructuralForest already takes the first structural edge into each node; merging an
+ * unstructural A->B with a later structural one would lose the structure.
+ */
+function cleanGalaxyInput(
+  nodes: readonly GalaxyLayoutNode[],
+  edges: readonly GalaxyLayoutEdge[]
+): { nodes: readonly GalaxyLayoutNode[]; edges: readonly GalaxyLayoutEdge[] } {
+  return cleanLayoutGraph(nodes, edges, { parallelEdges: 'keep' })
 }
 
 /**

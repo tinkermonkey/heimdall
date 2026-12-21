@@ -163,7 +163,8 @@ function localMoving(graph: LevelGraph, maxPasses: number): LocalMovingResult {
 function aggregate(
   graph: LevelGraph,
   comm: number[],
-  level: number
+  level: number,
+  prefix: string
 ): { coarse: LevelGraph; membersOf: Map<string, string[]> } {
   const membersByComm = new Map<number, string[]>()
   for (let i = 0; i < graph.id.length; i++) {
@@ -172,12 +173,13 @@ function aggregate(
     membersByComm.get(c)!.push(graph.id[i])
   }
 
-  // Deterministic, human-legible synthetic id: level + smallest member id.
+  // Deterministic, human-legible synthetic id: level + smallest member id, behind a prefix no
+  // input id starts with (see clusterIdPrefix), so it can never name a real node.
   const commIds = new Map<number, string>()
   const membersOf = new Map<string, string[]>()
   for (const [c, members] of membersByComm) {
     members.sort()
-    const newId = `cluster-L${level}-${members[0]}`
+    const newId = `${prefix}L${level}-${members[0]}`
     commIds.set(c, newId)
     membersOf.set(newId, members)
   }
@@ -229,7 +231,8 @@ export function louvainCluster(
 ): ClusterTreeNode {
   const maxLevels = options.maxLevels ?? DEFAULT_MAX_LEVELS
   const maxLocalPasses = options.maxLocalPasses ?? DEFAULT_MAX_LOCAL_PASSES
-  const rootId = 'cluster-root'
+  const prefix = clusterIdPrefix(nodeIds)
+  const rootId = `${prefix}root`
 
   if (nodeIds.length === 0) return { id: rootId, children: [] }
 
@@ -244,7 +247,7 @@ export function louvainCluster(
     const { comm, moved } = localMoving(graph, maxLocalPasses)
     if (!moved) break // every node its own community — no useful aggregation
 
-    const { coarse, membersOf } = aggregate(graph, comm, level)
+    const { coarse, membersOf } = aggregate(graph, comm, level, prefix)
     if (coarse.id.length === graph.id.length) break // aggregation didn't actually reduce size
 
     const nextChildrenOf = new Map<string, ClusterTreeNode>()
@@ -263,4 +266,15 @@ export function louvainCluster(
 
   const rootChildren = topLevelIds.map(id => childrenOf.get(id) ?? ({ id } satisfies ClusterTreeNode))
   return { id: rootId, children: rootChildren }
+}
+
+/**
+ * The prefix of every synthetic cluster id: `cluster-`, or, when an input id starts with that, the
+ * same with as many leading underscores as it takes for no input id to start with it. A real node
+ * id then can't equal a cluster id (`cluster-root`, `cluster-L0-a`, ...), whatever ids it is given.
+ */
+export function clusterIdPrefix(nodeIds: readonly string[]): string {
+  let prefix = 'cluster-'
+  while (nodeIds.some(id => id.startsWith(prefix))) prefix = `_${prefix}`
+  return prefix
 }

@@ -2,6 +2,7 @@ import { organicLayout, type OrganicLayoutOptions } from '../organicLayout'
 import { yieldToPaint } from '../yieldToPaint'
 import type { Point } from '../graph'
 import type { IndexedLink, IndexedNode, LayeredIndex } from './types'
+import { compareText } from '../layoutInput'
 
 export interface LayerLayoutOptions {
   /**
@@ -232,7 +233,7 @@ export type NodeOrder = 'coupled-x' | 'degree' | 'cross-degree' | 'label' | ((a:
 
 function comparator(order: NodeOrder, layout: LayerLayoutResult | null): (a: IndexedNode, b: IndexedNode) => number {
   if (typeof order === 'function') return order
-  const byLabel = (a: IndexedNode, b: IndexedNode) => a.label.localeCompare(b.label)
+  const byLabel = (a: IndexedNode, b: IndexedNode) => compareText(a.label, b.label)
   switch (order) {
     case 'coupled-x':
       return (a, b) => (layout?.coupled.get(a.id)?.x ?? 0) - (layout?.coupled.get(b.id)?.x ?? 0) || byLabel(a, b)
