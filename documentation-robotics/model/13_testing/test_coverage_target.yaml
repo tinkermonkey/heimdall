@@ -2098,6 +2098,25 @@ testing.testcoveragetarget.server-rendering:
     created_at: 2026-11-23T16:46:06.886Z
     updated_at: 2026-11-23T16:46:06.886Z
     version: 1
+testing.testcoveragetarget.shell-focus-chrome:
+  id: df184e38-f686-4455-9ff1-1ce649166807
+  path: testing.testcoveragetarget.shell-focus-chrome
+  spec_node_id: testing.testcoveragetarget
+  type: testcoveragetarget
+  layer_id: testing
+  name: Shell Focus Chrome
+  description: "Playwright spec tests/shell-focus-chrome.spec.ts, run in Chromium, Firefox and WebKit: focus that moves into a page-level ShellLayout's own sticky chrome (titlebar, topbar, sidebar, statusbar) while the window is scrolled does not scroll the window; a Topbar, Statusbar or nested shell in the canvas is scrolled into view; a scroll the user makes afterwards is not put back; focus into the content still clears the chrome."
+  attributes:
+    targetType: ui-component
+    priority: medium
+  source_reference:
+    provenance: manual
+    locations:
+      - file: tests/shell-focus-chrome.spec.ts
+  metadata:
+    created_at: 2026-12-21T20:42:57.940Z
+    updated_at: 2026-12-21T20:42:57.940Z
+    version: 1
 testing.testcoveragetarget.shell-framework-components:
   id: 3387c214-b53d-419f-929b-13c54e0206d8
   path: testing.testcoveragetarget.shell-framework-components
