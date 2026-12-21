@@ -2110,6 +2110,114 @@ testing.testcasesketch.channel-room-of-630-never-narrows-a-channel-below-the-lan
     created_at: 2026-12-15T22:05:24.383Z
     updated_at: 2026-12-15T22:05:24.383Z
     version: 1
+testing.testcasesketch.checkbox-checked-and-on-change-are-the-native-ones-the-change-event-is-passed-on:
+  id: 516a7b10-8806-4987-810f-cb1529d7c853
+  path: testing.testcasesketch.checkbox-checked-and-on-change-are-the-native-ones-the-change-event-is-passed-on
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: "Checkbox > checked and onChange are the native ones: the change event is passed on"
+  attributes:
+    status: automated
+  source_reference:
+    provenance: manual
+    locations:
+      - file: src/components/__tests__/Checkbox.test.tsx
+        symbol: "Checkbox > checked and onChange are the native ones: the change event is passed on"
+  metadata:
+    created_at: 2026-12-21T16:25:59.755Z
+    updated_at: 2026-12-21T16:25:59.755Z
+    version: 1
+testing.testcasesketch.checkbox-class-name-goes-on-the-label-the-ref-name-and-value-go-on-the-input:
+  id: ed4a912f-cc5b-4408-aff3-8aaa49b9dab8
+  path: testing.testcasesketch.checkbox-class-name-goes-on-the-label-the-ref-name-and-value-go-on-the-input
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: Checkbox > className goes on the label; the ref, name and value go on the input
+  attributes:
+    status: automated
+  source_reference:
+    provenance: manual
+    locations:
+      - file: src/components/__tests__/Checkbox.test.tsx
+        symbol: Checkbox > className goes on the label; the ref, name and value go on the input
+  metadata:
+    created_at: 2026-12-21T16:25:59.756Z
+    updated_at: 2026-12-21T16:25:59.756Z
+    version: 1
+testing.testcasesketch.checkbox-default-checked-leaves-the-state-to-the-browser:
+  id: dfc03850-cfd3-4ee0-af1f-b0d5cd8d15b4
+  path: testing.testcasesketch.checkbox-default-checked-leaves-the-state-to-the-browser
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: Checkbox > defaultChecked leaves the state to the browser
+  attributes:
+    status: automated
+  source_reference:
+    provenance: manual
+    locations:
+      - file: src/components/__tests__/Checkbox.test.tsx
+        symbol: Checkbox > defaultChecked leaves the state to the browser
+  metadata:
+    created_at: 2026-12-21T16:25:59.755Z
+    updated_at: 2026-12-21T16:25:59.755Z
+    version: 1
+testing.testcasesketch.checkbox-disabled-disables-the-box-and-marks-the-label:
+  id: 3a68dcd1-e2b7-4639-b0c2-f8cb99c59f5f
+  path: testing.testcasesketch.checkbox-disabled-disables-the-box-and-marks-the-label
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: Checkbox > disabled disables the box and marks the label
+  attributes:
+    status: automated
+  source_reference:
+    provenance: manual
+    locations:
+      - file: src/components/__tests__/Checkbox.test.tsx
+        symbol: Checkbox > disabled disables the box and marks the label
+  metadata:
+    created_at: 2026-12-21T16:25:59.755Z
+    updated_at: 2026-12-21T16:25:59.755Z
+    version: 1
+testing.testcasesketch.checkbox-draws-a-native-checkbox-inside-a-label-that-holds-the-label-text:
+  id: a317b352-cbbc-41e6-844f-17762f8eff29
+  path: testing.testcasesketch.checkbox-draws-a-native-checkbox-inside-a-label-that-holds-the-label-text
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: Checkbox > draws a native checkbox inside a label that holds the label text
+  attributes:
+    status: automated
+  source_reference:
+    provenance: manual
+    locations:
+      - file: src/components/__tests__/Checkbox.test.tsx
+        symbol: Checkbox > draws a native checkbox inside a label that holds the label text
+  metadata:
+    created_at: 2026-12-21T16:25:59.755Z
+    updated_at: 2026-12-21T16:25:59.755Z
+    version: 1
+testing.testcasesketch.checkbox-indeterminate-shows-the-dash-aria-checked-mixed-and-the-dom-flag:
+  id: d1480147-91fc-4463-95e0-84c2e26c23ff
+  path: testing.testcasesketch.checkbox-indeterminate-shows-the-dash-aria-checked-mixed-and-the-dom-flag
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: "Checkbox > indeterminate shows the dash: aria-checked mixed and the DOM flag"
+  attributes:
+    status: automated
+  source_reference:
+    provenance: manual
+    locations:
+      - file: src/components/__tests__/Checkbox.test.tsx
+        symbol: "Checkbox > indeterminate shows the dash: aria-checked mixed and the DOM flag"
+  metadata:
+    created_at: 2026-12-21T16:25:59.756Z
+    updated_at: 2026-12-21T16:25:59.756Z
+    version: 1
 testing.testcasesketch.checkcolors-font-family-rule-fails-on-s:
   id: 14ccb3b4-b07f-4cf4-8da2-4af7e6607690
   path: testing.testcasesketch.checkcolors-font-family-rule-fails-on-s
@@ -3286,6 +3394,96 @@ testing.testcasesketch.emphasis-styles-categories-by-position-with-overrides:
     created_at: 2026-11-24T19:01:20.536Z
     updated_at: 2026-11-24T19:01:20.536Z
     version: 1
+testing.testcasesketch.empty-state-compact-is-a-class-and-the-icon-is-drawn-smaller:
+  id: 9c448cf0-0444-4ca5-8d95-4a6139a67798
+  path: testing.testcasesketch.empty-state-compact-is-a-class-and-the-icon-is-drawn-smaller
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: EmptyState > compact is a class, and the icon is drawn smaller
+  attributes:
+    status: automated
+  source_reference:
+    provenance: manual
+    locations:
+      - file: src/components/__tests__/EmptyState.test.tsx
+        symbol: EmptyState > compact is a class, and the icon is drawn smaller
+  metadata:
+    created_at: 2026-12-21T16:25:59.756Z
+    updated_at: 2026-12-21T16:25:59.756Z
+    version: 1
+testing.testcasesketch.empty-state-draws-only-the-parts-it-is-given:
+  id: 0c1b1c80-d5d0-4898-a44c-ae3a79391b61
+  path: testing.testcasesketch.empty-state-draws-only-the-parts-it-is-given
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: EmptyState > draws only the parts it is given
+  attributes:
+    status: automated
+  source_reference:
+    provenance: manual
+    locations:
+      - file: src/components/__tests__/EmptyState.test.tsx
+        symbol: EmptyState > draws only the parts it is given
+  metadata:
+    created_at: 2026-12-21T16:25:59.756Z
+    updated_at: 2026-12-21T16:25:59.756Z
+    version: 1
+testing.testcasesketch.empty-state-draws-the-title-description-and-action-in-that-order-with-role-status:
+  id: 494af34e-1700-46d7-8609-77836915573d
+  path: testing.testcasesketch.empty-state-draws-the-title-description-and-action-in-that-order-with-role-status
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: EmptyState > draws the title, description and action in that order, with role status
+  attributes:
+    status: automated
+  source_reference:
+    provenance: manual
+    locations:
+      - file: src/components/__tests__/EmptyState.test.tsx
+        symbol: EmptyState > draws the title, description and action in that order, with role status
+  metadata:
+    created_at: 2026-12-21T16:25:59.756Z
+    updated_at: 2026-12-21T16:25:59.756Z
+    version: 1
+testing.testcasesketch.empty-state-icon-is-a-name-or-an-element-hidden-from-assistive-technology:
+  id: f0a81f34-994e-41e2-b753-4a5a189bf3de
+  path: testing.testcasesketch.empty-state-icon-is-a-name-or-an-element-hidden-from-assistive-technology
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: EmptyState > icon is a name or an element, hidden from assistive technology
+  attributes:
+    status: automated
+  source_reference:
+    provenance: manual
+    locations:
+      - file: src/components/__tests__/EmptyState.test.tsx
+        symbol: EmptyState > icon is a name or an element, hidden from assistive technology
+  metadata:
+    created_at: 2026-12-21T16:25:59.756Z
+    updated_at: 2026-12-21T16:25:59.756Z
+    version: 1
+testing.testcasesketch.empty-state-role-class-names-and-other-props-reach-the-root:
+  id: e79c2a80-0879-4d67-9c26-6b1bef6442bb
+  path: testing.testcasesketch.empty-state-role-class-names-and-other-props-reach-the-root
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: EmptyState > role, class names and other props reach the root
+  attributes:
+    status: automated
+  source_reference:
+    provenance: manual
+    locations:
+      - file: src/components/__tests__/EmptyState.test.tsx
+        symbol: EmptyState > role, class names and other props reach the root
+  metadata:
+    created_at: 2026-12-21T16:25:59.756Z
+    updated_at: 2026-12-21T16:25:59.756Z
+    version: 1
 testing.testcasesketch.extend-bounding-box-by-circles-covers-several-circles-at-once-and-skips-non-finite-ones:
   id: 3147d1ff-7030-4993-bc2f-c9c540b07204
   path: testing.testcasesketch.extend-bounding-box-by-circles-covers-several-circles-at-once-and-skips-non-finite-ones
@@ -3411,6 +3609,204 @@ testing.testcasesketch.extend-bounding-box-by-rects-skips-non-finite-rects:
   metadata:
     created_at: 2026-12-12T02:49:04.654Z
     updated_at: 2026-12-12T02:49:04.654Z
+    version: 1
+testing.testcasesketch.feedback-states-checkbox-toast-action-indeterminate-progress-bar-empty-state-checkbox-a-click-on-3fb34762:
+  id: beb70e66-14ee-49e5-8938-f6b17f6f0eab
+  path: testing.testcasesketch.feedback-states-checkbox-toast-action-indeterminate-progress-bar-empty-state-checkbox-a-click-on-3fb34762
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: "Feedback states: Checkbox, Toast action, indeterminate ProgressBar, EmptyState > Checkbox: a click on the label toggles it, and indeterminate follows the selection"
+  attributes:
+    status: automated
+  source_reference:
+    provenance: manual
+    locations:
+      - file: tests/feedback-states.spec.ts
+        symbol: "Feedback states: Checkbox, Toast action, indeterminate ProgressBar, EmptyState > Checkbox: a click on the label toggles it, and indeterminate follows the selection"
+  metadata:
+    created_at: 2026-12-21T16:25:59.756Z
+    updated_at: 2026-12-21T16:25:59.756Z
+    version: 1
+testing.testcasesketch.feedback-states-checkbox-toast-action-indeterminate-progress-bar-empty-state-checkbox-keyboard-c60b3fe7:
+  id: ba4a3403-a8f5-4264-9826-6e5e82b3ed95
+  path: testing.testcasesketch.feedback-states-checkbox-toast-action-indeterminate-progress-bar-empty-state-checkbox-keyboard-c60b3fe7
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: "Feedback states: Checkbox, Toast action, indeterminate ProgressBar, EmptyState > Checkbox: keyboard focus draws the focus ring"
+  attributes:
+    status: automated
+  source_reference:
+    provenance: manual
+    locations:
+      - file: tests/feedback-states.spec.ts
+        symbol: "Feedback states: Checkbox, Toast action, indeterminate ProgressBar, EmptyState > Checkbox: keyboard focus draws the focus ring"
+  metadata:
+    created_at: 2026-12-21T16:25:59.757Z
+    updated_at: 2026-12-21T16:25:59.757Z
+    version: 1
+testing.testcasesketch.feedback-states-checkbox-toast-action-indeterminate-progress-bar-empty-state-checkbox-states-match-7c60ca8a:
+  id: b5d7c00f-6b67-4ba4-b285-66546d93923d
+  path: testing.testcasesketch.feedback-states-checkbox-toast-action-indeterminate-progress-bar-empty-state-checkbox-states-match-7c60ca8a
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: "Feedback states: Checkbox, Toast action, indeterminate ProgressBar, EmptyState > Checkbox: states match the snapshot in both canvases"
+  attributes:
+    status: automated
+  source_reference:
+    provenance: manual
+    locations:
+      - file: tests/feedback-states.spec.ts
+        symbol: "Feedback states: Checkbox, Toast action, indeterminate ProgressBar, EmptyState > Checkbox: states match the snapshot in both canvases"
+  metadata:
+    created_at: 2026-12-21T16:25:59.756Z
+    updated_at: 2026-12-21T16:25:59.756Z
+    version: 1
+testing.testcasesketch.feedback-states-checkbox-toast-action-indeterminate-progress-bar-empty-state-empty-state-centred-in-27f9917b:
+  id: 04230bf8-5eda-411c-a47f-ef592f9dec23
+  path: testing.testcasesketch.feedback-states-checkbox-toast-action-indeterminate-progress-bar-empty-state-empty-state-centred-in-27f9917b
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: "Feedback states: Checkbox, Toast action, indeterminate ProgressBar, EmptyState > EmptyState: centred in its box, with role status"
+  attributes:
+    status: automated
+  source_reference:
+    provenance: manual
+    locations:
+      - file: tests/feedback-states.spec.ts
+        symbol: "Feedback states: Checkbox, Toast action, indeterminate ProgressBar, EmptyState > EmptyState: centred in its box, with role status"
+  metadata:
+    created_at: 2026-12-21T16:25:59.757Z
+    updated_at: 2026-12-21T16:25:59.757Z
+    version: 1
+testing.testcasesketch.feedback-states-checkbox-toast-action-indeterminate-progress-bar-empty-state-empty-state-page-panel-63962b4e:
+  id: 2dea682b-c8b5-4a2c-970c-05ba223b105a
+  path: testing.testcasesketch.feedback-states-checkbox-toast-action-indeterminate-progress-bar-empty-state-empty-state-page-panel-63962b4e
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: "Feedback states: Checkbox, Toast action, indeterminate ProgressBar, EmptyState > EmptyState: page, panel, table cell and title-only match the snapshot in both canvases"
+  attributes:
+    status: automated
+  source_reference:
+    provenance: manual
+    locations:
+      - file: tests/feedback-states.spec.ts
+        symbol: "Feedback states: Checkbox, Toast action, indeterminate ProgressBar, EmptyState > EmptyState: page, panel, table cell and title-only match the snapshot in both canvases"
+  metadata:
+    created_at: 2026-12-21T16:25:59.757Z
+    updated_at: 2026-12-21T16:25:59.757Z
+    version: 1
+testing.testcasesketch.feedback-states-checkbox-toast-action-indeterminate-progress-bar-empty-state-progress-bar-55d73db3:
+  id: 304af293-c664-4df1-9c49-f5d3bbacbabb
+  path: testing.testcasesketch.feedback-states-checkbox-toast-action-indeterminate-progress-bar-empty-state-progress-bar-55d73db3
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: "Feedback states: Checkbox, Toast action, indeterminate ProgressBar, EmptyState > ProgressBar: indeterminate bars match the snapshot in both canvases"
+  attributes:
+    status: automated
+  source_reference:
+    provenance: manual
+    locations:
+      - file: tests/feedback-states.spec.ts
+        symbol: "Feedback states: Checkbox, Toast action, indeterminate ProgressBar, EmptyState > ProgressBar: indeterminate bars match the snapshot in both canvases"
+  metadata:
+    created_at: 2026-12-21T16:25:59.757Z
+    updated_at: 2026-12-21T16:25:59.757Z
+    version: 1
+testing.testcasesketch.feedback-states-checkbox-toast-action-indeterminate-progress-bar-empty-state-progress-bar-an-3b26087b:
+  id: 5f151b6d-6bc3-45e5-99e9-8fdf9b752783
+  path: testing.testcasesketch.feedback-states-checkbox-toast-action-indeterminate-progress-bar-empty-state-progress-bar-an-3b26087b
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: "Feedback states: Checkbox, Toast action, indeterminate ProgressBar, EmptyState > ProgressBar: an indeterminate bar slides and carries no value attributes"
+  attributes:
+    status: automated
+  source_reference:
+    provenance: manual
+    locations:
+      - file: tests/feedback-states.spec.ts
+        symbol: "Feedback states: Checkbox, Toast action, indeterminate ProgressBar, EmptyState > ProgressBar: an indeterminate bar slides and carries no value attributes"
+  metadata:
+    created_at: 2026-12-21T16:25:59.757Z
+    updated_at: 2026-12-21T16:25:59.757Z
+    version: 1
+testing.testcasesketch.feedback-states-checkbox-toast-action-indeterminate-progress-bar-empty-state-progress-bar-under-23049eb8:
+  id: 55b33c8f-f83c-4972-be42-d5569db200c6
+  path: testing.testcasesketch.feedback-states-checkbox-toast-action-indeterminate-progress-bar-empty-state-progress-bar-under-23049eb8
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: "Feedback states: Checkbox, Toast action, indeterminate ProgressBar, EmptyState > ProgressBar: under reduced motion the indeterminate bar is still"
+  attributes:
+    status: automated
+  source_reference:
+    provenance: manual
+    locations:
+      - file: tests/feedback-states.spec.ts
+        symbol: "Feedback states: Checkbox, Toast action, indeterminate ProgressBar, EmptyState > ProgressBar: under reduced motion the indeterminate bar is still"
+  metadata:
+    created_at: 2026-12-21T16:25:59.757Z
+    updated_at: 2026-12-21T16:25:59.757Z
+    version: 1
+testing.testcasesketch.feedback-states-checkbox-toast-action-indeterminate-progress-bar-empty-state-toast-an-action-b6f07f30:
+  id: d5353699-b1bd-42e0-b449-491bf4f1e718
+  path: testing.testcasesketch.feedback-states-checkbox-toast-action-indeterminate-progress-bar-empty-state-toast-an-action-b6f07f30
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: "Feedback states: Checkbox, Toast action, indeterminate ProgressBar, EmptyState > Toast: an action matches the snapshot in both canvases"
+  attributes:
+    status: automated
+  source_reference:
+    provenance: manual
+    locations:
+      - file: tests/feedback-states.spec.ts
+        symbol: "Feedback states: Checkbox, Toast action, indeterminate ProgressBar, EmptyState > Toast: an action matches the snapshot in both canvases"
+  metadata:
+    created_at: 2026-12-21T16:25:59.757Z
+    updated_at: 2026-12-21T16:25:59.757Z
+    version: 1
+testing.testcasesketch.feedback-states-checkbox-toast-action-indeterminate-progress-bar-empty-state-toast-hover-or-focus-ae36432e:
+  id: 77403c8e-30db-47ae-b8b8-addaca70df6d
+  path: testing.testcasesketch.feedback-states-checkbox-toast-action-indeterminate-progress-bar-empty-state-toast-hover-or-focus-ae36432e
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: "Feedback states: Checkbox, Toast action, indeterminate ProgressBar, EmptyState > Toast: hover or focus keeps it open past its duration, and it closes after"
+  attributes:
+    status: automated
+  source_reference:
+    provenance: manual
+    locations:
+      - file: tests/feedback-states.spec.ts
+        symbol: "Feedback states: Checkbox, Toast action, indeterminate ProgressBar, EmptyState > Toast: hover or focus keeps it open past its duration, and it closes after"
+  metadata:
+    created_at: 2026-12-21T16:25:59.757Z
+    updated_at: 2026-12-21T16:25:59.757Z
+    version: 1
+testing.testcasesketch.feedback-states-checkbox-toast-action-indeterminate-progress-bar-empty-state-toast-the-action-runs-c3a93940:
+  id: a35adfce-6db1-4b75-b701-063058ef54e2
+  path: testing.testcasesketch.feedback-states-checkbox-toast-action-indeterminate-progress-bar-empty-state-toast-the-action-runs-c3a93940
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: "Feedback states: Checkbox, Toast action, indeterminate ProgressBar, EmptyState > Toast: the action runs its handler and leaves the toast open"
+  attributes:
+    status: automated
+  source_reference:
+    provenance: manual
+    locations:
+      - file: tests/feedback-states.spec.ts
+        symbol: "Feedback states: Checkbox, Toast action, indeterminate ProgressBar, EmptyState > Toast: the action runs its handler and leaves the toast open"
+  metadata:
+    created_at: 2026-12-21T16:25:59.757Z
+    updated_at: 2026-12-21T16:25:59.757Z
     version: 1
 testing.testcasesketch.filter-bar-names-the-search-input-from-search-aria-label:
   id: 1f1bb97c-a42f-47f3-9e81-782b70db22c4
@@ -31996,6 +32392,96 @@ testing.testcasesketch.polyline-to-routed-edge-makes-no-path-for-a-missing-or-de
     created_at: 2026-12-21T15:38:43.675Z
     updated_at: 2026-12-21T15:38:43.675Z
     version: 1
+testing.testcasesketch.progress-bar-a-determinate-bar-reports-its-clamped-value:
+  id: 41a2c572-c55b-4ad3-b6e2-5610cf804686
+  path: testing.testcasesketch.progress-bar-a-determinate-bar-reports-its-clamped-value
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: ProgressBar > a determinate bar reports its clamped value
+  attributes:
+    status: automated
+  source_reference:
+    provenance: manual
+    locations:
+      - file: src/components/__tests__/ProgressBar.test.tsx
+        symbol: ProgressBar > a determinate bar reports its clamped value
+  metadata:
+    created_at: 2026-12-21T16:25:59.756Z
+    updated_at: 2026-12-21T16:25:59.756Z
+    version: 1
+testing.testcasesketch.progress-bar-an-indeterminate-bar-has-no-value-attributes-is-busy-and-is-named-by-its-label:
+  id: d248964a-f994-473f-9e9b-3518e132f196
+  path: testing.testcasesketch.progress-bar-an-indeterminate-bar-has-no-value-attributes-is-busy-and-is-named-by-its-label
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: ProgressBar > an indeterminate bar has no value attributes, is busy and is named by its label
+  attributes:
+    status: automated
+  source_reference:
+    provenance: manual
+    locations:
+      - file: src/components/__tests__/ProgressBar.test.tsx
+        symbol: ProgressBar > an indeterminate bar has no value attributes, is busy and is named by its label
+  metadata:
+    created_at: 2026-12-21T16:25:59.756Z
+    updated_at: 2026-12-21T16:25:59.756Z
+    version: 1
+testing.testcasesketch.progress-bar-every-colour-and-the-height-label-and-class-names-carry-over-to-the-indeterminate-bar:
+  id: 9b16ceb9-93b5-4d3d-be6c-6d0686bc50c4
+  path: testing.testcasesketch.progress-bar-every-colour-and-the-height-label-and-class-names-carry-over-to-the-indeterminate-bar
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: ProgressBar > every colour and the height, label and class names carry over to the indeterminate bar
+  attributes:
+    status: automated
+  source_reference:
+    provenance: manual
+    locations:
+      - file: src/components/__tests__/ProgressBar.test.tsx
+        symbol: ProgressBar > every colour and the height, label and class names carry over to the indeterminate bar
+  metadata:
+    created_at: 2026-12-21T16:25:59.756Z
+    updated_at: 2026-12-21T16:25:59.756Z
+    version: 1
+testing.testcasesketch.progress-bar-percent-is-required-unless-indeterminate-and-not-allowed-with-it:
+  id: 13374e9e-a8c1-4f82-86c0-c3b536a5b335
+  path: testing.testcasesketch.progress-bar-percent-is-required-unless-indeterminate-and-not-allowed-with-it
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: ProgressBar > percent is required unless indeterminate, and not allowed with it
+  attributes:
+    status: automated
+  source_reference:
+    provenance: manual
+    locations:
+      - file: src/components/__tests__/ProgressBar.test.tsx
+        symbol: ProgressBar > percent is required unless indeterminate, and not allowed with it
+  metadata:
+    created_at: 2026-12-21T16:25:59.756Z
+    updated_at: 2026-12-21T16:25:59.756Z
+    version: 1
+testing.testcasesketch.progress-bar-the-stylesheet-slides-the-fill-and-holds-it-still-under-prefers-reduced-motion:
+  id: b5b7d1c6-84bb-43fb-94e6-d575da8961f3
+  path: testing.testcasesketch.progress-bar-the-stylesheet-slides-the-fill-and-holds-it-still-under-prefers-reduced-motion
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: ProgressBar > the stylesheet slides the fill and holds it still under prefers-reduced-motion
+  attributes:
+    status: automated
+  source_reference:
+    provenance: manual
+    locations:
+      - file: src/components/__tests__/ProgressBar.test.tsx
+        symbol: ProgressBar > the stylesheet slides the fill and holds it still under prefers-reduced-motion
+  metadata:
+    created_at: 2026-12-21T16:25:59.756Z
+    updated_at: 2026-12-21T16:25:59.756Z
+    version: 1
 testing.testcasesketch.prune-samples-keeps-the-sample-before-the-window-so-release-velocity-is-unchanged:
   id: 89e909a7-e585-4ad0-982a-6f546cc8fa3f
   path: testing.testcasesketch.prune-samples-keeps-the-sample-before-the-window-so-release-velocity-is-unchanged
@@ -33959,6 +34445,186 @@ testing.testcasesketch.theme-override-ships-after-the-tokens:
   metadata:
     created_at: 2026-11-24T21:49:32.045Z
     updated_at: 2026-11-24T21:49:32.045Z
+    version: 1
+testing.testcasesketch.toast-action-draws-no-action-button-without-one:
+  id: 3287f871-5b90-4158-88ce-cf8c632d5837
+  path: testing.testcasesketch.toast-action-draws-no-action-button-without-one
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: Toast action > draws no action button without one
+  attributes:
+    status: automated
+  source_reference:
+    provenance: manual
+    locations:
+      - file: src/components/__tests__/Toast.test.tsx
+        symbol: Toast action > draws no action button without one
+  metadata:
+    created_at: 2026-12-21T16:25:59.756Z
+    updated_at: 2026-12-21T16:25:59.756Z
+    version: 1
+testing.testcasesketch.toast-action-draws-one-text-button-under-the-message-and-calls-its-on-click-without-closing:
+  id: 22d007fb-7f22-4ba2-9824-a409acaa3c0b
+  path: testing.testcasesketch.toast-action-draws-one-text-button-under-the-message-and-calls-its-on-click-without-closing
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: Toast action > draws one text button under the message and calls its onClick without closing
+  attributes:
+    status: automated
+  source_reference:
+    provenance: manual
+    locations:
+      - file: src/components/__tests__/Toast.test.tsx
+        symbol: Toast action > draws one text button under the message and calls its onClick without closing
+  metadata:
+    created_at: 2026-12-21T16:25:59.756Z
+    updated_at: 2026-12-21T16:25:59.756Z
+    version: 1
+testing.testcasesketch.toast-auto-dismiss-a-new-on-close-each-render-does-not-restart-the-timer:
+  id: 5556b46c-d1f7-4c75-945e-f9970b690c58
+  path: testing.testcasesketch.toast-auto-dismiss-a-new-on-close-each-render-does-not-restart-the-timer
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: Toast auto-dismiss > a new onClose each render does not restart the timer
+  attributes:
+    status: automated
+  source_reference:
+    provenance: manual
+    locations:
+      - file: src/components/__tests__/Toast.test.tsx
+        symbol: Toast auto-dismiss > a new onClose each render does not restart the timer
+  metadata:
+    created_at: 2026-12-21T16:25:59.756Z
+    updated_at: 2026-12-21T16:25:59.756Z
+    version: 1
+testing.testcasesketch.toast-auto-dismiss-closes-after-the-duration-and-never-with-duration-0:
+  id: d46fcd12-0f20-4928-9f61-1bee683290d8
+  path: testing.testcasesketch.toast-auto-dismiss-closes-after-the-duration-and-never-with-duration-0
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: Toast auto-dismiss > closes after the duration, and never with duration 0
+  attributes:
+    status: automated
+  source_reference:
+    provenance: manual
+    locations:
+      - file: src/components/__tests__/Toast.test.tsx
+        symbol: Toast auto-dismiss > closes after the duration, and never with duration 0
+  metadata:
+    created_at: 2026-12-21T16:25:59.756Z
+    updated_at: 2026-12-21T16:25:59.756Z
+    version: 1
+testing.testcasesketch.toast-auto-dismiss-opening-again-starts-a-full-duration-even-after-a-pause:
+  id: d73414ac-47b6-4f03-8688-0f8221bebbe0
+  path: testing.testcasesketch.toast-auto-dismiss-opening-again-starts-a-full-duration-even-after-a-pause
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: Toast auto-dismiss > opening again starts a full duration, even after a pause
+  attributes:
+    status: automated
+  source_reference:
+    provenance: manual
+    locations:
+      - file: src/components/__tests__/Toast.test.tsx
+        symbol: Toast auto-dismiss > opening again starts a full duration, even after a pause
+  metadata:
+    created_at: 2026-12-21T16:25:59.756Z
+    updated_at: 2026-12-21T16:25:59.756Z
+    version: 1
+testing.testcasesketch.toast-auto-dismiss-pause-on-interaction-false-keeps-the-timer-running:
+  id: 14e449aa-2ce7-4564-9899-81228ec30e6a
+  path: testing.testcasesketch.toast-auto-dismiss-pause-on-interaction-false-keeps-the-timer-running
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: Toast auto-dismiss > pauseOnInteraction={false} keeps the timer running
+  attributes:
+    status: automated
+  source_reference:
+    provenance: manual
+    locations:
+      - file: src/components/__tests__/Toast.test.tsx
+        symbol: Toast auto-dismiss > pauseOnInteraction={false} keeps the timer running
+  metadata:
+    created_at: 2026-12-21T16:25:59.756Z
+    updated_at: 2026-12-21T16:25:59.756Z
+    version: 1
+testing.testcasesketch.toast-auto-dismiss-pauses-while-focus-is-inside-and-resumes-when-it-leaves-the-toast:
+  id: 25726461-9e2d-43ba-9d4c-3dc3c31cac25
+  path: testing.testcasesketch.toast-auto-dismiss-pauses-while-focus-is-inside-and-resumes-when-it-leaves-the-toast
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: Toast auto-dismiss > pauses while focus is inside, and resumes when it leaves the toast
+  attributes:
+    status: automated
+  source_reference:
+    provenance: manual
+    locations:
+      - file: src/components/__tests__/Toast.test.tsx
+        symbol: Toast auto-dismiss > pauses while focus is inside, and resumes when it leaves the toast
+  metadata:
+    created_at: 2026-12-21T16:25:59.756Z
+    updated_at: 2026-12-21T16:25:59.756Z
+    version: 1
+testing.testcasesketch.toast-auto-dismiss-pauses-while-hovered-and-resumes-with-the-time-that-was-left:
+  id: 5f49f5e8-edad-48b3-9647-0ee8e9773f69
+  path: testing.testcasesketch.toast-auto-dismiss-pauses-while-hovered-and-resumes-with-the-time-that-was-left
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: Toast auto-dismiss > pauses while hovered and resumes with the time that was left
+  attributes:
+    status: automated
+  source_reference:
+    provenance: manual
+    locations:
+      - file: src/components/__tests__/Toast.test.tsx
+        symbol: Toast auto-dismiss > pauses while hovered and resumes with the time that was left
+  metadata:
+    created_at: 2026-12-21T16:25:59.756Z
+    updated_at: 2026-12-21T16:25:59.756Z
+    version: 1
+testing.testcasesketch.toast-auto-dismiss-stays-paused-while-either-the-pointer-or-focus-is-in-it:
+  id: 5a0f42d1-71fb-4a94-9054-c71d22cae5f4
+  path: testing.testcasesketch.toast-auto-dismiss-stays-paused-while-either-the-pointer-or-focus-is-in-it
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: Toast auto-dismiss > stays paused while either the pointer or focus is in it
+  attributes:
+    status: automated
+  source_reference:
+    provenance: manual
+    locations:
+      - file: src/components/__tests__/Toast.test.tsx
+        symbol: Toast auto-dismiss > stays paused while either the pointer or focus is in it
+  metadata:
+    created_at: 2026-12-21T16:25:59.756Z
+    updated_at: 2026-12-21T16:25:59.756Z
+    version: 1
+testing.testcasesketch.toast-auto-dismiss-still-calls-the-handlers-the-caller-passed:
+  id: 739687b0-5c5e-4840-ae7d-fc531889b6db
+  path: testing.testcasesketch.toast-auto-dismiss-still-calls-the-handlers-the-caller-passed
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: Toast auto-dismiss > still calls the handlers the caller passed
+  attributes:
+    status: automated
+  source_reference:
+    provenance: manual
+    locations:
+      - file: src/components/__tests__/Toast.test.tsx
+        symbol: Toast auto-dismiss > still calls the handlers the caller passed
+  metadata:
+    created_at: 2026-12-21T16:25:59.756Z
+    updated_at: 2026-12-21T16:25:59.756Z
     version: 1
 testing.testcasesketch.tween-math-ease-in-out-cubic-is-symmetric-and-pinned-at-the-ends:
   id: 86ba913b-36b7-4216-893d-e061515b3b56
