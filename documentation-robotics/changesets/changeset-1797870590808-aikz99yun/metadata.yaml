@@ -1,0 +1,14 @@
+id: changeset-1797870590808-aikz99yun
+name: extract-10a2252..8a3f16d
+description: "As-built record for #610: ShellLayout's canvas as a flex column, ShellPage mode fill, dvh/clip/scrollbar-gutter, and the specs that cover them. Verifies plan shell-scroll-first-610."
+created: 2026-12-21T16:29:50.832Z
+modified: 2026-12-21T16:33:36.254Z
+status: recorded
+baseSnapshot: v2:sha256:f5f6951624dff9b67938e925625ea05afb5e5779a51dc76ae32493592405d3cf
+origin:
+  kind: extract
+purpose: verification
+verifies: changeset-1797869462525-nlu4e8n1h
+scope:
+  since: origin/main
+  codeCommit: 8a3f16def561a376dcc1d984be638182f4993fa7

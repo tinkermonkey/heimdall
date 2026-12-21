@@ -34994,6 +34994,168 @@ testing.testcasesketch.shell-layout-chrome-the-app-mark-leads-the-topbar-named-f
     created_at: 2026-12-21T15:28:39.202Z
     updated_at: 2026-12-21T15:28:39.202Z
     version: 1
+testing.testcasesketch.shell-layout-document-flow-a-fill-page-is-exactly-the-window-edge-to-edge-and-its-regions-scroll-on-498f5927:
+  id: a7eeced1-e684-4477-a53e-ef68b37a5bf8
+  path: testing.testcasesketch.shell-layout-document-flow-a-fill-page-is-exactly-the-window-edge-to-edge-and-its-regions-scroll-on-498f5927
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: ShellLayout document flow > a fill page is exactly the window, edge to edge, and its regions scroll on their own
+  attributes:
+    status: automated
+  source_reference:
+    provenance: manual
+    locations:
+      - file: tests/shell-scroll.spec.ts
+        symbol: ShellLayout document flow > a fill page is exactly the window, edge to edge, and its regions scroll on their own (${size.name})
+  metadata:
+    created_at: 2026-12-21T16:11:16.822Z
+    updated_at: 2026-12-21T18:14:37.010Z
+    version: 1
+testing.testcasesketch.shell-layout-document-flow-a-long-page-scrolled-sticky-chrome-and-table-header:
+  id: 33b80727-f49e-4a4c-b8a5-648d846b9841
+  path: testing.testcasesketch.shell-layout-document-flow-a-long-page-scrolled-sticky-chrome-and-table-header
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: "ShellLayout document flow > a long page scrolled: sticky chrome and table header"
+  attributes:
+    status: automated
+  source_reference:
+    provenance: manual
+    locations:
+      - file: tests/shell-scroll.spec.ts
+        symbol: "ShellLayout document flow > a long page scrolled: sticky chrome and table header"
+  metadata:
+    created_at: 2026-12-21T18:14:47.806Z
+    updated_at: 2026-12-21T18:14:47.806Z
+    version: 1
+testing.testcasesketch.shell-layout-document-flow-a-long-page-scrolls-the-window-not-the-canvas-and-the-chrome-stays-in-43998259:
+  id: c3422abb-2caf-4e29-93de-81ead05d2e0b
+  path: testing.testcasesketch.shell-layout-document-flow-a-long-page-scrolls-the-window-not-the-canvas-and-the-chrome-stays-in-43998259
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: ShellLayout document flow > a long page scrolls the window, not the canvas, and the chrome stays in view
+  attributes:
+    status: automated
+  source_reference:
+    provenance: manual
+    locations:
+      - file: tests/shell-scroll.spec.ts
+        symbol: ShellLayout document flow > a long page scrolls the window, not the canvas, and the chrome stays in view (${size.name})
+  metadata:
+    created_at: 2026-12-21T16:11:16.821Z
+    updated_at: 2026-12-21T18:14:36.336Z
+    version: 1
+testing.testcasesketch.shell-layout-document-flow-a-short-page-fills-the-window-to-the-statusbar-without-scrolling-it:
+  id: c7784abf-039f-41a9-ab4c-b362f9296539
+  path: testing.testcasesketch.shell-layout-document-flow-a-short-page-fills-the-window-to-the-statusbar-without-scrolling-it
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: ShellLayout document flow > a short page fills the window to the statusbar without scrolling it
+  attributes:
+    status: automated
+  source_reference:
+    provenance: manual
+    locations:
+      - file: tests/shell-scroll.spec.ts
+        symbol: ShellLayout document flow > a short page fills the window to the statusbar without scrolling it (${size.name})
+  metadata:
+    created_at: 2026-12-21T16:11:16.821Z
+    updated_at: 2026-12-21T18:14:35.642Z
+    version: 1
+testing.testcasesketch.shell-layout-document-flow-on-a-phone-the-sidebar-is-the-drawer-and-the-mobile-header-sticks:
+  id: f617988e-ebad-44ed-be63-ffd9a85a013a
+  path: testing.testcasesketch.shell-layout-document-flow-on-a-phone-the-sidebar-is-the-drawer-and-the-mobile-header-sticks
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: ShellLayout document flow > on a phone the sidebar is the drawer and the mobile header sticks
+  attributes:
+    status: automated
+  source_reference:
+    provenance: manual
+    locations:
+      - file: tests/shell-scroll.spec.ts
+        symbol: ShellLayout document flow > on a phone the sidebar is the drawer and the mobile header sticks
+  metadata:
+    created_at: 2026-12-21T18:14:47.806Z
+    updated_at: 2026-12-21T18:14:47.806Z
+    version: 1
+testing.testcasesketch.shell-layout-document-flow-scroll-into-view-and-anchors-land-between-the-topbar-and-the-statusbar:
+  id: f922d9f2-9d52-4c96-ab7c-d72903e9c765
+  path: testing.testcasesketch.shell-layout-document-flow-scroll-into-view-and-anchors-land-between-the-topbar-and-the-statusbar
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: ShellLayout document flow > scrollIntoView and anchors land between the topbar and the statusbar
+  attributes:
+    status: automated
+  source_reference:
+    provenance: manual
+    locations:
+      - file: tests/shell-scroll.spec.ts
+        symbol: ShellLayout document flow > scrollIntoView and anchors land between the topbar and the statusbar (${size.name})
+  metadata:
+    created_at: 2026-12-21T18:14:47.806Z
+    updated_at: 2026-12-21T18:14:47.806Z
+    version: 1
+testing.testcasesketch.shell-layout-document-flow-shell-sticky-top-is-the-chrome-above-the-page-and-a-sticky-table-header-0b1ef0a4:
+  id: 5b72afa8-1a47-4771-86f9-c8f41668164e
+  path: testing.testcasesketch.shell-layout-document-flow-shell-sticky-top-is-the-chrome-above-the-page-and-a-sticky-table-header-0b1ef0a4
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: ShellLayout document flow > --shell-sticky-top is the chrome above the page, and a sticky table header sits under it
+  attributes:
+    status: automated
+  source_reference:
+    provenance: manual
+    locations:
+      - file: tests/shell-scroll.spec.ts
+        symbol: ShellLayout document flow > --shell-sticky-top is the chrome above the page, and a sticky table header sits under it (${size.name})
+  metadata:
+    created_at: 2026-12-21T16:11:16.821Z
+    updated_at: 2026-12-21T18:14:36.932Z
+    version: 1
+testing.testcasesketch.shell-layout-document-flow-the-sidebar-column-is-full-height-beside-a-short-page:
+  id: 0ce05098-a281-43b1-9fe2-0b0bfb5cc96c
+  path: testing.testcasesketch.shell-layout-document-flow-the-sidebar-column-is-full-height-beside-a-short-page
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: ShellLayout document flow > the sidebar column is full height beside a short page
+  attributes:
+    status: automated
+  source_reference:
+    provenance: manual
+    locations:
+      - file: tests/shell-scroll.spec.ts
+        symbol: ShellLayout document flow > the sidebar column is full height beside a short page
+  metadata:
+    created_at: 2026-12-21T18:14:47.806Z
+    updated_at: 2026-12-21T18:14:47.806Z
+    version: 1
+testing.testcasesketch.shell-layout-document-flow-the-sidebar-stays-beside-a-long-page-expanded-and-collapsed-desktop:
+  id: 1e680c45-01b3-42b0-ae96-6166f7038da0
+  path: testing.testcasesketch.shell-layout-document-flow-the-sidebar-stays-beside-a-long-page-expanded-and-collapsed-desktop
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: ShellLayout document flow > the sidebar stays beside a long page, expanded and collapsed (desktop)
+  attributes:
+    status: automated
+  source_reference:
+    provenance: manual
+    locations:
+      - file: tests/shell-scroll.spec.ts
+        symbol: ShellLayout document flow > the sidebar stays beside a long page, expanded and collapsed (desktop)
+  metadata:
+    created_at: 2026-12-21T18:14:47.806Z
+    updated_at: 2026-12-21T18:14:47.806Z
+    version: 1
 testing.testcasesketch.shell-layout-slots-a-hidden-sidebar-needs-no-sections-and-draws-no-app-title-rail:
   id: e416dc5a-fdfd-4ebc-86db-110284731bfc
   path: testing.testcasesketch.shell-layout-slots-a-hidden-sidebar-needs-no-sections-and-draws-no-app-title-rail
@@ -35011,6 +35173,42 @@ testing.testcasesketch.shell-layout-slots-a-hidden-sidebar-needs-no-sections-and
   metadata:
     created_at: 2026-12-21T15:20:00.000Z
     updated_at: 2026-12-21T15:20:00.000Z
+    version: 1
+testing.testcasesketch.shell-page-mode-picks-the-class-and-scroll-is-the-default:
+  id: 59feb947-8f06-475e-9536-60f44fe941ee
+  path: testing.testcasesketch.shell-page-mode-picks-the-class-and-scroll-is-the-default
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: ShellPage > mode picks the class, and scroll is the default
+  attributes:
+    status: automated
+  source_reference:
+    provenance: manual
+    locations:
+      - file: src/components/__tests__/ShellPage.test.tsx
+        symbol: ShellPage > mode picks the class, and scroll is the default
+  metadata:
+    created_at: 2026-12-21T16:11:16.821Z
+    updated_at: 2026-12-21T16:11:16.821Z
+    version: 1
+testing.testcasesketch.shell-page-renders-as-a-direct-child-of-the-canvas:
+  id: a2cc7e09-a278-4be9-b8f4-41f1166695f9
+  path: testing.testcasesketch.shell-page-renders-as-a-direct-child-of-the-canvas
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: ShellPage > renders as a direct child of the canvas
+  attributes:
+    status: automated
+  source_reference:
+    provenance: manual
+    locations:
+      - file: src/components/__tests__/ShellPage.test.tsx
+        symbol: ShellPage > renders as a direct child of the canvas
+  metadata:
+    created_at: 2026-12-21T16:29:22.120Z
+    updated_at: 2026-12-21T16:29:22.120Z
     version: 1
 testing.testcasesketch.small-page-maps-refine-their-views-beside-or-below-their-page:
   id: 4b54595c-dcfc-4b42-991a-ac3491be3004

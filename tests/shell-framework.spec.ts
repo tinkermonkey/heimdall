@@ -1,5 +1,5 @@
 import { test, expect } from '@playwright/test'
-import { freezeAnimations, loadSelfHostedFonts, assertFontsLoaded, applyDarkCanvasMode } from './utils/test-helpers'
+import { freezeAnimations, loadSelfHostedFonts, assertFontsLoaded, applyDarkCanvasMode, settleShellHeight } from './utils/test-helpers'
 
 test.describe('integration: Shell Framework Components', () => {
   test.describe('Topbar and TabBar Components - Visual Regression', () => {
@@ -110,6 +110,7 @@ test.describe('integration: Shell Framework Components', () => {
     test('Statusbar component visual snapshot', async ({ page }) => {
       // Statusbar is part of ShellLayout at the bottom of the shell
       const statusbar = page.locator('.statusbar').first()
+      await settleShellHeight(page)
       await expect(statusbar).toHaveScreenshot('statusbar-light.png')
     })
 
@@ -128,6 +129,7 @@ test.describe('integration: Shell Framework Components', () => {
 
     test('Statusbar structured items snapshot', async ({ page }) => {
       const statusbar = page.locator('.statusbar').first()
+      await settleShellHeight(page)
       await expect(statusbar).toHaveScreenshot('statusbar-structured-items.png')
     })
 
@@ -161,6 +163,7 @@ test.describe('integration: Shell Framework Components', () => {
 
       test('Statusbar dark snapshot', async ({ page }) => {
         const statusbar = page.locator('.statusbar').first()
+        await settleShellHeight(page)
         await expect(statusbar).toHaveScreenshot('statusbar-dark.png')
       })
 

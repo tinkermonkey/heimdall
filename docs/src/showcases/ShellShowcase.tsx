@@ -1,4 +1,5 @@
-import { AppTitle, Titlebar, Statusbar, ShellLayout, Icon, type StatusbarItem } from '@tinkermonkey/heimdall-ui'
+import type React from 'react'
+import { AppTitle, Titlebar, Statusbar, ShellLayout, ShellPage, SplitPane, Icon, type StatusbarItem } from '@tinkermonkey/heimdall-ui'
 import { PageHeader, ShowcaseSection, PropsTable, PropRow } from '../components/ShowcaseSection'
 
 const border = 'rgb(var(--canvas-border, 229 231 235))'
@@ -190,13 +191,20 @@ export function StatusbarShowcase() {
   )
 }
 
+// These demos sit in a 320px frame, so each shell's height is set (`--shell-height`) to the frame's inner
+// height instead of the window's. A real app leaves it alone: the shell is the window tall.
+const demoShell = { '--shell-height': '318px' } as React.CSSProperties
+const frame = (overflow: 'auto' | 'hidden') =>
+  ({ border: `1px solid ${border}`, borderRadius: 8, overflow, height: 320, boxSizing: 'border-box' }) as React.CSSProperties
+
 export function ShellLayoutShowcase() {
   return (
     <div>
-      <PageHeader name="ShellLayout" description="Full application shell. Composes AppTitle, Sidebar, Topbar, Statusbar and a canvas content area." />
+      <PageHeader name="ShellLayout" description="Full application shell. Composes AppTitle, Sidebar, Topbar, Statusbar and a canvas content area. It is an ordinary page: at least the window tall, as tall as its content, and the window scrolls while the chrome stays in view." />
       <ShowcaseSection label="Structure" description="ShellLayout renders the full-screen shell you're looking at right now. Each slot accepts the corresponding component's props.">
-        <div style={{ border: `1px solid ${border}`, borderRadius: 8, overflow: 'hidden', height: 320 }}>
+        <div style={frame('auto')}>
           <ShellLayout
+            style={demoShell}
             appTitle={{ title: 'Heimdall', version: 'v0.1.0' }}
             sidebar={{
               sections: [
@@ -226,6 +234,42 @@ export function ShellLayoutShowcase() {
           <PropRow name="topbar" type="TopbarProps & { hide? }" description="Topbar slot. Pass hide: true to omit it." />
           <PropRow name="statusbar" type="StatusbarProps & { hide? }" description="Statusbar slot. Pass hide: true to omit it." />
           <PropRow name="children" type="ReactNode" description="Canvas content rendered inside the main content area" />
+        </PropsTable>
+      </ShowcaseSection>
+      <ShowcaseSection label="Document flow" description="The canvas sets no height: it is a padded block that grows with its page, and the window scrolls (the frame below stands in for the window). The topbar, sidebar and statusbar are position: sticky, so they stay in view; the browser's own scroll restoration, find in page and keyboard scrolling work. --shell-sticky-top is the height of the chrome above the page: use it as the top of your own sticky elements.">
+        <div style={frame('auto')}>
+          <ShellLayout style={demoShell} sidebar={false} appTitle={{ title: 'Heimdall' }} topbar={{ breadcrumbs: [{ label: 'Results' }] }} statusbar={{ right: <span>sticky</span> }}>
+            <div style={{ fontWeight: 600, height: 32 }}>Page header</div>
+            {Array.from({ length: 30 }, (_, i) => (
+              <div key={i} style={{ padding: '8px 12px', fontFamily: 'var(--font-mono)', fontSize: 12, borderBottom: `1px solid ${border}` }}>result_{String(i + 1).padStart(2, '0')}</div>
+            ))}
+          </ShellLayout>
+        </div>
+      </ShowcaseSection>
+      <ShowcaseSection label="ShellPage fill" description='A page that needs a region the height of the window (a board, a map, a chat, a split view) wraps itself in <ShellPage mode="fill">: the shell is exactly the window tall, the canvas drops its padding, and the page&#39;s own regions scroll. Anything with height: 100% (SplitPane, GraphCanvas, BranchMap, PaneRail, KanbanBoard) needs it. The page declares it, so a route can switch it; no app styles .shell-layout__* classes.'>
+        <div style={frame('hidden')}>
+          <ShellLayout style={demoShell} sidebar={false} appTitle={{ title: 'Heimdall' }} topbar={{ breadcrumbs: [{ label: 'Board' }] }}>
+            <ShellPage mode="fill">
+              <div style={{ padding: '0 16px', height: 36, flexShrink: 0, display: 'flex', alignItems: 'center', fontWeight: 600, borderBottom: `1px solid ${border}` }}>Page header</div>
+              <div style={{ flex: 1, minHeight: 0 }}>
+                <SplitPane
+                  first={<div style={{ height: '100%', overflow: 'auto', padding: 12 }}>{Array.from({ length: 30 }, (_, i) => <div key={i} style={{ fontFamily: 'var(--font-mono)', fontSize: 12, padding: '4px 0' }}>result_{String(i + 1).padStart(2, '0')}</div>)}</div>}
+                  second={<div style={{ height: '100%', overflow: 'auto', padding: 12 }}>Detail pane</div>}
+                  initialSplitPercent={60}
+                  minSize={80}
+                />
+              </div>
+            </ShellPage>
+          </ShellLayout>
+        </div>
+      </ShowcaseSection>
+      <ShowcaseSection label="Migrating to document flow" description="Before, the canvas was a fixed-height scroller. Move a page that used it as a fixed-height region (anything absolutely positioned against the canvas, or with height: 100%) into ShellPage mode=&quot;fill&quot;. Put a sticky element's offset at var(--shell-sticky-top) instead of 0. Remove html/body/#root height: 100% and body overflow: hidden, and any fixed-height wrapper around the shell. A Panel or Table clips its content with overflow: hidden, so a sticky header inside one needs overflow: clip on it.">
+        <div />
+      </ShowcaseSection>
+      <ShowcaseSection label="ShellPage props">
+        <PropsTable>
+          <PropRow name="mode" type="'scroll' | 'fill'" description="scroll (default): an ordinary block in the padded canvas; the window scrolls. fill: the shell is exactly the window tall and the page fills the canvas edge to edge, its own regions scrolling. Must be a direct child of ShellLayout." />
+          <PropRow name="...divProps" type="HTMLAttributes<HTMLDivElement>" description="Remaining props are spread onto the div (ref forwarded)." />
         </PropsTable>
       </ShowcaseSection>
     </div>
