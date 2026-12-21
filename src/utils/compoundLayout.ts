@@ -137,8 +137,7 @@ export function compoundLayout(
   const { nodes, edges } = clean
   const opt = { ...DEFAULTS, ...options }
   const collapsed = options.collapsed ?? new Set<string>()
-  const byId = new Map<string, CompoundNode>()
-  for (const n of nodes) if (!byId.has(n.id)) byId.set(n.id, n)
+  const byId = new Map(nodes.map((n) => [n.id, n] as const))
 
   const parentOf = resolveCompoundParents(nodes)
   const kids = new Map<string | undefined, string[]>()
@@ -162,7 +161,7 @@ export function compoundLayout(
   }
 
   // Edges lifted to the layout's own ids (a node inside a collapsed group is its group).
-  const lifted = edges.map((e) => (byId.has(e.source) && byId.has(e.target) ? [rep(e.source), rep(e.target)] as const : null))
+  const lifted = edges.map((e) => [rep(e.source), rep(e.target)] as const)
 
   // ── Placement ────────────────────────────────────────────────────────────────
   const placed = new Map<string, Placed>()
@@ -198,7 +197,6 @@ export function compoundLayout(
     const seen = new Set<string>()
     const arcs: Array<[number, number]> = []
     for (const e of lifted) {
-      if (!e) continue
       const a = holderOf(e[0])
       const b = holderOf(e[1])
       if (a === undefined || b === undefined || a === b) continue
@@ -286,9 +284,7 @@ export function compoundLayout(
 
   // ── Routing ──────────────────────────────────────────────────────────────────
   const boxOf = (id: string): Box | undefined => leafBoxes.get(id) ?? groupBoxes.get(id)
-  const routes: Point[][] = lifted.map((e) => {
-    if (!e) return []
-    const [a, b] = e
+  const routes: Point[][] = lifted.map(([a, b]) => {
     if (a === b || !boxOf(a) || !boxOf(b)) return []
     if (ancestors(a).includes(b) || ancestors(b).includes(a)) return []
     return routeEdge(a, b, leafBoxes, groupBoxes, ancestors, opt.headerHeight)

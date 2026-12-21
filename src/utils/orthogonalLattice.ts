@@ -1,6 +1,6 @@
 import type { LayoutNode } from './graphLayout'
 import type { Point } from './graph'
-import { portLineStep, type PortPlan } from './orthogonalPorts'
+import { portLineStep, portOffsets, type PortPlan } from './orthogonalPorts'
 
 /**
  * Orthogonal layout's lattice router (#630, moved out of orthogonalLayout.ts with identical output): an A* over a lattice
@@ -49,11 +49,6 @@ export function routeAll(
   const minCol = Math.min(...Array.from(col)), maxCol = Math.max(...Array.from(col))
   const minRow = Math.min(...Array.from(row)), maxRow = Math.max(...Array.from(row))
   const laneOffsets = Array.from({ length: o.lanes }, (_, k) => (k - (o.lanes - 1) / 2) * o.laneSpacing)
-  const portOffsets = (half: number, step: number, max: number): number[] => {
-    const out = [0]
-    for (let k = 1; k <= max; k++) { if (k * step <= half - 3) { out.push(-k * step); out.push(k * step) } }
-    return out.sort((a, b) => a - b)
-  }
   const maxHW = Math.max(...boxes.map(b => b.hw)), maxHH = Math.max(...boxes.map(b => b.hh))
   const portX = portOffsets(maxHW, o.laneSpacing, 3)
   const portY = portOffsets(maxHH, portLineStep(o.laneSpacing), 3)

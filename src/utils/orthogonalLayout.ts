@@ -5,7 +5,7 @@ import { routeChannels, type ChannelRouting } from './orthogonalChannelRouter'
 import { BEND_BAR, drawingBends, fallbackRoute, mergeCollinear, routeAll, type Box, type DrawingBends, type RouterOptions } from './orthogonalLattice'
 import { placeComponents, type Placement } from './orthogonalPlacement'
 import { busLeads } from './orthogonalBus'
-import { planAndRoute, planPorts, type PortPlan } from './orthogonalPorts'
+import { planAndRoute, planPorts, portOffsets, type PortPlan } from './orthogonalPorts'
 import { drawingStats, crossingBar, MAX_BENDS_BAR } from './orthogonalRefine'
 import { AnchorSnap, channelRoomOf, gridAxis, packedChannels, placeSketch, tableAxis, uniformAxis, uniformPitch, type AnchorGridKind, type Axis } from './orthogonalSnap'
 import { cleanLayoutGraph, perInputEdge } from './layoutInput'
@@ -102,7 +102,10 @@ export interface OrthogonalLayoutOptions {
    * band, under the same columns. Default 0 (no wrap, one line however long the fan).
    */
   viewWrap?: number
-  /** Let a parent's structural edges to the row below share one trunk (reported in `groups`). Default false. */
+  /**
+   * Let a parent's structural edges to the row below share one trunk (reported in `groups`). Default false.
+   * @deprecated GraphCanvas never sets it and nothing in the library draws with it; removed at the next major release.
+   */
   busTreeEdges?: boolean
   /** 'auto' (sketch when the positions qualify, else cold), 'cold' (ignore positions except pins), 'sketch' (force). */
   scope?: 'auto' | 'cold' | 'sketch'
@@ -143,6 +146,7 @@ export interface OrthogonalLayoutStats {
   cols: number
   /** Edges no router could fit in its capacity: a direct L (lattice), or a route over capacity around the nodes (channel, #563); 0 is the goal. */
   fallbackRoutes: number
+  /** Input edges dropped (a self-loop, or an edge with an unknown end); each has an empty route (#570). Counted where the input is cleaned, by `OrthogonalLayout.layout`. */
   droppedEdges: number
   sketch: boolean
   pinnedNodes: number
@@ -301,12 +305,11 @@ function runOrthogonalLayout(
   const index = new Map<string, number>()
   sorted.forEach((nd, i) => index.set(nd.id, i))
   const adj: number[][] = sorted.map(() => [])
-  const edgeEnds: Array<[number, number] | null> = []
+  // The edges are clean (layout() runs layoutInput.ts first): each joins two known, distinct nodes.
+  const edgeEnds: Array<[number, number]> = []
   const seenPair = new Set<string>()
-  let dropped = 0
   edges.forEach(e => {
-    const a = index.get(e.source), b = index.get(e.target)
-    if (a === undefined || b === undefined || a === b) { edgeEnds.push(null); dropped++; return }
+    const a = index.get(e.source)!, b = index.get(e.target)!
     edgeEnds.push([a, b])
     const key = a < b ? `${a}|${b}` : `${b}|${a}`
     if (seenPair.has(key)) return
@@ -362,7 +365,6 @@ function runOrthogonalLayout(
     const isRoot = (i: number) => pageOf(i) && tree[i] === i
     const seen = new Set<string>()
     for (const ends of edgeEnds) {
-      if (!ends) continue
       for (const [r, u] of [ends, [ends[1], ends[0]]] as Array<[number, number]>) {
         if (!isRoot(r) || tree[u] === r || seen.has(`${r}|${u}`)) continue
         seen.add(`${r}|${u}`); rootLinks.push([r, u])
@@ -386,11 +388,11 @@ function runOrthogonalLayout(
     if (e.navigationRoute) return 3
     if (!e.structural) return 2
     const ends = edgeEnds[i]
-    return ends && pageOf(ends[0]) && !pageOf(ends[1]) ? 1 : 0
+    return pageOf(ends[0]) && !pageOf(ends[1]) ? 1 : 0
   })
   const bendPenalty = options.bendPenalty ?? Math.max(cw, ch)
   const crossingPenalty = options.crossingPenalty ?? 3 * Math.max(cw, ch)
-  const routable = edgeEnds.filter(Boolean).length
+  const routable = edgeEnds.length
   // Every lattice drawing routes from one port plan (#587, orthogonalPorts.ts): each end's side and port,
   // decided before routing from cells, boxes and classes, with the buses it declares.
   const portPlan = (c: Int32Array, r: Int32Array, center: Point[], g: Array<number | undefined>, busEnds?: ReadonlySet<number>): PortPlan => planPorts({
@@ -431,7 +433,7 @@ function runOrthogonalLayout(
   const coldNow = (): Cold | null => cold
   // Input edges per node pair (parallel and bidirectional edges), for the refinement's weights.
   const pairCount = new Map<string, number>()
-  for (const e of edgeEnds) if (e) { const k = e[0] < e[1] ? `${e[0]}|${e[1]}` : `${e[1]}|${e[0]}`; pairCount.set(k, (pairCount.get(k) ?? 0) + 1) }
+  for (const e of edgeEnds) { const k = e[0] < e[1] ? `${e[0]}|${e[1]}` : `${e[1]}|${e[0]}`; pairCount.set(k, (pairCount.get(k) ?? 0) + 1) }
   // Refinement is for graphs the lattice router takes (it is how the candidates are compared).
   const refine = options.refine !== false && !options.busTreeEdges && routable <= EXACT_ROUTE_MAX_EDGES
   let components = 0, isolates = 0, sketch = false
@@ -448,7 +450,7 @@ function runOrthogonalLayout(
     // planned before routing, layered drawings pass the bars more often while a refined placement still
     // draws them with far fewer bends; Austin, 2026-12-14: "always try refinement for now", provisional). A
     // candidate with a fallback is out; of the rest the one breaking fewest bars wins, then the
-    // lowest drawingScore, provided it is no worse than the layered drawing on max bends and
+    // lowest score (drawingStats), provided it is no worse than the layered drawing on max bends and
     // crossings; the layered placement on a tie.
     // The layered drawing is routed in full (fallbacks included): when it is kept, the routing
     // below reuses it, so a graph the lattice cannot route pays for one lattice attempt (with its bus
@@ -492,17 +494,16 @@ function runOrthogonalLayout(
     if (!options.busTreeEdges) return out
     const byParent = new Map<number, number[]>()
     edges.forEach((e, i) => {
-      const ends = edgeEnds[i]
-      if (!ends || !e.structural) return
-      const [a, b] = ends
+      if (!e.structural) return
+      const [a, b] = edgeEnds[i]
       // With viewWrap a layer's band may be several rows tall, so the row below is the parent's
       // nearest page child's row (a wrapped view on the next line is not a child of the next layer).
       if (viewWrap > 0 ? pageOf(b) && r[b] > r[a] : r[b] === r[a] + 1) byParent.set(a, [...(byParent.get(a) ?? []), i])
     })
     if (viewWrap > 0) {
       for (const [a, members] of byParent) {
-        const top = Math.min(...members.map(i => r[edgeEnds[i]![1]]))
-        byParent.set(a, members.filter(i => r[edgeEnds[i]![1]] === top))
+        const top = Math.min(...members.map(i => r[edgeEnds[i][1]]))
+        byParent.set(a, members.filter(i => r[edgeEnds[i][1]] === top))
       }
     }
     let g = 0
@@ -516,8 +517,7 @@ function runOrthogonalLayout(
   // Route order: structural edges, then relational, then navigation routes; longest first within
   // a class (Manhattan distance at the base pitch), ties by edge index. Bus members route together.
   const routeOrder = (c: Int32Array, r: Int32Array, g: Array<number | undefined>): number[] =>
-    edgeEnds.map((e, i) => ({ i, cls: edgeClass[i], d: e ? Math.abs(c[e[0]] - c[e[1]]) * cw + Math.abs(r[e[0]] - r[e[1]]) * ch : -1 }))
-      .filter(x => x.d >= 0)
+    edgeEnds.map((e, i) => ({ i, cls: edgeClass[i], d: Math.abs(c[e[0]] - c[e[1]]) * cw + Math.abs(r[e[0]] - r[e[1]]) * ch }))
       .sort((a, b) => a.cls - b.cls || (g[a.i] ?? -1) - (g[b.i] ?? -1) || b.d - a.d || a.i - b.i)
       .map(x => x.i)
   const channelRoute = (c: Int32Array, r: Int32Array, plan: PortPlan, channelRoom?: (vertical: boolean, cell: number) => number): ChannelRouting => routeChannels({
@@ -785,9 +785,7 @@ function runOrthogonalLayout(
     })
     const points = routing.geometry(grid.x.tile.map(v => v + o2.x), grid.y.tile.map(v => v + o2.y), grid.x.scale, grid.y.scale).map(mergeCollinear)
     // An edge with no route at all (no path even over capacity) gets a direct L; counted in stats.
-    for (const ei of routing.failed) { const [s0, t0] = edgeEnds[ei]!; points[ei] = fallbackRoute(boxes[s0], boxes[t0]) }
-    // Dropped edges (self-loops, unknown endpoints) are not drawn: their route stays empty (#570).
-    edgeEnds.forEach((e, i) => { if (!e) points[i] = [] })
+    for (const ei of routing.failed) { const [s0, t0] = edgeEnds[ei]; points[ei] = fallbackRoute(boxes[s0], boxes[t0]) }
     const lines = { x: grid.x.at.map(v => v + o2.x), y: grid.y.at.map(v => v + o2.y) }
     const channel: Routed = { pitch: { w: cw, h: ch }, origin: o2, positions, points, fallbacks: unrouted(routing), portClashes: routing.portClashes, router: 'channel', lines, groups: channelGroups, hubOf: channelHubOf, stacked: channelStacked }
     const lat = lattice ?? latticeTried
@@ -860,9 +858,10 @@ function runOrthogonalLayout(
     cell: result.pitch,
     grid,
     origin: result.origin,
+    // droppedEdges: the input is clean here; layout() adds the edges its cleaning dropped.
     stats: {
       components: components + (isolates ? 1 : 0), rows, cols,
-      fallbackRoutes: routes.fallbacks, droppedEdges: dropped, stackedEnds: result.stacked,
+      fallbackRoutes: routes.fallbacks, droppedEdges: 0, stackedEnds: result.stacked,
       sketch, pinnedNodes: pinned.filter(Boolean).length, busEdges: groups.filter(g => g !== undefined).length, router: result.router,
       ...(result.router === 'lattice' ? { portExceptions: (result.exceptions ?? 0) + (result.offPlan ?? 0) } : { portClashes: result.portClashes ?? 0 }),
       ...(anchorGrid && (firstPin >= 0 || sketch) ? { anchorGrid } : {}), ...(held >= 0 ? { heldPin: sorted[held].id } : {}),
@@ -966,13 +965,6 @@ export function orthogonalLayout(
 ): OrthogonalLayoutResult {
   const { drawnGrid, ...engineOptions } = options
   return new OrthogonalLayout(engineOptions).layout(nodes, edges, drawnGrid)
-}
-
-/** Port-line offsets from a cell centre: 0, then +-step, +-2step ... up to `max` each side, 3 px inside `half`. */
-function portOffsets(half: number, step: number, max: number): number[] {
-  const out = [0]
-  for (let k = 1; k <= max && k * step <= half - 3; k++) { out.push(-k * step); out.push(k * step) }
-  return out.sort((a, b) => a - b)
 }
 
 function safeBool(fn: (id: string) => boolean, id: string): boolean {

@@ -1,7 +1,7 @@
 import { describe, it, expect } from 'vitest'
 import { busBranches, busLeads, busBandHeads, BUS_LEAD_GAP, BUS_LEAD_MIN_GAP } from '../orthogonalBus'
 import { orthogonalLayout } from '../orthogonalLayout'
-import { onBusBranch, polylineToRoutedEdge } from '../channelRouter'
+import { onBusBranch, polylineToRoutedEdge } from '../routedEdge'
 import { edgeLabelRequest } from '../graph'
 import type { LayoutEdge } from '../graphLayout'
 import type { Point } from '../graph'

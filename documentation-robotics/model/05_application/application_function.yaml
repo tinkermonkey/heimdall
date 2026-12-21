@@ -232,14 +232,14 @@ application.applicationfunction.bus-member-label-branches:
     locations:
       - file: src/utils/orthogonalBus.ts
         symbol: busBranches
-      - file: src/utils/channelRouter.ts
-        symbol: onBusBranch
       - file: src/components/GraphCanvas.tsx
         symbol: GraphCanvas
+      - file: src/utils/routedEdge.ts
+        symbol: onBusBranch
   metadata:
     created_at: 2026-12-12T14:06:54.901Z
-    updated_at: 2026-12-12T14:06:54.901Z
-    version: 1
+    updated_at: 2026-12-21T19:08:05.308Z
+    version: 2
 application.applicationfunction.bus-side-by-side-leads:
   id: 645d4f1d-fac3-4bd4-9186-5575bc365dad
   path: application.applicationfunction.bus-side-by-side-leads
@@ -1723,7 +1723,7 @@ application.applicationfunction.radial-tree-layout-algorithm:
   type: applicationfunction
   layer_id: application
   name: Radial Tree Layout Algorithm
-  description: "radialTreeLayout(): per-trunk sizing, d3.tree()-based polar placement of descendants on depth rings, trunk packing (d3 packSiblings), and a global separation pass. Builds each trunk's tree with an explicit stack, so a chain of any depth lays out."
+  description: "radialTreeLayout(): per-trunk sizing, d3.tree()-based polar placement of descendants on depth rings, trunk packing (d3 packSiblings), and a global separation pass. Builds each trunk's tree with an explicit stack, so a chain of any depth lays out. Its second argument (edges) is unused and deprecated; the structural forest carries the hierarchy."
   source_reference:
     provenance: extracted
     locations:
@@ -1731,8 +1731,8 @@ application.applicationfunction.radial-tree-layout-algorithm:
         symbol: radialTreeLayout
   metadata:
     created_at: 2026-09-18T14:35:00.940Z
-    updated_at: 2026-12-21T15:53:08.976Z
-    version: 2
+    updated_at: 2026-12-21T19:08:05.308Z
+    version: 3
 application.applicationfunction.reach-relationship-listing:
   id: 0ef98053-db97-45ec-bf8e-efd56cb7e241
   path: application.applicationfunction.reach-relationship-listing

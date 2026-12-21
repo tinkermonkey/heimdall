@@ -791,7 +791,7 @@ data-model.schemadefinition.layout-node:
   type: schemadefinition
   layer_id: data-model
   name: LayoutNode
-  description: "Internal layout-engine node shape shared by forceLayout/clusteredForceLayout/separationPass: id, x/y, width/height, optional pinned, gravityTarget, gravityStrength."
+  description: "Layout-engine node shape shared by forceLayout/clusteredForceLayout/separationPass: id, x/y, width/height, optional pinned, gravityTarget, gravityStrength. gravityTarget and gravityStrength are deprecated: nothing in the library sets them, and they are removed at the next major release."
   attributes:
     title: LayoutNode
     type: object
@@ -802,8 +802,8 @@ data-model.schemadefinition.layout-node:
         symbol: LayoutNode
   metadata:
     created_at: 2026-09-18T14:34:05.648Z
-    updated_at: 2026-09-18T14:34:05.648Z
-    version: 1
+    updated_at: 2026-12-21T19:08:05.308Z
+    version: 2
 data-model.schemadefinition.link-filter-state:
   id: 9ce13525-3b03-4a5f-99c8-51a1b5943e1b
   path: data-model.schemadefinition.link-filter-state
@@ -891,7 +891,7 @@ data-model.schemadefinition.orthogonal-layout-options:
   type: schemadefinition
   layer_id: data-model
   name: OrthogonalLayoutOptions
-  description: "Tuning for orthogonalLayout: clearance, laneSpacing, lanes, bendPenalty, crossingPenalty, componentGap, orderingSweeps, isPageNode, viewWrap (wrap a page's view fan after that many cells; default 0), busTreeEdges, hubBuses (declare bus groups; default true: on the lattice the port plan buses a node side only when its node cannot hold its ends or the router cannot reach them from their own ports, #587; on the channel router a side past BUS_PORT_LIMIT when a routing leaves edges unrouted, #563), sidePorts (deprecated since #587, no effect), scope (auto, cold, sketch) and refine. drawnGrid (#606): the grid a previous run drew (its result's `grid`), passed with that run's own output pinned, the same nodes at the same sizes; read only when every node is pinned off the base lattice and on its lines, so a still re-run keeps the lines a drag emptied. It is one run's input: orthogonalLayout() reads it from these options and OrthogonalLayout.layout from its third argument, while the OrthogonalLayout constructor ignores it."
+  description: "Tuning for orthogonalLayout: clearance, laneSpacing, lanes, bendPenalty, crossingPenalty, componentGap, orderingSweeps, isPageNode, viewWrap (wrap a page's view fan after that many cells; default 0), busTreeEdges (deprecated: GraphCanvas never passes it and no drawing in the library uses it; removed at the next major release), hubBuses (declare bus groups; default true: on the lattice the port plan buses a node side only when its node cannot hold its ends or the router cannot reach them from their own ports, #587; on the channel router a side past BUS_PORT_LIMIT when a routing leaves edges unrouted, #563), sidePorts (deprecated since #587, no effect), scope (auto, cold, sketch) and refine. drawnGrid (#606): the grid a previous run drew (its result's `grid`), passed with that run's own output pinned, the same nodes at the same sizes; read only when every node is pinned off the base lattice and on its lines, so a still re-run keeps the lines a drag emptied. It is one run's input: orthogonalLayout() reads it from these options and OrthogonalLayout.layout from its third argument, while the OrthogonalLayout constructor ignores it."
   attributes:
     title: OrthogonalLayoutOptions
     type: object
@@ -902,8 +902,8 @@ data-model.schemadefinition.orthogonal-layout-options:
         symbol: OrthogonalLayoutOptions
   metadata:
     created_at: 2026-11-23T16:44:40.174Z
-    updated_at: 2026-11-23T16:44:40.174Z
-    version: 1
+    updated_at: 2026-12-21T19:08:05.308Z
+    version: 2
 data-model.schemadefinition.orthogonal-layout-result:
   id: 175a0c5e-b44a-4e47-9906-bb00e0b9af75
   path: data-model.schemadefinition.orthogonal-layout-result

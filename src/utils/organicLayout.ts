@@ -7,8 +7,8 @@ import { cleanLayoutGraph } from './layoutInput'
  * heimdall-layout-loop/design-material/organic/algorithm-research.md.
  *
  * Pipeline (all deterministic, no Math.random, no wall-clock stopping):
- *   0. normalize: sort by id, drop self-loops/dangling edges, merge duplicate pairs, split into
- *      connected components (isolates are their own components).
+ *   0. normalize: clean the input (layoutInput.ts), sort by id, merge each unordered pair (A->B beside
+ *      B->A) into one adjacency, split into connected components (isolates are their own components).
  *   1. ideal distances per component: hop distance × preferred edge length (scaled by
  *      compactness), floored for adjacent pairs so two boxes are never asked to sit closer than
  *      their footprints plus minimumNodeDistance; leaves of one star get a ring distance.
@@ -189,19 +189,18 @@ export function organicLayout(
   sorted.forEach((nd, i) => index.set(nd.id, i))
   const adj: number[][] = sorted.map(() => [])
   const seenPair = new Set<string>()
-  // Preferred lengths and label boxes per unordered pair (the longest / largest when edges repeat).
+  // Preferred lengths per unordered pair (the longest when A->B and B->A both carry one).
   const pairLength = new Map<string, number>()
   // Labels are kept per direction: an A->B and a B->A edge draw two labels, bowed to opposite sides.
   const pairLabel = new Map<string, LabelHint>()
   for (const e of edges) {
-    const a = index.get(e.source)
-    const b = index.get(e.target)
-    if (a === undefined || b === undefined || a === b) continue
+    // Cleaned edges join two known, distinct nodes.
+    const a = index.get(e.source)!
+    const b = index.get(e.target)!
     const key = a < b ? `${a}|${b}` : `${b}|${a}`
     if (Number.isFinite(e.length) && (e.length as number) > 0) pairLength.set(key, Math.max(pairLength.get(key) ?? 0, e.length as number))
     if (e.label && e.label.width > 0 && e.label.height > 0) {
-      const prev = pairLabel.get(`${a}>${b}`)
-      pairLabel.set(`${a}>${b}`, { a, b, w: Math.max(prev?.w ?? 0, e.label.width), h: Math.max(prev?.h ?? 0, e.label.height), offset: Math.max(prev?.offset ?? 0, e.label.offset ?? 0) })
+      pairLabel.set(`${a}>${b}`, { a, b, w: e.label.width, h: e.label.height, offset: e.label.offset ?? 0 })
     }
     if (seenPair.has(key)) continue
     seenPair.add(key)
