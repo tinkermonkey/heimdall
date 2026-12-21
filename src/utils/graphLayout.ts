@@ -11,14 +11,15 @@ export interface LayoutNode {
   pinned?: boolean
   /**
    * Optional point the center-gravity term pulls this node toward, instead
-   * of the shared origin. Unset ⇒ {x:0,y:0}. (clusteredForceLayout() used
-   * this before it switched to laying out each cluster separately; kept as
-   * part of the public LayoutNode type.)
+   * of the shared origin. Unset ⇒ {x:0,y:0}.
+   * @deprecated Nothing in the library sets it (clusteredForceLayout() did before it switched to
+   * laying out each cluster separately). Removed at the next major release.
    */
   gravityTarget?: { x: number; y: number }
   /**
    * Multiplier on centerStrength for this node's gravity term. Unset ⇒ 1
    * (uniform gravity for every node).
+   * @deprecated Nothing in the library sets it. Removed at the next major release.
    */
   gravityStrength?: number
 }
@@ -75,9 +76,10 @@ interface Spring {
  * once k passes about 4.35 / springStrength (109 at the defaults): a 400-leaf star's hub grew
  * 12x per step and every position ended NaN.
  *
- * forceLayout cleans its input first (layoutInput.ts), so a repeated edge is already merged and
- * self-loops and edges to an unknown id are gone; they are skipped here too, for a direct caller of
- * this function. Edges between two pinned nodes pull nothing.
+ * Every caller passes edges between two known, distinct nodes: forceLayout cleans its input first
+ * (layoutInput.ts), and clusteredForceLayout's passes build theirs from cleaned edges and its own
+ * groups. A repeated edge is not merged here (the macro pass repeats one on purpose). Edges between
+ * two pinned nodes pull nothing.
  */
 function buildSprings(
   edges: readonly LayoutEdge[],
@@ -85,17 +87,13 @@ function buildSprings(
   springStrength: number
 ): Spring[] {
   const degree = new Map<string, number>()
-  const known: Array<[LayoutNode, LayoutNode]> = []
-  for (const edge of edges) {
-    const src = nodeMap.get(edge.source)
-    const tgt = nodeMap.get(edge.target)
-    if (!src || !tgt || src === tgt) continue
-    known.push([src, tgt])
+  const ends = edges.map((edge): [LayoutNode, LayoutNode] => [nodeMap.get(edge.source)!, nodeMap.get(edge.target)!])
+  for (const [src, tgt] of ends) {
     degree.set(src.id, (degree.get(src.id) ?? 0) + 1)
     degree.set(tgt.id, (degree.get(tgt.id) ?? 0) + 1)
   }
   const springs: Spring[] = []
-  for (const [src, tgt] of known) {
+  for (const [src, tgt] of ends) {
     if (src.pinned && tgt.pinned) continue
     const ds = degree.get(src.id)!
     const dt = degree.get(tgt.id)!
@@ -1060,7 +1058,6 @@ export function clusteredForceLayout(
   // clusters of pins that sit close together on top of one another (#698).
   const intraEdges = new Map<string, LayoutEdge[]>()
   for (const edge of edges) {
-    if (!nodeMap.has(edge.source) || !nodeMap.has(edge.target)) continue
     const g = groupOf(edge.source)
     if (g !== groupOf(edge.target)) continue
     if (!intraEdges.has(g)) intraEdges.set(g, [])
@@ -1124,7 +1121,6 @@ export function clusteredForceLayout(
   const macroEdgeCounts = new Map<string, number>()
   const macroEdges: LayoutEdge[] = []
   for (const edge of edges) {
-    if (!nodeMap.has(edge.source) || !nodeMap.has(edge.target)) continue
     const a = groupOf(edge.source)
     const b = groupOf(edge.target)
     if (a === b) continue
@@ -1153,7 +1149,7 @@ export function clusteredForceLayout(
   }
   const macroPositions = runForceLayout(macroNodes, macroEdges, macroOptions)
 
-  orientClusters(local, macroPositions, edges, groupOf, nodeMap)
+  orientClusters(local, macroPositions, edges, groupOf)
 
   // Compose: each cluster's local layout translated to its macro position.
   const positions = new Map<string, { x: number; y: number }>()
@@ -1186,13 +1182,11 @@ function orientClusters(
   local: Map<string, Map<string, { x: number; y: number }>>,
   centers: Map<string, { x: number; y: number }>,
   edges: readonly LayoutEdge[],
-  groupOf: (id: string) => string,
-  nodeMap: Map<string, LayoutNode>
+  groupOf: (id: string) => string
 ): void {
   // Cross-cluster edges grouped by the cluster on each end: [own node, other node, other cluster].
   const crossByGroup = new Map<string, Array<[string, string, string]>>()
   for (const edge of edges) {
-    if (!nodeMap.has(edge.source) || !nodeMap.has(edge.target)) continue
     const a = groupOf(edge.source)
     const b = groupOf(edge.target)
     if (a === b) continue

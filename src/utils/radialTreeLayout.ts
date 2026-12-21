@@ -57,7 +57,8 @@ const COUSIN_SEPARATION = 1.5
  * 5. Recompute trunk boundaries in case the separation pass moved anything outward
  *
  * @param rawNodes - Only currently visible (non-collapsed) nodes for placement
- * @param edges - Unused; accepted for API consistency with other layout functions
+ * @param edges - Unused; the structural forest carries the hierarchy. Still accepted so existing calls
+ *   compile. @deprecated Removed at the next major release.
  * @param dims - Measured dimensions per node. Nodes missing from it (e.g. hidden inside a collapsed
  *   subtree, so never measured) are sized as the largest measured node.
  * @param fullForest - Structural forest from ALL nodes (used for sizing pass)

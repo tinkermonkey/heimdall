@@ -80,6 +80,13 @@ export function portLineStep(laneSpacing: number): number {
   return Math.max(SIDE_PORT_MIN_PITCH, Math.round(laneSpacing / 2))
 }
 
+/** Port-line offsets from a cell centre: 0, then +-step, +-2step ... up to `max` each side, 3 px inside `half` (CORNER_MARGIN). */
+export function portOffsets(half: number, step: number, max: number): number[] {
+  const out = [0]
+  for (let k = 1; k <= max && k * step <= half - CORNER_MARGIN; k++) { out.push(-k * step); out.push(k * step) }
+  return out.sort((a, b) => a - b)
+}
+
 /** 0 right, 1 bottom, 2 left, 3 top (the routers' order). */
 export type PortSide = 0 | 1 | 2 | 3
 
