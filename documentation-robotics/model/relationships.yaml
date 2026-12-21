@@ -1477,6 +1477,12 @@
   targetLayer: data-model
   category: structural
 - source: application.applicationfunction.galaxy-live-simulation-step
+  target: data-model.schemadefinition.galaxy-layout-session
+  predicate: accesses
+  layer: application
+  targetLayer: data-model
+  category: structural
+- source: application.applicationfunction.galaxy-live-simulation-step
   target: application.applicationfunction.galaxy-aspect-ratio-resolution
   predicate: depends-on
   layer: application
@@ -1522,6 +1528,12 @@
   category: structural
 - source: application.applicationfunction.galaxy-radial-orbit-layout-algorithm
   target: data-model.schemadefinition.galaxy-layout-options
+  predicate: accesses
+  layer: application
+  targetLayer: data-model
+  category: structural
+- source: application.applicationfunction.galaxy-radial-orbit-layout-algorithm
+  target: data-model.schemadefinition.galaxy-layout-session
   predicate: accesses
   layer: application
   targetLayer: data-model
@@ -3199,6 +3211,17 @@
   target: data-model.schemadefinition.galaxy-layout-options
   predicate: references
   layer: data-model
+  category: structural
+- source: data-model.schemadefinition.galaxy-layout-session
+  target: data-model.schemadefinition.galaxy-layout-edge
+  predicate: references
+  layer: data-model
+  category: structural
+- source: data-model.schemadefinition.galaxy-layout-session
+  target: motivation.requirement.galaxy-canvases-keep-separate-layout-state
+  predicate: satisfies
+  layer: data-model
+  targetLayer: motivation
   category: structural
 - source: data-model.schemadefinition.graph-edge-data-shape
   target: data-model.schemadefinition.edge-geometry
@@ -6122,6 +6145,66 @@
   predicate: tests
   layer: testing
   targetLayer: application
+  category: structural
+- source: testing.testcasesketch.galaxy-layout-session-571-a-call-with-no-session-uses-one-shared-default-so-existing-callers-behave-214315e7
+  target: application.applicationfunction.galaxy-live-simulation-step
+  predicate: tests
+  layer: testing
+  targetLayer: application
+  category: structural
+- source: testing.testcasesketch.galaxy-layout-session-571-a-call-with-no-session-uses-one-shared-default-so-existing-callers-behave-214315e7
+  target: data-model.schemadefinition.galaxy-layout-session
+  predicate: tests
+  layer: testing
+  targetLayer: data-model
+  category: structural
+- source: testing.testcasesketch.galaxy-layout-session-571-canvases-that-share-one-session-evict-each-other-as-the-module-wide-cache-4794aafd
+  target: application.applicationfunction.galaxy-live-simulation-step
+  predicate: tests
+  layer: testing
+  targetLayer: application
+  category: structural
+- source: testing.testcasesketch.galaxy-layout-session-571-canvases-that-share-one-session-evict-each-other-as-the-module-wide-cache-4794aafd
+  target: data-model.schemadefinition.galaxy-layout-session
+  predicate: tests
+  layer: testing
+  targetLayer: data-model
+  category: structural
+- source: testing.testcasesketch.galaxy-layout-session-571-each-canvas-keeps-its-own-cache-while-the-other-lays-out-in-between
+  target: application.applicationfunction.galaxy-live-simulation-step
+  predicate: tests
+  layer: testing
+  targetLayer: application
+  category: structural
+- source: testing.testcasesketch.galaxy-layout-session-571-each-canvas-keeps-its-own-cache-while-the-other-lays-out-in-between
+  target: data-model.schemadefinition.galaxy-layout-session
+  predicate: tests
+  layer: testing
+  targetLayer: data-model
+  category: structural
+- source: testing.testcasesketch.galaxy-layout-session-571-each-canvas-keeps-its-own-settling-state-while-the-other-steps-in-between
+  target: application.applicationfunction.galaxy-live-simulation-step
+  predicate: tests
+  layer: testing
+  targetLayer: application
+  category: structural
+- source: testing.testcasesketch.galaxy-layout-session-571-each-canvas-keeps-its-own-settling-state-while-the-other-steps-in-between
+  target: data-model.schemadefinition.galaxy-layout-session
+  predicate: tests
+  layer: testing
+  targetLayer: data-model
+  category: structural
+- source: testing.testcasesketch.galaxy-layout-session-571-the-layout-does-not-depend-on-which-session-it-runs-in-or-what-ran-before
+  target: application.applicationfunction.galaxy-radial-orbit-layout-algorithm
+  predicate: tests
+  layer: testing
+  targetLayer: application
+  category: structural
+- source: testing.testcasesketch.galaxy-layout-session-571-the-layout-does-not-depend-on-which-session-it-runs-in-or-what-ran-before
+  target: data-model.schemadefinition.galaxy-layout-session
+  predicate: tests
+  layer: testing
+  targetLayer: data-model
   category: structural
 - source: testing.testcasesketch.galaxy-layout-the-layout-is-deterministic
   target: application.applicationservice.galaxy-layout

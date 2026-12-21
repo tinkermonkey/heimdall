@@ -126,6 +126,26 @@ motivation.requirement.every-public-export-is-documented-for-agents:
     created_at: 2026-11-23T16:44:40.170Z
     updated_at: 2026-11-23T16:44:40.170Z
     version: 1
+motivation.requirement.galaxy-canvases-keep-separate-layout-state:
+  id: 225a7729-5976-44df-badd-a182e6196be5
+  path: motivation.requirement.galaxy-canvases-keep-separate-layout-state
+  spec_node_id: motivation.requirement
+  type: requirement
+  layer_id: motivation
+  name: Galaxy Canvases Keep Separate Layout State
+  description: "Two galaxy canvases on one page must not evict each other's layout cache or read each other's settling state: a canvas that is still separating a pinned drag reports it settling whatever another canvas did last (#571)."
+  attributes:
+    requirementType: quality
+    priority: medium
+  source_reference:
+    provenance: manual
+    locations:
+      - file: src/utils/__tests__/galaxyLayoutSession.test.ts
+        symbol: GalaxyLayoutSession (#571)
+  metadata:
+    created_at: 2026-12-21T15:53:50.757Z
+    updated_at: 2026-12-21T15:53:50.757Z
+    version: 1
 motivation.requirement.galaxy-keeps-orbits-even-over-round-systems:
   id: 765bca29-0779-4055-8b0e-b1d76485bebf
   path: motivation.requirement.galaxy-keeps-orbits-even-over-round-systems

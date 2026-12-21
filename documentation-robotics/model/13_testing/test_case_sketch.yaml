@@ -4606,6 +4606,96 @@ testing.testcasesketch.galaxy-layout-respects-pinned-nodes-their-position-never-
     created_at: 2026-11-24T19:01:20.562Z
     updated_at: 2026-11-24T19:01:20.562Z
     version: 1
+testing.testcasesketch.galaxy-layout-session-571-a-call-with-no-session-uses-one-shared-default-so-existing-callers-behave-214315e7:
+  id: fc2ddd7e-983f-437e-ba06-45e32e2e6001
+  path: testing.testcasesketch.galaxy-layout-session-571-a-call-with-no-session-uses-one-shared-default-so-existing-callers-behave-214315e7
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: GalaxyLayoutSession (#571) > a call with no session uses one shared default, so existing callers behave as before
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: src/utils/__tests__/galaxyLayoutSession.test.ts
+        symbol: GalaxyLayoutSession (#571) > a call with no session uses one shared default, so existing callers behave as before
+  metadata:
+    created_at: 2026-12-21T16:31:09.307Z
+    updated_at: 2026-12-21T16:31:09.307Z
+    version: 1
+testing.testcasesketch.galaxy-layout-session-571-canvases-that-share-one-session-evict-each-other-as-the-module-wide-cache-4794aafd:
+  id: a038e7e5-8eb8-4b7a-a50d-09071aa57d98
+  path: testing.testcasesketch.galaxy-layout-session-571-canvases-that-share-one-session-evict-each-other-as-the-module-wide-cache-4794aafd
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: GalaxyLayoutSession (#571) > canvases that share one session evict each other, as the module-wide cache did
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: src/utils/__tests__/galaxyLayoutSession.test.ts
+        symbol: GalaxyLayoutSession (#571) > canvases that share one session evict each other, as the module-wide cache did
+  metadata:
+    created_at: 2026-12-21T16:31:09.307Z
+    updated_at: 2026-12-21T16:31:09.307Z
+    version: 1
+testing.testcasesketch.galaxy-layout-session-571-each-canvas-keeps-its-own-cache-while-the-other-lays-out-in-between:
+  id: f658b9e5-b859-4588-9b81-8fd9b9e4f32a
+  path: testing.testcasesketch.galaxy-layout-session-571-each-canvas-keeps-its-own-cache-while-the-other-lays-out-in-between
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: GalaxyLayoutSession (#571) > each canvas keeps its own cache while the other lays out in between
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: src/utils/__tests__/galaxyLayoutSession.test.ts
+        symbol: GalaxyLayoutSession (#571) > each canvas keeps its own cache while the other lays out in between
+  metadata:
+    created_at: 2026-12-21T16:31:09.306Z
+    updated_at: 2026-12-21T16:31:09.306Z
+    version: 1
+testing.testcasesketch.galaxy-layout-session-571-each-canvas-keeps-its-own-settling-state-while-the-other-steps-in-between:
+  id: eacd5e4a-c564-48ed-b01d-b3dadc963bac
+  path: testing.testcasesketch.galaxy-layout-session-571-each-canvas-keeps-its-own-settling-state-while-the-other-steps-in-between
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: GalaxyLayoutSession (#571) > each canvas keeps its own settling state while the other steps in between
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: src/utils/__tests__/galaxyLayoutSession.test.ts
+        symbol: GalaxyLayoutSession (#571) > each canvas keeps its own settling state while the other steps in between
+  metadata:
+    created_at: 2026-12-21T16:31:09.305Z
+    updated_at: 2026-12-21T16:31:09.305Z
+    version: 1
+testing.testcasesketch.galaxy-layout-session-571-the-layout-does-not-depend-on-which-session-it-runs-in-or-what-ran-before:
+  id: 2df9dbd3-1a20-45ce-b502-76edcec04f96
+  path: testing.testcasesketch.galaxy-layout-session-571-the-layout-does-not-depend-on-which-session-it-runs-in-or-what-ran-before
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: GalaxyLayoutSession (#571) > the layout does not depend on which session it runs in or what ran before
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: src/utils/__tests__/galaxyLayoutSession.test.ts
+        symbol: GalaxyLayoutSession (#571) > the layout does not depend on which session it runs in or what ran before
+  metadata:
+    created_at: 2026-12-21T16:31:09.307Z
+    updated_at: 2026-12-21T16:31:09.307Z
+    version: 1
 testing.testcasesketch.galaxy-layout-the-layout-is-deterministic:
   id: 591f7627-2068-49c6-b145-6d2935cd326f
   path: testing.testcasesketch.galaxy-layout-the-layout-is-deterministic
