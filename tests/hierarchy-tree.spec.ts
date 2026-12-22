@@ -4,13 +4,6 @@ import { freezeAnimations, loadSelfHostedFonts, assertFontsLoaded, applyDarkCanv
 // HierarchyRow kinds, tone, chevron and "more" variant, and HierarchyTree as an ARIA tree (#670).
 // The existing hierarchy-tree page and its snapshots live in data-display.spec.ts and are not touched.
 
-const SECTIONS = [
-  ['individual', 'ht-individual'],
-  ['more', 'ht-more'],
-  ['tone', 'ht-tone'],
-  ['expanded and collapsed', 'ht-expanded'],
-] as const
-
 async function open(page: Page) {
   await page.goto('/?example=hierarchy-tree-states')
   await page.waitForLoadState('networkidle')
@@ -19,22 +12,23 @@ async function open(page: Page) {
   await freezeAnimations(page)
 }
 
+async function shot(page: Page, testId: string, file: string, dark = false) {
+  await open(page)
+  if (dark) await applyDarkCanvasMode(page)
+  await expect(page.getByTestId(testId)).toHaveScreenshot(file, { maxDiffPixelRatio: 0.01 })
+}
+
 test.describe('HierarchyTree states', () => {
-  for (const [name, id] of SECTIONS) {
-    test(`${name} snapshot`, async ({ page }) => {
-      await open(page)
-      await expect(page.getByTestId(id)).toHaveScreenshot(`hierarchy-tree-${id.replace('ht-', '')}.png`, { maxDiffPixelRatio: 0.01 })
-    })
-  }
+  test('individual rows and an unknown kind snapshot', ({ page }) => shot(page, 'ht-individual', 'hierarchy-tree-individual.png'))
+  test('more row snapshot', ({ page }) => shot(page, 'ht-more', 'hierarchy-tree-more.png'))
+  test('tone snapshot', ({ page }) => shot(page, 'ht-tone', 'hierarchy-tree-tone.png'))
+  test('expanded and collapsed rows snapshot', ({ page }) => shot(page, 'ht-expanded', 'hierarchy-tree-expanded.png'))
 
   test.describe('dark canvas', () => {
-    for (const [name, id] of SECTIONS) {
-      test(`${name} dark snapshot`, async ({ page }) => {
-        await open(page)
-        await applyDarkCanvasMode(page)
-        await expect(page.getByTestId(id)).toHaveScreenshot(`hierarchy-tree-${id.replace('ht-', '')}-dark.png`, { maxDiffPixelRatio: 0.01 })
-      })
-    }
+    test('individual rows and an unknown kind dark snapshot', ({ page }) => shot(page, 'ht-individual', 'hierarchy-tree-individual-dark.png', true))
+    test('more row dark snapshot', ({ page }) => shot(page, 'ht-more', 'hierarchy-tree-more-dark.png', true))
+    test('tone dark snapshot', ({ page }) => shot(page, 'ht-tone', 'hierarchy-tree-tone-dark.png', true))
+    test('expanded and collapsed rows dark snapshot', ({ page }) => shot(page, 'ht-expanded', 'hierarchy-tree-expanded-dark.png', true))
   })
 })
 
