@@ -55,7 +55,8 @@ export function useFocusTrap(
       const lastElement = focusableElements[focusableElements.length - 1]
 
       if (e.shiftKey) {
-        if (document.activeElement === firstElement) {
+        // The trapped element itself can hold focus (a dialog focused so its keys work): it sits before the first control.
+        if (document.activeElement === firstElement || document.activeElement === ref.current) {
           e.preventDefault()
           lastElement.focus()
         }

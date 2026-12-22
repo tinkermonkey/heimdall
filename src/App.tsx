@@ -18,6 +18,7 @@ import ShellFrameworkTestPage from './test-pages/ShellFrameworkTestPage'
 import AppTitleMarkTestPage from './test-pages/AppTitleMarkTestPage'
 import OverlayComponentsTestPage from './test-pages/OverlayComponentsTestPage'
 import TooltipPortalTestPage from './test-pages/TooltipPortalTestPage'
+import LightboxTestPage from './test-pages/LightboxTestPage'
 import FeedbackStatesTestPage from './test-pages/FeedbackStatesTestPage'
 import ToastProviderTestPage from './test-pages/ToastProviderTestPage'
 import RadioGroupTestPage from './test-pages/RadioGroupTestPage'
@@ -171,6 +172,10 @@ export default function App() {
 
   if (exampleParam === 'tooltip-portal') {
     return <TooltipPortalTestPage />
+  }
+
+  if (exampleParam === 'lightbox') {
+    return <LightboxTestPage />
   }
 
   if (exampleParam === 'advanced-overlays') {

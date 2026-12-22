@@ -9,7 +9,7 @@ import { TextInputShowcase, TextAreaShowcase, NumberInputShowcase, SelectShowcas
 import { StatTileShowcase, StatGridShowcase, TableShowcase, PaginationShowcase, KVGridShowcase, EmptyStateShowcase } from './showcases/DataDisplayShowcase'
 import { NavItemShowcase, SidebarShowcase, TopbarShowcase, TabBarShowcase } from './showcases/NavigationShowcase'
 import { TitlebarShowcase, AppTitleShowcase, StatusbarShowcase, ShellLayoutShowcase } from './showcases/ShellShowcase'
-import { ModalShowcase, ConfirmDialogShowcase, ToastShowcase, ToastProviderShowcase, CommandPaletteShowcase, PopoverShowcase, TooltipShowcase } from './showcases/OverlaysShowcase'
+import { ModalShowcase, ConfirmDialogShowcase, ToastShowcase, ToastProviderShowcase, CommandPaletteShowcase, PopoverShowcase, TooltipShowcase, LightboxShowcase } from './showcases/OverlaysShowcase'
 import { PanelShowcase, DrawerShowcase, SplitPaneShowcase, PaneRailShowcase } from './showcases/LayoutShowcase'
 import { ChartsOverviewShowcase, SparklineShowcase, LineChartShowcase, BarVShowcase, BarHShowcase, StackedBarShowcase, DonutShowcase, HeatmapShowcase, StatusTimelineShowcase, BarChartShowcase, ProgressBarShowcase, MetricRowShowcase, ChartWrapperShowcase } from './showcases/ChartsShowcase'
 import { PageHeaderShowcase, FilterBarShowcase, ActivityTimelineShowcase, AlertStripShowcase, QuickAccessGridShowcase } from './showcases/PagePatternsShowcase'
@@ -142,6 +142,7 @@ const SHOWCASE_MAP: Record<string, React.ComponentType> = {
   'command-palette': CommandPaletteShowcase,
   popover: PopoverShowcase,
   tooltip: TooltipShowcase,
+  lightbox: LightboxShowcase,
   'workspace-switcher-dialog': WorkspaceSwitcherDialogShowcase,
   overlays: OverlayComponentsTestPage,
   'advanced-overlays': AdvancedOverlayComponentsTestPage,
@@ -312,6 +313,7 @@ const NAV_SECTIONS: NavSection[] = [
       { id: 'command-palette', label: 'CommandPalette', icon: 'search' },
       { id: 'popover', label: 'Popover', icon: 'pin' },
       { id: 'tooltip', label: 'Tooltip', icon: 'info' },
+      { id: 'lightbox', label: 'Lightbox', icon: 'image' },
       { id: 'workspace-switcher-dialog', label: 'WorkspaceSwitcherDialog', icon: 'layout' },
     ],
   },

@@ -70,6 +70,7 @@ export {
 export { ShellLayout, type ShellLayoutProps } from './components/ShellLayout'
 export { ShellPage, type ShellPageProps } from './components/ShellPage'
 export { Modal, type ModalProps, type ModalSize } from './components/Modal'
+export { Lightbox, type LightboxProps, type LightboxThumb, type LightboxPending } from './components/Lightbox'
 export { ConfirmDialog, type ConfirmDialogProps, type ConfirmDialogVariant } from './components/ConfirmDialog'
 export { WorkspaceSwitcherDialog, type WorkspaceSwitcherDialogProps, type Workspace } from './components/WorkspaceSwitcherDialog'
 export {

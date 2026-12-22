@@ -1,0 +1,14 @@
+id: changeset-1797906176245-oaoiq0o9j
+name: extract-d6e3767..fdf8e57
+description: As-built record of the Lightbox build (#676) after review fixes, to verify the lightbox-676 plan against the code
+created: 2026-12-22T02:22:56.264Z
+modified: 2026-12-22T02:31:09.335Z
+status: recorded
+baseSnapshot: v2:sha256:787f52cd10394f9705acb7d021aa10f8ed41785a54c7bfd291c4d01810df7317
+origin:
+  kind: extract
+purpose: verification
+verifies: changeset-1797904120513-a9vlau6cx
+scope:
+  since: origin/main
+  codeCommit: fdf8e57c6d382f3a307d544c8fde995e7fa7901a

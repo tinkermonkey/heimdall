@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react'
-import { Modal, ConfirmDialog, Toast, ToastProvider, useToast, CommandPalette, Popover, Tooltip, Button, Field, TextInput, Select, type PopoverAlign } from '@tinkermonkey/heimdall-ui'
+import { Modal, ConfirmDialog, Toast, ToastProvider, useToast, CommandPalette, Popover, Tooltip, Lightbox, RowMenu, Button, Field, TextInput, Select, type PopoverAlign } from '@tinkermonkey/heimdall-ui'
 import { PageHeader, ShowcaseSection, DemoRow, PropsTable, PropRow } from '../components/ShowcaseSection'
 
 export function ModalShowcase() {
@@ -525,6 +525,77 @@ export function TooltipShowcase() {
           <PropRow name="className" type="string" description="Extra class on the card" />
           <PropRow name="ref" type="Ref<HTMLSpanElement>" description="Forwarded to the .tooltip-wrapper span around the trigger" />
           <PropRow name="...divProps" type="HTMLAttributes<HTMLDivElement>" description="data-testid, aria-* and style go on the card (role=tooltip)" />
+        </PropsTable>
+      </ShowcaseSection>
+    </div>
+  )
+}
+
+// Inline SVG, so the page needs no image files.
+const LIGHTBOX_HUES = [['#fbbf24', '#b45309'], ['#22d3ee', '#0e7490'], ['#34d399', '#047857'], ['#a78bfa', '#5b21b6'], ['#fb7185', '#9f1239']]
+function lightboxImage(i: number, size: number): string {
+  const [a, b] = LIGHTBOX_HUES[i % LIGHTBOX_HUES.length]
+  const w = size
+  const h = Math.round(size * 0.66)
+  const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="${w}" height="${h}" viewBox="0 0 ${w} ${h}"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="${a}"/><stop offset="1" stop-color="${b}"/></linearGradient></defs><rect width="${w}" height="${h}" fill="url(#g)"/><circle cx="${w * 0.3}" cy="${h * 0.38}" r="${h * 0.14}" fill="#fff" fill-opacity="0.85"/><path d="M0 ${h} L${w * 0.38} ${h * 0.55} L${w * 0.62} ${h * 0.78} L${w * 0.8} ${h * 0.6} L${w} ${h * 0.82} L${w} ${h} Z" fill="#000" fill-opacity="0.35"/></svg>`
+  return `data:image/svg+xml;utf8,${encodeURIComponent(svg)}`
+}
+const LIGHTBOX_IMAGES = LIGHTBOX_HUES.map((_, i) => ({ key: `img-${i}`, src: lightboxImage(i, 1200), thumb: lightboxImage(i, 96), alt: `Sample image ${i + 1}` }))
+
+export function LightboxShowcase() {
+  const [open, setOpen] = useState(false)
+  const [index, setIndex] = useState(0)
+  const [generating, setGenerating] = useState(false)
+  const image = LIGHTBOX_IMAGES[index]
+  return (
+    <div>
+      <PageHeader name="Lightbox" description="A full-window image viewer frame. The app renders the image into the stage; the Lightbox owns the scrim, previous and next, the keys, touch swipe, the filmstrip, the counter and focus." />
+      <ShowcaseSection label="Viewer" description="Arrow keys, Home and End move and stop at the ends; a field or menu in the details keeps its keys; Escape closes an open menu first, then the viewer. Press G to toggle the pending cell. On a phone the surface fills the screen, the filmstrip goes and the details sit below the stage.">
+        <DemoRow>
+          <Button onClick={() => setOpen(true)}>Open viewer</Button>
+        </DemoRow>
+        <Lightbox
+          open={open}
+          onClose={() => setOpen(false)}
+          label="Image viewer"
+          index={index}
+          count={LIGHTBOX_IMAGES.length}
+          onIndexChange={setIndex}
+          counter={`${index + 1} / ${LIGHTBOX_IMAGES.length} · All`}
+          stage={<img src={image.src} alt={image.alt} style={{ maxWidth: '100%', maxHeight: '100%', objectFit: 'contain', display: 'block', borderRadius: 4 }} />}
+          thumbs={LIGHTBOX_IMAGES.map((m) => ({ key: m.key, src: m.thumb, alt: m.alt }))}
+          pending={generating ? { at: LIGHTBOX_IMAGES.length, label: 'Generating image' } : null}
+          shortcuts={{ g: () => setGenerating((g) => !g) }}
+          details={
+            <div style={{ padding: '18px 20px', display: 'flex', flexDirection: 'column', gap: 12 }}>
+              <div style={{ fontSize: 15.5, fontWeight: 600, color: 'rgb(var(--canvas-fg-1))' }}>{image.alt}</div>
+              <div style={{ fontSize: 13.5, lineHeight: 1.55 }}>The details column is the app's: what the image is and what can be done with it.</div>
+              <TextInput aria-label="Caption" defaultValue="Ridge at dusk" />
+              <div>
+                <RowMenu
+                  actions={[{ id: 'download', label: 'Download', icon: 'download' }, { type: 'separator' }, { id: 'delete', label: 'Delete', icon: 'trash', danger: true }]}
+                  onAction={() => {}}
+                  triggerLabel="Image actions"
+                />
+              </div>
+            </div>
+          }
+        />
+      </ShowcaseSection>
+      <ShowcaseSection label="Props">
+        <PropsTable>
+          <PropRow name="open" type="boolean" description="Whether the viewer is shown" />
+          <PropRow name="onClose" type="() => void" description="Escape (topmost overlay only), the close button and a click on the scrim" />
+          <PropRow name="label" type="string" description="The dialog's accessible name" />
+          <PropRow name="index" type="number" description="Position of the shown image, 0-based" />
+          <PropRow name="count" type="number" description="How many images there are" />
+          <PropRow name="onIndexChange" type="(index: number) => void" description="The position a key, swipe, button or thumbnail asks for; never outside the set" />
+          <PropRow name="stage" type="ReactNode" description="The image, drawn by the app as large as fits" />
+          <PropRow name="details" type="ReactNode" description="The column beside the stage, below it on a phone; no padding of its own" />
+          <PropRow name="counter" type="ReactNode" def="'3 / 12'" description="The counter over the stage, in a polite live region" />
+          <PropRow name="thumbs" type="{ key, src, alt }[]" description="The filmstrip; not drawn for one image or on a phone" />
+          <PropRow name="pending" type="{ at, label }" description="A dashed placeholder cell before thumbs[at]" />
+          <PropRow name="shortcuts" type="Record<string, () => void>" description="Single keys (lower case) the app handles; ignored in fields and menus" />
         </PropsTable>
       </ShowcaseSection>
     </div>

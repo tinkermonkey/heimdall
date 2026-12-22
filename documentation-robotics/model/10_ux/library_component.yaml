@@ -1323,6 +1323,27 @@ ux.librarycomponent.layered-graph-explorer:
     created_at: 2026-11-23T16:44:48.925Z
     updated_at: 2026-11-23T16:44:48.925Z
     version: 1
+ux.librarycomponent.lightbox:
+  id: c5f60955-88ba-430b-b529-8d224f74034c
+  path: ux.librarycomponent.lightbox
+  spec_node_id: ux.librarycomponent
+  type: librarycomponent
+  layer_id: ux
+  name: Lightbox
+  description: "Full-window image viewer frame with slots; the app renders the image. Props: open/onClose, label (dialog name), index/count/onIndexChange, stage, details, counter, thumbs ({key,src,alt}[]), pending ({at,label}) and shortcuts (key to handler). Renders through useOverlayPortal (base z-index 200) with useFocusTrap, useBodyOverflow and useOverlayEscape, not on Modal. The stage sits on canvas-bg-2 beside a 360-380px details column; previous/next stop at the ends; ArrowLeft/ArrowRight/Home/End move unless the key belongs to a field, menu or listbox; a touch swipe of at least 48px that is mostly horizontal moves; the filmstrip is one roving tab stop with aria-current and the current thumb scrolled into view; the counter is a polite live region; focus returns to where it was on close and is pulled back into the dialog when a move unmounts the focused control. Phone widths: full screen, no filmstrip, details below the stage."
+  attributes:
+    type: display
+    category: heimdall-overlays
+    label: Lightbox
+  source_reference:
+    provenance: manual
+    locations:
+      - file: src/components/Lightbox.tsx
+        symbol: Lightbox
+  metadata:
+    created_at: 2026-12-22T01:48:48.780Z
+    updated_at: 2026-12-22T01:48:48.780Z
+    version: 1
 ux.librarycomponent.line-chart:
   id: 1ed2a60b-4b02-488d-8b58-0efd937117df
   path: ux.librarycomponent.line-chart
