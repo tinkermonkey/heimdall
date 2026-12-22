@@ -20435,6 +20435,11 @@
   layer: testing
   category: structural
 - source: testing.testcoveragetarget.changelog-gather-script-tests
+  target: testing.testcasesketch.main-expect-section-rejects-options-it-does-not-use
+  predicate: composes
+  layer: testing
+  category: structural
+- source: testing.testcoveragetarget.changelog-gather-script-tests
   target: testing.testcasesketch.main-options-gathers-for-package-jsons-version-dated-today
   predicate: composes
   layer: testing
@@ -20501,6 +20506,11 @@
   category: structural
 - source: testing.testcoveragetarget.changelog-gather-script-tests
   target: testing.testcasesketch.read-fragments-rejects-a-name-that-is-not-issue-slug-md
+  predicate: composes
+  layer: testing
+  category: structural
+- source: testing.testcoveragetarget.changelog-gather-script-tests
+  target: testing.testcasesketch.release-yml-runs-both-changelog-guards-in-the-test-job-ahead-of-the-release-job
   predicate: composes
   layer: testing
   category: structural

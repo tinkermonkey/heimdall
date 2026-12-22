@@ -77,7 +77,7 @@ technology.artifact.changelog-gather-script:
   type: artifact
   layer_id: technology
   name: Changelog Gather Script
-  description: "scripts/gather-changelog.mjs (npm run changelog [version] [--date d] [--dry-run]; npm run check:changelog is --check): at release, merges every changelog.d/<issue>-<slug>.md fragment (Keep a Changelog headings) into a new `## [x.y.z] - date` section of CHANGELOG.md below `## [Unreleased]`, headings in canonical order, entries ordered by issue number, then deletes the fragments. Version defaults to package.json's. The gather is run by hand in the release steps (RELEASE.md); CI's Checks job runs --check, which validates the fragments, and release.yml's test job runs --expect-none (fails while any fragment is left) and --expect-section <tag version> (fails when CHANGELOG.md has no non-empty `## [version]` section, which would publish a stub GitHub Release). Both failure messages give the recovery after a pushed tag: nothing has published, so gather, commit, delete the tag, retag and push. main() is exported so the modes are unit tested. Fragments exist so parallel PRs do not conflict on CHANGELOG.md (#712, #756). Unit tests: scripts/gather-changelog.test.mjs."
+  description: "scripts/gather-changelog.mjs (npm run changelog [version] [--date d] [--dry-run]; npm run check:changelog is --check): at release, merges every changelog.d/<issue>-<slug>.md fragment (Keep a Changelog headings) into a new `## [x.y.z] - date` section of CHANGELOG.md below `## [Unreleased]`, headings in canonical order, entries ordered by issue number, then deletes the fragments. Version defaults to package.json's. The gather is run by hand in the release steps (RELEASE.md); CI's Checks job runs --check, which validates the fragments, and release.yml's test job runs --expect-none (fails while any fragment is left) and --expect-section <tag version> (fails when CHANGELOG.md has no non-empty `## [version]` section, which would publish a stub GitHub Release). The two expect modes take no other option and reject a version, --date, --dry-run or --check. Both failure messages give the recovery after a pushed tag, naming the pushed tag (--expect-none is not told which tag it is, so it says vX.Y.Z, never package.json's version, which can still be the previous release's): nothing has published, so fix it, commit, delete the tag, retag and push. The missing-section message does not advise gathering again, since fragments merged since the tag would be released under that version. main() is exported so the modes are unit tested, as is release.yml's test job running both guards. Fragments exist so parallel PRs do not conflict on CHANGELOG.md (#712, #756). Unit tests: scripts/gather-changelog.test.mjs."
   attributes:
     artifactType: script
   source_reference:
@@ -86,8 +86,8 @@ technology.artifact.changelog-gather-script:
       - file: scripts/gather-changelog.mjs
   metadata:
     created_at: 2026-12-22T01:00:30.530Z
-    updated_at: 2026-12-22T13:54:55.490Z
-    version: 3
+    updated_at: 2026-12-22T13:59:54.099Z
+    version: 4
 technology.artifact.ci-dev-server-script:
   id: 3f3a08e9-d3b9-498f-8317-aa1d02e0356b
   path: technology.artifact.ci-dev-server-script
@@ -405,7 +405,7 @@ technology.artifact.playwright-browser-install-script:
   type: artifact
   layer_id: technology
   name: Playwright Browser Install Script
-  description: "scripts/install-playwright-browsers.mjs: runs `npx playwright install --with-deps chromium firefox webkit` (900 s timeout); if it fails, warns and runs the install without --with-deps; then launches chromium, firefox and webkit headless (60 s each) from the working directory's @playwright/test and exits 1, with a GitHub Actions error annotation per browser naming it and a headline from its launch error, if any did not start. Called by ci.yml, release.yml, update-snapshots.yml and Dockerfile.agent (#724)."
+  description: "scripts/install-playwright-browsers.mjs: runs `npx playwright install --with-deps chromium firefox webkit` (900 s timeout); if it fails, warns and runs the install without --with-deps; then launches chromium, firefox and webkit headless (60 s each) from the working directory's @playwright/test and exits 1 if any did not start. Each failure is named with a headline from its launch error: a GitHub Actions error annotation (`::error::`) on Actions, a line starting `error:` elsewhere. The closing line covers both a failed system-library install and a failed browser download. Called by ci.yml, release.yml, update-snapshots.yml and Dockerfile.agent (#724)."
   attributes:
     artifactType: script
   source_reference:
@@ -414,8 +414,8 @@ technology.artifact.playwright-browser-install-script:
       - file: scripts/install-playwright-browsers.mjs
   metadata:
     created_at: 2026-12-22T01:00:52.615Z
-    updated_at: 2026-12-22T01:00:52.615Z
-    version: 1
+    updated_at: 2026-12-22T13:59:54.099Z
+    version: 2
 technology.artifact.playwright-test-runner:
   id: 11db3096-9300-4451-906b-bc78b1ee821b
   path: technology.artifact.playwright-test-runner
