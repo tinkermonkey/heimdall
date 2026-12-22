@@ -1732,6 +1732,24 @@ testing.testcasesketch.build-layered-index-reports-dangling-edges-and-takes-cate
     created_at: 2026-11-24T19:01:20.536Z
     updated_at: 2026-11-24T19:01:20.536Z
     version: 1
+testing.testcasesketch.build-section-merges-the-same-heading-across-fragments-in-canonical-order:
+  id: 9c21893b-a090-4e73-b9e2-2e565dbf46a1
+  path: testing.testcasesketch.build-section-merges-the-same-heading-across-fragments-in-canonical-order
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: buildSection > merges the same heading across fragments in canonical order
+  attributes:
+    status: automated
+  source_reference:
+    provenance: manual
+    locations:
+      - file: scripts/gather-changelog.test.mjs
+        symbol: buildSection > merges the same heading across fragments in canonical order
+  metadata:
+    created_at: 2026-12-22T13:48:22.400Z
+    updated_at: 2026-12-22T13:48:22.400Z
+    version: 1
 testing.testcasesketch.bundled-intra-links-between-neighbouring-rows-leaves-the-upper-node-from-its-bottom-edge-into-the-2682b803:
   id: bb7d7b1a-54d9-4771-917b-843a7604015f
   path: testing.testcasesketch.bundled-intra-links-between-neighbouring-rows-leaves-the-upper-node-from-its-bottom-edge-into-the-2682b803
@@ -5955,6 +5973,60 @@ testing.testcasesketch.every-layout-engine-on-a-graph-with-duplicate-ids-duplica
     created_at: 2026-12-21T18:19:16.729Z
     updated_at: 2026-12-21T18:19:16.729Z
     version: 1
+testing.testcasesketch.expect-section-fails-when-the-section-has-no-entries:
+  id: 42ffa5e8-9cb2-4401-98ba-9fd8cb0a3061
+  path: testing.testcasesketch.expect-section-fails-when-the-section-has-no-entries
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: expectSection > fails when the section has no entries
+  attributes:
+    status: automated
+  source_reference:
+    provenance: manual
+    locations:
+      - file: scripts/gather-changelog.test.mjs
+        symbol: expectSection > fails when the section has no entries
+  metadata:
+    created_at: 2026-12-22T13:48:22.400Z
+    updated_at: 2026-12-22T13:48:22.400Z
+    version: 1
+testing.testcasesketch.expect-section-fails-with-the-recovery-when-the-version-has-no-section:
+  id: 37b8ca66-d18a-4d09-b69f-1e383e9e802c
+  path: testing.testcasesketch.expect-section-fails-with-the-recovery-when-the-version-has-no-section
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: expectSection > fails, with the recovery, when the version has no section
+  attributes:
+    status: automated
+  source_reference:
+    provenance: manual
+    locations:
+      - file: scripts/gather-changelog.test.mjs
+        symbol: expectSection > fails, with the recovery, when the version has no section
+  metadata:
+    created_at: 2026-12-22T13:48:22.400Z
+    updated_at: 2026-12-22T13:48:22.400Z
+    version: 1
+testing.testcasesketch.expect-section-passes-when-changelog-md-has-the-section-with-entries:
+  id: 8cc69c8f-011c-4b96-84bb-9d7efb8a060d
+  path: testing.testcasesketch.expect-section-passes-when-changelog-md-has-the-section-with-entries
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: expectSection > passes when CHANGELOG.md has the section with entries
+  attributes:
+    status: automated
+  source_reference:
+    provenance: manual
+    locations:
+      - file: scripts/gather-changelog.test.mjs
+        symbol: expectSection > passes when CHANGELOG.md has the section with entries
+  metadata:
+    created_at: 2026-12-22T13:48:22.400Z
+    updated_at: 2026-12-22T13:48:22.400Z
+    version: 1
 testing.testcasesketch.extend-bounding-box-by-circles-covers-several-circles-at-once-and-skips-non-finite-ones:
   id: 3147d1ff-7030-4993-bc2f-c9c540b07204
   path: testing.testcasesketch.extend-bounding-box-by-circles-covers-several-circles-at-once-and-skips-non-finite-ones
@@ -8429,6 +8501,96 @@ testing.testcasesketch.galaxy-simulation-step-separate-groups-false-opts-the-per
   metadata:
     created_at: 2026-11-24T19:01:20.562Z
     updated_at: 2026-11-24T19:01:20.562Z
+    version: 1
+testing.testcasesketch.gather-leaves-everything-alone-on-a-dry-run-and-on-a-check:
+  id: d029c3ab-9f9e-4b0f-ac50-3cdb9f452976
+  path: testing.testcasesketch.gather-leaves-everything-alone-on-a-dry-run-and-on-a-check
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: gather > leaves everything alone on a dry run and on a check
+  attributes:
+    status: automated
+  source_reference:
+    provenance: manual
+    locations:
+      - file: scripts/gather-changelog.test.mjs
+        symbol: gather > leaves everything alone on a dry run and on a check
+  metadata:
+    created_at: 2026-12-22T13:48:22.400Z
+    updated_at: 2026-12-22T13:48:22.400Z
+    version: 1
+testing.testcasesketch.gather-names-the-recovery-when-a-fragment-cannot-be-deleted:
+  id: 17ccdcb5-b324-4601-b8c9-3458ee51fe04
+  path: testing.testcasesketch.gather-names-the-recovery-when-a-fragment-cannot-be-deleted
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: gather > names the recovery when a fragment cannot be deleted
+  attributes:
+    status: automated
+  source_reference:
+    provenance: manual
+    locations:
+      - file: scripts/gather-changelog.test.mjs
+        symbol: gather > names the recovery when a fragment cannot be deleted
+  metadata:
+    created_at: 2026-12-22T13:48:22.400Z
+    updated_at: 2026-12-22T13:48:22.400Z
+    version: 1
+testing.testcasesketch.gather-refuses-a-version-that-already-has-a-section-and-an-empty-changelog-d:
+  id: 374a04aa-06e5-4bee-aee1-9f77fbe045b3
+  path: testing.testcasesketch.gather-refuses-a-version-that-already-has-a-section-and-an-empty-changelog-d
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: gather > refuses a version that already has a section, and an empty changelog.d
+  attributes:
+    status: automated
+  source_reference:
+    provenance: manual
+    locations:
+      - file: scripts/gather-changelog.test.mjs
+        symbol: gather > refuses a version that already has a section, and an empty changelog.d
+  metadata:
+    created_at: 2026-12-22T13:48:22.400Z
+    updated_at: 2026-12-22T13:48:22.400Z
+    version: 1
+testing.testcasesketch.gather-writes-nothing-when-a-fragment-is-invalid:
+  id: 659b5140-b15c-48eb-8626-afc322a2ff0e
+  path: testing.testcasesketch.gather-writes-nothing-when-a-fragment-is-invalid
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: gather > writes nothing when a fragment is invalid
+  attributes:
+    status: automated
+  source_reference:
+    provenance: manual
+    locations:
+      - file: scripts/gather-changelog.test.mjs
+        symbol: gather > writes nothing when a fragment is invalid
+  metadata:
+    created_at: 2026-12-22T13:48:22.400Z
+    updated_at: 2026-12-22T13:48:22.400Z
+    version: 1
+testing.testcasesketch.gather-writes-the-section-deletes-the-fragments-and-keeps-the-readme:
+  id: d79aa527-5734-4a64-9c44-3e598470c378
+  path: testing.testcasesketch.gather-writes-the-section-deletes-the-fragments-and-keeps-the-readme
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: gather > writes the section, deletes the fragments and keeps the README
+  attributes:
+    status: automated
+  source_reference:
+    provenance: manual
+    locations:
+      - file: scripts/gather-changelog.test.mjs
+        symbol: gather > writes the section, deletes the fragments and keeps the README
+  metadata:
+    created_at: 2026-12-22T13:48:22.400Z
+    updated_at: 2026-12-22T13:48:22.400Z
     version: 1
 testing.testcasesketch.glide-end-320-does-not-start-a-glide-for-a-release-that-would-travel-under-half-a-pixel:
   id: 7d8268a1-b54c-48ac-99dc-29bc275ea5cb
@@ -12712,6 +12874,60 @@ testing.testcasesketch.ime-composition-757-an-escape-during-a-composition-in-a-p
   metadata:
     created_at: 2026-12-22T13:27:34.373Z
     updated_at: 2026-12-22T13:27:34.373Z
+    version: 1
+testing.testcasesketch.insert-section-puts-the-section-between-unreleased-and-the-last-release:
+  id: 2ece49f2-7d3c-413e-a970-fa40efe19255
+  path: testing.testcasesketch.insert-section-puts-the-section-between-unreleased-and-the-last-release
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: insertSection > puts the section between [Unreleased] and the last release
+  attributes:
+    status: automated
+  source_reference:
+    provenance: manual
+    locations:
+      - file: scripts/gather-changelog.test.mjs
+        symbol: insertSection > puts the section between [Unreleased] and the last release
+  metadata:
+    created_at: 2026-12-22T13:48:22.400Z
+    updated_at: 2026-12-22T13:48:22.400Z
+    version: 1
+testing.testcasesketch.insert-section-refuses-a-changelog-with-no-unreleased:
+  id: 6985050c-fca5-4d73-9804-1991b5bc37e0
+  path: testing.testcasesketch.insert-section-refuses-a-changelog-with-no-unreleased
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: insertSection > refuses a changelog with no [Unreleased]
+  attributes:
+    status: automated
+  source_reference:
+    provenance: manual
+    locations:
+      - file: scripts/gather-changelog.test.mjs
+        symbol: insertSection > refuses a changelog with no [Unreleased]
+  metadata:
+    created_at: 2026-12-22T13:48:22.400Z
+    updated_at: 2026-12-22T13:48:22.400Z
+    version: 1
+testing.testcasesketch.insert-section-refuses-text-under-unreleased:
+  id: a6492b6f-9d94-4279-ad7e-d3281096208f
+  path: testing.testcasesketch.insert-section-refuses-text-under-unreleased
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: insertSection > refuses text under [Unreleased]
+  attributes:
+    status: automated
+  source_reference:
+    provenance: manual
+    locations:
+      - file: scripts/gather-changelog.test.mjs
+        symbol: insertSection > refuses text under [Unreleased]
+  metadata:
+    created_at: 2026-12-22T13:48:22.400Z
+    updated_at: 2026-12-22T13:48:22.400Z
     version: 1
 testing.testcasesketch.integration-advanced-overlay-components-command-palette-component-should-auto-focus-input-on-open:
   id: 419e1d0c-ca4d-43be-a9ca-12523c5cc393
@@ -35397,6 +35613,294 @@ testing.testcasesketch.louvain-cluster-splits-two-cliques-joined-by-one-edge-int
     created_at: 2026-12-21T22:05:08.676Z
     updated_at: 2026-12-21T22:05:08.676Z
     version: 1
+testing.testcasesketch.main-check-fails-on-an-invalid-fragment:
+  id: 12150767-1f13-4955-8776-9e8682f423c6
+  path: testing.testcasesketch.main-check-fails-on-an-invalid-fragment
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: main --check > fails on an invalid fragment
+  attributes:
+    status: automated
+  source_reference:
+    provenance: manual
+    locations:
+      - file: scripts/gather-changelog.test.mjs
+        symbol: main --check > fails on an invalid fragment
+  metadata:
+    created_at: 2026-12-22T13:48:22.401Z
+    updated_at: 2026-12-22T13:48:22.401Z
+    version: 1
+testing.testcasesketch.main-check-validates-the-fragments-and-writes-nothing:
+  id: 9d27ed35-32cd-4cbd-9750-da69b34b05da
+  path: testing.testcasesketch.main-check-validates-the-fragments-and-writes-nothing
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: main --check > validates the fragments and writes nothing
+  attributes:
+    status: automated
+  source_reference:
+    provenance: manual
+    locations:
+      - file: scripts/gather-changelog.test.mjs
+        symbol: main --check > validates the fragments and writes nothing
+  metadata:
+    created_at: 2026-12-22T13:48:22.401Z
+    updated_at: 2026-12-22T13:48:22.401Z
+    version: 1
+testing.testcasesketch.main-expect-none-fails-naming-the-fragments-left-with-the-recovery-after-a-pushed-tag:
+  id: 00690560-7407-47f9-8614-f965cfabc929
+  path: testing.testcasesketch.main-expect-none-fails-naming-the-fragments-left-with-the-recovery-after-a-pushed-tag
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: main --expect-none > fails naming the fragments left, with the recovery after a pushed tag
+  attributes:
+    status: automated
+  source_reference:
+    provenance: manual
+    locations:
+      - file: scripts/gather-changelog.test.mjs
+        symbol: main --expect-none > fails naming the fragments left, with the recovery after a pushed tag
+  metadata:
+    created_at: 2026-12-22T13:48:22.401Z
+    updated_at: 2026-12-22T13:48:22.401Z
+    version: 1
+testing.testcasesketch.main-expect-none-passes-when-no-fragment-is-left:
+  id: 04b5d6c8-f92e-4631-a749-a6bae4335277
+  path: testing.testcasesketch.main-expect-none-passes-when-no-fragment-is-left
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: main --expect-none > passes when no fragment is left
+  attributes:
+    status: automated
+  source_reference:
+    provenance: manual
+    locations:
+      - file: scripts/gather-changelog.test.mjs
+        symbol: main --expect-none > passes when no fragment is left
+  metadata:
+    created_at: 2026-12-22T13:48:22.401Z
+    updated_at: 2026-12-22T13:48:22.401Z
+    version: 1
+testing.testcasesketch.main-expect-section-does-not-write-anything:
+  id: 21e99619-da25-44c8-85e5-6463ef299d02
+  path: testing.testcasesketch.main-expect-section-does-not-write-anything
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: main --expect-section > does not write anything
+  attributes:
+    status: automated
+  source_reference:
+    provenance: manual
+    locations:
+      - file: scripts/gather-changelog.test.mjs
+        symbol: main --expect-section > does not write anything
+  metadata:
+    created_at: 2026-12-22T13:49:48.417Z
+    updated_at: 2026-12-22T13:49:48.417Z
+    version: 1
+testing.testcasesketch.main-expect-section-fails-when-a-tag-is-bumped-past-the-gathered-version:
+  id: 45e0960f-7efb-4038-acc1-b05b5b9d1bd0
+  path: testing.testcasesketch.main-expect-section-fails-when-a-tag-is-bumped-past-the-gathered-version
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: main --expect-section > fails when a tag is bumped past the gathered version
+  attributes:
+    status: automated
+  source_reference:
+    provenance: manual
+    locations:
+      - file: scripts/gather-changelog.test.mjs
+        symbol: main --expect-section > fails when a tag is bumped past the gathered version
+  metadata:
+    created_at: 2026-12-22T13:48:22.401Z
+    updated_at: 2026-12-22T13:48:22.401Z
+    version: 1
+testing.testcasesketch.main-expect-section-needs-a-version:
+  id: e9d5659e-71a0-4a02-89f3-61fbacc1a398
+  path: testing.testcasesketch.main-expect-section-needs-a-version
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: main --expect-section > needs a version
+  attributes:
+    status: automated
+  source_reference:
+    provenance: manual
+    locations:
+      - file: scripts/gather-changelog.test.mjs
+        symbol: main --expect-section > needs a version
+  metadata:
+    created_at: 2026-12-22T13:48:22.401Z
+    updated_at: 2026-12-22T13:48:22.401Z
+    version: 1
+testing.testcasesketch.main-expect-section-passes-for-a-gathered-version:
+  id: 1838f699-568f-48dc-b110-4a3f059179c1
+  path: testing.testcasesketch.main-expect-section-passes-for-a-gathered-version
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: main --expect-section > passes for a gathered version
+  attributes:
+    status: automated
+  source_reference:
+    provenance: manual
+    locations:
+      - file: scripts/gather-changelog.test.mjs
+        symbol: main --expect-section > passes for a gathered version
+  metadata:
+    created_at: 2026-12-22T13:48:22.401Z
+    updated_at: 2026-12-22T13:48:22.401Z
+    version: 1
+testing.testcasesketch.main-expect-section-rejects-a-value-that-is-not-a-version:
+  id: 61c59b87-ac08-4a0b-949d-fa6bb70e7a8c
+  path: testing.testcasesketch.main-expect-section-rejects-a-value-that-is-not-a-version
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: main --expect-section > rejects a value that is not a version
+  attributes:
+    status: automated
+  source_reference:
+    provenance: manual
+    locations:
+      - file: scripts/gather-changelog.test.mjs
+        symbol: main --expect-section > rejects a value that is not a version
+  metadata:
+    created_at: 2026-12-22T13:48:22.401Z
+    updated_at: 2026-12-22T13:48:22.401Z
+    version: 1
+testing.testcasesketch.main-expect-section-rejects-options-it-does-not-use:
+  id: 389e294b-7cf7-473c-9160-7bae484fbc9a
+  path: testing.testcasesketch.main-expect-section-rejects-options-it-does-not-use
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: main --expect-section > rejects options it does not use
+  attributes:
+    status: automated
+  source_reference:
+    provenance: manual
+    locations:
+      - file: scripts/gather-changelog.test.mjs
+        symbol: main --expect-section > rejects options it does not use
+  metadata:
+    created_at: 2026-12-22T13:59:35.897Z
+    updated_at: 2026-12-22T13:59:35.897Z
+    version: 1
+testing.testcasesketch.main-options-gathers-for-package-jsons-version-dated-today:
+  id: 9197120b-7feb-47a6-9a71-68d14470767b
+  path: testing.testcasesketch.main-options-gathers-for-package-jsons-version-dated-today
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: main options > gathers for package.json's version, dated today
+  attributes:
+    status: automated
+  source_reference:
+    provenance: manual
+    locations:
+      - file: scripts/gather-changelog.test.mjs
+        symbol: main options > gathers for package.json's version, dated today
+  metadata:
+    created_at: 2026-12-22T13:48:22.401Z
+    updated_at: 2026-12-22T13:48:22.401Z
+    version: 1
+testing.testcasesketch.main-options-prints-the-section-and-writes-nothing-with-dry-run:
+  id: 77059596-f2d9-42a5-9e74-5a132d396798
+  path: testing.testcasesketch.main-options-prints-the-section-and-writes-nothing-with-dry-run
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: main options > prints the section and writes nothing with --dry-run
+  attributes:
+    status: automated
+  source_reference:
+    provenance: manual
+    locations:
+      - file: scripts/gather-changelog.test.mjs
+        symbol: main options > prints the section and writes nothing with --dry-run
+  metadata:
+    created_at: 2026-12-22T13:48:22.401Z
+    updated_at: 2026-12-22T13:48:22.401Z
+    version: 1
+testing.testcasesketch.main-options-rejects-a-malformed-version-and-a-malformed-date:
+  id: bcd4e7c6-27d3-4001-895e-2c5371082f47
+  path: testing.testcasesketch.main-options-rejects-a-malformed-version-and-a-malformed-date
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: main options > rejects a malformed version and a malformed date
+  attributes:
+    status: automated
+  source_reference:
+    provenance: manual
+    locations:
+      - file: scripts/gather-changelog.test.mjs
+        symbol: main options > rejects a malformed version and a malformed date
+  metadata:
+    created_at: 2026-12-22T13:48:22.401Z
+    updated_at: 2026-12-22T13:48:22.401Z
+    version: 1
+testing.testcasesketch.main-options-rejects-an-unknown-option:
+  id: 201e0c3e-72ba-4982-9e98-11464a241010
+  path: testing.testcasesketch.main-options-rejects-an-unknown-option
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: main options > rejects an unknown option
+  attributes:
+    status: automated
+  source_reference:
+    provenance: manual
+    locations:
+      - file: scripts/gather-changelog.test.mjs
+        symbol: main options > rejects an unknown option
+  metadata:
+    created_at: 2026-12-22T13:48:22.401Z
+    updated_at: 2026-12-22T13:48:22.401Z
+    version: 1
+testing.testcasesketch.main-options-rejects-date-without-a-value:
+  id: c929de71-bb4c-4a6e-8dbd-5dce28e7ffc5
+  path: testing.testcasesketch.main-options-rejects-date-without-a-value
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: main options > rejects --date without a value
+  attributes:
+    status: automated
+  source_reference:
+    provenance: manual
+    locations:
+      - file: scripts/gather-changelog.test.mjs
+        symbol: main options > rejects --date without a value
+  metadata:
+    created_at: 2026-12-22T13:48:22.401Z
+    updated_at: 2026-12-22T13:48:22.401Z
+    version: 1
+testing.testcasesketch.main-options-takes-a-version-and-a-date:
+  id: 42a42fdf-240e-4b4b-87cc-8ce3e87e4904
+  path: testing.testcasesketch.main-options-takes-a-version-and-a-date
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: main options > takes a version and a --date
+  attributes:
+    status: automated
+  source_reference:
+    provenance: manual
+    locations:
+      - file: scripts/gather-changelog.test.mjs
+        symbol: main options > takes a version and a --date
+  metadata:
+    created_at: 2026-12-22T13:48:22.401Z
+    updated_at: 2026-12-22T13:48:22.401Z
+    version: 1
 testing.testcasesketch.map-canvas-pin-popover-inside-a-modal-the-first-escape-closes-only-the-pin-popover-the-second-e5147256:
   id: 54d9c053-9011-4903-8742-41ced186afd2
   path: testing.testcasesketch.map-canvas-pin-popover-inside-a-modal-the-first-escape-closes-only-the-pin-popover-the-second-e5147256
@@ -39999,6 +40503,96 @@ testing.testcasesketch.pane-rail-mark-keys-stays-unique-when-an-id-looks-like-a-
     created_at: 2026-11-25T23:32:47.368Z
     updated_at: 2026-11-25T23:32:47.368Z
     version: 1
+testing.testcasesketch.parse-fragment-closes-a-fence-only-with-a-bare-run-at-least-as-long-as-the-opener:
+  id: 61c44642-88d0-4d5f-9d92-f17c12d8ef3e
+  path: testing.testcasesketch.parse-fragment-closes-a-fence-only-with-a-bare-run-at-least-as-long-as-the-opener
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: parseFragment > closes a fence only with a bare run at least as long as the opener
+  attributes:
+    status: automated
+  source_reference:
+    provenance: manual
+    locations:
+      - file: scripts/gather-changelog.test.mjs
+        symbol: parseFragment > closes a fence only with a bare run at least as long as the opener
+  metadata:
+    created_at: 2026-12-22T13:48:22.399Z
+    updated_at: 2026-12-22T13:48:22.399Z
+    version: 1
+testing.testcasesketch.parse-fragment-does-not-take-a-line-in-a-code-fence-for-a-heading:
+  id: caa294a4-ac55-4e46-9a65-983ba1919109
+  path: testing.testcasesketch.parse-fragment-does-not-take-a-line-in-a-code-fence-for-a-heading
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: "parseFragment > does not take a ### line in a code fence for a heading"
+  attributes:
+    status: automated
+  source_reference:
+    provenance: manual
+    locations:
+      - file: scripts/gather-changelog.test.mjs
+        symbol: "parseFragment > does not take a ### line in a code fence for a heading"
+  metadata:
+    created_at: 2026-12-22T13:48:22.399Z
+    updated_at: 2026-12-22T13:48:22.399Z
+    version: 1
+testing.testcasesketch.parse-fragment-does-not-take-inline-code-that-starts-a-line-for-a-fence:
+  id: e331c06e-0429-4385-9c15-c15443d56cda
+  path: testing.testcasesketch.parse-fragment-does-not-take-inline-code-that-starts-a-line-for-a-fence
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: parseFragment > does not take inline code that starts a line for a fence
+  attributes:
+    status: automated
+  source_reference:
+    provenance: manual
+    locations:
+      - file: scripts/gather-changelog.test.mjs
+        symbol: parseFragment > does not take inline code that starts a line for a fence
+  metadata:
+    created_at: 2026-12-22T13:48:22.399Z
+    updated_at: 2026-12-22T13:48:22.399Z
+    version: 1
+testing.testcasesketch.parse-fragment-reads-each-heading-with-its-text-as-written:
+  id: ffbe4e51-936d-4749-833f-397a7c889341
+  path: testing.testcasesketch.parse-fragment-reads-each-heading-with-its-text-as-written
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: parseFragment > reads each heading with its text as written
+  attributes:
+    status: automated
+  source_reference:
+    provenance: manual
+    locations:
+      - file: scripts/gather-changelog.test.mjs
+        symbol: parseFragment > reads each heading with its text as written
+  metadata:
+    created_at: 2026-12-22T13:48:22.399Z
+    updated_at: 2026-12-22T13:48:22.399Z
+    version: 1
+testing.testcasesketch.parse-fragment-rejects-s:
+  id: 3fc4514a-2874-4d7d-892f-362ab251f96a
+  path: testing.testcasesketch.parse-fragment-rejects-s
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: parseFragment > rejects %s
+  attributes:
+    status: automated
+  source_reference:
+    provenance: manual
+    locations:
+      - file: scripts/gather-changelog.test.mjs
+        symbol: parseFragment > rejects %s
+  metadata:
+    created_at: 2026-12-22T13:48:22.399Z
+    updated_at: 2026-12-22T13:48:22.399Z
+    version: 1
 testing.testcasesketch.pause-on-hover-and-focus-holds-a-toast-while-the-pointer-is-over-it-and-resumes-with-the-time-that-bc523e6a:
   id: 9cb75f60-e31b-4bc0-8770-5b6d6e538cfe
   path: testing.testcasesketch.pause-on-hover-and-focus-holds-a-toast-while-the-pointer-is-over-it-and-resumes-with-the-time-that-bc523e6a
@@ -42295,6 +42889,60 @@ testing.testcasesketch.reach-summary-text-counts-nodes-and-layers-and-names-the-
     created_at: 2026-11-24T19:01:20.531Z
     updated_at: 2026-11-24T19:01:20.531Z
     version: 1
+testing.testcasesketch.read-fragments-is-empty-when-there-is-no-directory:
+  id: f1a6ff6f-ed9f-449e-9327-26e8818322ed
+  path: testing.testcasesketch.read-fragments-is-empty-when-there-is-no-directory
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: readFragments > is empty when there is no directory
+  attributes:
+    status: automated
+  source_reference:
+    provenance: manual
+    locations:
+      - file: scripts/gather-changelog.test.mjs
+        symbol: readFragments > is empty when there is no directory
+  metadata:
+    created_at: 2026-12-22T13:48:22.400Z
+    updated_at: 2026-12-22T13:48:22.400Z
+    version: 1
+testing.testcasesketch.read-fragments-orders-by-issue-number-not-by-name-and-skips-the-readme:
+  id: 22eebd36-d1c6-4c6e-bab1-620a6eeb40fc
+  path: testing.testcasesketch.read-fragments-orders-by-issue-number-not-by-name-and-skips-the-readme
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: readFragments > orders by issue number, not by name, and skips the README
+  attributes:
+    status: automated
+  source_reference:
+    provenance: manual
+    locations:
+      - file: scripts/gather-changelog.test.mjs
+        symbol: readFragments > orders by issue number, not by name, and skips the README
+  metadata:
+    created_at: 2026-12-22T13:48:22.399Z
+    updated_at: 2026-12-22T13:48:22.399Z
+    version: 1
+testing.testcasesketch.read-fragments-rejects-a-name-that-is-not-issue-slug-md:
+  id: fcb4b077-eec3-4c31-910d-2227b44e6f40
+  path: testing.testcasesketch.read-fragments-rejects-a-name-that-is-not-issue-slug-md
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: readFragments > rejects a name that is not <issue>-<slug>.md
+  attributes:
+    status: automated
+  source_reference:
+    provenance: manual
+    locations:
+      - file: scripts/gather-changelog.test.mjs
+        symbol: readFragments > rejects a name that is not <issue>-<slug>.md
+  metadata:
+    created_at: 2026-12-22T13:48:22.400Z
+    updated_at: 2026-12-22T13:48:22.400Z
+    version: 1
 testing.testcasesketch.release-velocity-counts-a-short-hold-against-the-velocity:
   id: 7db31e00-debe-4273-a1eb-81cd1a0d7fbf
   path: testing.testcasesketch.release-velocity-counts-a-short-hold-against-the-velocity
@@ -42420,6 +43068,24 @@ testing.testcasesketch.release-velocity-uses-the-press-as-the-start-of-a-drag-sh
   metadata:
     created_at: 2026-11-24T19:01:20.543Z
     updated_at: 2026-11-24T19:01:20.543Z
+    version: 1
+testing.testcasesketch.release-yml-runs-both-changelog-guards-in-the-test-job-ahead-of-the-release-job:
+  id: ebb624f6-7b9b-4038-adda-9d290640df21
+  path: testing.testcasesketch.release-yml-runs-both-changelog-guards-in-the-test-job-ahead-of-the-release-job
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: release.yml > runs both changelog guards in the test job, ahead of the release job
+  attributes:
+    status: automated
+  source_reference:
+    provenance: manual
+    locations:
+      - file: scripts/gather-changelog.test.mjs
+        symbol: release.yml > runs both changelog guards in the test job, ahead of the release job
+  metadata:
+    created_at: 2026-12-22T13:59:35.897Z
+    updated_at: 2026-12-22T13:59:35.897Z
     version: 1
 testing.testcasesketch.reorder-a-reversal-reaches-the-reversed-order:
   id: 7e8214f8-f0bc-4d8e-9aa2-0cd09da29e50
@@ -43252,6 +43918,60 @@ testing.testcasesketch.sanitize-layered-graph-snapshot-makes-layered-graph-snaps
   metadata:
     created_at: 2026-11-24T19:01:20.539Z
     updated_at: 2026-11-24T19:01:20.539Z
+    version: 1
+testing.testcasesketch.section-body-is-null-when-the-version-has-no-heading:
+  id: c651a2a8-8019-453f-ad22-cc78453de422
+  path: testing.testcasesketch.section-body-is-null-when-the-version-has-no-heading
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: sectionBody > is null when the version has no heading
+  attributes:
+    status: automated
+  source_reference:
+    provenance: manual
+    locations:
+      - file: scripts/gather-changelog.test.mjs
+        symbol: sectionBody > is null when the version has no heading
+  metadata:
+    created_at: 2026-12-22T13:48:22.400Z
+    updated_at: 2026-12-22T13:48:22.400Z
+    version: 1
+testing.testcasesketch.section-body-matches-the-whole-version-not-a-longer-one:
+  id: 2be1e6e4-df0f-4a34-ba41-47d39bb9fc93
+  path: testing.testcasesketch.section-body-matches-the-whole-version-not-a-longer-one
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: sectionBody > matches the whole version, not a longer one
+  attributes:
+    status: automated
+  source_reference:
+    provenance: manual
+    locations:
+      - file: scripts/gather-changelog.test.mjs
+        symbol: sectionBody > matches the whole version, not a longer one
+  metadata:
+    created_at: 2026-12-22T13:48:22.400Z
+    updated_at: 2026-12-22T13:48:22.400Z
+    version: 1
+testing.testcasesketch.section-body-returns-the-text-up-to-the-next-section:
+  id: af0c3031-8882-454e-9797-635440d67c93
+  path: testing.testcasesketch.section-body-returns-the-text-up-to-the-next-section
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: sectionBody > returns the text up to the next section
+  attributes:
+    status: automated
+  source_reference:
+    provenance: manual
+    locations:
+      - file: scripts/gather-changelog.test.mjs
+        symbol: sectionBody > returns the text up to the next section
+  metadata:
+    created_at: 2026-12-22T13:48:22.400Z
+    updated_at: 2026-12-22T13:48:22.400Z
     version: 1
 testing.testcasesketch.select-does-not-open-from-its-trigger-while-disabled:
   id: 9c51a2cb-0b08-45b8-9d9a-e7a33b6bb6ed

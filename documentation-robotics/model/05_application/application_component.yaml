@@ -1,3 +1,21 @@
+application.applicationcomponent.changelog-gatherer:
+  id: 03f8b76b-31c2-4b3a-aa9d-7b6f345c9dd3
+  path: application.applicationcomponent.changelog-gatherer
+  spec_node_id: application.applicationcomponent
+  type: applicationcomponent
+  layer_id: application
+  name: Changelog Gatherer
+  description: "scripts/gather-changelog.mjs taken as the repo tooling component that owns the changelog fragments' lifecycle: validating them in CI and gathering them into CHANGELOG.md at release. The published package does not ship it."
+  attributes:
+    type: internal
+  source_reference:
+    provenance: manual
+    locations:
+      - file: scripts/gather-changelog.mjs
+  metadata:
+    created_at: 2026-12-22T14:01:55.075Z
+    updated_at: 2026-12-22T14:01:55.075Z
+    version: 1
 application.applicationcomponent.consumer-smoke-test-app:
   id: 63c2b349-c239-4e01-b4f3-f4b9917c157b
   path: application.applicationcomponent.consumer-smoke-test-app
