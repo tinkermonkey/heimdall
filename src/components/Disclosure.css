@@ -45,7 +45,6 @@
 
 .disclosure__label {
   min-width: 0;
-  flex: 1 1 auto;
 }
 
 .disclosure__count {
@@ -57,7 +56,7 @@
 }
 
 .disclosure__body {
-  padding: 4px 12px 12px 32px;
+  padding: 4px 12px 12px 34px;
   font-size: 13px;
   color: rgb(var(--canvas-fg-2));
 }
@@ -81,7 +80,7 @@
 }
 
 .disclosure--quiet > .disclosure__body {
-  padding: 2px 0 8px 20px;
+  padding: 2px 0 8px 22px;
 }
 
 @media (prefers-reduced-motion: reduce) {
