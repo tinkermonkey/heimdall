@@ -43971,7 +43971,7 @@ testing.testcasesketch.shell-layout-chrome-variables-builds-the-heights-from-the
   type: testcasesketch
   layer_id: testing
   name: ShellLayout chrome variables > builds the heights from the bar-height variables, adds the insets on top, and keeps an absent bar at 0px
-  description: "Vitest, server render: with no variable set the `--shell-*-h` and `--shell-sticky-top` text and the root's scroll-padding name the four bar-height variables with today's defaults (48px, 48px, 56px, 27px for the mobile header); an absent bar is `0px`; the inset is added on top for a page shell and left out of an embedded one."
+  description: "Vitest, server render: with no variable set the `--shell-*-h` and `--shell-sticky-top` text and the root's scroll-padding name the bar-height variables with today's defaults (48px titlebar, 48px topbar, 27px statusbar); an absent bar is `0px`; the inset is added on top for a page shell and left out of an embedded one. The mobile header's variable (56px) is exercised by the Playwright spec, as the server HTML draws no mobile header."
   attributes:
     status: automated
   source_reference:
@@ -43981,8 +43981,8 @@ testing.testcasesketch.shell-layout-chrome-variables-builds-the-heights-from-the
         symbol: ShellLayout chrome variables > builds the heights from the bar-height variables, adds the insets on top, and keeps an absent bar at 0px
   metadata:
     created_at: 2026-12-22T11:54:46.820Z
-    updated_at: 2026-12-22T11:54:46.820Z
-    version: 1
+    updated_at: 2026-12-22T12:07:33.202Z
+    version: 2
 testing.testcasesketch.shell-layout-chrome-variables-gives-each-shell-its-own-a-nested-one-included:
   id: 2a9be574-3931-4ee9-82db-c7ed43d852ac
   path: testing.testcasesketch.shell-layout-chrome-variables-gives-each-shell-its-own-a-nested-one-included

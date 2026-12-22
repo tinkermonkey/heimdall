@@ -32594,11 +32594,6 @@
   layer: testing
   category: structural
 - source: testing.testcoveragetarget.shell-layout-chrome
-  target: testing.testcasesketch.shell-layout-chrome-variables-builds-the-heights-from-the-bar-height-variables-adds-the-insets-on-3f956672
-  predicate: composes
-  layer: testing
-  category: structural
-- source: testing.testcoveragetarget.shell-layout-chrome
   target: testing.testcasesketch.shell-layout-slots-a-hidden-sidebar-needs-no-sections-and-draws-no-app-title-rail
   predicate: composes
   layer: testing
@@ -32656,6 +32651,11 @@
   category: structural
 - source: testing.testcoveragetarget.shell-scroll-model
   target: testing.testcasesketch.shell-layout-chrome-variables-adds-the-safe-area-insets-to-the-bars-at-the-screens-edges-and-to-c70959f8
+  predicate: composes
+  layer: testing
+  category: structural
+- source: testing.testcoveragetarget.shell-scroll-model
+  target: testing.testcasesketch.shell-layout-chrome-variables-builds-the-heights-from-the-bar-height-variables-adds-the-insets-on-3f956672
   predicate: composes
   layer: testing
   category: structural

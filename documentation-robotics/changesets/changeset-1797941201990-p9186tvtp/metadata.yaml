@@ -1,0 +1,10 @@
+id: changeset-1797941201990-p9186tvtp
+name: shell-bar-height-variables-752-review-fixes
+description: "Review fixes to the landed plan `shell-bar-height-variables-752` (#752, PR #753). **In scope:** the `ux.librarycomponent.shell-layout` description (stale example text for the `-h` variables, where variables set below `:root` take effect, a stylesheet versus the `style` prop for overriding the `-h` variables, the mobile header's variable, the specificity statement limited to the three bars); the Vitest sketch's description and its coverage target (`shell-scroll-model`, as its siblings). **Done when:** the description matches the code."
+created: 2026-12-22T12:06:42.009Z
+modified: 2026-12-22T12:07:35.197Z
+status: committed
+baseSnapshot: v2:sha256:32c82ed48e3a76763e266bf90f69dd7cff93d19aa0cb67bb767ea36ca74422ad
+origin:
+  kind: plan
+purpose: plan

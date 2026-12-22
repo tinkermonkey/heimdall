@@ -1,0 +1,14 @@
+id: changeset-1797941232427-6lb2if63l
+name: extract-e209bf3..3b53352
+description: "As-built record for the review fixes to #752 (shell-bar-height-variables-752-review-fixes)"
+created: 2026-12-22T12:07:12.451Z
+modified: 2026-12-22T12:07:35.251Z
+status: recorded
+baseSnapshot: v2:sha256:32c82ed48e3a76763e266bf90f69dd7cff93d19aa0cb67bb767ea36ca74422ad
+origin:
+  kind: extract
+purpose: verification
+verifies: changeset-1797941201990-p9186tvtp
+scope:
+  since: origin/main
+  codeCommit: 3b53352686228b13061c3fa3ab67954e01f3ff48
