@@ -1,0 +1,14 @@
+id: changeset-1797903653800-04aks0yvy
+name: extract-64e5cf6..899a470
+description: As-built record of hierarchy-tree-670 since main, to verify the plan against the build.
+created: 2026-12-22T01:40:53.819Z
+modified: 2026-12-22T01:42:19.885Z
+status: recorded
+baseSnapshot: v2:sha256:af02da7f4dfa90f4cedc2711f18c842dde170c90e4489dbc2ec606e9c7fdf3ef
+origin:
+  kind: extract
+purpose: verification
+verifies: changeset-1797902986351-mr7ppalcs
+scope:
+  since: origin/main
+  codeCommit: 899a470ec67c830a5ffba91250f39d23b0a56cab

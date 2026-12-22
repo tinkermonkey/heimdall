@@ -1,0 +1,10 @@
+id: changeset-1797903939358-wlwai7vjh
+name: close-model-gaps-pr-736
+description: "Close model gaps found reviewing PR #736 (#670): the HierarchyRow and HierarchyTree descriptions state that kind and domain are optional, that a more row has no chevron and no aria-selected, and that the tree hands its rows the roving tab stop through a context."
+created: 2026-12-22T01:45:39.384Z
+modified: 2026-12-22T01:45:56.718Z
+status: committed
+baseSnapshot: v2:sha256:fbe2e4402fcfcf84896f99b9d5e2765f8893261dde42e63daf78a8a908c6d0f0
+origin:
+  kind: plan
+purpose: plan

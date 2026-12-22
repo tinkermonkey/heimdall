@@ -1,6 +1,6 @@
 ---
 name: heimdall-overlays
-description: Heimdall component guide for Overlays: Modal, ConfirmDialog, Toast, Tooltip, Popover, CommandPalette, WorkspaceSwitcherDialog, Drawer
+description: Heimdall component guide for Overlays: Modal, ConfirmDialog, Toast, ToastProvider, Tooltip, Popover, CommandPalette, WorkspaceSwitcherDialog, Drawer
 ---
 
 Import all components from `@tinkermonkey/heimdall-ui`. Import the CSS once at your app entry point:
@@ -245,11 +245,88 @@ import { Toast } from '@tinkermonkey/heimdall-ui'
 
 - Position it yourself: the root is `position: relative` with `max-width: 400px`. Pass `style` for one toast, or wrap several in a fixed flex column.
 - Variant icons: success `check`, error `x`, warning `alert`, info `info`. Colors: emerald, rose, amber, cyan.
-- `error` and `warning` render `role="alert"` with `aria-live="assertive"`; the others `role="status"` with `aria-live="polite"`.
+- `error` and `warning` render `role="alert"` with `aria-live="assertive"`; the others `role="status"` with `aria-live="polite"`. (Inside a `ToastProvider` only `error` is assertive.)
+- The slide-in is off under `prefers-reduced-motion`.
 - The timer reads the latest `onClose`, so an inline arrow does not restart it. It restarts when `open` or `duration` changes.
 - Hover or focus pauses the timer (`pauseOnInteraction`); moving the pointer out, or focus out of the toast, resumes it with the time that was left, not a full `duration`. Pass `pauseOnInteraction={false}` for the old behaviour. A pointer click on the action also leaves focus inside the toast, so it stays paused until focus moves; a toast with an action is best given a longer `duration` or `duration={0}` with the caller closing it, since a keyboard user may not reach the action in 4 seconds.
 - `duration={0}` keeps the toast open until the dismiss button is clicked. The dismiss button always renders.
-- There is no queue. Manage which toasts are open in your own state.
+- `Toast` has no queue and does not position itself. To show several, wrap the app in `ToastProvider` and call `useToast()` (below).
+
+---
+
+## ToastProvider
+
+Stacks an app's toasts. Wrap the app once; any component under it shows and dismisses toasts with `useToast()`. Each toast is a `Toast`, so its action slot and pause on hover or focus work as they do alone, and the plain `Toast` still works without a provider.
+
+```tsx
+import { ToastProvider, useToast } from '@tinkermonkey/heimdall-ui'
+```
+
+### Props
+
+| Prop | Type | Default | Description |
+| ---- | ---- | ------- | ----------- |
+| `children` | `ReactNode` | — | The app |
+
+### useToast()
+
+Returns a stable `{ toast, dismiss }` (it does not change when toasts come and go, so a component that calls it does not re-render for them). It throws outside a `ToastProvider`.
+
+| Member | Type | Description |
+| ------ | ---- | ----------- |
+| `toast` | `(options: ToastOptions) => string` | Shows a toast at the bottom of the stack and returns its id |
+| `dismiss` | `(id: string) => void` | Removes that toast; an id that is gone already does nothing |
+
+`ToastOptions`:
+
+| Option | Type | Default | Description |
+| ------ | ---- | ------- | ----------- |
+| `variant` | `ToastVariant` (`'success' \| 'error' \| 'warning' \| 'info'`) | `'info'` | Icon and color |
+| `title` | `string` | — | Primary message |
+| `subtitle` | `string` | — | Secondary detail |
+| `duration` | `number` | see below | Milliseconds before it closes; `0` keeps it until dismissed. An explicit value always wins |
+| `action` | `ToastAction` (`{ label: string; onClick: () => void }`) | — | One text button under the message. It does not dismiss the toast; call `dismiss(id)` |
+
+Default `duration`: 4000; `error` stays until dismissed (`0`); a toast with an `action` lasts 8000 and pauses while hovered or focused.
+
+### Usage
+
+```tsx
+// Once, at the app root
+<ToastProvider>
+  <App />
+</ToastProvider>
+
+// Anywhere below it
+function SaveButton() {
+  const { toast, dismiss } = useToast()
+  const save = async () => {
+    try {
+      await saveClass()
+      toast({ variant: 'success', title: 'Class saved', subtitle: 'cls_organism' })
+    } catch {
+      toast({ variant: 'error', title: 'Save failed', subtitle: 'svc_ingest timed out after 30s.' })
+    }
+  }
+  const remove = () => {
+    const id = toast({
+      title: 'Deleted cls_organism',
+      subtitle: '47 individuals were unlinked.',
+      action: { label: 'Undo', onClick: () => { restore(); dismiss(id) } },
+    })
+  }
+  return <Button onClick={save}>Save</Button>
+}
+```
+
+### Gotchas
+
+- The viewport is a `role="region"` named "Notifications", fixed bottom-right (24px in, `z-index: 300`) and 380px wide, with the newest toast at the bottom. At 640px and narrower it runs the width of the screen, 12px in. Each offset adds `env(safe-area-inset-*)` (0 unless the page sets `viewport-fit=cover`), so on a notched phone the stack stays clear of the home indicator: do not add safe-area padding around the provider. The empty viewport does not catch clicks.
+- Announcements: each toast is its own live region, polite (`role="status"`) and assertive (`role="alert"`) for `error` only. A `warning` is polite here, unlike a bare `Toast`.
+- Focus is never moved to a toast. A keyboard user reaches the action and the dismiss button by tabbing, and the timer pauses while focus is inside.
+- Each toast times itself from when it was shown. An `error` with an `action` also stays until dismissed.
+- There is no maximum stack, de-duplication, promise helper or other corner. Call `dismiss(id)` to cap the stack yourself.
+- `ToastProvider` renders inline beside its children; put it at the app root, outside any element with a `transform`, `filter` or `contain`, which would turn the fixed viewport into one relative to that element.
 
 ---
 

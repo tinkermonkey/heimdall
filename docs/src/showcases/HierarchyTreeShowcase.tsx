@@ -20,10 +20,14 @@ const TREE_ROWS: HierarchyRowProps[] = [
 
 export function HierarchyTreeShowcase() {
   const [selectedIdx, setSelectedIdx] = useState<number | null>(null)
+  const [open, setOpen] = useState<Record<string, boolean>>({ life: true, 'life.linnaean': true })
+  const [picked, setPicked] = useState<string | null>(null)
+  const toggle = (id: string) => (v: boolean) => setOpen((o) => ({ ...o, [id]: v }))
+  const pick = (id: string) => ({ selected: picked === id, onSelect: () => setPicked(id) })
 
   return (
     <div>
-      <PageHeader name="HierarchyTree / HierarchyRow" description="Hierarchical tree display with depth-based indentation, domain-colored swatches, and row metadata." />
+      <PageHeader name="HierarchyTree / HierarchyRow" description="Hierarchical tree display with depth-based indentation, swatches, row metadata, rows that open and close, and arrow-key navigation." />
       <ShowcaseSection label="Full hierarchy tree">
         <HierarchyTree>
           {TREE_ROWS.map((row, idx) => (
@@ -61,12 +65,50 @@ export function HierarchyTreeShowcase() {
           <HierarchyRow depth={2} kind="class" label="works_at_class" domain="software" description="Works at relationship class" />
         </HierarchyTree>
       </ShowcaseSection>
+      <ShowcaseSection label="Expandable rows and keyboard navigation (Up, Down, Right, Left, Home, End, Enter)">
+        <HierarchyTree aria-label="Navigator">
+          <HierarchyRow depth={0} kind="taxonomy" tone="amber" label="life" meta="3" expanded={!!open.life} onExpandedChange={toggle('life')} {...pick('life')} />
+          {open.life && (
+            <>
+              <HierarchyRow depth={1} kind="scheme" tone="cyan" label="life.linnaean" meta="12" expanded={!!open['life.linnaean']} onExpandedChange={toggle('life.linnaean')} {...pick('life.linnaean')} />
+              {open['life.linnaean'] && (
+                <>
+                  <HierarchyRow depth={2} kind="class" tone="violet" label="cls_organism" meta="47" expanded={!!open.cls_organism} onExpandedChange={toggle('cls_organism')} {...pick('cls_organism')} />
+                  {open.cls_organism && (
+                    <>
+                      <HierarchyRow depth={3} kind="individual" tone="emerald" label="ind_e_coli_k12" {...pick('ind_e_coli_k12')} />
+                      <HierarchyRow depth={3} kind="individual" tone="emerald" label="ind_arabidopsis" {...pick('ind_arabidopsis')} />
+                      <HierarchyRow depth={3} variant="more" label="+ 44 more in cls_organism" {...pick('more')} />
+                    </>
+                  )}
+                  <HierarchyRow depth={2} kind="class" tone="violet" label="cls_cell" meta="0" {...pick('cls_cell')} />
+                </>
+              )}
+            </>
+          )}
+          <HierarchyRow depth={0} kind="taxonomy" tone="amber" label="climate" meta="2" expanded={!!open.climate} onExpandedChange={toggle('climate')} {...pick('climate')} />
+        </HierarchyTree>
+        <div style={{ fontSize: 12, marginTop: 8, color: 'rgb(var(--canvas-fg-3))' }}>Selected: {picked ?? 'none'}</div>
+      </ShowcaseSection>
+      <ShowcaseSection label="Kinds and tones">
+        <HierarchyTree>
+          {(['amber', 'cyan', 'emerald', 'rose', 'violet', 'neutral'] as const).map((tone) => (
+            <HierarchyRow key={tone} depth={0} kind={tone} tone={tone} label={`tone_${tone}`} />
+          ))}
+          <HierarchyRow depth={0} kind="shape" domain="software" label="any_other_kind" />
+        </HierarchyTree>
+      </ShowcaseSection>
       <ShowcaseSection label="Props">
         <PropsTable>
-          <PropRow name="HierarchyTree" type="component" description="Container for HierarchyRow children" />
+          <PropRow name="HierarchyTree" type="component" description="role='tree' container for HierarchyRow children: rows are treeitems with aria-level, aria-expanded and aria-selected; one tab stop; Up, Down, Right, Left, Home, End move, Enter and Space select" />
           <PropRow name="HierarchyRow" type="component" description="Individual row with depth, kind, label, domain, and description" />
           <PropRow name="HierarchyRow.depth" type="number" def="0" description="Nesting depth for indentation (0-based); controls connector line and left padding" />
-          <PropRow name="HierarchyRow.kind" type="'taxonomy' | 'scheme' | 'class'" description="Entity type classification" />
+          <PropRow name="HierarchyRow.kind" type="string" description="Kind badge text. 'taxonomy', 'scheme', 'class' and 'individual' have a look of their own; any other string is drawn neutral" />
+          <PropRow name="HierarchyRow.tone" type="'amber' | 'cyan' | 'emerald' | 'rose' | 'violet' | 'neutral' | undefined" description="Status colour for the swatch and the kind badge, over domain" />
+          <PropRow name="HierarchyRow.expanded" type="boolean | undefined" description="Draws a chevron; the row is open when true. A click on the chevron asks for the change, a click on the row only selects" />
+          <PropRow name="HierarchyRow.defaultExpanded" type="boolean | undefined" description="Draws a chevron and keeps the open state itself" />
+          <PropRow name="HierarchyRow.onExpandedChange" type="(expanded: boolean) => void | undefined" description="Called when the chevron, or Right and Left in a tree, opens or closes the row" />
+          <PropRow name="HierarchyRow.variant" type="'default' | 'more'" def="'default'" description="'more' is the dashed + N more action row: no swatch, kind or chevron" />
           <PropRow name="HierarchyRow.label" type="string" description="Display label for the row" />
           <PropRow name="HierarchyRow.domain" type="HierarchyDomain" description="Domain for color-coding: 'life' (emerald), 'climate' (amber), 'software' (indigo), 'default' (gray), or any custom string (falls back to gray)" />
           <PropRow name="HierarchyRow.description" type="string | undefined" description="Description text shown to the right of the pill" />

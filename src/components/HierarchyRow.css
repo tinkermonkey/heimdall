@@ -104,6 +104,59 @@
   line-height: 1.55;
 }
 
+/* Expand chevron, inside the pill so every row at a depth starts at the same x. */
+.hierarchy-row__chevron {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+  width: 16px;
+  height: 16px;
+  margin-left: -4px;
+  color: rgb(var(--canvas-fg-3));
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  transition: background-color 120ms ease, color 120ms ease;
+}
+
+.hierarchy-row__chevron:hover {
+  background-color: rgb(var(--canvas-bg-2));
+  color: rgb(var(--canvas-fg-1));
+}
+
+.hierarchy-row__chevron svg {
+  transition: transform 120ms ease;
+}
+
+.hierarchy-row__chevron--open svg {
+  transform: rotate(90deg);
+}
+
+.hierarchy-row__chevron + .hierarchy-row__swatch {
+  margin-left: 2px;
+}
+
+/* tone: the swatch follows --domain-color (set inline); the kind takes the status colour. */
+.hierarchy-row--toned .hierarchy-row__kind {
+  color: rgb(var(--tone-fg));
+}
+
+/* individual: a leaf, a touch heavier than its class. */
+.hierarchy-row--individual .hierarchy-row__label {
+  font-weight: 500;
+}
+
+/* more: a quiet action row, not a node. */
+.hierarchy-row--more .hierarchy-row__pill {
+  border-style: dashed;
+  background-color: transparent;
+}
+
+.hierarchy-row--more .hierarchy-row__label {
+  font-weight: 400;
+  color: rgb(var(--semantic-cyan-fg));
+}
+
 /* Dark canvas overrides */
 body.dark-canvas .hierarchy-row:hover {
   background-color: rgb(var(--canvas-surface) / 0.5);
@@ -112,4 +165,8 @@ body.dark-canvas .hierarchy-row:hover {
 body.dark-canvas .hierarchy-row__pill {
   background-color: rgb(var(--canvas-surface-2) / 0.4);
   border-color: rgb(var(--canvas-border));
+}
+
+body.dark-canvas .hierarchy-row--more .hierarchy-row__pill {
+  background-color: transparent;
 }

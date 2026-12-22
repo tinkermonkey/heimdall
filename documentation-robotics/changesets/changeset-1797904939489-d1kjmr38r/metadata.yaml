@@ -1,0 +1,17 @@
+id: changeset-1797904939489-d1kjmr38r
+name: focus-ring-assertions-720
+description: |-
+  Focus rings are asserted in the DOM, not only in screenshots (#720). A new `expectFocusRing` test helper checks focus and the `--focus-ring` computed box-shadow.
+
+  **In scope:**
+  - One new `testing.testcasesketch`: the primitives spec's Button focus-ring test, composed by `testing.testcoveragetarget.primitive-components`.
+  - The helper and the changed assertions in existing specs add no model elements: `expectFocusRing` is a test utility, the other specs keep their test names.
+
+  **Done when:** the new test case is in the model with its source reference.
+created: 2026-12-22T02:02:19.510Z
+modified: 2026-12-22T02:12:22.877Z
+status: committed
+baseSnapshot: v2:sha256:787f52cd10394f9705acb7d021aa10f8ed41785a54c7bfd291c4d01810df7317
+origin:
+  kind: plan
+purpose: plan

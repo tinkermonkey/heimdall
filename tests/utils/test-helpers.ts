@@ -1,4 +1,4 @@
-import { Page, expect } from '@playwright/test'
+import { Locator, Page, expect } from '@playwright/test'
 
 export async function loadSelfHostedFonts(page: Page): Promise<void> {
   // Reference fonts through the dev server's same-origin /fonts/ URL (Vite serves
@@ -182,4 +182,34 @@ export async function settleShellHeight(page: Page): Promise<void> {
     const shell = document.querySelector<HTMLElement>('.shell-layout')
     if (shell) shell.style.minHeight = `${Math.ceil(shell.getBoundingClientRect().height)}px`
   })
+}
+
+/**
+ * Asserts that `locator` holds focus and draws the focus ring: its computed `box-shadow` contains
+ * what `var(--focus-ring)` resolves to on the same page (so a dark canvas or a theme override is
+ * followed, and no color literal lives in a test). Fails when focus is elsewhere, and when the ring
+ * is missing or is another shadow, such as the rose error ring. Retries until the ring settles.
+ *
+ * Use it for a default ring that a component draws with `box-shadow: var(--focus-ring)`. A
+ * screenshot of a focused control is only a backstop at the 1% ratio.
+ */
+export async function expectFocusRing(locator: Locator): Promise<void> {
+  await expect(locator).toBeFocused()
+  await expect
+    .poll(
+      () =>
+        locator.evaluate((el) => {
+          // Resolve the token beside the element so a scoped or dark-canvas value is the one read.
+          const probe = document.createElement('span')
+          probe.style.cssText = 'position:absolute;visibility:hidden;box-shadow:var(--focus-ring)'
+          ;(el.parentElement ?? document.body).appendChild(probe)
+          const token = getComputedStyle(probe).boxShadow
+          probe.remove()
+          const actual = getComputedStyle(el).boxShadow
+          if (token === 'none') return 'the --focus-ring token does not resolve to a box-shadow'
+          return actual.includes(token) ? 'ring' : `expected a box-shadow containing ${token}, got ${actual}`
+        }),
+      { message: 'the focused element draws the --focus-ring token' },
+    )
+    .toBe('ring')
 }
