@@ -1,0 +1,196 @@
+{
+  "version": 1,
+  "changesetId": "changeset-1797951435495-p5dstoy9u",
+  "changesetName": "extract-765-as-built",
+  "gitHead": "c46de94fc7a558c5b2112d03b1cde2906aa0f937",
+  "since": "origin/main",
+  "base": "d9cc3ed4b8630df017100dbe1e8000765b61f4c2",
+  "layers": null,
+  "writtenAt": "2026-12-22T15:08:17.201Z",
+  "staged": [
+    {
+      "id": "testing.testcasesketch.graph-canvas-escape-765-a-plain-escape-in-the-canvas-still-closes-the-popover",
+      "file": "src/components/__tests__/graphCanvasEscape.test.tsx",
+      "symbol": "GraphCanvas Escape (#765) > a plain Escape in the canvas still closes the popover",
+      "name": "GraphCanvas Escape (#765) > a plain Escape in the canvas still closes the popover",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.graph-canvas-escape-765-an-escape-during-a-composition-in-a-popover-field-keeps-the-popover",
+      "file": "src/components/__tests__/graphCanvasEscape.test.tsx",
+      "symbol": "GraphCanvas Escape (#765) > an Escape during a composition in a popover field keeps the popover",
+      "name": "GraphCanvas Escape (#765) > an Escape during a composition in a popover field keeps the popover",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.ime-composition-palette-arrows-765-an-arrow-down-during-a-composition-does-not-move-the-highlight-387cf4b8",
+      "file": "src/components/__tests__/overlayEscapeStack.test.tsx",
+      "symbol": "IME composition, palette arrows (#765) > an ArrowDown during a composition does not move the highlight and is not claimed",
+      "name": "IME composition, palette arrows (#765) > an ArrowDown during a composition does not move the highlight and is not claimed",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.ime-composition-palette-arrows-765-an-arrow-up-during-a-composition-does-not-move-the-highlight-and-686f4320",
+      "file": "src/components/__tests__/overlayEscapeStack.test.tsx",
+      "symbol": "IME composition, palette arrows (#765) > an ArrowUp during a composition does not move the highlight and is not claimed",
+      "name": "IME composition, palette arrows (#765) > an ArrowUp during a composition does not move the highlight and is not claimed",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.ime-composition-palette-arrows-765-arrows-outside-a-composition-still-move-the-highlight",
+      "file": "src/components/__tests__/overlayEscapeStack.test.tsx",
+      "symbol": "IME composition, palette arrows (#765) > arrows outside a composition still move the highlight",
+      "name": "IME composition, palette arrows (#765) > arrows outside a composition still move the highlight",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.tooltip-pointer-leave-while-the-trigger-holds-focus-765-a-controlled-tooltip-is-not-asked-to-close-0a56d8dc",
+      "file": "src/components/__tests__/Tooltip.test.tsx",
+      "symbol": "Tooltip pointer leave while the trigger holds focus (#765) > a controlled tooltip is not asked to close by pointer leave while focused, and is asked on blur",
+      "name": "Tooltip pointer leave while the trigger holds focus (#765) > a controlled tooltip is not asked to close by pointer leave while focused, and is asked on blur",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.tooltip-pointer-leave-while-the-trigger-holds-focus-765-a-focus-opened-tooltip-stays-when-the-9cc58d91",
+      "file": "src/components/__tests__/Tooltip.test.tsx",
+      "symbol": "Tooltip pointer leave while the trigger holds focus (#765) > a focus-opened tooltip stays when the pointer passes over the trigger and off",
+      "name": "Tooltip pointer leave while the trigger holds focus (#765) > a focus-opened tooltip stays when the pointer passes over the trigger and off",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.tooltip-pointer-leave-while-the-trigger-holds-focus-765-a-hover-only-open-still-hides-after-100ms-158b8ce1",
+      "file": "src/components/__tests__/Tooltip.test.tsx",
+      "symbol": "Tooltip pointer leave while the trigger holds focus (#765) > a hover-only open still hides after 100ms when the pointer leaves",
+      "name": "Tooltip pointer leave while the trigger holds focus (#765) > a hover-only open still hides after 100ms when the pointer leaves",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.tooltip-pointer-leave-while-the-trigger-holds-focus-765-focus-arriving-during-the-hide-delay-53fca8e6",
+      "file": "src/components/__tests__/Tooltip.test.tsx",
+      "symbol": "Tooltip pointer leave while the trigger holds focus (#765) > focus arriving during the hide delay cancels the hide",
+      "name": "Tooltip pointer leave while the trigger holds focus (#765) > focus arriving during the hide delay cancels the hide",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.tooltip-pointer-leave-while-the-trigger-holds-focus-765-focus-on-another-element-does-not-hold-the-f73c107a",
+      "file": "src/components/__tests__/Tooltip.test.tsx",
+      "symbol": "Tooltip pointer leave while the trigger holds focus (#765) > focus on another element does not hold the card",
+      "name": "Tooltip pointer leave while the trigger holds focus (#765) > focus on another element does not hold the card",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.tooltip-pointer-leave-while-the-trigger-holds-focus-765-hides-on-blur-after-the-pointer-has-passed",
+      "file": "src/components/__tests__/Tooltip.test.tsx",
+      "symbol": "Tooltip pointer leave while the trigger holds focus (#765) > hides on blur after the pointer has passed",
+      "name": "Tooltip pointer leave while the trigger holds focus (#765) > hides on blur after the pointer has passed",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.tooltip-pointer-leave-while-the-trigger-holds-focus-765-hides-on-escape-after-the-pointer-has-35b50471",
+      "file": "src/components/__tests__/Tooltip.test.tsx",
+      "symbol": "Tooltip pointer leave while the trigger holds focus (#765) > hides on Escape after the pointer has passed, and focus stays on the trigger",
+      "name": "Tooltip pointer leave while the trigger holds focus (#765) > hides on Escape after the pointer has passed, and focus stays on the trigger",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.tooltip-pointer-leave-while-the-trigger-holds-focus-765-stays-when-the-pointer-crosses-onto-the-a8795db7",
+      "file": "src/components/__tests__/Tooltip.test.tsx",
+      "symbol": "Tooltip pointer leave while the trigger holds focus (#765) > stays when the pointer crosses onto the card and off",
+      "name": "Tooltip pointer leave while the trigger holds focus (#765) > stays when the pointer crosses onto the card and off",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.integration-tooltip-portal-a-card-opened-with-tab-hides-on-blur-after-the-pointer-has-passed",
+      "file": "tests/tooltip-portal.spec.ts",
+      "symbol": "integration: Tooltip portal > a card opened with Tab hides on blur after the pointer has passed",
+      "name": "integration: Tooltip portal > a card opened with Tab hides on blur after the pointer has passed",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.integration-tooltip-portal-a-card-opened-with-tab-stays-when-the-pointer-passes-over-the-trigger-63d0bbf2",
+      "file": "tests/tooltip-portal.spec.ts",
+      "symbol": "integration: Tooltip portal > a card opened with Tab stays when the pointer passes over the trigger and off, and Escape hides it",
+      "name": "integration: Tooltip portal > a card opened with Tab stays when the pointer passes over the trigger and off, and Escape hides it",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.integration-tooltip-portal-a-trigger-focused-by-a-mouse-click-does-not-hold-the-card-it-hides-when-870eca6f",
+      "file": "tests/tooltip-portal.spec.ts",
+      "symbol": "integration: Tooltip portal > a trigger focused by a mouse click does not hold the card: it hides when the pointer leaves",
+      "name": "integration: Tooltip portal > a trigger focused by a mouse click does not hold the card: it hides when the pointer leaves",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.tooltip-pointer-leave-while-the-trigger-holds-focus-765-a-focus-show-still-pending-is-not-cancelled-626c5fad",
+      "file": "src/components/__tests__/Tooltip.test.tsx",
+      "symbol": "Tooltip pointer leave while the trigger holds focus (#765) > a focus show still pending is not cancelled by the pointer passing over the trigger",
+      "name": "Tooltip pointer leave while the trigger holds focus (#765) > a focus show still pending is not cancelled by the pointer passing over the trigger",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.tooltip-pointer-leave-while-the-trigger-holds-focus-765-a-hover-after-escape-does-not-bring-back-a-64673db1",
+      "file": "src/components/__tests__/Tooltip.test.tsx",
+      "symbol": "Tooltip pointer leave while the trigger holds focus (#765) > a hover after Escape does not bring back a card the pointer then keeps",
+      "name": "Tooltip pointer leave while the trigger holds focus (#765) > a hover after Escape does not bring back a card the pointer then keeps",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.tooltip-pointer-leave-while-the-trigger-holds-focus-765-focus-the-browser-does-not-count-as-03966d94",
+      "file": "src/components/__tests__/Tooltip.test.tsx",
+      "symbol": "Tooltip pointer leave while the trigger holds focus (#765) > focus the browser does not count as keyboard focus (a mouse click on a button) does not hold the card",
+      "name": "Tooltip pointer leave while the trigger holds focus (#765) > focus the browser does not count as keyboard focus (a mouse click on a button) does not hold the card",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.tooltip-pointer-leave-while-the-trigger-holds-focus-765-where-focus-visible-is-not-supported-focus-da5a58a9",
+      "file": "src/components/__tests__/Tooltip.test.tsx",
+      "symbol": "Tooltip pointer leave while the trigger holds focus (#765) > where :focus-visible is not supported, focus on the trigger holds the card",
+      "name": "Tooltip pointer leave while the trigger holds focus (#765) > where :focus-visible is not supported, focus on the trigger holds the card",
+      "origin": {
+        "by": "agent"
+      }
+    }
+  ],
+  "updated": [],
+  "candidateDeletes": [],
+  "suggestedLinks": [],
+  "suggestedDeletes": []
+}

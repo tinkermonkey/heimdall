@@ -1,0 +1,14 @@
+id: changeset-1797951435495-p5dstoy9u
+name: extract-765-as-built
+description: "As-built record of PR #765 (IME arrows, GraphCanvas Escape guard, Tooltip persistent while its trigger holds keyboard focus), to verify the ime-arrows-and-tooltip-focus-765 plan against the build."
+created: 2026-12-22T14:57:15.516Z
+modified: 2026-12-22T15:08:50.231Z
+status: recorded
+baseSnapshot: v2:sha256:cce3290590bdea440311f07186f32ea44b64436e22edb014218984132f776bf3
+origin:
+  kind: extract
+purpose: verification
+verifies: changeset-1797950947445-jaoxfrien
+scope:
+  since: origin/main
+  codeCommit: f83d3c925367c79842b2ecd651b7dc56e5081b81

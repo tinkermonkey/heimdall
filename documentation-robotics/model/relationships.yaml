@@ -8194,6 +8194,30 @@
   layer: testing
   targetLayer: ux
   category: structural
+- source: testing.testcasesketch.graph-canvas-escape-765-a-plain-escape-in-the-canvas-still-closes-the-popover
+  target: motivation.requirement.escape-and-enter-during-an-ime-composition-belong-to-the-composition
+  predicate: satisfies
+  layer: testing
+  targetLayer: motivation
+  category: structural
+- source: testing.testcasesketch.graph-canvas-escape-765-a-plain-escape-in-the-canvas-still-closes-the-popover
+  target: ux.librarycomponent.graph-canvas-ux
+  predicate: tests
+  layer: testing
+  targetLayer: ux
+  category: structural
+- source: testing.testcasesketch.graph-canvas-escape-765-an-escape-during-a-composition-in-a-popover-field-keeps-the-popover
+  target: motivation.requirement.escape-and-enter-during-an-ime-composition-belong-to-the-composition
+  predicate: satisfies
+  layer: testing
+  targetLayer: motivation
+  category: structural
+- source: testing.testcasesketch.graph-canvas-escape-765-an-escape-during-a-composition-in-a-popover-field-keeps-the-popover
+  target: ux.librarycomponent.graph-canvas-ux
+  predicate: tests
+  layer: testing
+  targetLayer: ux
+  category: structural
 - source: testing.testcasesketch.graph-canvas-hover-tooltip-placement-323-edge-tooltip-waits-for-tooltip-delay-before-showing
   target: product.feature.node-and-edge-tooltips-and-popovers
   predicate: tests
@@ -9465,6 +9489,42 @@
   predicate: tests
   layer: testing
   targetLayer: application
+  category: structural
+- source: testing.testcasesketch.ime-composition-palette-arrows-765-an-arrow-down-during-a-composition-does-not-move-the-highlight-387cf4b8
+  target: motivation.requirement.escape-and-enter-during-an-ime-composition-belong-to-the-composition
+  predicate: satisfies
+  layer: testing
+  targetLayer: motivation
+  category: structural
+- source: testing.testcasesketch.ime-composition-palette-arrows-765-an-arrow-down-during-a-composition-does-not-move-the-highlight-387cf4b8
+  target: ux.librarycomponent.command-palette
+  predicate: tests
+  layer: testing
+  targetLayer: ux
+  category: structural
+- source: testing.testcasesketch.ime-composition-palette-arrows-765-an-arrow-up-during-a-composition-does-not-move-the-highlight-and-686f4320
+  target: motivation.requirement.escape-and-enter-during-an-ime-composition-belong-to-the-composition
+  predicate: satisfies
+  layer: testing
+  targetLayer: motivation
+  category: structural
+- source: testing.testcasesketch.ime-composition-palette-arrows-765-an-arrow-up-during-a-composition-does-not-move-the-highlight-and-686f4320
+  target: ux.librarycomponent.command-palette
+  predicate: tests
+  layer: testing
+  targetLayer: ux
+  category: structural
+- source: testing.testcasesketch.ime-composition-palette-arrows-765-arrows-outside-a-composition-still-move-the-highlight
+  target: motivation.requirement.escape-and-enter-during-an-ime-composition-belong-to-the-composition
+  predicate: satisfies
+  layer: testing
+  targetLayer: motivation
+  category: structural
+- source: testing.testcasesketch.ime-composition-palette-arrows-765-arrows-outside-a-composition-still-move-the-highlight
+  target: ux.librarycomponent.command-palette
+  predicate: tests
+  layer: testing
+  targetLayer: ux
   category: structural
 - source: testing.testcasesketch.insert-section-puts-the-section-between-unreleased-and-the-last-release
   target: application.applicationfunction.changelog-gathering
@@ -11286,6 +11346,42 @@
   category: structural
 - source: testing.testcasesketch.integration-pane-rail-component-visual-regression-light-canvas-snapshot
   target: ux.librarycomponent.pane-rail
+  predicate: tests
+  layer: testing
+  targetLayer: ux
+  category: structural
+- source: testing.testcasesketch.integration-tooltip-portal-a-card-opened-with-tab-hides-on-blur-after-the-pointer-has-passed
+  target: motivation.requirement.tooltip-is-dismissible-hoverable-and-persistent
+  predicate: satisfies
+  layer: testing
+  targetLayer: motivation
+  category: structural
+- source: testing.testcasesketch.integration-tooltip-portal-a-card-opened-with-tab-hides-on-blur-after-the-pointer-has-passed
+  target: ux.librarycomponent.tooltip
+  predicate: tests
+  layer: testing
+  targetLayer: ux
+  category: structural
+- source: testing.testcasesketch.integration-tooltip-portal-a-card-opened-with-tab-stays-when-the-pointer-passes-over-the-trigger-63d0bbf2
+  target: motivation.requirement.tooltip-is-dismissible-hoverable-and-persistent
+  predicate: satisfies
+  layer: testing
+  targetLayer: motivation
+  category: structural
+- source: testing.testcasesketch.integration-tooltip-portal-a-card-opened-with-tab-stays-when-the-pointer-passes-over-the-trigger-63d0bbf2
+  target: ux.librarycomponent.tooltip
+  predicate: tests
+  layer: testing
+  targetLayer: ux
+  category: structural
+- source: testing.testcasesketch.integration-tooltip-portal-a-trigger-focused-by-a-mouse-click-does-not-hold-the-card-it-hides-when-870eca6f
+  target: motivation.requirement.tooltip-is-dismissible-hoverable-and-persistent
+  predicate: satisfies
+  layer: testing
+  targetLayer: motivation
+  category: structural
+- source: testing.testcasesketch.integration-tooltip-portal-a-trigger-focused-by-a-mouse-click-does-not-hold-the-card-it-hides-when-870eca6f
+  target: ux.librarycomponent.tooltip
   predicate: tests
   layer: testing
   targetLayer: ux
@@ -18099,6 +18195,150 @@
   layer: testing
   targetLayer: ux
   category: structural
+- source: testing.testcasesketch.tooltip-pointer-leave-while-the-trigger-holds-focus-765-a-controlled-tooltip-is-not-asked-to-close-0a56d8dc
+  target: motivation.requirement.tooltip-is-dismissible-hoverable-and-persistent
+  predicate: satisfies
+  layer: testing
+  targetLayer: motivation
+  category: structural
+- source: testing.testcasesketch.tooltip-pointer-leave-while-the-trigger-holds-focus-765-a-controlled-tooltip-is-not-asked-to-close-0a56d8dc
+  target: ux.librarycomponent.tooltip
+  predicate: tests
+  layer: testing
+  targetLayer: ux
+  category: structural
+- source: testing.testcasesketch.tooltip-pointer-leave-while-the-trigger-holds-focus-765-a-focus-opened-tooltip-stays-when-the-9cc58d91
+  target: motivation.requirement.tooltip-is-dismissible-hoverable-and-persistent
+  predicate: satisfies
+  layer: testing
+  targetLayer: motivation
+  category: structural
+- source: testing.testcasesketch.tooltip-pointer-leave-while-the-trigger-holds-focus-765-a-focus-opened-tooltip-stays-when-the-9cc58d91
+  target: ux.librarycomponent.tooltip
+  predicate: tests
+  layer: testing
+  targetLayer: ux
+  category: structural
+- source: testing.testcasesketch.tooltip-pointer-leave-while-the-trigger-holds-focus-765-a-focus-show-still-pending-is-not-cancelled-626c5fad
+  target: motivation.requirement.tooltip-is-dismissible-hoverable-and-persistent
+  predicate: satisfies
+  layer: testing
+  targetLayer: motivation
+  category: structural
+- source: testing.testcasesketch.tooltip-pointer-leave-while-the-trigger-holds-focus-765-a-focus-show-still-pending-is-not-cancelled-626c5fad
+  target: ux.librarycomponent.tooltip
+  predicate: tests
+  layer: testing
+  targetLayer: ux
+  category: structural
+- source: testing.testcasesketch.tooltip-pointer-leave-while-the-trigger-holds-focus-765-a-hover-after-escape-does-not-bring-back-a-64673db1
+  target: motivation.requirement.tooltip-is-dismissible-hoverable-and-persistent
+  predicate: satisfies
+  layer: testing
+  targetLayer: motivation
+  category: structural
+- source: testing.testcasesketch.tooltip-pointer-leave-while-the-trigger-holds-focus-765-a-hover-after-escape-does-not-bring-back-a-64673db1
+  target: ux.librarycomponent.tooltip
+  predicate: tests
+  layer: testing
+  targetLayer: ux
+  category: structural
+- source: testing.testcasesketch.tooltip-pointer-leave-while-the-trigger-holds-focus-765-a-hover-only-open-still-hides-after-100ms-158b8ce1
+  target: motivation.requirement.tooltip-is-dismissible-hoverable-and-persistent
+  predicate: satisfies
+  layer: testing
+  targetLayer: motivation
+  category: structural
+- source: testing.testcasesketch.tooltip-pointer-leave-while-the-trigger-holds-focus-765-a-hover-only-open-still-hides-after-100ms-158b8ce1
+  target: ux.librarycomponent.tooltip
+  predicate: tests
+  layer: testing
+  targetLayer: ux
+  category: structural
+- source: testing.testcasesketch.tooltip-pointer-leave-while-the-trigger-holds-focus-765-focus-arriving-during-the-hide-delay-53fca8e6
+  target: motivation.requirement.tooltip-is-dismissible-hoverable-and-persistent
+  predicate: satisfies
+  layer: testing
+  targetLayer: motivation
+  category: structural
+- source: testing.testcasesketch.tooltip-pointer-leave-while-the-trigger-holds-focus-765-focus-arriving-during-the-hide-delay-53fca8e6
+  target: ux.librarycomponent.tooltip
+  predicate: tests
+  layer: testing
+  targetLayer: ux
+  category: structural
+- source: testing.testcasesketch.tooltip-pointer-leave-while-the-trigger-holds-focus-765-focus-on-another-element-does-not-hold-the-f73c107a
+  target: motivation.requirement.tooltip-is-dismissible-hoverable-and-persistent
+  predicate: satisfies
+  layer: testing
+  targetLayer: motivation
+  category: structural
+- source: testing.testcasesketch.tooltip-pointer-leave-while-the-trigger-holds-focus-765-focus-on-another-element-does-not-hold-the-f73c107a
+  target: ux.librarycomponent.tooltip
+  predicate: tests
+  layer: testing
+  targetLayer: ux
+  category: structural
+- source: testing.testcasesketch.tooltip-pointer-leave-while-the-trigger-holds-focus-765-focus-the-browser-does-not-count-as-03966d94
+  target: motivation.requirement.tooltip-is-dismissible-hoverable-and-persistent
+  predicate: satisfies
+  layer: testing
+  targetLayer: motivation
+  category: structural
+- source: testing.testcasesketch.tooltip-pointer-leave-while-the-trigger-holds-focus-765-focus-the-browser-does-not-count-as-03966d94
+  target: ux.librarycomponent.tooltip
+  predicate: tests
+  layer: testing
+  targetLayer: ux
+  category: structural
+- source: testing.testcasesketch.tooltip-pointer-leave-while-the-trigger-holds-focus-765-hides-on-blur-after-the-pointer-has-passed
+  target: motivation.requirement.tooltip-is-dismissible-hoverable-and-persistent
+  predicate: satisfies
+  layer: testing
+  targetLayer: motivation
+  category: structural
+- source: testing.testcasesketch.tooltip-pointer-leave-while-the-trigger-holds-focus-765-hides-on-blur-after-the-pointer-has-passed
+  target: ux.librarycomponent.tooltip
+  predicate: tests
+  layer: testing
+  targetLayer: ux
+  category: structural
+- source: testing.testcasesketch.tooltip-pointer-leave-while-the-trigger-holds-focus-765-hides-on-escape-after-the-pointer-has-35b50471
+  target: motivation.requirement.tooltip-is-dismissible-hoverable-and-persistent
+  predicate: satisfies
+  layer: testing
+  targetLayer: motivation
+  category: structural
+- source: testing.testcasesketch.tooltip-pointer-leave-while-the-trigger-holds-focus-765-hides-on-escape-after-the-pointer-has-35b50471
+  target: ux.librarycomponent.tooltip
+  predicate: tests
+  layer: testing
+  targetLayer: ux
+  category: structural
+- source: testing.testcasesketch.tooltip-pointer-leave-while-the-trigger-holds-focus-765-stays-when-the-pointer-crosses-onto-the-a8795db7
+  target: motivation.requirement.tooltip-is-dismissible-hoverable-and-persistent
+  predicate: satisfies
+  layer: testing
+  targetLayer: motivation
+  category: structural
+- source: testing.testcasesketch.tooltip-pointer-leave-while-the-trigger-holds-focus-765-stays-when-the-pointer-crosses-onto-the-a8795db7
+  target: ux.librarycomponent.tooltip
+  predicate: tests
+  layer: testing
+  targetLayer: ux
+  category: structural
+- source: testing.testcasesketch.tooltip-pointer-leave-while-the-trigger-holds-focus-765-where-focus-visible-is-not-supported-focus-da5a58a9
+  target: motivation.requirement.tooltip-is-dismissible-hoverable-and-persistent
+  predicate: satisfies
+  layer: testing
+  targetLayer: motivation
+  category: structural
+- source: testing.testcasesketch.tooltip-pointer-leave-while-the-trigger-holds-focus-765-where-focus-visible-is-not-supported-focus-da5a58a9
+  target: ux.librarycomponent.tooltip
+  predicate: tests
+  layer: testing
+  targetLayer: ux
+  category: structural
 - source: testing.testcasesketch.tooltip-portal-false-keeps-the-card-inside-the-wrapper-placed-with-css-as-before
   target: ux.librarycomponent.tooltip
   predicate: tests
@@ -19309,6 +19549,11 @@
   category: structural
 - source: testing.testcoveragemodel.heimdall-ui-test-coverage
   target: testing.testcoveragetarget.graph-canvas-click-tooltips
+  predicate: composes
+  layer: testing
+  category: structural
+- source: testing.testcoveragemodel.heimdall-ui-test-coverage
+  target: testing.testcoveragetarget.graph-canvas-escape
   predicate: composes
   layer: testing
   category: structural
@@ -24839,6 +25084,22 @@
   category: structural
 - source: testing.testcoveragetarget.graph-canvas-click-tooltips
   target: ux.librarycomponent.tooltip
+  predicate: covers
+  layer: testing
+  targetLayer: ux
+  category: structural
+- source: testing.testcoveragetarget.graph-canvas-escape
+  target: testing.testcasesketch.graph-canvas-escape-765-a-plain-escape-in-the-canvas-still-closes-the-popover
+  predicate: composes
+  layer: testing
+  category: structural
+- source: testing.testcoveragetarget.graph-canvas-escape
+  target: testing.testcasesketch.graph-canvas-escape-765-an-escape-during-a-composition-in-a-popover-field-keeps-the-popover
+  predicate: composes
+  layer: testing
+  category: structural
+- source: testing.testcoveragetarget.graph-canvas-escape
+  target: ux.librarycomponent.graph-canvas-ux
   predicate: covers
   layer: testing
   targetLayer: ux
@@ -31183,6 +31444,21 @@
   layer: testing
   category: structural
 - source: testing.testcoveragetarget.overlay-escape-stack
+  target: testing.testcasesketch.ime-composition-palette-arrows-765-an-arrow-down-during-a-composition-does-not-move-the-highlight-387cf4b8
+  predicate: composes
+  layer: testing
+  category: structural
+- source: testing.testcoveragetarget.overlay-escape-stack
+  target: testing.testcasesketch.ime-composition-palette-arrows-765-an-arrow-up-during-a-composition-does-not-move-the-highlight-and-686f4320
+  predicate: composes
+  layer: testing
+  category: structural
+- source: testing.testcoveragetarget.overlay-escape-stack
+  target: testing.testcasesketch.ime-composition-palette-arrows-765-arrows-outside-a-composition-still-move-the-highlight
+  predicate: composes
+  layer: testing
+  category: structural
+- source: testing.testcoveragetarget.overlay-escape-stack
   target: testing.testcasesketch.integration-escape-through-the-overlay-stack-a-command-palette-over-a-modal-the-first-escape-closes-be235956
   predicate: composes
   layer: testing
@@ -34602,6 +34878,21 @@
   targetLayer: ux
   category: structural
 - source: testing.testcoveragetarget.tooltip
+  target: testing.testcasesketch.integration-tooltip-portal-a-card-opened-with-tab-hides-on-blur-after-the-pointer-has-passed
+  predicate: composes
+  layer: testing
+  category: structural
+- source: testing.testcoveragetarget.tooltip
+  target: testing.testcasesketch.integration-tooltip-portal-a-card-opened-with-tab-stays-when-the-pointer-passes-over-the-trigger-63d0bbf2
+  predicate: composes
+  layer: testing
+  category: structural
+- source: testing.testcoveragetarget.tooltip
+  target: testing.testcasesketch.integration-tooltip-portal-a-trigger-focused-by-a-mouse-click-does-not-hold-the-card-it-hides-when-870eca6f
+  predicate: composes
+  layer: testing
+  category: structural
+- source: testing.testcoveragetarget.tooltip
   target: testing.testcasesketch.integration-tooltip-portal-draws-above-a-portalled-panel-the-trigger-sits-in-z-index-1000
   predicate: composes
   layer: testing
@@ -34873,6 +35164,66 @@
   category: structural
 - source: testing.testcoveragetarget.tooltip
   target: testing.testcasesketch.tooltip-on-open-change-and-default-open-757-uses-the-latest-callback
+  predicate: composes
+  layer: testing
+  category: structural
+- source: testing.testcoveragetarget.tooltip
+  target: testing.testcasesketch.tooltip-pointer-leave-while-the-trigger-holds-focus-765-a-controlled-tooltip-is-not-asked-to-close-0a56d8dc
+  predicate: composes
+  layer: testing
+  category: structural
+- source: testing.testcoveragetarget.tooltip
+  target: testing.testcasesketch.tooltip-pointer-leave-while-the-trigger-holds-focus-765-a-focus-opened-tooltip-stays-when-the-9cc58d91
+  predicate: composes
+  layer: testing
+  category: structural
+- source: testing.testcoveragetarget.tooltip
+  target: testing.testcasesketch.tooltip-pointer-leave-while-the-trigger-holds-focus-765-a-focus-show-still-pending-is-not-cancelled-626c5fad
+  predicate: composes
+  layer: testing
+  category: structural
+- source: testing.testcoveragetarget.tooltip
+  target: testing.testcasesketch.tooltip-pointer-leave-while-the-trigger-holds-focus-765-a-hover-after-escape-does-not-bring-back-a-64673db1
+  predicate: composes
+  layer: testing
+  category: structural
+- source: testing.testcoveragetarget.tooltip
+  target: testing.testcasesketch.tooltip-pointer-leave-while-the-trigger-holds-focus-765-a-hover-only-open-still-hides-after-100ms-158b8ce1
+  predicate: composes
+  layer: testing
+  category: structural
+- source: testing.testcoveragetarget.tooltip
+  target: testing.testcasesketch.tooltip-pointer-leave-while-the-trigger-holds-focus-765-focus-arriving-during-the-hide-delay-53fca8e6
+  predicate: composes
+  layer: testing
+  category: structural
+- source: testing.testcoveragetarget.tooltip
+  target: testing.testcasesketch.tooltip-pointer-leave-while-the-trigger-holds-focus-765-focus-on-another-element-does-not-hold-the-f73c107a
+  predicate: composes
+  layer: testing
+  category: structural
+- source: testing.testcoveragetarget.tooltip
+  target: testing.testcasesketch.tooltip-pointer-leave-while-the-trigger-holds-focus-765-focus-the-browser-does-not-count-as-03966d94
+  predicate: composes
+  layer: testing
+  category: structural
+- source: testing.testcoveragetarget.tooltip
+  target: testing.testcasesketch.tooltip-pointer-leave-while-the-trigger-holds-focus-765-hides-on-blur-after-the-pointer-has-passed
+  predicate: composes
+  layer: testing
+  category: structural
+- source: testing.testcoveragetarget.tooltip
+  target: testing.testcasesketch.tooltip-pointer-leave-while-the-trigger-holds-focus-765-hides-on-escape-after-the-pointer-has-35b50471
+  predicate: composes
+  layer: testing
+  category: structural
+- source: testing.testcoveragetarget.tooltip
+  target: testing.testcasesketch.tooltip-pointer-leave-while-the-trigger-holds-focus-765-stays-when-the-pointer-crosses-onto-the-a8795db7
+  predicate: composes
+  layer: testing
+  category: structural
+- source: testing.testcoveragetarget.tooltip
+  target: testing.testcasesketch.tooltip-pointer-leave-while-the-trigger-holds-focus-765-where-focus-visible-is-not-supported-focus-da5a58a9
   predicate: composes
   layer: testing
   category: structural
@@ -36371,6 +36722,12 @@
   category: structural
 - source: ux.librarycomponent.graph-canvas-ux
   target: motivation.principle.two-surface-shell-and-canvas
+  predicate: satisfies
+  layer: ux
+  targetLayer: motivation
+  category: structural
+- source: ux.librarycomponent.graph-canvas-ux
+  target: motivation.requirement.escape-and-enter-during-an-ime-composition-belong-to-the-composition
   predicate: satisfies
   layer: ux
   targetLayer: motivation

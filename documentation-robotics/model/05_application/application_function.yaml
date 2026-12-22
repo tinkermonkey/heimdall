@@ -1664,7 +1664,7 @@ application.applicationfunction.overlay-escape-stack:
   type: applicationfunction
   layer_id: application
   name: Overlay Escape Stack
-  description: "useOverlayEscape(): one shared stack of open Modal, ConfirmDialog, Drawer and Lightbox overlays, open dropdown panels (RowMenu, Select, FilterDropdown, EntityPicker, through useDropdownMenu), a drawn Popover panel, an open CommandPalette, MapCanvas's pin popover, a visible Tooltip (an uncontrolled one, or a controlled one that has onOpenChange; a controlled one without it is not on the stack), and GraphCanvas's maximized view; Escape closes only the topmost, so Escape in a Popover or palette over a Modal or Lightbox closes just that (#472, #541, #665, #676, #744, #757). The one document keydown listener skips a key pressed during an IME composition (isComposing), so Escape cancels the composition and not the overlay (#757). GraphCanvas's in-canvas Escape path (handleCanvasKeyDown: close the open popover or clear the lane selection) stops propagation, so the stack never sees that Escape, and it does not check isComposing; an Escape in the canvas with nothing to close reaches the stack and leaves the maximized view."
+  description: "useOverlayEscape(): one shared stack of open Modal, ConfirmDialog, Drawer and Lightbox overlays, open dropdown panels (RowMenu, Select, FilterDropdown, EntityPicker, through useDropdownMenu), a drawn Popover panel, an open CommandPalette, MapCanvas's pin popover, a visible Tooltip (an uncontrolled one, or a controlled one that has onOpenChange; a controlled one without it is not on the stack), and GraphCanvas's maximized view; Escape closes only the topmost, so Escape in a Popover or palette over a Modal or Lightbox closes just that (#472, #541, #665, #676, #744, #757). The one document keydown listener skips a key pressed during an IME composition (isComposing), so Escape cancels the composition and not the overlay (#757). GraphCanvas's in-canvas Escape path (handleCanvasKeyDown: close the open popover or clear the lane selection) stops propagation, so the stack never sees that Escape, and it skips an Escape with isComposing too: that one goes on to the stack's listener, which skips it as well (#765); an Escape in the canvas with nothing to close reaches the stack and leaves the maximized view."
   source_reference:
     provenance: manual
     locations:
@@ -1674,8 +1674,8 @@ application.applicationfunction.overlay-escape-stack:
         symbol: createOverlayEscapeStack
   metadata:
     created_at: 2026-12-12T02:24:43.166Z
-    updated_at: 2026-12-22T14:03:59.205Z
-    version: 6
+    updated_at: 2026-12-22T15:08:47.840Z
+    version: 7
 application.applicationfunction.overlay-portal:
   id: 55f15c85-346b-42bf-be8b-0bf7b9f27a7e
   path: application.applicationfunction.overlay-portal

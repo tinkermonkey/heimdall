@@ -939,6 +939,25 @@ testing.testcoveragetarget.graph-canvas-click-tooltips:
     created_at: 2026-11-23T16:46:06.884Z
     updated_at: 2026-11-23T16:46:06.884Z
     version: 1
+testing.testcoveragetarget.graph-canvas-escape:
+  id: cef9aa96-7878-496f-9c5f-14c76ad5feaf
+  path: testing.testcoveragetarget.graph-canvas-escape
+  spec_node_id: testing.testcoveragetarget
+  type: testcoveragetarget
+  layer_id: testing
+  name: GraphCanvas Escape
+  description: "Vitest src/components/__tests__/graphCanvasEscape.test.tsx: the in-canvas Escape handler closes a node popover and leaves an Escape pressed during an IME composition to the composition (#765)."
+  attributes:
+    targetType: ui-component
+    priority: medium
+  source_reference:
+    provenance: manual
+    locations:
+      - file: src/components/__tests__/graphCanvasEscape.test.tsx
+  metadata:
+    created_at: 2026-12-22T14:49:33.874Z
+    updated_at: 2026-12-22T14:49:33.874Z
+    version: 1
 testing.testcoveragetarget.graph-canvas-fit-to-boundaries:
   id: a0737fff-42ec-4ba8-b044-f6c9f2d21803
   path: testing.testcoveragetarget.graph-canvas-fit-to-boundaries
@@ -1953,7 +1972,7 @@ testing.testcoveragetarget.overlay-escape-stack:
   type: testcoveragetarget
   layer_id: testing
   name: Overlay Escape Stack
-  description: "Vitest src/components/__tests__/popoverPaletteEscape.test.tsx, src/components/__tests__/overlayEscapeStack.test.tsx and src/hooks/__tests__/useOverlayEscape.test.ts, and Playwright spec tests/overlay-escape-stack.spec.ts: Escape through the overlay stack for Popover, CommandPalette and MapCanvas's pin popover inside a Modal or Lightbox (#744), and the stack's life cycle (unmount hands Escape back and removes the listener, StrictMode, overlays opened in one commit, an ancestor's stopPropagation) and the IME composition guard (#757)."
+  description: "Vitest src/components/__tests__/popoverPaletteEscape.test.tsx, src/components/__tests__/overlayEscapeStack.test.tsx and src/hooks/__tests__/useOverlayEscape.test.ts, and Playwright spec tests/overlay-escape-stack.spec.ts: Escape through the overlay stack for Popover, CommandPalette and MapCanvas's pin popover inside a Modal or Lightbox (#744), the stack's life cycle (unmount hands Escape back and removes the listener, StrictMode, overlays opened in one commit, an ancestor's stopPropagation) and the IME composition guard, including the palette's arrows (#757, #765)."
   attributes:
     targetType: ui-component
   source_reference:
@@ -1965,8 +1984,8 @@ testing.testcoveragetarget.overlay-escape-stack:
       - file: src/hooks/__tests__/useOverlayEscape.test.ts
   metadata:
     created_at: 2026-12-22T03:02:11.335Z
-    updated_at: 2026-12-22T13:36:49.434Z
-    version: 3
+    updated_at: 2026-12-22T15:08:47.840Z
+    version: 4
 testing.testcoveragetarget.overlay-portal:
   id: 1eb3eeaa-a63e-4cd8-ad11-c00556617a17
   path: testing.testcoveragetarget.overlay-portal
@@ -2511,7 +2530,7 @@ testing.testcoveragetarget.tooltip:
   type: testcoveragetarget
   layer_id: testing
   name: Tooltip
-  description: "Vitest src/components/__tests__/Tooltip.test.tsx and Playwright tests/tooltip-portal.spec.ts: the portalled card and its placement, host and containment, the hoverable and dismissible card, a pressable card while the trigger holds focus, onOpenChange and defaultOpen, aria-describedby, and the props."
+  description: "Vitest src/components/__tests__/Tooltip.test.tsx and Playwright tests/tooltip-portal.spec.ts: the portalled card and its placement, host and containment, the hoverable and dismissible card, a pressable card while the trigger holds focus, a card that stays while the trigger holds keyboard focus (#765), onOpenChange and defaultOpen, aria-describedby, and the props."
   attributes:
     targetType: ui-component
     priority: medium
@@ -2522,8 +2541,8 @@ testing.testcoveragetarget.tooltip:
       - file: tests/tooltip-portal.spec.ts
   metadata:
     created_at: 2026-12-22T13:18:18.093Z
-    updated_at: 2026-12-22T13:18:18.093Z
-    version: 1
+    updated_at: 2026-12-22T15:08:47.840Z
+    version: 2
 testing.testcoveragetarget.tooltip-placement:
   id: 1a9b9c84-4823-4b02-b737-8a39f3e7afa3
   path: testing.testcoveragetarget.tooltip-placement
