@@ -1,0 +1,385 @@
+{
+  "version": 1,
+  "changesetId": "changeset-1797901753086-z6m504r6l",
+  "changesetName": "extract-d732801..39c6578",
+  "gitHead": "39c6578bb4cf167310680cc78e675e5fb426b91d",
+  "since": "origin/main",
+  "base": "d7328019065c237d3e43828f6ab608b3cb222c2b",
+  "layers": null,
+  "writtenAt": "2026-12-22T01:09:13.834Z",
+  "staged": [
+    {
+      "id": "testing.testcasesketch.table-attributes-and-row-props-adds-a-row-props-class-name-to-the-row-classes-and-leaves-the-tables-047a09da",
+      "file": "src/components/__tests__/tableStates.test.tsx",
+      "symbol": "Table attributes and rowProps > adds a rowProps className to the row classes, and leaves the table's own attributes alone",
+      "name": "Table attributes and rowProps > adds a rowProps className to the row classes, and leaves the table's own attributes alone",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.table-attributes-and-row-props-puts-the-class-name-data-and-aria-row-props-gives-on-each-row-with-a6ac27bd",
+      "file": "src/components/__tests__/tableStates.test.tsx",
+      "symbol": "Table attributes and rowProps > puts the className, data-* and aria-* rowProps gives on each row, with the row index",
+      "name": "Table attributes and rowProps > puts the className, data-* and aria-* rowProps gives on each row, with the row index",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.table-attributes-and-row-props-puts-the-table-attributes-on-the-table-beside-the-classes",
+      "file": "src/components/__tests__/tableStates.test.tsx",
+      "symbol": "Table attributes and rowProps > puts the table attributes on the <table>, beside the classes",
+      "name": "Table attributes and rowProps > puts the table attributes on the <table>, beside the classes",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.table-attributes-and-row-props-row-props-cannot-take-a-rows-click-or-tab-stop-from-on-row-click",
+      "file": "src/components/__tests__/tableStates.test.tsx",
+      "symbol": "Table attributes and rowProps > rowProps cannot take a row's click or tab stop from onRowClick",
+      "name": "Table attributes and rowProps > rowProps cannot take a row's click or tab stop from onRowClick",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.table-attributes-and-row-props-takes-no-row-props-as-before-and-an-undefined-result-as-no-attributes",
+      "file": "src/components/__tests__/tableStates.test.tsx",
+      "symbol": "Table attributes and rowProps > takes no rowProps as before, and an undefined result as no attributes",
+      "name": "Table attributes and rowProps > takes no rowProps as before, and an undefined result as no attributes",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.table-loading-disables-select-all-while-loading-there-is-nothing-on-screen-to-select",
+      "file": "src/components/__tests__/tableStates.test.tsx",
+      "symbol": "Table loading > disables select-all while loading: there is nothing on screen to select",
+      "name": "Table loading > disables select-all while loading: there is nothing on screen to select",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.table-loading-does-not-show-empty-state-while-loading-and-does-when-loading-ends",
+      "file": "src/components/__tests__/tableStates.test.tsx",
+      "symbol": "Table loading > does not show emptyState while loading, and does when loading ends",
+      "name": "Table loading > does not show emptyState while loading, and does when loading ends",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.table-loading-draws-5-skeleton-rows-by-default-in-place-of-the-data-with-aria-busy",
+      "file": "src/components/__tests__/tableStates.test.tsx",
+      "symbol": "Table loading > draws 5 skeleton rows by default, in place of the data, with aria-busy",
+      "name": "Table loading > draws 5 skeleton rows by default, in place of the data, with aria-busy",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.table-loading-hides-the-skeleton-rows-from-assistive-technology-and-gives-selectable-tables-a-cell-babb3a32",
+      "file": "src/components/__tests__/tableStates.test.tsx",
+      "symbol": "Table loading > hides the skeleton rows from assistive technology, and gives selectable tables a cell for the checkbox column",
+      "name": "Table loading > hides the skeleton rows from assistive technology, and gives selectable tables a cell for the checkbox column",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.table-loading-keeps-the-header-while-loading",
+      "file": "src/components/__tests__/tableStates.test.tsx",
+      "symbol": "Table loading > keeps the header while loading",
+      "name": "Table loading > keeps the header while loading",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.table-loading-loading-rows-sets-how-many-rows-and-one-skeleton-block-fills-each-cell",
+      "file": "src/components/__tests__/tableStates.test.tsx",
+      "symbol": "Table loading > loadingRows sets how many rows, and one skeleton block fills each cell",
+      "name": "Table loading > loadingRows sets how many rows, and one skeleton block fills each cell",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.table-loading-sets-no-aria-busy-when-not-loading-and-passes-a-caller-aria-busy-through",
+      "file": "src/components/__tests__/tableStates.test.tsx",
+      "symbol": "Table loading > sets no aria-busy when not loading, and passes a caller aria-busy through",
+      "name": "Table loading > sets no aria-busy when not loading, and passes a caller aria-busy through",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.table-select-all-a-row-checkbox-adds-or-removes-its-own-key-and-keeps-the-rest",
+      "file": "src/components/__tests__/tableStates.test.tsx",
+      "symbol": "Table select-all > a row checkbox adds or removes its own key and keeps the rest",
+      "name": "Table select-all > a row checkbox adds or removes its own key and keeps the rest",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.table-select-all-adds-only-the-rendered-rows-keys-and-leaves-the-other-selected-keys-alone",
+      "file": "src/components/__tests__/tableStates.test.tsx",
+      "symbol": "Table select-all > adds only the rendered rows' keys and leaves the other selected keys alone",
+      "name": "Table select-all > adds only the rendered rows' keys and leaves the other selected keys alone",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.table-select-all-follows-the-rows-on-screen-a-new-page-selects-its-own-rows-and-keeps-the-first-8a5e3767",
+      "file": "src/components/__tests__/tableStates.test.tsx",
+      "symbol": "Table select-all > follows the rows on screen: a new page selects its own rows and keeps the first page's",
+      "name": "Table select-all > follows the rows on screen: a new page selects its own rows and keeps the first page's",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.table-select-all-is-checked-when-every-rendered-row-is-selected-even-with-other-keys-selected",
+      "file": "src/components/__tests__/tableStates.test.tsx",
+      "symbol": "Table select-all > is checked when every rendered row is selected, even with other keys selected",
+      "name": "Table select-all > is checked when every rendered row is selected, even with other keys selected",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.table-select-all-is-indeterminate-when-only-some-rendered-rows-are-selected-and-not-for-keys-that-dd8a3d6d",
+      "file": "src/components/__tests__/tableStates.test.tsx",
+      "symbol": "Table select-all > is indeterminate when only some rendered rows are selected, and not for keys that are not on screen",
+      "name": "Table select-all > is indeterminate when only some rendered rows are selected, and not for keys that are not on screen",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.table-select-all-removes-only-the-rendered-rows-keys-when-all-of-them-are-selected",
+      "file": "src/components/__tests__/tableStates.test.tsx",
+      "symbol": "Table select-all > removes only the rendered rows' keys when all of them are selected",
+      "name": "Table select-all > removes only the rendered rows' keys when all of them are selected",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.table-select-all-selects-every-rendered-row-from-an-empty-selection-and-clears-it-again",
+      "file": "src/components/__tests__/tableStates.test.tsx",
+      "symbol": "Table select-all > selects every rendered row from an empty selection, and clears it again",
+      "name": "Table select-all > selects every rendered row from an empty selection, and clears it again",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.table-sort-sort-wins-over-default-sort-and-the-owner-can-reset-it-with-null",
+      "file": "src/components/__tests__/tableStates.test.tsx",
+      "symbol": "Table sort > `sort` wins over defaultSort, and the owner can reset it with null",
+      "name": "Table sort > `sort` wins over defaultSort, and the owner can reset it with null",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.table-sort-a-controlled-table-follows-its-owner-through-a-click",
+      "file": "src/components/__tests__/tableStates.test.tsx",
+      "symbol": "Table sort > a controlled table follows its owner through a click",
+      "name": "Table sort > a controlled table follows its owner through a click",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.table-sort-another-header-starts-at-asc",
+      "file": "src/components/__tests__/tableStates.test.tsx",
+      "symbol": "Table sort > another header starts at asc",
+      "name": "Table sort > another header starts at asc",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.table-sort-default-sort-starts-the-table-sorted-and-the-table-goes-on-from-there",
+      "file": "src/components/__tests__/tableStates.test.tsx",
+      "symbol": "Table sort > defaultSort starts the table sorted, and the table goes on from there",
+      "name": "Table sort > defaultSort starts the table sorted, and the table goes on from there",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.table-sort-enter-and-space-on-a-sortable-header-sort-it-a-column-that-is-not-sortable-has-no-tab-dd22d94d",
+      "file": "src/components/__tests__/tableStates.test.tsx",
+      "symbol": "Table sort > Enter and Space on a sortable header sort it; a column that is not sortable has no tab stop",
+      "name": "Table sort > Enter and Space on a sortable header sort it; a column that is not sortable has no tab stop",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.table-sort-holds-its-own-sort-without-sort-as-before-asc-desc-then-none",
+      "file": "src/components/__tests__/tableStates.test.tsx",
+      "symbol": "Table sort > holds its own sort without `sort`, as before: asc, desc, then none",
+      "name": "Table sort > holds its own sort without `sort`, as before: asc, desc, then none",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.table-sort-on-sort-alone-keeps-working-with-the-key-and-the-direction",
+      "file": "src/components/__tests__/tableStates.test.tsx",
+      "symbol": "Table sort > onSort alone keeps working, with the key and the direction",
+      "name": "Table sort > onSort alone keeps working, with the key and the direction",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.table-sort-with-sort-shows-that-sort-and-changes-only-when-the-owner-does",
+      "file": "src/components/__tests__/tableStates.test.tsx",
+      "symbol": "Table sort > with `sort`, shows that sort and changes only when the owner does",
+      "name": "Table sort > with `sort`, shows that sort and changes only when the owner does",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.table-states-attributes-and-row-props-a-row-click-still-reaches-on-row-click",
+      "file": "tests/table-states.spec.ts",
+      "symbol": "Table states > attributes and rowProps > a row click still reaches onRowClick",
+      "name": "Table states > attributes and rowProps > a row click still reaches onRowClick",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.table-states-attributes-and-row-props-puts-the-attributes-on-the-table-and-row-props-on-each-row",
+      "file": "tests/table-states.spec.ts",
+      "symbol": "Table states > attributes and rowProps > puts the attributes on the table and rowProps on each row",
+      "name": "Table states > attributes and rowProps > puts the attributes on the table and rowProps on each row",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.table-states-controlled-sort-a-header-click-is-reported-to-the-owner-who-applies-it",
+      "file": "tests/table-states.spec.ts",
+      "symbol": "Table states > controlled sort > a header click is reported to the owner, who applies it",
+      "name": "Table states > controlled sort > a header click is reported to the owner, who applies it",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.table-states-controlled-sort-starts-sorted-as-the-owner-says",
+      "file": "tests/table-states.spec.ts",
+      "symbol": "Table states > controlled sort > starts sorted as the owner says",
+      "name": "Table states > controlled sort > starts sorted as the owner says",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.table-states-controlled-sort-the-keyboard-sorts-a-header",
+      "file": "tests/table-states.spec.ts",
+      "symbol": "Table states > controlled sort > the keyboard sorts a header",
+      "name": "Table states > controlled sort > the keyboard sorts a header",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.table-states-controlled-sort-the-owner-can-set-the-sort-and-reset-it",
+      "file": "tests/table-states.spec.ts",
+      "symbol": "Table states > controlled sort > the owner can set the sort and reset it",
+      "name": "Table states > controlled sort > the owner can set the sort and reset it",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.table-states-loading-a-loading-selectable-table-has-its-select-all-disabled",
+      "file": "tests/table-states.spec.ts",
+      "symbol": "Table states > loading > a loading selectable table has its select-all disabled",
+      "name": "Table states > loading > a loading selectable table has its select-all disabled",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.table-states-loading-a-skeleton-row-is-as-tall-as-a-data-row-so-the-table-does-not-jump-when-the-a3c4a65f",
+      "file": "tests/table-states.spec.ts",
+      "symbol": "Table states > loading > a skeleton row is as tall as a data row, so the table does not jump when the data arrives",
+      "name": "Table states > loading > a skeleton row is as tall as a data row, so the table does not jump when the data arrives",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.table-states-loading-draws-5-skeleton-rows-sets-aria-busy-and-keeps-the-header",
+      "file": "tests/table-states.spec.ts",
+      "symbol": "Table states > loading > draws 5 skeleton rows, sets aria-busy and keeps the header",
+      "name": "Table states > loading > draws 5 skeleton rows, sets aria-busy and keeps the header",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.table-states-loading-hides-the-empty-state-while-loading-and-shows-it-once-the-load-ends",
+      "file": "tests/table-states.spec.ts",
+      "symbol": "Table states > loading > hides the emptyState while loading and shows it once the load ends",
+      "name": "Table states > loading > hides the emptyState while loading and shows it once the load ends",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.table-states-loading-shows-the-rows-when-the-load-ends",
+      "file": "tests/table-states.spec.ts",
+      "symbol": "Table states > loading > shows the rows when the load ends",
+      "name": "Table states > loading > shows the rows when the load ends",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.table-states-loading-snapshots-with-reduced-motion-section-matches-the-snapshot-in-both-canvases",
+      "file": "tests/table-states.spec.ts",
+      "symbol": "Table states > loading snapshots, with reduced motion > ${section} matches the snapshot in both canvases",
+      "name": "Table states > loading snapshots, with reduced motion > ${section} matches the snapshot in both canvases",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.table-states-selection-across-pages-select-all-selects-the-rendered-rows-and-leaves-the-first-pages-fd942943",
+      "file": "tests/table-states.spec.ts",
+      "symbol": "Table states > selection across pages > select-all selects the rendered rows, and leaves the first page's selection alone on the next page",
+      "name": "Table states > selection across pages > select-all selects the rendered rows, and leaves the first page's selection alone on the next page",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.table-states-selection-across-pages-the-header-is-indeterminate-when-only-some-rendered-rows-are-8eeb0cbf",
+      "file": "tests/table-states.spec.ts",
+      "symbol": "Table states > selection across pages > the header is indeterminate when only some rendered rows are selected",
+      "name": "Table states > selection across pages > the header is indeterminate when only some rendered rows are selected",
+      "origin": {
+        "by": "agent"
+      }
+    }
+  ],
+  "updated": [],
+  "candidateDeletes": [],
+  "suggestedLinks": [],
+  "suggestedDeletes": []
+}

@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { StatTile, StatGrid, Table, Chip, KVGrid, EmptyState, Button, Panel, type Column, type KVGridRow } from '@tinkermonkey/heimdall-ui'
+import { StatTile, StatGrid, Table, Chip, KVGrid, EmptyState, Button, Panel, type Column, type KVGridRow, type TableSort } from '@tinkermonkey/heimdall-ui'
 import { PageHeader, ShowcaseSection, DemoGrid, PropsTable, PropRow } from '../components/ShowcaseSection'
 
 export function StatTileShowcase() {
@@ -125,6 +125,19 @@ const STATUS_MAP: Record<string, 'emerald' | 'amber' | 'neutral'> = {
 export function TableShowcase() {
   const [selected, setSelected] = useState<(string | number)[]>([])
   const [lastClicked, setLastClicked] = useState<string | null>(null)
+  const [loading, setLoading] = useState(true)
+  const [sort, setSort] = useState<TableSort | null>({ key: 'cpu', direction: 'desc' })
+  const [page, setPage] = useState(0)
+  const [pagedSelected, setPagedSelected] = useState<(string | number)[]>([])
+
+  const sortedHosts = sort
+    ? [...HOSTS].sort((a, b) => {
+        const key = sort.key as keyof Host
+        const cmp = String(a[key]).localeCompare(String(b[key]), undefined, { numeric: true })
+        return sort.direction === 'asc' ? cmp : -cmp
+      })
+    : HOSTS
+  const pageHosts = HOSTS.slice(page * 3, page * 3 + 3)
 
   const columns: Column<Host>[] = [
     {
@@ -148,7 +161,7 @@ export function TableShowcase() {
 
   return (
     <div>
-      <PageHeader name="Table" description="Data table with sortable columns, row selection, and custom cell rendering." />
+      <PageHeader name="Table" description="Data table with sortable columns, row selection, a loading state, and custom cell rendering." />
       <ShowcaseSection label="Basic table">
         <Table columns={columns} data={HOSTS} rowKey="id" selectable={false} />
       </ShowcaseSection>
@@ -193,19 +206,84 @@ export function TableShowcase() {
           emptyState="No hosts match these filters."
         />
       </ShowcaseSection>
+      <ShowcaseSection label="Loading" description="loading draws skeleton rows (5 by default, loadingRows changes it) in place of the rows and sets aria-busy. The header stays, select-all is disabled, and emptyState is not shown while loading.">
+        <div style={{ marginBottom: 10 }}>
+          <Button size="sm" variant="secondary" onClick={() => setLoading((v) => !v)}>
+            {loading ? 'Finish loading' : 'Load again'}
+          </Button>
+        </div>
+        <Table
+          columns={columns}
+          data={HOSTS}
+          rowKey="id"
+          selectable
+          loading={loading}
+          loadingRows={4}
+          emptyState="No hosts match these filters."
+        />
+      </ShowcaseSection>
+      <ShowcaseSection label="Attributes and rowProps" description="TableProps takes the table's own attributes (data-testid, aria-label, id). rowProps(row, index) adds a className, data-* or aria-* to a row.">
+        <Table
+          columns={columns}
+          data={HOSTS}
+          rowKey="id"
+          aria-label="Hosts"
+          data-testid="hosts-table"
+          rowProps={(row, index) => ({
+            className: row.status === 'stopped' ? 'host-stopped' : undefined,
+            'data-host': row.name,
+            'data-position': index,
+            'aria-label': `Host ${row.name}`,
+          })}
+        />
+      </ShowcaseSection>
+      <ShowcaseSection label="Controlled sort" description="sort / onSortChange: the owner holds the sort, so it can start sorted (here from a default) and be reset. The table never reorders data: the owner does.">
+        <div style={{ display: 'flex', gap: 8, marginBottom: 10 }}>
+          <Button size="sm" variant="secondary" onClick={() => setSort({ key: 'name', direction: 'asc' })}>Sort by host</Button>
+          <Button size="sm" variant="secondary" onClick={() => setSort(null)}>Reset</Button>
+        </div>
+        <Table columns={columns} data={sortedHosts} rowKey="id" sort={sort} onSortChange={setSort} />
+        <div style={{ marginTop: 8, fontSize: 12, color: 'rgb(var(--canvas-fg-3, 107 114 128))' }}>
+          {sort ? `Sorted by ${sort.key} (${sort.direction})` : 'Unsorted'}
+        </div>
+      </ShowcaseSection>
+      <ShowcaseSection label="Selection across pages" description="Select-all adds or removes only the rows on screen and leaves the other selected keys alone. The header is checked when every rendered row is selected, and indeterminate when only some are.">
+        <div style={{ display: 'flex', gap: 8, marginBottom: 10 }}>
+          <Button size="sm" variant="secondary" onClick={() => setPage(0)}>Page 1</Button>
+          <Button size="sm" variant="secondary" onClick={() => setPage(1)}>Page 2</Button>
+        </div>
+        <Table
+          columns={columns}
+          data={pageHosts}
+          rowKey="id"
+          selectable
+          selectedRows={pagedSelected}
+          onSelectRows={setPagedSelected}
+        />
+        <div style={{ marginTop: 8, fontSize: 12, color: 'rgb(var(--canvas-fg-3, 107 114 128))' }}>
+          {pagedSelected.length === 0 ? 'No rows selected' : `Selected: ${pagedSelected.join(', ')}`}
+        </div>
+      </ShowcaseSection>
       <ShowcaseSection label="Props">
         <PropsTable>
           <PropRow name="columns" type="Column<T>[]" description="Column definitions — key, label, sortable?, width?, render?" />
           <PropRow name="data" type="T[]" description="Array of data objects" />
           <PropRow name="rowKey" type="keyof T | function" description="Unique key per row" />
           <PropRow name="selectable" type="boolean" def="false" description="Show checkbox column for row selection" />
-          <PropRow name="selectedRows" type="(string | number)[]" description="Controlled selection state" />
+          <PropRow name="selectedRows" type="(string | number)[]" description="Controlled selection state. May hold keys of rows that are not in data (another page): select-all adds or removes only the rendered rows' keys." />
           <PropRow name="onSelectRows" type="(keys) => void" description="Selection change handler" />
           <PropRow name="onRowClick" type="(row, key, event?) => void" description="Row click handler — makes rows keyboard-focusable and shows pointer cursor. For a row with rowHref, plain clicks only, with the event; call event.preventDefault() to route client-side." />
           <PropRow name="rowHref" type="(row, index) => string | undefined" description="Makes a row a link: an anchor in its first cell covers the row and is its tab stop, in place of the row's own. Return undefined for a row with no link. The anchor wraps the first cell's content and names the link: keep that cell to text, with no links or buttons in it." />
-          <PropRow name="onSort" type="(key, dir) => void" description="Sort change handler" />
-          <PropRow name="emptyState" type="ReactNode" description="Content shown when data is empty" />
+          <PropRow name="sort" type="TableSort | null" description="The sort (controlled): { key, direction } or null for none. Without it the table holds the sort itself." />
+          <PropRow name="defaultSort" type="TableSort | null" def="null" description="The sort the table starts with when sort is not given." />
+          <PropRow name="onSortChange" type="(sort: TableSort | null) => void" description="Called with the next sort when a sortable header is activated; null when it clears." />
+          <PropRow name="onSort" type="(key, dir) => void" description="Deprecated: use onSortChange. Still called with the key and direction (null when the sort clears)." />
+          <PropRow name="rowProps" type="(row, index) => TableRowAttributes | undefined" description="Per-row className (added to the row's classes), data-*, aria-*, style and the like. onClick, onKeyDown and tabIndex stay the table's." />
+          <PropRow name="loading" type="boolean" def="false" description="Skeleton rows in place of the rows, with aria-busy. emptyState is not shown while loading." />
+          <PropRow name="loadingRows" type="number" def="5" description="Skeleton rows drawn while loading." />
+          <PropRow name="emptyState" type="ReactNode" description="Content shown when data is empty (and not loading)" />
           <PropRow name="className" type="string" description="Additional CSS class on the table element" />
+          <PropRow name="...attributes" type="TableHTMLAttributes" description="Any other attribute of a table (data-testid, aria-label, id, style) goes on the table element." />
         </PropsTable>
       </ShowcaseSection>
     </div>
