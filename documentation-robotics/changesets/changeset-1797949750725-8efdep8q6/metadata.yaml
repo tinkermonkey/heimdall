@@ -1,0 +1,17 @@
+id: changeset-1797949750725-8efdep8q6
+name: legend-and-more-row-focus-762-review-fixes
+description: |-
+  Review fixes to the landed plan `legend-and-more-row-focus-762` (#762, PR #766): the four renamed test sketches carry their old test title as a second source location, which no longer exists; the HierarchyTree description reads as a fragment and says "the row above" where the code takes the nearest row above that is still in the tree; the fieldset legend sketch also tests RadioGroup.
+
+  **In scope:**
+  - `testing.testcasesketch` for the three renamed HierarchyTree focus tests and the RadioGroup fieldset test: drop the stale source location; link the fieldset sketch to `ux.librarycomponent.radio-group`.
+  - `ux.librarycomponent.hierarchy-tree`: description wording.
+
+  **Done when:** every source location of those sketches is a test title in the code and `model_validate` is clean.
+created: 2026-12-22T14:29:10.746Z
+modified: 2026-12-22T14:29:42.343Z
+status: committed
+baseSnapshot: v2:sha256:8d6204d2161a50cb5dc7a974fe5d9444791b592ed62a223af1b56a095147dc92
+origin:
+  kind: plan
+purpose: plan

@@ -1,0 +1,20 @@
+id: changeset-1797948834919-tg1elxmft
+name: legend-and-more-row-focus-762
+description: |-
+  RadioGroup's legend dims under an ancestor `<fieldset disabled>` as it does for the `disabled` prop, and HierarchyTree puts focus on the first loaded row (else the row above, else the selected-or-first row) when the focused row leaves the tree (#762, follows #758 / PR #759).
+
+  Austin's decision (2026-12-22): after Enter on "+ N more", focus goes to the first newly loaded row, in the "more" row's place; if no row replaced it, the row above; only if neither exists, the selected row, else the first. Same rule when a parent closes with focus on one of its children. Only when focus was inside the tree; focus outside is left alone and the tab stop keeps the selected-or-first rule.
+
+  **In scope:**
+  - `ux.librarycomponent.hierarchy-tree`: description says where focus goes (replacement row, else row above, else selected-or-first).
+  - `ux.librarycomponent.radio-group`: description says the legend dims under an ancestor disabled fieldset like the prop.
+  - Test sketches: HierarchyTree focus after the "more" row is replaced (first loaded row, row above, selected-or-first, parent closes) and a real Enter on the more row; RadioGroup fieldset test covers the legend.
+
+  **Done when:** each has a test that fails on the old code, no snapshot moves, and the skills and changelog fragments (`changelog.d/662`, `670`) match.
+created: 2026-12-22T14:13:54.937Z
+modified: 2026-12-22T14:26:41.832Z
+status: committed
+baseSnapshot: v2:sha256:d8f58a7169aa9f7127dccf1819c508ff9727462673085badf3eca5a0f0886887
+origin:
+  kind: plan
+purpose: plan

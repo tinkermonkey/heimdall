@@ -89,16 +89,18 @@ test.describe('RadioGroup and Radio', () => {
     await expect(page.getByTestId('rg-b')).toBeChecked()
   })
 
-  test('an ancestor fieldset that is disabled dims the label and the card like the disabled prop', async ({ page }) => {
+  test('an ancestor fieldset that is disabled dims the legend, the label and the card like the disabled prop', async ({ page }) => {
     const look = (testId: string) =>
       page.getByTestId(testId).evaluate((input) => {
         const label = input.closest('label') as HTMLElement
         const text = label.querySelector('.radio__label') as HTMLElement
+        const legend = input.closest('fieldset')!.querySelector('legend') as HTMLElement
         const style = (el: Element) => getComputedStyle(el)
         return {
           // `:disabled`, not the `disabled` property: the fieldset disables the input without its attribute.
           disabled: input.matches(':disabled'),
           cursor: style(label).cursor,
+          legendColor: style(legend).color,
           labelColor: style(text).color,
           cardBackground: style(label).backgroundColor,
           inputOpacity: style(input).opacity,
@@ -107,7 +109,11 @@ test.describe('RadioGroup and Radio', () => {
     const enabled = () =>
       page.getByTestId('rg-c1').evaluate((input) => {
         const label = input.closest('label') as HTMLElement
-        return { labelColor: getComputedStyle(label.querySelector('.radio__label')!).color, cardBackground: getComputedStyle(label).backgroundColor }
+        return {
+          legendColor: getComputedStyle(input.closest('fieldset')!.querySelector('legend')!).color,
+          labelColor: getComputedStyle(label.querySelector('.radio__label')!).color,
+          cardBackground: getComputedStyle(label).backgroundColor,
+        }
       })
 
     // On the dark canvas the card and the canvas differ, so the card's drop to the canvas background shows too.
@@ -120,6 +126,7 @@ test.describe('RadioGroup and Radio', () => {
         expect(byFieldset).toEqual(await look(prop))
         expect(byFieldset.cursor).toBe('not-allowed')
         expect(byFieldset.labelColor).not.toBe(reference.labelColor)
+        expect(byFieldset.legendColor).not.toBe(reference.legendColor)
       }
       if (dark) expect((await look('rg-fs-card-a')).cardBackground).not.toBe(reference.cardBackground)
     }

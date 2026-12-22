@@ -8866,6 +8866,12 @@
   layer: testing
   targetLayer: ux
   category: structural
+- source: testing.testcasesketch.hierarchy-tree-keyboard-enter-on-the-more-row-loads-the-rows-and-focus-lands-on-the-first-loaded-row
+  target: ux.librarycomponent.hierarchy-tree
+  predicate: tests
+  layer: testing
+  targetLayer: ux
+  category: structural
 - source: testing.testcasesketch.hierarchy-tree-keyboard-enter-selects-the-focused-row-and-a-click-on-the-chevron-opens-without-9d6847e7
   target: ux.librarycomponent.hierarchy-tree
   predicate: tests
@@ -8938,19 +8944,37 @@
   layer: testing
   targetLayer: ux
   category: structural
-- source: testing.testcasesketch.hierarchy-tree-roving-tabindex-moves-focus-to-the-row-that-holds-the-tab-stop-when-the-focused-row-e1f77822
+- source: testing.testcasesketch.hierarchy-tree-roving-tabindex-moves-focus-to-the-first-loaded-row-when-another-row-appears-at-the-1dede54a
   target: ux.librarycomponent.hierarchy-tree
   predicate: tests
   layer: testing
   targetLayer: ux
   category: structural
-- source: testing.testcasesketch.hierarchy-tree-roving-tabindex-moves-focus-to-the-selected-row-when-there-is-one
+- source: testing.testcasesketch.hierarchy-tree-roving-tabindex-moves-focus-to-the-first-loaded-row-when-the-more-row-is-replaced
   target: ux.librarycomponent.hierarchy-tree
   predicate: tests
   layer: testing
   targetLayer: ux
   category: structural
-- source: testing.testcasesketch.hierarchy-tree-roving-tabindex-moves-the-tab-stop-off-a-row-that-leaves-the-tree
+- source: testing.testcasesketch.hierarchy-tree-roving-tabindex-moves-focus-to-the-first-row-when-no-row-replaced-the-more-row-none-32444aa1
+  target: ux.librarycomponent.hierarchy-tree
+  predicate: tests
+  layer: testing
+  targetLayer: ux
+  category: structural
+- source: testing.testcasesketch.hierarchy-tree-roving-tabindex-moves-focus-to-the-row-above-when-no-row-replaces-the-more-row
+  target: ux.librarycomponent.hierarchy-tree
+  predicate: tests
+  layer: testing
+  targetLayer: ux
+  category: structural
+- source: testing.testcasesketch.hierarchy-tree-roving-tabindex-moves-focus-to-the-row-above-when-the-focused-row-leaves-with-its-f0fb252e
+  target: ux.librarycomponent.hierarchy-tree
+  predicate: tests
+  layer: testing
+  targetLayer: ux
+  category: structural
+- source: testing.testcasesketch.hierarchy-tree-roving-tabindex-moves-focus-to-the-selected-row-when-no-row-replaced-the-more-row-062343dc
   target: ux.librarycomponent.hierarchy-tree
   predicate: tests
   layer: testing
@@ -15741,8 +15765,14 @@
   layer: testing
   targetLayer: ux
   category: structural
-- source: testing.testcasesketch.radio-group-and-radio-an-ancestor-fieldset-that-is-disabled-dims-the-label-and-the-card-like-the-1faaa758
+- source: testing.testcasesketch.radio-group-and-radio-an-ancestor-fieldset-that-is-disabled-dims-the-legend-the-label-and-the-card-8b257e31
   target: ux.librarycomponent.radio
+  predicate: tests
+  layer: testing
+  targetLayer: ux
+  category: structural
+- source: testing.testcasesketch.radio-group-and-radio-an-ancestor-fieldset-that-is-disabled-dims-the-legend-the-label-and-the-card-8b257e31
+  target: ux.librarycomponent.radio-group
   predicate: tests
   layer: testing
   targetLayer: ux
@@ -26496,6 +26526,11 @@
   targetLayer: application
   category: structural
 - source: testing.testcoveragetarget.hierarchy-tree-states-spec
+  target: testing.testcasesketch.hierarchy-tree-keyboard-enter-on-the-more-row-loads-the-rows-and-focus-lands-on-the-first-loaded-row
+  predicate: composes
+  layer: testing
+  category: structural
+- source: testing.testcoveragetarget.hierarchy-tree-states-spec
   target: testing.testcasesketch.hierarchy-tree-keyboard-enter-selects-the-focused-row-and-a-click-on-the-chevron-opens-without-9d6847e7
   predicate: composes
   layer: testing
@@ -26668,17 +26703,32 @@
   layer: testing
   category: structural
 - source: testing.testcoveragetarget.hierarchy-tree-unit-tests
-  target: testing.testcasesketch.hierarchy-tree-roving-tabindex-moves-focus-to-the-row-that-holds-the-tab-stop-when-the-focused-row-e1f77822
+  target: testing.testcasesketch.hierarchy-tree-roving-tabindex-moves-focus-to-the-first-loaded-row-when-another-row-appears-at-the-1dede54a
   predicate: composes
   layer: testing
   category: structural
 - source: testing.testcoveragetarget.hierarchy-tree-unit-tests
-  target: testing.testcasesketch.hierarchy-tree-roving-tabindex-moves-focus-to-the-selected-row-when-there-is-one
+  target: testing.testcasesketch.hierarchy-tree-roving-tabindex-moves-focus-to-the-first-loaded-row-when-the-more-row-is-replaced
   predicate: composes
   layer: testing
   category: structural
 - source: testing.testcoveragetarget.hierarchy-tree-unit-tests
-  target: testing.testcasesketch.hierarchy-tree-roving-tabindex-moves-the-tab-stop-off-a-row-that-leaves-the-tree
+  target: testing.testcasesketch.hierarchy-tree-roving-tabindex-moves-focus-to-the-first-row-when-no-row-replaced-the-more-row-none-32444aa1
+  predicate: composes
+  layer: testing
+  category: structural
+- source: testing.testcoveragetarget.hierarchy-tree-unit-tests
+  target: testing.testcasesketch.hierarchy-tree-roving-tabindex-moves-focus-to-the-row-above-when-no-row-replaces-the-more-row
+  predicate: composes
+  layer: testing
+  category: structural
+- source: testing.testcoveragetarget.hierarchy-tree-unit-tests
+  target: testing.testcasesketch.hierarchy-tree-roving-tabindex-moves-focus-to-the-row-above-when-the-focused-row-leaves-with-its-f0fb252e
+  predicate: composes
+  layer: testing
+  category: structural
+- source: testing.testcoveragetarget.hierarchy-tree-unit-tests
+  target: testing.testcasesketch.hierarchy-tree-roving-tabindex-moves-focus-to-the-selected-row-when-no-row-replaced-the-more-row-062343dc
   predicate: composes
   layer: testing
   category: structural
@@ -32879,7 +32929,7 @@
   layer: testing
   category: structural
 - source: testing.testcoveragetarget.radio-group
-  target: testing.testcasesketch.radio-group-and-radio-an-ancestor-fieldset-that-is-disabled-dims-the-label-and-the-card-like-the-1faaa758
+  target: testing.testcasesketch.radio-group-and-radio-an-ancestor-fieldset-that-is-disabled-dims-the-legend-the-label-and-the-card-8b257e31
   predicate: composes
   layer: testing
   category: structural
