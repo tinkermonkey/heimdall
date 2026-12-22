@@ -613,6 +613,26 @@ testing.testcoveragetarget.diff-viewer-components:
     created_at: 2026-11-23T16:46:06.884Z
     updated_at: 2026-11-23T16:46:06.884Z
     version: 1
+testing.testcoveragetarget.disclosure-and-show-more:
+  id: cd70c67d-16b0-499f-b3f2-2268bd119540
+  path: testing.testcoveragetarget.disclosure-and-show-more
+  spec_node_id: testing.testcoveragetarget
+  type: testcoveragetarget
+  layer_id: testing
+  name: Disclosure and ShowMore
+  description: "Playwright spec tests/disclosure-show-more.spec.ts (#675): open, closed and quiet Disclosure and a ShowMore clamp, in both canvases; Vitest unit tests in src/components/__tests__/disclosure.test.tsx."
+  attributes:
+    targetType: ui-component
+    priority: medium
+  source_reference:
+    provenance: manual
+    locations:
+      - file: tests/disclosure-show-more.spec.ts
+        symbol: "integration: Disclosure and ShowMore"
+  metadata:
+    created_at: 2026-12-22T01:28:35.004Z
+    updated_at: 2026-12-22T01:28:35.004Z
+    version: 1
 testing.testcoveragetarget.dropdown-placement:
   id: 9c92d401-630a-4965-bdb5-2a91c56b71e6
   path: testing.testcoveragetarget.dropdown-placement

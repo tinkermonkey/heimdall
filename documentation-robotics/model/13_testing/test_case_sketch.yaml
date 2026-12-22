@@ -5015,6 +5015,348 @@ testing.testcasesketch.date-utils-is-today-takes-a-fixed-today-a-date-date-utils
     created_at: 2026-11-24T19:01:20.531Z
     updated_at: 2026-11-24T19:01:20.531Z
     version: 1
+testing.testcasesketch.disclosure-and-show-more-disclosure-controlled-a-parent-that-refuses-keeps-it-closed:
+  id: 743baf79-d755-4d04-aa95-9f456910151d
+  path: testing.testcasesketch.disclosure-and-show-more-disclosure-controlled-a-parent-that-refuses-keeps-it-closed
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: "Disclosure and ShowMore > Disclosure > controlled: a parent that refuses keeps it closed"
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: tests/disclosure-show-more.spec.ts
+        symbol: "Disclosure and ShowMore > Disclosure > controlled: a parent that refuses keeps it closed"
+  metadata:
+    created_at: 2026-12-22T01:38:25.437Z
+    updated_at: 2026-12-22T01:38:25.437Z
+    version: 1
+testing.testcasesketch.disclosure-and-show-more-disclosure-controlled-the-parent-holds-the-state:
+  id: bf64c21b-7d5e-4bbd-9bbd-25930d3cade2
+  path: testing.testcasesketch.disclosure-and-show-more-disclosure-controlled-the-parent-holds-the-state
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: "Disclosure and ShowMore > Disclosure > controlled: the parent holds the state"
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: tests/disclosure-show-more.spec.ts
+        symbol: "Disclosure and ShowMore > Disclosure > controlled: the parent holds the state"
+  metadata:
+    created_at: 2026-12-22T01:38:25.437Z
+    updated_at: 2026-12-22T01:38:25.437Z
+    version: 1
+testing.testcasesketch.disclosure-and-show-more-disclosure-is-a-native-details-with-the-browser-as-its-control:
+  id: d217eb67-a56b-4ba1-85a4-b39b2afad26a
+  path: testing.testcasesketch.disclosure-and-show-more-disclosure-is-a-native-details-with-the-browser-as-its-control
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: Disclosure and ShowMore > Disclosure > is a native details with the browser as its control
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: tests/disclosure-show-more.spec.ts
+        symbol: Disclosure and ShowMore > Disclosure > is a native details with the browser as its control
+  metadata:
+    created_at: 2026-12-22T01:38:25.437Z
+    updated_at: 2026-12-22T01:38:25.437Z
+    version: 1
+testing.testcasesketch.disclosure-and-show-more-disclosure-lazy-renders-the-children-only-while-open:
+  id: 6e8db91a-bbc1-4dc5-a10a-6a1000f3af39
+  path: testing.testcasesketch.disclosure-and-show-more-disclosure-lazy-renders-the-children-only-while-open
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: Disclosure and ShowMore > Disclosure > lazy renders the children only while open
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: tests/disclosure-show-more.spec.ts
+        symbol: Disclosure and ShowMore > Disclosure > lazy renders the children only while open
+  metadata:
+    created_at: 2026-12-22T01:38:25.437Z
+    updated_at: 2026-12-22T01:38:25.437Z
+    version: 1
+testing.testcasesketch.disclosure-and-show-more-disclosure-opens-and-closes-from-the-keyboard-and-reports-on-open-change:
+  id: d75e8a8e-7bb0-4ad2-be28-ec6ccbdc3ef8
+  path: testing.testcasesketch.disclosure-and-show-more-disclosure-opens-and-closes-from-the-keyboard-and-reports-on-open-change
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: Disclosure and ShowMore > Disclosure > opens and closes from the keyboard and reports onOpenChange
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: tests/disclosure-show-more.spec.ts
+        symbol: Disclosure and ShowMore > Disclosure > opens and closes from the keyboard and reports onOpenChange
+  metadata:
+    created_at: 2026-12-22T01:38:25.437Z
+    updated_at: 2026-12-22T01:38:25.437Z
+    version: 1
+testing.testcasesketch.disclosure-and-show-more-disclosure-the-chevron-turns-when-it-opens:
+  id: 79605862-6485-4741-80d9-6bee287d97e0
+  path: testing.testcasesketch.disclosure-and-show-more-disclosure-the-chevron-turns-when-it-opens
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: Disclosure and ShowMore > Disclosure > the chevron turns when it opens
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: tests/disclosure-show-more.spec.ts
+        symbol: Disclosure and ShowMore > Disclosure > the chevron turns when it opens
+  metadata:
+    created_at: 2026-12-22T01:38:25.437Z
+    updated_at: 2026-12-22T01:38:25.437Z
+    version: 1
+testing.testcasesketch.disclosure-and-show-more-section-matches-the-snapshot-in-both-canvases:
+  id: 27d1beb7-64c4-48ad-8c00-34271c8c38f5
+  path: testing.testcasesketch.disclosure-and-show-more-section-matches-the-snapshot-in-both-canvases
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: Disclosure and ShowMore > section matches the snapshot in both canvases
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: tests/disclosure-show-more.spec.ts
+        symbol: Disclosure and ShowMore > ${section} matches the snapshot in both canvases
+  metadata:
+    created_at: 2026-12-22T01:38:25.437Z
+    updated_at: 2026-12-22T01:38:25.437Z
+    version: 1
+testing.testcasesketch.disclosure-and-show-more-show-more-shows-a-button-on-cut-off-content-and-not-on-content-that-fits:
+  id: 70ad1831-9a09-486a-88c8-9854ee31397c
+  path: testing.testcasesketch.disclosure-and-show-more-show-more-shows-a-button-on-cut-off-content-and-not-on-content-that-fits
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: Disclosure and ShowMore > ShowMore > shows a button on cut-off content and not on content that fits
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: tests/disclosure-show-more.spec.ts
+        symbol: Disclosure and ShowMore > ShowMore > shows a button on cut-off content and not on content that fits
+  metadata:
+    created_at: 2026-12-22T01:38:25.437Z
+    updated_at: 2026-12-22T01:38:25.437Z
+    version: 1
+testing.testcasesketch.disclosure-and-show-more-show-more-the-button-goes-away-when-the-text-is-made-to-fit-and-returns-bb70b931:
+  id: 8fdb1052-1558-4cb8-8dbe-8f766b05ee1d
+  path: testing.testcasesketch.disclosure-and-show-more-show-more-the-button-goes-away-when-the-text-is-made-to-fit-and-returns-bb70b931
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: Disclosure and ShowMore > ShowMore > the button goes away when the text is made to fit, and returns when it is cut again
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: tests/disclosure-show-more.spec.ts
+        symbol: Disclosure and ShowMore > ShowMore > the button goes away when the text is made to fit, and returns when it is cut again
+  metadata:
+    created_at: 2026-12-22T01:38:25.437Z
+    updated_at: 2026-12-22T01:38:25.437Z
+    version: 1
+testing.testcasesketch.disclosure-and-show-more-show-more-the-button-toggles-the-text-and-keeps-aria-expanded-and-aria-a88c1d98:
+  id: 6b2283b8-fe6f-423a-a165-d529c2f772b8
+  path: testing.testcasesketch.disclosure-and-show-more-show-more-the-button-toggles-the-text-and-keeps-aria-expanded-and-aria-a88c1d98
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: Disclosure and ShowMore > ShowMore > the button toggles the text and keeps aria-expanded and aria-controls
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: tests/disclosure-show-more.spec.ts
+        symbol: Disclosure and ShowMore > ShowMore > the button toggles the text and keeps aria-expanded and aria-controls
+  metadata:
+    created_at: 2026-12-22T01:38:25.437Z
+    updated_at: 2026-12-22T01:38:25.437Z
+    version: 1
+testing.testcasesketch.disclosure-controlled-a-parent-that-does-not-accept-the-change-keeps-it-closed:
+  id: 3bed664e-a345-4113-ab86-62a105c0b312
+  path: testing.testcasesketch.disclosure-controlled-a-parent-that-does-not-accept-the-change-keeps-it-closed
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: "Disclosure > controlled: a parent that does not accept the change keeps it closed"
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: src/components/__tests__/disclosure.test.tsx
+        symbol: "Disclosure > controlled: a parent that does not accept the change keeps it closed"
+  metadata:
+    created_at: 2026-12-22T01:38:14.387Z
+    updated_at: 2026-12-22T01:38:14.387Z
+    version: 1
+testing.testcasesketch.disclosure-controlled-follows-the-prop-and-asks-the-parent-when-the-browser-toggles-it:
+  id: 5e767737-c485-415c-b3b1-29639ccb2c25
+  path: testing.testcasesketch.disclosure-controlled-follows-the-prop-and-asks-the-parent-when-the-browser-toggles-it
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: "Disclosure > controlled: follows the prop, and asks the parent when the browser toggles it"
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: src/components/__tests__/disclosure.test.tsx
+        symbol: "Disclosure > controlled: follows the prop, and asks the parent when the browser toggles it"
+  metadata:
+    created_at: 2026-12-22T01:38:14.387Z
+    updated_at: 2026-12-22T01:38:14.387Z
+    version: 1
+testing.testcasesketch.disclosure-default-open-opens-it-variant-quiet-adds-the-class-no-count-draws-none:
+  id: 73d41500-8a55-4fe9-88d3-f53d3312972b
+  path: testing.testcasesketch.disclosure-default-open-opens-it-variant-quiet-adds-the-class-no-count-draws-none
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: Disclosure > defaultOpen opens it; variant quiet adds the class; no count draws none
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: src/components/__tests__/disclosure.test.tsx
+        symbol: Disclosure > defaultOpen opens it; variant quiet adds the class; no count draws none
+  metadata:
+    created_at: 2026-12-22T01:38:14.387Z
+    updated_at: 2026-12-22T01:38:14.387Z
+    version: 1
+testing.testcasesketch.disclosure-does-not-report-the-change-react-makes-itself-when-open-changes:
+  id: 4d37adfc-ab66-45a2-9cd8-5bdf3da69b00
+  path: testing.testcasesketch.disclosure-does-not-report-the-change-react-makes-itself-when-open-changes
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: Disclosure > does not report the change React makes itself when `open` changes
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: src/components/__tests__/disclosure.test.tsx
+        symbol: Disclosure > does not report the change React makes itself when `open` changes
+  metadata:
+    created_at: 2026-12-22T01:38:14.387Z
+    updated_at: 2026-12-22T01:38:14.387Z
+    version: 1
+testing.testcasesketch.disclosure-is-a-details-with-the-summary-first-closed-by-default:
+  id: 4b9efe74-49c5-49d7-986f-b74af39c63ba
+  path: testing.testcasesketch.disclosure-is-a-details-with-the-summary-first-closed-by-default
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: Disclosure > is a details with the summary first, closed by default
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: src/components/__tests__/disclosure.test.tsx
+        symbol: Disclosure > is a details with the summary first, closed by default
+  metadata:
+    created_at: 2026-12-22T01:38:14.387Z
+    updated_at: 2026-12-22T01:38:14.387Z
+    version: 1
+testing.testcasesketch.disclosure-keeps-the-callers-own-on-toggle-class-name-and-attributes:
+  id: 063fe9c6-32c0-49bb-89c4-04420bd5e704
+  path: testing.testcasesketch.disclosure-keeps-the-callers-own-on-toggle-class-name-and-attributes
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: Disclosure > keeps the caller's own onToggle, className and attributes
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: src/components/__tests__/disclosure.test.tsx
+        symbol: Disclosure > keeps the caller's own onToggle, className and attributes
+  metadata:
+    created_at: 2026-12-22T01:38:14.387Z
+    updated_at: 2026-12-22T01:38:14.387Z
+    version: 1
+testing.testcasesketch.disclosure-lazy-the-children-render-only-while-open:
+  id: f90869e1-2b20-4c26-adf1-4f8df04532fb
+  path: testing.testcasesketch.disclosure-lazy-the-children-render-only-while-open
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: "Disclosure > lazy: the children render only while open"
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: src/components/__tests__/disclosure.test.tsx
+        symbol: "Disclosure > lazy: the children render only while open"
+  metadata:
+    created_at: 2026-12-22T01:38:14.387Z
+    updated_at: 2026-12-22T01:38:14.387Z
+    version: 1
+testing.testcasesketch.disclosure-reports-on-open-change-when-the-browser-toggles-it-uncontrolled:
+  id: ebfbf5df-a316-4c69-92bd-20eead340e02
+  path: testing.testcasesketch.disclosure-reports-on-open-change-when-the-browser-toggles-it-uncontrolled
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: Disclosure > reports onOpenChange when the browser toggles it, uncontrolled
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: src/components/__tests__/disclosure.test.tsx
+        symbol: Disclosure > reports onOpenChange when the browser toggles it, uncontrolled
+  metadata:
+    created_at: 2026-12-22T01:38:14.387Z
+    updated_at: 2026-12-22T01:38:14.387Z
+    version: 1
+testing.testcasesketch.disclosure-without-lazy-the-children-are-in-the-document-while-closed-find-in-page-can-open-it:
+  id: 7ac058a1-c453-43ab-a735-e7a1882cb38b
+  path: testing.testcasesketch.disclosure-without-lazy-the-children-are-in-the-document-while-closed-find-in-page-can-open-it
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: Disclosure > without lazy the children are in the document while closed (find-in-page can open it)
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: src/components/__tests__/disclosure.test.tsx
+        symbol: Disclosure > without lazy the children are in the document while closed (find-in-page can open it)
+  metadata:
+    created_at: 2026-12-22T01:38:14.387Z
+    updated_at: 2026-12-22T01:38:14.387Z
+    version: 1
 testing.testcasesketch.drawer-slots-667-draws-no-title-or-label-for-an-empty-one:
   id: 62572b82-608e-4da2-913f-f82d90953b0d
   path: testing.testcasesketch.drawer-slots-667-draws-no-title-or-label-for-an-empty-one
@@ -39821,6 +40163,132 @@ testing.testcasesketch.shell-root-styling-in-server-html-sets-the-padding-from-t
   metadata:
     created_at: 2026-12-21T20:42:57.940Z
     updated_at: 2026-12-21T20:42:57.940Z
+    version: 1
+testing.testcasesketch.show-more-controlled-expanded-decides:
+  id: b63830df-848a-4725-b02b-3637afcd98ba
+  path: testing.testcasesketch.show-more-controlled-expanded-decides
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: "ShowMore > controlled: `expanded` decides"
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: src/components/__tests__/disclosure.test.tsx
+        symbol: "ShowMore > controlled: `expanded` decides"
+  metadata:
+    created_at: 2026-12-22T01:38:14.387Z
+    updated_at: 2026-12-22T01:38:14.387Z
+    version: 1
+testing.testcasesketch.show-more-follows-a-resize-the-button-goes-when-the-content-comes-to-fit-and-returns-when-cut-again:
+  id: b9133eeb-1322-4c95-938f-87ff74643a8d
+  path: testing.testcasesketch.show-more-follows-a-resize-the-button-goes-when-the-content-comes-to-fit-and-returns-when-cut-again
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: "ShowMore > follows a resize: the button goes when the content comes to fit, and returns when cut again"
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: src/components/__tests__/disclosure.test.tsx
+        symbol: "ShowMore > follows a resize: the button goes when the content comes to fit, and returns when cut again"
+  metadata:
+    created_at: 2026-12-22T01:38:14.387Z
+    updated_at: 2026-12-22T01:38:14.387Z
+    version: 1
+testing.testcasesketch.show-more-hides-the-button-when-nothing-is-clipped:
+  id: a58e4837-e151-4fa0-a21f-ac2d2a0ba679
+  path: testing.testcasesketch.show-more-hides-the-button-when-nothing-is-clipped
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: ShowMore > hides the button when nothing is clipped
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: src/components/__tests__/disclosure.test.tsx
+        symbol: ShowMore > hides the button when nothing is clipped
+  metadata:
+    created_at: 2026-12-22T01:38:14.387Z
+    updated_at: 2026-12-22T01:38:14.387Z
+    version: 1
+testing.testcasesketch.show-more-keeps-show-less-while-expanded-even-though-nothing-is-clipped-then:
+  id: dc2adcff-ffbc-4867-b7cc-61c3c52b653b
+  path: testing.testcasesketch.show-more-keeps-show-less-while-expanded-even-though-nothing-is-clipped-then
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: ShowMore > keeps Show less while expanded even though nothing is clipped then
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: src/components/__tests__/disclosure.test.tsx
+        symbol: ShowMore > keeps Show less while expanded even though nothing is clipped then
+  metadata:
+    created_at: 2026-12-22T01:38:14.387Z
+    updated_at: 2026-12-22T01:38:14.387Z
+    version: 1
+testing.testcasesketch.show-more-renders-on-the-server-without-a-button-nothing-is-measured-yet:
+  id: bdff387e-4a9d-4b7d-b1a0-10e6d887f8da
+  path: testing.testcasesketch.show-more-renders-on-the-server-without-a-button-nothing-is-measured-yet
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: ShowMore > renders on the server without a button (nothing is measured yet)
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: src/components/__tests__/disclosure.test.tsx
+        symbol: ShowMore > renders on the server without a button (nothing is measured yet)
+  metadata:
+    created_at: 2026-12-22T01:38:14.387Z
+    updated_at: 2026-12-22T01:38:14.387Z
+    version: 1
+testing.testcasesketch.show-more-shows-show-more-when-the-content-is-cut-off-with-aria-expanded-and-aria-controls:
+  id: a5e7d47d-66d0-4038-8922-ac077e9b6787
+  path: testing.testcasesketch.show-more-shows-show-more-when-the-content-is-cut-off-with-aria-expanded-and-aria-controls
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: ShowMore > shows Show more when the content is cut off, with aria-expanded and aria-controls
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: src/components/__tests__/disclosure.test.tsx
+        symbol: ShowMore > shows Show more when the content is cut off, with aria-expanded and aria-controls
+  metadata:
+    created_at: 2026-12-22T01:38:14.387Z
+    updated_at: 2026-12-22T01:38:14.387Z
+    version: 1
+testing.testcasesketch.show-more-the-button-toggles-to-show-less-and-back-reporting-on-expanded-change:
+  id: 853fbcd0-a27a-4621-b926-53b04afcc147
+  path: testing.testcasesketch.show-more-the-button-toggles-to-show-less-and-back-reporting-on-expanded-change
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: ShowMore > the button toggles to Show less and back, reporting onExpandedChange
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: src/components/__tests__/disclosure.test.tsx
+        symbol: ShowMore > the button toggles to Show less and back, reporting onExpandedChange
+  metadata:
+    created_at: 2026-12-22T01:38:14.387Z
+    updated_at: 2026-12-22T01:38:14.387Z
     version: 1
 testing.testcasesketch.skeleton-aspect-ratio-sets-the-ratio-and-lets-the-height-follow-the-width:
   id: 71c7c52a-dfab-49b3-9c01-7b9ae010bf15

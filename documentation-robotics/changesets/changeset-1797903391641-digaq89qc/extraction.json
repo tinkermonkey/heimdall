@@ -1,0 +1,268 @@
+{
+  "version": 1,
+  "changesetId": "changeset-1797903391641-digaq89qc",
+  "changesetName": "extract-64e5cf6..4433504",
+  "gitHead": "4433504b4cda8d2536e169a0afb34f4949d48ec9",
+  "since": "origin/main",
+  "base": "64e5cf6f1c624de691980a712055a32da61b9084",
+  "layers": null,
+  "writtenAt": "2026-12-22T01:37:19.693Z",
+  "staged": [
+    {
+      "id": "testing.testcasesketch.disclosure-controlled-a-parent-that-does-not-accept-the-change-keeps-it-closed",
+      "file": "src/components/__tests__/disclosure.test.tsx",
+      "symbol": "Disclosure > controlled: a parent that does not accept the change keeps it closed",
+      "name": "Disclosure > controlled: a parent that does not accept the change keeps it closed",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.disclosure-controlled-follows-the-prop-and-asks-the-parent-when-the-browser-toggles-it",
+      "file": "src/components/__tests__/disclosure.test.tsx",
+      "symbol": "Disclosure > controlled: follows the prop, and asks the parent when the browser toggles it",
+      "name": "Disclosure > controlled: follows the prop, and asks the parent when the browser toggles it",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.disclosure-default-open-opens-it-variant-quiet-adds-the-class-no-count-draws-none",
+      "file": "src/components/__tests__/disclosure.test.tsx",
+      "symbol": "Disclosure > defaultOpen opens it; variant quiet adds the class; no count draws none",
+      "name": "Disclosure > defaultOpen opens it; variant quiet adds the class; no count draws none",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.disclosure-does-not-report-the-change-react-makes-itself-when-open-changes",
+      "file": "src/components/__tests__/disclosure.test.tsx",
+      "symbol": "Disclosure > does not report the change React makes itself when `open` changes",
+      "name": "Disclosure > does not report the change React makes itself when `open` changes",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.disclosure-is-a-details-with-the-summary-first-closed-by-default",
+      "file": "src/components/__tests__/disclosure.test.tsx",
+      "symbol": "Disclosure > is a details with the summary first, closed by default",
+      "name": "Disclosure > is a details with the summary first, closed by default",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.disclosure-keeps-the-callers-own-on-toggle-class-name-and-attributes",
+      "file": "src/components/__tests__/disclosure.test.tsx",
+      "symbol": "Disclosure > keeps the caller's own onToggle, className and attributes",
+      "name": "Disclosure > keeps the caller's own onToggle, className and attributes",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.disclosure-lazy-the-children-render-only-while-open",
+      "file": "src/components/__tests__/disclosure.test.tsx",
+      "symbol": "Disclosure > lazy: the children render only while open",
+      "name": "Disclosure > lazy: the children render only while open",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.disclosure-reports-on-open-change-when-the-browser-toggles-it-uncontrolled",
+      "file": "src/components/__tests__/disclosure.test.tsx",
+      "symbol": "Disclosure > reports onOpenChange when the browser toggles it, uncontrolled",
+      "name": "Disclosure > reports onOpenChange when the browser toggles it, uncontrolled",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.disclosure-without-lazy-the-children-are-in-the-document-while-closed-find-in-page-can-open-it",
+      "file": "src/components/__tests__/disclosure.test.tsx",
+      "symbol": "Disclosure > without lazy the children are in the document while closed (find-in-page can open it)",
+      "name": "Disclosure > without lazy the children are in the document while closed (find-in-page can open it)",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.show-more-controlled-expanded-decides",
+      "file": "src/components/__tests__/disclosure.test.tsx",
+      "symbol": "ShowMore > controlled: `expanded` decides",
+      "name": "ShowMore > controlled: `expanded` decides",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.show-more-follows-a-resize-the-button-goes-when-the-content-comes-to-fit-and-returns-when-cut-again",
+      "file": "src/components/__tests__/disclosure.test.tsx",
+      "symbol": "ShowMore > follows a resize: the button goes when the content comes to fit, and returns when cut again",
+      "name": "ShowMore > follows a resize: the button goes when the content comes to fit, and returns when cut again",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.show-more-hides-the-button-when-nothing-is-clipped",
+      "file": "src/components/__tests__/disclosure.test.tsx",
+      "symbol": "ShowMore > hides the button when nothing is clipped",
+      "name": "ShowMore > hides the button when nothing is clipped",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.show-more-keeps-show-less-while-expanded-even-though-nothing-is-clipped-then",
+      "file": "src/components/__tests__/disclosure.test.tsx",
+      "symbol": "ShowMore > keeps Show less while expanded even though nothing is clipped then",
+      "name": "ShowMore > keeps Show less while expanded even though nothing is clipped then",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.show-more-renders-on-the-server-without-a-button-nothing-is-measured-yet",
+      "file": "src/components/__tests__/disclosure.test.tsx",
+      "symbol": "ShowMore > renders on the server without a button (nothing is measured yet)",
+      "name": "ShowMore > renders on the server without a button (nothing is measured yet)",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.show-more-shows-show-more-when-the-content-is-cut-off-with-aria-expanded-and-aria-controls",
+      "file": "src/components/__tests__/disclosure.test.tsx",
+      "symbol": "ShowMore > shows Show more when the content is cut off, with aria-expanded and aria-controls",
+      "name": "ShowMore > shows Show more when the content is cut off, with aria-expanded and aria-controls",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.show-more-the-button-toggles-to-show-less-and-back-reporting-on-expanded-change",
+      "file": "src/components/__tests__/disclosure.test.tsx",
+      "symbol": "ShowMore > the button toggles to Show less and back, reporting onExpandedChange",
+      "name": "ShowMore > the button toggles to Show less and back, reporting onExpandedChange",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.disclosure-and-show-more-section-matches-the-snapshot-in-both-canvases",
+      "file": "tests/disclosure-show-more.spec.ts",
+      "symbol": "Disclosure and ShowMore > ${section} matches the snapshot in both canvases",
+      "name": "Disclosure and ShowMore > ${section} matches the snapshot in both canvases",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.disclosure-and-show-more-disclosure-controlled-a-parent-that-refuses-keeps-it-closed",
+      "file": "tests/disclosure-show-more.spec.ts",
+      "symbol": "Disclosure and ShowMore > Disclosure > controlled: a parent that refuses keeps it closed",
+      "name": "Disclosure and ShowMore > Disclosure > controlled: a parent that refuses keeps it closed",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.disclosure-and-show-more-disclosure-controlled-the-parent-holds-the-state",
+      "file": "tests/disclosure-show-more.spec.ts",
+      "symbol": "Disclosure and ShowMore > Disclosure > controlled: the parent holds the state",
+      "name": "Disclosure and ShowMore > Disclosure > controlled: the parent holds the state",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.disclosure-and-show-more-disclosure-is-a-native-details-with-the-browser-as-its-control",
+      "file": "tests/disclosure-show-more.spec.ts",
+      "symbol": "Disclosure and ShowMore > Disclosure > is a native details with the browser as its control",
+      "name": "Disclosure and ShowMore > Disclosure > is a native details with the browser as its control",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.disclosure-and-show-more-disclosure-lazy-renders-the-children-only-while-open",
+      "file": "tests/disclosure-show-more.spec.ts",
+      "symbol": "Disclosure and ShowMore > Disclosure > lazy renders the children only while open",
+      "name": "Disclosure and ShowMore > Disclosure > lazy renders the children only while open",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.disclosure-and-show-more-disclosure-opens-and-closes-from-the-keyboard-and-reports-on-open-change",
+      "file": "tests/disclosure-show-more.spec.ts",
+      "symbol": "Disclosure and ShowMore > Disclosure > opens and closes from the keyboard and reports onOpenChange",
+      "name": "Disclosure and ShowMore > Disclosure > opens and closes from the keyboard and reports onOpenChange",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.disclosure-and-show-more-disclosure-the-chevron-turns-when-it-opens",
+      "file": "tests/disclosure-show-more.spec.ts",
+      "symbol": "Disclosure and ShowMore > Disclosure > the chevron turns when it opens",
+      "name": "Disclosure and ShowMore > Disclosure > the chevron turns when it opens",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.disclosure-and-show-more-show-more-shows-a-button-on-cut-off-content-and-not-on-content-that-fits",
+      "file": "tests/disclosure-show-more.spec.ts",
+      "symbol": "Disclosure and ShowMore > ShowMore > shows a button on cut-off content and not on content that fits",
+      "name": "Disclosure and ShowMore > ShowMore > shows a button on cut-off content and not on content that fits",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.disclosure-and-show-more-show-more-the-button-goes-away-when-the-text-is-made-to-fit-and-returns-bb70b931",
+      "file": "tests/disclosure-show-more.spec.ts",
+      "symbol": "Disclosure and ShowMore > ShowMore > the button goes away when the text is made to fit, and returns when it is cut again",
+      "name": "Disclosure and ShowMore > ShowMore > the button goes away when the text is made to fit, and returns when it is cut again",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.disclosure-and-show-more-show-more-the-button-toggles-the-text-and-keeps-aria-expanded-and-aria-a88c1d98",
+      "file": "tests/disclosure-show-more.spec.ts",
+      "symbol": "Disclosure and ShowMore > ShowMore > the button toggles the text and keeps aria-expanded and aria-controls",
+      "name": "Disclosure and ShowMore > ShowMore > the button toggles the text and keeps aria-expanded and aria-controls",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "ux.librarycomponent.disclosure",
+      "file": "src/components/Disclosure.tsx",
+      "symbol": "Disclosure",
+      "name": "Disclosure",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "ux.librarycomponent.show-more",
+      "file": "src/components/ShowMore.tsx",
+      "symbol": "ShowMore",
+      "name": "ShowMore",
+      "origin": {
+        "by": "agent"
+      }
+    }
+  ],
+  "updated": [],
+  "candidateDeletes": [],
+  "suggestedLinks": [],
+  "suggestedDeletes": []
+}
