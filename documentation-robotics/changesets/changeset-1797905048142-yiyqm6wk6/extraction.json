@@ -1,0 +1,25 @@
+{
+  "version": 1,
+  "changesetId": "changeset-1797905048142-yiyqm6wk6",
+  "changesetName": "extract-720-as-built",
+  "gitHead": "6f65da10a155ed5981bec7cf6bd2d6303495b9c2",
+  "since": "origin/main",
+  "base": "d6e3767006df39a8c6c2c52513aa40f19874c75f",
+  "layers": null,
+  "writtenAt": "2026-12-22T02:04:48.816Z",
+  "staged": [
+    {
+      "id": "testing.testcasesketch.integration-primitive-components-button-component-keyboard-focus-draws-the-focus-ring",
+      "file": "tests/primitives.spec.ts",
+      "symbol": "integration: Primitive Components > Button component - keyboard focus draws the focus ring",
+      "name": "integration: Primitive Components > Button component - keyboard focus draws the focus ring",
+      "origin": {
+        "by": "agent"
+      }
+    }
+  ],
+  "updated": [],
+  "candidateDeletes": [],
+  "suggestedLinks": [],
+  "suggestedDeletes": []
+}
