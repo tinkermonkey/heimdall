@@ -1,0 +1,18 @@
+id: changeset-1797901200816-4q2ch6yin
+name: table-loading-sort-selection-663
+description: |-
+  Table gets a loading state, forwarded HTML attributes with per-row props, controlled sort, and select-all that touches only the rendered rows (#663).
+
+  **In scope:**
+  - `ux.librarycomponent.table`: new `loading` (skeleton rows, `loadingRows` default 5, `aria-busy`, `emptyState` hidden while loading); `TableProps` extends the table's HTML attributes; `rowProps(row, index)` for per-row `className`, `data-*`, `aria-*`; controlled sort `sort` / `defaultSort` / `onSortChange(sort | null)` with `onSort` kept as a deprecated alias; select-all adds or removes only the rendered rows' keys, header checkbox indeterminate when only some rendered rows are selected.
+  - Table composes Skeleton.
+  - Two test targets: Vitest `tableStates.test.tsx` and Playwright `table-states.spec.ts` (loading snapshots in both canvases).
+
+  **Out of scope:** paging (#664, a `footer` slot, built after this; the body/column-count structure leaves room for a `<tfoot>`) and row expansion.
+created: 2026-12-22T01:00:00.837Z
+modified: 2026-12-22T01:27:31.934Z
+status: committed
+baseSnapshot: v2:sha256:2e9c52e70e0397df966de4ea874abf3ddf460fca4d0655e8a75361d64b41f5ba
+origin:
+  kind: plan
+purpose: plan

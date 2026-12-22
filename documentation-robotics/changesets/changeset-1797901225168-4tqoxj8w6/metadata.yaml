@@ -1,0 +1,18 @@
+id: changeset-1797901225168-4tqoxj8w6
+name: tooltip-portal-665
+description: |-
+  Tooltip renders its card in a body portal by default, placed by computeTooltipPosition, hoverable and dismissible with Escape (WCAG 1.4.13), keeping the trigger's own aria-describedby (#665).
+
+  **In scope:**
+  - ux.librarycomponent.tooltip: new `portal` (default true; false keeps the inline card); ref forwarded to the .tooltip-wrapper; rest props (data-testid) on the card; aria-describedby merged, not replaced.
+  - New requirement: Tooltip is dismissible, hoverable and persistent.
+  - Reuses application.applicationfunction.overlay-escape-stack (no change to the hook) and tooltip-placement (no change).
+
+  **Out of scope:** GraphCanvas's own tooltip overlay; a change callback for controlled `open`.
+created: 2026-12-22T01:00:25.189Z
+modified: 2026-12-22T01:35:46.408Z
+status: committed
+baseSnapshot: v2:sha256:2e9c52e70e0397df966de4ea874abf3ddf460fca4d0655e8a75361d64b41f5ba
+origin:
+  kind: plan
+purpose: plan

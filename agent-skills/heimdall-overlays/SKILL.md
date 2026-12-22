@@ -9,7 +9,7 @@ Import all components from `@tinkermonkey/heimdall-ui`. Import the CSS once at y
 import '@tinkermonkey/heimdall-ui/css'
 ```
 
-Modal, ConfirmDialog, CommandPalette, WorkspaceSwitcherDialog and Drawer render in a portal on `document.body` (in the fullscreen element, or a maximized `GraphCanvas`, when opened from inside one), so an ancestor's `transform`, `filter`, `contain` or stacking context can't trap them, and one opened from a sticky shell slot is above the shell chrome. Open overlays stack in the order they opened (Modal and Drawer from z-index 200, CommandPalette from 1000), and a click inside one counts as inside the component that rendered it (`containsAcrossPortals`), so a Popover that opened a Modal stays open. Tooltip and Popover position absolutely inside their own wrapper, so an ancestor with `overflow: hidden` or `overflow: auto` clips them; a Popover panel sits below the overlays (z-index 190).
+Modal, ConfirmDialog, CommandPalette, WorkspaceSwitcherDialog and Drawer render in a portal on `document.body` (in the fullscreen element, or a maximized `GraphCanvas`, when opened from inside one), so an ancestor's `transform`, `filter`, `contain` or stacking context can't trap them, and one opened from a sticky shell slot is above the shell chrome. Open overlays stack in the order they opened (Modal and Drawer from z-index 200, CommandPalette from 1000), and a click inside one counts as inside the component that rendered it (`containsAcrossPortals`), so a Popover that opened a Modal stays open. Tooltip renders its card in a portal too (z-index 2000, above dropdown panels and the CommandPalette, placed from the trigger's rect), so an `overflow` ancestor doesn't clip it; `portal={false}` keeps it inline. Popover positions absolutely inside its own wrapper, so an ancestor with `overflow: hidden` or `overflow: auto` clips it; a Popover panel sits below the overlays (z-index 190).
 
 Modal, ConfirmDialog, Toast, CommandPalette, WorkspaceSwitcherDialog and Drawer take their open state as `open`. `isOpen` still works as a deprecated alias and will go in a later major release; when both are passed, `open` wins, and there is no console warning. Use `open` in new code.
 
@@ -80,9 +80,9 @@ import { Modal } from '@tinkermonkey/heimdall-ui'
 - Focus goes to the first focusable element when the dialog opens (the close button, whenever `title` is set) and returns to the element that opened it on close. Set `initialFocus` to a selector to start somewhere else, such as the first field of a form; it is a selector, not a ref, so it works for a control inside a child component. `useFocusTrap` takes the same selector as its `initialFocus` option.
 - Backdrop click closes only when the click lands on the backdrop itself, not on the dialog.
 - `dismissible={false}` is for a dialog whose action is running (`ConfirmDialog` sets it for `loading`). It stops the user's close paths only: `onClose` is still yours to call, and it still holds its place in the Escape order, so Escape never reaches an overlay under it. The close button needs `title`, like any header.
-- Escape closes only the topmost open overlay. Modal, ConfirmDialog and Drawer share one stack ordered by when they opened, so a Modal over a Drawer (or two modals) closes one at a time on Escape. A Popover or `DetailDrawer` is not on the stack.
+- Escape closes only the topmost open overlay. Modal, ConfirmDialog and Drawer share one stack ordered by when they opened, so a Modal over a Drawer (or two modals) closes one at a time on Escape. A visible Tooltip is on the stack too (so Escape hides it first, then the overlay under it). A Popover or `DetailDrawer` is not.
 - The footer is a left-aligned flex row with an 8px gap. Add a `flex: 1` spacer (as above) to right-align buttons.
-- The dialog caps at `90%` width and `90vh` height and scrolls internally (`overflow: auto`), which also clips any Tooltip or Popover inside it.
+- The dialog caps at `90%` width and `90vh` height and scrolls internally (`overflow: auto`), which also clips a Popover inside it (a Tooltip's card is portalled, so it is not clipped).
 
 ---
 
@@ -332,7 +332,7 @@ function SaveButton() {
 
 ## Tooltip
 
-Short hover/focus hint attached to a single child element.
+Short hover/focus hint attached to a single child element. The card renders in a portal on `document.body` by default, so an `overflow: hidden` ancestor can't clip it. The pointer can move onto the card, Escape hides it without moving focus, and the trigger's own `aria-describedby` is kept (WCAG 1.4.13).
 
 ```tsx
 import { Tooltip } from '@tinkermonkey/heimdall-ui'
@@ -344,12 +344,15 @@ import { Tooltip } from '@tinkermonkey/heimdall-ui'
 | ---- | ---- | ------- | ----------- |
 | `content` | `ReactNode` | required | Tooltip body; `null`/`undefined` shows nothing |
 | `children` | `ReactElement` | required | Single trigger element |
-| `placement` | `TooltipPlacement` (`'top' \| 'bottom' \| 'left' \| 'right'`) | `'top'` | Preferred side; flips at viewport edge |
+| `placement` | `TooltipPlacement` (`'top' \| 'bottom' \| 'left' \| 'right'`) | `'top'` | Preferred side; flips to a side with room and stays inside the viewport |
 | `delay` | `number` | `200` | Show delay in ms (uncontrolled only) |
 | `offset` | `number` | `6` | Gap between trigger and tooltip in px |
 | `className` | `string` | `''` | Extra class on the tooltip card |
+| `portal` | `boolean` | `true` | Render the card in a portal on `document.body` (`position: fixed`); `false` keeps the inline card, positioned with CSS and clipped by an `overflow` ancestor |
+| `ref` | `Ref<HTMLSpanElement>` | — | Forwarded to the `.tooltip-wrapper` span (always mounted; the card exists only while shown) |
+| `...rest` | `HTMLAttributes<HTMLDivElement>` | — | `data-testid`, `aria-*`, `style` and handlers (not `onPointerEnter` / `onPointerLeave`) go on the card, which has `role="tooltip"` |
 | `disabled` | `boolean` | `false` | Suppresses the tooltip |
-| `open` | `boolean` | — | Controlled visibility; ignores hover and focus |
+| `open` | `boolean` | — | Controlled visibility; ignores hover, focus and Escape |
 | `id` | `string` | auto (`useId`) | Tooltip element id |
 
 ### Usage
@@ -381,13 +384,15 @@ import { Tooltip } from '@tinkermonkey/heimdall-ui'
 
 ### Gotchas
 
-- Wraps `children` in an inline-flex `<span>` that listens for pointer enter/leave and focus/blur. A block-level child no longer stretches to full width.
-- `children` must be a single React element. It receives `aria-describedby` while the tooltip is visible.
-- The card is `position: absolute` inside the wrapper (`z-index: 300`, `max-width: 240px`). Ancestors with `overflow: hidden` or `auto` (Panel, Modal, SplitPane panes, table cells) clip it.
-- Edge handling only flips to the opposite side (top↔bottom, left↔right); a top tooltip near the left edge is not shifted horizontally.
+- Wraps `children` in an inline-flex `<span class="tooltip-wrapper">` that listens for pointer enter/leave and focus/blur. A block-level child no longer stretches to full width. `ref` is that span's (not the card's); `data-testid` and the other rest props are the card's.
+- `children` must be a single React element. While the tooltip is visible it gets `aria-describedby`: its own value is kept and the tooltip's id is appended (`"hint tooltip-id"`), then it goes back to what it was.
+- The card is portalled by default: `position: fixed`, `z-index: 2000` (above Select and other dropdown panels, a CommandPalette and a Modal), `max-width: 240px`, on `document.body` (inside a fullscreen element, or a `[data-overlay-root]` such as a maximized `GraphCanvas`, when the trigger is in one). It is placed by `computeTooltipPosition`: the preferred side, else the opposite or a perpendicular side with room, then clamped into the viewport; it follows the trigger on scroll (any ancestor) and resize. In tests the card is under `document.body`, not under the wrapper.
+- `portal={false}` keeps the card inside the wrapper (`position: absolute`, `z-index: 300`), as before: ancestors with `overflow: hidden` or `auto` clip it, and edge handling only flips to the opposite side.
+- A click on the portalled card counts as inside whatever holds the trigger (`containsAcrossPortals`), so it doesn't close a Popover or dropdown panel the Tooltip sits in. Escape hides the card and leaves focus where it was. It joins the overlay Escape stack, so inside a Modal the first Escape hides the tooltip and the second closes the Modal. It shows again when the pointer or focus enters the trigger again. A controlled tooltip (`open`) is not hidden by Escape: there is no change callback, so the caller owns it.
+- The pointer can move onto the card: it hides 100ms after the pointer leaves the trigger and the card, and a move onto the card (or back) cancels that. Focus leaving the trigger hides it at once.
 - With `open` set, `delay` has no effect and there is no change callback; drive `open` from your own state.
 - The card uses shell colors (dark) in both canvas modes.
-- Not interactive: it hides when the pointer leaves the trigger. Use Popover for clickable content.
+- Not for interactive content: it hides when the pointer leaves the trigger and the card, and focus can't move into it. Use Popover for clickable content.
 
 ---
 

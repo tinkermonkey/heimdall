@@ -1,0 +1,14 @@
+id: changeset-1797901864917-k67mqwjcw
+name: extract-d732801..4cab4af
+description: As-built record of the Tooltip portal build (#665), to verify the tooltip-portal-665 plan against the code.
+created: 2026-12-22T01:11:04.934Z
+modified: 2026-12-22T01:35:46.523Z
+status: recorded
+baseSnapshot: v2:sha256:2e9c52e70e0397df966de4ea874abf3ddf460fca4d0655e8a75361d64b41f5ba
+origin:
+  kind: extract
+purpose: verification
+verifies: changeset-1797901225168-4tqoxj8w6
+scope:
+  since: origin/main
+  codeCommit: 4cab4af81b9011dfac317fcde3bbc3e37cea65ab

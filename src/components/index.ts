@@ -22,6 +22,14 @@ export {
 
 export { TriState, type TriStateProps } from './TriState'
 export { Checkbox, type CheckboxProps } from './Checkbox'
+export {
+  RadioGroup,
+  Radio,
+  type RadioGroupProps,
+  type RadioGroupOrientation,
+  type RadioGroupVariant,
+  type RadioProps,
+} from './RadioGroup'
 
 export { Field, type FieldProps } from './Field'
 
@@ -35,7 +43,7 @@ export {
   type SegmentedControlOption,
 } from './SegmentedControl'
 
-export { Table, type TableProps, type Column } from './Table'
+export { Table, type TableProps, type Column, type TableSort, type TableRowAttributes } from './Table'
 
 export { NavItem, type NavItemProps, type NavItemButtonProps, type NavItemLinkProps } from './NavItem'
 

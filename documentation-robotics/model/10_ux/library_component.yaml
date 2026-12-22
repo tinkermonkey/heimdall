@@ -1764,6 +1764,48 @@ ux.librarycomponent.quick-access-tile:
     created_at: 2026-11-23T16:44:48.924Z
     updated_at: 2026-11-23T16:44:48.924Z
     version: 1
+ux.librarycomponent.radio:
+  id: d754f7f5-95ca-42d0-94dd-cccae1fd2223
+  path: ux.librarycomponent.radio
+  spec_node_id: ux.librarycomponent
+  type: librarycomponent
+  layer_id: ux
+  name: Radio
+  description: 'One option of a `RadioGroup`: a native radio input drawn 14px in Checkbox''s styling (amber fill when selected, focus ring, disabled and error states in both canvases). `label` and `description` take any content; in `variant="card"` the whole bordered card selects on a click, with an amber border when selected. `data-testid` and the rest of the props go on the `<input>`.'
+  attributes:
+    type: input
+    category: heimdall-inputs
+    label: Radio
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: src/components/RadioGroup.tsx
+        symbol: Radio
+  metadata:
+    created_at: 2026-12-22T00:59:58.883Z
+    updated_at: 2026-12-22T00:59:58.883Z
+    version: 1
+ux.librarycomponent.radio-group:
+  id: 6ec76d1c-65f7-45e9-bea0-f5a2675fd8d3
+  path: ux.librarycomponent.radio-group
+  spec_node_id: ux.librarycomponent
+  type: librarycomponent
+  layer_id: ux
+  name: RadioGroup
+  description: 'Inline choose-one group: a `fieldset` with a `legend` over native `<input type="radio">` options. `value` / `onValueChange` / `defaultValue` (the #683 state-prop rule), `name`, `error`, `disabled`, `orientation` (vertical by default) and `variant="card"`. The browser moves and selects with the arrow keys and Tab enters at the selected option; the group adds no key handling of its own. Provides its state to `Radio` through context.'
+  attributes:
+    type: input
+    category: heimdall-inputs
+    label: RadioGroup
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: src/components/RadioGroup.tsx
+        symbol: RadioGroup
+  metadata:
+    created_at: 2026-12-22T00:59:58.883Z
+    updated_at: 2026-12-22T00:59:58.883Z
+    version: 1
 ux.librarycomponent.reach-inspector:
   id: 9e0d6027-5df1-4869-a111-72d2eafd9a3a
   path: ux.librarycomponent.reach-inspector
@@ -2191,7 +2233,7 @@ ux.librarycomponent.table:
   type: librarycomponent
   layer_id: ux
   name: Table
-  description: "Generic data table with sortable headers, checkbox selection, clickable rows and custom cell rendering. `rowHref(row, index)` makes a row a real link: an anchor in its first cell that covers the row, keyboard-focusable in place of the row; `onRowClick` is still called for a plain click and skipped for a modifier click. Clips with `overflow: clip`, so a sticky `.table__header` sticks to the window under the topbar."
+  description: "Generic data table with sortable headers, checkbox selection, clickable rows and custom cell rendering. `rowHref(row, index)` makes a row a real link: an anchor in its first cell that covers the row, keyboard-focusable in place of the row; `onRowClick` is still called for a plain click and skipped for a modifier click. Clips with `overflow: clip`, so a sticky `.table__header` sticks to the window under the topbar. `loading` shows `loadingRows` (default 5) Skeleton rows in place of the body, sets `aria-busy`, and hides `emptyState`. `TableProps` extends the table's HTML attributes (`data-*`, `aria-*`), and `rowProps(row, index)` adds a `className`, `data-*` or `aria-*` to a row (typed `TableRowAttributes`). Sort is controllable: `sort` / `defaultSort` / `onSortChange(sort | null)` with the exported `TableSort` (`{ key, direction }`), and `onSort(key, direction)` kept as a deprecated alias. Select-all adds or removes only the rendered rows' keys and leaves other selected keys alone; the header checkbox is checked when every rendered row is selected and indeterminate when only some are. The data-display agent skill documents these props."
   attributes:
     type: table
     category: heimdall-data-display
@@ -2203,8 +2245,8 @@ ux.librarycomponent.table:
         symbol: Table
   metadata:
     created_at: 2026-11-23T16:44:48.924Z
-    updated_at: 2026-12-21T20:03:50.682Z
-    version: 3
+    updated_at: 2026-12-22T01:27:29.709Z
+    version: 4
 ux.librarycomponent.text-area:
   id: 9bf89ebb-620b-4ee0-86cf-0cd404574973
   path: ux.librarycomponent.text-area
@@ -2359,7 +2401,7 @@ ux.librarycomponent.tooltip:
   type: librarycomponent
   layer_id: ux
   name: Tooltip
-  description: Short hover/focus hint attached to a single child element.
+  description: "Short hover/focus hint attached to a single child element. Tooltip.tsx renders the card through createPortal into resolveOverlayHost(wrapper) (document.body by default; portal={false} keeps it inside the .tooltip-wrapper span), at position: fixed with z-index 2000 so it draws above dropdown panels, the CommandPalette and a Modal. computeTooltipPosition places it from the wrapper's rect and it is re-measured on scroll (capture), resize and ResizeObserver. The card registers with registerPortalOwner, so a click on it counts as inside the Popover or dropdown panel that holds the trigger. Pointer leave from the trigger or the card hides after 100ms and entering either cancels it. useOverlayEscape hides it on Escape without touching focus. aria-describedby on the child is kept and the tooltip id appended. forwardRef gives the wrapper span; rest props go on the card."
   attributes:
     type: display
     category: heimdall-overlays
@@ -2371,8 +2413,8 @@ ux.librarycomponent.tooltip:
         symbol: Tooltip
   metadata:
     created_at: 2026-11-23T16:44:48.924Z
-    updated_at: 2026-11-23T16:44:48.924Z
-    version: 1
+    updated_at: 2026-12-22T01:35:43.743Z
+    version: 2
 ux.librarycomponent.topbar:
   id: 88998b31-0b65-416f-b718-fb787ba24dd5
   path: ux.librarycomponent.topbar
