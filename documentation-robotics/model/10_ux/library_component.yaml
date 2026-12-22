@@ -1764,6 +1764,48 @@ ux.librarycomponent.quick-access-tile:
     created_at: 2026-11-23T16:44:48.924Z
     updated_at: 2026-11-23T16:44:48.924Z
     version: 1
+ux.librarycomponent.radio:
+  id: d754f7f5-95ca-42d0-94dd-cccae1fd2223
+  path: ux.librarycomponent.radio
+  spec_node_id: ux.librarycomponent
+  type: librarycomponent
+  layer_id: ux
+  name: Radio
+  description: 'One option of a `RadioGroup`: a native radio input drawn 14px in Checkbox''s styling (amber fill when selected, focus ring, disabled and error states in both canvases). `label` and `description` take any content; in `variant="card"` the whole bordered card selects on a click, with an amber border when selected. `data-testid` and the rest of the props go on the `<input>`.'
+  attributes:
+    type: input
+    category: heimdall-inputs
+    label: Radio
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: src/components/RadioGroup.tsx
+        symbol: Radio
+  metadata:
+    created_at: 2026-12-22T00:59:58.883Z
+    updated_at: 2026-12-22T00:59:58.883Z
+    version: 1
+ux.librarycomponent.radio-group:
+  id: 6ec76d1c-65f7-45e9-bea0-f5a2675fd8d3
+  path: ux.librarycomponent.radio-group
+  spec_node_id: ux.librarycomponent
+  type: librarycomponent
+  layer_id: ux
+  name: RadioGroup
+  description: 'Inline choose-one group: a `fieldset` with a `legend` over native `<input type="radio">` options. `value` / `onValueChange` / `defaultValue` (the #683 state-prop rule), `name`, `error`, `disabled`, `orientation` (vertical by default) and `variant="card"`. The browser moves and selects with the arrow keys and Tab enters at the selected option; the group adds no key handling of its own. Provides its state to `Radio` through context.'
+  attributes:
+    type: input
+    category: heimdall-inputs
+    label: RadioGroup
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: src/components/RadioGroup.tsx
+        symbol: RadioGroup
+  metadata:
+    created_at: 2026-12-22T00:59:58.883Z
+    updated_at: 2026-12-22T00:59:58.883Z
+    version: 1
 ux.librarycomponent.reach-inspector:
   id: 9e0d6027-5df1-4869-a111-72d2eafd9a3a
   path: ux.librarycomponent.reach-inspector

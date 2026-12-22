@@ -78,7 +78,7 @@ A sample by category. The full list (more than 100 components) is the barrel in 
 
 **Primitives:** `Icon`, `Button`, `Chip`, `Badge` / `StatusBadge`
 
-**Inputs:** `TextInput`, `TextArea`, `NumberInput`, `Select`, `TriState`, `Checkbox`, `Field` (label/error wrapper)
+**Inputs:** `TextInput`, `TextArea`, `NumberInput`, `Select`, `TriState`, `Checkbox`, `RadioGroup` / `Radio`, `Field` (label/error wrapper)
 
 **Data display:** `StatTile`, `StatGrid`, `Table`
 

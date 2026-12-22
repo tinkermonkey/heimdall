@@ -1,0 +1,14 @@
+id: changeset-1797901784269-ev8ae28l9
+name: extract-d732801..4205118
+description: As-built record of RadioGroup and Radio since main, to verify the radio-group-662 plan against the build.
+created: 2026-12-22T01:09:44.291Z
+modified: 2026-12-22T01:31:20.840Z
+status: recorded
+baseSnapshot: v2:sha256:2e9c52e70e0397df966de4ea874abf3ddf460fca4d0655e8a75361d64b41f5ba
+origin:
+  kind: extract
+purpose: verification
+verifies: changeset-1797901193211-w4ph9e876
+scope:
+  since: origin/main
+  codeCommit: 42051184511d9203e5b19723ebb6d3a2050e71c0

@@ -6,6 +6,8 @@ import {
   Select,
   TriState,
   Checkbox,
+  RadioGroup,
+  Radio,
   Field,
   SegmentedControl,
   FilterDropdown,
@@ -129,6 +131,47 @@ export function BareCheckbox() {
         <Caption label="indeterminate"><Checkbox label="Indeterminate" indeterminate /></Caption>
         <Caption label="disabled"><Checkbox label="Disabled" disabled /></Caption>
         <Caption label="disabled checked"><Checkbox label="Disabled checked" disabled defaultChecked /></Caption>
+      </AxisRow>
+    </BareSection>
+  )
+}
+
+export function BareRadioGroup() {
+  return (
+    <BareSection name="RadioGroup">
+      <AxisRow label="default" align="stretch">
+        <RadioGroup legend="When a change conflicts" defaultValue="plan">
+          <Radio value="model" label="Keep the model's version" description="The plan's change is dropped." />
+          <Radio value="plan" label="Take the plan's version" description="The model is overwritten on landing." />
+        </RadioGroup>
+      </AxisRow>
+      <AxisRow label="orientation">
+        <Caption label="horizontal">
+          <RadioGroup legend="Density" orientation="horizontal" defaultValue="cozy">
+            <Radio value="compact" label="Compact" />
+            <Radio value="cozy" label="Cozy" />
+          </RadioGroup>
+        </Caption>
+      </AxisRow>
+      <AxisRow label="state">
+        <Caption label="disabled">
+          <RadioGroup legend="Disabled" defaultValue="a" disabled>
+            <Radio value="a" label="Option A" />
+            <Radio value="b" label="Option B" />
+          </RadioGroup>
+        </Caption>
+        <Caption label="error">
+          <RadioGroup legend="Error" error="Choose one.">
+            <Radio value="a" label="Option A" />
+            <Radio value="b" label="Option B" />
+          </RadioGroup>
+        </Caption>
+      </AxisRow>
+      <AxisRow label="variant" align="stretch">
+        <RadioGroup legend="Card" variant="card" defaultValue="a">
+          <Radio value="a" label="Candidate 1" description="Any individual living thing." />
+          <Radio value="b" label="Candidate 2" description="A form of life considered as an entity." />
+        </RadioGroup>
       </AxisRow>
     </BareSection>
   )
@@ -272,6 +315,7 @@ export function BareForms() {
       <BareSelect />
       <BareTriState />
       <BareCheckbox />
+      <BareRadioGroup />
       <BareField />
       <BareSegmentedControl />
       <BareFilterDropdown />

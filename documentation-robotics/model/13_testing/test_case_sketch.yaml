@@ -37355,6 +37355,492 @@ testing.testcasesketch.radial-tree-layout-trunk-boundaries-does-not-overlap-boun
     created_at: 2026-11-24T19:01:20.544Z
     updated_at: 2026-11-24T19:01:20.544Z
     version: 1
+testing.testcasesketch.radio-card-variant-each-option-is-a-label-the-card-styles-hang-on-the-selected-one-is-marked:
+  id: 423241f6-e03e-4c7a-8565-cb4ed21aee97
+  path: testing.testcasesketch.radio-card-variant-each-option-is-a-label-the-card-styles-hang-on-the-selected-one-is-marked
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: "Radio > card variant: each option is a label the card styles hang on; the selected one is marked"
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: src/components/__tests__/RadioGroup.test.tsx
+        symbol: "Radio > card variant: each option is a label the card styles hang on; the selected one is marked"
+  metadata:
+    created_at: 2026-12-22T01:11:59.752Z
+    updated_at: 2026-12-22T01:11:59.752Z
+    version: 1
+testing.testcasesketch.radio-data-testid-the-ref-and-other-props-go-on-the-input-class-name-goes-on-the-label:
+  id: eb6fe432-a914-4d89-97f8-69336ec0736d
+  path: testing.testcasesketch.radio-data-testid-the-ref-and-other-props-go-on-the-input-class-name-goes-on-the-label
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: Radio > data-testid, the ref and other props go on the input; className goes on the label
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: src/components/__tests__/RadioGroup.test.tsx
+        symbol: Radio > data-testid, the ref and other props go on the input; className goes on the label
+  metadata:
+    created_at: 2026-12-22T01:11:59.752Z
+    updated_at: 2026-12-22T01:11:59.752Z
+    version: 1
+testing.testcasesketch.radio-draws-the-input-in-a-label-with-the-label-text-the-selected-option-is-marked:
+  id: adabd42f-db82-46c4-9c82-700c6866486a
+  path: testing.testcasesketch.radio-draws-the-input-in-a-label-with-the-label-text-the-selected-option-is-marked
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: Radio > draws the input in a label with the label text; the selected option is marked
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: src/components/__tests__/RadioGroup.test.tsx
+        symbol: Radio > draws the input in a label with the label text; the selected option is marked
+  metadata:
+    created_at: 2026-12-22T01:11:59.752Z
+    updated_at: 2026-12-22T01:11:59.752Z
+    version: 1
+testing.testcasesketch.radio-group-and-radio-card-a-click-anywhere-in-the-card-selects-it-and-gives-it-the-amber-border:
+  id: 505e5da8-b903-44cf-8a6d-f29af6b91340
+  path: testing.testcasesketch.radio-group-and-radio-card-a-click-anywhere-in-the-card-selects-it-and-gives-it-the-amber-border
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: "RadioGroup and Radio > card: a click anywhere in the card selects it and gives it the amber border"
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: tests/radio-group.spec.ts
+        symbol: "RadioGroup and Radio > card: a click anywhere in the card selects it and gives it the amber border"
+  metadata:
+    created_at: 2026-12-22T01:11:59.753Z
+    updated_at: 2026-12-22T01:11:59.753Z
+    version: 1
+testing.testcasesketch.radio-group-and-radio-card-variant-matches-the-snapshot-in-both-canvases:
+  id: bcdc1498-4820-4f01-a88b-fcef1eea6bd0
+  path: testing.testcasesketch.radio-group-and-radio-card-variant-matches-the-snapshot-in-both-canvases
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: RadioGroup and Radio > card variant matches the snapshot in both canvases
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: tests/radio-group.spec.ts
+        symbol: RadioGroup and Radio > card variant matches the snapshot in both canvases
+  metadata:
+    created_at: 2026-12-22T01:11:59.753Z
+    updated_at: 2026-12-22T01:11:59.753Z
+    version: 1
+testing.testcasesketch.radio-group-and-radio-disabled-group-every-option-is-disabled:
+  id: 4a16740b-7035-4d7d-822b-854a842e6811
+  path: testing.testcasesketch.radio-group-and-radio-disabled-group-every-option-is-disabled
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: "RadioGroup and Radio > disabled group: every option is disabled"
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: tests/radio-group.spec.ts
+        symbol: "RadioGroup and Radio > disabled group: every option is disabled"
+  metadata:
+    created_at: 2026-12-22T01:11:59.753Z
+    updated_at: 2026-12-22T01:11:59.753Z
+    version: 1
+testing.testcasesketch.radio-group-and-radio-each-option-names-itself-and-its-description-for-assistive-tech:
+  id: 2a9a375b-f5d0-4fcf-87d5-c1e2ad7b7d2a
+  path: testing.testcasesketch.radio-group-and-radio-each-option-names-itself-and-its-description-for-assistive-tech
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: RadioGroup and Radio > each option names itself and its description for assistive tech
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: tests/radio-group.spec.ts
+        symbol: RadioGroup and Radio > each option names itself and its description for assistive tech
+  metadata:
+    created_at: 2026-12-22T01:11:59.753Z
+    updated_at: 2026-12-22T01:11:59.753Z
+    version: 1
+testing.testcasesketch.radio-group-and-radio-error-the-group-is-invalid-and-its-message-is-linked:
+  id: 40dc2af4-221b-4e22-99a8-6734e07b5273
+  path: testing.testcasesketch.radio-group-and-radio-error-the-group-is-invalid-and-its-message-is-linked
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: "RadioGroup and Radio > error: the group is invalid and its message is linked"
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: tests/radio-group.spec.ts
+        symbol: "RadioGroup and Radio > error: the group is invalid and its message is linked"
+  metadata:
+    created_at: 2026-12-22T01:11:59.753Z
+    updated_at: 2026-12-22T01:11:59.753Z
+    version: 1
+testing.testcasesketch.radio-group-and-radio-focus-ring-tab-onto-the-selected-option-draws-it-in-both-canvases:
+  id: f5fb1e45-6c04-49c0-bd58-57656b7cea23
+  path: testing.testcasesketch.radio-group-and-radio-focus-ring-tab-onto-the-selected-option-draws-it-in-both-canvases
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: "RadioGroup and Radio > focus ring: Tab onto the selected option draws it, in both canvases"
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: tests/radio-group.spec.ts
+        symbol: "RadioGroup and Radio > focus ring: Tab onto the selected option draws it, in both canvases"
+  metadata:
+    created_at: 2026-12-22T01:11:59.753Z
+    updated_at: 2026-12-22T01:11:59.753Z
+    version: 1
+testing.testcasesketch.radio-group-and-radio-horizontal-group-matches-the-snapshot-in-both-canvases:
+  id: 3b830184-74e4-4c9f-90c8-2cd19418073a
+  path: testing.testcasesketch.radio-group-and-radio-horizontal-group-matches-the-snapshot-in-both-canvases
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: RadioGroup and Radio > horizontal group matches the snapshot in both canvases
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: tests/radio-group.spec.ts
+        symbol: RadioGroup and Radio > horizontal group matches the snapshot in both canvases
+  metadata:
+    created_at: 2026-12-22T01:11:59.753Z
+    updated_at: 2026-12-22T01:11:59.753Z
+    version: 1
+testing.testcasesketch.radio-group-and-radio-keys-tab-enters-at-the-selected-option-arrows-move-and-select-skipping-a-369aa82e:
+  id: 987275e0-d3cf-4c49-8e9f-d51079a6449b
+  path: testing.testcasesketch.radio-group-and-radio-keys-tab-enters-at-the-selected-option-arrows-move-and-select-skipping-a-369aa82e
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: "RadioGroup and Radio > keys: Tab enters at the selected option; arrows move and select, skipping a disabled one"
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: tests/radio-group.spec.ts
+        symbol: "RadioGroup and Radio > keys: Tab enters at the selected option; arrows move and select, skipping a disabled one"
+  metadata:
+    created_at: 2026-12-22T01:11:59.753Z
+    updated_at: 2026-12-22T01:11:59.753Z
+    version: 1
+testing.testcasesketch.radio-group-and-radio-keys-with-nothing-selected-tab-enters-at-the-first-option-and-an-arrow-selects:
+  id: 0b8974e6-def4-44d4-a5ee-aab005d7b632
+  path: testing.testcasesketch.radio-group-and-radio-keys-with-nothing-selected-tab-enters-at-the-first-option-and-an-arrow-selects
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: "RadioGroup and Radio > keys: with nothing selected Tab enters at the first option, and an arrow selects"
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: tests/radio-group.spec.ts
+        symbol: "RadioGroup and Radio > keys: with nothing selected Tab enters at the first option, and an arrow selects"
+  metadata:
+    created_at: 2026-12-22T01:11:59.753Z
+    updated_at: 2026-12-22T01:11:59.753Z
+    version: 1
+testing.testcasesketch.radio-group-and-radio-on-value-change-a-click-on-the-label-text-selects-and-a-disabled-option-does-5530c465:
+  id: 7d76db25-26ed-482b-9bb7-8daefb7b2368
+  path: testing.testcasesketch.radio-group-and-radio-on-value-change-a-click-on-the-label-text-selects-and-a-disabled-option-does-5530c465
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: "RadioGroup and Radio > onValueChange: a click on the label text selects, and a disabled option does not"
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: tests/radio-group.spec.ts
+        symbol: "RadioGroup and Radio > onValueChange: a click on the label text selects, and a disabled option does not"
+  metadata:
+    created_at: 2026-12-22T01:11:59.753Z
+    updated_at: 2026-12-22T01:11:59.753Z
+    version: 1
+testing.testcasesketch.radio-group-and-radio-states-selected-disabled-and-error-match-the-snapshot-in-both-canvases:
+  id: 1afb4510-ff28-444d-b51f-3a2ac7824ed5
+  path: testing.testcasesketch.radio-group-and-radio-states-selected-disabled-and-error-match-the-snapshot-in-both-canvases
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: "RadioGroup and Radio > states: selected, disabled and error match the snapshot in both canvases"
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: tests/radio-group.spec.ts
+        symbol: "RadioGroup and Radio > states: selected, disabled and error match the snapshot in both canvases"
+  metadata:
+    created_at: 2026-12-22T01:11:59.752Z
+    updated_at: 2026-12-22T01:11:59.752Z
+    version: 1
+testing.testcasesketch.radio-group-and-radio-the-options-share-one-name-so-a-plain-form-submits-the-choice:
+  id: 3dbbef3b-4514-469e-925c-06b91ff41a24
+  path: testing.testcasesketch.radio-group-and-radio-the-options-share-one-name-so-a-plain-form-submits-the-choice
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: RadioGroup and Radio > the options share one name, so a plain form submits the choice
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: tests/radio-group.spec.ts
+        symbol: RadioGroup and Radio > the options share one name, so a plain form submits the choice
+  metadata:
+    created_at: 2026-12-22T01:11:59.753Z
+    updated_at: 2026-12-22T01:11:59.753Z
+    version: 1
+testing.testcasesketch.radio-group-class-name-and-the-rest-of-the-props-go-on-the-fieldset-the-ref-is-the-fieldset:
+  id: 5c41ea6b-632d-4955-ba08-b54b3d2698ff
+  path: testing.testcasesketch.radio-group-class-name-and-the-rest-of-the-props-go-on-the-fieldset-the-ref-is-the-fieldset
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: RadioGroup > className and the rest of the props go on the fieldset; the ref is the fieldset
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: src/components/__tests__/RadioGroup.test.tsx
+        symbol: RadioGroup > className and the rest of the props go on the fieldset; the ref is the fieldset
+  metadata:
+    created_at: 2026-12-22T01:11:59.752Z
+    updated_at: 2026-12-22T01:11:59.752Z
+    version: 1
+testing.testcasesketch.radio-group-controlled-value-decides-on-value-change-reports-and-a-refused-change-leaves-the-c91a3a47:
+  id: 05eeeb69-ca6c-47b1-aea6-6a69ebbb7c1d
+  path: testing.testcasesketch.radio-group-controlled-value-decides-on-value-change-reports-and-a-refused-change-leaves-the-c91a3a47
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: "RadioGroup > controlled: value decides, onValueChange reports, and a refused change leaves the selection"
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: src/components/__tests__/RadioGroup.test.tsx
+        symbol: "RadioGroup > controlled: value decides, onValueChange reports, and a refused change leaves the selection"
+  metadata:
+    created_at: 2026-12-22T01:11:59.752Z
+    updated_at: 2026-12-22T01:11:59.752Z
+    version: 1
+testing.testcasesketch.radio-group-disabled-the-group-disables-the-fieldset-and-every-option-one-option-can-be-disabled-dd0bcaf3:
+  id: 285c91be-3566-4609-aa92-be5a76696fab
+  path: testing.testcasesketch.radio-group-disabled-the-group-disables-the-fieldset-and-every-option-one-option-can-be-disabled-dd0bcaf3
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: "RadioGroup > disabled: the group disables the fieldset and every option; one option can be disabled alone"
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: src/components/__tests__/RadioGroup.test.tsx
+        symbol: "RadioGroup > disabled: the group disables the fieldset and every option; one option can be disabled alone"
+  metadata:
+    created_at: 2026-12-22T01:11:59.752Z
+    updated_at: 2026-12-22T01:11:59.752Z
+    version: 1
+testing.testcasesketch.radio-group-draws-a-radiogroup-fieldset-with-a-legend-over-native-radio-inputs:
+  id: 62a9191d-23b9-40a8-a269-49eeae260a6c
+  path: testing.testcasesketch.radio-group-draws-a-radiogroup-fieldset-with-a-legend-over-native-radio-inputs
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: RadioGroup > draws a radiogroup fieldset with a legend over native radio inputs
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: src/components/__tests__/RadioGroup.test.tsx
+        symbol: RadioGroup > draws a radiogroup fieldset with a legend over native radio inputs
+  metadata:
+    created_at: 2026-12-22T01:11:59.751Z
+    updated_at: 2026-12-22T01:11:59.751Z
+    version: 1
+testing.testcasesketch.radio-group-error-true-marks-the-group-any-other-content-is-a-message-linked-with-aria-describedby:
+  id: cbd533f0-8b6f-4995-a4a1-7d63d1bf9d74
+  path: testing.testcasesketch.radio-group-error-true-marks-the-group-any-other-content-is-a-message-linked-with-aria-describedby
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: "RadioGroup > error: true marks the group; any other content is a message linked with aria-describedby"
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: src/components/__tests__/RadioGroup.test.tsx
+        symbol: "RadioGroup > error: true marks the group; any other content is a message linked with aria-describedby"
+  metadata:
+    created_at: 2026-12-22T01:11:59.752Z
+    updated_at: 2026-12-22T01:11:59.752Z
+    version: 1
+testing.testcasesketch.radio-group-keys-the-options-share-one-name-and-carry-no-key-handler-so-the-browser-moves-and-d69b2067:
+  id: 0b18f8e9-d9f9-4dad-a870-a6ad4d56f240
+  path: testing.testcasesketch.radio-group-keys-the-options-share-one-name-and-carry-no-key-handler-so-the-browser-moves-and-d69b2067
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: "RadioGroup > keys: the options share one name and carry no key handler, so the browser moves and selects"
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: src/components/__tests__/RadioGroup.test.tsx
+        symbol: "RadioGroup > keys: the options share one name and carry no key handler, so the browser moves and selects"
+  metadata:
+    created_at: 2026-12-22T01:11:59.752Z
+    updated_at: 2026-12-22T01:11:59.752Z
+    version: 1
+testing.testcasesketch.radio-group-nothing-is-selected-without-a-value-or-default-value:
+  id: de5fdd89-0f4d-49f5-920d-e28cad5143a8
+  path: testing.testcasesketch.radio-group-nothing-is-selected-without-a-value-or-default-value
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: RadioGroup > nothing is selected without a value or defaultValue
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: src/components/__tests__/RadioGroup.test.tsx
+        symbol: RadioGroup > nothing is selected without a value or defaultValue
+  metadata:
+    created_at: 2026-12-22T01:11:59.752Z
+    updated_at: 2026-12-22T01:11:59.752Z
+    version: 1
+testing.testcasesketch.radio-group-orientation-and-variant-add-their-classes:
+  id: d30a6b6e-46ca-4fe8-8b2e-ab3c714d4a09
+  path: testing.testcasesketch.radio-group-orientation-and-variant-add-their-classes
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: RadioGroup > orientation and variant add their classes
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: src/components/__tests__/RadioGroup.test.tsx
+        symbol: RadioGroup > orientation and variant add their classes
+  metadata:
+    created_at: 2026-12-22T01:11:59.752Z
+    updated_at: 2026-12-22T01:11:59.752Z
+    version: 1
+testing.testcasesketch.radio-group-two-groups-get-different-names:
+  id: e9f4455c-7b5e-41e6-a329-f838d2073147
+  path: testing.testcasesketch.radio-group-two-groups-get-different-names
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: RadioGroup > two groups get different names
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: src/components/__tests__/RadioGroup.test.tsx
+        symbol: RadioGroup > two groups get different names
+  metadata:
+    created_at: 2026-12-22T01:11:59.752Z
+    updated_at: 2026-12-22T01:11:59.752Z
+    version: 1
+testing.testcasesketch.radio-group-uncontrolled-default-value-selects-a-change-moves-the-selection-and-reports-it:
+  id: 3d6e5543-42ab-4fb6-8cbc-6cb2964ffd67
+  path: testing.testcasesketch.radio-group-uncontrolled-default-value-selects-a-change-moves-the-selection-and-reports-it
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: "RadioGroup > uncontrolled: defaultValue selects, a change moves the selection and reports it"
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: src/components/__tests__/RadioGroup.test.tsx
+        symbol: "RadioGroup > uncontrolled: defaultValue selects, a change moves the selection and reports it"
+  metadata:
+    created_at: 2026-12-22T01:11:59.752Z
+    updated_at: 2026-12-22T01:11:59.752Z
+    version: 1
+testing.testcasesketch.radio-label-and-description-take-any-content-and-the-input-is-named-and-described-by-them:
+  id: 66efca11-a7d6-4b68-a30c-8491060b9cb9
+  path: testing.testcasesketch.radio-label-and-description-take-any-content-and-the-input-is-named-and-described-by-them
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: Radio > label and description take any content, and the input is named and described by them
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: src/components/__tests__/RadioGroup.test.tsx
+        symbol: Radio > label and description take any content, and the input is named and described by them
+  metadata:
+    created_at: 2026-12-22T01:11:59.752Z
+    updated_at: 2026-12-22T01:11:59.752Z
+    version: 1
+testing.testcasesketch.radio-must-be-inside-a-radio-group:
+  id: a70d3217-8fa8-4f7d-890a-afeeae14cbf6
+  path: testing.testcasesketch.radio-must-be-inside-a-radio-group
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: Radio > must be inside a RadioGroup
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: src/components/__tests__/RadioGroup.test.tsx
+        symbol: Radio > must be inside a RadioGroup
+  metadata:
+    created_at: 2026-12-22T01:11:59.752Z
+    updated_at: 2026-12-22T01:11:59.752Z
+    version: 1
 testing.testcasesketch.reach-inspector-renders-from-the-enclosing-provider:
   id: 143d3712-5bd0-4ec5-bdcd-53c686c369ef
   path: testing.testcasesketch.reach-inspector-renders-from-the-enclosing-provider
