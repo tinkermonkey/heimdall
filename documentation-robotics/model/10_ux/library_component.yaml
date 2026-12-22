@@ -1080,7 +1080,7 @@ ux.librarycomponent.hierarchy-row:
   type: librarycomponent
   layer_id: ux
   name: HierarchyRow
-  description: 'A single row in a taxonomy/hierarchy list with depth indentation, connector, swatch, kind badge and right-hand description. `kind` and `domain` are optional; `kind` is any string: taxonomy, scheme, class and individual keep their own look, any other kind is neutral. `tone` (a status colour) sets the swatch and kind colour. `expanded` / `onExpandedChange` / `defaultExpanded` draw a chevron that toggles the row open; a click on the row only selects. `variant="more"` is the dashed "+ N more" action row, with no swatch, no kind and no chevron. Inside a HierarchyTree the row is a `treeitem` with aria-level, aria-expanded, aria-selected (not on a more row, which is an action) and a roving tabindex; on its own it stays a button with aria-pressed.'
+  description: 'A single row in a taxonomy/hierarchy list with depth indentation, connector, swatch, kind badge and right-hand description. `kind` and `domain` are optional; `kind` is any string: taxonomy, scheme, class and individual keep their own look, any other kind is neutral. `tone` (a status colour) sets the swatch and kind colour. `expanded` / `onExpandedChange` / `defaultExpanded` draw a chevron that toggles the row open; a click on the row only selects. The chevron is mouse-only (`aria-hidden`, not a tab stop): the keyboard opens and closes a row through the Right and Left keys of a `HierarchyTree`, so a standalone row with `expanded` has no keyboard way to toggle and the app gives one. `variant="more"` is the dashed "+ N more" action row, with no swatch, no kind and no chevron. Inside a HierarchyTree the row is a `treeitem` with aria-level, aria-expanded, aria-selected (not on a more row, which is an action) and a roving tabindex; on its own it stays a button with aria-pressed.'
   attributes:
     type: display
     category: heimdall-graph
@@ -1092,8 +1092,8 @@ ux.librarycomponent.hierarchy-row:
         symbol: HierarchyRow
   metadata:
     created_at: 2026-11-23T16:44:48.925Z
-    updated_at: 2026-12-22T01:45:56.627Z
-    version: 3
+    updated_at: 2026-12-22T13:31:05.895Z
+    version: 4
 ux.librarycomponent.hierarchy-tree:
   id: 718d307d-09c7-4a3f-a3c8-8b117ad74eef
   path: ux.librarycomponent.hierarchy-tree
@@ -1101,7 +1101,7 @@ ux.librarycomponent.hierarchy-tree:
   type: librarycomponent
   layer_id: ux
   name: HierarchyTree
-  description: 'The container for `HierarchyRow` items, an ARIA tree (`role="tree"`): its rows are treeitems with a level from their depth, and focus is a roving tabindex with one tab stop. The tree hands its rows the active tab stop through `HierarchyTreeContext` (`hierarchyTreeContext.ts`), and finds them in the DOM to move focus. Up and Down move between visible rows, Right opens a closed row or steps into its first child, Left closes an open row or goes to its parent, Home and End jump to the first and last row, Enter and Space select (handled by the row). The app keeps the data, the expanded state and any lazy loading.'
+  description: 'The container for `HierarchyRow` items, an ARIA tree (`role="tree"`): its rows are treeitems with a level from their depth, and focus is a roving tabindex with one tab stop. The tree hands its rows the active tab stop through `HierarchyTreeContext` (`hierarchyTreeContext.ts`), and finds them in the DOM to move focus. Up and Down move between visible rows, Right opens a closed row or steps into its first child, Left closes an open row or goes to its parent, Home and End jump to the first and last row, Enter and Space select (handled by the row; Space on a row with no `onSelect` is kept from scrolling the page). When the row that has focus leaves the tree (Enter on "+ N more" swaps it for the loaded rows, or its parent closes), the tab stop moves to the selected row, else the first, and focus moves with it if it was inside the tree; focus that was outside the tree is left alone. The app keeps the data, the expanded state and any lazy loading.'
   attributes:
     type: display
     category: heimdall-graph
@@ -1113,8 +1113,8 @@ ux.librarycomponent.hierarchy-tree:
         symbol: HierarchyTree
   metadata:
     created_at: 2026-11-23T16:44:48.925Z
-    updated_at: 2026-12-22T01:45:56.627Z
-    version: 3
+    updated_at: 2026-12-22T13:31:05.895Z
+    version: 4
 ux.librarycomponent.hive-plot:
   id: f4fcbe17-a0c9-4db7-9ee5-bf9194f0796f
   path: ux.librarycomponent.hive-plot
@@ -1834,7 +1834,7 @@ ux.librarycomponent.radio:
   type: librarycomponent
   layer_id: ux
   name: Radio
-  description: 'One option of a `RadioGroup`: a native radio input drawn 14px in Checkbox''s styling (amber fill when selected, focus ring, disabled and error states in both canvases). `label` and `description` take any content; in `variant="card"` the whole bordered card selects on a click, with an amber border when selected. `data-testid` and the rest of the props go on the `<input>`.'
+  description: 'One option of a `RadioGroup`: a native radio input drawn like TriState''s box (14px, 1px strong border, round, amber fill with a white dot when selected, the amber focus ring; disabled and error states in both canvases). `label` and `description` take any content; in `variant="card"` the whole bordered card selects on a click, with an amber border when selected. The label and the card dim when the option is disabled, by its own `disabled`, the group''s, or an ancestor `<fieldset disabled>` (the CSS reads the input''s `:disabled` through `:has()`). `data-testid` and the rest of the props go on the `<input>`.'
   attributes:
     type: input
     category: heimdall-inputs
@@ -1846,8 +1846,8 @@ ux.librarycomponent.radio:
         symbol: Radio
   metadata:
     created_at: 2026-12-22T00:59:58.883Z
-    updated_at: 2026-12-22T00:59:58.883Z
-    version: 1
+    updated_at: 2026-12-22T13:31:05.894Z
+    version: 2
 ux.librarycomponent.radio-group:
   id: 6ec76d1c-65f7-45e9-bea0-f5a2675fd8d3
   path: ux.librarycomponent.radio-group
@@ -1855,7 +1855,7 @@ ux.librarycomponent.radio-group:
   type: librarycomponent
   layer_id: ux
   name: RadioGroup
-  description: 'Inline choose-one group: a `fieldset` with a `legend` over native `<input type="radio">` options. `value` / `onValueChange` / `defaultValue` (the #683 state-prop rule), `name`, `error`, `disabled`, `orientation` (vertical by default) and `variant="card"`. The browser moves and selects with the arrow keys and Tab enters at the selected option; the group adds no key handling of its own. Provides its state to `Radio` through context.'
+  description: 'Inline choose-one group: a `fieldset` with a `legend` over native `<input type="radio">` options. `value` / `onValueChange` / `defaultValue` (the #683 state-prop rule), `name`, `error`, `disabled`, `orientation` (vertical by default) and `variant="card"`. `value` is `string | null` and goes through `useControllable`: a string is controlled with that option selected, `null` is controlled with nothing selected (so a controlled group can return to empty), and `undefined` is uncontrolled. The browser moves and selects with the arrow keys; Tab enters at the selected option, and with nothing selected at the first option (Shift+Tab at the last); the group adds no key handling of its own. Provides its state to `Radio` through context.'
   attributes:
     type: input
     category: heimdall-inputs
@@ -1867,8 +1867,8 @@ ux.librarycomponent.radio-group:
         symbol: RadioGroup
   metadata:
     created_at: 2026-12-22T00:59:58.883Z
-    updated_at: 2026-12-22T00:59:58.883Z
-    version: 1
+    updated_at: 2026-12-22T13:31:05.895Z
+    version: 2
 ux.librarycomponent.reach-inspector:
   id: 9e0d6027-5df1-4869-a111-72d2eafd9a3a
   path: ux.librarycomponent.reach-inspector
@@ -2317,7 +2317,7 @@ ux.librarycomponent.table:
   type: librarycomponent
   layer_id: ux
   name: Table
-  description: "Generic data table with sortable headers, checkbox selection, clickable rows and custom cell rendering. `rowHref(row, index)` makes a row a real link: an anchor in its first cell that covers the row, keyboard-focusable in place of the row; `onRowClick` is still called for a plain click and skipped for a modifier click. Clips with `overflow: clip`, so a sticky `.table__header` sticks to the window under the topbar. `loading` shows `loadingRows` (default 5) Skeleton rows in place of the body, sets `aria-busy`, and hides `emptyState`. `TableProps` extends the table's HTML attributes (`data-*`, `aria-*`), and `rowProps(row, index)` adds a `className`, `data-*` or `aria-*` to a row (typed `TableRowAttributes`). Sort is controllable: `sort` / `defaultSort` / `onSortChange(sort | null)` with the exported `TableSort` (`{ key, direction }`), and `onSort(key, direction)` kept as a deprecated alias. Select-all adds or removes only the rendered rows' keys and leaves other selected keys alone; the header checkbox is checked when every rendered row is selected and indeterminate when only some are. `footer` is a slot drawn as a `<tfoot>` row spanning every column (a Pagination goes there); Table owns the border between the body and the footer. A `null` or `false` footer draws no row, and a footer whose content renders nothing (a Pagination with `total` 0) leaves no border or padding. The data-display agent skill documents these props."
+  description: 'Generic data table with sortable headers, checkbox selection, clickable rows and custom cell rendering. `rowHref(row, index)` makes a row a real link: an anchor in its first cell that covers the row, keyboard-focusable in place of the row; `onRowClick` is still called for a plain click and skipped for a modifier click. Clips with `overflow: clip`, so a sticky `.table__header` sticks to the window under the topbar. `loading` shows `loadingRows` (default 5) Skeleton rows in place of the body, sets `aria-busy`, and hides `emptyState`; it also announces the load to a screen reader with "Loading" in a visually hidden `role="status"` (polite) element after the table, outside the busy table so the announcement is not held back, drawn nowhere and present only while loading. `TableProps` extends the table''s HTML attributes (`data-*`, `aria-*`), and `rowProps(row, index)` adds a `className`, `data-*` or `aria-*` to a row (typed `TableRowAttributes`). Sort is controllable: `sort` / `defaultSort` / `onSortChange(sort | null)` with the exported `TableSort` (`{ key, direction }`), and `onSort(key, direction)` kept as a deprecated alias. Select-all adds or removes only the rendered rows'' keys and leaves other selected keys alone; the header checkbox is checked when every rendered row is selected and indeterminate when only some are. `footer` is a slot drawn as a `<tfoot>` row spanning every column (a Pagination goes there); Table owns the border between the body and the footer. A `null` or `false` footer draws no row, and a footer whose content renders nothing (a Pagination with `total` 0) leaves no border or padding. The data-display agent skill documents these props.'
   attributes:
     type: table
     category: heimdall-data-display
@@ -2329,8 +2329,8 @@ ux.librarycomponent.table:
         symbol: Table
   metadata:
     created_at: 2026-11-23T16:44:48.924Z
-    updated_at: 2026-12-22T02:15:53.582Z
-    version: 6
+    updated_at: 2026-12-22T13:31:05.895Z
+    version: 7
 ux.librarycomponent.text-area:
   id: 9bf89ebb-620b-4ee0-86cf-0cd404574973
   path: ux.librarycomponent.text-area
