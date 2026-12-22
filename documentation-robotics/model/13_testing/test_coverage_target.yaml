@@ -2252,6 +2252,44 @@ testing.testcoveragetarget.static-site-link-variants:
     created_at: 2026-11-23T16:46:06.885Z
     updated_at: 2026-11-23T16:46:06.885Z
     version: 1
+testing.testcoveragetarget.table-states-snapshots:
+  id: 0319c011-a4c1-4acf-87ed-53df23410ab2
+  path: testing.testcoveragetarget.table-states-snapshots
+  spec_node_id: testing.testcoveragetarget
+  type: testcoveragetarget
+  layer_id: testing
+  name: Table states snapshots
+  description: "Playwright tests/table-states.spec.ts (?example=table-states): the loading table matches the snapshot in both canvases; geometry, aria and selection across pages in the browser."
+  attributes:
+    targetType: ui-component
+    priority: high
+  source_reference:
+    provenance: manual
+    locations:
+      - file: tests/table-states.spec.ts
+  metadata:
+    created_at: 2026-12-22T01:00:15.728Z
+    updated_at: 2026-12-22T01:00:15.728Z
+    version: 1
+testing.testcoveragetarget.table-states-unit-tests:
+  id: 5068c8d6-6e93-49a4-9337-476c405f91c8
+  path: testing.testcoveragetarget.table-states-unit-tests
+  spec_node_id: testing.testcoveragetarget
+  type: testcoveragetarget
+  layer_id: testing
+  name: Table states unit tests
+  description: "Vitest src/components/__tests__/tableStates.test.tsx: loading skeleton rows and aria-busy, forwarded table attributes and rowProps, controlled and uncontrolled sort with the deprecated onSort alias, select-all over the rendered rows only."
+  attributes:
+    targetType: ui-component
+    priority: high
+  source_reference:
+    provenance: manual
+    locations:
+      - file: src/components/__tests__/tableStates.test.tsx
+  metadata:
+    created_at: 2026-12-22T01:00:15.727Z
+    updated_at: 2026-12-22T01:00:15.727Z
+    version: 1
 testing.testcoveragetarget.tooltip-placement:
   id: 1a9b9c84-4823-4b02-b737-8a39f3e7afa3
   path: testing.testcoveragetarget.tooltip-placement
