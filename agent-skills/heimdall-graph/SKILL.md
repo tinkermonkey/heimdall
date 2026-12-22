@@ -1224,7 +1224,7 @@ interface TopologyNodeMetric {
 
 ## HierarchyRow
 
-A single row in a taxonomy/hierarchy list with depth indentation, connector, domain color swatch, kind badge and right-hand description.
+A single row in a taxonomy/hierarchy list with depth indentation, connector, swatch, kind badge and right-hand description. It can open and close (a chevron), take a status tone, and be the dashed "+ N more" row. Inside a `HierarchyTree` it is a tree item.
 
 ```tsx
 import { HierarchyRow } from '@tinkermonkey/heimdall-ui'
@@ -1234,57 +1234,64 @@ import { HierarchyRow } from '@tinkermonkey/heimdall-ui'
 
 | Prop | Type | Default | Description |
 | ---- | ---- | ------- | ----------- |
-| `domain` | `'life' \| 'climate' \| 'software' \| 'default' \| string` | required | Swatch color |
-| `kind` | `'taxonomy' \| 'scheme' \| 'class'` | required | Kind badge text |
 | `label` | `string` | required | Display text |
-| `depth` | `number` | `0` | Indentation level (20 px per level) |
+| `kind` | `string` | — | Kind badge text. `taxonomy`, `scheme`, `class` and `individual` have a look of their own (`individual` is a heavier label); any other string is drawn neutral. No badge when omitted |
+| `domain` | `'life' \| 'climate' \| 'software' \| 'default' \| string` | `'default'` | Swatch color |
+| `tone` | `'amber' \| 'cyan' \| 'emerald' \| 'rose' \| 'violet' \| 'neutral'` | — | Status color for the swatch and the kind badge; wins over `domain` |
+| `depth` | `number` | `0` | Indentation level (20 px per level); `aria-level` is `depth + 1` in a tree |
 | `meta` | `string` | — | Metadata (e.g. item count) after the label |
 | `description` | `string` | — | Secondary text in the right column |
 | `selected` | `boolean` | `false` | Selected state |
-| `onSelect` | `() => void` | — | Makes the row a focusable button |
+| `onSelect` | `() => void` | — | Called on click, Enter and Space |
 | `showKind` | `boolean` | `true` | Show the kind badge |
+| `expanded` | `boolean` | — | Draws a chevron; the row is open when `true` (controlled) |
+| `defaultExpanded` | `boolean` | — | Draws a chevron and keeps the open state itself, starting as given |
+| `onExpandedChange` | `(expanded: boolean) => void` | — | Called when the chevron (or Right/Left in a tree) opens or closes the row |
+| `variant` | `'default' \| 'more'` | `'default'` | `'more'`: dashed action row with no swatch, kind or chevron; put "+ 44 more in cls_organism" in `label` and the load in `onSelect` |
 | `...divProps` | | | Remaining props spread onto the root `<div>` |
 
 ### Usage
 
 ```tsx
+<HierarchyRow depth={0} kind="taxonomy" label="root_taxonomy" domain="life" description="Root taxonomy for life sciences" />
+```
+
+```tsx
+// A row that opens: the app owns the open state and draws the children
 <HierarchyRow
-  depth={0}
-  kind="taxonomy"
-  label="root_taxonomy"
-  domain="life"
-  description="Root taxonomy for life sciences"
+  depth={2}
+  kind="class"
+  tone="violet"
+  label="cls_organism"
+  meta="47"
+  expanded={open}
+  onExpandedChange={setOpen}
+  selected={selected === 'cls_organism'}
+  onSelect={() => setSelected('cls_organism')}
 />
 ```
 
 ```tsx
-// Interactive with selection
-<HierarchyRow
-  depth={1}
-  kind="scheme"
-  label="public_scheme"
-  domain="life"
-  meta="8 classes"
-  description="Public classification scheme"
-  selected={selected === 'public_scheme'}
-  onSelect={() => setSelected('public_scheme')}
-/>
+// Leaves and the "+ N more" row
+<HierarchyRow depth={3} kind="individual" tone="emerald" label="ind_e_coli_k12" onSelect={pick} />
+<HierarchyRow depth={3} variant="more" label="+ 44 more in cls_organism" onSelect={loadMore} />
 ```
 
 ### Gotchas
 
+- A click on the row only selects; a click on the chevron only opens or closes. Neither calls the other's handler.
+- No `expanded` and no `defaultExpanded`: no chevron (a leaf). The row never draws or hides its children; render them (or not) from `expanded`.
+- Inside a `HierarchyTree` the row is `role="treeitem"` with `aria-level`, `aria-expanded` and `aria-selected` (a `variant="more"` row has no `aria-selected`: it is an action), and the tree owns the tab stop. On its own it is a `role="button"` with `aria-pressed` and a tab stop when `onSelect` is set, and the chevron is mouse-only: use a tree for keyboard operation.
 - A connector line renders at `depth > 0` only.
 - Unknown `domain` strings fall back to `--dom-default`.
-- Without `onSelect` the row has no role or tab stop. With it: `role="button"`, `aria-pressed={selected}`, Enter/Space call `onSelect`.
-- `kind` is required even with `showKind={false}`.
 - A `style` prop replaces the row's depth and domain CSS variables, losing indentation and swatch color. Use `className`.
-- The left column is a fixed 220 px grid track; long labels with deep indentation wrap or overflow.
+- The left column is a fixed 220 px grid track; long labels with deep indentation wrap or overflow. Override `grid-template-columns` on `.hierarchy-row` for a narrow navigator.
 
 ---
 
 ## HierarchyTree
 
-Plain container for `HierarchyRow` items.
+The container for `HierarchyRow` items, an ARIA tree (`role="tree"`).
 
 ```tsx
 import { HierarchyTree } from '@tinkermonkey/heimdall-ui'
@@ -1294,37 +1301,37 @@ import { HierarchyTree } from '@tinkermonkey/heimdall-ui'
 
 | Prop | Type | Default | Description |
 | ---- | ---- | ------- | ----------- |
-| `children` | `ReactNode` | required | `HierarchyRow` components |
-| `...divProps` | | | Remaining props spread onto the root `<div>` |
+| `children` | `ReactNode` | required | `HierarchyRow` components, flat and in order |
+| `...divProps` | | | Remaining props spread onto the root `<div>`; give it `aria-label` |
+
+### Keys
+
+Focus is a roving tabindex: one row is the tab stop (the one that last had focus, else the selected row, else the first).
+
+| Key | Does |
+| --- | ---- |
+| Down, Up | Next, previous visible row |
+| Right | Opens a closed row; on an open row steps to its first child |
+| Left | Closes an open row; otherwise goes to the parent row |
+| Home, End | First, last row |
+| Enter, Space | Select (the row's `onSelect`) |
 
 ### Usage
 
 ```tsx
-<HierarchyTree>
-  <HierarchyRow depth={0} kind="taxonomy" label="root_taxonomy" domain="life" />
-  <HierarchyRow depth={1} kind="scheme" label="public_scheme" domain="life" meta="8 classes" selected={selected === 1} onSelect={() => setSelected(1)} />
-  <HierarchyRow depth={2} kind="class" label="cls_organism" domain="life" description="Individual organisms" />
-</HierarchyTree>
-```
-
-```tsx
-// Dynamic with selection
-<HierarchyTree>
-  {rows.map((row, idx) => (
-    <HierarchyRow
-      key={row.label}
-      {...row}
-      selected={selected === idx}
-      onSelect={() => setSelected(selected === idx ? null : idx)}
-    />
-  ))}
+<HierarchyTree aria-label="Navigator">
+  <HierarchyRow depth={0} kind="taxonomy" label="life" expanded={open.life} onExpandedChange={(v) => setOpen({ ...open, life: v })} />
+  {open.life && (
+    <HierarchyRow depth={1} kind="scheme" label="life.linnaean" meta="8 classes" selected={selected === 1} onSelect={() => setSelected(1)} />
+  )}
 </HierarchyTree>
 ```
 
 ### Gotchas
 
-- No built-in selection, expand/collapse, keyboard tree navigation or virtualization. Rows are a flat list ordered and indented by you; manage hierarchy and collapse in the parent.
-- No `role="tree"`; add ARIA yourself if the list needs tree semantics.
+- The app keeps the data, the open state and any lazy loading: render only the rows that are visible, in order, with `depth` giving the level. The tree reads the rows from the DOM, so a closed row's children must not be rendered.
+- Right on an open row with no child rendered yet (still loading) does nothing.
+- No virtualization.
 
 ---
 

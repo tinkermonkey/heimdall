@@ -1,0 +1,20 @@
+id: changeset-1797902986351-mr7ppalcs
+name: hierarchy-tree-670
+description: |-
+  HierarchyRow takes any kind, a tone, a chevron with expanded state and a "more" variant; HierarchyTree is an ARIA tree with arrow-key navigation (#670).
+
+  **In scope:**
+  - `ux.librarycomponent.hierarchy-row`: `kind` accepts any string (taxonomy, scheme, class and the new individual keep their own look, others are neutral); `tone` sets swatch and kind colour from status tokens; `expanded` / `onExpandedChange` / `defaultExpanded` draw a chevron that toggles the row while a row click only selects; `variant="more"` is the dashed "+ N more" row without swatch or kind. Inside a HierarchyTree a row is a `treeitem` with `aria-level`, `aria-expanded`, `aria-selected` and a roving tabindex; outside a tree it stays a button with `aria-pressed`.
+  - `ux.librarycomponent.hierarchy-tree`: `role="tree"`; Up/Down, Right (open or step in), Left (close or go to parent), Home/End move focus, Enter/Space select; one tab stop.
+  - New `application.applicationfunction.hierarchy-tree-key-actions` (`hierarchyKeyAction` in `src/utils/hierarchyTreeNav.ts`): maps a key and the visible rows' levels and expanded state to a focus move, an expand or a collapse.
+  - New requirement: a tree exposes levels and expanded state and works from the keyboard.
+  - New tests: Vitest cases for the keys and ARIA; Playwright snapshots of individual, more, tone, expanded and collapsed in both canvases.
+
+  **Done when:** both descriptions state the new props and roles, the key-action helper and its tests are in the model, and source references match the code.
+created: 2026-12-22T01:29:46.369Z
+modified: 2026-12-22T01:42:19.808Z
+status: committed
+baseSnapshot: v2:sha256:af02da7f4dfa90f4cedc2711f18c842dde170c90e4489dbc2ec606e9c7fdf3ef
+origin:
+  kind: plan
+purpose: plan
