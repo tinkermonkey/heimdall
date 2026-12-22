@@ -1587,6 +1587,7 @@ ux.librarycomponent.pagination:
     type: navigation
     category: heimdall-data-display
     label: Pagination
+    description: 'Page-based pager: `page` (from 1), `pageSize`, `total`, `onPageChange`, optional `pageSizes` with `onPageSizeChange`, and `compact`. A `nav` labelled "Pagination" with the range label ("51–100 of 208") in a polite live region, then "Page 2 of 5", and previous and next icon buttons with `aria-label`s, disabled at the ends (no first or last). When the button just used becomes disabled, focus moves to the other, so a keyboard user is not dropped on the page. `pageSizes` with `onPageSizeChange` adds a small Select labelled "Rows". Renders nothing when `total` is 0. `compact` drops "Page X of Y" and the size picker. Sits in Table''s `footer` slot.'
   source_reference:
     provenance: manual
     locations:
@@ -1594,8 +1595,8 @@ ux.librarycomponent.pagination:
         symbol: Pagination
   metadata:
     created_at: 2026-12-22T01:42:52.965Z
-    updated_at: 2026-12-22T01:42:52.965Z
-    version: 1
+    updated_at: 2026-12-22T02:02:31.595Z
+    version: 2
 ux.librarycomponent.pane-rail:
   id: c24aeb60-0dfb-4896-858c-74b8afc887aa
   path: ux.librarycomponent.pane-rail
