@@ -1,7 +1,0 @@
-### Added
-
-- **`Pagination`, a page-based pager, and a `footer` slot on `Table` (#664, PR #737).** Apps no longer write their own "1–50 of 208, previous, next" footer with their own class names.
-  - `<Pagination page pageSize total onPageChange pageSizes onPageSizeChange compact />`; `page` counts from 1 and the owner holds `page` and `pageSize`. It is a `<nav aria-label="Pagination">` (pass `aria-label` to name a second pager on a page) showing the range ("51–100 of 208", a polite live region), then "Page 2 of 5", then previous and next icon buttons with `aria-label`s, disabled at the ends. There are no first or last buttons. When the button just used becomes disabled, focus moves to the other, so a keyboard user is not dropped on the page.
-  - `pageSizes` with `onPageSizeChange` adds a small `Select` labelled "Rows"; the current `pageSize` is offered even when it is not listed. The component does not reset the page when the size changes: set `page` back to 1 in `onPageSizeChange`.
-  - `compact` drops "Page X of Y" and the size picker, for narrow cards. With `total` 0 nothing is rendered.
-  - `Table` takes `footer`: it is drawn in a `<tfoot>` row that spans every column, and the table draws the border between the rows and the footer. Pass `footer={<Pagination ... />}`; the pager draws no border or padding of its own, so no app CSS is needed. A footer that renders nothing leaves no bar. Tables without `footer` are unchanged.

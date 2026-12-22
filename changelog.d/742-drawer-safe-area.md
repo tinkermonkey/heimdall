@@ -1,3 +1,0 @@
-### Fixed
-
-- **`Drawer` keeps its header and last row clear of the device's safe area (#742, PR #745).** On a page that sets `viewport-fit=cover` the panel's header sat under the status bar and notch, its last row could sit under the home indicator, and in landscape its outer side sat under the side notch. The panel now pads its top and bottom by `env(safe-area-inset-top)` and `env(safe-area-inset-bottom)` and its outer side (left for `position="left"`, right for `"right"`) by that side's inset; its background still reaches the screen's edge. The insets are 0 unless the page sets `viewport-fit=cover`, so an app without it sees no change; an app that has it needs no other change.
