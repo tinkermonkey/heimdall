@@ -15867,6 +15867,12 @@
   layer: testing
   targetLayer: ux
   category: structural
+- source: testing.testcasesketch.toast-provider-a-stack-keeps-its-gap-above-the-device-safe-area-740
+  target: ux.librarycomponent.toast-provider
+  predicate: tests
+  layer: testing
+  targetLayer: ux
+  category: structural
 - source: testing.testcasesketch.toast-provider-a-stack-matches-the-snapshot-in-both-canvases
   target: ux.librarycomponent.toast-provider
   predicate: tests
@@ -30933,6 +30939,11 @@
   category: structural
 - source: testing.testcoveragetarget.toast-provider
   target: testing.testcasesketch.pause-on-hover-and-focus-pauses-one-toast-without-holding-the-others
+  predicate: composes
+  layer: testing
+  category: structural
+- source: testing.testcoveragetarget.toast-provider
+  target: testing.testcasesketch.toast-provider-a-stack-keeps-its-gap-above-the-device-safe-area-740
   predicate: composes
   layer: testing
   category: structural
