@@ -9870,6 +9870,114 @@ testing.testcasesketch.graph-canvas-on-toggle-collapse-shiftenter-on-a-focused-c
     created_at: 2026-12-04T17:51:12.635Z
     updated_at: 2026-12-04T17:51:12.635Z
     version: 1
+testing.testcasesketch.graph-canvas-popover-field-keys-768-a-composing-arrow-down-in-a-popover-field-is-not-prevented-and-dd2fa678:
+  id: 6d98ac69-4334-4d5c-b892-8f366cb897e0
+  path: testing.testcasesketch.graph-canvas-popover-field-keys-768-a-composing-arrow-down-in-a-popover-field-is-not-prevented-and-dd2fa678
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: GraphCanvas popover field keys (#768) > a composing ArrowDown in a popover field is not prevented and does not pan
+  attributes:
+    status: automated
+  source_reference:
+    provenance: manual
+    locations:
+      - file: src/components/__tests__/graphCanvasPopoverKeys.test.tsx
+        symbol: GraphCanvas popover field keys (#768) > a composing ArrowDown in a popover field is not prevented and does not pan
+  metadata:
+    created_at: 2026-12-22T15:27:04.877Z
+    updated_at: 2026-12-22T15:27:04.877Z
+    version: 1
+testing.testcasesketch.graph-canvas-popover-field-keys-768-a-field-inside-a-custom-node-keeps-its-arrow-keys-and:
+  id: 510a07c6-f2cd-4777-a218-c04b2d732cd5
+  path: testing.testcasesketch.graph-canvas-popover-field-keys-768-a-field-inside-a-custom-node-keeps-its-arrow-keys-and
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: GraphCanvas popover field keys (#768) > a field inside a custom node keeps its arrow keys, + and -
+  attributes:
+    status: automated
+  source_reference:
+    provenance: manual
+    locations:
+      - file: src/components/__tests__/graphCanvasPopoverKeys.test.tsx
+        symbol: GraphCanvas popover field keys (#768) > a field inside a custom node keeps its arrow keys, + and -
+  metadata:
+    created_at: 2026-12-22T15:27:04.877Z
+    updated_at: 2026-12-22T15:27:04.877Z
+    version: 1
+testing.testcasesketch.graph-canvas-popover-field-keys-768-a-key-in-content-a-popover-portals-to-the-body-does-not-pan-or-b64173fc:
+  id: eecccead-b52e-4c0a-99de-f8c976d97251
+  path: testing.testcasesketch.graph-canvas-popover-field-keys-768-a-key-in-content-a-popover-portals-to-the-body-does-not-pan-or-b64173fc
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: GraphCanvas popover field keys (#768) > a key in content a popover portals to the body does not pan or zoom either
+  attributes:
+    status: automated
+  source_reference:
+    provenance: manual
+    locations:
+      - file: src/components/__tests__/graphCanvasPopoverKeys.test.tsx
+        symbol: GraphCanvas popover field keys (#768) > a key in content a popover portals to the body does not pan or zoom either
+  metadata:
+    created_at: 2026-12-22T15:35:23.741Z
+    updated_at: 2026-12-22T15:35:23.741Z
+    version: 1
+testing.testcasesketch.graph-canvas-popover-field-keys-768-a-key-on-a-button-in-the-popover-layer-does-not-pan-or-zoom:
+  id: 8ed56091-c76c-49b2-9170-723982c11497
+  path: testing.testcasesketch.graph-canvas-popover-field-keys-768-a-key-on-a-button-in-the-popover-layer-does-not-pan-or-zoom
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: GraphCanvas popover field keys (#768) > a key on a button in the popover layer does not pan or zoom
+  attributes:
+    status: automated
+  source_reference:
+    provenance: manual
+    locations:
+      - file: src/components/__tests__/graphCanvasPopoverKeys.test.tsx
+        symbol: GraphCanvas popover field keys (#768) > a key on a button in the popover layer does not pan or zoom
+  metadata:
+    created_at: 2026-12-22T15:27:04.877Z
+    updated_at: 2026-12-22T15:27:04.877Z
+    version: 1
+testing.testcasesketch.graph-canvas-popover-field-keys-768-arrow-left-and-typed-in-a-popover-field-are-not-prevented-and-06bba20a:
+  id: ffccfc2f-6cb9-4df7-8de3-65a389df01fa
+  path: testing.testcasesketch.graph-canvas-popover-field-keys-768-arrow-left-and-typed-in-a-popover-field-are-not-prevented-and-06bba20a
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: GraphCanvas popover field keys (#768) > ArrowLeft, - and + typed in a popover field are not prevented and do not pan or zoom
+  attributes:
+    status: automated
+  source_reference:
+    provenance: manual
+    locations:
+      - file: src/components/__tests__/graphCanvasPopoverKeys.test.tsx
+        symbol: GraphCanvas popover field keys (#768) > ArrowLeft, - and + typed in a popover field are not prevented and do not pan or zoom
+  metadata:
+    created_at: 2026-12-22T15:27:04.877Z
+    updated_at: 2026-12-22T15:27:04.877Z
+    version: 1
+testing.testcasesketch.graph-canvas-popover-field-keys-768-keys-on-the-canvas-itself-still-pan-and-zoom:
+  id: 4242c42e-2882-4e9c-8e45-9bb2aff9b117
+  path: testing.testcasesketch.graph-canvas-popover-field-keys-768-keys-on-the-canvas-itself-still-pan-and-zoom
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: GraphCanvas popover field keys (#768) > keys on the canvas itself still pan and zoom
+  attributes:
+    status: automated
+  source_reference:
+    provenance: manual
+    locations:
+      - file: src/components/__tests__/graphCanvasPopoverKeys.test.tsx
+        symbol: GraphCanvas popover field keys (#768) > keys on the canvas itself still pan and zoom
+  metadata:
+    created_at: 2026-12-22T15:27:04.877Z
+    updated_at: 2026-12-22T15:27:04.877Z
+    version: 1
 testing.testcasesketch.graph-edge-style-utilities-marker-size-for-stroke-width-caps-scaled-size-at-the-sane-maximum:
   id: 503feb19-695f-46d7-a768-56c4969c04b9
   path: testing.testcasesketch.graph-edge-style-utilities-marker-size-for-stroke-width-caps-scaled-size-at-the-sane-maximum
@@ -23239,6 +23347,24 @@ testing.testcasesketch.integration-graph-canvas-popover-components-visual-regres
   metadata:
     created_at: 2026-11-24T19:01:20.564Z
     updated_at: 2026-11-24T19:01:20.564Z
+    version: 1
+testing.testcasesketch.integration-graph-canvas-popover-field-keys-768-typing-and-in-a-popover-field-leaves-the-viewport-08f1f821:
+  id: 44571fe5-5dea-4f63-9c1d-4c5149b389fc
+  path: testing.testcasesketch.integration-graph-canvas-popover-field-keys-768-typing-and-in-a-popover-field-leaves-the-viewport-08f1f821
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: "integration: GraphCanvas popover field keys (#768) > typing - and + in a popover field leaves the viewport where it was"
+  attributes:
+    status: automated
+  source_reference:
+    provenance: manual
+    locations:
+      - file: tests/graph-popover-keys.spec.ts
+        symbol: "integration: GraphCanvas popover field keys (#768) > typing - and + in a popover field leaves the viewport where it was"
+  metadata:
+    created_at: 2026-12-22T15:27:04.877Z
+    updated_at: 2026-12-22T15:27:04.877Z
     version: 1
 testing.testcasesketch.integration-graph-canvas-viewport-history-a-drag-held-still-before-the-release-does-not-glide:
   id: 779bee39-a830-48c4-9966-68432d06a581

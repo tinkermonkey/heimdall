@@ -1,0 +1,17 @@
+id: changeset-1797953203144-7zxrmeasl
+name: graph-popover-keys-768
+description: |-
+  GraphCanvas popover fields keep their own keys (#768, follows #765). Austin's decision of 2026-12-22 (option 1, the whole class): GraphCanvas's in-canvas key handler (`handleCanvasKeyDown`) no longer passes a key to the pan/zoom handler (`usePanZoom`'s `bind.onKeyDown`) when the key's target is an editable element (input, textarea, select, contenteditable) or the key bubbles through the popover layer (`.graph-popover-layer`, content a popover portals out included, so a `Select` panel in a popover keeps its arrows). In a `nodePopover` / `edgePopover` field the arrows, `+`, `-`, `=` and `_` then go to the field, IME composition included.
+
+  **In scope:** `ux.librarycomponent.graph-canvas-ux`, `ux.actionpattern.panzoom-viewport-gesture`, `product.feature.node-and-edge-tooltips-and-popovers` and the IME requirement (descriptions); test sketches for the Vitest file `graphCanvasPopoverKeys.test.tsx` and the Playwright spec `graph-popover-keys.spec.ts`, each with a coverage target.
+
+  **Unchanged:** Escape in a popover still closes it unless composing; keys on the canvas itself still pan and zoom; keyboard node navigation; `usePanZoom` itself, BranchMap, BranchMapCentered and MapCanvas (none routes a key typed in an editable element or popover field through the handler).
+
+  **Done when:** a popover `<input>` takes ArrowLeft, `-`, `+` and a composing ArrowDown without a `preventDefault` or a viewport change, in Vitest and in a real browser, and canvas keys still pan and zoom.
+created: 2026-12-22T15:26:43.167Z
+modified: 2026-12-22T15:37:06.398Z
+status: committed
+baseSnapshot: v2:sha256:db30a2fa5fcaaabf0a8b923d738ee6e71258cf8828a021497e81a9c6a8a5efcc
+origin:
+  kind: plan
+purpose: plan
