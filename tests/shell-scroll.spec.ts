@@ -23,6 +23,18 @@ async function open(page: Page, query: string, size: Size) {
 const rect = (page: Page, selector: string) =>
   page.locator(selector).first().evaluate((el) => el.getBoundingClientRect().toJSON() as DOMRect)
 
+// A custom property as a length: the chrome's variables are unregistered, so their computed text is the
+// value as written (`calc(48px + env(...))`, #743), not pixels. A probe takes it as a length.
+const lengthOf = (page: Page, selector: string, name: string) =>
+  page.locator(selector).first().evaluate((el, n) => {
+    const probe = document.createElement('div')
+    probe.style.height = `var(${n})`
+    el.appendChild(probe)
+    const h = probe.getBoundingClientRect().height
+    probe.remove()
+    return h
+  }, name)
+
 const metrics = (page: Page) =>
   page.evaluate(() => ({
     docHeight: document.documentElement.scrollHeight,
@@ -179,17 +191,13 @@ test.describe('ShellLayout document flow', () => {
 
 // Each shell sets its own chrome heights, and only a shell that fills the window touches the page's root (#705, #707).
 test.describe('ShellLayout chrome variables and the page root', () => {
-  const vars = (page: Page, selector: string) =>
-    page.locator(selector).first().evaluate((el) => {
-      const cs = getComputedStyle(el)
-      return {
-        titlebar: cs.getPropertyValue('--shell-titlebar-h').trim(),
-        topbar: cs.getPropertyValue('--shell-topbar-h').trim(),
-        statusbar: cs.getPropertyValue('--shell-statusbar-h').trim(),
-        sticky: cs.getPropertyValue('--shell-sticky-top').trim(),
-        inline: el.getAttribute('style') ?? '',
-      }
-    })
+  const vars = async (page: Page, selector: string) => ({
+    titlebar: await lengthOf(page, selector, '--shell-titlebar-h'),
+    topbar: await lengthOf(page, selector, '--shell-topbar-h'),
+    statusbar: await lengthOf(page, selector, '--shell-statusbar-h'),
+    sticky: await lengthOf(page, selector, '--shell-sticky-top'),
+    inline: (await page.locator(selector).first().getAttribute('style')) ?? '',
+  })
   const root = (page: Page) =>
     page.evaluate(() => {
       const cs = getComputedStyle(document.documentElement)
@@ -212,7 +220,7 @@ test.describe('ShellLayout chrome variables and the page root', () => {
   test('a page-level shell has its heights on its own element and sets the root\'s scroll-padding, background and scrollbar', async ({ page }) => {
     await open(page, 'variant=long&titlebar=1', SIZES[0])
     const shell = await vars(page, '.shell-layout')
-    expect(shell).toMatchObject({ titlebar: '48px', topbar: '48px', statusbar: '27px', sticky: 'calc(48px + 48px)' })
+    expect(shell).toMatchObject({ titlebar: 48, topbar: 48, statusbar: 27, sticky: 96 })
     // Set as inline style by ShellLayout, not from a rule on the page's root.
     expect(shell.inline).toContain('--shell-sticky-top')
 
@@ -257,8 +265,8 @@ test.describe('ShellLayout chrome variables and the page root', () => {
   test('a shell inside the page has chrome heights of its own and leaves the outer shell and the root alone', async ({ page }) => {
     await open(page, 'variant=nested', SIZES[0])
     const [outer, inner] = [await vars(page, '.shell-layout'), await vars(page, '[data-testid="inner-shell"]')]
-    expect(outer).toMatchObject({ titlebar: '0px', topbar: '48px', statusbar: '27px', sticky: 'calc(0px + 48px)' })
-    expect(inner).toMatchObject({ titlebar: '48px', topbar: '48px', statusbar: '27px', sticky: 'calc(48px + 48px)' })
+    expect(outer).toMatchObject({ titlebar: 0, topbar: 48, statusbar: 27, sticky: 48 })
+    expect(inner).toMatchObject({ titlebar: 48, topbar: 48, statusbar: 27, sticky: 96 })
     // A canvas element under the outer shell gets the outer's offset; one inside the inner shell gets its own.
     const offsets = await page.evaluate(() => {
       const px = (host: Element) => {
@@ -285,7 +293,7 @@ test.describe('ShellLayout chrome variables and the page root', () => {
   test('a shell given a height (embedded in a box, no page-level shell) leaves the page\'s root untouched', async ({ page }) => {
     await open(page, 'variant=embedded', SIZES[0])
     const inner = await vars(page, '[data-testid="inner-shell"]')
-    expect(inner).toMatchObject({ titlebar: '48px', topbar: '48px', statusbar: '27px', sticky: 'calc(48px + 48px)' })
+    expect(inner).toMatchObject({ titlebar: 48, topbar: 48, statusbar: 27, sticky: 96 })
     expect((await rect(page, '[data-testid="inner-shell"]')).height).toBe(300)
     const r = await root(page)
     expect(r.marked).toBe(false)
@@ -304,5 +312,108 @@ test.describe('ShellLayout chrome variables and the page root', () => {
     expect(await root(page)).toMatchObject({ marked: false, scrollPaddingTop: 'auto', scrollPaddingBottom: 'auto', scrollbarColor: 'auto' })
     await page.getByTestId('toggle-shell').click()
     expect(await root(page)).toMatchObject({ marked: true, scrollPaddingTop: '48px' })
+  })
+})
+
+// The device's safe-area insets are part of the chrome's heights (#743). Chromium emulates them without
+// `viewport-fit=cover`; every other test here runs with insets of 0, where the heights are the bars' own.
+test.describe('ShellLayout safe area', () => {
+  const setInsets = async (page: Page, insets: { top: number; bottom: number; left: number; right: number }) => {
+    const cdp = await page.context().newCDPSession(page)
+    await cdp.send('Emulation.setSafeAreaInsetsOverride', { insets })
+  }
+  const paddingOf = (page: Page, selector: string) =>
+    page.locator(selector).first().evaluate((el) => {
+      const s = getComputedStyle(el)
+      return { top: s.paddingTop, bottom: s.paddingBottom }
+    })
+  const rootPadding = (page: Page) =>
+    page.evaluate(() => {
+      const s = getComputedStyle(document.documentElement)
+      return { top: s.scrollPaddingTop, bottom: s.scrollPaddingBottom }
+    })
+
+  test('the titlebar, topbar and statusbar add the insets to their heights, and the sidebar and scroll padding follow', async ({ page }) => {
+    await open(page, 'variant=long&sidebar=expanded&titlebar=1', SIZES[0])
+    await setInsets(page, { top: 47, bottom: 34, left: 0, right: 0 })
+    await page.evaluate(() => window.scrollTo(0, 700))
+    const [titlebar, topbar, statusbar, col, innerHeight] = await Promise.all([
+      rect(page, '.titlebar'),
+      rect(page, '.topbar'),
+      rect(page, '.statusbar'),
+      rect(page, '.shell-layout__sidebar-col'),
+      page.evaluate(() => window.innerHeight),
+    ])
+    // The titlebar takes the top inset: its bar is 47px taller and its content sits below the notch.
+    expect(titlebar.top).toBe(0)
+    expect(titlebar.height).toBe(48 + 47)
+    expect(await paddingOf(page, '.titlebar')).toMatchObject({ top: '47px' })
+    expect((await rect(page, '.titlebar__slot')).top).toBeGreaterThanOrEqual(47)
+    // The topbar under it keeps its height and sticks to the titlebar's bottom.
+    expect(topbar.top).toBe(titlebar.bottom)
+    expect(topbar.height).toBe(48)
+    expect(await paddingOf(page, '.topbar')).toMatchObject({ top: '0px' })
+    // The statusbar takes the bottom inset the same way.
+    expect(statusbar.bottom).toBe(innerHeight)
+    expect(statusbar.height).toBe(27 + 34)
+    expect(await paddingOf(page, '.statusbar')).toMatchObject({ bottom: '34px' })
+    expect((await rect(page, '.statusbar__slot')).bottom).toBeLessThanOrEqual(innerHeight - 34)
+    // What is sized by the bars follows them.
+    expect(col.top).toBe(titlebar.bottom)
+    expect(col.bottom).toBe(statusbar.top)
+    expect(await lengthOf(page, '.shell-layout', '--shell-titlebar-h')).toBe(95)
+    expect(await lengthOf(page, '.shell-layout', '--shell-statusbar-h')).toBe(61)
+    expect(await lengthOf(page, '.shell-layout', '--shell-sticky-top')).toBe(topbar.bottom)
+    expect(await rootPadding(page)).toEqual({ top: `${topbar.bottom}px`, bottom: '61px' })
+  })
+
+  test('without a titlebar the topbar takes the top inset', async ({ page }) => {
+    await open(page, 'variant=long', SIZES[0])
+    await setInsets(page, { top: 47, bottom: 0, left: 0, right: 0 })
+    const topbar = await rect(page, '.topbar')
+    expect(topbar.top).toBe(0)
+    expect(topbar.height).toBe(48 + 47)
+    expect(await paddingOf(page, '.topbar')).toMatchObject({ top: '47px' })
+    expect(await lengthOf(page, '.shell-layout', '--shell-sticky-top')).toBe(topbar.bottom)
+    expect(await rootPadding(page)).toMatchObject({ top: `${topbar.bottom}px` })
+  })
+
+  test('on a phone the mobile header takes the top inset and the menu drawer clears the notch', async ({ page }) => {
+    await open(page, 'variant=long&sidebar=expanded&topbar=none', SIZES[1])
+    await setInsets(page, { top: 47, bottom: 34, left: 0, right: 0 })
+    await page.evaluate(() => window.scrollTo(0, 900))
+    const [header, toggle, statusbar] = await Promise.all([
+      rect(page, '.shell-layout__mobile-header'),
+      rect(page, '.shell-layout__mobile-menu-toggle'),
+      rect(page, '.statusbar'),
+    ])
+    expect(header.top).toBe(0)
+    expect(header.height).toBe(56 + 47)
+    expect(toggle.top).toBeGreaterThanOrEqual(47)
+    expect(toggle.bottom).toBeLessThanOrEqual(header.bottom)
+    expect(statusbar.height).toBe(27 + 34)
+    expect(await lengthOf(page, '.shell-layout', '--shell-sticky-top')).toBe(header.bottom)
+
+    await page.getByRole('button', { name: 'Open sidebar menu' }).click()
+    await expect(page.locator('.shell-layout__drawer')).toBeVisible()
+    // At rest, not part-way through the slide-in.
+    await page.addStyleTag({ content: '.drawer { animation: none !important }' })
+    const drawer = await page.locator('.shell-layout__drawer').evaluate((el) => {
+      const s = getComputedStyle(el)
+      return { top: s.paddingTop, bottom: s.paddingBottom, rect: el.getBoundingClientRect().toJSON() }
+    })
+    expect(drawer).toMatchObject({ top: '47px', bottom: '34px' })
+    expect(drawer.rect.top).toBe(0)
+    expect((await rect(page, '.shell-layout__drawer .drawer__close')).top).toBeGreaterThanOrEqual(47)
+  })
+
+  test('an embedded shell is not at the screen\'s edges and takes no inset', async ({ page }) => {
+    await open(page, 'variant=embedded&titlebar=1', SIZES[0])
+    await setInsets(page, { top: 47, bottom: 34, left: 0, right: 0 })
+    const heights = await page.locator('.shell-layout').first().evaluate((el) => {
+      const h = (selector: string) => el.querySelector(selector)!.getBoundingClientRect().height
+      return { titlebar: h(':scope > .titlebar'), statusbar: h(':scope > .statusbar') }
+    })
+    expect(heights).toEqual({ titlebar: 48, statusbar: 27 })
   })
 })

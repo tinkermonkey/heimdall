@@ -9,6 +9,9 @@ import { renderToString } from 'react-dom/server'
 import { ShellLayout, type ShellLayoutProps } from '../ShellLayout'
 
 const sections = [{ items: [{ id: 'home', label: 'Home' }] }]
+// The device's safe-area insets, as ShellLayout writes them into its heights (0 without `viewport-fit=cover`).
+const TOP = 'env(safe-area-inset-top, 0px)'
+const BOTTOM = 'env(safe-area-inset-bottom, 0px)'
 const render = (props: ShellLayoutProps) => renderToString(h(ShellLayout, props, h('p', null, 'page')))
 
 describe('ShellLayout slots', () => {
@@ -69,20 +72,52 @@ describe('ShellLayout chrome variables', () => {
 
   it('sets the heights of the parts present, and 0px for the parts absent, on the shell itself', () => {
     const style = shellStyle(render(full))
-    expect(style).toContain('--shell-titlebar-h:48px')
-    expect(style).toContain('--shell-topbar-h:48px')
-    expect(style).toContain('--shell-statusbar-h:27px')
-    expect(style).toContain('--shell-sticky-top:calc(48px + 48px)')
+    expect(style).toContain(`--shell-titlebar-h:calc(48px + ${TOP});`)
+    expect(style).toContain('--shell-topbar-h:48px;')
+    expect(style).toContain(`--shell-statusbar-h:calc(27px + ${BOTTOM});`)
+    expect(style).toContain(`--shell-sticky-top:calc(48px + 48px + ${TOP})`)
 
     const bare = shellStyle(render({ topbar: full.topbar }))
     expect(bare).toContain('--shell-titlebar-h:0px')
-    expect(bare).toContain('--shell-topbar-h:48px')
+    expect(bare).toContain(`--shell-topbar-h:calc(48px + ${TOP});`)
     expect(bare).toContain('--shell-statusbar-h:0px')
-    expect(bare).toContain('--shell-sticky-top:calc(0px + 48px)')
+    expect(bare).toContain(`--shell-sticky-top:calc(0px + 48px + ${TOP})`)
 
     const none = shellStyle(render({}))
     expect(none).toContain('--shell-topbar-h:0px')
     expect(none).toContain('--shell-sticky-top:calc(0px + 0px)')
+  })
+
+  // The device's safe-area insets (#743): the bar at the top edge and the statusbar add them to their
+  // heights, and the variables the layout is sized by follow. 0 unless the page sets `viewport-fit=cover`.
+  it('adds the safe-area insets to the bars at the screen\'s edges, and to what is sized by them', () => {
+    const style = shellStyle(render(full))
+    // The titlebar takes the top inset, so the topbar under it does not.
+    expect(style).toContain(`--shell-titlebar-inset:${TOP}`)
+    expect(style).toContain('--shell-topbar-inset:0px')
+    expect(style).toContain(`--shell-statusbar-inset:${BOTTOM}`)
+    // Without a titlebar the topbar is the bar at the top edge.
+    const bare = shellStyle(render({ topbar: full.topbar }))
+    expect(bare).toContain('--shell-titlebar-inset:0px')
+    expect(bare).toContain(`--shell-topbar-inset:${TOP}`)
+    // Nothing drawn at an edge adds nothing.
+    const none = shellStyle(render({}))
+    expect(none).toContain('--shell-titlebar-inset:0px')
+    expect(none).toContain('--shell-topbar-inset:0px')
+    expect(none).toContain('--shell-statusbar-inset:0px')
+    // The root's scroll-padding is the same sum as the bars, so anchors clear them.
+    const css = /<style data-shell-root="">([^<]*)<\/style>/.exec(render(full))?.[1]
+    expect(css).toContain(`scroll-padding-top:calc(48px + 48px + ${TOP})`)
+    expect(css).toContain(`scroll-padding-bottom:calc(27px + ${BOTTOM})`)
+  })
+
+  it('leaves the insets out of a shell that is not the page: one embedded in a box or nested in another', () => {
+    const embedded = shellStyle(render({ ...full, style: { '--shell-height': '300px' } as React.CSSProperties }))
+    expect(embedded).toContain('--shell-titlebar-h:48px;')
+    expect(embedded).toContain('--shell-statusbar-h:27px;')
+    expect(embedded).toContain('--shell-sticky-top:calc(48px + 48px)')
+    expect(embedded).toContain('--shell-titlebar-inset:0px')
+    expect(embedded).toContain('--shell-statusbar-inset:0px')
   })
 
   it('keeps the app\'s own style, which wins over the variables, and an embedded height', () => {
@@ -132,7 +167,7 @@ describe('ShellLayout root styling in server HTML', () => {
 
   it('renders the root rules in the HTML a page-level shell serves', () => {
     const css = rootStyle(render(full))
-    expect(css).toContain(':root{scroll-padding-top:calc(48px + 48px);scroll-padding-bottom:27px;')
+    expect(css).toContain(`:root{scroll-padding-top:calc(48px + 48px + ${TOP});scroll-padding-bottom:calc(27px + ${BOTTOM});`)
     expect(css).toContain('background:rgb(var(--shell-bg))')
     expect(css).toContain('scrollbar-color:rgb(var(--shell-border-2)) transparent')
     // The dark canvas's background, and `body` taking the platform's scrollbar back, as written (not HTML-escaped).
@@ -141,7 +176,7 @@ describe('ShellLayout root styling in server HTML', () => {
   })
 
   it('sets the padding from the chrome the shell draws', () => {
-    expect(rootStyle(render({ topbar: full.topbar }))).toContain('scroll-padding-top:calc(0px + 48px);scroll-padding-bottom:0px')
+    expect(rootStyle(render({ topbar: full.topbar }))).toContain(`scroll-padding-top:calc(0px + 48px + ${TOP});scroll-padding-bottom:0px`)
     expect(rootStyle(render({}))).toContain('scroll-padding-top:calc(0px + 0px);scroll-padding-bottom:0px')
   })
 

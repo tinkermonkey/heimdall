@@ -745,4 +745,5 @@ import { Drawer } from '@tinkermonkey/heimdall-ui'
 - `style` replaces the inline `width` style; set width through `width`, not `style.width`.
 - `width` is not responsive; use `min(…, 100vw)` on narrow screens.
 - Body has 16px padding and scrolls vertically.
+- The panel pads its top and bottom by `env(safe-area-inset-top)` and `env(safe-area-inset-bottom)`, and its outer side (left for `position="left"`, right for `"right"`) by that side's inset, so on a notched phone the header and last row clear the status bar and home indicator while the background still reaches the screen's edge. The insets are 0 unless the page sets `viewport-fit=cover`; do not add safe-area padding around a `Drawer`.
 - Escape closes only the topmost open overlay (see Modal): a Modal or second Drawer opened from inside a Drawer closes first, and the outer Drawer keeps its state. A `keepMounted` Drawer that is closed is not on the stack.
