@@ -333,6 +333,28 @@ describe('Tooltip card press while the trigger holds focus (#757)', () => {
     expect(card()).not.toBeNull()
   })
 
+  it('does not keep ignoring blurs after a press that never got its pointerup (a context menu took it)', () => {
+    mount(tip())
+    focusTrigger()
+    pointerDown(card()!)
+    act(() => void window.dispatchEvent(new MouseEvent('contextmenu')))
+    act(() => button().blur())
+    expect(card()).toBeNull()
+  })
+
+  it('does not keep ignoring blurs once the card has gone', () => {
+    mount(tip())
+    focusTrigger()
+    pointerDown(card()!)
+    pressKey('Escape') // the card goes with the press still down and no pointerup coming
+    expect(card()).toBeNull()
+    act(() => button().blur())
+    focusTrigger()
+    expect(card()).not.toBeNull()
+    act(() => button().blur())
+    expect(card()).toBeNull()
+  })
+
   it('hides on a blur once the press is over', () => {
     mount(tip())
     focusTrigger()
@@ -504,6 +526,15 @@ describe('Tooltip onOpenChange and defaultOpen (#757)', () => {
     hover()
     onOpenChange.mockClear()
     m.render(tip({ onOpenChange, disabled: true }))
+    expect(card()).toBeNull()
+    expect(onOpenChange).toHaveBeenCalledTimes(1)
+    expect(onOpenChange).toHaveBeenCalledWith(false)
+  })
+
+  it('a controlled tooltip asks to close when disabled turns on while it is shown', () => {
+    const onOpenChange = vi.fn()
+    const m = mount(tip({ open: true, onOpenChange }))
+    m.render(tip({ open: true, onOpenChange, disabled: true }))
     expect(card()).toBeNull()
     expect(onOpenChange).toHaveBeenCalledTimes(1)
     expect(onOpenChange).toHaveBeenCalledWith(false)

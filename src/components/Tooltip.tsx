@@ -26,9 +26,8 @@ export interface TooltipProps
   disabled?: boolean
   /**
    * Drives visibility externally instead of the component's own pointer-enter/leave and
-   * focus/blur tracking on `children` — e.g. GraphCanvas's nodeTooltip/edgeTooltip overlay, whose
-   * hover state lives on the node/edge itself rather than on whatever wraps this Tooltip. Visibility
-   * tracks this prop directly. With no `onOpenChange`, `children`'s pointer/focus events and Escape
+   * focus/blur tracking on `children`, for a tooltip whose hover state lives somewhere other than
+   * the element this Tooltip wraps. Visibility tracks this prop directly. With no `onOpenChange`, `children`'s pointer/focus events and Escape
    * do not show or hide it (the caller owns the state) and `delay` has no effect. With
    * `onOpenChange`, hovering and focusing the trigger ask for it to open (after `delay`), and
    * pointer leave, blur and Escape ask for it to close: the caller decides by updating `open`.
@@ -137,11 +136,17 @@ export const Tooltip = forwardRef<HTMLSpanElement, TooltipProps>(function Toolti
     if (disabled) {
       clearTimeout(showTimer.current)
       clearTimeout(hideTimer.current)
-      if (!isControlled) setOpenRef.current(false)
+      if (canRequest) setOpenRef.current(false)
     }
-  }, [disabled, isControlled])
+  }, [disabled, canRequest])
 
   const showTooltip = visible && !disabled && content != null
+
+  // With no card there is nothing to protect: a press whose pointerup never came (a context menu
+  // took it) must not leave the next blur ignored.
+  useEffect(() => {
+    if (!showTooltip) releaseCardPress.current?.()
+  }, [showTooltip])
 
   // Resets to the caller-requested placement on hide, so a flip applied while visible (below)
   // doesn't linger unflipped into the next show — uncontrolled mode gets this for free from
@@ -289,11 +294,13 @@ export const Tooltip = forwardRef<HTMLSpanElement, TooltipProps>(function Toolti
       pressingCard.current = false
       window.removeEventListener('pointerup', release, true)
       window.removeEventListener('pointercancel', release, true)
+      window.removeEventListener('contextmenu', release, true)
       releaseCardPress.current = null
     }
     releaseCardPress.current = release
     window.addEventListener('pointerup', release, true)
     window.addEventListener('pointercancel', release, true)
+    window.addEventListener('contextmenu', release, true)
   }
 
   // Focus leaving for somewhere inside the wrapper or the card is not leaving. A blur inside the

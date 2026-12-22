@@ -206,9 +206,11 @@ describe('unmounting an overlay hands Escape back', () => {
 })
 
 describe('StrictMode', () => {
-  it('registers an overlay once: one Escape closes it once', () => {
+  it('registers an overlay once: one Escape closes it once, from a single document listener', () => {
+    const live = trackDocumentKeydown()
     const onClose = vi.fn()
     mount(h(StrictMode, null, inModal(onClose, null)))
+    expect(live.size).toBe(1)
     pressKey('Escape')
     expect(onClose).toHaveBeenCalledTimes(1)
   })
@@ -227,6 +229,7 @@ describe('StrictMode', () => {
   it('leaves no keydown listener behind', () => {
     const live = trackDocumentKeydown()
     const m = mount(h(StrictMode, null, inModal(() => {}, null)))
+    expect(live.size).toBe(1)
     m.unmount()
     expect([...live]).toEqual([])
   })
