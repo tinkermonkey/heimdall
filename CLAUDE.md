@@ -8,6 +8,10 @@ A design system repository:
 
 **Production component library** — repo root (`src/`, `package.json`), published as `@tinkermonkey/heimdall-ui`, built with Vite + TypeScript. Component styles are plain CSS over the design tokens; Tailwind CSS 3 is used only by the dev app (`src/index.css`).
 
+## Changelog Entries
+
+A PR never edits `CHANGELOG.md`: parallel PRs would conflict on it. Each PR that changes what the package does adds a fragment, `changelog.d/<issue>-<slug>.md`, holding its entry under Keep a Changelog headings (`### Added`, `### Changed`, `### Deprecated`, `### Removed`, `### Fixed`; format and an example in `changelog.d/README.md`). Entries are written as in `CHANGELOG.md` today: bold lead, issue and PR numbers, what a consumer must do. `npm run check:changelog` (CI) validates the fragments. At release, `npm run changelog` gathers them into the new `## [x.y.z]` section and deletes them (RELEASE.md).
+
 ## Scratch Files
 
 When capturing screenshots, saving debug images, or writing any temporary working files during a session, always write them to `.scratch/` at the repo root. This directory is gitignored. Never write temporary files to the repo root or any tracked directory.
@@ -28,7 +32,7 @@ npm run build
 npm test
 ```
 
-**PR CI** (`.github/workflows/ci.yml`, on PRs to `main` and pushes to `main`): `Checks` runs `tsc --noEmit`, `npm run lint`, `npm run test:unit -- --run` (Vitest, `src/**/*.test.{ts,tsx}` only), `check:skills`, `check:colors`, `build` + `check:package`, then `npm ci` + `npm run build` in `docs/` and `test-app/`. `Visual regression` runs the full Playwright suite with `CI=true` sharded across 4 runners (each still 1 worker, 2 retries, checking `-linux.png` baselines); it is skipped only when every changed file is under `docs/`, `test-app/`, `design-reference/`, `agent-skills/`, `.claude/`, `documentation-robotics/` or is Markdown. On failure, download the `playwright-report-shard-N` artifact. A newer push to the PR cancels the older run.
+**PR CI** (`.github/workflows/ci.yml`, on PRs to `main` and pushes to `main`): `Checks` runs `tsc --noEmit`, `npm run lint`, `npm run test:unit -- --run` (Vitest: `src/**/*.test.{ts,tsx}` and `scripts/**/*.test.mjs` only), `check:skills`, `check:colors`, `check:changelog`, `build` + `check:package`, then `npm ci` + `npm run build` in `docs/` and `test-app/`. `Visual regression` runs the full Playwright suite with `CI=true` sharded across 4 runners (each still 1 worker, 2 retries, checking `-linux.png` baselines); it is skipped only when every changed file is under `docs/`, `test-app/`, `design-reference/`, `agent-skills/`, `.claude/`, `documentation-robotics/` or is Markdown. On failure, download the `playwright-report-shard-N` artifact. A newer push to the PR cancels the older run.
 
 **Before starting any dev server**, check whether one is already running to avoid accumulating orphaned processes:
 
@@ -57,7 +61,8 @@ Playwright does not use that server: `playwright.config.ts` starts (or reuses) i
     test-pages/                # Per-category test pages for Playwright
   tailwind.config.ts           # Tailwind theme wired to CSS custom properties (dev app only)
   tests/                       # Playwright visual regression tests
-  scripts/                     # check:skills, check:colors, check:package, check:sheets, font setup
+  scripts/                     # check:skills, check:colors, check:package, check:sheets, changelog (gather), font setup
+  changelog.d/                 # Per-PR changelog fragments, gathered into CHANGELOG.md at release
   agent-skills/                # Published component skills for coding agents (one per category)
 
 design-reference/              # Design reference documentation

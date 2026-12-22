@@ -53,6 +53,10 @@ jobs:
       - name: Check for color literals
         run: npm run check:colors
 
+      # A malformed changelog.d fragment would otherwise fail the release's `npm run changelog` (#712).
+      - name: Check changelog fragments
+        run: npm run check:changelog
+
       # Same as release.yml: every path package.json hands consumers must be in the tarball (#303).
       - name: Build and check package exports
         run: |
