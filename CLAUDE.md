@@ -203,7 +203,7 @@ One spec file per component/feature area, named for what it covers (e.g. `primit
 A screenshot is a backstop, not the assertion. `maxDiffPixelRatio` stays at 1% and is not tuned to catch small changes: a ring or a border is too few pixels for any ratio to tell it from rasterization noise.
 
 - A state that matters (focus, selection, disabled, error, open) is asserted in the DOM or in computed style: `toBeFocused`, `toBeChecked`, `toBeDisabled`, `toHaveAttribute`, `toHaveCSS`. Keep the screenshot beside it.
-- A new focus check uses `expectFocusRing(locator)` from `tests/utils/test-helpers.ts`. It asserts the element holds focus and that its computed `box-shadow` contains `var(--focus-ring)` as resolved in the page, so it fails when the ring is missing or sits on the wrong element. Do not write `expect(boxShadow).not.toBe('none')`: any shadow passes it.
+- A new focus check on a ring drawn with `box-shadow: var(--focus-ring)` uses `expectFocusRing(locator)` from `tests/utils/test-helpers.ts`. It asserts the element holds focus and that its computed `box-shadow` contains `var(--focus-ring)` as resolved in the page, so it fails when the ring is missing or sits on the wrong element. Do not write `expect(boxShadow).not.toBe('none')`: any shadow passes it. A ring that is not that token (the rose error ring, an SVG stroke) is asserted against its own value.
 
 ### Running the visual regression suite
 

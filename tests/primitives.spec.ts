@@ -139,7 +139,7 @@ test.describe('integration: Primitive Components', () => {
     const triggerText = await firstTrigger.textContent()
     expect(triggerText).toContain('Option 2')
 
-    // Keyboard focus on the trigger draws the focus ring.
+    // Focus on the trigger draws the focus ring.
     await firstTrigger.focus()
     await expectFocusRing(firstTrigger)
   })
