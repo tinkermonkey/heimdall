@@ -13,6 +13,7 @@ import type { Column } from './components/Table'
 import PrimitivesTestPage from './test-pages/PrimitivesTestPage'
 import DataDisplayTestPage from './test-pages/DataDisplayTestPage'
 import HierarchyComponentTestPage from './test-pages/HierarchyComponentTestPage'
+import HierarchyTreeStatesTestPage from './test-pages/HierarchyTreeStatesTestPage'
 import ShellFrameworkTestPage from './test-pages/ShellFrameworkTestPage'
 import AppTitleMarkTestPage from './test-pages/AppTitleMarkTestPage'
 import OverlayComponentsTestPage from './test-pages/OverlayComponentsTestPage'
@@ -133,6 +134,10 @@ export default function App() {
 
   if (exampleParam === 'hierarchy-tree') {
     return <HierarchyComponentTestPage />
+  }
+
+  if (exampleParam === 'hierarchy-tree-states') {
+    return <HierarchyTreeStatesTestPage />
   }
 
   if (exampleParam === 'shell-framework') {
