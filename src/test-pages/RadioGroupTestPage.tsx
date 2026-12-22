@@ -71,6 +71,29 @@ export default function RadioGroupTestPage() {
           <Radio value="b" label="Replace" description="Use the new definition." />
         </RadioGroup>
       </div>
+
+      {/* An ancestor <fieldset disabled> disables the inputs with no prop; the label and the card dim as the prop does. */}
+      <div id="radio-fieldset" style={{ ...section, width: 520 }}>
+        <div style={eyebrow}>RadioGroup · in a disabled fieldset</div>
+        <fieldset disabled data-testid="rg-form-disabled" style={{ border: 0, margin: 0, padding: 0, minWidth: 0, display: 'flex', flexDirection: 'column', gap: 12 }}>
+          <RadioGroup aria-label="Plain in a disabled fieldset" defaultValue="a">
+            <Radio value="a" label="Plain A" data-testid="rg-fs-plain-a" />
+            <Radio value="b" label="Plain B" />
+          </RadioGroup>
+          <RadioGroup aria-label="Card in a disabled fieldset" variant="card" defaultValue="a">
+            <Radio value="a" label="Card A" description="Dimmed by the fieldset." data-testid="rg-fs-card-a" />
+            <Radio value="b" label="Card B" />
+          </RadioGroup>
+        </fieldset>
+        <RadioGroup aria-label="Plain with the disabled prop" defaultValue="a" disabled>
+          <Radio value="a" label="Plain A" data-testid="rg-prop-plain-a" />
+          <Radio value="b" label="Plain B" />
+        </RadioGroup>
+        <RadioGroup aria-label="Card with the disabled prop" variant="card" defaultValue="a" disabled>
+          <Radio value="a" label="Card A" description="Dimmed by the prop." data-testid="rg-prop-card-a" />
+          <Radio value="b" label="Card B" />
+        </RadioGroup>
+      </div>
     </div>
   )
 }

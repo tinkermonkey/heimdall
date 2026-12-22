@@ -1,5 +1,8 @@
 /* RadioGroup / Radio: a fieldset of native radio inputs. `.radio__input` is drawn like TriState's
-   box (14px, 1px strong border, amber when selected, the amber focus ring), round, with a white dot. */
+   box (14px, 1px strong border, amber when selected, the amber focus ring), round, with a white dot.
+   A disabled option dims its label and, in the card variant, its card. `.radio--disabled` covers the
+   option's own `disabled` and the group's; `:has(.radio__input:disabled)` also covers an ancestor
+   `<fieldset disabled>`, which disables the input without any prop. */
 .radio-group {
   min-width: 0;
   margin: 0;
@@ -103,7 +106,8 @@
   color: rgb(var(--canvas-fg-3));
 }
 
-.radio--disabled {
+.radio--disabled,
+.radio:has(.radio__input:disabled) {
   cursor: not-allowed;
   color: rgb(var(--canvas-fg-3));
 }
@@ -138,7 +142,8 @@
   box-shadow: 0 0 0 1px rgb(var(--accent-primary));
 }
 
-.radio-group--card .radio--disabled {
+.radio-group--card .radio--disabled,
+.radio-group--card .radio:has(.radio__input:disabled) {
   background-color: rgb(var(--canvas-bg));
 }
 

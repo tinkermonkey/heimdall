@@ -67,13 +67,62 @@ test.describe('RadioGroup and Radio', () => {
   })
 
   test('keys: with nothing selected Tab enters at the first option, and an arrow selects', async ({ page }) => {
-    await page.getByTestId('rg-a').focus()
+    // The Density group is the tab stop before the unselected group: Tab goes on into it.
+    await page.getByTestId('rg-density').locator('input:checked').focus()
+    await page.keyboard.press('Tab')
+    await expect(page.getByTestId('rg-a')).toBeFocused()
     await expect(page.getByTestId('rg-a')).not.toBeChecked()
     await page.keyboard.press('ArrowDown')
     await expect(page.getByTestId('rg-b')).toBeChecked()
     await expect(page.getByTestId('rg-picked')).toHaveText('picked: b')
     await page.keyboard.press('Space')
     await expect(page.getByTestId('rg-b')).toBeChecked()
+  })
+
+  test('keys: with nothing selected Shift+Tab enters at the last option', async ({ page }) => {
+    // The selected card is the tab stop after the unselected group: Shift+Tab comes back into it.
+    await page.getByTestId('rg-c1').focus()
+    await page.keyboard.press('Shift+Tab')
+    await expect(page.getByTestId('rg-c')).toBeFocused()
+    await expect(page.getByTestId('rg-c')).not.toBeChecked()
+    await page.keyboard.press('ArrowUp')
+    await expect(page.getByTestId('rg-b')).toBeChecked()
+  })
+
+  test('an ancestor fieldset that is disabled dims the label and the card like the disabled prop', async ({ page }) => {
+    const look = (testId: string) =>
+      page.getByTestId(testId).evaluate((input) => {
+        const label = input.closest('label') as HTMLElement
+        const text = label.querySelector('.radio__label') as HTMLElement
+        const style = (el: Element) => getComputedStyle(el)
+        return {
+          // `:disabled`, not the `disabled` property: the fieldset disables the input without its attribute.
+          disabled: input.matches(':disabled'),
+          cursor: style(label).cursor,
+          labelColor: style(text).color,
+          cardBackground: style(label).backgroundColor,
+          inputOpacity: style(input).opacity,
+        }
+      })
+    const enabled = () =>
+      page.getByTestId('rg-c1').evaluate((input) => {
+        const label = input.closest('label') as HTMLElement
+        return { labelColor: getComputedStyle(label.querySelector('.radio__label')!).color, cardBackground: getComputedStyle(label).backgroundColor }
+      })
+
+    // On the dark canvas the card and the canvas differ, so the card's drop to the canvas background shows too.
+    for (const dark of [false, true]) {
+      if (dark) await applyDarkCanvasMode(page)
+      const reference = await enabled()
+      for (const [fieldset, prop] of [['rg-fs-plain-a', 'rg-prop-plain-a'], ['rg-fs-card-a', 'rg-prop-card-a']]) {
+        const byFieldset = await look(fieldset)
+        expect(byFieldset.disabled).toBe(true)
+        expect(byFieldset).toEqual(await look(prop))
+        expect(byFieldset.cursor).toBe('not-allowed')
+        expect(byFieldset.labelColor).not.toBe(reference.labelColor)
+      }
+      if (dark) expect((await look('rg-fs-card-a')).cardBackground).not.toBe(reference.cardBackground)
+    }
   })
 
   test('onValueChange: a click on the label text selects, and a disabled option does not', async ({ page }) => {
@@ -94,7 +143,7 @@ test.describe('RadioGroup and Radio', () => {
   })
 
   test('disabled group: every option is disabled', async ({ page }) => {
-    const group = page.locator('fieldset[disabled]')
+    const group = page.locator('#radio-states fieldset[disabled]')
     await expect(group).toHaveCount(1)
     for (const input of await group.locator('input').all()) await expect(input).toBeDisabled()
     await expect(group.getByLabel('Option B')).toBeChecked()

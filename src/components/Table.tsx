@@ -1,4 +1,5 @@
-import React, { useRef, useEffect } from 'react'
+import React, { useRef, useEffect, useState } from 'react'
+import '../styles/utilities.css'
 import './Table.css'
 import { Icon } from './Icon'
 import { Skeleton } from './Skeleton'
@@ -63,7 +64,8 @@ export interface TableProps<T extends Record<string, any>> extends Omit<React.Ta
   onSortChange?: (sort: TableSort | null) => void
   /** @deprecated Use `onSortChange`. Still called with `(key, direction)`, `direction` `null` when the sort clears. */
   onSort?: (key: string, direction: 'asc' | 'desc' | null) => void
-  /** Draw `loadingRows` skeleton rows in place of the rows and set `aria-busy`. `emptyState` is not shown while loading. */
+  /** Draw `loadingRows` skeleton rows in place of the rows and set `aria-busy`. `emptyState` is not shown while loading.
+   *  A screen reader hears "Loading" from a visually hidden status after the table; nothing more is drawn. */
   loading?: boolean
   /** Skeleton rows drawn while `loading`. Default 5. */
   loadingRows?: number
@@ -121,6 +123,14 @@ const TableInner = React.forwardRef(
     const allSelected = renderedKeys.length > 0 && renderedSelected === renderedKeys.length
     const someSelected = renderedSelected > 0 && renderedSelected < renderedKeys.length
 
+    // The status after the table says "Loading" a render after it appears: a live region announces
+    // text that changes in it, not always text that arrives with it. It sits outside the table
+    // because `aria-busy` holds back announcements from inside the busy element.
+    const [announceLoading, setAnnounceLoading] = useState(false)
+    useEffect(() => {
+      setAnnounceLoading(loading)
+    }, [loading])
+
     useEffect(() => {
       if (selectAllRef.current) {
         selectAllRef.current.indeterminate = someSelected
@@ -165,6 +175,7 @@ const TableInner = React.forwardRef(
     const columnCount = columns.length + (selectable ? 1 : 0)
 
     return (
+      <>
       <table ref={ref} className={classNames} aria-busy={loading ? true : ariaBusy} {...props}>
         <thead className="table__head">
           <tr className="table__row">
@@ -312,6 +323,12 @@ const TableInner = React.forwardRef(
           </tfoot>
         )}
       </table>
+      {loading && (
+        <span role="status" className="heimdall-visually-hidden">
+          {announceLoading ? 'Loading' : ''}
+        </span>
+      )}
+      </>
     )
   }
 )
