@@ -32,13 +32,13 @@ jobs:
     # Playwright's official image: its browsers and system libraries are the ones @playwright/test
     # drives, so nothing is installed or downloaded at test time (#769). The tag must be the exact
     # installed version (scripts/check-playwright-image.mjs; "Bumping Playwright" in RELEASE.md).
-    # HOME: Actions points it at /github/home, and Firefox needs a HOME it can write (root's);
-    # --ipc=host: Chromium's shared memory outgrows a container's default 64 MB.
+    # --ipc=host: Chromium's shared memory outgrows a container's default 64 MB. The job's HOME=/root
+    # (below) is for Firefox: Actions points HOME at /github/home, which root's Firefox refuses.
     container:
       image: mcr.microsoft.com/playwright:v1.63.0-noble
       options: --ipc=host
-      env:
-        HOME: /root
+    env:
+      HOME: /root
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
 
