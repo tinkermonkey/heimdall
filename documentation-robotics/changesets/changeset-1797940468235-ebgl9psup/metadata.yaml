@@ -1,0 +1,15 @@
+id: changeset-1797940468235-ebgl9psup
+name: shell-bar-height-variables-752
+description: |-
+  ShellLayout: bar heights overridable through documented CSS variables (#752). Austin's ruling (2026-12-22): an app sets each bar's own height again, through `--shell-titlebar-height`, `--shell-topbar-height`, `--shell-mobile-header-height` and `--shell-statusbar-height` (defaults 48px, 48px, 56px, 27px), without the safe-area inset.
+
+  **In scope:** `ux.librarycomponent.shell-layout` (description: the four variables, the computed `-h` variables and `--shell-sticky-top` built from them, where an app sets them, the bar rules keep their specificity); test sketches for the computed variable text (Vitest) and for the rendered bars, sidebar column, `--shell-sticky-top` and root scroll-padding with and without emulated insets (Playwright).
+
+  **Done when:** with the variables unset the layout is as before; set on `:root`, the bar, the sidebar column, `--shell-sticky-top` and the root's scroll-padding follow the variable, with and without insets; an absent bar is still 0px.
+created: 2026-12-22T11:54:28.266Z
+modified: 2026-12-22T12:02:55.551Z
+status: committed
+baseSnapshot: v2:sha256:9871f45541b172ab2e584db8f552828ffb1e7387a66ce0e7f8cabe1b60d45083
+origin:
+  kind: plan
+purpose: plan
