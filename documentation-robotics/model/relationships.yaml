@@ -5652,6 +5652,18 @@
   layer: testing
   targetLayer: application
   category: structural
+- source: testing.testcasesketch.branch-map-centered-layout-a-click-in-the-gap-between-a-heads-mark-and-its-label-selects-its-line
+  target: application.applicationfunction.centered-branch-map-view
+  predicate: tests
+  layer: testing
+  targetLayer: application
+  category: structural
+- source: testing.testcasesketch.branch-map-centered-layout-a-pointer-in-the-gap-between-a-heads-mark-and-its-label-hovers-the-head
+  target: application.applicationfunction.centered-branch-map-view
+  predicate: tests
+  layer: testing
+  targetLayer: application
+  category: structural
 - source: testing.testcasesketch.branch-map-click-and-keyboard-select-stations-and-lines-escape-clears
   target: motivation.requirement.graph-nodes-and-edges-have-accessible-names
   predicate: satisfies
@@ -8609,6 +8621,12 @@
   predicate: tests
   layer: testing
   targetLayer: ux
+  category: structural
+- source: testing.testcasesketch.graph-canvas-on-toggle-collapse-graph-collapse-control-stays-while-the-pointer-moves-from-its-node-9e7e705a
+  target: application.applicationfunction.collapse-toggling
+  predicate: tests
+  layer: testing
+  targetLayer: application
   category: structural
 - source: testing.testcasesketch.graph-canvas-popover-field-keys-768-a-composing-arrow-down-in-a-popover-field-is-not-prevented-and-dd2fa678
   target: motivation.requirement.escape-and-enter-during-an-ime-composition-belong-to-the-composition
@@ -21285,6 +21303,16 @@
   targetLayer: application
   category: structural
 - source: testing.testcoveragetarget.centered-branch-map-view-tests
+  target: testing.testcasesketch.branch-map-centered-layout-a-click-in-the-gap-between-a-heads-mark-and-its-label-selects-its-line
+  predicate: composes
+  layer: testing
+  category: structural
+- source: testing.testcoveragetarget.centered-branch-map-view-tests
+  target: testing.testcasesketch.branch-map-centered-layout-a-pointer-in-the-gap-between-a-heads-mark-and-its-label-hovers-the-head
+  predicate: composes
+  layer: testing
+  category: structural
+- source: testing.testcoveragetarget.centered-branch-map-view-tests
   target: application.applicationfunction.branch-map-viewport
   predicate: covers
   layer: testing
@@ -22256,6 +22284,11 @@
   category: structural
 - source: testing.testcoveragetarget.collapse-toggling
   target: testing.testcasesketch.graph-canvas-on-toggle-collapse-graph-collapse-control-reports-the-node-id-and-the-caller-collapses-93d1251e
+  predicate: composes
+  layer: testing
+  category: structural
+- source: testing.testcoveragetarget.collapse-toggling
+  target: testing.testcasesketch.graph-canvas-on-toggle-collapse-graph-collapse-control-stays-while-the-pointer-moves-from-its-node-9e7e705a
   predicate: composes
   layer: testing
   category: structural

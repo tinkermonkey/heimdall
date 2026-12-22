@@ -1,0 +1,43 @@
+{
+  "version": 1,
+  "changesetId": "changeset-1797966111119-7suwokwo9",
+  "changesetName": "extract-38859d7..8fc2f83",
+  "gitHead": "32bb7ac2eb15d0435264c098cd8f867ddf17fad8",
+  "since": "origin/main",
+  "base": "38859d77de5dd33aed281c1fb24238940d28d6a4",
+  "layers": null,
+  "writtenAt": "2026-12-22T19:14:54.253Z",
+  "staged": [
+    {
+      "id": "testing.testcasesketch.branch-map-centered-layout-a-click-in-the-gap-between-a-heads-mark-and-its-label-selects-its-line",
+      "file": "tests/branch-map-centered.spec.ts",
+      "symbol": "BranchMap, centered layout > a click in the gap between a head’s mark and its label selects its line",
+      "name": "BranchMap, centered layout > a click in the gap between a head’s mark and its label selects its line",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.branch-map-centered-layout-a-pointer-in-the-gap-between-a-heads-mark-and-its-label-hovers-the-head",
+      "file": "tests/branch-map-centered.spec.ts",
+      "symbol": "BranchMap, centered layout > a pointer in the gap between a head’s mark and its label hovers the head",
+      "name": "BranchMap, centered layout > a pointer in the gap between a head’s mark and its label hovers the head",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.graph-canvas-on-toggle-collapse-graph-collapse-control-stays-while-the-pointer-moves-from-its-node-9e7e705a",
+      "file": "tests/graph-callbacks.spec.ts",
+      "symbol": "GraphCanvas onToggleCollapse > GraphCollapseControl stays while the pointer moves from its node onto it",
+      "name": "GraphCanvas onToggleCollapse > GraphCollapseControl stays while the pointer moves from its node onto it",
+      "origin": {
+        "by": "agent"
+      }
+    }
+  ],
+  "updated": [],
+  "candidateDeletes": [],
+  "suggestedLinks": [],
+  "suggestedDeletes": []
+}

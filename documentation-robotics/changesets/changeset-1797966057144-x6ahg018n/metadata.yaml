@@ -1,0 +1,19 @@
+id: changeset-1797966057144-x6ahg018n
+name: branch-map-head-hit-area-772
+description: |-
+  A workstream head in `BranchMap`'s centered layout takes the click and the hover over its whole box, not only its mark and label glyphs (#772). Approved behaviour change (2026-12-22): a click or hover in the gap between a head's mark and its label now selects/highlights the head's line instead of falling through to the canvas. `layout="columns"` has no heads and no such gap (checked, no change).
+
+  **In scope:**
+  - `application.applicationfunction.centered-branch-map-view`: its description says the head's whole box (mark, label box, gap) is hit area, drawn as a transparent rect beside the head.
+  - `testing.testcoveragetarget.centered-branch-map-view-tests`: covers a click and a hover in the head's gap.
+  - New test sketches: two in `tests/branch-map-centered.spec.ts` (click and hover in the gap), one in `tests/graph-callbacks.spec.ts` (control stays while the pointer moves onto it; expected to fail, tracked in #773).
+  - Review note: the `GraphCollapseControl` pointer click in `tests/graph-callbacks.spec.ts` is now a dispatched click, since the pointer move races the control's unmount (#773).
+
+  **Done when:** the model says what the code does and the three tests are in the testing layer.
+created: 2026-12-22T19:00:57.163Z
+modified: 2026-12-22T19:15:08.019Z
+status: committed
+baseSnapshot: v2:sha256:995f272c6d0126a90bb6f06028d42b063aeee6fb3c609d9b3d41d3e3d3b9f277
+origin:
+  kind: plan
+purpose: plan

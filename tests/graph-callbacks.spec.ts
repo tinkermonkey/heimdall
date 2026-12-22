@@ -80,18 +80,34 @@ test.describe('GraphCanvas onToggleCollapse', () => {
     await expect(control).toBeVisible()
     await expect(control).toHaveAccessibleName('Collapse Parent')
 
-    await control.click()
+    // dispatchEvent, not click(): a pointer move onto the control makes the canvas drop the hover that mounts it
+    // (#773), so a pointer click races that unmount and hung once in CI (#772). The move is the test below.
+    await control.dispatchEvent('click')
     expect(await calls(page)).toEqual([{ type: 'toggle', nodeId: 'parent' }])
     await expect(page.locator('[data-testid="graph-node-child_a"]')).not.toBeAttached()
 
     await page.locator('[data-testid="graph-node-parent"]').hover()
     await expect(control).toHaveAccessibleName('Expand Parent')
-    await control.click()
+    await control.dispatchEvent('click')
     expect(await calls(page)).toEqual([
       { type: 'toggle', nodeId: 'parent' },
       { type: 'toggle', nodeId: 'parent' },
     ])
     await expect(page.locator('[data-testid="graph-node-child_a"]')).toBeVisible()
+  })
+
+  // The defect behind the flake (#773): the control is drawn only while its node is hovered, and the pointer leaving
+  // the node for the control un-hovers it. Expected to fail until that is fixed; then remove test.fail.
+  test('GraphCollapseControl stays while the pointer moves from its node onto it', async ({ page }) => {
+    test.fail(true, 'tinkermonkey/heimdall#773')
+    await open(page)
+    await page.locator('[data-testid="graph-node-parent"]').hover()
+    const control = page.locator('[data-testid="graph-collapse-control-parent"]')
+    await expect(control).toBeVisible() // the precondition: only what follows is the expected failure
+    const box = (await control.boundingBox())!
+    await page.mouse.move(box.x + box.width / 2, box.y + box.height / 2, { steps: 12 })
+    await page.waitForTimeout(300)
+    await expect(control).toBeVisible()
   })
 
   test('GraphCollapseControl is operable from the keyboard', async ({ page }) => {

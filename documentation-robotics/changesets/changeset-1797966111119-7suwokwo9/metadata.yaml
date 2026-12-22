@@ -1,0 +1,14 @@
+id: changeset-1797966111119-7suwokwo9
+name: extract-38859d7..8fc2f83
+description: "As-built record of #772 (BranchMapCentered head hit area; collapse-control test race), to verify the branch-map-head-hit-area-772 plan."
+created: 2026-12-22T19:01:51.141Z
+modified: 2026-12-22T19:15:08.078Z
+status: recorded
+baseSnapshot: v2:sha256:995f272c6d0126a90bb6f06028d42b063aeee6fb3c609d9b3d41d3e3d3b9f277
+origin:
+  kind: extract
+purpose: verification
+verifies: changeset-1797966057144-x6ahg018n
+scope:
+  since: origin/main
+  codeCommit: 8fc2f83498873967c0b37575df3fa796fd9df5bc
