@@ -327,6 +327,9 @@ test.describe('ShellLayout safe area', () => {
       const s = getComputedStyle(el)
       return { top: s.paddingTop, bottom: s.paddingBottom }
     })
+  // The background colour of the element painted at a point (for the safe-area strips, which are padding).
+  const paintedAt = (page: Page, x: number, y: number) =>
+    page.evaluate(([px, py]) => getComputedStyle(document.elementFromPoint(px, py)!).backgroundColor, [x, y])
   const pad = (page: Page, selector: string) =>
     page.locator(selector).first().evaluate((el) => {
       const s = getComputedStyle(el)
@@ -422,6 +425,8 @@ test.describe('ShellLayout safe area', () => {
     ])
     expect(sidebar.bottom).toBe(innerHeight - 34 - 1) // the drawer's 1px border below the band
     expect(surfaces.body).toBe(surfaces.sidebar)
+    // What is painted in the home-indicator strip is the Sidebar's colour (--shell-bg-2), not the shell's darker one.
+    expect(await paintedAt(page, 100, innerHeight - 10)).toBe(surfaces.sidebar)
   })
 
   test('an embedded shell is not at the screen\'s edges and takes no inset', async ({ page }) => {
@@ -517,6 +522,10 @@ test.describe('ShellLayout safe area', () => {
     await page.addStyleTag({ content: '.drawer { animation: none !important }' })
     expect((await rect(page, '.shell-layout__drawer .sidebar')).left).toBe(47 + 1) // and the drawer's 1px border
     expect(await pad(page, '.shell-layout__drawer .drawer__body')).toMatchObject({ left: '47px' })
+    // The strip under the side notch is the Sidebar's colour (--shell-bg-2) too, not the shell's darker one.
+    const sidebarBg = await page.locator('.shell-layout__drawer .sidebar').evaluate((el) => getComputedStyle(el).backgroundColor)
+    expect(await paintedAt(page, 20, narrow.height - 100)).toBe(sidebarBg)
+    await expect(page).toHaveScreenshot('shell-scroll-drawer-landscape-inset.png')
     expect(await pad(page, '.shell-layout__canvas')).toMatchObject({ left: '67px', right: '67px' })
     // A fill page is edge to edge, and still clears the notch.
     await open(page, 'variant=fill', LANDSCAPE)
