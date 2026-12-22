@@ -1,0 +1,20 @@
+id: changeset-1797903759588-rqplbhc5y
+name: pagination-table-footer-664
+description: |-
+  Pagination: a page-based pager component, and a `footer` slot on Table that holds it (#664).
+
+  **In scope:**
+  - New `ux.librarycomponent.pagination`: `<Pagination page pageSize total onPageChange pageSizes onPageSizeChange compact />`; `page` from 1. A `nav` labelled "Pagination" holding a range label ("51–100 of 208") in a polite live region, "Page 2 of 5", previous and next icon buttons with `aria-label`s disabled at the ends (no first or last), and a small `Select` labelled "Rows" when `pageSizes` and `onPageSizeChange` are given. Renders nothing when `total` is 0. `compact` drops "Page X of Y" and the size picker. Composes Button, Icon and Select.
+  - `ux.librarycomponent.table`: new `footer` slot, drawn as a `<tfoot>` row spanning every column, with Table owning the border between body and footer.
+  - Two test targets: Vitest `pagination.test.tsx` (end states, live label, size picker, compact, total 0, keyboard) and Playwright `pagination.spec.ts` (under a Table and compact, both canvases).
+
+  **Done when:** Context Studio `ListPager` and `SelectableTable` footers and Context Library `DataTable`'s footer can be replaced by Pagination with no app CSS; unit tests and snapshots pass; docs and the data-display agent skill list it.
+
+  **Out of scope:** first/last buttons, offset-based paging, a page-number list.
+created: 2026-12-22T01:42:39.606Z
+modified: 2026-12-22T01:57:02.163Z
+status: committed
+baseSnapshot: v2:sha256:cab86165af47a74dd48a01e018826c58c022abf94ec9a50ff9e61a5bbbeaab07
+origin:
+  kind: plan
+purpose: plan

@@ -6,7 +6,7 @@ import { ColorsShowcase, TypographyShowcase, SpacingShowcase, RadiusShowcase, Ut
 import { IconShowcase, SkeletonShowcase, ButtonShowcase, ChipShowcase, BadgeShowcase, VersionPillShowcase, SegmentedControlShowcase } from './showcases/PrimitivesShowcase'
 import { AvatarShowcase } from './showcases/AvatarShowcase'
 import { TextInputShowcase, TextAreaShowcase, NumberInputShowcase, SelectShowcase, TriStateShowcase, CheckboxShowcase, RadioGroupShowcase, FieldShowcase } from './showcases/InputsShowcase'
-import { StatTileShowcase, StatGridShowcase, TableShowcase, KVGridShowcase, EmptyStateShowcase } from './showcases/DataDisplayShowcase'
+import { StatTileShowcase, StatGridShowcase, TableShowcase, PaginationShowcase, KVGridShowcase, EmptyStateShowcase } from './showcases/DataDisplayShowcase'
 import { NavItemShowcase, SidebarShowcase, TopbarShowcase, TabBarShowcase } from './showcases/NavigationShowcase'
 import { TitlebarShowcase, AppTitleShowcase, StatusbarShowcase, ShellLayoutShowcase } from './showcases/ShellShowcase'
 import { ModalShowcase, ConfirmDialogShowcase, ToastShowcase, ToastProviderShowcase, CommandPaletteShowcase, PopoverShowcase, TooltipShowcase } from './showcases/OverlaysShowcase'
@@ -104,6 +104,7 @@ const SHOWCASE_MAP: Record<string, React.ComponentType> = {
   'stat-tile': StatTileShowcase,
   'stat-grid': StatGridShowcase,
   table: TableShowcase,
+  pagination: PaginationShowcase,
   'kv-grid': KVGridShowcase,
   'empty-state': EmptyStateShowcase,
   'inspector-panel': InspectorPanelShowcase,
@@ -268,6 +269,7 @@ const NAV_SECTIONS: NavSection[] = [
       { id: 'stat-tile', label: 'StatTile', icon: 'dashboard' },
       { id: 'stat-grid', label: 'StatGrid', icon: 'table' },
       { id: 'table', label: 'Table', icon: 'table' },
+      { id: 'pagination', label: 'Pagination', icon: 'chevronRight' },
       { id: 'kv-grid', label: 'KVGrid', icon: 'data' },
       { id: 'empty-state', label: 'EmptyState', icon: 'search' },
       { id: 'inspector-panel', label: 'InspectorPanel', icon: 'info' },

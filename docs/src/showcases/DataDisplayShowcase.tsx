@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { StatTile, StatGrid, Table, Chip, KVGrid, EmptyState, Button, Panel, type Column, type KVGridRow, type TableSort } from '@tinkermonkey/heimdall-ui'
+import { StatTile, StatGrid, Table, Chip, KVGrid, EmptyState, Button, Panel, Pagination, type Column, type KVGridRow, type TableSort } from '@tinkermonkey/heimdall-ui'
 import { PageHeader, ShowcaseSection, DemoGrid, PropsTable, PropRow } from '../components/ShowcaseSection'
 
 export function StatTileShowcase() {
@@ -282,8 +282,72 @@ export function TableShowcase() {
           <PropRow name="loading" type="boolean" def="false" description="Skeleton rows in place of the rows, with aria-busy. emptyState is not shown while loading." />
           <PropRow name="loadingRows" type="number" def="5" description="Skeleton rows drawn while loading." />
           <PropRow name="emptyState" type="ReactNode" description="Content shown when data is empty (and not loading)" />
+          <PropRow name="footer" type="ReactNode" description="Drawn below the rows in a tfoot row that spans every column, e.g. a Pagination. The table draws the border between the rows and the footer." />
           <PropRow name="className" type="string" description="Additional CSS class on the table element" />
           <PropRow name="...attributes" type="TableHTMLAttributes" description="Any other attribute of a table (data-testid, aria-label, id, style) goes on the table element." />
+        </PropsTable>
+      </ShowcaseSection>
+    </div>
+  )
+}
+
+const LIST_TOTAL = 208
+
+export function PaginationShowcase() {
+  const [page, setPage] = useState(2)
+  const [pageSize, setPageSize] = useState(50)
+  const [narrowPage, setNarrowPage] = useState(1)
+
+  const columns: Column<Host>[] = [
+    { key: 'name', label: 'Host' },
+    { key: 'status', label: 'Status' },
+    { key: 'uptime', label: 'Uptime' },
+  ]
+
+  return (
+    <div>
+      <PageHeader name="Pagination" description="Pager for a list shown a page at a time: the range, the page, previous and next, and an optional Rows size picker." />
+      <ShowcaseSection label="Under a Table" description="Table's footer slot draws the pager in a tfoot row and owns the border between them. The range is a polite live region; previous and next are disabled at the ends, and focus moves to the other button when the one in use is disabled. Choosing a size sets the page back to 1.">
+        <Table
+          columns={columns}
+          data={HOSTS}
+          rowKey="id"
+          footer={
+            <Pagination
+              page={page}
+              pageSize={pageSize}
+              total={LIST_TOTAL}
+              onPageChange={setPage}
+              pageSizes={[25, 50, 100]}
+              onPageSizeChange={(size) => {
+                setPageSize(size)
+                setPage(1)
+              }}
+            />
+          }
+        />
+      </ShowcaseSection>
+      <ShowcaseSection label="Compact" description="For a narrow card: drops Page X of Y and the size picker.">
+        <div style={{ width: 280 }}>
+          <Panel>
+            <Pagination compact page={narrowPage} pageSize={20} total={LIST_TOTAL} onPageChange={setNarrowPage} />
+          </Panel>
+        </div>
+      </ShowcaseSection>
+      <ShowcaseSection label="Alone" description="A first page: previous is disabled. With a total of 0 nothing renders.">
+        <Pagination page={1} pageSize={50} total={LIST_TOTAL} onPageChange={() => {}} />
+      </ShowcaseSection>
+      <ShowcaseSection label="Props">
+        <PropsTable>
+          <PropRow name="page" type="number" description="Current page, from 1. A page past the last is shown as the last." />
+          <PropRow name="pageSize" type="number" description="Rows on a page." />
+          <PropRow name="total" type="number" description="Rows in all. With 0 nothing renders." />
+          <PropRow name="onPageChange" type="(page: number) => void" description="Called with the page previous or next asks for. The owner holds page." />
+          <PropRow name="pageSizes" type="number[]" description="Sizes for the Rows picker. Shows only with onPageSizeChange, and not with compact. The current pageSize is offered even if unlisted." />
+          <PropRow name="onPageSizeChange" type="(pageSize: number) => void" description="Called with the size the picker chose. Set page back to 1 here." />
+          <PropRow name="compact" type="boolean" def="false" description="Drops Page X of Y and the Rows picker." />
+          <PropRow name="aria-label" type="string" def="'Pagination'" description="Name of the nav; give each pager its own when a page holds more than one." />
+          <PropRow name="...attributes" type="HTMLAttributes<HTMLElement>" description="Any other attribute of a nav (id, data-testid, className, style) goes on the nav element." />
         </PropsTable>
       </ShowcaseSection>
     </div>

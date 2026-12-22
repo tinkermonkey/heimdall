@@ -1,0 +1,14 @@
+id: changeset-1797905665289-e62avu96v
+name: pagination-model-gaps-664-as-built
+description: "As-built verification record for pagination-model-gaps-664: the Pagination and Table footer test cases as extracted from the code. Never landed."
+created: 2026-12-22T02:14:25.314Z
+modified: 2026-12-22T02:15:55.593Z
+status: recorded
+baseSnapshot: v2:sha256:c3737a60061545e57643f6a54d6293f6b3d10213e0b95fef6245a6148689aac3
+origin:
+  kind: extract
+purpose: verification
+verifies: changeset-1797905593540-ubdngk27b
+scope:
+  since: origin/main
+  codeCommit: 237b898b43aa30245fd70760bc981c79eb5ea302
