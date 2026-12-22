@@ -1,0 +1,14 @@
+id: changeset-1797902011366-rt1s4oeoy
+name: extract-d732801..f24c8c2
+description: "As built for #724: scripts/install-playwright-browsers.mjs and its callers"
+created: 2026-12-22T01:13:31.385Z
+modified: 2026-12-22T01:14:53.707Z
+status: recorded
+baseSnapshot: v2:sha256:2e9c52e70e0397df966de4ea874abf3ddf460fca4d0655e8a75361d64b41f5ba
+origin:
+  kind: extract
+purpose: verification
+verifies: changeset-1797901243294-1sapel3mh
+scope:
+  since: origin/main
+  codeCommit: f24c8c244656c9842056e5dfff2674b9c7da2ebd

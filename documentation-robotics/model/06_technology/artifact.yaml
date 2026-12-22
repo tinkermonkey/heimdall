@@ -277,7 +277,7 @@ technology.artifact.heimdall-agent-environment-image:
   type: artifact
   layer_id: technology
   name: Heimdall Agent Environment Image
-  description: "Dockerfile.agent: container image for coding agents working on this repo, with the Playwright browsers (Chromium, Firefox and WebKit) and their system libraries, fonts and pinned locale and TZ for consistent screenshots; the chromium, firefox and webkit Playwright projects run in it."
+  description: "Dockerfile.agent: container image for coding agents working on this repo, with the Playwright browsers (Chromium, Firefox and WebKit) and their system libraries, fonts and pinned locale and TZ for consistent screenshots; the chromium, firefox and webkit Playwright projects run in it. The browsers are installed by scripts/install-playwright-browsers.mjs, so the build fails naming a browser that cannot launch."
   attributes:
     artifactType: container-image
   source_reference:
@@ -286,8 +286,8 @@ technology.artifact.heimdall-agent-environment-image:
       - file: Dockerfile.agent
   metadata:
     created_at: 2026-11-24T19:01:20.530Z
-    updated_at: 2026-12-21T22:04:14.086Z
-    version: 2
+    updated_at: 2026-12-22T01:14:53.423Z
+    version: 3
 technology.artifact.heimdall-ui-package:
   id: f4ff6b31-1ce8-420d-9737-0e40bcc8ed60
   path: technology.artifact.heimdall-ui-package
@@ -314,7 +314,7 @@ technology.artifact.layered-graph-fixture-builder:
   type: artifact
   layer_id: technology
   name: Layered Graph Fixture Builder
-  description: "scripts/build-layered-fixtures.mjs: generates src/test-pages/fixtures from Documentation Robotics data, the DR spec meta-model (read from the sibling ../documentation_robotics/spec checkout) and this repo's own documentation-robotics/model. The layered-graph test fixtures therefore depend on the DR model and on a second repository. The checked-in src/test-pages/fixtures/layeredGraphFixtures.ts is a snapshot (spec 0.10.0, business, application and technology layers, 48 nodes) of an old model and describes code that has since been retired (for example routeNavigationEdge). It is left as it is on purpose: regenerating it from today's model (spec 0.21.0, about 228 nodes in those layers) changes every layered-graph unit test's node counts and moves the AdjacencyMatrix, LayeredGraphChrome, HivePlot and LayerStack visual baselines. Regenerate it only in a change that accepts that, with the baselines updated in the same change."
+  description: "scripts/build-layered-fixtures.mjs: generates src/test-pages/fixtures from Documentation Robotics data, the DR spec meta-model (read from a sibling ../documentation_robotics/spec checkout, which the script needs) and this repo's own documentation-robotics/model. The checked-in src/test-pages/fixtures/layeredGraphFixtures.ts is a frozen test graph, not a mirror of the current model: a fixed 48-node graph taken from Heimdall's DR model at spec 0.10.0 (business, application and technology layers) on 2026-11-06, kept as it is on purpose. It describes code that has since been retired (for example routeNavigationEdge), which does not matter: the layered-graph tests need a stable graph, not a current one. Regenerating it would move the layered-graph visual baselines (the AdjacencyMatrix, LayeredGraphChrome, HivePlot and LayerStack specs among them) and every layered-graph unit test's node counts. Regenerate only in a change that accepts that, with the baselines and tests updated in the same change (decided 2026-12-21, #725)."
   attributes:
     artifactType: script
   source_reference:
@@ -323,8 +323,8 @@ technology.artifact.layered-graph-fixture-builder:
       - file: scripts/build-layered-fixtures.mjs
   metadata:
     created_at: 2026-11-24T19:01:20.531Z
-    updated_at: 2026-12-21T22:12:09.739Z
-    version: 2
+    updated_at: 2026-12-22T01:14:23.931Z
+    version: 3
 technology.artifact.legacy-css-forwarder:
   id: 5ab892d5-40a4-47b4-a033-7639975c9c55
   path: technology.artifact.legacy-css-forwarder
@@ -397,6 +397,24 @@ technology.artifact.performance-baseline:
   metadata:
     created_at: 2026-11-24T19:01:20.530Z
     updated_at: 2026-11-24T19:01:20.530Z
+    version: 1
+technology.artifact.playwright-browser-install-script:
+  id: 0b4b9cbd-ddf4-49b6-ae2a-02e881280aa2
+  path: technology.artifact.playwright-browser-install-script
+  spec_node_id: technology.artifact
+  type: artifact
+  layer_id: technology
+  name: Playwright Browser Install Script
+  description: "scripts/install-playwright-browsers.mjs: runs `npx playwright install --with-deps chromium firefox webkit` (900 s timeout); if it fails, warns and runs the install without --with-deps; then launches chromium, firefox and webkit headless (60 s each) from the working directory's @playwright/test and exits 1, with a GitHub Actions error annotation per browser naming it and a headline from its launch error, if any did not start. Called by ci.yml, release.yml, update-snapshots.yml and Dockerfile.agent (#724)."
+  attributes:
+    artifactType: script
+  source_reference:
+    provenance: manual
+    locations:
+      - file: scripts/install-playwright-browsers.mjs
+  metadata:
+    created_at: 2026-12-22T01:00:52.615Z
+    updated_at: 2026-12-22T01:00:52.615Z
     version: 1
 technology.artifact.playwright-test-runner:
   id: 11db3096-9300-4451-906b-bc78b1ee821b
