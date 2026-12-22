@@ -1647,7 +1647,7 @@ application.applicationfunction.overlay-escape-stack:
   type: applicationfunction
   layer_id: application
   name: Overlay Escape Stack
-  description: "useOverlayEscape(): one shared stack of open Modal, ConfirmDialog, Drawer and Lightbox overlays, open dropdown panels (RowMenu, Select, FilterDropdown, EntityPicker, through useDropdownMenu), a drawn Popover panel, an open CommandPalette, MapCanvas's pin popover, a visible Tooltip, and GraphCanvas's maximized view; Escape closes only the topmost, so Escape in a Popover or palette over a Modal or Lightbox closes just that (#472, #541, #665, #676, #744)."
+  description: "useOverlayEscape(): one shared stack of open Modal, ConfirmDialog, Drawer and Lightbox overlays, open dropdown panels (RowMenu, Select, FilterDropdown, EntityPicker, through useDropdownMenu), a drawn Popover panel, an open CommandPalette, MapCanvas's pin popover, a visible Tooltip (an uncontrolled one, or a controlled one that has onOpenChange; a controlled one without it is not on the stack), and GraphCanvas's maximized view; Escape closes only the topmost, so Escape in a Popover or palette over a Modal or Lightbox closes just that (#472, #541, #665, #676, #744, #757). The one document keydown listener skips a key pressed during an IME composition (isComposing), so Escape cancels the composition and not the overlay (#757). GraphCanvas's in-canvas Escape path (handleCanvasKeyDown: close the open popover or clear the lane selection) stops propagation, so the stack never sees that Escape, and it does not check isComposing; an Escape in the canvas with nothing to close reaches the stack and leaves the maximized view."
   source_reference:
     provenance: manual
     locations:
@@ -1655,8 +1655,8 @@ application.applicationfunction.overlay-escape-stack:
         symbol: useOverlayEscape
   metadata:
     created_at: 2026-12-12T02:24:43.166Z
-    updated_at: 2026-12-22T03:03:04.413Z
-    version: 4
+    updated_at: 2026-12-22T13:36:49.410Z
+    version: 5
 application.applicationfunction.overlay-portal:
   id: 55f15c85-346b-42bf-be8b-0bf7b9f27a7e
   path: application.applicationfunction.overlay-portal
@@ -1664,7 +1664,7 @@ application.applicationfunction.overlay-portal:
   type: applicationfunction
   layer_id: application
   name: Overlay Portal
-  description: "useOverlayPortal(): renders Modal, Drawer, Lightbox and CommandPalette in a portal on document.body (or in the fullscreen element, or a [data-overlay-root] ancestor such as GraphCanvas's maximized view), so a dialog opened from a sticky shell slot is not under the chrome (#706). The overlay renders into one container element per overlay, which is moved between hosts when fullscreen starts or ends, so it keeps its state and focus-trap listeners. Nothing touches document during render: the server render and hydration draw an open overlay in place, a layout effect then moves it into the portal before paint, and an overlay that mounts or opens later on the client goes straight to the portal. Open overlays take the layer above the highest one open, from a base z-index (200, or 1000 for the palette); the Popover panel is below them (190). `ready` says the overlay is in place, so the focus trap starts then. The overlay root is registered as owned by its anchor, so containsAcrossPortals counts it as inside the component that rendered it."
+  description: "useOverlayPortal(): renders Modal, Drawer, Lightbox and CommandPalette in a portal on document.body (or in the fullscreen element, or a [data-overlay-root] ancestor such as GraphCanvas's maximized view), so a dialog opened from a sticky shell slot is not under the chrome (#706). resolveOverlayHost(anchor) picks that host and is exported: Tooltip calls it too, so its card is drawn in the same host as the overlays and is visible in a fullscreen element or a maximized GraphCanvas (#665). The overlay renders into one container element per overlay, which is moved between hosts when fullscreen starts or ends, so it keeps its state and focus-trap listeners. Nothing touches document during render: the server render and hydration draw an open overlay in place, a layout effect then moves it into the portal before paint, and an overlay that mounts or opens later on the client goes straight to the portal. Open overlays take the layer above the highest one open, from a base z-index (200, or 1000 for the palette); the Popover panel is below them (190). `ready` says the overlay is in place, so the focus trap starts then. The overlay root is registered as owned by its anchor, so containsAcrossPortals counts it as inside the component that rendered it."
   source_reference:
     provenance: extracted
     locations:
@@ -1672,8 +1672,8 @@ application.applicationfunction.overlay-portal:
         symbol: useOverlayPortal
   metadata:
     created_at: 2026-12-21T19:42:13.059Z
-    updated_at: 2026-12-22T02:31:07.117Z
-    version: 2
+    updated_at: 2026-12-22T13:36:49.410Z
+    version: 3
 application.applicationfunction.page-route-reveal-rule:
   id: 0b1dfdad-453c-4387-97b7-241439e3bf43
   path: application.applicationfunction.page-route-reveal-rule

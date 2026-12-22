@@ -1,0 +1,18 @@
+id: changeset-1797945374087-od0rit3z1
+name: overlay-review-fixes-757
+description: |-
+  Overlays after the post-merge reviews of #748 (#744) and #732 (#665) (#757). Austin's decision (2026-12-22): "fix the IME guard and add onOpenChange to Tooltip".
+
+  **In scope:**
+  - IME guard: Escape and Enter pressed during an IME composition go to the composition, not the overlay. `useOverlayEscape`'s document listener and `CommandPalette`'s Enter skip a key with `isComposing`, as `ConfirmDialog` and `Topbar` already do. New requirement `motivation.requirement.escape-and-enter-during-an-ime-composition-belong-to-the-composition`.
+  - `Tooltip`: new `onOpenChange` (fires on every show and dismissal: Escape, pointer leave, blur) and `defaultOpen`. A controlled tooltip joins the Escape stack only when it is open AND has `onOpenChange`; one with `open` and no callback stays off it, as before. The hoverable card stays pressable while the trigger holds focus: a blur whose `relatedTarget` is inside the card or the wrapper is ignored, and the card's own focusout hides it. Server-rendered `aria-describedby` no longer points at an id that is not in the document.
+  - Model fixes from the post-merge DR check: a coverage target that composes the 37 Tooltip sketches (Tooltip.test.tsx, tooltip-portal.spec.ts) and the new ones; the missing `tests` link from the registerPortalOwner sketch to `dropdown-portal-and-outside-click-containment`; `overlay-portal` and that function satisfy the Tooltip requirement; `overlay-portal` says `resolveOverlayHost` is exported and shared with Tooltip; the Tooltip requirement says the card renders in `resolveOverlayHost`'s host (the fullscreen element or `[data-overlay-root]`, else body); `GraphCanvas` says its in-canvas Escape path (`handleCanvasKeyDown`) stops propagation so the stack never sees it.
+
+  **Done when:** each item has a test, the skill and docs match, a changelog fragment records the guard and the new Tooltip props, and `changeset_verify` against the as-built record is clean.
+created: 2026-12-22T13:16:14.107Z
+modified: 2026-12-22T13:36:51.551Z
+status: committed
+baseSnapshot: v2:sha256:4df82f86b557628e6f61dfec4c0e49c4c576878c51f1b60563448497eeed139f
+origin:
+  kind: plan
+purpose: plan

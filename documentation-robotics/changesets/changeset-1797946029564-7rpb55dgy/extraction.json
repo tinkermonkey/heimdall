@@ -1,0 +1,463 @@
+{
+  "version": 1,
+  "changesetId": "changeset-1797946029564-7rpb55dgy",
+  "changesetName": "extract-757-as-built",
+  "gitHead": "c2f188dfaf532d04e180c779adb1622f3a5c52b7",
+  "since": "origin/main",
+  "base": "a7d5167b289100627b43006cb173a333546bdd39",
+  "layers": null,
+  "writtenAt": "2026-12-22T13:36:22.062Z",
+  "staged": [
+    {
+      "id": "testing.testcasesketch.an-ancestor-that-stops-escape-keeps-a-popover-open-the-stack-listens-on-document-so-stop-e23c015c",
+      "file": "src/components/__tests__/overlayEscapeStack.test.tsx",
+      "symbol": "an ancestor that stops Escape > keeps a Popover open: the stack listens on document, so stopPropagation() on an ancestor runs first and wins",
+      "name": "an ancestor that stops Escape > keeps a Popover open: the stack listens on document, so stopPropagation() on an ancestor runs first and wins",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.ime-composition-757-an-enter-during-a-composition-does-not-run-the-highlighted-command-or-close-the-6fc1aa70",
+      "file": "src/components/__tests__/overlayEscapeStack.test.tsx",
+      "symbol": "IME composition (#757) > an Enter during a composition does not run the highlighted command or close the palette",
+      "name": "IME composition (#757) > an Enter during a composition does not run the highlighted command or close the palette",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.ime-composition-757-an-enter-during-a-composition-is-not-claimed-its-default-action-is-left-to-the-bbda2561",
+      "file": "src/components/__tests__/overlayEscapeStack.test.tsx",
+      "symbol": "IME composition (#757) > an Enter during a composition is not claimed: its default action is left to the IME",
+      "name": "IME composition (#757) > an Enter during a composition is not claimed: its default action is left to the IME",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.ime-composition-757-an-escape-during-a-composition-does-not-close-a-modal-the-next-plain-escape-does",
+      "file": "src/components/__tests__/overlayEscapeStack.test.tsx",
+      "symbol": "IME composition (#757) > an Escape during a composition does not close a Modal; the next plain Escape does",
+      "name": "IME composition (#757) > an Escape during a composition does not close a Modal; the next plain Escape does",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.ime-composition-757-an-escape-during-a-composition-does-not-close-the-command-palette",
+      "file": "src/components/__tests__/overlayEscapeStack.test.tsx",
+      "symbol": "IME composition (#757) > an Escape during a composition does not close the CommandPalette",
+      "name": "IME composition (#757) > an Escape during a composition does not close the CommandPalette",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.ime-composition-757-an-escape-during-a-composition-in-a-popover-field-closes-neither-the-popover-33000edc",
+      "file": "src/components/__tests__/overlayEscapeStack.test.tsx",
+      "symbol": "IME composition (#757) > an Escape during a composition in a Popover field closes neither the Popover nor the Modal",
+      "name": "IME composition (#757) > an Escape during a composition in a Popover field closes neither the Popover nor the Modal",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.strict-mode-keeps-the-order-a-popover-in-a-modal-closes-first-the-modal-on-the-second-escape",
+      "file": "src/components/__tests__/overlayEscapeStack.test.tsx",
+      "symbol": "StrictMode > keeps the order: a Popover in a Modal closes first, the Modal on the second Escape",
+      "name": "StrictMode > keeps the order: a Popover in a Modal closes first, the Modal on the second Escape",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.strict-mode-leaves-no-keydown-listener-behind",
+      "file": "src/components/__tests__/overlayEscapeStack.test.tsx",
+      "symbol": "StrictMode > leaves no keydown listener behind",
+      "name": "StrictMode > leaves no keydown listener behind",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.strict-mode-registers-an-overlay-once-one-escape-closes-it-once",
+      "file": "src/components/__tests__/overlayEscapeStack.test.tsx",
+      "symbol": "StrictMode > registers an overlay once: one Escape closes it once",
+      "name": "StrictMode > registers an overlay once: one Escape closes it once",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.two-overlays-opened-in-one-commit-a-modal-and-a-palette-the-later-one-in-the-tree-is-on-top",
+      "file": "src/components/__tests__/overlayEscapeStack.test.tsx",
+      "symbol": "two overlays opened in one commit > a Modal and a palette: the later one in the tree is on top",
+      "name": "two overlays opened in one commit > a Modal and a palette: the later one in the tree is on top",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.two-overlays-opened-in-one-commit-two-modals-the-later-one-in-the-tree-is-on-top-and-the-first-a35f5b4a",
+      "file": "src/components/__tests__/overlayEscapeStack.test.tsx",
+      "symbol": "two overlays opened in one commit > two Modals: the later one in the tree is on top, and the first Escape closes only it",
+      "name": "two overlays opened in one commit > two Modals: the later one in the tree is on top, and the first Escape closes only it",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.unmounting-an-overlay-hands-escape-back-an-open-palette-that-unmounts-the-next-escape-closes-the-f0b2af18",
+      "file": "src/components/__tests__/overlayEscapeStack.test.tsx",
+      "symbol": "unmounting an overlay hands Escape back > an open palette that unmounts: the next Escape closes the Modal and not the palette",
+      "name": "unmounting an overlay hands Escape back > an open palette that unmounts: the next Escape closes the Modal and not the palette",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.unmounting-an-overlay-hands-escape-back-an-open-popover-that-unmounts-the-next-escape-closes-the-c618e96b",
+      "file": "src/components/__tests__/overlayEscapeStack.test.tsx",
+      "symbol": "unmounting an overlay hands Escape back > an open Popover that unmounts: the next Escape closes the Modal and not the Popover",
+      "name": "unmounting an overlay hands Escape back > an open Popover that unmounts: the next Escape closes the Modal and not the Popover",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.unmounting-an-overlay-hands-escape-back-leaves-no-keydown-listener-on-the-document-once-every-e4a57d01",
+      "file": "src/components/__tests__/overlayEscapeStack.test.tsx",
+      "symbol": "unmounting an overlay hands Escape back > leaves no keydown listener on the document once every overlay is gone",
+      "name": "unmounting an overlay hands Escape back > leaves no keydown listener on the document once every overlay is gone",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.unmounting-an-overlay-hands-escape-back-map-canvass-pin-popover-closed-by-the-app-the-next-escape-fb87c44e",
+      "file": "src/components/__tests__/overlayEscapeStack.test.tsx",
+      "symbol": "unmounting an overlay hands Escape back > MapCanvas's pin popover > closed by the app: the next Escape closes the Modal",
+      "name": "unmounting an overlay hands Escape back > MapCanvas's pin popover > closed by the app: the next Escape closes the Modal",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.unmounting-an-overlay-hands-escape-back-map-canvass-pin-popover-unmounted-with-its-map-the-next-6ae0e704",
+      "file": "src/components/__tests__/overlayEscapeStack.test.tsx",
+      "symbol": "unmounting an overlay hands Escape back > MapCanvas's pin popover > unmounted with its map: the next Escape closes the Modal",
+      "name": "unmounting an overlay hands Escape back > MapCanvas's pin popover > unmounted with its map: the next Escape closes the Modal",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.tooltip-card-press-while-the-trigger-holds-focus-757-hides-on-a-blur-once-the-press-is-over",
+      "file": "src/components/__tests__/Tooltip.test.tsx",
+      "symbol": "Tooltip card press while the trigger holds focus (#757) > hides on a blur once the press is over",
+      "name": "Tooltip card press while the trigger holds focus (#757) > hides on a blur once the press is over",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.tooltip-card-press-while-the-trigger-holds-focus-757-hides-when-focus-leaves-the-card-for-somewhere-5e1890ad",
+      "file": "src/components/__tests__/Tooltip.test.tsx",
+      "symbol": "Tooltip card press while the trigger holds focus (#757) > hides when focus leaves the card for somewhere else",
+      "name": "Tooltip card press while the trigger holds focus (#757) > hides when focus leaves the card for somewhere else",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.tooltip-card-press-while-the-trigger-holds-focus-757-passes-a-pointerdown-on-the-card-to-the-app-8c97d757",
+      "file": "src/components/__tests__/Tooltip.test.tsx",
+      "symbol": "Tooltip card press while the trigger holds focus (#757) > passes a pointerdown on the card to the app handler",
+      "name": "Tooltip card press while the trigger holds focus (#757) > passes a pointerdown on the card to the app handler",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.tooltip-card-press-while-the-trigger-holds-focus-757-stays-open-when-a-press-on-the-card-text-takes-b6c7be58",
+      "file": "src/components/__tests__/Tooltip.test.tsx",
+      "symbol": "Tooltip card press while the trigger holds focus (#757) > stays open when a press on the card text takes focus off the trigger",
+      "name": "Tooltip card press while the trigger holds focus (#757) > stays open when a press on the card text takes focus off the trigger",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.tooltip-card-press-while-the-trigger-holds-focus-757-stays-open-when-focus-moves-from-the-card-back-bf147ccd",
+      "file": "src/components/__tests__/Tooltip.test.tsx",
+      "symbol": "Tooltip card press while the trigger holds focus (#757) > stays open when focus moves from the card back to the trigger",
+      "name": "Tooltip card press while the trigger holds focus (#757) > stays open when focus moves from the card back to the trigger",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.tooltip-card-press-while-the-trigger-holds-focus-757-stays-open-when-focus-moves-from-the-trigger-485d8b20",
+      "file": "src/components/__tests__/Tooltip.test.tsx",
+      "symbol": "Tooltip card press while the trigger holds focus (#757) > stays open when focus moves from the trigger to a link in the card",
+      "name": "Tooltip card press while the trigger holds focus (#757) > stays open when focus moves from the trigger to a link in the card",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.tooltip-card-press-while-the-trigger-holds-focus-757-stays-open-when-focus-moves-to-another-element-ade44130",
+      "file": "src/components/__tests__/Tooltip.test.tsx",
+      "symbol": "Tooltip card press while the trigger holds focus (#757) > stays open when focus moves to another element inside the wrapper",
+      "name": "Tooltip card press while the trigger holds focus (#757) > stays open when focus moves to another element inside the wrapper",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.tooltip-card-press-while-the-trigger-holds-focus-757-still-hides-at-once-when-focus-goes-to-an-87d462fb",
+      "file": "src/components/__tests__/Tooltip.test.tsx",
+      "symbol": "Tooltip card press while the trigger holds focus (#757) > still hides at once when focus goes to an element outside the card and the wrapper",
+      "name": "Tooltip card press while the trigger holds focus (#757) > still hides at once when focus goes to an element outside the card and the wrapper",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.tooltip-host-and-containment-names-the-card-once-it-is-drawn-on-the-client",
+      "file": "src/components/__tests__/Tooltip.test.tsx",
+      "symbol": "Tooltip host and containment > names the card once it is drawn on the client",
+      "name": "Tooltip host and containment > names the card once it is drawn on the client",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.tooltip-host-and-containment-points-aria-describedby-at-the-card-only-where-the-card-is-in-the-7ef9d56d",
+      "file": "src/components/__tests__/Tooltip.test.tsx",
+      "symbol": "Tooltip host and containment > points aria-describedby at the card only where the card is in the document",
+      "name": "Tooltip host and containment > points aria-describedby at the card only where the card is in the document",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.tooltip-on-open-change-and-default-open-757-controlled-with-no-on-open-change-unchanged-ignores-ac7fdaf1",
+      "file": "src/components/__tests__/Tooltip.test.tsx",
+      "symbol": "Tooltip onOpenChange and defaultOpen (#757) > controlled with no onOpenChange (unchanged) > ignores hover, focus and blur",
+      "name": "Tooltip onOpenChange and defaultOpen (#757) > controlled with no onOpenChange (unchanged) > ignores hover, focus and blur",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.tooltip-on-open-change-and-default-open-757-controlled-with-no-on-open-change-unchanged-is-not-on-5e1b5936",
+      "file": "src/components/__tests__/Tooltip.test.tsx",
+      "symbol": "Tooltip onOpenChange and defaultOpen (#757) > controlled with no onOpenChange (unchanged) > is not on the Escape stack: Escape reaches the Modal and the card stays",
+      "name": "Tooltip onOpenChange and defaultOpen (#757) > controlled with no onOpenChange (unchanged) > is not on the Escape stack: Escape reaches the Modal and the card stays",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.tooltip-on-open-change-and-default-open-757-controlled-with-on-open-change-asks-to-close-on-pointer-f5743ca2",
+      "file": "src/components/__tests__/Tooltip.test.tsx",
+      "symbol": "Tooltip onOpenChange and defaultOpen (#757) > controlled with onOpenChange > asks to close on pointer leave and on blur, and to open on hover",
+      "name": "Tooltip onOpenChange and defaultOpen (#757) > controlled with onOpenChange > asks to close on pointer leave and on blur, and to open on hover",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.tooltip-on-open-change-and-default-open-757-controlled-with-on-open-change-does-not-ask-to-open-f1bdbfc1",
+      "file": "src/components/__tests__/Tooltip.test.tsx",
+      "symbol": "Tooltip onOpenChange and defaultOpen (#757) > controlled with onOpenChange > does not ask to open while it is already open",
+      "name": "Tooltip onOpenChange and defaultOpen (#757) > controlled with onOpenChange > does not ask to open while it is already open",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.tooltip-on-open-change-and-default-open-757-controlled-with-on-open-change-is-off-the-stack-while-96b0b0c4",
+      "file": "src/components/__tests__/Tooltip.test.tsx",
+      "symbol": "Tooltip onOpenChange and defaultOpen (#757) > controlled with onOpenChange > is off the stack while closed: Escape goes to the Modal",
+      "name": "Tooltip onOpenChange and defaultOpen (#757) > controlled with onOpenChange > is off the stack while closed: Escape goes to the Modal",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.tooltip-on-open-change-and-default-open-757-controlled-with-on-open-change-is-on-the-escape-stack-d4e17689",
+      "file": "src/components/__tests__/Tooltip.test.tsx",
+      "symbol": "Tooltip onOpenChange and defaultOpen (#757) > controlled with onOpenChange > is on the Escape stack while open: Escape asks to close it and does not reach the Modal under it",
+      "name": "Tooltip onOpenChange and defaultOpen (#757) > controlled with onOpenChange > is on the Escape stack while open: Escape asks to close it and does not reach the Modal under it",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.tooltip-on-open-change-and-default-open-757-controlled-with-on-open-change-the-app-that-follows-the-0863c28a",
+      "file": "src/components/__tests__/Tooltip.test.tsx",
+      "symbol": "Tooltip onOpenChange and defaultOpen (#757) > controlled with onOpenChange > the app that follows the request closes it, and the next Escape closes the Modal",
+      "name": "Tooltip onOpenChange and defaultOpen (#757) > controlled with onOpenChange > the app that follows the request closes it, and the next Escape closes the Modal",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.tooltip-on-open-change-and-default-open-757-default-open-is-ignored-when-open-is-set",
+      "file": "src/components/__tests__/Tooltip.test.tsx",
+      "symbol": "Tooltip onOpenChange and defaultOpen (#757) > defaultOpen > is ignored when `open` is set",
+      "name": "Tooltip onOpenChange and defaultOpen (#757) > defaultOpen > is ignored when `open` is set",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.tooltip-on-open-change-and-default-open-757-default-open-starts-hidden-by-default",
+      "file": "src/components/__tests__/Tooltip.test.tsx",
+      "symbol": "Tooltip onOpenChange and defaultOpen (#757) > defaultOpen > starts hidden by default",
+      "name": "Tooltip onOpenChange and defaultOpen (#757) > defaultOpen > starts hidden by default",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.tooltip-on-open-change-and-default-open-757-default-open-starts-shown-and-escape-hides-it-and-2301fd32",
+      "file": "src/components/__tests__/Tooltip.test.tsx",
+      "symbol": "Tooltip onOpenChange and defaultOpen (#757) > defaultOpen > starts shown, and Escape hides it and reports it",
+      "name": "Tooltip onOpenChange and defaultOpen (#757) > defaultOpen > starts shown, and Escape hides it and reports it",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.tooltip-on-open-change-and-default-open-757-default-open-then-follows-hover-and-focus-as-an-8d8e3809",
+      "file": "src/components/__tests__/Tooltip.test.tsx",
+      "symbol": "Tooltip onOpenChange and defaultOpen (#757) > defaultOpen > then follows hover and focus as an uncontrolled tooltip does",
+      "name": "Tooltip onOpenChange and defaultOpen (#757) > defaultOpen > then follows hover and focus as an uncontrolled tooltip does",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.tooltip-on-open-change-and-default-open-757-does-not-fire-for-a-state-it-is-already-in-hovering-a-3137dcc0",
+      "file": "src/components/__tests__/Tooltip.test.tsx",
+      "symbol": "Tooltip onOpenChange and defaultOpen (#757) > does not fire for a state it is already in: hovering a tooltip that is shown",
+      "name": "Tooltip onOpenChange and defaultOpen (#757) > does not fire for a state it is already in: hovering a tooltip that is shown",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.tooltip-on-open-change-and-default-open-757-fires-false-on-escape-once-and-not-again-when-the-40067873",
+      "file": "src/components/__tests__/Tooltip.test.tsx",
+      "symbol": "Tooltip onOpenChange and defaultOpen (#757) > fires false on Escape, once, and not again when the pointer then leaves",
+      "name": "Tooltip onOpenChange and defaultOpen (#757) > fires false on Escape, once, and not again when the pointer then leaves",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.tooltip-on-open-change-and-default-open-757-fires-false-when-disabled-turns-on-while-it-is-shown",
+      "file": "src/components/__tests__/Tooltip.test.tsx",
+      "symbol": "Tooltip onOpenChange and defaultOpen (#757) > fires false when disabled turns on while it is shown",
+      "name": "Tooltip onOpenChange and defaultOpen (#757) > fires false when disabled turns on while it is shown",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.tooltip-on-open-change-and-default-open-757-fires-true-on-focus-and-false-on-blur",
+      "file": "src/components/__tests__/Tooltip.test.tsx",
+      "symbol": "Tooltip onOpenChange and defaultOpen (#757) > fires true on focus and false on blur",
+      "name": "Tooltip onOpenChange and defaultOpen (#757) > fires true on focus and false on blur",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.tooltip-on-open-change-and-default-open-757-fires-true-on-the-delayed-hover-show-and-false-on-203e6159",
+      "file": "src/components/__tests__/Tooltip.test.tsx",
+      "symbol": "Tooltip onOpenChange and defaultOpen (#757) > fires true on the delayed hover show and false on pointer leave, once each",
+      "name": "Tooltip onOpenChange and defaultOpen (#757) > fires true on the delayed hover show and false on pointer leave, once each",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.tooltip-on-open-change-and-default-open-757-uses-the-latest-callback",
+      "file": "src/components/__tests__/Tooltip.test.tsx",
+      "symbol": "Tooltip onOpenChange and defaultOpen (#757) > uses the latest callback",
+      "name": "Tooltip onOpenChange and defaultOpen (#757) > uses the latest callback",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.overlay-escape-stack-leaves-an-escape-pressed-during-an-ime-composition-to-the-composition",
+      "file": "src/hooks/__tests__/useOverlayEscape.test.ts",
+      "symbol": "overlay escape stack > leaves an Escape pressed during an IME composition to the composition",
+      "name": "overlay escape stack > leaves an Escape pressed during an IME composition to the composition",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.integration-tooltip-portal-the-card-can-be-pressed-and-its-text-selected-while-the-trigger-holds-e17afcfe",
+      "file": "tests/tooltip-portal.spec.ts",
+      "symbol": "integration: Tooltip portal > the card can be pressed and its text selected while the trigger holds focus",
+      "name": "integration: Tooltip portal > the card can be pressed and its text selected while the trigger holds focus",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.tooltip-card-press-while-the-trigger-holds-focus-757-does-not-keep-ignoring-blurs-after-a-press-b8db5dc4",
+      "file": "src/components/__tests__/Tooltip.test.tsx",
+      "symbol": "Tooltip card press while the trigger holds focus (#757) > does not keep ignoring blurs after a press that never got its pointerup (a context menu took it)",
+      "name": "Tooltip card press while the trigger holds focus (#757) > does not keep ignoring blurs after a press that never got its pointerup (a context menu took it)",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.tooltip-card-press-while-the-trigger-holds-focus-757-does-not-keep-ignoring-blurs-once-the-card-has-b175bcf2",
+      "file": "src/components/__tests__/Tooltip.test.tsx",
+      "symbol": "Tooltip card press while the trigger holds focus (#757) > does not keep ignoring blurs once the card has gone",
+      "name": "Tooltip card press while the trigger holds focus (#757) > does not keep ignoring blurs once the card has gone",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.tooltip-on-open-change-and-default-open-757-a-controlled-tooltip-asks-to-close-when-disabled-turns-46735bb5",
+      "file": "src/components/__tests__/Tooltip.test.tsx",
+      "symbol": "Tooltip onOpenChange and defaultOpen (#757) > a controlled tooltip asks to close when disabled turns on while it is shown",
+      "name": "Tooltip onOpenChange and defaultOpen (#757) > a controlled tooltip asks to close when disabled turns on while it is shown",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.strict-mode-registers-an-overlay-once-one-escape-closes-it-once-from-a-single-document-listener",
+      "file": "src/components/__tests__/overlayEscapeStack.test.tsx",
+      "symbol": "StrictMode > registers an overlay once: one Escape closes it once, from a single document listener",
+      "name": "StrictMode > registers an overlay once: one Escape closes it once, from a single document listener",
+      "origin": {
+        "by": "agent"
+      }
+    }
+  ],
+  "updated": [],
+  "candidateDeletes": [
+    "testing.testcasesketch.strict-mode-registers-an-overlay-once-one-escape-closes-it-once"
+  ],
+  "suggestedLinks": [
+    "testing.testcasesketch.overlay-escape-stack-leaves-an-escape-pressed-during-an-ime-composition-to-the-composition::tests::application.applicationfunction.overlay-escape-stack"
+  ],
+  "suggestedDeletes": [
+    "testing.testcasesketch.strict-mode-registers-an-overlay-once-one-escape-closes-it-once"
+  ]
+}
