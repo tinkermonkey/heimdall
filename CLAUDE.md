@@ -182,7 +182,7 @@ Icon spec: Lucide-style outline, 24×24 viewBox, `strokeWidth={1.75}`, `currentC
 - **Hover:** background lifts one neutral step, never a color tint
 - **Status pulse (live indicator):** `1.6s ease-out infinite` scale 0.6→1.4 + opacity 0.5→0 on an absolutely-positioned glow circle behind a solid colored dot
 - **Animations:** 80–180ms ease for hovers and modals. No bouncy easing, no transforms on press, no ripples.
-- **Prop names for state:** boolean state is `x` / `onXChange` / `defaultX`, and open state is `open` / `onOpenChange` / `defaultOpen`, never `isOpen`. `Modal`, `ConfirmDialog`, `Drawer`, `CommandPalette`, `Toast` and `WorkspaceSwitcherDialog` take `open`, with `isOpen` kept as a `@deprecated` alias until the next major (`open` wins when both are given; no console warning). The dialogs keep `onClose`.
+- **Prop names for state:** boolean state is `x` / `onXChange` / `defaultX`, and open state is `open` / `onOpenChange` / `defaultOpen`, never `isOpen`. `Modal`, `ConfirmDialog`, `Drawer`, `CommandPalette`, `Toast` and `WorkspaceSwitcherDialog` take `open` only; the `isOpen` alias was removed in 0.27.0. The dialogs keep `onClose`.
 
 ## Layout Primitives
 

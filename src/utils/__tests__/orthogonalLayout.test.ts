@@ -243,20 +243,6 @@ describe('orthogonalLayout', () => {
     expect(boxOverlaps(grown, third.positions)).toBe(0)
   })
 
-  it('shares one trunk per parent with busTreeEdges and reports the groups', () => {
-    const ids = ['p', 'c1', 'c2', 'c3', 'c4']
-    const edges = ['c1', 'c2', 'c3', 'c4'].map(c => ({ source: 'p', target: c, structural: true }))
-    const off = orthogonalLayout(nodesOf(ids), edges)
-    const on = orthogonalLayout(nodesOf(ids), edges, { busTreeEdges: true })
-    expect(off.groups.every(g => g === undefined)).toBe(true)
-    expect(on.stats.busEdges).toBe(4)
-    expect(new Set(on.groups).size).toBe(1)
-    expect(sharedSegments(off.routes)).toBe(0)
-    // Only members of one group may share; here every edge is in the group, so sharing is allowed.
-    expect(sharedSegments(on.routes)).toBeGreaterThan(0)
-    expect(throughNode(nodesOf(ids), edges, on.positions, on.routes, 10)).toBe(0)
-  })
-
   it('handles the empty graph and a single node', () => {
     expect(orthogonalLayout([], []).routes).toEqual([])
     const one = orthogonalLayout(nodesOf(['solo']), [])
@@ -460,20 +446,6 @@ describe('orthogonalLayout channel router (graphs the lattice router cannot rout
       }
     }
   }, 60_000)
-
-  it('lets bus members share only with each other on the channel path', () => {
-    const { nodes, edges } = hubGraph(60, 120, 9)
-    const structural = edges.map((e, i) => ({ ...e, structural: i < 59 }))
-    const r = orthogonalLayout(nodes, structural, { busTreeEdges: true })
-    expect(r.stats.router).toBe('channel')
-    expect(r.stats.busEdges).toBeGreaterThan(0)
-    const outsiders = r.routes.map((pl, i) => (r.groups[i] === undefined ? pl : null))
-    // Every non-member route against every other route: no shared segment.
-    for (let i = 0; i < r.routes.length; i++) {
-      if (!outsiders[i]) continue
-      for (let j = 0; j < r.routes.length; j++) if (j !== i) expect(sharedSegments([r.routes[i], r.routes[j]])).toBe(0)
-    }
-  })
 
   it('lays out a 400-node component well inside the Stage 3 budget', () => {
     const { nodes, edges } = hubGraph(400, 400, 3)
@@ -920,7 +892,7 @@ describe('orthogonalLayout grid refinement (placement run, 2026-11-06)', () => {
     expect(boxOverlaps(nodes, r.positions)).toBe(0)
   })
 
-  it('leaves the layered placement alone with refine: false, busTreeEdges, or above 150 edges, and refines view fans (#559)', () => {
+  it('leaves the layered placement alone with refine: false or above 150 edges, and refines view fans (#559)', () => {
     const { nodes, edges } = leafy(9)
     expect(fp(orthogonalLayout(nodes, edges, { refine: false }))).not.toBe(fp(orthogonalLayout(nodes, edges)))
     const big = hubGraph(160, 200, 7)
@@ -1323,7 +1295,7 @@ describe('orthogonalLayout port slots across edge classes (#554)', () => {
     }
   })
 
-  it('shares no slot across classes on random page / view / route graphs, with and without wrapping or tree buses', () => {
+  it('shares no slot across classes on random page / view / route graphs, with and without wrapping', () => {
     let seed = 11
     const rnd = (k: number) => { seed = (seed * 1103515245 + 12345) & 0x7fffffff; return seed % k }
     for (let t = 0; t < 14; t++) {
@@ -1341,7 +1313,7 @@ describe('orthogonalLayout port slots across edge classes (#554)', () => {
       }
       const classOf = (e: number) => (edges[e].navigationRoute ? 'route' : edges[e].target.startsWith('v') ? 'fan' : 'tree')
       const nodes = nodesOf(ids)
-      for (const extra of [{}, { viewWrap: 3 }, { busTreeEdges: true }]) {
+      for (const extra of [{}, { viewWrap: 3 }]) {
         const r = orthogonalLayout(nodes, edges, { isPageNode: id => id[0] === 'p', ...extra })
         expect(sharedAcrossClasses(slotsOf(nodes, edges, r), classOf)).toBe(0)
       }

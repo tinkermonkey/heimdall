@@ -2595,14 +2595,8 @@ export const GraphCanvas = React.forwardRef<HTMLDivElement, GraphCanvasProps>(
             positions = result.positions;
             boundaries = result.clusterBoundaries;
           } else if (layout === "radial-tree") {
-            const layoutEdges = (edges ?? []).map((e) => ({
-              source: e.sourceId,
-              target: e.targetId,
-              structural: safeIsStructuralEdge(isStructuralEdge, e),
-            }));
             const result = radialTreeLayout(
               layoutNodes,
-              layoutEdges,
               dims,
               forest,
             );

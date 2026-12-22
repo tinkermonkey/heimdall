@@ -91,7 +91,7 @@ Icon spec: Lucide-style outline, 24×24 viewBox, `stroke-width: 1.75`, `currentC
 ## Prop Naming for State
 
 - Boolean state is `x` / `onXChange` / `defaultX`: the controlled value, the change callback, the uncontrolled starting value.
-- Open state is `open` / `onOpenChange` / `defaultOpen`. Never name it `isOpen`. `Modal`, `ConfirmDialog`, `Drawer`, `CommandPalette`, `Toast` and `WorkspaceSwitcherDialog` take `open`; `isOpen` is a `@deprecated` alias they still accept, and `open` wins when both are given.
+- Open state is `open` / `onOpenChange` / `defaultOpen`. Never name it `isOpen`. `Modal`, `ConfirmDialog`, `Drawer`, `CommandPalette`, `Toast` and `WorkspaceSwitcherDialog` take `open` only: the `isOpen` alias was removed in 0.27.0.
 - Dialogs keep `onClose` (a request to close). A new component with its own open state adds `onOpenChange` and `defaultOpen`.
 
 ## Core Components

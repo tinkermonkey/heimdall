@@ -11,8 +11,6 @@ export interface ConfirmDialogProps
   extends Omit<React.HTMLAttributes<HTMLDivElement>, 'title' | 'children'> {
   /** Whether the dialog is shown. */
   open?: boolean
-  /** @deprecated Use `open`. Kept as an alias until the next major; `open` wins when both are given. */
-  isOpen?: boolean
   onClose: () => void
   onConfirm: () => void
   title?: string
@@ -42,7 +40,6 @@ export const ConfirmDialog = React.forwardRef<HTMLDivElement, ConfirmDialogProps
   (
     {
       open,
-      isOpen,
       onClose,
       onConfirm,
       title,
@@ -58,7 +55,7 @@ export const ConfirmDialog = React.forwardRef<HTMLDivElement, ConfirmDialogProps
     },
     ref
   ) => {
-    const shown = open ?? isOpen ?? false
+    const shown = open ?? false
     const [typed, setTyped] = useState('')
 
     // A dialog opened again starts with an empty input.

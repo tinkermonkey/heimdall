@@ -68,15 +68,14 @@ import { cleanLayoutGraph, perInputEdge } from './layoutInput'
  * by A* over the lattice, cost `length + bendPenalty·bends + crossingPenalty·crossings`; a
  * lattice segment already used by another route, or entering another node's clearance box, is
  * unavailable, so routes never share a segment and never pass through a node (hard
- * requirements, not penalties). With `busTreeEdges`, a parent's structural edges to children in
- * the row below may share one trunk; the shared edges are reported in `groups` so a scorer can
- * exempt them. Each route is a polyline from the source box boundary to the target box boundary,
- * index-aligned with `edges`.
+ * requirements, not penalties). Where a node side cannot hold its edge ends, they share one bus
+ * trunk; the shared edges are reported in `groups` so a scorer can exempt them. Each route is a
+ * polyline from the source box boundary to the target box boundary, index-aligned with `edges`.
  *
  * Deterministic throughout: nodes in id order, edges in a fixed order, A* ties by vertex index.
  */
 export interface OrthogonalLayoutEdge extends LayoutEdge {
-  /** Parent → child containment: shapes the layering and (with busTreeEdges) may share a trunk. */
+  /** Parent → child containment: shapes the layering. */
   structural?: boolean
   /** A user-flow route: routed after every other edge, at the same crossing price (#559). */
   navigationRoute?: boolean
@@ -102,14 +101,9 @@ export interface OrthogonalLayoutOptions {
    * band, under the same columns. Default 0 (no wrap, one line however long the fan).
    */
   viewWrap?: number
-  /**
-   * Let a parent's structural edges to the row below share one trunk (reported in `groups`). Default false.
-   * @deprecated GraphCanvas never sets it and nothing in the library draws with it; removed at the next major release.
-   */
-  busTreeEdges?: boolean
   /** 'auto' (sketch when the positions qualify, else cold), 'cold' (ignore positions except pins), 'sketch' (force). */
   scope?: 'auto' | 'cold' | 'sketch'
-  /** Grid refinement of the cold placement (orthogonalRefine.ts); default true. Off with busTreeEdges. */
+  /** Grid refinement of the cold placement (orthogonalRefine.ts); default true. */
   refine?: boolean
   /**
    * Declare bus groups for a full node, reported in `groups`. Default true. On either router the port plan
@@ -150,7 +144,7 @@ export interface OrthogonalLayoutStats {
   droppedEdges: number
   sketch: boolean
   pinnedNodes: number
-  /** Edges that share a bus trunk (busTreeEdges, hubBuses). */
+  /** Edges that share a bus trunk (hubBuses). */
   busEdges: number
   /**
    * Lattice edges that could not be routed from their planned ports and were routed from any free port
@@ -195,7 +189,7 @@ export interface OrthogonalLayoutResult {
    * drops (a self-loop, or an edge with an unknown end; counted in `stats.droppedEdges`) gets an empty route (#570).
    */
   routes: Point[][]
-  /** Bus group per edge index (undefined when the edge shares nothing): tree buses (busTreeEdges) and hub buses (hubBuses). */
+  /** Bus group per edge index (undefined when the edge shares nothing): hub buses (hubBuses). */
   groups: Array<number | undefined>
   /** The base cell pitch: the largest node plus clearance and `lanes` lanes. The lattice router's grid is uniform at it. */
   cell: { w: number; h: number }
@@ -435,7 +429,7 @@ function runOrthogonalLayout(
   const pairCount = new Map<string, number>()
   for (const e of edgeEnds) { const k = e[0] < e[1] ? `${e[0]}|${e[1]}` : `${e[1]}|${e[0]}`; pairCount.set(k, (pairCount.get(k) ?? 0) + 1) }
   // Refinement is for graphs the lattice router takes (it is how the candidates are compared).
-  const refine = options.refine !== false && !options.busTreeEdges && routable <= EXACT_ROUTE_MAX_EDGES
+  const refine = options.refine !== false && routable <= EXACT_ROUTE_MAX_EDGES
   let components = 0, isolates = 0, sketch = false
   let groups: Array<number | undefined> = edges.map(() => undefined)
   // The cold placement (positions ignored but pins), computed once on first use.
@@ -488,32 +482,8 @@ function runOrthogonalLayout(
     if (share) share.cold = cold
     return cold
   }
-  // Bus groups: a parent's structural edges to children in the row directly below.
-  const treeBusGroups = (_c: Int32Array, r: Int32Array): Array<number | undefined> => {
-    const out: Array<number | undefined> = edges.map(() => undefined)
-    if (!options.busTreeEdges) return out
-    const byParent = new Map<number, number[]>()
-    edges.forEach((e, i) => {
-      if (!e.structural) return
-      const [a, b] = edgeEnds[i]
-      // With viewWrap a layer's band may be several rows tall, so the row below is the parent's
-      // nearest page child's row (a wrapped view on the next line is not a child of the next layer).
-      if (viewWrap > 0 ? pageOf(b) && r[b] > r[a] : r[b] === r[a] + 1) byParent.set(a, [...(byParent.get(a) ?? []), i])
-    })
-    if (viewWrap > 0) {
-      for (const [a, members] of byParent) {
-        const top = Math.min(...members.map(i => r[edgeEnds[i][1]]))
-        byParent.set(a, members.filter(i => r[edgeEnds[i][1]] === top))
-      }
-    }
-    let g = 0
-    for (const [, members] of [...byParent.entries()].sort((x, y) => x[0] - y[0])) {
-      if (members.length < 2) continue
-      for (const i of members) out[i] = g
-      g++
-    }
-    return out
-  }
+  // No bus group is declared before routing: the port plan declares the hub buses (#587).
+  const noBusGroups = (): Array<number | undefined> => edges.map(() => undefined)
   // Route order: structural edges, then relational, then navigation routes; longest first within
   // a class (Manhattan distance at the base pitch), ties by edge index. Bus members route together.
   const routeOrder = (c: Int32Array, r: Int32Array, g: Array<number | undefined>): number[] =>
@@ -640,8 +610,7 @@ function runOrthogonalLayout(
     if (coldAxes) return coldAxes
     if (share?.axes) { coldPlacement(); coldAxes = share.axes; return coldAxes }
     const cp = coldPlacement()
-    const g = treeBusGroups(cp.col, cp.row)
-    const { routing } = channelRoutingOf(cp.col, cp.row, g)
+    const { routing } = channelRoutingOf(cp.col, cp.row, noBusGroups())
     const grid = rectGrid(routing, cp.col, cp.row, null, null)
     coldAxes = { x: tableAxis(grid.minCol, grid.x.at, cw), y: tableAxis(grid.minRow, grid.y.at, ch), tracksV: routing.tracksV, tracksH: routing.tracksH }
     if (share) share.axes = coldAxes
@@ -721,7 +690,7 @@ function runOrthogonalLayout(
     // got the cell they snap to (a contested pin may have had to take a neighbouring one).
     const anchorsHere = [...Array(n).keys()].filter(i => (sketch ? positioned[i] : pinned[i]) && (() => { const [c, r] = snap(i); return col[i] === c && row[i] === r })())
 
-    groups = treeBusGroups(col, row)
+    groups = noBusGroups()
 
     // Two routers. Up to EXACT_ROUTE_MAX_EDGES edges, on the base pitch, the lattice router: edges
     // one at a time by A* over exact lane and port lines, each seeing every route before it, so it
@@ -742,7 +711,7 @@ function runOrthogonalLayout(
       })
       // The cold candidate's own routing (unpinned, base pitch, origin 0) is this one: reuse it.
       const coldRouted = coldNow()?.routed
-      const reuse = !sketch && firstPin < 0 && round === 0 && coldRouted && !options.busTreeEdges ? coldRouted : null
+      const reuse = !sketch && firstPin < 0 && round === 0 && coldRouted ? coldRouted : null
       const routerOptions = { clearance, laneSpacing, lanes, bendPenalty, crossingPenalty, capBends: refine }
       // Ports, buses and routes from one plan (#587): the hub buses a crowded side needs are declared
       // before routing, not inferred from a first drawing and routed again.
@@ -878,7 +847,7 @@ function runOrthogonalLayout(
  *
  * ```ts
  * class NavMapLayout extends OrthogonalLayout<NavMapNode, NavMapEdge> {
- *   protected defaultOptions() { return { viewWrap: 4, busTreeEdges: false } }
+ *   protected defaultOptions() { return { viewWrap: 4 } }
  *   protected isPageNode(n: NavMapNode) { return n.kind === 'page' }
  *   protected isStructural(e: NavMapEdge) { return e.kind === 'contains' }
  *   protected isNavigationRoute(e: NavMapEdge) { return e.kind === 'route' }
@@ -909,7 +878,7 @@ export class OrthogonalLayout<N extends LayoutNode = LayoutNode, E extends Ortho
     return fromOptions ? fromOptions(node.id) : true
   }
 
-  /** Whether `edge` is a parent -> child tree edge (shapes the layering; may share a trunk with `busTreeEdges`). Default: `edge.structural`. */
+  /** Whether `edge` is a parent -> child tree edge (shapes the layering). Default: `edge.structural`. */
   protected isStructural(edge: E): boolean {
     return Boolean(edge.structural)
   }

@@ -11,7 +11,7 @@ import '@tinkermonkey/heimdall-ui/css'
 
 Modal, ConfirmDialog, CommandPalette, WorkspaceSwitcherDialog, Drawer and Lightbox render in a portal on `document.body` (in the fullscreen element, or a maximized `GraphCanvas`, when opened from inside one), so an ancestor's `transform`, `filter`, `contain` or stacking context can't trap them, and one opened from a sticky shell slot is above the shell chrome. Open overlays stack in the order they opened (Modal and Drawer from z-index 200, CommandPalette from 1000), and a click inside one counts as inside the component that rendered it (`containsAcrossPortals`), so a Popover that opened a Modal stays open. Tooltip renders its card in a portal too (z-index 2000, above dropdown panels and the CommandPalette, placed from the trigger's rect), so an `overflow` ancestor doesn't clip it; `portal={false}` keeps it inline. Popover positions absolutely inside its own wrapper, so an ancestor with `overflow: hidden` or `overflow: auto` clips it; a Popover panel sits below the overlays (z-index 190).
 
-Modal, ConfirmDialog, Toast, CommandPalette, WorkspaceSwitcherDialog and Drawer take their open state as `open` (Lightbox is new and takes only `open`). `isOpen` still works as a deprecated alias and will go in a later major release; when both are passed, `open` wins, and there is no console warning. Use `open` in new code.
+Modal, ConfirmDialog, Toast, CommandPalette, WorkspaceSwitcherDialog and Drawer take their open state as `open` (Lightbox is new and takes only `open`). The `isOpen` alias that 0.26.0 deprecated was removed in 0.27.0: pass `open`.
 
 For a non-modal side panel that leaves the page interactive, use `DetailDrawer` (documented in the `heimdall-graph` skill) instead of `Drawer`.
 
@@ -28,7 +28,6 @@ import { Modal } from '@tinkermonkey/heimdall-ui'
 | Prop | Type | Default | Description |
 | ---- | ---- | ------- | ----------- |
 | `open` | `boolean` | required | Renders the modal when true |
-| `isOpen` | `boolean` | — | Deprecated alias for `open`; `open` wins when both are given |
 | `onClose` | `() => void` | required | Called on Escape, backdrop click, or close button |
 | `dismissible` | `boolean` | `true` | When `false`, Escape and a backdrop click do nothing and the close button stays, dimmed and disabled |
 | `initialFocus` | `string` | — | A CSS selector, resolved inside the dialog, for the element that takes focus on open (e.g. `'input[name="email"]'`). Left out, or when nothing matches or the match is disabled, the first focusable element takes it |
@@ -99,7 +98,6 @@ import { ConfirmDialog } from '@tinkermonkey/heimdall-ui'
 | Prop | Type | Default | Description |
 | ---- | ---- | ------- | ----------- |
 | `open` | `boolean` | required | Renders the dialog when true |
-| `isOpen` | `boolean` | — | Deprecated alias for `open`; `open` wins when both are given |
 | `onClose` | `() => void` | required | Cancel button, Escape, backdrop, close button |
 | `onConfirm` | `() => void` | required | Confirm button handler |
 | `title` | `string` | — | Dialog title; header renders only when set |
@@ -186,7 +184,6 @@ import { Toast } from '@tinkermonkey/heimdall-ui'
 | Prop | Type | Default | Description |
 | ---- | ---- | ------- | ----------- |
 | `open` | `boolean` | required | Renders the toast when true |
-| `isOpen` | `boolean` | — | Deprecated alias for `open`; `open` wins when both are given |
 | `onClose` | `() => void` | required | Called on auto-dismiss or dismiss button |
 | `title` | `string` | — | Primary message |
 | `subtitle` | `string` | — | Secondary detail |
@@ -519,7 +516,6 @@ import { CommandPalette } from '@tinkermonkey/heimdall-ui'
 | Prop | Type | Default | Description |
 | ---- | ---- | ------- | ----------- |
 | `open` | `boolean` | required | Renders the palette when true |
-| `isOpen` | `boolean` | — | Deprecated alias for `open`; `open` wins when both are given |
 | `onClose` | `() => void` | required | Escape (through the overlay stack, so over a Modal the first Escape closes only the palette, whatever has focus), backdrop click, or after a selection |
 | `commands` | `Command[]` | `[]` | Available commands |
 | `placeholder` | `string` | `'Search commands…'` | Input placeholder and aria-label |
@@ -610,7 +606,6 @@ import { WorkspaceSwitcherDialog } from '@tinkermonkey/heimdall-ui'
 | Prop | Type | Default | Description |
 | ---- | ---- | ------- | ----------- |
 | `open` | `boolean` | required | Renders the dialog when true |
-| `isOpen` | `boolean` | — | Deprecated alias for `open`; `open` wins when both are given |
 | `onClose` | `() => void` | required | Escape, backdrop, or close button |
 | `onPickRecent` | `(workspace: Workspace) => void` | required | Recent workspace clicked |
 | `title` | `string` | `'Switch Workspace'` | Dialog heading |
@@ -686,7 +681,6 @@ import { Drawer } from '@tinkermonkey/heimdall-ui'
 | Prop | Type | Default | Description |
 | ---- | ---- | ------- | ----------- |
 | `open` | `boolean` | required | Shows the drawer when true |
-| `isOpen` | `boolean` | — | Deprecated alias for `open`; `open` wins when both are given |
 | `onClose` | `() => void` | required | Escape, backdrop click, or close button |
 | `children` | `ReactNode` | required | Drawer body |
 | `title` | `ReactNode` | — | Header title and the dialog's accessible name (`aria-labelledby`). A string or inline content (a name, a chip, an editable title) inside the `<h2>` |

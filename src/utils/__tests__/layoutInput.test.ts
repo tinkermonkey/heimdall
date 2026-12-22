@@ -138,7 +138,7 @@ const engines: Record<string, () => Pos> = {
   },
   galaxy: () => galaxyLayout(nodes, edges, {}, new GalaxyLayoutSession()),
   'galaxy (live step)': () => galaxySimulationStep(nodes, edges, undefined, {}, new GalaxyLayoutSession()),
-  'radial-tree': () => radialTreeLayout(nodes, edges, dims, buildStructuralForest(ids, edges)).positions,
+  'radial-tree': () => radialTreeLayout(nodes, dims, buildStructuralForest(ids, edges)).positions,
   compound: () => {
     const compoundNodes = nodes.map(n => ({ id: n.id, width: n.width, height: n.height, parentId: n.id.startsWith('c') && n.id !== 'c0' ? 'c0' : undefined }))
     const r = compoundLayout(compoundNodes, edges)
