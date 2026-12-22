@@ -327,6 +327,11 @@ test.describe('ShellLayout safe area', () => {
       const s = getComputedStyle(el)
       return { top: s.paddingTop, bottom: s.paddingBottom }
     })
+  const pad = (page: Page, selector: string) =>
+    page.locator(selector).first().evaluate((el) => {
+      const s = getComputedStyle(el)
+      return { top: s.paddingTop, right: s.paddingRight, bottom: s.paddingBottom, left: s.paddingLeft }
+    })
   const rootPadding = (page: Page) =>
     page.evaluate(() => {
       const s = getComputedStyle(document.documentElement)
@@ -400,20 +405,143 @@ test.describe('ShellLayout safe area', () => {
     await page.addStyleTag({ content: '.drawer { animation: none !important }' })
     const drawer = await page.locator('.shell-layout__drawer').evaluate((el) => {
       const s = getComputedStyle(el)
-      return { top: s.paddingTop, bottom: s.paddingBottom, rect: el.getBoundingClientRect().toJSON() }
+      return { top: s.paddingTop, rect: el.getBoundingClientRect().toJSON() }
     })
-    expect(drawer).toMatchObject({ top: '47px', bottom: '34px' })
+    expect(drawer).toMatchObject({ top: '47px' })
     expect(drawer.rect.top).toBe(0)
     expect((await rect(page, '.shell-layout__drawer .drawer__close')).top).toBeGreaterThanOrEqual(47)
+    // The bottom band is the body's padding, on the Sidebar's surface, so no darker strip shows below it (#746).
+    expect(await pad(page, '.shell-layout__drawer .drawer__body')).toMatchObject({ bottom: '34px' })
+    const [sidebar, innerHeight, surfaces] = await Promise.all([
+      rect(page, '.shell-layout__drawer .sidebar'),
+      page.evaluate(() => window.innerHeight),
+      page.evaluate(() => ({
+        body: getComputedStyle(document.querySelector('.shell-layout__drawer .drawer__body')!).backgroundColor,
+        sidebar: getComputedStyle(document.querySelector('.shell-layout__drawer .sidebar')!).backgroundColor,
+      })),
+    ])
+    expect(sidebar.bottom).toBe(innerHeight - 34 - 1) // the drawer's 1px border below the band
+    expect(surfaces.body).toBe(surfaces.sidebar)
   })
 
   test('an embedded shell is not at the screen\'s edges and takes no inset', async ({ page }) => {
     await open(page, 'variant=embedded&titlebar=1', SIZES[0])
-    await setInsets(page, { top: 47, bottom: 34, left: 0, right: 0 })
+    await setInsets(page, { top: 47, bottom: 34, left: 47, right: 47 })
     const heights = await page.locator('.shell-layout').first().evaluate((el) => {
       const h = (selector: string) => el.querySelector(selector)!.getBoundingClientRect().height
-      return { titlebar: h(':scope > .titlebar'), statusbar: h(':scope > .statusbar') }
+      const pad = (selector: string) => {
+        const s = getComputedStyle(el.querySelector(selector)!)
+        return [s.paddingLeft, s.paddingRight]
+      }
+      return { titlebar: h(':scope > .titlebar'), statusbar: h(':scope > .statusbar'), titlebarPad: pad(':scope > .titlebar'), statusbarPad: pad(':scope > .statusbar') }
     })
-    expect(heights).toEqual({ titlebar: 48, statusbar: 27 })
+    expect(heights).toEqual({ titlebar: 48, statusbar: 27, titlebarPad: ['16px', '16px'], statusbarPad: ['16px', '16px'] })
+  })
+
+  // A landscape phone: wider than the mobile breakpoint, so the desktop layout, with a notch at the left
+  // and right (#746). Backgrounds still reach the edges; content moves in.
+  const LANDSCAPE: Size = { name: 'landscape', width: 844, height: 390 }
+  const SIDES = { top: 0, bottom: 21, left: 47, right: 47 }
+
+  test('a landscape phone\'s side insets pad the bars\' content and move the sidebar column in, the backgrounds still reaching the edges', async ({ page }) => {
+    await open(page, 'variant=long&sidebar=expanded&titlebar=1&sides=1', LANDSCAPE)
+    await setInsets(page, SIDES)
+    const [titlebar, statusbar, col, sidebar, titlebarLeft, titlebarRight, statusbarLeft, statusbarRight] = await Promise.all([
+      rect(page, '.titlebar'),
+      rect(page, '.statusbar'),
+      rect(page, '.shell-layout__sidebar-col'),
+      rect(page, '.sidebar'),
+      rect(page, '.titlebar__slot--left'),
+      rect(page, '.titlebar__slot--right'),
+      rect(page, '.statusbar__slot--left'),
+      rect(page, '.statusbar__slot--right'),
+    ])
+    // The bars span the screen, and their content is inside the insets (the bars' own 16px beyond them).
+    for (const bar of [titlebar, statusbar]) {
+      expect(bar.left).toBe(0)
+      expect(bar.right).toBe(LANDSCAPE.width)
+    }
+    expect(await pad(page, '.titlebar')).toMatchObject({ left: '63px', right: '63px' })
+    expect(await pad(page, '.statusbar')).toMatchObject({ left: '63px', right: '63px' })
+    expect(titlebarLeft.left).toBeGreaterThanOrEqual(47)
+    expect(titlebarRight.right).toBeLessThanOrEqual(LANDSCAPE.width - 47)
+    expect(statusbarLeft.left).toBeGreaterThanOrEqual(47)
+    expect(statusbarRight.right).toBeLessThanOrEqual(LANDSCAPE.width - 47)
+    // The sidebar column starts at the screen's edge, in the Sidebar's own surface, and the Sidebar is inside the inset.
+    expect(col.left).toBe(0)
+    expect(col.width).toBe(256 + 47)
+    expect(sidebar.left).toBe(47)
+    expect(sidebar.width).toBe(256)
+    const surfaces = await page.evaluate(() => ({
+      col: getComputedStyle(document.querySelector('.shell-layout__sidebar-col')!).backgroundColor,
+      sidebar: getComputedStyle(document.querySelector('.sidebar')!).backgroundColor,
+    }))
+    expect(surfaces.col).toBe(surfaces.sidebar)
+    // The topbar and canvas are beside the sidebar column, so they take the right inset only.
+    expect(await pad(page, '.topbar')).toMatchObject({ left: '16px', right: '63px' })
+    expect(await pad(page, '.shell-layout__canvas')).toMatchObject({ left: '20px', right: '67px' })
+    const [topbar, canvas, actions] = await Promise.all([rect(page, '.topbar'), rect(page, '.shell-layout__canvas'), rect(page, '.topbar__actions')])
+    expect(topbar.right).toBe(LANDSCAPE.width)
+    expect(canvas.right).toBe(LANDSCAPE.width)
+    expect(actions.right).toBeLessThanOrEqual(LANDSCAPE.width - 47)
+  })
+
+  test('the canvas and topbar take the left inset when there is no sidebar column, and the right inset always', async ({ page }) => {
+    // No sidebar.
+    await open(page, 'variant=long', LANDSCAPE)
+    await setInsets(page, SIDES)
+    await expect(page.locator('.shell-layout__sidebar-col')).toHaveCount(0)
+    expect(await pad(page, '.topbar')).toMatchObject({ left: '63px', right: '63px' })
+    expect(await pad(page, '.shell-layout__canvas')).toMatchObject({ left: '67px', right: '67px' })
+    expect((await rect(page, '.breadcrumbs')).left).toBeGreaterThanOrEqual(47)
+    // The sidebar is the drawer on a phone narrower than the breakpoint: the mobile header takes the left inset.
+    const narrow: Size = { name: 'narrow-landscape', width: 700, height: 360 }
+    await open(page, 'variant=long&sidebar=expanded&topbar=none', narrow)
+    await setInsets(page, SIDES)
+    await expect(page.locator('.shell-layout__sidebar-col')).toHaveCount(0)
+    expect(await pad(page, '.shell-layout__mobile-header')).toMatchObject({ left: '61px', right: '61px' })
+    expect((await rect(page, '.shell-layout__mobile-menu-toggle')).left).toBeGreaterThanOrEqual(47)
+    // The menu drawer's Sidebar sits inside the left inset, the band beside it on the Sidebar's surface.
+    await page.getByRole('button', { name: 'Open sidebar menu' }).click()
+    await page.addStyleTag({ content: '.drawer { animation: none !important }' })
+    expect((await rect(page, '.shell-layout__drawer .sidebar')).left).toBe(47 + 1) // and the drawer's 1px border
+    expect(await pad(page, '.shell-layout__drawer .drawer__body')).toMatchObject({ left: '47px' })
+    expect(await pad(page, '.shell-layout__canvas')).toMatchObject({ left: '67px', right: '67px' })
+    // A fill page is edge to edge, and still clears the notch.
+    await open(page, 'variant=fill', LANDSCAPE)
+    await setInsets(page, SIDES)
+    expect(await pad(page, '.shell-layout__canvas')).toMatchObject({ left: '47px', right: '47px' })
+  })
+
+  test('the sidebar column takes the top inset without a titlebar and the bottom inset without a statusbar', async ({ page }) => {
+    await open(page, 'variant=long&sidebar=expanded&statusbar=none', SIZES[0])
+    await setInsets(page, { top: 47, bottom: 34, left: 0, right: 0 })
+    await page.evaluate(() => window.scrollTo(0, 700))
+    const [col, sidebar, topbar, innerHeight] = await Promise.all([
+      rect(page, '.shell-layout__sidebar-col'),
+      rect(page, '.sidebar'),
+      rect(page, '.topbar'),
+      page.evaluate(() => window.innerHeight),
+    ])
+    // The column is the window tall, and the Sidebar is between the notch and the home indicator.
+    expect(col.top).toBe(0)
+    expect(col.bottom).toBe(innerHeight)
+    expect(await pad(page, '.shell-layout__sidebar-col')).toMatchObject({ top: '47px', bottom: '34px' })
+    expect(sidebar.top).toBe(47)
+    expect(sidebar.bottom).toBe(innerHeight - 34)
+    // With no titlebar the topbar is the bar at the top edge, so it takes the same inset, and is as tall as the column's padding plus its own 48px.
+    expect(topbar.top).toBe(0)
+    expect(topbar.height).toBe(48 + 47)
+    // With no statusbar the end of the page clears the home indicator.
+    await page.evaluate(() => window.scrollTo(0, document.documentElement.scrollHeight))
+    expect(await pad(page, '.shell-layout__canvas')).toMatchObject({ bottom: '66px' })
+    const [canvas, lastRow] = await Promise.all([rect(page, '.shell-layout__canvas'), page.locator('.shell-layout__canvas tbody tr').last().evaluate((el) => el.getBoundingClientRect().bottom)])
+    expect(Math.abs(canvas.bottom - innerHeight)).toBeLessThanOrEqual(1)
+    expect(lastRow).toBeLessThanOrEqual(innerHeight - 34)
+
+    // With both a titlebar and a statusbar, the bars take those insets and the column takes none of its own.
+    await open(page, 'variant=long&sidebar=expanded&titlebar=1', SIZES[0])
+    await setInsets(page, { top: 47, bottom: 34, left: 0, right: 0 })
+    expect(await pad(page, '.shell-layout__sidebar-col')).toMatchObject({ top: '0px', bottom: '0px', left: '0px' })
   })
 })

@@ -23,7 +23,16 @@
    content by them: ShellLayout.tsx puts the inset in the variables above, so the sidebar column,
    `--shell-sticky-top` and the root's scroll-padding follow the bars, and in `--shell-titlebar-inset`,
    `--shell-topbar-inset` and `--shell-statusbar-inset` (0px for a bar not at an edge, and for a shell
-   that is not the page). The insets are 0 without `viewport-fit=cover` (#743). */
+   that is not the page). The insets are 0 without `viewport-fit=cover` (#743).
+
+   A landscape phone also has side insets (the notch, the rounded corners). The bars' backgrounds still
+   reach the screen's edge and their content moves in: `--shell-inset-left` and `--shell-inset-right` pad
+   the titlebar and statusbar, which span the screen, and `--shell-content-inset-left` (0px when the
+   sidebar column is drawn, as that is at the left edge) and the right inset pad the topbar, mobile header
+   and canvas. The sidebar column pads itself by `--shell-inset-left`, and by `--shell-main-inset-top`
+   (the top inset, when no titlebar is drawn) and `--shell-main-inset-bottom` (the bottom inset, when no
+   statusbar is drawn), over the Sidebar's own surface, so it clears the notch and the home indicator
+   that no bar covers; the canvas takes the bottom one too (#746). */
 
 .shell-layout {
   --shell-height: 100vh;
@@ -51,17 +60,23 @@
   top: 0;
   height: var(--shell-titlebar-h, 48px);
   padding-top: var(--shell-titlebar-inset, 0px);
+  padding-left: calc(16px + var(--shell-inset-left, 0px));
+  padding-right: calc(16px + var(--shell-inset-right, 0px));
 }
 
 .shell-layout > .statusbar {
   bottom: 0;
   height: var(--shell-statusbar-h, 27px);
   padding-bottom: var(--shell-statusbar-inset, 0px);
+  padding-left: calc(16px + var(--shell-inset-left, 0px));
+  padding-right: calc(16px + var(--shell-inset-right, 0px));
 }
 
 .shell-layout__content > .topbar {
   height: var(--shell-topbar-h, 48px);
   padding-top: var(--shell-topbar-inset, 0px);
+  padding-left: calc(16px + var(--shell-content-inset-left, 0px));
+  padding-right: calc(16px + var(--shell-inset-right, 0px));
 }
 
 .shell-layout__sidebar-col,
@@ -104,6 +119,9 @@ body.dark-canvas .shell-layout__content > .shell-layout__mobile-header::after {
   align-self: flex-start;
   z-index: 20;
   height: calc(var(--shell-height) - var(--shell-titlebar-h, 0px) - var(--shell-statusbar-h, 0px));
+  box-sizing: border-box;
+  padding: var(--shell-main-inset-top, 0px) 0 var(--shell-main-inset-bottom, 0px) var(--shell-inset-left, 0px);
+  background: rgb(var(--shell-bg-2)); /* the Sidebar's surface, so the padded edge is not a different shade */
   overflow: hidden;
 }
 
@@ -127,19 +145,19 @@ body.dark-canvas .shell-layout__content {
   min-width: 0;
   position: relative;
   background: rgb(var(--canvas-bg));
-  padding: 22px 26px 32px;
+  padding: 22px calc(26px + var(--shell-inset-right, 0px)) calc(32px + var(--shell-main-inset-bottom, 0px)) calc(26px + var(--shell-content-inset-left, 0px));
   border-top-left-radius: 8px;
 }
 
 @media (max-width: 1024px) {
   .shell-layout__canvas {
-    padding: 18px 20px 28px;
+    padding: 18px calc(20px + var(--shell-inset-right, 0px)) calc(28px + var(--shell-main-inset-bottom, 0px)) calc(20px + var(--shell-content-inset-left, 0px));
   }
 }
 
 @media (max-width: 640px) {
   .shell-layout__canvas {
-    padding: 14px 16px 24px;
+    padding: 14px calc(16px + var(--shell-inset-right, 0px)) calc(24px + var(--shell-main-inset-bottom, 0px)) calc(16px + var(--shell-content-inset-left, 0px));
   }
 }
 
@@ -165,7 +183,7 @@ body.dark-canvas .shell-layout__content {
   flex-direction: column;
   flex: 1 1 0;
   min-height: 0;
-  padding: 0;
+  padding: 0 var(--shell-inset-right, 0px) var(--shell-main-inset-bottom, 0px) var(--shell-content-inset-left, 0px);
 }
 
 .shell-page--fill {
@@ -211,7 +229,7 @@ body.dark-canvas .shell-layout__content {
   align-items: center;
   box-sizing: border-box;
   height: var(--shell-topbar-h, 56px);
-  padding: var(--shell-topbar-inset, 0px) 14px 0;
+  padding: var(--shell-topbar-inset, 0px) calc(14px + var(--shell-inset-right, 0px)) 0 calc(14px + var(--shell-content-inset-left, 0px));
   border-bottom: 1px solid rgb(var(--shell-border));
   background: rgb(var(--shell-bg));
 }
@@ -240,9 +258,20 @@ body.dark-canvas .shell-layout__content {
   color: rgb(var(--shell-fg-1));
 }
 
+/* The drawer pads itself by the safe area, so its background shows in the bands the Sidebar does not
+   cover. At the top that band joins the close row, on the shell surface. At the left and bottom it is
+   the body's own padding, on the Sidebar's surface, so no darker strip shows beside or below the Sidebar
+   (#746). Both are 0 without `viewport-fit=cover`, where the Sidebar fills the body. */
+.drawer.shell-layout__drawer {
+  padding-left: 0;
+  padding-bottom: 0;
+}
+
 .shell-layout__drawer .drawer__body {
-  padding: 0;
+  box-sizing: border-box;
+  padding: 0 0 env(safe-area-inset-bottom, 0px) env(safe-area-inset-left, 0px);
   display: flex;
+  background: rgb(var(--shell-bg-2));
 }
 
 .shell-layout__drawer .drawer__body > .sidebar {

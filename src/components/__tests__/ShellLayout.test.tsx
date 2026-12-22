@@ -12,6 +12,8 @@ const sections = [{ items: [{ id: 'home', label: 'Home' }] }]
 // The device's safe-area insets, as ShellLayout writes them into its heights (0 without `viewport-fit=cover`).
 const TOP = 'env(safe-area-inset-top, 0px)'
 const BOTTOM = 'env(safe-area-inset-bottom, 0px)'
+const LEFT = 'env(safe-area-inset-left, 0px)'
+const RIGHT = 'env(safe-area-inset-right, 0px)'
 const render = (props: ShellLayoutProps) => renderToString(h(ShellLayout, props, h('p', null, 'page')))
 
 describe('ShellLayout slots', () => {
@@ -118,6 +120,34 @@ describe('ShellLayout chrome variables', () => {
     expect(embedded).toContain('--shell-sticky-top:calc(48px + 48px)')
     expect(embedded).toContain('--shell-titlebar-inset:0px')
     expect(embedded).toContain('--shell-statusbar-inset:0px')
+  })
+
+  // The side insets (#746): the bars' content, the sidebar column and the canvas move in; the sidebar column
+  // also takes the top and bottom insets no bar does.
+  it('sets the side insets and the sidebar column\'s insets for a shell that is the page, and 0px for one that is not', () => {
+    const sidebar = { sections, activeItemId: 'home' }
+    const withSidebar = shellStyle(render({ ...full, sidebar }))
+    expect(withSidebar).toContain(`--shell-inset-left:${LEFT}`)
+    expect(withSidebar).toContain(`--shell-inset-right:${RIGHT}`)
+    // The sidebar column is at the left edge, so the topbar and canvas take none of it.
+    expect(withSidebar).toContain('--shell-content-inset-left:0px')
+    // A titlebar and a statusbar take the top and bottom insets, so the column takes none.
+    expect(withSidebar).toContain('--shell-main-inset-top:0px')
+    expect(withSidebar).toContain('--shell-main-inset-bottom:0px')
+
+    // No sidebar column: the topbar and canvas are at the left edge.
+    expect(shellStyle(render(full))).toContain(`--shell-content-inset-left:${LEFT}`)
+
+    // No titlebar and no statusbar: the sidebar column reaches the notch and the home indicator.
+    const bare = shellStyle(render({ topbar: full.topbar, sidebar }))
+    expect(bare).toContain(`--shell-main-inset-top:${TOP}`)
+    expect(bare).toContain(`--shell-main-inset-bottom:${BOTTOM}`)
+
+    // A shell that is not the page (embedded in a box, nested in another) is at no edge.
+    const embedded = shellStyle(render({ topbar: full.topbar, sidebar, style: { '--shell-height': '300px' } as React.CSSProperties }))
+    for (const name of ['inset-left', 'inset-right', 'content-inset-left', 'main-inset-top', 'main-inset-bottom']) {
+      expect(embedded).toContain(`--shell-${name}:0px`)
+    }
   })
 
   it('keeps the app\'s own style, which wins over the variables, and an embedded height', () => {
