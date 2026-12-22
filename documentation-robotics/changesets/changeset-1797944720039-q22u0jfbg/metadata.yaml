@@ -1,0 +1,17 @@
+id: changeset-1797944720039-q22u0jfbg
+name: shell-sticky-top-inset-755
+description: |-
+  ShellLayout: for a page-level shell with nothing at its top edge (no titlebar, topbar or mobile header), `--shell-sticky-top` and the root's `scroll-padding-top` are `env(safe-area-inset-top, 0px)` instead of `0px` (#755). Unchanged for every other shell and for an embedded shell; without `viewport-fit=cover` they still compute to 0px. The skill's `calc(var(--shell-sticky-top) + var(--shell-canvas-inset-top, 0px))` workaround goes.
+
+  **In scope:**
+  - `ux.librarycomponent.shell-layout`: description says the two values take the inset when no bar is at the top edge.
+  - Test sketches: the canvas-inset Vitest sketch no longer says the sticky offset is unchanged; new Vitest and Playwright sketches for the two values.
+
+  **Done when:** Vitest checks the computed text for a no-top-bar, a barred and an embedded shell; Playwright with emulated insets checks both values equal the inset and an anchor or `scrollIntoView` lands clear of it (and fails on the old code); no snapshot changes.
+created: 2026-12-22T13:05:20.059Z
+modified: 2026-12-22T13:30:26.515Z
+status: committed
+baseSnapshot: v2:sha256:4df82f86b557628e6f61dfec4c0e49c4c576878c51f1b60563448497eeed139f
+origin:
+  kind: plan
+purpose: plan
