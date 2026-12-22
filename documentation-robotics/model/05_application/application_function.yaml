@@ -456,10 +456,14 @@ application.applicationfunction.changelog-gathering:
     locations:
       - file: scripts/gather-changelog.mjs
         symbol: gather
+      - file: scripts/gather-changelog.mjs
+        symbol: expectSection
+      - file: scripts/gather-changelog.mjs
+        symbol: main
   metadata:
     created_at: 2026-12-22T14:01:55.075Z
-    updated_at: 2026-12-22T14:01:55.075Z
-    version: 1
+    updated_at: 2026-12-22T19:40:03.422Z
+    version: 2
 application.applicationfunction.cluster-circle-packing:
   id: 09f24215-8fda-4806-af49-779567dfe1b8
   path: application.applicationfunction.cluster-circle-packing
@@ -1797,6 +1801,39 @@ application.applicationfunction.plain-link-click-detection:
     created_at: 2026-11-23T16:44:40.173Z
     updated_at: 2026-12-21T16:40:39.649Z
     version: 2
+application.applicationfunction.playwright-browser-launch-checking:
+  id: 2485b7d2-2032-44fc-a909-4fa2a32f2336
+  path: application.applicationfunction.playwright-browser-launch-checking
+  spec_node_id: application.applicationfunction
+  type: applicationfunction
+  layer_id: application
+  name: Playwright Browser Launch Checking
+  description: "scripts/install-playwright-browsers.mjs: launches chromium, firefox and webkit headless and exits 1 naming each browser that cannot; --check-only installs nothing; without the flag it installs with the system libraries first, falls back to the browsers alone when that install fails, then checks."
+  source_reference:
+    provenance: manual
+    locations:
+      - file: scripts/install-playwright-browsers.mjs
+  metadata:
+    created_at: 2026-12-22T19:39:15.753Z
+    updated_at: 2026-12-22T19:39:15.753Z
+    version: 1
+application.applicationfunction.playwright-image-version-checking:
+  id: d99e529e-b8cc-4b77-8f8d-95d23311134d
+  path: application.applicationfunction.playwright-image-version-checking
+  spec_node_id: application.applicationfunction
+  type: applicationfunction
+  layer_id: application
+  name: Playwright Image Version Checking
+  description: "withoutComments(), imageReferences(), findProblems() and main() in scripts/check-playwright-image.mjs: reads each mcr.microsoft.com/playwright image reference under .github/workflows/ with comments dropped, and reports every workflow whose tag differs from the installed @playwright/test, a floating tag (:noble, :latest), a package.json range or a version other than the installed one, a workflow that runs the suite or the launch check with no image while another has one, and no workflow using the image; main() returns 1 naming both versions and the file, 0 when all agree, and throws a clear error when @playwright/test is not installed."
+  source_reference:
+    provenance: manual
+    locations:
+      - file: scripts/check-playwright-image.mjs
+        symbol: findProblems
+  metadata:
+    created_at: 2026-12-22T19:39:15.753Z
+    updated_at: 2026-12-22T19:39:15.753Z
+    version: 1
 application.applicationfunction.polyline-to-routed-edge:
   id: 09ddc81f-da0e-4aec-a8a7-bd4ecdb6cb03
   path: application.applicationfunction.polyline-to-routed-edge
