@@ -9062,6 +9062,12 @@
   layer: testing
   targetLayer: ux
   category: structural
+- source: testing.testcasesketch.integration-advanced-overlay-components-drawer-component-keeps-its-header-and-last-row-clear-of-the-e16f6d77
+  target: ux.librarycomponent.drawer
+  predicate: tests
+  layer: testing
+  targetLayer: ux
+  category: structural
 - source: testing.testcasesketch.integration-avatar-component-avatar-displays-status-indicator-when-provided
   target: ux.librarycomponent.avatar
   predicate: tests
@@ -16075,6 +16081,12 @@
   layer: testing
   targetLayer: ux
   category: structural
+- source: testing.testcasesketch.shell-layout-chrome-variables-adds-the-safe-area-insets-to-the-bars-at-the-screens-edges-and-to-c70959f8
+  target: ux.librarycomponent.shell-layout
+  predicate: tests
+  layer: testing
+  targetLayer: ux
+  category: structural
 - source: testing.testcasesketch.shell-layout-chrome-variables-gives-each-shell-its-own-a-nested-one-included
   target: ux.librarycomponent.shell-layout
   predicate: tests
@@ -16088,6 +16100,12 @@
   targetLayer: ux
   category: structural
 - source: testing.testcasesketch.shell-layout-chrome-variables-keeps-the-apps-own-style-which-wins-over-the-variables-and-an-5d3c11fb
+  target: ux.librarycomponent.shell-layout
+  predicate: tests
+  layer: testing
+  targetLayer: ux
+  category: structural
+- source: testing.testcasesketch.shell-layout-chrome-variables-leaves-the-insets-out-of-a-shell-that-is-not-the-page-one-embedded-in-7cab8399
   target: ux.librarycomponent.shell-layout
   predicate: tests
   layer: testing
@@ -16148,6 +16166,36 @@
   targetLayer: ux
   category: structural
 - source: testing.testcasesketch.shell-layout-document-flow-the-sidebar-stays-beside-a-long-page-expanded-and-collapsed-desktop
+  target: ux.librarycomponent.shell-layout
+  predicate: tests
+  layer: testing
+  targetLayer: ux
+  category: structural
+- source: testing.testcasesketch.shell-layout-safe-area-an-embedded-shell-is-not-at-the-screens-edges-and-takes-no-inset
+  target: ux.librarycomponent.shell-layout
+  predicate: tests
+  layer: testing
+  targetLayer: ux
+  category: structural
+- source: testing.testcasesketch.shell-layout-safe-area-on-a-phone-the-mobile-header-takes-the-top-inset-and-the-menu-drawer-clears-88f136dd
+  target: ux.librarycomponent.drawer
+  predicate: tests
+  layer: testing
+  targetLayer: ux
+  category: structural
+- source: testing.testcasesketch.shell-layout-safe-area-on-a-phone-the-mobile-header-takes-the-top-inset-and-the-menu-drawer-clears-88f136dd
+  target: ux.librarycomponent.shell-layout
+  predicate: tests
+  layer: testing
+  targetLayer: ux
+  category: structural
+- source: testing.testcasesketch.shell-layout-safe-area-the-titlebar-topbar-and-statusbar-add-the-insets-to-their-heights-and-the-174e9905
+  target: ux.librarycomponent.shell-layout
+  predicate: tests
+  layer: testing
+  targetLayer: ux
+  category: structural
+- source: testing.testcasesketch.shell-layout-safe-area-without-a-titlebar-the-topbar-takes-the-top-inset
   target: ux.librarycomponent.shell-layout
   predicate: tests
   layer: testing
@@ -18794,6 +18842,11 @@
   category: structural
 - source: testing.testcoveragetarget.advanced-overlays
   target: testing.testcasesketch.integration-advanced-overlay-components-dark-canvas-split-pane-dark-snapshot
+  predicate: composes
+  layer: testing
+  category: structural
+- source: testing.testcoveragetarget.advanced-overlays
+  target: testing.testcasesketch.integration-advanced-overlay-components-drawer-component-keeps-its-header-and-last-row-clear-of-the-e16f6d77
   predicate: composes
   layer: testing
   category: structural
@@ -31876,6 +31929,11 @@
   layer: testing
   category: structural
 - source: testing.testcoveragetarget.shell-scroll-model
+  target: testing.testcasesketch.shell-layout-chrome-variables-adds-the-safe-area-insets-to-the-bars-at-the-screens-edges-and-to-c70959f8
+  predicate: composes
+  layer: testing
+  category: structural
+- source: testing.testcoveragetarget.shell-scroll-model
   target: testing.testcasesketch.shell-layout-chrome-variables-gives-each-shell-its-own-a-nested-one-included
   predicate: composes
   layer: testing
@@ -31887,6 +31945,11 @@
   category: structural
 - source: testing.testcoveragetarget.shell-scroll-model
   target: testing.testcasesketch.shell-layout-chrome-variables-keeps-the-apps-own-style-which-wins-over-the-variables-and-an-5d3c11fb
+  predicate: composes
+  layer: testing
+  category: structural
+- source: testing.testcoveragetarget.shell-scroll-model
+  target: testing.testcasesketch.shell-layout-chrome-variables-leaves-the-insets-out-of-a-shell-that-is-not-the-page-one-embedded-in-7cab8399
   predicate: composes
   layer: testing
   category: structural
@@ -31937,6 +32000,26 @@
   category: structural
 - source: testing.testcoveragetarget.shell-scroll-model
   target: testing.testcasesketch.shell-layout-document-flow-the-sidebar-stays-beside-a-long-page-expanded-and-collapsed-desktop
+  predicate: composes
+  layer: testing
+  category: structural
+- source: testing.testcoveragetarget.shell-scroll-model
+  target: testing.testcasesketch.shell-layout-safe-area-an-embedded-shell-is-not-at-the-screens-edges-and-takes-no-inset
+  predicate: composes
+  layer: testing
+  category: structural
+- source: testing.testcoveragetarget.shell-scroll-model
+  target: testing.testcasesketch.shell-layout-safe-area-on-a-phone-the-mobile-header-takes-the-top-inset-and-the-menu-drawer-clears-88f136dd
+  predicate: composes
+  layer: testing
+  category: structural
+- source: testing.testcoveragetarget.shell-scroll-model
+  target: testing.testcasesketch.shell-layout-safe-area-the-titlebar-topbar-and-statusbar-add-the-insets-to-their-heights-and-the-174e9905
+  predicate: composes
+  layer: testing
+  category: structural
+- source: testing.testcoveragetarget.shell-scroll-model
+  target: testing.testcasesketch.shell-layout-safe-area-without-a-titlebar-the-topbar-takes-the-top-inset
   predicate: composes
   layer: testing
   category: structural

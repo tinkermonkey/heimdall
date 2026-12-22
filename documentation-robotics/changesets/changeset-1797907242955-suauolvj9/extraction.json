@@ -1,0 +1,79 @@
+{
+  "version": 1,
+  "changesetId": "changeset-1797907242955-suauolvj9",
+  "changesetName": "extract-57d8c47..9e0248c",
+  "gitHead": "9e0248cba43f7acf7a373efe69946f2f71f54fab",
+  "since": "origin/main",
+  "base": "57d8c47683c65243bf52ab1ff539c14bea497d1a",
+  "layers": null,
+  "writtenAt": "2026-12-22T02:40:43.623Z",
+  "staged": [
+    {
+      "id": "testing.testcasesketch.shell-layout-chrome-variables-adds-the-safe-area-insets-to-the-bars-at-the-screens-edges-and-to-c70959f8",
+      "file": "src/components/__tests__/ShellLayout.test.tsx",
+      "symbol": "ShellLayout chrome variables > adds the safe-area insets to the bars at the screen's edges, and to what is sized by them",
+      "name": "ShellLayout chrome variables > adds the safe-area insets to the bars at the screen's edges, and to what is sized by them",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.shell-layout-chrome-variables-leaves-the-insets-out-of-a-shell-that-is-not-the-page-one-embedded-in-7cab8399",
+      "file": "src/components/__tests__/ShellLayout.test.tsx",
+      "symbol": "ShellLayout chrome variables > leaves the insets out of a shell that is not the page: one embedded in a box or nested in another",
+      "name": "ShellLayout chrome variables > leaves the insets out of a shell that is not the page: one embedded in a box or nested in another",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.integration-advanced-overlay-components-drawer-component-keeps-its-header-and-last-row-clear-of-the-e16f6d77",
+      "file": "tests/overlay-advanced.spec.ts",
+      "symbol": "integration: Advanced Overlay Components > Drawer Component > keeps its header and last row clear of the device safe area (#742)",
+      "name": "integration: Advanced Overlay Components > Drawer Component > keeps its header and last row clear of the device safe area (#742)",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.shell-layout-safe-area-an-embedded-shell-is-not-at-the-screens-edges-and-takes-no-inset",
+      "file": "tests/shell-scroll.spec.ts",
+      "symbol": "ShellLayout safe area > an embedded shell is not at the screen's edges and takes no inset",
+      "name": "ShellLayout safe area > an embedded shell is not at the screen's edges and takes no inset",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.shell-layout-safe-area-on-a-phone-the-mobile-header-takes-the-top-inset-and-the-menu-drawer-clears-88f136dd",
+      "file": "tests/shell-scroll.spec.ts",
+      "symbol": "ShellLayout safe area > on a phone the mobile header takes the top inset and the menu drawer clears the notch",
+      "name": "ShellLayout safe area > on a phone the mobile header takes the top inset and the menu drawer clears the notch",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.shell-layout-safe-area-the-titlebar-topbar-and-statusbar-add-the-insets-to-their-heights-and-the-174e9905",
+      "file": "tests/shell-scroll.spec.ts",
+      "symbol": "ShellLayout safe area > the titlebar, topbar and statusbar add the insets to their heights, and the sidebar and scroll padding follow",
+      "name": "ShellLayout safe area > the titlebar, topbar and statusbar add the insets to their heights, and the sidebar and scroll padding follow",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.shell-layout-safe-area-without-a-titlebar-the-topbar-takes-the-top-inset",
+      "file": "tests/shell-scroll.spec.ts",
+      "symbol": "ShellLayout safe area > without a titlebar the topbar takes the top inset",
+      "name": "ShellLayout safe area > without a titlebar the topbar takes the top inset",
+      "origin": {
+        "by": "agent"
+      }
+    }
+  ],
+  "updated": [],
+  "candidateDeletes": [],
+  "suggestedLinks": [],
+  "suggestedDeletes": []
+}

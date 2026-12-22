@@ -19,6 +19,13 @@ const TOPBAR_HEIGHT = 48
 const MOBILE_HEADER_HEIGHT = 56
 const STATUSBAR_HEIGHT = 27
 
+// The device's safe-area insets (a notch, the home indicator): 0 unless the page sets `viewport-fit=cover`.
+// The bar at the top edge and the statusbar at the bottom edge add them to their heights, so every
+// consumer of those heights (the sidebar column, `--shell-sticky-top`, the root's scroll-padding) follows
+// the bars (#743).
+const SAFE_AREA_TOP = 'env(safe-area-inset-top, 0px)'
+const SAFE_AREA_BOTTOM = 'env(safe-area-inset-bottom, 0px)'
+
 // What `--shell-height` is in ShellLayout.css when the app does not set it: the shell fills the window.
 const FULL_WINDOW_HEIGHTS = new Set(['100dvh', '100vh'])
 
@@ -42,9 +49,9 @@ const INTENT_EVENTS = ['pointerdown', 'keydown', 'wheel', 'touchstart', 'click']
 // What a page-level shell sets on the page's root: scroll-padding for its sticky chrome, and its colours
 // for the window (overscroll, the area past a short page, the scrollbar). The values are numbers and
 // design tokens, so the string is safe as the <style>'s text.
-function rootRules(stickyTop: string, statusbarHeight: number): string {
+function rootRules(stickyTop: string, statusbarHeight: string): string {
   return (
-    `:root{scroll-padding-top:${stickyTop};scroll-padding-bottom:${statusbarHeight}px;` +
+    `:root{scroll-padding-top:${stickyTop};scroll-padding-bottom:${statusbarHeight};` +
     // Overscroll and the area past a short page show the shell, never white. The scrollbar is the
     // shell's colours on the root's background; `body` resets it, so the canvas's own scrollers and
     // the overlays in portals keep the platform's.
@@ -125,18 +132,12 @@ export const ShellLayout = React.forwardRef<HTMLDivElement, ShellLayoutProps>(
     const renderStatusbar = statusbar && !statusbar.hide
 
     // This shell's own chrome heights, on its own element (see ShellLayout.css): known from the props
-    // and the viewport, so they are the same in server HTML and need no :has() on the page.
+    // and the viewport, so they are the same in server HTML and need no :has() on the page. They are
+    // worked out below, once it is known whether the shell is the page.
     const showMobileHeader = !renderTopbar && isMobile && renderSidebar
     const titlebarHeight = renderTitlebar ? TITLEBAR_HEIGHT : 0
     const topbarHeight = renderTopbar ? TOPBAR_HEIGHT : showMobileHeader ? MOBILE_HEADER_HEIGHT : 0
     const statusbarHeight = renderStatusbar ? STATUSBAR_HEIGHT : 0
-    const stickyTop = `calc(${titlebarHeight}px + ${topbarHeight}px)`
-    const chromeVars = {
-      '--shell-titlebar-h': `${titlebarHeight}px`,
-      '--shell-topbar-h': `${topbarHeight}px`,
-      '--shell-statusbar-h': `${statusbarHeight}px`,
-      '--shell-sticky-top': stickyTop,
-    } as React.CSSProperties
 
     // A shell that fills the window (no `--shell-height`) is the page: it keeps scroll anchors clear of
     // its sticky chrome and styles the window, with a <style> it renders (so the rules are in server
@@ -154,6 +155,30 @@ export const ShellLayout = React.forwardRef<HTMLDivElement, ShellLayoutProps>(
     }, [heightOverride, className])
     const isPageShell =
       (heightOverride === undefined || FULL_WINDOW_HEIGHTS.has(String(heightOverride).trim())) && !heightFromClass
+
+    // Only a shell that fills the window is at the screen's edges: one embedded in a box, or nested in
+    // another shell, keeps its plain heights. The top inset goes to the bar at the top edge: the titlebar,
+    // else the topbar (or mobile header).
+    const titlebarAtEdge = isPageShell && titlebarHeight > 0
+    const topbarAtEdge = isPageShell && titlebarHeight === 0 && topbarHeight > 0
+    const statusbarAtEdge = isPageShell && statusbarHeight > 0
+    const titlebarInset = titlebarAtEdge ? SAFE_AREA_TOP : '0px'
+    const topbarInset = topbarAtEdge ? SAFE_AREA_TOP : '0px'
+    const statusbarInset = statusbarAtEdge ? SAFE_AREA_BOTTOM : '0px'
+    const barHeight = (px: number, inset: string) => (inset === '0px' ? `${px}px` : `calc(${px}px + ${inset})`)
+    const statusbarSize = barHeight(statusbarHeight, statusbarInset)
+    const stickyInset = titlebarAtEdge || topbarAtEdge ? ' + ' + SAFE_AREA_TOP : ''
+    const stickyTop = `calc(${titlebarHeight}px + ${topbarHeight}px${stickyInset})`
+    const chromeVars = {
+      '--shell-titlebar-h': barHeight(titlebarHeight, titlebarInset),
+      '--shell-topbar-h': barHeight(topbarHeight, topbarInset),
+      '--shell-statusbar-h': statusbarSize,
+      '--shell-sticky-top': stickyTop,
+      // The part of each height that is the device's safe area, which ShellLayout.css pads the bar by.
+      '--shell-titlebar-inset': titlebarInset,
+      '--shell-topbar-inset': topbarInset,
+      '--shell-statusbar-inset': statusbarInset,
+    } as React.CSSProperties
 
     // The root's scroll-padding (above) makes the browser see the sticky chrome, stuck at the window's
     // edge, as inside the padded edge and out of view: focus that moves into it (Tab, Shift+Tab,
@@ -310,7 +335,7 @@ export const ShellLayout = React.forwardRef<HTMLDivElement, ShellLayoutProps>(
           />
         )}
         {isPageShell && (
-          <style data-shell-root="" nonce={nonce} dangerouslySetInnerHTML={{ __html: rootRules(stickyTop, statusbarHeight) }} />
+          <style data-shell-root="" nonce={nonce} dangerouslySetInnerHTML={{ __html: rootRules(stickyTop, statusbarSize) }} />
         )}
 
         {isMobile && renderSidebar && (
