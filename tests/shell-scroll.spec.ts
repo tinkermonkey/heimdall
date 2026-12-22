@@ -486,6 +486,17 @@ test.describe('ShellLayout safe area', () => {
     expect(actions.right).toBeLessThanOrEqual(LANDSCAPE.width - 47)
   })
 
+  // The side insets are `:where()` rules at the specificity of a bar's own `padding`, so an app's single-class
+  // padding on a bar still wins (#746). Its top and bottom padding stay the shell's: the insets of #743 hold.
+  test('an app\'s single-class padding on a bar still wins over the side insets', async ({ page }) => {
+    await open(page, 'variant=long&sidebar=expanded&titlebar=1&sides=1', LANDSCAPE)
+    await setInsets(page, { top: 47, bottom: 34, left: 47, right: 47 })
+    await page.addStyleTag({ content: '.titlebar, .topbar, .statusbar { padding: 0 14px }' })
+    expect(await pad(page, '.titlebar')).toMatchObject({ top: '47px', left: '14px', right: '14px' })
+    expect(await pad(page, '.topbar')).toMatchObject({ top: '0px', left: '14px', right: '14px' })
+    expect(await pad(page, '.statusbar')).toMatchObject({ bottom: '34px', left: '14px', right: '14px' })
+  })
+
   test('the canvas and topbar take the left inset when there is no sidebar column, and the right inset always', async ({ page }) => {
     // No sidebar.
     await open(page, 'variant=long', LANDSCAPE)

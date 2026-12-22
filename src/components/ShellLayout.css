@@ -60,29 +60,38 @@
   top: 0;
   height: var(--shell-titlebar-h, 48px);
   padding-top: var(--shell-titlebar-inset, 0px);
-  padding-left: calc(16px + var(--shell-inset-left, 0px));
-  padding-right: calc(16px + var(--shell-inset-right, 0px));
 }
 
 .shell-layout > .statusbar {
   bottom: 0;
   height: var(--shell-statusbar-h, 27px);
   padding-bottom: var(--shell-statusbar-inset, 0px);
-  padding-left: calc(16px + var(--shell-inset-left, 0px));
-  padding-right: calc(16px + var(--shell-inset-right, 0px));
 }
 
 .shell-layout__content > .topbar {
   height: var(--shell-topbar-h, 48px);
   padding-top: var(--shell-topbar-inset, 0px);
-  padding-left: calc(16px + var(--shell-content-inset-left, 0px));
-  padding-right: calc(16px + var(--shell-inset-right, 0px));
 }
 
 .shell-layout__sidebar-col,
 .shell-layout__content > .topbar,
 .shell-layout__content > .shell-layout__mobile-header {
   top: var(--shell-titlebar-h, 0px);
+}
+
+/* The side insets pad the bars' content. They are `:where()` rules, at the specificity of the bars' own
+   `padding` (0,1,0), so an app's single-class `padding` on a bar (`.statusbar { padding: 0 14px }`) still
+   wins, as it always has, and takes the side insets with it: add `var(--shell-inset-left, 0px)` and
+   `var(--shell-inset-right, 0px)` to it to keep the bar's content inside them (#746). */
+:where(.shell-layout) > .titlebar,
+:where(.shell-layout) > .statusbar {
+  padding-left: calc(16px + var(--shell-inset-left, 0px));
+  padding-right: calc(16px + var(--shell-inset-right, 0px));
+}
+
+:where(.shell-layout__content) > .topbar {
+  padding-left: calc(16px + var(--shell-content-inset-left, 0px));
+  padding-right: calc(16px + var(--shell-inset-right, 0px));
 }
 
 /* The canvas's rounded top-left corner scrolls away with the page; the sticky bar redraws it, so the
