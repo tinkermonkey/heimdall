@@ -102,15 +102,18 @@ RUN --mount=type=cache,target=/root/.npm \
 # ============================================================================
 # Install the Playwright browsers: Chromium, Firefox and WebKit, with their
 # system libraries (the `firefox` and `webkit` projects in playwright.config.ts
-# run tests/shell-focus-chrome.spec.ts). Same command as the CI workflows
-# (.github/workflows/ci.yml): 900 s because WebKit's libraries are a ~140 MB
-# apt download, and if apt fails, the browsers alone are installed.
+# run tests/shell-focus-chrome.spec.ts). The same script the CI workflows run
+# (.github/workflows/ci.yml): it installs with the libraries, falls back to the
+# browsers alone if apt fails, then launches each browser, so the build fails
+# naming a browser that can't launch instead of producing an image whose
+# Firefox or WebKit don't work (#724). Runs from /opt/deps, which holds
+# node_modules.
 # ============================================================================
+COPY scripts/install-playwright-browsers.mjs /tmp/install-playwright-browsers.mjs
 RUN export PLAYWRIGHT_BROWSERS_PATH=/opt/playwright-browsers && \
-    { timeout 900 npx --prefix /opt/deps playwright install --with-deps chromium firefox webkit || { \
-        echo "WARNING: apt dependencies failed to install; installing the browsers only" >&2 && \
-        npx --prefix /opt/deps playwright install chromium firefox webkit; \
-    }; } && \
+    cd /opt/deps && \
+    node /tmp/install-playwright-browsers.mjs && \
+    rm /tmp/install-playwright-browsers.mjs && \
     apt-get clean && \
     rm -rf /var/lib/apt/lists/*
 

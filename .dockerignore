@@ -20,4 +20,6 @@ design-reference/
 test-app/
 agent-skills/
 scripts/
+# Dockerfile.agent runs this one (#724)
+!scripts/install-playwright-browsers.mjs
 .claude/

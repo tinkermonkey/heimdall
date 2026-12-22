@@ -41,14 +41,11 @@ jobs:
       - name: Install dependencies
         run: npm ci
 
+      # Installs Chromium, Firefox and WebKit with their system libraries (falling back to the
+      # browsers alone if apt fails), then launches each one: a browser that can't launch fails
+      # this step by name instead of the tests (#724). Dockerfile.agent runs the same script.
       - name: Install Playwright browsers
-        run: |
-          # The runner image already has most Chromium libraries. If the Ubuntu
-          # mirrors are unreachable, apt fails; install the browser alone then.
-          timeout 900 npx playwright install --with-deps chromium firefox webkit || {
-            echo "::warning::apt dependencies failed to install; installing the browser only"
-            npx playwright install chromium firefox webkit
-          }
+        run: node scripts/install-playwright-browsers.mjs
 
       - name: Update snapshots
         run: npx playwright test ${{ github.event.inputs.spec }} --update-snapshots=${{ github.event.inputs.mode || 'changed' }} --reporter=line
