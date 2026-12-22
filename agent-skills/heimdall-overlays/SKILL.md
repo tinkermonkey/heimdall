@@ -80,7 +80,7 @@ import { Modal } from '@tinkermonkey/heimdall-ui'
 - Focus goes to the first focusable element when the dialog opens (the close button, whenever `title` is set) and returns to the element that opened it on close. Set `initialFocus` to a selector to start somewhere else, such as the first field of a form; it is a selector, not a ref, so it works for a control inside a child component. `useFocusTrap` takes the same selector as its `initialFocus` option.
 - Backdrop click closes only when the click lands on the backdrop itself, not on the dialog.
 - `dismissible={false}` is for a dialog whose action is running (`ConfirmDialog` sets it for `loading`). It stops the user's close paths only: `onClose` is still yours to call, and it still holds its place in the Escape order, so Escape never reaches an overlay under it. The close button needs `title`, like any header.
-- Escape closes only the topmost open overlay. Modal, ConfirmDialog and Drawer share one stack ordered by when they opened, so a Modal over a Drawer (or two modals) closes one at a time on Escape. `Lightbox`, a visible Tooltip, a drawn Popover panel, an open dropdown panel, an open `CommandPalette`, `MapCanvas`'s pin popover and `GraphCanvas`'s maximized view are on the stack too, so Escape closes the topmost of them first and the overlay under it next. `DetailDrawer` is not. The stack listens on `document`, so a handler on an ancestor that calls `stopPropagation()` on Escape runs first and keeps the key from the overlay.
+- Escape closes only the topmost open overlay. Modal, ConfirmDialog and Drawer share one stack ordered by when they opened, so a Modal over a Drawer (or two modals) closes one at a time on Escape. `Lightbox`, a visible Tooltip (an uncontrolled one, or a controlled one with `onOpenChange`), a drawn Popover panel, an open dropdown panel, an open `CommandPalette`, `MapCanvas`'s pin popover and `GraphCanvas`'s maximized view are on the stack too, so Escape closes the topmost of them first and the overlay under it next. `DetailDrawer` is not. The stack listens on `document`, so a handler on an ancestor that calls `stopPropagation()` on Escape runs first and keeps the key from the overlay; an ancestor or document handler that does not stop it sees the Escape that closes a Popover too. An Escape pressed during an IME composition (`isComposing`) is the composition's: it closes nothing. `GraphCanvas` handles an Escape inside the canvas itself (it closes the open popover or clears a lane selection and stops propagation), so the stack never sees that one; its maximized view leaves on an Escape pressed outside the canvas.
 - The footer is a left-aligned flex row with an 8px gap. Add a `flex: 1` spacer (as above) to right-align buttons.
 - The dialog caps at `90%` width and `90vh` height and scrolls internally (`overflow: auto`), which also clips a Popover inside it (a Tooltip's card is portalled, so it is not clipped).
 
@@ -332,7 +332,7 @@ function SaveButton() {
 
 ## Tooltip
 
-Short hover/focus hint attached to a single child element. The card renders in a portal on `document.body` by default, so an `overflow: hidden` ancestor can't clip it. The pointer can move onto the card, Escape hides it without moving focus, and the trigger's own `aria-describedby` is kept (WCAG 1.4.13).
+Short hover/focus hint attached to a single child element. The card renders in a portal on `document.body` by default, so an `overflow: hidden` ancestor can't clip it. The pointer can move onto the card, the card can be pressed and its text selected while the trigger holds focus, Escape hides it without moving focus, and the trigger's own `aria-describedby` is kept (WCAG 1.4.13). `onOpenChange` reports every show and dismissal, and lets an app that holds `open` close the tooltip on Escape.
 
 ```tsx
 import { Tooltip } from '@tinkermonkey/heimdall-ui'
@@ -352,7 +352,9 @@ import { Tooltip } from '@tinkermonkey/heimdall-ui'
 | `ref` | `Ref<HTMLSpanElement>` | — | Forwarded to the `.tooltip-wrapper` span (always mounted; the card exists only while shown) |
 | `...rest` | `HTMLAttributes<HTMLDivElement>` | — | `data-testid`, `aria-*`, `style` and handlers (not `onPointerEnter` / `onPointerLeave`) go on the card, which has `role="tooltip"` |
 | `disabled` | `boolean` | `false` | Suppresses the tooltip |
-| `open` | `boolean` | — | Controlled visibility; ignores hover, focus and Escape |
+| `open` | `boolean` | — | Controlled visibility. With no `onOpenChange` it ignores hover, focus and Escape and is not on the Escape stack; with it, hover, focus, pointer leave, blur and Escape ask the app to change `open` |
+| `defaultOpen` | `boolean` | `false` | Whether an uncontrolled tooltip starts shown; `open` wins when both are given |
+| `onOpenChange` | `(open: boolean) => void` | — | Called with the next visibility on every show and dismissal: the delayed hover or focus show, pointer leave, blur, Escape, and `disabled` turning on while shown. Not called for the state it is already in |
 | `id` | `string` | auto (`useId`) | Tooltip element id |
 
 ### Usage
@@ -380,6 +382,12 @@ import { Tooltip } from '@tinkermonkey/heimdall-ui'
 <Tooltip content="Unsaved changes" open={isDirty} placement="bottom">
   <Button variant="primary" size="sm">Save</Button>
 </Tooltip>
+
+// Controlled with onOpenChange: Escape, pointer leave and blur ask you to close it; hover and focus ask you to open it
+const [hint, setHint] = useState(true)
+<Tooltip content="Unlinks 47 individuals." open={hint} onOpenChange={setHint}>
+  <Button variant="danger" size="sm">Delete class</Button>
+</Tooltip>
 ```
 
 ### Gotchas
@@ -388,11 +396,12 @@ import { Tooltip } from '@tinkermonkey/heimdall-ui'
 - `children` must be a single React element. While the tooltip is visible it gets `aria-describedby`: its own value is kept and the tooltip's id is appended (`"hint tooltip-id"`), then it goes back to what it was.
 - The card is portalled by default: `position: fixed`, `z-index: 2000` (above Select and other dropdown panels, a CommandPalette and a Modal), `max-width: 240px`, on `document.body` (inside a fullscreen element, or a `[data-overlay-root]` such as a maximized `GraphCanvas`, when the trigger is in one). It is placed by `computeTooltipPosition`: the preferred side, else the opposite or a perpendicular side with room, then clamped into the viewport; it follows the trigger on scroll (any ancestor) and resize. In tests the card is under `document.body`, not under the wrapper.
 - `portal={false}` keeps the card inside the wrapper (`position: absolute`, `z-index: 300`), as before: ancestors with `overflow: hidden` or `auto` clip it, and edge handling only flips to the opposite side.
-- A click on the portalled card counts as inside whatever holds the trigger (`containsAcrossPortals`), so it doesn't close a Popover or dropdown panel the Tooltip sits in. Escape hides the card and leaves focus where it was. It joins the overlay Escape stack, so inside a Modal the first Escape hides the tooltip and the second closes the Modal. It shows again when the pointer or focus enters the trigger again. A controlled tooltip (`open`) is not hidden by Escape: there is no change callback, so the caller owns it.
-- The pointer can move onto the card: it hides 100ms after the pointer leaves the trigger and the card, and a move onto the card (or back) cancels that. Focus leaving the trigger hides it at once.
-- With `open` set, `delay` has no effect and there is no change callback; drive `open` from your own state.
+- A click on the portalled card counts as inside whatever holds the trigger (`containsAcrossPortals`), so it doesn't close a Popover or dropdown panel the Tooltip sits in. Escape hides the card and leaves focus where it was. It joins the overlay Escape stack, so inside a Modal the first Escape hides the tooltip and the second closes the Modal. It shows again when the pointer or focus enters the trigger again. A controlled tooltip (`open`) is on that stack only while it is shown and has `onOpenChange`: Escape then calls `onOpenChange(false)` and the tooltip stays until you set `open`. With `open` and no `onOpenChange` it is off the stack, Escape does not hide it and goes to the overlay under it.
+- The pointer can move onto the card: it hides 100ms after the pointer leaves the trigger and the card, and a move onto the card (or back) cancels that. This holds while the trigger has focus too: the pointer leaving hides it, focus or not. Focus leaving hides it at once, unless it moves into the card or within the wrapper, or the blur comes from a press on the card (its text or a link in it), so the card can be pressed and selected while the trigger holds focus. The card's own focus leaving for elsewhere hides it.
+- With `open` set and no `onOpenChange`, `delay` has no effect and hover, focus and Escape are ignored; drive `open` from your own state. With `onOpenChange`, `delay` applies to the request to open.
+- `aria-describedby` is added to the trigger only while the card is in the document, so a server-rendered portalled tooltip (`open`, or `defaultOpen`) renders none until the client draws the card.
 - The card uses shell colors (dark) in both canvas modes.
-- Not for interactive content: it hides when the pointer leaves the trigger and the card, and focus can't move into it. Use Popover for clickable content.
+- Not for interactive content: a link in the card can be pressed, but the card is portalled to the end of the body, out of the tab order, and hides when the pointer and focus leave. Use Popover for content a user works in.
 
 ---
 
@@ -576,6 +585,7 @@ useEffect(() => {
 
 - No built-in shortcut: bind ⌘K / Ctrl+K yourself (as above).
 - Selecting a command (click or Enter) calls `onSelect()` and then `onClose()`; do not close it again in `onSelect`.
+- An Enter or Escape pressed during an IME composition (`isComposing`) goes to the composition: Enter commits the candidate without running the highlighted command, and Escape cancels the composition without closing the palette.
 - The built-in search is a case-insensitive substring match on a string `label`, a string `description` and `searchText`, not `group`. A node `label` or `description` is not read: give `searchText`, or filter yourself with `filter`.
 - `defaultCommandFilter(command, query)` is the built-in match, exported to wrap in your own `filter` (for example, to match `group` too).
 - Open it with a query and read each keystroke without the DOM: `query` + `onQueryChange`. Set `query` before `open` goes true; clear it yourself on close or after a selection (a controlled query is never reset by the palette). For results from elsewhere (a server), pass `filter={false}` and the matching `commands`.

@@ -3,8 +3,12 @@ import { useEffect, useRef } from 'react'
 export interface OverlayEscapeStack {
   /** Adds an overlay to the top of the stack; returns a function that removes it again. */
   register: (onClose: () => void) => () => void
-  /** Closes the topmost registered overlay when `e` is Escape. Returns whether one was closed. */
-  handleKeyDown: (e: { key: string }) => boolean
+  /**
+   * Closes the topmost registered overlay when `e` is Escape. Returns whether one was closed.
+   * An Escape pressed during an IME composition (`isComposing`) belongs to the composition: it
+   * cancels it and closes nothing.
+   */
+  handleKeyDown: (e: { key: string; isComposing?: boolean }) => boolean
   size: () => number
 }
 
@@ -24,7 +28,7 @@ export function createOverlayEscapeStack(): OverlayEscapeStack {
       }
     },
     handleKeyDown(e) {
-      if (e.key !== 'Escape' || stack.length === 0) return false
+      if (e.key !== 'Escape' || e.isComposing || stack.length === 0) return false
       stack[stack.length - 1].onClose()
       return true
     },

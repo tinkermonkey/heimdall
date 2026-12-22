@@ -1,6 +1,7 @@
 // @vitest-environment jsdom
-// Tooltip (#665): the card renders in a portal by default, is placed by computeTooltipPosition, can be reached with the
-// pointer, hides on Escape without moving focus, and keeps the trigger's own aria-describedby (WCAG 1.4.13).
+// Tooltip (#665, #757): the card renders in a portal by default, is placed by computeTooltipPosition, can be reached with the
+// pointer and pressed while the trigger holds focus, hides on Escape without moving focus, keeps the trigger's own
+// aria-describedby (WCAG 1.4.13), and reports every show and dismissal through onOpenChange.
 import { act, createRef } from 'react'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import { createElement as h } from 'react'
@@ -151,6 +152,21 @@ describe('Tooltip host and containment', () => {
   it('draws a portal={false} open tooltip inline on the server', () => {
     expect(renderToString(tip({ open: true, portal: false }))).toContain('role="tooltip"')
   })
+
+  it('points aria-describedby at the card only where the card is in the document', () => {
+    // Portalled: nothing is drawn on the server, so nothing may name its id.
+    expect(renderToString(tip({ open: true, id: 'tip-1' }))).not.toContain('aria-describedby')
+    // Inline: the card is in the markup, so the trigger names it.
+    const inline = renderToString(tip({ open: true, portal: false, id: 'tip-1' }))
+    expect(inline).toContain('aria-describedby="tip-1"')
+    expect(inline).toContain('id="tip-1"')
+  })
+
+  it('names the card once it is drawn on the client', () => {
+    mount(tip({ open: true, id: 'tip-1' }))
+    expect(button().getAttribute('aria-describedby')).toBe('tip-1')
+    expect(document.getElementById('tip-1')).toBe(card())
+  })
 })
 
 describe('Tooltip portal={false}', () => {
@@ -296,6 +312,97 @@ describe('Tooltip hoverable (WCAG 1.4.13 hoverable, persistent)', () => {
   })
 })
 
+// A press on the card moves focus off the trigger before the press ends: to a link in the card, or to the body.
+describe('Tooltip card press while the trigger holds focus (#757)', () => {
+  const pointerDown = (el: Element) => act(() => void el.dispatchEvent(new MouseEvent('pointerdown', { bubbles: true })))
+  const pointerUp = () => act(() => void window.dispatchEvent(new MouseEvent('pointerup')))
+  const withLink = () => tip({ content: h('span', null, 'Docs: ', h('a', { href: '#docs', 'data-testid': 'docs' }, 'open the guide')) })
+  const focusTrigger = () => {
+    act(() => button().focus())
+    advance(0)
+  }
+
+  it('stays open when a press on the card text takes focus off the trigger', () => {
+    mount(tip())
+    focusTrigger()
+    pointerDown(card()!)
+    act(() => button().blur()) // focus goes to the body: a blur with no relatedTarget
+    expect(card()).not.toBeNull()
+    pointerUp()
+    advance(500)
+    expect(card()).not.toBeNull()
+  })
+
+  it('hides on a blur once the press is over', () => {
+    mount(tip())
+    focusTrigger()
+    pointerDown(card()!)
+    pointerUp()
+    act(() => button().blur())
+    expect(card()).toBeNull()
+  })
+
+  it('stays open when focus moves from the trigger to a link in the card', () => {
+    mount(withLink())
+    focusTrigger()
+    const link = document.querySelector<HTMLElement>('[data-testid="docs"]')!
+    act(() => link.focus())
+    expect(document.activeElement).toBe(link)
+    expect(card()).not.toBeNull()
+  })
+
+  it('hides when focus leaves the card for somewhere else', () => {
+    mount(withLink())
+    focusTrigger()
+    const link = document.querySelector<HTMLElement>('[data-testid="docs"]')!
+    act(() => link.focus())
+    act(() => link.blur())
+    expect(card()).toBeNull()
+  })
+
+  it('stays open when focus moves from the card back to the trigger', () => {
+    mount(withLink())
+    focusTrigger()
+    const link = document.querySelector<HTMLElement>('[data-testid="docs"]')!
+    act(() => link.focus())
+    act(() => button().focus())
+    expect(card()).not.toBeNull()
+  })
+
+  it('stays open when focus moves to another element inside the wrapper', () => {
+    mount(
+      h(
+        Tooltip,
+        { content: 'Reload schema', delay: 0 } as TooltipProps,
+        h('div', null, h('button', { type: 'button', id: 'one' }, 'One'), h('button', { type: 'button', id: 'two' }, 'Two')),
+      ),
+    )
+    act(() => document.querySelector<HTMLElement>('#one')!.focus())
+    advance(0)
+    act(() => document.querySelector<HTMLElement>('#two')!.focus())
+    expect(card()).not.toBeNull()
+  })
+
+  it('still hides at once when focus goes to an element outside the card and the wrapper', () => {
+    const outside = document.createElement('button')
+    document.body.appendChild(outside)
+    mount(tip())
+    focusTrigger()
+    act(() => outside.focus())
+    expect(card()).toBeNull()
+    outside.remove()
+  })
+
+  it('passes a pointerdown on the card to the app handler', () => {
+    const onPointerDown = vi.fn()
+    mount(tip({ onPointerDown } as never))
+    hover()
+    pointerDown(card()!)
+    expect(onPointerDown).toHaveBeenCalledTimes(1)
+    pointerUp()
+  })
+})
+
 describe('Tooltip props', () => {
   it('forwards ref to the .tooltip-wrapper span', () => {
     const ref = createRef<HTMLSpanElement>()
@@ -337,5 +444,192 @@ describe('Tooltip props', () => {
     expect(card()!.parentElement).toBe(document.body)
     m.render(tip({ open: false }))
     expect(card()).toBeNull()
+  })
+})
+
+describe('Tooltip onOpenChange and defaultOpen (#757)', () => {
+  it('fires true on the delayed hover show and false on pointer leave, once each', () => {
+    const onOpenChange = vi.fn()
+    mount(tip({ delay: 200, onOpenChange }))
+    over(button())
+    advance(199)
+    expect(onOpenChange).not.toHaveBeenCalled()
+    advance(1)
+    expect(onOpenChange).toHaveBeenCalledTimes(1)
+    expect(onOpenChange).toHaveBeenLastCalledWith(true)
+    out(button())
+    advance(100)
+    expect(onOpenChange).toHaveBeenCalledTimes(2)
+    expect(onOpenChange).toHaveBeenLastCalledWith(false)
+  })
+
+  it('fires true on focus and false on blur', () => {
+    const onOpenChange = vi.fn()
+    mount(tip({ onOpenChange }))
+    act(() => button().focus())
+    advance(0)
+    expect(onOpenChange).toHaveBeenLastCalledWith(true)
+    act(() => button().blur())
+    expect(onOpenChange).toHaveBeenLastCalledWith(false)
+    expect(onOpenChange).toHaveBeenCalledTimes(2)
+  })
+
+  it('fires false on Escape, once, and not again when the pointer then leaves', () => {
+    const onOpenChange = vi.fn()
+    mount(tip({ onOpenChange }))
+    hover()
+    onOpenChange.mockClear()
+    pressKey('Escape')
+    expect(card()).toBeNull()
+    expect(onOpenChange).toHaveBeenCalledTimes(1)
+    expect(onOpenChange).toHaveBeenCalledWith(false)
+    out(button())
+    advance(100)
+    expect(onOpenChange).toHaveBeenCalledTimes(1)
+  })
+
+  it('does not fire for a state it is already in: hovering a tooltip that is shown', () => {
+    const onOpenChange = vi.fn()
+    mount(tip({ onOpenChange }))
+    hover()
+    onOpenChange.mockClear()
+    over(button())
+    advance(500)
+    expect(onOpenChange).not.toHaveBeenCalled()
+  })
+
+  it('fires false when disabled turns on while it is shown', () => {
+    const onOpenChange = vi.fn()
+    const m = mount(tip({ onOpenChange }))
+    hover()
+    onOpenChange.mockClear()
+    m.render(tip({ onOpenChange, disabled: true }))
+    expect(card()).toBeNull()
+    expect(onOpenChange).toHaveBeenCalledTimes(1)
+    expect(onOpenChange).toHaveBeenCalledWith(false)
+  })
+
+  it('uses the latest callback', () => {
+    const first = vi.fn()
+    const second = vi.fn()
+    const m = mount(tip({ onOpenChange: first }))
+    hover()
+    m.render(tip({ onOpenChange: second }))
+    pressKey('Escape')
+    expect(second).toHaveBeenCalledWith(false)
+    expect(first).not.toHaveBeenCalledWith(false)
+  })
+
+  describe('controlled with onOpenChange', () => {
+    it('is on the Escape stack while open: Escape asks to close it and does not reach the Modal under it', () => {
+      const onClose = vi.fn()
+      const onOpenChange = vi.fn()
+      mount(h(Modal, { open: true, onClose, title: 'Rename' } as never, tip({ open: true, onOpenChange })))
+      pressKey('Escape')
+      expect(onOpenChange).toHaveBeenCalledTimes(1)
+      expect(onOpenChange).toHaveBeenCalledWith(false)
+      expect(onClose).not.toHaveBeenCalled()
+      expect(card()).not.toBeNull() // the app has not updated `open` yet
+    })
+
+    it('the app that follows the request closes it, and the next Escape closes the Modal', () => {
+      const onClose = vi.fn()
+      const view = (open: boolean, onOpenChange: (open: boolean) => void) =>
+        h(Modal, { open: true, onClose, title: 'Rename' } as never, tip({ open, onOpenChange }))
+      let open = true
+      const onOpenChange = vi.fn((next: boolean) => {
+        open = next
+      })
+      const m = mount(view(open, onOpenChange))
+      pressKey('Escape')
+      m.render(view(open, onOpenChange))
+      expect(card()).toBeNull()
+      pressKey('Escape')
+      expect(onClose).toHaveBeenCalledTimes(1)
+    })
+
+    it('is off the stack while closed: Escape goes to the Modal', () => {
+      const onClose = vi.fn()
+      const onOpenChange = vi.fn()
+      mount(h(Modal, { open: true, onClose, title: 'Rename' } as never, tip({ open: false, onOpenChange })))
+      pressKey('Escape')
+      expect(onClose).toHaveBeenCalledTimes(1)
+      expect(onOpenChange).not.toHaveBeenCalled()
+    })
+
+    it('asks to close on pointer leave and on blur, and to open on hover', () => {
+      const onOpenChange = vi.fn()
+      const m = mount(tip({ open: false, onOpenChange }))
+      hover()
+      expect(onOpenChange).toHaveBeenLastCalledWith(true)
+      expect(card()).toBeNull() // `open` is the app's: nothing shows until it says so
+      m.render(tip({ open: true, onOpenChange }))
+      onOpenChange.mockClear()
+      out(button())
+      advance(100)
+      expect(onOpenChange).toHaveBeenCalledWith(false)
+      onOpenChange.mockClear()
+      act(() => button().focus())
+      act(() => button().blur())
+      expect(onOpenChange).toHaveBeenCalledWith(false)
+    })
+
+    it('does not ask to open while it is already open', () => {
+      const onOpenChange = vi.fn()
+      mount(tip({ open: true, onOpenChange }))
+      hover()
+      expect(onOpenChange).not.toHaveBeenCalled()
+    })
+  })
+
+  describe('controlled with no onOpenChange (unchanged)', () => {
+    it('is not on the Escape stack: Escape reaches the Modal and the card stays', () => {
+      const onClose = vi.fn()
+      mount(h(Modal, { open: true, onClose, title: 'Rename' } as never, tip({ open: true })))
+      pressKey('Escape')
+      expect(onClose).toHaveBeenCalledTimes(1)
+      expect(card()).not.toBeNull()
+    })
+
+    it('ignores hover, focus and blur', () => {
+      mount(tip({ open: true }))
+      out(button())
+      advance(500)
+      expect(card()).not.toBeNull()
+      act(() => button().focus())
+      act(() => button().blur())
+      expect(card()).not.toBeNull()
+    })
+  })
+
+  describe('defaultOpen', () => {
+    it('starts shown, and Escape hides it and reports it', () => {
+      const onOpenChange = vi.fn()
+      mount(tip({ defaultOpen: true, onOpenChange }))
+      expect(card()).not.toBeNull()
+      expect(onOpenChange).not.toHaveBeenCalled()
+      pressKey('Escape')
+      expect(card()).toBeNull()
+      expect(onOpenChange).toHaveBeenCalledWith(false)
+    })
+
+    it('starts hidden by default', () => {
+      mount(tip())
+      expect(card()).toBeNull()
+    })
+
+    it('then follows hover and focus as an uncontrolled tooltip does', () => {
+      mount(tip({ defaultOpen: true }))
+      out(button())
+      advance(100)
+      expect(card()).toBeNull()
+      hover()
+      expect(card()).not.toBeNull()
+    })
+
+    it('is ignored when `open` is set', () => {
+      mount(tip({ defaultOpen: true, open: false }))
+      expect(card()).toBeNull()
+    })
   })
 })
