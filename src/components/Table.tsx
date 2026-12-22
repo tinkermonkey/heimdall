@@ -68,6 +68,10 @@ export interface TableProps<T extends Record<string, any>> extends Omit<React.Ta
   /** Skeleton rows drawn while `loading`. Default 5. */
   loadingRows?: number
   emptyState?: React.ReactNode
+  /** Drawn below the rows in a `<tfoot>` row that spans every column, e.g. a `Pagination`. The table
+   *  owns the border between the rows and the footer. Nothing renders while this is empty (`null`,
+   *  `false`, or a component that renders nothing). */
+  footer?: React.ReactNode
   className?: string
 }
 
@@ -90,6 +94,7 @@ const TableInner = React.forwardRef(
       loading = false,
       loadingRows = DEFAULT_LOADING_ROWS,
       emptyState,
+      footer,
       className = '',
       'aria-busy': ariaBusy,
       ...props
@@ -297,6 +302,15 @@ const TableInner = React.forwardRef(
             })
           )}
         </tbody>
+        {footer !== undefined && footer !== null && footer !== false && (
+          <tfoot className="table__foot">
+            <tr>
+              <td className="table__footer-cell" colSpan={columnCount}>
+                {footer}
+              </td>
+            </tr>
+          </tfoot>
+        )}
       </table>
     )
   }

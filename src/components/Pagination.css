@@ -1,0 +1,72 @@
+/* Pagination: a pager that draws no border and no padding of its own. `Table` gives its `footer` both. */
+.pagination {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px 16px;
+  min-width: 0;
+  font-size: 13px;
+  color: rgb(var(--canvas-fg-2));
+}
+
+.pagination__summary {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 2px 12px;
+  min-width: 0;
+}
+
+.pagination__range,
+.pagination__page {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.pagination__range {
+  color: rgb(var(--canvas-fg-1));
+}
+
+.pagination__page {
+  color: rgb(var(--canvas-fg-3));
+}
+
+.pagination__controls {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.pagination__sizes {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.pagination__sizes-label {
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: rgb(var(--canvas-fg-3));
+}
+
+/* The Select fills its box; give it the width of a three-digit size and its chevron. */
+.pagination__size-select {
+  width: 72px;
+}
+
+.pagination__size-select .select__trigger {
+  height: 28px;
+  padding: 0 8px;
+  font-size: 12px;
+}
+
+.pagination__buttons {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}

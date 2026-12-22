@@ -1,6 +1,6 @@
 ---
 name: heimdall-data-display
-description: Heimdall component guide for Data Display: StatTile, StatGrid, Table, KVGrid, InspectorPanel, ResultCard, AssetCard, AssetGrid, MapCanvas, EmptyState
+description: Heimdall component guide for Data Display: StatTile, StatGrid, Table, Pagination, KVGrid, InspectorPanel, ResultCard, AssetCard, AssetGrid, MapCanvas, EmptyState
 ---
 
 Import all components from `@tinkermonkey/heimdall-ui`. Import the CSS once at your app entry point:
@@ -128,6 +128,7 @@ import { Table, type Column, type TableSort } from '@tinkermonkey/heimdall-ui'
 | `loading` | `boolean` | `false` | Draws `loadingRows` skeleton rows in place of the rows and sets `aria-busy`; `emptyState` is not shown |
 | `loadingRows` | `number` | `5` | Skeleton rows drawn while `loading` |
 | `emptyState` | `ReactNode` | — | Single full-width row shown when `data` is empty (and not `loading`) |
+| `footer` | `ReactNode` | — | Drawn below the rows in a `<tfoot>` row that spans every column, e.g. a `Pagination`. The table draws the border between the rows and the footer. Nothing is drawn for `null`, `false` or a component that renders nothing |
 | `className` | `string` | `''` | Extra class on the `<table>` |
 
 `TableProps` also takes the `<table>`'s own attributes (`data-testid`, `aria-label`, `id`, `style`, ...), put on the `<table>`.
@@ -260,7 +261,80 @@ function HostTable() {
 - The `rowHref` anchor wraps the first data cell's content and gives the link its name, so that column's `render` must return text or non-interactive content (no links or buttons: they would nest inside the anchor), and a first cell with no text is a link with no name. Put actions in another column.
 - When `data` is empty and `emptyState` is unset, the body renders nothing — no placeholder row.
 - `TableProps` extends the `<table>`'s attributes and they go on the `<table>`; `rowProps` does the same for a row. A `ref` is forwarded to the `<table>`.
+- `footer` takes the whole footer content, not a row: pass `<Pagination />` (or any node) and the table wraps it in the `<tfoot>` row and draws the divider, so the content needs no border or background of its own. A footer stays while `loading` and under an `emptyState`.
 - The table has `overflow: hidden` and `width: 100%`; wrap it in a scroll container for wide data.
+
+---
+
+## Pagination
+
+Pager for a list shown a page at a time: "51–100 of 208", "Page 2 of 5", previous and next buttons and an optional "Rows" size picker. Page-based (`page` counts from 1). It keeps no state: the owner holds `page` and `pageSize`.
+
+```tsx
+import { Pagination } from '@tinkermonkey/heimdall-ui'
+```
+
+### Props
+
+| Prop | Type | Default | Description |
+| ---- | ---- | ------- | ----------- |
+| `page` | `number` | — | Current page, from 1. A page past the last is shown as the last |
+| `pageSize` | `number` | — | Rows on a page |
+| `total` | `number` | — | Rows in all. With `0` nothing is rendered |
+| `onPageChange` | `(page: number) => void` | — | Called with the page previous or next asks for (from 1) |
+| `pageSizes` | `number[]` | — | Sizes for the "Rows" picker. It shows only together with `onPageSizeChange`, and not with `compact`. The current `pageSize` is offered even when it is not listed |
+| `onPageSizeChange` | `(pageSize: number) => void` | — | Called with the size the picker chose (a number) |
+| `compact` | `boolean` | `false` | For a narrow card: drops "Page X of Y" and the size picker |
+| `aria-label` | `string` | `'Pagination'` | Name of the `<nav>`; give each pager its own name when a page holds more than one |
+| `className` | `string` | `''` | Extra class on the `<nav>` |
+
+`PaginationProps` also takes the `<nav>`'s own attributes (`id`, `data-testid`, `style`, ...). A `ref` is forwarded to the `<nav>`.
+
+### Example
+
+```tsx
+function HostList() {
+  const [page, setPage] = useState(1)
+  const [pageSize, setPageSize] = useState(50)
+  const { rows, total, isFetching } = useHosts({ page, pageSize })
+
+  return (
+    <Table
+      columns={columns}
+      data={rows}
+      rowKey="id"
+      loading={isFetching}
+      footer={
+        <Pagination
+          page={page}
+          pageSize={pageSize}
+          total={total}
+          onPageChange={setPage}
+          pageSizes={[25, 50, 100]}
+          onPageSizeChange={(size) => {
+            setPageSize(size)
+            setPage(1)
+          }}
+        />
+      }
+    />
+  )
+}
+
+// In a narrow card, outside a table
+<Pagination compact page={page} pageSize={20} total={total} onPageChange={setPage} />
+```
+
+### Gotchas
+
+- **It is page-based, not offset-based.** For a server that takes an offset, send `(page - 1) * pageSize`.
+- **Reset the page when the size changes.** A new `pageSize` changes the page count; the component does not call `onPageChange` for you, so set `page` back to 1 in `onPageSizeChange` (or wherever the new size lands).
+- The range ("51–100 of 208") is a polite live region, read whole, so a screen reader announces it when the page changes. "Page 2 of 5" is not announced.
+- Previous and next are native buttons with `aria-label`s "Previous page" and "Next page", disabled at the ends. When the one just used becomes disabled, focus moves to the other, so a keyboard user is not dropped on the page. There are no first or last buttons.
+- The `<nav>` is labelled "Pagination" by default. With two pagers on one page, pass `aria-label` ("Hosts pages", "Events pages") so the landmarks differ.
+- It draws no border and no padding of its own: `Table`'s `footer` slot supplies both, and in a card the card does.
+- Render the pager only with data you have a `total` for. While the first page loads, `total` is unknown: pass `0` (nothing renders) or keep the last known total, rather than a guess.
+- The size picker is a `Select`; its panel renders in a portal, opening upward, so the table's clipping does not cut it off.
 
 ---
 

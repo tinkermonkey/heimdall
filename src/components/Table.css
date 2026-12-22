@@ -168,3 +168,20 @@ body.dark-canvas .table__row--skeleton:hover {
 .table__checkbox:disabled {
   cursor: default;
 }
+
+/* Footer (`footer`): one row under the body. The table draws the border between them; the footer's own
+   content (a Pagination) draws none. A footer that renders nothing leaves no bar behind. */
+.table__foot {
+  background: rgb(var(--canvas-card));
+}
+
+.table__footer-cell {
+  padding: 8px 14px;
+  color: rgb(var(--canvas-fg-2));
+  border-top: 1px solid rgb(var(--canvas-border));
+}
+
+.table__footer-cell:empty {
+  padding: 0;
+  border: 0;
+}
