@@ -5,15 +5,15 @@ testing.environmentfactor.ci-chromium-rendering-environment:
   type: environmentfactor
   layer_id: testing
   name: CI Chromium Rendering Environment
-  description: Screenshots are compared against -linux.png baselines rasterized here; a different OS, Chromium build or font set shifts pixels. tests/shell-focus-chrome.spec.ts also runs in the firefox and webkit projects (behaviour only, no screenshots).
+  description: "Screenshots are compared against -linux.png baselines rasterized here: the official Playwright image (pinned with @playwright/test and checked by scripts/check-playwright-image.mjs, #769; a bump can move baselines, RELEASE.md 'Bumping Playwright') on the ubuntu-latest runner. A different OS, Chromium build or font set shifts pixels. tests/shell-focus-chrome.spec.ts also runs in the firefox and webkit projects (behaviour only, no screenshots)."
   attributes:
     factorType: os
-    value: ubuntu-latest, Playwright Chromium, TZ=UTC, bundled Inter and JetBrains Mono fonts
+    value: Playwright official image mcr.microsoft.com/playwright:v<@playwright/test version>-noble (Ubuntu 24.04) on the ubuntu-latest runner, Playwright Chromium, TZ=UTC, bundled Inter and JetBrains Mono fonts
   source_reference:
     provenance: inferred
     locations:
       - file: playwright.config.ts
   metadata:
     created_at: 2026-11-24T19:01:20.588Z
-    updated_at: 2026-12-21T21:25:07.297Z
-    version: 2
+    updated_at: 2026-12-22T16:49:21.800Z
+    version: 3

@@ -405,7 +405,7 @@ technology.artifact.playwright-browser-install-script:
   type: artifact
   layer_id: technology
   name: Playwright Browser Install Script
-  description: "scripts/install-playwright-browsers.mjs: runs `npx playwright install --with-deps chromium firefox webkit` (900 s timeout); if it fails, warns and runs the install without --with-deps; then launches chromium, firefox and webkit headless (60 s each) from the working directory's @playwright/test and exits 1 if any did not start. Each failure is named with a headline from its launch error: a GitHub Actions error annotation (`::error::`) on Actions, a line starting `error:` elsewhere. The closing line covers both a failed system-library install and a failed browser download. Called by ci.yml, release.yml, update-snapshots.yml and Dockerfile.agent (#724)."
+  description: "scripts/install-playwright-browsers.mjs: launches chromium, firefox and webkit headless (60 s each) from the working directory's @playwright/test and exits 1 if any did not start. Each failure is named with a headline from its launch error: a GitHub Actions error annotation (`::error::`) on Actions, a line starting `error:` elsewhere. With --check-only (the CI jobs, which run in the official Playwright image, #769) that is all it does. Without it (Dockerfile.agent) it first runs `npx playwright install --with-deps chromium firefox webkit` (900 s timeout) and, if that fails, the install without --with-deps; the closing line covers both a failed system-library install and a failed browser download (#724)."
   attributes:
     artifactType: script
   source_reference:
@@ -414,8 +414,26 @@ technology.artifact.playwright-browser-install-script:
       - file: scripts/install-playwright-browsers.mjs
   metadata:
     created_at: 2026-12-22T01:00:52.615Z
-    updated_at: 2026-12-22T13:59:54.099Z
-    version: 2
+    updated_at: 2026-12-22T16:49:21.799Z
+    version: 3
+technology.artifact.playwright-image-version-check-script:
+  id: 72ebbc7a-a8b0-4b32-aaff-b956f59c9282
+  path: technology.artifact.playwright-image-version-check-script
+  spec_node_id: technology.artifact
+  type: artifact
+  layer_id: technology
+  name: Playwright Image Version Check Script
+  description: "scripts/check-playwright-image.mjs (npm run check:playwright-image): reads every mcr.microsoft.com/playwright image reference under .github/workflows/ (comments dropped) and fails, naming both versions, when a tag differs from the installed @playwright/test, is floating (:noble, :latest), when package.json declares a range or a version other than the installed one, when a workflow that runs the suite or the launch check names no image, or when no workflow uses the image. Run as an early step of each browser job and in ci.yml's Checks job (#769)."
+  attributes:
+    artifactType: script
+  source_reference:
+    provenance: manual
+    locations:
+      - file: scripts/check-playwright-image.mjs
+  metadata:
+    created_at: 2026-12-22T15:34:59.483Z
+    updated_at: 2026-12-22T15:34:59.483Z
+    version: 1
 technology.artifact.playwright-test-runner:
   id: 11db3096-9300-4451-906b-bc78b1ee821b
   path: technology.artifact.playwright-test-runner
@@ -423,7 +441,7 @@ technology.artifact.playwright-test-runner:
   type: artifact
   layer_id: technology
   name: Playwright Test Runner
-  description: "@playwright/test devDependency driving the browser-based visual/behavioral regression suite in tests/, including all graph-*.spec.ts files."
+  description: "@playwright/test devDependency, pinned to an exact version (no range) that must equal the tag of the mcr.microsoft.com/playwright image the CI jobs run in (scripts/check-playwright-image.mjs; RELEASE.md 'Bumping Playwright'), driving the browser-based visual/behavioral regression suite in tests/, including all graph-*.spec.ts files."
   attributes:
     artifactType: library
   source_reference:
@@ -433,8 +451,8 @@ technology.artifact.playwright-test-runner:
         symbol: devDependencies.@playwright/test
   metadata:
     created_at: 2026-09-18T14:33:15.236Z
-    updated_at: 2026-09-18T14:33:15.236Z
-    version: 1
+    updated_at: 2026-12-22T16:49:21.800Z
+    version: 2
 technology.artifact.react-dom-peer-dependency:
   id: 76d94b3e-c4d9-4408-aeb1-70ad3a7e0385
   path: technology.artifact.react-dom-peer-dependency

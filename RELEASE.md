@@ -33,8 +33,10 @@ workflow (`.github/workflows/release.yml`).
      the tag's version: a forgotten `npm run changelog`, or a tag for a version
      that was never gathered, fails the release before anything is published,
      instead of publishing with a stub GitHub Release), `check:skills`,
-     `build` + `check:package`, installs
-     the Playwright browsers (Chromium, Firefox and WebKit), then `npm test`
+     `build` + `check:package`, checks the
+     Playwright image tag matches `@playwright/test` and that Chromium, Firefox
+     and WebKit launch (the job runs in the Playwright image, so none is
+     installed; see Operational notes), then `npm test`
      (visual regression against the committed linux baselines).
    - `release` (needs `test`) — verifies the tag matches `package.json`'s
      version, `npm ci`, builds, upgrades to the latest npm CLI, runs
@@ -65,7 +67,7 @@ run: a published version is never replaced, so release the next one.
 
 If the `test` job fails on `-linux.png` screenshot mismatches rather than a
 real regression, that's baseline drift between your local machine and the
-`ubuntu-latest` runner — see [Playwright snapshot baselines are per-OS in
+Playwright image the job runs in — see [Playwright snapshot baselines are per-OS in
 CLAUDE.md](CLAUDE.md#playwright-snapshot-baselines-are-per-os) for how to
 regenerate them correctly using the `Update Visual Snapshots` workflow, then
 commit the fix and retag (delete + recreate the tag, or bump to the next
@@ -100,20 +102,41 @@ first.
   cancel and rerun are refused. Close and reopen the PR, or push an empty
   commit (`git commit --allow-empty -m "ci: retrigger"`), to start a fresh
   run.
-- **Ubuntu apt mirrors unreachable.** The Playwright install step in
-  `ci.yml`, `release.yml` and `update-snapshots.yml` runs
-  `node scripts/install-playwright-browsers.mjs`, as does `Dockerfile.agent`.
-  The script runs `npx playwright install --with-deps chromium firefox webkit`
-  with a 15-minute (900 s) timeout (#364, #717). If apt can't reach the mirrors
-  (or the install times out), it logs a warning, installs the three browsers
-  without the system dependencies, then launches each browser headless. A
-  browser whose libraries are missing can't launch (in #724's demos only
-  WebKit failed: the runner image has Chromium's libraries, and Firefox
-  launched), so the step fails naming each browser that didn't, instead of the
-  tests failing later with launch errors (#724). On Actions each is an error
-  annotation, `webkit cannot launch: ...`; run elsewhere, the line starts
-  `error:`. The closing line also covers a failed browser download. Re-run the
-  job once the mirrors and download hosts answer.
+- **Playwright browsers and their system libraries.** Every job that launches
+  browsers (`ci.yml`'s Visual regression, `update-snapshots.yml` and
+  `release.yml`'s `test`) runs in Playwright's official container image,
+  `mcr.microsoft.com/playwright:v<version>-noble`, so nothing is installed or
+  downloaded at test time (#769). Before that, `playwright install --with-deps`
+  apt-installed about 140 MB of WebKit libraries from the Ubuntu mirror on
+  every shard, and a slow mirror (60 KB/s on 2026-12-22) outlasted its 900 s
+  timeout (#364, #717). Each of those jobs starts with two checks:
+  `scripts/check-playwright-image.mjs` fails naming both versions when an image
+  tag in `.github/workflows/` and the installed `@playwright/test` differ (or
+  `package.json` holds a range instead of an exact pin), and
+  `node scripts/install-playwright-browsers.mjs --check-only` launches each
+  browser headless and fails naming any that can't (#724). On Actions each is an
+  error annotation, `webkit cannot launch: ...`; run elsewhere, the line starts
+  `error:`. `ci.yml`'s `Checks` job runs the version check too (`npm run
+  check:playwright-image`). `Dockerfile.agent` is not the official image: it
+  still runs `install-playwright-browsers.mjs` without the flag, which installs
+  with the libraries, falls back to the browsers alone if apt fails, then runs
+  the same launch check. The jobs set `HOME=/root` (Actions points it at
+  `/github/home`, which Firefox can't use) and `--ipc=host` (Chromium's shared
+  memory).
+- **Bumping Playwright.** The pin and the image tags move together, in one
+  commit:
+  1. `npm install --save-exact --save-dev @playwright/test@<version>` (exact: no
+     `^`), which updates `package.json` and `package-lock.json`.
+  2. Replace the tag `v<old>-noble` with `v<version>-noble` in every
+     `mcr.microsoft.com/playwright:` reference under `.github/workflows/`
+     (`grep -rn mcr.microsoft.com/playwright .github/workflows`). Check the tag
+     exists first: `docker manifest inspect mcr.microsoft.com/playwright:v<version>-noble`.
+  3. `npm run check:playwright-image` passes locally.
+  4. A new image can move fonts and libraries, so the new version's `-linux.png`
+     baselines may too: run the `Update Visual Snapshots` workflow on the branch
+     (it runs in the same image) and commit what it changes, as in
+     [CLAUDE.md](CLAUDE.md#playwright-snapshot-baselines-are-per-os).
+  The image is `-noble` (Ubuntu 24.04), the same release as the `ubuntu-latest` runner it runs on.
 
 ## History
 
