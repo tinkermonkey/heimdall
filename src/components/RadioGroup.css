@@ -1,0 +1,152 @@
+/* RadioGroup / Radio: a fieldset of native radio inputs. `.radio__input` is drawn like TriState's
+   box (14px, 1px strong border, amber when selected, the amber focus ring), round, with a white dot. */
+.radio-group {
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  font-size: var(--text-sm);
+  color: rgb(var(--canvas-fg-1));
+}
+
+.radio-group__legend {
+  padding: 0;
+  margin-bottom: 8px;
+  font-size: var(--text-sm);
+  font-weight: var(--font-weight-semibold);
+  color: rgb(var(--canvas-fg-1));
+}
+
+.radio-group__options {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 8px;
+}
+
+.radio-group--horizontal .radio-group__options {
+  flex-direction: row;
+  flex-wrap: wrap;
+  gap: 8px 20px;
+}
+
+.radio-group__error {
+  margin-top: 6px;
+  font-size: 11px;
+  color: rgb(var(--status-rose));
+}
+
+.radio-group--disabled .radio-group__legend {
+  color: rgb(var(--canvas-fg-3));
+}
+
+/* One option: the circle in the first column, the label and the description stacked in the second. */
+.radio {
+  display: inline-grid;
+  grid-template-columns: 14px minmax(0, 1fr);
+  column-gap: 8px;
+  align-items: start;
+  cursor: pointer;
+  line-height: 1.4;
+}
+
+.radio__input {
+  appearance: none;
+  -webkit-appearance: none;
+  grid-column: 1;
+  grid-row: 1;
+  width: 14px;
+  height: 14px;
+  margin: 2px 0 0;
+  box-sizing: border-box;
+  border: 1px solid rgb(var(--canvas-border-strong));
+  border-radius: var(--radius-full);
+  background-color: rgb(var(--canvas-card));
+  background-repeat: no-repeat;
+  background-position: center;
+  cursor: pointer;
+  transition: background-color 80ms ease-out, border-color 80ms ease-out;
+  outline: none;
+}
+
+.radio:hover .radio__input:not(:disabled) {
+  border-color: rgb(var(--accent-primary));
+}
+
+.radio__input:checked {
+  background-color: rgb(var(--accent-primary));
+  border-color: rgb(var(--accent-primary));
+  background-image: radial-gradient(circle, rgb(255 255 255) 0 2.5px, transparent 3px);
+}
+
+.radio__input:focus-visible {
+  box-shadow: var(--focus-ring);
+}
+
+.radio__input:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.radio__label {
+  grid-column: 2;
+  grid-row: 1;
+  min-width: 0;
+}
+
+.radio__description {
+  grid-column: 2;
+  grid-row: 2;
+  min-width: 0;
+  font-size: var(--text-xs);
+  line-height: 1.45;
+  color: rgb(var(--canvas-fg-3));
+}
+
+.radio--disabled {
+  cursor: not-allowed;
+  color: rgb(var(--canvas-fg-3));
+}
+
+/* Error: rose circle border while unselected; the focus ring turns rose too. */
+.radio-group--error .radio__input:not(:checked) {
+  border-color: rgb(var(--status-rose));
+}
+
+.radio-group--error .radio__input:focus-visible {
+  box-shadow: 0 0 0 3px var(--status-rose-border-alpha);
+}
+
+/* variant="card": the label is a bordered card that selects on a click anywhere in it. */
+.radio-group--card .radio {
+  display: grid;
+  width: 100%;
+  box-sizing: border-box;
+  padding: 10px 12px;
+  border: 1px solid rgb(var(--canvas-border));
+  border-radius: var(--radius-md);
+  background-color: rgb(var(--canvas-card));
+  transition: border-color 80ms ease-out, box-shadow 80ms ease-out;
+}
+
+.radio-group--card .radio__label {
+  font-weight: var(--font-weight-semibold);
+}
+
+.radio-group--card .radio--on {
+  border-color: rgb(var(--accent-primary));
+  box-shadow: 0 0 0 1px rgb(var(--accent-primary));
+}
+
+.radio-group--card .radio--disabled {
+  background-color: rgb(var(--canvas-bg));
+}
+
+.radio-group--card.radio-group--error .radio:not(.radio--on) {
+  border-color: rgb(var(--status-rose));
+}
+
+.radio-group--card.radio-group--horizontal .radio {
+  width: auto;
+  flex: 1 1 0;
+}

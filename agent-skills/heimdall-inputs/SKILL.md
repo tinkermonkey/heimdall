@@ -1,6 +1,6 @@
 ---
 name: heimdall-inputs
-description: Heimdall component guide for Inputs: TextInput, TextArea, NumberInput, Select, TriState, Checkbox, Field, FilterDropdown, EntityPicker, KeyValueEditor, OrderedList, RelationshipBuilder
+description: Heimdall component guide for Inputs: TextInput, TextArea, NumberInput, Select, TriState, Checkbox, RadioGroup, Radio, Field, FilterDropdown, EntityPicker, KeyValueEditor, OrderedList, RelationshipBuilder
 ---
 
 Import all components from `@tinkermonkey/heimdall-ui`. Import the CSS once at your app entry point:
@@ -385,6 +385,88 @@ import { Checkbox } from '@tinkermonkey/heimdall-ui'
 - Derive `indeterminate` from data (as above). A click clears the native flag, and the prop is only re-applied when it changes.
 - `className` styles the label; the input takes the rest of the props and the `ref`.
 - `disabled` also stops the label's click.
+
+---
+
+## RadioGroup
+
+A choose-one group of native `<input type="radio">` options in a `<fieldset>` with a `<legend>` (`role="radiogroup"`), drawn like `Checkbox`. The options share one `name`, so the browser does the keyboard work: Tab enters at the selected option (the first when none is), and the arrow keys move to the next enabled option and select it. Pill pickers stay `SegmentedControl`.
+
+```tsx
+import { RadioGroup, Radio } from '@tinkermonkey/heimdall-ui'
+```
+
+### Props
+
+| Prop | Type | Default | Description |
+| ---- | ---- | ------- | ----------- |
+| `legend` | `React.ReactNode` | — | The group's visible name, drawn as the `<legend>`. Without one, pass `aria-label` |
+| `value` | `string` | — | The selected option's `value` (controlled); pair it with `onValueChange` |
+| `defaultValue` | `string` | — | Initial selection when uncontrolled |
+| `onValueChange` | `(value: string) => void` | — | Called with the new value when the selection changes, by click or arrow key |
+| `name` | `string` | generated | The inputs' shared `name`, so a plain form submits the choice |
+| `error` | `React.ReactNode` | — | `true` draws the error state (rose borders, `aria-invalid`); any other content is shown under the options and linked with `aria-describedby` |
+| `disabled` | `boolean` | `false` | Disables every option, through the `<fieldset>` |
+| `orientation` | `'vertical' \| 'horizontal'` | `'vertical'` | Which way the options run |
+| `variant` | `'default' \| 'card'` | `'default'` | `card` draws each option as a bordered card that selects on a click anywhere in it, with an amber border when selected |
+| `children` | `React.ReactNode` | — | The `<Radio>` options |
+| `...fieldsetProps` | | | Remaining props spread onto the `<fieldset>` (`className`, `aria-*`, `data-testid`) |
+
+### Usage
+
+```tsx
+<RadioGroup legend="When a change conflicts" value={policy} onValueChange={setPolicy}>
+  <Radio value="model" label="Keep the model's version" description="The plan's change is dropped." />
+  <Radio value="plan" label="Take the plan's version" description="The model is overwritten on landing." />
+  <Radio value="ask" label="Ask each time" disabled />
+</RadioGroup>
+```
+
+```tsx
+// Cards, with badges in the label; replaces a hand-made role="radio" list
+<RadioGroup legend="Definition" variant="card" defaultValue="c1" onValueChange={pick}>
+  <Radio value="c1" label={<>Candidate 1 <Chip>0.91</Chip></>} description="Any individual living thing." data-testid="def-c1" />
+  <Radio value="c2" label={<>Candidate 2 <Chip>0.74</Chip></>} description="A form of life considered as an entity." data-testid="def-c2" />
+</RadioGroup>
+```
+
+```tsx
+// In a plain form, with an error
+<RadioGroup legend="Density" name="density" orientation="horizontal" error={missing && 'Choose one.'}>
+  <Radio value="compact" label="Compact" />
+  <Radio value="roomy" label="Roomy" />
+</RadioGroup>
+```
+
+### Gotchas
+
+- `onValueChange` takes the option's `value`, not the event. Values are strings; a number needs converting at both ends.
+- There is no key handler: do not add arrow-key handling or a `tabIndex`, which would fight the browser's own group behaviour. The options must stay in one group for it to apply.
+- `Radio` throws outside a `RadioGroup`; `type`, `name`, `checked`, `defaultChecked` and `onChange` are not Radio props, since the group owns them.
+- `className` on a `Radio` styles its label; `data-testid` goes on the input, so `getByTestId(...).check()` and `toBeChecked()` work.
+- `error` with a message links it to the group, not to a single option. A `Field` wrapper is not needed, and its `error` would not reach the radios.
+- Disabling the group also blocks the label's click; one disabled option is skipped by Tab and the arrows.
+
+---
+
+## Radio
+
+One option of a `RadioGroup`; it throws outside one. The group owns `type`, `name`, `checked`, `defaultChecked` and `onChange`. See `RadioGroup` above for usage and gotchas.
+
+```tsx
+import { Radio } from '@tinkermonkey/heimdall-ui'
+```
+
+### Props
+
+| Prop | Type | Default | Description |
+| ---- | ---- | ------- | ----------- |
+| `value` | `string` | required | What the group's `value` becomes when this option is selected |
+| `label` | `React.ReactNode` | — | The option's text; any content (badges, code). Clicking it selects. Without one, pass `aria-label` |
+| `description` | `React.ReactNode` | — | A second line under the label; any content. Linked with `aria-describedby` |
+| `disabled` | `boolean` | `false` | Disables this option; the arrow keys skip it |
+| `className` | `string` | — | Class names for the wrapping `<label>` |
+| `...inputProps` | | | Remaining props and the `ref` go onto the `<input type="radio">`: `data-testid`, `id`, `aria-*`, `onClick` (`type`, `name`, `checked` and `onChange` are the group's) |
 
 ---
 

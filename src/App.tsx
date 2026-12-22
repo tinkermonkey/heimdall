@@ -17,6 +17,7 @@ import ShellFrameworkTestPage from './test-pages/ShellFrameworkTestPage'
 import AppTitleMarkTestPage from './test-pages/AppTitleMarkTestPage'
 import OverlayComponentsTestPage from './test-pages/OverlayComponentsTestPage'
 import FeedbackStatesTestPage from './test-pages/FeedbackStatesTestPage'
+import RadioGroupTestPage from './test-pages/RadioGroupTestPage'
 import AdvancedOverlayComponentsTestPage from './test-pages/AdvancedOverlayComponentsTestPage'
 import FoundationTestPage from './test-pages/FoundationTestPage'
 import NavigationComponentTestPage from './test-pages/NavigationComponentTestPage'
@@ -145,6 +146,10 @@ export default function App() {
 
   if (exampleParam === 'feedback-states') {
     return <FeedbackStatesTestPage />
+  }
+
+  if (exampleParam === 'radio-group') {
+    return <RadioGroupTestPage />
   }
 
   if (exampleParam === 'overlays') {
