@@ -144,6 +144,48 @@ test.describe('BranchMap, centered layout', () => {
     await expect(map(page).locator('[data-line-id][aria-pressed="true"]')).toHaveCount(1)
   })
 
+  // The point midway between a head's mark and its label, on the mark's row: inside the head's box, on neither the
+  // mark nor a glyph. A click there used to land on the svg behind the head.
+  async function headGap(page: Page, index: number) {
+    return map(page).locator('[data-head-id]').nth(index).evaluate((head) => {
+      const mark = head.querySelector('.branch-map-centered__head-mark')!.getBoundingClientRect()
+      const label = head.querySelector('.branch-map-centered__label--head')!.getBoundingClientRect()
+      const [from, to] = label.left >= mark.right ? [mark.right, label.left] : [label.right, mark.left]
+      return { x: (from + to) / 2, y: (mark.top + mark.bottom) / 2, width: to - from }
+    })
+  }
+
+  // Each head on a fresh page, so one head's selection does not stand in for the next.
+  async function eachHeadGap(page: Page, check: (gap: { x: number; y: number }, i: number) => Promise<void>) {
+    await open(page)
+    const count = await map(page).locator('[data-head-id]').count()
+    expect(count).toBeGreaterThan(0)
+    let tried = 0
+    for (let i = 0; i < count; i++) {
+      if (i > 0) await open(page)
+      const gap = await headGap(page, i)
+      if (gap.width < 2) continue // no gap to land in
+      tried++
+      await check(gap, i)
+    }
+    expect(tried, 'at least one head has a gap between its mark and its label').toBeGreaterThan(0)
+  }
+
+  test('a click in the gap between a head’s mark and its label selects its line', async ({ page }) => {
+    await eachHeadGap(page, async (gap, i) => {
+      await page.mouse.click(gap.x, gap.y)
+      await expect(selection(page), `head ${i}: a click in the gap`).not.toHaveText('selected none')
+      await expect(map(page).locator('[data-line-id][aria-pressed="true"]')).toHaveCount(1)
+    })
+  })
+
+  test('a pointer in the gap between a head’s mark and its label hovers the head', async ({ page }) => {
+    await eachHeadGap(page, async (gap, i) => {
+      await page.mouse.move(gap.x, gap.y)
+      await expect(map(page).getByRole('tooltip'), `head ${i}: the pointer in the gap`).toBeVisible()
+    })
+  })
+
   test('a head draws what its run waits on after its label, and its line says so', async ({ page }) => {
     await open(page)
     const head = map(page).locator('[data-head-id="organic-h0"]')
