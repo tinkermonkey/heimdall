@@ -321,7 +321,7 @@ function SaveButton() {
 
 ### Gotchas
 
-- The viewport is a `role="region"` named "Notifications", fixed bottom-right (24px in, `z-index: 300`) and 380px wide, with the newest toast at the bottom. At 640px and narrower it runs the width of the screen, 12px in. The empty viewport does not catch clicks.
+- The viewport is a `role="region"` named "Notifications", fixed bottom-right (24px in, `z-index: 300`) and 380px wide, with the newest toast at the bottom. At 640px and narrower it runs the width of the screen, 12px in. Each offset adds `env(safe-area-inset-*)` (0 unless the page sets `viewport-fit=cover`), so on a notched phone the stack stays clear of the home indicator: do not add safe-area padding around the provider. The empty viewport does not catch clicks.
 - Announcements: each toast is its own live region, polite (`role="status"`) and assertive (`role="alert"`) for `error` only. A `warning` is polite here, unlike a bare `Toast`.
 - Focus is never moved to a toast. A keyboard user reaches the action and the dismiss button by tabbing, and the timer pauses while focus is inside.
 - Each toast times itself from when it was shown. An `error` with an `action` also stays until dismissed.
