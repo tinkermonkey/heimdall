@@ -45,6 +45,8 @@ import {
   BareStatusbar,
   BareShellLayout,
   BarePanel,
+  BareDisclosure,
+  BareShowMore,
   BareSplitPane,
 } from './bare/Shell'
 import {
@@ -168,6 +170,8 @@ export const BARE_MAP: Record<string, React.ComponentType> = {
   statusbar: BareStatusbar,
   'shell-layout': BareShellLayout,
   panel: BarePanel,
+  disclosure: BareDisclosure,
+  'show-more': BareShowMore,
   'split-pane': BareSplitPane,
   // Overlays
   modal: BareModal,
@@ -285,6 +289,8 @@ export const NAV_SECTIONS: SidebarSection[] = [
       { id: 'statusbar', label: 'Statusbar', icon: 'info' },
       { id: 'shell-layout', label: 'ShellLayout', icon: 'layout' },
       { id: 'panel', label: 'Panel', icon: 'layout' },
+      { id: 'disclosure', label: 'Disclosure', icon: 'layout' },
+      { id: 'show-more', label: 'ShowMore', icon: 'layout' },
       { id: 'split-pane', label: 'SplitPane', icon: 'layout' },
     ],
   },
