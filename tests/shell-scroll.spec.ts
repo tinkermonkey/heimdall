@@ -686,6 +686,11 @@ test.describe('ShellLayout bar height variables', () => {
     expect([header.top, header.height]).toEqual([0, 50])
     expect(await lengthOf(page, '.shell-layout', '--shell-sticky-top')).toBe(50)
     expect(await rootPadding(page)).toMatchObject({ top: '50px' })
+    // The top inset is added on top of the header's own variable.
+    await setInsets(page, { top: 47, bottom: 0, left: 0, right: 0 })
+    expect((await rect(page, '.shell-layout__mobile-header')).height).toBe(50 + 47)
+    expect(await rootPadding(page)).toMatchObject({ top: '97px' })
+    await setInsets(page, { top: 0, bottom: 0, left: 0, right: 0 })
 
     // The bar-height rules keep their specificity: an app's own rule on a bar is not how its height is set.
     await open(page, 'variant=long&titlebar=1', SIZES[0])
