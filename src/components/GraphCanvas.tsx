@@ -131,6 +131,18 @@ const isEngineLayout = (layout: GraphCanvasProps["layout"]): boolean =>
   layout === "radial-tree" ||
   layout === "compound";
 
+/** An element a key is typed into, and the layer node and edge popovers draw in (#768). */
+const KEY_OWNER_SELECTOR =
+  'input, textarea, select, [contenteditable]:not([contenteditable="false"]), .graph-popover-layer';
+
+/**
+ * A key pressed on a field, or anywhere inside a popover, belongs to that element: the arrows, `+`, `-`,
+ * `=` and `_` move its caret, type its text and drive its IME, so the canvas does not pan or zoom for them.
+ * A key pressed on the canvas itself, or on a node, is the canvas's.
+ */
+const keyBelongsToTarget = (target: EventTarget | null): boolean =>
+  target instanceof Element && target.closest(KEY_OWNER_SELECTOR) !== null;
+
 /** Sanitize an ID for use as an HTML id attribute. Replaces invalid characters with underscores. */
 const sanitizeId = (id: string): string =>
   id.replace(/[^\w:.-]/g, "_");
@@ -4446,7 +4458,8 @@ export const GraphCanvas = React.forwardRef<HTMLDivElement, GraphCanvasProps>(
     // here, so the event never reaches the overlay stack's document listener, where the Popover's own
     // stack entry would also close it. That entry covers Escape pressed outside the canvas.
     // An Escape pressed during an IME composition cancels the composition and closes nothing, so a field
-    // inside a popover keeps it open; it still reaches the pan/zoom key handler, as before.
+    // inside a popover keeps it open. Any other key whose target is an editable element or sits inside the
+    // popover layer is left to that element (#768); the rest reach the pan/zoom key handler.
     const handleCanvasKeyDown = useCallback(
       (e: React.KeyboardEvent<HTMLDivElement>) => {
         const composing = e.nativeEvent.isComposing;
@@ -4462,6 +4475,7 @@ export const GraphCanvas = React.forwardRef<HTMLDivElement, GraphCanvasProps>(
           lanesSelect(null);
           return;
         }
+        if (keyBelongsToTarget(e.target)) return;
         bind.onKeyDown(e);
       },
       [popoverTarget, closePopover, bind, lanesSelect, lanesSelectedId],
