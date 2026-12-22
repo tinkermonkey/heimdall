@@ -552,7 +552,7 @@ application.applicationfunction.dropdown-menu-keyboard-navigation:
   type: applicationfunction
   layer_id: application
   name: Dropdown Menu Keyboard Navigation
-  description: "useDropdownMenu(): active item and keyboard navigation shared by Select, FilterDropdown, EntityPicker and RowMenu, for an open state the caller owns (see Controllable Open State). A panel holding a [data-dropdown-search] input (FilterDropdown's searchable mode) keeps focus on that input when it opens; ArrowDown, ArrowUp and Tab move between the input and the items (ArrowDown from no focused item lands on the first, ArrowUp on the last), and Home and End are left to the input's caret. The position of an arrow key is the row that has focus, read from the key event, so it moves on from that row even before the open-time focus update has rendered (#692); with no row focused it falls back to the tracked item. An item whose value is '' is a real item: it is listed, can be focused and is reached by the arrow keys, Home and End (nothing focused is null, not '')."
+  description: "useDropdownMenu(): active item and keyboard navigation shared by Select, FilterDropdown, EntityPicker and RowMenu, for an open state the caller owns (see Controllable Open State). A panel holding a [data-dropdown-search] input (FilterDropdown's searchable mode) keeps focus on that input when it opens; ArrowDown, ArrowUp and Tab move between the input and the items (ArrowDown from no focused item lands on the first, ArrowUp on the last), and Home and End are left to the input's caret. The position of an arrow key is the row that has focus, read from the key event, so it moves on from that row even before the open-time focus update has rendered (#692); with no row focused it falls back to the tracked item. An item whose value is '' is a real item: it is listed, can be focused and is reached by the arrow keys, Home and End (nothing focused is null, not ''). A drawn panel joins the shared overlay Escape stack (useOverlayEscape) instead of listening on the document itself, so Escape inside a Modal or Lightbox closes only the panel (#676); a panel that is open but not drawn (EntityPicker with a query and no results, via panelVisible) is not on the stack."
   source_reference:
     provenance: extracted
     locations:
@@ -560,8 +560,8 @@ application.applicationfunction.dropdown-menu-keyboard-navigation:
         symbol: useDropdownMenu
   metadata:
     created_at: 2026-11-24T19:01:20.529Z
-    updated_at: 2026-12-21T18:13:04.262Z
-    version: 3
+    updated_at: 2026-12-22T02:31:07.092Z
+    version: 4
 application.applicationfunction.dropdown-placement:
   id: 719321be-bc59-4843-b4e0-a04bc17b9623
   path: application.applicationfunction.dropdown-placement
@@ -760,7 +760,7 @@ application.applicationfunction.focus-trap:
   type: applicationfunction
   layer_id: application
   name: Focus Trap
-  description: "useFocusTrap(): keeps keyboard focus inside an open modal surface (Modal, Drawer, CommandPalette) and restores it on close. `initialFocus` is a boolean, or a CSS selector resolved inside the trapped element for the element that takes focus on open; a missing, disabled or unfocusable match falls back to the first focusable element, and focus return is unchanged (#718)."
+  description: "useFocusTrap(): keeps keyboard focus inside an open modal surface (Modal, Drawer, CommandPalette, Lightbox) and restores it on close. `initialFocus` is a boolean, or a CSS selector resolved inside the trapped element for the element that takes focus on open; a missing, disabled or unfocusable match falls back to the first focusable element, and focus return is unchanged (#718). The trapped element itself counts as before the first control, so Shift+Tab from it wraps to the last one (#676)."
   source_reference:
     provenance: extracted
     locations:
@@ -768,8 +768,8 @@ application.applicationfunction.focus-trap:
         symbol: useFocusTrap
   metadata:
     created_at: 2026-11-23T16:44:40.174Z
-    updated_at: 2026-12-21T21:03:36.762Z
-    version: 2
+    updated_at: 2026-12-22T02:31:07.092Z
+    version: 3
 application.applicationfunction.follow-depth-labelling:
   id: f3528192-a1be-406c-a226-4fa8ad6240d0
   path: application.applicationfunction.follow-depth-labelling
@@ -1158,6 +1158,27 @@ application.applicationfunction.layout-input-cleaning:
     created_at: 2026-12-21T17:54:12.061Z
     updated_at: 2026-12-21T22:12:09.729Z
     version: 2
+application.applicationfunction.lightbox-navigation:
+  id: fe453197-eb74-4dc9-8b13-15cc3d4bc457
+  path: application.applicationfunction.lightbox-navigation
+  spec_node_id: application.applicationfunction
+  type: applicationfunction
+  layer_id: application
+  name: Lightbox Navigation
+  description: "lightboxMove(), swipeStep() and keyBelongsToControl(): where a key moves the Lightbox (stopping at the ends, never wrapping), how a touch becomes a step (at least 48px, mostly horizontal), and which key presses belong to a field, menu or listbox inside it (#676)."
+  source_reference:
+    provenance: manual
+    locations:
+      - file: src/utils/lightboxNavigation.ts
+        symbol: lightboxMove
+      - file: src/utils/lightboxNavigation.ts
+        symbol: swipeStep
+      - file: src/utils/lightboxNavigation.ts
+        symbol: keyBelongsToControl
+  metadata:
+    created_at: 2026-12-22T01:48:48.780Z
+    updated_at: 2026-12-22T01:48:48.780Z
+    version: 1
 application.applicationfunction.link-and-node-emphasis-styling:
   id: 60a1163a-a9fd-48d2-a55d-091e9a576429
   path: application.applicationfunction.link-and-node-emphasis-styling
@@ -1626,7 +1647,7 @@ application.applicationfunction.overlay-escape-stack:
   type: applicationfunction
   layer_id: application
   name: Overlay Escape Stack
-  description: "useOverlayEscape(): one shared stack of open Modal, ConfirmDialog and Drawer overlays, a visible Tooltip, and GraphCanvas's maximized view; Escape closes only the topmost (#472, #541, #665)."
+  description: "useOverlayEscape(): one shared stack of open Modal, ConfirmDialog, Drawer and Lightbox overlays, open dropdown panels (RowMenu, Select, FilterDropdown, EntityPicker, through useDropdownMenu), a visible Tooltip, and GraphCanvas's maximized view; Escape closes only the topmost (#472, #541, #665, #676)."
   source_reference:
     provenance: manual
     locations:
@@ -1634,8 +1655,8 @@ application.applicationfunction.overlay-escape-stack:
         symbol: useOverlayEscape
   metadata:
     created_at: 2026-12-12T02:24:43.166Z
-    updated_at: 2026-12-22T01:35:43.744Z
-    version: 2
+    updated_at: 2026-12-22T02:31:07.092Z
+    version: 3
 application.applicationfunction.overlay-portal:
   id: 55f15c85-346b-42bf-be8b-0bf7b9f27a7e
   path: application.applicationfunction.overlay-portal
@@ -1643,7 +1664,7 @@ application.applicationfunction.overlay-portal:
   type: applicationfunction
   layer_id: application
   name: Overlay Portal
-  description: "useOverlayPortal(): renders Modal, Drawer and CommandPalette in a portal on document.body (or in the fullscreen element, or a [data-overlay-root] ancestor such as GraphCanvas's maximized view), so a dialog opened from a sticky shell slot is not under the chrome (#706). The overlay renders into one container element per overlay, which is moved between hosts when fullscreen starts or ends, so it keeps its state and focus-trap listeners. Nothing touches document during render: the server render and hydration draw an open overlay in place, a layout effect then moves it into the portal before paint, and an overlay that mounts or opens later on the client goes straight to the portal. Open overlays take the layer above the highest one open, from a base z-index (200, or 1000 for the palette); the Popover panel is below them (190). `ready` says the overlay is in place, so the focus trap starts then. The overlay root is registered as owned by its anchor, so containsAcrossPortals counts it as inside the component that rendered it."
+  description: "useOverlayPortal(): renders Modal, Drawer, Lightbox and CommandPalette in a portal on document.body (or in the fullscreen element, or a [data-overlay-root] ancestor such as GraphCanvas's maximized view), so a dialog opened from a sticky shell slot is not under the chrome (#706). The overlay renders into one container element per overlay, which is moved between hosts when fullscreen starts or ends, so it keeps its state and focus-trap listeners. Nothing touches document during render: the server render and hydration draw an open overlay in place, a layout effect then moves it into the portal before paint, and an overlay that mounts or opens later on the client goes straight to the portal. Open overlays take the layer above the highest one open, from a base z-index (200, or 1000 for the palette); the Popover panel is below them (190). `ready` says the overlay is in place, so the focus trap starts then. The overlay root is registered as owned by its anchor, so containsAcrossPortals counts it as inside the component that rendered it."
   source_reference:
     provenance: extracted
     locations:
@@ -1651,8 +1672,8 @@ application.applicationfunction.overlay-portal:
         symbol: useOverlayPortal
   metadata:
     created_at: 2026-12-21T19:42:13.059Z
-    updated_at: 2026-12-21T19:42:13.059Z
-    version: 1
+    updated_at: 2026-12-22T02:31:07.117Z
+    version: 2
 application.applicationfunction.page-route-reveal-rule:
   id: 0b1dfdad-453c-4387-97b7-241439e3bf43
   path: application.applicationfunction.page-route-reveal-rule

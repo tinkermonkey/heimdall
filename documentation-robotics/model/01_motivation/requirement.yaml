@@ -333,6 +333,26 @@ motivation.requirement.layout-traversals-do-not-recurse-on-graph-depth:
     created_at: 2026-12-21T15:39:43.262Z
     updated_at: 2026-12-21T15:57:52.297Z
     version: 2
+motivation.requirement.lightbox-frames-the-viewer-and-escape-closes-only-the-topmost-overlay:
+  id: bb4523c5-e276-45c5-ab0d-eb44ff770299
+  path: motivation.requirement.lightbox-frames-the-viewer-and-escape-closes-only-the-topmost-overlay
+  spec_node_id: motivation.requirement
+  type: requirement
+  layer_id: motivation
+  name: Lightbox Frames the Viewer and Escape Closes Only the Topmost Overlay
+  description: "Decision #676 (option A): Lightbox is a full-window image viewer frame that takes slots; the app renders the image. Heimdall owns the scrim and surface, previous/next that stop at the ends, arrow/Home/End keys that fields, menus and listboxes keep, a 48px horizontal touch swipe, the filmstrip, a polite counter, focus trap, return and recovery, and the phone layout. Escape inside a nested overlay (an open RowMenu, a Tooltip, a ConfirmDialog) closes only that overlay, through the shared overlay stack. Zoom, preloading, fullscreen, wrap-around and autoplay are not built."
+  attributes:
+    requirementType: functional
+    priority: medium
+  source_reference:
+    provenance: manual
+    locations:
+      - file: src/components/Lightbox.tsx
+        symbol: Lightbox
+  metadata:
+    created_at: 2026-12-22T01:48:48.780Z
+    updated_at: 2026-12-22T01:48:48.780Z
+    version: 1
 motivation.requirement.live-galaxy-drag-stays-interactive:
   id: ca6e0d10-d925-415c-aa3c-686001f6226b
   path: motivation.requirement.live-galaxy-drag-stays-interactive

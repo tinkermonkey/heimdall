@@ -1,0 +1,573 @@
+{
+  "version": 1,
+  "changesetId": "changeset-1797905187899-544013sod",
+  "changesetName": "extract-d6e3767..00735e6",
+  "gitHead": "00735e60a7c86b9b7d0880d0c2eb530cf4a364f2",
+  "since": "origin/main",
+  "base": "d6e3767006df39a8c6c2c52513aa40f19874c75f",
+  "layers": null,
+  "writtenAt": "2026-12-22T02:09:57.202Z",
+  "staged": [
+    {
+      "id": "testing.testcasesketch.key-belongs-to-control-is-false-for-a-button-the-dialog-and-a-non-element",
+      "file": "src/components/__tests__/Lightbox.test.tsx",
+      "symbol": "keyBelongsToControl > is false for a button, the dialog and a non-element",
+      "name": "keyBelongsToControl > is false for a button, the dialog and a non-element",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.key-belongs-to-control-is-true-inside-fields-menus-and-listboxes",
+      "file": "src/components/__tests__/Lightbox.test.tsx",
+      "symbol": "keyBelongsToControl > is true inside fields, menus and listboxes",
+      "name": "keyBelongsToControl > is true inside fields, menus and listboxes",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.lightbox-escape-arrow-keys-inside-the-open-menu-move-the-menu-not-the-viewer",
+      "file": "src/components/__tests__/Lightbox.test.tsx",
+      "symbol": "Lightbox Escape > arrow keys inside the open menu move the menu, not the viewer",
+      "name": "Lightbox Escape > arrow keys inside the open menu move the menu, not the viewer",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.lightbox-escape-closes-the-viewer",
+      "file": "src/components/__tests__/Lightbox.test.tsx",
+      "symbol": "Lightbox Escape > closes the viewer",
+      "name": "Lightbox Escape > closes the viewer",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.lightbox-escape-with-a-row-menu-open-the-first-escape-closes-only-the-menu-and-the-second-closes-18dcef50",
+      "file": "src/components/__tests__/Lightbox.test.tsx",
+      "symbol": "Lightbox Escape > with a RowMenu open, the first Escape closes only the menu and the second closes the viewer",
+      "name": "Lightbox Escape > with a RowMenu open, the first Escape closes only the menu and the second closes the viewer",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.lightbox-filmstrip-an-arrow-key-on-a-thumb-moves-and-focus-follows-the-current-thumb",
+      "file": "src/components/__tests__/Lightbox.test.tsx",
+      "symbol": "Lightbox filmstrip > an arrow key on a thumb moves, and focus follows the current thumb",
+      "name": "Lightbox filmstrip > an arrow key on a thumb moves, and focus follows the current thumb",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.lightbox-filmstrip-draws-the-pending-cell-where-at-says-as-an-image-with-its-label",
+      "file": "src/components/__tests__/Lightbox.test.tsx",
+      "symbol": "Lightbox filmstrip > draws the pending cell where `at` says, as an image with its label",
+      "name": "Lightbox filmstrip > draws the pending cell where `at` says, as an image with its label",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.lightbox-filmstrip-is-left-out-for-a-single-image-and-with-no-thumbs",
+      "file": "src/components/__tests__/Lightbox.test.tsx",
+      "symbol": "Lightbox filmstrip > is left out for a single image, and with no thumbs",
+      "name": "Lightbox filmstrip > is left out for a single image, and with no thumbs",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.lightbox-filmstrip-is-not-drawn-on-a-phone",
+      "file": "src/components/__tests__/Lightbox.test.tsx",
+      "symbol": "Lightbox filmstrip > is not drawn on a phone",
+      "name": "Lightbox filmstrip > is not drawn on a phone",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.lightbox-filmstrip-is-one-roving-tab-stop-the-current-thumb-is-tabbable-and-marked-aria-current",
+      "file": "src/components/__tests__/Lightbox.test.tsx",
+      "symbol": "Lightbox filmstrip > is one roving tab stop: the current thumb is tabbable and marked aria-current",
+      "name": "Lightbox filmstrip > is one roving tab stop: the current thumb is tabbable and marked aria-current",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.lightbox-filmstrip-moves-to-a-thumb-when-it-is-clicked",
+      "file": "src/components/__tests__/Lightbox.test.tsx",
+      "symbol": "Lightbox filmstrip > moves to a thumb when it is clicked",
+      "name": "Lightbox filmstrip > moves to a thumb when it is clicked",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.lightbox-filmstrip-puts-the-pending-cell-at-the-end-when-at-is-the-number-of-thumbs-and-not-past-it",
+      "file": "src/components/__tests__/Lightbox.test.tsx",
+      "symbol": "Lightbox filmstrip > puts the pending cell at the end when `at` is the number of thumbs, and not past it",
+      "name": "Lightbox filmstrip > puts the pending cell at the end when `at` is the number of thumbs, and not past it",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.lightbox-filmstrip-scrolls-the-current-thumb-into-view-when-the-index-changes",
+      "file": "src/components/__tests__/Lightbox.test.tsx",
+      "symbol": "Lightbox filmstrip > scrolls the current thumb into view when the index changes",
+      "name": "Lightbox filmstrip > scrolls the current thumb into view when the index changes",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.lightbox-focus-leaves-focus-alone-when-it-is-still-inside",
+      "file": "src/components/__tests__/Lightbox.test.tsx",
+      "symbol": "Lightbox focus > leaves focus alone when it is still inside",
+      "name": "Lightbox focus > leaves focus alone when it is still inside",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.lightbox-focus-moves-focus-into-the-dialog-on-open-and-gives-it-back-on-close",
+      "file": "src/components/__tests__/Lightbox.test.tsx",
+      "symbol": "Lightbox focus > moves focus into the dialog on open and gives it back on close",
+      "name": "Lightbox focus > moves focus into the dialog on open and gives it back on close",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.lightbox-focus-takes-focus-back-into-the-dialog-when-a-move-removes-the-focused-control",
+      "file": "src/components/__tests__/Lightbox.test.tsx",
+      "symbol": "Lightbox focus > takes focus back into the dialog when a move removes the focused control",
+      "name": "Lightbox focus > takes focus back into the dialog when a move removes the focused control",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.lightbox-focus-wraps-shifttab-from-the-dialog-itself-to-the-last-control-instead-of-leaving-it",
+      "file": "src/components/__tests__/Lightbox.test.tsx",
+      "symbol": "Lightbox focus > wraps Shift+Tab from the dialog itself to the last control instead of leaving it",
+      "name": "Lightbox focus > wraps Shift+Tab from the dialog itself to the last control instead of leaving it",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.lightbox-frame-closes-from-the-close-button-and-from-a-click-on-the-scrim-not-from-a-click-inside",
+      "file": "src/components/__tests__/Lightbox.test.tsx",
+      "symbol": "Lightbox frame > closes from the close button and from a click on the scrim, not from a click inside",
+      "name": "Lightbox frame > closes from the close button and from a click on the scrim, not from a click inside",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.lightbox-frame-leaves-the-details-column-out-when-there-are-no-details",
+      "file": "src/components/__tests__/Lightbox.test.tsx",
+      "symbol": "Lightbox frame > leaves the details column out when there are no details",
+      "name": "Lightbox frame > leaves the details column out when there are no details",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.lightbox-frame-passes-other-props-to-the-dialog-and-runs-the-callers-on-key-down-first",
+      "file": "src/components/__tests__/Lightbox.test.tsx",
+      "symbol": "Lightbox frame > passes other props to the dialog and runs the caller's onKeyDown first",
+      "name": "Lightbox frame > passes other props to the dialog and runs the caller's onKeyDown first",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.lightbox-frame-renders-a-modal-dialog-named-by-label-with-the-stage-details-and-a-default-counter",
+      "file": "src/components/__tests__/Lightbox.test.tsx",
+      "symbol": "Lightbox frame > renders a modal dialog named by label, with the stage, details and a default counter",
+      "name": "Lightbox frame > renders a modal dialog named by label, with the stage, details and a default counter",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.lightbox-frame-renders-nothing-while-closed",
+      "file": "src/components/__tests__/Lightbox.test.tsx",
+      "symbol": "Lightbox frame > renders nothing while closed",
+      "name": "Lightbox frame > renders nothing while closed",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.lightbox-frame-takes-the-counter-as-given",
+      "file": "src/components/__tests__/Lightbox.test.tsx",
+      "symbol": "Lightbox frame > takes the counter as given",
+      "name": "Lightbox frame > takes the counter as given",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.lightbox-keys-arrow-left-and-arrow-right-move-one-home-and-end-jump-to-the-ends",
+      "file": "src/components/__tests__/Lightbox.test.tsx",
+      "symbol": "Lightbox keys > ArrowLeft and ArrowRight move one, Home and End jump to the ends",
+      "name": "Lightbox keys > ArrowLeft and ArrowRight move one, Home and End jump to the ends",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.lightbox-keys-claims-the-key-it-moves-with-and-leaves-the-others-alone",
+      "file": "src/components/__tests__/Lightbox.test.tsx",
+      "symbol": "Lightbox keys > claims the key it moves with and leaves the others alone",
+      "name": "Lightbox keys > claims the key it moves with and leaves the others alone",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.lightbox-keys-does-not-move-on-the-keys-while-closed",
+      "file": "src/components/__tests__/Lightbox.test.tsx",
+      "symbol": "Lightbox keys > does not move on the keys while closed",
+      "name": "Lightbox keys > does not move on the keys while closed",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.lightbox-keys-ignores-a-key-with-a-modifier-held",
+      "file": "src/components/__tests__/Lightbox.test.tsx",
+      "symbol": "Lightbox keys > ignores a key with a modifier held",
+      "name": "Lightbox keys > ignores a key with a modifier held",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.lightbox-keys-leaves-the-keys-to-a-field-in-the-details",
+      "file": "src/components/__tests__/Lightbox.test.tsx",
+      "symbol": "Lightbox keys > leaves the keys to a field in the details",
+      "name": "Lightbox keys > leaves the keys to a field in the details",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.lightbox-keys-leaves-the-keys-to-a-menu-and-a-listbox-in-the-dialog-or-portalled-out-of-it",
+      "file": "src/components/__tests__/Lightbox.test.tsx",
+      "symbol": "Lightbox keys > leaves the keys to a menu and a listbox, in the dialog or portalled out of it",
+      "name": "Lightbox keys > leaves the keys to a menu and a listbox, in the dialog or portalled out of it",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.lightbox-keys-runs-a-shortcut-by-its-lower-case-key-and-not-while-a-field-has-the-key",
+      "file": "src/components/__tests__/Lightbox.test.tsx",
+      "symbol": "Lightbox keys > runs a shortcut by its lower-case key and not while a field has the key",
+      "name": "Lightbox keys > runs a shortcut by its lower-case key and not while a field has the key",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.lightbox-keys-stops-at-the-ends-no-wrap-around-and-no-call-for-a-key-that-goes-nowhere",
+      "file": "src/components/__tests__/Lightbox.test.tsx",
+      "symbol": "Lightbox keys > stops at the ends: no wrap-around, and no call for a key that goes nowhere",
+      "name": "Lightbox keys > stops at the ends: no wrap-around, and no call for a key that goes nowhere",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.lightbox-previous-and-next-moves-one-image-and-stops-at-the-ends-without-calling-out",
+      "file": "src/components/__tests__/Lightbox.test.tsx",
+      "symbol": "Lightbox previous and next > moves one image and stops at the ends without calling out",
+      "name": "Lightbox previous and next > moves one image and stops at the ends without calling out",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.lightbox-swipe-a-swipe-left-shows-the-next-image-a-swipe-right-the-previous-one",
+      "file": "src/components/__tests__/Lightbox.test.tsx",
+      "symbol": "Lightbox swipe > a swipe left shows the next image, a swipe right the previous one",
+      "name": "Lightbox swipe > a swipe left shows the next image, a swipe right the previous one",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.lightbox-swipe-ignores-an-up-from-a-different-pointer-than-the-down",
+      "file": "src/components/__tests__/Lightbox.test.tsx",
+      "symbol": "Lightbox swipe > ignores an up from a different pointer than the down",
+      "name": "Lightbox swipe > ignores an up from a different pointer than the down",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.lightbox-swipe-is-for-touch-a-mouse-drag-does-not-move",
+      "file": "src/components/__tests__/Lightbox.test.tsx",
+      "symbol": "Lightbox swipe > is for touch: a mouse drag does not move",
+      "name": "Lightbox swipe > is for touch: a mouse drag does not move",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.lightbox-swipe-is-horizontal-only-a-mostly-vertical-drag-does-not-move",
+      "file": "src/components/__tests__/Lightbox.test.tsx",
+      "symbol": "Lightbox swipe > is horizontal only: a mostly vertical drag does not move",
+      "name": "Lightbox swipe > is horizontal only: a mostly vertical drag does not move",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.lightbox-swipe-needs-48px-47px-does-not-move",
+      "file": "src/components/__tests__/Lightbox.test.tsx",
+      "symbol": "Lightbox swipe > needs 48px: 47px does not move",
+      "name": "Lightbox swipe > needs 48px: 47px does not move",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.lightbox-swipe-stops-at-the-ends",
+      "file": "src/components/__tests__/Lightbox.test.tsx",
+      "symbol": "Lightbox swipe > stops at the ends",
+      "name": "Lightbox swipe > stops at the ends",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.lightbox-move-has-nowhere-to-go-with-nothing-in-the-set-and-ignores-other-keys",
+      "file": "src/components/__tests__/Lightbox.test.tsx",
+      "symbol": "lightboxMove > has nowhere to go with nothing in the set, and ignores other keys",
+      "name": "lightboxMove > has nowhere to go with nothing in the set, and ignores other keys",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.lightbox-move-maps-the-four-keys-and-stops-at-the-ends",
+      "file": "src/components/__tests__/Lightbox.test.tsx",
+      "symbol": "lightboxMove > maps the four keys and stops at the ends",
+      "name": "lightboxMove > maps the four keys and stops at the ends",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.swipe-step-is-0-when-the-move-is-as-vertical-as-it-is-horizontal",
+      "file": "src/components/__tests__/Lightbox.test.tsx",
+      "symbol": "swipeStep > is 0 when the move is as vertical as it is horizontal",
+      "name": "swipeStep > is 0 when the move is as vertical as it is horizontal",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.swipe-step-is-1-for-a-swipe-left-and-1-for-a-swipe-right-of-at-least-48px",
+      "file": "src/components/__tests__/Lightbox.test.tsx",
+      "symbol": "swipeStep > is 1 for a swipe left and -1 for a swipe right of at least 48px",
+      "name": "swipeStep > is 1 for a swipe left and -1 for a swipe right of at least 48px",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.lightbox-desktop-a-click-on-the-scrim-closes-it",
+      "file": "tests/lightbox.spec.ts",
+      "symbol": "Lightbox desktop > a click on the scrim closes it",
+      "name": "Lightbox desktop > a click on the scrim closes it",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.lightbox-desktop-arrow-keys-inside-the-open-menu-move-the-menu-not-the-viewer",
+      "file": "tests/lightbox.spec.ts",
+      "symbol": "Lightbox desktop > arrow keys inside the open menu move the menu, not the viewer",
+      "name": "Lightbox desktop > arrow keys inside the open menu move the menu, not the viewer",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.lightbox-desktop-escape-with-a-row-menu-open-closes-only-the-menu-the-next-escape-closes-the-viewer",
+      "file": "tests/lightbox.spec.ts",
+      "symbol": "Lightbox desktop > Escape with a RowMenu open closes only the menu; the next Escape closes the viewer",
+      "name": "Lightbox desktop > Escape with a RowMenu open closes only the menu; the next Escape closes the viewer",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.lightbox-desktop-filmstrip-a-click-on-a-thumbnail-moves-to-it",
+      "file": "tests/lightbox.spec.ts",
+      "symbol": "Lightbox desktop > filmstrip: a click on a thumbnail moves to it",
+      "name": "Lightbox desktop > filmstrip: a click on a thumbnail moves to it",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.lightbox-desktop-filmstrip-an-arrow-key-on-the-current-thumbnail-moves-it-focus-follows-and-the-8a0a140a",
+      "file": "tests/lightbox.spec.ts",
+      "symbol": "Lightbox desktop > filmstrip: an arrow key on the current thumbnail moves it, focus follows, and the next Tab leaves the strip",
+      "name": "Lightbox desktop > filmstrip: an arrow key on the current thumbnail moves it, focus follows, and the next Tab leaves the strip",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.lightbox-desktop-filmstrip-the-current-thumbnail-is-scrolled-into-view-in-a-narrow-strip",
+      "file": "tests/lightbox.spec.ts",
+      "symbol": "Lightbox desktop > filmstrip: the current thumbnail is scrolled into view in a narrow strip",
+      "name": "Lightbox desktop > filmstrip: the current thumbnail is scrolled into view in a narrow strip",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.lightbox-desktop-focus-returns-to-the-button-that-opened-the-viewer",
+      "file": "tests/lightbox.spec.ts",
+      "symbol": "Lightbox desktop > focus returns to the button that opened the viewer",
+      "name": "Lightbox desktop > focus returns to the button that opened the viewer",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.lightbox-desktop-focus-starts-inside-is-trapped-by-tab-and-returns-to-the-button-that-opened-it",
+      "file": "tests/lightbox.spec.ts",
+      "symbol": "Lightbox desktop > focus: starts inside, is trapped by Tab, and returns to the button that opened it",
+      "name": "Lightbox desktop > focus: starts inside, is trapped by Tab, and returns to the button that opened it",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.lightbox-desktop-keys-a-field-in-the-details-keeps-its-arrow-keys",
+      "file": "tests/lightbox.spec.ts",
+      "symbol": "Lightbox desktop > keys: a field in the details keeps its arrow keys",
+      "name": "Lightbox desktop > keys: a field in the details keeps its arrow keys",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.lightbox-desktop-keys-arrows-home-and-end-move-and-stop-at-the-ends-the-counter-follows",
+      "file": "tests/lightbox.spec.ts",
+      "symbol": "Lightbox desktop > keys: arrows, Home and End move and stop at the ends; the counter follows",
+      "name": "Lightbox desktop > keys: arrows, Home and End move and stop at the ends; the counter follows",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.lightbox-desktop-layout-stage-on-canvas-bg-2-a-360-380px-details-column-the-surface-inset-from-the-2ee6d149",
+      "file": "tests/lightbox.spec.ts",
+      "symbol": "Lightbox desktop > layout: stage on canvas-bg-2, a 360-380px details column, the surface inset from the window",
+      "name": "Lightbox desktop > layout: stage on canvas-bg-2, a 360-380px details column, the surface inset from the window",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.lightbox-desktop-matches-the-snapshot-in-both-canvases",
+      "file": "tests/lightbox.spec.ts",
+      "symbol": "Lightbox desktop > matches the snapshot in both canvases",
+      "name": "Lightbox desktop > matches the snapshot in both canvases",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.lightbox-desktop-shortcuts-a-single-key-runs-the-handler-but-not-inside-a-field",
+      "file": "tests/lightbox.spec.ts",
+      "symbol": "Lightbox desktop > shortcuts: a single key runs the handler, but not inside a field",
+      "name": "Lightbox desktop > shortcuts: a single key runs the handler, but not inside a field",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.lightbox-desktop-the-scrim-covers-the-page-behind-the-surface",
+      "file": "tests/lightbox.spec.ts",
+      "symbol": "Lightbox desktop > the scrim covers the page behind the surface",
+      "name": "Lightbox desktop > the scrim covers the page behind the surface",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.lightbox-desktop-with-a-pending-cell-in-the-filmstrip-matches-the-snapshot-in-both-canvases",
+      "file": "tests/lightbox.spec.ts",
+      "symbol": "Lightbox desktop > with a pending cell in the filmstrip matches the snapshot in both canvases",
+      "name": "Lightbox desktop > with a pending cell in the filmstrip matches the snapshot in both canvases",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.lightbox-phone-layout-full-screen-no-filmstrip-the-details-below-the-stage",
+      "file": "tests/lightbox.spec.ts",
+      "symbol": "Lightbox phone > layout: full screen, no filmstrip, the details below the stage",
+      "name": "Lightbox phone > layout: full screen, no filmstrip, the details below the stage",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.lightbox-phone-matches-the-snapshot-in-both-canvases",
+      "file": "tests/lightbox.spec.ts",
+      "symbol": "Lightbox phone > matches the snapshot in both canvases",
+      "name": "Lightbox phone > matches the snapshot in both canvases",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "application.applicationfunction.lightbox-move",
+      "file": "src/utils/lightboxNavigation.ts",
+      "symbol": "lightboxMove",
+      "name": "lightboxMove",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "ux.librarycomponent.lightbox",
+      "file": "src/components/Lightbox.tsx",
+      "symbol": "Lightbox",
+      "name": "Lightbox",
+      "origin": {
+        "by": "agent"
+      }
+    }
+  ],
+  "updated": [],
+  "candidateDeletes": [],
+  "suggestedLinks": [
+    "application.applicationfunction.dropdown-menu-keyboard-navigation::depends-on::application.applicationfunction.overlay-escape-stack",
+    "testing.testcasesketch.key-belongs-to-control-is-false-for-a-button-the-dialog-and-a-non-element::tests::application.applicationfunction.lightbox-move",
+    "testing.testcasesketch.key-belongs-to-control-is-true-inside-fields-menus-and-listboxes::tests::application.applicationfunction.lightbox-move",
+    "testing.testcasesketch.lightbox-move-has-nowhere-to-go-with-nothing-in-the-set-and-ignores-other-keys::tests::application.applicationfunction.lightbox-move",
+    "testing.testcasesketch.lightbox-move-maps-the-four-keys-and-stops-at-the-ends::tests::application.applicationfunction.lightbox-move",
+    "testing.testcasesketch.swipe-step-is-0-when-the-move-is-as-vertical-as-it-is-horizontal::tests::application.applicationfunction.lightbox-move",
+    "testing.testcasesketch.swipe-step-is-1-for-a-swipe-left-and-1-for-a-swipe-right-of-at-least-48px::tests::application.applicationfunction.lightbox-move"
+  ],
+  "suggestedDeletes": []
+}
