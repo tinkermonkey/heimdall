@@ -146,7 +146,7 @@ export function BareTable() {
             columns={TABLE_COLUMNS}
             data={TABLE_DATA}
             rowKey="id"
-            footer={<Pagination page={1} pageSize={50} total={208} onPageChange={() => {}} />}
+            footer={<Pagination page={1} pageSize={50} total={TABLE_DATA.length} onPageChange={() => {}} />}
           />
         </div>
       </AxisRow>
@@ -156,6 +156,7 @@ export function BareTable() {
 
 export function BarePagination() {
   const [page, setPage] = useState(2)
+  const [pickerPage, setPickerPage] = useState(2)
   const [pageSize, setPageSize] = useState(50)
   const [tablePage, setTablePage] = useState(1)
   return (
@@ -168,14 +169,14 @@ export function BarePagination() {
       <AxisRow label="page size picker" align="stretch">
         <div style={{ width: 560 }}>
           <Pagination
-            page={page}
+            page={pickerPage}
             pageSize={pageSize}
             total={208}
-            onPageChange={setPage}
+            onPageChange={setPickerPage}
             pageSizes={[25, 50, 100]}
             onPageSizeChange={size => {
               setPageSize(size)
-              setPage(1)
+              setPickerPage(1)
             }}
           />
         </div>
@@ -189,9 +190,9 @@ export function BarePagination() {
         <div style={{ width: '100%' }}>
           <Table
             columns={TABLE_COLUMNS}
-            data={TABLE_DATA}
+            data={TABLE_DATA.slice((tablePage - 1) * 2, tablePage * 2)}
             rowKey="id"
-            footer={<Pagination page={tablePage} pageSize={3} total={9} onPageChange={setTablePage} />}
+            footer={<Pagination page={tablePage} pageSize={2} total={TABLE_DATA.length} onPageChange={setTablePage} />}
           />
         </div>
       </AxisRow>

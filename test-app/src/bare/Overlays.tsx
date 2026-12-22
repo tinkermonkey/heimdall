@@ -295,10 +295,10 @@ export function BareOverlays() {
       <BareConfirmDialog />
       <BareToast />
       <BareToastProvider />
+      <BareLightbox />
       <BareCommandPalette />
       <BareDrawer />
       <BareWorkspaceSwitcherDialog />
-      <BareLightbox />
     </div>
   )
 }
