@@ -20,8 +20,9 @@ function itemsOf(root: HTMLElement): HTMLElement[] {
  * first child, Left closes an open row or goes to its parent, Home and End jump to the first and last
  * row; Enter and Space select (Space on a row with no `onSelect` still does not scroll the page). The
  * app keeps the rows, their expanded state and any lazy loading. When the row that has focus leaves
- * the tree (Enter on "+ N more" swaps it for the loaded rows, or its parent closes), the tab stop and
- * focus move to the selected row, else the first; focus that was outside the tree is left alone.
+ * the tree (Enter on "+ N more" swaps it for the loaded rows, or its parent closes) and the tree
+ * re-renders for it (keep that state in a parent of the tree), the tab stop and focus move to the
+ * selected row, else the first; focus that was outside the tree is left alone.
  */
 export const HierarchyTree = React.forwardRef<HTMLDivElement, HierarchyTreeProps>(
   ({ className = '', children, onKeyDown, ...props }, ref) => {

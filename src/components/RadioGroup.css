@@ -106,7 +106,12 @@
   color: rgb(var(--canvas-fg-3));
 }
 
-.radio--disabled,
+.radio--disabled {
+  cursor: not-allowed;
+  color: rgb(var(--canvas-fg-3));
+}
+
+/* Its own rule, so a browser without :has() keeps the one above. */
 .radio:has(.radio__input:disabled) {
   cursor: not-allowed;
   color: rgb(var(--canvas-fg-3));
@@ -142,7 +147,10 @@
   box-shadow: 0 0 0 1px rgb(var(--accent-primary));
 }
 
-.radio-group--card .radio--disabled,
+.radio-group--card .radio--disabled {
+  background-color: rgb(var(--canvas-bg));
+}
+
 .radio-group--card .radio:has(.radio__input:disabled) {
   background-color: rgb(var(--canvas-bg));
 }
