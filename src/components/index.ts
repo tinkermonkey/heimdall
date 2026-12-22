@@ -35,7 +35,7 @@ export {
   type SegmentedControlOption,
 } from './SegmentedControl'
 
-export { Table, type TableProps, type Column } from './Table'
+export { Table, type TableProps, type Column, type TableSort, type TableRowAttributes } from './Table'
 
 export { NavItem, type NavItemProps, type NavItemButtonProps, type NavItemLinkProps } from './NavItem'
 

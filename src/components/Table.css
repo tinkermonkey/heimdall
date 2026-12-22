@@ -148,3 +148,23 @@ a.table__row-link:focus-visible {
   outline: none;
   box-shadow: var(--focus-ring);
 }
+
+/* Loading (`loading`): skeleton rows in place of the data. They are inert: no hover lift. */
+.table__row--skeleton,
+.table__row--skeleton:hover,
+body.dark-canvas .table__row--skeleton:hover {
+  background: none;
+}
+
+/* One line of text tall, so a skeleton row is as tall as a one-line data row and the table does not
+   jump when the data arrives. `1lh` is the cell's line height; `1.5em` stands in where `lh` is unknown. */
+.table__skeleton-line {
+  display: flex;
+  align-items: center;
+  height: 1.5em;
+  height: 1lh;
+}
+
+.table__checkbox:disabled {
+  cursor: default;
+}

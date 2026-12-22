@@ -42,7 +42,7 @@ export {
   type SegmentedControlOption,
   type ChromeSurface,
 } from './components/SegmentedControl'
-export { Table, type Column, type TableProps } from './components/Table'
+export { Table, type Column, type TableProps, type TableSort, type TableRowAttributes } from './components/Table'
 export { NavItem, type NavItemProps, type NavItemButtonProps, type NavItemLinkProps } from './components/NavItem'
 export { Sidebar, type SidebarProps, type SidebarItem, type SidebarItemAttributes, type SidebarSection } from './components/Sidebar'
 export { Topbar, type TopbarProps, type BreadcrumbItem } from './components/Topbar'

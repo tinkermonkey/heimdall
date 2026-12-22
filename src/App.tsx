@@ -69,6 +69,7 @@ import LineageRailTestPage from './test-pages/LineageRailTestPage'
 import LinksAndSelectTestPage from './test-pages/LinksAndSelectTestPage'
 import LoadingAndFieldLinkingTestPage from './test-pages/LoadingAndFieldLinkingTestPage'
 import DisclosureShowMoreTestPage from './test-pages/DisclosureShowMoreTestPage'
+import TableStatesTestPage from './test-pages/TableStatesTestPage'
 import ControlledOpenTestPage from './test-pages/ControlledOpenTestPage'
 import ConfirmDialogStatesTestPage from './test-pages/ConfirmDialogStatesTestPage'
 import PaneRailTestPage from './test-pages/PaneRailTestPage'
@@ -210,6 +211,10 @@ export default function App() {
 
   if (exampleParam === 'disclosure-show-more') {
     return <DisclosureShowMoreTestPage />
+  }
+
+  if (exampleParam === 'table-states') {
+    return <TableStatesTestPage />
   }
 
   if (exampleParam === 'static-links') {
