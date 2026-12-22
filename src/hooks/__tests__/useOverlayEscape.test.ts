@@ -48,6 +48,16 @@ describe('overlay escape stack', () => {
     expect(fn).not.toHaveBeenCalled()
   })
 
+  it('leaves an Escape pressed during an IME composition to the composition', () => {
+    const stack = createOverlayEscapeStack()
+    const fn = vi.fn()
+    stack.register(fn)
+    expect(stack.handleKeyDown({ key: 'Escape', isComposing: true })).toBe(false)
+    expect(fn).not.toHaveBeenCalled()
+    expect(stack.handleKeyDown({ key: 'Escape', isComposing: false })).toBe(true)
+    expect(fn).toHaveBeenCalledTimes(1)
+  })
+
   it('removing twice is harmless', () => {
     const stack = createOverlayEscapeStack()
     const unregister = stack.register(vi.fn())

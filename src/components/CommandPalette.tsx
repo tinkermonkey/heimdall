@@ -160,6 +160,8 @@ export const CommandPalette = React.forwardRef<HTMLDivElement, CommandPalettePro
             setSelectedIndex(() => (activeIndex - 1 + filtered.length) % filtered.length)
           }
         } else if (e.key === 'Enter') {
+          // Enter during an IME composition commits the candidate: it is not a command to run.
+          if (e.isComposing) return
           e.preventDefault()
           if (activeCommand) {
             activeCommand.onSelect()

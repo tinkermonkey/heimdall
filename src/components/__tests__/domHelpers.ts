@@ -38,10 +38,13 @@ export function unmountAll() {
   }
 }
 
-/** A key pressed on `target` (the document by default, where the overlay Escape stack listens). */
-export function pressKey(key: string, target: EventTarget = document) {
+/**
+ * A key pressed on `target` (the document by default, where the overlay Escape stack listens).
+ * `init` adds KeyboardEvent fields, such as `isComposing: true` for a key an IME is handling.
+ */
+export function pressKey(key: string, target: EventTarget = document, init: KeyboardEventInit = {}) {
   act(() => {
-    target.dispatchEvent(new KeyboardEvent('keydown', { key, bubbles: true, cancelable: true }))
+    target.dispatchEvent(new KeyboardEvent('keydown', { key, bubbles: true, cancelable: true, ...init }))
   })
 }
 
