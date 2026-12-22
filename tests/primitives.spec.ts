@@ -1,5 +1,5 @@
 import { test, expect, type Page } from '@playwright/test'
-import { loadSelfHostedFonts, assertFontsLoaded, applyDarkCanvasMode, freezeAnimations } from './utils/test-helpers'
+import { loadSelfHostedFonts, assertFontsLoaded, applyDarkCanvasMode, expectFocusRing, freezeAnimations } from './utils/test-helpers'
 
 test.describe('integration: Primitive Components', () => {
   test.beforeEach(async ({ page }) => {
@@ -101,10 +101,7 @@ test.describe('integration: Primitive Components', () => {
     // Test focus state
     const firstInput = inputs.first()
     await firstInput.focus()
-    const focusedStyle = await firstInput.evaluate((el) => {
-      return window.getComputedStyle(el).borderColor
-    })
-    expect(focusedStyle).toBeTruthy()
+    await expectFocusRing(firstInput)
   })
 
   test('TextArea component - default, focus, error states', async ({ page }) => {
@@ -141,6 +138,10 @@ test.describe('integration: Primitive Components', () => {
     const firstTrigger = triggers.first()
     const triggerText = await firstTrigger.textContent()
     expect(triggerText).toContain('Option 2')
+
+    // Keyboard focus on the trigger draws the focus ring.
+    await firstTrigger.focus()
+    await expectFocusRing(firstTrigger)
   })
 
   test('TriState checkbox component - checked, unchecked, indeterminate states', async ({ page }) => {
@@ -169,6 +170,12 @@ test.describe('integration: Primitive Components', () => {
 
     const value = await firstInput.inputValue()
     expect(value).toContain('test input')
+  })
+
+  test('Button component - keyboard focus draws the focus ring', async ({ page }) => {
+    const primaryButton = page.locator('button:has-text("Primary")').first()
+    await primaryButton.focus()
+    await expectFocusRing(primaryButton)
   })
 
   test('Button component - click interaction', async ({ page }) => {

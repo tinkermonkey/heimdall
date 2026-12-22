@@ -1,5 +1,5 @@
 import { test, expect, type Locator, type Page } from '@playwright/test'
-import { loadSelfHostedFonts, assertFontsLoaded, applyDarkCanvasMode, freezeAnimations } from './utils/test-helpers'
+import { loadSelfHostedFonts, assertFontsLoaded, applyDarkCanvasMode, expectFocusRing, freezeAnimations } from './utils/test-helpers'
 
 // `href` forms of Button, LineageRail, TabBar, Table rows and ResultCard actions, and Select's
 // empty choice, aria and test ids (#599, #655, #656, #660).
@@ -114,8 +114,7 @@ test.describe('links and select', () => {
       await page.keyboard.press('Tab')
       // The next focusable after the last small button is the first small link form.
       const link = page.getByTestId('link-sm-primary')
-      await expect(link).toBeFocused()
-      expect(await link.evaluate((el) => getComputedStyle(el).boxShadow)).not.toBe('none')
+      await expectFocusRing(link)
     })
   })
 
