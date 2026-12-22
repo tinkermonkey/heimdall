@@ -19,6 +19,7 @@ import AppTitleMarkTestPage from './test-pages/AppTitleMarkTestPage'
 import OverlayComponentsTestPage from './test-pages/OverlayComponentsTestPage'
 import TooltipPortalTestPage from './test-pages/TooltipPortalTestPage'
 import FeedbackStatesTestPage from './test-pages/FeedbackStatesTestPage'
+import ToastProviderTestPage from './test-pages/ToastProviderTestPage'
 import RadioGroupTestPage from './test-pages/RadioGroupTestPage'
 import AdvancedOverlayComponentsTestPage from './test-pages/AdvancedOverlayComponentsTestPage'
 import FoundationTestPage from './test-pages/FoundationTestPage'
@@ -154,6 +155,10 @@ export default function App() {
 
   if (exampleParam === 'feedback-states') {
     return <FeedbackStatesTestPage />
+  }
+
+  if (exampleParam === 'toast-provider') {
+    return <ToastProviderTestPage />
   }
 
   if (exampleParam === 'radio-group') {

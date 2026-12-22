@@ -2404,6 +2404,25 @@ testing.testcoveragetarget.table-states-unit-tests:
     created_at: 2026-12-22T01:00:15.727Z
     updated_at: 2026-12-22T01:00:15.727Z
     version: 1
+testing.testcoveragetarget.toast-provider:
+  id: 3d695346-20e1-46e4-aa9b-ef57811400de
+  path: testing.testcoveragetarget.toast-provider
+  spec_node_id: testing.testcoveragetarget
+  type: testcoveragetarget
+  layer_id: testing
+  name: Toast Provider
+  description: Vitest src/components/__tests__/ToastProvider.test.tsx (default durations on fake timers, dismiss, pause on hover and focus, the region and the live regions) and Playwright tests/toast-provider.spec.ts (a stack in both canvases and at phone width).
+  attributes:
+    targetType: ui-component
+    priority: medium
+  source_reference:
+    provenance: manual
+    locations:
+      - file: tests/toast-provider.spec.ts
+  metadata:
+    created_at: 2026-12-22T01:29:13.443Z
+    updated_at: 2026-12-22T01:29:13.443Z
+    version: 1
 testing.testcoveragetarget.tooltip-placement:
   id: 1a9b9c84-4823-4b02-b737-8a39f3e7afa3
   path: testing.testcoveragetarget.tooltip-placement

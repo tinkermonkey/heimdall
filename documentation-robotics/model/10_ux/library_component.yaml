@@ -2361,7 +2361,7 @@ ux.librarycomponent.toast:
   type: librarycomponent
   layer_id: ux
   name: Toast
-  description: Single dismissible notification with optional auto-dismiss. Does not position itself. Shown by `open`; `isOpen` is a deprecated alias and `open` wins when both are given (#684). `action={{ label, onClick }}` draws one text button under the message; onClick does not dismiss, the caller closes it. The auto-dismiss timer pauses while the pointer is over the toast or focus is inside it (`pauseOnInteraction`, on by default) and resumes with the time that was left.
+  description: Single dismissible notification with optional auto-dismiss. Does not position itself; ToastProvider stacks several (#671). Shown by `open`; `isOpen` is a deprecated alias and `open` wins when both are given (#684). `action={{ label, onClick }}` draws one text button under the message; onClick does not dismiss, the caller closes it. The auto-dismiss timer pauses while the pointer is over the toast or focus is inside it (`pauseOnInteraction`, on by default) and resumes with the time that was left. Its slide-in stops under `prefers-reduced-motion`.
   attributes:
     type: feedback
     category: heimdall-overlays
@@ -2373,8 +2373,29 @@ ux.librarycomponent.toast:
         symbol: Toast
   metadata:
     created_at: 2026-11-23T16:44:48.924Z
-    updated_at: 2026-12-21T18:14:50.235Z
-    version: 3
+    updated_at: 2026-12-22T01:40:12.200Z
+    version: 4
+ux.librarycomponent.toast-provider:
+  id: faf998e9-0db1-4842-92a6-9375e663d433
+  path: ux.librarycomponent.toast-provider
+  spec_node_id: ux.librarycomponent
+  type: librarycomponent
+  layer_id: ux
+  name: ToastProvider
+  description: 'Wraps the app once and stacks its toasts (#671). Renders a fixed bottom-right `role="region"` `aria-label="Notifications"` viewport, full width on a phone, newest toast at the bottom, each drawn by `Toast` (its action slot and pause on hover or focus from #637 are not repeated). Default durations: 4 s; `error` until dismissed; with an `action` 8 s; an explicit `duration` wins. Each toast is its own live region: `role="status"` polite, `role="alert"` assertive for `error` only. The plain `Toast` keeps working on its own.'
+  attributes:
+    type: feedback
+    category: heimdall-overlays
+    label: ToastProvider
+  source_reference:
+    provenance: manual
+    locations:
+      - file: src/components/ToastProvider.tsx
+        symbol: ToastProvider
+  metadata:
+    created_at: 2026-12-22T01:29:13.443Z
+    updated_at: 2026-12-22T01:29:13.443Z
+    version: 1
 ux.librarycomponent.tool-block:
   id: a3828801-b1d7-418f-91f5-e4faff5c13f9
   path: ux.librarycomponent.tool-block

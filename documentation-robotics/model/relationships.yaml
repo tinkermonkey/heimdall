@@ -497,6 +497,11 @@
   layer: application
   category: structural
 - source: application.applicationcomponent.heimdall-ui-library-module
+  target: application.applicationfunction.use-toast
+  predicate: assigned-to
+  layer: application
+  category: structural
+- source: application.applicationcomponent.heimdall-ui-library-module
   target: application.applicationfunction.virtualized-list-windowing
   predicate: assigned-to
   layer: application
@@ -2754,6 +2759,11 @@
   category: structural
 - source: application.applicationfunction.tweened-animation
   target: application.applicationservice.tween-animation-hooks
+  predicate: realizes
+  layer: application
+  category: structural
+- source: application.applicationfunction.use-toast
+  target: application.applicationservice.overlay-components
   predicate: realizes
   layer: application
   category: structural
@@ -6779,6 +6789,54 @@
   predicate: tests
   layer: testing
   targetLayer: application
+  category: structural
+- source: testing.testcasesketch.default-durations-closes-a-plain-toast-after-4-s
+  target: ux.librarycomponent.toast-provider
+  predicate: tests
+  layer: testing
+  targetLayer: ux
+  category: structural
+- source: testing.testcasesketch.default-durations-gives-a-toast-with-an-action-8-s
+  target: ux.librarycomponent.toast-provider
+  predicate: tests
+  layer: testing
+  targetLayer: ux
+  category: structural
+- source: testing.testcasesketch.default-durations-keeps-an-error-that-has-an-action-until-it-is-dismissed-too
+  target: application.applicationfunction.use-toast
+  predicate: tests
+  layer: testing
+  targetLayer: application
+  category: structural
+- source: testing.testcasesketch.default-durations-keeps-an-error-that-has-an-action-until-it-is-dismissed-too
+  target: ux.librarycomponent.toast-provider
+  predicate: tests
+  layer: testing
+  targetLayer: ux
+  category: structural
+- source: testing.testcasesketch.default-durations-keeps-an-error-until-it-is-dismissed
+  target: application.applicationfunction.use-toast
+  predicate: tests
+  layer: testing
+  targetLayer: application
+  category: structural
+- source: testing.testcasesketch.default-durations-keeps-an-error-until-it-is-dismissed
+  target: ux.librarycomponent.toast-provider
+  predicate: tests
+  layer: testing
+  targetLayer: ux
+  category: structural
+- source: testing.testcasesketch.default-durations-lets-an-explicit-duration-win-0-included
+  target: ux.librarycomponent.toast-provider
+  predicate: tests
+  layer: testing
+  targetLayer: ux
+  category: structural
+- source: testing.testcasesketch.default-durations-times-each-toast-from-its-own-start
+  target: ux.librarycomponent.toast-provider
+  predicate: tests
+  layer: testing
+  targetLayer: ux
   category: structural
 - source: testing.testcasesketch.drawer-slots-667-draws-no-title-or-label-for-an-empty-one
   target: ux.librarycomponent.drawer
@@ -11987,6 +12045,24 @@
   layer: testing
   targetLayer: ux
   category: structural
+- source: testing.testcasesketch.live-regions-announces-a-toast-politely-as-a-status
+  target: ux.librarycomponent.toast-provider
+  predicate: tests
+  layer: testing
+  targetLayer: ux
+  category: structural
+- source: testing.testcasesketch.live-regions-announces-a-warning-politely
+  target: ux.librarycomponent.toast-provider
+  predicate: tests
+  layer: testing
+  targetLayer: ux
+  category: structural
+- source: testing.testcasesketch.live-regions-announces-an-error-assertively-as-an-alert
+  target: ux.librarycomponent.toast-provider
+  predicate: tests
+  layer: testing
+  targetLayer: ux
+  category: structural
 - source: testing.testcasesketch.loading-states-and-field-linking-button-loading-a-loading-link-has-no-href-to-follow-and-does-not-2449854f
   target: ux.librarycomponent.button
   predicate: tests
@@ -13654,6 +13730,24 @@
   predicate: tests
   layer: testing
   targetLayer: application
+  category: structural
+- source: testing.testcasesketch.pause-on-hover-and-focus-holds-a-toast-while-the-pointer-is-over-it-and-resumes-with-the-time-that-bc523e6a
+  target: ux.librarycomponent.toast-provider
+  predicate: tests
+  layer: testing
+  targetLayer: ux
+  category: structural
+- source: testing.testcasesketch.pause-on-hover-and-focus-holds-a-toast-with-an-action-while-focus-is-inside-it
+  target: ux.librarycomponent.toast-provider
+  predicate: tests
+  layer: testing
+  targetLayer: ux
+  category: structural
+- source: testing.testcasesketch.pause-on-hover-and-focus-pauses-one-toast-without-holding-the-others
+  target: ux.librarycomponent.toast-provider
+  predicate: tests
+  layer: testing
+  targetLayer: ux
   category: structural
 - source: testing.testcasesketch.place-edge-labels-jointly-bounds-the-repair-work-on-a-hub-with-hundreds-of-labelled-spokes
   target: application.applicationfunction.joint-edge-label-placement
@@ -15773,6 +15867,78 @@
   layer: testing
   targetLayer: ux
   category: structural
+- source: testing.testcasesketch.toast-provider-a-stack-matches-the-snapshot-in-both-canvases
+  target: ux.librarycomponent.toast-provider
+  predicate: tests
+  layer: testing
+  targetLayer: ux
+  category: structural
+- source: testing.testcasesketch.toast-provider-a-stack-runs-the-width-of-a-phone
+  target: ux.librarycomponent.toast-provider
+  predicate: tests
+  layer: testing
+  targetLayer: ux
+  category: structural
+- source: testing.testcasesketch.toast-provider-a-stack-sits-bottom-right-with-the-newest-at-the-bottom
+  target: ux.librarycomponent.toast-provider
+  predicate: tests
+  layer: testing
+  targetLayer: ux
+  category: structural
+- source: testing.testcasesketch.toast-provider-a-toast-slides-in-and-does-not-when-the-user-prefers-reduced-motion
+  target: ux.librarycomponent.toast-provider
+  predicate: tests
+  layer: testing
+  targetLayer: ux
+  category: structural
+- source: testing.testcasesketch.toast-provider-dismissid-removes-that-toast
+  target: ux.librarycomponent.toast-provider
+  predicate: tests
+  layer: testing
+  targetLayer: ux
+  category: structural
+- source: testing.testcasesketch.toast-provider-hover-keeps-a-toast-with-an-action-past-its-8-s
+  target: ux.librarycomponent.toast-provider
+  predicate: tests
+  layer: testing
+  targetLayer: ux
+  category: structural
+- source: testing.testcasesketch.toast-provider-the-empty-viewport-lets-a-click-through-to-the-page
+  target: ux.librarycomponent.toast-provider
+  predicate: tests
+  layer: testing
+  targetLayer: ux
+  category: structural
+- source: testing.testcasesketch.toast-provider-toasts-expire-by-the-default-durations-and-an-error-stays
+  target: ux.librarycomponent.toast-provider
+  predicate: tests
+  layer: testing
+  targetLayer: ux
+  category: structural
+- source: testing.testcasesketch.toast-provider-viewport-does-not-render-the-components-that-call-use-toast-when-toasts-come-and-go
+  target: application.applicationfunction.use-toast
+  predicate: tests
+  layer: testing
+  targetLayer: application
+  category: structural
+- source: testing.testcasesketch.toast-provider-viewport-does-not-render-the-components-that-call-use-toast-when-toasts-come-and-go
+  target: ux.librarycomponent.toast-provider
+  predicate: tests
+  layer: testing
+  targetLayer: ux
+  category: structural
+- source: testing.testcasesketch.toast-provider-viewport-draws-the-variant-title-subtitle-and-action-through-toast
+  target: ux.librarycomponent.toast-provider
+  predicate: tests
+  layer: testing
+  targetLayer: ux
+  category: structural
+- source: testing.testcasesketch.toast-provider-viewport-is-a-labelled-region-that-is-there-before-any-toast-and-holds-them-in-the-215bedc2
+  target: ux.librarycomponent.toast-provider
+  predicate: tests
+  layer: testing
+  targetLayer: ux
+  category: structural
 - source: testing.testcasesketch.tooltip-aria-describedby-appends-the-tooltips-id-to-the-triggers-own-aria-describedby-while-shown
   target: ux.librarycomponent.tooltip
   predicate: tests
@@ -16276,6 +16442,66 @@
   predicate: tests
   layer: testing
   targetLayer: application
+  category: structural
+- source: testing.testcasesketch.use-toast-closes-a-toast-from-its-own-dismiss-button
+  target: application.applicationfunction.use-toast
+  predicate: tests
+  layer: testing
+  targetLayer: application
+  category: structural
+- source: testing.testcasesketch.use-toast-closes-a-toast-from-its-own-dismiss-button
+  target: ux.librarycomponent.toast-provider
+  predicate: tests
+  layer: testing
+  targetLayer: ux
+  category: structural
+- source: testing.testcasesketch.use-toast-lets-an-action-dismiss-its-own-toast-by-the-id-toast-returned
+  target: application.applicationfunction.use-toast
+  predicate: tests
+  layer: testing
+  targetLayer: application
+  category: structural
+- source: testing.testcasesketch.use-toast-lets-an-action-dismiss-its-own-toast-by-the-id-toast-returned
+  target: ux.librarycomponent.toast-provider
+  predicate: tests
+  layer: testing
+  targetLayer: ux
+  category: structural
+- source: testing.testcasesketch.use-toast-returns-an-id-for-each-toast-and-dismiss-removes-that-toast-only
+  target: application.applicationfunction.use-toast
+  predicate: tests
+  layer: testing
+  targetLayer: application
+  category: structural
+- source: testing.testcasesketch.use-toast-returns-an-id-for-each-toast-and-dismiss-removes-that-toast-only
+  target: ux.librarycomponent.toast-provider
+  predicate: tests
+  layer: testing
+  targetLayer: ux
+  category: structural
+- source: testing.testcasesketch.use-toast-throws-outside-a-toast-provider
+  target: application.applicationfunction.use-toast
+  predicate: tests
+  layer: testing
+  targetLayer: application
+  category: structural
+- source: testing.testcasesketch.use-toast-throws-outside-a-toast-provider
+  target: ux.librarycomponent.toast-provider
+  predicate: tests
+  layer: testing
+  targetLayer: ux
+  category: structural
+- source: testing.testcasesketch.use-toast-treats-an-id-that-is-gone-as-nothing-to-do
+  target: application.applicationfunction.use-toast
+  predicate: tests
+  layer: testing
+  targetLayer: application
+  category: structural
+- source: testing.testcasesketch.use-toast-treats-an-id-that-is-gone-as-nothing-to-do
+  target: ux.librarycomponent.toast-provider
+  predicate: tests
+  layer: testing
+  targetLayer: ux
   category: structural
 - source: testing.testcasesketch.yield-to-paint-never-runs-once-cancelled-at-any-stage
   target: application.applicationfunction.yield-to-paint
@@ -17312,6 +17538,11 @@
   category: structural
 - source: testing.testcoveragemodel.heimdall-ui-test-coverage
   target: testing.testcoveragetarget.table-states-unit-tests
+  predicate: composes
+  layer: testing
+  category: structural
+- source: testing.testcoveragemodel.heimdall-ui-test-coverage
+  target: testing.testcoveragetarget.toast-provider
   predicate: composes
   layer: testing
   category: structural
@@ -30679,6 +30910,158 @@
   layer: testing
   targetLayer: ux
   category: structural
+- source: testing.testcoveragetarget.toast-provider
+  target: testing.testcasesketch.default-durations-closes-a-plain-toast-after-4-s
+  predicate: composes
+  layer: testing
+  category: structural
+- source: testing.testcoveragetarget.toast-provider
+  target: testing.testcasesketch.default-durations-gives-a-toast-with-an-action-8-s
+  predicate: composes
+  layer: testing
+  category: structural
+- source: testing.testcoveragetarget.toast-provider
+  target: testing.testcasesketch.default-durations-keeps-an-error-that-has-an-action-until-it-is-dismissed-too
+  predicate: composes
+  layer: testing
+  category: structural
+- source: testing.testcoveragetarget.toast-provider
+  target: testing.testcasesketch.default-durations-keeps-an-error-until-it-is-dismissed
+  predicate: composes
+  layer: testing
+  category: structural
+- source: testing.testcoveragetarget.toast-provider
+  target: testing.testcasesketch.default-durations-lets-an-explicit-duration-win-0-included
+  predicate: composes
+  layer: testing
+  category: structural
+- source: testing.testcoveragetarget.toast-provider
+  target: testing.testcasesketch.default-durations-times-each-toast-from-its-own-start
+  predicate: composes
+  layer: testing
+  category: structural
+- source: testing.testcoveragetarget.toast-provider
+  target: testing.testcasesketch.live-regions-announces-a-toast-politely-as-a-status
+  predicate: composes
+  layer: testing
+  category: structural
+- source: testing.testcoveragetarget.toast-provider
+  target: testing.testcasesketch.live-regions-announces-a-warning-politely
+  predicate: composes
+  layer: testing
+  category: structural
+- source: testing.testcoveragetarget.toast-provider
+  target: testing.testcasesketch.live-regions-announces-an-error-assertively-as-an-alert
+  predicate: composes
+  layer: testing
+  category: structural
+- source: testing.testcoveragetarget.toast-provider
+  target: testing.testcasesketch.pause-on-hover-and-focus-holds-a-toast-while-the-pointer-is-over-it-and-resumes-with-the-time-that-bc523e6a
+  predicate: composes
+  layer: testing
+  category: structural
+- source: testing.testcoveragetarget.toast-provider
+  target: testing.testcasesketch.pause-on-hover-and-focus-holds-a-toast-with-an-action-while-focus-is-inside-it
+  predicate: composes
+  layer: testing
+  category: structural
+- source: testing.testcoveragetarget.toast-provider
+  target: testing.testcasesketch.pause-on-hover-and-focus-pauses-one-toast-without-holding-the-others
+  predicate: composes
+  layer: testing
+  category: structural
+- source: testing.testcoveragetarget.toast-provider
+  target: testing.testcasesketch.toast-provider-a-stack-matches-the-snapshot-in-both-canvases
+  predicate: composes
+  layer: testing
+  category: structural
+- source: testing.testcoveragetarget.toast-provider
+  target: testing.testcasesketch.toast-provider-a-stack-runs-the-width-of-a-phone
+  predicate: composes
+  layer: testing
+  category: structural
+- source: testing.testcoveragetarget.toast-provider
+  target: testing.testcasesketch.toast-provider-a-stack-sits-bottom-right-with-the-newest-at-the-bottom
+  predicate: composes
+  layer: testing
+  category: structural
+- source: testing.testcoveragetarget.toast-provider
+  target: testing.testcasesketch.toast-provider-a-toast-slides-in-and-does-not-when-the-user-prefers-reduced-motion
+  predicate: composes
+  layer: testing
+  category: structural
+- source: testing.testcoveragetarget.toast-provider
+  target: testing.testcasesketch.toast-provider-dismissid-removes-that-toast
+  predicate: composes
+  layer: testing
+  category: structural
+- source: testing.testcoveragetarget.toast-provider
+  target: testing.testcasesketch.toast-provider-hover-keeps-a-toast-with-an-action-past-its-8-s
+  predicate: composes
+  layer: testing
+  category: structural
+- source: testing.testcoveragetarget.toast-provider
+  target: testing.testcasesketch.toast-provider-the-empty-viewport-lets-a-click-through-to-the-page
+  predicate: composes
+  layer: testing
+  category: structural
+- source: testing.testcoveragetarget.toast-provider
+  target: testing.testcasesketch.toast-provider-toasts-expire-by-the-default-durations-and-an-error-stays
+  predicate: composes
+  layer: testing
+  category: structural
+- source: testing.testcoveragetarget.toast-provider
+  target: testing.testcasesketch.toast-provider-viewport-does-not-render-the-components-that-call-use-toast-when-toasts-come-and-go
+  predicate: composes
+  layer: testing
+  category: structural
+- source: testing.testcoveragetarget.toast-provider
+  target: testing.testcasesketch.toast-provider-viewport-draws-the-variant-title-subtitle-and-action-through-toast
+  predicate: composes
+  layer: testing
+  category: structural
+- source: testing.testcoveragetarget.toast-provider
+  target: testing.testcasesketch.toast-provider-viewport-is-a-labelled-region-that-is-there-before-any-toast-and-holds-them-in-the-215bedc2
+  predicate: composes
+  layer: testing
+  category: structural
+- source: testing.testcoveragetarget.toast-provider
+  target: testing.testcasesketch.use-toast-closes-a-toast-from-its-own-dismiss-button
+  predicate: composes
+  layer: testing
+  category: structural
+- source: testing.testcoveragetarget.toast-provider
+  target: testing.testcasesketch.use-toast-lets-an-action-dismiss-its-own-toast-by-the-id-toast-returned
+  predicate: composes
+  layer: testing
+  category: structural
+- source: testing.testcoveragetarget.toast-provider
+  target: testing.testcasesketch.use-toast-returns-an-id-for-each-toast-and-dismiss-removes-that-toast-only
+  predicate: composes
+  layer: testing
+  category: structural
+- source: testing.testcoveragetarget.toast-provider
+  target: testing.testcasesketch.use-toast-throws-outside-a-toast-provider
+  predicate: composes
+  layer: testing
+  category: structural
+- source: testing.testcoveragetarget.toast-provider
+  target: testing.testcasesketch.use-toast-treats-an-id-that-is-gone-as-nothing-to-do
+  predicate: composes
+  layer: testing
+  category: structural
+- source: testing.testcoveragetarget.toast-provider
+  target: application.applicationfunction.use-toast
+  predicate: covers
+  layer: testing
+  targetLayer: application
+  category: structural
+- source: testing.testcoveragetarget.toast-provider
+  target: ux.librarycomponent.toast-provider
+  predicate: covers
+  layer: testing
+  targetLayer: ux
+  category: structural
 - source: testing.testcoveragetarget.tooltip-placement
   target: testing.testcasesketch.compute-tooltip-position-clamps-along-the-cross-axis-near-a-side-edge
   predicate: composes
@@ -33761,6 +34144,23 @@
   layer: ux
   targetLayer: motivation
   category: structural
+- source: ux.librarycomponent.toast-provider
+  target: ux.librarycomponent.toast
+  predicate: composes
+  layer: ux
+  category: structural
+- source: ux.librarycomponent.toast-provider
+  target: technology.systemsoftware.web-browser
+  predicate: depends-on
+  layer: ux
+  targetLayer: technology
+  category: structural
+- source: ux.librarycomponent.toast-provider
+  target: motivation.principle.two-surface-shell-and-canvas
+  predicate: satisfies
+  layer: ux
+  targetLayer: motivation
+  category: structural
 - source: ux.librarycomponent.tool-block
   target: ux.librarycomponent.icon
   predicate: composes
@@ -34593,6 +34993,11 @@
   category: structural
 - source: ux.uxlibrary.heimdall-ui
   target: ux.librarycomponent.toast
+  predicate: aggregates
+  layer: ux
+  category: structural
+- source: ux.uxlibrary.heimdall-ui
+  target: ux.librarycomponent.toast-provider
   predicate: aggregates
   layer: ux
   category: structural

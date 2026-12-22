@@ -1,0 +1,20 @@
+id: changeset-1797902947430-crist2qgg
+name: toast-provider-671
+description: |-
+  ToastProvider and useToast() stack toasts for an app (#671), built on Toast (#637).
+
+  **In scope:**
+  - New `ux.librarycomponent.toast-provider`: wraps the app once; renders a fixed bottom-right `role="region"` `aria-label="Notifications"` viewport (full width on a phone), newest toast at the bottom, each drawn by `Toast`.
+  - New `application.applicationfunction.use-toast`: `useToast()` returns a stable `{ toast, dismiss }`. `toast({ variant, title, subtitle, duration, action })` returns an id; `dismiss(id)` removes it.
+  - Default durations: 4 s; `error` until dismissed; with an `action` 8 s (Toast's pause on hover or focus); an explicit `duration` wins. Announcements polite, assertive for `error` only.
+  - `Toast` honours `prefers-reduced-motion` (its slide-in stops).
+  - Test coverage target for the Vitest unit tests and the Playwright stack snapshots.
+
+  **Out of scope:** a maximum stack, de-duplication, promise helpers, other corners.
+created: 2026-12-22T01:29:07.455Z
+modified: 2026-12-22T01:40:14.517Z
+status: committed
+baseSnapshot: v2:sha256:af02da7f4dfa90f4cedc2711f18c842dde170c90e4489dbc2ec606e9c7fdf3ef
+origin:
+  kind: plan
+purpose: plan
