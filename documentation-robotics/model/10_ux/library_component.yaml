@@ -876,7 +876,7 @@ ux.librarycomponent.graph-collapse-control-ux:
   type: librarycomponent
   layer_id: ux
   name: GraphCollapseControl (UX)
-  description: Small floating button anchored to a node's right edge for toggling structural collapse/expand, with a hidden-descendant-count badge when collapsed.
+  description: Small floating button anchored to a node's right edge for toggling structural collapse/expand, with a hidden-descendant-count badge when collapsed. With `bridgeGap`, an invisible hit area spans the gap from the node's edge to the button so the pointer can cross it without the canvas dropping the control (#773).
   attributes:
     type: feedback
   source_reference:
@@ -886,8 +886,8 @@ ux.librarycomponent.graph-collapse-control-ux:
         symbol: GraphCollapseControl
   metadata:
     created_at: 2026-09-18T14:39:46.534Z
-    updated_at: 2026-09-18T14:39:46.534Z
-    version: 1
+    updated_at: 2026-12-22T20:49:11.070Z
+    version: 2
 ux.librarycomponent.graph-edge-inspector-ux:
   id: a075762a-2a74-4fdc-b288-f69b417412e6
   path: ux.librarycomponent.graph-edge-inspector-ux

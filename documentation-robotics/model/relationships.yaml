@@ -8710,7 +8710,13 @@
   layer: testing
   targetLayer: ux
   category: structural
-- source: testing.testcasesketch.graph-canvas-on-toggle-collapse-graph-collapse-control-stays-while-the-pointer-moves-from-its-node-9e7e705a
+- source: testing.testcasesketch.graph-canvas-on-toggle-collapse-graph-collapse-control-goes-when-the-pointer-leaves-the-control-and-b896ff2c
+  target: application.applicationfunction.collapse-toggling
+  predicate: tests
+  layer: testing
+  targetLayer: application
+  category: structural
+- source: testing.testcasesketch.graph-canvas-on-toggle-collapse-graph-collapse-control-stays-while-the-pointer-moves-from-its-node-c2de8f73
   target: application.applicationfunction.collapse-toggling
   predicate: tests
   layer: testing
@@ -22462,6 +22468,11 @@
   layer: testing
   category: structural
 - source: testing.testcoveragetarget.collapse-toggling
+  target: testing.testcasesketch.graph-canvas-on-toggle-collapse-graph-collapse-control-goes-when-the-pointer-leaves-the-control-and-b896ff2c
+  predicate: composes
+  layer: testing
+  category: structural
+- source: testing.testcoveragetarget.collapse-toggling
   target: testing.testcasesketch.graph-canvas-on-toggle-collapse-graph-collapse-control-is-operable-from-the-keyboard
   predicate: composes
   layer: testing
@@ -22472,7 +22483,7 @@
   layer: testing
   category: structural
 - source: testing.testcoveragetarget.collapse-toggling
-  target: testing.testcasesketch.graph-canvas-on-toggle-collapse-graph-collapse-control-stays-while-the-pointer-moves-from-its-node-9e7e705a
+  target: testing.testcasesketch.graph-canvas-on-toggle-collapse-graph-collapse-control-stays-while-the-pointer-moves-from-its-node-c2de8f73
   predicate: composes
   layer: testing
   category: structural
