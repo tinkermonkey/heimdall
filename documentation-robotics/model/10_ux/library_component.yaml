@@ -1059,7 +1059,7 @@ ux.librarycomponent.hierarchy-row:
   type: librarycomponent
   layer_id: ux
   name: HierarchyRow
-  description: A single row in a taxonomy/hierarchy list with depth indentation, connector, domain color swatch, kind badge and right-hand description.
+  description: 'A single row in a taxonomy/hierarchy list with depth indentation, connector, swatch, kind badge and right-hand description. `kind` and `domain` are optional; `kind` is any string: taxonomy, scheme, class and individual keep their own look, any other kind is neutral. `tone` (a status colour) sets the swatch and kind colour. `expanded` / `onExpandedChange` / `defaultExpanded` draw a chevron that toggles the row open; a click on the row only selects. `variant="more"` is the dashed "+ N more" action row, with no swatch, no kind and no chevron. Inside a HierarchyTree the row is a `treeitem` with aria-level, aria-expanded, aria-selected (not on a more row, which is an action) and a roving tabindex; on its own it stays a button with aria-pressed.'
   attributes:
     type: display
     category: heimdall-graph
@@ -1071,8 +1071,8 @@ ux.librarycomponent.hierarchy-row:
         symbol: HierarchyRow
   metadata:
     created_at: 2026-11-23T16:44:48.925Z
-    updated_at: 2026-11-23T16:44:48.925Z
-    version: 1
+    updated_at: 2026-12-22T01:45:56.627Z
+    version: 3
 ux.librarycomponent.hierarchy-tree:
   id: 718d307d-09c7-4a3f-a3c8-8b117ad74eef
   path: ux.librarycomponent.hierarchy-tree
@@ -1080,7 +1080,7 @@ ux.librarycomponent.hierarchy-tree:
   type: librarycomponent
   layer_id: ux
   name: HierarchyTree
-  description: Plain container for `HierarchyRow` items.
+  description: 'The container for `HierarchyRow` items, an ARIA tree (`role="tree"`): its rows are treeitems with a level from their depth, and focus is a roving tabindex with one tab stop. The tree hands its rows the active tab stop through `HierarchyTreeContext` (`hierarchyTreeContext.ts`), and finds them in the DOM to move focus. Up and Down move between visible rows, Right opens a closed row or steps into its first child, Left closes an open row or goes to its parent, Home and End jump to the first and last row, Enter and Space select (handled by the row). The app keeps the data, the expanded state and any lazy loading.'
   attributes:
     type: display
     category: heimdall-graph
@@ -1092,8 +1092,8 @@ ux.librarycomponent.hierarchy-tree:
         symbol: HierarchyTree
   metadata:
     created_at: 2026-11-23T16:44:48.925Z
-    updated_at: 2026-11-23T16:44:48.925Z
-    version: 1
+    updated_at: 2026-12-22T01:45:56.627Z
+    version: 3
 ux.librarycomponent.hive-plot:
   id: f4fcbe17-a0c9-4db7-9ee5-bf9194f0796f
   path: ux.librarycomponent.hive-plot
