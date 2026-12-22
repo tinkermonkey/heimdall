@@ -60,19 +60,31 @@ export const Pagination = React.forwardRef<HTMLElement, PaginationProps>(
     const atStart = current <= 1
     const atEnd = current >= pageCount
 
-    // The button just used, until the next commit. When it comes out of that commit disabled, a browser
-    // drops its focus to the page; hand focus to the other button, unless the user has moved on.
-    const used = useRef<'previous' | 'next' | null>(null)
+    // The button just used and the page it asked for. When the page gets there, and that button comes out
+    // disabled, a browser drops its focus to the page; hand focus to the other button, unless the user
+    // has moved on. The owner may render first (a loading state, a route change) and set the page later,
+    // so the request waits for its page, and it is dropped when focus leaves the button or the page goes
+    // somewhere else.
+    const pending = useRef<{ button: 'previous' | 'next'; target: number } | null>(null)
     useEffect(() => {
-      const button = used.current
-      used.current = null
-      if (!button) return
+      const request = pending.current
+      if (!request) return
+      if (current !== request.target) {
+        pending.current = null
+        return
+      }
+      pending.current = null
       const active = document.activeElement
-      const lost = !active || active === document.body || active === (button === 'previous' ? previousRef : nextRef).current
+      const lost = !active || active === document.body || active === (request.button === 'previous' ? previousRef : nextRef).current
       if (!lost) return
-      if (button === 'previous' && atStart) nextRef.current?.focus()
-      if (button === 'next' && atEnd) previousRef.current?.focus()
-    })
+      if (request.button === 'previous' && atStart) nextRef.current?.focus()
+      if (request.button === 'next' && atEnd) previousRef.current?.focus()
+    }, [current])
+
+    // A button that loses focus while still enabled has been left by the user: forget the request.
+    const forgetRequest = (event: React.FocusEvent<HTMLButtonElement>) => {
+      if (!event.currentTarget.disabled) pending.current = null
+    }
 
     if (rows === 0) return null
 
@@ -122,8 +134,9 @@ export const Pagination = React.forwardRef<HTMLElement, PaginationProps>(
               icon
               aria-label="Previous page"
               disabled={atStart}
+              onBlur={forgetRequest}
               onClick={() => {
-                used.current = 'previous'
+                pending.current = { button: 'previous', target: current - 1 }
                 onPageChange(current - 1)
               }}
             >
@@ -136,8 +149,9 @@ export const Pagination = React.forwardRef<HTMLElement, PaginationProps>(
               icon
               aria-label="Next page"
               disabled={atEnd}
+              onBlur={forgetRequest}
               onClick={() => {
-                used.current = 'next'
+                pending.current = { button: 'next', target: current + 1 }
                 onPageChange(current + 1)
               }}
             >

@@ -220,6 +220,41 @@ describe('Pagination focus at the ends', () => {
   })
 })
 
+describe('Pagination focus when the owner is slow to move the page', () => {
+  it('still hands focus over when the owner renders something before it sets the page', () => {
+    const m = mount(<Pagination {...base} page={4} />)
+    act(() => button('Next page').focus())
+    click(button('Next page'))
+    // A loading state, a router transition: a commit with the same page.
+    m.render(<Pagination {...base} page={4} className="loading" />)
+    expect(document.activeElement).toBe(button('Next page'))
+    m.render(<Pagination {...base} page={5} className="loading" />)
+    expect(button('Next page').disabled).toBe(true)
+    expect(document.activeElement).toBe(button('Previous page'))
+  })
+
+  it('does not take focus from the body when an ignored click is followed by the last page for another reason', () => {
+    const m = mount(<Pagination {...base} page={4} />)
+    act(() => button('Next page').focus())
+    click(button('Next page'))
+    act(() => button('Next page').blur())
+    expect(document.activeElement).toBe(document.body)
+    m.render(<Pagination {...base} page={5} />)
+    expect(button('Next page').disabled).toBe(true)
+    expect(document.activeElement).toBe(document.body)
+  })
+
+  it('drops the request when the page goes somewhere other than the one asked for', () => {
+    const m = mount(<Pagination {...base} page={3} />)
+    act(() => button('Next page').focus())
+    click(button('Next page'))
+    m.render(<Pagination {...base} page={1} />)
+    m.render(<Pagination {...base} page={4} />)
+    m.render(<Pagination {...base} page={5} />)
+    expect(document.activeElement).toBe(button('Next page'))
+  })
+})
+
 describe('Pagination size picker', () => {
   const sizes = { pageSizes: [25, 50, 100], onPageSizeChange: () => {} }
   const openPicker = () => {
@@ -333,7 +368,7 @@ describe('Pagination with no rows', () => {
     expect(live().textContent).toBe('1–10 of 10')
   })
 
-  it('treats a negative or fractional total and a zero page size as rows it can show', () => {
+  it('renders nothing for a negative total, and shows a zero page size as one row per page', () => {
     expect(renderToStaticMarkup(<Pagination {...base} total={-4} />)).toBe('')
     expect(renderToStaticMarkup(<Pagination {...base} page={1} pageSize={0} total={3} />)).toContain('1–1 of 3')
   })

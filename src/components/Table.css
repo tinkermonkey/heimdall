@@ -185,3 +185,8 @@ body.dark-canvas .table__row--skeleton:hover {
   padding: 0;
   border: 0;
 }
+
+/* No rows and no emptyState: the header's own border is already the divider. */
+.table__body:empty + .table__foot .table__footer-cell {
+  border-top: 0;
+}
