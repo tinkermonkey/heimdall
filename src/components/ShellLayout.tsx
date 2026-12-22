@@ -13,11 +13,12 @@ import './ShellLayout.css'
 // Link targets that still open in this tab (or its frame tree).
 const SAME_TAB_TARGETS = new Set(['_self', '_parent', '_top'])
 
-// The chrome's heights, in px, as drawn by Titlebar, Topbar (and the mobile header) and Statusbar.
-const TITLEBAR_HEIGHT = 48
-const TOPBAR_HEIGHT = 48
-const MOBILE_HEADER_HEIGHT = 56
-const STATUSBAR_HEIGHT = 27
+// Each bar's own height, without the safe-area inset: an app's CSS variable, else the height Titlebar,
+// Topbar (and the mobile header) and Statusbar are drawn at. An app sets them on `:root` (#752).
+const TITLEBAR_HEIGHT = 'var(--shell-titlebar-height, 48px)'
+const TOPBAR_HEIGHT = 'var(--shell-topbar-height, 48px)'
+const MOBILE_HEADER_HEIGHT = 'var(--shell-mobile-header-height, 56px)'
+const STATUSBAR_HEIGHT = 'var(--shell-statusbar-height, 27px)'
 
 // The device's safe-area insets (a notch, the home indicator): 0 unless the page sets `viewport-fit=cover`.
 // The bar at the top edge and the statusbar at the bottom edge add them to their heights, so every
@@ -51,8 +52,10 @@ const OWN_STICKY_CHROME = [
 const INTENT_EVENTS = ['pointerdown', 'keydown', 'wheel', 'touchstart', 'click'] as const
 
 // What a page-level shell sets on the page's root: scroll-padding for its sticky chrome, and its colours
-// for the window (overscroll, the area past a short page, the scrollbar). The values are numbers and
-// design tokens, so the string is safe as the <style>'s text.
+// for the window (overscroll, the area past a short page, the scrollbar). The values are bar-height
+// variables with their defaults, safe-area insets and design tokens, so the string is safe as the
+// <style>'s text. The root cannot see a variable an app sets on `.shell-layout`, so scroll-padding follows
+// the bar-height variables only where the app sets them on `:root` (#752).
 function rootRules(stickyTop: string, statusbarHeight: string): string {
   return (
     `:root{scroll-padding-top:${stickyTop};scroll-padding-bottom:${statusbarHeight};` +
@@ -138,10 +141,14 @@ export const ShellLayout = React.forwardRef<HTMLDivElement, ShellLayoutProps>(
     // This shell's own chrome heights, on its own element (see ShellLayout.css): known from the props
     // and the viewport, so they are the same in server HTML and need no :has() on the page. They are
     // worked out below, once it is known whether the shell is the page.
+    // Each is the bar's own height (a length: its variable or `0px` when the bar is absent), without the inset.
     const showMobileHeader = !renderTopbar && isMobile && renderSidebar
-    const titlebarHeight = renderTitlebar ? TITLEBAR_HEIGHT : 0
-    const topbarHeight = renderTopbar ? TOPBAR_HEIGHT : showMobileHeader ? MOBILE_HEADER_HEIGHT : 0
-    const statusbarHeight = renderStatusbar ? STATUSBAR_HEIGHT : 0
+    const hasTitlebar = !!renderTitlebar
+    const hasTopbar = !!renderTopbar || showMobileHeader
+    const hasStatusbar = !!renderStatusbar
+    const titlebarHeight = hasTitlebar ? TITLEBAR_HEIGHT : '0px'
+    const topbarHeight = renderTopbar ? TOPBAR_HEIGHT : showMobileHeader ? MOBILE_HEADER_HEIGHT : '0px'
+    const statusbarHeight = hasStatusbar ? STATUSBAR_HEIGHT : '0px'
 
     // A shell that fills the window (no `--shell-height`) is the page: it keeps scroll anchors clear of
     // its sticky chrome and styles the window, with a <style> it renders (so the rules are in server
@@ -163,16 +170,16 @@ export const ShellLayout = React.forwardRef<HTMLDivElement, ShellLayoutProps>(
     // Only a shell that fills the window is at the screen's edges: one embedded in a box, or nested in
     // another shell, keeps its plain heights. The top inset goes to the bar at the top edge: the titlebar,
     // else the topbar (or mobile header).
-    const titlebarAtEdge = isPageShell && titlebarHeight > 0
-    const topbarAtEdge = isPageShell && titlebarHeight === 0 && topbarHeight > 0
-    const statusbarAtEdge = isPageShell && statusbarHeight > 0
+    const titlebarAtEdge = isPageShell && hasTitlebar
+    const topbarAtEdge = isPageShell && !hasTitlebar && hasTopbar
+    const statusbarAtEdge = isPageShell && hasStatusbar
     const titlebarInset = titlebarAtEdge ? SAFE_AREA_TOP : '0px'
     const topbarInset = topbarAtEdge ? SAFE_AREA_TOP : '0px'
     const statusbarInset = statusbarAtEdge ? SAFE_AREA_BOTTOM : '0px'
-    const barHeight = (px: number, inset: string) => (inset === '0px' ? `${px}px` : `calc(${px}px + ${inset})`)
+    const barHeight = (height: string, inset: string) => (inset === '0px' ? height : `calc(${height} + ${inset})`)
     const statusbarSize = barHeight(statusbarHeight, statusbarInset)
     const stickyInset = titlebarAtEdge || topbarAtEdge ? ' + ' + SAFE_AREA_TOP : ''
-    const stickyTop = `calc(${titlebarHeight}px + ${topbarHeight}px${stickyInset})`
+    const stickyTop = `calc(${titlebarHeight} + ${topbarHeight}${stickyInset})`
     // The side insets. The titlebar and statusbar span the screen, so they take both; the sidebar column
     // is at the left edge when it is drawn (on a phone the sidebar is the drawer, which pads itself), so
     // the topbar, mobile header and canvas take the left inset only when it is not. The right inset is
@@ -182,8 +189,8 @@ export const ShellLayout = React.forwardRef<HTMLDivElement, ShellLayoutProps>(
     const insetLeft = isPageShell ? SAFE_AREA_LEFT : '0px'
     const insetRight = isPageShell ? SAFE_AREA_RIGHT : '0px'
     const contentInsetLeft = hasSidebarColumn ? '0px' : insetLeft
-    const mainInsetTop = isPageShell && titlebarHeight === 0 ? SAFE_AREA_TOP : '0px'
-    const mainInsetBottom = isPageShell && statusbarHeight === 0 ? SAFE_AREA_BOTTOM : '0px'
+    const mainInsetTop = isPageShell && !hasTitlebar ? SAFE_AREA_TOP : '0px'
+    const mainInsetBottom = isPageShell && !hasStatusbar ? SAFE_AREA_BOTTOM : '0px'
     const chromeVars = {
       '--shell-titlebar-h': barHeight(titlebarHeight, titlebarInset),
       '--shell-topbar-h': barHeight(topbarHeight, topbarInset),
@@ -355,7 +362,7 @@ export const ShellLayout = React.forwardRef<HTMLDivElement, ShellLayoutProps>(
           />
         )}
         {isPageShell && (
-          <style data-shell-root="" nonce={nonce} dangerouslySetInnerHTML={{ __html: rootRules(stickyTop, statusbarHeight > 0 ? statusbarSize : mainInsetBottom) }} />
+          <style data-shell-root="" nonce={nonce} dangerouslySetInnerHTML={{ __html: rootRules(stickyTop, hasStatusbar ? statusbarSize : mainInsetBottom) }} />
         )}
 
         {isMobile && renderSidebar && (

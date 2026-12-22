@@ -12,6 +12,21 @@
    `--shell-sticky-top` (titlebar plus topbar), the offset for an app's own `position: sticky` elements
    inside the canvas.
 
+   An app sets a bar's own height through four variables: `--shell-titlebar-height` (default 48px),
+   `--shell-topbar-height` (48px), `--shell-mobile-header-height` (56px, the header drawn in place of the
+   topbar on a phone with a sidebar and no topbar) and `--shell-statusbar-height` (27px). Each is the bar's
+   height without the safe-area inset (below), and a length (`26px`). ShellLayout.tsx builds
+   `--shell-titlebar-h`, `--shell-topbar-h`, `--shell-statusbar-h` and `--shell-sticky-top` from them
+   (`calc(var(--shell-statusbar-height, 27px) + env(safe-area-inset-bottom, 0px))`), so the bars, the
+   sidebar column, `--shell-sticky-top` and the root's `scroll-padding` follow the app's height. These
+   are not the `-h` variables above: those are computed and set inline on the shell, so an app cannot
+   override them; set these instead. Set them on `:root` (`html`): the shell inherits them, and so does the
+   root's <style> below, which reads them for `scroll-padding`. Set on `.shell-layout` or an element
+   under `:root`, the bars, the sidebar column and `--shell-sticky-top` follow, but the root's
+   `scroll-padding` cannot see them. For a shell embedded in a box (given `--shell-height`) set them on
+   the shell, or the box. The rules for the bars' height below keep their specificity, so a
+   single-class `height` on a bar (`.statusbar { height: 26px }`) does not win: use the variable (#752).
+
    A shell that fills the window (one not given `--shell-height`) also renders a <style> with the
    root's rules (`scroll-padding`, which keeps anchors, scrollIntoView and focus out from under the
    sticky chrome, and the shell's background and scrollbar colour): see `rootRules` in ShellLayout.tsx.
