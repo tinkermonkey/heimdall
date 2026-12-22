@@ -1,0 +1,184 @@
+import fs from 'node:fs'
+import os from 'node:os'
+import path from 'node:path'
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
+import { buildSection, gather, insertSection, parseFragment, readFragments } from './gather-changelog.mjs'
+
+const CHANGELOG = `# Changelog
+
+Intro.
+
+## [Unreleased]
+
+## [0.26.0] - 2026-12-21
+
+Lead.
+
+### Added
+
+- Old entry.
+`
+
+let root
+const write = (name, text) => {
+  fs.mkdirSync(path.join(root, 'changelog.d'), { recursive: true })
+  fs.writeFileSync(path.join(root, 'changelog.d', name), text)
+}
+
+beforeEach(() => {
+  root = fs.mkdtempSync(path.join(os.tmpdir(), 'changelog-'))
+  fs.writeFileSync(path.join(root, 'CHANGELOG.md'), CHANGELOG)
+})
+afterEach(() => fs.rmSync(root, { recursive: true, force: true }))
+
+describe('parseFragment', () => {
+  it('reads each heading with its text as written', () => {
+    const sections = parseFragment('### Added\n\n- **A (#1).** One.\n\n  More.\n\n### Fixed\n\n- B.\n', 'f.md')
+    expect([...sections.keys()]).toEqual(['Added', 'Fixed'])
+    expect(sections.get('Added')).toBe('- **A (#1).** One.\n\n  More.')
+  })
+
+  it('does not take a ### line in a code fence for a heading', () => {
+    const sections = parseFragment('### Added\n\n- A:\n\n  ```md\n  ### Changed\n  ```\n', 'f.md')
+    expect([...sections.keys()]).toEqual(['Added'])
+  })
+
+  it('closes a fence only with a bare run at least as long as the opener', () => {
+    const text = '### Added\n\n- A:\n\n  ````md\n  ```\n  ### Changed\n  ```\n  ````\n\n- B.\n'
+    expect([...parseFragment(text, 'f.md').keys()]).toEqual(['Added'])
+  })
+
+  it('does not take inline code that starts a line for a fence', () => {
+    const sections = parseFragment('### Added\n\n```inline``` is code.\n\n### Fixed\n\n- B.\n', 'f.md')
+    expect([...sections.keys()]).toEqual(['Added', 'Fixed'])
+  })
+
+  it.each([
+    ['text before the first heading', 'Intro\n### Added\n\n- A.\n', /text before/],
+    ['an unknown heading', '### Misc\n\n- A.\n', /unknown heading "### Misc"/],
+    ['a repeated heading', '### Added\n\n- A.\n\n### Added\n\n- B.\n', /appears twice/],
+    ['an empty heading', '### Added\n\n### Fixed\n\n- B.\n', /"### Added" has no entry/],
+    ['no heading', '\n', /no "### " heading/],
+    ['an open fence', '### Added\n\n```\n- A.\n', /never closed/],
+  ])('rejects %s', (_, text, message) => {
+    expect(() => parseFragment(text, 'f.md')).toThrow(message)
+  })
+})
+
+describe('readFragments', () => {
+  it('orders by issue number, not by name, and skips the README', () => {
+    write('README.md', 'How to write one.\n')
+    write('9-nine.md', '### Added\n\n- Nine.\n')
+    write('10-ten.md', '### Added\n\n- Ten.\n')
+    write('2-two.md', '### Added\n\n- Two.\n')
+    expect(readFragments(path.join(root, 'changelog.d')).map((f) => f.name)).toEqual([
+      '2-two.md',
+      '9-nine.md',
+      '10-ten.md',
+    ])
+  })
+
+  it('rejects a name that is not <issue>-<slug>.md', () => {
+    write('notes.md', '### Added\n\n- A.\n')
+    expect(() => readFragments(path.join(root, 'changelog.d'))).toThrow(/notes\.md: a fragment is named/)
+  })
+
+  it('is empty when there is no directory', () => {
+    expect(readFragments(path.join(root, 'nope'))).toEqual([])
+  })
+})
+
+describe('buildSection', () => {
+  it('merges the same heading across fragments in canonical order', () => {
+    write('20-b.md', '### Fixed\n\n- B fix.\n\n### Added\n\n- B add.\n')
+    write('5-a.md', '### Changed\n\n- A change.\n\n### Added\n\n- A add.\n')
+    const section = buildSection(readFragments(path.join(root, 'changelog.d')), '0.27.0', '2027-01-05')
+    expect(section).toBe(
+      [
+        '## [0.27.0] - 2027-01-05',
+        '### Added',
+        '- A add.\n\n- B add.',
+        '### Changed',
+        '- A change.',
+        '### Fixed',
+        '- B fix.',
+      ].join('\n\n') + '\n',
+    )
+  })
+})
+
+describe('insertSection', () => {
+  it('puts the section between [Unreleased] and the last release', () => {
+    const out = insertSection(CHANGELOG, '## [0.27.0] - 2027-01-05\n\n### Added\n\n- New.\n')
+    expect(out).toBe(
+      CHANGELOG.replace(
+        '## [Unreleased]\n\n',
+        '## [Unreleased]\n\n## [0.27.0] - 2027-01-05\n\n### Added\n\n- New.\n\n',
+      ),
+    )
+  })
+
+  it('refuses text under [Unreleased]', () => {
+    expect(() => insertSection(CHANGELOG.replace('## [Unreleased]\n', '## [Unreleased]\n\n- Stray.\n'), 'x\n')).toThrow(
+      /text under "## \[Unreleased\]"/,
+    )
+  })
+
+  it('refuses a changelog with no [Unreleased]', () => {
+    expect(() => insertSection('# Changelog\n', 'x\n')).toThrow(/no "## \[Unreleased\]"/)
+  })
+})
+
+describe('gather', () => {
+  it('writes the section, deletes the fragments and keeps the README', () => {
+    write('README.md', 'How.\n')
+    write('3-c.md', '### Added\n\n- C.\n')
+    write('1-a.md', '### Added\n\n- A.\n\n### Removed\n\n- A gone.\n')
+    const { files } = gather({ root, version: '0.27.0', date: '2027-01-05' })
+    expect(files).toEqual(['1-a.md', '3-c.md'])
+    expect(fs.readdirSync(path.join(root, 'changelog.d'))).toEqual(['README.md'])
+    const changelog = fs.readFileSync(path.join(root, 'CHANGELOG.md'), 'utf8')
+    expect(changelog).toContain(
+      '## [Unreleased]\n\n## [0.27.0] - 2027-01-05\n\n### Added\n\n- A.\n\n- C.\n\n### Removed\n\n- A gone.\n\n## [0.26.0]',
+    )
+    // The release workflow takes the body between "## [0.27.0]" and the next "## [".
+    const notes = changelog.split(/^## \[0\.27\.0\].*\n/m)[1].split(/^## \[/m)[0]
+    expect(notes).toContain('- C.')
+    expect(notes).not.toContain('Old entry')
+  })
+
+  it('leaves everything alone on a dry run and on a check', () => {
+    write('1-a.md', '### Added\n\n- A.\n')
+    gather({ root, version: '0.27.0', date: '2027-01-05', dryRun: true })
+    gather({ root, version: '0.27.0', date: '2027-01-05', check: true })
+    expect(fs.readFileSync(path.join(root, 'CHANGELOG.md'), 'utf8')).toBe(CHANGELOG)
+    expect(fs.readdirSync(path.join(root, 'changelog.d'))).toEqual(['1-a.md'])
+  })
+
+  it('writes nothing when a fragment is invalid', () => {
+    write('1-a.md', '### Added\n\n- A.\n')
+    write('2-b.md', '### Nope\n\n- B.\n')
+    expect(() => gather({ root, version: '0.27.0', date: '2027-01-05' })).toThrow(/unknown heading/)
+    expect(fs.readFileSync(path.join(root, 'CHANGELOG.md'), 'utf8')).toBe(CHANGELOG)
+    expect(fs.readdirSync(path.join(root, 'changelog.d'))).toEqual(['1-a.md', '2-b.md'])
+  })
+
+  it('names the recovery when a fragment cannot be deleted', () => {
+    write('1-a.md', '### Added\n\n- A.\n')
+    const unlink = vi.spyOn(fs, 'unlinkSync').mockImplementation(() => {
+      throw new Error('EACCES')
+    })
+    try {
+      expect(() => gather({ root, version: '0.27.0', date: '2027-01-05' })).toThrow(/git checkout CHANGELOG\.md/)
+    } finally {
+      unlink.mockRestore()
+    }
+  })
+
+  it('refuses a version that already has a section, and an empty changelog.d', () => {
+    write('1-a.md', '### Added\n\n- A.\n')
+    expect(() => gather({ root, version: '0.26.0', date: '2027-01-05' })).toThrow(/already has a section for 0\.26\.0/)
+    fs.unlinkSync(path.join(root, 'changelog.d', '1-a.md'))
+    expect(() => gather({ root, version: '0.27.0', date: '2027-01-05' })).toThrow(/nothing to gather/)
+  })
+})
