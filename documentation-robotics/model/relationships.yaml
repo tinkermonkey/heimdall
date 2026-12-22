@@ -2534,6 +2534,12 @@
   predicate: realizes
   layer: application
   category: structural
+- source: application.applicationfunction.overlay-escape-stack
+  target: motivation.requirement.tooltip-is-dismissible-hoverable-and-persistent
+  predicate: satisfies
+  layer: application
+  targetLayer: motivation
+  category: structural
 - source: application.applicationfunction.overlay-portal
   target: application.applicationfunction.dropdown-portal-and-outside-click-containment
   predicate: depends-on
@@ -2699,6 +2705,12 @@
   category: structural
 - source: application.applicationfunction.structural-forest-construction
   target: motivation.requirement.layout-traversals-do-not-recurse-on-graph-depth
+  predicate: satisfies
+  layer: application
+  targetLayer: motivation
+  category: structural
+- source: application.applicationfunction.tooltip-placement
+  target: motivation.requirement.tooltip-is-dismissible-hoverable-and-persistent
   predicate: satisfies
   layer: application
   targetLayer: motivation
@@ -10423,6 +10435,54 @@
   layer: testing
   targetLayer: ux
   category: structural
+- source: testing.testcasesketch.integration-tooltip-portal-draws-above-a-portalled-panel-the-trigger-sits-in-z-index-1000
+  target: ux.librarycomponent.tooltip
+  predicate: tests
+  layer: testing
+  targetLayer: ux
+  category: structural
+- source: testing.testcasesketch.integration-tooltip-portal-escape-hides-the-card-and-focus-stays-on-the-trigger
+  target: ux.librarycomponent.tooltip
+  predicate: tests
+  layer: testing
+  targetLayer: ux
+  category: structural
+- source: testing.testcasesketch.integration-tooltip-portal-follows-the-trigger-when-its-scroll-container-scrolls
+  target: ux.librarycomponent.tooltip
+  predicate: tests
+  layer: testing
+  targetLayer: ux
+  category: structural
+- source: testing.testcasesketch.integration-tooltip-portal-keeps-the-triggers-own-aria-describedby-and-appends-the-tooltip-id
+  target: ux.librarycomponent.tooltip
+  predicate: tests
+  layer: testing
+  targetLayer: ux
+  category: structural
+- source: testing.testcasesketch.integration-tooltip-portal-portal-false-keeps-the-card-inside-the-clipping-container
+  target: ux.librarycomponent.tooltip
+  predicate: tests
+  layer: testing
+  targetLayer: ux
+  category: structural
+- source: testing.testcasesketch.integration-tooltip-portal-shows-in-full-from-inside-an-overflow-hidden-container
+  target: ux.librarycomponent.tooltip
+  predicate: tests
+  layer: testing
+  targetLayer: ux
+  category: structural
+- source: testing.testcasesketch.integration-tooltip-portal-stays-inside-the-viewport-at-the-corner
+  target: application.applicationfunction.tooltip-placement
+  predicate: tests
+  layer: testing
+  targetLayer: application
+  category: structural
+- source: testing.testcasesketch.integration-tooltip-portal-the-pointer-can-move-onto-the-card-without-hiding-it
+  target: ux.librarycomponent.tooltip
+  predicate: tests
+  layer: testing
+  targetLayer: ux
+  category: structural
 - source: testing.testcasesketch.integration-trace-viewer-aws-x-ray-trace-renders-in-dark-canvas
   target: ux.librarycomponent.trace-viewer
   predicate: tests
@@ -15032,6 +15092,180 @@
   category: structural
 - source: testing.testcasesketch.toast-auto-dismiss-still-calls-the-handlers-the-caller-passed
   target: ux.librarycomponent.toast
+  predicate: tests
+  layer: testing
+  targetLayer: ux
+  category: structural
+- source: testing.testcasesketch.tooltip-aria-describedby-appends-the-tooltips-id-to-the-triggers-own-aria-describedby-while-shown
+  target: ux.librarycomponent.tooltip
+  predicate: tests
+  layer: testing
+  targetLayer: ux
+  category: structural
+- source: testing.testcasesketch.tooltip-aria-describedby-does-not-repeat-the-id-when-the-trigger-already-lists-it
+  target: ux.librarycomponent.tooltip
+  predicate: tests
+  layer: testing
+  targetLayer: ux
+  category: structural
+- source: testing.testcasesketch.tooltip-aria-describedby-sets-just-the-tooltip-id-when-the-trigger-has-none-and-restores-the-e918e822
+  target: ux.librarycomponent.tooltip
+  predicate: tests
+  layer: testing
+  targetLayer: ux
+  category: structural
+- source: testing.testcasesketch.tooltip-escape-wcag-1-4-13-dismissible-does-not-come-back-until-the-pointer-or-focus-enters-again
+  target: ux.librarycomponent.tooltip
+  predicate: tests
+  layer: testing
+  targetLayer: ux
+  category: structural
+- source: testing.testcasesketch.tooltip-escape-wcag-1-4-13-dismissible-does-not-hide-a-controlled-tooltip-and-does-not-swallow-e6e404fd
+  target: ux.librarycomponent.tooltip
+  predicate: tests
+  layer: testing
+  targetLayer: ux
+  category: structural
+- source: testing.testcasesketch.tooltip-escape-wcag-1-4-13-dismissible-hides-the-card-and-leaves-focus-on-the-trigger
+  target: ux.librarycomponent.tooltip
+  predicate: tests
+  layer: testing
+  targetLayer: ux
+  category: structural
+- source: testing.testcasesketch.tooltip-escape-wcag-1-4-13-dismissible-ignores-other-keys
+  target: ux.librarycomponent.tooltip
+  predicate: tests
+  layer: testing
+  targetLayer: ux
+  category: structural
+- source: testing.testcasesketch.tooltip-escape-wcag-1-4-13-dismissible-inside-a-modal-the-first-escape-hides-the-tooltip-the-second-c84f507d
+  target: ux.librarycomponent.tooltip
+  predicate: tests
+  layer: testing
+  targetLayer: ux
+  category: structural
+- source: testing.testcasesketch.tooltip-host-and-containment-counts-a-click-on-the-portalled-card-as-inside-the-surface-that-holds-660521b9
+  target: ux.librarycomponent.tooltip
+  predicate: tests
+  layer: testing
+  targetLayer: ux
+  category: structural
+- source: testing.testcasesketch.tooltip-host-and-containment-draws-a-portal-false-open-tooltip-inline-on-the-server
+  target: ux.librarycomponent.tooltip
+  predicate: tests
+  layer: testing
+  targetLayer: ux
+  category: structural
+- source: testing.testcasesketch.tooltip-host-and-containment-draws-nothing-for-an-open-portalled-tooltip-on-the-server-and-does-not-2503794a
+  target: ux.librarycomponent.tooltip
+  predicate: tests
+  layer: testing
+  targetLayer: ux
+  category: structural
+- source: testing.testcasesketch.tooltip-host-and-containment-renders-in-the-nearest-data-overlay-root-instead-of-document-body
+  target: ux.librarycomponent.tooltip
+  predicate: tests
+  layer: testing
+  targetLayer: ux
+  category: structural
+- source: testing.testcasesketch.tooltip-hoverable-wcag-1-4-13-hoverable-persistent-hides-a-short-time-after-the-pointer-leaves-the-a29e9b85
+  target: ux.librarycomponent.tooltip
+  predicate: tests
+  layer: testing
+  targetLayer: ux
+  category: structural
+- source: testing.testcasesketch.tooltip-hoverable-wcag-1-4-13-hoverable-persistent-hides-at-once-when-focus-leaves-the-trigger
+  target: ux.librarycomponent.tooltip
+  predicate: tests
+  layer: testing
+  targetLayer: ux
+  category: structural
+- source: testing.testcasesketch.tooltip-hoverable-wcag-1-4-13-hoverable-persistent-stays-open-while-the-pointer-crosses-the-gap-3cb8f733
+  target: ux.librarycomponent.tooltip
+  predicate: tests
+  layer: testing
+  targetLayer: ux
+  category: structural
+- source: testing.testcasesketch.tooltip-hoverable-wcag-1-4-13-hoverable-persistent-stays-open-while-the-pointer-returns-to-the-48f71dd5
+  target: ux.librarycomponent.tooltip
+  predicate: tests
+  layer: testing
+  targetLayer: ux
+  category: structural
+- source: testing.testcasesketch.tooltip-portal-false-keeps-the-card-inside-the-wrapper-placed-with-css-as-before
+  target: ux.librarycomponent.tooltip
+  predicate: tests
+  layer: testing
+  targetLayer: ux
+  category: structural
+- source: testing.testcasesketch.tooltip-portal-false-still-hides-on-escape-and-keeps-aria-describedby
+  target: ux.librarycomponent.tooltip
+  predicate: tests
+  layer: testing
+  targetLayer: ux
+  category: structural
+- source: testing.testcasesketch.tooltip-portal-keeps-the-card-inside-the-viewport-at-a-horizontal-edge
+  target: application.applicationfunction.tooltip-placement
+  predicate: tests
+  layer: testing
+  targetLayer: application
+  category: structural
+- source: testing.testcasesketch.tooltip-portal-keeps-the-tooltip-wrapper-span-around-the-trigger
+  target: ux.librarycomponent.tooltip
+  predicate: tests
+  layer: testing
+  targetLayer: ux
+  category: structural
+- source: testing.testcasesketch.tooltip-portal-places-the-card-from-the-trigger-rect-above-when-there-is-room-flipped-below-when-08025edf
+  target: application.applicationfunction.tooltip-placement
+  predicate: tests
+  layer: testing
+  targetLayer: application
+  category: structural
+- source: testing.testcasesketch.tooltip-portal-re-measures-on-scroll-and-resize-while-open
+  target: application.applicationfunction.tooltip-placement
+  predicate: tests
+  layer: testing
+  targetLayer: application
+  category: structural
+- source: testing.testcasesketch.tooltip-portal-removes-the-card-from-the-body-when-it-hides
+  target: ux.librarycomponent.tooltip
+  predicate: tests
+  layer: testing
+  targetLayer: ux
+  category: structural
+- source: testing.testcasesketch.tooltip-portal-renders-the-card-in-document-body-outside-the-wrapper-and-an-overflowhidden-container
+  target: ux.librarycomponent.tooltip
+  predicate: tests
+  layer: testing
+  targetLayer: ux
+  category: structural
+- source: testing.testcasesketch.tooltip-props-follows-open-when-controlled-in-the-portal
+  target: ux.librarycomponent.tooltip
+  predicate: tests
+  layer: testing
+  targetLayer: ux
+  category: structural
+- source: testing.testcasesketch.tooltip-props-forwards-a-callback-ref
+  target: ux.librarycomponent.tooltip
+  predicate: tests
+  layer: testing
+  targetLayer: ux
+  category: structural
+- source: testing.testcasesketch.tooltip-props-forwards-ref-to-the-tooltip-wrapper-span
+  target: ux.librarycomponent.tooltip
+  predicate: tests
+  layer: testing
+  targetLayer: ux
+  category: structural
+- source: testing.testcasesketch.tooltip-props-puts-data-testid-aria-and-style-on-the-card-not-the-wrapper
+  target: ux.librarycomponent.tooltip
+  predicate: tests
+  layer: testing
+  targetLayer: ux
+  category: structural
+- source: testing.testcasesketch.tooltip-props-shows-nothing-for-null-content-or-when-disabled
+  target: ux.librarycomponent.tooltip
   predicate: tests
   layer: testing
   targetLayer: ux
@@ -32120,6 +32354,12 @@
   category: structural
 - source: ux.librarycomponent.tooltip
   target: motivation.principle.two-surface-shell-and-canvas
+  predicate: satisfies
+  layer: ux
+  targetLayer: motivation
+  category: structural
+- source: ux.librarycomponent.tooltip
+  target: motivation.requirement.tooltip-is-dismissible-hoverable-and-persistent
   predicate: satisfies
   layer: ux
   targetLayer: motivation
