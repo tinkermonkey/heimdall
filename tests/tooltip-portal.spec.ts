@@ -103,6 +103,52 @@ test.describe('integration: Tooltip portal', () => {
     await expect(card).toHaveCount(0)
   })
 
+  // WCAG 1.4.13 persistent (#765): the card stays while the trigger holds keyboard focus; the focus a mouse click gives a
+  // button is not keyboard focus, so there the card still goes when the pointer does.
+  test('a card opened with Tab stays when the pointer passes over the trigger and off, and Escape hides it', async ({ page }) => {
+    const trigger = page.getByRole('button', { name: 'Described' })
+    const card = page.getByTestId('described-card')
+    await page.keyboard.press('Tab') // keyboard modality: the next focus is :focus-visible
+    await trigger.focus()
+    await expect(card).toBeVisible()
+    expect(await trigger.evaluate((el) => el.matches(':focus-visible'))).toBe(true)
+
+    await trigger.hover()
+    await page.mouse.move(600, 500)
+    await page.waitForTimeout(400)
+    await expect(card).toBeVisible()
+    await expect(trigger).toBeFocused()
+
+    await page.keyboard.press('Escape')
+    await expect(card).toHaveCount(0)
+    await expect(trigger).toBeFocused()
+  })
+
+  test('a card opened with Tab hides on blur after the pointer has passed', async ({ page }) => {
+    const trigger = page.getByRole('button', { name: 'Described' })
+    const card = page.getByTestId('described-card')
+    await page.keyboard.press('Tab')
+    await trigger.focus()
+    await trigger.hover()
+    await page.mouse.move(600, 500)
+    await page.waitForTimeout(400)
+    await expect(card).toBeVisible()
+    await trigger.blur()
+    await expect(card).toHaveCount(0)
+  })
+
+  test('a trigger focused by a mouse click does not hold the card: it hides when the pointer leaves', async ({ page }) => {
+    const trigger = page.getByRole('button', { name: 'Described' })
+    const card = page.getByTestId('described-card')
+    await trigger.click()
+    await expect(trigger).toBeFocused()
+    expect(await trigger.evaluate((el) => el.matches(':focus-visible'))).toBe(false)
+    await expect(card).toBeVisible()
+    await page.mouse.move(600, 500)
+    await expect(card).toHaveCount(0)
+    await expect(trigger).toBeFocused()
+  })
+
   test('draws above a portalled panel the trigger sits in (z-index 1000)', async ({ page }) => {
     await page.getByRole('button', { name: 'Layered' }).hover()
     const card = page.getByTestId('layered-card')

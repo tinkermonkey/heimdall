@@ -148,6 +148,9 @@ export const CommandPalette = React.forwardRef<HTMLDivElement, CommandPalettePro
     useEffect(() => {
       const handleKeyDown = (e: KeyboardEvent) => {
         if (!isOpen) return
+        // The keys an IME composition uses (candidate navigation, commit) belong to the composition,
+        // so a key pressed during one neither moves the highlight nor runs a command.
+        if (e.isComposing) return
 
         if (e.key === 'ArrowDown') {
           e.preventDefault()
@@ -160,8 +163,6 @@ export const CommandPalette = React.forwardRef<HTMLDivElement, CommandPalettePro
             setSelectedIndex(() => (activeIndex - 1 + filtered.length) % filtered.length)
           }
         } else if (e.key === 'Enter') {
-          // Enter during an IME composition commits the candidate: it is not a command to run.
-          if (e.isComposing) return
           e.preventDefault()
           if (activeCommand) {
             activeCommand.onSelect()

@@ -4445,15 +4445,18 @@ export const GraphCanvas = React.forwardRef<HTMLDivElement, GraphCanvasProps>(
     // This closes the popover (or clears the lane selection) on any Escape inside the canvas and stops it
     // here, so the event never reaches the overlay stack's document listener, where the Popover's own
     // stack entry would also close it. That entry covers Escape pressed outside the canvas.
+    // An Escape pressed during an IME composition cancels the composition and closes nothing, so a field
+    // inside a popover keeps it open; it still reaches the pan/zoom key handler, as before.
     const handleCanvasKeyDown = useCallback(
       (e: React.KeyboardEvent<HTMLDivElement>) => {
-        if (e.key === "Escape" && popoverTarget) {
+        const composing = e.nativeEvent.isComposing;
+        if (e.key === "Escape" && popoverTarget && !composing) {
           e.preventDefault();
           e.stopPropagation();
           closePopover();
           return;
         }
-        if (e.key === "Escape" && lanesSelect && lanesSelectedId) {
+        if (e.key === "Escape" && lanesSelect && lanesSelectedId && !composing) {
           e.preventDefault();
           e.stopPropagation();
           lanesSelect(null);

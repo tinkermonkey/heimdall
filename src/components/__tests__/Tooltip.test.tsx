@@ -425,6 +425,113 @@ describe('Tooltip card press while the trigger holds focus (#757)', () => {
   })
 })
 
+// WCAG 1.4.13 persistent: the card stays until the hover or the focus that showed it is removed. While the trigger holds
+// keyboard focus, the pointer passing over and off no longer hides it; blur and Escape still do (#765).
+describe('Tooltip pointer leave while the trigger holds focus (#765)', () => {
+  // jsdom's :focus-visible depends on the last input it saw, so these tests decide it themselves: the focused element
+  // matches. What the browser counts as keyboard focus (Tab yes, a mouse click on a button no) is in tooltip-portal.spec.ts.
+  beforeEach(() => {
+    const matches = Element.prototype.matches
+    vi.spyOn(Element.prototype, 'matches').mockImplementation(function (this: Element, selector: string) {
+      return selector === ':focus-visible' ? this === document.activeElement : matches.call(this, selector)
+    })
+  })
+
+  const focusTrigger = () => {
+    act(() => button().focus())
+    advance(0)
+  }
+
+  it('a focus-opened tooltip stays when the pointer passes over the trigger and off', () => {
+    mount(tip())
+    focusTrigger()
+    expect(card()).not.toBeNull()
+    over(button())
+    advance(300)
+    out(button())
+    advance(1000)
+    expect(card()).not.toBeNull()
+    expect(document.activeElement).toBe(button())
+  })
+
+  it('stays when the pointer crosses onto the card and off', () => {
+    mount(tip())
+    focusTrigger()
+    out(button()) // starts toward the card
+    over(card()!)
+    advance(300)
+    out(card()!)
+    advance(1000)
+    expect(card()).not.toBeNull()
+  })
+
+  it('hides on blur after the pointer has passed', () => {
+    mount(tip())
+    focusTrigger()
+    over(button())
+    out(button())
+    advance(1000)
+    expect(card()).not.toBeNull()
+    act(() => button().blur())
+    expect(card()).toBeNull()
+  })
+
+  it('hides on Escape after the pointer has passed, and focus stays on the trigger', () => {
+    mount(tip())
+    focusTrigger()
+    over(button())
+    out(button())
+    advance(1000)
+    expect(card()).not.toBeNull()
+    pressKey('Escape')
+    expect(card()).toBeNull()
+    expect(document.activeElement).toBe(button())
+  })
+
+  it('a hover-only open still hides after 100ms when the pointer leaves', () => {
+    mount(tip())
+    hover()
+    out(button())
+    advance(99)
+    expect(card()).not.toBeNull()
+    advance(1)
+    expect(card()).toBeNull()
+  })
+
+  it('focus on another element does not hold the card', () => {
+    mount(h('div', null, tip(), h('input', { 'aria-label': 'other' })))
+    hover()
+    act(() => document.querySelector<HTMLInputElement>('input')!.focus())
+    out(button())
+    advance(100)
+    expect(card()).toBeNull()
+  })
+
+  it('focus arriving during the hide delay cancels the hide', () => {
+    mount(tip())
+    hover()
+    out(button())
+    advance(60)
+    act(() => button().focus())
+    advance(1000)
+    expect(card()).not.toBeNull()
+  })
+
+  it('a controlled tooltip is not asked to close by pointer leave while focused, and is asked on blur', () => {
+    const onOpenChange = vi.fn()
+    mount(tip({ open: true, onOpenChange }))
+    act(() => button().focus())
+    onOpenChange.mockClear()
+    over(button())
+    out(button())
+    advance(1000)
+    expect(onOpenChange).not.toHaveBeenCalled()
+    act(() => button().blur())
+    expect(onOpenChange).toHaveBeenCalledTimes(1)
+    expect(onOpenChange).toHaveBeenCalledWith(false)
+  })
+})
+
 describe('Tooltip props', () => {
   it('forwards ref to the .tooltip-wrapper span', () => {
     const ref = createRef<HTMLSpanElement>()

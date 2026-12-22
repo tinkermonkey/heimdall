@@ -2,7 +2,7 @@
 // The overlay Escape stack's document listener (#744, #757): an Escape or Enter pressed during an IME composition goes
 // to the composition, and the listener's life cycle: an overlay that unmounts hands Escape back, nothing leaks, StrictMode
 // registers once, overlays opened in one commit take the order they sit in, and an ancestor's stopPropagation() wins.
-import { createElement as h, Fragment, StrictMode, useState, type ReactNode } from 'react'
+import { act, createElement as h, Fragment, StrictMode, useState, type ReactNode } from 'react'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import { Popover } from '../Popover'
 import { Modal } from '../Modal'
@@ -113,6 +113,51 @@ describe('IME composition (#757)', () => {
     const event = new KeyboardEvent('keydown', { key: 'Enter', isComposing: true, bubbles: true, cancelable: true })
     input.dispatchEvent(event)
     expect(event.defaultPrevented).toBe(false)
+  })
+})
+
+// The IME's candidate list uses the arrow keys: while a composition is open they are the composition's, so the
+// palette's highlight stays put and the key is not claimed (#765).
+describe('IME composition, palette arrows (#765)', () => {
+  const threeCommands = (): Command[] => [
+    { id: 'one', label: 'First', onSelect: () => {} },
+    { id: 'two', label: 'Second', onSelect: () => {} },
+    { id: 'three', label: 'Third', onSelect: () => {} },
+  ]
+  const highlighted = () => document.querySelector('[aria-selected="true"]')?.textContent ?? ''
+  const open = () => {
+    mount(h(CommandPalette, { open: true, onClose: () => {}, commands: threeCommands() }))
+    return document.querySelector<HTMLInputElement>('input')!
+  }
+
+  it('an ArrowDown during a composition does not move the highlight and is not claimed', () => {
+    const input = open()
+    expect(highlighted()).toContain('First')
+    const event = new KeyboardEvent('keydown', { key: 'ArrowDown', isComposing: true, bubbles: true, cancelable: true })
+    act(() => void input.dispatchEvent(event))
+    expect(highlighted()).toContain('First')
+    expect(event.defaultPrevented).toBe(false)
+  })
+
+  it('an ArrowUp during a composition does not move the highlight and is not claimed', () => {
+    const input = open()
+    pressKey('ArrowDown', input)
+    expect(highlighted()).toContain('Second')
+    const event = new KeyboardEvent('keydown', { key: 'ArrowUp', isComposing: true, bubbles: true, cancelable: true })
+    act(() => void input.dispatchEvent(event))
+    expect(highlighted()).toContain('Second')
+    expect(event.defaultPrevented).toBe(false)
+  })
+
+  it('arrows outside a composition still move the highlight', () => {
+    const input = open()
+    pressKey('ArrowDown', input)
+    pressKey('ArrowDown', input)
+    expect(highlighted()).toContain('Third')
+    pressKey('ArrowUp', input)
+    expect(highlighted()).toContain('Second')
+    pressKey('ArrowDown', input, composing)
+    expect(highlighted()).toContain('Second')
   })
 })
 
