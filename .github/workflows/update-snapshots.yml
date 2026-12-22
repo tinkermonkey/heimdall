@@ -63,8 +63,10 @@ jobs:
       - name: Update snapshots
         run: npx playwright test ${{ github.event.inputs.spec }} --update-snapshots=${{ github.event.inputs.mode || 'changed' }} --reporter=line
 
+      # Even when a test failed for another reason: the snapshots it did rewrite are still wanted.
       - name: Collect changed snapshots
         id: collect
+        if: ${{ !cancelled() }}
         run: |
           mkdir -p /tmp/changed-snapshots
           git status --porcelain -- 'tests/**/*-linux.png' | awk '{print $2}' > /tmp/changed-list.txt
