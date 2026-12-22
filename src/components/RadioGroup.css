@@ -2,7 +2,8 @@
    box (14px, 1px strong border, amber when selected, the amber focus ring), round, with a white dot.
    A disabled option dims its label and, in the card variant, its card. `.radio--disabled` covers the
    option's own `disabled` and the group's; `:has(.radio__input:disabled)` also covers an ancestor
-   `<fieldset disabled>`, which disables the input without any prop. */
+   `<fieldset disabled>`, which disables the input without any prop. The legend dims for the group's
+   `disabled` and for an ancestor `<fieldset disabled>` (the group's `:disabled`). */
 .radio-group {
   min-width: 0;
   margin: 0;
@@ -40,6 +41,12 @@
 }
 
 .radio-group--disabled .radio-group__legend {
+  color: rgb(var(--canvas-fg-3));
+}
+
+/* Its own rule, apart from the prop rule above. The group's :disabled is also true under an ancestor
+   <fieldset disabled>, which sets no prop. */
+.radio-group:disabled .radio-group__legend {
   color: rgb(var(--canvas-fg-3));
 }
 
