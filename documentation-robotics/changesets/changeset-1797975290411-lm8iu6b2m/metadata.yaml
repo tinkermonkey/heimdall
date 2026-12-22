@@ -1,0 +1,15 @@
+id: changeset-1797975290411-lm8iu6b2m
+name: house-milestones-2026-12-22-release-0-27-0
+description: |-
+  Mirror the House milestones for the 0.27.0 release into the model (dr-milestones), as the 0.26.0 release PR did.
+
+  **In scope:** add `0.27.0 — Components the apps asked for` (active; House reaches it after the publish) and `0.28.0 — GraphCanvas controls a mouse can reach` (active, created 2026-12-22 for #777). 0.26.0 is already completed (PR #727).
+
+  **Done when:** both are `product.milestone` elements with House's definition and criteria, and `model_validate` has 0 errors.
+created: 2026-12-22T21:34:50.443Z
+modified: 2026-12-22T21:35:23.616Z
+status: committed
+baseSnapshot: v2:sha256:197c315920b85470af2bca206d04cb66fe5f6dae79376c12c950e56c667546fa
+origin:
+  kind: plan
+purpose: plan
