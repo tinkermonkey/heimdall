@@ -1,0 +1,52 @@
+{
+  "version": 1,
+  "changesetId": "changeset-1797943568864-ovfhm3kzk",
+  "changesetName": "extract-b7801b3..4d94700",
+  "gitHead": "4d947002241d6bde196f9b7535fe3847db3a9f06",
+  "since": "origin/main",
+  "base": "b7801b3272174106d579dc1f91957875cfb40abc",
+  "layers": null,
+  "writtenAt": "2026-12-22T12:46:09.510Z",
+  "staged": [
+    {
+      "id": "testing.testcasesketch.shell-layout-chrome-variables-sets-the-canvass-top-inset-only-for-a-page-shell-with-nothing-at-the-a51b6e4a",
+      "file": "src/components/__tests__/ShellLayout.test.tsx",
+      "symbol": "ShellLayout chrome variables > sets the canvas's top inset only for a page shell with nothing at the top edge",
+      "name": "ShellLayout chrome variables > sets the canvas's top inset only for a page shell with nothing at the top edge",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.shell-layout-safe-area-a-custom-mobile-breakpoint-keeps-the-contents-left-inset-in-step-with-the-7f67159a",
+      "file": "tests/shell-scroll.spec.ts",
+      "symbol": "ShellLayout safe area > a custom mobileBreakpoint keeps the content's left inset in step with the sidebar column",
+      "name": "ShellLayout safe area > a custom mobileBreakpoint keeps the content's left inset in step with the sidebar column",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.shell-layout-safe-area-a-narrow-landscape-phones-server-html-pads-the-topbar-and-canvas-by-the-left-0f9e999e",
+      "file": "tests/shell-scroll.spec.ts",
+      "symbol": "ShellLayout safe area > a narrow landscape phone's server HTML pads the topbar and canvas by the left inset before hydration",
+      "name": "ShellLayout safe area > a narrow landscape phone's server HTML pads the topbar and canvas by the left inset before hydration",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.shell-layout-safe-area-a-page-shell-with-nothing-at-the-top-edge-keeps-its-canvas-content-below-the-b98b4182",
+      "file": "tests/shell-scroll.spec.ts",
+      "symbol": "ShellLayout safe area > a page shell with nothing at the top edge keeps its canvas content below the notch",
+      "name": "ShellLayout safe area > a page shell with nothing at the top edge keeps its canvas content below the notch",
+      "origin": {
+        "by": "agent"
+      }
+    }
+  ],
+  "updated": [],
+  "candidateDeletes": [],
+  "suggestedLinks": [],
+  "suggestedDeletes": []
+}

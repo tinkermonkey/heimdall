@@ -254,7 +254,7 @@ export function ShellLayoutShowcase() {
           </ShellLayout>
         </div>
       </ShowcaseSection>
-      <ShowcaseSection label="ShellPage fill" description='A page that needs a region the height of the window (a board, a map, a chat, a split view) wraps itself in <ShellPage mode="fill">: the shell is exactly the window tall, the canvas drops its padding, and the page&#39;s own regions scroll. Anything with height: 100% (SplitPane, GraphCanvas, BranchMap, PaneRail, KanbanBoard) needs it. The page declares it, so a route can switch it; no app styles .shell-layout__* classes.'>
+      <ShowcaseSection label="ShellPage fill" description='A page that needs a region the height of the window (a board, a map, a chat, a split view) wraps itself in <ShellPage mode="fill">: the shell is exactly the window tall, the canvas drops its padding, and the page&#39;s own regions scroll. Anything with height: 100% (SplitPane, GraphCanvas, BranchMap, PaneRail, KanbanBoard) needs it. The page declares it, so a route can switch it; no app styles .shell-layout__* classes. An overlay pinned to the canvas&#39;s edge (a DetailDrawer, or a position: absolute; right: 0 child) sits against the canvas&#39;s padding box, at the screen&#39;s edge: on a page with viewport-fit=cover, keep it inside the notch with right: var(--shell-inset-right, 0px), left: var(--shell-content-inset-left, 0px), top: var(--shell-canvas-inset-top, 0px) and bottom: var(--shell-main-inset-bottom, 0px), which are 0 for an embedded shell.'>
         <div style={frame('hidden')}>
           <ShellLayout style={demoShell} sidebar={false} appTitle={{ title: 'Heimdall' }} topbar={{ breadcrumbs: [{ label: 'Board' }] }}>
             <ShellPage mode="fill">

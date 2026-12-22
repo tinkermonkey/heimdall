@@ -185,12 +185,19 @@ export const ShellLayout = React.forwardRef<HTMLDivElement, ShellLayoutProps>(
     // the topbar, mobile header and canvas take the left inset only when it is not. The right inset is
     // always theirs. The sidebar column, the first thing under a titlebar-less shell's top edge or above
     // a statusbar-less shell's bottom edge, takes the top and bottom insets no bar does (#746).
+    // `--shell-content-inset-left` is what the browser knows here: false on the server and before
+    // hydration, so on a phone narrower than the CSS's 768px it is wrong in the server HTML. ShellLayout.css
+    // decides it for the content, in the media query that hides the sidebar column, until `data-mobile` is
+    // set (#750).
     const hasSidebarColumn = renderSidebar && !isMobile
     const insetLeft = isPageShell ? SAFE_AREA_LEFT : '0px'
     const insetRight = isPageShell ? SAFE_AREA_RIGHT : '0px'
     const contentInsetLeft = hasSidebarColumn ? '0px' : insetLeft
     const mainInsetTop = isPageShell && !hasTitlebar ? SAFE_AREA_TOP : '0px'
     const mainInsetBottom = isPageShell && !hasStatusbar ? SAFE_AREA_BOTTOM : '0px'
+    // With no bar at the top edge (no titlebar, no topbar, no mobile header) the canvas is the first thing
+    // under the notch, and pads itself by the top inset (#750). `--shell-sticky-top` is left alone.
+    const canvasInsetTop = isPageShell && !hasTitlebar && !hasTopbar ? SAFE_AREA_TOP : '0px'
     const chromeVars = {
       '--shell-titlebar-h': barHeight(titlebarHeight, titlebarInset),
       '--shell-topbar-h': barHeight(topbarHeight, topbarInset),
@@ -205,6 +212,7 @@ export const ShellLayout = React.forwardRef<HTMLDivElement, ShellLayoutProps>(
       '--shell-content-inset-left': contentInsetLeft,
       '--shell-main-inset-top': mainInsetTop,
       '--shell-main-inset-bottom': mainInsetBottom,
+      '--shell-canvas-inset-top': canvasInsetTop,
     } as React.CSSProperties
 
     // The root's scroll-padding (above) makes the browser see the sticky chrome, stuck at the window's

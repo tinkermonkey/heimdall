@@ -1,4 +1,5 @@
 import { useState } from 'react'
+import { renderToString } from 'react-dom/server'
 import { ShellLayout } from '../components/ShellLayout'
 import { Button } from '../components/Button'
 import { Modal } from '../components/Modal'
@@ -20,7 +21,8 @@ import { Statusbar } from '../components/Statusbar'
 //   nested       a short page with a ShellLayout of its own in it (`--shell-height: 300px`), with its own chrome
 //   embedded     no page-level shell at all: only a ShellLayout in a box (`--shell-height: 300px`) on a plain page
 // `?sidebar=expanded|collapsed` shows a sidebar (default none, as an app with the sidebar hidden);
-// `?titlebar=1` adds a titlebar; `?topbar=none` leaves the topbar out (on a phone the menu button then sits
+// `?ssr=1` puts the shell's server HTML on the page without hydrating it (what a phone shows before the island loads);
+// `?breakpoint=1024|false` sets `mobileBreakpoint`; `?titlebar=1` adds a titlebar; `?topbar=none` leaves the topbar out (on a phone the menu button then sits
 // in the mobile header); `?statusbar=none` leaves the statusbar out; `?sides=1` puts content at the right end of the titlebar and statusbar. `?canvaspopover=1` adds a Popover to the canvas (not a sticky slot). `?overlays=1` puts buttons in the titlebar and topbar that open a CommandPalette, a
 // Modal and a Drawer from the chrome slots; the Drawer has a button that opens a Modal over it (the page is
 // long, so the window scrolls and the sticky chrome is what an overlay has to cover). `?focusables=1` puts a
@@ -215,6 +217,8 @@ export default function ShellScrollTestPage() {
   const toggle = q.get('toggle') === '1'
   const focusables = q.get('focusables') === '1'
   const sides = q.get('sides') === '1'
+  const breakpointParam = q.get('breakpoint')
+  const mobileBreakpoint = breakpointParam === 'false' ? false : breakpointParam ? Number(breakpointParam) : undefined
   if (variant === 'embedded') {
     return (
       <div data-testid="plain-page" style={{ padding: 24, background: 'rgb(var(--canvas-bg))', minHeight: '100vh' }}>
@@ -224,6 +228,7 @@ export default function ShellScrollTestPage() {
   }
   const shell = (
     <ShellLayout
+      mobileBreakpoint={mobileBreakpoint}
       sidebar={sidebar ? { sections, activeItemId: 'board', collapsed: sidebar === 'collapsed', onCollapse: () => {} } : false}
       appTitle={{ title: 'Image board' }}
       titlebar={
@@ -255,6 +260,8 @@ export default function ShellScrollTestPage() {
       <Page variant={variant} focusables={focusables} />
     </ShellLayout>
   )
+  // `?ssr=1`: the server render, inserted as markup. Nothing hydrates it, so `data-mobile` stays unset.
+  if (q.get('ssr') === '1') return <div data-testid="server-html" dangerouslySetInnerHTML={{ __html: renderToString(shell) }} />
   if (!toggle) return shell
   // `?toggle=1`: a button outside the shell mounts and unmounts it, for the page root's clean-up.
   return (

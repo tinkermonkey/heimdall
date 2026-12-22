@@ -198,6 +198,24 @@ describe('ShellLayout chrome variables', () => {
     }
   })
 
+  // A page shell with no bar at the top edge has nothing else to take the top inset (#750): its canvas does.
+  it('sets the canvas\'s top inset only for a page shell with nothing at the top edge', () => {
+    const canvasTop = (props: ShellLayoutProps) => /--shell-canvas-inset-top:([^;"]*)/.exec(shellStyle(render(props)))?.[1]
+    expect(canvasTop({})).toBe(TOP)
+    expect(canvasTop({ statusbar: full.statusbar })).toBe(TOP)
+    expect(canvasTop({ sidebar: { sections }, statusbar: full.statusbar })).toBe(TOP)
+    // A titlebar or a topbar is the bar at the top edge.
+    expect(canvasTop({ titlebar: full.titlebar })).toBe('0px')
+    expect(canvasTop({ topbar: full.topbar })).toBe('0px')
+    expect(canvasTop(full)).toBe('0px')
+    // Hidden slots are not drawn.
+    expect(canvasTop({ topbar: { ...full.topbar, hide: true } as ShellLayoutProps['topbar'] })).toBe(TOP)
+    // A shell that is not the page is at no edge.
+    expect(canvasTop({ style: { '--shell-height': '300px' } as React.CSSProperties })).toBe('0px')
+    // The sticky offset is unchanged: the canvas pads itself, nothing else follows.
+    expect(shellStyle(render({}))).toContain('--shell-sticky-top:calc(0px + 0px)')
+  })
+
   it('keeps the app\'s own style, which wins over the variables, and an embedded height', () => {
     const embedded = render({
       ...full,
