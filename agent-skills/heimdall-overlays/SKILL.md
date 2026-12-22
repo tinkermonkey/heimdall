@@ -1,6 +1,6 @@
 ---
 name: heimdall-overlays
-description: Heimdall component guide for Overlays: Modal, ConfirmDialog, Toast, Tooltip, Popover, CommandPalette, WorkspaceSwitcherDialog, Drawer
+description: Heimdall component guide for Overlays: Modal, ConfirmDialog, Toast, Tooltip, Popover, CommandPalette, WorkspaceSwitcherDialog, Drawer, Lightbox
 ---
 
 Import all components from `@tinkermonkey/heimdall-ui`. Import the CSS once at your app entry point:
@@ -9,9 +9,9 @@ Import all components from `@tinkermonkey/heimdall-ui`. Import the CSS once at y
 import '@tinkermonkey/heimdall-ui/css'
 ```
 
-Modal, ConfirmDialog, CommandPalette, WorkspaceSwitcherDialog and Drawer render in a portal on `document.body` (in the fullscreen element, or a maximized `GraphCanvas`, when opened from inside one), so an ancestor's `transform`, `filter`, `contain` or stacking context can't trap them, and one opened from a sticky shell slot is above the shell chrome. Open overlays stack in the order they opened (Modal and Drawer from z-index 200, CommandPalette from 1000), and a click inside one counts as inside the component that rendered it (`containsAcrossPortals`), so a Popover that opened a Modal stays open. Tooltip renders its card in a portal too (z-index 2000, above dropdown panels and the CommandPalette, placed from the trigger's rect), so an `overflow` ancestor doesn't clip it; `portal={false}` keeps it inline. Popover positions absolutely inside its own wrapper, so an ancestor with `overflow: hidden` or `overflow: auto` clips it; a Popover panel sits below the overlays (z-index 190).
+Modal, ConfirmDialog, CommandPalette, WorkspaceSwitcherDialog, Drawer and Lightbox render in a portal on `document.body` (in the fullscreen element, or a maximized `GraphCanvas`, when opened from inside one), so an ancestor's `transform`, `filter`, `contain` or stacking context can't trap them, and one opened from a sticky shell slot is above the shell chrome. Open overlays stack in the order they opened (Modal and Drawer from z-index 200, CommandPalette from 1000), and a click inside one counts as inside the component that rendered it (`containsAcrossPortals`), so a Popover that opened a Modal stays open. Tooltip renders its card in a portal too (z-index 2000, above dropdown panels and the CommandPalette, placed from the trigger's rect), so an `overflow` ancestor doesn't clip it; `portal={false}` keeps it inline. Popover positions absolutely inside its own wrapper, so an ancestor with `overflow: hidden` or `overflow: auto` clips it; a Popover panel sits below the overlays (z-index 190).
 
-Modal, ConfirmDialog, Toast, CommandPalette, WorkspaceSwitcherDialog and Drawer take their open state as `open`. `isOpen` still works as a deprecated alias and will go in a later major release; when both are passed, `open` wins, and there is no console warning. Use `open` in new code.
+Modal, ConfirmDialog, Toast, CommandPalette, WorkspaceSwitcherDialog and Drawer take their open state as `open` (Lightbox is new and takes only `open`). `isOpen` still works as a deprecated alias and will go in a later major release; when both are passed, `open` wins, and there is no console warning. Use `open` in new code.
 
 For a non-modal side panel that leaves the page interactive, use `DetailDrawer` (documented in the `heimdall-graph` skill) instead of `Drawer`.
 
@@ -669,3 +669,68 @@ import { Drawer } from '@tinkermonkey/heimdall-ui'
 - `width` is not responsive; use `min(…, 100vw)` on narrow screens.
 - Body has 16px padding and scrolls vertically.
 - Escape closes only the topmost open overlay (see Modal): a Modal or second Drawer opened from inside a Drawer closes first, and the outer Drawer keeps its state. A `keepMounted` Drawer that is closed is not on the stack.
+
+---
+
+## Lightbox
+
+A full-window image viewer frame. The app renders the image (and its loading or broken state) into `stage`; the Lightbox owns everything around it: the scrim and surface, previous and next, the keys, touch swipe, the filmstrip, the counter, focus and the phone layout. Use `Modal` (size `xl` at most, no stage) for an ordinary dialog.
+
+```tsx
+import { Lightbox } from '@tinkermonkey/heimdall-ui'
+```
+
+### Props
+
+| Prop | Type | Default | Description |
+| ---- | ---- | ------- | ----------- |
+| `open` | `boolean` | required | Whether the viewer is shown |
+| `onClose` | `() => void` | required | Called for Escape (topmost overlay only), the close button and a click on the scrim |
+| `label` | `string` | required | The dialog's accessible name |
+| `index` | `number` | required | Position of the shown image (0-based) |
+| `count` | `number` | required | How many images there are |
+| `onIndexChange` | `(index: number) => void` | required | Called with the position a key, swipe, button or thumbnail asks for; never with a position outside `0..count-1` |
+| `stage` | `ReactNode` | required | The image, drawn by the app as large as fits |
+| `details` | `ReactNode` | — | The column beside the stage (below it on a phone). Left out, there is no column. It has no padding of its own |
+| `counter` | `ReactNode` | `"3 / 12"` | The counter over the stage, in a polite live region |
+| `thumbs` | `LightboxThumb[]` (`{ key, src, alt }`) | — | The filmstrip: 48px thumbnails, `alt` is the button's accessible name. Not drawn for one image, with no thumbs, or on a phone |
+| `pending` | `LightboxPending` (`{ at, label }`) | — | A dashed placeholder cell drawn before `thumbs[at]` (at the end when `at` is `thumbs.length`) |
+| `shortcuts` | `Record<string, () => void>` | — | Single keys (lower case) the app handles, e.g. `{ g: generate }` |
+| `ref` | `Ref<HTMLDivElement>` | — | Forwarded to the dialog element |
+| `...rest` | `HTMLAttributes<HTMLDivElement>` | — | `data-testid`, `aria-*`, `className` and `onKeyDown` (runs first) go on the dialog |
+
+### Usage
+
+```tsx
+const [open, setOpen] = useState(false)
+const [index, setIndex] = useState(0)
+const image = images[index]
+
+<Lightbox
+  open={open}
+  onClose={() => setOpen(false)}
+  label="Image viewer"
+  index={index}
+  count={images.length}
+  onIndexChange={setIndex}
+  counter={`${index + 1} / ${images.length} · All`}
+  stage={<img src={image.url} alt={image.alt} style={{ maxWidth: '100%', maxHeight: '100%', objectFit: 'contain' }} />}
+  thumbs={images.map((m) => ({ key: m.id, src: m.thumbUrl, alt: m.alt }))}
+  pending={generating ? { at: images.length, label: 'Generating image' } : null}
+  shortcuts={{ g: generateFromThis }}
+  details={<ImageDetails image={image} />}
+/>
+```
+
+### Gotchas
+
+- `index` is controlled: the Lightbox never changes it, it asks through `onIndexChange`. A move stops at the ends (no wrap-around); the previous and next buttons are `aria-disabled` there, not removed or `disabled`, so focus on one is not lost.
+- Keys, handled on the dialog: ArrowLeft, ArrowRight, Home and End move. They are left alone when the key comes from a field (`input`, `textarea`, `select`, contenteditable, textbox, combobox, slider, spinbutton), a `[role="menu"]` or a `[role="listbox"]`, and when Ctrl, Meta or Alt is held. `shortcuts` follow the same rules and match `event.key` lower-cased.
+- Touch swipe: a touch that moves 48px or more sideways, and further sideways than up or down, moves (left shows the next image). Mouse and pen drags do nothing. The stage slot has `touch-action: pan-y pinch-zoom`, so the app can add its own pinch handling inside it.
+- Escape goes through the overlay stack (`useOverlayEscape`): with a `RowMenu`, `Select`, `FilterDropdown`, `Tooltip` or a `ConfirmDialog` open inside the viewer, the first Escape closes only that, the second closes the Lightbox.
+- The filmstrip is one tab stop (the current thumbnail, `tabIndex=0`, `aria-current="true"`), the others are `-1`; an arrow key on it moves and focus follows. The current thumbnail is scrolled into view (`block`/`inline: nearest`) whenever the index changes. On a phone (`max-width: 768px`) it is not rendered.
+- The counter is `aria-live="polite"` and `aria-atomic`, so a move is announced. Pass `counter` for a longer text.
+- Focus: the dialog element takes focus on open (so the keys work and no control shows a ring), Tab is trapped, and focus returns to where it was on close. A move can remove the control that had focus (the details of one image replace another's); the Lightbox checks after each render and puts focus back on the dialog when it was lost.
+- Layout: the surface is inset 24px from the window; the stage is on `canvas-bg-2` and the details column on `canvas-bg`, 360-380px wide. On a phone (`max-width: 768px`) the surface is the whole screen, the stage 62dvh high, and the details sit below it; the dialog scrolls.
+- Renders in a portal on `document.body` (a fullscreen element or `[data-overlay-root]` when opened from inside one) from z-index 200, locks body scroll, and stacks above overlays that opened before it.
+- Not built: zoom, preloading the neighbours, fullscreen, wrap-around and autoplay. The app owns the image, so it owns those.

@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
+import { useOverlayEscape } from './useOverlayEscape'
 
 export interface UseDropdownMenuOptions {
   triggerRef: React.RefObject<HTMLElement>
@@ -53,7 +54,10 @@ export function useDropdownMenu({
     }
   }, [isOpen, getItems, restoreFocus, triggerRef, panelRef])
 
-  // Outside click + document-level Escape.
+  // An open panel is the topmost overlay: Escape closes it and only it, even inside a Modal or a Lightbox.
+  useOverlayEscape(isOpen, onClose)
+
+  // Outside click.
   useEffect(() => {
     if (!isOpen) return
 
@@ -65,18 +69,9 @@ export function useDropdownMenu({
       onClose()
     }
 
-    const handleEscape = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') {
-        e.preventDefault()
-        onClose()
-      }
-    }
-
     document.addEventListener('mousedown', handleMouseDown)
-    document.addEventListener('keydown', handleEscape)
     return () => {
       document.removeEventListener('mousedown', handleMouseDown)
-      document.removeEventListener('keydown', handleEscape)
     }
   }, [isOpen, onClose, triggerRef, panelRef])
 

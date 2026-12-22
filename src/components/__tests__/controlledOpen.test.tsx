@@ -1,7 +1,9 @@
 // Controlled and uncontrolled open on RowMenu, Select and FilterDropdown (#611), and the keyboard
 // position of the shared dropdown hook (#692). Rendered with react-test-renderer, as Select.test.tsx
 // is: panels render in place (`portal={false}`), and `document` is a bare event target so the
-// outside-click and Escape listeners the hook adds can be fired.
+// outside-click and Escape listeners the hook adds can be fired. Escape goes through the shared overlay
+// stack, whose one document listener is added on the first open overlay and removed on the last, so each
+// test unmounts what it rendered before the next one gets its own `document`.
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import { act, create, type ReactTestInstance, type ReactTestRenderer } from 'react-test-renderer'
 import type React from 'react'
@@ -12,12 +14,15 @@ import { useDropdownMenu } from '../../hooks/useDropdownMenu'
 import { useControllableOpen } from '../../hooks/useControllableOpen'
 
 let fakeDocument: EventTarget
+let rendered: ReactTestRenderer[] = []
 
 beforeEach(() => {
   fakeDocument = new EventTarget()
   vi.stubGlobal('document', fakeDocument)
 })
 afterEach(() => {
+  act(() => rendered.forEach((r) => r.unmount()))
+  rendered = []
   vi.unstubAllGlobals()
 })
 
@@ -26,6 +31,7 @@ const render = (el: React.ReactElement, options?: Parameters<typeof create>[1]) 
   act(() => {
     renderer = create(el, options)
   })
+  rendered.push(renderer)
   return renderer
 }
 const press = (key: string) => act(() => void fakeDocument.dispatchEvent(Object.assign(new Event('keydown'), { key })))

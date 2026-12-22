@@ -86,7 +86,7 @@ A sample by category. The full list (more than 100 components) is the barrel in 
 
 **Shell / layout:** `Titlebar`, `Statusbar`, `ShellLayout`, `SplitPane`, `PaneRail`, `Drawer`, `Panel`
 
-**Overlays:** `Modal`, `ConfirmDialog`, `Toast`, `CommandPalette`
+**Overlays:** `Modal`, `ConfirmDialog`, `Toast`, `CommandPalette`, `Lightbox`
 
 **Also:** charts, page patterns, chat, graph views (`GraphCanvas` and its layouts, the layered-graph views, `BranchMap`), observability (`TraceViewer`, `LogStream`, diffs) and planning (`Calendar`, `KanbanBoard`).
 

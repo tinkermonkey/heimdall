@@ -61,6 +61,7 @@ export { ShellLayout, type ShellLayoutProps } from './ShellLayout'
 export { ShellPage, type ShellPageProps } from './ShellPage'
 
 export { Modal, type ModalProps } from './Modal'
+export { Lightbox, type LightboxProps, type LightboxThumb, type LightboxPending } from './Lightbox'
 
 export { ConfirmDialog, type ConfirmDialogProps, type ConfirmDialogVariant } from './ConfirmDialog'
 
