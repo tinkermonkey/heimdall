@@ -566,6 +566,132 @@ test.describe('ShellLayout safe area', () => {
     await setInsets(page, { top: 47, bottom: 34, left: 0, right: 0 })
     expect(await pad(page, '.shell-layout__sidebar-col')).toMatchObject({ top: '0px', bottom: '0px', left: '0px' })
   })
+
+  // With no titlebar, no topbar and no mobile header nothing is at the top edge, so the canvas takes the
+  // top inset itself, its background still reaching the edge (#750).
+  test('a page shell with nothing at the top edge keeps its canvas content below the notch', async ({ page }) => {
+    const canvasBackground = (selector: string) =>
+      page.locator(selector).first().evaluate((el) => getComputedStyle(el).backgroundColor)
+    // A phone in portrait, no sidebar, so no mobile header either.
+    await open(page, 'variant=long&topbar=none', SIZES[1])
+    await setInsets(page, { top: 47, bottom: 34, left: 0, right: 0 })
+    const [canvas, header] = await Promise.all([rect(page, '.shell-layout__canvas'), rect(page, '[data-testid="page-header"]')])
+    expect(canvas.top).toBe(0)
+    expect(await pad(page, '.shell-layout__canvas')).toMatchObject({ top: '61px' }) // 14px + the inset
+    expect(header.top).toBe(47 + 14)
+    expect(await paintedAt(page, 195, 10)).toBe(await canvasBackground('.shell-layout__canvas'))
+    // The bottom is the statusbar's, as before.
+    expect((await rect(page, '.statusbar')).bottom).toBe(SIZES[1].height)
+
+    // A desktop window with a sidebar: the column and the canvas both reach the notch.
+    await open(page, 'variant=long&sidebar=expanded&topbar=none', SIZES[0])
+    await setInsets(page, { top: 47, bottom: 34, left: 0, right: 0 })
+    expect(await pad(page, '.shell-layout__canvas')).toMatchObject({ top: '69px' }) // 22px + the inset
+    expect(await pad(page, '.shell-layout__sidebar-col')).toMatchObject({ top: '47px' })
+    expect((await rect(page, '[data-testid="page-header"]')).top).toBe(47 + 22)
+
+    // A fill page is edge to edge, and clears the notch too.
+    await open(page, 'variant=fill&topbar=none', SIZES[0])
+    await setInsets(page, { top: 47, bottom: 34, left: 47, right: 47 })
+    expect(await pad(page, '.shell-layout__canvas')).toMatchObject({ top: '47px', left: '47px', right: '47px' })
+    expect((await rect(page, '[data-testid="page-header"]')).top).toBeGreaterThanOrEqual(47)
+    expect((await rect(page, '[data-testid="fill-page"]')).top).toBe(47)
+    // An overlay an app pins to the canvas's edge sits at the screen's edge, as the skill says; the shell's
+    // variables keep it inside the inset.
+    const [pinned, kept] = await page.evaluate(() => {
+      const canvas = document.querySelector('.shell-layout__canvas')!
+      const pin = (style: string) => {
+        const el = document.createElement('div')
+        el.style.cssText = `position: absolute; width: 10px; height: 10px; ${style}`
+        canvas.appendChild(el)
+        return el.getBoundingClientRect().toJSON() as DOMRect
+      }
+      return [pin('top: 0; right: 0'), pin('top: var(--shell-canvas-inset-top, 0px); right: var(--shell-inset-right, 0px)')]
+    })
+    expect(pinned.right).toBe(SIZES[0].width)
+    expect(pinned.top).toBe(0)
+    expect(kept.right).toBe(SIZES[0].width - 47)
+    expect(kept.top).toBe(47)
+
+    // With a bar at the top edge the canvas adds nothing: a topbar, a titlebar, and a phone's mobile header.
+    for (const [query, size] of [
+      ['variant=long', SIZES[0]],
+      ['variant=long&titlebar=1&topbar=none', SIZES[0]],
+      ['variant=long&sidebar=expanded&topbar=none', SIZES[1]],
+      ['variant=fill', SIZES[0]],
+    ] as const) {
+      await open(page, query, size)
+      await setInsets(page, { top: 47, bottom: 34, left: 0, right: 0 })
+      const top = (await pad(page, '.shell-layout__canvas')).top
+      expect(top, query).toBe(query.startsWith('variant=fill') ? '0px' : size === SIZES[1] ? '14px' : '22px')
+    }
+
+    // An embedded shell is at no edge, even with no bar at its top.
+    await open(page, 'variant=embedded', SIZES[0])
+    await setInsets(page, { top: 47, bottom: 34, left: 0, right: 0 })
+    await page.evaluate(() => document.querySelector('[data-testid="inner-shell"] > .shell-layout__main')!.remove())
+    expect(await page.locator('[data-testid="inner-shell"]').evaluate((el) => getComputedStyle(el).getPropertyValue('--shell-canvas-inset-top').trim())).toBe('0px')
+  })
+
+  // `isMobile` is false on the server and before hydration, but the CSS hides the sidebar column at
+  // 768px, so the content's left inset is decided in CSS there too (#750). `?ssr=1` is the server HTML,
+  // never hydrated.
+  test('a narrow landscape phone\'s server HTML pads the topbar and canvas by the left inset before hydration', async ({ page }) => {
+    const narrow: Size = { name: 'narrow-landscape', width: 700, height: 360 }
+    await open(page, 'variant=long&sidebar=expanded&ssr=1', narrow)
+    await setInsets(page, SIDES)
+    await expect(page.locator('.shell-layout')).not.toHaveAttribute('data-mobile', /.*/)
+    expect(await page.locator('.shell-layout__sidebar-col').evaluate((el) => getComputedStyle(el).display)).toBe('none')
+    expect(await pad(page, '.topbar')).toMatchObject({ left: '63px', right: '63px' })
+    expect(await pad(page, '.shell-layout__canvas')).toMatchObject({ left: '67px', right: '67px' })
+    expect((await rect(page, '.breadcrumbs')).left).toBeGreaterThanOrEqual(47)
+    expect((await rect(page, '[data-testid="page-header"]')).left).toBeGreaterThanOrEqual(47)
+    // A fill page too.
+    await open(page, 'variant=fill&sidebar=expanded&ssr=1', narrow)
+    await setInsets(page, SIDES)
+    expect(await pad(page, '.shell-layout__canvas')).toMatchObject({ left: '47px', right: '47px' })
+
+    // Wider than 768px the column is drawn, at the screen's edge, and the content takes none of the left inset.
+    await open(page, 'variant=long&sidebar=expanded&ssr=1', LANDSCAPE)
+    await setInsets(page, SIDES)
+    expect(await page.locator('.shell-layout__sidebar-col').evaluate((el) => getComputedStyle(el).display)).toBe('flex')
+    expect(await pad(page, '.topbar')).toMatchObject({ left: '16px', right: '63px' })
+    expect(await pad(page, '.shell-layout__canvas')).toMatchObject({ left: '20px', right: '67px' })
+  })
+
+  // A custom `mobileBreakpoint` is known only to the client. Before hydration the server HTML follows the
+  // 768px query, for the column and the content's inset alike; once `data-mobile` is set it decides both.
+  // Either way the content takes the left inset exactly when the column is not drawn.
+  test('a custom mobileBreakpoint keeps the content\'s left inset in step with the sidebar column', async ({ page }) => {
+    const inStep = async () => {
+      const drawn = await page.evaluate(() => {
+        const col = document.querySelector('.shell-layout__sidebar-col')
+        return !!col && getComputedStyle(col).display !== 'none'
+      })
+      expect(await pad(page, '.topbar')).toMatchObject({ left: drawn ? '16px' : '63px' })
+      expect(await pad(page, '.shell-layout__canvas')).toMatchObject({ left: drawn ? '20px' : '67px' })
+      return drawn
+    }
+    const wide: Size = { name: 'landscape-900', width: 900, height: 400 }
+    const narrow: Size = { name: 'narrow-landscape', width: 700, height: 360 }
+    // Hydrated, breakpoint 1024: a 900px window is mobile, so the drawer replaces the column.
+    await open(page, 'variant=long&sidebar=expanded&breakpoint=1024', wide)
+    await setInsets(page, SIDES)
+    await expect(page.locator('.shell-layout')).toHaveAttribute('data-mobile', 'true')
+    expect(await inStep()).toBe(false)
+    // Hydrated, breakpoint false: the column stays at every width.
+    await open(page, 'variant=long&sidebar=expanded&breakpoint=false', narrow)
+    await setInsets(page, SIDES)
+    await expect(page.locator('.shell-layout')).toHaveAttribute('data-mobile', 'false')
+    expect(await inStep()).toBe(true)
+    // Server HTML: the 768px query decides both, whatever the breakpoint says.
+    await open(page, 'variant=long&sidebar=expanded&breakpoint=1024&ssr=1', wide)
+    await setInsets(page, SIDES)
+    expect(await inStep()).toBe(true)
+    await open(page, 'variant=long&sidebar=expanded&breakpoint=false&ssr=1', narrow)
+    await setInsets(page, SIDES)
+    expect(await inStep()).toBe(false)
+  })
 })
 
 // An app sets each bar's own height through `--shell-titlebar-height`, `--shell-topbar-height`,

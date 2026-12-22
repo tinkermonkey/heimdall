@@ -48,7 +48,20 @@
    and canvas. The sidebar column pads itself by `--shell-inset-left`, and by `--shell-main-inset-top`
    (the top inset, when no titlebar is drawn) and `--shell-main-inset-bottom` (the bottom inset, when no
    statusbar is drawn), over the Sidebar's own surface, so it clears the notch and the home indicator
-   that no bar covers; the canvas takes the bottom one too (#746). */
+   that no bar covers; the canvas takes the bottom one too (#746).
+
+   A shell with no titlebar, no topbar and no mobile header has no bar at the top edge, so the canvas takes the
+   top inset itself: `--shell-canvas-inset-top` (0px when a bar is there, and for a shell that is not the
+   page), added to the canvas's top padding, fill pages included (#750). `--shell-sticky-top` stays 0 then:
+   an app's own sticky element adds `var(--shell-canvas-inset-top, 0px)` to its offset.
+
+   The content's left inset (`--shell-content-inset-left`, the topbar, mobile header and canvas) is 0px beside
+   the sidebar column and the left inset without it. ShellLayout.tsx knows which from `isMobile`, which is false
+   on the server and before hydration, while the column is hidden by the `@media (max-width: 768px)` rule
+   below. So until `data-mobile` is set that rule also gives the content the left inset (#750): the server
+   HTML of a narrow landscape phone is right, and the content never disagrees with the column. With a custom
+   `mobileBreakpoint`, or `false`, the server HTML follows 768px, as the column does, and is right once
+   `data-mobile` is set. */
 
 .shell-layout {
   --shell-height: 100vh;
@@ -170,19 +183,19 @@ body.dark-canvas .shell-layout__content {
   min-width: 0;
   position: relative;
   background: rgb(var(--canvas-bg));
-  padding: 22px calc(26px + var(--shell-inset-right, 0px)) calc(32px + var(--shell-main-inset-bottom, 0px)) calc(26px + var(--shell-content-inset-left, 0px));
+  padding: calc(22px + var(--shell-canvas-inset-top, 0px)) calc(26px + var(--shell-inset-right, 0px)) calc(32px + var(--shell-main-inset-bottom, 0px)) calc(26px + var(--shell-content-inset-left, 0px));
   border-top-left-radius: 8px;
 }
 
 @media (max-width: 1024px) {
   .shell-layout__canvas {
-    padding: 18px calc(20px + var(--shell-inset-right, 0px)) calc(28px + var(--shell-main-inset-bottom, 0px)) calc(20px + var(--shell-content-inset-left, 0px));
+    padding: calc(18px + var(--shell-canvas-inset-top, 0px)) calc(20px + var(--shell-inset-right, 0px)) calc(28px + var(--shell-main-inset-bottom, 0px)) calc(20px + var(--shell-content-inset-left, 0px));
   }
 }
 
 @media (max-width: 640px) {
   .shell-layout__canvas {
-    padding: 14px calc(16px + var(--shell-inset-right, 0px)) calc(24px + var(--shell-main-inset-bottom, 0px)) calc(16px + var(--shell-content-inset-left, 0px));
+    padding: calc(14px + var(--shell-canvas-inset-top, 0px)) calc(16px + var(--shell-inset-right, 0px)) calc(24px + var(--shell-main-inset-bottom, 0px)) calc(16px + var(--shell-content-inset-left, 0px));
   }
 }
 
@@ -208,7 +221,7 @@ body.dark-canvas .shell-layout__content {
   flex-direction: column;
   flex: 1 1 0;
   min-height: 0;
-  padding: 0 var(--shell-inset-right, 0px) var(--shell-main-inset-bottom, 0px) var(--shell-content-inset-left, 0px);
+  padding: var(--shell-canvas-inset-top, 0px) var(--shell-inset-right, 0px) var(--shell-main-inset-bottom, 0px) var(--shell-content-inset-left, 0px);
 }
 
 .shell-page--fill {
@@ -304,6 +317,11 @@ body.dark-canvas .shell-layout__content {
 @media (max-width: 768px) {
   .shell-layout__sidebar-col {
     display: none;
+  }
+
+  /* The column is hidden, so the content is the leftmost thing: it takes the left inset until hydration (#750). */
+  .shell-layout:not([data-mobile]) > .shell-layout__main > .shell-layout__sidebar-col ~ .shell-layout__content {
+    --shell-content-inset-left: var(--shell-inset-left, 0px);
   }
 }
 
