@@ -103,8 +103,8 @@ test.describe('GraphCanvas onToggleCollapse', () => {
     await open(page)
     await page.locator('[data-testid="graph-node-parent"]').hover()
     const control = page.locator('[data-testid="graph-collapse-control-parent"]')
-    const box = await control.boundingBox()
-    if (!box) throw new Error('Control not visible')
+    await expect(control).toBeVisible() // the precondition: only what follows is the expected failure
+    const box = (await control.boundingBox())!
     await page.mouse.move(box.x + box.width / 2, box.y + box.height / 2, { steps: 12 })
     await page.waitForTimeout(300)
     await expect(control).toBeVisible()

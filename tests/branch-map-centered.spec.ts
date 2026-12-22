@@ -147,7 +147,9 @@ test.describe('BranchMap, centered layout', () => {
   // The point midway between a head's mark and its label, on the mark's row: inside the head's box, on neither the
   // mark nor a glyph. A click there used to land on the svg behind the head.
   async function headGap(page: Page, index: number) {
-    return map(page).locator('[data-head-id]').nth(index).evaluate((head) => {
+    const head = map(page).locator('[data-head-id]').nth(index)
+    await head.scrollIntoViewIfNeeded()
+    return head.evaluate((head) => {
       const mark = head.querySelector('.branch-map-centered__head-mark')!.getBoundingClientRect()
       const label = head.querySelector('.branch-map-centered__label--head')!.getBoundingClientRect()
       const [from, to] = label.left >= mark.right ? [mark.right, label.left] : [label.right, mark.left]
@@ -172,9 +174,16 @@ test.describe('BranchMap, centered layout', () => {
   }
 
   test('a click in the gap between a head’s mark and its label selects its line', async ({ page }) => {
-    await eachHeadGap(page, async (gap, i) => {
-      await page.mouse.click(gap.x, gap.y)
-      await expect(selection(page), `head ${i}: a click in the gap`).not.toHaveText('selected none')
+    await eachHeadGap(page, async (_gap, i) => {
+      // The line its mark selects is the one the gap must select too: not another lane's.
+      await map(page).locator('[data-head-id]').nth(i).locator('.branch-map-centered__head-mark').click()
+      await expect(selection(page)).not.toHaveText('selected none')
+      const line = await selection(page).innerText()
+      await open(page)
+      await expect(selection(page)).toHaveText('selected none')
+      const again = await headGap(page, i)
+      await page.mouse.click(again.x, again.y)
+      await expect(selection(page), `head ${i}: a click in the gap`).toHaveText(line)
       await expect(map(page).locator('[data-line-id][aria-pressed="true"]')).toHaveCount(1)
     })
   })
