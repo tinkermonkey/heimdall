@@ -19,6 +19,7 @@ import AppTitleMarkTestPage from './test-pages/AppTitleMarkTestPage'
 import OverlayComponentsTestPage from './test-pages/OverlayComponentsTestPage'
 import TooltipPortalTestPage from './test-pages/TooltipPortalTestPage'
 import LightboxTestPage from './test-pages/LightboxTestPage'
+import OverlayEscapeStackTestPage from './test-pages/OverlayEscapeStackTestPage'
 import FeedbackStatesTestPage from './test-pages/FeedbackStatesTestPage'
 import ToastProviderTestPage from './test-pages/ToastProviderTestPage'
 import RadioGroupTestPage from './test-pages/RadioGroupTestPage'
@@ -176,6 +177,10 @@ export default function App() {
 
   if (exampleParam === 'lightbox') {
     return <LightboxTestPage />
+  }
+
+  if (exampleParam === 'overlay-escape-stack') {
+    return <OverlayEscapeStackTestPage />
   }
 
   if (exampleParam === 'advanced-overlays') {

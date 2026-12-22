@@ -3,6 +3,7 @@ import './CommandPalette.css'
 import { Icon, type IconName } from './Icon'
 import { useFocusTrap } from '../hooks/useFocusTrap'
 import { useBodyOverflow } from '../hooks/useBodyOverflow'
+import { useOverlayEscape } from '../hooks/useOverlayEscape'
 import { useOverlayPortal } from '../hooks/useOverlayPortal'
 
 export interface Command {
@@ -97,6 +98,8 @@ export const CommandPalette = React.forwardRef<HTMLDivElement, CommandPalettePro
 
     useFocusTrap(paletteRef, isOpen && portal.ready)
     useBodyOverflow(isOpen)
+    // An open palette is the topmost overlay: Escape closes it and only it, even over a Modal or a Lightbox.
+    useOverlayEscape(isOpen, onClose)
 
     const filtered = useMemo(() => {
       if (filter === false) return commands
@@ -146,9 +149,7 @@ export const CommandPalette = React.forwardRef<HTMLDivElement, CommandPalettePro
       const handleKeyDown = (e: KeyboardEvent) => {
         if (!isOpen) return
 
-        if (e.key === 'Escape') {
-          onClose()
-        } else if (e.key === 'ArrowDown') {
+        if (e.key === 'ArrowDown') {
           e.preventDefault()
           if (filtered.length > 0) {
             setSelectedIndex(() => (activeIndex + 1) % filtered.length)
