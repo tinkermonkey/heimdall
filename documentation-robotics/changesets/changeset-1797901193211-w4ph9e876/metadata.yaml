@@ -1,0 +1,21 @@
+id: changeset-1797901193211-w4ph9e876
+name: radio-group-662
+description: |-
+  RadioGroup and Radio: an inline choose-one input built on native radio inputs (#662).
+
+  **In scope:**
+  - New `ux.librarycomponent.radio-group`: a `fieldset`/`legend` group with `value` / `onValueChange` / `defaultValue`, `name`, `error`, `disabled`, `orientation` and `variant="card"`. Options share one `name`, so the browser's own arrow-key move-and-select and Tab-enters-at-the-selected-option apply; the group adds no key handler.
+  - New `ux.librarycomponent.radio`: one option; `label` and `description` take any content; reads the group through context.
+  - Both aggregated by `ux.uxlibrary.heimdall-ui`, satisfy the token and two-surface principles and depend on the web browser (native radio inputs and their group behaviour). Radio uses RadioGroup. The box matches Checkbox's styling through the same tokens; no code dependency on Checkbox, so no relationship.
+  - Testing: Vitest unit tests and a Playwright spec with snapshots in both canvases, added at the as-built extraction.
+
+  Pressure test: wiring mirrors Checkbox's (browser, two principles, aggregate); the unwired list holds only the optional links Checkbox and its peers also lack. Impact reaches the library, the browser and two principles only.
+
+  **Out of scope:** replacing the Context Studio and DR viewer radio markup (those apps adopt it); pill pickers stay `SegmentedControl`.
+created: 2026-12-22T00:59:53.232Z
+modified: 2026-12-22T01:31:20.765Z
+status: committed
+baseSnapshot: v2:sha256:2e9c52e70e0397df966de4ea874abf3ddf460fca4d0655e8a75361d64b41f5ba
+origin:
+  kind: plan
+purpose: plan
