@@ -1,5 +1,5 @@
 // @vitest-environment jsdom
-// The overlay Escape stack's document listener (#744, #757): an Escape or Enter pressed during an IME composition goes
+// The overlay Escape stack's document listener (#744, #757, #765): an Escape, Enter or palette arrow pressed during an IME composition goes
 // to the composition, and the listener's life cycle: an overlay that unmounts hands Escape back, nothing leaks, StrictMode
 // registers once, overlays opened in one commit take the order they sit in, and an ancestor's stopPropagation() wins.
 import { act, createElement as h, Fragment, StrictMode, useState, type ReactNode } from 'react'

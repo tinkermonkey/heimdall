@@ -512,7 +512,7 @@ export function TooltipShowcase() {
           </div>
         </DemoRow>
       </ShowcaseSection>
-      <ShowcaseSection label="Controlled, with onOpenChange" description="open is the app's, and onOpenChange is how the tooltip asks it to change: hover and focus ask to show it, and pointer leave (not while the trigger holds keyboard focus), blur and Escape ask to hide it. This one starts shown; press Escape or move off the button, and the app hides it. Without onOpenChange, a controlled tooltip takes none of these and stays off the Escape stack.">
+      <ShowcaseSection label="Controlled, with onOpenChange" description="open is the app's, and onOpenChange is how the tooltip asks it to change: hover and focus ask to show it, and pointer leave (not while keyboard focus that arrived on the trigger is still there), blur and Escape ask to hide it. This one starts shown; press Escape or move off the button, and the app hides it. Without onOpenChange, a controlled tooltip takes none of these and stays off the Escape stack.">
         <DemoRow>
           <Tooltip content="Unlinks 47 individuals." open={pinned} onOpenChange={setPinned} delay={0}>
             <Button variant="secondary" size="sm">Delete class</Button>
@@ -530,7 +530,7 @@ export function TooltipShowcase() {
           <PropRow name="portal" type="boolean" def="true" description="Render the card in a portal on document.body. false keeps it inside the wrapper, clipped by an overflow ancestor" />
           <PropRow name="open" type="boolean" description="Controlled visibility. With no onOpenChange it ignores hover, focus and Escape, and is not on the Escape stack" />
           <PropRow name="defaultOpen" type="boolean" def="false" description="Whether an uncontrolled tooltip starts shown" />
-          <PropRow name="onOpenChange" type="(open: boolean) => void" description="Fires on every show and dismissal (hover or focus show, pointer leave unless the trigger holds keyboard focus, blur, Escape, disabled). Controlled with this callback, they are requests, and Escape reaches it while the tooltip is shown" />
+          <PropRow name="onOpenChange" type="(open: boolean) => void" description="Fires on every show and dismissal (hover or focus show, pointer leave unless keyboard focus that arrived on the trigger is still there, blur, Escape, disabled). Controlled with this callback, they are requests, and Escape reaches it while the tooltip is shown" />
           <PropRow name="disabled" type="boolean" def="false" description="Suppresses the tooltip" />
           <PropRow name="id" type="string" description="Id of the card, for a trigger elsewhere that references it with aria-describedby" />
           <PropRow name="className" type="string" description="Extra class on the card" />

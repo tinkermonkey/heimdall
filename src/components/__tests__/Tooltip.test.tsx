@@ -517,6 +517,53 @@ describe('Tooltip pointer leave while the trigger holds focus (#765)', () => {
     expect(card()).not.toBeNull()
   })
 
+  it('a hover after Escape does not bring back a card the pointer then keeps', () => {
+    mount(tip())
+    focusTrigger()
+    pressKey('Escape')
+    expect(card()).toBeNull()
+    over(button())
+    advance(300)
+    expect(card()).not.toBeNull()
+    out(button())
+    advance(100)
+    expect(card()).toBeNull()
+  })
+
+  it('a focus show still pending is not cancelled by the pointer passing over the trigger', () => {
+    mount(tip({ delay: 200 }))
+    act(() => button().focus())
+    advance(50)
+    over(button())
+    out(button())
+    advance(300)
+    expect(card()).not.toBeNull()
+  })
+
+  it('focus the browser does not count as keyboard focus (a mouse click on a button) does not hold the card', () => {
+    mount(tip())
+    const matches = Element.prototype.matches as unknown as { mockImplementation: (f: () => boolean) => void }
+    matches.mockImplementation(() => false)
+    focusTrigger()
+    expect(card()).not.toBeNull()
+    out(button())
+    advance(100)
+    expect(card()).toBeNull()
+  })
+
+  it('where :focus-visible is not supported, focus on the trigger holds the card', () => {
+    mount(tip())
+    const matches = Element.prototype.matches as unknown as { mockImplementation: (f: () => boolean) => void }
+    matches.mockImplementation(() => {
+      throw new SyntaxError('not a valid selector')
+    })
+    focusTrigger()
+    expect(card()).not.toBeNull()
+    out(button())
+    advance(1000)
+    expect(card()).not.toBeNull()
+  })
+
   it('a controlled tooltip is not asked to close by pointer leave while focused, and is asked on blur', () => {
     const onOpenChange = vi.fn()
     mount(tip({ open: true, onOpenChange }))
