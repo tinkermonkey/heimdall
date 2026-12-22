@@ -1,0 +1,10 @@
+id: changeset-1797903830017-tme4hipxj
+name: close-model-gaps-pr-734
+description: "Close model gaps found reviewing PR #734 (#675): ShowMore's description names its expanded / defaultExpanded / onExpandedChange props, which the landed plan omitted."
+created: 2026-12-22T01:43:50.038Z
+modified: 2026-12-22T01:43:59.992Z
+status: committed
+baseSnapshot: v2:sha256:f95339c6105a056ff684d08b259e0793d3c82a2d63d632e753a2c0ab85e079e0
+origin:
+  kind: plan
+purpose: plan
