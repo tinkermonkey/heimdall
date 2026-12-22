@@ -10158,6 +10158,690 @@ testing.testcasesketch.grid-axis-with-pins-a-channel-packs-its-tracks-before-it-
     created_at: 2026-12-14T15:31:13.667Z
     updated_at: 2026-12-14T15:31:13.667Z
     version: 1
+testing.testcasesketch.hierarchy-key-action-arrow-down-and-arrow-up-move-one-row-and-stop-at-the-ends:
+  id: 285edb95-44a8-4f67-ae5b-83f093b3da85
+  path: testing.testcasesketch.hierarchy-key-action-arrow-down-and-arrow-up-move-one-row-and-stop-at-the-ends
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: hierarchyKeyAction > ArrowDown and ArrowUp move one row and stop at the ends
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: src/utils/__tests__/hierarchyTreeNav.test.ts
+        symbol: hierarchyKeyAction > ArrowDown and ArrowUp move one row and stop at the ends
+  metadata:
+    created_at: 2026-12-22T01:41:47.517Z
+    updated_at: 2026-12-22T01:41:47.517Z
+    version: 1
+testing.testcasesketch.hierarchy-key-action-arrow-left-closes-an-open-row-and-otherwise-goes-to-the-parent:
+  id: 986deecd-fa28-484f-a722-b41e7996973b
+  path: testing.testcasesketch.hierarchy-key-action-arrow-left-closes-an-open-row-and-otherwise-goes-to-the-parent
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: hierarchyKeyAction > ArrowLeft closes an open row, and otherwise goes to the parent
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: src/utils/__tests__/hierarchyTreeNav.test.ts
+        symbol: hierarchyKeyAction > ArrowLeft closes an open row, and otherwise goes to the parent
+  metadata:
+    created_at: 2026-12-22T01:41:47.517Z
+    updated_at: 2026-12-22T01:41:47.517Z
+    version: 1
+testing.testcasesketch.hierarchy-key-action-arrow-left-on-a-root-row-has-no-parent-to-go-to:
+  id: e5cf4a59-cc33-4dfb-be85-036006a865b4
+  path: testing.testcasesketch.hierarchy-key-action-arrow-left-on-a-root-row-has-no-parent-to-go-to
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: hierarchyKeyAction > ArrowLeft on a root row has no parent to go to
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: src/utils/__tests__/hierarchyTreeNav.test.ts
+        symbol: hierarchyKeyAction > ArrowLeft on a root row has no parent to go to
+  metadata:
+    created_at: 2026-12-22T01:41:47.517Z
+    updated_at: 2026-12-22T01:41:47.517Z
+    version: 1
+testing.testcasesketch.hierarchy-key-action-arrow-right-on-an-open-row-whose-children-are-not-rendered-yet-does-nothing:
+  id: 93b96fbd-f06a-48ab-8f5a-2d35e706ad9d
+  path: testing.testcasesketch.hierarchy-key-action-arrow-right-on-an-open-row-whose-children-are-not-rendered-yet-does-nothing
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: hierarchyKeyAction > ArrowRight on an open row whose children are not rendered yet does nothing
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: src/utils/__tests__/hierarchyTreeNav.test.ts
+        symbol: hierarchyKeyAction > ArrowRight on an open row whose children are not rendered yet does nothing
+  metadata:
+    created_at: 2026-12-22T01:41:47.517Z
+    updated_at: 2026-12-22T01:41:47.517Z
+    version: 1
+testing.testcasesketch.hierarchy-key-action-arrow-right-opens-a-closed-row-steps-into-an-open-row-and-does-nothing-on-a-fa9d29ca:
+  id: 05e27528-35b4-423e-adae-4f8d4a411354
+  path: testing.testcasesketch.hierarchy-key-action-arrow-right-opens-a-closed-row-steps-into-an-open-row-and-does-nothing-on-a-fa9d29ca
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: hierarchyKeyAction > ArrowRight opens a closed row, steps into an open row, and does nothing on a leaf
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: src/utils/__tests__/hierarchyTreeNav.test.ts
+        symbol: hierarchyKeyAction > ArrowRight opens a closed row, steps into an open row, and does nothing on a leaf
+  metadata:
+    created_at: 2026-12-22T01:41:47.517Z
+    updated_at: 2026-12-22T01:41:47.517Z
+    version: 1
+testing.testcasesketch.hierarchy-key-action-home-and-end-jump-to-the-first-and-last-row:
+  id: 1f53287e-de02-4444-bcd6-1b194f4e53db
+  path: testing.testcasesketch.hierarchy-key-action-home-and-end-jump-to-the-first-and-last-row
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: hierarchyKeyAction > Home and End jump to the first and last row
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: src/utils/__tests__/hierarchyTreeNav.test.ts
+        symbol: hierarchyKeyAction > Home and End jump to the first and last row
+  metadata:
+    created_at: 2026-12-22T01:41:47.517Z
+    updated_at: 2026-12-22T01:41:47.517Z
+    version: 1
+testing.testcasesketch.hierarchy-key-action-leaves-other-keys-and-a-missing-current-row-alone:
+  id: 1bc1bd90-cf0c-4a73-bdbd-2e4a947bcb20
+  path: testing.testcasesketch.hierarchy-key-action-leaves-other-keys-and-a-missing-current-row-alone
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: hierarchyKeyAction > leaves other keys, and a missing current row, alone
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: src/utils/__tests__/hierarchyTreeNav.test.ts
+        symbol: hierarchyKeyAction > leaves other keys, and a missing current row, alone
+  metadata:
+    created_at: 2026-12-22T01:41:47.517Z
+    updated_at: 2026-12-22T01:41:47.517Z
+    version: 1
+testing.testcasesketch.hierarchy-row-chevron-a-click-on-the-row-selects-and-leaves-it-as-it-was:
+  id: 48bc98a5-d87e-48fa-bf0f-05d7f645c2c0
+  path: testing.testcasesketch.hierarchy-row-chevron-a-click-on-the-row-selects-and-leaves-it-as-it-was
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: HierarchyRow chevron > a click on the row selects and leaves it as it was
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: src/components/__tests__/hierarchyTree.test.tsx
+        symbol: HierarchyRow chevron > a click on the row selects and leaves it as it was
+  metadata:
+    created_at: 2026-12-22T01:41:47.515Z
+    updated_at: 2026-12-22T01:41:47.515Z
+    version: 1
+testing.testcasesketch.hierarchy-row-chevron-default-expanded-keeps-its-own-state-and-reports-each-change:
+  id: f527bff7-940a-4abd-9200-ec8728028b8b
+  path: testing.testcasesketch.hierarchy-row-chevron-default-expanded-keeps-its-own-state-and-reports-each-change
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: HierarchyRow chevron > defaultExpanded keeps its own state and reports each change
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: src/components/__tests__/hierarchyTree.test.tsx
+        symbol: HierarchyRow chevron > defaultExpanded keeps its own state and reports each change
+  metadata:
+    created_at: 2026-12-22T01:41:47.516Z
+    updated_at: 2026-12-22T01:41:47.516Z
+    version: 1
+testing.testcasesketch.hierarchy-row-chevron-draws-no-chevron-without-expanded-or-default-expanded-and-none-on-a-more-row:
+  id: 1d3b4b6c-ff64-4517-8994-034c6a4e54ba
+  path: testing.testcasesketch.hierarchy-row-chevron-draws-no-chevron-without-expanded-or-default-expanded-and-none-on-a-more-row
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: HierarchyRow chevron > draws no chevron without expanded or defaultExpanded, and none on a "more" row
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: src/components/__tests__/hierarchyTree.test.tsx
+        symbol: HierarchyRow chevron > draws no chevron without expanded or defaultExpanded, and none on a "more" row
+  metadata:
+    created_at: 2026-12-22T01:41:47.516Z
+    updated_at: 2026-12-22T01:41:47.516Z
+    version: 1
+testing.testcasesketch.hierarchy-row-chevron-toggles-the-row-open-and-closed-without-selecting-it:
+  id: 008ca137-e57f-425b-8edf-10bf6733aef7
+  path: testing.testcasesketch.hierarchy-row-chevron-toggles-the-row-open-and-closed-without-selecting-it
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: HierarchyRow chevron > toggles the row open and closed without selecting it
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: src/components/__tests__/hierarchyTree.test.tsx
+        symbol: HierarchyRow chevron > toggles the row open and closed without selecting it
+  metadata:
+    created_at: 2026-12-22T01:41:47.516Z
+    updated_at: 2026-12-22T01:41:47.516Z
+    version: 1
+testing.testcasesketch.hierarchy-row-look-on-its-own-a-row-stays-a-button-with-aria-pressed:
+  id: 87cde217-a1c7-4ad2-8ef7-732b60b10aaf
+  path: testing.testcasesketch.hierarchy-row-look-on-its-own-a-row-stays-a-button-with-aria-pressed
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: HierarchyRow look > on its own a row stays a button with aria-pressed
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: src/components/__tests__/hierarchyTree.test.tsx
+        symbol: HierarchyRow look > on its own a row stays a button with aria-pressed
+  metadata:
+    created_at: 2026-12-22T01:41:47.516Z
+    updated_at: 2026-12-22T01:41:47.516Z
+    version: 1
+testing.testcasesketch.hierarchy-row-look-takes-any-kind-the-known-four-get-a-class-another-kind-is-drawn-as-given-and-ba52b365:
+  id: 532f607a-ec68-49d5-89e9-c0d3a65268bf
+  path: testing.testcasesketch.hierarchy-row-look-takes-any-kind-the-known-four-get-a-class-another-kind-is-drawn-as-given-and-ba52b365
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: "HierarchyRow look > takes any kind: the known four get a class, another kind is drawn as given and without one"
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: src/components/__tests__/hierarchyTree.test.tsx
+        symbol: "HierarchyRow look > takes any kind: the known four get a class, another kind is drawn as given and without one"
+  metadata:
+    created_at: 2026-12-22T01:41:47.516Z
+    updated_at: 2026-12-22T01:41:47.516Z
+    version: 1
+testing.testcasesketch.hierarchy-row-look-tone-sets-the-swatch-from-the-status-token-and-the-kind-colour-from-the-semantic-1e2cf1cb:
+  id: 559d2c8d-d589-4b69-945a-bdcd43427879
+  path: testing.testcasesketch.hierarchy-row-look-tone-sets-the-swatch-from-the-status-token-and-the-kind-colour-from-the-semantic-1e2cf1cb
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: HierarchyRow look > tone sets the swatch from the status token and the kind colour from the semantic one
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: src/components/__tests__/hierarchyTree.test.tsx
+        symbol: HierarchyRow look > tone sets the swatch from the status token and the kind colour from the semantic one
+  metadata:
+    created_at: 2026-12-22T01:41:47.516Z
+    updated_at: 2026-12-22T01:41:47.516Z
+    version: 1
+testing.testcasesketch.hierarchy-row-look-variantmore-has-no-swatch-and-no-kind:
+  id: 8b91aa80-1ed6-4dc8-9f6a-f5fe89b10139
+  path: testing.testcasesketch.hierarchy-row-look-variantmore-has-no-swatch-and-no-kind
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: HierarchyRow look > variant="more" has no swatch and no kind
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: src/components/__tests__/hierarchyTree.test.tsx
+        symbol: HierarchyRow look > variant="more" has no swatch and no kind
+  metadata:
+    created_at: 2026-12-22T01:41:47.516Z
+    updated_at: 2026-12-22T01:41:47.516Z
+    version: 1
+testing.testcasesketch.hierarchy-tree-aria-is-a-tree-whose-rows-are-treeitems-with-a-level-expanded-state-and-selected-420f4246:
+  id: 3dd7b86b-0d00-44e2-922e-4d899c7202b7
+  path: testing.testcasesketch.hierarchy-tree-aria-is-a-tree-whose-rows-are-treeitems-with-a-level-expanded-state-and-selected-420f4246
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: HierarchyTree ARIA > is a tree whose rows are treeitems with a level, expanded state and selected state
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: src/components/__tests__/hierarchyTree.test.tsx
+        symbol: HierarchyTree ARIA > is a tree whose rows are treeitems with a level, expanded state and selected state
+  metadata:
+    created_at: 2026-12-22T01:41:47.516Z
+    updated_at: 2026-12-22T01:41:47.516Z
+    version: 1
+testing.testcasesketch.hierarchy-tree-aria-marks-the-selected-row-aria-selected-and-a-row-without-on-select-has-none:
+  id: 9f1db6dc-0d46-4814-86c8-7812b48a9a93
+  path: testing.testcasesketch.hierarchy-tree-aria-marks-the-selected-row-aria-selected-and-a-row-without-on-select-has-none
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: HierarchyTree ARIA > marks the selected row aria-selected, and a row without onSelect has none
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: src/components/__tests__/hierarchyTree.test.tsx
+        symbol: HierarchyTree ARIA > marks the selected row aria-selected, and a row without onSelect has none
+  metadata:
+    created_at: 2026-12-22T01:41:47.516Z
+    updated_at: 2026-12-22T01:41:47.516Z
+    version: 1
+testing.testcasesketch.hierarchy-tree-aria-renders-on-the-server-with-the-tree-role-and-no-tab-stop-yet:
+  id: b944cace-f6c2-4ac5-aaec-8c2a9c7800aa
+  path: testing.testcasesketch.hierarchy-tree-aria-renders-on-the-server-with-the-tree-role-and-no-tab-stop-yet
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: HierarchyTree ARIA > renders on the server with the tree role and no tab stop yet
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: src/components/__tests__/hierarchyTree.test.tsx
+        symbol: HierarchyTree ARIA > renders on the server with the tree role and no tab stop yet
+  metadata:
+    created_at: 2026-12-22T01:41:47.516Z
+    updated_at: 2026-12-22T01:41:47.516Z
+    version: 1
+testing.testcasesketch.hierarchy-tree-keyboard-enter-selects-the-focused-row-and-a-click-on-the-chevron-opens-without-9d6847e7:
+  id: 3b9dc521-df0f-4ea3-84d2-76e2a995a3f8
+  path: testing.testcasesketch.hierarchy-tree-keyboard-enter-selects-the-focused-row-and-a-click-on-the-chevron-opens-without-9d6847e7
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: HierarchyTree keyboard > Enter selects the focused row, and a click on the chevron opens without selecting
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: tests/hierarchy-tree.spec.ts
+        symbol: HierarchyTree keyboard > Enter selects the focused row, and a click on the chevron opens without selecting
+  metadata:
+    created_at: 2026-12-22T01:41:47.517Z
+    updated_at: 2026-12-22T01:41:47.517Z
+    version: 1
+testing.testcasesketch.hierarchy-tree-keyboard-one-row-is-a-tab-stop:
+  id: adcb3a10-a275-4651-a3ef-3080c17ffd96
+  path: testing.testcasesketch.hierarchy-tree-keyboard-one-row-is-a-tab-stop
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: HierarchyTree keyboard > one row is a tab stop
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: tests/hierarchy-tree.spec.ts
+        symbol: HierarchyTree keyboard > one row is a tab stop
+  metadata:
+    created_at: 2026-12-22T01:41:47.517Z
+    updated_at: 2026-12-22T01:41:47.517Z
+    version: 1
+testing.testcasesketch.hierarchy-tree-keyboard-the-arrow-keys-walk-open-and-close-the-tree:
+  id: fff61ada-3a88-423a-92ac-baed3b681e1a
+  path: testing.testcasesketch.hierarchy-tree-keyboard-the-arrow-keys-walk-open-and-close-the-tree
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: HierarchyTree keyboard > the arrow keys walk, open and close the tree
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: tests/hierarchy-tree.spec.ts
+        symbol: HierarchyTree keyboard > the arrow keys walk, open and close the tree
+  metadata:
+    created_at: 2026-12-22T01:41:47.517Z
+    updated_at: 2026-12-22T01:41:47.517Z
+    version: 1
+testing.testcasesketch.hierarchy-tree-keyboard-the-navigator-is-a-tree-of-treeitems-with-levels-and-expanded-state:
+  id: 7b668411-a31a-475a-8746-b56d4ae3c410
+  path: testing.testcasesketch.hierarchy-tree-keyboard-the-navigator-is-a-tree-of-treeitems-with-levels-and-expanded-state
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: HierarchyTree keyboard > the navigator is a tree of treeitems with levels and expanded state
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: tests/hierarchy-tree.spec.ts
+        symbol: HierarchyTree keyboard > the navigator is a tree of treeitems with levels and expanded state
+  metadata:
+    created_at: 2026-12-22T01:41:47.517Z
+    updated_at: 2026-12-22T01:41:47.517Z
+    version: 1
+testing.testcasesketch.hierarchy-tree-keys-enter-and-space-select-the-focused-row-and-an-arrow-key-is-kept-from-scrolling-29ee86c6:
+  id: 63c62ea6-623d-4f51-9902-4a4fca20191e
+  path: testing.testcasesketch.hierarchy-tree-keys-enter-and-space-select-the-focused-row-and-an-arrow-key-is-kept-from-scrolling-29ee86c6
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: HierarchyTree keys > Enter and Space select the focused row, and an arrow key is kept from scrolling the page
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: src/components/__tests__/hierarchyTree.test.tsx
+        symbol: HierarchyTree keys > Enter and Space select the focused row, and an arrow key is kept from scrolling the page
+  metadata:
+    created_at: 2026-12-22T01:41:47.516Z
+    updated_at: 2026-12-22T01:41:47.516Z
+    version: 1
+testing.testcasesketch.hierarchy-tree-keys-leaves-keys-alone-when-a-modifier-is-held:
+  id: 3c7dc849-ea9f-4bf9-9ca0-22f6a15b8f52
+  path: testing.testcasesketch.hierarchy-tree-keys-leaves-keys-alone-when-a-modifier-is-held
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: HierarchyTree keys > leaves keys alone when a modifier is held
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: src/components/__tests__/hierarchyTree.test.tsx
+        symbol: HierarchyTree keys > leaves keys alone when a modifier is held
+  metadata:
+    created_at: 2026-12-22T01:41:47.516Z
+    updated_at: 2026-12-22T01:41:47.516Z
+    version: 1
+testing.testcasesketch.hierarchy-tree-keys-left-closes-an-open-row-and-goes-to-the-parent-from-a-closed-row-or-a-leaf:
+  id: dfbe59f7-b048-4b5c-8616-32d89b95d5c1
+  path: testing.testcasesketch.hierarchy-tree-keys-left-closes-an-open-row-and-goes-to-the-parent-from-a-closed-row-or-a-leaf
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: HierarchyTree keys > Left closes an open row, and goes to the parent from a closed row or a leaf
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: src/components/__tests__/hierarchyTree.test.tsx
+        symbol: HierarchyTree keys > Left closes an open row, and goes to the parent from a closed row or a leaf
+  metadata:
+    created_at: 2026-12-22T01:41:47.516Z
+    updated_at: 2026-12-22T01:41:47.516Z
+    version: 1
+testing.testcasesketch.hierarchy-tree-keys-moves-focus-with-down-up-home-and-end:
+  id: 0dad8ae3-c06e-41ac-ba95-47753bcc8f16
+  path: testing.testcasesketch.hierarchy-tree-keys-moves-focus-with-down-up-home-and-end
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: HierarchyTree keys > moves focus with Down, Up, Home and End
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: src/components/__tests__/hierarchyTree.test.tsx
+        symbol: HierarchyTree keys > moves focus with Down, Up, Home and End
+  metadata:
+    created_at: 2026-12-22T01:41:47.516Z
+    updated_at: 2026-12-22T01:41:47.516Z
+    version: 1
+testing.testcasesketch.hierarchy-tree-keys-right-opens-a-closed-row-asking-the-caller-and-steps-into-an-open-row:
+  id: 95670ee4-1409-4d52-87a6-5a43428d147b
+  path: testing.testcasesketch.hierarchy-tree-keys-right-opens-a-closed-row-asking-the-caller-and-steps-into-an-open-row
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: HierarchyTree keys > Right opens a closed row (asking the caller), and steps into an open row
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: src/components/__tests__/hierarchyTree.test.tsx
+        symbol: HierarchyTree keys > Right opens a closed row (asking the caller), and steps into an open row
+  metadata:
+    created_at: 2026-12-22T01:41:47.516Z
+    updated_at: 2026-12-22T01:41:47.516Z
+    version: 1
+testing.testcasesketch.hierarchy-tree-roving-tabindex-gives-the-first-row-the-one-tab-stop-then-the-row-that-has-focus:
+  id: 829e4e77-f702-4d8d-9ca1-c9a554c0ce56
+  path: testing.testcasesketch.hierarchy-tree-roving-tabindex-gives-the-first-row-the-one-tab-stop-then-the-row-that-has-focus
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: HierarchyTree roving tabindex > gives the first row the one tab stop, then the row that has focus
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: src/components/__tests__/hierarchyTree.test.tsx
+        symbol: HierarchyTree roving tabindex > gives the first row the one tab stop, then the row that has focus
+  metadata:
+    created_at: 2026-12-22T01:41:47.516Z
+    updated_at: 2026-12-22T01:41:47.516Z
+    version: 1
+testing.testcasesketch.hierarchy-tree-roving-tabindex-moves-the-tab-stop-off-a-row-that-leaves-the-tree:
+  id: f93a62d9-fdfc-409e-823a-5adc8c483e33
+  path: testing.testcasesketch.hierarchy-tree-roving-tabindex-moves-the-tab-stop-off-a-row-that-leaves-the-tree
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: HierarchyTree roving tabindex > moves the tab stop off a row that leaves the tree
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: src/components/__tests__/hierarchyTree.test.tsx
+        symbol: HierarchyTree roving tabindex > moves the tab stop off a row that leaves the tree
+  metadata:
+    created_at: 2026-12-22T01:41:47.516Z
+    updated_at: 2026-12-22T01:41:47.516Z
+    version: 1
+testing.testcasesketch.hierarchy-tree-roving-tabindex-starts-on-the-selected-row-when-there-is-one:
+  id: 57e243cd-de44-4aba-817e-379d4910763c
+  path: testing.testcasesketch.hierarchy-tree-roving-tabindex-starts-on-the-selected-row-when-there-is-one
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: HierarchyTree roving tabindex > starts on the selected row when there is one
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: src/components/__tests__/hierarchyTree.test.tsx
+        symbol: HierarchyTree roving tabindex > starts on the selected row when there is one
+  metadata:
+    created_at: 2026-12-22T01:41:47.517Z
+    updated_at: 2026-12-22T01:41:47.517Z
+    version: 1
+testing.testcasesketch.hierarchy-tree-states-dark-canvas-expanded-and-collapsed-rows-dark-snapshot:
+  id: dfdd472d-b210-4b7d-8c0d-b4104becd893
+  path: testing.testcasesketch.hierarchy-tree-states-dark-canvas-expanded-and-collapsed-rows-dark-snapshot
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: HierarchyTree states > dark canvas > expanded and collapsed rows dark snapshot
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: tests/hierarchy-tree.spec.ts
+        symbol: HierarchyTree states > dark canvas > expanded and collapsed rows dark snapshot
+  metadata:
+    created_at: 2026-12-22T01:41:47.517Z
+    updated_at: 2026-12-22T01:41:47.517Z
+    version: 1
+testing.testcasesketch.hierarchy-tree-states-dark-canvas-individual-rows-and-an-unknown-kind-dark-snapshot:
+  id: 87df14bd-c90a-4521-8cd7-9623a40cf6ea
+  path: testing.testcasesketch.hierarchy-tree-states-dark-canvas-individual-rows-and-an-unknown-kind-dark-snapshot
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: HierarchyTree states > dark canvas > individual rows and an unknown kind dark snapshot
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: tests/hierarchy-tree.spec.ts
+        symbol: HierarchyTree states > dark canvas > individual rows and an unknown kind dark snapshot
+  metadata:
+    created_at: 2026-12-22T01:41:47.517Z
+    updated_at: 2026-12-22T01:41:47.517Z
+    version: 1
+testing.testcasesketch.hierarchy-tree-states-dark-canvas-more-row-dark-snapshot:
+  id: 311f2af0-4102-474e-bfd1-46f24659cea2
+  path: testing.testcasesketch.hierarchy-tree-states-dark-canvas-more-row-dark-snapshot
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: HierarchyTree states > dark canvas > more row dark snapshot
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: tests/hierarchy-tree.spec.ts
+        symbol: HierarchyTree states > dark canvas > more row dark snapshot
+  metadata:
+    created_at: 2026-12-22T01:41:47.517Z
+    updated_at: 2026-12-22T01:41:47.517Z
+    version: 1
+testing.testcasesketch.hierarchy-tree-states-dark-canvas-tone-dark-snapshot:
+  id: 9eb836f9-ccb2-4f75-b79a-4a9b244ed424
+  path: testing.testcasesketch.hierarchy-tree-states-dark-canvas-tone-dark-snapshot
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: HierarchyTree states > dark canvas > tone dark snapshot
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: tests/hierarchy-tree.spec.ts
+        symbol: HierarchyTree states > dark canvas > tone dark snapshot
+  metadata:
+    created_at: 2026-12-22T01:41:47.517Z
+    updated_at: 2026-12-22T01:41:47.517Z
+    version: 1
+testing.testcasesketch.hierarchy-tree-states-expanded-and-collapsed-rows-snapshot:
+  id: 9a3e6bbd-b154-4f17-937b-34cd3a9eba16
+  path: testing.testcasesketch.hierarchy-tree-states-expanded-and-collapsed-rows-snapshot
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: HierarchyTree states > expanded and collapsed rows snapshot
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: tests/hierarchy-tree.spec.ts
+        symbol: HierarchyTree states > expanded and collapsed rows snapshot
+  metadata:
+    created_at: 2026-12-22T01:41:47.517Z
+    updated_at: 2026-12-22T01:41:47.517Z
+    version: 1
+testing.testcasesketch.hierarchy-tree-states-individual-rows-and-an-unknown-kind-snapshot:
+  id: 78050c1c-b5f3-4272-8a73-97ea5e06ce5d
+  path: testing.testcasesketch.hierarchy-tree-states-individual-rows-and-an-unknown-kind-snapshot
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: HierarchyTree states > individual rows and an unknown kind snapshot
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: tests/hierarchy-tree.spec.ts
+        symbol: HierarchyTree states > individual rows and an unknown kind snapshot
+  metadata:
+    created_at: 2026-12-22T01:41:47.517Z
+    updated_at: 2026-12-22T01:41:47.517Z
+    version: 1
+testing.testcasesketch.hierarchy-tree-states-more-row-snapshot:
+  id: 164f0cb3-ef37-4e10-a728-789f8fe79575
+  path: testing.testcasesketch.hierarchy-tree-states-more-row-snapshot
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: HierarchyTree states > more row snapshot
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: tests/hierarchy-tree.spec.ts
+        symbol: HierarchyTree states > more row snapshot
+  metadata:
+    created_at: 2026-12-22T01:41:47.517Z
+    updated_at: 2026-12-22T01:41:47.517Z
+    version: 1
+testing.testcasesketch.hierarchy-tree-states-tone-snapshot:
+  id: 63386cad-40c4-49ca-9fe7-103dac9444b5
+  path: testing.testcasesketch.hierarchy-tree-states-tone-snapshot
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: HierarchyTree states > tone snapshot
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: tests/hierarchy-tree.spec.ts
+        symbol: HierarchyTree states > tone snapshot
+  metadata:
+    created_at: 2026-12-22T01:41:47.517Z
+    updated_at: 2026-12-22T01:41:47.517Z
+    version: 1
 testing.testcasesketch.hive-axis-groups-defaults-to-one-axis-per-layer-in-layer-order:
   id: ccb1a5f0-00ff-4718-b81a-776a7cd0e89d
   path: testing.testcasesketch.hive-axis-groups-defaults-to-one-axis-per-layer-in-layer-order

@@ -874,6 +874,23 @@ application.applicationfunction.graph-canvas-context-lookup:
     created_at: 2026-11-25T10:42:22.991Z
     updated_at: 2026-11-25T10:42:22.991Z
     version: 1
+application.applicationfunction.hierarchy-tree-key-actions:
+  id: ba1444e0-0030-4180-af59-fe4983f8a5c5
+  path: application.applicationfunction.hierarchy-tree-key-actions
+  spec_node_id: application.applicationfunction
+  type: applicationfunction
+  layer_id: application
+  name: Hierarchy Tree Key Actions
+  description: "hierarchyKeyAction(): maps a key, the visible rows' levels and expanded state and the focused row to a focus move (Up, Down, Home, End, Right into the first child, Left to the parent), an expand (Right on a closed row) or a collapse (Left on an open row), or to nothing. HierarchyTree reads the rows from the DOM and applies the action."
+  source_reference:
+    provenance: manual
+    locations:
+      - file: src/utils/hierarchyTreeNav.ts
+        symbol: hierarchyKeyAction
+  metadata:
+    created_at: 2026-12-22T01:30:05.022Z
+    updated_at: 2026-12-22T01:30:05.022Z
+    version: 1
 application.applicationfunction.hive-plot-layout:
   id: 1304f51a-b3cf-46d4-88b2-99cb2c6fb803
   path: application.applicationfunction.hive-plot-layout

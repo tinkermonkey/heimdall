@@ -13,6 +13,27 @@ motivation.requirement.a-mirror-can-restyle-the-library-from-one-file:
     created_at: 2026-11-24T21:49:32.044Z
     updated_at: 2026-11-24T21:49:32.044Z
     version: 1
+motivation.requirement.a-tree-exposes-levels-and-expanded-state-and-works-from-the-keyboard:
+  id: a6aed8c7-4e2f-4c1f-b363-e3b032bc5158
+  path: motivation.requirement.a-tree-exposes-levels-and-expanded-state-and-works-from-the-keyboard
+  spec_node_id: motivation.requirement
+  type: requirement
+  layer_id: motivation
+  name: A Tree Exposes Levels and Expanded State and Works from the Keyboard
+  description: A hierarchy shown as a tree has role tree, its rows are treeitems with aria-level, aria-expanded and aria-selected, and it can be operated from the keyboard with the arrow-key pattern (Up, Down, Right, Left, Home, End, Enter, Space) and one tab stop.
+  attributes:
+    requirementType: quality
+    priority: high
+    obligation: must
+  source_reference:
+    provenance: manual
+    locations:
+      - file: src/components/HierarchyTree.tsx
+        symbol: HierarchyTree
+  metadata:
+    created_at: 2026-12-22T01:30:05.022Z
+    updated_at: 2026-12-22T01:30:05.022Z
+    version: 1
 motivation.requirement.branch-map-groups-stay-within-a-lane-budget:
   id: fb6bf071-96f3-4bc0-aaab-d5f0f35dae7a
   path: motivation.requirement.branch-map-groups-stay-within-a-lane-budget
