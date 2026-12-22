@@ -140,7 +140,7 @@ export const Pagination = React.forwardRef<HTMLElement, PaginationProps>(
                 onPageChange(current - 1)
               }}
             >
-              <Icon name="chevronLeft" size={16} />
+              <Icon name="chevronLeft" size={14} />
             </Button>
             <Button
               ref={nextRef as React.Ref<HTMLButtonElement | HTMLAnchorElement>}
@@ -155,7 +155,7 @@ export const Pagination = React.forwardRef<HTMLElement, PaginationProps>(
                 onPageChange(current + 1)
               }}
             >
-              <Icon name="chevronRight" size={16} />
+              <Icon name="chevronRight" size={14} />
             </Button>
           </div>
         </div>
