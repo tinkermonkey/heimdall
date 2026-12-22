@@ -1,0 +1,15 @@
+id: changeset-1797901921048-egkun8k6t
+name: release-changelog-guard
+description: |-
+  Review fix for #712 (PR #728): the Release workflow's test job fails while changelog.d/ holds fragments (`node scripts/gather-changelog.mjs --expect-none`), so a forgotten `npm run changelog` cannot publish a stub release.
+
+  **In scope:** `technology.technologyprocess.release-to-npm` description; `technology.artifact.changelog-gather-script` description (`--expect-none`).
+
+  **Done when:** both descriptions say so.
+created: 2026-12-22T01:12:01.070Z
+modified: 2026-12-22T01:12:23.035Z
+status: committed
+baseSnapshot: v2:sha256:1c3c7128695164d06e038288d9d3ad72a1b4bb2bd26f5eaa82dc19a87d32875a
+origin:
+  kind: plan
+purpose: plan

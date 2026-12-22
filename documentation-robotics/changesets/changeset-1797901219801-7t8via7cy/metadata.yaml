@@ -1,0 +1,15 @@
+id: changeset-1797901219801-7t8via7cy
+name: changelog-fragments
+description: |-
+  Per-PR changelog fragments (#712): each PR adds `changelog.d/<issue>-<slug>.md`; `npm run changelog` (scripts/gather-changelog.mjs) gathers them into the new CHANGELOG.md section at release and deletes them, so parallel PRs stop conflicting on CHANGELOG.md.
+
+  **In scope:** a technology artifact for the gather script; the release process (technology.technologyprocess.release-to-npm) described as using it.
+
+  **Done when:** the script, its unit test, changelog.d/README.md, RELEASE.md and CLAUDE.md land, and the model names the script.
+created: 2026-12-22T01:00:19.827Z
+modified: 2026-12-22T01:08:54.794Z
+status: committed
+baseSnapshot: v2:sha256:2e9c52e70e0397df966de4ea874abf3ddf460fca4d0655e8a75361d64b41f5ba
+origin:
+  kind: plan
+purpose: plan
