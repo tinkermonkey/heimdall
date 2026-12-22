@@ -1,4 +1,4 @@
-// `open` on the six overlays (#684): it takes the place of `isOpen`, which stays as a deprecated alias.
+// `open` on the six overlays (#684): the only open-state prop, since `isOpen` was removed in 0.27.0 (#711).
 // Server rendered, so no window is needed: a closed overlay renders nothing, an open one renders its dialog or alert.
 import { afterEach, describe, expect, it, vi } from 'vitest'
 import { createElement as h, type ComponentType } from 'react'
@@ -31,27 +31,17 @@ describe.each(overlays)('%s open state (#684)', (_name, Component, base) => {
     expect(render(Component, { ...base, open: true })).not.toBe('')
   })
 
-  it('is hidden by `open={false}` and by leaving both props out', () => {
+  it('is hidden by `open={false}` and by leaving it out', () => {
     expect(render(Component, { ...base, open: false })).toBe('')
     expect(render(Component, { ...base })).toBe('')
   })
 
-  it('still works with the deprecated `isOpen`', () => {
-    expect(render(Component, { ...base, isOpen: true })).not.toBe('')
-    expect(render(Component, { ...base, isOpen: false })).toBe('')
-  })
-
-  it('lets `open` win when both are given', () => {
-    expect(render(Component, { ...base, open: false, isOpen: true })).toBe('')
-    expect(render(Component, { ...base, open: true, isOpen: false })).not.toBe('')
-  })
-
-  it('warns about nothing and leaves neither prop on the DOM', () => {
+  it('warns about nothing and leaves `open` off the DOM', () => {
     const error = vi.spyOn(console, 'error').mockImplementation(() => {})
     const warn = vi.spyOn(console, 'warn').mockImplementation(() => {})
-    const html = render(Component, { ...base, isOpen: true })
+    const html = render(Component, { ...base, open: true })
     expect(error).not.toHaveBeenCalled()
     expect(warn).not.toHaveBeenCalled()
-    expect(html).not.toMatch(/isOpen|isopen/i)
+    expect(html).not.toMatch(/\sopen=/i)
   })
 })

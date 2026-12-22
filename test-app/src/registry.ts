@@ -404,7 +404,7 @@ export function getItemLabel(id: string): string {
 
 export function getSectionTitle(id: string): string {
   for (const section of NAV_SECTIONS) {
-    if (section.items.some(i => i.id === id)) return section.title
+    if (section.items.some(i => i.id === id)) return section.title ?? ''
   }
   return ''
 }

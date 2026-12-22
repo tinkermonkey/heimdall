@@ -38,8 +38,6 @@ export const defaultCommandFilter: CommandFilter = (cmd, query) => {
 export interface CommandPaletteProps extends React.HTMLAttributes<HTMLDivElement> {
   /** Whether the palette is shown. */
   open?: boolean
-  /** @deprecated Use `open`. Kept as an alias until the next major; `open` wins when both are given. */
-  isOpen?: boolean
   onClose: () => void
   commands?: Command[]
   placeholder?: string
@@ -60,7 +58,6 @@ export const CommandPalette = React.forwardRef<HTMLDivElement, CommandPalettePro
   (
     {
       open,
-      isOpen: isOpenAlias,
       onClose,
       commands = [],
       placeholder = 'Search commands…',
@@ -74,7 +71,7 @@ export const CommandPalette = React.forwardRef<HTMLDivElement, CommandPalettePro
     },
     ref
   ) => {
-    const isOpen = open ?? isOpenAlias ?? false
+    const isOpen = open ?? false
     const isControlled = query !== undefined
     const [internalQuery, setInternalQuery] = useState(defaultQuery)
     const search = isControlled ? query : internalQuery

@@ -49,7 +49,7 @@ describe.each([3_000, 10_000])('a %i-node chain', (n) => {
     const nodes: LayoutNode[] = ids.map((id) => ({ id, x: 0, y: 0, width: 40, height: 24 }))
     const dims = new Map(nodes.map((nd) => [nd.id, { width: nd.width, height: nd.height }]))
     const forest = buildStructuralForest(ids, edges)
-    const out = radialTreeLayout(nodes, edges, dims, forest)
+    const out = radialTreeLayout(nodes, dims, forest)
     expect(out.positions.size).toBe(n)
     for (const id of ids) expect(finite(out.positions.get(id))).toBe(true)
     expect(out.ringGeometry).toHaveLength(n - 1)
@@ -154,7 +154,7 @@ describe('output on existing small inputs is unchanged', () => {
     const nodes: LayoutNode[] = treeIds.map((id, i) => ({ id, x: 0, y: 0, width: 60 + (i % 3) * 10, height: 28 }))
     const dims = new Map(nodes.map((nd) => [nd.id, { width: nd.width, height: nd.height }]))
     const forest = buildStructuralForest(treeIds, treeEdges)
-    const out = radialTreeLayout(nodes, treeEdges, dims, forest)
+    const out = radialTreeLayout(nodes, dims, forest)
     expect({
       positions: pts(out.positions),
       trunks: [...out.trunkBoundaries].map(([id, b]) => `${id}:${r3(b.x)},${r3(b.y)},${r3(b.r)}`).join(' '),

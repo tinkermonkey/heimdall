@@ -1,5 +1,5 @@
 import { hierarchy, tree as d3tree, packSiblings, type HierarchyNode } from 'd3-hierarchy'
-import { type HierarchyEdge, type StructuralForest } from './graphHierarchy'
+import { type StructuralForest } from './graphHierarchy'
 import { separationPass, type LayoutNode } from './graphLayout'
 import { cleanLayoutGraph } from './layoutInput'
 
@@ -57,8 +57,6 @@ const COUSIN_SEPARATION = 1.5
  * 5. Recompute trunk boundaries in case the separation pass moved anything outward
  *
  * @param rawNodes - Only currently visible (non-collapsed) nodes for placement
- * @param edges - Unused; the structural forest carries the hierarchy. Still accepted so existing calls
- *   compile. @deprecated Removed at the next major release.
  * @param dims - Measured dimensions per node. Nodes missing from it (e.g. hidden inside a collapsed
  *   subtree, so never measured) are sized as the largest measured node.
  * @param fullForest - Structural forest from ALL nodes (used for sizing pass)
@@ -66,7 +64,6 @@ const COUSIN_SEPARATION = 1.5
  */
 export function radialTreeLayout(
   rawNodes: readonly LayoutNode[],
-  _edges: readonly HierarchyEdge[],
   dims: ReadonlyMap<string, { width: number; height: number }>,
   fullForest: StructuralForest,
   options: RadialTreeLayoutOptions = {},

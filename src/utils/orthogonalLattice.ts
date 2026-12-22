@@ -194,7 +194,7 @@ export function routeAll(
   interface Commit { states: number[]; startSlot: Slot; endSlot: Slot; fallback: boolean }
   const commits: Array<Commit | null> = edgeEnds.map(() => null)
 
-  // The node whose port a bus group shares: a declared hub's, else the source (a tree bus's parent).
+  // The node whose port a bus group shares: a declared hub's, else the source.
   const hubEnd = (ei: number): number => {
     const g = groups[ei]
     return g === undefined ? -1 : (o.hubOf?.get(g) ?? edgeEnds[ei]![0])
@@ -214,7 +214,7 @@ export function routeAll(
     const goal = states[states.length - 1]
     const lastV = Math.floor(goal / 4)
     if (goal % 4 === 0 || goal % 4 === 2) throughH[lastV] += sign; else throughV[lastV] += sign
-    // A bus shares its hub-side slot (the parent's, for a tree bus); the other end's slot is the edge's own.
+    // A bus shares its hub-side slot; the other end's slot is the edge's own.
     const hub = hubEnd(ei)
     const [s, t] = edgeEnds[ei]!
     if (hub !== s || groups[ei] === undefined) c.startSlot.used = sign > 0

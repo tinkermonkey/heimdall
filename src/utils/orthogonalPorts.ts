@@ -35,7 +35,7 @@
  * 2. **Bus.** Only for capacity (step 3; Austin, 2026-12-14, replacing #443's trigger of more than 4 ends
  *    of one direction and class): a side that cannot hold its ends once ends have turned round its corners
  *    buses them, one port per side, direction (in or out) and slot class (#554: tree, fan, relational,
- *    route). Groups given in (`busTreeEdges`' tree buses) keep theirs. A bus shares the hub's port only:
+ *    route). Groups given in by the caller keep theirs. A bus shares the hub's port only:
  *    each member keeps its own side at its other end. The same holds for a side whose ends the router
  *    could not reach from their own ports (`busEnds`): the layout plans again with that side bused (#590,
  *    "bus rather than cross a node"), so no router takes an end off its planned side to draw an edge.
@@ -103,9 +103,9 @@ export interface PortPlanInput {
   edgeEnds: ReadonlyArray<readonly [number, number] | null>
   /** Per edge: 0 tree, 1 fan (a page's structural edge to a view), 2 relational, 3 route (#554). */
   slotClass: ReadonlyArray<number>
-  /** Bus groups given in (busTreeEdges' tree buses), per edge. */
+  /** Bus groups given in by the caller, per edge (`orthogonalLayout` declares none: the plan declares the hub buses). */
   groups?: ReadonlyArray<number | undefined>
-  /** Hub node per given group; a group without one is a tree bus, its hub the source (the parent). */
+  /** Hub node per given group; a group without one has its hub at the source. */
   hubOf?: ReadonlyMap<number, number>
   /** Declare buses at all (the layout's `hubBuses`). Default true. */
   buses?: boolean

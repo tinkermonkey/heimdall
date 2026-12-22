@@ -9,19 +9,6 @@ export interface LayoutNode {
   width: number
   height: number
   pinned?: boolean
-  /**
-   * Optional point the center-gravity term pulls this node toward, instead
-   * of the shared origin. Unset ⇒ {x:0,y:0}.
-   * @deprecated Nothing in the library sets it (clusteredForceLayout() did before it switched to
-   * laying out each cluster separately). Removed at the next major release.
-   */
-  gravityTarget?: { x: number; y: number }
-  /**
-   * Multiplier on centerStrength for this node's gravity term. Unset ⇒ 1
-   * (uniform gravity for every node).
-   * @deprecated Nothing in the library sets it. Removed at the next major release.
-   */
-  gravityStrength?: number
 }
 
 export interface LayoutEdge {
@@ -262,12 +249,9 @@ function runForceLayout(
     for (const node of nodes) {
       if (node.pinned) continue
       const p = pos.get(node.id)!
-      const gx = node.gravityTarget?.x ?? 0
-      const gy = node.gravityTarget?.y ?? 0
-      const gStrength = node.gravityStrength ?? 1
       const step = cappedStep(
-        (vx.get(node.id)! - (p.x - gx) * centerStrength * gStrength) * damping,
-        (vy.get(node.id)! - (p.y - gy) * centerStrength * gStrength) * damping,
+        (vx.get(node.id)! - p.x * centerStrength) * damping,
+        (vy.get(node.id)! - p.y * centerStrength) * damping,
         maxStep
       )
       vx.set(node.id, step.x)
@@ -1072,8 +1056,6 @@ export function clusteredForceLayout(
       return {
         ...n,
         pinned: false,
-        gravityTarget: undefined,
-        gravityStrength: undefined,
         x: c && groupCircle && c !== groupCircle ? c.x - groupCircle.x : 0,
         y: c && groupCircle && c !== groupCircle ? c.y - groupCircle.y : 0,
       }

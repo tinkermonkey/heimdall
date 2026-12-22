@@ -540,7 +540,7 @@ ux.librarycomponent.command-palette:
   type: librarycomponent
   layer_id: ux
   name: CommandPalette
-  description: Keyboard-driven command launcher with optional groups. Shown by `open`; `isOpen` is a deprecated alias and `open` wins when both are given (#684). Renders in a portal on document.body above the other overlays (#706). The query can be controlled (`query` / `onQueryChange` / `defaultQuery`, which an uncontrolled palette takes each time it opens), the built-in substring filter (`defaultCommandFilter`, matching string labels, descriptions and `searchText`) can be replaced or switched off (`filter`), labels and descriptions can be nodes, a new query puts the selection on the first match and the selection stays on a row when the list shrinks, and attributes and test ids reach the dialog, input and items. An open palette is on the overlay Escape stack, so Escape closes it alone over a Modal (#744). An Enter pressed during an IME composition commits the candidate and does not run the highlighted command (#757); an ArrowUp or ArrowDown pressed during a composition does not move the highlight and is not claimed, so the IME keeps its candidate navigation (#765).
+  description: "Keyboard-driven command launcher with optional groups. Shown by `open`; there is no `isOpen` alias (removed in 0.27.0, #711). Renders in a portal on document.body above the other overlays (#706). The query can be controlled (`query` / `onQueryChange` / `defaultQuery`, which an uncontrolled palette takes each time it opens), the built-in substring filter (`defaultCommandFilter`, matching string labels, descriptions and `searchText`) can be replaced or switched off (`filter`), labels and descriptions can be nodes, a new query puts the selection on the first match and the selection stays on a row when the list shrinks, and attributes and test ids reach the dialog, input and items. An open palette is on the overlay Escape stack, so Escape closes it alone over a Modal (#744). An Enter pressed during an IME composition commits the candidate and does not run the highlighted command (#757); an ArrowUp or ArrowDown pressed during a composition does not move the highlight and is not claimed, so the IME keeps its candidate navigation (#765)."
   attributes:
     type: navigation
     category: heimdall-overlays
@@ -554,8 +554,8 @@ ux.librarycomponent.command-palette:
         symbol: defaultCommandFilter
   metadata:
     created_at: 2026-11-23T16:44:48.924Z
-    updated_at: 2026-12-22T15:08:47.829Z
-    version: 8
+    updated_at: 2026-12-22T21:20:13.622Z
+    version: 9
 ux.librarycomponent.config-tile:
   id: f4e9154e-393a-4a4b-bf08-e2f0b9e5eb65
   path: ux.librarycomponent.config-tile
@@ -584,7 +584,7 @@ ux.librarycomponent.confirm-dialog:
   type: librarycomponent
   layer_id: ux
   name: ConfirmDialog
-  description: 'Two-button confirmation built on `Modal`, so it renders in the same body portal (#706). Remaining props spread onto the dialog div through Modal (#473). Shown by `open`; `isOpen` is a deprecated alias and `open` wins when both are given (#684). `loading` (#668): both buttons are off, Confirm shows Button''s spinner, the dialog is `aria-busy` and not `dismissible`, so Escape, a backdrop click and the close button do nothing until the app clears it; focus moves to Confirm if it was in the typed input. `confirmDisabled` holds Confirm off. `confirmText` adds a labelled mono TextInput ("Type <text> to confirm") that keeps Confirm off until the input equals it exactly; Enter in the input confirms once it matches, the input clears when the dialog closes, and the dialog opens with focus in the input through Modal''s `initialFocus` (#718; a caller''s own `initialFocus` wins). The app keeps owning the async work; with none of the three set the dialog is unchanged and opens with focus where it always did.'
+  description: 'Two-button confirmation built on `Modal`, so it renders in the same body portal (#706). Remaining props spread onto the dialog div through Modal (#473). Shown by `open`; there is no `isOpen` alias (removed in 0.27.0, #711). `loading` (#668): both buttons are off, Confirm shows Button''s spinner, the dialog is `aria-busy` and not `dismissible`, so Escape, a backdrop click and the close button do nothing until the app clears it; focus moves to Confirm if it was in the typed input. `confirmDisabled` holds Confirm off. `confirmText` adds a labelled mono TextInput ("Type <text> to confirm") that keeps Confirm off until the input equals it exactly; Enter in the input confirms once it matches, the input clears when the dialog closes, and the dialog opens with focus in the input through Modal''s `initialFocus` (#718; a caller''s own `initialFocus` wins). The app keeps owning the async work; with none of the three set the dialog is unchanged and opens with focus where it always did.'
   attributes:
     type: feedback
     category: heimdall-overlays
@@ -596,8 +596,8 @@ ux.librarycomponent.confirm-dialog:
         symbol: ConfirmDialog
   metadata:
     created_at: 2026-11-23T16:44:48.924Z
-    updated_at: 2026-12-21T21:03:36.762Z
-    version: 5
+    updated_at: 2026-12-22T21:20:13.622Z
+    version: 6
 ux.librarycomponent.detail-drawer:
   id: ae6fd621-3875-413f-905f-d18f8e823413
   path: ux.librarycomponent.detail-drawer
@@ -689,7 +689,7 @@ ux.librarycomponent.drawer:
   type: librarycomponent
   layer_id: ux
   name: Drawer
-  description: Modal slide-in side panel with backdrop, optional title, and configurable edge and width. `title` is a node, `headerAction` sits before the close button, `footer` is pinned below the scrolling body and `hideClose` drops the close button; `aria-labelledby` names the title node (#667). Shown by `open`; `isOpen` is a deprecated alias and `open` wins when both are given (#684). Renders in a portal on document.body (also while `keepMounted` and closed), stacked in open order with Modal (#706). The panel pads its top and bottom by `env(safe-area-inset-top)` and `env(safe-area-inset-bottom)` and its outer side (left for `position="left"`, right for `"right"`) by that side's inset, so the header, last row and edge content clear a notch, the home indicator and a landscape side notch (#742); the insets are 0 unless the page sets `viewport-fit=cover`, and the panel's background still reaches the screen edge.
+  description: 'Modal slide-in side panel with backdrop, optional title, and configurable edge and width. `title` is a node, `headerAction` sits before the close button, `footer` is pinned below the scrolling body and `hideClose` drops the close button; `aria-labelledby` names the title node (#667). Shown by `open`; there is no `isOpen` alias (removed in 0.27.0, #711). Renders in a portal on document.body (also while `keepMounted` and closed), stacked in open order with Modal (#706). The panel pads its top and bottom by `env(safe-area-inset-top)` and `env(safe-area-inset-bottom)` and its outer side (left for `position="left"`, right for `"right"`) by that side''s inset, so the header, last row and edge content clear a notch, the home indicator and a landscape side notch (#742); the insets are 0 unless the page sets `viewport-fit=cover`, and the panel''s background still reaches the screen edge.'
   attributes:
     type: layout
     category: heimdall-overlays
@@ -701,8 +701,8 @@ ux.librarycomponent.drawer:
         symbol: Drawer
   metadata:
     created_at: 2026-11-23T16:44:48.924Z
-    updated_at: 2026-12-22T02:44:56.283Z
-    version: 5
+    updated_at: 2026-12-22T21:20:13.622Z
+    version: 6
 ux.librarycomponent.empty-state:
   id: 67d7d3fb-c67f-4825-b752-4dc90c471de5
   path: ux.librarycomponent.empty-state
@@ -1519,7 +1519,7 @@ ux.librarycomponent.modal:
   type: librarycomponent
   layer_id: ux
   name: Modal
-  description: "General-purpose dialog with header, body, footer, and optional hint strip. Shown by `open`; `isOpen` is a deprecated alias and `open` wins when both are given (#684). Renders in a portal on document.body (useOverlayPortal), so one opened from a sticky shell slot is above the chrome; it stacks in open order above an earlier Drawer, and its focus trap starts once it is in place (#706). `dismissible` (default true): false makes Escape and a backdrop click do nothing (a non-dismissible modal still holds its place in the Escape order, so it never lets one through to an overlay under it) and leaves the close button in place, dimmed and disabled (#668). `initialFocus` is a CSS selector, resolved inside the dialog, for the element that takes focus on open; left out, or when nothing matches or the match is disabled, the first focusable element does as before (#718)."
+  description: "General-purpose dialog with header, body, footer, and optional hint strip. Shown by `open`; there is no `isOpen` alias (removed in 0.27.0, #711). Renders in a portal on document.body (useOverlayPortal), so one opened from a sticky shell slot is above the chrome; it stacks in open order above an earlier Drawer, and its focus trap starts once it is in place (#706). `dismissible` (default true): false makes Escape and a backdrop click do nothing (a non-dismissible modal still holds its place in the Escape order, so it never lets one through to an overlay under it) and leaves the close button in place, dimmed and disabled (#668). `initialFocus` is a CSS selector, resolved inside the dialog, for the element that takes focus on open; left out, or when nothing matches or the match is disabled, the first focusable element does as before (#718)."
   attributes:
     type: layout
     category: heimdall-overlays
@@ -1531,8 +1531,8 @@ ux.librarycomponent.modal:
         symbol: Modal
   metadata:
     created_at: 2026-11-23T16:44:48.924Z
-    updated_at: 2026-12-21T21:03:36.762Z
-    version: 5
+    updated_at: 2026-12-22T21:20:13.621Z
+    version: 6
 ux.librarycomponent.nav-item:
   id: dc8ad8b8-0fb9-4ea7-b23b-4f18ff92157e
   path: ux.librarycomponent.nav-item
@@ -2422,7 +2422,7 @@ ux.librarycomponent.toast:
   type: librarycomponent
   layer_id: ux
   name: Toast
-  description: Single dismissible notification with optional auto-dismiss. Does not position itself; ToastProvider stacks several (#671). Shown by `open`; `isOpen` is a deprecated alias and `open` wins when both are given (#684). `action={{ label, onClick }}` draws one text button under the message; onClick does not dismiss, the caller closes it. The auto-dismiss timer pauses while the pointer is over the toast or focus is inside it (`pauseOnInteraction`, on by default) and resumes with the time that was left. Its slide-in stops under `prefers-reduced-motion`.
+  description: "Single dismissible notification with optional auto-dismiss. Does not position itself; ToastProvider stacks several (#671). Shown by `open`; there is no `isOpen` alias (removed in 0.27.0, #711). `action={{ label, onClick }}` draws one text button under the message; onClick does not dismiss, the caller closes it. The auto-dismiss timer pauses while the pointer is over the toast or focus is inside it (`pauseOnInteraction`, on by default) and resumes with the time that was left. Its slide-in stops under `prefers-reduced-motion`."
   attributes:
     type: feedback
     category: heimdall-overlays
@@ -2434,8 +2434,8 @@ ux.librarycomponent.toast:
         symbol: Toast
   metadata:
     created_at: 2026-11-23T16:44:48.924Z
-    updated_at: 2026-12-22T01:40:12.200Z
-    version: 4
+    updated_at: 2026-12-22T21:20:13.622Z
+    version: 5
 ux.librarycomponent.toast-provider:
   id: faf998e9-0db1-4842-92a6-9375e663d433
   path: ux.librarycomponent.toast-provider
@@ -2653,7 +2653,7 @@ ux.librarycomponent.workspace-switcher-dialog:
   type: librarycomponent
   layer_id: ux
   name: WorkspaceSwitcherDialog
-  description: "Modal for switching workspaces: optional action tiles plus a recent-workspace list. Shown by `open`; `isOpen` is a deprecated alias and `open` wins when both are given (#684)."
+  description: "Modal for switching workspaces: optional action tiles plus a recent-workspace list. Shown by `open`; there is no `isOpen` alias (removed in 0.27.0, #711)."
   attributes:
     type: layout
     category: heimdall-overlays
@@ -2665,5 +2665,5 @@ ux.librarycomponent.workspace-switcher-dialog:
         symbol: WorkspaceSwitcherDialog
   metadata:
     created_at: 2026-11-23T16:44:48.924Z
-    updated_at: 2026-12-21T18:14:50.235Z
-    version: 2
+    updated_at: 2026-12-22T21:20:13.622Z
+    version: 3

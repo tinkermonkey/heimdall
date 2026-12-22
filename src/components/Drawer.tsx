@@ -9,8 +9,6 @@ import { useOverlayPortal } from '../hooks/useOverlayPortal'
 export interface DrawerProps extends Omit<React.HTMLAttributes<HTMLDivElement>, 'title'> {
   /** Whether the drawer is shown. */
   open?: boolean
-  /** @deprecated Use `open`. Kept as an alias until the next major; `open` wins when both are given. */
-  isOpen?: boolean
   onClose: () => void
   /** The drawer's heading and its accessible name. A string, or a node of inline content (a name, an
    *  editable title, a status chip): it renders inside the `<h2>` that `aria-labelledby` points at. */
@@ -28,8 +26,8 @@ export interface DrawerProps extends Omit<React.HTMLAttributes<HTMLDivElement>, 
 }
 
 export const Drawer = React.forwardRef<HTMLDivElement, DrawerProps>(
-  ({ open, isOpen: isOpenAlias, onClose, title, headerAction, footer, hideClose = false, position = 'right', width = '320px', children, className = '', keepMounted = false, ...props }, ref) => {
-    const isOpen = open ?? isOpenAlias ?? false
+  ({ open, onClose, title, headerAction, footer, hideClose = false, position = 'right', width = '320px', children, className = '', keepMounted = false, ...props }, ref) => {
+    const isOpen = open ?? false
     const titleId = React.useId()
     const drawerRef = useRef<HTMLDivElement>(null)
 

@@ -14265,12 +14265,6 @@
   layer: testing
   targetLayer: application
   category: structural
-- source: testing.testcasesketch.orthogonal-layout-channel-router-graphs-the-lattice-router-cannot-route-lets-bus-members-share-only-1acbb144
-  target: application.applicationfunction.orthogonal-layout-algorithm
-  predicate: tests
-  layer: testing
-  targetLayer: application
-  category: structural
 - source: testing.testcasesketch.orthogonal-layout-channel-router-graphs-the-lattice-router-cannot-route-never-puts-two-pinned-nodes-5d79576a
   target: application.applicationfunction.orthogonal-layout-algorithm
   predicate: tests
@@ -14745,7 +14739,7 @@
   layer: testing
   targetLayer: application
   category: structural
-- source: testing.testcasesketch.orthogonal-layout-port-slots-across-edge-classes-554-shares-no-slot-across-classes-on-random-page-93879e36
+- source: testing.testcasesketch.orthogonal-layout-port-slots-across-edge-classes-554-shares-no-slot-across-classes-on-random-page-67f8f95f
   target: application.applicationfunction.orthogonal-layout-algorithm
   predicate: tests
   layer: testing
@@ -14866,12 +14860,6 @@
   targetLayer: application
   category: structural
 - source: testing.testcasesketch.orthogonal-layout-routes-no-edge-within-the-clearance-of-a-node-it-does-not-end-on-on-a-seeded-f886532c
-  target: application.applicationfunction.orthogonal-layout-algorithm
-  predicate: tests
-  layer: testing
-  targetLayer: application
-  category: structural
-- source: testing.testcasesketch.orthogonal-layout-shares-one-trunk-per-parent-with-bus-tree-edges-and-reports-the-groups
   target: application.applicationfunction.orthogonal-layout-algorithm
   predicate: tests
   layer: testing
@@ -16731,37 +16719,37 @@
   layer: testing
   targetLayer: application
   category: structural
-- source: testing.testcasesketch.s-open-state-684-is-hidden-by-open-false-and-by-leaving-both-props-out
+- source: testing.testcasesketch.s-open-state-684-is-hidden-by-open-false-and-by-leaving-it-out
   target: ux.librarycomponent.command-palette
   predicate: tests
   layer: testing
   targetLayer: ux
   category: structural
-- source: testing.testcasesketch.s-open-state-684-is-hidden-by-open-false-and-by-leaving-both-props-out
+- source: testing.testcasesketch.s-open-state-684-is-hidden-by-open-false-and-by-leaving-it-out
   target: ux.librarycomponent.confirm-dialog
   predicate: tests
   layer: testing
   targetLayer: ux
   category: structural
-- source: testing.testcasesketch.s-open-state-684-is-hidden-by-open-false-and-by-leaving-both-props-out
+- source: testing.testcasesketch.s-open-state-684-is-hidden-by-open-false-and-by-leaving-it-out
   target: ux.librarycomponent.drawer
   predicate: tests
   layer: testing
   targetLayer: ux
   category: structural
-- source: testing.testcasesketch.s-open-state-684-is-hidden-by-open-false-and-by-leaving-both-props-out
+- source: testing.testcasesketch.s-open-state-684-is-hidden-by-open-false-and-by-leaving-it-out
   target: ux.librarycomponent.modal
   predicate: tests
   layer: testing
   targetLayer: ux
   category: structural
-- source: testing.testcasesketch.s-open-state-684-is-hidden-by-open-false-and-by-leaving-both-props-out
+- source: testing.testcasesketch.s-open-state-684-is-hidden-by-open-false-and-by-leaving-it-out
   target: ux.librarycomponent.toast
   predicate: tests
   layer: testing
   targetLayer: ux
   category: structural
-- source: testing.testcasesketch.s-open-state-684-is-hidden-by-open-false-and-by-leaving-both-props-out
+- source: testing.testcasesketch.s-open-state-684-is-hidden-by-open-false-and-by-leaving-it-out
   target: ux.librarycomponent.workspace-switcher-dialog
   predicate: tests
   layer: testing
@@ -16803,109 +16791,37 @@
   layer: testing
   targetLayer: ux
   category: structural
-- source: testing.testcasesketch.s-open-state-684-lets-open-win-when-both-are-given
+- source: testing.testcasesketch.s-open-state-684-warns-about-nothing-and-leaves-open-off-the-dom
   target: ux.librarycomponent.command-palette
   predicate: tests
   layer: testing
   targetLayer: ux
   category: structural
-- source: testing.testcasesketch.s-open-state-684-lets-open-win-when-both-are-given
+- source: testing.testcasesketch.s-open-state-684-warns-about-nothing-and-leaves-open-off-the-dom
   target: ux.librarycomponent.confirm-dialog
   predicate: tests
   layer: testing
   targetLayer: ux
   category: structural
-- source: testing.testcasesketch.s-open-state-684-lets-open-win-when-both-are-given
+- source: testing.testcasesketch.s-open-state-684-warns-about-nothing-and-leaves-open-off-the-dom
   target: ux.librarycomponent.drawer
   predicate: tests
   layer: testing
   targetLayer: ux
   category: structural
-- source: testing.testcasesketch.s-open-state-684-lets-open-win-when-both-are-given
+- source: testing.testcasesketch.s-open-state-684-warns-about-nothing-and-leaves-open-off-the-dom
   target: ux.librarycomponent.modal
   predicate: tests
   layer: testing
   targetLayer: ux
   category: structural
-- source: testing.testcasesketch.s-open-state-684-lets-open-win-when-both-are-given
+- source: testing.testcasesketch.s-open-state-684-warns-about-nothing-and-leaves-open-off-the-dom
   target: ux.librarycomponent.toast
   predicate: tests
   layer: testing
   targetLayer: ux
   category: structural
-- source: testing.testcasesketch.s-open-state-684-lets-open-win-when-both-are-given
-  target: ux.librarycomponent.workspace-switcher-dialog
-  predicate: tests
-  layer: testing
-  targetLayer: ux
-  category: structural
-- source: testing.testcasesketch.s-open-state-684-still-works-with-the-deprecated-is-open
-  target: ux.librarycomponent.command-palette
-  predicate: tests
-  layer: testing
-  targetLayer: ux
-  category: structural
-- source: testing.testcasesketch.s-open-state-684-still-works-with-the-deprecated-is-open
-  target: ux.librarycomponent.confirm-dialog
-  predicate: tests
-  layer: testing
-  targetLayer: ux
-  category: structural
-- source: testing.testcasesketch.s-open-state-684-still-works-with-the-deprecated-is-open
-  target: ux.librarycomponent.drawer
-  predicate: tests
-  layer: testing
-  targetLayer: ux
-  category: structural
-- source: testing.testcasesketch.s-open-state-684-still-works-with-the-deprecated-is-open
-  target: ux.librarycomponent.modal
-  predicate: tests
-  layer: testing
-  targetLayer: ux
-  category: structural
-- source: testing.testcasesketch.s-open-state-684-still-works-with-the-deprecated-is-open
-  target: ux.librarycomponent.toast
-  predicate: tests
-  layer: testing
-  targetLayer: ux
-  category: structural
-- source: testing.testcasesketch.s-open-state-684-still-works-with-the-deprecated-is-open
-  target: ux.librarycomponent.workspace-switcher-dialog
-  predicate: tests
-  layer: testing
-  targetLayer: ux
-  category: structural
-- source: testing.testcasesketch.s-open-state-684-warns-about-nothing-and-leaves-neither-prop-on-the-dom
-  target: ux.librarycomponent.command-palette
-  predicate: tests
-  layer: testing
-  targetLayer: ux
-  category: structural
-- source: testing.testcasesketch.s-open-state-684-warns-about-nothing-and-leaves-neither-prop-on-the-dom
-  target: ux.librarycomponent.confirm-dialog
-  predicate: tests
-  layer: testing
-  targetLayer: ux
-  category: structural
-- source: testing.testcasesketch.s-open-state-684-warns-about-nothing-and-leaves-neither-prop-on-the-dom
-  target: ux.librarycomponent.drawer
-  predicate: tests
-  layer: testing
-  targetLayer: ux
-  category: structural
-- source: testing.testcasesketch.s-open-state-684-warns-about-nothing-and-leaves-neither-prop-on-the-dom
-  target: ux.librarycomponent.modal
-  predicate: tests
-  layer: testing
-  targetLayer: ux
-  category: structural
-- source: testing.testcasesketch.s-open-state-684-warns-about-nothing-and-leaves-neither-prop-on-the-dom
-  target: ux.librarycomponent.toast
-  predicate: tests
-  layer: testing
-  targetLayer: ux
-  category: structural
-- source: testing.testcasesketch.s-open-state-684-warns-about-nothing-and-leaves-neither-prop-on-the-dom
+- source: testing.testcasesketch.s-open-state-684-warns-about-nothing-and-leaves-open-off-the-dom
   target: ux.librarycomponent.workspace-switcher-dialog
   predicate: tests
   layer: testing
@@ -31095,11 +31011,6 @@
   layer: testing
   category: structural
 - source: testing.testcoveragetarget.orthogonal-layout-algorithm-and-routers
-  target: testing.testcasesketch.orthogonal-layout-channel-router-graphs-the-lattice-router-cannot-route-lets-bus-members-share-only-1acbb144
-  predicate: composes
-  layer: testing
-  category: structural
-- source: testing.testcoveragetarget.orthogonal-layout-algorithm-and-routers
   target: testing.testcasesketch.orthogonal-layout-channel-router-graphs-the-lattice-router-cannot-route-never-puts-two-pinned-nodes-5d79576a
   predicate: composes
   layer: testing
@@ -31316,11 +31227,6 @@
   category: structural
 - source: testing.testcoveragetarget.orthogonal-layout-algorithm-and-routers
   target: testing.testcasesketch.orthogonal-layout-routes-navigation-routes-last-and-keeps-them-clear-of-nodes-and-other-routes
-  predicate: composes
-  layer: testing
-  category: structural
-- source: testing.testcoveragetarget.orthogonal-layout-algorithm-and-routers
-  target: testing.testcasesketch.orthogonal-layout-shares-one-trunk-per-parent-with-bus-tree-edges-and-reports-the-groups
   predicate: composes
   layer: testing
   category: structural

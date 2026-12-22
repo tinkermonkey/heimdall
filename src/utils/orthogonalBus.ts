@@ -3,7 +3,7 @@ import type { Point } from './graph'
 /**
  * Bus drawing helpers (heimdall #398, #443, #546). A bus is a group of edges that share one port and
  * one trunk: a hub bus (the edges meeting a full node side in one direction and class, declared by
- * the port plan, orthogonalPorts.ts) or a tree bus (`busTreeEdges`). Vision item 5 allows overlap
+ * the port plan, orthogonalPorts.ts). Vision item 5 allows overlap
  * inside one declared group only, and the layout reports the membership in `groups`, so a check can
  * exempt the overlap and nothing else. These helpers find each member's own branch for its label,
  * draw a bus as side-by-side leads, and space the band of heads at its port.
@@ -22,7 +22,7 @@ import type { Point } from './graph'
  * the member has no run of its own.
  *
  * `ends` (each edge's source and target ids, index-aligned with `routes`) names the shared end
- * outright: the node every member of a group has (a hub bus's hub, a tree bus's parent). Without
+ * outright: the node every member of a group has (a hub bus's hub). Without
  * it the shared end is guessed as the end most siblings also end at, which fails for a member
  * that meets its hub alone on a side of its own, as the channel router's buses can (#563).
  */
@@ -156,7 +156,7 @@ export interface BusLeadBox { x: number; y: number; hw: number; hh: number }
  * clearance: the lattice routes every line at least that far from such a node, and a lead moved
  * toward one must not undo it, #589), run within 4 px along an edge outside the group, cross an edge
  * more often than its routed line did, or end off its boxes' sides is left as its trunk (after one
- * try packed BUS_LEAD_MIN_GAP apart). Tree buses (no hub) are left as routed.
+ * try packed BUS_LEAD_MIN_GAP apart). Groups with no hub are left as routed.
  */
 export function busLeads(
   routes: readonly Point[][],
