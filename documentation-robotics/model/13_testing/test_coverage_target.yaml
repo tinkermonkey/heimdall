@@ -2176,6 +2176,44 @@ testing.testcoveragetarget.phone-width:
     created_at: 2026-12-16T23:24:58.798Z
     updated_at: 2026-12-16T23:24:58.798Z
     version: 1
+testing.testcoveragetarget.playwright-browser-install-script-tests:
+  id: 21d65aa9-f3c5-48eb-b386-b6a70477353a
+  path: testing.testcoveragetarget.playwright-browser-install-script-tests
+  spec_node_id: testing.testcoveragetarget
+  type: testcoveragetarget
+  layer_id: testing
+  name: Playwright Browser Install Script Tests
+  description: "Vitest file scripts/install-playwright-browsers.test.mjs, against a fake @playwright/test and npx: --check-only installs nothing and passes when every browser launches; fails naming each browser that cannot launch; without the flag it runs playwright install --with-deps first and falls back to the browsers alone when that fails."
+  attributes:
+    targetType: application-component
+    priority: high
+  source_reference:
+    provenance: manual
+    locations:
+      - file: scripts/install-playwright-browsers.test.mjs
+  metadata:
+    created_at: 2026-12-22T16:39:25.016Z
+    updated_at: 2026-12-22T16:39:25.016Z
+    version: 1
+testing.testcoveragetarget.playwright-image-check-script-tests:
+  id: af32d4fb-de4d-4522-8475-5d6f31019a35
+  path: testing.testcoveragetarget.playwright-image-check-script-tests
+  spec_node_id: testing.testcoveragetarget
+  type: testcoveragetarget
+  layer_id: testing
+  name: Playwright Image Check Script Tests
+  description: "Vitest file scripts/check-playwright-image.test.mjs: image reference parsing (pinned, floating, comments dropped) and the problems reported for a range or mismatched pin, a tag differing from the installed version, a floating tag, a browser workflow with no image, and no workflow using the image; main()'s exit code and message."
+  attributes:
+    targetType: application-component
+    priority: high
+  source_reference:
+    provenance: manual
+    locations:
+      - file: scripts/check-playwright-image.test.mjs
+  metadata:
+    created_at: 2026-12-22T16:39:25.016Z
+    updated_at: 2026-12-22T16:39:25.016Z
+    version: 1
 testing.testcoveragetarget.primitive-components:
   id: b38d2332-072a-4b7b-9d1c-d5c39f0f6d98
   path: testing.testcoveragetarget.primitive-components

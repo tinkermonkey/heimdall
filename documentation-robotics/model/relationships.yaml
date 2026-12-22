@@ -4784,6 +4784,11 @@
   layer: technology
   category: structural
 - source: technology.technologyfunction.automated-test-execution
+  target: technology.artifact.playwright-image-version-check-script
+  predicate: accesses
+  layer: technology
+  category: structural
+- source: technology.technologyfunction.automated-test-execution
   target: technology.artifact.playwright-test-runner
   predicate: accesses
   layer: technology
@@ -4900,6 +4905,11 @@
   layer: technology
   category: structural
 - source: technology.technologyprocess.ci-checks-workflow
+  target: technology.artifact.playwright-image-version-check-script
+  predicate: accesses
+  layer: technology
+  category: structural
+- source: technology.technologyprocess.ci-checks-workflow
   target: technology.artifact.tailwind-css
   predicate: accesses
   layer: technology
@@ -4960,6 +4970,11 @@
   layer: technology
   category: structural
 - source: technology.technologyprocess.release-to-npm
+  target: technology.artifact.playwright-image-version-check-script
+  predicate: accesses
+  layer: technology
+  category: structural
+- source: technology.technologyprocess.release-to-npm
   target: technology.technologyprocess.npm-run-build-vite-build
   predicate: composes
   layer: technology
@@ -4971,6 +4986,11 @@
   category: structural
 - source: technology.technologyprocess.update-visual-snapshots-workflow
   target: technology.artifact.playwright-browser-install-script
+  predicate: accesses
+  layer: technology
+  category: structural
+- source: technology.technologyprocess.update-visual-snapshots-workflow
+  target: technology.artifact.playwright-image-version-check-script
   predicate: accesses
   layer: technology
   category: structural
@@ -19844,6 +19864,16 @@
   category: structural
 - source: testing.testcoveragemodel.heimdall-ui-test-coverage
   target: testing.testcoveragetarget.phone-width
+  predicate: composes
+  layer: testing
+  category: structural
+- source: testing.testcoveragemodel.heimdall-ui-test-coverage
+  target: testing.testcoveragetarget.playwright-browser-install-script-tests
+  predicate: composes
+  layer: testing
+  category: structural
+- source: testing.testcoveragemodel.heimdall-ui-test-coverage
+  target: testing.testcoveragetarget.playwright-image-check-script-tests
   predicate: composes
   layer: testing
   category: structural

@@ -1,0 +1,15 @@
+id: changeset-1797953272232-fs4mxt74d
+name: 769-playwright-official-image
+description: |-
+  Repo tooling only (#769): every CI job that launches Playwright browsers runs in the official `mcr.microsoft.com/playwright:v<version>-noble` image, with the exact `@playwright/test` version pinned and checked against the image tag. No browser or system library is installed at test time. ci.yml also gives each commit on main its own concurrency group.
+
+  **In scope:** `technology.technologyprocess.ci-checks-workflow`, `release-to-npm`, `update-visual-snapshots-workflow` (descriptions); `technology.artifact.playwright-browser-install-script` (`--check-only` in CI), `playwright-test-runner` (exact pin); new `technology.artifact.playwright-image-version-check-script` (accessed by the three processes and automated-test-execution); `testing.environmentfactor.ci-chromium-rendering-environment` (the image); two new `testing.testcoveragetarget` for the new Vitest files.
+
+  **Done when:** the descriptions say the jobs run in the pinned image and check its tag and the launch, and the new script and its tests are in the model.
+created: 2026-12-22T15:27:52.280Z
+modified: 2026-12-22T16:49:22.659Z
+status: committed
+baseSnapshot: v2:sha256:db30a2fa5fcaaabf0a8b923d738ee6e71258cf8828a021497e81a9c6a8a5efcc
+origin:
+  kind: plan
+purpose: plan
