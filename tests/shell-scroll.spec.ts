@@ -627,6 +627,62 @@ test.describe('ShellLayout safe area', () => {
     }
   })
 
+  // With nothing at the top edge the sticky offset and the root's scroll-padding-top are the top inset too
+  // (#755): an app's own sticky element at `top: var(--shell-sticky-top)` sticks under the notch, and an
+  // anchor or `scrollIntoView` lands clear of it. Every other shell keeps its sum of bars.
+  test('a page shell with nothing at the top edge sticks an app\'s element, and lands anchors and scrollIntoView, clear of the notch', async ({ page }) => {
+    const INSET = 47
+    // A phone in portrait with no sidebar (so no mobile header either), a desktop window with a sidebar, and a fill page.
+    for (const [query, size] of [
+      ['variant=long&topbar=none', SIZES[1]],
+      ['variant=long&sidebar=expanded&topbar=none', SIZES[0]],
+      ['variant=fill&topbar=none', SIZES[0]],
+    ] as const) {
+      await open(page, query, size)
+      await setInsets(page, { top: INSET, bottom: 34, left: 0, right: 0 })
+      expect(await lengthOf(page, '.shell-layout', '--shell-sticky-top'), query).toBe(INSET)
+      expect((await rootPadding(page)).top, query).toBe(`${INSET}px`)
+      if (query.startsWith('variant=fill')) continue
+
+      // The sticky table header (`top: var(--shell-sticky-top)`) sticks at the inset, not under the notch.
+      await page.evaluate(() => window.scrollTo(0, 900))
+      expect((await rect(page, '.table__header')).top, query).toBe(INSET)
+
+      // `scrollIntoView` and a hash jump put the target at the inset. The page header is the first thing in the canvas.
+      for (const jump of [
+        () => document.querySelector('[data-testid="page-header"]')!.scrollIntoView({ block: 'start' }),
+        () => {
+          document.querySelector('[data-testid="page-header"]')!.id = 'page-top'
+          window.location.hash = '#page-top'
+        },
+      ]) {
+        await page.evaluate(() => window.scrollTo(0, document.documentElement.scrollHeight))
+        await page.evaluate(jump)
+        await expect.poll(async () => (await rect(page, '[data-testid="page-header"]')).top, { message: query }).toBe(INSET)
+      }
+    }
+
+    // A bar at the top edge, and an embedded shell: unchanged. The inset is on the bar, once, or not at all.
+    await open(page, 'variant=long&titlebar=1&topbar=none', SIZES[0])
+    await setInsets(page, { top: INSET, bottom: 34, left: 0, right: 0 })
+    expect(await lengthOf(page, '.shell-layout', '--shell-sticky-top')).toBe(48 + INSET)
+    expect((await rootPadding(page)).top).toBe(`${48 + INSET}px`)
+    await open(page, 'variant=long', SIZES[0])
+    await setInsets(page, { top: INSET, bottom: 34, left: 0, right: 0 })
+    expect(await lengthOf(page, '.shell-layout', '--shell-sticky-top')).toBe(48 + INSET)
+    expect((await rootPadding(page)).top).toBe(`${48 + INSET}px`)
+    await open(page, 'variant=embedded', SIZES[0])
+    await setInsets(page, { top: INSET, bottom: 34, left: 0, right: 0 })
+    expect(await lengthOf(page, '[data-testid="inner-shell"]', '--shell-sticky-top')).toBe(48 + 48)
+    expect((await rootPadding(page)).top).toBe('auto') // no page shell, so the root is left alone
+
+    // Without insets (no `viewport-fit=cover`) the value is still 0.
+    await setInsets(page, { top: 0, bottom: 0, left: 0, right: 0 })
+    await open(page, 'variant=long&topbar=none', SIZES[1])
+    expect(await lengthOf(page, '.shell-layout', '--shell-sticky-top')).toBe(0)
+    expect((await rootPadding(page)).top).toBe('0px')
+  })
+
   // `isMobile` is false on the server and before hydration, but the CSS hides the sidebar column at
   // 768px, so the content's left inset is decided in CSS there too (#750). `?ssr=1` is the server HTML,
   // never hydrated.
