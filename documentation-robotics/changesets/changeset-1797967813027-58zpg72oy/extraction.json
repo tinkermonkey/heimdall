@@ -1,0 +1,267 @@
+{
+  "version": 1,
+  "changesetId": "changeset-1797967813027-58zpg72oy",
+  "changesetName": "extract-0bcda83..22a0d16",
+  "gitHead": "22a0d168f70570db1f3547cf4ec111be4c68da88",
+  "since": "0bcda831b48dd499ba4ccd1fef08b52da4cfe8d7",
+  "base": "0bcda831b48dd499ba4ccd1fef08b52da4cfe8d7",
+  "layers": null,
+  "writtenAt": "2026-12-22T19:33:07.935Z",
+  "staged": [
+    {
+      "id": "testing.testcasesketch.find-problems-fails-a-commented-out-image-which-is-no-image",
+      "file": "scripts/check-playwright-image.test.mjs",
+      "symbol": "findProblems > fails a commented-out image, which is no image",
+      "name": "findProblems > fails a commented-out image, which is no image",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.find-problems-fails-a-floating-tag-even-when-the-others-are-pinned",
+      "file": "scripts/check-playwright-image.test.mjs",
+      "symbol": "findProblems > fails a floating tag even when the others are pinned",
+      "name": "findProblems > fails a floating tag even when the others are pinned",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.find-problems-fails-a-package-json-that-does-not-list-playwright-test",
+      "file": "scripts/check-playwright-image.test.mjs",
+      "symbol": "findProblems > fails a package.json that does not list @playwright/test",
+      "name": "findProblems > fails a package.json that does not list @playwright/test",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.find-problems-fails-a-pin-that-is-not-what-is-installed",
+      "file": "scripts/check-playwright-image.test.mjs",
+      "symbol": "findProblems > fails a pin that is not what is installed",
+      "name": "findProblems > fails a pin that is not what is installed",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.find-problems-fails-a-range-in-package-json-naming-the-installed-version",
+      "file": "scripts/check-playwright-image.test.mjs",
+      "symbol": "findProblems > fails a range in package.json, naming the installed version",
+      "name": "findProblems > fails a range in package.json, naming the installed version",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.find-problems-fails-a-workflow-that-runs-the-suite-or-the-launch-check-with-no-image-though-another-c4c0b175",
+      "file": "scripts/check-playwright-image.test.mjs",
+      "symbol": "findProblems > fails a workflow that runs the suite or the launch check with no image, though another has one",
+      "name": "findProblems > fails a workflow that runs the suite or the launch check with no image, though another has one",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.find-problems-fails-when-no-workflow-uses-the-image",
+      "file": "scripts/check-playwright-image.test.mjs",
+      "symbol": "findProblems > fails when no workflow uses the image",
+      "name": "findProblems > fails when no workflow uses the image",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.find-problems-leaves-a-workflow-that-runs-no-browsers-alone",
+      "file": "scripts/check-playwright-image.test.mjs",
+      "symbol": "findProblems > leaves a workflow that runs no browsers alone",
+      "name": "findProblems > leaves a workflow that runs no browsers alone",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.find-problems-names-both-versions-and-the-file-when-a-tag-differs",
+      "file": "scripts/check-playwright-image.test.mjs",
+      "symbol": "findProblems > names both versions and the file when a tag differs",
+      "name": "findProblems > names both versions and the file when a tag differs",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.find-problems-passes-when-the-pin-the-install-and-every-tag-agree",
+      "file": "scripts/check-playwright-image.test.mjs",
+      "symbol": "findProblems > passes when the pin, the install and every tag agree",
+      "name": "findProblems > passes when the pin, the install and every tag agree",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.find-problems-reports-every-workflow-that-differs",
+      "file": "scripts/check-playwright-image.test.mjs",
+      "symbol": "findProblems > reports every workflow that differs",
+      "name": "findProblems > reports every workflow that differs",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.image-references-finds-a-tag-with-no-distro",
+      "file": "scripts/check-playwright-image.test.mjs",
+      "symbol": "imageReferences > finds a tag with no distro",
+      "name": "imageReferences > finds a tag with no distro",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.image-references-finds-each-image-and-its-version",
+      "file": "scripts/check-playwright-image.test.mjs",
+      "symbol": "imageReferences > finds each image and its version",
+      "name": "imageReferences > finds each image and its version",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.image-references-finds-nothing-in-a-workflow-without-one",
+      "file": "scripts/check-playwright-image.test.mjs",
+      "symbol": "imageReferences > finds nothing in a workflow without one",
+      "name": "imageReferences > finds nothing in a workflow without one",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.image-references-reads-a-floating-tag-or-none-as-no-version",
+      "file": "scripts/check-playwright-image.test.mjs",
+      "symbol": "imageReferences > reads a floating tag, or none, as no version",
+      "name": "imageReferences > reads a floating tag, or none, as no version",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.main-returns-0-and-says-so-when-everything-matches-and-ignores-non-yaml-files",
+      "file": "scripts/check-playwright-image.test.mjs",
+      "symbol": "main > returns 0 and says so when everything matches (and ignores non-yaml files)",
+      "name": "main > returns 0 and says so when everything matches (and ignores non-yaml files)",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.main-returns-1-naming-both-versions-on-a-mismatch",
+      "file": "scripts/check-playwright-image.test.mjs",
+      "symbol": "main > returns 1, naming both versions, on a mismatch",
+      "name": "main > returns 1, naming both versions, on a mismatch",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.main-throws-a-clear-error-when-playwright-test-is-not-installed",
+      "file": "scripts/check-playwright-image.test.mjs",
+      "symbol": "main > throws a clear error when @playwright/test is not installed",
+      "name": "main > throws a clear error when @playwright/test is not installed",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.without-comments-drops-comment-lines-and-trailing-comments-keeps-a-inside-a-word",
+      "file": "scripts/check-playwright-image.test.mjs",
+      "symbol": "withoutComments > drops comment lines and trailing comments, keeps a # inside a word",
+      "name": "withoutComments > drops comment lines and trailing comments, keeps a # inside a word",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.install-playwright-browsers-mjs-check-only-fails-naming-each-browser-that-cannot-launch",
+      "file": "scripts/install-playwright-browsers.test.mjs",
+      "symbol": "install-playwright-browsers.mjs > --check-only fails naming each browser that cannot launch",
+      "name": "install-playwright-browsers.mjs > --check-only fails naming each browser that cannot launch",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.install-playwright-browsers-mjs-check-only-installs-nothing-and-passes-when-every-browser-launches",
+      "file": "scripts/install-playwright-browsers.test.mjs",
+      "symbol": "install-playwright-browsers.mjs > --check-only installs nothing and passes when every browser launches",
+      "name": "install-playwright-browsers.mjs > --check-only installs nothing and passes when every browser launches",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.install-playwright-browsers-mjs-without-the-flag-it-installs-with-the-libraries-first-then-checks",
+      "file": "scripts/install-playwright-browsers.test.mjs",
+      "symbol": "install-playwright-browsers.mjs > without the flag it installs with the libraries first, then checks",
+      "name": "install-playwright-browsers.mjs > without the flag it installs with the libraries first, then checks",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.install-playwright-browsers-mjs-without-the-flag-falls-back-to-the-browsers-alone-when-the-install-2af1c610",
+      "file": "scripts/install-playwright-browsers.test.mjs",
+      "symbol": "install-playwright-browsers.mjs > without the flag, falls back to the browsers alone when the install with libraries fails, then checks",
+      "name": "install-playwright-browsers.mjs > without the flag, falls back to the browsers alone when the install with libraries fails, then checks",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.integration-confirm-dialog-states-canvas-canvas-typed-empty-confirm-is-off-until-the-name-is-typed",
+      "file": "tests/confirm-dialog-states.spec.ts",
+      "symbol": "integration: ConfirmDialog states > ${canvas} canvas > typed empty: Confirm is off until the name is typed",
+      "name": "integration: ConfirmDialog states > ${canvas} canvas > typed empty: Confirm is off until the name is typed",
+      "origin": {
+        "by": "agent"
+      }
+    }
+  ],
+  "updated": [],
+  "candidateDeletes": [],
+  "suggestedLinks": [
+    "testing.testcasesketch.build-section-merges-the-same-heading-across-fragments-in-canonical-order::tests::application.applicationcomponent.changelog-gatherer",
+    "testing.testcasesketch.expect-section-fails-when-the-section-has-no-entries::tests::application.applicationcomponent.changelog-gatherer",
+    "testing.testcasesketch.expect-section-fails-with-the-recovery-when-the-version-has-no-section::tests::application.applicationcomponent.changelog-gatherer",
+    "testing.testcasesketch.expect-section-passes-when-changelog-md-has-the-section-with-entries::tests::application.applicationcomponent.changelog-gatherer",
+    "testing.testcasesketch.insert-section-puts-the-section-between-unreleased-and-the-last-release::tests::application.applicationcomponent.changelog-gatherer",
+    "testing.testcasesketch.insert-section-refuses-a-changelog-with-no-unreleased::tests::application.applicationcomponent.changelog-gatherer",
+    "testing.testcasesketch.insert-section-refuses-text-under-unreleased::tests::application.applicationcomponent.changelog-gatherer",
+    "testing.testcasesketch.main-check-fails-on-an-invalid-fragment::tests::application.applicationcomponent.changelog-gatherer",
+    "testing.testcasesketch.main-check-validates-the-fragments-and-writes-nothing::tests::application.applicationcomponent.changelog-gatherer",
+    "testing.testcasesketch.main-expect-none-fails-naming-the-fragments-left-with-the-recovery-after-a-pushed-tag::tests::application.applicationcomponent.changelog-gatherer",
+    "testing.testcasesketch.main-expect-none-passes-when-no-fragment-is-left::tests::application.applicationcomponent.changelog-gatherer",
+    "testing.testcasesketch.main-expect-section-does-not-write-anything::tests::application.applicationcomponent.changelog-gatherer",
+    "testing.testcasesketch.main-expect-section-fails-when-a-tag-is-bumped-past-the-gathered-version::tests::application.applicationcomponent.changelog-gatherer",
+    "testing.testcasesketch.main-expect-section-needs-a-version::tests::application.applicationcomponent.changelog-gatherer",
+    "testing.testcasesketch.main-expect-section-passes-for-a-gathered-version::tests::application.applicationcomponent.changelog-gatherer",
+    "testing.testcasesketch.main-expect-section-rejects-a-value-that-is-not-a-version::tests::application.applicationcomponent.changelog-gatherer",
+    "testing.testcasesketch.main-expect-section-rejects-options-it-does-not-use::tests::application.applicationcomponent.changelog-gatherer",
+    "testing.testcasesketch.main-options-gathers-for-package-jsons-version-dated-today::tests::application.applicationcomponent.changelog-gatherer",
+    "testing.testcasesketch.main-options-prints-the-section-and-writes-nothing-with-dry-run::tests::application.applicationcomponent.changelog-gatherer",
+    "testing.testcasesketch.main-options-rejects-a-malformed-version-and-a-malformed-date::tests::application.applicationcomponent.changelog-gatherer",
+    "testing.testcasesketch.main-options-rejects-an-unknown-option::tests::application.applicationcomponent.changelog-gatherer",
+    "testing.testcasesketch.main-options-rejects-date-without-a-value::tests::application.applicationcomponent.changelog-gatherer",
+    "testing.testcasesketch.main-options-takes-a-version-and-a-date::tests::application.applicationcomponent.changelog-gatherer",
+    "testing.testcasesketch.parse-fragment-closes-a-fence-only-with-a-bare-run-at-least-as-long-as-the-opener::tests::application.applicationcomponent.changelog-gatherer",
+    "testing.testcasesketch.parse-fragment-does-not-take-a-line-in-a-code-fence-for-a-heading::tests::application.applicationcomponent.changelog-gatherer",
+    "testing.testcasesketch.parse-fragment-does-not-take-inline-code-that-starts-a-line-for-a-fence::tests::application.applicationcomponent.changelog-gatherer",
+    "testing.testcasesketch.parse-fragment-reads-each-heading-with-its-text-as-written::tests::application.applicationcomponent.changelog-gatherer",
+    "testing.testcasesketch.parse-fragment-rejects-s::tests::application.applicationcomponent.changelog-gatherer",
+    "testing.testcasesketch.read-fragments-is-empty-when-there-is-no-directory::tests::application.applicationcomponent.changelog-gatherer",
+    "testing.testcasesketch.read-fragments-orders-by-issue-number-not-by-name-and-skips-the-readme::tests::application.applicationcomponent.changelog-gatherer",
+    "testing.testcasesketch.read-fragments-rejects-a-name-that-is-not-issue-slug-md::tests::application.applicationcomponent.changelog-gatherer",
+    "testing.testcasesketch.section-body-is-null-when-the-version-has-no-heading::tests::application.applicationcomponent.changelog-gatherer",
+    "testing.testcasesketch.section-body-matches-the-whole-version-not-a-longer-one::tests::application.applicationcomponent.changelog-gatherer",
+    "testing.testcasesketch.section-body-returns-the-text-up-to-the-next-section::tests::application.applicationcomponent.changelog-gatherer"
+  ],
+  "suggestedDeletes": []
+}
