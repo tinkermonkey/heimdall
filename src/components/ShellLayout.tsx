@@ -25,6 +25,10 @@ const STATUSBAR_HEIGHT = 27
 // the bars (#743).
 const SAFE_AREA_TOP = 'env(safe-area-inset-top, 0px)'
 const SAFE_AREA_BOTTOM = 'env(safe-area-inset-bottom, 0px)'
+// A landscape phone's side notch and rounded corners. The bars' backgrounds still reach the screen's
+// edge; their content, the sidebar column and the canvas move in (#746).
+const SAFE_AREA_LEFT = 'env(safe-area-inset-left, 0px)'
+const SAFE_AREA_RIGHT = 'env(safe-area-inset-right, 0px)'
 
 // What `--shell-height` is in ShellLayout.css when the app does not set it: the shell fills the window.
 const FULL_WINDOW_HEIGHTS = new Set(['100dvh', '100vh'])
@@ -169,6 +173,17 @@ export const ShellLayout = React.forwardRef<HTMLDivElement, ShellLayoutProps>(
     const statusbarSize = barHeight(statusbarHeight, statusbarInset)
     const stickyInset = titlebarAtEdge || topbarAtEdge ? ' + ' + SAFE_AREA_TOP : ''
     const stickyTop = `calc(${titlebarHeight}px + ${topbarHeight}px${stickyInset})`
+    // The side insets. The titlebar and statusbar span the screen, so they take both; the sidebar column
+    // is at the left edge when it is drawn (on a phone the sidebar is the drawer, which pads itself), so
+    // the topbar, mobile header and canvas take the left inset only when it is not. The right inset is
+    // always theirs. The sidebar column, the first thing under a titlebar-less shell's top edge or above
+    // a statusbar-less shell's bottom edge, takes the top and bottom insets no bar does (#746).
+    const hasSidebarColumn = renderSidebar && !isMobile
+    const insetLeft = isPageShell ? SAFE_AREA_LEFT : '0px'
+    const insetRight = isPageShell ? SAFE_AREA_RIGHT : '0px'
+    const contentInsetLeft = hasSidebarColumn ? '0px' : insetLeft
+    const mainInsetTop = isPageShell && titlebarHeight === 0 ? SAFE_AREA_TOP : '0px'
+    const mainInsetBottom = isPageShell && statusbarHeight === 0 ? SAFE_AREA_BOTTOM : '0px'
     const chromeVars = {
       '--shell-titlebar-h': barHeight(titlebarHeight, titlebarInset),
       '--shell-topbar-h': barHeight(topbarHeight, topbarInset),
@@ -178,6 +193,11 @@ export const ShellLayout = React.forwardRef<HTMLDivElement, ShellLayoutProps>(
       '--shell-titlebar-inset': titlebarInset,
       '--shell-topbar-inset': topbarInset,
       '--shell-statusbar-inset': statusbarInset,
+      '--shell-inset-left': insetLeft,
+      '--shell-inset-right': insetRight,
+      '--shell-content-inset-left': contentInsetLeft,
+      '--shell-main-inset-top': mainInsetTop,
+      '--shell-main-inset-bottom': mainInsetBottom,
     } as React.CSSProperties
 
     // The root's scroll-padding (above) makes the browser see the sticky chrome, stuck at the window's
@@ -335,7 +355,7 @@ export const ShellLayout = React.forwardRef<HTMLDivElement, ShellLayoutProps>(
           />
         )}
         {isPageShell && (
-          <style data-shell-root="" nonce={nonce} dangerouslySetInnerHTML={{ __html: rootRules(stickyTop, statusbarSize) }} />
+          <style data-shell-root="" nonce={nonce} dangerouslySetInnerHTML={{ __html: rootRules(stickyTop, statusbarHeight > 0 ? statusbarSize : mainInsetBottom) }} />
         )}
 
         {isMobile && renderSidebar && (

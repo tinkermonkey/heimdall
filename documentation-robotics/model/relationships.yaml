@@ -16429,6 +16429,12 @@
   layer: testing
   targetLayer: ux
   category: structural
+- source: testing.testcasesketch.shell-layout-chrome-variables-sets-the-side-insets-and-the-sidebar-columns-insets-for-a-shell-that-513e7ce0
+  target: ux.librarycomponent.shell-layout
+  predicate: tests
+  layer: testing
+  targetLayer: ux
+  category: structural
 - source: testing.testcasesketch.shell-layout-document-flow-a-fill-page-is-exactly-the-window-edge-to-edge-and-its-regions-scroll-on-498f5927
   target: ux.librarycomponent.shell-page
   predicate: tests
@@ -16483,6 +16489,18 @@
   layer: testing
   targetLayer: ux
   category: structural
+- source: testing.testcasesketch.shell-layout-safe-area-a-landscape-phones-side-insets-pad-the-bars-content-and-move-the-sidebar-e0971983
+  target: ux.librarycomponent.shell-layout
+  predicate: tests
+  layer: testing
+  targetLayer: ux
+  category: structural
+- source: testing.testcasesketch.shell-layout-safe-area-an-apps-single-class-padding-on-a-bar-still-wins-over-the-side-insets
+  target: ux.librarycomponent.shell-layout
+  predicate: tests
+  layer: testing
+  targetLayer: ux
+  category: structural
 - source: testing.testcasesketch.shell-layout-safe-area-an-embedded-shell-is-not-at-the-screens-edges-and-takes-no-inset
   target: ux.librarycomponent.shell-layout
   predicate: tests
@@ -16496,6 +16514,18 @@
   targetLayer: ux
   category: structural
 - source: testing.testcasesketch.shell-layout-safe-area-on-a-phone-the-mobile-header-takes-the-top-inset-and-the-menu-drawer-clears-88f136dd
+  target: ux.librarycomponent.shell-layout
+  predicate: tests
+  layer: testing
+  targetLayer: ux
+  category: structural
+- source: testing.testcasesketch.shell-layout-safe-area-the-canvas-and-topbar-take-the-left-inset-when-there-is-no-sidebar-column-98cda8cc
+  target: ux.librarycomponent.shell-layout
+  predicate: tests
+  layer: testing
+  targetLayer: ux
+  category: structural
+- source: testing.testcasesketch.shell-layout-safe-area-the-sidebar-column-takes-the-top-inset-without-a-titlebar-and-the-bottom-621c7cef
   target: ux.librarycomponent.shell-layout
   predicate: tests
   layer: testing
@@ -32611,6 +32641,11 @@
   layer: testing
   category: structural
 - source: testing.testcoveragetarget.shell-scroll-model
+  target: testing.testcasesketch.shell-layout-chrome-variables-sets-the-side-insets-and-the-sidebar-columns-insets-for-a-shell-that-513e7ce0
+  predicate: composes
+  layer: testing
+  category: structural
+- source: testing.testcoveragetarget.shell-scroll-model
   target: testing.testcasesketch.shell-layout-document-flow-a-fill-page-is-exactly-the-window-edge-to-edge-and-its-regions-scroll-on-498f5927
   predicate: composes
   layer: testing
@@ -32656,12 +32691,32 @@
   layer: testing
   category: structural
 - source: testing.testcoveragetarget.shell-scroll-model
+  target: testing.testcasesketch.shell-layout-safe-area-a-landscape-phones-side-insets-pad-the-bars-content-and-move-the-sidebar-e0971983
+  predicate: composes
+  layer: testing
+  category: structural
+- source: testing.testcoveragetarget.shell-scroll-model
+  target: testing.testcasesketch.shell-layout-safe-area-an-apps-single-class-padding-on-a-bar-still-wins-over-the-side-insets
+  predicate: composes
+  layer: testing
+  category: structural
+- source: testing.testcoveragetarget.shell-scroll-model
   target: testing.testcasesketch.shell-layout-safe-area-an-embedded-shell-is-not-at-the-screens-edges-and-takes-no-inset
   predicate: composes
   layer: testing
   category: structural
 - source: testing.testcoveragetarget.shell-scroll-model
   target: testing.testcasesketch.shell-layout-safe-area-on-a-phone-the-mobile-header-takes-the-top-inset-and-the-menu-drawer-clears-88f136dd
+  predicate: composes
+  layer: testing
+  category: structural
+- source: testing.testcoveragetarget.shell-scroll-model
+  target: testing.testcasesketch.shell-layout-safe-area-the-canvas-and-topbar-take-the-left-inset-when-there-is-no-sidebar-column-98cda8cc
+  predicate: composes
+  layer: testing
+  category: structural
+- source: testing.testcoveragetarget.shell-scroll-model
+  target: testing.testcasesketch.shell-layout-safe-area-the-sidebar-column-takes-the-top-inset-without-a-titlebar-and-the-bottom-621c7cef
   predicate: composes
   layer: testing
   category: structural

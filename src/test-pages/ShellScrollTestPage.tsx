@@ -21,7 +21,7 @@ import { Statusbar } from '../components/Statusbar'
 //   embedded     no page-level shell at all: only a ShellLayout in a box (`--shell-height: 300px`) on a plain page
 // `?sidebar=expanded|collapsed` shows a sidebar (default none, as an app with the sidebar hidden);
 // `?titlebar=1` adds a titlebar; `?topbar=none` leaves the topbar out (on a phone the menu button then sits
-// in the mobile header). `?canvaspopover=1` adds a Popover to the canvas (not a sticky slot). `?overlays=1` puts buttons in the titlebar and topbar that open a CommandPalette, a
+// in the mobile header); `?statusbar=none` leaves the statusbar out; `?sides=1` puts content at the right end of the titlebar and statusbar. `?canvaspopover=1` adds a Popover to the canvas (not a sticky slot). `?overlays=1` puts buttons in the titlebar and topbar that open a CommandPalette, a
 // Modal and a Drawer from the chrome slots; the Drawer has a button that opens a Modal over it (the page is
 // long, so the window scrolls and the sticky chrome is what an overlay has to cover). `?focusables=1` puts a
 // button in the titlebar, topbar and statusbar, and in the long page at its start and its end, for focus
@@ -214,6 +214,7 @@ export default function ShellScrollTestPage() {
   const overlays = q.get('overlays') === '1'
   const toggle = q.get('toggle') === '1'
   const focusables = q.get('focusables') === '1'
+  const sides = q.get('sides') === '1'
   if (variant === 'embedded') {
     return (
       <div data-testid="plain-page" style={{ padding: 24, background: 'rgb(var(--canvas-bg))', minHeight: '100vh' }}>
@@ -234,6 +235,7 @@ export default function ShellScrollTestPage() {
                   {focusables && focusButton('titlebar-button', 'Titlebar')}
                 </>
               ),
+              right: sides ? <span style={{ fontSize: 13 }}>v1.0</span> : undefined,
             }
           : undefined
       }
@@ -242,7 +244,7 @@ export default function ShellScrollTestPage() {
           ? undefined
           : { breadcrumbs: [{ label: 'Image board' }, { label: 'Board' }], children: overlays ? <OverlayButtons /> : focusables ? focusButton('topbar-button', 'Topbar') : undefined }
       }
-      statusbar={{ left: focusables ? focusButton('statusbar-button', 'Statusbar') : <span>ready</span> }}
+      statusbar={q.get('statusbar') === 'none' ? undefined : { left: focusables ? focusButton('statusbar-button', 'Statusbar') : <span>ready</span>, right: sides ? <span>v1.0</span> : undefined }}
     >
       {/* A Popover in the canvas (not in a sticky slot): its panel is in the page's stacking context. */}
       {q.get('canvaspopover') === '1' && (
