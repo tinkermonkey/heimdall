@@ -6830,6 +6830,12 @@
   layer: testing
   targetLayer: ux
   category: structural
+- source: testing.testcasesketch.disclosure-controlled-a-parent-that-accepts-the-change-sees-the-element-open-once-never-closed-aa9dbffa
+  target: ux.librarycomponent.disclosure
+  predicate: tests
+  layer: testing
+  targetLayer: ux
+  category: structural
 - source: testing.testcasesketch.disclosure-controlled-a-parent-that-does-not-accept-the-change-keeps-it-closed
   target: ux.librarycomponent.disclosure
   predicate: tests
@@ -15169,6 +15175,18 @@
   layer: testing
   targetLayer: ux
   category: structural
+- source: testing.testcasesketch.show-more-expanded-content-that-fits-has-no-button-from-the-start
+  target: ux.librarycomponent.show-more
+  predicate: tests
+  layer: testing
+  targetLayer: ux
+  category: structural
+- source: testing.testcasesketch.show-more-expanded-show-less-stays-while-the-content-is-still-taller-than-the-clamp-and-no-button-2561b75b
+  target: ux.librarycomponent.show-more
+  predicate: tests
+  layer: testing
+  targetLayer: ux
+  category: structural
 - source: testing.testcasesketch.show-more-follows-a-resize-the-button-goes-when-the-content-comes-to-fit-and-returns-when-cut-again
   target: ux.librarycomponent.show-more
   predicate: tests
@@ -15181,7 +15199,7 @@
   layer: testing
   targetLayer: ux
   category: structural
-- source: testing.testcasesketch.show-more-keeps-show-less-while-expanded-even-though-nothing-is-clipped-then
+- source: testing.testcasesketch.show-more-measures-the-expanded-content-clamped-and-leaves-it-unclamped
   target: ux.librarycomponent.show-more
   predicate: tests
   layer: testing
@@ -20069,6 +20087,11 @@
   layer: testing
   category: structural
 - source: testing.testcoveragetarget.disclosure-and-show-more
+  target: testing.testcasesketch.disclosure-controlled-a-parent-that-accepts-the-change-sees-the-element-open-once-never-closed-aa9dbffa
+  predicate: composes
+  layer: testing
+  category: structural
+- source: testing.testcoveragetarget.disclosure-and-show-more
   target: testing.testcasesketch.disclosure-controlled-a-parent-that-does-not-accept-the-change-keeps-it-closed
   predicate: composes
   layer: testing
@@ -20119,6 +20142,16 @@
   layer: testing
   category: structural
 - source: testing.testcoveragetarget.disclosure-and-show-more
+  target: testing.testcasesketch.show-more-expanded-content-that-fits-has-no-button-from-the-start
+  predicate: composes
+  layer: testing
+  category: structural
+- source: testing.testcoveragetarget.disclosure-and-show-more
+  target: testing.testcasesketch.show-more-expanded-show-less-stays-while-the-content-is-still-taller-than-the-clamp-and-no-button-2561b75b
+  predicate: composes
+  layer: testing
+  category: structural
+- source: testing.testcoveragetarget.disclosure-and-show-more
   target: testing.testcasesketch.show-more-follows-a-resize-the-button-goes-when-the-content-comes-to-fit-and-returns-when-cut-again
   predicate: composes
   layer: testing
@@ -20129,7 +20162,7 @@
   layer: testing
   category: structural
 - source: testing.testcoveragetarget.disclosure-and-show-more
-  target: testing.testcasesketch.show-more-keeps-show-less-while-expanded-even-though-nothing-is-clipped-then
+  target: testing.testcasesketch.show-more-measures-the-expanded-content-clamped-and-leaves-it-unclamped
   predicate: composes
   layer: testing
   category: structural

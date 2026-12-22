@@ -5195,6 +5195,24 @@ testing.testcasesketch.disclosure-and-show-more-show-more-the-button-toggles-the
     created_at: 2026-12-22T01:38:25.437Z
     updated_at: 2026-12-22T01:38:25.437Z
     version: 1
+testing.testcasesketch.disclosure-controlled-a-parent-that-accepts-the-change-sees-the-element-open-once-never-closed-aa9dbffa:
+  id: 8ce432e9-1daa-4d19-b7bd-fff2732f6f76
+  path: testing.testcasesketch.disclosure-controlled-a-parent-that-accepts-the-change-sees-the-element-open-once-never-closed-aa9dbffa
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: "Disclosure > controlled: a parent that accepts the change sees the element open once, never closed again in between"
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: src/components/__tests__/disclosure.test.tsx
+        symbol: "Disclosure > controlled: a parent that accepts the change sees the element open once, never closed again in between"
+  metadata:
+    created_at: 2026-12-22T02:15:52.672Z
+    updated_at: 2026-12-22T02:15:52.672Z
+    version: 1
 testing.testcasesketch.disclosure-controlled-a-parent-that-does-not-accept-the-change-keeps-it-closed:
   id: 3bed664e-a345-4113-ab86-62a105c0b312
   path: testing.testcasesketch.disclosure-controlled-a-parent-that-does-not-accept-the-change-keeps-it-closed
@@ -40812,6 +40830,42 @@ testing.testcasesketch.show-more-controlled-expanded-decides:
     created_at: 2026-12-22T01:38:14.387Z
     updated_at: 2026-12-22T01:38:14.387Z
     version: 1
+testing.testcasesketch.show-more-expanded-content-that-fits-has-no-button-from-the-start:
+  id: 95538cb0-0198-4be4-94d5-d6824f2ad5da
+  path: testing.testcasesketch.show-more-expanded-content-that-fits-has-no-button-from-the-start
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: ShowMore > expanded content that fits has no button from the start
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: src/components/__tests__/disclosure.test.tsx
+        symbol: ShowMore > expanded content that fits has no button from the start
+  metadata:
+    created_at: 2026-12-22T02:15:52.672Z
+    updated_at: 2026-12-22T02:15:52.672Z
+    version: 1
+testing.testcasesketch.show-more-expanded-show-less-stays-while-the-content-is-still-taller-than-the-clamp-and-no-button-2561b75b:
+  id: a6db6665-7536-48ff-becc-1b83f1523e10
+  path: testing.testcasesketch.show-more-expanded-show-less-stays-while-the-content-is-still-taller-than-the-clamp-and-no-button-2561b75b
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: "ShowMore > expanded: Show less stays while the content is still taller than the clamp, and no button once it fits"
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: src/components/__tests__/disclosure.test.tsx
+        symbol: "ShowMore > expanded: Show less stays while the content is still taller than the clamp, and no button once it fits"
+  metadata:
+    created_at: 2026-12-22T02:15:52.672Z
+    updated_at: 2026-12-22T02:15:52.672Z
+    version: 1
 testing.testcasesketch.show-more-follows-a-resize-the-button-goes-when-the-content-comes-to-fit-and-returns-when-cut-again:
   id: b9133eeb-1322-4c95-938f-87ff74643a8d
   path: testing.testcasesketch.show-more-follows-a-resize-the-button-goes-when-the-content-comes-to-fit-and-returns-when-cut-again
@@ -40848,23 +40902,23 @@ testing.testcasesketch.show-more-hides-the-button-when-nothing-is-clipped:
     created_at: 2026-12-22T01:38:14.387Z
     updated_at: 2026-12-22T01:38:14.387Z
     version: 1
-testing.testcasesketch.show-more-keeps-show-less-while-expanded-even-though-nothing-is-clipped-then:
-  id: dc2adcff-ffbc-4867-b7cc-61c3c52b653b
-  path: testing.testcasesketch.show-more-keeps-show-less-while-expanded-even-though-nothing-is-clipped-then
+testing.testcasesketch.show-more-measures-the-expanded-content-clamped-and-leaves-it-unclamped:
+  id: 400524b3-b240-4f33-bb95-89f6024fa609
+  path: testing.testcasesketch.show-more-measures-the-expanded-content-clamped-and-leaves-it-unclamped
   spec_node_id: testing.testcasesketch
   type: testcasesketch
   layer_id: testing
-  name: ShowMore > keeps Show less while expanded even though nothing is clipped then
+  name: ShowMore > measures the expanded content clamped, and leaves it unclamped
   attributes:
     status: automated
   source_reference:
     provenance: extracted
     locations:
       - file: src/components/__tests__/disclosure.test.tsx
-        symbol: ShowMore > keeps Show less while expanded even though nothing is clipped then
+        symbol: ShowMore > measures the expanded content clamped, and leaves it unclamped
   metadata:
-    created_at: 2026-12-22T01:38:14.387Z
-    updated_at: 2026-12-22T01:38:14.387Z
+    created_at: 2026-12-22T02:15:52.672Z
+    updated_at: 2026-12-22T02:15:52.672Z
     version: 1
 testing.testcasesketch.show-more-renders-on-the-server-without-a-button-nothing-is-measured-yet:
   id: bdff387e-4a9d-4b7d-b1a0-10e6d887f8da
