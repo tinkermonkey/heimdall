@@ -1,0 +1,14 @@
+id: changeset-1797946180062-1sb6mujes
+name: as-built-shell-sticky-top-inset-755
+description: As-built record of the ShellLayout sticky-top inset change (#755), to verify the shell-sticky-top-inset-755 plan.
+created: 2026-12-22T13:29:40.082Z
+modified: 2026-12-22T13:30:26.571Z
+status: recorded
+baseSnapshot: v2:sha256:4df82f86b557628e6f61dfec4c0e49c4c576878c51f1b60563448497eeed139f
+origin:
+  kind: extract
+purpose: verification
+verifies: changeset-1797944720039-q22u0jfbg
+scope:
+  since: origin/main
+  codeCommit: febab81c2da1ee01d5ba66daeefb42b05d0f1af2

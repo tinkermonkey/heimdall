@@ -44133,7 +44133,7 @@ testing.testcasesketch.shell-layout-chrome-variables-builds-the-heights-from-the
   type: testcasesketch
   layer_id: testing
   name: ShellLayout chrome variables > builds the heights from the bar-height variables, adds the insets on top, and keeps an absent bar at 0px
-  description: "Vitest, server render: with no variable set the `--shell-*-h` and `--shell-sticky-top` text and the root's scroll-padding name the bar-height variables with today's defaults (48px titlebar, 48px topbar, 27px statusbar); an absent bar is `0px`; the inset is added on top for a page shell and left out of an embedded one. The mobile header's variable (56px) is exercised by the Playwright spec, as the server HTML draws no mobile header."
+  description: "Vitest, server render: with no variable set the `--shell-*-h` and `--shell-sticky-top` text and the root's scroll-padding name the bar-height variables with today's defaults (48px titlebar, 48px topbar, 27px statusbar); an absent bar is `0px` (a page shell with no bar at the top edge takes the top inset for the sticky offset and the root's scroll-padding-top, #755); the inset is added on top for a page shell and left out of an embedded one. The mobile header's variable (56px) is exercised by the Playwright spec, as the server HTML draws no mobile header."
   attributes:
     status: automated
   source_reference:
@@ -44143,8 +44143,8 @@ testing.testcasesketch.shell-layout-chrome-variables-builds-the-heights-from-the
         symbol: ShellLayout chrome variables > builds the heights from the bar-height variables, adds the insets on top, and keeps an absent bar at 0px
   metadata:
     created_at: 2026-12-22T11:54:46.820Z
-    updated_at: 2026-12-22T12:07:33.202Z
-    version: 2
+    updated_at: 2026-12-22T13:30:24.537Z
+    version: 3
 testing.testcasesketch.shell-layout-chrome-variables-gives-each-shell-its-own-a-nested-one-included:
   id: 2a9be574-3931-4ee9-82db-c7ed43d852ac
   path: testing.testcasesketch.shell-layout-chrome-variables-gives-each-shell-its-own-a-nested-one-included
@@ -44224,7 +44224,7 @@ testing.testcasesketch.shell-layout-chrome-variables-sets-the-canvass-top-inset-
   type: testcasesketch
   layer_id: testing
   name: ShellLayout chrome variables > sets the canvas's top inset only for a page shell with nothing at the top edge
-  description: "Vitest, server render: --shell-canvas-inset-top is env(safe-area-inset-top, 0px) when there is no titlebar and no topbar (also with a statusbar or a sidebar and no top bar, and when the topbar is hidden), and 0px with a titlebar or a topbar or for a shell given --shell-height; --shell-sticky-top stays calc(0px + 0px). The mobile header's case is in the Playwright spec, as the server HTML draws none; an app's own --shell-content-inset-left is covered there too."
+  description: "Vitest, server render: --shell-canvas-inset-top is env(safe-area-inset-top, 0px) when there is no titlebar and no topbar (also with a statusbar or a sidebar and no top bar, and when the topbar is hidden), and 0px with a titlebar or a topbar or for a shell given --shell-height; --shell-sticky-top is covered by its own sketch (#755). The mobile header's case is in the Playwright spec, as the server HTML draws none; an app's own --shell-content-inset-left is covered there too."
   attributes:
     status: automated
   source_reference:
@@ -44234,8 +44234,8 @@ testing.testcasesketch.shell-layout-chrome-variables-sets-the-canvass-top-inset-
         symbol: ShellLayout chrome variables > sets the canvas's top inset only for a page shell with nothing at the top edge
   metadata:
     created_at: 2026-12-22T12:26:26.145Z
-    updated_at: 2026-12-22T12:26:26.145Z
-    version: 1
+    updated_at: 2026-12-22T13:30:24.537Z
+    version: 2
 testing.testcasesketch.shell-layout-chrome-variables-sets-the-heights-of-the-parts-present-and-0px-for-the-parts-absent-on-83ef1167:
   id: 9cf1213d-4c23-4ee3-8cb4-78c965de6064
   path: testing.testcasesketch.shell-layout-chrome-variables-sets-the-heights-of-the-parts-present-and-0px-for-the-parts-absent-on-83ef1167
@@ -44271,6 +44271,25 @@ testing.testcasesketch.shell-layout-chrome-variables-sets-the-side-insets-and-th
   metadata:
     created_at: 2026-12-22T03:02:09.611Z
     updated_at: 2026-12-22T03:02:09.611Z
+    version: 1
+testing.testcasesketch.shell-layout-chrome-variables-takes-the-top-inset-for-the-sticky-offset-and-the-roots-scroll-0347e7a8:
+  id: 0c1f1ec2-93e9-4fac-8728-628826eef8ef
+  path: testing.testcasesketch.shell-layout-chrome-variables-takes-the-top-inset-for-the-sticky-offset-and-the-roots-scroll-0347e7a8
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: ShellLayout chrome variables > takes the top inset for the sticky offset and the root's scroll-padding only for a page shell with nothing at the top edge
+  description: "Vitest, server render: `--shell-sticky-top` and the root's `scroll-padding-top` text is `env(safe-area-inset-top, 0px)` for a page shell with no titlebar and no topbar (also with a statusbar or a sidebar, and when the topbar is hidden). A shell with a titlebar or topbar keeps its bar-height sum with the inset added once, on the bar at the edge. A shell given --shell-height, with or without bars, keeps its bar-height sum and no inset (`calc(0px + 0px)` with no bars)."
+  attributes:
+    status: automated
+  source_reference:
+    provenance: manual
+    locations:
+      - file: src/components/__tests__/ShellLayout.test.tsx
+        symbol: ShellLayout chrome variables > takes the top inset for the sticky offset and the root's scroll-padding only for a page shell with nothing at the top edge
+  metadata:
+    created_at: 2026-12-22T13:05:35.292Z
+    updated_at: 2026-12-22T13:05:35.292Z
     version: 1
 testing.testcasesketch.shell-layout-document-flow-a-fill-page-is-exactly-the-window-edge-to-edge-and-its-regions-scroll-on-498f5927:
   id: a7eeced1-e684-4477-a53e-ef68b37a5bf8
@@ -44508,6 +44527,25 @@ testing.testcasesketch.shell-layout-safe-area-a-page-shell-with-nothing-at-the-t
   metadata:
     created_at: 2026-12-22T12:26:26.144Z
     updated_at: 2026-12-22T12:26:26.144Z
+    version: 1
+testing.testcasesketch.shell-layout-safe-area-a-page-shell-with-nothing-at-the-top-edge-sticks-an-apps-element-and-lands-60729f44:
+  id: a821eb3e-ae13-4904-81d1-558b9e96ef09
+  path: testing.testcasesketch.shell-layout-safe-area-a-page-shell-with-nothing-at-the-top-edge-sticks-an-apps-element-and-lands-60729f44
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: ShellLayout safe area > a page shell with nothing at the top edge sticks an app's element, and lands anchors and scrollIntoView, clear of the notch
+  description: "Playwright, insets emulated with `Emulation.setSafeAreaInsetsOverride` (top 47): with no titlebar, topbar or mobile header, `--shell-sticky-top` and the root's scroll-padding-top equal the inset, a sticky table header at `top: var(--shell-sticky-top)` sticks at it, and a hash jump and `scrollIntoView` put the target at the inset, not under the notch. Shells with a bar at the top edge and an embedded shell keep their values. Fails on the code before #755, where both were 0."
+  attributes:
+    status: automated
+  source_reference:
+    provenance: manual
+    locations:
+      - file: tests/shell-scroll.spec.ts
+        symbol: ShellLayout safe area > a page shell with nothing at the top edge sticks an app's element, and lands anchors and scrollIntoView, clear of the notch
+  metadata:
+    created_at: 2026-12-22T13:05:35.292Z
+    updated_at: 2026-12-22T13:05:35.292Z
     version: 1
 testing.testcasesketch.shell-layout-safe-area-an-apps-single-class-padding-on-a-bar-still-wins-over-the-side-insets:
   id: e483f8d8-bb95-4624-9f2b-d466f4f1ad46

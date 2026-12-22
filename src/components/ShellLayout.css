@@ -9,7 +9,7 @@
 /* ShellLayout.tsx sets these on its own element, so each shell (a nested or embedded one too) has
    its own and nothing reaches the page around it: `--shell-titlebar-h`, `--shell-topbar-h` (the topbar,
    or the mobile header), `--shell-statusbar-h` (each 0px when that part is absent) and
-   `--shell-sticky-top` (titlebar plus topbar), the offset for an app's own `position: sticky` elements
+   `--shell-sticky-top` (titlebar plus topbar, or the top inset when no bar is at the top edge), the offset for an app's own `position: sticky` elements
    inside the canvas.
 
    An app sets a bar's own height through four variables: `--shell-titlebar-height` (default 48px),
@@ -52,8 +52,9 @@
 
    A shell with no titlebar, no topbar and no mobile header has no bar at the top edge, so the canvas takes the
    top inset itself: `--shell-canvas-inset-top` (0px when a bar is there, and for a shell that is not the
-   page), added to the canvas's top padding, fill pages included (#750). `--shell-sticky-top` stays 0 then:
-   an app's own sticky element adds `var(--shell-canvas-inset-top, 0px)` to its offset.
+   page), added to the canvas's top padding, fill pages included (#750). `--shell-sticky-top` and the root's
+   scroll-padding-top are that inset too then, rather than 0, so an app's own sticky element at
+   `top: var(--shell-sticky-top)` sticks under the notch and an anchor lands clear of it (#755).
 
    The content's left inset (`--shell-content-inset-left`, taken by the topbar, mobile header and canvas) is 0px
    beside the sidebar column and the left inset without it. ShellLayout.tsx knows which from `isMobile`, which
