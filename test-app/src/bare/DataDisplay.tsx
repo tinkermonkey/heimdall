@@ -1,7 +1,9 @@
+import { useState } from 'react'
 import {
   StatTile,
   StatGrid,
   Table,
+  Pagination,
   MetricRow,
   KVGrid,
   ProgressBar,
@@ -136,6 +138,61 @@ export function BareTable() {
       <AxisRow label="empty" align="stretch">
         <div style={{ width: '100%' }}>
           <Table columns={TABLE_COLUMNS} data={[]} rowKey="id" />
+        </div>
+      </AxisRow>
+      <AxisRow label="footer" align="stretch">
+        <div style={{ width: '100%' }}>
+          <Table
+            columns={TABLE_COLUMNS}
+            data={TABLE_DATA}
+            rowKey="id"
+            footer={<Pagination page={1} pageSize={50} total={208} onPageChange={() => {}} />}
+          />
+        </div>
+      </AxisRow>
+    </BareSection>
+  )
+}
+
+export function BarePagination() {
+  const [page, setPage] = useState(2)
+  const [pageSize, setPageSize] = useState(50)
+  const [tablePage, setTablePage] = useState(1)
+  return (
+    <BareSection name="Pagination">
+      <AxisRow label="default" align="stretch">
+        <div style={{ width: 480 }}>
+          <Pagination page={page} pageSize={50} total={208} onPageChange={setPage} />
+        </div>
+      </AxisRow>
+      <AxisRow label="page size picker" align="stretch">
+        <div style={{ width: 560 }}>
+          <Pagination
+            page={page}
+            pageSize={pageSize}
+            total={208}
+            onPageChange={setPage}
+            pageSizes={[25, 50, 100]}
+            onPageSizeChange={size => {
+              setPageSize(size)
+              setPage(1)
+            }}
+          />
+        </div>
+      </AxisRow>
+      <AxisRow label="compact" align="stretch">
+        <div style={{ width: 280 }}>
+          <Pagination compact page={page} pageSize={50} total={208} onPageChange={setPage} />
+        </div>
+      </AxisRow>
+      <AxisRow label="Table footer" align="stretch">
+        <div style={{ width: '100%' }}>
+          <Table
+            columns={TABLE_COLUMNS}
+            data={TABLE_DATA}
+            rowKey="id"
+            footer={<Pagination page={tablePage} pageSize={3} total={9} onPageChange={setTablePage} />}
+          />
         </div>
       </AxisRow>
     </BareSection>
@@ -331,6 +388,7 @@ export function BareDataDisplay() {
       <BareStatTile />
       <BareStatGrid />
       <BareTable />
+      <BarePagination />
       <BareMetricRow />
       <BareKVGrid />
       <BareProgressBar />
