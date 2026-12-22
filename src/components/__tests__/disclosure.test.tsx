@@ -145,7 +145,7 @@ describe('ShowMore', () => {
     expect(b.getAttribute('aria-expanded')).toBe('false')
     expect(b.getAttribute('aria-controls')).toBe(body.id)
     expect(body.id).not.toBe('')
-    expect((body as HTMLElement).style.getPropertyValue('--show-more-lines')).toBe('2')
+    expect((container.firstElementChild as HTMLElement).style.getPropertyValue('--show-more-lines')).toBe('2')
     expect(body.className).toContain('show-more__body--clamped')
   })
 

@@ -50,13 +50,17 @@ export const ShowMore = React.forwardRef<HTMLDivElement, ShowMoreProps>(
     const showButton = clipped || expanded
 
     return (
-      <div ref={ref} className={['show-more', className].filter(Boolean).join(' ')} {...props}>
+      <div
+        ref={ref}
+        className={['show-more', className].filter(Boolean).join(' ')}
+        style={{ '--show-more-lines': clamp, ...style } as React.CSSProperties}
+        {...props}
+      >
         <div
           ref={bodyRef}
           id={bodyId}
           className={expanded ? 'show-more__body' : 'show-more__body show-more__body--clamped'}
           data-expanded={expanded ? 'true' : 'false'}
-          style={{ '--show-more-lines': clamp, ...style } as React.CSSProperties}
         >
           {children}
         </div>
