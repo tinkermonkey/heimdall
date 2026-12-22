@@ -3,6 +3,7 @@
 // popover layer is left to that element, so a popover field keeps its arrows, + and - (an IME composition's keys included) instead of
 // the canvas panning or zooming. A key on the canvas itself still pans and zooms.
 import { act, createElement as h } from 'react'
+import { createPortal } from 'react-dom'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import { GraphCanvas, type GraphNodeData } from '../GraphCanvas'
 import { click, mount, unmountAll } from './domHelpers'
@@ -93,6 +94,23 @@ describe('GraphCanvas popover field keys (#768)', () => {
     const before = viewportTransform()
     const event = await press(popoverButton(), 'ArrowRight')
     expect(event.defaultPrevented).toBe(false)
+    expect(viewportTransform()).toBe(before)
+  })
+
+  it('a key in content a popover portals to the body does not pan or zoom either', async () => {
+    mount(
+      canvas({
+        nodePopover: () => h('div', null, h('input', { 'data-testid': 'popover-field' }), createPortal(h('button', { 'data-testid': 'portaled-button' }, 'Option'), document.body)),
+      }),
+    )
+    click(document.querySelector<HTMLElement>('[aria-haspopup="dialog"]')!)
+    const portaled = document.querySelector<HTMLElement>('[data-testid="portaled-button"]')!
+    expect(portaled.closest('.graph-canvas')).toBeNull()
+    const before = viewportTransform()
+    for (const key of ['ArrowDown', '-', '+']) {
+      const event = await press(portaled, key)
+      expect(event.defaultPrevented, key).toBe(false)
+    }
     expect(viewportTransform()).toBe(before)
   })
 
