@@ -160,10 +160,11 @@ export default defineConfig({
     cssSheets,
   ],
   cacheDir: process.env.CI ? '/tmp/.vite' : undefined,
-  // Vitest unit tests are the *.test.ts files under src/. Without this, Vitest's
-  // default include also picks up the Playwright specs in tests/*.spec.ts.
+  // Vitest unit tests are the *.test.ts files under src/ and the *.test.mjs files beside the
+  // scripts. Without this, Vitest's default include also picks up the Playwright specs in
+  // tests/*.spec.ts.
   test: {
-    include: ['src/**/*.test.{ts,tsx}'],
+    include: ['src/**/*.test.{ts,tsx}', 'scripts/**/*.test.mjs'],
   },
   resolve: {
     alias: {
