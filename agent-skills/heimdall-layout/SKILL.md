@@ -159,7 +159,7 @@ import { ShowMore } from '@tinkermonkey/heimdall-ui'
 
 ```tsx
 <ShowMore lines={4}>
-  <MarkdownText source={review.body} />
+  <ChatMarkdownContent content={review.body} />
 </ShowMore>
 ```
 
@@ -167,7 +167,7 @@ import { ShowMore } from '@tinkermonkey/heimdall-ui'
 
 - The button has `aria-expanded` and `aria-controls` (the id of the clamped body).
 - Server rendered, or before it is measured, there is no button; it appears on the first client layout.
-- While expanded the button stays ("Show less"), whether or not the content would be cut off.
+- The button follows the content, expanded or not: while expanded it is "Show less" as long as the content is taller than `lines` lines, and it goes when the content fits (a wider container, shorter text).
 - The clamp is CSS `line-clamp`, so it cuts by lines of text. It will not clamp a block that is not made of text lines (an image, a table) predictably.
 
 ---

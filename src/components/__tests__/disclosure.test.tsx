@@ -3,7 +3,7 @@
 // itself, so the tests set `open` and dispatch the event the way a browser does. ShowMore measures
 // with scrollHeight/clientHeight and a ResizeObserver, neither of which jsdom has, so both are faked.
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
-import { act } from 'react'
+import { act, useState } from 'react'
 import { renderToStaticMarkup } from 'react-dom/server'
 import { Disclosure } from '../Disclosure'
 import { ShowMore } from '../ShowMore'
@@ -80,6 +80,31 @@ describe('Disclosure', () => {
     })
     expect(onOpenChange).toHaveBeenCalledWith(true)
     expect(details.open).toBe(false)
+  })
+
+  it('controlled: a parent that accepts the change sees the element open once, never closed again in between', async () => {
+    const onToggle = vi.fn()
+    const Parent = () => {
+      const [open, setOpen] = useState(false)
+      return (
+        <Disclosure summary="Steps" open={open} onOpenChange={setOpen} onToggle={onToggle}>
+          body
+        </Disclosure>
+      )
+    }
+    const { container } = render(<Parent />)
+    const details = container.querySelector('details')!
+    const seen: boolean[] = []
+    const observer = new MutationObserver(() => seen.push(details.open))
+    observer.observe(details, { attributes: true, attributeFilter: ['open'] })
+    browserToggles(details, true)
+    await act(async () => {
+      await Promise.resolve()
+    })
+    observer.disconnect()
+    expect(details.open).toBe(true)
+    expect(seen.every(Boolean)).toBe(true)
+    expect(onToggle).toHaveBeenCalled()
   })
 
   it('lazy: the children render only while open', () => {
@@ -169,11 +194,23 @@ describe('ShowMore', () => {
     expect(onExpandedChange).toHaveBeenLastCalledWith(false)
   })
 
-  it('keeps Show less while expanded even though nothing is clipped then', () => {
+  it('expanded: Show less stays while the content is still taller than the clamp, and no button once it fits', () => {
     const { container } = render(<ShowMore defaultExpanded>long text</ShowMore>)
+    expect(button(container)!.textContent).toBe('Show less')
     cut = false
     act(() => observed.forEach((cb) => cb()))
-    expect(button(container)!.textContent).toBe('Show less')
+    expect(button(container)).toBeNull()
+  })
+
+  it('expanded content that fits has no button from the start', () => {
+    cut = false
+    const { container } = render(<ShowMore defaultExpanded>short</ShowMore>)
+    expect(button(container)).toBeNull()
+  })
+
+  it('measures the expanded content clamped, and leaves it unclamped', () => {
+    const { container } = render(<ShowMore defaultExpanded>long text</ShowMore>)
+    expect(container.querySelector('.show-more__body')!.className).not.toContain('clamped')
   })
 
   it('follows a resize: the button goes when the content comes to fit, and returns when cut again', () => {

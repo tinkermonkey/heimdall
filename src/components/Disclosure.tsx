@@ -1,6 +1,9 @@
-import React, { useCallback, useRef, useState } from 'react'
+import React, { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react'
+import { flushSync } from 'react-dom'
 import { Icon } from './Icon'
 import './Disclosure.css'
+
+const useIsomorphicLayoutEffect = typeof window !== 'undefined' ? useLayoutEffect : useEffect
 
 export interface DisclosureProps extends Omit<React.DetailsHTMLAttributes<HTMLDetailsElement>, 'open' | 'children'> {
   /** The always-visible row: any content. The browser makes it the control, so it is keyboard operable and announced as expanded or collapsed. */
@@ -38,8 +41,12 @@ export const Disclosure = React.forwardRef<HTMLDetailsElement, DisclosureProps>(
     const open = controlled ? openProp : inner
 
     // The latest values, for the toggle handler (an event the browser fires after the fact).
+    // The open state as last committed: set in a layout effect, so a render that never commits (an
+    // interrupted transition) cannot leave it ahead of the element.
     const openRef = useRef(open)
-    openRef.current = open
+    useIsomorphicLayoutEffect(() => {
+      openRef.current = open
+    })
     const onOpenChangeRef = useRef(onOpenChange)
     onOpenChangeRef.current = onOpenChange
 
@@ -50,11 +57,11 @@ export const Disclosure = React.forwardRef<HTMLDetailsElement, DisclosureProps>(
         // React setting `open` fires a toggle too; that is not a change to report.
         if (el.open === openRef.current) return
         if (controlled) {
-          // The parent decides. Once its update has landed (or not), put the element back to the prop.
-          onOpenChangeRef.current?.(el.open)
-          queueMicrotask(() => {
-            if (el.open !== openRef.current) el.open = openRef.current
-          })
+          // The parent decides. Let its update commit now (React gives `toggle` a lower priority than a
+          // click, so it would otherwise land later), then put the element back if it did not take it.
+          const asked = el.open
+          flushSync(() => onOpenChangeRef.current?.(asked))
+          if (el.open !== openRef.current) el.open = openRef.current
         } else {
           setInner(el.open)
           onOpenChangeRef.current?.(el.open)
