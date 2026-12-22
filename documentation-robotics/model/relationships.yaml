@@ -16465,6 +16465,12 @@
   layer: testing
   targetLayer: ux
   category: structural
+- source: testing.testcasesketch.shell-layout-chrome-variables-takes-the-top-inset-for-the-sticky-offset-and-the-roots-scroll-0347e7a8
+  target: ux.librarycomponent.shell-layout
+  predicate: tests
+  layer: testing
+  targetLayer: ux
+  category: structural
 - source: testing.testcasesketch.shell-layout-document-flow-a-fill-page-is-exactly-the-window-edge-to-edge-and-its-regions-scroll-on-498f5927
   target: ux.librarycomponent.shell-page
   predicate: tests
@@ -16551,6 +16557,12 @@
   category: structural
 - source: testing.testcasesketch.shell-layout-safe-area-a-page-shell-with-nothing-at-the-top-edge-keeps-its-canvas-content-below-the-b98b4182
   target: ux.librarycomponent.shell-page
+  predicate: tests
+  layer: testing
+  targetLayer: ux
+  category: structural
+- source: testing.testcasesketch.shell-layout-safe-area-a-page-shell-with-nothing-at-the-top-edge-sticks-an-apps-element-and-lands-60729f44
+  target: ux.librarycomponent.shell-layout
   predicate: tests
   layer: testing
   targetLayer: ux
@@ -32731,6 +32743,11 @@
   layer: testing
   category: structural
 - source: testing.testcoveragetarget.shell-scroll-model
+  target: testing.testcasesketch.shell-layout-chrome-variables-takes-the-top-inset-for-the-sticky-offset-and-the-roots-scroll-0347e7a8
+  predicate: composes
+  layer: testing
+  category: structural
+- source: testing.testcoveragetarget.shell-scroll-model
   target: testing.testcasesketch.shell-layout-document-flow-a-fill-page-is-exactly-the-window-edge-to-edge-and-its-regions-scroll-on-498f5927
   predicate: composes
   layer: testing
@@ -32792,6 +32809,11 @@
   category: structural
 - source: testing.testcoveragetarget.shell-scroll-model
   target: testing.testcasesketch.shell-layout-safe-area-a-page-shell-with-nothing-at-the-top-edge-keeps-its-canvas-content-below-the-b98b4182
+  predicate: composes
+  layer: testing
+  category: structural
+- source: testing.testcoveragetarget.shell-scroll-model
+  target: testing.testcasesketch.shell-layout-safe-area-a-page-shell-with-nothing-at-the-top-edge-sticks-an-apps-element-and-lands-60729f44
   predicate: composes
   layer: testing
   category: structural
