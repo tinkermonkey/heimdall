@@ -1,0 +1,13 @@
+id: changeset-1797975497023-0inhdg65l
+name: house-milestones-2026-12-22-0-27-0-description-fix
+description: |-
+  Review fix for PR #780: make `product.milestone.n-0-27-0-components-the-apps-asked-for`'s description match House's definition, as its `documentation` lead already does (drop the extra "the APIs deprecated in 0.26.0 removed" clause, which the done criteria cover).
+
+  **Done when:** the description equals House's definition; `model_validate` has 0 errors.
+created: 2026-12-22T21:38:17.055Z
+modified: 2026-12-22T21:38:29.163Z
+status: committed
+baseSnapshot: v2:sha256:37d3c44966336a58e69da12721b2ac32306e8b4aa8a9169e0a48f54297de403e
+origin:
+  kind: plan
+purpose: plan
