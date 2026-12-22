@@ -29,6 +29,13 @@ jobs:
       - name: Check changelog fragments are gathered
         run: node scripts/gather-changelog.mjs --expect-none
 
+      # No fragments left is not enough: a tag for a version that was never gathered (gathered for
+      # 0.27.0, then tagged v0.27.1) has no CHANGELOG.md section either, and the release job would
+      # publish to npm and then create a stub GitHub Release (#756). Fails here, before anything
+      # publishes; its message says how to retag.
+      - name: Check CHANGELOG.md has a section for the tag
+        run: node scripts/gather-changelog.mjs --expect-section "${GITHUB_REF_NAME#v}"
+
       - name: Check agent skill coverage
         run: npm run check:skills
 

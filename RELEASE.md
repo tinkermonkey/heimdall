@@ -28,9 +28,12 @@ workflow (`.github/workflows/release.yml`).
    git push origin main --tags
    ```
 6. The `Release` workflow runs automatically on the tag push:
-   - `test` — `npm ci`, a check that `changelog.d/` holds no fragment (a
-     forgotten `npm run changelog` fails the release before anything is
-     published), `check:skills`, `build` + `check:package`, installs
+   - `test` — `npm ci`, two checks on the changelog (`changelog.d/` holds no
+     fragment, and `CHANGELOG.md` has a `## [x.y.z]` section with entries for
+     the tag's version: a forgotten `npm run changelog`, or a tag for a version
+     that was never gathered, fails the release before anything is published,
+     instead of publishing with a stub GitHub Release), `check:skills`,
+     `build` + `check:package`, installs
      the Playwright browsers (Chromium, Firefox and WebKit), then `npm test`
      (visual regression against the committed linux baselines).
    - `release` (needs `test`) — verifies the tag matches `package.json`'s
@@ -40,6 +43,22 @@ workflow (`.github/workflows/release.yml`).
 7. Watch it in the Actions tab or `gh run watch`. If the tag's version
    doesn't match `package.json`, the release job fails before publishing. A
    successful publish logs `+ @tinkermonkey/heimdall-ui@x.y.z`.
+
+If one of the changelog checks fails, the tag is already on origin, but the
+`release` job needs `test`, so nothing has published and the tag can be
+replaced. Fix the cause (`npm run changelog`, or the tag's version), commit it
+to `main`, then delete the tag locally and on origin and tag the new commit:
+
+```bash
+git tag -d vX.Y.Z
+git push origin :refs/tags/vX.Y.Z
+git tag vX.Y.Z
+git push origin main --tags
+```
+
+The same recovery applies to any failure in the `test` job that a commit fixes
+(see the baseline drift note below). It does not apply once `npm publish` has
+run: a published version is never replaced, so release the next one.
 
 If the `test` job fails on `-linux.png` screenshot mismatches rather than a
 real regression, that's baseline drift between your local machine and the
@@ -84,11 +103,14 @@ first.
   The script runs `npx playwright install --with-deps chromium firefox webkit`
   with a 15-minute (900 s) timeout (#364, #717). If apt can't reach the mirrors
   (or the install times out), it logs a warning, installs the three browsers
-  without the system dependencies, then launches each browser headless. The
-  runner image provides Chromium's libraries but not Firefox's or WebKit's, so
-  the step fails with `error: webkit cannot launch: ...` (one line per browser)
-  instead of the tests failing later with launch errors (#724). Re-run the job
-  once the mirrors answer.
+  without the system dependencies, then launches each browser headless. A
+  browser whose libraries are missing can't launch (in #724's demos only
+  WebKit failed: the runner image has Chromium's libraries, and Firefox
+  launched), so the step fails naming each browser that didn't, instead of the
+  tests failing later with launch errors (#724). On Actions each is an error
+  annotation, `webkit cannot launch: ...`; run elsewhere, the line starts
+  `error:`. The closing line also covers a failed browser download. Re-run the
+  job once the mirrors and download hosts answer.
 
 ## History
 
