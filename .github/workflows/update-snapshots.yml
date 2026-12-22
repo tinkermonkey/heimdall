@@ -64,10 +64,16 @@ jobs:
         run: npx playwright test ${{ github.event.inputs.spec }} --update-snapshots=${{ github.event.inputs.mode || 'changed' }} --reporter=line
 
       # Even when a test failed for another reason: the snapshots it did rewrite are still wanted.
+      # The job runs as root in a workspace the runner's user owns, so git needs the directory marked
+      # safe (checkout's own entry is temporary), and pipefail makes a git failure fail the step
+      # instead of reading as "no snapshots changed".
       - name: Collect changed snapshots
         id: collect
         if: ${{ !cancelled() }}
+        shell: bash
         run: |
+          set -eo pipefail
+          git config --global --add safe.directory "$GITHUB_WORKSPACE"
           mkdir -p /tmp/changed-snapshots
           git status --porcelain -- 'tests/**/*-linux.png' | awk '{print $2}' > /tmp/changed-list.txt
           COUNT=$(wc -l < /tmp/changed-list.txt | tr -d ' ')
@@ -80,7 +86,7 @@ jobs:
           fi
 
       - name: Upload changed snapshots
-        if: steps.collect.outputs.count != '0'
+        if: ${{ !cancelled() && steps.collect.outputs.count != '0' }}
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
         with:
           name: updated-linux-snapshots

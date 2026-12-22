@@ -67,7 +67,7 @@ run: a published version is never replaced, so release the next one.
 
 If the `test` job fails on `-linux.png` screenshot mismatches rather than a
 real regression, that's baseline drift between your local machine and the
-`ubuntu-latest` runner — see [Playwright snapshot baselines are per-OS in
+Playwright image the job runs in — see [Playwright snapshot baselines are per-OS in
 CLAUDE.md](CLAUDE.md#playwright-snapshot-baselines-are-per-os) for how to
 regenerate them correctly using the `Update Visual Snapshots` workflow, then
 commit the fix and retag (delete + recreate the tag, or bump to the next
@@ -136,7 +136,7 @@ first.
      baselines may too: run the `Update Visual Snapshots` workflow on the branch
      (it runs in the same image) and commit what it changes, as in
      [CLAUDE.md](CLAUDE.md#playwright-snapshot-baselines-are-per-os).
-  The image is `-noble` (Ubuntu 24.04), the release `ubuntu-latest` has been.
+  The image is `-noble` (Ubuntu 24.04), the same release as the `ubuntu-latest` runner it runs on.
 
 ## History
 

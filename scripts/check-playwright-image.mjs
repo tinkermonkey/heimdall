@@ -8,7 +8,13 @@
 // differs from the installed @playwright/test, or when package.json doesn't pin that version exactly
 // (a `^` range would let `npm install` move the library away from the tag).
 //
-// Run from the repo root: as an early step in each of those jobs (ci.yml's Visual regression,
+// It also fails on a floating tag (`:noble`, `:latest`), which would move without anyone changing the
+// pin, and on a workflow that runs the Playwright suite or the launch check but names no Playwright
+// image at all (a job that lost its `container:`). It reads the workflow text with comments dropped,
+// so it can't see which job a reference belongs to; a workflow with several jobs that launch browsers
+// needs each one's `container:` read by whoever edits it.
+//
+// Run from anywhere: as an early step in each of those jobs (ci.yml's Visual regression,
 // update-snapshots.yml, release.yml's test) and in ci.yml's Checks job. To move to a new version,
 // see "Bumping Playwright" in RELEASE.md.
 
@@ -16,12 +22,27 @@ import fs from 'node:fs'
 import path from 'node:path'
 import { fileURLToPath } from 'node:url'
 
-const IMAGE = /mcr\.microsoft\.com\/playwright:v(\d+\.\d+\.\d+)(?:-([a-z]+))?/g
+const IMAGE = /mcr\.microsoft\.com\/playwright(?::([^\s'"]+))?/g
+const PINNED_TAG = /^v(\d+\.\d+\.\d+)(?:-[a-z]+)?$/
 const EXACT = /^\d+\.\d+\.\d+$/
+// What makes a workflow a browser workflow: it runs the suite or the launch check.
+const RUNS_BROWSERS = /playwright test|npm test\b|install-playwright-browsers\.mjs/
 
-/** Every Playwright image reference in a workflow's text: [{ image, version }]. */
+/** The text of a workflow without its comment lines and trailing comments. */
+export function withoutComments(text) {
+  return text
+    .split('\n')
+    .map((line) => line.replace(/(^|\s)#.*$/, ''))
+    .join('\n')
+}
+
+/** Every Playwright image reference in a workflow's text: [{ image, tag, version }] (version is null for a floating tag). */
 export function imageReferences(text) {
-  return [...text.matchAll(IMAGE)].map((match) => ({ image: match[0], version: match[1] }))
+  return [...text.matchAll(IMAGE)].map((match) => {
+    const tag = match[1] ?? ''
+    const pinned = PINNED_TAG.exec(tag)
+    return { image: match[0], tag, version: pinned ? pinned[1] : null }
+  })
 }
 
 /**
@@ -30,18 +51,27 @@ export function imageReferences(text) {
  */
 export function findProblems({ installed, declared, workflows }) {
   const problems = []
-  if (!EXACT.test(declared)) {
+  if (declared === undefined) {
+    problems.push(`package.json does not list @playwright/test (installed ${installed}): pin it exactly so it can't drift from the image tag.`)
+  } else if (!EXACT.test(declared)) {
     problems.push(`package.json declares @playwright/test "${declared}", a range: pin the exact version (installed ${installed}) so it can't drift from the image tag.`)
   } else if (declared !== installed) {
     problems.push(`package.json pins @playwright/test ${declared}, but ${installed} is installed: run npm install.`)
   }
   let found = 0
   for (const { file, text } of workflows) {
-    for (const { image, version } of imageReferences(text)) {
-      found += 1
-      if (version !== installed) {
+    const code = withoutComments(text)
+    const references = imageReferences(code)
+    found += references.length
+    for (const { image, version } of references) {
+      if (version === null) {
+        problems.push(`${file} runs in ${image}, which is not an exact version tag (v<major.minor.patch>-<distro>): use mcr.microsoft.com/playwright:v${installed}-noble.`)
+      } else if (version !== installed) {
         problems.push(`${file} runs in ${image} (Playwright ${version}), but @playwright/test ${installed} is installed: change the image tag, or the pin, so the two match.`)
       }
+    }
+    if (references.length === 0 && RUNS_BROWSERS.test(code)) {
+      problems.push(`${file} runs Playwright browsers but names no mcr.microsoft.com/playwright image: its browser job must run in v${installed}-noble (#769).`)
     }
   }
   if (found === 0) problems.push('No workflow runs in a mcr.microsoft.com/playwright image: the browser jobs must (#769).')
@@ -58,10 +88,13 @@ export function readInputs(root) {
     .readdirSync(dir)
     .filter((name) => /\.ya?ml$/.test(name))
     .map((name) => ({ file: `.github/workflows/${name}`, text: fs.readFileSync(path.join(dir, name), 'utf8') }))
-  return { installed, declared: pkg.devDependencies?.['@playwright/test'] ?? pkg.dependencies?.['@playwright/test'] ?? '(none)', workflows }
+  return { installed, declared: pkg.devDependencies?.['@playwright/test'] ?? pkg.dependencies?.['@playwright/test'], workflows }
 }
 
-export function main(root = process.cwd()) {
+// The repo root: this file is in scripts/.
+const REPO_ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..')
+
+export function main(root = REPO_ROOT) {
   const inputs = readInputs(root)
   const problems = findProblems(inputs)
   const inActions = process.env.GITHUB_ACTIONS === 'true'
