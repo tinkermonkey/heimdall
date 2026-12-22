@@ -8621,12 +8621,6 @@
   targetLayer: ux
   category: structural
 - source: testing.testcasesketch.graph-canvas-popover-field-keys-768-arrow-left-and-typed-in-a-popover-field-are-not-prevented-and-06bba20a
-  target: motivation.requirement.escape-and-enter-during-an-ime-composition-belong-to-the-composition
-  predicate: satisfies
-  layer: testing
-  targetLayer: motivation
-  category: structural
-- source: testing.testcasesketch.graph-canvas-popover-field-keys-768-arrow-left-and-typed-in-a-popover-field-are-not-prevented-and-06bba20a
   target: ux.librarycomponent.graph-canvas-ux
   predicate: tests
   layer: testing
@@ -25589,6 +25583,12 @@
   layer: testing
   category: structural
 - source: testing.testcoveragetarget.graph-canvas-popover-field-keys-browser
+  target: product.feature.node-and-edge-tooltips-and-popovers
+  predicate: covers
+  layer: testing
+  targetLayer: product
+  category: structural
+- source: testing.testcoveragetarget.graph-canvas-popover-field-keys-browser
   target: ux.librarycomponent.graph-canvas-ux
   predicate: covers
   layer: testing
@@ -25623,6 +25623,12 @@
   target: testing.testcasesketch.graph-canvas-popover-field-keys-768-keys-on-the-canvas-itself-still-pan-and-zoom
   predicate: composes
   layer: testing
+  category: structural
+- source: testing.testcoveragetarget.graph-canvas-popover-keys
+  target: product.feature.node-and-edge-tooltips-and-popovers
+  predicate: covers
+  layer: testing
+  targetLayer: product
   category: structural
 - source: testing.testcoveragetarget.graph-canvas-popover-keys
   target: ux.librarycomponent.graph-canvas-ux
