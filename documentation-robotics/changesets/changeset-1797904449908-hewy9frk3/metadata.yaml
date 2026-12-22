@@ -1,0 +1,14 @@
+id: changeset-1797904449908-hewy9frk3
+name: pagination-table-footer-664-as-built
+description: As-built record of the Pagination and Table footer build (#664), to verify the pagination-table-footer-664 plan against the code.
+created: 2026-12-22T01:54:09.927Z
+modified: 2026-12-22T01:57:02.274Z
+status: recorded
+baseSnapshot: v2:sha256:cab86165af47a74dd48a01e018826c58c022abf94ec9a50ff9e61a5bbbeaab07
+origin:
+  kind: extract
+purpose: verification
+verifies: changeset-1797903759588-rqplbhc5y
+scope:
+  since: 0a10d8034289fc15badcb7082b6b64ff927b1790
+  codeCommit: f5c486026baf8ddc88f153e1f703ed397f03e10c

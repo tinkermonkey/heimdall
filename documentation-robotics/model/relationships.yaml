@@ -16561,6 +16561,16 @@
   layer: testing
   category: structural
 - source: testing.testcoveragemodel.heimdall-ui-test-coverage
+  target: testing.testcoveragetarget.pagination-snapshots
+  predicate: composes
+  layer: testing
+  category: structural
+- source: testing.testcoveragemodel.heimdall-ui-test-coverage
+  target: testing.testcoveragetarget.pagination-unit-tests
+  predicate: composes
+  layer: testing
+  category: structural
+- source: testing.testcoveragemodel.heimdall-ui-test-coverage
   target: testing.testcoveragetarget.pan-and-zoom
   predicate: composes
   layer: testing
@@ -27533,6 +27543,30 @@
   layer: testing
   targetLayer: ux
   category: structural
+- source: testing.testcoveragetarget.pagination-snapshots
+  target: ux.librarycomponent.pagination
+  predicate: covers
+  layer: testing
+  targetLayer: ux
+  category: structural
+- source: testing.testcoveragetarget.pagination-snapshots
+  target: ux.librarycomponent.table
+  predicate: covers
+  layer: testing
+  targetLayer: ux
+  category: structural
+- source: testing.testcoveragetarget.pagination-unit-tests
+  target: ux.librarycomponent.pagination
+  predicate: covers
+  layer: testing
+  targetLayer: ux
+  category: structural
+- source: testing.testcoveragetarget.pagination-unit-tests
+  target: ux.librarycomponent.table
+  predicate: covers
+  layer: testing
+  targetLayer: ux
+  category: structural
 - source: testing.testcoveragetarget.pan-and-zoom
   target: testing.testcasesketch.integration-use-pan-zoom-graph-canvas-and-zoom-about-the-view-centre-by-a-fixed-factor
   predicate: composes
@@ -31880,6 +31914,33 @@
   layer: ux
   targetLayer: motivation
   category: structural
+- source: ux.librarycomponent.pagination
+  target: ux.librarycomponent.button
+  predicate: composes
+  layer: ux
+  category: structural
+- source: ux.librarycomponent.pagination
+  target: ux.librarycomponent.icon
+  predicate: composes
+  layer: ux
+  category: structural
+- source: ux.librarycomponent.pagination
+  target: ux.librarycomponent.select
+  predicate: composes
+  layer: ux
+  category: structural
+- source: ux.librarycomponent.pagination
+  target: technology.systemsoftware.web-browser
+  predicate: depends-on
+  layer: ux
+  targetLayer: technology
+  category: structural
+- source: ux.librarycomponent.pagination
+  target: motivation.principle.two-surface-shell-and-canvas
+  predicate: satisfies
+  layer: ux
+  targetLayer: motivation
+  category: structural
 - source: ux.librarycomponent.pane-rail
   target: ux.librarycomponent.icon
   predicate: composes
@@ -33240,6 +33301,11 @@
   category: structural
 - source: ux.uxlibrary.heimdall-ui
   target: ux.librarycomponent.page-header
+  predicate: aggregates
+  layer: ux
+  category: structural
+- source: ux.uxlibrary.heimdall-ui
+  target: ux.librarycomponent.pagination
   predicate: aggregates
   layer: ux
   category: structural
