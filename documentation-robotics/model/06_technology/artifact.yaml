@@ -77,7 +77,7 @@ technology.artifact.changelog-gather-script:
   type: artifact
   layer_id: technology
   name: Changelog Gather Script
-  description: "scripts/gather-changelog.mjs (npm run changelog [version] [--date d] [--dry-run]; npm run check:changelog is --check): at release, merges every changelog.d/<issue>-<slug>.md fragment (Keep a Changelog headings) into a new `## [x.y.z] - date` section of CHANGELOG.md below `## [Unreleased]`, headings in canonical order, entries ordered by issue number, then deletes the fragments. Version defaults to package.json's. The gather is run by hand in the release steps (RELEASE.md); CI's Checks job runs only --check, which validates the fragments. Fragments exist so parallel PRs do not conflict on CHANGELOG.md (#712). Unit tests: scripts/gather-changelog.test.mjs."
+  description: "scripts/gather-changelog.mjs (npm run changelog [version] [--date d] [--dry-run]; npm run check:changelog is --check): at release, merges every changelog.d/<issue>-<slug>.md fragment (Keep a Changelog headings) into a new `## [x.y.z] - date` section of CHANGELOG.md below `## [Unreleased]`, headings in canonical order, entries ordered by issue number, then deletes the fragments. Version defaults to package.json's. The gather is run by hand in the release steps (RELEASE.md); CI's Checks job runs --check, which validates the fragments, and release.yml's test job runs --expect-none, which fails while any fragment is left. Fragments exist so parallel PRs do not conflict on CHANGELOG.md (#712). Unit tests: scripts/gather-changelog.test.mjs."
   attributes:
     artifactType: script
   source_reference:
@@ -86,8 +86,8 @@ technology.artifact.changelog-gather-script:
       - file: scripts/gather-changelog.mjs
   metadata:
     created_at: 2026-12-22T01:00:30.530Z
-    updated_at: 2026-12-22T01:00:30.530Z
-    version: 1
+    updated_at: 2026-12-22T01:12:23.004Z
+    version: 2
 technology.artifact.ci-dev-server-script:
   id: 3f3a08e9-d3b9-498f-8317-aa1d02e0356b
   path: technology.artifact.ci-dev-server-script
