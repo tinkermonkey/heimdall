@@ -2,11 +2,11 @@
   "version": 1,
   "changesetId": "changeset-1797949205479-d1znaeuz7",
   "changesetName": "legend-and-more-row-focus-762-as-built",
-  "gitHead": "2ad05b4ebb707da89ebbe23198f02612399170ea",
+  "gitHead": "1b02b62c9fdb13dc7146e61938cbe180539456f6",
   "since": "origin/main",
-  "base": "a63efe2fa8c8e5252bedc8943380f497993bbf47",
+  "base": "addae0ea3ee8492d4aeec2581162aa38e3c1066d",
   "layers": null,
-  "writtenAt": "2026-12-22T14:20:38.150Z",
+  "writtenAt": "2026-12-22T14:26:22.781Z",
   "staged": [
     {
       "id": "testing.testcasesketch.hierarchy-tree-roving-tabindex-moves-focus-to-the-first-loaded-row-when-the-more-row-is-replaced",
@@ -67,6 +67,15 @@
       "file": "tests/radio-group.spec.ts",
       "symbol": "RadioGroup and Radio > an ancestor fieldset that is disabled dims the legend, the label and the card like the disabled prop",
       "name": "RadioGroup and Radio > an ancestor fieldset that is disabled dims the legend, the label and the card like the disabled prop",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.hierarchy-tree-roving-tabindex-moves-focus-to-the-first-loaded-row-when-another-row-appears-at-the-1dede54a",
+      "file": "src/components/__tests__/hierarchyTree.test.tsx",
+      "symbol": "HierarchyTree roving tabindex > moves focus to the first loaded row when another row appears at the top of the tree with it",
+      "name": "HierarchyTree roving tabindex > moves focus to the first loaded row when another row appears at the top of the tree with it",
       "origin": {
         "by": "agent"
       }

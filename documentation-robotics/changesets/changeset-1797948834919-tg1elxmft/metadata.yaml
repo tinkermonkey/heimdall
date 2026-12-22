@@ -12,7 +12,8 @@ description: |-
 
   **Done when:** each has a test that fails on the old code, no snapshot moves, and the skills and changelog fragments (`changelog.d/662`, `670`) match.
 created: 2026-12-22T14:13:54.937Z
-status: staged
+modified: 2026-12-22T14:26:41.832Z
+status: committed
 baseSnapshot: v2:sha256:d8f58a7169aa9f7127dccf1819c508ff9727462673085badf3eca5a0f0886887
 origin:
   kind: plan
