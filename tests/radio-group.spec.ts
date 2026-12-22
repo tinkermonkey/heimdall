@@ -1,5 +1,5 @@
 import { test, expect, type Page } from '@playwright/test'
-import { applyDarkCanvasMode, assertFontsLoaded, freezeAnimations, loadSelfHostedFonts } from './utils/test-helpers'
+import { applyDarkCanvasMode, assertFontsLoaded, expectFocusRing, freezeAnimations, loadSelfHostedFonts } from './utils/test-helpers'
 
 // RadioGroup and Radio (#662): native radio inputs in a fieldset. The browser does the keyboard work
 // (Tab enters at the selected option, the arrow keys move and select), so the keyboard tests press real
@@ -35,9 +35,7 @@ test.describe('RadioGroup and Radio', () => {
 
   test('focus ring: Tab onto the selected option draws it, in both canvases', async ({ page }) => {
     await page.keyboard.press('Tab')
-    await expect(page.getByTestId('rg-plan')).toBeFocused()
-    const ring = await page.getByTestId('rg-plan').evaluate((el) => getComputedStyle(el).boxShadow)
-    expect(ring).not.toBe('none')
+    await expectFocusRing(page.getByTestId('rg-plan'))
     await bothCanvases(page, '#radio-states', 'radio-focus')
   })
 

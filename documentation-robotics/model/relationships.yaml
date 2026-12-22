@@ -29055,6 +29055,11 @@
   layer: testing
   category: structural
 - source: testing.testcoveragetarget.primitive-components
+  target: testing.testcasesketch.integration-primitive-components-button-component-keyboard-focus-draws-the-focus-ring
+  predicate: composes
+  layer: testing
+  category: structural
+- source: testing.testcoveragetarget.primitive-components
   target: testing.testcasesketch.integration-primitive-components-button-component-primary-variant
   predicate: composes
   layer: testing

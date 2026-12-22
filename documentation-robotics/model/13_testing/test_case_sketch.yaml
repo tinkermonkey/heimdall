@@ -26660,6 +26660,24 @@ testing.testcasesketch.integration-primitive-components-button-component-hover-s
     created_at: 2026-11-24T19:01:20.581Z
     updated_at: 2026-11-24T19:01:20.581Z
     version: 1
+testing.testcasesketch.integration-primitive-components-button-component-keyboard-focus-draws-the-focus-ring:
+  id: 33889568-6251-418d-95d5-1fc84629f879
+  path: testing.testcasesketch.integration-primitive-components-button-component-keyboard-focus-draws-the-focus-ring
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: "integration: Primitive Components > Button component - keyboard focus draws the focus ring"
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: tests/primitives.spec.ts
+        symbol: "integration: Primitive Components > Button component - keyboard focus draws the focus ring"
+  metadata:
+    created_at: 2026-12-22T02:02:26.621Z
+    updated_at: 2026-12-22T02:02:26.621Z
+    version: 1
 testing.testcasesketch.integration-primitive-components-button-component-primary-variant:
   id: f59d8b4d-89fa-4905-b5db-130d9e5775ba
   path: testing.testcasesketch.integration-primitive-components-button-component-primary-variant
