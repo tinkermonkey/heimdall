@@ -9,7 +9,7 @@ import { TextInputShowcase, TextAreaShowcase, NumberInputShowcase, SelectShowcas
 import { StatTileShowcase, StatGridShowcase, TableShowcase, KVGridShowcase, EmptyStateShowcase } from './showcases/DataDisplayShowcase'
 import { NavItemShowcase, SidebarShowcase, TopbarShowcase, TabBarShowcase } from './showcases/NavigationShowcase'
 import { TitlebarShowcase, AppTitleShowcase, StatusbarShowcase, ShellLayoutShowcase } from './showcases/ShellShowcase'
-import { ModalShowcase, ConfirmDialogShowcase, ToastShowcase, CommandPaletteShowcase, PopoverShowcase } from './showcases/OverlaysShowcase'
+import { ModalShowcase, ConfirmDialogShowcase, ToastShowcase, ToastProviderShowcase, CommandPaletteShowcase, PopoverShowcase } from './showcases/OverlaysShowcase'
 import { PanelShowcase, DrawerShowcase, SplitPaneShowcase, PaneRailShowcase } from './showcases/LayoutShowcase'
 import { ChartsOverviewShowcase, SparklineShowcase, LineChartShowcase, BarVShowcase, BarHShowcase, StackedBarShowcase, DonutShowcase, HeatmapShowcase, StatusTimelineShowcase, BarChartShowcase, ProgressBarShowcase, MetricRowShowcase, ChartWrapperShowcase } from './showcases/ChartsShowcase'
 import { PageHeaderShowcase, FilterBarShowcase, ActivityTimelineShowcase, AlertStripShowcase, QuickAccessGridShowcase } from './showcases/PagePatternsShowcase'
@@ -136,6 +136,7 @@ const SHOWCASE_MAP: Record<string, React.ComponentType> = {
   modal: ModalShowcase,
   'confirm-dialog': ConfirmDialogShowcase,
   toast: ToastShowcase,
+  'toast-provider': ToastProviderShowcase,
   'command-palette': CommandPaletteShowcase,
   popover: PopoverShowcase,
   'workspace-switcher-dialog': WorkspaceSwitcherDialogShowcase,
@@ -302,6 +303,7 @@ const NAV_SECTIONS: NavSection[] = [
       { id: 'modal', label: 'Modal', icon: 'copy' },
       { id: 'confirm-dialog', label: 'ConfirmDialog', icon: 'alert' },
       { id: 'toast', label: 'Toast', icon: 'bell' },
+      { id: 'toast-provider', label: 'ToastProvider', icon: 'bell' },
       { id: 'command-palette', label: 'CommandPalette', icon: 'search' },
       { id: 'popover', label: 'Popover', icon: 'pin' },
       { id: 'workspace-switcher-dialog', label: 'WorkspaceSwitcherDialog', icon: 'layout' },
