@@ -644,7 +644,7 @@ technology.artifact.vitest:
   type: artifact
   layer_id: technology
   name: Vitest
-  description: "vitest devDependency running the pure-function and server-render unit tests (src/**/*.test.ts: layout engines, layered framework, placement, date and trace utilities) via npm run test:unit."
+  description: "vitest devDependency running the pure-function and server-render unit tests (src/**/*.test.{ts,tsx}: layout engines, layered framework, placement, date and trace utilities, component tests) and the repo scripts' tests (scripts/**/*.test.mjs: the changelog gather script, the Playwright image check and the browser install check), the two globs vite.config.mjs includes, via npm run test:unit. The Playwright specs in tests/ are not Vitest's."
   attributes:
     artifactType: library
   source_reference:
@@ -654,5 +654,5 @@ technology.artifact.vitest:
         symbol: devDependencies.vitest
   metadata:
     created_at: 2026-09-18T14:33:15.525Z
-    updated_at: 2026-09-18T14:33:15.525Z
-    version: 1
+    updated_at: 2026-12-22T19:40:03.422Z
+    version: 2

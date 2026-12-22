@@ -7077,6 +7077,204 @@ testing.testcasesketch.find-clear-label-position-steps-away-from-the-midpoint-wh
     created_at: 2026-11-24T19:01:20.567Z
     updated_at: 2026-11-24T19:01:20.567Z
     version: 1
+testing.testcasesketch.find-problems-fails-a-commented-out-image-which-is-no-image:
+  id: f57e299b-fd0a-4a63-9f19-af73e4f4e098
+  path: testing.testcasesketch.find-problems-fails-a-commented-out-image-which-is-no-image
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: findProblems > fails a commented-out image, which is no image
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: scripts/check-playwright-image.test.mjs
+        symbol: findProblems > fails a commented-out image, which is no image
+  metadata:
+    created_at: 2026-12-22T19:33:06.709Z
+    updated_at: 2026-12-22T19:33:06.709Z
+    version: 1
+testing.testcasesketch.find-problems-fails-a-floating-tag-even-when-the-others-are-pinned:
+  id: c0dca2a1-d60c-4bc9-b1a5-ca49b51f289a
+  path: testing.testcasesketch.find-problems-fails-a-floating-tag-even-when-the-others-are-pinned
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: findProblems > fails a floating tag even when the others are pinned
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: scripts/check-playwright-image.test.mjs
+        symbol: findProblems > fails a floating tag even when the others are pinned
+  metadata:
+    created_at: 2026-12-22T19:33:06.709Z
+    updated_at: 2026-12-22T19:33:06.709Z
+    version: 1
+testing.testcasesketch.find-problems-fails-a-package-json-that-does-not-list-playwright-test:
+  id: da4b3286-03c0-45a0-a79c-ee3bbd41165c
+  path: testing.testcasesketch.find-problems-fails-a-package-json-that-does-not-list-playwright-test
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: findProblems > fails a package.json that does not list @playwright/test
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: scripts/check-playwright-image.test.mjs
+        symbol: findProblems > fails a package.json that does not list @playwright/test
+  metadata:
+    created_at: 2026-12-22T19:33:06.709Z
+    updated_at: 2026-12-22T19:33:06.709Z
+    version: 1
+testing.testcasesketch.find-problems-fails-a-pin-that-is-not-what-is-installed:
+  id: 6daa26bf-a0ef-41f0-8cad-4a191be63659
+  path: testing.testcasesketch.find-problems-fails-a-pin-that-is-not-what-is-installed
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: findProblems > fails a pin that is not what is installed
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: scripts/check-playwright-image.test.mjs
+        symbol: findProblems > fails a pin that is not what is installed
+  metadata:
+    created_at: 2026-12-22T19:33:06.709Z
+    updated_at: 2026-12-22T19:33:06.709Z
+    version: 1
+testing.testcasesketch.find-problems-fails-a-range-in-package-json-naming-the-installed-version:
+  id: 7838e261-ed94-4535-b26e-995b5cf1d35e
+  path: testing.testcasesketch.find-problems-fails-a-range-in-package-json-naming-the-installed-version
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: findProblems > fails a range in package.json, naming the installed version
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: scripts/check-playwright-image.test.mjs
+        symbol: findProblems > fails a range in package.json, naming the installed version
+  metadata:
+    created_at: 2026-12-22T19:33:06.709Z
+    updated_at: 2026-12-22T19:33:06.709Z
+    version: 1
+testing.testcasesketch.find-problems-fails-a-workflow-that-runs-the-suite-or-the-launch-check-with-no-image-though-another-c4c0b175:
+  id: 0442690d-555d-4d45-b572-3f8ea0e5c71e
+  path: testing.testcasesketch.find-problems-fails-a-workflow-that-runs-the-suite-or-the-launch-check-with-no-image-though-another-c4c0b175
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: findProblems > fails a workflow that runs the suite or the launch check with no image, though another has one
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: scripts/check-playwright-image.test.mjs
+        symbol: findProblems > fails a workflow that runs the suite or the launch check with no image, though another has one
+  metadata:
+    created_at: 2026-12-22T19:33:06.709Z
+    updated_at: 2026-12-22T19:33:06.709Z
+    version: 1
+testing.testcasesketch.find-problems-fails-when-no-workflow-uses-the-image:
+  id: 63dd231a-3488-438b-aaaf-e8957985168b
+  path: testing.testcasesketch.find-problems-fails-when-no-workflow-uses-the-image
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: findProblems > fails when no workflow uses the image
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: scripts/check-playwright-image.test.mjs
+        symbol: findProblems > fails when no workflow uses the image
+  metadata:
+    created_at: 2026-12-22T19:33:06.709Z
+    updated_at: 2026-12-22T19:33:06.709Z
+    version: 1
+testing.testcasesketch.find-problems-leaves-a-workflow-that-runs-no-browsers-alone:
+  id: 129c9888-2999-4f0c-a037-df1709b4e6bc
+  path: testing.testcasesketch.find-problems-leaves-a-workflow-that-runs-no-browsers-alone
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: findProblems > leaves a workflow that runs no browsers alone
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: scripts/check-playwright-image.test.mjs
+        symbol: findProblems > leaves a workflow that runs no browsers alone
+  metadata:
+    created_at: 2026-12-22T19:33:06.709Z
+    updated_at: 2026-12-22T19:33:06.709Z
+    version: 1
+testing.testcasesketch.find-problems-names-both-versions-and-the-file-when-a-tag-differs:
+  id: 3e4c0470-276e-40e9-80e1-b40c0cbf1177
+  path: testing.testcasesketch.find-problems-names-both-versions-and-the-file-when-a-tag-differs
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: findProblems > names both versions and the file when a tag differs
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: scripts/check-playwright-image.test.mjs
+        symbol: findProblems > names both versions and the file when a tag differs
+  metadata:
+    created_at: 2026-12-22T19:33:06.709Z
+    updated_at: 2026-12-22T19:33:06.709Z
+    version: 1
+testing.testcasesketch.find-problems-passes-when-the-pin-the-install-and-every-tag-agree:
+  id: a65c59e3-687b-42eb-b671-e9f80dad7152
+  path: testing.testcasesketch.find-problems-passes-when-the-pin-the-install-and-every-tag-agree
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: findProblems > passes when the pin, the install and every tag agree
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: scripts/check-playwright-image.test.mjs
+        symbol: findProblems > passes when the pin, the install and every tag agree
+  metadata:
+    created_at: 2026-12-22T19:33:06.709Z
+    updated_at: 2026-12-22T19:33:06.709Z
+    version: 1
+testing.testcasesketch.find-problems-reports-every-workflow-that-differs:
+  id: bbd07f86-6898-4673-9010-69ab4b341b23
+  path: testing.testcasesketch.find-problems-reports-every-workflow-that-differs
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: findProblems > reports every workflow that differs
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: scripts/check-playwright-image.test.mjs
+        symbol: findProblems > reports every workflow that differs
+  metadata:
+    created_at: 2026-12-22T19:33:06.709Z
+    updated_at: 2026-12-22T19:33:06.709Z
+    version: 1
 testing.testcasesketch.finite-positions-puts-a-node-without-a-finite-position-back-where-it-started:
   id: 861d3835-6e49-4f9e-9bc9-bb3750c49436
   path: testing.testcasesketch.finite-positions-puts-a-node-without-a-finite-position-back-where-it-started
@@ -13058,6 +13256,78 @@ testing.testcasesketch.icon-spin-leaves-the-class-off-without-it:
     created_at: 2026-12-21T17:59:39.737Z
     updated_at: 2026-12-21T17:59:39.737Z
     version: 1
+testing.testcasesketch.image-references-finds-a-tag-with-no-distro:
+  id: b8ea51ec-7089-483d-8541-1102c16d89f7
+  path: testing.testcasesketch.image-references-finds-a-tag-with-no-distro
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: imageReferences > finds a tag with no distro
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: scripts/check-playwright-image.test.mjs
+        symbol: imageReferences > finds a tag with no distro
+  metadata:
+    created_at: 2026-12-22T19:33:06.709Z
+    updated_at: 2026-12-22T19:33:06.709Z
+    version: 1
+testing.testcasesketch.image-references-finds-each-image-and-its-version:
+  id: 97df7599-c433-4540-8138-bd23ca588e1e
+  path: testing.testcasesketch.image-references-finds-each-image-and-its-version
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: imageReferences > finds each image and its version
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: scripts/check-playwright-image.test.mjs
+        symbol: imageReferences > finds each image and its version
+  metadata:
+    created_at: 2026-12-22T19:33:06.709Z
+    updated_at: 2026-12-22T19:33:06.709Z
+    version: 1
+testing.testcasesketch.image-references-finds-nothing-in-a-workflow-without-one:
+  id: b297b438-f0ec-4dee-9ebc-a181bc24f39d
+  path: testing.testcasesketch.image-references-finds-nothing-in-a-workflow-without-one
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: imageReferences > finds nothing in a workflow without one
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: scripts/check-playwright-image.test.mjs
+        symbol: imageReferences > finds nothing in a workflow without one
+  metadata:
+    created_at: 2026-12-22T19:33:06.709Z
+    updated_at: 2026-12-22T19:33:06.709Z
+    version: 1
+testing.testcasesketch.image-references-reads-a-floating-tag-or-none-as-no-version:
+  id: 4335c395-e00b-4324-80a3-6466443d7383
+  path: testing.testcasesketch.image-references-reads-a-floating-tag-or-none-as-no-version
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: imageReferences > reads a floating tag, or none, as no version
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: scripts/check-playwright-image.test.mjs
+        symbol: imageReferences > reads a floating tag, or none, as no version
+  metadata:
+    created_at: 2026-12-22T19:33:06.709Z
+    updated_at: 2026-12-22T19:33:06.709Z
+    version: 1
 testing.testcasesketch.ime-composition-757-an-enter-during-a-composition-does-not-run-the-highlighted-command-or-close-the-6fc1aa70:
   id: e3142a2f-df0d-40d8-b3fd-15a89216b843
   path: testing.testcasesketch.ime-composition-757-an-enter-during-a-composition-does-not-run-the-highlighted-command-or-close-the-6fc1aa70
@@ -13255,6 +13525,78 @@ testing.testcasesketch.insert-section-refuses-text-under-unreleased:
   metadata:
     created_at: 2026-12-22T13:48:22.400Z
     updated_at: 2026-12-22T13:48:22.400Z
+    version: 1
+testing.testcasesketch.install-playwright-browsers-mjs-check-only-fails-naming-each-browser-that-cannot-launch:
+  id: f4c6364e-4cbc-4d15-a9b3-b2dd77ecdff7
+  path: testing.testcasesketch.install-playwright-browsers-mjs-check-only-fails-naming-each-browser-that-cannot-launch
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: install-playwright-browsers.mjs > --check-only fails naming each browser that cannot launch
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: scripts/install-playwright-browsers.test.mjs
+        symbol: install-playwright-browsers.mjs > --check-only fails naming each browser that cannot launch
+  metadata:
+    created_at: 2026-12-22T19:33:06.709Z
+    updated_at: 2026-12-22T19:33:06.709Z
+    version: 1
+testing.testcasesketch.install-playwright-browsers-mjs-check-only-installs-nothing-and-passes-when-every-browser-launches:
+  id: 177eb283-7bdf-40eb-ae19-c4e03fec74b0
+  path: testing.testcasesketch.install-playwright-browsers-mjs-check-only-installs-nothing-and-passes-when-every-browser-launches
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: install-playwright-browsers.mjs > --check-only installs nothing and passes when every browser launches
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: scripts/install-playwright-browsers.test.mjs
+        symbol: install-playwright-browsers.mjs > --check-only installs nothing and passes when every browser launches
+  metadata:
+    created_at: 2026-12-22T19:33:06.709Z
+    updated_at: 2026-12-22T19:33:06.709Z
+    version: 1
+testing.testcasesketch.install-playwright-browsers-mjs-without-the-flag-falls-back-to-the-browsers-alone-when-the-install-2af1c610:
+  id: 8d040b16-5e05-487f-ba7f-8836efdb1391
+  path: testing.testcasesketch.install-playwright-browsers-mjs-without-the-flag-falls-back-to-the-browsers-alone-when-the-install-2af1c610
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: install-playwright-browsers.mjs > without the flag, falls back to the browsers alone when the install with libraries fails, then checks
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: scripts/install-playwright-browsers.test.mjs
+        symbol: install-playwright-browsers.mjs > without the flag, falls back to the browsers alone when the install with libraries fails, then checks
+  metadata:
+    created_at: 2026-12-22T19:33:06.709Z
+    updated_at: 2026-12-22T19:33:06.709Z
+    version: 1
+testing.testcasesketch.install-playwright-browsers-mjs-without-the-flag-it-installs-with-the-libraries-first-then-checks:
+  id: c08d6c87-f0af-450d-bcb8-d03f9dfab0e9
+  path: testing.testcasesketch.install-playwright-browsers-mjs-without-the-flag-it-installs-with-the-libraries-first-then-checks
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: install-playwright-browsers.mjs > without the flag it installs with the libraries first, then checks
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: scripts/install-playwright-browsers.test.mjs
+        symbol: install-playwright-browsers.mjs > without the flag it installs with the libraries first, then checks
+  metadata:
+    created_at: 2026-12-22T19:33:06.709Z
+    updated_at: 2026-12-22T19:33:06.709Z
     version: 1
 testing.testcasesketch.integration-advanced-overlay-components-command-palette-component-should-auto-focus-input-on-open:
   id: 419e1d0c-ca4d-43be-a9ca-12523c5cc393
@@ -16694,23 +17036,59 @@ testing.testcasesketch.integration-confirm-dialog-states-behaviour-while-loading
     created_at: 2026-12-21T20:32:45.557Z
     updated_at: 2026-12-21T20:32:45.557Z
     version: 1
-testing.testcasesketch.integration-confirm-dialog-states-typed-empty-typed-matched-and-loading-snapshots-in-both-canvases:
-  id: bf0998c9-d05e-4926-a767-01657dac78ff
-  path: testing.testcasesketch.integration-confirm-dialog-states-typed-empty-typed-matched-and-loading-snapshots-in-both-canvases
+testing.testcasesketch.integration-confirm-dialog-states-canvas-canvas-loading-both-buttons-off-confirm-spinning-nothing-b1695c92:
+  id: 5db9a4af-b33c-44e3-bb76-e86173962a85
+  path: testing.testcasesketch.integration-confirm-dialog-states-canvas-canvas-loading-both-buttons-off-confirm-spinning-nothing-b1695c92
   spec_node_id: testing.testcasesketch
   type: testcasesketch
   layer_id: testing
-  name: "integration: ConfirmDialog states > typed empty, typed matched and loading snapshots in both canvases"
+  name: "integration: ConfirmDialog states > ${canvas} canvas > loading: both buttons off, Confirm spinning, nothing closes it"
   attributes:
     status: automated
   source_reference:
     provenance: manual
     locations:
       - file: tests/confirm-dialog-states.spec.ts
-        symbol: "integration: ConfirmDialog states"
+        symbol: "integration: ConfirmDialog states > ${canvas} canvas > loading: both buttons off, Confirm spinning, nothing closes it"
   metadata:
-    created_at: 2026-12-21T20:20:54.134Z
-    updated_at: 2026-12-21T20:20:54.134Z
+    created_at: 2026-12-22T19:33:21.409Z
+    updated_at: 2026-12-22T19:33:21.409Z
+    version: 1
+testing.testcasesketch.integration-confirm-dialog-states-canvas-canvas-typed-empty-confirm-is-off-until-the-name-is-typed:
+  id: 30ac4649-d0ca-4199-9e5c-904bff19d0a3
+  path: testing.testcasesketch.integration-confirm-dialog-states-canvas-canvas-typed-empty-confirm-is-off-until-the-name-is-typed
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: "integration: ConfirmDialog states > ${canvas} canvas > typed empty: Confirm is off until the name is typed"
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: tests/confirm-dialog-states.spec.ts
+        symbol: "integration: ConfirmDialog states > ${canvas} canvas > typed empty: Confirm is off until the name is typed"
+  metadata:
+    created_at: 2026-12-22T19:33:06.709Z
+    updated_at: 2026-12-22T19:33:06.709Z
+    version: 1
+testing.testcasesketch.integration-confirm-dialog-states-canvas-canvas-typed-matched-confirm-is-on:
+  id: 090f3fc4-cd42-43d9-a5d7-10e1accee436
+  path: testing.testcasesketch.integration-confirm-dialog-states-canvas-canvas-typed-matched-confirm-is-on
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: "integration: ConfirmDialog states > ${canvas} canvas > typed matched: Confirm is on"
+  attributes:
+    status: automated
+  source_reference:
+    provenance: manual
+    locations:
+      - file: tests/confirm-dialog-states.spec.ts
+        symbol: "integration: ConfirmDialog states > ${canvas} canvas > typed matched: Confirm is on"
+  metadata:
+    created_at: 2026-12-22T19:33:21.409Z
+    updated_at: 2026-12-22T19:33:21.409Z
     version: 1
 testing.testcasesketch.integration-data-display-components-dark-canvas-hierarchy-tree-dark-snapshot:
   id: 67931cb2-b5b7-431e-af8d-e0301746fc01
@@ -36300,6 +36678,60 @@ testing.testcasesketch.main-options-takes-a-version-and-a-date:
     created_at: 2026-12-22T13:48:22.401Z
     updated_at: 2026-12-22T13:48:22.401Z
     version: 1
+testing.testcasesketch.main-returns-0-and-says-so-when-everything-matches-and-ignores-non-yaml-files:
+  id: 53813547-ade1-4e7a-838e-45ce60b86a7a
+  path: testing.testcasesketch.main-returns-0-and-says-so-when-everything-matches-and-ignores-non-yaml-files
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: main > returns 0 and says so when everything matches (and ignores non-yaml files)
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: scripts/check-playwright-image.test.mjs
+        symbol: main > returns 0 and says so when everything matches (and ignores non-yaml files)
+  metadata:
+    created_at: 2026-12-22T19:33:06.709Z
+    updated_at: 2026-12-22T19:33:06.709Z
+    version: 1
+testing.testcasesketch.main-returns-1-naming-both-versions-on-a-mismatch:
+  id: cc732f0f-e7dd-400a-9bbf-7a72f7e7cd35
+  path: testing.testcasesketch.main-returns-1-naming-both-versions-on-a-mismatch
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: main > returns 1, naming both versions, on a mismatch
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: scripts/check-playwright-image.test.mjs
+        symbol: main > returns 1, naming both versions, on a mismatch
+  metadata:
+    created_at: 2026-12-22T19:33:06.709Z
+    updated_at: 2026-12-22T19:33:06.709Z
+    version: 1
+testing.testcasesketch.main-throws-a-clear-error-when-playwright-test-is-not-installed:
+  id: 5f89de2f-dc99-4f11-9f4f-41904261f688
+  path: testing.testcasesketch.main-throws-a-clear-error-when-playwright-test-is-not-installed
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: main > throws a clear error when @playwright/test is not installed
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: scripts/check-playwright-image.test.mjs
+        symbol: main > throws a clear error when @playwright/test is not installed
+  metadata:
+    created_at: 2026-12-22T19:33:06.709Z
+    updated_at: 2026-12-22T19:33:06.709Z
+    version: 1
 testing.testcasesketch.map-canvas-pin-popover-inside-a-modal-the-first-escape-closes-only-the-pin-popover-the-second-e5147256:
   id: 54d9c053-9011-4903-8742-41ced186afd2
   path: testing.testcasesketch.map-canvas-pin-popover-inside-a-modal-the-first-escape-closes-only-the-pin-popover-the-second-e5147256
@@ -50838,6 +51270,24 @@ testing.testcasesketch.use-toast-treats-an-id-that-is-gone-as-nothing-to-do:
   metadata:
     created_at: 2026-12-22T01:38:33.759Z
     updated_at: 2026-12-22T01:38:33.759Z
+    version: 1
+testing.testcasesketch.without-comments-drops-comment-lines-and-trailing-comments-keeps-a-inside-a-word:
+  id: 11bbaef3-b99e-4819-8d9e-f53f3ac9cf25
+  path: testing.testcasesketch.without-comments-drops-comment-lines-and-trailing-comments-keeps-a-inside-a-word
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: "withoutComments > drops comment lines and trailing comments, keeps a # inside a word"
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: scripts/check-playwright-image.test.mjs
+        symbol: "withoutComments > drops comment lines and trailing comments, keeps a # inside a word"
+  metadata:
+    created_at: 2026-12-22T19:33:06.709Z
+    updated_at: 2026-12-22T19:33:06.709Z
     version: 1
 testing.testcasesketch.yield-to-paint-never-runs-once-cancelled-at-any-stage:
   id: 33d799ed-2307-453f-8262-a2a58590e152

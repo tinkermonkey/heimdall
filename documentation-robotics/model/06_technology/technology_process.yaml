@@ -5,15 +5,15 @@ technology.technologyprocess.ci-checks-workflow:
   type: technologyprocess
   layer_id: technology
   name: CI Checks Workflow
-  description: ".github/workflows/ci.yml on PRs and pushes to main: tsc --noEmit, lint, Vitest, check:skills, check:colors, Check changelog fragments (npm run check:changelog: validates changelog.d/ with scripts/gather-changelog.mjs --check), npm run check:playwright-image, build + check:package, then npm ci + build of docs/ and test-app/, then the Playwright suite sharded over 4 runners against -linux.png baselines. Each shard runs in the official image mcr.microsoft.com/playwright:v<exact @playwright/test version>-noble, so no browser or system library is installed at test time; after npm ci its first steps check the image tag against the installed version (scripts/check-playwright-image.mjs) and that each browser launches (scripts/install-playwright-browsers.mjs --check-only, naming any that cannot). Changes confined to docs/, test-app/, design-reference/, agent-skills/, .claude/, documentation-robotics/ or Markdown skip the Playwright suite. Concurrency: one group per PR (a new push cancels the run before it) and one group per commit on main, so re-running an old main run cannot cancel a newer commit's pending run (#769)."
+  description: ".github/workflows/ci.yml on PRs and pushes to main: tsc --noEmit, lint, Vitest (src/**/*.test.{ts,tsx} and scripts/**/*.test.mjs, as vite.config.mjs includes them), check:skills, check:colors, Check changelog fragments (npm run check:changelog: validates changelog.d/ with scripts/gather-changelog.mjs --check), npm run check:playwright-image, build + check:package, then npm ci + build of docs/ and test-app/, then the Playwright suite sharded over 4 runners against -linux.png baselines. Each shard runs in the official image mcr.microsoft.com/playwright:v<exact @playwright/test version>-noble, so no browser or system library is installed at test time; after npm ci its first steps check the image tag against the installed version (scripts/check-playwright-image.mjs) and that each browser launches (scripts/install-playwright-browsers.mjs --check-only, naming any that cannot). Changes confined to docs/, test-app/, design-reference/, agent-skills/, .claude/, documentation-robotics/ or Markdown skip the Playwright suite. Concurrency: one group per PR (a new push cancels the run before it) and one group per commit on main, so re-running an old main run cannot cancel a newer commit's pending run (#769)."
   source_reference:
     provenance: extracted
     locations:
       - file: .github/workflows/ci.yml
   metadata:
     created_at: 2026-11-24T19:01:20.530Z
-    updated_at: 2026-12-22T16:49:21.799Z
-    version: 4
+    updated_at: 2026-12-22T19:40:03.422Z
+    version: 5
 technology.technologyprocess.deploy-docs-to-git-hub-pages:
   id: f5b34324-f48d-4c50-a70e-a8c5d3297dd8
   path: technology.technologyprocess.deploy-docs-to-git-hub-pages

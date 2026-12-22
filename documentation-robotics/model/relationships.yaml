@@ -746,6 +746,16 @@
   predicate: realizes
   layer: application
   category: structural
+- source: application.applicationcomponent.playwright-browser-launch-checker
+  target: application.applicationfunction.playwright-browser-launch-checking
+  predicate: assigned-to
+  layer: application
+  category: structural
+- source: application.applicationcomponent.playwright-image-checker
+  target: application.applicationfunction.playwright-image-version-checking
+  predicate: assigned-to
+  layer: application
+  category: structural
 - source: application.applicationcomponent.test-page-host-app
   target: application.applicationfunction.house-branch-map-adapter
   predicate: assigned-to
@@ -4738,6 +4748,18 @@
   predicate: depends-on
   layer: technology
   category: structural
+- source: technology.artifact.playwright-browser-install-script
+  target: application.applicationcomponent.playwright-browser-launch-checker
+  predicate: realizes
+  layer: technology
+  targetLayer: application
+  category: structural
+- source: technology.artifact.playwright-image-version-check-script
+  target: application.applicationcomponent.playwright-image-checker
+  predicate: realizes
+  layer: technology
+  targetLayer: application
+  category: structural
 - source: technology.artifact.react-markdown
   target: technology.artifact.remark-gfm
   predicate: depends-on
@@ -7638,6 +7660,72 @@
   layer: testing
   targetLayer: application
   category: structural
+- source: testing.testcasesketch.find-problems-fails-a-commented-out-image-which-is-no-image
+  target: application.applicationfunction.playwright-image-version-checking
+  predicate: tests
+  layer: testing
+  targetLayer: application
+  category: structural
+- source: testing.testcasesketch.find-problems-fails-a-floating-tag-even-when-the-others-are-pinned
+  target: application.applicationfunction.playwright-image-version-checking
+  predicate: tests
+  layer: testing
+  targetLayer: application
+  category: structural
+- source: testing.testcasesketch.find-problems-fails-a-package-json-that-does-not-list-playwright-test
+  target: application.applicationfunction.playwright-image-version-checking
+  predicate: tests
+  layer: testing
+  targetLayer: application
+  category: structural
+- source: testing.testcasesketch.find-problems-fails-a-pin-that-is-not-what-is-installed
+  target: application.applicationfunction.playwright-image-version-checking
+  predicate: tests
+  layer: testing
+  targetLayer: application
+  category: structural
+- source: testing.testcasesketch.find-problems-fails-a-range-in-package-json-naming-the-installed-version
+  target: application.applicationfunction.playwright-image-version-checking
+  predicate: tests
+  layer: testing
+  targetLayer: application
+  category: structural
+- source: testing.testcasesketch.find-problems-fails-a-workflow-that-runs-the-suite-or-the-launch-check-with-no-image-though-another-c4c0b175
+  target: application.applicationfunction.playwright-image-version-checking
+  predicate: tests
+  layer: testing
+  targetLayer: application
+  category: structural
+- source: testing.testcasesketch.find-problems-fails-when-no-workflow-uses-the-image
+  target: application.applicationfunction.playwright-image-version-checking
+  predicate: tests
+  layer: testing
+  targetLayer: application
+  category: structural
+- source: testing.testcasesketch.find-problems-leaves-a-workflow-that-runs-no-browsers-alone
+  target: application.applicationfunction.playwright-image-version-checking
+  predicate: tests
+  layer: testing
+  targetLayer: application
+  category: structural
+- source: testing.testcasesketch.find-problems-names-both-versions-and-the-file-when-a-tag-differs
+  target: application.applicationfunction.playwright-image-version-checking
+  predicate: tests
+  layer: testing
+  targetLayer: application
+  category: structural
+- source: testing.testcasesketch.find-problems-passes-when-the-pin-the-install-and-every-tag-agree
+  target: application.applicationfunction.playwright-image-version-checking
+  predicate: tests
+  layer: testing
+  targetLayer: application
+  category: structural
+- source: testing.testcasesketch.find-problems-reports-every-workflow-that-differs
+  target: application.applicationfunction.playwright-image-version-checking
+  predicate: tests
+  layer: testing
+  targetLayer: application
+  category: structural
 - source: testing.testcasesketch.finite-positions-puts-a-node-without-a-finite-position-back-where-it-started
   target: application.applicationfunction.finite-position-repair
   predicate: tests
@@ -9510,6 +9598,30 @@
   layer: testing
   targetLayer: ux
   category: structural
+- source: testing.testcasesketch.image-references-finds-a-tag-with-no-distro
+  target: application.applicationfunction.playwright-image-version-checking
+  predicate: tests
+  layer: testing
+  targetLayer: application
+  category: structural
+- source: testing.testcasesketch.image-references-finds-each-image-and-its-version
+  target: application.applicationfunction.playwright-image-version-checking
+  predicate: tests
+  layer: testing
+  targetLayer: application
+  category: structural
+- source: testing.testcasesketch.image-references-finds-nothing-in-a-workflow-without-one
+  target: application.applicationfunction.playwright-image-version-checking
+  predicate: tests
+  layer: testing
+  targetLayer: application
+  category: structural
+- source: testing.testcasesketch.image-references-reads-a-floating-tag-or-none-as-no-version
+  target: application.applicationfunction.playwright-image-version-checking
+  predicate: tests
+  layer: testing
+  targetLayer: application
+  category: structural
 - source: testing.testcasesketch.ime-composition-757-an-enter-during-a-composition-does-not-run-the-highlighted-command-or-close-the-6fc1aa70
   target: motivation.requirement.escape-and-enter-during-an-ime-composition-belong-to-the-composition
   predicate: satisfies
@@ -9620,6 +9732,30 @@
   category: structural
 - source: testing.testcasesketch.insert-section-refuses-text-under-unreleased
   target: application.applicationfunction.changelog-gathering
+  predicate: tests
+  layer: testing
+  targetLayer: application
+  category: structural
+- source: testing.testcasesketch.install-playwright-browsers-mjs-check-only-fails-naming-each-browser-that-cannot-launch
+  target: application.applicationfunction.playwright-browser-launch-checking
+  predicate: tests
+  layer: testing
+  targetLayer: application
+  category: structural
+- source: testing.testcasesketch.install-playwright-browsers-mjs-check-only-installs-nothing-and-passes-when-every-browser-launches
+  target: application.applicationfunction.playwright-browser-launch-checking
+  predicate: tests
+  layer: testing
+  targetLayer: application
+  category: structural
+- source: testing.testcasesketch.install-playwright-browsers-mjs-without-the-flag-falls-back-to-the-browsers-alone-when-the-install-2af1c610
+  target: application.applicationfunction.playwright-browser-launch-checking
+  predicate: tests
+  layer: testing
+  targetLayer: application
+  category: structural
+- source: testing.testcasesketch.install-playwright-browsers-mjs-without-the-flag-it-installs-with-the-libraries-first-then-checks
+  target: application.applicationfunction.playwright-browser-launch-checking
   predicate: tests
   layer: testing
   targetLayer: application
@@ -9894,7 +10030,19 @@
   layer: testing
   targetLayer: ux
   category: structural
-- source: testing.testcasesketch.integration-confirm-dialog-states-typed-empty-typed-matched-and-loading-snapshots-in-both-canvases
+- source: testing.testcasesketch.integration-confirm-dialog-states-canvas-canvas-loading-both-buttons-off-confirm-spinning-nothing-b1695c92
+  target: ux.librarycomponent.confirm-dialog
+  predicate: tests
+  layer: testing
+  targetLayer: ux
+  category: structural
+- source: testing.testcasesketch.integration-confirm-dialog-states-canvas-canvas-typed-empty-confirm-is-off-until-the-name-is-typed
+  target: ux.librarycomponent.confirm-dialog
+  predicate: tests
+  layer: testing
+  targetLayer: ux
+  category: structural
+- source: testing.testcasesketch.integration-confirm-dialog-states-canvas-canvas-typed-matched-confirm-is-on
   target: ux.librarycomponent.confirm-dialog
   predicate: tests
   layer: testing
@@ -13541,6 +13689,24 @@
   layer: testing
   targetLayer: application
   category: structural
+- source: testing.testcasesketch.main-returns-0-and-says-so-when-everything-matches-and-ignores-non-yaml-files
+  target: application.applicationfunction.playwright-image-version-checking
+  predicate: tests
+  layer: testing
+  targetLayer: application
+  category: structural
+- source: testing.testcasesketch.main-returns-1-naming-both-versions-on-a-mismatch
+  target: application.applicationfunction.playwright-image-version-checking
+  predicate: tests
+  layer: testing
+  targetLayer: application
+  category: structural
+- source: testing.testcasesketch.main-throws-a-clear-error-when-playwright-test-is-not-installed
+  target: application.applicationfunction.playwright-image-version-checking
+  predicate: tests
+  layer: testing
+  targetLayer: application
+  category: structural
 - source: testing.testcasesketch.map-canvas-pin-popover-inside-a-modal-the-first-escape-closes-only-the-pin-popover-the-second-e5147256
   target: application.applicationfunction.overlay-escape-stack
   predicate: tests
@@ -13775,8 +13941,20 @@
   layer: testing
   targetLayer: application
   category: structural
+- source: testing.testcasesketch.on-bus-branch-398-keeps-the-drawn-route-and-confines-label-anchors-and-sampling-to-the-branch
+  target: application.applicationfunction.polyline-to-routed-edge
+  predicate: tests
+  layer: testing
+  targetLayer: application
+  category: structural
 - source: testing.testcasesketch.on-bus-branch-398-leaves-a-member-with-no-run-of-its-own-only-its-far-end
   target: application.applicationfunction.bus-member-label-branches
+  predicate: tests
+  layer: testing
+  targetLayer: application
+  category: structural
+- source: testing.testcasesketch.on-bus-branch-398-leaves-a-member-with-no-run-of-its-own-only-its-far-end
+  target: application.applicationfunction.polyline-to-routed-edge
   predicate: tests
   layer: testing
   targetLayer: application
@@ -18941,6 +19119,12 @@
   layer: testing
   targetLayer: ux
   category: structural
+- source: testing.testcasesketch.without-comments-drops-comment-lines-and-trailing-comments-keeps-a-inside-a-word
+  target: application.applicationfunction.playwright-image-version-checking
+  predicate: tests
+  layer: testing
+  targetLayer: application
+  category: structural
 - source: testing.testcasesketch.yield-to-paint-never-runs-once-cancelled-at-any-stage
   target: application.applicationfunction.yield-to-paint
   predicate: tests
@@ -22418,7 +22602,17 @@
   layer: testing
   category: structural
 - source: testing.testcoveragetarget.confirm-dialog-pending-state
-  target: testing.testcasesketch.integration-confirm-dialog-states-typed-empty-typed-matched-and-loading-snapshots-in-both-canvases
+  target: testing.testcasesketch.integration-confirm-dialog-states-canvas-canvas-loading-both-buttons-off-confirm-spinning-nothing-b1695c92
+  predicate: composes
+  layer: testing
+  category: structural
+- source: testing.testcoveragetarget.confirm-dialog-pending-state
+  target: testing.testcasesketch.integration-confirm-dialog-states-canvas-canvas-typed-empty-confirm-is-off-until-the-name-is-typed
+  predicate: composes
+  layer: testing
+  category: structural
+- source: testing.testcoveragetarget.confirm-dialog-pending-state
+  target: testing.testcasesketch.integration-confirm-dialog-states-canvas-canvas-typed-matched-confirm-is-on
   predicate: composes
   layer: testing
   category: structural
@@ -32923,6 +33117,133 @@
   predicate: covers
   layer: testing
   targetLayer: ux
+  category: structural
+- source: testing.testcoveragetarget.playwright-browser-install-script-tests
+  target: testing.testcasesketch.install-playwright-browsers-mjs-check-only-fails-naming-each-browser-that-cannot-launch
+  predicate: composes
+  layer: testing
+  category: structural
+- source: testing.testcoveragetarget.playwright-browser-install-script-tests
+  target: testing.testcasesketch.install-playwright-browsers-mjs-check-only-installs-nothing-and-passes-when-every-browser-launches
+  predicate: composes
+  layer: testing
+  category: structural
+- source: testing.testcoveragetarget.playwright-browser-install-script-tests
+  target: testing.testcasesketch.install-playwright-browsers-mjs-without-the-flag-falls-back-to-the-browsers-alone-when-the-install-2af1c610
+  predicate: composes
+  layer: testing
+  category: structural
+- source: testing.testcoveragetarget.playwright-browser-install-script-tests
+  target: testing.testcasesketch.install-playwright-browsers-mjs-without-the-flag-it-installs-with-the-libraries-first-then-checks
+  predicate: composes
+  layer: testing
+  category: structural
+- source: testing.testcoveragetarget.playwright-browser-install-script-tests
+  target: application.applicationfunction.playwright-browser-launch-checking
+  predicate: covers
+  layer: testing
+  targetLayer: application
+  category: structural
+- source: testing.testcoveragetarget.playwright-image-check-script-tests
+  target: testing.testcasesketch.find-problems-fails-a-commented-out-image-which-is-no-image
+  predicate: composes
+  layer: testing
+  category: structural
+- source: testing.testcoveragetarget.playwright-image-check-script-tests
+  target: testing.testcasesketch.find-problems-fails-a-floating-tag-even-when-the-others-are-pinned
+  predicate: composes
+  layer: testing
+  category: structural
+- source: testing.testcoveragetarget.playwright-image-check-script-tests
+  target: testing.testcasesketch.find-problems-fails-a-package-json-that-does-not-list-playwright-test
+  predicate: composes
+  layer: testing
+  category: structural
+- source: testing.testcoveragetarget.playwright-image-check-script-tests
+  target: testing.testcasesketch.find-problems-fails-a-pin-that-is-not-what-is-installed
+  predicate: composes
+  layer: testing
+  category: structural
+- source: testing.testcoveragetarget.playwright-image-check-script-tests
+  target: testing.testcasesketch.find-problems-fails-a-range-in-package-json-naming-the-installed-version
+  predicate: composes
+  layer: testing
+  category: structural
+- source: testing.testcoveragetarget.playwright-image-check-script-tests
+  target: testing.testcasesketch.find-problems-fails-a-workflow-that-runs-the-suite-or-the-launch-check-with-no-image-though-another-c4c0b175
+  predicate: composes
+  layer: testing
+  category: structural
+- source: testing.testcoveragetarget.playwright-image-check-script-tests
+  target: testing.testcasesketch.find-problems-fails-when-no-workflow-uses-the-image
+  predicate: composes
+  layer: testing
+  category: structural
+- source: testing.testcoveragetarget.playwright-image-check-script-tests
+  target: testing.testcasesketch.find-problems-leaves-a-workflow-that-runs-no-browsers-alone
+  predicate: composes
+  layer: testing
+  category: structural
+- source: testing.testcoveragetarget.playwright-image-check-script-tests
+  target: testing.testcasesketch.find-problems-names-both-versions-and-the-file-when-a-tag-differs
+  predicate: composes
+  layer: testing
+  category: structural
+- source: testing.testcoveragetarget.playwright-image-check-script-tests
+  target: testing.testcasesketch.find-problems-passes-when-the-pin-the-install-and-every-tag-agree
+  predicate: composes
+  layer: testing
+  category: structural
+- source: testing.testcoveragetarget.playwright-image-check-script-tests
+  target: testing.testcasesketch.find-problems-reports-every-workflow-that-differs
+  predicate: composes
+  layer: testing
+  category: structural
+- source: testing.testcoveragetarget.playwright-image-check-script-tests
+  target: testing.testcasesketch.image-references-finds-a-tag-with-no-distro
+  predicate: composes
+  layer: testing
+  category: structural
+- source: testing.testcoveragetarget.playwright-image-check-script-tests
+  target: testing.testcasesketch.image-references-finds-each-image-and-its-version
+  predicate: composes
+  layer: testing
+  category: structural
+- source: testing.testcoveragetarget.playwright-image-check-script-tests
+  target: testing.testcasesketch.image-references-finds-nothing-in-a-workflow-without-one
+  predicate: composes
+  layer: testing
+  category: structural
+- source: testing.testcoveragetarget.playwright-image-check-script-tests
+  target: testing.testcasesketch.image-references-reads-a-floating-tag-or-none-as-no-version
+  predicate: composes
+  layer: testing
+  category: structural
+- source: testing.testcoveragetarget.playwright-image-check-script-tests
+  target: testing.testcasesketch.main-returns-0-and-says-so-when-everything-matches-and-ignores-non-yaml-files
+  predicate: composes
+  layer: testing
+  category: structural
+- source: testing.testcoveragetarget.playwright-image-check-script-tests
+  target: testing.testcasesketch.main-returns-1-naming-both-versions-on-a-mismatch
+  predicate: composes
+  layer: testing
+  category: structural
+- source: testing.testcoveragetarget.playwright-image-check-script-tests
+  target: testing.testcasesketch.main-throws-a-clear-error-when-playwright-test-is-not-installed
+  predicate: composes
+  layer: testing
+  category: structural
+- source: testing.testcoveragetarget.playwright-image-check-script-tests
+  target: testing.testcasesketch.without-comments-drops-comment-lines-and-trailing-comments-keeps-a-inside-a-word
+  predicate: composes
+  layer: testing
+  category: structural
+- source: testing.testcoveragetarget.playwright-image-check-script-tests
+  target: application.applicationfunction.playwright-image-version-checking
+  predicate: covers
+  layer: testing
+  targetLayer: application
   category: structural
 - source: testing.testcoveragetarget.primitive-components
   target: testing.testcasesketch.integration-primitive-components-badge-component-status-dots
