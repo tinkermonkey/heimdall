@@ -40,6 +40,13 @@ const CONTROL_SELECTOR = [
   "[role='spinbutton']",
   "[role='menu']",
   "[role='listbox']",
+  "[role='tablist']",
+  "[role='radiogroup']",
+  "[role='grid']",
+  "[role='tree']",
+  "[role='toolbar']",
+  'video[controls]',
+  'audio[controls]',
 ].join(', ')
 
 /**

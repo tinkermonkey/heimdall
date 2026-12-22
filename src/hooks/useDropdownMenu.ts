@@ -5,6 +5,12 @@ export interface UseDropdownMenuOptions {
   triggerRef: React.RefObject<HTMLElement>
   panelRef: React.RefObject<HTMLElement>
   isOpen: boolean
+  /**
+   * Whether the panel is drawn, when that differs from `isOpen` (EntityPicker keeps `isOpen` true with no
+   * results to show). Only a drawn panel is on the overlay stack, so Escape never goes to a panel nobody sees.
+   * Defaults to `isOpen`.
+   */
+  panelVisible?: boolean
   onClose: () => void
   itemSelector?: string
   restoreFocus?: boolean
@@ -22,6 +28,7 @@ export function useDropdownMenu({
   triggerRef,
   panelRef,
   isOpen,
+  panelVisible = isOpen,
   onClose,
   itemSelector = DEFAULT_ITEM_SELECTOR,
   restoreFocus = true,
@@ -55,7 +62,7 @@ export function useDropdownMenu({
   }, [isOpen, getItems, restoreFocus, triggerRef, panelRef])
 
   // An open panel is the topmost overlay: Escape closes it and only it, even inside a Modal or a Lightbox.
-  useOverlayEscape(isOpen, onClose)
+  useOverlayEscape(isOpen && panelVisible, onClose)
 
   // Outside click.
   useEffect(() => {

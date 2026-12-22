@@ -9,7 +9,7 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  background: rgba(0, 0, 0, 0.72);
+  background: rgba(0, 0, 0, 0.5);
   animation: lightbox-fade 80ms ease-out;
 }
 
@@ -126,10 +126,11 @@
   background: rgb(var(--canvas-card));
   color: rgb(var(--canvas-fg-1));
   cursor: pointer;
-  transition: border-color 80ms ease-out;
+  transition: background 80ms ease-out, border-color 80ms ease-out;
 }
 
 .lightbox__nav:hover:not([aria-disabled='true']) {
+  background: rgb(var(--canvas-surface-2));
   border-color: rgb(var(--canvas-border-strong));
 }
 
@@ -256,6 +257,10 @@
 
   .lightbox__nav {
     background: rgb(var(--canvas-card) / 0.85);
+  }
+
+  .lightbox__strip {
+    display: none;
   }
 
   .lightbox__nav--prev {
