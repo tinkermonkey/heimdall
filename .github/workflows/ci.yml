@@ -146,9 +146,6 @@ jobs:
       - name: Install dependencies
         run: npm ci
 
-      - name: Simulate an apt outage (demo, reverted)
-        run: echo 'Acquire::http::Proxy "http://127.0.0.1:9";' | sudo tee /etc/apt/apt.conf.d/99broken
-
       # Installs Chromium, Firefox and WebKit with their system libraries (falling back to the
       # browsers alone if apt fails), then launches each one: a browser that can't launch fails
       # this step by name instead of the tests (#724). Dockerfile.agent runs the same script.
