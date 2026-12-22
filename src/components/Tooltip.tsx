@@ -30,7 +30,8 @@ export interface TooltipProps
    * the element this Tooltip wraps. Visibility tracks this prop directly. With no `onOpenChange`, `children`'s pointer/focus events and Escape
    * do not show or hide it (the caller owns the state) and `delay` has no effect. With
    * `onOpenChange`, hovering and focusing the trigger ask for it to open (after `delay`), and
-   * pointer leave, blur and Escape ask for it to close: the caller decides by updating `open`.
+   * pointer leave (unless keyboard focus arrived on the trigger and is still there), blur and Escape ask for it to close:
+   * the caller decides by updating `open`.
    * Omit for the default hover/focus-driven behavior.
    */
   open?: boolean
@@ -38,10 +39,10 @@ export interface TooltipProps
   defaultOpen?: boolean
   /**
    * Called with the next visibility on every show and every dismissal: the delayed hover or focus
-   * show, pointer leave, blur, Escape, and `disabled` turning on while shown. It fires for a
-   * controlled tooltip too, as a request: the tooltip then follows `open`. A controlled tooltip
-   * (`open`) is on the Escape stack only while it is shown and has this callback; without it Escape
-   * passes through to the overlay underneath, as before.
+   * show, pointer leave (not while keyboard focus that arrived on the trigger is still there), blur, Escape, and `disabled`
+   * turning on while shown. It fires for a controlled tooltip too, as a request: the tooltip then
+   * follows `open`. A controlled tooltip (`open`) is on the Escape stack only while it is shown and
+   * has this callback; without it Escape passes through to the overlay underneath, as before.
    */
   onOpenChange?: (open: boolean) => void
   /**
@@ -66,7 +67,9 @@ export interface TooltipProps
  * the forwarded `ref` is that span's. Other props (`data-testid`, `aria-*`, `style`) go on the card.
  * Meets WCAG 1.4.13: the pointer can move onto the card, and Escape hides it without moving focus.
  * It hides 100ms after the pointer leaves the trigger and the card, as soon as focus leaves both,
- * and on Escape. The card can be pressed and selected while the trigger holds focus.
+ * and on Escape; while keyboard focus that arrived on the trigger is still there, pointer leave leaves it
+ * shown (WCAG 1.4.13 persistent: blur, Escape, `disabled`, or the app setting `open` to false end it). The card can be pressed and selected
+ * while the trigger holds focus.
  */
 export const Tooltip = forwardRef<HTMLSpanElement, TooltipProps>(function Tooltip(
   {
@@ -104,6 +107,10 @@ export const Tooltip = forwardRef<HTMLSpanElement, TooltipProps>(function Toolti
   const [resolvedPlacement, setResolvedPlacement] = useState<TooltipPlacement>(placement)
   const showTimer = useRef<ReturnType<typeof setTimeout>>()
   const hideTimer = useRef<ReturnType<typeof setTimeout>>()
+  // Set when keyboard focus arrived on the trigger; cleared when the card is dismissed (blur, Escape,
+  // disabled). Only then does pointer leave leave the card shown, so a card the user dismissed with Escape
+  // is not kept by a later hover.
+  const focusHold = useRef(false)
   const wrapperRef = useRef<HTMLSpanElement | null>(null)
   const tooltipRef = useRef<HTMLDivElement>(null)
   const autoId = useId()
@@ -136,6 +143,7 @@ export const Tooltip = forwardRef<HTMLSpanElement, TooltipProps>(function Toolti
     if (disabled) {
       clearTimeout(showTimer.current)
       clearTimeout(hideTimer.current)
+      focusHold.current = false
       if (canRequest) setOpenRef.current(false)
     }
   }, [disabled, canRequest])
@@ -266,16 +274,33 @@ export const Tooltip = forwardRef<HTMLSpanElement, TooltipProps>(function Toolti
     }, delay)
   }
 
+  // Whether keyboard focus is on the trigger, or on something in the card. `:focus-visible` leaves out
+  // the focus a mouse click gives a button, so a click followed by the pointer moving away still hides
+  // the card; where the browser has no `:focus-visible`, any focus counts.
+  const holdsKeyboardFocus = () => {
+    const active = document.activeElement
+    if (!active || !(wrapperRef.current?.contains(active) || tooltipRef.current?.contains(active))) return false
+    try {
+      return active.matches(':focus-visible')
+    } catch {
+      return true
+    }
+  }
+
   // Pointer leaving the trigger or the card hides after a short delay, so the pointer can cross
-  // the gap onto the card (WCAG 1.4.13 hoverable); entering either cancels it.
+  // the gap onto the card (WCAG 1.4.13 hoverable); entering either cancels it. While keyboard focus
+  // that arrived on the trigger is still there, the card is persistent: pointer leave leaves it
+  // (and a focus show still pending) alone, and blur, Escape or the app setting `open` to false end it.
   const scheduleHide = () => {
     if (!canRequest) return
-    clearTimeout(showTimer.current)
     clearTimeout(hideTimer.current)
+    if (focusHold.current && holdsKeyboardFocus()) return
+    clearTimeout(showTimer.current)
     hideTimer.current = setTimeout(() => setOpenRef.current(false), HIDE_DELAY_MS)
   }
 
   const hide = () => {
+    focusHold.current = false
     if (!canRequest) return
     clearTimeout(showTimer.current)
     clearTimeout(hideTimer.current)
@@ -283,6 +308,11 @@ export const Tooltip = forwardRef<HTMLSpanElement, TooltipProps>(function Toolti
   }
 
   const keepOpen = () => clearTimeout(hideTimer.current)
+
+  const handleFocus = () => {
+    focusHold.current = holdsKeyboardFocus()
+    show()
+  }
 
   // A press on the card (its text, or a link in it) moves focus off the trigger, to the link or to
   // the body, before the press ends. Until it does, that blur is not the user leaving.
@@ -352,7 +382,7 @@ export const Tooltip = forwardRef<HTMLSpanElement, TooltipProps>(function Toolti
       className="tooltip-wrapper"
       onPointerEnter={show}
       onPointerLeave={scheduleHide}
-      onFocus={show}
+      onFocus={handleFocus}
       onBlur={handleBlur}
     >
       {React.cloneElement(children, cardDrawn ? { 'aria-describedby': describedBy } : {})}

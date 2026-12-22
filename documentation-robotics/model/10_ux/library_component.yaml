@@ -540,7 +540,7 @@ ux.librarycomponent.command-palette:
   type: librarycomponent
   layer_id: ux
   name: CommandPalette
-  description: Keyboard-driven command launcher with optional groups. Shown by `open`; `isOpen` is a deprecated alias and `open` wins when both are given (#684). Renders in a portal on document.body above the other overlays (#706). The query can be controlled (`query` / `onQueryChange` / `defaultQuery`, which an uncontrolled palette takes each time it opens), the built-in substring filter (`defaultCommandFilter`, matching string labels, descriptions and `searchText`) can be replaced or switched off (`filter`), labels and descriptions can be nodes, a new query puts the selection on the first match and the selection stays on a row when the list shrinks, and attributes and test ids reach the dialog, input and items. An open palette is on the overlay Escape stack, so Escape closes it alone over a Modal (#744). An Enter pressed during an IME composition commits the candidate and does not run the highlighted command (#757).
+  description: Keyboard-driven command launcher with optional groups. Shown by `open`; `isOpen` is a deprecated alias and `open` wins when both are given (#684). Renders in a portal on document.body above the other overlays (#706). The query can be controlled (`query` / `onQueryChange` / `defaultQuery`, which an uncontrolled palette takes each time it opens), the built-in substring filter (`defaultCommandFilter`, matching string labels, descriptions and `searchText`) can be replaced or switched off (`filter`), labels and descriptions can be nodes, a new query puts the selection on the first match and the selection stays on a row when the list shrinks, and attributes and test ids reach the dialog, input and items. An open palette is on the overlay Escape stack, so Escape closes it alone over a Modal (#744). An Enter pressed during an IME composition commits the candidate and does not run the highlighted command (#757); an ArrowUp or ArrowDown pressed during a composition does not move the highlight and is not claimed, so the IME keeps its candidate navigation (#765).
   attributes:
     type: navigation
     category: heimdall-overlays
@@ -554,8 +554,8 @@ ux.librarycomponent.command-palette:
         symbol: defaultCommandFilter
   metadata:
     created_at: 2026-11-23T16:44:48.924Z
-    updated_at: 2026-12-22T13:36:49.410Z
-    version: 7
+    updated_at: 2026-12-22T15:08:47.829Z
+    version: 8
 ux.librarycomponent.config-tile:
   id: f4e9154e-393a-4a4b-bf08-e2f0b9e5eb65
   path: ux.librarycomponent.config-tile
@@ -857,7 +857,7 @@ ux.librarycomponent.graph-canvas-ux:
   type: librarycomponent
   layer_id: ux
   name: GraphCanvas (UX)
-  description: 'Interactive graph canvas: pan/zoom viewport with history, selectable, hoverable and draggable nodes and edges, jointly placed edge labels, tooltips and popovers, toolbar, and progressive-disclosure collapse controls, over nine layouts, or over a caller''s OrthogonalLayout instance (layoutEngine, which implies layout="orthogonal"). One reveal rule for hidden edges: revealEdges names the edges to draw for the focus and labelOnlyInFocus the edges whose label shows only in focus. Under layout="compound" a group''s label strip is a keyboard target (role=button, aria-pressed, focus ring, Enter/Space select) with optional roving-focus hooks: groupTabStopId, onGroupFocus, onGroupKeyDown, groupsRef and focusGroup. Escape inside the canvas (handleCanvasKeyDown) closes the open popover or clears the lane selection and stops propagation, so the overlay Escape stack never sees it; with nothing to close it passes on, and the maximized view, which is on the stack, leaves when nothing sits above it.'
+  description: 'Interactive graph canvas: pan/zoom viewport with history, selectable, hoverable and draggable nodes and edges, jointly placed edge labels, tooltips and popovers, toolbar, and progressive-disclosure collapse controls, over nine layouts, or over a caller''s OrthogonalLayout instance (layoutEngine, which implies layout="orthogonal"). One reveal rule for hidden edges: revealEdges names the edges to draw for the focus and labelOnlyInFocus the edges whose label shows only in focus. Under layout="compound" a group''s label strip is a keyboard target (role=button, aria-pressed, focus ring, Enter/Space select) with optional roving-focus hooks: groupTabStopId, onGroupFocus, onGroupKeyDown, groupsRef and focusGroup. Escape inside the canvas (handleCanvasKeyDown) closes the open popover or clears the lane selection and stops propagation, so the overlay Escape stack never sees it; an Escape pressed during an IME composition (isComposing) is left to the composition and closes nothing (#765); with nothing to close it passes on, and the maximized view, which is on the stack, leaves when nothing sits above it.'
   attributes:
     type: display
   source_reference:
@@ -867,8 +867,8 @@ ux.librarycomponent.graph-canvas-ux:
         symbol: GraphCanvas
   metadata:
     created_at: 2026-09-18T14:39:45.025Z
-    updated_at: 2026-12-22T13:36:49.410Z
-    version: 2
+    updated_at: 2026-12-22T15:08:47.829Z
+    version: 3
 ux.librarycomponent.graph-collapse-control-ux:
   id: 7bb0aa42-8b6c-441d-bf64-a25f868a86c3
   path: ux.librarycomponent.graph-collapse-control-ux
@@ -2485,7 +2485,7 @@ ux.librarycomponent.tooltip:
   type: librarycomponent
   layer_id: ux
   name: Tooltip
-  description: "Short hover/focus hint attached to a single child element. Tooltip.tsx renders the card through createPortal into resolveOverlayHost(wrapper) (the fullscreen element, or the nearest [data-overlay-root], when the trigger is in one; else document.body; portal={false} keeps it inside the .tooltip-wrapper span), at position: fixed with z-index 2000 so it draws above dropdown panels, the CommandPalette and a Modal. computeTooltipPosition places it from the wrapper's rect and it is re-measured on scroll (capture), resize and ResizeObserver. The card registers with registerPortalOwner, so a click on it counts as inside the Popover or dropdown panel that holds the trigger. Pointer leave from the trigger or the card hides after 100ms and entering either cancels it. A blur whose relatedTarget is in the card or the wrapper is ignored, and so is a blur while a pointer press on the card is in progress, so the card can be pressed and selected while the trigger holds focus; focus leaving the trigger and the card hides it at once. State is open (controlled), defaultOpen and onOpenChange(open), which fires on every show and dismissal (Escape, pointer leave, blur, disabled): a controlled tooltip with onOpenChange takes hover and focus as requests and Escape as a request to close, and one with open and no onOpenChange ignores them, as before. useOverlayEscape registers the tooltip while it is shown and is either uncontrolled or controlled with onOpenChange, so Escape hides it or asks to without touching focus; a controlled tooltip with no onOpenChange is not on the stack (#757). aria-describedby on the child is kept and the tooltip id appended, and only while the card is in the document (a server-rendered portalled tooltip sets none). forwardRef gives the wrapper span; rest props go on the card."
+  description: "Short hover/focus hint attached to a single child element. Tooltip.tsx renders the card through createPortal into resolveOverlayHost(wrapper) (the fullscreen element, or the nearest [data-overlay-root], when the trigger is in one; else document.body; portal={false} keeps it inside the .tooltip-wrapper span), at position: fixed with z-index 2000 so it draws above dropdown panels, the CommandPalette and a Modal. computeTooltipPosition places it from the wrapper's rect and it is re-measured on scroll (capture), resize and ResizeObserver. The card registers with registerPortalOwner, so a click on it counts as inside the Popover or dropdown panel that holds the trigger. Pointer leave from the trigger or the card hides after 100ms and entering either cancels it, unless keyboard focus arrived on the trigger and is still there (focusHold, set in handleFocus when holdsKeyboardFocus() is true: the focused element is in the wrapper or the card and matches :focus-visible, or any focus where the browser has no :focus-visible): then pointer leave leaves the card shown and a focus show still pending is not cancelled, and blur, Escape, disabled and the app setting open to false still hide it, which also clears the hold, so a later hover shows the card and the pointer leaving hides it as usual (#765). A mouse click on a button is not :focus-visible, so it does not hold the card. A blur whose relatedTarget is in the card or the wrapper is ignored, and so is a blur while a pointer press on the card is in progress, so the card can be pressed and selected while the trigger holds focus; focus leaving the trigger and the card hides it at once. State is open (controlled), defaultOpen and onOpenChange(open), which fires on every show and dismissal (Escape, pointer leave, blur, disabled): a controlled tooltip with onOpenChange takes hover and focus as requests and Escape as a request to close, and one with open and no onOpenChange ignores them, as before. useOverlayEscape registers the tooltip while it is shown and is either uncontrolled or controlled with onOpenChange, so Escape hides it or asks to without touching focus; a controlled tooltip with no onOpenChange is not on the stack (#757). aria-describedby on the child is kept and the tooltip id appended, and only while the card is in the document (a server-rendered portalled tooltip sets none). forwardRef gives the wrapper span; rest props go on the card."
   attributes:
     type: display
     category: heimdall-overlays
@@ -2497,8 +2497,8 @@ ux.librarycomponent.tooltip:
         symbol: Tooltip
   metadata:
     created_at: 2026-11-23T16:44:48.924Z
-    updated_at: 2026-12-22T13:36:49.410Z
-    version: 3
+    updated_at: 2026-12-22T15:08:47.829Z
+    version: 4
 ux.librarycomponent.topbar:
   id: 88998b31-0b65-416f-b718-fb787ba24dd5
   path: ux.librarycomponent.topbar

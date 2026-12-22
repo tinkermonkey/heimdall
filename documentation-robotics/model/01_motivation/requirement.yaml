@@ -120,7 +120,7 @@ motivation.requirement.escape-and-enter-during-an-ime-composition-belong-to-the-
   type: requirement
   layer_id: motivation
   name: Escape and Enter During an IME Composition Belong to the Composition
-  description: "Decision #757 (Austin, 2026-12-22): an Escape or Enter pressed while an IME composition is open (isComposing) cancels or commits the composition and is not acted on by the overlay Escape stack's document listener or by CommandPalette's Enter, as ConfirmDialog's typed-name field and Topbar's search already do. GraphCanvas's own in-canvas Escape handler and the palette's arrow keys are outside this decision. Safari sends the Enter that commits a candidate after compositionend, so isComposing is false for it and it is not covered."
+  description: "Decisions #757 and #765 (Austin, 2026-12-22): the keys an IME composition uses belong to the composition. An Escape or Enter pressed while a composition is open (isComposing) cancels or commits it and is not acted on by the overlay Escape stack's document listener, by CommandPalette's Enter, or by GraphCanvas's own in-canvas Escape handler (a field inside a node popover keeps the popover); CommandPalette's ArrowUp and ArrowDown during a composition do not move the highlight and are not claimed, so the IME keeps its candidate navigation. ConfirmDialog's typed-name field and Topbar's search already did the same. Safari sends the Enter that commits a candidate after compositionend, so isComposing is false for it and it is not covered."
   attributes:
     requirementType: functional
     priority: medium
@@ -134,10 +134,12 @@ motivation.requirement.escape-and-enter-during-an-ime-composition-belong-to-the-
         symbol: createOverlayEscapeStack
       - file: src/components/CommandPalette.tsx
         symbol: CommandPalette
+      - file: src/components/GraphCanvas.tsx
+        symbol: GraphCanvas
   metadata:
     created_at: 2026-12-22T13:18:18.093Z
-    updated_at: 2026-12-22T13:18:18.093Z
-    version: 1
+    updated_at: 2026-12-22T15:08:47.829Z
+    version: 2
 motivation.requirement.escape-closes-only-the-topmost-overlay:
   id: d26371fd-b868-497e-8749-187ab266989f
   path: motivation.requirement.escape-closes-only-the-topmost-overlay
@@ -615,7 +617,7 @@ motivation.requirement.tooltip-is-dismissible-hoverable-and-persistent:
   type: requirement
   layer_id: motivation
   name: Tooltip Is Dismissible, Hoverable and Persistent
-  description: "Decision #665 (WCAG 1.4.13), extended by #757: Tooltip's card renders in a portal in resolveOverlayHost's host (the fullscreen element, or the nearest [data-overlay-root], when the trigger is in one; else document.body) so an overflow ancestor cannot clip it; Escape hides it without moving focus, and a controlled tooltip is closed by Escape through onOpenChange (with no onOpenChange it stays off the Escape stack); the pointer can move onto the card, and the card can be pressed and selected while the trigger holds focus; a click on the portalled card counts as inside the Popover or dropdown panel that holds the trigger; the trigger's own aria-describedby is kept, with the tooltip id appended once the card is in the document."
+  description: "Decision #665 (WCAG 1.4.13), extended by #757 and #765: Tooltip's card renders in a portal in resolveOverlayHost's host (the fullscreen element, or the nearest [data-overlay-root], when the trigger is in one; else document.body) so an overflow ancestor cannot clip it; Escape hides it without moving focus, and a controlled tooltip is closed by Escape through onOpenChange (with no onOpenChange it stays off the Escape stack); the pointer can move onto the card, and the card can be pressed and selected while the trigger holds focus; the card stays while keyboard focus that arrived on the trigger is still there, so pointer leave does not hide it and only blur, Escape, disabled or the app setting open to false do (a pointer leave with focus elsewhere, or after a mouse click on a button, hides after 100ms; after Escape a later hover shows the card and the pointer leaving hides it as usual); a click on the portalled card counts as inside the Popover or dropdown panel that holds the trigger; the trigger's own aria-describedby is kept, with the tooltip id appended once the card is in the document."
   attributes:
     requirementType: functional
     priority: medium
@@ -626,8 +628,8 @@ motivation.requirement.tooltip-is-dismissible-hoverable-and-persistent:
         symbol: Tooltip
   metadata:
     created_at: 2026-12-22T01:00:39.076Z
-    updated_at: 2026-12-22T13:36:49.410Z
-    version: 2
+    updated_at: 2026-12-22T15:08:47.829Z
+    version: 3
 motivation.requirement.upstream-publishing-workflows-are-inert-in-a-mirror:
   id: 3de7e031-6424-4600-8f90-4f9023e62e48
   path: motivation.requirement.upstream-publishing-workflows-are-inert-in-a-mirror

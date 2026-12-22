@@ -1,0 +1,21 @@
+id: changeset-1797950947445-jaoxfrien
+name: ime-arrows-and-tooltip-focus-765
+description: |-
+  Austin's decisions of 2026-12-22 on #765 (the follow-up to #757): the IME guard reaches the last two overlay keys, and a Tooltip stays while its trigger holds keyboard focus.
+
+  **In scope:**
+  - `ux.librarycomponent.command-palette`: ArrowUp and ArrowDown pressed during an IME composition (`isComposing`) do not move the highlight and are not claimed, as Escape and Enter already are.
+  - `ux.librarycomponent.graph-canvas-ux`: the in-canvas Escape handler (`handleCanvasKeyDown`) ignores an Escape with `isComposing`, so a field inside a node popover keeps the popover.
+  - `ux.librarycomponent.tooltip`: pointer leave does not hide the card while the trigger holds keyboard focus (`:focus-visible`); blur, Escape and `onOpenChange(false)` still do, and a pointer leave with focus elsewhere hides after 100ms as before.
+  - `motivation.requirement.escape-and-enter-during-an-ime-composition-belong-to-the-composition`: now also the palette's arrows and GraphCanvas's own Escape.
+  - `motivation.requirement.tooltip-is-dismissible-hoverable-and-persistent`: persistent while the trigger holds keyboard focus.
+  - Test sketches for the Vitest and Playwright tests, and their coverage targets.
+
+  **Done when:** each decision has a test that fails on the old code, no snapshot moves, the `heimdall-overlays` and `heimdall-graph` skills and a changelog fragment say the same, and the as-built extraction matches this plan.
+created: 2026-12-22T14:49:07.466Z
+modified: 2026-12-22T15:08:50.171Z
+status: committed
+baseSnapshot: v2:sha256:cce3290590bdea440311f07186f32ea44b64436e22edb014218984132f776bf3
+origin:
+  kind: plan
+purpose: plan
