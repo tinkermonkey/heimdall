@@ -243,6 +243,8 @@ body.dark-canvas .shell-layout__content {
 .drawer.shell-layout__drawer {
   background: rgb(var(--shell-bg));
   border-color: rgb(var(--shell-border));
+  padding-left: 0;
+  padding-bottom: 0;
 }
 
 .shell-layout__drawer .drawer__header {
@@ -262,11 +264,6 @@ body.dark-canvas .shell-layout__content {
    cover. At the top that band joins the close row, on the shell surface. At the left and bottom it is
    the body's own padding, on the Sidebar's surface, so no darker strip shows beside or below the Sidebar
    (#746). Both are 0 without `viewport-fit=cover`, where the Sidebar fills the body. */
-.drawer.shell-layout__drawer {
-  padding-left: 0;
-  padding-bottom: 0;
-}
-
 .shell-layout__drawer .drawer__body {
   box-sizing: border-box;
   padding: 0 0 env(safe-area-inset-bottom, 0px) env(safe-area-inset-left, 0px);

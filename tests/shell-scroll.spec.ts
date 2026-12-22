@@ -538,6 +538,8 @@ test.describe('ShellLayout safe area', () => {
     const [canvas, lastRow] = await Promise.all([rect(page, '.shell-layout__canvas'), page.locator('.shell-layout__canvas tbody tr').last().evaluate((el) => el.getBoundingClientRect().bottom)])
     expect(Math.abs(canvas.bottom - innerHeight)).toBeLessThanOrEqual(1)
     expect(lastRow).toBeLessThanOrEqual(innerHeight - 34)
+    // The root's scroll-padding keeps scrollIntoView and focus off the home indicator too.
+    expect((await rootPadding(page)).bottom).toBe('34px')
 
     // With both a titlebar and a statusbar, the bars take those insets and the column takes none of its own.
     await open(page, 'variant=long&sidebar=expanded&titlebar=1', SIZES[0])

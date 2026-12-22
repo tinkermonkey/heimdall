@@ -355,7 +355,7 @@ export const ShellLayout = React.forwardRef<HTMLDivElement, ShellLayoutProps>(
           />
         )}
         {isPageShell && (
-          <style data-shell-root="" nonce={nonce} dangerouslySetInnerHTML={{ __html: rootRules(stickyTop, statusbarSize) }} />
+          <style data-shell-root="" nonce={nonce} dangerouslySetInnerHTML={{ __html: rootRules(stickyTop, statusbarHeight > 0 ? statusbarSize : mainInsetBottom) }} />
         )}
 
         {isMobile && renderSidebar && (

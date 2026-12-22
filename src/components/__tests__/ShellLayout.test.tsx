@@ -206,8 +206,8 @@ describe('ShellLayout root styling in server HTML', () => {
   })
 
   it('sets the padding from the chrome the shell draws', () => {
-    expect(rootStyle(render({ topbar: full.topbar }))).toContain(`scroll-padding-top:calc(0px + 48px + ${TOP});scroll-padding-bottom:0px`)
-    expect(rootStyle(render({}))).toContain('scroll-padding-top:calc(0px + 0px);scroll-padding-bottom:0px')
+    expect(rootStyle(render({ topbar: full.topbar }))).toContain(`scroll-padding-top:calc(0px + 48px + ${TOP});scroll-padding-bottom:${BOTTOM}`)
+    expect(rootStyle(render({}))).toContain('scroll-padding-top:calc(0px + 0px);scroll-padding-bottom:' + BOTTOM)
   })
 
   it('renders none for a shell given a height, and none from a nested shell of one', () => {
