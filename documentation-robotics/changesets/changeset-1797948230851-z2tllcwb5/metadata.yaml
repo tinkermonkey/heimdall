@@ -1,0 +1,14 @@
+id: changeset-1797948230851-z2tllcwb5
+name: overlay-source-symbols-757
+description: |-
+  Follow-up to overlay-review-fixes-757 (#757), model-only. Source references name the symbols the descriptions already cite.
+
+  **In scope:** `application.applicationfunction.overlay-portal` also sourced to `resolveOverlayHost` (src/hooks/useOverlayPortal.tsx); `application.applicationfunction.overlay-escape-stack` also sourced to `createOverlayEscapeStack` (src/hooks/useOverlayEscape.ts).
+
+  **Done when:** both elements carry the extra location and the model validates.
+created: 2026-12-22T14:03:50.872Z
+status: committed
+baseSnapshot: v2:sha256:3baec8ebb5e8e79107ef9ca04bfc7421ab860bb0f293b5775d926230e1d1abe3
+origin:
+  kind: plan
+purpose: plan
