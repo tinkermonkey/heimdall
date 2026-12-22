@@ -443,6 +443,23 @@ application.applicationfunction.centered-branch-map-view:
     created_at: 2026-12-10T02:02:21.317Z
     updated_at: 2026-12-10T02:02:21.317Z
     version: 1
+application.applicationfunction.changelog-gathering:
+  id: c23e9b83-a979-444b-beda-47a85756799b
+  path: application.applicationfunction.changelog-gathering
+  spec_node_id: application.applicationfunction
+  type: applicationfunction
+  layer_id: application
+  name: Changelog Gathering
+  description: "gather(), expectSection() and main() in scripts/gather-changelog.mjs: parses the changelog.d/<issue>-<slug>.md fragments, merges them into a `## [x.y.z] - date` section of CHANGELOG.md and deletes them; and checks the result for CI and the release workflow (--check validates the fragments, --expect-none fails while any is left, --expect-section <version> fails when CHANGELOG.md has no non-empty section for it)."
+  source_reference:
+    provenance: manual
+    locations:
+      - file: scripts/gather-changelog.mjs
+        symbol: gather
+  metadata:
+    created_at: 2026-12-22T14:01:55.075Z
+    updated_at: 2026-12-22T14:01:55.075Z
+    version: 1
 application.applicationfunction.cluster-circle-packing:
   id: 09f24215-8fda-4806-af49-779567dfe1b8
   path: application.applicationfunction.cluster-circle-packing

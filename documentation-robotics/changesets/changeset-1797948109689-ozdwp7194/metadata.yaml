@@ -1,0 +1,22 @@
+id: changeset-1797948109689-ozdwp7194
+name: release-guard-756-test-wiring
+description: |-
+  The gather script's tests are wired to the code they exercise (#756).
+
+  The catalog has no `tests` link from a test sketch, and no `covers` link from a coverage target, to `technology.artifact`; `technology.artifact` also cannot `realize` an `application.applicationfunction`. So the wiring goes through the application layer, which the catalog does allow:
+
+  - new `application.applicationcomponent.changelog-gatherer` (internal), realized by `technology.artifact.changelog-gather-script`;
+  - new `application.applicationfunction.changelog-gathering`, `assigned-to` by that component: gathering fragments into a CHANGELOG.md section and the three modes that check it (--check, --expect-none, --expect-section);
+  - `testing.testcoveragetarget.changelog-gather-script-tests` `covers` the function;
+  - every test sketch in the target `tests` the function.
+
+  Considered and not chosen: sketches test `heimdall-ui-library-module`. That component is the published package's module; the script is repo tooling the package does not ship, so linking it there would say the library owns release tooling.
+
+  **Done when:** model_validate passes and it is landed as the PR's last commit.
+created: 2026-12-22T14:01:49.708Z
+modified: 2026-12-22T14:02:27.577Z
+status: committed
+baseSnapshot: v2:sha256:65993bc76b7174a54f84d9cbb92f33e44e80717c18e221554734639dc9e7d489
+origin:
+  kind: plan
+purpose: plan
