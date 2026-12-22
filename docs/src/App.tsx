@@ -5,11 +5,11 @@ import { IntroductionShowcase } from './showcases/IntroductionShowcase'
 import { ColorsShowcase, TypographyShowcase, SpacingShowcase, RadiusShowcase, UtilitiesShowcase } from './showcases/FoundationShowcase'
 import { IconShowcase, SkeletonShowcase, ButtonShowcase, ChipShowcase, BadgeShowcase, VersionPillShowcase, SegmentedControlShowcase } from './showcases/PrimitivesShowcase'
 import { AvatarShowcase } from './showcases/AvatarShowcase'
-import { TextInputShowcase, TextAreaShowcase, NumberInputShowcase, SelectShowcase, TriStateShowcase, CheckboxShowcase, FieldShowcase } from './showcases/InputsShowcase'
+import { TextInputShowcase, TextAreaShowcase, NumberInputShowcase, SelectShowcase, TriStateShowcase, CheckboxShowcase, RadioGroupShowcase, FieldShowcase } from './showcases/InputsShowcase'
 import { StatTileShowcase, StatGridShowcase, TableShowcase, KVGridShowcase, EmptyStateShowcase } from './showcases/DataDisplayShowcase'
 import { NavItemShowcase, SidebarShowcase, TopbarShowcase, TabBarShowcase } from './showcases/NavigationShowcase'
 import { TitlebarShowcase, AppTitleShowcase, StatusbarShowcase, ShellLayoutShowcase } from './showcases/ShellShowcase'
-import { ModalShowcase, ConfirmDialogShowcase, ToastShowcase, CommandPaletteShowcase, PopoverShowcase } from './showcases/OverlaysShowcase'
+import { ModalShowcase, ConfirmDialogShowcase, ToastShowcase, CommandPaletteShowcase, PopoverShowcase, TooltipShowcase } from './showcases/OverlaysShowcase'
 import { PanelShowcase, DisclosureShowcase, ShowMoreShowcase, DrawerShowcase, SplitPaneShowcase, PaneRailShowcase } from './showcases/LayoutShowcase'
 import { ChartsOverviewShowcase, SparklineShowcase, LineChartShowcase, BarVShowcase, BarHShowcase, StackedBarShowcase, DonutShowcase, HeatmapShowcase, StatusTimelineShowcase, BarChartShowcase, ProgressBarShowcase, MetricRowShowcase, ChartWrapperShowcase } from './showcases/ChartsShowcase'
 import { PageHeaderShowcase, FilterBarShowcase, ActivityTimelineShowcase, AlertStripShowcase, QuickAccessGridShowcase } from './showcases/PagePatternsShowcase'
@@ -97,6 +97,7 @@ const SHOWCASE_MAP: Record<string, React.ComponentType> = {
   select: SelectShowcase,
   'tri-state': TriStateShowcase,
   checkbox: CheckboxShowcase,
+  'radio-group': RadioGroupShowcase,
   field: FieldShowcase,
   'filter-dropdown': FilterDropdownShowcase,
   // Data Display
@@ -138,6 +139,7 @@ const SHOWCASE_MAP: Record<string, React.ComponentType> = {
   toast: ToastShowcase,
   'command-palette': CommandPaletteShowcase,
   popover: PopoverShowcase,
+  tooltip: TooltipShowcase,
   'workspace-switcher-dialog': WorkspaceSwitcherDialogShowcase,
   overlays: OverlayComponentsTestPage,
   'advanced-overlays': AdvancedOverlayComponentsTestPage,
@@ -256,6 +258,7 @@ const NAV_SECTIONS: NavSection[] = [
       { id: 'select', label: 'Select', icon: 'chevronDown' },
       { id: 'tri-state', label: 'TriState', icon: 'check' },
       { id: 'checkbox', label: 'Checkbox', icon: 'check' },
+      { id: 'radio-group', label: 'RadioGroup', icon: 'check' },
       { id: 'field', label: 'Field', icon: 'layout' },
       { id: 'filter-dropdown', label: 'FilterDropdown', icon: 'filter' },
     ],
@@ -306,6 +309,7 @@ const NAV_SECTIONS: NavSection[] = [
       { id: 'toast', label: 'Toast', icon: 'bell' },
       { id: 'command-palette', label: 'CommandPalette', icon: 'search' },
       { id: 'popover', label: 'Popover', icon: 'pin' },
+      { id: 'tooltip', label: 'Tooltip', icon: 'info' },
       { id: 'workspace-switcher-dialog', label: 'WorkspaceSwitcherDialog', icon: 'layout' },
     ],
   },

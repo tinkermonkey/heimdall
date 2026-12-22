@@ -16,7 +16,9 @@ import HierarchyComponentTestPage from './test-pages/HierarchyComponentTestPage'
 import ShellFrameworkTestPage from './test-pages/ShellFrameworkTestPage'
 import AppTitleMarkTestPage from './test-pages/AppTitleMarkTestPage'
 import OverlayComponentsTestPage from './test-pages/OverlayComponentsTestPage'
+import TooltipPortalTestPage from './test-pages/TooltipPortalTestPage'
 import FeedbackStatesTestPage from './test-pages/FeedbackStatesTestPage'
+import RadioGroupTestPage from './test-pages/RadioGroupTestPage'
 import AdvancedOverlayComponentsTestPage from './test-pages/AdvancedOverlayComponentsTestPage'
 import FoundationTestPage from './test-pages/FoundationTestPage'
 import NavigationComponentTestPage from './test-pages/NavigationComponentTestPage'
@@ -149,8 +151,16 @@ export default function App() {
     return <FeedbackStatesTestPage />
   }
 
+  if (exampleParam === 'radio-group') {
+    return <RadioGroupTestPage />
+  }
+
   if (exampleParam === 'overlays') {
     return <OverlayComponentsTestPage />
+  }
+
+  if (exampleParam === 'tooltip-portal') {
+    return <TooltipPortalTestPage />
   }
 
   if (exampleParam === 'advanced-overlays') {

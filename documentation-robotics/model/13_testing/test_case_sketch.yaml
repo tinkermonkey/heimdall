@@ -28244,6 +28244,150 @@ testing.testcasesketch.integration-text-fields-with-a-mouse-text-fields-on-the-e
     created_at: 2026-12-16T23:24:43.767Z
     updated_at: 2026-12-16T23:24:43.767Z
     version: 1
+testing.testcasesketch.integration-tooltip-portal-draws-above-a-portalled-panel-the-trigger-sits-in-z-index-1000:
+  id: 62b41aa5-3cb1-48c1-bf62-4219354731d9
+  path: testing.testcasesketch.integration-tooltip-portal-draws-above-a-portalled-panel-the-trigger-sits-in-z-index-1000
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: "integration: Tooltip portal > draws above a portalled panel the trigger sits in (z-index 1000)"
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: tests/tooltip-portal.spec.ts
+        symbol: "integration: Tooltip portal > draws above a portalled panel the trigger sits in (z-index 1000)"
+  metadata:
+    created_at: 2026-12-22T01:35:17.362Z
+    updated_at: 2026-12-22T01:35:17.362Z
+    version: 1
+testing.testcasesketch.integration-tooltip-portal-escape-hides-the-card-and-focus-stays-on-the-trigger:
+  id: 6c5c3da1-5d24-4711-ac5a-f1c14cfb740f
+  path: testing.testcasesketch.integration-tooltip-portal-escape-hides-the-card-and-focus-stays-on-the-trigger
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: "integration: Tooltip portal > Escape hides the card and focus stays on the trigger"
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: tests/tooltip-portal.spec.ts
+        symbol: "integration: Tooltip portal > Escape hides the card and focus stays on the trigger"
+  metadata:
+    created_at: 2026-12-22T01:13:32.813Z
+    updated_at: 2026-12-22T01:13:32.813Z
+    version: 1
+testing.testcasesketch.integration-tooltip-portal-follows-the-trigger-when-its-scroll-container-scrolls:
+  id: a13211fd-0b29-4755-a17c-466601777dfa
+  path: testing.testcasesketch.integration-tooltip-portal-follows-the-trigger-when-its-scroll-container-scrolls
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: "integration: Tooltip portal > follows the trigger when its scroll container scrolls"
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: tests/tooltip-portal.spec.ts
+        symbol: "integration: Tooltip portal > follows the trigger when its scroll container scrolls"
+  metadata:
+    created_at: 2026-12-22T01:13:32.813Z
+    updated_at: 2026-12-22T01:13:32.813Z
+    version: 1
+testing.testcasesketch.integration-tooltip-portal-keeps-the-triggers-own-aria-describedby-and-appends-the-tooltip-id:
+  id: 80b89d9f-126f-4473-ba00-32bb78ce0550
+  path: testing.testcasesketch.integration-tooltip-portal-keeps-the-triggers-own-aria-describedby-and-appends-the-tooltip-id
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: "integration: Tooltip portal > keeps the trigger's own aria-describedby and appends the tooltip id"
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: tests/tooltip-portal.spec.ts
+        symbol: "integration: Tooltip portal > keeps the trigger's own aria-describedby and appends the tooltip id"
+  metadata:
+    created_at: 2026-12-22T01:13:32.813Z
+    updated_at: 2026-12-22T01:13:32.813Z
+    version: 1
+testing.testcasesketch.integration-tooltip-portal-portal-false-keeps-the-card-inside-the-clipping-container:
+  id: 17dbbb7b-67b4-422c-983e-f4341d937349
+  path: testing.testcasesketch.integration-tooltip-portal-portal-false-keeps-the-card-inside-the-clipping-container
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: "integration: Tooltip portal > portal={false} keeps the card inside the clipping container"
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: tests/tooltip-portal.spec.ts
+        symbol: "integration: Tooltip portal > portal={false} keeps the card inside the clipping container"
+  metadata:
+    created_at: 2026-12-22T01:13:32.813Z
+    updated_at: 2026-12-22T01:13:32.813Z
+    version: 1
+testing.testcasesketch.integration-tooltip-portal-shows-in-full-from-inside-an-overflow-hidden-container:
+  id: 0af36e8e-6b63-44e2-a496-d4e0bda58d47
+  path: testing.testcasesketch.integration-tooltip-portal-shows-in-full-from-inside-an-overflow-hidden-container
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: "integration: Tooltip portal > shows in full from inside an overflow: hidden container"
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: tests/tooltip-portal.spec.ts
+        symbol: "integration: Tooltip portal > shows in full from inside an overflow: hidden container"
+  metadata:
+    created_at: 2026-12-22T01:13:32.813Z
+    updated_at: 2026-12-22T01:13:32.813Z
+    version: 1
+testing.testcasesketch.integration-tooltip-portal-stays-inside-the-viewport-at-the-corner:
+  id: 3fe8527c-600e-4ef2-b682-61c0e5071a0d
+  path: testing.testcasesketch.integration-tooltip-portal-stays-inside-the-viewport-at-the-corner
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: "integration: Tooltip portal > stays inside the viewport at the corner"
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: tests/tooltip-portal.spec.ts
+        symbol: "integration: Tooltip portal > stays inside the viewport at the corner"
+  metadata:
+    created_at: 2026-12-22T01:13:32.813Z
+    updated_at: 2026-12-22T01:13:32.813Z
+    version: 1
+testing.testcasesketch.integration-tooltip-portal-the-pointer-can-move-onto-the-card-without-hiding-it:
+  id: e111dae8-76a3-4aa1-bd68-2b88c24ae44b
+  path: testing.testcasesketch.integration-tooltip-portal-the-pointer-can-move-onto-the-card-without-hiding-it
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: "integration: Tooltip portal > the pointer can move onto the card without hiding it"
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: tests/tooltip-portal.spec.ts
+        symbol: "integration: Tooltip portal > the pointer can move onto the card without hiding it"
+  metadata:
+    created_at: 2026-12-22T01:13:32.813Z
+    updated_at: 2026-12-22T01:13:32.813Z
+    version: 1
 testing.testcasesketch.integration-trace-viewer-aws-x-ray-trace-renders-in-dark-canvas:
   id: e341f3a1-68a1-4732-a378-75438f7e85c9
   path: testing.testcasesketch.integration-trace-viewer-aws-x-ray-trace-renders-in-dark-canvas
@@ -37697,6 +37841,492 @@ testing.testcasesketch.radial-tree-layout-trunk-boundaries-does-not-overlap-boun
     created_at: 2026-11-24T19:01:20.544Z
     updated_at: 2026-11-24T19:01:20.544Z
     version: 1
+testing.testcasesketch.radio-card-variant-each-option-is-a-label-the-card-styles-hang-on-the-selected-one-is-marked:
+  id: 423241f6-e03e-4c7a-8565-cb4ed21aee97
+  path: testing.testcasesketch.radio-card-variant-each-option-is-a-label-the-card-styles-hang-on-the-selected-one-is-marked
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: "Radio > card variant: each option is a label the card styles hang on; the selected one is marked"
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: src/components/__tests__/RadioGroup.test.tsx
+        symbol: "Radio > card variant: each option is a label the card styles hang on; the selected one is marked"
+  metadata:
+    created_at: 2026-12-22T01:11:59.752Z
+    updated_at: 2026-12-22T01:11:59.752Z
+    version: 1
+testing.testcasesketch.radio-data-testid-the-ref-and-other-props-go-on-the-input-class-name-goes-on-the-label:
+  id: eb6fe432-a914-4d89-97f8-69336ec0736d
+  path: testing.testcasesketch.radio-data-testid-the-ref-and-other-props-go-on-the-input-class-name-goes-on-the-label
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: Radio > data-testid, the ref and other props go on the input; className goes on the label
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: src/components/__tests__/RadioGroup.test.tsx
+        symbol: Radio > data-testid, the ref and other props go on the input; className goes on the label
+  metadata:
+    created_at: 2026-12-22T01:11:59.752Z
+    updated_at: 2026-12-22T01:11:59.752Z
+    version: 1
+testing.testcasesketch.radio-draws-the-input-in-a-label-with-the-label-text-the-selected-option-is-marked:
+  id: adabd42f-db82-46c4-9c82-700c6866486a
+  path: testing.testcasesketch.radio-draws-the-input-in-a-label-with-the-label-text-the-selected-option-is-marked
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: Radio > draws the input in a label with the label text; the selected option is marked
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: src/components/__tests__/RadioGroup.test.tsx
+        symbol: Radio > draws the input in a label with the label text; the selected option is marked
+  metadata:
+    created_at: 2026-12-22T01:11:59.752Z
+    updated_at: 2026-12-22T01:11:59.752Z
+    version: 1
+testing.testcasesketch.radio-group-and-radio-card-a-click-anywhere-in-the-card-selects-it-and-gives-it-the-amber-border:
+  id: 505e5da8-b903-44cf-8a6d-f29af6b91340
+  path: testing.testcasesketch.radio-group-and-radio-card-a-click-anywhere-in-the-card-selects-it-and-gives-it-the-amber-border
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: "RadioGroup and Radio > card: a click anywhere in the card selects it and gives it the amber border"
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: tests/radio-group.spec.ts
+        symbol: "RadioGroup and Radio > card: a click anywhere in the card selects it and gives it the amber border"
+  metadata:
+    created_at: 2026-12-22T01:11:59.753Z
+    updated_at: 2026-12-22T01:11:59.753Z
+    version: 1
+testing.testcasesketch.radio-group-and-radio-card-variant-matches-the-snapshot-in-both-canvases:
+  id: bcdc1498-4820-4f01-a88b-fcef1eea6bd0
+  path: testing.testcasesketch.radio-group-and-radio-card-variant-matches-the-snapshot-in-both-canvases
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: RadioGroup and Radio > card variant matches the snapshot in both canvases
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: tests/radio-group.spec.ts
+        symbol: RadioGroup and Radio > card variant matches the snapshot in both canvases
+  metadata:
+    created_at: 2026-12-22T01:11:59.753Z
+    updated_at: 2026-12-22T01:11:59.753Z
+    version: 1
+testing.testcasesketch.radio-group-and-radio-disabled-group-every-option-is-disabled:
+  id: 4a16740b-7035-4d7d-822b-854a842e6811
+  path: testing.testcasesketch.radio-group-and-radio-disabled-group-every-option-is-disabled
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: "RadioGroup and Radio > disabled group: every option is disabled"
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: tests/radio-group.spec.ts
+        symbol: "RadioGroup and Radio > disabled group: every option is disabled"
+  metadata:
+    created_at: 2026-12-22T01:11:59.753Z
+    updated_at: 2026-12-22T01:11:59.753Z
+    version: 1
+testing.testcasesketch.radio-group-and-radio-each-option-names-itself-and-its-description-for-assistive-tech:
+  id: 2a9a375b-f5d0-4fcf-87d5-c1e2ad7b7d2a
+  path: testing.testcasesketch.radio-group-and-radio-each-option-names-itself-and-its-description-for-assistive-tech
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: RadioGroup and Radio > each option names itself and its description for assistive tech
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: tests/radio-group.spec.ts
+        symbol: RadioGroup and Radio > each option names itself and its description for assistive tech
+  metadata:
+    created_at: 2026-12-22T01:11:59.753Z
+    updated_at: 2026-12-22T01:11:59.753Z
+    version: 1
+testing.testcasesketch.radio-group-and-radio-error-the-group-is-invalid-and-its-message-is-linked:
+  id: 40dc2af4-221b-4e22-99a8-6734e07b5273
+  path: testing.testcasesketch.radio-group-and-radio-error-the-group-is-invalid-and-its-message-is-linked
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: "RadioGroup and Radio > error: the group is invalid and its message is linked"
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: tests/radio-group.spec.ts
+        symbol: "RadioGroup and Radio > error: the group is invalid and its message is linked"
+  metadata:
+    created_at: 2026-12-22T01:11:59.753Z
+    updated_at: 2026-12-22T01:11:59.753Z
+    version: 1
+testing.testcasesketch.radio-group-and-radio-focus-ring-tab-onto-the-selected-option-draws-it-in-both-canvases:
+  id: f5fb1e45-6c04-49c0-bd58-57656b7cea23
+  path: testing.testcasesketch.radio-group-and-radio-focus-ring-tab-onto-the-selected-option-draws-it-in-both-canvases
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: "RadioGroup and Radio > focus ring: Tab onto the selected option draws it, in both canvases"
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: tests/radio-group.spec.ts
+        symbol: "RadioGroup and Radio > focus ring: Tab onto the selected option draws it, in both canvases"
+  metadata:
+    created_at: 2026-12-22T01:11:59.753Z
+    updated_at: 2026-12-22T01:11:59.753Z
+    version: 1
+testing.testcasesketch.radio-group-and-radio-horizontal-group-matches-the-snapshot-in-both-canvases:
+  id: 3b830184-74e4-4c9f-90c8-2cd19418073a
+  path: testing.testcasesketch.radio-group-and-radio-horizontal-group-matches-the-snapshot-in-both-canvases
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: RadioGroup and Radio > horizontal group matches the snapshot in both canvases
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: tests/radio-group.spec.ts
+        symbol: RadioGroup and Radio > horizontal group matches the snapshot in both canvases
+  metadata:
+    created_at: 2026-12-22T01:11:59.753Z
+    updated_at: 2026-12-22T01:11:59.753Z
+    version: 1
+testing.testcasesketch.radio-group-and-radio-keys-tab-enters-at-the-selected-option-arrows-move-and-select-skipping-a-369aa82e:
+  id: 987275e0-d3cf-4c49-8e9f-d51079a6449b
+  path: testing.testcasesketch.radio-group-and-radio-keys-tab-enters-at-the-selected-option-arrows-move-and-select-skipping-a-369aa82e
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: "RadioGroup and Radio > keys: Tab enters at the selected option; arrows move and select, skipping a disabled one"
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: tests/radio-group.spec.ts
+        symbol: "RadioGroup and Radio > keys: Tab enters at the selected option; arrows move and select, skipping a disabled one"
+  metadata:
+    created_at: 2026-12-22T01:11:59.753Z
+    updated_at: 2026-12-22T01:11:59.753Z
+    version: 1
+testing.testcasesketch.radio-group-and-radio-keys-with-nothing-selected-tab-enters-at-the-first-option-and-an-arrow-selects:
+  id: 0b8974e6-def4-44d4-a5ee-aab005d7b632
+  path: testing.testcasesketch.radio-group-and-radio-keys-with-nothing-selected-tab-enters-at-the-first-option-and-an-arrow-selects
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: "RadioGroup and Radio > keys: with nothing selected Tab enters at the first option, and an arrow selects"
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: tests/radio-group.spec.ts
+        symbol: "RadioGroup and Radio > keys: with nothing selected Tab enters at the first option, and an arrow selects"
+  metadata:
+    created_at: 2026-12-22T01:11:59.753Z
+    updated_at: 2026-12-22T01:11:59.753Z
+    version: 1
+testing.testcasesketch.radio-group-and-radio-on-value-change-a-click-on-the-label-text-selects-and-a-disabled-option-does-5530c465:
+  id: 7d76db25-26ed-482b-9bb7-8daefb7b2368
+  path: testing.testcasesketch.radio-group-and-radio-on-value-change-a-click-on-the-label-text-selects-and-a-disabled-option-does-5530c465
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: "RadioGroup and Radio > onValueChange: a click on the label text selects, and a disabled option does not"
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: tests/radio-group.spec.ts
+        symbol: "RadioGroup and Radio > onValueChange: a click on the label text selects, and a disabled option does not"
+  metadata:
+    created_at: 2026-12-22T01:11:59.753Z
+    updated_at: 2026-12-22T01:11:59.753Z
+    version: 1
+testing.testcasesketch.radio-group-and-radio-states-selected-disabled-and-error-match-the-snapshot-in-both-canvases:
+  id: 1afb4510-ff28-444d-b51f-3a2ac7824ed5
+  path: testing.testcasesketch.radio-group-and-radio-states-selected-disabled-and-error-match-the-snapshot-in-both-canvases
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: "RadioGroup and Radio > states: selected, disabled and error match the snapshot in both canvases"
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: tests/radio-group.spec.ts
+        symbol: "RadioGroup and Radio > states: selected, disabled and error match the snapshot in both canvases"
+  metadata:
+    created_at: 2026-12-22T01:11:59.752Z
+    updated_at: 2026-12-22T01:11:59.752Z
+    version: 1
+testing.testcasesketch.radio-group-and-radio-the-options-share-one-name-so-a-plain-form-submits-the-choice:
+  id: 3dbbef3b-4514-469e-925c-06b91ff41a24
+  path: testing.testcasesketch.radio-group-and-radio-the-options-share-one-name-so-a-plain-form-submits-the-choice
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: RadioGroup and Radio > the options share one name, so a plain form submits the choice
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: tests/radio-group.spec.ts
+        symbol: RadioGroup and Radio > the options share one name, so a plain form submits the choice
+  metadata:
+    created_at: 2026-12-22T01:11:59.753Z
+    updated_at: 2026-12-22T01:11:59.753Z
+    version: 1
+testing.testcasesketch.radio-group-class-name-and-the-rest-of-the-props-go-on-the-fieldset-the-ref-is-the-fieldset:
+  id: 5c41ea6b-632d-4955-ba08-b54b3d2698ff
+  path: testing.testcasesketch.radio-group-class-name-and-the-rest-of-the-props-go-on-the-fieldset-the-ref-is-the-fieldset
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: RadioGroup > className and the rest of the props go on the fieldset; the ref is the fieldset
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: src/components/__tests__/RadioGroup.test.tsx
+        symbol: RadioGroup > className and the rest of the props go on the fieldset; the ref is the fieldset
+  metadata:
+    created_at: 2026-12-22T01:11:59.752Z
+    updated_at: 2026-12-22T01:11:59.752Z
+    version: 1
+testing.testcasesketch.radio-group-controlled-value-decides-on-value-change-reports-and-a-refused-change-leaves-the-c91a3a47:
+  id: 05eeeb69-ca6c-47b1-aea6-6a69ebbb7c1d
+  path: testing.testcasesketch.radio-group-controlled-value-decides-on-value-change-reports-and-a-refused-change-leaves-the-c91a3a47
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: "RadioGroup > controlled: value decides, onValueChange reports, and a refused change leaves the selection"
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: src/components/__tests__/RadioGroup.test.tsx
+        symbol: "RadioGroup > controlled: value decides, onValueChange reports, and a refused change leaves the selection"
+  metadata:
+    created_at: 2026-12-22T01:11:59.752Z
+    updated_at: 2026-12-22T01:11:59.752Z
+    version: 1
+testing.testcasesketch.radio-group-disabled-the-group-disables-the-fieldset-and-every-option-one-option-can-be-disabled-dd0bcaf3:
+  id: 285c91be-3566-4609-aa92-be5a76696fab
+  path: testing.testcasesketch.radio-group-disabled-the-group-disables-the-fieldset-and-every-option-one-option-can-be-disabled-dd0bcaf3
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: "RadioGroup > disabled: the group disables the fieldset and every option; one option can be disabled alone"
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: src/components/__tests__/RadioGroup.test.tsx
+        symbol: "RadioGroup > disabled: the group disables the fieldset and every option; one option can be disabled alone"
+  metadata:
+    created_at: 2026-12-22T01:11:59.752Z
+    updated_at: 2026-12-22T01:11:59.752Z
+    version: 1
+testing.testcasesketch.radio-group-draws-a-radiogroup-fieldset-with-a-legend-over-native-radio-inputs:
+  id: 62a9191d-23b9-40a8-a269-49eeae260a6c
+  path: testing.testcasesketch.radio-group-draws-a-radiogroup-fieldset-with-a-legend-over-native-radio-inputs
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: RadioGroup > draws a radiogroup fieldset with a legend over native radio inputs
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: src/components/__tests__/RadioGroup.test.tsx
+        symbol: RadioGroup > draws a radiogroup fieldset with a legend over native radio inputs
+  metadata:
+    created_at: 2026-12-22T01:11:59.751Z
+    updated_at: 2026-12-22T01:11:59.751Z
+    version: 1
+testing.testcasesketch.radio-group-error-true-marks-the-group-any-other-content-is-a-message-linked-with-aria-describedby:
+  id: cbd533f0-8b6f-4995-a4a1-7d63d1bf9d74
+  path: testing.testcasesketch.radio-group-error-true-marks-the-group-any-other-content-is-a-message-linked-with-aria-describedby
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: "RadioGroup > error: true marks the group; any other content is a message linked with aria-describedby"
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: src/components/__tests__/RadioGroup.test.tsx
+        symbol: "RadioGroup > error: true marks the group; any other content is a message linked with aria-describedby"
+  metadata:
+    created_at: 2026-12-22T01:11:59.752Z
+    updated_at: 2026-12-22T01:11:59.752Z
+    version: 1
+testing.testcasesketch.radio-group-keys-the-options-share-one-name-and-carry-no-key-handler-so-the-browser-moves-and-d69b2067:
+  id: 0b18f8e9-d9f9-4dad-a870-a6ad4d56f240
+  path: testing.testcasesketch.radio-group-keys-the-options-share-one-name-and-carry-no-key-handler-so-the-browser-moves-and-d69b2067
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: "RadioGroup > keys: the options share one name and carry no key handler, so the browser moves and selects"
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: src/components/__tests__/RadioGroup.test.tsx
+        symbol: "RadioGroup > keys: the options share one name and carry no key handler, so the browser moves and selects"
+  metadata:
+    created_at: 2026-12-22T01:11:59.752Z
+    updated_at: 2026-12-22T01:11:59.752Z
+    version: 1
+testing.testcasesketch.radio-group-nothing-is-selected-without-a-value-or-default-value:
+  id: de5fdd89-0f4d-49f5-920d-e28cad5143a8
+  path: testing.testcasesketch.radio-group-nothing-is-selected-without-a-value-or-default-value
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: RadioGroup > nothing is selected without a value or defaultValue
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: src/components/__tests__/RadioGroup.test.tsx
+        symbol: RadioGroup > nothing is selected without a value or defaultValue
+  metadata:
+    created_at: 2026-12-22T01:11:59.752Z
+    updated_at: 2026-12-22T01:11:59.752Z
+    version: 1
+testing.testcasesketch.radio-group-orientation-and-variant-add-their-classes:
+  id: d30a6b6e-46ca-4fe8-8b2e-ab3c714d4a09
+  path: testing.testcasesketch.radio-group-orientation-and-variant-add-their-classes
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: RadioGroup > orientation and variant add their classes
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: src/components/__tests__/RadioGroup.test.tsx
+        symbol: RadioGroup > orientation and variant add their classes
+  metadata:
+    created_at: 2026-12-22T01:11:59.752Z
+    updated_at: 2026-12-22T01:11:59.752Z
+    version: 1
+testing.testcasesketch.radio-group-two-groups-get-different-names:
+  id: e9f4455c-7b5e-41e6-a329-f838d2073147
+  path: testing.testcasesketch.radio-group-two-groups-get-different-names
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: RadioGroup > two groups get different names
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: src/components/__tests__/RadioGroup.test.tsx
+        symbol: RadioGroup > two groups get different names
+  metadata:
+    created_at: 2026-12-22T01:11:59.752Z
+    updated_at: 2026-12-22T01:11:59.752Z
+    version: 1
+testing.testcasesketch.radio-group-uncontrolled-default-value-selects-a-change-moves-the-selection-and-reports-it:
+  id: 3d6e5543-42ab-4fb6-8cbc-6cb2964ffd67
+  path: testing.testcasesketch.radio-group-uncontrolled-default-value-selects-a-change-moves-the-selection-and-reports-it
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: "RadioGroup > uncontrolled: defaultValue selects, a change moves the selection and reports it"
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: src/components/__tests__/RadioGroup.test.tsx
+        symbol: "RadioGroup > uncontrolled: defaultValue selects, a change moves the selection and reports it"
+  metadata:
+    created_at: 2026-12-22T01:11:59.752Z
+    updated_at: 2026-12-22T01:11:59.752Z
+    version: 1
+testing.testcasesketch.radio-label-and-description-take-any-content-and-the-input-is-named-and-described-by-them:
+  id: 66efca11-a7d6-4b68-a30c-8491060b9cb9
+  path: testing.testcasesketch.radio-label-and-description-take-any-content-and-the-input-is-named-and-described-by-them
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: Radio > label and description take any content, and the input is named and described by them
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: src/components/__tests__/RadioGroup.test.tsx
+        symbol: Radio > label and description take any content, and the input is named and described by them
+  metadata:
+    created_at: 2026-12-22T01:11:59.752Z
+    updated_at: 2026-12-22T01:11:59.752Z
+    version: 1
+testing.testcasesketch.radio-must-be-inside-a-radio-group:
+  id: a70d3217-8fa8-4f7d-890a-afeeae14cbf6
+  path: testing.testcasesketch.radio-must-be-inside-a-radio-group
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: Radio > must be inside a RadioGroup
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: src/components/__tests__/RadioGroup.test.tsx
+        symbol: Radio > must be inside a RadioGroup
+  metadata:
+    created_at: 2026-12-22T01:11:59.752Z
+    updated_at: 2026-12-22T01:11:59.752Z
+    version: 1
 testing.testcasesketch.reach-inspector-renders-from-the-enclosing-provider:
   id: 143d3712-5bd0-4ec5-bdcd-53c686c369ef
   path: testing.testcasesketch.reach-inspector-renders-from-the-enclosing-provider
@@ -41877,6 +42507,528 @@ testing.testcasesketch.toast-auto-dismiss-still-calls-the-handlers-the-caller-pa
   metadata:
     created_at: 2026-12-21T16:25:59.756Z
     updated_at: 2026-12-21T16:25:59.756Z
+    version: 1
+testing.testcasesketch.tooltip-aria-describedby-appends-the-tooltips-id-to-the-triggers-own-aria-describedby-while-shown:
+  id: 1354d9f3-8333-471a-8cdf-7e2ac3211a21
+  path: testing.testcasesketch.tooltip-aria-describedby-appends-the-tooltips-id-to-the-triggers-own-aria-describedby-while-shown
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: Tooltip aria-describedby > appends the tooltip's id to the trigger's own aria-describedby while shown
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: src/components/__tests__/Tooltip.test.tsx
+        symbol: Tooltip aria-describedby > appends the tooltip's id to the trigger's own aria-describedby while shown
+  metadata:
+    created_at: 2026-12-22T01:13:32.811Z
+    updated_at: 2026-12-22T01:13:32.811Z
+    version: 1
+testing.testcasesketch.tooltip-aria-describedby-does-not-repeat-the-id-when-the-trigger-already-lists-it:
+  id: 2523faf4-e961-43a6-aa92-e60ae4a5411f
+  path: testing.testcasesketch.tooltip-aria-describedby-does-not-repeat-the-id-when-the-trigger-already-lists-it
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: Tooltip aria-describedby > does not repeat the id when the trigger already lists it
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: src/components/__tests__/Tooltip.test.tsx
+        symbol: Tooltip aria-describedby > does not repeat the id when the trigger already lists it
+  metadata:
+    created_at: 2026-12-22T01:13:32.811Z
+    updated_at: 2026-12-22T01:13:32.811Z
+    version: 1
+testing.testcasesketch.tooltip-aria-describedby-sets-just-the-tooltip-id-when-the-trigger-has-none-and-restores-the-e918e822:
+  id: 6c6fe414-3adf-4928-baf5-c429ea7fad40
+  path: testing.testcasesketch.tooltip-aria-describedby-sets-just-the-tooltip-id-when-the-trigger-has-none-and-restores-the-e918e822
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: Tooltip aria-describedby > sets just the tooltip id when the trigger has none, and restores the trigger when hidden
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: src/components/__tests__/Tooltip.test.tsx
+        symbol: Tooltip aria-describedby > sets just the tooltip id when the trigger has none, and restores the trigger when hidden
+  metadata:
+    created_at: 2026-12-22T01:13:32.811Z
+    updated_at: 2026-12-22T01:13:32.811Z
+    version: 1
+testing.testcasesketch.tooltip-escape-wcag-1-4-13-dismissible-does-not-come-back-until-the-pointer-or-focus-enters-again:
+  id: df175035-eb11-4239-81c6-2b5d4c736584
+  path: testing.testcasesketch.tooltip-escape-wcag-1-4-13-dismissible-does-not-come-back-until-the-pointer-or-focus-enters-again
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: Tooltip Escape (WCAG 1.4.13 dismissible) > does not come back until the pointer or focus enters again
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: src/components/__tests__/Tooltip.test.tsx
+        symbol: Tooltip Escape (WCAG 1.4.13 dismissible) > does not come back until the pointer or focus enters again
+  metadata:
+    created_at: 2026-12-22T01:13:32.812Z
+    updated_at: 2026-12-22T01:13:32.812Z
+    version: 1
+testing.testcasesketch.tooltip-escape-wcag-1-4-13-dismissible-does-not-hide-a-controlled-tooltip-and-does-not-swallow-e6e404fd:
+  id: 672c9240-a33a-4ca8-b664-1ff122750b46
+  path: testing.testcasesketch.tooltip-escape-wcag-1-4-13-dismissible-does-not-hide-a-controlled-tooltip-and-does-not-swallow-e6e404fd
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: Tooltip Escape (WCAG 1.4.13 dismissible) > does not hide a controlled tooltip and does not swallow Escape for an overlay below it
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: src/components/__tests__/Tooltip.test.tsx
+        symbol: Tooltip Escape (WCAG 1.4.13 dismissible) > does not hide a controlled tooltip and does not swallow Escape for an overlay below it
+  metadata:
+    created_at: 2026-12-22T01:13:32.812Z
+    updated_at: 2026-12-22T01:13:32.812Z
+    version: 1
+testing.testcasesketch.tooltip-escape-wcag-1-4-13-dismissible-hides-the-card-and-leaves-focus-on-the-trigger:
+  id: a81cb037-6655-4bc4-9f41-63e68ffaea85
+  path: testing.testcasesketch.tooltip-escape-wcag-1-4-13-dismissible-hides-the-card-and-leaves-focus-on-the-trigger
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: Tooltip Escape (WCAG 1.4.13 dismissible) > hides the card and leaves focus on the trigger
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: src/components/__tests__/Tooltip.test.tsx
+        symbol: Tooltip Escape (WCAG 1.4.13 dismissible) > hides the card and leaves focus on the trigger
+  metadata:
+    created_at: 2026-12-22T01:13:32.812Z
+    updated_at: 2026-12-22T01:13:32.812Z
+    version: 1
+testing.testcasesketch.tooltip-escape-wcag-1-4-13-dismissible-ignores-other-keys:
+  id: 6d9d1a5f-d5d9-41bf-980e-58cbd9c12654
+  path: testing.testcasesketch.tooltip-escape-wcag-1-4-13-dismissible-ignores-other-keys
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: Tooltip Escape (WCAG 1.4.13 dismissible) > ignores other keys
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: src/components/__tests__/Tooltip.test.tsx
+        symbol: Tooltip Escape (WCAG 1.4.13 dismissible) > ignores other keys
+  metadata:
+    created_at: 2026-12-22T01:13:32.812Z
+    updated_at: 2026-12-22T01:13:32.812Z
+    version: 1
+testing.testcasesketch.tooltip-escape-wcag-1-4-13-dismissible-inside-a-modal-the-first-escape-hides-the-tooltip-the-second-c84f507d:
+  id: 5b1be5cf-38ab-4b7a-a504-bfa446dab370
+  path: testing.testcasesketch.tooltip-escape-wcag-1-4-13-dismissible-inside-a-modal-the-first-escape-hides-the-tooltip-the-second-c84f507d
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: "Tooltip Escape (WCAG 1.4.13 dismissible) > inside a Modal: the first Escape hides the tooltip, the second closes the Modal"
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: src/components/__tests__/Tooltip.test.tsx
+        symbol: "Tooltip Escape (WCAG 1.4.13 dismissible) > inside a Modal: the first Escape hides the tooltip, the second closes the Modal"
+  metadata:
+    created_at: 2026-12-22T01:13:32.812Z
+    updated_at: 2026-12-22T01:13:32.812Z
+    version: 1
+testing.testcasesketch.tooltip-host-and-containment-counts-a-click-on-the-portalled-card-as-inside-the-surface-that-holds-660521b9:
+  id: 4ac936f4-4fd2-41f8-9850-e44ad379665a
+  path: testing.testcasesketch.tooltip-host-and-containment-counts-a-click-on-the-portalled-card-as-inside-the-surface-that-holds-660521b9
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: Tooltip host and containment > counts a click on the portalled card as inside the surface that holds the trigger
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: src/components/__tests__/Tooltip.test.tsx
+        symbol: Tooltip host and containment > counts a click on the portalled card as inside the surface that holds the trigger
+  metadata:
+    created_at: 2026-12-22T01:35:17.362Z
+    updated_at: 2026-12-22T01:35:17.362Z
+    version: 1
+testing.testcasesketch.tooltip-host-and-containment-draws-a-portal-false-open-tooltip-inline-on-the-server:
+  id: f9402750-6f24-49cf-8959-fa23abc331ac
+  path: testing.testcasesketch.tooltip-host-and-containment-draws-a-portal-false-open-tooltip-inline-on-the-server
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: Tooltip host and containment > draws a portal={false} open tooltip inline on the server
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: src/components/__tests__/Tooltip.test.tsx
+        symbol: Tooltip host and containment > draws a portal={false} open tooltip inline on the server
+  metadata:
+    created_at: 2026-12-22T01:35:17.362Z
+    updated_at: 2026-12-22T01:35:17.362Z
+    version: 1
+testing.testcasesketch.tooltip-host-and-containment-draws-nothing-for-an-open-portalled-tooltip-on-the-server-and-does-not-2503794a:
+  id: 8a97d12d-aff4-47c1-bca4-5756de1588bd
+  path: testing.testcasesketch.tooltip-host-and-containment-draws-nothing-for-an-open-portalled-tooltip-on-the-server-and-does-not-2503794a
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: Tooltip host and containment > draws nothing for an open portalled tooltip on the server, and does not touch document
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: src/components/__tests__/Tooltip.test.tsx
+        symbol: Tooltip host and containment > draws nothing for an open portalled tooltip on the server, and does not touch document
+  metadata:
+    created_at: 2026-12-22T01:35:17.362Z
+    updated_at: 2026-12-22T01:35:17.362Z
+    version: 1
+testing.testcasesketch.tooltip-host-and-containment-renders-in-the-nearest-data-overlay-root-instead-of-document-body:
+  id: c16f7fec-4c40-4a07-8f21-575b9e37cd30
+  path: testing.testcasesketch.tooltip-host-and-containment-renders-in-the-nearest-data-overlay-root-instead-of-document-body
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: Tooltip host and containment > renders in the nearest [data-overlay-root] instead of document.body
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: src/components/__tests__/Tooltip.test.tsx
+        symbol: Tooltip host and containment > renders in the nearest [data-overlay-root] instead of document.body
+  metadata:
+    created_at: 2026-12-22T01:35:17.362Z
+    updated_at: 2026-12-22T01:35:17.362Z
+    version: 1
+testing.testcasesketch.tooltip-hoverable-wcag-1-4-13-hoverable-persistent-hides-a-short-time-after-the-pointer-leaves-the-a29e9b85:
+  id: 8cb1fbae-6bc0-4cda-956d-8b02a88e7594
+  path: testing.testcasesketch.tooltip-hoverable-wcag-1-4-13-hoverable-persistent-hides-a-short-time-after-the-pointer-leaves-the-a29e9b85
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: Tooltip hoverable (WCAG 1.4.13 hoverable, persistent) > hides a short time after the pointer leaves the trigger without reaching the card
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: src/components/__tests__/Tooltip.test.tsx
+        symbol: Tooltip hoverable (WCAG 1.4.13 hoverable, persistent) > hides a short time after the pointer leaves the trigger without reaching the card
+  metadata:
+    created_at: 2026-12-22T01:13:32.812Z
+    updated_at: 2026-12-22T01:13:32.812Z
+    version: 1
+testing.testcasesketch.tooltip-hoverable-wcag-1-4-13-hoverable-persistent-hides-at-once-when-focus-leaves-the-trigger:
+  id: fabdae32-fc86-439d-bb2f-9fa2b7654507
+  path: testing.testcasesketch.tooltip-hoverable-wcag-1-4-13-hoverable-persistent-hides-at-once-when-focus-leaves-the-trigger
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: Tooltip hoverable (WCAG 1.4.13 hoverable, persistent) > hides at once when focus leaves the trigger
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: src/components/__tests__/Tooltip.test.tsx
+        symbol: Tooltip hoverable (WCAG 1.4.13 hoverable, persistent) > hides at once when focus leaves the trigger
+  metadata:
+    created_at: 2026-12-22T01:13:32.812Z
+    updated_at: 2026-12-22T01:13:32.812Z
+    version: 1
+testing.testcasesketch.tooltip-hoverable-wcag-1-4-13-hoverable-persistent-stays-open-while-the-pointer-crosses-the-gap-3cb8f733:
+  id: 75bba94d-7c55-4d65-93c3-3e7eb5f783d5
+  path: testing.testcasesketch.tooltip-hoverable-wcag-1-4-13-hoverable-persistent-stays-open-while-the-pointer-crosses-the-gap-3cb8f733
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: Tooltip hoverable (WCAG 1.4.13 hoverable, persistent) > stays open while the pointer crosses the gap onto the card, and hides after it leaves
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: src/components/__tests__/Tooltip.test.tsx
+        symbol: Tooltip hoverable (WCAG 1.4.13 hoverable, persistent) > stays open while the pointer crosses the gap onto the card, and hides after it leaves
+  metadata:
+    created_at: 2026-12-22T01:13:32.812Z
+    updated_at: 2026-12-22T01:13:32.812Z
+    version: 1
+testing.testcasesketch.tooltip-hoverable-wcag-1-4-13-hoverable-persistent-stays-open-while-the-pointer-returns-to-the-48f71dd5:
+  id: 2c440366-21d0-40bc-b9de-e5c8bfebdf29
+  path: testing.testcasesketch.tooltip-hoverable-wcag-1-4-13-hoverable-persistent-stays-open-while-the-pointer-returns-to-the-48f71dd5
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: Tooltip hoverable (WCAG 1.4.13 hoverable, persistent) > stays open while the pointer returns to the trigger
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: src/components/__tests__/Tooltip.test.tsx
+        symbol: Tooltip hoverable (WCAG 1.4.13 hoverable, persistent) > stays open while the pointer returns to the trigger
+  metadata:
+    created_at: 2026-12-22T01:13:32.812Z
+    updated_at: 2026-12-22T01:13:32.812Z
+    version: 1
+testing.testcasesketch.tooltip-portal-false-keeps-the-card-inside-the-wrapper-placed-with-css-as-before:
+  id: 0f927c68-1c5f-451b-937f-97bfe6d5d27c
+  path: testing.testcasesketch.tooltip-portal-false-keeps-the-card-inside-the-wrapper-placed-with-css-as-before
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: Tooltip portal={false} > keeps the card inside the wrapper, placed with CSS, as before
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: src/components/__tests__/Tooltip.test.tsx
+        symbol: Tooltip portal={false} > keeps the card inside the wrapper, placed with CSS, as before
+  metadata:
+    created_at: 2026-12-22T01:13:32.812Z
+    updated_at: 2026-12-22T01:13:32.812Z
+    version: 1
+testing.testcasesketch.tooltip-portal-false-still-hides-on-escape-and-keeps-aria-describedby:
+  id: cd7b846f-71f4-49b6-a966-e96e830c746e
+  path: testing.testcasesketch.tooltip-portal-false-still-hides-on-escape-and-keeps-aria-describedby
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: Tooltip portal={false} > still hides on Escape and keeps aria-describedby
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: src/components/__tests__/Tooltip.test.tsx
+        symbol: Tooltip portal={false} > still hides on Escape and keeps aria-describedby
+  metadata:
+    created_at: 2026-12-22T01:13:32.812Z
+    updated_at: 2026-12-22T01:13:32.812Z
+    version: 1
+testing.testcasesketch.tooltip-portal-keeps-the-card-inside-the-viewport-at-a-horizontal-edge:
+  id: fa7a9289-593a-43d9-bb27-7056bad4063c
+  path: testing.testcasesketch.tooltip-portal-keeps-the-card-inside-the-viewport-at-a-horizontal-edge
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: Tooltip portal > keeps the card inside the viewport at a horizontal edge
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: src/components/__tests__/Tooltip.test.tsx
+        symbol: Tooltip portal > keeps the card inside the viewport at a horizontal edge
+  metadata:
+    created_at: 2026-12-22T01:13:32.812Z
+    updated_at: 2026-12-22T01:13:32.812Z
+    version: 1
+testing.testcasesketch.tooltip-portal-keeps-the-tooltip-wrapper-span-around-the-trigger:
+  id: 282e641e-a87e-493b-a409-8c0003d2637a
+  path: testing.testcasesketch.tooltip-portal-keeps-the-tooltip-wrapper-span-around-the-trigger
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: Tooltip portal > keeps the .tooltip-wrapper span around the trigger
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: src/components/__tests__/Tooltip.test.tsx
+        symbol: Tooltip portal > keeps the .tooltip-wrapper span around the trigger
+  metadata:
+    created_at: 2026-12-22T01:13:32.812Z
+    updated_at: 2026-12-22T01:13:32.812Z
+    version: 1
+testing.testcasesketch.tooltip-portal-places-the-card-from-the-trigger-rect-above-when-there-is-room-flipped-below-when-08025edf:
+  id: ed09383a-b606-4fd9-bd3a-46ec4e385105
+  path: testing.testcasesketch.tooltip-portal-places-the-card-from-the-trigger-rect-above-when-there-is-room-flipped-below-when-08025edf
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: "Tooltip portal > places the card from the trigger rect: above when there is room, flipped below when there is not"
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: src/components/__tests__/Tooltip.test.tsx
+        symbol: "Tooltip portal > places the card from the trigger rect: above when there is room, flipped below when there is not"
+  metadata:
+    created_at: 2026-12-22T01:13:32.812Z
+    updated_at: 2026-12-22T01:13:32.812Z
+    version: 1
+testing.testcasesketch.tooltip-portal-re-measures-on-scroll-and-resize-while-open:
+  id: 9411d963-fa89-452c-bc3f-3cc3001bdaf6
+  path: testing.testcasesketch.tooltip-portal-re-measures-on-scroll-and-resize-while-open
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: Tooltip portal > re-measures on scroll and resize while open
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: src/components/__tests__/Tooltip.test.tsx
+        symbol: Tooltip portal > re-measures on scroll and resize while open
+  metadata:
+    created_at: 2026-12-22T01:13:32.812Z
+    updated_at: 2026-12-22T01:13:32.812Z
+    version: 1
+testing.testcasesketch.tooltip-portal-removes-the-card-from-the-body-when-it-hides:
+  id: 6a32c380-39a6-4a0f-affa-a21429f7c844
+  path: testing.testcasesketch.tooltip-portal-removes-the-card-from-the-body-when-it-hides
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: Tooltip portal > removes the card from the body when it hides
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: src/components/__tests__/Tooltip.test.tsx
+        symbol: Tooltip portal > removes the card from the body when it hides
+  metadata:
+    created_at: 2026-12-22T01:13:32.812Z
+    updated_at: 2026-12-22T01:13:32.812Z
+    version: 1
+testing.testcasesketch.tooltip-portal-renders-the-card-in-document-body-outside-the-wrapper-and-an-overflowhidden-container:
+  id: 5e1cfc2f-174a-4058-8043-30bd5bf59f79
+  path: testing.testcasesketch.tooltip-portal-renders-the-card-in-document-body-outside-the-wrapper-and-an-overflowhidden-container
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: Tooltip portal > renders the card in document.body, outside the wrapper and an overflow:hidden container
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: src/components/__tests__/Tooltip.test.tsx
+        symbol: Tooltip portal > renders the card in document.body, outside the wrapper and an overflow:hidden container
+  metadata:
+    created_at: 2026-12-22T01:13:32.812Z
+    updated_at: 2026-12-22T01:13:32.812Z
+    version: 1
+testing.testcasesketch.tooltip-props-follows-open-when-controlled-in-the-portal:
+  id: cc453a3b-9cac-45f9-864d-8409dce93cef
+  path: testing.testcasesketch.tooltip-props-follows-open-when-controlled-in-the-portal
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: Tooltip props > follows `open` when controlled, in the portal
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: src/components/__tests__/Tooltip.test.tsx
+        symbol: Tooltip props > follows `open` when controlled, in the portal
+  metadata:
+    created_at: 2026-12-22T01:13:32.813Z
+    updated_at: 2026-12-22T01:13:32.813Z
+    version: 1
+testing.testcasesketch.tooltip-props-forwards-a-callback-ref:
+  id: 4ac07e32-e349-4364-9f91-b1c55990d28a
+  path: testing.testcasesketch.tooltip-props-forwards-a-callback-ref
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: Tooltip props > forwards a callback ref
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: src/components/__tests__/Tooltip.test.tsx
+        symbol: Tooltip props > forwards a callback ref
+  metadata:
+    created_at: 2026-12-22T01:13:32.813Z
+    updated_at: 2026-12-22T01:13:32.813Z
+    version: 1
+testing.testcasesketch.tooltip-props-forwards-ref-to-the-tooltip-wrapper-span:
+  id: bbd3acc9-2ce3-4bbc-9b18-7d2a55c8764e
+  path: testing.testcasesketch.tooltip-props-forwards-ref-to-the-tooltip-wrapper-span
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: Tooltip props > forwards ref to the .tooltip-wrapper span
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: src/components/__tests__/Tooltip.test.tsx
+        symbol: Tooltip props > forwards ref to the .tooltip-wrapper span
+  metadata:
+    created_at: 2026-12-22T01:13:32.813Z
+    updated_at: 2026-12-22T01:13:32.813Z
+    version: 1
+testing.testcasesketch.tooltip-props-puts-data-testid-aria-and-style-on-the-card-not-the-wrapper:
+  id: 220f4713-3da9-4390-b39c-1ab601c33099
+  path: testing.testcasesketch.tooltip-props-puts-data-testid-aria-and-style-on-the-card-not-the-wrapper
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: Tooltip props > puts data-testid, aria-* and style on the card, not the wrapper
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: src/components/__tests__/Tooltip.test.tsx
+        symbol: Tooltip props > puts data-testid, aria-* and style on the card, not the wrapper
+  metadata:
+    created_at: 2026-12-22T01:13:32.813Z
+    updated_at: 2026-12-22T01:13:32.813Z
+    version: 1
+testing.testcasesketch.tooltip-props-shows-nothing-for-null-content-or-when-disabled:
+  id: bc167749-3a89-4125-807e-72a194aa5322
+  path: testing.testcasesketch.tooltip-props-shows-nothing-for-null-content-or-when-disabled
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: Tooltip props > shows nothing for null content or when disabled
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: src/components/__tests__/Tooltip.test.tsx
+        symbol: Tooltip props > shows nothing for null content or when disabled
+  metadata:
+    created_at: 2026-12-22T01:13:32.813Z
+    updated_at: 2026-12-22T01:13:32.813Z
     version: 1
 testing.testcasesketch.topbar-search-carries-a-default-test-id-and-takes-attributes-through-search-input-props:
   id: a0fff5d9-b03e-4fc0-9d59-4ea342474cb3

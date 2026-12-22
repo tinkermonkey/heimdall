@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react'
-import { Modal, ConfirmDialog, Toast, CommandPalette, Popover, Button, Field, TextInput, Select, type PopoverAlign } from '@tinkermonkey/heimdall-ui'
+import { Modal, ConfirmDialog, Toast, CommandPalette, Popover, Tooltip, Button, Field, TextInput, Select, type PopoverAlign } from '@tinkermonkey/heimdall-ui'
 import { PageHeader, ShowcaseSection, DemoRow, PropsTable, PropRow } from '../components/ShowcaseSection'
 
 export function ModalShowcase() {
@@ -416,6 +416,64 @@ export function PopoverShowcase() {
           <PropRow name="onOpenChange" type="(open: boolean) => void" description="Open-state change handler; required with open" />
           <PropRow name="disableOutsideClick" type="boolean" def="false" description="Keep open on outside mousedown" />
           <PropRow name="autoFocus" type="boolean" def="false" description="Focus the first focusable element in the panel on open" />
+        </PropsTable>
+      </ShowcaseSection>
+    </div>
+  )
+}
+
+export function TooltipShowcase() {
+  const clip = { width: 280, height: 64, overflow: 'hidden', padding: 8, border: '1px dashed rgb(var(--canvas-border, 229 231 235))', borderRadius: 6 } as const
+  return (
+    <div>
+      <PageHeader name="Tooltip" description="Short hover or focus hint on a single child. The card renders in a portal on document.body, so a panel with overflow: hidden doesn't clip it." />
+      <ShowcaseSection label="Placement" description="placement picks the preferred side. The card flips to a side with room, stays inside the viewport and follows the trigger on scroll and resize.">
+        <DemoRow>
+          {(['top', 'bottom', 'left', 'right'] as const).map(side => (
+            <Tooltip key={side} content={`Opens ${side}`} placement={side}>
+              <Button variant="secondary" size="sm">{side}</Button>
+            </Tooltip>
+          ))}
+        </DemoRow>
+      </ShowcaseSection>
+      <ShowcaseSection label="Inside overflow: hidden" description="Both triggers sit in a 64px-high box that clips its content. The default card is drawn over the page; portal={false} keeps the card inside the wrapper, where the box clips it.">
+        <DemoRow>
+          <div style={clip}>
+            <Tooltip content={<>Delete <code>cls_organism</code>? 47 individuals will be unlinked.</>} delay={0}>
+              <Button variant="secondary" size="sm">Portal (default)</Button>
+            </Tooltip>
+          </div>
+          <div style={clip}>
+            <Tooltip content={<>Delete <code>cls_organism</code>? 47 individuals will be unlinked.</>} delay={0} portal={false}>
+              <Button variant="secondary" size="sm">portal=false</Button>
+            </Tooltip>
+          </div>
+        </DemoRow>
+      </ShowcaseSection>
+      <ShowcaseSection label="Dismiss, hover and describedby" description="Focus the button or hover it, then press Escape: the card hides and focus stays. The pointer can move onto the card. The trigger's own aria-describedby is kept, with the tooltip id appended.">
+        <DemoRow>
+          <div>
+            <p id="tooltip-demo-hint" style={{ margin: '0 0 8px', fontSize: 12 }}>Removes the class from the schema.</p>
+            <Tooltip content="Unlinks 47 individuals." delay={0}>
+              <Button variant="secondary" size="sm" aria-describedby="tooltip-demo-hint">Delete class</Button>
+            </Tooltip>
+          </div>
+        </DemoRow>
+      </ShowcaseSection>
+      <ShowcaseSection label="Props">
+        <PropsTable>
+          <PropRow name="content" type="ReactNode" description="Card body; null or undefined shows nothing" />
+          <PropRow name="children" type="ReactElement" description="The single trigger. Its own aria-describedby is kept while the tooltip shows, with the tooltip's id appended" />
+          <PropRow name="placement" type="'top' | 'bottom' | 'left' | 'right'" def="'top'" description="Preferred side; flips to one with room and stays inside the viewport" />
+          <PropRow name="delay" type="number" def="200" description="Show delay in ms (uncontrolled only)" />
+          <PropRow name="offset" type="number" def="6" description="Gap between trigger and card in px" />
+          <PropRow name="portal" type="boolean" def="true" description="Render the card in a portal on document.body. false keeps it inside the wrapper, clipped by an overflow ancestor" />
+          <PropRow name="open" type="boolean" description="Controlled visibility; ignores hover, focus and Escape" />
+          <PropRow name="disabled" type="boolean" def="false" description="Suppresses the tooltip" />
+          <PropRow name="id" type="string" description="Id of the card, for a trigger elsewhere that references it with aria-describedby" />
+          <PropRow name="className" type="string" description="Extra class on the card" />
+          <PropRow name="ref" type="Ref<HTMLSpanElement>" description="Forwarded to the .tooltip-wrapper span around the trigger" />
+          <PropRow name="...divProps" type="HTMLAttributes<HTMLDivElement>" description="data-testid, aria-* and style go on the card (role=tooltip)" />
         </PropsTable>
       </ShowcaseSection>
     </div>

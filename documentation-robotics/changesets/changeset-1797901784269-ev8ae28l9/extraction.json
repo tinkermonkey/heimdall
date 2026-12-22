@@ -1,0 +1,277 @@
+{
+  "version": 1,
+  "changesetId": "changeset-1797901784269-ev8ae28l9",
+  "changesetName": "extract-d732801..4205118",
+  "gitHead": "42051184511d9203e5b19723ebb6d3a2050e71c0",
+  "since": "origin/main",
+  "base": "d7328019065c237d3e43828f6ab608b3cb222c2b",
+  "layers": null,
+  "writtenAt": "2026-12-22T01:10:32.972Z",
+  "staged": [
+    {
+      "id": "testing.testcasesketch.radio-card-variant-each-option-is-a-label-the-card-styles-hang-on-the-selected-one-is-marked",
+      "file": "src/components/__tests__/RadioGroup.test.tsx",
+      "symbol": "Radio > card variant: each option is a label the card styles hang on; the selected one is marked",
+      "name": "Radio > card variant: each option is a label the card styles hang on; the selected one is marked",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.radio-data-testid-the-ref-and-other-props-go-on-the-input-class-name-goes-on-the-label",
+      "file": "src/components/__tests__/RadioGroup.test.tsx",
+      "symbol": "Radio > data-testid, the ref and other props go on the input; className goes on the label",
+      "name": "Radio > data-testid, the ref and other props go on the input; className goes on the label",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.radio-draws-the-input-in-a-label-with-the-label-text-the-selected-option-is-marked",
+      "file": "src/components/__tests__/RadioGroup.test.tsx",
+      "symbol": "Radio > draws the input in a label with the label text; the selected option is marked",
+      "name": "Radio > draws the input in a label with the label text; the selected option is marked",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.radio-label-and-description-take-any-content-and-the-input-is-named-and-described-by-them",
+      "file": "src/components/__tests__/RadioGroup.test.tsx",
+      "symbol": "Radio > label and description take any content, and the input is named and described by them",
+      "name": "Radio > label and description take any content, and the input is named and described by them",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.radio-must-be-inside-a-radio-group",
+      "file": "src/components/__tests__/RadioGroup.test.tsx",
+      "symbol": "Radio > must be inside a RadioGroup",
+      "name": "Radio > must be inside a RadioGroup",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.radio-group-class-name-and-the-rest-of-the-props-go-on-the-fieldset-the-ref-is-the-fieldset",
+      "file": "src/components/__tests__/RadioGroup.test.tsx",
+      "symbol": "RadioGroup > className and the rest of the props go on the fieldset; the ref is the fieldset",
+      "name": "RadioGroup > className and the rest of the props go on the fieldset; the ref is the fieldset",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.radio-group-controlled-value-decides-on-value-change-reports-and-a-refused-change-leaves-the-c91a3a47",
+      "file": "src/components/__tests__/RadioGroup.test.tsx",
+      "symbol": "RadioGroup > controlled: value decides, onValueChange reports, and a refused change leaves the selection",
+      "name": "RadioGroup > controlled: value decides, onValueChange reports, and a refused change leaves the selection",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.radio-group-disabled-the-group-disables-the-fieldset-and-every-option-one-option-can-be-disabled-dd0bcaf3",
+      "file": "src/components/__tests__/RadioGroup.test.tsx",
+      "symbol": "RadioGroup > disabled: the group disables the fieldset and every option; one option can be disabled alone",
+      "name": "RadioGroup > disabled: the group disables the fieldset and every option; one option can be disabled alone",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.radio-group-draws-a-radiogroup-fieldset-with-a-legend-over-native-radio-inputs",
+      "file": "src/components/__tests__/RadioGroup.test.tsx",
+      "symbol": "RadioGroup > draws a radiogroup fieldset with a legend over native radio inputs",
+      "name": "RadioGroup > draws a radiogroup fieldset with a legend over native radio inputs",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.radio-group-error-true-marks-the-group-any-other-content-is-a-message-linked-with-aria-describedby",
+      "file": "src/components/__tests__/RadioGroup.test.tsx",
+      "symbol": "RadioGroup > error: true marks the group; any other content is a message linked with aria-describedby",
+      "name": "RadioGroup > error: true marks the group; any other content is a message linked with aria-describedby",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.radio-group-keys-the-options-share-one-name-and-carry-no-key-handler-so-the-browser-moves-and-d69b2067",
+      "file": "src/components/__tests__/RadioGroup.test.tsx",
+      "symbol": "RadioGroup > keys: the options share one name and carry no key handler, so the browser moves and selects",
+      "name": "RadioGroup > keys: the options share one name and carry no key handler, so the browser moves and selects",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.radio-group-nothing-is-selected-without-a-value-or-default-value",
+      "file": "src/components/__tests__/RadioGroup.test.tsx",
+      "symbol": "RadioGroup > nothing is selected without a value or defaultValue",
+      "name": "RadioGroup > nothing is selected without a value or defaultValue",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.radio-group-orientation-and-variant-add-their-classes",
+      "file": "src/components/__tests__/RadioGroup.test.tsx",
+      "symbol": "RadioGroup > orientation and variant add their classes",
+      "name": "RadioGroup > orientation and variant add their classes",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.radio-group-two-groups-get-different-names",
+      "file": "src/components/__tests__/RadioGroup.test.tsx",
+      "symbol": "RadioGroup > two groups get different names",
+      "name": "RadioGroup > two groups get different names",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.radio-group-uncontrolled-default-value-selects-a-change-moves-the-selection-and-reports-it",
+      "file": "src/components/__tests__/RadioGroup.test.tsx",
+      "symbol": "RadioGroup > uncontrolled: defaultValue selects, a change moves the selection and reports it",
+      "name": "RadioGroup > uncontrolled: defaultValue selects, a change moves the selection and reports it",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.radio-group-and-radio-card-variant-matches-the-snapshot-in-both-canvases",
+      "file": "tests/radio-group.spec.ts",
+      "symbol": "RadioGroup and Radio > card variant matches the snapshot in both canvases",
+      "name": "RadioGroup and Radio > card variant matches the snapshot in both canvases",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.radio-group-and-radio-card-a-click-anywhere-in-the-card-selects-it-and-gives-it-the-amber-border",
+      "file": "tests/radio-group.spec.ts",
+      "symbol": "RadioGroup and Radio > card: a click anywhere in the card selects it and gives it the amber border",
+      "name": "RadioGroup and Radio > card: a click anywhere in the card selects it and gives it the amber border",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.radio-group-and-radio-disabled-group-every-option-is-disabled",
+      "file": "tests/radio-group.spec.ts",
+      "symbol": "RadioGroup and Radio > disabled group: every option is disabled",
+      "name": "RadioGroup and Radio > disabled group: every option is disabled",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.radio-group-and-radio-each-option-names-itself-and-its-description-for-assistive-tech",
+      "file": "tests/radio-group.spec.ts",
+      "symbol": "RadioGroup and Radio > each option names itself and its description for assistive tech",
+      "name": "RadioGroup and Radio > each option names itself and its description for assistive tech",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.radio-group-and-radio-error-the-group-is-invalid-and-its-message-is-linked",
+      "file": "tests/radio-group.spec.ts",
+      "symbol": "RadioGroup and Radio > error: the group is invalid and its message is linked",
+      "name": "RadioGroup and Radio > error: the group is invalid and its message is linked",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.radio-group-and-radio-focus-ring-tab-onto-the-selected-option-draws-it-in-both-canvases",
+      "file": "tests/radio-group.spec.ts",
+      "symbol": "RadioGroup and Radio > focus ring: Tab onto the selected option draws it, in both canvases",
+      "name": "RadioGroup and Radio > focus ring: Tab onto the selected option draws it, in both canvases",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.radio-group-and-radio-horizontal-group-matches-the-snapshot-in-both-canvases",
+      "file": "tests/radio-group.spec.ts",
+      "symbol": "RadioGroup and Radio > horizontal group matches the snapshot in both canvases",
+      "name": "RadioGroup and Radio > horizontal group matches the snapshot in both canvases",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.radio-group-and-radio-keys-tab-enters-at-the-selected-option-arrows-move-and-select-skipping-a-369aa82e",
+      "file": "tests/radio-group.spec.ts",
+      "symbol": "RadioGroup and Radio > keys: Tab enters at the selected option; arrows move and select, skipping a disabled one",
+      "name": "RadioGroup and Radio > keys: Tab enters at the selected option; arrows move and select, skipping a disabled one",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.radio-group-and-radio-keys-with-nothing-selected-tab-enters-at-the-first-option-and-an-arrow-selects",
+      "file": "tests/radio-group.spec.ts",
+      "symbol": "RadioGroup and Radio > keys: with nothing selected Tab enters at the first option, and an arrow selects",
+      "name": "RadioGroup and Radio > keys: with nothing selected Tab enters at the first option, and an arrow selects",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.radio-group-and-radio-on-value-change-a-click-on-the-label-text-selects-and-a-disabled-option-does-5530c465",
+      "file": "tests/radio-group.spec.ts",
+      "symbol": "RadioGroup and Radio > onValueChange: a click on the label text selects, and a disabled option does not",
+      "name": "RadioGroup and Radio > onValueChange: a click on the label text selects, and a disabled option does not",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.radio-group-and-radio-states-selected-disabled-and-error-match-the-snapshot-in-both-canvases",
+      "file": "tests/radio-group.spec.ts",
+      "symbol": "RadioGroup and Radio > states: selected, disabled and error match the snapshot in both canvases",
+      "name": "RadioGroup and Radio > states: selected, disabled and error match the snapshot in both canvases",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.radio-group-and-radio-the-options-share-one-name-so-a-plain-form-submits-the-choice",
+      "file": "tests/radio-group.spec.ts",
+      "symbol": "RadioGroup and Radio > the options share one name, so a plain form submits the choice",
+      "name": "RadioGroup and Radio > the options share one name, so a plain form submits the choice",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "ux.librarycomponent.radio",
+      "file": "src/components/RadioGroup.tsx",
+      "symbol": "Radio",
+      "name": "Radio",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "ux.librarycomponent.radio-group",
+      "file": "src/components/RadioGroup.tsx",
+      "symbol": "RadioGroup",
+      "name": "RadioGroup",
+      "origin": {
+        "by": "agent"
+      }
+    }
+  ],
+  "updated": [],
+  "candidateDeletes": [],
+  "suggestedLinks": [],
+  "suggestedDeletes": []
+}

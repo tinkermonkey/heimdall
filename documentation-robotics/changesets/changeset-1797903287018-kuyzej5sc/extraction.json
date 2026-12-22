@@ -1,0 +1,349 @@
+{
+  "version": 1,
+  "changesetId": "changeset-1797903287018-kuyzej5sc",
+  "changesetName": "extract-64e5cf6..55e9caa",
+  "gitHead": "55e9caa39dce48cf93f66e280d0eac9eb2b7b27d",
+  "since": "origin/main",
+  "base": "64e5cf6f1c624de691980a712055a32da61b9084",
+  "layers": null,
+  "writtenAt": "2026-12-22T01:34:47.993Z",
+  "staged": [
+    {
+      "id": "testing.testcasesketch.tooltip-aria-describedby-appends-the-tooltips-id-to-the-triggers-own-aria-describedby-while-shown",
+      "file": "src/components/__tests__/Tooltip.test.tsx",
+      "symbol": "Tooltip aria-describedby > appends the tooltip's id to the trigger's own aria-describedby while shown",
+      "name": "Tooltip aria-describedby > appends the tooltip's id to the trigger's own aria-describedby while shown",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.tooltip-aria-describedby-does-not-repeat-the-id-when-the-trigger-already-lists-it",
+      "file": "src/components/__tests__/Tooltip.test.tsx",
+      "symbol": "Tooltip aria-describedby > does not repeat the id when the trigger already lists it",
+      "name": "Tooltip aria-describedby > does not repeat the id when the trigger already lists it",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.tooltip-aria-describedby-sets-just-the-tooltip-id-when-the-trigger-has-none-and-restores-the-e918e822",
+      "file": "src/components/__tests__/Tooltip.test.tsx",
+      "symbol": "Tooltip aria-describedby > sets just the tooltip id when the trigger has none, and restores the trigger when hidden",
+      "name": "Tooltip aria-describedby > sets just the tooltip id when the trigger has none, and restores the trigger when hidden",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.tooltip-escape-wcag-1-4-13-dismissible-does-not-come-back-until-the-pointer-or-focus-enters-again",
+      "file": "src/components/__tests__/Tooltip.test.tsx",
+      "symbol": "Tooltip Escape (WCAG 1.4.13 dismissible) > does not come back until the pointer or focus enters again",
+      "name": "Tooltip Escape (WCAG 1.4.13 dismissible) > does not come back until the pointer or focus enters again",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.tooltip-escape-wcag-1-4-13-dismissible-does-not-hide-a-controlled-tooltip-and-does-not-swallow-e6e404fd",
+      "file": "src/components/__tests__/Tooltip.test.tsx",
+      "symbol": "Tooltip Escape (WCAG 1.4.13 dismissible) > does not hide a controlled tooltip and does not swallow Escape for an overlay below it",
+      "name": "Tooltip Escape (WCAG 1.4.13 dismissible) > does not hide a controlled tooltip and does not swallow Escape for an overlay below it",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.tooltip-escape-wcag-1-4-13-dismissible-hides-the-card-and-leaves-focus-on-the-trigger",
+      "file": "src/components/__tests__/Tooltip.test.tsx",
+      "symbol": "Tooltip Escape (WCAG 1.4.13 dismissible) > hides the card and leaves focus on the trigger",
+      "name": "Tooltip Escape (WCAG 1.4.13 dismissible) > hides the card and leaves focus on the trigger",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.tooltip-escape-wcag-1-4-13-dismissible-ignores-other-keys",
+      "file": "src/components/__tests__/Tooltip.test.tsx",
+      "symbol": "Tooltip Escape (WCAG 1.4.13 dismissible) > ignores other keys",
+      "name": "Tooltip Escape (WCAG 1.4.13 dismissible) > ignores other keys",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.tooltip-escape-wcag-1-4-13-dismissible-inside-a-modal-the-first-escape-hides-the-tooltip-the-second-c84f507d",
+      "file": "src/components/__tests__/Tooltip.test.tsx",
+      "symbol": "Tooltip Escape (WCAG 1.4.13 dismissible) > inside a Modal: the first Escape hides the tooltip, the second closes the Modal",
+      "name": "Tooltip Escape (WCAG 1.4.13 dismissible) > inside a Modal: the first Escape hides the tooltip, the second closes the Modal",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.tooltip-host-and-containment-counts-a-click-on-the-portalled-card-as-inside-the-surface-that-holds-660521b9",
+      "file": "src/components/__tests__/Tooltip.test.tsx",
+      "symbol": "Tooltip host and containment > counts a click on the portalled card as inside the surface that holds the trigger",
+      "name": "Tooltip host and containment > counts a click on the portalled card as inside the surface that holds the trigger",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.tooltip-host-and-containment-draws-a-portal-false-open-tooltip-inline-on-the-server",
+      "file": "src/components/__tests__/Tooltip.test.tsx",
+      "symbol": "Tooltip host and containment > draws a portal={false} open tooltip inline on the server",
+      "name": "Tooltip host and containment > draws a portal={false} open tooltip inline on the server",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.tooltip-host-and-containment-draws-nothing-for-an-open-portalled-tooltip-on-the-server-and-does-not-2503794a",
+      "file": "src/components/__tests__/Tooltip.test.tsx",
+      "symbol": "Tooltip host and containment > draws nothing for an open portalled tooltip on the server, and does not touch document",
+      "name": "Tooltip host and containment > draws nothing for an open portalled tooltip on the server, and does not touch document",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.tooltip-host-and-containment-renders-in-the-nearest-data-overlay-root-instead-of-document-body",
+      "file": "src/components/__tests__/Tooltip.test.tsx",
+      "symbol": "Tooltip host and containment > renders in the nearest [data-overlay-root] instead of document.body",
+      "name": "Tooltip host and containment > renders in the nearest [data-overlay-root] instead of document.body",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.tooltip-hoverable-wcag-1-4-13-hoverable-persistent-hides-a-short-time-after-the-pointer-leaves-the-a29e9b85",
+      "file": "src/components/__tests__/Tooltip.test.tsx",
+      "symbol": "Tooltip hoverable (WCAG 1.4.13 hoverable, persistent) > hides a short time after the pointer leaves the trigger without reaching the card",
+      "name": "Tooltip hoverable (WCAG 1.4.13 hoverable, persistent) > hides a short time after the pointer leaves the trigger without reaching the card",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.tooltip-hoverable-wcag-1-4-13-hoverable-persistent-hides-at-once-when-focus-leaves-the-trigger",
+      "file": "src/components/__tests__/Tooltip.test.tsx",
+      "symbol": "Tooltip hoverable (WCAG 1.4.13 hoverable, persistent) > hides at once when focus leaves the trigger",
+      "name": "Tooltip hoverable (WCAG 1.4.13 hoverable, persistent) > hides at once when focus leaves the trigger",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.tooltip-hoverable-wcag-1-4-13-hoverable-persistent-stays-open-while-the-pointer-crosses-the-gap-3cb8f733",
+      "file": "src/components/__tests__/Tooltip.test.tsx",
+      "symbol": "Tooltip hoverable (WCAG 1.4.13 hoverable, persistent) > stays open while the pointer crosses the gap onto the card, and hides after it leaves",
+      "name": "Tooltip hoverable (WCAG 1.4.13 hoverable, persistent) > stays open while the pointer crosses the gap onto the card, and hides after it leaves",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.tooltip-hoverable-wcag-1-4-13-hoverable-persistent-stays-open-while-the-pointer-returns-to-the-48f71dd5",
+      "file": "src/components/__tests__/Tooltip.test.tsx",
+      "symbol": "Tooltip hoverable (WCAG 1.4.13 hoverable, persistent) > stays open while the pointer returns to the trigger",
+      "name": "Tooltip hoverable (WCAG 1.4.13 hoverable, persistent) > stays open while the pointer returns to the trigger",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.tooltip-portal-keeps-the-tooltip-wrapper-span-around-the-trigger",
+      "file": "src/components/__tests__/Tooltip.test.tsx",
+      "symbol": "Tooltip portal > keeps the .tooltip-wrapper span around the trigger",
+      "name": "Tooltip portal > keeps the .tooltip-wrapper span around the trigger",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.tooltip-portal-keeps-the-card-inside-the-viewport-at-a-horizontal-edge",
+      "file": "src/components/__tests__/Tooltip.test.tsx",
+      "symbol": "Tooltip portal > keeps the card inside the viewport at a horizontal edge",
+      "name": "Tooltip portal > keeps the card inside the viewport at a horizontal edge",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.tooltip-portal-places-the-card-from-the-trigger-rect-above-when-there-is-room-flipped-below-when-08025edf",
+      "file": "src/components/__tests__/Tooltip.test.tsx",
+      "symbol": "Tooltip portal > places the card from the trigger rect: above when there is room, flipped below when there is not",
+      "name": "Tooltip portal > places the card from the trigger rect: above when there is room, flipped below when there is not",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.tooltip-portal-re-measures-on-scroll-and-resize-while-open",
+      "file": "src/components/__tests__/Tooltip.test.tsx",
+      "symbol": "Tooltip portal > re-measures on scroll and resize while open",
+      "name": "Tooltip portal > re-measures on scroll and resize while open",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.tooltip-portal-removes-the-card-from-the-body-when-it-hides",
+      "file": "src/components/__tests__/Tooltip.test.tsx",
+      "symbol": "Tooltip portal > removes the card from the body when it hides",
+      "name": "Tooltip portal > removes the card from the body when it hides",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.tooltip-portal-renders-the-card-in-document-body-outside-the-wrapper-and-an-overflowhidden-container",
+      "file": "src/components/__tests__/Tooltip.test.tsx",
+      "symbol": "Tooltip portal > renders the card in document.body, outside the wrapper and an overflow:hidden container",
+      "name": "Tooltip portal > renders the card in document.body, outside the wrapper and an overflow:hidden container",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.tooltip-portal-false-keeps-the-card-inside-the-wrapper-placed-with-css-as-before",
+      "file": "src/components/__tests__/Tooltip.test.tsx",
+      "symbol": "Tooltip portal={false} > keeps the card inside the wrapper, placed with CSS, as before",
+      "name": "Tooltip portal={false} > keeps the card inside the wrapper, placed with CSS, as before",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.tooltip-portal-false-still-hides-on-escape-and-keeps-aria-describedby",
+      "file": "src/components/__tests__/Tooltip.test.tsx",
+      "symbol": "Tooltip portal={false} > still hides on Escape and keeps aria-describedby",
+      "name": "Tooltip portal={false} > still hides on Escape and keeps aria-describedby",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.tooltip-props-follows-open-when-controlled-in-the-portal",
+      "file": "src/components/__tests__/Tooltip.test.tsx",
+      "symbol": "Tooltip props > follows `open` when controlled, in the portal",
+      "name": "Tooltip props > follows `open` when controlled, in the portal",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.tooltip-props-forwards-a-callback-ref",
+      "file": "src/components/__tests__/Tooltip.test.tsx",
+      "symbol": "Tooltip props > forwards a callback ref",
+      "name": "Tooltip props > forwards a callback ref",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.tooltip-props-forwards-ref-to-the-tooltip-wrapper-span",
+      "file": "src/components/__tests__/Tooltip.test.tsx",
+      "symbol": "Tooltip props > forwards ref to the .tooltip-wrapper span",
+      "name": "Tooltip props > forwards ref to the .tooltip-wrapper span",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.tooltip-props-puts-data-testid-aria-and-style-on-the-card-not-the-wrapper",
+      "file": "src/components/__tests__/Tooltip.test.tsx",
+      "symbol": "Tooltip props > puts data-testid, aria-* and style on the card, not the wrapper",
+      "name": "Tooltip props > puts data-testid, aria-* and style on the card, not the wrapper",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.tooltip-props-shows-nothing-for-null-content-or-when-disabled",
+      "file": "src/components/__tests__/Tooltip.test.tsx",
+      "symbol": "Tooltip props > shows nothing for null content or when disabled",
+      "name": "Tooltip props > shows nothing for null content or when disabled",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.integration-tooltip-portal-draws-above-a-portalled-panel-the-trigger-sits-in-z-index-1000",
+      "file": "tests/tooltip-portal.spec.ts",
+      "symbol": "integration: Tooltip portal > draws above a portalled panel the trigger sits in (z-index 1000)",
+      "name": "integration: Tooltip portal > draws above a portalled panel the trigger sits in (z-index 1000)",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.integration-tooltip-portal-escape-hides-the-card-and-focus-stays-on-the-trigger",
+      "file": "tests/tooltip-portal.spec.ts",
+      "symbol": "integration: Tooltip portal > Escape hides the card and focus stays on the trigger",
+      "name": "integration: Tooltip portal > Escape hides the card and focus stays on the trigger",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.integration-tooltip-portal-follows-the-trigger-when-its-scroll-container-scrolls",
+      "file": "tests/tooltip-portal.spec.ts",
+      "symbol": "integration: Tooltip portal > follows the trigger when its scroll container scrolls",
+      "name": "integration: Tooltip portal > follows the trigger when its scroll container scrolls",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.integration-tooltip-portal-keeps-the-triggers-own-aria-describedby-and-appends-the-tooltip-id",
+      "file": "tests/tooltip-portal.spec.ts",
+      "symbol": "integration: Tooltip portal > keeps the trigger's own aria-describedby and appends the tooltip id",
+      "name": "integration: Tooltip portal > keeps the trigger's own aria-describedby and appends the tooltip id",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.integration-tooltip-portal-portal-false-keeps-the-card-inside-the-clipping-container",
+      "file": "tests/tooltip-portal.spec.ts",
+      "symbol": "integration: Tooltip portal > portal={false} keeps the card inside the clipping container",
+      "name": "integration: Tooltip portal > portal={false} keeps the card inside the clipping container",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.integration-tooltip-portal-shows-in-full-from-inside-an-overflow-hidden-container",
+      "file": "tests/tooltip-portal.spec.ts",
+      "symbol": "integration: Tooltip portal > shows in full from inside an overflow: hidden container",
+      "name": "integration: Tooltip portal > shows in full from inside an overflow: hidden container",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.integration-tooltip-portal-stays-inside-the-viewport-at-the-corner",
+      "file": "tests/tooltip-portal.spec.ts",
+      "symbol": "integration: Tooltip portal > stays inside the viewport at the corner",
+      "name": "integration: Tooltip portal > stays inside the viewport at the corner",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.integration-tooltip-portal-the-pointer-can-move-onto-the-card-without-hiding-it",
+      "file": "tests/tooltip-portal.spec.ts",
+      "symbol": "integration: Tooltip portal > the pointer can move onto the card without hiding it",
+      "name": "integration: Tooltip portal > the pointer can move onto the card without hiding it",
+      "origin": {
+        "by": "agent"
+      }
+    }
+  ],
+  "updated": [],
+  "candidateDeletes": [],
+  "suggestedLinks": [],
+  "suggestedDeletes": []
+}
