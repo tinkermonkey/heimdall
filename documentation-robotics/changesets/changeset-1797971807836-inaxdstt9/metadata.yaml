@@ -1,0 +1,14 @@
+id: changeset-1797971807836-inaxdstt9
+name: extract-3d0ed3f..5977370
+description: "As-built record of the #773 collapse-control hover fix, to verify the graph-collapse-control-hover-773 plan."
+created: 2026-12-22T20:36:47.861Z
+modified: 2026-12-22T20:49:13.396Z
+status: recorded
+baseSnapshot: v2:sha256:6731b3a9b9f8bae387f860e0de0ca657b38b91bd6a234635cad7922b852054c0
+origin:
+  kind: extract
+purpose: verification
+verifies: changeset-1797971314081-h9sed9is4
+scope:
+  since: origin/main
+  codeCommit: 5977370b959b8c436d1096f06b79c135d9cb9a8d

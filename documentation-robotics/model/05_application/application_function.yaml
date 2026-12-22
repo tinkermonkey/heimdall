@@ -1315,7 +1315,7 @@ application.applicationfunction.node-pointer-handling:
   type: applicationfunction
   layer_id: application
   name: Node Pointer Handling
-  description: "GraphCanvas's node pointer handlers: a drag past DRAG_THRESHOLD moves the node and, on release, raises onNodeDragEnd with its id and position; pointer enter and leave update hoveredNodeId and raise onNodeHover."
+  description: "GraphCanvas's node pointer handlers: a drag past DRAG_THRESHOLD moves the node and, on release, raises onNodeDragEnd with its id and position; pointer enter and leave update hoveredNodeId and raise onNodeHover. A leave onto the node's collapse control, or the gap before it, keeps the control mounted through separate state (controlHoldId), so onNodeHover still reads the pointer on the node only (#773)."
   source_reference:
     provenance: extracted
     locations:
@@ -1323,8 +1323,8 @@ application.applicationfunction.node-pointer-handling:
         symbol: handleNodePointerUp
   metadata:
     created_at: 2026-11-24T19:01:20.529Z
-    updated_at: 2026-11-24T19:01:20.529Z
-    version: 1
+    updated_at: 2026-12-22T20:49:11.075Z
+    version: 2
 application.applicationfunction.organic-layout-algorithm:
   id: 6b78db61-938b-4f4f-acb7-42a11153453e
   path: application.applicationfunction.organic-layout-algorithm
