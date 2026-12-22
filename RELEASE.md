@@ -68,13 +68,15 @@ first.
   run.
 - **Ubuntu apt mirrors unreachable.** The Playwright install step in
   `ci.yml`, `release.yml` and `update-snapshots.yml` runs
-  `npx playwright install --with-deps chromium firefox webkit` with a
-  15-minute (900 s) timeout (#364, #717). If apt can't reach the mirrors (or the
-  install times out), it logs a warning and installs the three browsers
-  without the system dependencies. The runner image already provides
-  Chromium's, but not Firefox's or WebKit's, so those two can then fail to
-  launch inside the tests rather than at setup. Issue #724 (0.27.0) tracks
-  failing the step instead of falling back silently.
+  `node scripts/install-playwright-browsers.mjs`, as does `Dockerfile.agent`.
+  The script runs `npx playwright install --with-deps chromium firefox webkit`
+  with a 15-minute (900 s) timeout (#364, #717). If apt can't reach the mirrors
+  (or the install times out), it logs a warning, installs the three browsers
+  without the system dependencies, then launches each browser headless. The
+  runner image provides Chromium's libraries but not Firefox's or WebKit's, so
+  the step fails with `error: webkit cannot launch: ...` (one line per browser)
+  instead of the tests failing later with launch errors (#724). Re-run the job
+  once the mirrors answer.
 
 ## History
 
