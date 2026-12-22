@@ -1,5 +1,5 @@
 import { test, expect, type Page } from '@playwright/test'
-import { applyDarkCanvasMode, assertFontsLoaded, freezeAnimations, loadSelfHostedFonts } from './utils/test-helpers'
+import { applyDarkCanvasMode, assertFontsLoaded, expectFocusRing, freezeAnimations, loadSelfHostedFonts } from './utils/test-helpers'
 
 // Checkbox, Toast with an action and a pause on hover/focus, indeterminate ProgressBar and EmptyState
 // (#637, #659, #674). Each state is screenshotted on the light and the dark canvas.
@@ -52,8 +52,7 @@ test.describe('Feedback states: Checkbox, Toast action, indeterminate ProgressBa
     await page.getByTestId('cb-unchecked').focus()
     await page.keyboard.press('Space')
     await expect(page.getByTestId('cb-unchecked')).toBeChecked()
-    const ring = await page.getByTestId('cb-unchecked').evaluate((el) => getComputedStyle(el).boxShadow)
-    expect(ring).not.toBe('none')
+    await expectFocusRing(page.getByTestId('cb-unchecked'))
   })
 
   test('Toast: an action matches the snapshot in both canvases', async ({ page }) => {

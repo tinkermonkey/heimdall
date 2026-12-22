@@ -1,0 +1,14 @@
+id: changeset-1797905048142-yiyqm6wk6
+name: extract-720-as-built
+description: As-built record of the focus ring assertions (#720), to verify the plan.
+created: 2026-12-22T02:04:08.160Z
+modified: 2026-12-22T02:12:23.061Z
+status: recorded
+baseSnapshot: v2:sha256:787f52cd10394f9705acb7d021aa10f8ed41785a54c7bfd291c4d01810df7317
+origin:
+  kind: extract
+purpose: verification
+verifies: changeset-1797904939489-d1kjmr38r
+scope:
+  since: origin/main
+  codeCommit: 6f65da10a155ed5981bec7cf6bd2d6303495b9c2

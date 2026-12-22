@@ -1,0 +1,10 @@
+id: changeset-1797905355073-8x78htmcq
+name: 740-toast-safe-area
+description: ToastProvider's viewport adds the device safe-area insets to its offsets (#740). Description of ux.librarycomponent.toast-provider gains the inset sentence; no other element or relationship changes.
+created: 2026-12-22T02:09:15.098Z
+modified: 2026-12-22T02:16:18.716Z
+status: committed
+baseSnapshot: v2:sha256:4cbf11379cec892f5198fee165d101c3547eab3fa25256caa2222414f2286ece
+origin:
+  kind: plan
+purpose: plan

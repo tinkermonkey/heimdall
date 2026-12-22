@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react'
-import { Modal, ConfirmDialog, Toast, CommandPalette, Popover, Tooltip, Lightbox, RowMenu, Button, Field, TextInput, Select, type PopoverAlign } from '@tinkermonkey/heimdall-ui'
+import { Modal, ConfirmDialog, Toast, ToastProvider, useToast, CommandPalette, Popover, Tooltip, Lightbox, RowMenu, Button, Field, TextInput, Select, type PopoverAlign } from '@tinkermonkey/heimdall-ui'
 import { PageHeader, ShowcaseSection, DemoRow, PropsTable, PropRow } from '../components/ShowcaseSection'
 
 export function ModalShowcase() {
@@ -259,6 +259,57 @@ export function ToastShowcase() {
           <PropRow name="icon" type="IconName" description="Override the default variant icon" />
           <PropRow name="action" type="{ label: string; onClick: () => void }" description="One text button under the message. Does not dismiss the toast." />
           <PropRow name="pauseOnInteraction" type="boolean" def="true" description="Pauses the auto-dismiss timer while hovered or focused; resumes with the time left." />
+        </PropsTable>
+      </ShowcaseSection>
+    </div>
+  )
+}
+
+function ToastProviderDemo() {
+  const { toast, dismiss } = useToast()
+  return (
+    <DemoRow>
+      <Button variant="ghost" size="sm" onClick={() => toast({ variant: 'success', title: 'Class saved', subtitle: 'cls_organism' })}>Success (4 s)</Button>
+      <Button variant="ghost" size="sm" onClick={() => toast({ variant: 'error', title: 'Apply failed', subtitle: '3 operations are stale. Refresh the run.' })}>Error (stays)</Button>
+      <Button
+        variant="ghost"
+        size="sm"
+        onClick={() => {
+          const id = toast({
+            title: 'Deleted cls_organism',
+            subtitle: '47 individuals were unlinked.',
+            action: { label: 'Undo', onClick: () => dismiss(id) },
+          })
+        }}
+      >
+        With action (8 s)
+      </Button>
+    </DemoRow>
+  )
+}
+
+export function ToastProviderShowcase() {
+  return (
+    <div>
+      <PageHeader name="ToastProvider" description="Wrap the app once and call useToast() anywhere below it. Toasts stack bottom-right, newest at the bottom, and run the width of a phone." />
+      <ShowcaseSection label="Show toasts" description="Several at once stack. Errors stay until dismissed; a toast with an action lasts 8 seconds and pauses on hover or focus. Announcements are polite, assertive for errors.">
+        <ToastProvider>
+          <ToastProviderDemo />
+        </ToastProvider>
+      </ShowcaseSection>
+      <ShowcaseSection label="useToast()">
+        <PropsTable>
+          <PropRow name="toast" type="(options) => string" description="Shows a toast and returns its id." />
+          <PropRow name="dismiss" type="(id: string) => void" description="Removes that toast." />
+        </PropsTable>
+      </ShowcaseSection>
+      <ShowcaseSection label="toast() options">
+        <PropsTable>
+          <PropRow name="variant" type="'success' | 'error' | 'warning' | 'info'" def="'info'" description="Color and icon" />
+          <PropRow name="title" type="string" description="Primary message" />
+          <PropRow name="subtitle" type="string" description="Secondary detail line" />
+          <PropRow name="duration" type="number" def="4000" description="Auto-dismiss delay in ms; 0 keeps it. Default 0 for error and 8000 with an action. An explicit value wins." />
+          <PropRow name="action" type="{ label: string; onClick: () => void }" description="One text button under the message. Does not dismiss the toast; call dismiss(id)." />
         </PropsTable>
       </ShowcaseSection>
     </div>

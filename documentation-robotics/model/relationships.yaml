@@ -277,6 +277,11 @@
   layer: application
   category: structural
 - source: application.applicationcomponent.heimdall-ui-library-module
+  target: application.applicationfunction.hierarchy-tree-key-actions
+  predicate: assigned-to
+  layer: application
+  category: structural
+- source: application.applicationcomponent.heimdall-ui-library-module
   target: application.applicationfunction.hive-plot-layout
   predicate: assigned-to
   layer: application
@@ -488,6 +493,11 @@
   category: structural
 - source: application.applicationcomponent.heimdall-ui-library-module
   target: application.applicationfunction.tweened-animation
+  predicate: assigned-to
+  layer: application
+  category: structural
+- source: application.applicationcomponent.heimdall-ui-library-module
+  target: application.applicationfunction.use-toast
   predicate: assigned-to
   layer: application
   category: structural
@@ -1666,6 +1676,17 @@
   predicate: realizes
   layer: application
   category: structural
+- source: application.applicationfunction.hierarchy-tree-key-actions
+  target: application.applicationservice.data-display-components
+  predicate: realizes
+  layer: application
+  category: structural
+- source: application.applicationfunction.hierarchy-tree-key-actions
+  target: motivation.requirement.a-tree-exposes-levels-and-expanded-state-and-works-from-the-keyboard
+  predicate: satisfies
+  layer: application
+  targetLayer: motivation
+  category: structural
 - source: application.applicationfunction.hive-plot-layout
   target: application.applicationfunction.layered-graph-index-construction
   predicate: depends-on
@@ -2738,6 +2759,11 @@
   category: structural
 - source: application.applicationfunction.tweened-animation
   target: application.applicationservice.tween-animation-hooks
+  predicate: realizes
+  layer: application
+  category: structural
+- source: application.applicationfunction.use-toast
+  target: application.applicationservice.overlay-components
   predicate: realizes
   layer: application
   category: structural
@@ -6764,6 +6790,54 @@
   layer: testing
   targetLayer: application
   category: structural
+- source: testing.testcasesketch.default-durations-closes-a-plain-toast-after-4-s
+  target: ux.librarycomponent.toast-provider
+  predicate: tests
+  layer: testing
+  targetLayer: ux
+  category: structural
+- source: testing.testcasesketch.default-durations-gives-a-toast-with-an-action-8-s
+  target: ux.librarycomponent.toast-provider
+  predicate: tests
+  layer: testing
+  targetLayer: ux
+  category: structural
+- source: testing.testcasesketch.default-durations-keeps-an-error-that-has-an-action-until-it-is-dismissed-too
+  target: application.applicationfunction.use-toast
+  predicate: tests
+  layer: testing
+  targetLayer: application
+  category: structural
+- source: testing.testcasesketch.default-durations-keeps-an-error-that-has-an-action-until-it-is-dismissed-too
+  target: ux.librarycomponent.toast-provider
+  predicate: tests
+  layer: testing
+  targetLayer: ux
+  category: structural
+- source: testing.testcasesketch.default-durations-keeps-an-error-until-it-is-dismissed
+  target: application.applicationfunction.use-toast
+  predicate: tests
+  layer: testing
+  targetLayer: application
+  category: structural
+- source: testing.testcasesketch.default-durations-keeps-an-error-until-it-is-dismissed
+  target: ux.librarycomponent.toast-provider
+  predicate: tests
+  layer: testing
+  targetLayer: ux
+  category: structural
+- source: testing.testcasesketch.default-durations-lets-an-explicit-duration-win-0-included
+  target: ux.librarycomponent.toast-provider
+  predicate: tests
+  layer: testing
+  targetLayer: ux
+  category: structural
+- source: testing.testcasesketch.default-durations-times-each-toast-from-its-own-start
+  target: ux.librarycomponent.toast-provider
+  predicate: tests
+  layer: testing
+  targetLayer: ux
+  category: structural
 - source: testing.testcasesketch.drawer-slots-667-draws-no-title-or-label-for-an-empty-one
   target: ux.librarycomponent.drawer
   predicate: tests
@@ -8335,6 +8409,234 @@
   predicate: tests
   layer: testing
   targetLayer: application
+  category: structural
+- source: testing.testcasesketch.hierarchy-key-action-arrow-down-and-arrow-up-move-one-row-and-stop-at-the-ends
+  target: application.applicationfunction.hierarchy-tree-key-actions
+  predicate: tests
+  layer: testing
+  targetLayer: application
+  category: structural
+- source: testing.testcasesketch.hierarchy-key-action-arrow-left-closes-an-open-row-and-otherwise-goes-to-the-parent
+  target: application.applicationfunction.hierarchy-tree-key-actions
+  predicate: tests
+  layer: testing
+  targetLayer: application
+  category: structural
+- source: testing.testcasesketch.hierarchy-key-action-arrow-left-on-a-root-row-has-no-parent-to-go-to
+  target: application.applicationfunction.hierarchy-tree-key-actions
+  predicate: tests
+  layer: testing
+  targetLayer: application
+  category: structural
+- source: testing.testcasesketch.hierarchy-key-action-arrow-right-on-an-open-row-whose-children-are-not-rendered-yet-does-nothing
+  target: application.applicationfunction.hierarchy-tree-key-actions
+  predicate: tests
+  layer: testing
+  targetLayer: application
+  category: structural
+- source: testing.testcasesketch.hierarchy-key-action-arrow-right-opens-a-closed-row-steps-into-an-open-row-and-does-nothing-on-a-fa9d29ca
+  target: application.applicationfunction.hierarchy-tree-key-actions
+  predicate: tests
+  layer: testing
+  targetLayer: application
+  category: structural
+- source: testing.testcasesketch.hierarchy-key-action-home-and-end-jump-to-the-first-and-last-row
+  target: application.applicationfunction.hierarchy-tree-key-actions
+  predicate: tests
+  layer: testing
+  targetLayer: application
+  category: structural
+- source: testing.testcasesketch.hierarchy-key-action-leaves-other-keys-and-a-missing-current-row-alone
+  target: application.applicationfunction.hierarchy-tree-key-actions
+  predicate: tests
+  layer: testing
+  targetLayer: application
+  category: structural
+- source: testing.testcasesketch.hierarchy-row-chevron-a-click-on-the-row-selects-and-leaves-it-as-it-was
+  target: ux.librarycomponent.hierarchy-row
+  predicate: tests
+  layer: testing
+  targetLayer: ux
+  category: structural
+- source: testing.testcasesketch.hierarchy-row-chevron-default-expanded-keeps-its-own-state-and-reports-each-change
+  target: ux.librarycomponent.hierarchy-row
+  predicate: tests
+  layer: testing
+  targetLayer: ux
+  category: structural
+- source: testing.testcasesketch.hierarchy-row-chevron-draws-no-chevron-without-expanded-or-default-expanded-and-none-on-a-more-row
+  target: ux.librarycomponent.hierarchy-row
+  predicate: tests
+  layer: testing
+  targetLayer: ux
+  category: structural
+- source: testing.testcasesketch.hierarchy-row-chevron-toggles-the-row-open-and-closed-without-selecting-it
+  target: ux.librarycomponent.hierarchy-row
+  predicate: tests
+  layer: testing
+  targetLayer: ux
+  category: structural
+- source: testing.testcasesketch.hierarchy-row-look-on-its-own-a-row-stays-a-button-with-aria-pressed
+  target: ux.librarycomponent.hierarchy-row
+  predicate: tests
+  layer: testing
+  targetLayer: ux
+  category: structural
+- source: testing.testcasesketch.hierarchy-row-look-takes-any-kind-the-known-four-get-a-class-another-kind-is-drawn-as-given-and-ba52b365
+  target: ux.librarycomponent.hierarchy-row
+  predicate: tests
+  layer: testing
+  targetLayer: ux
+  category: structural
+- source: testing.testcasesketch.hierarchy-row-look-tone-sets-the-swatch-from-the-status-token-and-the-kind-colour-from-the-semantic-1e2cf1cb
+  target: ux.librarycomponent.hierarchy-row
+  predicate: tests
+  layer: testing
+  targetLayer: ux
+  category: structural
+- source: testing.testcasesketch.hierarchy-row-look-variantmore-has-no-swatch-and-no-kind
+  target: ux.librarycomponent.hierarchy-row
+  predicate: tests
+  layer: testing
+  targetLayer: ux
+  category: structural
+- source: testing.testcasesketch.hierarchy-tree-aria-is-a-tree-whose-rows-are-treeitems-with-a-level-expanded-state-and-selected-420f4246
+  target: ux.librarycomponent.hierarchy-tree
+  predicate: tests
+  layer: testing
+  targetLayer: ux
+  category: structural
+- source: testing.testcasesketch.hierarchy-tree-aria-marks-the-selected-row-aria-selected-and-a-row-without-on-select-has-none
+  target: ux.librarycomponent.hierarchy-tree
+  predicate: tests
+  layer: testing
+  targetLayer: ux
+  category: structural
+- source: testing.testcasesketch.hierarchy-tree-aria-renders-on-the-server-with-the-tree-role-and-no-tab-stop-yet
+  target: ux.librarycomponent.hierarchy-tree
+  predicate: tests
+  layer: testing
+  targetLayer: ux
+  category: structural
+- source: testing.testcasesketch.hierarchy-tree-keyboard-enter-selects-the-focused-row-and-a-click-on-the-chevron-opens-without-9d6847e7
+  target: ux.librarycomponent.hierarchy-tree
+  predicate: tests
+  layer: testing
+  targetLayer: ux
+  category: structural
+- source: testing.testcasesketch.hierarchy-tree-keyboard-one-row-is-a-tab-stop
+  target: ux.librarycomponent.hierarchy-tree
+  predicate: tests
+  layer: testing
+  targetLayer: ux
+  category: structural
+- source: testing.testcasesketch.hierarchy-tree-keyboard-the-arrow-keys-walk-open-and-close-the-tree
+  target: ux.librarycomponent.hierarchy-tree
+  predicate: tests
+  layer: testing
+  targetLayer: ux
+  category: structural
+- source: testing.testcasesketch.hierarchy-tree-keyboard-the-navigator-is-a-tree-of-treeitems-with-levels-and-expanded-state
+  target: ux.librarycomponent.hierarchy-tree
+  predicate: tests
+  layer: testing
+  targetLayer: ux
+  category: structural
+- source: testing.testcasesketch.hierarchy-tree-keys-enter-and-space-select-the-focused-row-and-an-arrow-key-is-kept-from-scrolling-29ee86c6
+  target: ux.librarycomponent.hierarchy-tree
+  predicate: tests
+  layer: testing
+  targetLayer: ux
+  category: structural
+- source: testing.testcasesketch.hierarchy-tree-keys-leaves-keys-alone-when-a-modifier-is-held
+  target: ux.librarycomponent.hierarchy-tree
+  predicate: tests
+  layer: testing
+  targetLayer: ux
+  category: structural
+- source: testing.testcasesketch.hierarchy-tree-keys-left-closes-an-open-row-and-goes-to-the-parent-from-a-closed-row-or-a-leaf
+  target: ux.librarycomponent.hierarchy-tree
+  predicate: tests
+  layer: testing
+  targetLayer: ux
+  category: structural
+- source: testing.testcasesketch.hierarchy-tree-keys-moves-focus-with-down-up-home-and-end
+  target: ux.librarycomponent.hierarchy-tree
+  predicate: tests
+  layer: testing
+  targetLayer: ux
+  category: structural
+- source: testing.testcasesketch.hierarchy-tree-keys-right-opens-a-closed-row-asking-the-caller-and-steps-into-an-open-row
+  target: ux.librarycomponent.hierarchy-tree
+  predicate: tests
+  layer: testing
+  targetLayer: ux
+  category: structural
+- source: testing.testcasesketch.hierarchy-tree-roving-tabindex-gives-the-first-row-the-one-tab-stop-then-the-row-that-has-focus
+  target: ux.librarycomponent.hierarchy-tree
+  predicate: tests
+  layer: testing
+  targetLayer: ux
+  category: structural
+- source: testing.testcasesketch.hierarchy-tree-roving-tabindex-moves-the-tab-stop-off-a-row-that-leaves-the-tree
+  target: ux.librarycomponent.hierarchy-tree
+  predicate: tests
+  layer: testing
+  targetLayer: ux
+  category: structural
+- source: testing.testcasesketch.hierarchy-tree-roving-tabindex-starts-on-the-selected-row-when-there-is-one
+  target: ux.librarycomponent.hierarchy-tree
+  predicate: tests
+  layer: testing
+  targetLayer: ux
+  category: structural
+- source: testing.testcasesketch.hierarchy-tree-states-dark-canvas-expanded-and-collapsed-rows-dark-snapshot
+  target: ux.librarycomponent.hierarchy-tree
+  predicate: tests
+  layer: testing
+  targetLayer: ux
+  category: structural
+- source: testing.testcasesketch.hierarchy-tree-states-dark-canvas-individual-rows-and-an-unknown-kind-dark-snapshot
+  target: ux.librarycomponent.hierarchy-tree
+  predicate: tests
+  layer: testing
+  targetLayer: ux
+  category: structural
+- source: testing.testcasesketch.hierarchy-tree-states-dark-canvas-more-row-dark-snapshot
+  target: ux.librarycomponent.hierarchy-tree
+  predicate: tests
+  layer: testing
+  targetLayer: ux
+  category: structural
+- source: testing.testcasesketch.hierarchy-tree-states-dark-canvas-tone-dark-snapshot
+  target: ux.librarycomponent.hierarchy-tree
+  predicate: tests
+  layer: testing
+  targetLayer: ux
+  category: structural
+- source: testing.testcasesketch.hierarchy-tree-states-expanded-and-collapsed-rows-snapshot
+  target: ux.librarycomponent.hierarchy-tree
+  predicate: tests
+  layer: testing
+  targetLayer: ux
+  category: structural
+- source: testing.testcasesketch.hierarchy-tree-states-individual-rows-and-an-unknown-kind-snapshot
+  target: ux.librarycomponent.hierarchy-tree
+  predicate: tests
+  layer: testing
+  targetLayer: ux
+  category: structural
+- source: testing.testcasesketch.hierarchy-tree-states-more-row-snapshot
+  target: ux.librarycomponent.hierarchy-tree
+  predicate: tests
+  layer: testing
+  targetLayer: ux
+  category: structural
+- source: testing.testcasesketch.hierarchy-tree-states-tone-snapshot
+  target: ux.librarycomponent.hierarchy-tree
+  predicate: tests
+  layer: testing
+  targetLayer: ux
   category: structural
 - source: testing.testcasesketch.hive-axis-groups-defaults-to-one-axis-per-layer-in-layer-order
   target: application.applicationfunction.hive-plot-layout
@@ -11743,6 +12045,24 @@
   layer: testing
   targetLayer: ux
   category: structural
+- source: testing.testcasesketch.live-regions-announces-a-toast-politely-as-a-status
+  target: ux.librarycomponent.toast-provider
+  predicate: tests
+  layer: testing
+  targetLayer: ux
+  category: structural
+- source: testing.testcasesketch.live-regions-announces-a-warning-politely
+  target: ux.librarycomponent.toast-provider
+  predicate: tests
+  layer: testing
+  targetLayer: ux
+  category: structural
+- source: testing.testcasesketch.live-regions-announces-an-error-assertively-as-an-alert
+  target: ux.librarycomponent.toast-provider
+  predicate: tests
+  layer: testing
+  targetLayer: ux
+  category: structural
 - source: testing.testcasesketch.loading-states-and-field-linking-button-loading-a-loading-link-has-no-href-to-follow-and-does-not-2449854f
   target: ux.librarycomponent.button
   predicate: tests
@@ -13410,6 +13730,24 @@
   predicate: tests
   layer: testing
   targetLayer: application
+  category: structural
+- source: testing.testcasesketch.pause-on-hover-and-focus-holds-a-toast-while-the-pointer-is-over-it-and-resumes-with-the-time-that-bc523e6a
+  target: ux.librarycomponent.toast-provider
+  predicate: tests
+  layer: testing
+  targetLayer: ux
+  category: structural
+- source: testing.testcasesketch.pause-on-hover-and-focus-holds-a-toast-with-an-action-while-focus-is-inside-it
+  target: ux.librarycomponent.toast-provider
+  predicate: tests
+  layer: testing
+  targetLayer: ux
+  category: structural
+- source: testing.testcasesketch.pause-on-hover-and-focus-pauses-one-toast-without-holding-the-others
+  target: ux.librarycomponent.toast-provider
+  predicate: tests
+  layer: testing
+  targetLayer: ux
   category: structural
 - source: testing.testcasesketch.place-edge-labels-jointly-bounds-the-repair-work-on-a-hub-with-hundreds-of-labelled-spokes
   target: application.applicationfunction.joint-edge-label-placement
@@ -15529,6 +15867,84 @@
   layer: testing
   targetLayer: ux
   category: structural
+- source: testing.testcasesketch.toast-provider-a-stack-keeps-its-gap-above-the-device-safe-area-740
+  target: ux.librarycomponent.toast-provider
+  predicate: tests
+  layer: testing
+  targetLayer: ux
+  category: structural
+- source: testing.testcasesketch.toast-provider-a-stack-matches-the-snapshot-in-both-canvases
+  target: ux.librarycomponent.toast-provider
+  predicate: tests
+  layer: testing
+  targetLayer: ux
+  category: structural
+- source: testing.testcasesketch.toast-provider-a-stack-runs-the-width-of-a-phone
+  target: ux.librarycomponent.toast-provider
+  predicate: tests
+  layer: testing
+  targetLayer: ux
+  category: structural
+- source: testing.testcasesketch.toast-provider-a-stack-sits-bottom-right-with-the-newest-at-the-bottom
+  target: ux.librarycomponent.toast-provider
+  predicate: tests
+  layer: testing
+  targetLayer: ux
+  category: structural
+- source: testing.testcasesketch.toast-provider-a-toast-slides-in-and-does-not-when-the-user-prefers-reduced-motion
+  target: ux.librarycomponent.toast-provider
+  predicate: tests
+  layer: testing
+  targetLayer: ux
+  category: structural
+- source: testing.testcasesketch.toast-provider-dismissid-removes-that-toast
+  target: ux.librarycomponent.toast-provider
+  predicate: tests
+  layer: testing
+  targetLayer: ux
+  category: structural
+- source: testing.testcasesketch.toast-provider-hover-keeps-a-toast-with-an-action-past-its-8-s
+  target: ux.librarycomponent.toast-provider
+  predicate: tests
+  layer: testing
+  targetLayer: ux
+  category: structural
+- source: testing.testcasesketch.toast-provider-the-empty-viewport-lets-a-click-through-to-the-page
+  target: ux.librarycomponent.toast-provider
+  predicate: tests
+  layer: testing
+  targetLayer: ux
+  category: structural
+- source: testing.testcasesketch.toast-provider-toasts-expire-by-the-default-durations-and-an-error-stays
+  target: ux.librarycomponent.toast-provider
+  predicate: tests
+  layer: testing
+  targetLayer: ux
+  category: structural
+- source: testing.testcasesketch.toast-provider-viewport-does-not-render-the-components-that-call-use-toast-when-toasts-come-and-go
+  target: application.applicationfunction.use-toast
+  predicate: tests
+  layer: testing
+  targetLayer: application
+  category: structural
+- source: testing.testcasesketch.toast-provider-viewport-does-not-render-the-components-that-call-use-toast-when-toasts-come-and-go
+  target: ux.librarycomponent.toast-provider
+  predicate: tests
+  layer: testing
+  targetLayer: ux
+  category: structural
+- source: testing.testcasesketch.toast-provider-viewport-draws-the-variant-title-subtitle-and-action-through-toast
+  target: ux.librarycomponent.toast-provider
+  predicate: tests
+  layer: testing
+  targetLayer: ux
+  category: structural
+- source: testing.testcasesketch.toast-provider-viewport-is-a-labelled-region-that-is-there-before-any-toast-and-holds-them-in-the-215bedc2
+  target: ux.librarycomponent.toast-provider
+  predicate: tests
+  layer: testing
+  targetLayer: ux
+  category: structural
 - source: testing.testcasesketch.tooltip-aria-describedby-appends-the-tooltips-id-to-the-triggers-own-aria-describedby-while-shown
   target: ux.librarycomponent.tooltip
   predicate: tests
@@ -16032,6 +16448,66 @@
   predicate: tests
   layer: testing
   targetLayer: application
+  category: structural
+- source: testing.testcasesketch.use-toast-closes-a-toast-from-its-own-dismiss-button
+  target: application.applicationfunction.use-toast
+  predicate: tests
+  layer: testing
+  targetLayer: application
+  category: structural
+- source: testing.testcasesketch.use-toast-closes-a-toast-from-its-own-dismiss-button
+  target: ux.librarycomponent.toast-provider
+  predicate: tests
+  layer: testing
+  targetLayer: ux
+  category: structural
+- source: testing.testcasesketch.use-toast-lets-an-action-dismiss-its-own-toast-by-the-id-toast-returned
+  target: application.applicationfunction.use-toast
+  predicate: tests
+  layer: testing
+  targetLayer: application
+  category: structural
+- source: testing.testcasesketch.use-toast-lets-an-action-dismiss-its-own-toast-by-the-id-toast-returned
+  target: ux.librarycomponent.toast-provider
+  predicate: tests
+  layer: testing
+  targetLayer: ux
+  category: structural
+- source: testing.testcasesketch.use-toast-returns-an-id-for-each-toast-and-dismiss-removes-that-toast-only
+  target: application.applicationfunction.use-toast
+  predicate: tests
+  layer: testing
+  targetLayer: application
+  category: structural
+- source: testing.testcasesketch.use-toast-returns-an-id-for-each-toast-and-dismiss-removes-that-toast-only
+  target: ux.librarycomponent.toast-provider
+  predicate: tests
+  layer: testing
+  targetLayer: ux
+  category: structural
+- source: testing.testcasesketch.use-toast-throws-outside-a-toast-provider
+  target: application.applicationfunction.use-toast
+  predicate: tests
+  layer: testing
+  targetLayer: application
+  category: structural
+- source: testing.testcasesketch.use-toast-throws-outside-a-toast-provider
+  target: ux.librarycomponent.toast-provider
+  predicate: tests
+  layer: testing
+  targetLayer: ux
+  category: structural
+- source: testing.testcasesketch.use-toast-treats-an-id-that-is-gone-as-nothing-to-do
+  target: application.applicationfunction.use-toast
+  predicate: tests
+  layer: testing
+  targetLayer: application
+  category: structural
+- source: testing.testcasesketch.use-toast-treats-an-id-that-is-gone-as-nothing-to-do
+  target: ux.librarycomponent.toast-provider
+  predicate: tests
+  layer: testing
+  targetLayer: ux
   category: structural
 - source: testing.testcasesketch.yield-to-paint-never-runs-once-cancelled-at-any-stage
   target: application.applicationfunction.yield-to-paint
@@ -16782,6 +17258,21 @@
   layer: testing
   category: structural
 - source: testing.testcoveragemodel.heimdall-ui-test-coverage
+  target: testing.testcoveragetarget.hierarchy-key-action-unit-tests
+  predicate: composes
+  layer: testing
+  category: structural
+- source: testing.testcoveragemodel.heimdall-ui-test-coverage
+  target: testing.testcoveragetarget.hierarchy-tree-states-spec
+  predicate: composes
+  layer: testing
+  category: structural
+- source: testing.testcoveragemodel.heimdall-ui-test-coverage
+  target: testing.testcoveragetarget.hierarchy-tree-unit-tests
+  predicate: composes
+  layer: testing
+  category: structural
+- source: testing.testcoveragemodel.heimdall-ui-test-coverage
   target: testing.testcoveragetarget.hive-plot-layout
   predicate: composes
   layer: testing
@@ -17043,6 +17534,11 @@
   category: structural
 - source: testing.testcoveragemodel.heimdall-ui-test-coverage
   target: testing.testcoveragetarget.table-states-unit-tests
+  predicate: composes
+  layer: testing
+  category: structural
+- source: testing.testcoveragemodel.heimdall-ui-test-coverage
+  target: testing.testcoveragetarget.toast-provider
   predicate: composes
   layer: testing
   category: structural
@@ -23485,6 +23981,226 @@
   layer: testing
   targetLayer: ux
   category: structural
+- source: testing.testcoveragetarget.hierarchy-key-action-unit-tests
+  target: testing.testcasesketch.hierarchy-key-action-arrow-down-and-arrow-up-move-one-row-and-stop-at-the-ends
+  predicate: composes
+  layer: testing
+  category: structural
+- source: testing.testcoveragetarget.hierarchy-key-action-unit-tests
+  target: testing.testcasesketch.hierarchy-key-action-arrow-left-closes-an-open-row-and-otherwise-goes-to-the-parent
+  predicate: composes
+  layer: testing
+  category: structural
+- source: testing.testcoveragetarget.hierarchy-key-action-unit-tests
+  target: testing.testcasesketch.hierarchy-key-action-arrow-left-on-a-root-row-has-no-parent-to-go-to
+  predicate: composes
+  layer: testing
+  category: structural
+- source: testing.testcoveragetarget.hierarchy-key-action-unit-tests
+  target: testing.testcasesketch.hierarchy-key-action-arrow-right-on-an-open-row-whose-children-are-not-rendered-yet-does-nothing
+  predicate: composes
+  layer: testing
+  category: structural
+- source: testing.testcoveragetarget.hierarchy-key-action-unit-tests
+  target: testing.testcasesketch.hierarchy-key-action-arrow-right-opens-a-closed-row-steps-into-an-open-row-and-does-nothing-on-a-fa9d29ca
+  predicate: composes
+  layer: testing
+  category: structural
+- source: testing.testcoveragetarget.hierarchy-key-action-unit-tests
+  target: testing.testcasesketch.hierarchy-key-action-home-and-end-jump-to-the-first-and-last-row
+  predicate: composes
+  layer: testing
+  category: structural
+- source: testing.testcoveragetarget.hierarchy-key-action-unit-tests
+  target: testing.testcasesketch.hierarchy-key-action-leaves-other-keys-and-a-missing-current-row-alone
+  predicate: composes
+  layer: testing
+  category: structural
+- source: testing.testcoveragetarget.hierarchy-key-action-unit-tests
+  target: application.applicationfunction.hierarchy-tree-key-actions
+  predicate: covers
+  layer: testing
+  targetLayer: application
+  category: structural
+- source: testing.testcoveragetarget.hierarchy-tree-states-spec
+  target: testing.testcasesketch.hierarchy-tree-keyboard-enter-selects-the-focused-row-and-a-click-on-the-chevron-opens-without-9d6847e7
+  predicate: composes
+  layer: testing
+  category: structural
+- source: testing.testcoveragetarget.hierarchy-tree-states-spec
+  target: testing.testcasesketch.hierarchy-tree-keyboard-one-row-is-a-tab-stop
+  predicate: composes
+  layer: testing
+  category: structural
+- source: testing.testcoveragetarget.hierarchy-tree-states-spec
+  target: testing.testcasesketch.hierarchy-tree-keyboard-the-arrow-keys-walk-open-and-close-the-tree
+  predicate: composes
+  layer: testing
+  category: structural
+- source: testing.testcoveragetarget.hierarchy-tree-states-spec
+  target: testing.testcasesketch.hierarchy-tree-keyboard-the-navigator-is-a-tree-of-treeitems-with-levels-and-expanded-state
+  predicate: composes
+  layer: testing
+  category: structural
+- source: testing.testcoveragetarget.hierarchy-tree-states-spec
+  target: testing.testcasesketch.hierarchy-tree-states-dark-canvas-expanded-and-collapsed-rows-dark-snapshot
+  predicate: composes
+  layer: testing
+  category: structural
+- source: testing.testcoveragetarget.hierarchy-tree-states-spec
+  target: testing.testcasesketch.hierarchy-tree-states-dark-canvas-individual-rows-and-an-unknown-kind-dark-snapshot
+  predicate: composes
+  layer: testing
+  category: structural
+- source: testing.testcoveragetarget.hierarchy-tree-states-spec
+  target: testing.testcasesketch.hierarchy-tree-states-dark-canvas-more-row-dark-snapshot
+  predicate: composes
+  layer: testing
+  category: structural
+- source: testing.testcoveragetarget.hierarchy-tree-states-spec
+  target: testing.testcasesketch.hierarchy-tree-states-dark-canvas-tone-dark-snapshot
+  predicate: composes
+  layer: testing
+  category: structural
+- source: testing.testcoveragetarget.hierarchy-tree-states-spec
+  target: testing.testcasesketch.hierarchy-tree-states-expanded-and-collapsed-rows-snapshot
+  predicate: composes
+  layer: testing
+  category: structural
+- source: testing.testcoveragetarget.hierarchy-tree-states-spec
+  target: testing.testcasesketch.hierarchy-tree-states-individual-rows-and-an-unknown-kind-snapshot
+  predicate: composes
+  layer: testing
+  category: structural
+- source: testing.testcoveragetarget.hierarchy-tree-states-spec
+  target: testing.testcasesketch.hierarchy-tree-states-more-row-snapshot
+  predicate: composes
+  layer: testing
+  category: structural
+- source: testing.testcoveragetarget.hierarchy-tree-states-spec
+  target: testing.testcasesketch.hierarchy-tree-states-tone-snapshot
+  predicate: composes
+  layer: testing
+  category: structural
+- source: testing.testcoveragetarget.hierarchy-tree-states-spec
+  target: ux.librarycomponent.hierarchy-row
+  predicate: covers
+  layer: testing
+  targetLayer: ux
+  category: structural
+- source: testing.testcoveragetarget.hierarchy-tree-states-spec
+  target: ux.librarycomponent.hierarchy-tree
+  predicate: covers
+  layer: testing
+  targetLayer: ux
+  category: structural
+- source: testing.testcoveragetarget.hierarchy-tree-unit-tests
+  target: testing.testcasesketch.hierarchy-row-chevron-a-click-on-the-row-selects-and-leaves-it-as-it-was
+  predicate: composes
+  layer: testing
+  category: structural
+- source: testing.testcoveragetarget.hierarchy-tree-unit-tests
+  target: testing.testcasesketch.hierarchy-row-chevron-default-expanded-keeps-its-own-state-and-reports-each-change
+  predicate: composes
+  layer: testing
+  category: structural
+- source: testing.testcoveragetarget.hierarchy-tree-unit-tests
+  target: testing.testcasesketch.hierarchy-row-chevron-draws-no-chevron-without-expanded-or-default-expanded-and-none-on-a-more-row
+  predicate: composes
+  layer: testing
+  category: structural
+- source: testing.testcoveragetarget.hierarchy-tree-unit-tests
+  target: testing.testcasesketch.hierarchy-row-chevron-toggles-the-row-open-and-closed-without-selecting-it
+  predicate: composes
+  layer: testing
+  category: structural
+- source: testing.testcoveragetarget.hierarchy-tree-unit-tests
+  target: testing.testcasesketch.hierarchy-row-look-on-its-own-a-row-stays-a-button-with-aria-pressed
+  predicate: composes
+  layer: testing
+  category: structural
+- source: testing.testcoveragetarget.hierarchy-tree-unit-tests
+  target: testing.testcasesketch.hierarchy-row-look-takes-any-kind-the-known-four-get-a-class-another-kind-is-drawn-as-given-and-ba52b365
+  predicate: composes
+  layer: testing
+  category: structural
+- source: testing.testcoveragetarget.hierarchy-tree-unit-tests
+  target: testing.testcasesketch.hierarchy-row-look-tone-sets-the-swatch-from-the-status-token-and-the-kind-colour-from-the-semantic-1e2cf1cb
+  predicate: composes
+  layer: testing
+  category: structural
+- source: testing.testcoveragetarget.hierarchy-tree-unit-tests
+  target: testing.testcasesketch.hierarchy-row-look-variantmore-has-no-swatch-and-no-kind
+  predicate: composes
+  layer: testing
+  category: structural
+- source: testing.testcoveragetarget.hierarchy-tree-unit-tests
+  target: testing.testcasesketch.hierarchy-tree-aria-is-a-tree-whose-rows-are-treeitems-with-a-level-expanded-state-and-selected-420f4246
+  predicate: composes
+  layer: testing
+  category: structural
+- source: testing.testcoveragetarget.hierarchy-tree-unit-tests
+  target: testing.testcasesketch.hierarchy-tree-aria-marks-the-selected-row-aria-selected-and-a-row-without-on-select-has-none
+  predicate: composes
+  layer: testing
+  category: structural
+- source: testing.testcoveragetarget.hierarchy-tree-unit-tests
+  target: testing.testcasesketch.hierarchy-tree-aria-renders-on-the-server-with-the-tree-role-and-no-tab-stop-yet
+  predicate: composes
+  layer: testing
+  category: structural
+- source: testing.testcoveragetarget.hierarchy-tree-unit-tests
+  target: testing.testcasesketch.hierarchy-tree-keys-enter-and-space-select-the-focused-row-and-an-arrow-key-is-kept-from-scrolling-29ee86c6
+  predicate: composes
+  layer: testing
+  category: structural
+- source: testing.testcoveragetarget.hierarchy-tree-unit-tests
+  target: testing.testcasesketch.hierarchy-tree-keys-leaves-keys-alone-when-a-modifier-is-held
+  predicate: composes
+  layer: testing
+  category: structural
+- source: testing.testcoveragetarget.hierarchy-tree-unit-tests
+  target: testing.testcasesketch.hierarchy-tree-keys-left-closes-an-open-row-and-goes-to-the-parent-from-a-closed-row-or-a-leaf
+  predicate: composes
+  layer: testing
+  category: structural
+- source: testing.testcoveragetarget.hierarchy-tree-unit-tests
+  target: testing.testcasesketch.hierarchy-tree-keys-moves-focus-with-down-up-home-and-end
+  predicate: composes
+  layer: testing
+  category: structural
+- source: testing.testcoveragetarget.hierarchy-tree-unit-tests
+  target: testing.testcasesketch.hierarchy-tree-keys-right-opens-a-closed-row-asking-the-caller-and-steps-into-an-open-row
+  predicate: composes
+  layer: testing
+  category: structural
+- source: testing.testcoveragetarget.hierarchy-tree-unit-tests
+  target: testing.testcasesketch.hierarchy-tree-roving-tabindex-gives-the-first-row-the-one-tab-stop-then-the-row-that-has-focus
+  predicate: composes
+  layer: testing
+  category: structural
+- source: testing.testcoveragetarget.hierarchy-tree-unit-tests
+  target: testing.testcasesketch.hierarchy-tree-roving-tabindex-moves-the-tab-stop-off-a-row-that-leaves-the-tree
+  predicate: composes
+  layer: testing
+  category: structural
+- source: testing.testcoveragetarget.hierarchy-tree-unit-tests
+  target: testing.testcasesketch.hierarchy-tree-roving-tabindex-starts-on-the-selected-row-when-there-is-one
+  predicate: composes
+  layer: testing
+  category: structural
+- source: testing.testcoveragetarget.hierarchy-tree-unit-tests
+  target: ux.librarycomponent.hierarchy-row
+  predicate: covers
+  layer: testing
+  targetLayer: ux
+  category: structural
+- source: testing.testcoveragetarget.hierarchy-tree-unit-tests
+  target: ux.librarycomponent.hierarchy-tree
+  predicate: covers
+  layer: testing
+  targetLayer: ux
+  category: structural
 - source: testing.testcoveragetarget.hive-plot-layout
   target: testing.testcasesketch.hive-axis-groups-defaults-to-one-axis-per-layer-in-layer-order
   predicate: composes
@@ -28345,6 +29061,11 @@
   layer: testing
   category: structural
 - source: testing.testcoveragetarget.primitive-components
+  target: testing.testcasesketch.integration-primitive-components-button-component-keyboard-focus-draws-the-focus-ring
+  predicate: composes
+  layer: testing
+  category: structural
+- source: testing.testcoveragetarget.primitive-components
   target: testing.testcasesketch.integration-primitive-components-button-component-primary-variant
   predicate: composes
   layer: testing
@@ -30166,6 +30887,163 @@
   layer: testing
   targetLayer: ux
   category: structural
+- source: testing.testcoveragetarget.toast-provider
+  target: testing.testcasesketch.default-durations-closes-a-plain-toast-after-4-s
+  predicate: composes
+  layer: testing
+  category: structural
+- source: testing.testcoveragetarget.toast-provider
+  target: testing.testcasesketch.default-durations-gives-a-toast-with-an-action-8-s
+  predicate: composes
+  layer: testing
+  category: structural
+- source: testing.testcoveragetarget.toast-provider
+  target: testing.testcasesketch.default-durations-keeps-an-error-that-has-an-action-until-it-is-dismissed-too
+  predicate: composes
+  layer: testing
+  category: structural
+- source: testing.testcoveragetarget.toast-provider
+  target: testing.testcasesketch.default-durations-keeps-an-error-until-it-is-dismissed
+  predicate: composes
+  layer: testing
+  category: structural
+- source: testing.testcoveragetarget.toast-provider
+  target: testing.testcasesketch.default-durations-lets-an-explicit-duration-win-0-included
+  predicate: composes
+  layer: testing
+  category: structural
+- source: testing.testcoveragetarget.toast-provider
+  target: testing.testcasesketch.default-durations-times-each-toast-from-its-own-start
+  predicate: composes
+  layer: testing
+  category: structural
+- source: testing.testcoveragetarget.toast-provider
+  target: testing.testcasesketch.live-regions-announces-a-toast-politely-as-a-status
+  predicate: composes
+  layer: testing
+  category: structural
+- source: testing.testcoveragetarget.toast-provider
+  target: testing.testcasesketch.live-regions-announces-a-warning-politely
+  predicate: composes
+  layer: testing
+  category: structural
+- source: testing.testcoveragetarget.toast-provider
+  target: testing.testcasesketch.live-regions-announces-an-error-assertively-as-an-alert
+  predicate: composes
+  layer: testing
+  category: structural
+- source: testing.testcoveragetarget.toast-provider
+  target: testing.testcasesketch.pause-on-hover-and-focus-holds-a-toast-while-the-pointer-is-over-it-and-resumes-with-the-time-that-bc523e6a
+  predicate: composes
+  layer: testing
+  category: structural
+- source: testing.testcoveragetarget.toast-provider
+  target: testing.testcasesketch.pause-on-hover-and-focus-holds-a-toast-with-an-action-while-focus-is-inside-it
+  predicate: composes
+  layer: testing
+  category: structural
+- source: testing.testcoveragetarget.toast-provider
+  target: testing.testcasesketch.pause-on-hover-and-focus-pauses-one-toast-without-holding-the-others
+  predicate: composes
+  layer: testing
+  category: structural
+- source: testing.testcoveragetarget.toast-provider
+  target: testing.testcasesketch.toast-provider-a-stack-keeps-its-gap-above-the-device-safe-area-740
+  predicate: composes
+  layer: testing
+  category: structural
+- source: testing.testcoveragetarget.toast-provider
+  target: testing.testcasesketch.toast-provider-a-stack-matches-the-snapshot-in-both-canvases
+  predicate: composes
+  layer: testing
+  category: structural
+- source: testing.testcoveragetarget.toast-provider
+  target: testing.testcasesketch.toast-provider-a-stack-runs-the-width-of-a-phone
+  predicate: composes
+  layer: testing
+  category: structural
+- source: testing.testcoveragetarget.toast-provider
+  target: testing.testcasesketch.toast-provider-a-stack-sits-bottom-right-with-the-newest-at-the-bottom
+  predicate: composes
+  layer: testing
+  category: structural
+- source: testing.testcoveragetarget.toast-provider
+  target: testing.testcasesketch.toast-provider-a-toast-slides-in-and-does-not-when-the-user-prefers-reduced-motion
+  predicate: composes
+  layer: testing
+  category: structural
+- source: testing.testcoveragetarget.toast-provider
+  target: testing.testcasesketch.toast-provider-dismissid-removes-that-toast
+  predicate: composes
+  layer: testing
+  category: structural
+- source: testing.testcoveragetarget.toast-provider
+  target: testing.testcasesketch.toast-provider-hover-keeps-a-toast-with-an-action-past-its-8-s
+  predicate: composes
+  layer: testing
+  category: structural
+- source: testing.testcoveragetarget.toast-provider
+  target: testing.testcasesketch.toast-provider-the-empty-viewport-lets-a-click-through-to-the-page
+  predicate: composes
+  layer: testing
+  category: structural
+- source: testing.testcoveragetarget.toast-provider
+  target: testing.testcasesketch.toast-provider-toasts-expire-by-the-default-durations-and-an-error-stays
+  predicate: composes
+  layer: testing
+  category: structural
+- source: testing.testcoveragetarget.toast-provider
+  target: testing.testcasesketch.toast-provider-viewport-does-not-render-the-components-that-call-use-toast-when-toasts-come-and-go
+  predicate: composes
+  layer: testing
+  category: structural
+- source: testing.testcoveragetarget.toast-provider
+  target: testing.testcasesketch.toast-provider-viewport-draws-the-variant-title-subtitle-and-action-through-toast
+  predicate: composes
+  layer: testing
+  category: structural
+- source: testing.testcoveragetarget.toast-provider
+  target: testing.testcasesketch.toast-provider-viewport-is-a-labelled-region-that-is-there-before-any-toast-and-holds-them-in-the-215bedc2
+  predicate: composes
+  layer: testing
+  category: structural
+- source: testing.testcoveragetarget.toast-provider
+  target: testing.testcasesketch.use-toast-closes-a-toast-from-its-own-dismiss-button
+  predicate: composes
+  layer: testing
+  category: structural
+- source: testing.testcoveragetarget.toast-provider
+  target: testing.testcasesketch.use-toast-lets-an-action-dismiss-its-own-toast-by-the-id-toast-returned
+  predicate: composes
+  layer: testing
+  category: structural
+- source: testing.testcoveragetarget.toast-provider
+  target: testing.testcasesketch.use-toast-returns-an-id-for-each-toast-and-dismiss-removes-that-toast-only
+  predicate: composes
+  layer: testing
+  category: structural
+- source: testing.testcoveragetarget.toast-provider
+  target: testing.testcasesketch.use-toast-throws-outside-a-toast-provider
+  predicate: composes
+  layer: testing
+  category: structural
+- source: testing.testcoveragetarget.toast-provider
+  target: testing.testcasesketch.use-toast-treats-an-id-that-is-gone-as-nothing-to-do
+  predicate: composes
+  layer: testing
+  category: structural
+- source: testing.testcoveragetarget.toast-provider
+  target: application.applicationfunction.use-toast
+  predicate: covers
+  layer: testing
+  targetLayer: application
+  category: structural
+- source: testing.testcoveragetarget.toast-provider
+  target: ux.librarycomponent.toast-provider
+  predicate: covers
+  layer: testing
+  targetLayer: ux
+  category: structural
 - source: testing.testcoveragetarget.tooltip-placement
   target: testing.testcasesketch.compute-tooltip-position-clamps-along-the-cross-axis-near-a-side-edge
   predicate: composes
@@ -31835,10 +32713,32 @@
   targetLayer: technology
   category: structural
 - source: ux.librarycomponent.hierarchy-row
+  target: motivation.principle.every-component-color-comes-from-a-token
+  predicate: satisfies
+  layer: ux
+  targetLayer: motivation
+  category: structural
+- source: ux.librarycomponent.hierarchy-row
   target: motivation.principle.two-surface-shell-and-canvas
   predicate: satisfies
   layer: ux
   targetLayer: motivation
+  category: structural
+- source: ux.librarycomponent.hierarchy-row
+  target: motivation.requirement.a-tree-exposes-levels-and-expanded-state-and-works-from-the-keyboard
+  predicate: satisfies
+  layer: ux
+  targetLayer: motivation
+  category: structural
+- source: ux.librarycomponent.hierarchy-row
+  target: ux.librarycomponent.icon
+  predicate: uses
+  layer: ux
+  category: structural
+- source: ux.librarycomponent.hierarchy-tree
+  target: ux.librarycomponent.hierarchy-row
+  predicate: composes
+  layer: ux
   category: structural
 - source: ux.librarycomponent.hierarchy-tree
   target: technology.systemsoftware.web-browser
@@ -31848,6 +32748,12 @@
   category: structural
 - source: ux.librarycomponent.hierarchy-tree
   target: motivation.principle.two-surface-shell-and-canvas
+  predicate: satisfies
+  layer: ux
+  targetLayer: motivation
+  category: structural
+- source: ux.librarycomponent.hierarchy-tree
+  target: motivation.requirement.a-tree-exposes-levels-and-expanded-state-and-works-from-the-keyboard
   predicate: satisfies
   layer: ux
   targetLayer: motivation
@@ -33193,6 +34099,23 @@
   layer: ux
   targetLayer: motivation
   category: structural
+- source: ux.librarycomponent.toast-provider
+  target: ux.librarycomponent.toast
+  predicate: composes
+  layer: ux
+  category: structural
+- source: ux.librarycomponent.toast-provider
+  target: technology.systemsoftware.web-browser
+  predicate: depends-on
+  layer: ux
+  targetLayer: technology
+  category: structural
+- source: ux.librarycomponent.toast-provider
+  target: motivation.principle.two-surface-shell-and-canvas
+  predicate: satisfies
+  layer: ux
+  targetLayer: motivation
+  category: structural
 - source: ux.librarycomponent.tool-block
   target: ux.librarycomponent.icon
   predicate: composes
@@ -34020,6 +34943,11 @@
   category: structural
 - source: ux.uxlibrary.heimdall-ui
   target: ux.librarycomponent.toast
+  predicate: aggregates
+  layer: ux
+  category: structural
+- source: ux.uxlibrary.heimdall-ui
+  target: ux.librarycomponent.toast-provider
   predicate: aggregates
   layer: ux
   category: structural

@@ -5015,6 +5015,114 @@ testing.testcasesketch.date-utils-is-today-takes-a-fixed-today-a-date-date-utils
     created_at: 2026-11-24T19:01:20.531Z
     updated_at: 2026-11-24T19:01:20.531Z
     version: 1
+testing.testcasesketch.default-durations-closes-a-plain-toast-after-4-s:
+  id: f66ccf5c-3ab6-4820-8dba-f9df4bdd7243
+  path: testing.testcasesketch.default-durations-closes-a-plain-toast-after-4-s
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: default durations > closes a plain toast after 4 s
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: src/components/__tests__/ToastProvider.test.tsx
+        symbol: default durations > closes a plain toast after 4 s
+  metadata:
+    created_at: 2026-12-22T01:38:33.758Z
+    updated_at: 2026-12-22T01:38:33.758Z
+    version: 1
+testing.testcasesketch.default-durations-gives-a-toast-with-an-action-8-s:
+  id: 4e3e42b0-722a-4836-8d1f-5ba7c17d12d1
+  path: testing.testcasesketch.default-durations-gives-a-toast-with-an-action-8-s
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: default durations > gives a toast with an action 8 s
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: src/components/__tests__/ToastProvider.test.tsx
+        symbol: default durations > gives a toast with an action 8 s
+  metadata:
+    created_at: 2026-12-22T01:38:33.758Z
+    updated_at: 2026-12-22T01:38:33.758Z
+    version: 1
+testing.testcasesketch.default-durations-keeps-an-error-that-has-an-action-until-it-is-dismissed-too:
+  id: ef118abd-27e2-4c8f-b314-2799c5711ab6
+  path: testing.testcasesketch.default-durations-keeps-an-error-that-has-an-action-until-it-is-dismissed-too
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: default durations > keeps an error that has an action until it is dismissed too
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: src/components/__tests__/ToastProvider.test.tsx
+        symbol: default durations > keeps an error that has an action until it is dismissed too
+  metadata:
+    created_at: 2026-12-22T01:38:33.758Z
+    updated_at: 2026-12-22T01:38:33.758Z
+    version: 1
+testing.testcasesketch.default-durations-keeps-an-error-until-it-is-dismissed:
+  id: 858a6be9-6415-4f04-b82d-891cb70f1220
+  path: testing.testcasesketch.default-durations-keeps-an-error-until-it-is-dismissed
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: default durations > keeps an error until it is dismissed
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: src/components/__tests__/ToastProvider.test.tsx
+        symbol: default durations > keeps an error until it is dismissed
+  metadata:
+    created_at: 2026-12-22T01:38:33.758Z
+    updated_at: 2026-12-22T01:38:33.758Z
+    version: 1
+testing.testcasesketch.default-durations-lets-an-explicit-duration-win-0-included:
+  id: 5301a22d-f2a3-4c22-8011-b6cfef8ed1fa
+  path: testing.testcasesketch.default-durations-lets-an-explicit-duration-win-0-included
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: default durations > lets an explicit duration win, 0 included
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: src/components/__tests__/ToastProvider.test.tsx
+        symbol: default durations > lets an explicit duration win, 0 included
+  metadata:
+    created_at: 2026-12-22T01:38:33.758Z
+    updated_at: 2026-12-22T01:38:33.758Z
+    version: 1
+testing.testcasesketch.default-durations-times-each-toast-from-its-own-start:
+  id: c36889e5-d2e2-423e-b9b6-1edefb40f506
+  path: testing.testcasesketch.default-durations-times-each-toast-from-its-own-start
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: default durations > times each toast from its own start
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: src/components/__tests__/ToastProvider.test.tsx
+        symbol: default durations > times each toast from its own start
+  metadata:
+    created_at: 2026-12-22T01:38:33.758Z
+    updated_at: 2026-12-22T01:38:33.758Z
+    version: 1
 testing.testcasesketch.drawer-slots-667-draws-no-title-or-label-for-an-empty-one:
   id: 62572b82-608e-4da2-913f-f82d90953b0d
   path: testing.testcasesketch.drawer-slots-667-draws-no-title-or-label-for-an-empty-one
@@ -10157,6 +10265,690 @@ testing.testcasesketch.grid-axis-with-pins-a-channel-packs-its-tracks-before-it-
   metadata:
     created_at: 2026-12-14T15:31:13.667Z
     updated_at: 2026-12-14T15:31:13.667Z
+    version: 1
+testing.testcasesketch.hierarchy-key-action-arrow-down-and-arrow-up-move-one-row-and-stop-at-the-ends:
+  id: 285edb95-44a8-4f67-ae5b-83f093b3da85
+  path: testing.testcasesketch.hierarchy-key-action-arrow-down-and-arrow-up-move-one-row-and-stop-at-the-ends
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: hierarchyKeyAction > ArrowDown and ArrowUp move one row and stop at the ends
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: src/utils/__tests__/hierarchyTreeNav.test.ts
+        symbol: hierarchyKeyAction > ArrowDown and ArrowUp move one row and stop at the ends
+  metadata:
+    created_at: 2026-12-22T01:41:47.517Z
+    updated_at: 2026-12-22T01:41:47.517Z
+    version: 1
+testing.testcasesketch.hierarchy-key-action-arrow-left-closes-an-open-row-and-otherwise-goes-to-the-parent:
+  id: 986deecd-fa28-484f-a722-b41e7996973b
+  path: testing.testcasesketch.hierarchy-key-action-arrow-left-closes-an-open-row-and-otherwise-goes-to-the-parent
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: hierarchyKeyAction > ArrowLeft closes an open row, and otherwise goes to the parent
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: src/utils/__tests__/hierarchyTreeNav.test.ts
+        symbol: hierarchyKeyAction > ArrowLeft closes an open row, and otherwise goes to the parent
+  metadata:
+    created_at: 2026-12-22T01:41:47.517Z
+    updated_at: 2026-12-22T01:41:47.517Z
+    version: 1
+testing.testcasesketch.hierarchy-key-action-arrow-left-on-a-root-row-has-no-parent-to-go-to:
+  id: e5cf4a59-cc33-4dfb-be85-036006a865b4
+  path: testing.testcasesketch.hierarchy-key-action-arrow-left-on-a-root-row-has-no-parent-to-go-to
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: hierarchyKeyAction > ArrowLeft on a root row has no parent to go to
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: src/utils/__tests__/hierarchyTreeNav.test.ts
+        symbol: hierarchyKeyAction > ArrowLeft on a root row has no parent to go to
+  metadata:
+    created_at: 2026-12-22T01:41:47.517Z
+    updated_at: 2026-12-22T01:41:47.517Z
+    version: 1
+testing.testcasesketch.hierarchy-key-action-arrow-right-on-an-open-row-whose-children-are-not-rendered-yet-does-nothing:
+  id: 93b96fbd-f06a-48ab-8f5a-2d35e706ad9d
+  path: testing.testcasesketch.hierarchy-key-action-arrow-right-on-an-open-row-whose-children-are-not-rendered-yet-does-nothing
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: hierarchyKeyAction > ArrowRight on an open row whose children are not rendered yet does nothing
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: src/utils/__tests__/hierarchyTreeNav.test.ts
+        symbol: hierarchyKeyAction > ArrowRight on an open row whose children are not rendered yet does nothing
+  metadata:
+    created_at: 2026-12-22T01:41:47.517Z
+    updated_at: 2026-12-22T01:41:47.517Z
+    version: 1
+testing.testcasesketch.hierarchy-key-action-arrow-right-opens-a-closed-row-steps-into-an-open-row-and-does-nothing-on-a-fa9d29ca:
+  id: 05e27528-35b4-423e-adae-4f8d4a411354
+  path: testing.testcasesketch.hierarchy-key-action-arrow-right-opens-a-closed-row-steps-into-an-open-row-and-does-nothing-on-a-fa9d29ca
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: hierarchyKeyAction > ArrowRight opens a closed row, steps into an open row, and does nothing on a leaf
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: src/utils/__tests__/hierarchyTreeNav.test.ts
+        symbol: hierarchyKeyAction > ArrowRight opens a closed row, steps into an open row, and does nothing on a leaf
+  metadata:
+    created_at: 2026-12-22T01:41:47.517Z
+    updated_at: 2026-12-22T01:41:47.517Z
+    version: 1
+testing.testcasesketch.hierarchy-key-action-home-and-end-jump-to-the-first-and-last-row:
+  id: 1f53287e-de02-4444-bcd6-1b194f4e53db
+  path: testing.testcasesketch.hierarchy-key-action-home-and-end-jump-to-the-first-and-last-row
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: hierarchyKeyAction > Home and End jump to the first and last row
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: src/utils/__tests__/hierarchyTreeNav.test.ts
+        symbol: hierarchyKeyAction > Home and End jump to the first and last row
+  metadata:
+    created_at: 2026-12-22T01:41:47.517Z
+    updated_at: 2026-12-22T01:41:47.517Z
+    version: 1
+testing.testcasesketch.hierarchy-key-action-leaves-other-keys-and-a-missing-current-row-alone:
+  id: 1bc1bd90-cf0c-4a73-bdbd-2e4a947bcb20
+  path: testing.testcasesketch.hierarchy-key-action-leaves-other-keys-and-a-missing-current-row-alone
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: hierarchyKeyAction > leaves other keys, and a missing current row, alone
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: src/utils/__tests__/hierarchyTreeNav.test.ts
+        symbol: hierarchyKeyAction > leaves other keys, and a missing current row, alone
+  metadata:
+    created_at: 2026-12-22T01:41:47.517Z
+    updated_at: 2026-12-22T01:41:47.517Z
+    version: 1
+testing.testcasesketch.hierarchy-row-chevron-a-click-on-the-row-selects-and-leaves-it-as-it-was:
+  id: 48bc98a5-d87e-48fa-bf0f-05d7f645c2c0
+  path: testing.testcasesketch.hierarchy-row-chevron-a-click-on-the-row-selects-and-leaves-it-as-it-was
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: HierarchyRow chevron > a click on the row selects and leaves it as it was
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: src/components/__tests__/hierarchyTree.test.tsx
+        symbol: HierarchyRow chevron > a click on the row selects and leaves it as it was
+  metadata:
+    created_at: 2026-12-22T01:41:47.515Z
+    updated_at: 2026-12-22T01:41:47.515Z
+    version: 1
+testing.testcasesketch.hierarchy-row-chevron-default-expanded-keeps-its-own-state-and-reports-each-change:
+  id: f527bff7-940a-4abd-9200-ec8728028b8b
+  path: testing.testcasesketch.hierarchy-row-chevron-default-expanded-keeps-its-own-state-and-reports-each-change
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: HierarchyRow chevron > defaultExpanded keeps its own state and reports each change
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: src/components/__tests__/hierarchyTree.test.tsx
+        symbol: HierarchyRow chevron > defaultExpanded keeps its own state and reports each change
+  metadata:
+    created_at: 2026-12-22T01:41:47.516Z
+    updated_at: 2026-12-22T01:41:47.516Z
+    version: 1
+testing.testcasesketch.hierarchy-row-chevron-draws-no-chevron-without-expanded-or-default-expanded-and-none-on-a-more-row:
+  id: 1d3b4b6c-ff64-4517-8994-034c6a4e54ba
+  path: testing.testcasesketch.hierarchy-row-chevron-draws-no-chevron-without-expanded-or-default-expanded-and-none-on-a-more-row
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: HierarchyRow chevron > draws no chevron without expanded or defaultExpanded, and none on a "more" row
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: src/components/__tests__/hierarchyTree.test.tsx
+        symbol: HierarchyRow chevron > draws no chevron without expanded or defaultExpanded, and none on a "more" row
+  metadata:
+    created_at: 2026-12-22T01:41:47.516Z
+    updated_at: 2026-12-22T01:41:47.516Z
+    version: 1
+testing.testcasesketch.hierarchy-row-chevron-toggles-the-row-open-and-closed-without-selecting-it:
+  id: 008ca137-e57f-425b-8edf-10bf6733aef7
+  path: testing.testcasesketch.hierarchy-row-chevron-toggles-the-row-open-and-closed-without-selecting-it
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: HierarchyRow chevron > toggles the row open and closed without selecting it
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: src/components/__tests__/hierarchyTree.test.tsx
+        symbol: HierarchyRow chevron > toggles the row open and closed without selecting it
+  metadata:
+    created_at: 2026-12-22T01:41:47.516Z
+    updated_at: 2026-12-22T01:41:47.516Z
+    version: 1
+testing.testcasesketch.hierarchy-row-look-on-its-own-a-row-stays-a-button-with-aria-pressed:
+  id: 87cde217-a1c7-4ad2-8ef7-732b60b10aaf
+  path: testing.testcasesketch.hierarchy-row-look-on-its-own-a-row-stays-a-button-with-aria-pressed
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: HierarchyRow look > on its own a row stays a button with aria-pressed
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: src/components/__tests__/hierarchyTree.test.tsx
+        symbol: HierarchyRow look > on its own a row stays a button with aria-pressed
+  metadata:
+    created_at: 2026-12-22T01:41:47.516Z
+    updated_at: 2026-12-22T01:41:47.516Z
+    version: 1
+testing.testcasesketch.hierarchy-row-look-takes-any-kind-the-known-four-get-a-class-another-kind-is-drawn-as-given-and-ba52b365:
+  id: 532f607a-ec68-49d5-89e9-c0d3a65268bf
+  path: testing.testcasesketch.hierarchy-row-look-takes-any-kind-the-known-four-get-a-class-another-kind-is-drawn-as-given-and-ba52b365
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: "HierarchyRow look > takes any kind: the known four get a class, another kind is drawn as given and without one"
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: src/components/__tests__/hierarchyTree.test.tsx
+        symbol: "HierarchyRow look > takes any kind: the known four get a class, another kind is drawn as given and without one"
+  metadata:
+    created_at: 2026-12-22T01:41:47.516Z
+    updated_at: 2026-12-22T01:41:47.516Z
+    version: 1
+testing.testcasesketch.hierarchy-row-look-tone-sets-the-swatch-from-the-status-token-and-the-kind-colour-from-the-semantic-1e2cf1cb:
+  id: 559d2c8d-d589-4b69-945a-bdcd43427879
+  path: testing.testcasesketch.hierarchy-row-look-tone-sets-the-swatch-from-the-status-token-and-the-kind-colour-from-the-semantic-1e2cf1cb
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: HierarchyRow look > tone sets the swatch from the status token and the kind colour from the semantic one
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: src/components/__tests__/hierarchyTree.test.tsx
+        symbol: HierarchyRow look > tone sets the swatch from the status token and the kind colour from the semantic one
+  metadata:
+    created_at: 2026-12-22T01:41:47.516Z
+    updated_at: 2026-12-22T01:41:47.516Z
+    version: 1
+testing.testcasesketch.hierarchy-row-look-variantmore-has-no-swatch-and-no-kind:
+  id: 8b91aa80-1ed6-4dc8-9f6a-f5fe89b10139
+  path: testing.testcasesketch.hierarchy-row-look-variantmore-has-no-swatch-and-no-kind
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: HierarchyRow look > variant="more" has no swatch and no kind
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: src/components/__tests__/hierarchyTree.test.tsx
+        symbol: HierarchyRow look > variant="more" has no swatch and no kind
+  metadata:
+    created_at: 2026-12-22T01:41:47.516Z
+    updated_at: 2026-12-22T01:41:47.516Z
+    version: 1
+testing.testcasesketch.hierarchy-tree-aria-is-a-tree-whose-rows-are-treeitems-with-a-level-expanded-state-and-selected-420f4246:
+  id: 3dd7b86b-0d00-44e2-922e-4d899c7202b7
+  path: testing.testcasesketch.hierarchy-tree-aria-is-a-tree-whose-rows-are-treeitems-with-a-level-expanded-state-and-selected-420f4246
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: HierarchyTree ARIA > is a tree whose rows are treeitems with a level, expanded state and selected state
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: src/components/__tests__/hierarchyTree.test.tsx
+        symbol: HierarchyTree ARIA > is a tree whose rows are treeitems with a level, expanded state and selected state
+  metadata:
+    created_at: 2026-12-22T01:41:47.516Z
+    updated_at: 2026-12-22T01:41:47.516Z
+    version: 1
+testing.testcasesketch.hierarchy-tree-aria-marks-the-selected-row-aria-selected-and-a-row-without-on-select-has-none:
+  id: 9f1db6dc-0d46-4814-86c8-7812b48a9a93
+  path: testing.testcasesketch.hierarchy-tree-aria-marks-the-selected-row-aria-selected-and-a-row-without-on-select-has-none
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: HierarchyTree ARIA > marks the selected row aria-selected, and a row without onSelect has none
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: src/components/__tests__/hierarchyTree.test.tsx
+        symbol: HierarchyTree ARIA > marks the selected row aria-selected, and a row without onSelect has none
+  metadata:
+    created_at: 2026-12-22T01:41:47.516Z
+    updated_at: 2026-12-22T01:41:47.516Z
+    version: 1
+testing.testcasesketch.hierarchy-tree-aria-renders-on-the-server-with-the-tree-role-and-no-tab-stop-yet:
+  id: b944cace-f6c2-4ac5-aaec-8c2a9c7800aa
+  path: testing.testcasesketch.hierarchy-tree-aria-renders-on-the-server-with-the-tree-role-and-no-tab-stop-yet
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: HierarchyTree ARIA > renders on the server with the tree role and no tab stop yet
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: src/components/__tests__/hierarchyTree.test.tsx
+        symbol: HierarchyTree ARIA > renders on the server with the tree role and no tab stop yet
+  metadata:
+    created_at: 2026-12-22T01:41:47.516Z
+    updated_at: 2026-12-22T01:41:47.516Z
+    version: 1
+testing.testcasesketch.hierarchy-tree-keyboard-enter-selects-the-focused-row-and-a-click-on-the-chevron-opens-without-9d6847e7:
+  id: 3b9dc521-df0f-4ea3-84d2-76e2a995a3f8
+  path: testing.testcasesketch.hierarchy-tree-keyboard-enter-selects-the-focused-row-and-a-click-on-the-chevron-opens-without-9d6847e7
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: HierarchyTree keyboard > Enter selects the focused row, and a click on the chevron opens without selecting
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: tests/hierarchy-tree.spec.ts
+        symbol: HierarchyTree keyboard > Enter selects the focused row, and a click on the chevron opens without selecting
+  metadata:
+    created_at: 2026-12-22T01:41:47.517Z
+    updated_at: 2026-12-22T01:41:47.517Z
+    version: 1
+testing.testcasesketch.hierarchy-tree-keyboard-one-row-is-a-tab-stop:
+  id: adcb3a10-a275-4651-a3ef-3080c17ffd96
+  path: testing.testcasesketch.hierarchy-tree-keyboard-one-row-is-a-tab-stop
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: HierarchyTree keyboard > one row is a tab stop
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: tests/hierarchy-tree.spec.ts
+        symbol: HierarchyTree keyboard > one row is a tab stop
+  metadata:
+    created_at: 2026-12-22T01:41:47.517Z
+    updated_at: 2026-12-22T01:41:47.517Z
+    version: 1
+testing.testcasesketch.hierarchy-tree-keyboard-the-arrow-keys-walk-open-and-close-the-tree:
+  id: fff61ada-3a88-423a-92ac-baed3b681e1a
+  path: testing.testcasesketch.hierarchy-tree-keyboard-the-arrow-keys-walk-open-and-close-the-tree
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: HierarchyTree keyboard > the arrow keys walk, open and close the tree
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: tests/hierarchy-tree.spec.ts
+        symbol: HierarchyTree keyboard > the arrow keys walk, open and close the tree
+  metadata:
+    created_at: 2026-12-22T01:41:47.517Z
+    updated_at: 2026-12-22T01:41:47.517Z
+    version: 1
+testing.testcasesketch.hierarchy-tree-keyboard-the-navigator-is-a-tree-of-treeitems-with-levels-and-expanded-state:
+  id: 7b668411-a31a-475a-8746-b56d4ae3c410
+  path: testing.testcasesketch.hierarchy-tree-keyboard-the-navigator-is-a-tree-of-treeitems-with-levels-and-expanded-state
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: HierarchyTree keyboard > the navigator is a tree of treeitems with levels and expanded state
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: tests/hierarchy-tree.spec.ts
+        symbol: HierarchyTree keyboard > the navigator is a tree of treeitems with levels and expanded state
+  metadata:
+    created_at: 2026-12-22T01:41:47.517Z
+    updated_at: 2026-12-22T01:41:47.517Z
+    version: 1
+testing.testcasesketch.hierarchy-tree-keys-enter-and-space-select-the-focused-row-and-an-arrow-key-is-kept-from-scrolling-29ee86c6:
+  id: 63c62ea6-623d-4f51-9902-4a4fca20191e
+  path: testing.testcasesketch.hierarchy-tree-keys-enter-and-space-select-the-focused-row-and-an-arrow-key-is-kept-from-scrolling-29ee86c6
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: HierarchyTree keys > Enter and Space select the focused row, and an arrow key is kept from scrolling the page
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: src/components/__tests__/hierarchyTree.test.tsx
+        symbol: HierarchyTree keys > Enter and Space select the focused row, and an arrow key is kept from scrolling the page
+  metadata:
+    created_at: 2026-12-22T01:41:47.516Z
+    updated_at: 2026-12-22T01:41:47.516Z
+    version: 1
+testing.testcasesketch.hierarchy-tree-keys-leaves-keys-alone-when-a-modifier-is-held:
+  id: 3c7dc849-ea9f-4bf9-9ca0-22f6a15b8f52
+  path: testing.testcasesketch.hierarchy-tree-keys-leaves-keys-alone-when-a-modifier-is-held
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: HierarchyTree keys > leaves keys alone when a modifier is held
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: src/components/__tests__/hierarchyTree.test.tsx
+        symbol: HierarchyTree keys > leaves keys alone when a modifier is held
+  metadata:
+    created_at: 2026-12-22T01:41:47.516Z
+    updated_at: 2026-12-22T01:41:47.516Z
+    version: 1
+testing.testcasesketch.hierarchy-tree-keys-left-closes-an-open-row-and-goes-to-the-parent-from-a-closed-row-or-a-leaf:
+  id: dfbe59f7-b048-4b5c-8616-32d89b95d5c1
+  path: testing.testcasesketch.hierarchy-tree-keys-left-closes-an-open-row-and-goes-to-the-parent-from-a-closed-row-or-a-leaf
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: HierarchyTree keys > Left closes an open row, and goes to the parent from a closed row or a leaf
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: src/components/__tests__/hierarchyTree.test.tsx
+        symbol: HierarchyTree keys > Left closes an open row, and goes to the parent from a closed row or a leaf
+  metadata:
+    created_at: 2026-12-22T01:41:47.516Z
+    updated_at: 2026-12-22T01:41:47.516Z
+    version: 1
+testing.testcasesketch.hierarchy-tree-keys-moves-focus-with-down-up-home-and-end:
+  id: 0dad8ae3-c06e-41ac-ba95-47753bcc8f16
+  path: testing.testcasesketch.hierarchy-tree-keys-moves-focus-with-down-up-home-and-end
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: HierarchyTree keys > moves focus with Down, Up, Home and End
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: src/components/__tests__/hierarchyTree.test.tsx
+        symbol: HierarchyTree keys > moves focus with Down, Up, Home and End
+  metadata:
+    created_at: 2026-12-22T01:41:47.516Z
+    updated_at: 2026-12-22T01:41:47.516Z
+    version: 1
+testing.testcasesketch.hierarchy-tree-keys-right-opens-a-closed-row-asking-the-caller-and-steps-into-an-open-row:
+  id: 95670ee4-1409-4d52-87a6-5a43428d147b
+  path: testing.testcasesketch.hierarchy-tree-keys-right-opens-a-closed-row-asking-the-caller-and-steps-into-an-open-row
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: HierarchyTree keys > Right opens a closed row (asking the caller), and steps into an open row
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: src/components/__tests__/hierarchyTree.test.tsx
+        symbol: HierarchyTree keys > Right opens a closed row (asking the caller), and steps into an open row
+  metadata:
+    created_at: 2026-12-22T01:41:47.516Z
+    updated_at: 2026-12-22T01:41:47.516Z
+    version: 1
+testing.testcasesketch.hierarchy-tree-roving-tabindex-gives-the-first-row-the-one-tab-stop-then-the-row-that-has-focus:
+  id: 829e4e77-f702-4d8d-9ca1-c9a554c0ce56
+  path: testing.testcasesketch.hierarchy-tree-roving-tabindex-gives-the-first-row-the-one-tab-stop-then-the-row-that-has-focus
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: HierarchyTree roving tabindex > gives the first row the one tab stop, then the row that has focus
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: src/components/__tests__/hierarchyTree.test.tsx
+        symbol: HierarchyTree roving tabindex > gives the first row the one tab stop, then the row that has focus
+  metadata:
+    created_at: 2026-12-22T01:41:47.516Z
+    updated_at: 2026-12-22T01:41:47.516Z
+    version: 1
+testing.testcasesketch.hierarchy-tree-roving-tabindex-moves-the-tab-stop-off-a-row-that-leaves-the-tree:
+  id: f93a62d9-fdfc-409e-823a-5adc8c483e33
+  path: testing.testcasesketch.hierarchy-tree-roving-tabindex-moves-the-tab-stop-off-a-row-that-leaves-the-tree
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: HierarchyTree roving tabindex > moves the tab stop off a row that leaves the tree
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: src/components/__tests__/hierarchyTree.test.tsx
+        symbol: HierarchyTree roving tabindex > moves the tab stop off a row that leaves the tree
+  metadata:
+    created_at: 2026-12-22T01:41:47.516Z
+    updated_at: 2026-12-22T01:41:47.516Z
+    version: 1
+testing.testcasesketch.hierarchy-tree-roving-tabindex-starts-on-the-selected-row-when-there-is-one:
+  id: 57e243cd-de44-4aba-817e-379d4910763c
+  path: testing.testcasesketch.hierarchy-tree-roving-tabindex-starts-on-the-selected-row-when-there-is-one
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: HierarchyTree roving tabindex > starts on the selected row when there is one
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: src/components/__tests__/hierarchyTree.test.tsx
+        symbol: HierarchyTree roving tabindex > starts on the selected row when there is one
+  metadata:
+    created_at: 2026-12-22T01:41:47.517Z
+    updated_at: 2026-12-22T01:41:47.517Z
+    version: 1
+testing.testcasesketch.hierarchy-tree-states-dark-canvas-expanded-and-collapsed-rows-dark-snapshot:
+  id: dfdd472d-b210-4b7d-8c0d-b4104becd893
+  path: testing.testcasesketch.hierarchy-tree-states-dark-canvas-expanded-and-collapsed-rows-dark-snapshot
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: HierarchyTree states > dark canvas > expanded and collapsed rows dark snapshot
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: tests/hierarchy-tree.spec.ts
+        symbol: HierarchyTree states > dark canvas > expanded and collapsed rows dark snapshot
+  metadata:
+    created_at: 2026-12-22T01:41:47.517Z
+    updated_at: 2026-12-22T01:41:47.517Z
+    version: 1
+testing.testcasesketch.hierarchy-tree-states-dark-canvas-individual-rows-and-an-unknown-kind-dark-snapshot:
+  id: 87df14bd-c90a-4521-8cd7-9623a40cf6ea
+  path: testing.testcasesketch.hierarchy-tree-states-dark-canvas-individual-rows-and-an-unknown-kind-dark-snapshot
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: HierarchyTree states > dark canvas > individual rows and an unknown kind dark snapshot
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: tests/hierarchy-tree.spec.ts
+        symbol: HierarchyTree states > dark canvas > individual rows and an unknown kind dark snapshot
+  metadata:
+    created_at: 2026-12-22T01:41:47.517Z
+    updated_at: 2026-12-22T01:41:47.517Z
+    version: 1
+testing.testcasesketch.hierarchy-tree-states-dark-canvas-more-row-dark-snapshot:
+  id: 311f2af0-4102-474e-bfd1-46f24659cea2
+  path: testing.testcasesketch.hierarchy-tree-states-dark-canvas-more-row-dark-snapshot
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: HierarchyTree states > dark canvas > more row dark snapshot
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: tests/hierarchy-tree.spec.ts
+        symbol: HierarchyTree states > dark canvas > more row dark snapshot
+  metadata:
+    created_at: 2026-12-22T01:41:47.517Z
+    updated_at: 2026-12-22T01:41:47.517Z
+    version: 1
+testing.testcasesketch.hierarchy-tree-states-dark-canvas-tone-dark-snapshot:
+  id: 9eb836f9-ccb2-4f75-b79a-4a9b244ed424
+  path: testing.testcasesketch.hierarchy-tree-states-dark-canvas-tone-dark-snapshot
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: HierarchyTree states > dark canvas > tone dark snapshot
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: tests/hierarchy-tree.spec.ts
+        symbol: HierarchyTree states > dark canvas > tone dark snapshot
+  metadata:
+    created_at: 2026-12-22T01:41:47.517Z
+    updated_at: 2026-12-22T01:41:47.517Z
+    version: 1
+testing.testcasesketch.hierarchy-tree-states-expanded-and-collapsed-rows-snapshot:
+  id: 9a3e6bbd-b154-4f17-937b-34cd3a9eba16
+  path: testing.testcasesketch.hierarchy-tree-states-expanded-and-collapsed-rows-snapshot
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: HierarchyTree states > expanded and collapsed rows snapshot
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: tests/hierarchy-tree.spec.ts
+        symbol: HierarchyTree states > expanded and collapsed rows snapshot
+  metadata:
+    created_at: 2026-12-22T01:41:47.517Z
+    updated_at: 2026-12-22T01:41:47.517Z
+    version: 1
+testing.testcasesketch.hierarchy-tree-states-individual-rows-and-an-unknown-kind-snapshot:
+  id: 78050c1c-b5f3-4272-8a73-97ea5e06ce5d
+  path: testing.testcasesketch.hierarchy-tree-states-individual-rows-and-an-unknown-kind-snapshot
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: HierarchyTree states > individual rows and an unknown kind snapshot
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: tests/hierarchy-tree.spec.ts
+        symbol: HierarchyTree states > individual rows and an unknown kind snapshot
+  metadata:
+    created_at: 2026-12-22T01:41:47.517Z
+    updated_at: 2026-12-22T01:41:47.517Z
+    version: 1
+testing.testcasesketch.hierarchy-tree-states-more-row-snapshot:
+  id: 164f0cb3-ef37-4e10-a728-789f8fe79575
+  path: testing.testcasesketch.hierarchy-tree-states-more-row-snapshot
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: HierarchyTree states > more row snapshot
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: tests/hierarchy-tree.spec.ts
+        symbol: HierarchyTree states > more row snapshot
+  metadata:
+    created_at: 2026-12-22T01:41:47.517Z
+    updated_at: 2026-12-22T01:41:47.517Z
+    version: 1
+testing.testcasesketch.hierarchy-tree-states-tone-snapshot:
+  id: 63386cad-40c4-49ca-9fe7-103dac9444b5
+  path: testing.testcasesketch.hierarchy-tree-states-tone-snapshot
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: HierarchyTree states > tone snapshot
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: tests/hierarchy-tree.spec.ts
+        symbol: HierarchyTree states > tone snapshot
+  metadata:
+    created_at: 2026-12-22T01:41:47.517Z
+    updated_at: 2026-12-22T01:41:47.517Z
     version: 1
 testing.testcasesketch.hive-axis-groups-defaults-to-one-axis-per-layer-in-layer-order:
   id: ccb1a5f0-00ff-4718-b81a-776a7cd0e89d
@@ -25868,6 +26660,24 @@ testing.testcasesketch.integration-primitive-components-button-component-hover-s
     created_at: 2026-11-24T19:01:20.581Z
     updated_at: 2026-11-24T19:01:20.581Z
     version: 1
+testing.testcasesketch.integration-primitive-components-button-component-keyboard-focus-draws-the-focus-ring:
+  id: 33889568-6251-418d-95d5-1fc84629f879
+  path: testing.testcasesketch.integration-primitive-components-button-component-keyboard-focus-draws-the-focus-ring
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: "integration: Primitive Components > Button component - keyboard focus draws the focus ring"
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: tests/primitives.spec.ts
+        symbol: "integration: Primitive Components > Button component - keyboard focus draws the focus ring"
+  metadata:
+    created_at: 2026-12-22T02:02:26.621Z
+    updated_at: 2026-12-22T02:02:26.621Z
+    version: 1
 testing.testcasesketch.integration-primitive-components-button-component-primary-variant:
   id: f59d8b4d-89fa-4905-b5db-130d9e5775ba
   path: testing.testcasesketch.integration-primitive-components-button-component-primary-variant
@@ -32099,6 +32909,60 @@ testing.testcasesketch.links-and-select-visual-select-open-with-the-empty-choice
     created_at: 2026-12-21T22:05:08.676Z
     updated_at: 2026-12-21T22:05:08.676Z
     version: 1
+testing.testcasesketch.live-regions-announces-a-toast-politely-as-a-status:
+  id: 3f6a8ca6-d9b3-44c2-8f8a-f102d51036e7
+  path: testing.testcasesketch.live-regions-announces-a-toast-politely-as-a-status
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: live regions > announces a toast politely as a status
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: src/components/__tests__/ToastProvider.test.tsx
+        symbol: live regions > announces a toast politely as a status
+  metadata:
+    created_at: 2026-12-22T01:38:33.758Z
+    updated_at: 2026-12-22T01:38:33.758Z
+    version: 1
+testing.testcasesketch.live-regions-announces-a-warning-politely:
+  id: 14a08060-9280-4060-84e2-ad78bdccfec3
+  path: testing.testcasesketch.live-regions-announces-a-warning-politely
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: live regions > announces a warning politely
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: src/components/__tests__/ToastProvider.test.tsx
+        symbol: live regions > announces a warning politely
+  metadata:
+    created_at: 2026-12-22T01:38:33.758Z
+    updated_at: 2026-12-22T01:38:33.758Z
+    version: 1
+testing.testcasesketch.live-regions-announces-an-error-assertively-as-an-alert:
+  id: 5e721c3b-f336-40e6-b0dd-b986913b4ab6
+  path: testing.testcasesketch.live-regions-announces-an-error-assertively-as-an-alert
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: live regions > announces an error assertively as an alert
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: src/components/__tests__/ToastProvider.test.tsx
+        symbol: live regions > announces an error assertively as an alert
+  metadata:
+    created_at: 2026-12-22T01:38:33.758Z
+    updated_at: 2026-12-22T01:38:33.758Z
+    version: 1
 testing.testcasesketch.loading-states-and-field-linking-button-loading-a-loading-link-has-no-href-to-follow-and-does-not-2449854f:
   id: 4fc79c60-fa0a-41cc-8df6-c3b24cac03ac
   path: testing.testcasesketch.loading-states-and-field-linking-button-loading-a-loading-link-has-no-href-to-follow-and-does-not-2449854f
@@ -36164,6 +37028,60 @@ testing.testcasesketch.pane-rail-mark-keys-stays-unique-when-an-id-looks-like-a-
   metadata:
     created_at: 2026-11-25T23:32:47.368Z
     updated_at: 2026-11-25T23:32:47.368Z
+    version: 1
+testing.testcasesketch.pause-on-hover-and-focus-holds-a-toast-while-the-pointer-is-over-it-and-resumes-with-the-time-that-bc523e6a:
+  id: 9cb75f60-e31b-4bc0-8770-5b6d6e538cfe
+  path: testing.testcasesketch.pause-on-hover-and-focus-holds-a-toast-while-the-pointer-is-over-it-and-resumes-with-the-time-that-bc523e6a
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: pause on hover and focus > holds a toast while the pointer is over it and resumes with the time that was left
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: src/components/__tests__/ToastProvider.test.tsx
+        symbol: pause on hover and focus > holds a toast while the pointer is over it and resumes with the time that was left
+  metadata:
+    created_at: 2026-12-22T01:38:33.758Z
+    updated_at: 2026-12-22T01:38:33.758Z
+    version: 1
+testing.testcasesketch.pause-on-hover-and-focus-holds-a-toast-with-an-action-while-focus-is-inside-it:
+  id: e8e6fb0c-eb88-40b5-9d93-524e0a1e2a35
+  path: testing.testcasesketch.pause-on-hover-and-focus-holds-a-toast-with-an-action-while-focus-is-inside-it
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: pause on hover and focus > holds a toast with an action while focus is inside it
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: src/components/__tests__/ToastProvider.test.tsx
+        symbol: pause on hover and focus > holds a toast with an action while focus is inside it
+  metadata:
+    created_at: 2026-12-22T01:38:33.758Z
+    updated_at: 2026-12-22T01:38:33.758Z
+    version: 1
+testing.testcasesketch.pause-on-hover-and-focus-pauses-one-toast-without-holding-the-others:
+  id: 671cea53-a9f5-4949-b1ec-9c1f4e884750
+  path: testing.testcasesketch.pause-on-hover-and-focus-pauses-one-toast-without-holding-the-others
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: pause on hover and focus > pauses one toast without holding the others
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: src/components/__tests__/ToastProvider.test.tsx
+        symbol: pause on hover and focus > pauses one toast without holding the others
+  metadata:
+    created_at: 2026-12-22T01:38:33.758Z
+    updated_at: 2026-12-22T01:38:33.758Z
     version: 1
 testing.testcasesketch.place-edge-labels-drops-a-pill-with-no-clear-position:
   id: 4007b8db-312b-4a01-8ebc-17f8a7c397cb
@@ -42040,6 +42958,222 @@ testing.testcasesketch.toast-auto-dismiss-still-calls-the-handlers-the-caller-pa
     created_at: 2026-12-21T16:25:59.756Z
     updated_at: 2026-12-21T16:25:59.756Z
     version: 1
+testing.testcasesketch.toast-provider-a-stack-keeps-its-gap-above-the-device-safe-area-740:
+  id: 3c78345f-93ac-435d-b44c-b8c4602886a0
+  path: testing.testcasesketch.toast-provider-a-stack-keeps-its-gap-above-the-device-safe-area-740
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: ToastProvider > a stack keeps its gap above the device safe area (#740)
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: tests/toast-provider.spec.ts
+        symbol: ToastProvider > a stack keeps its gap above the device safe area (#740)
+  metadata:
+    created_at: 2026-12-22T02:15:16.193Z
+    updated_at: 2026-12-22T02:15:16.193Z
+    version: 1
+testing.testcasesketch.toast-provider-a-stack-matches-the-snapshot-in-both-canvases:
+  id: 1360717c-8b0f-461d-882f-e7a45c50bf72
+  path: testing.testcasesketch.toast-provider-a-stack-matches-the-snapshot-in-both-canvases
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: ToastProvider > a stack matches the snapshot in both canvases
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: tests/toast-provider.spec.ts
+        symbol: ToastProvider > a stack matches the snapshot in both canvases
+  metadata:
+    created_at: 2026-12-22T01:38:33.759Z
+    updated_at: 2026-12-22T01:38:33.759Z
+    version: 1
+testing.testcasesketch.toast-provider-a-stack-runs-the-width-of-a-phone:
+  id: ef374f22-4ce7-4842-9c33-144c4df14dbd
+  path: testing.testcasesketch.toast-provider-a-stack-runs-the-width-of-a-phone
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: ToastProvider > a stack runs the width of a phone
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: tests/toast-provider.spec.ts
+        symbol: ToastProvider > a stack runs the width of a phone
+  metadata:
+    created_at: 2026-12-22T01:38:33.759Z
+    updated_at: 2026-12-22T01:38:33.759Z
+    version: 1
+testing.testcasesketch.toast-provider-a-stack-sits-bottom-right-with-the-newest-at-the-bottom:
+  id: cc0dfe16-c9e8-45f0-9c6b-6e9d2a0b7bbd
+  path: testing.testcasesketch.toast-provider-a-stack-sits-bottom-right-with-the-newest-at-the-bottom
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: ToastProvider > a stack sits bottom-right with the newest at the bottom
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: tests/toast-provider.spec.ts
+        symbol: ToastProvider > a stack sits bottom-right with the newest at the bottom
+  metadata:
+    created_at: 2026-12-22T01:38:33.759Z
+    updated_at: 2026-12-22T01:38:33.759Z
+    version: 1
+testing.testcasesketch.toast-provider-a-toast-slides-in-and-does-not-when-the-user-prefers-reduced-motion:
+  id: 43a018b6-11bd-4eb5-89d0-1e2a485b692f
+  path: testing.testcasesketch.toast-provider-a-toast-slides-in-and-does-not-when-the-user-prefers-reduced-motion
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: ToastProvider > a toast slides in, and does not when the user prefers reduced motion
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: tests/toast-provider.spec.ts
+        symbol: ToastProvider > a toast slides in, and does not when the user prefers reduced motion
+  metadata:
+    created_at: 2026-12-22T01:38:33.759Z
+    updated_at: 2026-12-22T01:38:33.759Z
+    version: 1
+testing.testcasesketch.toast-provider-dismissid-removes-that-toast:
+  id: df9bf622-b679-4e55-ac92-efd3b8fcb920
+  path: testing.testcasesketch.toast-provider-dismissid-removes-that-toast
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: ToastProvider > dismiss(id) removes that toast
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: tests/toast-provider.spec.ts
+        symbol: ToastProvider > dismiss(id) removes that toast
+  metadata:
+    created_at: 2026-12-22T01:38:33.759Z
+    updated_at: 2026-12-22T01:38:33.759Z
+    version: 1
+testing.testcasesketch.toast-provider-hover-keeps-a-toast-with-an-action-past-its-8-s:
+  id: b8482ea2-8d0e-4b3e-9022-2b7ee9f131bc
+  path: testing.testcasesketch.toast-provider-hover-keeps-a-toast-with-an-action-past-its-8-s
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: ToastProvider > hover keeps a toast with an action past its 8 s
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: tests/toast-provider.spec.ts
+        symbol: ToastProvider > hover keeps a toast with an action past its 8 s
+  metadata:
+    created_at: 2026-12-22T01:38:33.759Z
+    updated_at: 2026-12-22T01:38:33.759Z
+    version: 1
+testing.testcasesketch.toast-provider-the-empty-viewport-lets-a-click-through-to-the-page:
+  id: 0cc02f46-6723-4079-bef1-7bcf85d740f9
+  path: testing.testcasesketch.toast-provider-the-empty-viewport-lets-a-click-through-to-the-page
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: ToastProvider > the empty viewport lets a click through to the page
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: tests/toast-provider.spec.ts
+        symbol: ToastProvider > the empty viewport lets a click through to the page
+  metadata:
+    created_at: 2026-12-22T01:38:33.759Z
+    updated_at: 2026-12-22T01:38:33.759Z
+    version: 1
+testing.testcasesketch.toast-provider-toasts-expire-by-the-default-durations-and-an-error-stays:
+  id: a038d6ef-cd98-4e6f-8be5-b8d1159d542b
+  path: testing.testcasesketch.toast-provider-toasts-expire-by-the-default-durations-and-an-error-stays
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: ToastProvider > toasts expire by the default durations and an error stays
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: tests/toast-provider.spec.ts
+        symbol: ToastProvider > toasts expire by the default durations and an error stays
+  metadata:
+    created_at: 2026-12-22T01:38:33.759Z
+    updated_at: 2026-12-22T01:38:33.759Z
+    version: 1
+testing.testcasesketch.toast-provider-viewport-does-not-render-the-components-that-call-use-toast-when-toasts-come-and-go:
+  id: 1df54340-d37e-4bbd-89d3-e4ce526c710c
+  path: testing.testcasesketch.toast-provider-viewport-does-not-render-the-components-that-call-use-toast-when-toasts-come-and-go
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: ToastProvider viewport > does not render the components that call useToast when toasts come and go
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: src/components/__tests__/ToastProvider.test.tsx
+        symbol: ToastProvider viewport > does not render the components that call useToast when toasts come and go
+  metadata:
+    created_at: 2026-12-22T01:38:33.758Z
+    updated_at: 2026-12-22T01:38:33.758Z
+    version: 1
+testing.testcasesketch.toast-provider-viewport-draws-the-variant-title-subtitle-and-action-through-toast:
+  id: 58b9da8a-5844-477b-9cb1-7200f1fe8ea4
+  path: testing.testcasesketch.toast-provider-viewport-draws-the-variant-title-subtitle-and-action-through-toast
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: ToastProvider viewport > draws the variant, title, subtitle and action through Toast
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: src/components/__tests__/ToastProvider.test.tsx
+        symbol: ToastProvider viewport > draws the variant, title, subtitle and action through Toast
+  metadata:
+    created_at: 2026-12-22T01:38:33.758Z
+    updated_at: 2026-12-22T01:38:33.758Z
+    version: 1
+testing.testcasesketch.toast-provider-viewport-is-a-labelled-region-that-is-there-before-any-toast-and-holds-them-in-the-215bedc2:
+  id: 1639b097-867d-48c1-a277-ee3180a16a5f
+  path: testing.testcasesketch.toast-provider-viewport-is-a-labelled-region-that-is-there-before-any-toast-and-holds-them-in-the-215bedc2
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: ToastProvider viewport > is a labelled region that is there before any toast and holds them in the order they were shown
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: src/components/__tests__/ToastProvider.test.tsx
+        symbol: ToastProvider viewport > is a labelled region that is there before any toast and holds them in the order they were shown
+  metadata:
+    created_at: 2026-12-22T01:38:33.758Z
+    updated_at: 2026-12-22T01:38:33.758Z
+    version: 1
 testing.testcasesketch.tooltip-aria-describedby-appends-the-tooltips-id-to-the-triggers-own-aria-describedby-while-shown:
   id: 1354d9f3-8333-471a-8cdf-7e2ac3211a21
   path: testing.testcasesketch.tooltip-aria-describedby-appends-the-tooltips-id-to-the-triggers-own-aria-describedby-while-shown
@@ -43643,6 +44777,96 @@ testing.testcasesketch.use-layered-graph-treats-a-selection-on-a-hidden-layer-as
   metadata:
     created_at: 2026-11-24T19:01:20.536Z
     updated_at: 2026-11-24T19:01:20.536Z
+    version: 1
+testing.testcasesketch.use-toast-closes-a-toast-from-its-own-dismiss-button:
+  id: f6fa28f5-4511-4425-90ce-fd42e1e76a57
+  path: testing.testcasesketch.use-toast-closes-a-toast-from-its-own-dismiss-button
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: useToast > closes a toast from its own dismiss button
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: src/components/__tests__/ToastProvider.test.tsx
+        symbol: useToast > closes a toast from its own dismiss button
+  metadata:
+    created_at: 2026-12-22T01:38:33.758Z
+    updated_at: 2026-12-22T01:38:33.758Z
+    version: 1
+testing.testcasesketch.use-toast-lets-an-action-dismiss-its-own-toast-by-the-id-toast-returned:
+  id: 8abd260e-c1fe-4234-9e49-adda89951c7f
+  path: testing.testcasesketch.use-toast-lets-an-action-dismiss-its-own-toast-by-the-id-toast-returned
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: useToast > lets an action dismiss its own toast by the id toast() returned
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: src/components/__tests__/ToastProvider.test.tsx
+        symbol: useToast > lets an action dismiss its own toast by the id toast() returned
+  metadata:
+    created_at: 2026-12-22T01:38:33.758Z
+    updated_at: 2026-12-22T01:38:33.758Z
+    version: 1
+testing.testcasesketch.use-toast-returns-an-id-for-each-toast-and-dismiss-removes-that-toast-only:
+  id: 5d6f499f-4a93-47c6-a1eb-05fb13ed0750
+  path: testing.testcasesketch.use-toast-returns-an-id-for-each-toast-and-dismiss-removes-that-toast-only
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: useToast > returns an id for each toast, and dismiss removes that toast only
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: src/components/__tests__/ToastProvider.test.tsx
+        symbol: useToast > returns an id for each toast, and dismiss removes that toast only
+  metadata:
+    created_at: 2026-12-22T01:38:33.758Z
+    updated_at: 2026-12-22T01:38:33.758Z
+    version: 1
+testing.testcasesketch.use-toast-throws-outside-a-toast-provider:
+  id: ce4ebee2-96f9-440a-86a3-6e7afea3f52b
+  path: testing.testcasesketch.use-toast-throws-outside-a-toast-provider
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: useToast > throws outside a ToastProvider
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: src/components/__tests__/ToastProvider.test.tsx
+        symbol: useToast > throws outside a ToastProvider
+  metadata:
+    created_at: 2026-12-22T01:38:33.758Z
+    updated_at: 2026-12-22T01:38:33.758Z
+    version: 1
+testing.testcasesketch.use-toast-treats-an-id-that-is-gone-as-nothing-to-do:
+  id: f8f47c8b-92fa-4fcd-8300-0dc779f1e319
+  path: testing.testcasesketch.use-toast-treats-an-id-that-is-gone-as-nothing-to-do
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: useToast > treats an id that is gone as nothing to do
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: src/components/__tests__/ToastProvider.test.tsx
+        symbol: useToast > treats an id that is gone as nothing to do
+  metadata:
+    created_at: 2026-12-22T01:38:33.759Z
+    updated_at: 2026-12-22T01:38:33.759Z
     version: 1
 testing.testcasesketch.yield-to-paint-never-runs-once-cancelled-at-any-stage:
   id: 33d799ed-2307-453f-8262-a2a58590e152

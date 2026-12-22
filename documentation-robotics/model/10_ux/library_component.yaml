@@ -1059,7 +1059,7 @@ ux.librarycomponent.hierarchy-row:
   type: librarycomponent
   layer_id: ux
   name: HierarchyRow
-  description: A single row in a taxonomy/hierarchy list with depth indentation, connector, domain color swatch, kind badge and right-hand description.
+  description: 'A single row in a taxonomy/hierarchy list with depth indentation, connector, swatch, kind badge and right-hand description. `kind` and `domain` are optional; `kind` is any string: taxonomy, scheme, class and individual keep their own look, any other kind is neutral. `tone` (a status colour) sets the swatch and kind colour. `expanded` / `onExpandedChange` / `defaultExpanded` draw a chevron that toggles the row open; a click on the row only selects. `variant="more"` is the dashed "+ N more" action row, with no swatch, no kind and no chevron. Inside a HierarchyTree the row is a `treeitem` with aria-level, aria-expanded, aria-selected (not on a more row, which is an action) and a roving tabindex; on its own it stays a button with aria-pressed.'
   attributes:
     type: display
     category: heimdall-graph
@@ -1071,8 +1071,8 @@ ux.librarycomponent.hierarchy-row:
         symbol: HierarchyRow
   metadata:
     created_at: 2026-11-23T16:44:48.925Z
-    updated_at: 2026-11-23T16:44:48.925Z
-    version: 1
+    updated_at: 2026-12-22T01:45:56.627Z
+    version: 3
 ux.librarycomponent.hierarchy-tree:
   id: 718d307d-09c7-4a3f-a3c8-8b117ad74eef
   path: ux.librarycomponent.hierarchy-tree
@@ -1080,7 +1080,7 @@ ux.librarycomponent.hierarchy-tree:
   type: librarycomponent
   layer_id: ux
   name: HierarchyTree
-  description: Plain container for `HierarchyRow` items.
+  description: 'The container for `HierarchyRow` items, an ARIA tree (`role="tree"`): its rows are treeitems with a level from their depth, and focus is a roving tabindex with one tab stop. The tree hands its rows the active tab stop through `HierarchyTreeContext` (`hierarchyTreeContext.ts`), and finds them in the DOM to move focus. Up and Down move between visible rows, Right opens a closed row or steps into its first child, Left closes an open row or goes to its parent, Home and End jump to the first and last row, Enter and Space select (handled by the row). The app keeps the data, the expanded state and any lazy loading.'
   attributes:
     type: display
     category: heimdall-graph
@@ -1092,8 +1092,8 @@ ux.librarycomponent.hierarchy-tree:
         symbol: HierarchyTree
   metadata:
     created_at: 2026-11-23T16:44:48.925Z
-    updated_at: 2026-11-23T16:44:48.925Z
-    version: 1
+    updated_at: 2026-12-22T01:45:56.627Z
+    version: 3
 ux.librarycomponent.hive-plot:
   id: f4fcbe17-a0c9-4db7-9ee5-bf9194f0796f
   path: ux.librarycomponent.hive-plot
@@ -2338,7 +2338,7 @@ ux.librarycomponent.toast:
   type: librarycomponent
   layer_id: ux
   name: Toast
-  description: Single dismissible notification with optional auto-dismiss. Does not position itself. Shown by `open`; `isOpen` is a deprecated alias and `open` wins when both are given (#684). `action={{ label, onClick }}` draws one text button under the message; onClick does not dismiss, the caller closes it. The auto-dismiss timer pauses while the pointer is over the toast or focus is inside it (`pauseOnInteraction`, on by default) and resumes with the time that was left.
+  description: Single dismissible notification with optional auto-dismiss. Does not position itself; ToastProvider stacks several (#671). Shown by `open`; `isOpen` is a deprecated alias and `open` wins when both are given (#684). `action={{ label, onClick }}` draws one text button under the message; onClick does not dismiss, the caller closes it. The auto-dismiss timer pauses while the pointer is over the toast or focus is inside it (`pauseOnInteraction`, on by default) and resumes with the time that was left. Its slide-in stops under `prefers-reduced-motion`.
   attributes:
     type: feedback
     category: heimdall-overlays
@@ -2350,8 +2350,29 @@ ux.librarycomponent.toast:
         symbol: Toast
   metadata:
     created_at: 2026-11-23T16:44:48.924Z
-    updated_at: 2026-12-21T18:14:50.235Z
-    version: 3
+    updated_at: 2026-12-22T01:40:12.200Z
+    version: 4
+ux.librarycomponent.toast-provider:
+  id: faf998e9-0db1-4842-92a6-9375e663d433
+  path: ux.librarycomponent.toast-provider
+  spec_node_id: ux.librarycomponent
+  type: librarycomponent
+  layer_id: ux
+  name: ToastProvider
+  description: 'Wraps the app once and stacks its toasts (#671). Renders a fixed bottom-right `role="region"` `aria-label="Notifications"` viewport, full width on a phone, newest toast at the bottom, each drawn by `Toast` (its action slot and pause on hover or focus from #637 are not repeated). The viewport''s offsets keep their gap above the device''s safe area (#740): each adds `env(safe-area-inset-*)`, which is 0 unless the page sets `viewport-fit=cover`. Default durations: 4 s; `error` until dismissed; with an `action` 8 s; an explicit `duration` wins. Each toast is its own live region: `role="status"` polite, `role="alert"` assertive for `error` only. The plain `Toast` keeps working on its own.'
+  attributes:
+    type: feedback
+    category: heimdall-overlays
+    label: ToastProvider
+  source_reference:
+    provenance: manual
+    locations:
+      - file: src/components/ToastProvider.tsx
+        symbol: ToastProvider
+  metadata:
+    created_at: 2026-12-22T01:29:13.443Z
+    updated_at: 2026-12-22T02:16:16.837Z
+    version: 2
 ux.librarycomponent.tool-block:
   id: a3828801-b1d7-418f-91f5-e4faff5c13f9
   path: ux.librarycomponent.tool-block

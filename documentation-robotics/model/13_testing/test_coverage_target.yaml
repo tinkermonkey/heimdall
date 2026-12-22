@@ -1169,6 +1169,63 @@ testing.testcoveragetarget.graph-node-card-browser:
     created_at: 2026-12-04T18:15:58.051Z
     updated_at: 2026-12-04T18:15:58.051Z
     version: 1
+testing.testcoveragetarget.hierarchy-key-action-unit-tests:
+  id: 9c129ef8-67ee-46ca-ad15-7e28a0b0bb27
+  path: testing.testcoveragetarget.hierarchy-key-action-unit-tests
+  spec_node_id: testing.testcoveragetarget
+  type: testcoveragetarget
+  layer_id: testing
+  name: Hierarchy Key Action Unit Tests
+  description: Test file src/utils/__tests__/hierarchyTreeNav.test.ts.
+  attributes:
+    targetType: ui-component
+    priority: high
+  source_reference:
+    provenance: manual
+    locations:
+      - file: src/utils/__tests__/hierarchyTreeNav.test.ts
+  metadata:
+    created_at: 2026-12-22T01:41:47.517Z
+    updated_at: 2026-12-22T01:41:47.517Z
+    version: 1
+testing.testcoveragetarget.hierarchy-tree-states-spec:
+  id: 114d0aeb-d12f-4913-afa7-18377e8d9c49
+  path: testing.testcoveragetarget.hierarchy-tree-states-spec
+  spec_node_id: testing.testcoveragetarget
+  type: testcoveragetarget
+  layer_id: testing
+  name: Hierarchy Tree States Spec
+  description: Test file tests/hierarchy-tree.spec.ts.
+  attributes:
+    targetType: ui-component
+    priority: high
+  source_reference:
+    provenance: manual
+    locations:
+      - file: tests/hierarchy-tree.spec.ts
+  metadata:
+    created_at: 2026-12-22T01:41:47.517Z
+    updated_at: 2026-12-22T01:41:47.517Z
+    version: 1
+testing.testcoveragetarget.hierarchy-tree-unit-tests:
+  id: 44b83759-0216-4e87-8084-225a84e1c373
+  path: testing.testcoveragetarget.hierarchy-tree-unit-tests
+  spec_node_id: testing.testcoveragetarget
+  type: testcoveragetarget
+  layer_id: testing
+  name: Hierarchy Tree Unit Tests
+  description: Test file src/components/__tests__/hierarchyTree.test.tsx.
+  attributes:
+    targetType: ui-component
+    priority: high
+  source_reference:
+    provenance: manual
+    locations:
+      - file: src/components/__tests__/hierarchyTree.test.tsx
+  metadata:
+    created_at: 2026-12-22T01:41:47.517Z
+    updated_at: 2026-12-22T01:41:47.517Z
+    version: 1
 testing.testcoveragetarget.hive-plot-layout:
   id: 7be5bf70-bf16-49f7-8e18-0b12e5290cb7
   path: testing.testcoveragetarget.hive-plot-layout
@@ -2308,6 +2365,25 @@ testing.testcoveragetarget.table-states-unit-tests:
   metadata:
     created_at: 2026-12-22T01:00:15.727Z
     updated_at: 2026-12-22T01:00:15.727Z
+    version: 1
+testing.testcoveragetarget.toast-provider:
+  id: 3d695346-20e1-46e4-aa9b-ef57811400de
+  path: testing.testcoveragetarget.toast-provider
+  spec_node_id: testing.testcoveragetarget
+  type: testcoveragetarget
+  layer_id: testing
+  name: Toast Provider
+  description: Vitest src/components/__tests__/ToastProvider.test.tsx (default durations on fake timers, dismiss, pause on hover and focus, the region and the live regions) and Playwright tests/toast-provider.spec.ts (a stack in both canvases and at phone width).
+  attributes:
+    targetType: ui-component
+    priority: medium
+  source_reference:
+    provenance: manual
+    locations:
+      - file: tests/toast-provider.spec.ts
+  metadata:
+    created_at: 2026-12-22T01:29:13.443Z
+    updated_at: 2026-12-22T01:29:13.443Z
     version: 1
 testing.testcoveragetarget.tooltip-placement:
   id: 1a9b9c84-4823-4b02-b737-8a39f3e7afa3

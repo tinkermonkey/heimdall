@@ -198,6 +198,13 @@ Tests live in `tests/`. Each spec captures screenshots of test pages and compare
 
 One spec file per component/feature area, named for what it covers (e.g. `primitives.spec.ts`, `graph-layout.spec.ts`, `overlay-advanced.spec.ts`). The suite has grown well past a size worth enumerating here and will keep growing — run `ls tests/*.spec.ts` for the current list rather than trusting a hard-coded one in this file.
 
+### What a screenshot proves
+
+A screenshot is a backstop, not the assertion. `maxDiffPixelRatio` stays at 1% and is not tuned to catch small changes: a ring or a border is too few pixels for any ratio to tell it from rasterization noise.
+
+- A state that matters (focus, selection, disabled, error, open) is asserted in the DOM or in computed style: `toBeFocused`, `toBeChecked`, `toBeDisabled`, `toHaveAttribute`, `toHaveCSS`. Keep the screenshot beside it.
+- A new focus check on a ring drawn with `box-shadow: var(--focus-ring)` uses `expectFocusRing(locator)` from `tests/utils/test-helpers.ts`. It asserts the element holds focus and that its computed `box-shadow` contains `var(--focus-ring)` as resolved in the page, so it fails when the ring is missing or sits on the wrong element. Do not write `expect(boxShadow).not.toBe('none')`: any shadow passes it. A ring that is not that token (the rose error ring, an SVG stroke) is asserted against its own value.
+
 ### Running the visual regression suite
 
 `npm test` runs the *entire* suite (there is no default subset) via `playwright.config.ts`, which in CI (`CI=1`/`CI=true`) sets `workers: 1` (single-threaded, so screenshots rasterize under consistent load) and `retries: 2` (each failing test reruns up to 2 more times before it counts as failed). With dozens of spec files, that combination makes a full CI run genuinely slow — tens of minutes is expected, not a sign anything is stuck or broken.

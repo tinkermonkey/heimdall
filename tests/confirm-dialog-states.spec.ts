@@ -1,5 +1,5 @@
 import { test, expect, type Page } from '@playwright/test'
-import { applyDarkCanvasMode, assertFontsLoaded, freezeAnimations, loadSelfHostedFonts } from './utils/test-helpers'
+import { applyDarkCanvasMode, assertFontsLoaded, expectFocusRing, freezeAnimations, loadSelfHostedFonts } from './utils/test-helpers'
 
 // ConfirmDialog `confirmText` and `loading`, and Modal `dismissible` (#668). Page:
 // src/test-pages/ConfirmDialogStatesTestPage.tsx (?example=confirm-dialog-states): a dialog open on load that
@@ -30,8 +30,8 @@ test.describe('integration: ConfirmDialog states', () => {
 
       test('typed empty: Confirm is off until the name is typed', async ({ page }) => {
         await expect(confirm(page)).toBeDisabled()
-        // Focus starts in the input (#718), so the snapshot shows its ring.
-        await expect(input(page)).toBeFocused()
+        // Focus starts in the input (#718), so the snapshot shows its ring: asserted, not left to the pixels.
+        await expectFocusRing(input(page))
         await expect(page).toHaveScreenshot(`confirm-dialog-typed-empty-${canvas}.png`, { maxDiffPixelRatio: 0.01 })
       })
 
