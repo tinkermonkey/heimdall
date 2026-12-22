@@ -236,6 +236,14 @@ export function ShellLayoutShowcase() {
           <PropRow name="children" type="ReactNode" description="Canvas content rendered inside the main content area" />
         </PropsTable>
       </ShowcaseSection>
+      <ShowcaseSection label="Bar height variables" description="An app sets a bar's own height through a CSS variable, on :root (or html): the shell inherits it, and so does the page root's scroll-padding. Each is a length without the safe-area inset; the bars, the sidebar column, --shell-sticky-top and the root's scroll-padding all follow, and the inset is added on top. These are not the --shell-*-h variables: those (--shell-titlebar-h, --shell-topbar-h, --shell-statusbar-h) and --shell-sticky-top are computed and set inline on the shell, so a stylesheet rule can't override them. A single-class height on the titlebar, topbar or statusbar (.statusbar { height: 26px }) does not win: use the variable.">
+        <PropsTable>
+          <PropRow name="--shell-titlebar-height" type="length" def="48px" description="The titlebar's own height." />
+          <PropRow name="--shell-topbar-height" type="length" def="48px" description="The topbar's own height." />
+          <PropRow name="--shell-mobile-header-height" type="length" def="56px" description="The mobile header's own height: the header drawn in place of the topbar on a phone with a sidebar and no topbar." />
+          <PropRow name="--shell-statusbar-height" type="length" def="27px" description="The statusbar's own height." />
+        </PropsTable>
+      </ShowcaseSection>
       <ShowcaseSection label="Document flow" description="The canvas sets no height: it is a padded block that grows with its page, and the window scrolls (the frame below stands in for the window). The topbar, sidebar and statusbar are position: sticky, so they stay in view; the browser's own scroll restoration, find in page and keyboard scrolling work. --shell-sticky-top is the height of the chrome above the page: use it as the top of your own sticky elements.">
         <div style={frame('auto')}>
           <ShellLayout style={demoShell} sidebar={false} appTitle={{ title: 'Heimdall' }} topbar={{ breadcrumbs: [{ label: 'Results' }] }} statusbar={{ right: <span>sticky</span> }}>

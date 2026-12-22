@@ -16381,6 +16381,24 @@
   layer: testing
   targetLayer: ux
   category: structural
+- source: testing.testcasesketch.shell-layout-bar-height-variables-the-bar-the-sidebar-column-shell-sticky-top-and-the-roots-scroll-b2f27255
+  target: ux.librarycomponent.shell-layout
+  predicate: tests
+  layer: testing
+  targetLayer: ux
+  category: structural
+- source: testing.testcasesketch.shell-layout-bar-height-variables-the-mobile-header-takes-its-own-variable-an-embedded-shell-98e6a601
+  target: ux.librarycomponent.shell-layout
+  predicate: tests
+  layer: testing
+  targetLayer: ux
+  category: structural
+- source: testing.testcasesketch.shell-layout-bar-height-variables-the-safe-area-insets-are-still-added-on-top-of-an-apps-heights
+  target: ux.librarycomponent.shell-layout
+  predicate: tests
+  layer: testing
+  targetLayer: ux
+  category: structural
 - source: testing.testcasesketch.shell-layout-chrome-no-sidebar-leaves-no-left-column-or-app-title-rail
   target: ux.librarycomponent.shell-layout
   predicate: tests
@@ -16394,6 +16412,12 @@
   targetLayer: ux
   category: structural
 - source: testing.testcasesketch.shell-layout-chrome-variables-adds-the-safe-area-insets-to-the-bars-at-the-screens-edges-and-to-c70959f8
+  target: ux.librarycomponent.shell-layout
+  predicate: tests
+  layer: testing
+  targetLayer: ux
+  category: structural
+- source: testing.testcasesketch.shell-layout-chrome-variables-builds-the-heights-from-the-bar-height-variables-adds-the-insets-on-3f956672
   target: ux.librarycomponent.shell-layout
   predicate: tests
   layer: testing
@@ -32611,7 +32635,27 @@
   layer: testing
   category: structural
 - source: testing.testcoveragetarget.shell-scroll-model
+  target: testing.testcasesketch.shell-layout-bar-height-variables-the-bar-the-sidebar-column-shell-sticky-top-and-the-roots-scroll-b2f27255
+  predicate: composes
+  layer: testing
+  category: structural
+- source: testing.testcoveragetarget.shell-scroll-model
+  target: testing.testcasesketch.shell-layout-bar-height-variables-the-mobile-header-takes-its-own-variable-an-embedded-shell-98e6a601
+  predicate: composes
+  layer: testing
+  category: structural
+- source: testing.testcoveragetarget.shell-scroll-model
+  target: testing.testcasesketch.shell-layout-bar-height-variables-the-safe-area-insets-are-still-added-on-top-of-an-apps-heights
+  predicate: composes
+  layer: testing
+  category: structural
+- source: testing.testcoveragetarget.shell-scroll-model
   target: testing.testcasesketch.shell-layout-chrome-variables-adds-the-safe-area-insets-to-the-bars-at-the-screens-edges-and-to-c70959f8
+  predicate: composes
+  layer: testing
+  category: structural
+- source: testing.testcoveragetarget.shell-scroll-model
+  target: testing.testcasesketch.shell-layout-chrome-variables-builds-the-heights-from-the-bar-height-variables-adds-the-insets-on-3f956672
   predicate: composes
   layer: testing
   category: structural

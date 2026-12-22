@@ -1,0 +1,14 @@
+id: changeset-1797940847113-4vdsbwt3q
+name: extract-e209bf3..45d296c
+description: "As-built record of #752: ShellLayout bar-height variables, built from shell-bar-height-variables-752"
+created: 2026-12-22T12:00:47.135Z
+modified: 2026-12-22T12:02:55.604Z
+status: recorded
+baseSnapshot: v2:sha256:9871f45541b172ab2e584db8f552828ffb1e7387a66ce0e7f8cabe1b60d45083
+origin:
+  kind: extract
+purpose: verification
+verifies: changeset-1797940468235-ebgl9psup
+scope:
+  since: origin/main
+  codeCommit: 45d296cf66e2d3c7462d9f1548078d961a4a6be4

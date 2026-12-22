@@ -14,6 +14,10 @@ const TOP = 'env(safe-area-inset-top, 0px)'
 const BOTTOM = 'env(safe-area-inset-bottom, 0px)'
 const LEFT = 'env(safe-area-inset-left, 0px)'
 const RIGHT = 'env(safe-area-inset-right, 0px)'
+// Each bar's own height, as ShellLayout writes it: the app's variable, else the bar's drawn height (#752).
+const TITLEBAR = 'var(--shell-titlebar-height, 48px)'
+const TOPBAR = 'var(--shell-topbar-height, 48px)'
+const STATUSBAR = 'var(--shell-statusbar-height, 27px)'
 const render = (props: ShellLayoutProps) => renderToString(h(ShellLayout, props, h('p', null, 'page')))
 
 describe('ShellLayout slots', () => {
@@ -74,16 +78,16 @@ describe('ShellLayout chrome variables', () => {
 
   it('sets the heights of the parts present, and 0px for the parts absent, on the shell itself', () => {
     const style = shellStyle(render(full))
-    expect(style).toContain(`--shell-titlebar-h:calc(48px + ${TOP});`)
-    expect(style).toContain('--shell-topbar-h:48px;')
-    expect(style).toContain(`--shell-statusbar-h:calc(27px + ${BOTTOM});`)
-    expect(style).toContain(`--shell-sticky-top:calc(48px + 48px + ${TOP})`)
+    expect(style).toContain(`--shell-titlebar-h:calc(${TITLEBAR} + ${TOP});`)
+    expect(style).toContain(`--shell-topbar-h:${TOPBAR};`)
+    expect(style).toContain(`--shell-statusbar-h:calc(${STATUSBAR} + ${BOTTOM});`)
+    expect(style).toContain(`--shell-sticky-top:calc(${TITLEBAR} + ${TOPBAR} + ${TOP})`)
 
     const bare = shellStyle(render({ topbar: full.topbar }))
     expect(bare).toContain('--shell-titlebar-h:0px')
-    expect(bare).toContain(`--shell-topbar-h:calc(48px + ${TOP});`)
+    expect(bare).toContain(`--shell-topbar-h:calc(${TOPBAR} + ${TOP});`)
     expect(bare).toContain('--shell-statusbar-h:0px')
-    expect(bare).toContain(`--shell-sticky-top:calc(0px + 48px + ${TOP})`)
+    expect(bare).toContain(`--shell-sticky-top:calc(0px + ${TOPBAR} + ${TOP})`)
 
     const none = shellStyle(render({}))
     expect(none).toContain('--shell-topbar-h:0px')
@@ -109,15 +113,59 @@ describe('ShellLayout chrome variables', () => {
     expect(none).toContain('--shell-statusbar-inset:0px')
     // The root's scroll-padding is the same sum as the bars, so anchors clear them.
     const css = /<style data-shell-root="">([^<]*)<\/style>/.exec(render(full))?.[1]
-    expect(css).toContain(`scroll-padding-top:calc(48px + 48px + ${TOP})`)
-    expect(css).toContain(`scroll-padding-bottom:calc(27px + ${BOTTOM})`)
+    expect(css).toContain(`scroll-padding-top:calc(${TITLEBAR} + ${TOPBAR} + ${TOP})`)
+    expect(css).toContain(`scroll-padding-bottom:calc(${STATUSBAR} + ${BOTTOM})`)
+  })
+
+  // The bars' own heights are the app's variables (#752): ShellLayout builds the `-h` variables, the sticky
+  // offset and the root's scroll-padding from them, with the bar's drawn height as the default, and adds the
+  // inset on top. A bar that is absent is `0px`, not a variable.
+  it('builds the heights from the bar-height variables, adds the insets on top, and keeps an absent bar at 0px', () => {
+    const style = shellStyle(render(full))
+    expect(style).toContain(`--shell-titlebar-h:calc(${TITLEBAR} + ${TOP});`)
+    expect(style).toContain(`--shell-topbar-h:${TOPBAR};`)
+    expect(style).toContain(`--shell-statusbar-h:calc(${STATUSBAR} + ${BOTTOM});`)
+    expect(style).toContain(`--shell-sticky-top:calc(${TITLEBAR} + ${TOPBAR} + ${TOP})`)
+    // The variables are not set by the shell: an app's, set on the root or above the shell, are the ones read.
+    expect(style).not.toMatch(/--shell-(titlebar|topbar|mobile-header|statusbar)-height:/)
+
+    // Without a titlebar the topbar is the bar at the top edge, and takes the inset on top of its own height.
+    const bare = shellStyle(render({ topbar: full.topbar }))
+    expect(bare).toContain(`--shell-titlebar-h:0px;`)
+    expect(bare).toContain(`--shell-topbar-h:calc(${TOPBAR} + ${TOP});`)
+    expect(bare).toContain('--shell-statusbar-h:0px;')
+    expect(bare).toContain(`--shell-sticky-top:calc(0px + ${TOPBAR} + ${TOP})`)
+
+    // The mobile header (its own variable) is drawn only once the client knows the viewport: the server's
+    // HTML has none, and tests/shell-scroll.spec.ts sets the variable on a phone.
+    expect(shellStyle(render({ sidebar: { sections } }))).toContain('--shell-topbar-h:0px;')
+
+    // Nothing drawn, nothing to follow.
+    const none = shellStyle(render({}))
+    expect(none).toContain('--shell-titlebar-h:0px;')
+    expect(none).toContain('--shell-topbar-h:0px;')
+    expect(none).toContain('--shell-statusbar-h:0px;')
+    expect(none).toContain('--shell-sticky-top:calc(0px + 0px)')
+
+    // The root's scroll-padding reads the same variables, so a variable set on :root moves it with the bars.
+    const css = /<style data-shell-root="">([^<]*)<\/style>/.exec(render(full))?.[1]
+    expect(css).toContain(`scroll-padding-top:calc(${TITLEBAR} + ${TOPBAR} + ${TOP})`)
+    expect(css).toContain(`scroll-padding-bottom:calc(${STATUSBAR} + ${BOTTOM})`)
+    const topbarOnly = /<style data-shell-root="">([^<]*)<\/style>/.exec(render({ topbar: full.topbar }))?.[1]
+    expect(topbarOnly).toContain(`scroll-padding-top:calc(0px + ${TOPBAR} + ${TOP});scroll-padding-bottom:${BOTTOM}`)
+
+    // A shell that is not the page adds no inset, and follows the variables just the same.
+    const embedded = shellStyle(render({ ...full, style: { '--shell-height': '300px' } as React.CSSProperties }))
+    expect(embedded).toContain(`--shell-titlebar-h:${TITLEBAR};`)
+    expect(embedded).toContain(`--shell-statusbar-h:${STATUSBAR};`)
+    expect(embedded).toContain(`--shell-sticky-top:calc(${TITLEBAR} + ${TOPBAR})`)
   })
 
   it('leaves the insets out of a shell that is not the page: one embedded in a box or nested in another', () => {
     const embedded = shellStyle(render({ ...full, style: { '--shell-height': '300px' } as React.CSSProperties }))
-    expect(embedded).toContain('--shell-titlebar-h:48px;')
-    expect(embedded).toContain('--shell-statusbar-h:27px;')
-    expect(embedded).toContain('--shell-sticky-top:calc(48px + 48px)')
+    expect(embedded).toContain(`--shell-titlebar-h:${TITLEBAR};`)
+    expect(embedded).toContain(`--shell-statusbar-h:${STATUSBAR};`)
+    expect(embedded).toContain(`--shell-sticky-top:calc(${TITLEBAR} + ${TOPBAR})`)
     expect(embedded).toContain('--shell-titlebar-inset:0px')
     expect(embedded).toContain('--shell-statusbar-inset:0px')
   })
@@ -160,7 +208,7 @@ describe('ShellLayout chrome variables', () => {
     expect(style).toContain('color:red')
     // Later in the style attribute, so it is the one the browser takes.
     expect(style.lastIndexOf('--shell-sticky-top:10px')).toBeGreaterThan(style.indexOf('--shell-sticky-top:calc'))
-    expect(style).toContain('--shell-titlebar-h:48px')
+    expect(style).toContain(`--shell-titlebar-h:${TITLEBAR}`)
   })
 
   it('gives each shell its own, a nested one included', () => {
@@ -170,7 +218,7 @@ describe('ShellLayout chrome variables', () => {
     const styles = [...inner.matchAll(/<div class="shell-layout[^"]*"[^>]*style="([^"]*)"/g)].map((m) => m[1])
     expect(styles).toHaveLength(2)
     expect(styles[0]).toContain('--shell-titlebar-h:0px')
-    expect(styles[1]).toContain('--shell-titlebar-h:48px')
+    expect(styles[1]).toContain(`--shell-titlebar-h:${TITLEBAR}`)
   })
 
   it('has no stylesheet rule that sets them on the page\'s root with :has()', () => {
@@ -197,7 +245,7 @@ describe('ShellLayout root styling in server HTML', () => {
 
   it('renders the root rules in the HTML a page-level shell serves', () => {
     const css = rootStyle(render(full))
-    expect(css).toContain(`:root{scroll-padding-top:calc(48px + 48px + ${TOP});scroll-padding-bottom:calc(27px + ${BOTTOM});`)
+    expect(css).toContain(`:root{scroll-padding-top:calc(${TITLEBAR} + ${TOPBAR} + ${TOP});scroll-padding-bottom:calc(${STATUSBAR} + ${BOTTOM});`)
     expect(css).toContain('background:rgb(var(--shell-bg))')
     expect(css).toContain('scrollbar-color:rgb(var(--shell-border-2)) transparent')
     // The dark canvas's background, and `body` taking the platform's scrollbar back, as written (not HTML-escaped).
@@ -206,7 +254,7 @@ describe('ShellLayout root styling in server HTML', () => {
   })
 
   it('sets the padding from the chrome the shell draws', () => {
-    expect(rootStyle(render({ topbar: full.topbar }))).toContain(`scroll-padding-top:calc(0px + 48px + ${TOP});scroll-padding-bottom:${BOTTOM}`)
+    expect(rootStyle(render({ topbar: full.topbar }))).toContain(`scroll-padding-top:calc(0px + ${TOPBAR} + ${TOP});scroll-padding-bottom:${BOTTOM}`)
     expect(rootStyle(render({}))).toContain('scroll-padding-top:calc(0px + 0px);scroll-padding-bottom:' + BOTTOM)
   })
 
