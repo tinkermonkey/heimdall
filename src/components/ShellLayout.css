@@ -9,7 +9,7 @@
 /* ShellLayout.tsx sets these on its own element, so each shell (a nested or embedded one too) has
    its own and nothing reaches the page around it: `--shell-titlebar-h`, `--shell-topbar-h` (the topbar,
    or the mobile header), `--shell-statusbar-h` (each 0px when that part is absent) and
-   `--shell-sticky-top` (titlebar plus topbar), the offset for an app's own `position: sticky` elements
+   `--shell-sticky-top` (titlebar plus topbar, or the top inset when no bar is at the top edge), the offset for an app's own `position: sticky` elements
    inside the canvas.
 
    An app sets a bar's own height through four variables: `--shell-titlebar-height` (default 48px),
