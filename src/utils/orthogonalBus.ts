@@ -156,7 +156,7 @@ export interface BusLeadBox { x: number; y: number; hw: number; hh: number }
  * clearance: the lattice routes every line at least that far from such a node, and a lead moved
  * toward one must not undo it, #589), run within 4 px along an edge outside the group, cross an edge
  * more often than its routed line did, or end off its boxes' sides is left as its trunk (after one
- * try packed BUS_LEAD_MIN_GAP apart). Tree buses (no hub) are left as routed.
+ * try packed BUS_LEAD_MIN_GAP apart). Groups with no hub are left as routed.
  */
 export function busLeads(
   routes: readonly Point[][],

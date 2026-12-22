@@ -525,7 +525,7 @@ function runOrthogonalLayout(
       y: gridAxis(routing.minRow, halfY.slice(0, q).map(h => h + clearance), chanY, snapY, weights(q, anchors.map(i => r[i] - routing.minRow), heavy >= 0 ? r[heavy] - routing.minRow : -1), heavy >= 0 ? r[heavy] - routing.minRow : -1, minY),
     }
   }
-  // The channel routing of cells (c, r) with tree buses g (#587): every end from the port plan, as on the
+  // The channel routing of cells (c, r) with bus groups g (#587): every end from the port plan, as on the
   // lattice. The plan decides each end's side and port and declares the buses before routing (a side buses only
   // when its node cannot hold its ends); the router leaves and enters every cell by those sides, on those lines,
   // and draws what its capacity cannot hold over capacity (overflow), around every node. When edges overflow,
