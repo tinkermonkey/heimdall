@@ -35,6 +35,7 @@ test.describe('integration: Escape through the overlay stack', () => {
     await page.keyboard.press('Escape')
     await expect(page.getByTestId('modal-popover-content')).toHaveCount(0)
     await expect(page.getByRole('dialog', { name: 'Edit item' })).toBeVisible()
+    await expect(page.getByTestId('modal-popover-trigger')).toBeFocused()
   })
 
   test('a Popover in a Lightbox: the first Escape closes the popover, the second the viewer', async ({ page }) => {
