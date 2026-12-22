@@ -1091,6 +1091,44 @@ testing.testcoveragetarget.graph-canvas-node-measurement:
     created_at: 2026-11-23T16:46:06.885Z
     updated_at: 2026-11-23T16:46:06.885Z
     version: 1
+testing.testcoveragetarget.graph-canvas-popover-field-keys-browser:
+  id: 9dfc66bb-77c7-414c-890a-1fe45597b408
+  path: testing.testcoveragetarget.graph-canvas-popover-field-keys-browser
+  spec_node_id: testing.testcoveragetarget
+  type: testcoveragetarget
+  layer_id: testing
+  name: GraphCanvas Popover Field Keys (browser)
+  description: "Playwright spec tests/graph-popover-keys.spec.ts: - and + typed into a popover field in a real browser reach the field and leave the viewport where it was (#768)."
+  attributes:
+    targetType: ui-component
+    priority: medium
+  source_reference:
+    provenance: manual
+    locations:
+      - file: tests/graph-popover-keys.spec.ts
+  metadata:
+    created_at: 2026-12-22T15:27:04.877Z
+    updated_at: 2026-12-22T15:27:04.877Z
+    version: 1
+testing.testcoveragetarget.graph-canvas-popover-keys:
+  id: 53a16d88-8e2e-4c14-b5c5-7b3b62b7e981
+  path: testing.testcoveragetarget.graph-canvas-popover-keys
+  spec_node_id: testing.testcoveragetarget
+  type: testcoveragetarget
+  layer_id: testing
+  name: GraphCanvas Popover Keys
+  description: "Vitest src/components/__tests__/graphCanvasPopoverKeys.test.tsx: a key typed in a popover field, or in any editable element, is not passed to the pan/zoom handler (#768); keys on the canvas itself still pan and zoom."
+  attributes:
+    targetType: ui-component
+    priority: medium
+  source_reference:
+    provenance: manual
+    locations:
+      - file: src/components/__tests__/graphCanvasPopoverKeys.test.tsx
+  metadata:
+    created_at: 2026-12-22T15:27:04.876Z
+    updated_at: 2026-12-22T15:27:04.876Z
+    version: 1
 testing.testcoveragetarget.graph-canvas-popovers:
   id: 57ad2fc8-4495-44f8-8206-d7d5242af225
   path: testing.testcoveragetarget.graph-canvas-popovers

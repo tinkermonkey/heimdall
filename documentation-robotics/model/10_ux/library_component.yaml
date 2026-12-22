@@ -857,7 +857,7 @@ ux.librarycomponent.graph-canvas-ux:
   type: librarycomponent
   layer_id: ux
   name: GraphCanvas (UX)
-  description: 'Interactive graph canvas: pan/zoom viewport with history, selectable, hoverable and draggable nodes and edges, jointly placed edge labels, tooltips and popovers, toolbar, and progressive-disclosure collapse controls, over nine layouts, or over a caller''s OrthogonalLayout instance (layoutEngine, which implies layout="orthogonal"). One reveal rule for hidden edges: revealEdges names the edges to draw for the focus and labelOnlyInFocus the edges whose label shows only in focus. Under layout="compound" a group''s label strip is a keyboard target (role=button, aria-pressed, focus ring, Enter/Space select) with optional roving-focus hooks: groupTabStopId, onGroupFocus, onGroupKeyDown, groupsRef and focusGroup. Escape inside the canvas (handleCanvasKeyDown) closes the open popover or clears the lane selection and stops propagation, so the overlay Escape stack never sees it; an Escape pressed during an IME composition (isComposing) is left to the composition and closes nothing (#765); with nothing to close it passes on, and the maximized view, which is on the stack, leaves when nothing sits above it.'
+  description: 'Interactive graph canvas: pan/zoom viewport with history, selectable, hoverable and draggable nodes and edges, jointly placed edge labels, tooltips and popovers, toolbar, and progressive-disclosure collapse controls, over nine layouts, or over a caller''s OrthogonalLayout instance (layoutEngine, which implies layout="orthogonal"). One reveal rule for hidden edges: revealEdges names the edges to draw for the focus and labelOnlyInFocus the edges whose label shows only in focus. Under layout="compound" a group''s label strip is a keyboard target (role=button, aria-pressed, focus ring, Enter/Space select) with optional roving-focus hooks: groupTabStopId, onGroupFocus, onGroupKeyDown, groupsRef and focusGroup. Escape inside the canvas (handleCanvasKeyDown) closes the open popover or clears the lane selection and stops propagation, so the overlay Escape stack never sees it; an Escape pressed during an IME composition (isComposing) is left to the composition and closes nothing (#765); with nothing to close it passes on, and the maximized view, which is on the stack, leaves when nothing sits above it. A key whose target is an editable element (input, textarea, select, contenteditable), or that bubbles through the popover layer (.graph-popover-layer; content the popover portals out, a Select''s panel or a Modal, included), is not passed to the pan/zoom key handler: in a nodePopover or edgePopover field the arrows, +, -, = and _ go to the field, a composing ArrowDown included (#768, Austin''s decision of 2026-12-22); keys on the canvas itself still pan and zoom and keyboard node navigation is unchanged.'
   attributes:
     type: display
   source_reference:
@@ -867,8 +867,8 @@ ux.librarycomponent.graph-canvas-ux:
         symbol: GraphCanvas
   metadata:
     created_at: 2026-09-18T14:39:45.025Z
-    updated_at: 2026-12-22T15:08:47.829Z
-    version: 3
+    updated_at: 2026-12-22T15:37:04.208Z
+    version: 4
 ux.librarycomponent.graph-collapse-control-ux:
   id: 7bb0aa42-8b6c-441d-bf64-a25f868a86c3
   path: ux.librarycomponent.graph-collapse-control-ux

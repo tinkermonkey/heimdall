@@ -131,6 +131,17 @@ const isEngineLayout = (layout: GraphCanvasProps["layout"]): boolean =>
   layout === "radial-tree" ||
   layout === "compound";
 
+/** An element a key is typed into (#768). */
+const EDITABLE_SELECTOR = 'input, textarea, select, [contenteditable]:not([contenteditable="false"])';
+
+/**
+ * A key pressed on an editable element belongs to that element: the arrows, `+`, `-`, `=` and `_` move its
+ * caret, type its text and drive its IME, so the canvas does not pan or zoom for them. (A key pressed inside
+ * a popover is told apart by the popover layer's own handler, which also sees what a popover portals out.)
+ */
+const isEditableTarget = (target: EventTarget | null): boolean =>
+  typeof (target as Element | null)?.closest === "function" && (target as Element).closest(EDITABLE_SELECTOR) !== null;
+
 /** Sanitize an ID for use as an HTML id attribute. Replaces invalid characters with underscores. */
 const sanitizeId = (id: string): string =>
   id.replace(/[^\w:.-]/g, "_");
@@ -4431,6 +4442,10 @@ export const GraphCanvas = React.forwardRef<HTMLDivElement, GraphCanvasProps>(
       }
     }, [popoverTarget, activePopoverNodeId, activePopoverEdgeId]);
 
+    // The key event that last bubbled through the popover layer. React bubbles through the component tree, so
+    // this sees a key pressed in content the popover portals to the body too, which a DOM check on the target would miss.
+    const popoverKeyRef = useRef<Event | null>(null);
+
     const closePopover = useCallback(() => {
       // Restore focus to the element that triggered the popover
       const triggeringElement = popoverTriggeringElementRef.current;
@@ -4446,7 +4461,9 @@ export const GraphCanvas = React.forwardRef<HTMLDivElement, GraphCanvasProps>(
     // here, so the event never reaches the overlay stack's document listener, where the Popover's own
     // stack entry would also close it. That entry covers Escape pressed outside the canvas.
     // An Escape pressed during an IME composition cancels the composition and closes nothing, so a field
-    // inside a popover keeps it open; it still reaches the pan/zoom key handler, as before.
+    // inside a popover keeps it open. Any other key whose target is an editable element or sits inside the
+    // popover layer, which includes content a popover portals out of it (a Select's panel, a Modal), is left
+    // to that element (#768); the rest reach the pan/zoom key handler.
     const handleCanvasKeyDown = useCallback(
       (e: React.KeyboardEvent<HTMLDivElement>) => {
         const composing = e.nativeEvent.isComposing;
@@ -4462,6 +4479,7 @@ export const GraphCanvas = React.forwardRef<HTMLDivElement, GraphCanvasProps>(
           lanesSelect(null);
           return;
         }
+        if (popoverKeyRef.current === e.nativeEvent || isEditableTarget(e.target)) return;
         bind.onKeyDown(e);
       },
       [popoverTarget, closePopover, bind, lanesSelect, lanesSelectedId],
@@ -5065,7 +5083,7 @@ export const GraphCanvas = React.forwardRef<HTMLDivElement, GraphCanvasProps>(
           )}
 
           {popoverTarget && (
-            <div className="graph-popover-layer">
+            <div className="graph-popover-layer" onKeyDown={(e) => { popoverKeyRef.current = e.nativeEvent; }}>
               <div
                 className="graph-popover-anchor"
                 style={{

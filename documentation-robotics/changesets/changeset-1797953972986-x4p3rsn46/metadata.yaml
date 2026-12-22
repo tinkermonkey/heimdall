@@ -1,0 +1,15 @@
+id: changeset-1797953972986-x4p3rsn46
+name: graph-popover-keys-768-review-fixes
+description: |-
+  Fixes to the landed plan `graph-popover-keys-768` found in the independent DR check of PR #771 (#768).
+
+  **In scope:** `ux.actionpattern.panzoom-viewport-gesture` (its description said MapCanvas does not use the key handler; MapCanvas spreads `bind` onto its root, so it does, but its pin popover holds no field); the two #768 coverage targets gain a `covers` link to `product.feature.node-and-edge-tooltips-and-popovers`; the ArrowLeft/-/+ test sketch no longer `satisfies` the IME requirement (it has no IME content).
+
+  **Done when:** the pattern description matches `MapCanvas.tsx` and `usePanZoom.ts`, and the links match what each test covers.
+created: 2026-12-22T15:39:33.005Z
+modified: 2026-12-22T15:39:46.697Z
+status: committed
+baseSnapshot: v2:sha256:d14c66391b5c2fa8e24824cad877a572edcdf4f0c3a913380e5187cab207bb6f
+origin:
+  kind: plan
+purpose: plan

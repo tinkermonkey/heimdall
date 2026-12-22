@@ -90,6 +90,7 @@ import LineChartDataToggleTestPage from './test-pages/LineChartDataToggleTestPag
 import GraphCallbacksTestPage from './test-pages/GraphCallbacksTestPage'
 import GraphViewportHistoryTestPage from './test-pages/GraphViewportHistoryTestPage'
 import GraphA11yNamesTestPage from './test-pages/GraphA11yNamesTestPage'
+import GraphPopoverKeysTestPage from './test-pages/GraphPopoverKeysTestPage'
 import GraphNodeMeasureTestPage from './test-pages/GraphNodeMeasureTestPage'
 import GraphTooltipPlacementTestPage from './test-pages/GraphTooltipPlacementTestPage'
 import GraphLayoutBusyTestPage from './test-pages/GraphLayoutBusyTestPage'
@@ -409,6 +410,9 @@ export default function App() {
   }
   if (exampleParam === 'graph-a11y-names') {
     return <GraphA11yNamesTestPage />
+  }
+  if (exampleParam === 'graph-popover-keys') {
+    return <GraphPopoverKeysTestPage />
   }
 
   if (exampleParam === 'graph-layout-busy') {

@@ -1,0 +1,79 @@
+{
+  "version": 1,
+  "changesetId": "changeset-1797953526395-psrov3voj",
+  "changesetName": "extract-768-as-built",
+  "gitHead": "bfe214dc04f1e3d8fd4a282bf4fcc46b611251a8",
+  "since": "origin/main",
+  "base": "a97c8a77654a973537f397180f04338d5eb324f3",
+  "layers": null,
+  "writtenAt": "2026-12-22T15:36:48.962Z",
+  "staged": [
+    {
+      "id": "testing.testcasesketch.graph-canvas-popover-field-keys-768-a-composing-arrow-down-in-a-popover-field-is-not-prevented-and-dd2fa678",
+      "file": "src/components/__tests__/graphCanvasPopoverKeys.test.tsx",
+      "symbol": "GraphCanvas popover field keys (#768) > a composing ArrowDown in a popover field is not prevented and does not pan",
+      "name": "GraphCanvas popover field keys (#768) > a composing ArrowDown in a popover field is not prevented and does not pan",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.graph-canvas-popover-field-keys-768-a-field-inside-a-custom-node-keeps-its-arrow-keys-and",
+      "file": "src/components/__tests__/graphCanvasPopoverKeys.test.tsx",
+      "symbol": "GraphCanvas popover field keys (#768) > a field inside a custom node keeps its arrow keys, + and -",
+      "name": "GraphCanvas popover field keys (#768) > a field inside a custom node keeps its arrow keys, + and -",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.graph-canvas-popover-field-keys-768-a-key-on-a-button-in-the-popover-layer-does-not-pan-or-zoom",
+      "file": "src/components/__tests__/graphCanvasPopoverKeys.test.tsx",
+      "symbol": "GraphCanvas popover field keys (#768) > a key on a button in the popover layer does not pan or zoom",
+      "name": "GraphCanvas popover field keys (#768) > a key on a button in the popover layer does not pan or zoom",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.graph-canvas-popover-field-keys-768-arrow-left-and-typed-in-a-popover-field-are-not-prevented-and-06bba20a",
+      "file": "src/components/__tests__/graphCanvasPopoverKeys.test.tsx",
+      "symbol": "GraphCanvas popover field keys (#768) > ArrowLeft, - and + typed in a popover field are not prevented and do not pan or zoom",
+      "name": "GraphCanvas popover field keys (#768) > ArrowLeft, - and + typed in a popover field are not prevented and do not pan or zoom",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.graph-canvas-popover-field-keys-768-keys-on-the-canvas-itself-still-pan-and-zoom",
+      "file": "src/components/__tests__/graphCanvasPopoverKeys.test.tsx",
+      "symbol": "GraphCanvas popover field keys (#768) > keys on the canvas itself still pan and zoom",
+      "name": "GraphCanvas popover field keys (#768) > keys on the canvas itself still pan and zoom",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.integration-graph-canvas-popover-field-keys-768-typing-and-in-a-popover-field-leaves-the-viewport-08f1f821",
+      "file": "tests/graph-popover-keys.spec.ts",
+      "symbol": "integration: GraphCanvas popover field keys (#768) > typing - and + in a popover field leaves the viewport where it was",
+      "name": "integration: GraphCanvas popover field keys (#768) > typing - and + in a popover field leaves the viewport where it was",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.graph-canvas-popover-field-keys-768-a-key-in-content-a-popover-portals-to-the-body-does-not-pan-or-b64173fc",
+      "file": "src/components/__tests__/graphCanvasPopoverKeys.test.tsx",
+      "symbol": "GraphCanvas popover field keys (#768) > a key in content a popover portals to the body does not pan or zoom either",
+      "name": "GraphCanvas popover field keys (#768) > a key in content a popover portals to the body does not pan or zoom either",
+      "origin": {
+        "by": "agent"
+      }
+    }
+  ],
+  "updated": [],
+  "candidateDeletes": [],
+  "suggestedLinks": [],
+  "suggestedDeletes": []
+}
