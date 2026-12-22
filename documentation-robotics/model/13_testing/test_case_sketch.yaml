@@ -736,6 +736,24 @@ testing.testcasesketch.adjacency-matrix-visual-light-canvas-with-every-predicate
     created_at: 2026-11-24T19:01:20.545Z
     updated_at: 2026-11-24T19:01:20.545Z
     version: 1
+testing.testcasesketch.an-ancestor-that-stops-escape-keeps-a-popover-open-the-stack-listens-on-document-so-stop-e23c015c:
+  id: 0db0401d-483b-423f-a2fb-6a0f9dcef726
+  path: testing.testcasesketch.an-ancestor-that-stops-escape-keeps-a-popover-open-the-stack-listens-on-document-so-stop-e23c015c
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: "an ancestor that stops Escape > keeps a Popover open: the stack listens on document, so stopPropagation() on an ancestor runs first and wins"
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: src/components/__tests__/overlayEscapeStack.test.tsx
+        symbol: "an ancestor that stops Escape > keeps a Popover open: the stack listens on document, so stopPropagation() on an ancestor runs first and wins"
+  metadata:
+    created_at: 2026-12-22T13:27:34.372Z
+    updated_at: 2026-12-22T13:27:34.372Z
+    version: 1
 testing.testcasesketch.anchor-snap-reading-a-drags-output-597-leaves-out-of-its-lines-a-node-alone-in-both-its-row-and-its-12dd6295:
   id: 1bc24602-7b6c-440c-aaeb-b28b6bbae768
   path: testing.testcasesketch.anchor-snap-reading-a-drags-output-597-leaves-out-of-its-lines-a-node-alone-in-both-its-row-and-its-12dd6295
@@ -12604,6 +12622,96 @@ testing.testcasesketch.icon-spin-leaves-the-class-off-without-it:
   metadata:
     created_at: 2026-12-21T17:59:39.737Z
     updated_at: 2026-12-21T17:59:39.737Z
+    version: 1
+testing.testcasesketch.ime-composition-757-an-enter-during-a-composition-does-not-run-the-highlighted-command-or-close-the-6fc1aa70:
+  id: e3142a2f-df0d-40d8-b3fd-15a89216b843
+  path: testing.testcasesketch.ime-composition-757-an-enter-during-a-composition-does-not-run-the-highlighted-command-or-close-the-6fc1aa70
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: IME composition (#757) > an Enter during a composition does not run the highlighted command or close the palette
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: src/components/__tests__/overlayEscapeStack.test.tsx
+        symbol: IME composition (#757) > an Enter during a composition does not run the highlighted command or close the palette
+  metadata:
+    created_at: 2026-12-22T13:27:34.372Z
+    updated_at: 2026-12-22T13:27:34.372Z
+    version: 1
+testing.testcasesketch.ime-composition-757-an-enter-during-a-composition-is-not-claimed-its-default-action-is-left-to-the-bbda2561:
+  id: bf84b501-0dab-4525-854d-2f22ef294f78
+  path: testing.testcasesketch.ime-composition-757-an-enter-during-a-composition-is-not-claimed-its-default-action-is-left-to-the-bbda2561
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: "IME composition (#757) > an Enter during a composition is not claimed: its default action is left to the IME"
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: src/components/__tests__/overlayEscapeStack.test.tsx
+        symbol: "IME composition (#757) > an Enter during a composition is not claimed: its default action is left to the IME"
+  metadata:
+    created_at: 2026-12-22T13:27:34.372Z
+    updated_at: 2026-12-22T13:27:34.372Z
+    version: 1
+testing.testcasesketch.ime-composition-757-an-escape-during-a-composition-does-not-close-a-modal-the-next-plain-escape-does:
+  id: 872b06af-88aa-49af-a0c5-f4e823da19c3
+  path: testing.testcasesketch.ime-composition-757-an-escape-during-a-composition-does-not-close-a-modal-the-next-plain-escape-does
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: IME composition (#757) > an Escape during a composition does not close a Modal; the next plain Escape does
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: src/components/__tests__/overlayEscapeStack.test.tsx
+        symbol: IME composition (#757) > an Escape during a composition does not close a Modal; the next plain Escape does
+  metadata:
+    created_at: 2026-12-22T13:27:34.372Z
+    updated_at: 2026-12-22T13:27:34.372Z
+    version: 1
+testing.testcasesketch.ime-composition-757-an-escape-during-a-composition-does-not-close-the-command-palette:
+  id: d564a772-0e30-40e2-a638-305be45dbb96
+  path: testing.testcasesketch.ime-composition-757-an-escape-during-a-composition-does-not-close-the-command-palette
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: IME composition (#757) > an Escape during a composition does not close the CommandPalette
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: src/components/__tests__/overlayEscapeStack.test.tsx
+        symbol: IME composition (#757) > an Escape during a composition does not close the CommandPalette
+  metadata:
+    created_at: 2026-12-22T13:27:34.372Z
+    updated_at: 2026-12-22T13:27:34.372Z
+    version: 1
+testing.testcasesketch.ime-composition-757-an-escape-during-a-composition-in-a-popover-field-closes-neither-the-popover-33000edc:
+  id: ba605ab2-73fd-43ae-a45f-12ebbf70c487
+  path: testing.testcasesketch.ime-composition-757-an-escape-during-a-composition-in-a-popover-field-closes-neither-the-popover-33000edc
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: IME composition (#757) > an Escape during a composition in a Popover field closes neither the Popover nor the Modal
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: src/components/__tests__/overlayEscapeStack.test.tsx
+        symbol: IME composition (#757) > an Escape during a composition in a Popover field closes neither the Popover nor the Modal
+  metadata:
+    created_at: 2026-12-22T13:27:34.373Z
+    updated_at: 2026-12-22T13:27:34.373Z
     version: 1
 testing.testcasesketch.integration-advanced-overlay-components-command-palette-component-should-auto-focus-input-on-open:
   id: 419e1d0c-ca4d-43be-a9ca-12523c5cc393
@@ -29504,6 +29612,24 @@ testing.testcasesketch.integration-tooltip-portal-stays-inside-the-viewport-at-t
     created_at: 2026-12-22T01:13:32.813Z
     updated_at: 2026-12-22T01:13:32.813Z
     version: 1
+testing.testcasesketch.integration-tooltip-portal-the-card-can-be-pressed-and-its-text-selected-while-the-trigger-holds-e17afcfe:
+  id: cb08f8ff-ead9-4d14-a732-9c9277c98b13
+  path: testing.testcasesketch.integration-tooltip-portal-the-card-can-be-pressed-and-its-text-selected-while-the-trigger-holds-e17afcfe
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: "integration: Tooltip portal > the card can be pressed and its text selected while the trigger holds focus"
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: tests/tooltip-portal.spec.ts
+        symbol: "integration: Tooltip portal > the card can be pressed and its text selected while the trigger holds focus"
+  metadata:
+    created_at: 2026-12-22T13:27:34.375Z
+    updated_at: 2026-12-22T13:27:34.375Z
+    version: 1
 testing.testcasesketch.integration-tooltip-portal-the-pointer-can-move-onto-the-card-without-hiding-it:
   id: e111dae8-76a3-4aa1-bd68-2b88c24ae44b
   path: testing.testcasesketch.integration-tooltip-portal-the-pointer-can-move-onto-the-card-without-hiding-it
@@ -38349,6 +38475,24 @@ testing.testcasesketch.output-on-existing-small-inputs-is-unchanged-radial-tree-
     created_at: 2026-12-21T15:52:24.113Z
     updated_at: 2026-12-21T15:52:24.113Z
     version: 1
+testing.testcasesketch.overlay-escape-stack-leaves-an-escape-pressed-during-an-ime-composition-to-the-composition:
+  id: d2045d9d-ad6f-4615-bf0d-0a4943ed249c
+  path: testing.testcasesketch.overlay-escape-stack-leaves-an-escape-pressed-during-an-ime-composition-to-the-composition
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: overlay escape stack > leaves an Escape pressed during an IME composition to the composition
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: src/hooks/__tests__/useOverlayEscape.test.ts
+        symbol: overlay escape stack > leaves an Escape pressed during an IME composition to the composition
+  metadata:
+    created_at: 2026-12-22T13:27:34.375Z
+    updated_at: 2026-12-22T13:27:34.375Z
+    version: 1
 testing.testcasesketch.overlay-portal-a-click-in-a-modal-opened-from-a-popover-does-not-close-the-popover:
   id: 8872da4a-e778-488e-aa32-89210ff581a7
   path: testing.testcasesketch.overlay-portal-a-click-in-a-modal-opened-from-a-popover-does-not-close-the-popover
@@ -45468,6 +45612,60 @@ testing.testcasesketch.static-sites-server-render-hydration-mobile-hydrates-with
     created_at: 2026-11-24T19:01:20.584Z
     updated_at: 2026-11-24T19:01:20.584Z
     version: 1
+testing.testcasesketch.strict-mode-keeps-the-order-a-popover-in-a-modal-closes-first-the-modal-on-the-second-escape:
+  id: 33d57ca0-6f2c-42d6-8250-5361cf4ce818
+  path: testing.testcasesketch.strict-mode-keeps-the-order-a-popover-in-a-modal-closes-first-the-modal-on-the-second-escape
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: "StrictMode > keeps the order: a Popover in a Modal closes first, the Modal on the second Escape"
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: src/components/__tests__/overlayEscapeStack.test.tsx
+        symbol: "StrictMode > keeps the order: a Popover in a Modal closes first, the Modal on the second Escape"
+  metadata:
+    created_at: 2026-12-22T13:27:34.373Z
+    updated_at: 2026-12-22T13:27:34.373Z
+    version: 1
+testing.testcasesketch.strict-mode-leaves-no-keydown-listener-behind:
+  id: bcdb1d78-7a01-4ddc-95c3-407c03f27a9f
+  path: testing.testcasesketch.strict-mode-leaves-no-keydown-listener-behind
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: StrictMode > leaves no keydown listener behind
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: src/components/__tests__/overlayEscapeStack.test.tsx
+        symbol: StrictMode > leaves no keydown listener behind
+  metadata:
+    created_at: 2026-12-22T13:27:34.373Z
+    updated_at: 2026-12-22T13:27:34.373Z
+    version: 1
+testing.testcasesketch.strict-mode-registers-an-overlay-once-one-escape-closes-it-once-from-a-single-document-listener:
+  id: 8148d59b-3e2c-42b5-91b2-e8b1ccd3f5b3
+  path: testing.testcasesketch.strict-mode-registers-an-overlay-once-one-escape-closes-it-once-from-a-single-document-listener
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: "StrictMode > registers an overlay once: one Escape closes it once, from a single document listener"
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: src/components/__tests__/overlayEscapeStack.test.tsx
+        symbol: "StrictMode > registers an overlay once: one Escape closes it once, from a single document listener"
+  metadata:
+    created_at: 2026-12-22T13:27:34.373Z
+    updated_at: 2026-12-22T13:36:14.502Z
+    version: 1
 testing.testcasesketch.swipe-step-is-0-when-the-move-is-as-vertical-as-it-is-horizontal:
   id: de3b84c3-d269-4182-ab21-f34e096b79bf
   path: testing.testcasesketch.swipe-step-is-0-when-the-move-is-as-vertical-as-it-is-horizontal
@@ -47000,6 +47198,186 @@ testing.testcasesketch.tooltip-aria-describedby-sets-just-the-tooltip-id-when-th
     created_at: 2026-12-22T01:13:32.811Z
     updated_at: 2026-12-22T01:13:32.811Z
     version: 1
+testing.testcasesketch.tooltip-card-press-while-the-trigger-holds-focus-757-does-not-keep-ignoring-blurs-after-a-press-b8db5dc4:
+  id: a71a8f94-07eb-4296-b0cd-176b576d92ad
+  path: testing.testcasesketch.tooltip-card-press-while-the-trigger-holds-focus-757-does-not-keep-ignoring-blurs-after-a-press-b8db5dc4
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: Tooltip card press while the trigger holds focus (#757) > does not keep ignoring blurs after a press that never got its pointerup (a context menu took it)
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: src/components/__tests__/Tooltip.test.tsx
+        symbol: Tooltip card press while the trigger holds focus (#757) > does not keep ignoring blurs after a press that never got its pointerup (a context menu took it)
+  metadata:
+    created_at: 2026-12-22T13:36:28.701Z
+    updated_at: 2026-12-22T13:36:28.701Z
+    version: 1
+testing.testcasesketch.tooltip-card-press-while-the-trigger-holds-focus-757-does-not-keep-ignoring-blurs-once-the-card-has-b175bcf2:
+  id: 91b308a8-21e7-4dc2-93e2-7a84b6264836
+  path: testing.testcasesketch.tooltip-card-press-while-the-trigger-holds-focus-757-does-not-keep-ignoring-blurs-once-the-card-has-b175bcf2
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: Tooltip card press while the trigger holds focus (#757) > does not keep ignoring blurs once the card has gone
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: src/components/__tests__/Tooltip.test.tsx
+        symbol: Tooltip card press while the trigger holds focus (#757) > does not keep ignoring blurs once the card has gone
+  metadata:
+    created_at: 2026-12-22T13:36:28.702Z
+    updated_at: 2026-12-22T13:36:28.702Z
+    version: 1
+testing.testcasesketch.tooltip-card-press-while-the-trigger-holds-focus-757-hides-on-a-blur-once-the-press-is-over:
+  id: 970b4e83-44f1-447d-871d-57c11823383e
+  path: testing.testcasesketch.tooltip-card-press-while-the-trigger-holds-focus-757-hides-on-a-blur-once-the-press-is-over
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: Tooltip card press while the trigger holds focus (#757) > hides on a blur once the press is over
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: src/components/__tests__/Tooltip.test.tsx
+        symbol: Tooltip card press while the trigger holds focus (#757) > hides on a blur once the press is over
+  metadata:
+    created_at: 2026-12-22T13:27:34.373Z
+    updated_at: 2026-12-22T13:27:34.373Z
+    version: 1
+testing.testcasesketch.tooltip-card-press-while-the-trigger-holds-focus-757-hides-when-focus-leaves-the-card-for-somewhere-5e1890ad:
+  id: 3324a40f-398d-4ab3-838f-c3dc2dea8e1d
+  path: testing.testcasesketch.tooltip-card-press-while-the-trigger-holds-focus-757-hides-when-focus-leaves-the-card-for-somewhere-5e1890ad
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: Tooltip card press while the trigger holds focus (#757) > hides when focus leaves the card for somewhere else
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: src/components/__tests__/Tooltip.test.tsx
+        symbol: Tooltip card press while the trigger holds focus (#757) > hides when focus leaves the card for somewhere else
+  metadata:
+    created_at: 2026-12-22T13:27:34.373Z
+    updated_at: 2026-12-22T13:27:34.373Z
+    version: 1
+testing.testcasesketch.tooltip-card-press-while-the-trigger-holds-focus-757-passes-a-pointerdown-on-the-card-to-the-app-8c97d757:
+  id: b1868d02-624c-4c25-bec6-b74beeae440e
+  path: testing.testcasesketch.tooltip-card-press-while-the-trigger-holds-focus-757-passes-a-pointerdown-on-the-card-to-the-app-8c97d757
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: Tooltip card press while the trigger holds focus (#757) > passes a pointerdown on the card to the app handler
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: src/components/__tests__/Tooltip.test.tsx
+        symbol: Tooltip card press while the trigger holds focus (#757) > passes a pointerdown on the card to the app handler
+  metadata:
+    created_at: 2026-12-22T13:27:34.373Z
+    updated_at: 2026-12-22T13:27:34.373Z
+    version: 1
+testing.testcasesketch.tooltip-card-press-while-the-trigger-holds-focus-757-stays-open-when-a-press-on-the-card-text-takes-b6c7be58:
+  id: 0ec9e5e5-232e-4399-bafd-7bd9b437e974
+  path: testing.testcasesketch.tooltip-card-press-while-the-trigger-holds-focus-757-stays-open-when-a-press-on-the-card-text-takes-b6c7be58
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: Tooltip card press while the trigger holds focus (#757) > stays open when a press on the card text takes focus off the trigger
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: src/components/__tests__/Tooltip.test.tsx
+        symbol: Tooltip card press while the trigger holds focus (#757) > stays open when a press on the card text takes focus off the trigger
+  metadata:
+    created_at: 2026-12-22T13:27:34.373Z
+    updated_at: 2026-12-22T13:27:34.373Z
+    version: 1
+testing.testcasesketch.tooltip-card-press-while-the-trigger-holds-focus-757-stays-open-when-focus-moves-from-the-card-back-bf147ccd:
+  id: d1b924b5-a9ee-4b37-80d8-2f6793a29876
+  path: testing.testcasesketch.tooltip-card-press-while-the-trigger-holds-focus-757-stays-open-when-focus-moves-from-the-card-back-bf147ccd
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: Tooltip card press while the trigger holds focus (#757) > stays open when focus moves from the card back to the trigger
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: src/components/__tests__/Tooltip.test.tsx
+        symbol: Tooltip card press while the trigger holds focus (#757) > stays open when focus moves from the card back to the trigger
+  metadata:
+    created_at: 2026-12-22T13:27:34.373Z
+    updated_at: 2026-12-22T13:27:34.373Z
+    version: 1
+testing.testcasesketch.tooltip-card-press-while-the-trigger-holds-focus-757-stays-open-when-focus-moves-from-the-trigger-485d8b20:
+  id: 8767f0e4-75d2-4f0d-b80b-d866f8758b50
+  path: testing.testcasesketch.tooltip-card-press-while-the-trigger-holds-focus-757-stays-open-when-focus-moves-from-the-trigger-485d8b20
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: Tooltip card press while the trigger holds focus (#757) > stays open when focus moves from the trigger to a link in the card
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: src/components/__tests__/Tooltip.test.tsx
+        symbol: Tooltip card press while the trigger holds focus (#757) > stays open when focus moves from the trigger to a link in the card
+  metadata:
+    created_at: 2026-12-22T13:27:34.373Z
+    updated_at: 2026-12-22T13:27:34.373Z
+    version: 1
+testing.testcasesketch.tooltip-card-press-while-the-trigger-holds-focus-757-stays-open-when-focus-moves-to-another-element-ade44130:
+  id: 46280960-4eb9-4762-9afa-dda598864714
+  path: testing.testcasesketch.tooltip-card-press-while-the-trigger-holds-focus-757-stays-open-when-focus-moves-to-another-element-ade44130
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: Tooltip card press while the trigger holds focus (#757) > stays open when focus moves to another element inside the wrapper
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: src/components/__tests__/Tooltip.test.tsx
+        symbol: Tooltip card press while the trigger holds focus (#757) > stays open when focus moves to another element inside the wrapper
+  metadata:
+    created_at: 2026-12-22T13:27:34.373Z
+    updated_at: 2026-12-22T13:27:34.373Z
+    version: 1
+testing.testcasesketch.tooltip-card-press-while-the-trigger-holds-focus-757-still-hides-at-once-when-focus-goes-to-an-87d462fb:
+  id: f4c198c6-cb6f-431e-a37e-6e29cfbe05df
+  path: testing.testcasesketch.tooltip-card-press-while-the-trigger-holds-focus-757-still-hides-at-once-when-focus-goes-to-an-87d462fb
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: Tooltip card press while the trigger holds focus (#757) > still hides at once when focus goes to an element outside the card and the wrapper
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: src/components/__tests__/Tooltip.test.tsx
+        symbol: Tooltip card press while the trigger holds focus (#757) > still hides at once when focus goes to an element outside the card and the wrapper
+  metadata:
+    created_at: 2026-12-22T13:27:34.374Z
+    updated_at: 2026-12-22T13:27:34.374Z
+    version: 1
 testing.testcasesketch.tooltip-escape-wcag-1-4-13-dismissible-does-not-come-back-until-the-pointer-or-focus-enters-again:
   id: df175035-eb11-4239-81c6-2b5d4c736584
   path: testing.testcasesketch.tooltip-escape-wcag-1-4-13-dismissible-does-not-come-back-until-the-pointer-or-focus-enters-again
@@ -47144,6 +47522,42 @@ testing.testcasesketch.tooltip-host-and-containment-draws-nothing-for-an-open-po
     created_at: 2026-12-22T01:35:17.362Z
     updated_at: 2026-12-22T01:35:17.362Z
     version: 1
+testing.testcasesketch.tooltip-host-and-containment-names-the-card-once-it-is-drawn-on-the-client:
+  id: bed1fce7-9131-498f-aef6-32235638dd4a
+  path: testing.testcasesketch.tooltip-host-and-containment-names-the-card-once-it-is-drawn-on-the-client
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: Tooltip host and containment > names the card once it is drawn on the client
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: src/components/__tests__/Tooltip.test.tsx
+        symbol: Tooltip host and containment > names the card once it is drawn on the client
+  metadata:
+    created_at: 2026-12-22T13:27:34.374Z
+    updated_at: 2026-12-22T13:27:34.374Z
+    version: 1
+testing.testcasesketch.tooltip-host-and-containment-points-aria-describedby-at-the-card-only-where-the-card-is-in-the-7ef9d56d:
+  id: 66cf244b-dcca-4b94-8e68-82959b4efe8b
+  path: testing.testcasesketch.tooltip-host-and-containment-points-aria-describedby-at-the-card-only-where-the-card-is-in-the-7ef9d56d
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: Tooltip host and containment > points aria-describedby at the card only where the card is in the document
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: src/components/__tests__/Tooltip.test.tsx
+        symbol: Tooltip host and containment > points aria-describedby at the card only where the card is in the document
+  metadata:
+    created_at: 2026-12-22T13:27:34.374Z
+    updated_at: 2026-12-22T13:27:34.374Z
+    version: 1
 testing.testcasesketch.tooltip-host-and-containment-renders-in-the-nearest-data-overlay-root-instead-of-document-body:
   id: c16f7fec-4c40-4a07-8f21-575b9e37cd30
   path: testing.testcasesketch.tooltip-host-and-containment-renders-in-the-nearest-data-overlay-root-instead-of-document-body
@@ -47233,6 +47647,330 @@ testing.testcasesketch.tooltip-hoverable-wcag-1-4-13-hoverable-persistent-stays-
   metadata:
     created_at: 2026-12-22T01:13:32.812Z
     updated_at: 2026-12-22T01:13:32.812Z
+    version: 1
+testing.testcasesketch.tooltip-on-open-change-and-default-open-757-a-controlled-tooltip-asks-to-close-when-disabled-turns-46735bb5:
+  id: f982977e-359f-42fb-b554-76758ec6d31c
+  path: testing.testcasesketch.tooltip-on-open-change-and-default-open-757-a-controlled-tooltip-asks-to-close-when-disabled-turns-46735bb5
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: Tooltip onOpenChange and defaultOpen (#757) > a controlled tooltip asks to close when disabled turns on while it is shown
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: src/components/__tests__/Tooltip.test.tsx
+        symbol: Tooltip onOpenChange and defaultOpen (#757) > a controlled tooltip asks to close when disabled turns on while it is shown
+  metadata:
+    created_at: 2026-12-22T13:36:28.702Z
+    updated_at: 2026-12-22T13:36:28.702Z
+    version: 1
+testing.testcasesketch.tooltip-on-open-change-and-default-open-757-controlled-with-no-on-open-change-unchanged-ignores-ac7fdaf1:
+  id: 3019fa69-426c-4e52-8f6a-893fd00a2e49
+  path: testing.testcasesketch.tooltip-on-open-change-and-default-open-757-controlled-with-no-on-open-change-unchanged-ignores-ac7fdaf1
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: Tooltip onOpenChange and defaultOpen (#757) > controlled with no onOpenChange (unchanged) > ignores hover, focus and blur
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: src/components/__tests__/Tooltip.test.tsx
+        symbol: Tooltip onOpenChange and defaultOpen (#757) > controlled with no onOpenChange (unchanged) > ignores hover, focus and blur
+  metadata:
+    created_at: 2026-12-22T13:27:34.374Z
+    updated_at: 2026-12-22T13:27:34.374Z
+    version: 1
+testing.testcasesketch.tooltip-on-open-change-and-default-open-757-controlled-with-no-on-open-change-unchanged-is-not-on-5e1b5936:
+  id: ebdbe5f7-5c48-4230-8f5e-11c793040aa6
+  path: testing.testcasesketch.tooltip-on-open-change-and-default-open-757-controlled-with-no-on-open-change-unchanged-is-not-on-5e1b5936
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: "Tooltip onOpenChange and defaultOpen (#757) > controlled with no onOpenChange (unchanged) > is not on the Escape stack: Escape reaches the Modal and the card stays"
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: src/components/__tests__/Tooltip.test.tsx
+        symbol: "Tooltip onOpenChange and defaultOpen (#757) > controlled with no onOpenChange (unchanged) > is not on the Escape stack: Escape reaches the Modal and the card stays"
+  metadata:
+    created_at: 2026-12-22T13:27:34.374Z
+    updated_at: 2026-12-22T13:27:34.374Z
+    version: 1
+testing.testcasesketch.tooltip-on-open-change-and-default-open-757-controlled-with-on-open-change-asks-to-close-on-pointer-f5743ca2:
+  id: 6614c799-64b3-47e8-8c3a-6fbb3a6e6645
+  path: testing.testcasesketch.tooltip-on-open-change-and-default-open-757-controlled-with-on-open-change-asks-to-close-on-pointer-f5743ca2
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: Tooltip onOpenChange and defaultOpen (#757) > controlled with onOpenChange > asks to close on pointer leave and on blur, and to open on hover
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: src/components/__tests__/Tooltip.test.tsx
+        symbol: Tooltip onOpenChange and defaultOpen (#757) > controlled with onOpenChange > asks to close on pointer leave and on blur, and to open on hover
+  metadata:
+    created_at: 2026-12-22T13:27:34.374Z
+    updated_at: 2026-12-22T13:27:34.374Z
+    version: 1
+testing.testcasesketch.tooltip-on-open-change-and-default-open-757-controlled-with-on-open-change-does-not-ask-to-open-f1bdbfc1:
+  id: 7012e129-d63b-44be-a3b8-d3652391244f
+  path: testing.testcasesketch.tooltip-on-open-change-and-default-open-757-controlled-with-on-open-change-does-not-ask-to-open-f1bdbfc1
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: Tooltip onOpenChange and defaultOpen (#757) > controlled with onOpenChange > does not ask to open while it is already open
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: src/components/__tests__/Tooltip.test.tsx
+        symbol: Tooltip onOpenChange and defaultOpen (#757) > controlled with onOpenChange > does not ask to open while it is already open
+  metadata:
+    created_at: 2026-12-22T13:27:34.374Z
+    updated_at: 2026-12-22T13:27:34.374Z
+    version: 1
+testing.testcasesketch.tooltip-on-open-change-and-default-open-757-controlled-with-on-open-change-is-off-the-stack-while-96b0b0c4:
+  id: eb8fddfa-b095-4229-91a0-8878af26d867
+  path: testing.testcasesketch.tooltip-on-open-change-and-default-open-757-controlled-with-on-open-change-is-off-the-stack-while-96b0b0c4
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: "Tooltip onOpenChange and defaultOpen (#757) > controlled with onOpenChange > is off the stack while closed: Escape goes to the Modal"
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: src/components/__tests__/Tooltip.test.tsx
+        symbol: "Tooltip onOpenChange and defaultOpen (#757) > controlled with onOpenChange > is off the stack while closed: Escape goes to the Modal"
+  metadata:
+    created_at: 2026-12-22T13:27:34.374Z
+    updated_at: 2026-12-22T13:27:34.374Z
+    version: 1
+testing.testcasesketch.tooltip-on-open-change-and-default-open-757-controlled-with-on-open-change-is-on-the-escape-stack-d4e17689:
+  id: 19ad993c-834c-4b31-ba3c-5b4e3d54d055
+  path: testing.testcasesketch.tooltip-on-open-change-and-default-open-757-controlled-with-on-open-change-is-on-the-escape-stack-d4e17689
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: "Tooltip onOpenChange and defaultOpen (#757) > controlled with onOpenChange > is on the Escape stack while open: Escape asks to close it and does not reach the Modal under it"
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: src/components/__tests__/Tooltip.test.tsx
+        symbol: "Tooltip onOpenChange and defaultOpen (#757) > controlled with onOpenChange > is on the Escape stack while open: Escape asks to close it and does not reach the Modal under it"
+  metadata:
+    created_at: 2026-12-22T13:27:34.374Z
+    updated_at: 2026-12-22T13:27:34.374Z
+    version: 1
+testing.testcasesketch.tooltip-on-open-change-and-default-open-757-controlled-with-on-open-change-the-app-that-follows-the-0863c28a:
+  id: 49bb4263-aa07-4fa7-82e1-cd0a4bee8dc4
+  path: testing.testcasesketch.tooltip-on-open-change-and-default-open-757-controlled-with-on-open-change-the-app-that-follows-the-0863c28a
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: Tooltip onOpenChange and defaultOpen (#757) > controlled with onOpenChange > the app that follows the request closes it, and the next Escape closes the Modal
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: src/components/__tests__/Tooltip.test.tsx
+        symbol: Tooltip onOpenChange and defaultOpen (#757) > controlled with onOpenChange > the app that follows the request closes it, and the next Escape closes the Modal
+  metadata:
+    created_at: 2026-12-22T13:27:34.374Z
+    updated_at: 2026-12-22T13:27:34.374Z
+    version: 1
+testing.testcasesketch.tooltip-on-open-change-and-default-open-757-default-open-is-ignored-when-open-is-set:
+  id: b61d3ad0-3172-4c66-9bee-b71998fc70a6
+  path: testing.testcasesketch.tooltip-on-open-change-and-default-open-757-default-open-is-ignored-when-open-is-set
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: Tooltip onOpenChange and defaultOpen (#757) > defaultOpen > is ignored when `open` is set
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: src/components/__tests__/Tooltip.test.tsx
+        symbol: Tooltip onOpenChange and defaultOpen (#757) > defaultOpen > is ignored when `open` is set
+  metadata:
+    created_at: 2026-12-22T13:27:34.374Z
+    updated_at: 2026-12-22T13:27:34.374Z
+    version: 1
+testing.testcasesketch.tooltip-on-open-change-and-default-open-757-default-open-starts-hidden-by-default:
+  id: 4afb4d09-7458-455b-984b-83752b243f63
+  path: testing.testcasesketch.tooltip-on-open-change-and-default-open-757-default-open-starts-hidden-by-default
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: Tooltip onOpenChange and defaultOpen (#757) > defaultOpen > starts hidden by default
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: src/components/__tests__/Tooltip.test.tsx
+        symbol: Tooltip onOpenChange and defaultOpen (#757) > defaultOpen > starts hidden by default
+  metadata:
+    created_at: 2026-12-22T13:27:34.374Z
+    updated_at: 2026-12-22T13:27:34.374Z
+    version: 1
+testing.testcasesketch.tooltip-on-open-change-and-default-open-757-default-open-starts-shown-and-escape-hides-it-and-2301fd32:
+  id: 815bd95b-c5f1-4a6e-876e-076a1c026161
+  path: testing.testcasesketch.tooltip-on-open-change-and-default-open-757-default-open-starts-shown-and-escape-hides-it-and-2301fd32
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: Tooltip onOpenChange and defaultOpen (#757) > defaultOpen > starts shown, and Escape hides it and reports it
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: src/components/__tests__/Tooltip.test.tsx
+        symbol: Tooltip onOpenChange and defaultOpen (#757) > defaultOpen > starts shown, and Escape hides it and reports it
+  metadata:
+    created_at: 2026-12-22T13:27:34.374Z
+    updated_at: 2026-12-22T13:27:34.374Z
+    version: 1
+testing.testcasesketch.tooltip-on-open-change-and-default-open-757-default-open-then-follows-hover-and-focus-as-an-8d8e3809:
+  id: 4ddeb220-af2e-438f-8aa4-113cf25b73a5
+  path: testing.testcasesketch.tooltip-on-open-change-and-default-open-757-default-open-then-follows-hover-and-focus-as-an-8d8e3809
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: Tooltip onOpenChange and defaultOpen (#757) > defaultOpen > then follows hover and focus as an uncontrolled tooltip does
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: src/components/__tests__/Tooltip.test.tsx
+        symbol: Tooltip onOpenChange and defaultOpen (#757) > defaultOpen > then follows hover and focus as an uncontrolled tooltip does
+  metadata:
+    created_at: 2026-12-22T13:27:34.374Z
+    updated_at: 2026-12-22T13:27:34.374Z
+    version: 1
+testing.testcasesketch.tooltip-on-open-change-and-default-open-757-does-not-fire-for-a-state-it-is-already-in-hovering-a-3137dcc0:
+  id: a82a789e-4a1b-4099-82a9-dd4252f7bc0a
+  path: testing.testcasesketch.tooltip-on-open-change-and-default-open-757-does-not-fire-for-a-state-it-is-already-in-hovering-a-3137dcc0
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: "Tooltip onOpenChange and defaultOpen (#757) > does not fire for a state it is already in: hovering a tooltip that is shown"
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: src/components/__tests__/Tooltip.test.tsx
+        symbol: "Tooltip onOpenChange and defaultOpen (#757) > does not fire for a state it is already in: hovering a tooltip that is shown"
+  metadata:
+    created_at: 2026-12-22T13:27:34.374Z
+    updated_at: 2026-12-22T13:27:34.374Z
+    version: 1
+testing.testcasesketch.tooltip-on-open-change-and-default-open-757-fires-false-on-escape-once-and-not-again-when-the-40067873:
+  id: a15d5322-5f6d-4769-8a36-2bcaa494ee13
+  path: testing.testcasesketch.tooltip-on-open-change-and-default-open-757-fires-false-on-escape-once-and-not-again-when-the-40067873
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: Tooltip onOpenChange and defaultOpen (#757) > fires false on Escape, once, and not again when the pointer then leaves
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: src/components/__tests__/Tooltip.test.tsx
+        symbol: Tooltip onOpenChange and defaultOpen (#757) > fires false on Escape, once, and not again when the pointer then leaves
+  metadata:
+    created_at: 2026-12-22T13:27:34.374Z
+    updated_at: 2026-12-22T13:27:34.374Z
+    version: 1
+testing.testcasesketch.tooltip-on-open-change-and-default-open-757-fires-false-when-disabled-turns-on-while-it-is-shown:
+  id: f16e371c-6031-4883-84c8-006f02bc985d
+  path: testing.testcasesketch.tooltip-on-open-change-and-default-open-757-fires-false-when-disabled-turns-on-while-it-is-shown
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: Tooltip onOpenChange and defaultOpen (#757) > fires false when disabled turns on while it is shown
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: src/components/__tests__/Tooltip.test.tsx
+        symbol: Tooltip onOpenChange and defaultOpen (#757) > fires false when disabled turns on while it is shown
+  metadata:
+    created_at: 2026-12-22T13:27:34.374Z
+    updated_at: 2026-12-22T13:27:34.374Z
+    version: 1
+testing.testcasesketch.tooltip-on-open-change-and-default-open-757-fires-true-on-focus-and-false-on-blur:
+  id: 603a6710-6e77-4f4a-b75d-8e16320366b4
+  path: testing.testcasesketch.tooltip-on-open-change-and-default-open-757-fires-true-on-focus-and-false-on-blur
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: Tooltip onOpenChange and defaultOpen (#757) > fires true on focus and false on blur
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: src/components/__tests__/Tooltip.test.tsx
+        symbol: Tooltip onOpenChange and defaultOpen (#757) > fires true on focus and false on blur
+  metadata:
+    created_at: 2026-12-22T13:27:34.374Z
+    updated_at: 2026-12-22T13:27:34.374Z
+    version: 1
+testing.testcasesketch.tooltip-on-open-change-and-default-open-757-fires-true-on-the-delayed-hover-show-and-false-on-203e6159:
+  id: d1ab8307-f9ee-4da4-9351-1b3129633b84
+  path: testing.testcasesketch.tooltip-on-open-change-and-default-open-757-fires-true-on-the-delayed-hover-show-and-false-on-203e6159
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: Tooltip onOpenChange and defaultOpen (#757) > fires true on the delayed hover show and false on pointer leave, once each
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: src/components/__tests__/Tooltip.test.tsx
+        symbol: Tooltip onOpenChange and defaultOpen (#757) > fires true on the delayed hover show and false on pointer leave, once each
+  metadata:
+    created_at: 2026-12-22T13:27:34.375Z
+    updated_at: 2026-12-22T13:27:34.375Z
+    version: 1
+testing.testcasesketch.tooltip-on-open-change-and-default-open-757-uses-the-latest-callback:
+  id: 1412c5da-84ce-48cd-913b-0d08f642551e
+  path: testing.testcasesketch.tooltip-on-open-change-and-default-open-757-uses-the-latest-callback
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: Tooltip onOpenChange and defaultOpen (#757) > uses the latest callback
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: src/components/__tests__/Tooltip.test.tsx
+        symbol: Tooltip onOpenChange and defaultOpen (#757) > uses the latest callback
+  metadata:
+    created_at: 2026-12-22T13:27:34.375Z
+    updated_at: 2026-12-22T13:27:34.375Z
     version: 1
 testing.testcasesketch.tooltip-portal-false-keeps-the-card-inside-the-wrapper-placed-with-css-as-before:
   id: 0f927c68-1c5f-451b-937f-97bfe6d5d27c
@@ -47666,6 +48404,42 @@ testing.testcasesketch.tween-math-interpolate-values-moves-only-the-keys-in-to:
     created_at: 2026-11-24T19:01:20.541Z
     updated_at: 2026-11-24T19:01:20.541Z
     version: 1
+testing.testcasesketch.two-overlays-opened-in-one-commit-a-modal-and-a-palette-the-later-one-in-the-tree-is-on-top:
+  id: b8ab2040-b71e-4a2d-ac9f-906a06339ca4
+  path: testing.testcasesketch.two-overlays-opened-in-one-commit-a-modal-and-a-palette-the-later-one-in-the-tree-is-on-top
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: "two overlays opened in one commit > a Modal and a palette: the later one in the tree is on top"
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: src/components/__tests__/overlayEscapeStack.test.tsx
+        symbol: "two overlays opened in one commit > a Modal and a palette: the later one in the tree is on top"
+  metadata:
+    created_at: 2026-12-22T13:27:34.373Z
+    updated_at: 2026-12-22T13:27:34.373Z
+    version: 1
+testing.testcasesketch.two-overlays-opened-in-one-commit-two-modals-the-later-one-in-the-tree-is-on-top-and-the-first-a35f5b4a:
+  id: b09d43c9-342a-47b4-a557-31f4a6e0c9c5
+  path: testing.testcasesketch.two-overlays-opened-in-one-commit-two-modals-the-later-one-in-the-tree-is-on-top-and-the-first-a35f5b4a
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: "two overlays opened in one commit > two Modals: the later one in the tree is on top, and the first Escape closes only it"
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: src/components/__tests__/overlayEscapeStack.test.tsx
+        symbol: "two overlays opened in one commit > two Modals: the later one in the tree is on top, and the first Escape closes only it"
+  metadata:
+    created_at: 2026-12-22T13:27:34.373Z
+    updated_at: 2026-12-22T13:27:34.373Z
+    version: 1
 testing.testcasesketch.two-u-leads-to-one-node-in-one-gap-nest-instead-of-crossing:
   id: 39fba015-e774-47bb-8d1b-8199526dd7d1
   path: testing.testcasesketch.two-u-leads-to-one-node-in-one-gap-nest-instead-of-crossing
@@ -47685,6 +48459,96 @@ testing.testcasesketch.two-u-leads-to-one-node-in-one-gap-nest-instead-of-crossi
   metadata:
     created_at: 2026-12-16T18:42:27.249Z
     updated_at: 2026-12-16T18:42:27.249Z
+    version: 1
+testing.testcasesketch.unmounting-an-overlay-hands-escape-back-an-open-palette-that-unmounts-the-next-escape-closes-the-f0b2af18:
+  id: a38684c1-b498-41ec-8990-828ca450ee10
+  path: testing.testcasesketch.unmounting-an-overlay-hands-escape-back-an-open-palette-that-unmounts-the-next-escape-closes-the-f0b2af18
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: "unmounting an overlay hands Escape back > an open palette that unmounts: the next Escape closes the Modal and not the palette"
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: src/components/__tests__/overlayEscapeStack.test.tsx
+        symbol: "unmounting an overlay hands Escape back > an open palette that unmounts: the next Escape closes the Modal and not the palette"
+  metadata:
+    created_at: 2026-12-22T13:27:34.373Z
+    updated_at: 2026-12-22T13:27:34.373Z
+    version: 1
+testing.testcasesketch.unmounting-an-overlay-hands-escape-back-an-open-popover-that-unmounts-the-next-escape-closes-the-c618e96b:
+  id: 9938f01b-dbd5-4ae9-8be4-611cb8f799e3
+  path: testing.testcasesketch.unmounting-an-overlay-hands-escape-back-an-open-popover-that-unmounts-the-next-escape-closes-the-c618e96b
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: "unmounting an overlay hands Escape back > an open Popover that unmounts: the next Escape closes the Modal and not the Popover"
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: src/components/__tests__/overlayEscapeStack.test.tsx
+        symbol: "unmounting an overlay hands Escape back > an open Popover that unmounts: the next Escape closes the Modal and not the Popover"
+  metadata:
+    created_at: 2026-12-22T13:27:34.373Z
+    updated_at: 2026-12-22T13:27:34.373Z
+    version: 1
+testing.testcasesketch.unmounting-an-overlay-hands-escape-back-leaves-no-keydown-listener-on-the-document-once-every-e4a57d01:
+  id: 8075f70a-aa5e-4a02-8f86-490ff981df75
+  path: testing.testcasesketch.unmounting-an-overlay-hands-escape-back-leaves-no-keydown-listener-on-the-document-once-every-e4a57d01
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: unmounting an overlay hands Escape back > leaves no keydown listener on the document once every overlay is gone
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: src/components/__tests__/overlayEscapeStack.test.tsx
+        symbol: unmounting an overlay hands Escape back > leaves no keydown listener on the document once every overlay is gone
+  metadata:
+    created_at: 2026-12-22T13:27:34.373Z
+    updated_at: 2026-12-22T13:27:34.373Z
+    version: 1
+testing.testcasesketch.unmounting-an-overlay-hands-escape-back-map-canvass-pin-popover-closed-by-the-app-the-next-escape-fb87c44e:
+  id: d6877f25-9139-461f-857d-1d7315fd4ead
+  path: testing.testcasesketch.unmounting-an-overlay-hands-escape-back-map-canvass-pin-popover-closed-by-the-app-the-next-escape-fb87c44e
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: "unmounting an overlay hands Escape back > MapCanvas's pin popover > closed by the app: the next Escape closes the Modal"
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: src/components/__tests__/overlayEscapeStack.test.tsx
+        symbol: "unmounting an overlay hands Escape back > MapCanvas's pin popover > closed by the app: the next Escape closes the Modal"
+  metadata:
+    created_at: 2026-12-22T13:27:34.373Z
+    updated_at: 2026-12-22T13:27:34.373Z
+    version: 1
+testing.testcasesketch.unmounting-an-overlay-hands-escape-back-map-canvass-pin-popover-unmounted-with-its-map-the-next-6ae0e704:
+  id: 831871e8-0369-457a-b88c-3cdbae2a1b80
+  path: testing.testcasesketch.unmounting-an-overlay-hands-escape-back-map-canvass-pin-popover-unmounted-with-its-map-the-next-6ae0e704
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: "unmounting an overlay hands Escape back > MapCanvas's pin popover > unmounted with its map: the next Escape closes the Modal"
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: src/components/__tests__/overlayEscapeStack.test.tsx
+        symbol: "unmounting an overlay hands Escape back > MapCanvas's pin popover > unmounted with its map: the next Escape closes the Modal"
+  metadata:
+    created_at: 2026-12-22T13:27:34.373Z
+    updated_at: 2026-12-22T13:27:34.373Z
     version: 1
 testing.testcasesketch.use-body-overflow-adds-no-padding-for-an-overlay-scrollbar-which-takes-no-width:
   id: 52ee89f4-89fb-42b8-a9bd-594192caca4d
