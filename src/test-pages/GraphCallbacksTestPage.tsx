@@ -25,6 +25,8 @@ export type GraphCallbackEvent = { type: 'toggle'; nodeId: string } | { type: 'b
 declare global {
   interface Window {
     __graphCallbacks?: GraphCallbackEvent[]
+    /** Every onNodeHover value, in order (undefined is stored as null). */
+    __graphHovers?: (string | null)[]
   }
 }
 
@@ -33,6 +35,11 @@ export default function GraphCallbacksTestPage() {
   const [collapsed, setCollapsed] = useState<ReadonlySet<string>>(new Set())
 
   if (!window.__graphCallbacks) window.__graphCallbacks = []
+  if (!window.__graphHovers) window.__graphHovers = []
+
+  const handleNodeHover = useCallback((nodeId: string | undefined) => {
+    window.__graphHovers!.push(nodeId ?? null)
+  }, [])
 
   const handleToggleCollapse = useCallback((nodeId: string) => {
     window.__graphCallbacks!.push({ type: 'toggle', nodeId })
@@ -58,6 +65,7 @@ export default function GraphCallbacksTestPage() {
         collapsedNodeIds={collapsed}
         onToggleCollapse={handleToggleCollapse}
         onBackgroundClick={handleBackgroundClick}
+        onNodeHover={handleNodeHover}
         renderNode={custom ? (node) => <div style={{ padding: '6px 12px' }}>{node.label}</div> : undefined}
         style={{ height: '100%' }}
       />

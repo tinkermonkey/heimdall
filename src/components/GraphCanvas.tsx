@@ -142,6 +142,10 @@ const EDITABLE_SELECTOR = 'input, textarea, select, [contenteditable]:not([conte
 const isEditableTarget = (target: EventTarget | null): boolean =>
   typeof (target as Element | null)?.closest === "function" && (target as Element).closest(EDITABLE_SELECTOR) !== null;
 
+/** Whether a pointer event's relatedTarget sits inside the element carrying `attr="value"`. */
+const isInsideElementFor = (target: EventTarget | null, attr: string, value: string): boolean =>
+  target instanceof Element && target.closest(`[${attr}="${CSS.escape(value)}"]`) !== null;
+
 /** Sanitize an ID for use as an HTML id attribute. Replaces invalid characters with underscores. */
 const sanitizeId = (id: string): string =>
   id.replace(/[^\w:.-]/g, "_");
@@ -1586,6 +1590,12 @@ export const GraphCanvas = React.forwardRef<HTMLDivElement, GraphCanvasProps>(
       new Map(),
     );
     const [hoveredNodeId, setHoveredNodeId] = useState<string | undefined>();
+    // The node whose collapse control the pointer moved onto from the node: the control sits outside the
+    // node, so while the pointer is on it (or the gap) hoveredNodeId is already clear, and this keeps the
+    // control mounted. Deliberately separate from hoveredNodeId so onNodeHover, edge reveal and tooltips
+    // read the pointer on the node only, as before. See the controls layer below (#773).
+    const [controlHoldId, setControlHoldId] = useState<string | undefined>();
+    const controlNodeId = controlHoldId ?? hoveredNodeId;
     const [hoveredEdgeId, setHoveredEdgeId] = useState<string | undefined>();
     const [delayedHoveredNodeId, setDelayedHoveredNodeId] =
       useState<string | undefined>();
@@ -1933,6 +1943,9 @@ export const GraphCanvas = React.forwardRef<HTMLDivElement, GraphCanvasProps>(
     // Without this, a hovered node that gets hidden never fires the onNodeHover(undefined) callback,
     // leaving the caller's state permanently showing the removed item as hovered.
     useEffect(() => {
+      if (controlHoldId && !visibleNodes.some((n) => n.id === controlHoldId)) {
+        setControlHoldId(undefined);
+      }
       if (!hoveredNodeId) return;
       const nodeStillVisible = visibleNodes.some((n) => n.id === hoveredNodeId);
       if (!nodeStillVisible) {
@@ -1941,7 +1954,7 @@ export const GraphCanvas = React.forwardRef<HTMLDivElement, GraphCanvasProps>(
           clearTimeout(tooltipDelayRef.current.nodeTimer);
         setDelayedHoveredNodeId(undefined);
       }
-    }, [hoveredNodeId, visibleNodes]);
+    }, [hoveredNodeId, controlHoldId, visibleNodes]);
 
     // Only populated when layout='force-clustered' — top-level cluster
     // bounding circles, for the optional bubble-boundary render layer.
@@ -3625,6 +3638,7 @@ export const GraphCanvas = React.forwardRef<HTMLDivElement, GraphCanvasProps>(
 
     const handleNodeHoverStart = useCallback((id: string) => {
       setHoveredNodeId(id);
+      setControlHoldId(undefined);
       if (nodeTooltip) {
         if (tooltipDelayRef.current.nodeTimer)
           clearTimeout(tooltipDelayRef.current.nodeTimer);
@@ -3634,9 +3648,13 @@ export const GraphCanvas = React.forwardRef<HTMLDivElement, GraphCanvasProps>(
       }
     }, [nodeTooltip, tooltipDelay]);
 
-    const handleNodeHoverEndWithDelay = useCallback((id: string) => {
+    // toControl: the pointer left the node for its collapse control or the gap before it, so the control stays.
+    const handleNodeHoverEndWithDelay = useCallback((id: string, toControl = false) => {
       setHoveredNodeId((current) =>
         current === id ? undefined : current,
+      );
+      setControlHoldId((current) =>
+        toControl ? id : current === id ? undefined : current,
       );
       if (tooltipDelayRef.current.nodeTimer)
         clearTimeout(tooltipDelayRef.current.nodeTimer);
@@ -4916,7 +4934,12 @@ export const GraphCanvas = React.forwardRef<HTMLDivElement, GraphCanvasProps>(
                       aria-expanded={renderNode && hierarchy.hasChildren && hierarchy.onToggleCollapse ? !hierarchy.collapsed : undefined}
                       aria-label={renderNode && hierarchy.hasChildren && hierarchy.onToggleCollapse ? node.label : undefined}
                       onPointerEnter={() => handleNodeHoverStart(node.id)}
-                      onPointerLeave={() => handleNodeHoverEndWithDelay(node.id)}
+                      onPointerLeave={(e) =>
+                        handleNodeHoverEndWithDelay(
+                          node.id,
+                          isInsideElementFor(e.relatedTarget, "data-collapse-controls-for", node.id),
+                        )
+                      }
                       onFocus={renderNode ? () => {
                         if (hierarchy.hasChildren && hierarchy.onToggleCollapse) {
                           handleNodeHoverStart(node.id);
@@ -5011,24 +5034,34 @@ export const GraphCanvas = React.forwardRef<HTMLDivElement, GraphCanvasProps>(
                 </g>
               )}
 
-              {hoveredNodeId && (
-                <g className="graph-collapse-controls">
+              {controlNodeId && (
+                <g
+                  className="graph-collapse-controls"
+                  data-collapse-controls-for={controlNodeId}
+                  onPointerEnter={() => setControlHoldId(controlNodeId)}
+                  onPointerLeave={(e) => {
+                    // Back onto the node: its pointerenter takes over, so the control never drops in between.
+                    if (isInsideElementFor(e.relatedTarget, "data-node-id", controlNodeId)) return;
+                    setControlHoldId((current) => (current === controlNodeId ? undefined : current));
+                  }}
+                >
                   {(() => {
-                    const nodeRect = getNodeRect(hoveredNodeId);
+                    const nodeRect = getNodeRect(controlNodeId);
                     if (!nodeRect) return null;
-                    const hierarchy = hierarchyMetaFor(hoveredNodeId);
+                    const hierarchy = hierarchyMetaFor(controlNodeId);
                     if (!hierarchy.hasChildren || !hierarchy.onToggleCollapse) return null;
                     return (
                       <GraphCollapseControl
-                        key={hoveredNodeId}
-                        nodeId={hoveredNodeId}
-                        label={visibleNodes.find(n => n.id === hoveredNodeId)?.label || hoveredNodeId}
+                        key={controlNodeId}
+                        nodeId={controlNodeId}
+                        label={visibleNodes.find(n => n.id === controlNodeId)?.label || controlNodeId}
                         collapsed={hierarchy.collapsed}
                         hiddenDescendantCount={hierarchy.hiddenDescendantCount}
                         onToggleCollapse={hierarchy.onToggleCollapse}
                         x={nodeRect.x}
                         y={nodeRect.y}
                         nodeWidth={nodeRect.width}
+                        bridgeGap
                       />
                     );
                   })()}

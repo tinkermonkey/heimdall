@@ -80,15 +80,13 @@ test.describe('GraphCanvas onToggleCollapse', () => {
     await expect(control).toBeVisible()
     await expect(control).toHaveAccessibleName('Collapse Parent')
 
-    // dispatchEvent, not click(): a pointer move onto the control makes the canvas drop the hover that mounts it
-    // (#773), so a pointer click races that unmount and hung once in CI (#772). The move is the test below.
-    await control.dispatchEvent('click')
+    await control.click()
     expect(await calls(page)).toEqual([{ type: 'toggle', nodeId: 'parent' }])
     await expect(page.locator('[data-testid="graph-node-child_a"]')).not.toBeAttached()
 
     await page.locator('[data-testid="graph-node-parent"]').hover()
     await expect(control).toHaveAccessibleName('Expand Parent')
-    await control.dispatchEvent('click')
+    await control.click()
     expect(await calls(page)).toEqual([
       { type: 'toggle', nodeId: 'parent' },
       { type: 'toggle', nodeId: 'parent' },
@@ -96,18 +94,56 @@ test.describe('GraphCanvas onToggleCollapse', () => {
     await expect(page.locator('[data-testid="graph-node-child_a"]')).toBeVisible()
   })
 
-  // The defect behind the flake (#773): the control is drawn only while its node is hovered, and the pointer leaving
-  // the node for the control un-hovers it. Expected to fail until that is fixed; then remove test.fail.
-  test('GraphCollapseControl stays while the pointer moves from its node onto it', async ({ page }) => {
-    test.fail(true, 'tinkermonkey/heimdall#773')
+  // tinkermonkey/heimdall#773: the control is drawn only while its node is hovered and sits outside the node, so
+  // a real mouse crossing the gap used to un-hover the node and unmount the control under the pointer.
+  test('GraphCollapseControl stays while the pointer moves from its node onto it, and a mouse click toggles', async ({ page }) => {
     await open(page)
     await page.locator('[data-testid="graph-node-parent"]').hover()
     const control = page.locator('[data-testid="graph-collapse-control-parent"]')
-    await expect(control).toBeVisible() // the precondition: only what follows is the expected failure
+    await expect(control).toBeVisible()
     const box = (await control.boundingBox())!
     await page.mouse.move(box.x + box.width / 2, box.y + box.height / 2, { steps: 12 })
     await page.waitForTimeout(300)
     await expect(control).toBeVisible()
+    // The control is held by its own state: onNodeHover still reads the pointer on the node only (node, then off it).
+    const hovers = (await page.evaluate(() => window.__graphHovers))!
+    expect(hovers.slice(hovers.indexOf('parent'))).toEqual(['parent', null])
+    await page.mouse.down()
+    await page.mouse.up()
+    expect(await calls(page)).toEqual([{ type: 'toggle', nodeId: 'parent' }])
+    await expect(page.locator('[data-testid="graph-node-child_a"]')).not.toBeAttached()
+    // The pointer is still on it, so it stays, now offering the opposite action.
+    await expect(control).toHaveAccessibleName('Expand Parent')
+  })
+
+  test('GraphCollapseControl goes when the pointer leaves the control and its node together', async ({ page }) => {
+    await open(page)
+    const control = page.locator('[data-testid="graph-collapse-control-parent"]')
+    const { x: ex, y: ey } = await emptySpot(page)
+
+    // Node -> control -> empty canvas.
+    await page.locator('[data-testid="graph-node-parent"]').hover()
+    const box = (await control.boundingBox())!
+    await page.mouse.move(box.x + box.width / 2, box.y + box.height / 2, { steps: 12 })
+    await page.waitForTimeout(300)
+    await expect(control).toBeVisible()
+    await page.mouse.move(ex, ey, { steps: 12 })
+    await expect(control).not.toBeAttached()
+
+    // Node -> empty canvas, never touching the control.
+    await page.locator('[data-testid="graph-node-parent"]').hover()
+    await expect(control).toBeVisible()
+    await page.mouse.move(ex, ey, { steps: 12 })
+    await expect(control).not.toBeAttached()
+
+    // Control -> back onto the node keeps it; then off the node clears it.
+    await page.locator('[data-testid="graph-node-parent"]').hover()
+    await page.mouse.move(box.x + box.width / 2, box.y + box.height / 2, { steps: 12 })
+    await page.locator('[data-testid="graph-node-parent"]').hover()
+    await page.waitForTimeout(300)
+    await expect(control).toBeVisible()
+    await page.mouse.move(ex, ey, { steps: 12 })
+    await expect(control).not.toBeAttached()
   })
 
   test('GraphCollapseControl is operable from the keyboard', async ({ page }) => {

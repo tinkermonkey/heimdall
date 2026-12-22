@@ -280,7 +280,7 @@ const graph = useLayeredGraph({ nodes, edges, layering })
 ```
 ### Hierarchy and collapse
 
-`collapsedNodeIds` + `onToggleCollapse` work under every layout. The hierarchy comes from `isStructuralEdge` (every edge counts as structural when it is omitted). Hovering a node with children shows a `GraphCollapseControl` at its right edge; the default `GraphNode` also draws its own toggle and accepts Shift+Enter.
+`collapsedNodeIds` + `onToggleCollapse` work under every layout. The hierarchy comes from `isStructuralEdge` (every edge counts as structural when it is omitted). Hovering a node with children shows a `GraphCollapseControl` at its right edge, and it stays while the pointer moves onto it (and goes when the pointer leaves it and the node); the default `GraphNode` also draws its own toggle and accepts Shift+Enter.
 
 ```tsx
 const [collapsed, setCollapsed] = useState<Set<string>>(() => new Set())
@@ -904,6 +904,7 @@ import { GraphCollapseControl } from '@tinkermonkey/heimdall-ui'
 | `x` | `number` | required | Node center x, world space |
 | `y` | `number` | required | Node center y, world space |
 | `nodeWidth` | `number` | required | Node width; the control sits 4 px past the right edge |
+| `bridgeGap` | `boolean` | `false` | Draws an invisible hit area over the 4 px gap between node and control; GraphCanvas sets it so its hover logic can keep the control while the pointer crosses |
 
 ### Usage
 
