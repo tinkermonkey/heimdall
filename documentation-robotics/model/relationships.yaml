@@ -4736,6 +4736,11 @@
   predicate: accesses
   layer: technology
   category: structural
+- source: technology.technologyfunction.release-changelog-gathering
+  target: technology.artifact.changelog-gather-script
+  predicate: accesses
+  layer: technology
+  category: structural
 - source: technology.technologyfunction.stylesheet-load-order-check
   target: technology.artifact.per-component-stylesheets
   predicate: accesses

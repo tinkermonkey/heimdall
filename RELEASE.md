@@ -8,17 +8,29 @@ workflow (`.github/workflows/release.yml`).
 1. Make sure `main` is green and up to date locally.
 2. Bump the version in `package.json` (`npm version patch|minor|major
    --no-git-tag-version`, or edit by hand). Follow [semver](https://semver.org/).
-3. Add a new `## [x.y.z]` section at the top of `CHANGELOG.md` describing the
-   change (see existing entries for format — this section becomes the GitHub
-   Release body verbatim).
-4. Commit: `git commit -am "Release vX.Y.Z"`.
+3. Gather the changelog: `npm run changelog` (or `npm run changelog -- x.y.z`
+   for a version other than `package.json`'s). Each PR adds its entry as a
+   fragment, `changelog.d/<issue>-<slug>.md` (format in
+   [`changelog.d/README.md`](changelog.d/README.md)), and never edits
+   `CHANGELOG.md`, so parallel PRs do not conflict on it. The script writes a
+   `## [x.y.z] - date` section below `## [Unreleased]` (the same headings from
+   every fragment merged, in Keep a Changelog order, entries by issue number)
+   and deletes the fragments. `--dry-run` prints the section without writing
+   anything. Then write the release's lead paragraph by hand, if it has one
+   (what the release is about, the behaviour changes to check before
+   upgrading), directly under the new `## [x.y.z]` line, and read the section
+   through: it becomes the GitHub Release body verbatim.
+4. Commit: `git commit -am "Release vX.Y.Z"` (this commit holds the gathered
+   `CHANGELOG.md` and the deleted fragments).
 5. Tag and push:
    ```bash
    git tag vX.Y.Z
    git push origin main --tags
    ```
 6. The `Release` workflow runs automatically on the tag push:
-   - `test` — `npm ci`, `check:skills`, `build` + `check:package`, installs
+   - `test` — `npm ci`, a check that `changelog.d/` holds no fragment (a
+     forgotten `npm run changelog` fails the release before anything is
+     published), `check:skills`, `build` + `check:package`, installs
      the Playwright browsers (Chromium, Firefox and WebKit), then `npm test`
      (visual regression against the committed linux baselines).
    - `release` (needs `test`) — verifies the tag matches `package.json`'s

@@ -24,6 +24,11 @@ jobs:
       - name: Install dependencies
         run: npm ci
 
+      # Gathering is a manual release step (RELEASE.md): a fragment left over means CHANGELOG.md
+      # has no section for this version and the GitHub Release would be a stub (#712).
+      - name: Check changelog fragments are gathered
+        run: node scripts/gather-changelog.mjs --expect-none
+
       - name: Check agent skill coverage
         run: npm run check:skills
 
