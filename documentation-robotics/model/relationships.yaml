@@ -1393,6 +1393,12 @@
   layer: application
   targetLayer: motivation
   category: structural
+- source: application.applicationfunction.dropdown-portal-and-outside-click-containment
+  target: motivation.requirement.tooltip-is-dismissible-hoverable-and-persistent
+  predicate: satisfies
+  layer: application
+  targetLayer: motivation
+  category: structural
 - source: application.applicationfunction.edge-label-clear-position-search
   target: application.applicationfunction.edge-label-wrapping
   predicate: depends-on
@@ -2583,6 +2589,12 @@
   layer: application
   category: structural
 - source: application.applicationfunction.overlay-escape-stack
+  target: motivation.requirement.escape-and-enter-during-an-ime-composition-belong-to-the-composition
+  predicate: satisfies
+  layer: application
+  targetLayer: motivation
+  category: structural
+- source: application.applicationfunction.overlay-escape-stack
   target: motivation.requirement.escape-closes-only-the-topmost-overlay
   predicate: satisfies
   layer: application
@@ -2609,6 +2621,12 @@
   target: application.applicationservice.overlay-components
   predicate: realizes
   layer: application
+  category: structural
+- source: application.applicationfunction.overlay-portal
+  target: motivation.requirement.tooltip-is-dismissible-hoverable-and-persistent
+  predicate: satisfies
+  layer: application
+  targetLayer: motivation
   category: structural
 - source: application.applicationfunction.page-route-reveal-rule
   target: application.applicationservice.graph-edge-reveal
@@ -5379,6 +5397,12 @@
   predicate: tests
   layer: testing
   targetLayer: ux
+  category: structural
+- source: testing.testcasesketch.an-ancestor-that-stops-escape-keeps-a-popover-open-the-stack-listens-on-document-so-stop-e23c015c
+  target: application.applicationfunction.overlay-escape-stack
+  predicate: tests
+  layer: testing
+  targetLayer: application
   category: structural
 - source: testing.testcasesketch.anchor-snap-reading-a-drags-output-597-leaves-out-of-its-lines-a-node-alone-in-both-its-row-and-its-12dd6295
   target: application.applicationfunction.orthogonal-anchor-snap-stage
@@ -9358,6 +9382,66 @@
   layer: testing
   targetLayer: ux
   category: structural
+- source: testing.testcasesketch.ime-composition-757-an-enter-during-a-composition-does-not-run-the-highlighted-command-or-close-the-6fc1aa70
+  target: motivation.requirement.escape-and-enter-during-an-ime-composition-belong-to-the-composition
+  predicate: satisfies
+  layer: testing
+  targetLayer: motivation
+  category: structural
+- source: testing.testcasesketch.ime-composition-757-an-enter-during-a-composition-does-not-run-the-highlighted-command-or-close-the-6fc1aa70
+  target: ux.librarycomponent.command-palette
+  predicate: tests
+  layer: testing
+  targetLayer: ux
+  category: structural
+- source: testing.testcasesketch.ime-composition-757-an-enter-during-a-composition-is-not-claimed-its-default-action-is-left-to-the-bbda2561
+  target: motivation.requirement.escape-and-enter-during-an-ime-composition-belong-to-the-composition
+  predicate: satisfies
+  layer: testing
+  targetLayer: motivation
+  category: structural
+- source: testing.testcasesketch.ime-composition-757-an-enter-during-a-composition-is-not-claimed-its-default-action-is-left-to-the-bbda2561
+  target: ux.librarycomponent.command-palette
+  predicate: tests
+  layer: testing
+  targetLayer: ux
+  category: structural
+- source: testing.testcasesketch.ime-composition-757-an-escape-during-a-composition-does-not-close-a-modal-the-next-plain-escape-does
+  target: motivation.requirement.escape-and-enter-during-an-ime-composition-belong-to-the-composition
+  predicate: satisfies
+  layer: testing
+  targetLayer: motivation
+  category: structural
+- source: testing.testcasesketch.ime-composition-757-an-escape-during-a-composition-does-not-close-a-modal-the-next-plain-escape-does
+  target: application.applicationfunction.overlay-escape-stack
+  predicate: tests
+  layer: testing
+  targetLayer: application
+  category: structural
+- source: testing.testcasesketch.ime-composition-757-an-escape-during-a-composition-does-not-close-the-command-palette
+  target: motivation.requirement.escape-and-enter-during-an-ime-composition-belong-to-the-composition
+  predicate: satisfies
+  layer: testing
+  targetLayer: motivation
+  category: structural
+- source: testing.testcasesketch.ime-composition-757-an-escape-during-a-composition-does-not-close-the-command-palette
+  target: application.applicationfunction.overlay-escape-stack
+  predicate: tests
+  layer: testing
+  targetLayer: application
+  category: structural
+- source: testing.testcasesketch.ime-composition-757-an-escape-during-a-composition-in-a-popover-field-closes-neither-the-popover-33000edc
+  target: motivation.requirement.escape-and-enter-during-an-ime-composition-belong-to-the-composition
+  predicate: satisfies
+  layer: testing
+  targetLayer: motivation
+  category: structural
+- source: testing.testcasesketch.ime-composition-757-an-escape-during-a-composition-in-a-popover-field-closes-neither-the-popover-33000edc
+  target: application.applicationfunction.overlay-escape-stack
+  predicate: tests
+  layer: testing
+  targetLayer: application
+  category: structural
 - source: testing.testcasesketch.insert-section-puts-the-section-between-unreleased-and-the-last-release
   target: application.applicationfunction.changelog-gathering
   predicate: tests
@@ -11223,6 +11307,12 @@
   predicate: tests
   layer: testing
   targetLayer: application
+  category: structural
+- source: testing.testcasesketch.integration-tooltip-portal-the-card-can-be-pressed-and-its-text-selected-while-the-trigger-holds-e17afcfe
+  target: ux.librarycomponent.tooltip
+  predicate: tests
+  layer: testing
+  targetLayer: ux
   category: structural
 - source: testing.testcasesketch.integration-tooltip-portal-the-pointer-can-move-onto-the-card-without-hiding-it
   target: ux.librarycomponent.tooltip
@@ -14445,6 +14535,18 @@
   layer: testing
   targetLayer: application
   category: structural
+- source: testing.testcasesketch.overlay-escape-stack-leaves-an-escape-pressed-during-an-ime-composition-to-the-composition
+  target: motivation.requirement.escape-and-enter-during-an-ime-composition-belong-to-the-composition
+  predicate: satisfies
+  layer: testing
+  targetLayer: motivation
+  category: structural
+- source: testing.testcasesketch.overlay-escape-stack-leaves-an-escape-pressed-during-an-ime-composition-to-the-composition
+  target: application.applicationfunction.overlay-escape-stack
+  predicate: tests
+  layer: testing
+  targetLayer: application
+  category: structural
 - source: testing.testcasesketch.overlay-portal-a-click-in-a-modal-opened-from-a-popover-does-not-close-the-popover
   target: ux.librarycomponent.modal
   predicate: tests
@@ -17163,6 +17265,24 @@
   layer: testing
   targetLayer: application
   category: structural
+- source: testing.testcasesketch.strict-mode-keeps-the-order-a-popover-in-a-modal-closes-first-the-modal-on-the-second-escape
+  target: application.applicationfunction.overlay-escape-stack
+  predicate: tests
+  layer: testing
+  targetLayer: application
+  category: structural
+- source: testing.testcasesketch.strict-mode-leaves-no-keydown-listener-behind
+  target: application.applicationfunction.overlay-escape-stack
+  predicate: tests
+  layer: testing
+  targetLayer: application
+  category: structural
+- source: testing.testcasesketch.strict-mode-registers-an-overlay-once-one-escape-closes-it-once-from-a-single-document-listener
+  target: application.applicationfunction.overlay-escape-stack
+  predicate: tests
+  layer: testing
+  targetLayer: application
+  category: structural
 - source: testing.testcasesketch.swipe-step-is-0-when-the-move-is-as-vertical-as-it-is-horizontal
   target: application.applicationfunction.lightbox-navigation
   predicate: tests
@@ -17685,6 +17805,66 @@
   layer: testing
   targetLayer: ux
   category: structural
+- source: testing.testcasesketch.tooltip-card-press-while-the-trigger-holds-focus-757-does-not-keep-ignoring-blurs-after-a-press-b8db5dc4
+  target: ux.librarycomponent.tooltip
+  predicate: tests
+  layer: testing
+  targetLayer: ux
+  category: structural
+- source: testing.testcasesketch.tooltip-card-press-while-the-trigger-holds-focus-757-does-not-keep-ignoring-blurs-once-the-card-has-b175bcf2
+  target: ux.librarycomponent.tooltip
+  predicate: tests
+  layer: testing
+  targetLayer: ux
+  category: structural
+- source: testing.testcasesketch.tooltip-card-press-while-the-trigger-holds-focus-757-hides-on-a-blur-once-the-press-is-over
+  target: ux.librarycomponent.tooltip
+  predicate: tests
+  layer: testing
+  targetLayer: ux
+  category: structural
+- source: testing.testcasesketch.tooltip-card-press-while-the-trigger-holds-focus-757-hides-when-focus-leaves-the-card-for-somewhere-5e1890ad
+  target: ux.librarycomponent.tooltip
+  predicate: tests
+  layer: testing
+  targetLayer: ux
+  category: structural
+- source: testing.testcasesketch.tooltip-card-press-while-the-trigger-holds-focus-757-passes-a-pointerdown-on-the-card-to-the-app-8c97d757
+  target: ux.librarycomponent.tooltip
+  predicate: tests
+  layer: testing
+  targetLayer: ux
+  category: structural
+- source: testing.testcasesketch.tooltip-card-press-while-the-trigger-holds-focus-757-stays-open-when-a-press-on-the-card-text-takes-b6c7be58
+  target: ux.librarycomponent.tooltip
+  predicate: tests
+  layer: testing
+  targetLayer: ux
+  category: structural
+- source: testing.testcasesketch.tooltip-card-press-while-the-trigger-holds-focus-757-stays-open-when-focus-moves-from-the-card-back-bf147ccd
+  target: ux.librarycomponent.tooltip
+  predicate: tests
+  layer: testing
+  targetLayer: ux
+  category: structural
+- source: testing.testcasesketch.tooltip-card-press-while-the-trigger-holds-focus-757-stays-open-when-focus-moves-from-the-trigger-485d8b20
+  target: ux.librarycomponent.tooltip
+  predicate: tests
+  layer: testing
+  targetLayer: ux
+  category: structural
+- source: testing.testcasesketch.tooltip-card-press-while-the-trigger-holds-focus-757-stays-open-when-focus-moves-to-another-element-ade44130
+  target: ux.librarycomponent.tooltip
+  predicate: tests
+  layer: testing
+  targetLayer: ux
+  category: structural
+- source: testing.testcasesketch.tooltip-card-press-while-the-trigger-holds-focus-757-still-hides-at-once-when-focus-goes-to-an-87d462fb
+  target: ux.librarycomponent.tooltip
+  predicate: tests
+  layer: testing
+  targetLayer: ux
+  category: structural
 - source: testing.testcasesketch.tooltip-escape-wcag-1-4-13-dismissible-does-not-come-back-until-the-pointer-or-focus-enters-again
   target: ux.librarycomponent.tooltip
   predicate: tests
@@ -17716,6 +17896,12 @@
   targetLayer: ux
   category: structural
 - source: testing.testcasesketch.tooltip-host-and-containment-counts-a-click-on-the-portalled-card-as-inside-the-surface-that-holds-660521b9
+  target: application.applicationfunction.dropdown-portal-and-outside-click-containment
+  predicate: tests
+  layer: testing
+  targetLayer: application
+  category: structural
+- source: testing.testcasesketch.tooltip-host-and-containment-counts-a-click-on-the-portalled-card-as-inside-the-surface-that-holds-660521b9
   target: ux.librarycomponent.tooltip
   predicate: tests
   layer: testing
@@ -17728,6 +17914,18 @@
   targetLayer: ux
   category: structural
 - source: testing.testcasesketch.tooltip-host-and-containment-draws-nothing-for-an-open-portalled-tooltip-on-the-server-and-does-not-2503794a
+  target: ux.librarycomponent.tooltip
+  predicate: tests
+  layer: testing
+  targetLayer: ux
+  category: structural
+- source: testing.testcasesketch.tooltip-host-and-containment-names-the-card-once-it-is-drawn-on-the-client
+  target: ux.librarycomponent.tooltip
+  predicate: tests
+  layer: testing
+  targetLayer: ux
+  category: structural
+- source: testing.testcasesketch.tooltip-host-and-containment-points-aria-describedby-at-the-card-only-where-the-card-is-in-the-7ef9d56d
   target: ux.librarycomponent.tooltip
   predicate: tests
   layer: testing
@@ -17758,6 +17956,114 @@
   targetLayer: ux
   category: structural
 - source: testing.testcasesketch.tooltip-hoverable-wcag-1-4-13-hoverable-persistent-stays-open-while-the-pointer-returns-to-the-48f71dd5
+  target: ux.librarycomponent.tooltip
+  predicate: tests
+  layer: testing
+  targetLayer: ux
+  category: structural
+- source: testing.testcasesketch.tooltip-on-open-change-and-default-open-757-a-controlled-tooltip-asks-to-close-when-disabled-turns-46735bb5
+  target: ux.librarycomponent.tooltip
+  predicate: tests
+  layer: testing
+  targetLayer: ux
+  category: structural
+- source: testing.testcasesketch.tooltip-on-open-change-and-default-open-757-controlled-with-no-on-open-change-unchanged-ignores-ac7fdaf1
+  target: ux.librarycomponent.tooltip
+  predicate: tests
+  layer: testing
+  targetLayer: ux
+  category: structural
+- source: testing.testcasesketch.tooltip-on-open-change-and-default-open-757-controlled-with-no-on-open-change-unchanged-is-not-on-5e1b5936
+  target: ux.librarycomponent.tooltip
+  predicate: tests
+  layer: testing
+  targetLayer: ux
+  category: structural
+- source: testing.testcasesketch.tooltip-on-open-change-and-default-open-757-controlled-with-on-open-change-asks-to-close-on-pointer-f5743ca2
+  target: ux.librarycomponent.tooltip
+  predicate: tests
+  layer: testing
+  targetLayer: ux
+  category: structural
+- source: testing.testcasesketch.tooltip-on-open-change-and-default-open-757-controlled-with-on-open-change-does-not-ask-to-open-f1bdbfc1
+  target: ux.librarycomponent.tooltip
+  predicate: tests
+  layer: testing
+  targetLayer: ux
+  category: structural
+- source: testing.testcasesketch.tooltip-on-open-change-and-default-open-757-controlled-with-on-open-change-is-off-the-stack-while-96b0b0c4
+  target: ux.librarycomponent.tooltip
+  predicate: tests
+  layer: testing
+  targetLayer: ux
+  category: structural
+- source: testing.testcasesketch.tooltip-on-open-change-and-default-open-757-controlled-with-on-open-change-is-on-the-escape-stack-d4e17689
+  target: ux.librarycomponent.tooltip
+  predicate: tests
+  layer: testing
+  targetLayer: ux
+  category: structural
+- source: testing.testcasesketch.tooltip-on-open-change-and-default-open-757-controlled-with-on-open-change-the-app-that-follows-the-0863c28a
+  target: ux.librarycomponent.tooltip
+  predicate: tests
+  layer: testing
+  targetLayer: ux
+  category: structural
+- source: testing.testcasesketch.tooltip-on-open-change-and-default-open-757-default-open-is-ignored-when-open-is-set
+  target: ux.librarycomponent.tooltip
+  predicate: tests
+  layer: testing
+  targetLayer: ux
+  category: structural
+- source: testing.testcasesketch.tooltip-on-open-change-and-default-open-757-default-open-starts-hidden-by-default
+  target: ux.librarycomponent.tooltip
+  predicate: tests
+  layer: testing
+  targetLayer: ux
+  category: structural
+- source: testing.testcasesketch.tooltip-on-open-change-and-default-open-757-default-open-starts-shown-and-escape-hides-it-and-2301fd32
+  target: ux.librarycomponent.tooltip
+  predicate: tests
+  layer: testing
+  targetLayer: ux
+  category: structural
+- source: testing.testcasesketch.tooltip-on-open-change-and-default-open-757-default-open-then-follows-hover-and-focus-as-an-8d8e3809
+  target: ux.librarycomponent.tooltip
+  predicate: tests
+  layer: testing
+  targetLayer: ux
+  category: structural
+- source: testing.testcasesketch.tooltip-on-open-change-and-default-open-757-does-not-fire-for-a-state-it-is-already-in-hovering-a-3137dcc0
+  target: ux.librarycomponent.tooltip
+  predicate: tests
+  layer: testing
+  targetLayer: ux
+  category: structural
+- source: testing.testcasesketch.tooltip-on-open-change-and-default-open-757-fires-false-on-escape-once-and-not-again-when-the-40067873
+  target: ux.librarycomponent.tooltip
+  predicate: tests
+  layer: testing
+  targetLayer: ux
+  category: structural
+- source: testing.testcasesketch.tooltip-on-open-change-and-default-open-757-fires-false-when-disabled-turns-on-while-it-is-shown
+  target: ux.librarycomponent.tooltip
+  predicate: tests
+  layer: testing
+  targetLayer: ux
+  category: structural
+- source: testing.testcasesketch.tooltip-on-open-change-and-default-open-757-fires-true-on-focus-and-false-on-blur
+  target: ux.librarycomponent.tooltip
+  predicate: tests
+  layer: testing
+  targetLayer: ux
+  category: structural
+- source: testing.testcasesketch.tooltip-on-open-change-and-default-open-757-fires-true-on-the-delayed-hover-show-and-false-on-203e6159
+  target: ux.librarycomponent.tooltip
+  predicate: tests
+  layer: testing
+  targetLayer: ux
+  category: structural
+- source: testing.testcasesketch.tooltip-on-open-change-and-default-open-757-uses-the-latest-callback
   target: ux.librarycomponent.tooltip
   predicate: tests
   layer: testing
@@ -17907,6 +18213,18 @@
   layer: testing
   targetLayer: application
   category: structural
+- source: testing.testcasesketch.two-overlays-opened-in-one-commit-a-modal-and-a-palette-the-later-one-in-the-tree-is-on-top
+  target: application.applicationfunction.overlay-escape-stack
+  predicate: tests
+  layer: testing
+  targetLayer: application
+  category: structural
+- source: testing.testcasesketch.two-overlays-opened-in-one-commit-two-modals-the-later-one-in-the-tree-is-on-top-and-the-first-a35f5b4a
+  target: application.applicationfunction.overlay-escape-stack
+  predicate: tests
+  layer: testing
+  targetLayer: application
+  category: structural
 - source: testing.testcasesketch.two-u-leads-to-one-node-in-one-gap-nest-instead-of-crossing
   target: motivation.requirement.orthogonal-edge-ends-follow-one-port-rule
   predicate: satisfies
@@ -17915,6 +18233,36 @@
   category: structural
 - source: testing.testcasesketch.two-u-leads-to-one-node-in-one-gap-nest-instead-of-crossing
   target: application.applicationfunction.orthogonal-port-plan
+  predicate: tests
+  layer: testing
+  targetLayer: application
+  category: structural
+- source: testing.testcasesketch.unmounting-an-overlay-hands-escape-back-an-open-palette-that-unmounts-the-next-escape-closes-the-f0b2af18
+  target: application.applicationfunction.overlay-escape-stack
+  predicate: tests
+  layer: testing
+  targetLayer: application
+  category: structural
+- source: testing.testcasesketch.unmounting-an-overlay-hands-escape-back-an-open-popover-that-unmounts-the-next-escape-closes-the-c618e96b
+  target: application.applicationfunction.overlay-escape-stack
+  predicate: tests
+  layer: testing
+  targetLayer: application
+  category: structural
+- source: testing.testcasesketch.unmounting-an-overlay-hands-escape-back-leaves-no-keydown-listener-on-the-document-once-every-e4a57d01
+  target: application.applicationfunction.overlay-escape-stack
+  predicate: tests
+  layer: testing
+  targetLayer: application
+  category: structural
+- source: testing.testcasesketch.unmounting-an-overlay-hands-escape-back-map-canvass-pin-popover-closed-by-the-app-the-next-escape-fb87c44e
+  target: application.applicationfunction.overlay-escape-stack
+  predicate: tests
+  layer: testing
+  targetLayer: application
+  category: structural
+- source: testing.testcasesketch.unmounting-an-overlay-hands-escape-back-map-canvass-pin-popover-unmounted-with-its-map-the-next-6ae0e704
+  target: application.applicationfunction.overlay-escape-stack
   predicate: tests
   layer: testing
   targetLayer: application
@@ -19291,6 +19639,11 @@
   category: structural
 - source: testing.testcoveragemodel.heimdall-ui-test-coverage
   target: testing.testcoveragetarget.toast-provider
+  predicate: composes
+  layer: testing
+  category: structural
+- source: testing.testcoveragemodel.heimdall-ui-test-coverage
+  target: testing.testcoveragetarget.tooltip
   predicate: composes
   layer: testing
   category: structural
@@ -30725,6 +31078,11 @@
   targetLayer: ux
   category: structural
 - source: testing.testcoveragetarget.overlay-escape-stack
+  target: testing.testcasesketch.an-ancestor-that-stops-escape-keeps-a-popover-open-the-stack-listens-on-document-so-stop-e23c015c
+  predicate: composes
+  layer: testing
+  category: structural
+- source: testing.testcoveragetarget.overlay-escape-stack
   target: testing.testcasesketch.command-palette-escape-closes-an-open-palette
   predicate: composes
   layer: testing
@@ -30750,6 +31108,31 @@
   layer: testing
   category: structural
 - source: testing.testcoveragetarget.overlay-escape-stack
+  target: testing.testcasesketch.ime-composition-757-an-enter-during-a-composition-does-not-run-the-highlighted-command-or-close-the-6fc1aa70
+  predicate: composes
+  layer: testing
+  category: structural
+- source: testing.testcoveragetarget.overlay-escape-stack
+  target: testing.testcasesketch.ime-composition-757-an-enter-during-a-composition-is-not-claimed-its-default-action-is-left-to-the-bbda2561
+  predicate: composes
+  layer: testing
+  category: structural
+- source: testing.testcoveragetarget.overlay-escape-stack
+  target: testing.testcasesketch.ime-composition-757-an-escape-during-a-composition-does-not-close-a-modal-the-next-plain-escape-does
+  predicate: composes
+  layer: testing
+  category: structural
+- source: testing.testcoveragetarget.overlay-escape-stack
+  target: testing.testcasesketch.ime-composition-757-an-escape-during-a-composition-does-not-close-the-command-palette
+  predicate: composes
+  layer: testing
+  category: structural
+- source: testing.testcoveragetarget.overlay-escape-stack
+  target: testing.testcasesketch.ime-composition-757-an-escape-during-a-composition-in-a-popover-field-closes-neither-the-popover-33000edc
+  predicate: composes
+  layer: testing
+  category: structural
+- source: testing.testcoveragetarget.overlay-escape-stack
   target: testing.testcasesketch.integration-escape-through-the-overlay-stack-a-command-palette-over-a-modal-the-first-escape-closes-be235956
   predicate: composes
   layer: testing
@@ -30771,6 +31154,11 @@
   category: structural
 - source: testing.testcoveragetarget.overlay-escape-stack
   target: testing.testcasesketch.map-canvas-pin-popover-inside-a-modal-the-first-escape-closes-only-the-pin-popover-the-second-e5147256
+  predicate: composes
+  layer: testing
+  category: structural
+- source: testing.testcoveragetarget.overlay-escape-stack
+  target: testing.testcasesketch.overlay-escape-stack-leaves-an-escape-pressed-during-an-ime-composition-to-the-composition
   predicate: composes
   layer: testing
   category: structural
@@ -30816,6 +31204,56 @@
   category: structural
 - source: testing.testcoveragetarget.overlay-escape-stack
   target: testing.testcasesketch.popover-inside-a-modal-the-first-escape-closes-only-the-popover-the-second-closes-the-modal
+  predicate: composes
+  layer: testing
+  category: structural
+- source: testing.testcoveragetarget.overlay-escape-stack
+  target: testing.testcasesketch.strict-mode-keeps-the-order-a-popover-in-a-modal-closes-first-the-modal-on-the-second-escape
+  predicate: composes
+  layer: testing
+  category: structural
+- source: testing.testcoveragetarget.overlay-escape-stack
+  target: testing.testcasesketch.strict-mode-leaves-no-keydown-listener-behind
+  predicate: composes
+  layer: testing
+  category: structural
+- source: testing.testcoveragetarget.overlay-escape-stack
+  target: testing.testcasesketch.strict-mode-registers-an-overlay-once-one-escape-closes-it-once-from-a-single-document-listener
+  predicate: composes
+  layer: testing
+  category: structural
+- source: testing.testcoveragetarget.overlay-escape-stack
+  target: testing.testcasesketch.two-overlays-opened-in-one-commit-a-modal-and-a-palette-the-later-one-in-the-tree-is-on-top
+  predicate: composes
+  layer: testing
+  category: structural
+- source: testing.testcoveragetarget.overlay-escape-stack
+  target: testing.testcasesketch.two-overlays-opened-in-one-commit-two-modals-the-later-one-in-the-tree-is-on-top-and-the-first-a35f5b4a
+  predicate: composes
+  layer: testing
+  category: structural
+- source: testing.testcoveragetarget.overlay-escape-stack
+  target: testing.testcasesketch.unmounting-an-overlay-hands-escape-back-an-open-palette-that-unmounts-the-next-escape-closes-the-f0b2af18
+  predicate: composes
+  layer: testing
+  category: structural
+- source: testing.testcoveragetarget.overlay-escape-stack
+  target: testing.testcasesketch.unmounting-an-overlay-hands-escape-back-an-open-popover-that-unmounts-the-next-escape-closes-the-c618e96b
+  predicate: composes
+  layer: testing
+  category: structural
+- source: testing.testcoveragetarget.overlay-escape-stack
+  target: testing.testcasesketch.unmounting-an-overlay-hands-escape-back-leaves-no-keydown-listener-on-the-document-once-every-e4a57d01
+  predicate: composes
+  layer: testing
+  category: structural
+- source: testing.testcoveragetarget.overlay-escape-stack
+  target: testing.testcasesketch.unmounting-an-overlay-hands-escape-back-map-canvass-pin-popover-closed-by-the-app-the-next-escape-fb87c44e
+  predicate: composes
+  layer: testing
+  category: structural
+- source: testing.testcoveragetarget.overlay-escape-stack
+  target: testing.testcasesketch.unmounting-an-overlay-hands-escape-back-map-canvass-pin-popover-unmounted-with-its-map-the-next-6ae0e704
   predicate: composes
   layer: testing
   category: structural
@@ -34113,6 +34551,352 @@
   layer: testing
   targetLayer: ux
   category: structural
+- source: testing.testcoveragetarget.tooltip
+  target: testing.testcasesketch.integration-tooltip-portal-draws-above-a-portalled-panel-the-trigger-sits-in-z-index-1000
+  predicate: composes
+  layer: testing
+  category: structural
+- source: testing.testcoveragetarget.tooltip
+  target: testing.testcasesketch.integration-tooltip-portal-escape-hides-the-card-and-focus-stays-on-the-trigger
+  predicate: composes
+  layer: testing
+  category: structural
+- source: testing.testcoveragetarget.tooltip
+  target: testing.testcasesketch.integration-tooltip-portal-follows-the-trigger-when-its-scroll-container-scrolls
+  predicate: composes
+  layer: testing
+  category: structural
+- source: testing.testcoveragetarget.tooltip
+  target: testing.testcasesketch.integration-tooltip-portal-keeps-the-triggers-own-aria-describedby-and-appends-the-tooltip-id
+  predicate: composes
+  layer: testing
+  category: structural
+- source: testing.testcoveragetarget.tooltip
+  target: testing.testcasesketch.integration-tooltip-portal-portal-false-keeps-the-card-inside-the-clipping-container
+  predicate: composes
+  layer: testing
+  category: structural
+- source: testing.testcoveragetarget.tooltip
+  target: testing.testcasesketch.integration-tooltip-portal-shows-in-full-from-inside-an-overflow-hidden-container
+  predicate: composes
+  layer: testing
+  category: structural
+- source: testing.testcoveragetarget.tooltip
+  target: testing.testcasesketch.integration-tooltip-portal-stays-inside-the-viewport-at-the-corner
+  predicate: composes
+  layer: testing
+  category: structural
+- source: testing.testcoveragetarget.tooltip
+  target: testing.testcasesketch.integration-tooltip-portal-the-card-can-be-pressed-and-its-text-selected-while-the-trigger-holds-e17afcfe
+  predicate: composes
+  layer: testing
+  category: structural
+- source: testing.testcoveragetarget.tooltip
+  target: testing.testcasesketch.integration-tooltip-portal-the-pointer-can-move-onto-the-card-without-hiding-it
+  predicate: composes
+  layer: testing
+  category: structural
+- source: testing.testcoveragetarget.tooltip
+  target: testing.testcasesketch.tooltip-aria-describedby-appends-the-tooltips-id-to-the-triggers-own-aria-describedby-while-shown
+  predicate: composes
+  layer: testing
+  category: structural
+- source: testing.testcoveragetarget.tooltip
+  target: testing.testcasesketch.tooltip-aria-describedby-does-not-repeat-the-id-when-the-trigger-already-lists-it
+  predicate: composes
+  layer: testing
+  category: structural
+- source: testing.testcoveragetarget.tooltip
+  target: testing.testcasesketch.tooltip-aria-describedby-sets-just-the-tooltip-id-when-the-trigger-has-none-and-restores-the-e918e822
+  predicate: composes
+  layer: testing
+  category: structural
+- source: testing.testcoveragetarget.tooltip
+  target: testing.testcasesketch.tooltip-card-press-while-the-trigger-holds-focus-757-does-not-keep-ignoring-blurs-after-a-press-b8db5dc4
+  predicate: composes
+  layer: testing
+  category: structural
+- source: testing.testcoveragetarget.tooltip
+  target: testing.testcasesketch.tooltip-card-press-while-the-trigger-holds-focus-757-does-not-keep-ignoring-blurs-once-the-card-has-b175bcf2
+  predicate: composes
+  layer: testing
+  category: structural
+- source: testing.testcoveragetarget.tooltip
+  target: testing.testcasesketch.tooltip-card-press-while-the-trigger-holds-focus-757-hides-on-a-blur-once-the-press-is-over
+  predicate: composes
+  layer: testing
+  category: structural
+- source: testing.testcoveragetarget.tooltip
+  target: testing.testcasesketch.tooltip-card-press-while-the-trigger-holds-focus-757-hides-when-focus-leaves-the-card-for-somewhere-5e1890ad
+  predicate: composes
+  layer: testing
+  category: structural
+- source: testing.testcoveragetarget.tooltip
+  target: testing.testcasesketch.tooltip-card-press-while-the-trigger-holds-focus-757-passes-a-pointerdown-on-the-card-to-the-app-8c97d757
+  predicate: composes
+  layer: testing
+  category: structural
+- source: testing.testcoveragetarget.tooltip
+  target: testing.testcasesketch.tooltip-card-press-while-the-trigger-holds-focus-757-stays-open-when-a-press-on-the-card-text-takes-b6c7be58
+  predicate: composes
+  layer: testing
+  category: structural
+- source: testing.testcoveragetarget.tooltip
+  target: testing.testcasesketch.tooltip-card-press-while-the-trigger-holds-focus-757-stays-open-when-focus-moves-from-the-card-back-bf147ccd
+  predicate: composes
+  layer: testing
+  category: structural
+- source: testing.testcoveragetarget.tooltip
+  target: testing.testcasesketch.tooltip-card-press-while-the-trigger-holds-focus-757-stays-open-when-focus-moves-from-the-trigger-485d8b20
+  predicate: composes
+  layer: testing
+  category: structural
+- source: testing.testcoveragetarget.tooltip
+  target: testing.testcasesketch.tooltip-card-press-while-the-trigger-holds-focus-757-stays-open-when-focus-moves-to-another-element-ade44130
+  predicate: composes
+  layer: testing
+  category: structural
+- source: testing.testcoveragetarget.tooltip
+  target: testing.testcasesketch.tooltip-card-press-while-the-trigger-holds-focus-757-still-hides-at-once-when-focus-goes-to-an-87d462fb
+  predicate: composes
+  layer: testing
+  category: structural
+- source: testing.testcoveragetarget.tooltip
+  target: testing.testcasesketch.tooltip-escape-wcag-1-4-13-dismissible-does-not-come-back-until-the-pointer-or-focus-enters-again
+  predicate: composes
+  layer: testing
+  category: structural
+- source: testing.testcoveragetarget.tooltip
+  target: testing.testcasesketch.tooltip-escape-wcag-1-4-13-dismissible-does-not-hide-a-controlled-tooltip-and-does-not-swallow-e6e404fd
+  predicate: composes
+  layer: testing
+  category: structural
+- source: testing.testcoveragetarget.tooltip
+  target: testing.testcasesketch.tooltip-escape-wcag-1-4-13-dismissible-hides-the-card-and-leaves-focus-on-the-trigger
+  predicate: composes
+  layer: testing
+  category: structural
+- source: testing.testcoveragetarget.tooltip
+  target: testing.testcasesketch.tooltip-escape-wcag-1-4-13-dismissible-ignores-other-keys
+  predicate: composes
+  layer: testing
+  category: structural
+- source: testing.testcoveragetarget.tooltip
+  target: testing.testcasesketch.tooltip-escape-wcag-1-4-13-dismissible-inside-a-modal-the-first-escape-hides-the-tooltip-the-second-c84f507d
+  predicate: composes
+  layer: testing
+  category: structural
+- source: testing.testcoveragetarget.tooltip
+  target: testing.testcasesketch.tooltip-host-and-containment-counts-a-click-on-the-portalled-card-as-inside-the-surface-that-holds-660521b9
+  predicate: composes
+  layer: testing
+  category: structural
+- source: testing.testcoveragetarget.tooltip
+  target: testing.testcasesketch.tooltip-host-and-containment-draws-a-portal-false-open-tooltip-inline-on-the-server
+  predicate: composes
+  layer: testing
+  category: structural
+- source: testing.testcoveragetarget.tooltip
+  target: testing.testcasesketch.tooltip-host-and-containment-draws-nothing-for-an-open-portalled-tooltip-on-the-server-and-does-not-2503794a
+  predicate: composes
+  layer: testing
+  category: structural
+- source: testing.testcoveragetarget.tooltip
+  target: testing.testcasesketch.tooltip-host-and-containment-names-the-card-once-it-is-drawn-on-the-client
+  predicate: composes
+  layer: testing
+  category: structural
+- source: testing.testcoveragetarget.tooltip
+  target: testing.testcasesketch.tooltip-host-and-containment-points-aria-describedby-at-the-card-only-where-the-card-is-in-the-7ef9d56d
+  predicate: composes
+  layer: testing
+  category: structural
+- source: testing.testcoveragetarget.tooltip
+  target: testing.testcasesketch.tooltip-host-and-containment-renders-in-the-nearest-data-overlay-root-instead-of-document-body
+  predicate: composes
+  layer: testing
+  category: structural
+- source: testing.testcoveragetarget.tooltip
+  target: testing.testcasesketch.tooltip-hoverable-wcag-1-4-13-hoverable-persistent-hides-a-short-time-after-the-pointer-leaves-the-a29e9b85
+  predicate: composes
+  layer: testing
+  category: structural
+- source: testing.testcoveragetarget.tooltip
+  target: testing.testcasesketch.tooltip-hoverable-wcag-1-4-13-hoverable-persistent-hides-at-once-when-focus-leaves-the-trigger
+  predicate: composes
+  layer: testing
+  category: structural
+- source: testing.testcoveragetarget.tooltip
+  target: testing.testcasesketch.tooltip-hoverable-wcag-1-4-13-hoverable-persistent-stays-open-while-the-pointer-crosses-the-gap-3cb8f733
+  predicate: composes
+  layer: testing
+  category: structural
+- source: testing.testcoveragetarget.tooltip
+  target: testing.testcasesketch.tooltip-hoverable-wcag-1-4-13-hoverable-persistent-stays-open-while-the-pointer-returns-to-the-48f71dd5
+  predicate: composes
+  layer: testing
+  category: structural
+- source: testing.testcoveragetarget.tooltip
+  target: testing.testcasesketch.tooltip-on-open-change-and-default-open-757-a-controlled-tooltip-asks-to-close-when-disabled-turns-46735bb5
+  predicate: composes
+  layer: testing
+  category: structural
+- source: testing.testcoveragetarget.tooltip
+  target: testing.testcasesketch.tooltip-on-open-change-and-default-open-757-controlled-with-no-on-open-change-unchanged-ignores-ac7fdaf1
+  predicate: composes
+  layer: testing
+  category: structural
+- source: testing.testcoveragetarget.tooltip
+  target: testing.testcasesketch.tooltip-on-open-change-and-default-open-757-controlled-with-no-on-open-change-unchanged-is-not-on-5e1b5936
+  predicate: composes
+  layer: testing
+  category: structural
+- source: testing.testcoveragetarget.tooltip
+  target: testing.testcasesketch.tooltip-on-open-change-and-default-open-757-controlled-with-on-open-change-asks-to-close-on-pointer-f5743ca2
+  predicate: composes
+  layer: testing
+  category: structural
+- source: testing.testcoveragetarget.tooltip
+  target: testing.testcasesketch.tooltip-on-open-change-and-default-open-757-controlled-with-on-open-change-does-not-ask-to-open-f1bdbfc1
+  predicate: composes
+  layer: testing
+  category: structural
+- source: testing.testcoveragetarget.tooltip
+  target: testing.testcasesketch.tooltip-on-open-change-and-default-open-757-controlled-with-on-open-change-is-off-the-stack-while-96b0b0c4
+  predicate: composes
+  layer: testing
+  category: structural
+- source: testing.testcoveragetarget.tooltip
+  target: testing.testcasesketch.tooltip-on-open-change-and-default-open-757-controlled-with-on-open-change-is-on-the-escape-stack-d4e17689
+  predicate: composes
+  layer: testing
+  category: structural
+- source: testing.testcoveragetarget.tooltip
+  target: testing.testcasesketch.tooltip-on-open-change-and-default-open-757-controlled-with-on-open-change-the-app-that-follows-the-0863c28a
+  predicate: composes
+  layer: testing
+  category: structural
+- source: testing.testcoveragetarget.tooltip
+  target: testing.testcasesketch.tooltip-on-open-change-and-default-open-757-default-open-is-ignored-when-open-is-set
+  predicate: composes
+  layer: testing
+  category: structural
+- source: testing.testcoveragetarget.tooltip
+  target: testing.testcasesketch.tooltip-on-open-change-and-default-open-757-default-open-starts-hidden-by-default
+  predicate: composes
+  layer: testing
+  category: structural
+- source: testing.testcoveragetarget.tooltip
+  target: testing.testcasesketch.tooltip-on-open-change-and-default-open-757-default-open-starts-shown-and-escape-hides-it-and-2301fd32
+  predicate: composes
+  layer: testing
+  category: structural
+- source: testing.testcoveragetarget.tooltip
+  target: testing.testcasesketch.tooltip-on-open-change-and-default-open-757-default-open-then-follows-hover-and-focus-as-an-8d8e3809
+  predicate: composes
+  layer: testing
+  category: structural
+- source: testing.testcoveragetarget.tooltip
+  target: testing.testcasesketch.tooltip-on-open-change-and-default-open-757-does-not-fire-for-a-state-it-is-already-in-hovering-a-3137dcc0
+  predicate: composes
+  layer: testing
+  category: structural
+- source: testing.testcoveragetarget.tooltip
+  target: testing.testcasesketch.tooltip-on-open-change-and-default-open-757-fires-false-on-escape-once-and-not-again-when-the-40067873
+  predicate: composes
+  layer: testing
+  category: structural
+- source: testing.testcoveragetarget.tooltip
+  target: testing.testcasesketch.tooltip-on-open-change-and-default-open-757-fires-false-when-disabled-turns-on-while-it-is-shown
+  predicate: composes
+  layer: testing
+  category: structural
+- source: testing.testcoveragetarget.tooltip
+  target: testing.testcasesketch.tooltip-on-open-change-and-default-open-757-fires-true-on-focus-and-false-on-blur
+  predicate: composes
+  layer: testing
+  category: structural
+- source: testing.testcoveragetarget.tooltip
+  target: testing.testcasesketch.tooltip-on-open-change-and-default-open-757-fires-true-on-the-delayed-hover-show-and-false-on-203e6159
+  predicate: composes
+  layer: testing
+  category: structural
+- source: testing.testcoveragetarget.tooltip
+  target: testing.testcasesketch.tooltip-on-open-change-and-default-open-757-uses-the-latest-callback
+  predicate: composes
+  layer: testing
+  category: structural
+- source: testing.testcoveragetarget.tooltip
+  target: testing.testcasesketch.tooltip-portal-false-keeps-the-card-inside-the-wrapper-placed-with-css-as-before
+  predicate: composes
+  layer: testing
+  category: structural
+- source: testing.testcoveragetarget.tooltip
+  target: testing.testcasesketch.tooltip-portal-false-still-hides-on-escape-and-keeps-aria-describedby
+  predicate: composes
+  layer: testing
+  category: structural
+- source: testing.testcoveragetarget.tooltip
+  target: testing.testcasesketch.tooltip-portal-keeps-the-card-inside-the-viewport-at-a-horizontal-edge
+  predicate: composes
+  layer: testing
+  category: structural
+- source: testing.testcoveragetarget.tooltip
+  target: testing.testcasesketch.tooltip-portal-keeps-the-tooltip-wrapper-span-around-the-trigger
+  predicate: composes
+  layer: testing
+  category: structural
+- source: testing.testcoveragetarget.tooltip
+  target: testing.testcasesketch.tooltip-portal-places-the-card-from-the-trigger-rect-above-when-there-is-room-flipped-below-when-08025edf
+  predicate: composes
+  layer: testing
+  category: structural
+- source: testing.testcoveragetarget.tooltip
+  target: testing.testcasesketch.tooltip-portal-re-measures-on-scroll-and-resize-while-open
+  predicate: composes
+  layer: testing
+  category: structural
+- source: testing.testcoveragetarget.tooltip
+  target: testing.testcasesketch.tooltip-portal-removes-the-card-from-the-body-when-it-hides
+  predicate: composes
+  layer: testing
+  category: structural
+- source: testing.testcoveragetarget.tooltip
+  target: testing.testcasesketch.tooltip-portal-renders-the-card-in-document-body-outside-the-wrapper-and-an-overflowhidden-container
+  predicate: composes
+  layer: testing
+  category: structural
+- source: testing.testcoveragetarget.tooltip
+  target: testing.testcasesketch.tooltip-props-follows-open-when-controlled-in-the-portal
+  predicate: composes
+  layer: testing
+  category: structural
+- source: testing.testcoveragetarget.tooltip
+  target: testing.testcasesketch.tooltip-props-forwards-a-callback-ref
+  predicate: composes
+  layer: testing
+  category: structural
+- source: testing.testcoveragetarget.tooltip
+  target: testing.testcasesketch.tooltip-props-forwards-ref-to-the-tooltip-wrapper-span
+  predicate: composes
+  layer: testing
+  category: structural
+- source: testing.testcoveragetarget.tooltip
+  target: testing.testcasesketch.tooltip-props-puts-data-testid-aria-and-style-on-the-card-not-the-wrapper
+  predicate: composes
+  layer: testing
+  category: structural
+- source: testing.testcoveragetarget.tooltip
+  target: testing.testcasesketch.tooltip-props-shows-nothing-for-null-content-or-when-disabled
+  predicate: composes
+  layer: testing
+  category: structural
+- source: testing.testcoveragetarget.tooltip
+  target: ux.librarycomponent.tooltip
+  predicate: covers
+  layer: testing
+  targetLayer: ux
+  category: structural
 - source: testing.testcoveragetarget.tooltip-placement
   target: testing.testcasesketch.compute-tooltip-position-clamps-along-the-cross-axis-near-a-side-edge
   predicate: composes
@@ -35195,6 +35979,12 @@
   category: structural
 - source: ux.librarycomponent.command-palette
   target: motivation.principle.two-surface-shell-and-canvas
+  predicate: satisfies
+  layer: ux
+  targetLayer: motivation
+  category: structural
+- source: ux.librarycomponent.command-palette
+  target: motivation.requirement.escape-and-enter-during-an-ime-composition-belong-to-the-composition
   predicate: satisfies
   layer: ux
   targetLayer: motivation

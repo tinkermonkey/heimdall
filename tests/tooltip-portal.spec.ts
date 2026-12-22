@@ -81,6 +81,28 @@ test.describe('integration: Tooltip portal', () => {
     await expect(card).toHaveCount(0)
   })
 
+  test('the card can be pressed and its text selected while the trigger holds focus', async ({ page }) => {
+    const trigger = page.getByRole('button', { name: 'Pressable' })
+    await trigger.click()
+    await expect(trigger).toBeFocused()
+    const card = page.getByTestId('press-card')
+    await expect(card).toBeVisible()
+
+    // A press on the card's text takes focus off the trigger: the card stays, and double-clicking the text selects it.
+    await page.getByTestId('press-text').dblclick()
+    await expect(card).toBeVisible()
+    expect(await page.evaluate(() => window.getSelection()?.toString().trim())).not.toBe('')
+
+    // So does a press on a link in the card, and the link takes the click.
+    await page.getByTestId('press-link').click()
+    await expect(page).toHaveURL(/#pressed$/)
+    await expect(card).toBeVisible()
+
+    // Focus and the pointer then leave for the page: the card goes.
+    await page.mouse.click(700, 500)
+    await expect(card).toHaveCount(0)
+  })
+
   test('draws above a portalled panel the trigger sits in (z-index 1000)', async ({ page }) => {
     await page.getByRole('button', { name: 'Layered' }).hover()
     const card = page.getByTestId('layered-card')

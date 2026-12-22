@@ -417,7 +417,7 @@ export function CommandPaletteShowcase() {
 
 function AlignDemo({ align, justify }: { align: PopoverAlign; justify: 'flex-start' | 'flex-end' | 'center' }) {
   return (
-    <div style={{ width: 360, display: 'flex', justifyContent: justify, padding: 8, border: '1px dashed rgb(var(--canvas-border, 229 231 235))', borderRadius: 6 }}>
+    <div style={{ width: 360, display: 'flex', justifyContent: justify, padding: 8, border: '1px dashed rgb(var(--canvas-border))', borderRadius: 6 }}>
       <Popover placement="bottom" align={align}>
         <Popover.Trigger>
           <Button variant="secondary" size="sm">align="{align}"</Button>
@@ -474,7 +474,8 @@ export function PopoverShowcase() {
 }
 
 export function TooltipShowcase() {
-  const clip = { width: 280, height: 64, overflow: 'hidden', padding: 8, border: '1px dashed rgb(var(--canvas-border, 229 231 235))', borderRadius: 6 } as const
+  const [pinned, setPinned] = useState(true)
+  const clip = { width: 280, height: 64, overflow: 'hidden', padding: 8, border: '1px dashed rgb(var(--canvas-border))', borderRadius: 6 } as const
   return (
     <div>
       <PageHeader name="Tooltip" description="Short hover or focus hint on a single child. The card renders in a portal on document.body, so a panel with overflow: hidden doesn't clip it." />
@@ -511,6 +512,14 @@ export function TooltipShowcase() {
           </div>
         </DemoRow>
       </ShowcaseSection>
+      <ShowcaseSection label="Controlled, with onOpenChange" description="open is the app's, and onOpenChange is how the tooltip asks it to change: hover and focus ask to show it, and pointer leave, blur and Escape ask to hide it. This one starts shown; press Escape or move off the button, and the app hides it. Without onOpenChange, a controlled tooltip takes none of these and stays off the Escape stack.">
+        <DemoRow>
+          <Tooltip content="Unlinks 47 individuals." open={pinned} onOpenChange={setPinned} delay={0}>
+            <Button variant="secondary" size="sm">Delete class</Button>
+          </Tooltip>
+          <span style={{ fontSize: 12, fontFamily: 'var(--font-mono)' }}>open = {String(pinned)}</span>
+        </DemoRow>
+      </ShowcaseSection>
       <ShowcaseSection label="Props">
         <PropsTable>
           <PropRow name="content" type="ReactNode" description="Card body; null or undefined shows nothing" />
@@ -519,7 +528,9 @@ export function TooltipShowcase() {
           <PropRow name="delay" type="number" def="200" description="Show delay in ms (uncontrolled only)" />
           <PropRow name="offset" type="number" def="6" description="Gap between trigger and card in px" />
           <PropRow name="portal" type="boolean" def="true" description="Render the card in a portal on document.body. false keeps it inside the wrapper, clipped by an overflow ancestor" />
-          <PropRow name="open" type="boolean" description="Controlled visibility; ignores hover, focus and Escape" />
+          <PropRow name="open" type="boolean" description="Controlled visibility. With no onOpenChange it ignores hover, focus and Escape, and is not on the Escape stack" />
+          <PropRow name="defaultOpen" type="boolean" def="false" description="Whether an uncontrolled tooltip starts shown" />
+          <PropRow name="onOpenChange" type="(open: boolean) => void" description="Fires on every show and dismissal (hover or focus show, pointer leave, blur, Escape, disabled). Controlled with this callback, they are requests, and Escape reaches it while the tooltip is shown" />
           <PropRow name="disabled" type="boolean" def="false" description="Suppresses the tooltip" />
           <PropRow name="id" type="string" description="Id of the card, for a trigger elsewhere that references it with aria-describedby" />
           <PropRow name="className" type="string" description="Extra class on the card" />

@@ -26,13 +26,24 @@ export interface TooltipProps
   disabled?: boolean
   /**
    * Drives visibility externally instead of the component's own pointer-enter/leave and
-   * focus/blur tracking on `children` — e.g. GraphCanvas's nodeTooltip/edgeTooltip overlay, whose
-   * hover state lives on the node/edge itself rather than on whatever wraps this Tooltip. When
-   * set, `children`'s pointer/focus events no longer show or hide the tooltip and `delay` has no
-   * effect; visibility tracks this prop directly, and Escape does not hide it (there is no change
-   * callback: the caller owns the state). Omit for the default hover/focus-driven behavior.
+   * focus/blur tracking on `children`, for a tooltip whose hover state lives somewhere other than
+   * the element this Tooltip wraps. Visibility tracks this prop directly. With no `onOpenChange`, `children`'s pointer/focus events and Escape
+   * do not show or hide it (the caller owns the state) and `delay` has no effect. With
+   * `onOpenChange`, hovering and focusing the trigger ask for it to open (after `delay`), and
+   * pointer leave, blur and Escape ask for it to close: the caller decides by updating `open`.
+   * Omit for the default hover/focus-driven behavior.
    */
   open?: boolean
+  /** Whether an uncontrolled tooltip starts shown. Ignored when `open` is set. Default `false`. */
+  defaultOpen?: boolean
+  /**
+   * Called with the next visibility on every show and every dismissal: the delayed hover or focus
+   * show, pointer leave, blur, Escape, and `disabled` turning on while shown. It fires for a
+   * controlled tooltip too, as a request: the tooltip then follows `open`. A controlled tooltip
+   * (`open`) is on the Escape stack only while it is shown and has this callback; without it Escape
+   * passes through to the overlay underneath, as before.
+   */
+  onOpenChange?: (open: boolean) => void
   /**
    * Optional externally-controlled id for the tooltip card element. When provided, this id is used
    * instead of the auto-generated one, allowing trigger elements elsewhere in the DOM to reference
@@ -53,8 +64,9 @@ export interface TooltipProps
 /**
  * Short hover/focus hint on a single child. The `.tooltip-wrapper` span stays around `children`;
  * the forwarded `ref` is that span's. Other props (`data-testid`, `aria-*`, `style`) go on the card.
- * Meets WCAG 1.4.13: the pointer can move onto the card, Escape hides it without moving focus, and
- * it stays until the pointer or focus leaves.
+ * Meets WCAG 1.4.13: the pointer can move onto the card, and Escape hides it without moving focus.
+ * It hides 100ms after the pointer leaves the trigger and the card, as soon as focus leaves both,
+ * and on Escape. The card can be pressed and selected while the trigger holds focus.
  */
 export const Tooltip = forwardRef<HTMLSpanElement, TooltipProps>(function Tooltip(
   {
@@ -66,16 +78,29 @@ export const Tooltip = forwardRef<HTMLSpanElement, TooltipProps>(function Toolti
     className = '',
     disabled = false,
     open,
+    defaultOpen = false,
+    onOpenChange,
     id,
     portal = true,
     style,
+    onPointerDown: onCardPointerDown,
     ...cardProps
   },
   ref,
 ) {
   const isControlled = open !== undefined
-  const [uncontrolledVisible, setUncontrolledVisible] = useState(false)
+  const [uncontrolledVisible, setUncontrolledVisible] = useState(defaultOpen)
   const visible = isControlled ? open : uncontrolledVisible
+  // Hover, focus and Escape can change an uncontrolled tooltip, or ask a controlled one that has onOpenChange.
+  const canRequest = !isControlled || typeof onOpenChange === 'function'
+  const visibleRef = useRef(visible)
+  visibleRef.current = visible
+  const onOpenChangeRef = useRef(onOpenChange)
+  onOpenChangeRef.current = onOpenChange
+  // The latest setOpen, so a timer started in an earlier render does not act on stale props.
+  const setOpenRef = useRef<(next: boolean) => void>(() => {})
+  const pressingCard = useRef(false)
+  const releaseCardPress = useRef<(() => void) | null>(null)
   const [resolvedPlacement, setResolvedPlacement] = useState<TooltipPlacement>(placement)
   const showTimer = useRef<ReturnType<typeof setTimeout>>()
   const hideTimer = useRef<ReturnType<typeof setTimeout>>()
@@ -102,6 +127,7 @@ export const Tooltip = forwardRef<HTMLSpanElement, TooltipProps>(function Toolti
     () => () => {
       clearTimeout(showTimer.current)
       clearTimeout(hideTimer.current)
+      releaseCardPress.current?.()
     },
     [],
   )
@@ -110,11 +136,17 @@ export const Tooltip = forwardRef<HTMLSpanElement, TooltipProps>(function Toolti
     if (disabled) {
       clearTimeout(showTimer.current)
       clearTimeout(hideTimer.current)
-      if (!isControlled) setUncontrolledVisible(false)
+      if (canRequest) setOpenRef.current(false)
     }
-  }, [disabled, isControlled])
+  }, [disabled, canRequest])
 
   const showTooltip = visible && !disabled && content != null
+
+  // With no card there is nothing to protect: a press whose pointerup never came (a context menu
+  // took it) must not leave the next blur ignored.
+  useEffect(() => {
+    if (!showTooltip) releaseCardPress.current?.()
+  }, [showTooltip])
 
   // Resets to the caller-requested placement on hide, so a flip applied while visible (below)
   // doesn't linger unflipped into the next show — uncontrolled mode gets this for free from
@@ -211,44 +243,89 @@ export const Tooltip = forwardRef<HTMLSpanElement, TooltipProps>(function Toolti
     return registerPortalOwner(card, anchor)
   }, [portalled, showTooltip, host])
 
+  // Every show and dismissal goes through here: an uncontrolled tooltip changes its own state, a
+  // controlled one only asks. A request for the state it is already in is dropped.
+  const setOpen = (next: boolean) => {
+    if (visibleRef.current === next) return
+    if (!isControlled) {
+      visibleRef.current = next
+      setUncontrolledVisible(next)
+    }
+    onOpenChangeRef.current?.(next)
+  }
+  setOpenRef.current = setOpen
+
   const show = () => {
-    if (disabled || isControlled) return
+    if (disabled || !canRequest) return
     clearTimeout(hideTimer.current)
     clearTimeout(showTimer.current)
-    if (uncontrolledVisible) return
+    if (visibleRef.current) return
     showTimer.current = setTimeout(() => {
       setResolvedPlacement(placement)
-      setUncontrolledVisible(true)
+      setOpenRef.current(true)
     }, delay)
   }
 
   // Pointer leaving the trigger or the card hides after a short delay, so the pointer can cross
   // the gap onto the card (WCAG 1.4.13 hoverable); entering either cancels it.
   const scheduleHide = () => {
-    if (isControlled) return
+    if (!canRequest) return
     clearTimeout(showTimer.current)
     clearTimeout(hideTimer.current)
-    hideTimer.current = setTimeout(() => setUncontrolledVisible(false), HIDE_DELAY_MS)
+    hideTimer.current = setTimeout(() => setOpenRef.current(false), HIDE_DELAY_MS)
   }
 
   const hide = () => {
-    if (isControlled) return
+    if (!canRequest) return
     clearTimeout(showTimer.current)
     clearTimeout(hideTimer.current)
-    setUncontrolledVisible(false)
+    setOpen(false)
   }
 
   const keepOpen = () => clearTimeout(hideTimer.current)
 
+  // A press on the card (its text, or a link in it) moves focus off the trigger, to the link or to
+  // the body, before the press ends. Until it does, that blur is not the user leaving.
+  const handleCardPointerDown = (e: React.PointerEvent<HTMLDivElement>) => {
+    onCardPointerDown?.(e)
+    releaseCardPress.current?.()
+    pressingCard.current = true
+    const release = () => {
+      pressingCard.current = false
+      window.removeEventListener('pointerup', release, true)
+      window.removeEventListener('pointercancel', release, true)
+      window.removeEventListener('contextmenu', release, true)
+      releaseCardPress.current = null
+    }
+    releaseCardPress.current = release
+    window.addEventListener('pointerup', release, true)
+    window.addEventListener('pointercancel', release, true)
+    window.addEventListener('contextmenu', release, true)
+  }
+
+  // Focus leaving for somewhere inside the wrapper or the card is not leaving. A blur inside the
+  // card reaches this handler too: React bubbles it through the portal to the wrapper.
+  const handleBlur = (e: React.FocusEvent) => {
+    const next = e.relatedTarget
+    if (pressingCard.current) return
+    if (next instanceof Node && (wrapperRef.current?.contains(next) || tooltipRef.current?.contains(next))) return
+    hide()
+  }
+
   // Escape hides the card and leaves focus where it was. It joins the shared overlay stack, so
-  // inside a Modal the first Escape closes the tooltip and the second the Modal.
-  useOverlayEscape(showTooltip && !isControlled, hide)
+  // inside a Modal the first Escape closes the tooltip and the second the Modal. A controlled
+  // tooltip with no onOpenChange has nothing to close it with, so it stays off the stack and an
+  // Escape reaches the overlay under it.
+  useOverlayEscape(showTooltip && canRequest, hide)
 
   const describedBy = (() => {
     const own = (children.props as { 'aria-describedby'?: string })['aria-describedby']
     if (!own) return tooltipId
     return own.split(/\s+/).includes(tooltipId) ? own : `${own} ${tooltipId}`
   })()
+
+  // The id aria-describedby names has to be in the document: a portalled card is drawn only on the client.
+  const cardDrawn = showTooltip && (!portal || !!host)
 
   const card = showTooltip && (
     <div
@@ -263,6 +340,7 @@ export const Tooltip = forwardRef<HTMLSpanElement, TooltipProps>(function Toolti
       style={{ ...style, '--tooltip-offset': `${offset}px` } as React.CSSProperties}
       onPointerEnter={keepOpen}
       onPointerLeave={scheduleHide}
+      onPointerDown={handleCardPointerDown}
     >
       {content}
     </div>
@@ -275,9 +353,9 @@ export const Tooltip = forwardRef<HTMLSpanElement, TooltipProps>(function Toolti
       onPointerEnter={show}
       onPointerLeave={scheduleHide}
       onFocus={show}
-      onBlur={hide}
+      onBlur={handleBlur}
     >
-      {React.cloneElement(children, showTooltip ? { 'aria-describedby': describedBy } : {})}
+      {React.cloneElement(children, cardDrawn ? { 'aria-describedby': describedBy } : {})}
       {portal ? host && card && createPortal(card, host) : card}
     </span>
   )

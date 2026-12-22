@@ -1,0 +1,14 @@
+id: changeset-1797946029564-7rpb55dgy
+name: extract-757-as-built
+description: "As-built record of #757: the test cases the build added, checked against the plan overlay-review-fixes-757."
+created: 2026-12-22T13:27:09.595Z
+modified: 2026-12-22T13:36:51.608Z
+status: recorded
+baseSnapshot: v2:sha256:4df82f86b557628e6f61dfec4c0e49c4c576878c51f1b60563448497eeed139f
+origin:
+  kind: extract
+purpose: verification
+verifies: changeset-1797945374087-od0rit3z1
+scope:
+  since: origin/main
+  codeCommit: 9240b4b71caf08eb2efbd941ab0ae94c497e6453

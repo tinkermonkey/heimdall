@@ -113,6 +113,31 @@ motivation.requirement.dropdown-panels-render-in-a-portal-by-default:
     created_at: 2026-11-24T19:01:20.527Z
     updated_at: 2026-11-24T19:01:20.527Z
     version: 1
+motivation.requirement.escape-and-enter-during-an-ime-composition-belong-to-the-composition:
+  id: 5833b8ce-5afe-45f1-a0f0-0b5dcd5def82
+  path: motivation.requirement.escape-and-enter-during-an-ime-composition-belong-to-the-composition
+  spec_node_id: motivation.requirement
+  type: requirement
+  layer_id: motivation
+  name: Escape and Enter During an IME Composition Belong to the Composition
+  description: "Decision #757 (Austin, 2026-12-22): an Escape or Enter pressed while an IME composition is open (isComposing) cancels or commits the composition and is not acted on by the overlay Escape stack's document listener or by CommandPalette's Enter, as ConfirmDialog's typed-name field and Topbar's search already do. GraphCanvas's own in-canvas Escape handler and the palette's arrow keys are outside this decision. Safari sends the Enter that commits a candidate after compositionend, so isComposing is false for it and it is not covered."
+  attributes:
+    requirementType: functional
+    priority: medium
+    obligation: must
+  source_reference:
+    provenance: manual
+    locations:
+      - file: src/hooks/useOverlayEscape.ts
+        symbol: useOverlayEscape
+      - file: src/hooks/useOverlayEscape.ts
+        symbol: createOverlayEscapeStack
+      - file: src/components/CommandPalette.tsx
+        symbol: CommandPalette
+  metadata:
+    created_at: 2026-12-22T13:18:18.093Z
+    updated_at: 2026-12-22T13:18:18.093Z
+    version: 1
 motivation.requirement.escape-closes-only-the-topmost-overlay:
   id: d26371fd-b868-497e-8749-187ab266989f
   path: motivation.requirement.escape-closes-only-the-topmost-overlay
@@ -590,7 +615,7 @@ motivation.requirement.tooltip-is-dismissible-hoverable-and-persistent:
   type: requirement
   layer_id: motivation
   name: Tooltip Is Dismissible, Hoverable and Persistent
-  description: "Decision #665 (WCAG 1.4.13): Tooltip's card renders in a portal on document.body so an overflow ancestor cannot clip it; Escape hides it without moving focus; the pointer can move onto the card without closing it; the trigger's own aria-describedby is kept, with the tooltip id appended."
+  description: "Decision #665 (WCAG 1.4.13), extended by #757: Tooltip's card renders in a portal in resolveOverlayHost's host (the fullscreen element, or the nearest [data-overlay-root], when the trigger is in one; else document.body) so an overflow ancestor cannot clip it; Escape hides it without moving focus, and a controlled tooltip is closed by Escape through onOpenChange (with no onOpenChange it stays off the Escape stack); the pointer can move onto the card, and the card can be pressed and selected while the trigger holds focus; a click on the portalled card counts as inside the Popover or dropdown panel that holds the trigger; the trigger's own aria-describedby is kept, with the tooltip id appended once the card is in the document."
   attributes:
     requirementType: functional
     priority: medium
@@ -601,8 +626,8 @@ motivation.requirement.tooltip-is-dismissible-hoverable-and-persistent:
         symbol: Tooltip
   metadata:
     created_at: 2026-12-22T01:00:39.076Z
-    updated_at: 2026-12-22T01:00:39.076Z
-    version: 1
+    updated_at: 2026-12-22T13:36:49.410Z
+    version: 2
 motivation.requirement.upstream-publishing-workflows-are-inert-in-a-mirror:
   id: 3de7e031-6424-4600-8f90-4f9023e62e48
   path: motivation.requirement.upstream-publishing-workflows-are-inert-in-a-mirror

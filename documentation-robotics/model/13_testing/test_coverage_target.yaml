@@ -1953,7 +1953,7 @@ testing.testcoveragetarget.overlay-escape-stack:
   type: testcoveragetarget
   layer_id: testing
   name: Overlay Escape Stack
-  description: "Vitest src/components/__tests__/popoverPaletteEscape.test.tsx and Playwright spec tests/overlay-escape-stack.spec.ts: Escape through the overlay stack for Popover, CommandPalette and MapCanvas's pin popover inside a Modal or Lightbox (#744)."
+  description: "Vitest src/components/__tests__/popoverPaletteEscape.test.tsx, src/components/__tests__/overlayEscapeStack.test.tsx and src/hooks/__tests__/useOverlayEscape.test.ts, and Playwright spec tests/overlay-escape-stack.spec.ts: Escape through the overlay stack for Popover, CommandPalette and MapCanvas's pin popover inside a Modal or Lightbox (#744), and the stack's life cycle (unmount hands Escape back and removes the listener, StrictMode, overlays opened in one commit, an ancestor's stopPropagation) and the IME composition guard (#757)."
   attributes:
     targetType: ui-component
   source_reference:
@@ -1961,10 +1961,12 @@ testing.testcoveragetarget.overlay-escape-stack:
     locations:
       - file: src/components/__tests__/popoverPaletteEscape.test.tsx
       - file: tests/overlay-escape-stack.spec.ts
+      - file: src/components/__tests__/overlayEscapeStack.test.tsx
+      - file: src/hooks/__tests__/useOverlayEscape.test.ts
   metadata:
     created_at: 2026-12-22T03:02:11.335Z
-    updated_at: 2026-12-22T03:06:50.459Z
-    version: 2
+    updated_at: 2026-12-22T13:36:49.434Z
+    version: 3
 testing.testcoveragetarget.overlay-portal:
   id: 1eb3eeaa-a63e-4cd8-ad11-c00556617a17
   path: testing.testcoveragetarget.overlay-portal
@@ -2502,6 +2504,26 @@ testing.testcoveragetarget.toast-provider:
     created_at: 2026-12-22T01:29:13.443Z
     updated_at: 2026-12-22T13:31:05.895Z
     version: 2
+testing.testcoveragetarget.tooltip:
+  id: 7ac9fd8d-4bef-4e89-a405-26cbdccae89a
+  path: testing.testcoveragetarget.tooltip
+  spec_node_id: testing.testcoveragetarget
+  type: testcoveragetarget
+  layer_id: testing
+  name: Tooltip
+  description: "Vitest src/components/__tests__/Tooltip.test.tsx and Playwright tests/tooltip-portal.spec.ts: the portalled card and its placement, host and containment, the hoverable and dismissible card, a pressable card while the trigger holds focus, onOpenChange and defaultOpen, aria-describedby, and the props."
+  attributes:
+    targetType: ui-component
+    priority: medium
+  source_reference:
+    provenance: manual
+    locations:
+      - file: src/components/__tests__/Tooltip.test.tsx
+      - file: tests/tooltip-portal.spec.ts
+  metadata:
+    created_at: 2026-12-22T13:18:18.093Z
+    updated_at: 2026-12-22T13:18:18.093Z
+    version: 1
 testing.testcoveragetarget.tooltip-placement:
   id: 1a9b9c84-4823-4b02-b737-8a39f3e7afa3
   path: testing.testcoveragetarget.tooltip-placement

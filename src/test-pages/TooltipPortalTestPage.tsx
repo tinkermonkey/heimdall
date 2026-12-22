@@ -2,7 +2,8 @@ import { Button } from '../components/Button'
 import { Tooltip } from '../components/Tooltip'
 
 // Tooltip in the places that used to clip or misplace it (#665): an overflow:hidden panel, a scrolling
-// list, the viewport corner, a trigger with its own aria-describedby, and the inline portal={false} card.
+// list, the viewport corner, a trigger with its own aria-describedby, the inline portal={false} card, and a card
+// with text and a link to press while the trigger holds focus (#757).
 export default function TooltipPortalTestPage() {
   return (
     <div style={{ padding: 24, display: 'flex', flexDirection: 'column', gap: 32 }}>
@@ -36,6 +37,22 @@ export default function TooltipPortalTestPage() {
       <div data-testid="inline-clip" style={{ width: 260, height: 60, overflow: 'hidden', border: '1px solid rgb(var(--canvas-border))', padding: 8 }}>
         <Tooltip content="Inline card, clipped as before." delay={0} portal={false} data-testid="inline-card">
           <Button variant="secondary" size="sm">Inline</Button>
+        </Tooltip>
+      </div>
+
+      <div>
+        <Tooltip
+          content={
+            <span>
+              <span data-testid="press-text">Select this text</span>
+              {' or '}
+              <a href="#pressed" data-testid="press-link">open the guide</a>
+            </span>
+          }
+          delay={0}
+          data-testid="press-card"
+        >
+          <Button variant="secondary" size="sm">Pressable</Button>
         </Tooltip>
       </div>
 
