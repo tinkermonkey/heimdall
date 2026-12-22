@@ -4825,6 +4825,11 @@
   predicate: accesses
   layer: technology
   category: structural
+- source: technology.technologyfunction.release-changelog-gathering
+  target: technology.technologyprocess.release-to-npm
+  predicate: flows-to
+  layer: technology
+  category: structural
 - source: technology.technologyfunction.stylesheet-load-order-check
   target: technology.artifact.per-component-stylesheets
   predicate: accesses
@@ -4842,6 +4847,11 @@
   category: structural
 - source: technology.technologyfunction.stylesheet-splitting-and-ordering
   target: technology.artifact.per-component-stylesheets
+  predicate: accesses
+  layer: technology
+  category: structural
+- source: technology.technologyprocess.ci-checks-workflow
+  target: technology.artifact.changelog-gather-script
   predicate: accesses
   layer: technology
   category: structural
@@ -4902,6 +4912,11 @@
   category: structural
 - source: technology.technologyprocess.npm-run-build-vite-build
   target: technology.artifact.vite
+  predicate: accesses
+  layer: technology
+  category: structural
+- source: technology.technologyprocess.release-to-npm
+  target: technology.artifact.changelog-gather-script
   predicate: accesses
   layer: technology
   category: structural
@@ -18524,6 +18539,11 @@
   layer: testing
   category: structural
 - source: testing.testcoveragemodel.heimdall-ui-test-coverage
+  target: testing.testcoveragetarget.changelog-gather-script-tests
+  predicate: composes
+  layer: testing
+  category: structural
+- source: testing.testcoveragemodel.heimdall-ui-test-coverage
   target: testing.testcoveragetarget.chart-components
   predicate: composes
   layer: testing
@@ -20308,6 +20328,196 @@
   predicate: covers
   layer: testing
   targetLayer: application
+  category: structural
+- source: testing.testcoveragetarget.changelog-gather-script-tests
+  target: testing.testcasesketch.build-section-merges-the-same-heading-across-fragments-in-canonical-order
+  predicate: composes
+  layer: testing
+  category: structural
+- source: testing.testcoveragetarget.changelog-gather-script-tests
+  target: testing.testcasesketch.expect-section-fails-when-the-section-has-no-entries
+  predicate: composes
+  layer: testing
+  category: structural
+- source: testing.testcoveragetarget.changelog-gather-script-tests
+  target: testing.testcasesketch.expect-section-fails-with-the-recovery-when-the-version-has-no-section
+  predicate: composes
+  layer: testing
+  category: structural
+- source: testing.testcoveragetarget.changelog-gather-script-tests
+  target: testing.testcasesketch.expect-section-passes-when-changelog-md-has-the-section-with-entries
+  predicate: composes
+  layer: testing
+  category: structural
+- source: testing.testcoveragetarget.changelog-gather-script-tests
+  target: testing.testcasesketch.gather-leaves-everything-alone-on-a-dry-run-and-on-a-check
+  predicate: composes
+  layer: testing
+  category: structural
+- source: testing.testcoveragetarget.changelog-gather-script-tests
+  target: testing.testcasesketch.gather-names-the-recovery-when-a-fragment-cannot-be-deleted
+  predicate: composes
+  layer: testing
+  category: structural
+- source: testing.testcoveragetarget.changelog-gather-script-tests
+  target: testing.testcasesketch.gather-refuses-a-version-that-already-has-a-section-and-an-empty-changelog-d
+  predicate: composes
+  layer: testing
+  category: structural
+- source: testing.testcoveragetarget.changelog-gather-script-tests
+  target: testing.testcasesketch.gather-writes-nothing-when-a-fragment-is-invalid
+  predicate: composes
+  layer: testing
+  category: structural
+- source: testing.testcoveragetarget.changelog-gather-script-tests
+  target: testing.testcasesketch.gather-writes-the-section-deletes-the-fragments-and-keeps-the-readme
+  predicate: composes
+  layer: testing
+  category: structural
+- source: testing.testcoveragetarget.changelog-gather-script-tests
+  target: testing.testcasesketch.insert-section-puts-the-section-between-unreleased-and-the-last-release
+  predicate: composes
+  layer: testing
+  category: structural
+- source: testing.testcoveragetarget.changelog-gather-script-tests
+  target: testing.testcasesketch.insert-section-refuses-a-changelog-with-no-unreleased
+  predicate: composes
+  layer: testing
+  category: structural
+- source: testing.testcoveragetarget.changelog-gather-script-tests
+  target: testing.testcasesketch.insert-section-refuses-text-under-unreleased
+  predicate: composes
+  layer: testing
+  category: structural
+- source: testing.testcoveragetarget.changelog-gather-script-tests
+  target: testing.testcasesketch.main-check-fails-on-an-invalid-fragment
+  predicate: composes
+  layer: testing
+  category: structural
+- source: testing.testcoveragetarget.changelog-gather-script-tests
+  target: testing.testcasesketch.main-check-validates-the-fragments-and-writes-nothing
+  predicate: composes
+  layer: testing
+  category: structural
+- source: testing.testcoveragetarget.changelog-gather-script-tests
+  target: testing.testcasesketch.main-expect-none-fails-naming-the-fragments-left-with-the-recovery-after-a-pushed-tag
+  predicate: composes
+  layer: testing
+  category: structural
+- source: testing.testcoveragetarget.changelog-gather-script-tests
+  target: testing.testcasesketch.main-expect-none-passes-when-no-fragment-is-left
+  predicate: composes
+  layer: testing
+  category: structural
+- source: testing.testcoveragetarget.changelog-gather-script-tests
+  target: testing.testcasesketch.main-expect-section-does-not-write-anything
+  predicate: composes
+  layer: testing
+  category: structural
+- source: testing.testcoveragetarget.changelog-gather-script-tests
+  target: testing.testcasesketch.main-expect-section-fails-when-a-tag-is-bumped-past-the-gathered-version
+  predicate: composes
+  layer: testing
+  category: structural
+- source: testing.testcoveragetarget.changelog-gather-script-tests
+  target: testing.testcasesketch.main-expect-section-needs-a-version
+  predicate: composes
+  layer: testing
+  category: structural
+- source: testing.testcoveragetarget.changelog-gather-script-tests
+  target: testing.testcasesketch.main-expect-section-passes-for-a-gathered-version
+  predicate: composes
+  layer: testing
+  category: structural
+- source: testing.testcoveragetarget.changelog-gather-script-tests
+  target: testing.testcasesketch.main-expect-section-rejects-a-value-that-is-not-a-version
+  predicate: composes
+  layer: testing
+  category: structural
+- source: testing.testcoveragetarget.changelog-gather-script-tests
+  target: testing.testcasesketch.main-options-gathers-for-package-jsons-version-dated-today
+  predicate: composes
+  layer: testing
+  category: structural
+- source: testing.testcoveragetarget.changelog-gather-script-tests
+  target: testing.testcasesketch.main-options-prints-the-section-and-writes-nothing-with-dry-run
+  predicate: composes
+  layer: testing
+  category: structural
+- source: testing.testcoveragetarget.changelog-gather-script-tests
+  target: testing.testcasesketch.main-options-rejects-a-malformed-version-and-a-malformed-date
+  predicate: composes
+  layer: testing
+  category: structural
+- source: testing.testcoveragetarget.changelog-gather-script-tests
+  target: testing.testcasesketch.main-options-rejects-an-unknown-option
+  predicate: composes
+  layer: testing
+  category: structural
+- source: testing.testcoveragetarget.changelog-gather-script-tests
+  target: testing.testcasesketch.main-options-rejects-date-without-a-value
+  predicate: composes
+  layer: testing
+  category: structural
+- source: testing.testcoveragetarget.changelog-gather-script-tests
+  target: testing.testcasesketch.main-options-takes-a-version-and-a-date
+  predicate: composes
+  layer: testing
+  category: structural
+- source: testing.testcoveragetarget.changelog-gather-script-tests
+  target: testing.testcasesketch.parse-fragment-closes-a-fence-only-with-a-bare-run-at-least-as-long-as-the-opener
+  predicate: composes
+  layer: testing
+  category: structural
+- source: testing.testcoveragetarget.changelog-gather-script-tests
+  target: testing.testcasesketch.parse-fragment-does-not-take-a-line-in-a-code-fence-for-a-heading
+  predicate: composes
+  layer: testing
+  category: structural
+- source: testing.testcoveragetarget.changelog-gather-script-tests
+  target: testing.testcasesketch.parse-fragment-does-not-take-inline-code-that-starts-a-line-for-a-fence
+  predicate: composes
+  layer: testing
+  category: structural
+- source: testing.testcoveragetarget.changelog-gather-script-tests
+  target: testing.testcasesketch.parse-fragment-reads-each-heading-with-its-text-as-written
+  predicate: composes
+  layer: testing
+  category: structural
+- source: testing.testcoveragetarget.changelog-gather-script-tests
+  target: testing.testcasesketch.parse-fragment-rejects-s
+  predicate: composes
+  layer: testing
+  category: structural
+- source: testing.testcoveragetarget.changelog-gather-script-tests
+  target: testing.testcasesketch.read-fragments-is-empty-when-there-is-no-directory
+  predicate: composes
+  layer: testing
+  category: structural
+- source: testing.testcoveragetarget.changelog-gather-script-tests
+  target: testing.testcasesketch.read-fragments-orders-by-issue-number-not-by-name-and-skips-the-readme
+  predicate: composes
+  layer: testing
+  category: structural
+- source: testing.testcoveragetarget.changelog-gather-script-tests
+  target: testing.testcasesketch.read-fragments-rejects-a-name-that-is-not-issue-slug-md
+  predicate: composes
+  layer: testing
+  category: structural
+- source: testing.testcoveragetarget.changelog-gather-script-tests
+  target: testing.testcasesketch.section-body-is-null-when-the-version-has-no-heading
+  predicate: composes
+  layer: testing
+  category: structural
+- source: testing.testcoveragetarget.changelog-gather-script-tests
+  target: testing.testcasesketch.section-body-matches-the-whole-version-not-a-longer-one
+  predicate: composes
+  layer: testing
+  category: structural
+- source: testing.testcoveragetarget.changelog-gather-script-tests
+  target: testing.testcasesketch.section-body-returns-the-text-up-to-the-next-section
+  predicate: composes
+  layer: testing
   category: structural
 - source: testing.testcoveragetarget.chart-components
   target: testing.testcasesketch.integration-chart-components-bar-h-feature-renders-wider-than-standard

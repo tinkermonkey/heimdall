@@ -1,0 +1,205 @@
+{
+  "version": 1,
+  "changesetId": "changeset-1797947640118-qud39g13o",
+  "changesetName": "extract-756-as-built",
+  "gitHead": "539ff3712e18303d3a238e1c013d6319446f1278",
+  "since": "origin/main",
+  "base": "736d5fc17260ed5521dbd4d2f031cf98ea369130",
+  "layers": null,
+  "writtenAt": "2026-12-22T13:54:01.256Z",
+  "staged": [
+    {
+      "id": "testing.testcasesketch.expect-section-fails-when-the-section-has-no-entries",
+      "file": "scripts/gather-changelog.test.mjs",
+      "symbol": "expectSection > fails when the section has no entries",
+      "name": "expectSection > fails when the section has no entries",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.expect-section-fails-with-the-recovery-when-the-version-has-no-section",
+      "file": "scripts/gather-changelog.test.mjs",
+      "symbol": "expectSection > fails, with the recovery, when the version has no section",
+      "name": "expectSection > fails, with the recovery, when the version has no section",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.expect-section-passes-when-changelog-md-has-the-section-with-entries",
+      "file": "scripts/gather-changelog.test.mjs",
+      "symbol": "expectSection > passes when CHANGELOG.md has the section with entries",
+      "name": "expectSection > passes when CHANGELOG.md has the section with entries",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.main-check-fails-on-an-invalid-fragment",
+      "file": "scripts/gather-changelog.test.mjs",
+      "symbol": "main --check > fails on an invalid fragment",
+      "name": "main --check > fails on an invalid fragment",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.main-check-validates-the-fragments-and-writes-nothing",
+      "file": "scripts/gather-changelog.test.mjs",
+      "symbol": "main --check > validates the fragments and writes nothing",
+      "name": "main --check > validates the fragments and writes nothing",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.main-expect-none-fails-naming-the-fragments-left-with-the-recovery-after-a-pushed-tag",
+      "file": "scripts/gather-changelog.test.mjs",
+      "symbol": "main --expect-none > fails naming the fragments left, with the recovery after a pushed tag",
+      "name": "main --expect-none > fails naming the fragments left, with the recovery after a pushed tag",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.main-expect-none-passes-when-no-fragment-is-left",
+      "file": "scripts/gather-changelog.test.mjs",
+      "symbol": "main --expect-none > passes when no fragment is left",
+      "name": "main --expect-none > passes when no fragment is left",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.main-expect-section-does-not-write-anything",
+      "file": "scripts/gather-changelog.test.mjs",
+      "symbol": "main --expect-section > does not write anything",
+      "name": "main --expect-section > does not write anything",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.main-expect-section-fails-when-a-tag-is-bumped-past-the-gathered-version",
+      "file": "scripts/gather-changelog.test.mjs",
+      "symbol": "main --expect-section > fails when a tag is bumped past the gathered version",
+      "name": "main --expect-section > fails when a tag is bumped past the gathered version",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.main-expect-section-needs-a-version",
+      "file": "scripts/gather-changelog.test.mjs",
+      "symbol": "main --expect-section > needs a version",
+      "name": "main --expect-section > needs a version",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.main-expect-section-passes-for-a-gathered-version",
+      "file": "scripts/gather-changelog.test.mjs",
+      "symbol": "main --expect-section > passes for a gathered version",
+      "name": "main --expect-section > passes for a gathered version",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.main-expect-section-rejects-a-value-that-is-not-a-version",
+      "file": "scripts/gather-changelog.test.mjs",
+      "symbol": "main --expect-section > rejects a value that is not a version",
+      "name": "main --expect-section > rejects a value that is not a version",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.main-options-gathers-for-package-jsons-version-dated-today",
+      "file": "scripts/gather-changelog.test.mjs",
+      "symbol": "main options > gathers for package.json's version, dated today",
+      "name": "main options > gathers for package.json's version, dated today",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.main-options-prints-the-section-and-writes-nothing-with-dry-run",
+      "file": "scripts/gather-changelog.test.mjs",
+      "symbol": "main options > prints the section and writes nothing with --dry-run",
+      "name": "main options > prints the section and writes nothing with --dry-run",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.main-options-rejects-date-without-a-value",
+      "file": "scripts/gather-changelog.test.mjs",
+      "symbol": "main options > rejects --date without a value",
+      "name": "main options > rejects --date without a value",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.main-options-rejects-a-malformed-version-and-a-malformed-date",
+      "file": "scripts/gather-changelog.test.mjs",
+      "symbol": "main options > rejects a malformed version and a malformed date",
+      "name": "main options > rejects a malformed version and a malformed date",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.main-options-rejects-an-unknown-option",
+      "file": "scripts/gather-changelog.test.mjs",
+      "symbol": "main options > rejects an unknown option",
+      "name": "main options > rejects an unknown option",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.main-options-takes-a-version-and-a-date",
+      "file": "scripts/gather-changelog.test.mjs",
+      "symbol": "main options > takes a version and a --date",
+      "name": "main options > takes a version and a --date",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.section-body-is-null-when-the-version-has-no-heading",
+      "file": "scripts/gather-changelog.test.mjs",
+      "symbol": "sectionBody > is null when the version has no heading",
+      "name": "sectionBody > is null when the version has no heading",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.section-body-matches-the-whole-version-not-a-longer-one",
+      "file": "scripts/gather-changelog.test.mjs",
+      "symbol": "sectionBody > matches the whole version, not a longer one",
+      "name": "sectionBody > matches the whole version, not a longer one",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.section-body-returns-the-text-up-to-the-next-section",
+      "file": "scripts/gather-changelog.test.mjs",
+      "symbol": "sectionBody > returns the text up to the next section",
+      "name": "sectionBody > returns the text up to the next section",
+      "origin": {
+        "by": "agent"
+      }
+    }
+  ],
+  "updated": [],
+  "candidateDeletes": [],
+  "suggestedLinks": [],
+  "suggestedDeletes": []
+}

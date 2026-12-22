@@ -1,0 +1,14 @@
+id: changeset-1797947640118-qud39g13o
+name: extract-756-as-built
+description: As-built record of the release guard build (#756) since origin/main, to verify the release-guard-756 plan.
+created: 2026-12-22T13:54:00.141Z
+modified: 2026-12-22T13:54:57.741Z
+status: recorded
+baseSnapshot: v2:sha256:8acc7e4296dbf04e6f065599a48339eec6a0dabd059c0d131d75b14a5b644702
+origin:
+  kind: extract
+purpose: verification
+verifies: changeset-1797947248294-7aivy2bdm
+scope:
+  since: origin/main
+  codeCommit: 539ff3712e18303d3a238e1c013d6319446f1278

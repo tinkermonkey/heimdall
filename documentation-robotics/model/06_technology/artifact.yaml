@@ -77,7 +77,7 @@ technology.artifact.changelog-gather-script:
   type: artifact
   layer_id: technology
   name: Changelog Gather Script
-  description: "scripts/gather-changelog.mjs (npm run changelog [version] [--date d] [--dry-run]; npm run check:changelog is --check): at release, merges every changelog.d/<issue>-<slug>.md fragment (Keep a Changelog headings) into a new `## [x.y.z] - date` section of CHANGELOG.md below `## [Unreleased]`, headings in canonical order, entries ordered by issue number, then deletes the fragments. Version defaults to package.json's. The gather is run by hand in the release steps (RELEASE.md); CI's Checks job runs --check, which validates the fragments, and release.yml's test job runs --expect-none, which fails while any fragment is left. Fragments exist so parallel PRs do not conflict on CHANGELOG.md (#712). Unit tests: scripts/gather-changelog.test.mjs."
+  description: "scripts/gather-changelog.mjs (npm run changelog [version] [--date d] [--dry-run]; npm run check:changelog is --check): at release, merges every changelog.d/<issue>-<slug>.md fragment (Keep a Changelog headings) into a new `## [x.y.z] - date` section of CHANGELOG.md below `## [Unreleased]`, headings in canonical order, entries ordered by issue number, then deletes the fragments. Version defaults to package.json's. The gather is run by hand in the release steps (RELEASE.md); CI's Checks job runs --check, which validates the fragments, and release.yml's test job runs --expect-none (fails while any fragment is left) and --expect-section <tag version> (fails when CHANGELOG.md has no non-empty `## [version]` section, which would publish a stub GitHub Release). Both failure messages give the recovery after a pushed tag: nothing has published, so gather, commit, delete the tag, retag and push. main() is exported so the modes are unit tested. Fragments exist so parallel PRs do not conflict on CHANGELOG.md (#712, #756). Unit tests: scripts/gather-changelog.test.mjs."
   attributes:
     artifactType: script
   source_reference:
@@ -86,8 +86,8 @@ technology.artifact.changelog-gather-script:
       - file: scripts/gather-changelog.mjs
   metadata:
     created_at: 2026-12-22T01:00:30.530Z
-    updated_at: 2026-12-22T01:12:23.004Z
-    version: 2
+    updated_at: 2026-12-22T13:54:55.490Z
+    version: 3
 technology.artifact.ci-dev-server-script:
   id: 3f3a08e9-d3b9-498f-8317-aa1d02e0356b
   path: technology.artifact.ci-dev-server-script
@@ -314,7 +314,7 @@ technology.artifact.layered-graph-fixture-builder:
   type: artifact
   layer_id: technology
   name: Layered Graph Fixture Builder
-  description: "scripts/build-layered-fixtures.mjs: generates src/test-pages/fixtures from Documentation Robotics data, the DR spec meta-model (read from a sibling ../documentation_robotics/spec checkout, which the script needs) and this repo's own documentation-robotics/model. The checked-in src/test-pages/fixtures/layeredGraphFixtures.ts is a frozen test graph, not a mirror of the current model: a fixed 48-node graph taken from Heimdall's DR model at spec 0.10.0 (business, application and technology layers) on 2026-11-06, kept as it is on purpose. It describes code that has since been retired (for example routeNavigationEdge), which does not matter: the layered-graph tests need a stable graph, not a current one. Regenerating it would move the layered-graph visual baselines (the AdjacencyMatrix, LayeredGraphChrome, HivePlot and LayerStack specs among them) and every layered-graph unit test's node counts. Regenerate only in a change that accepts that, with the baselines and tests updated in the same change (decided 2026-12-21, #725)."
+  description: "scripts/build-layered-fixtures.mjs: generates src/test-pages/fixtures from Documentation Robotics data, the DR spec meta-model (read from a sibling ../documentation_robotics/spec checkout, which the script needs) and this repo's own documentation-robotics/model. The checked-in src/test-pages/fixtures/layeredGraphFixtures.ts is a frozen test graph, not a mirror of the current spec or model: both its halves (the DR spec's 36 node types and 204 relationship schemas at spec 0.10.0, and a fixed 48-element graph from Heimdall's DR model; business, application and technology layers) were taken on 2026-11-06 and kept as they are on purpose. It describes code that has since been retired (for example routeNavigationEdge), which does not matter: the layered-graph tests need a stable graph, not a current one. Regenerating it (the script without --full) would move the layered-graph visual baselines (the AdjacencyMatrix, LayeredGraphChrome, HivePlot and LayerStack specs among them), every layered-graph unit test's node counts and the docs showcases that import it. Regenerate only in a change that accepts that, with the baselines, tests and showcases updated in the same change (decided 2026-12-21, #725). With --full the script leaves that fixture alone and writes the generated layeredGraphFullSpec.ts instead."
   attributes:
     artifactType: script
   source_reference:
@@ -323,8 +323,8 @@ technology.artifact.layered-graph-fixture-builder:
       - file: scripts/build-layered-fixtures.mjs
   metadata:
     created_at: 2026-11-24T19:01:20.531Z
-    updated_at: 2026-12-22T01:14:23.931Z
-    version: 3
+    updated_at: 2026-12-22T13:54:55.509Z
+    version: 4
 technology.artifact.legacy-css-forwarder:
   id: 5ab892d5-40a4-47b4-a033-7639975c9c55
   path: technology.artifact.legacy-css-forwarder
