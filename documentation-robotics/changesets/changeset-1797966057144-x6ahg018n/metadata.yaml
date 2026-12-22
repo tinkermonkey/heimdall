@@ -11,7 +11,8 @@ description: |-
 
   **Done when:** the model says what the code does and the three tests are in the testing layer.
 created: 2026-12-22T19:00:57.163Z
-status: staged
+modified: 2026-12-22T19:15:08.019Z
+status: committed
 baseSnapshot: v2:sha256:995f272c6d0126a90bb6f06028d42b063aeee6fb3c609d9b3d41d3e3d3b9f277
 origin:
   kind: plan

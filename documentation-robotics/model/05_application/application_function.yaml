@@ -433,7 +433,7 @@ application.applicationfunction.centered-branch-map-view:
   type: applicationfunction
   layer_id: application
   name: Centered Branch Map View
-  description: 'CenteredBranchMap in src/components/BranchMapCentered.tsx: BranchMap with layout="centered". Hides dropped work when asked (showDropped, defaultShowDropped default true, onShowDroppedChange; withoutDroppedWork before the fold) and shows a "Hide/Show dropped (N)" control beside the fold''s when there is any. Folds history by default (foldCenteredHistory) with a control to show it all, lays out and routes the scene, and draws the now rule, trunk, waits, lanes, plates and task dots at page width with height following content. Labels are drawn in the lines wrapCenteredNodeText gives, the ones the layout counted. A head says its own done/total; a head with waits draws "waits for …" in the wait tone on its own line under its label, and the line''s accessible name says so; a sub-workstream''s head says SUB-WORKSTREAM, and a parent head counts its subs ("1 SUB"). Reuses the toolbar, selection, hover, tooltips, keyboard and measureText; line width comes from each route''s pieces, uniform by default or with width="tasks" by the tasks a line carries (dots, head squares and dashes grow with the line; a planned trunk is a pale band with dashes down its middle); colours from tokens only.'
+  description: 'CenteredBranchMap in src/components/BranchMapCentered.tsx: BranchMap with layout="centered". Hides dropped work when asked (showDropped, defaultShowDropped default true, onShowDroppedChange; withoutDroppedWork before the fold) and shows a "Hide/Show dropped (N)" control beside the fold''s when there is any. Folds history by default (foldCenteredHistory) with a control to show it all, lays out and routes the scene, and draws the now rule, trunk, waits, lanes, plates and task dots at page width with height following content. Labels are drawn in the lines wrapCenteredNodeText gives, the ones the layout counted. A head says its own done/total; a head with waits draws "waits for …" in the wait tone on its own line under its label, and the line''s accessible name says so; a sub-workstream''s head says SUB-WORKSTREAM, and a parent head counts its subs ("1 SUB"). A head''s whole box takes the click and the hover (selecting its line, as the mark and label already did): a transparent rect (branch-map-centered__head-hit) spanning its mark, its label''s layout box and the gap between them, drawn beside the head so the head''s own bounds are what is drawn. Reuses the toolbar, selection, hover, tooltips, keyboard and measureText; line width comes from each route''s pieces, uniform by default or with width="tasks" by the tasks a line carries (dots, head squares and dashes grow with the line; a planned trunk is a pale band with dashes down its middle); colours from tokens only.'
   source_reference:
     provenance: manual
     locations:
@@ -441,8 +441,8 @@ application.applicationfunction.centered-branch-map-view:
         symbol: CenteredBranchMap
   metadata:
     created_at: 2026-12-10T02:02:21.317Z
-    updated_at: 2026-12-10T02:02:21.317Z
-    version: 1
+    updated_at: 2026-12-22T19:15:05.828Z
+    version: 2
 application.applicationfunction.changelog-gathering:
   id: c23e9b83-a979-444b-beda-47a85756799b
   path: application.applicationfunction.changelog-gathering
