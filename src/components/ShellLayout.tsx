@@ -178,8 +178,6 @@ export const ShellLayout = React.forwardRef<HTMLDivElement, ShellLayoutProps>(
     const statusbarInset = statusbarAtEdge ? SAFE_AREA_BOTTOM : '0px'
     const barHeight = (height: string, inset: string) => (inset === '0px' ? height : `calc(${height} + ${inset})`)
     const statusbarSize = barHeight(statusbarHeight, statusbarInset)
-    const stickyInset = titlebarAtEdge || topbarAtEdge ? ' + ' + SAFE_AREA_TOP : ''
-    const stickyTop = `calc(${titlebarHeight} + ${topbarHeight}${stickyInset})`
     // The side insets. The titlebar and statusbar span the screen, so they take both; the sidebar column
     // is at the left edge when it is drawn (on a phone the sidebar is the drawer, which pads itself), so
     // the topbar, mobile header and canvas take the left inset only when it is not. The right inset is
@@ -196,8 +194,14 @@ export const ShellLayout = React.forwardRef<HTMLDivElement, ShellLayoutProps>(
     const mainInsetTop = isPageShell && !hasTitlebar ? SAFE_AREA_TOP : '0px'
     const mainInsetBottom = isPageShell && !hasStatusbar ? SAFE_AREA_BOTTOM : '0px'
     // With no bar at the top edge (no titlebar, no topbar, no mobile header) the canvas is the first thing
-    // under the notch, and pads itself by the top inset (#750). `--shell-sticky-top` is left alone.
-    const canvasInsetTop = isPageShell && !hasTitlebar && !hasTopbar ? SAFE_AREA_TOP : '0px'
+    // under the notch, and pads itself by the top inset (#750).
+    const noBarAtTop = isPageShell && !hasTitlebar && !hasTopbar
+    const canvasInsetTop = noBarAtTop ? SAFE_AREA_TOP : '0px'
+    // The offset an app's own sticky elements sit at, and the root's scroll-padding-top: the bars above the
+    // page, with the inset on the bar at the top edge. With no bar there the offset is the inset itself, the
+    // notch the canvas's content starts under (#755); an embedded shell has no inset to clear.
+    const stickyInset = titlebarAtEdge || topbarAtEdge ? ' + ' + SAFE_AREA_TOP : ''
+    const stickyTop = noBarAtTop ? SAFE_AREA_TOP : `calc(${titlebarHeight} + ${topbarHeight}${stickyInset})`
     const chromeVars = {
       '--shell-titlebar-h': barHeight(titlebarHeight, titlebarInset),
       '--shell-topbar-h': barHeight(topbarHeight, topbarInset),

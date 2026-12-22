@@ -23,7 +23,8 @@ export interface HierarchyRowProps extends React.HTMLAttributes<HTMLDivElement> 
   showKind?: boolean
   /** Sets the swatch and the kind from a status colour, over `domain`. */
   tone?: HierarchyTone
-  /** Draws a chevron and sets whether the row is open (controlled). A click on the chevron asks for the change with `onExpandedChange`; a click on the row only selects. */
+  /** Draws a chevron and sets whether the row is open (controlled). A click on the chevron asks for the change with `onExpandedChange`; a click on the row only selects.
+   *  The chevron is mouse-only (`aria-hidden`, no tab stop). In a `HierarchyTree` the Right and Left keys open and close the row; a row on its own has no key for it, so give the keyboard one. */
   expanded?: boolean
   /** Draws the chevron with the row open or closed to start, and keeps the state itself. */
   defaultExpanded?: boolean

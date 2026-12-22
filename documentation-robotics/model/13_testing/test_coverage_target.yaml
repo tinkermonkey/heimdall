@@ -2211,10 +2211,11 @@ testing.testcoveragetarget.radio-group:
     provenance: manual
     locations:
       - file: tests/radio-group.spec.ts
+      - file: src/components/__tests__/RadioGroup.test.tsx
   metadata:
     created_at: 2026-12-22T01:11:59.753Z
-    updated_at: 2026-12-22T01:11:59.753Z
-    version: 1
+    updated_at: 2026-12-22T13:31:05.895Z
+    version: 2
 testing.testcoveragetarget.reach-inspector-relationships:
   id: 669075ab-6d4e-4738-9ac9-468a20645a65
   path: testing.testcoveragetarget.reach-inspector-relationships
@@ -2479,10 +2480,11 @@ testing.testcoveragetarget.toast-provider:
     provenance: manual
     locations:
       - file: tests/toast-provider.spec.ts
+      - file: src/components/__tests__/ToastProvider.test.tsx
   metadata:
     created_at: 2026-12-22T01:29:13.443Z
-    updated_at: 2026-12-22T01:29:13.443Z
-    version: 1
+    updated_at: 2026-12-22T13:31:05.895Z
+    version: 2
 testing.testcoveragetarget.tooltip:
   id: 7ac9fd8d-4bef-4e89-a405-26cbdccae89a
   path: testing.testcoveragetarget.tooltip

@@ -1,0 +1,14 @@
+id: changeset-1797945969134-474xwngsl
+name: as-built-758
+description: As-built record of the 758 build (RadioGroup null value and fieldset-disabled look, Table loading status, HierarchyTree focus follow), to verify the component-review-fixes-758 plan.
+created: 2026-12-22T13:26:09.153Z
+modified: 2026-12-22T13:31:07.996Z
+status: recorded
+baseSnapshot: v2:sha256:4df82f86b557628e6f61dfec4c0e49c4c576878c51f1b60563448497eeed139f
+origin:
+  kind: extract
+purpose: verification
+verifies: changeset-1797945453680-d733p7fsv
+scope:
+  since: origin/main
+  codeCommit: 16e6a191e6465c7afb4fa0f29a26555c42ffa005

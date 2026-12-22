@@ -10968,6 +10968,24 @@ testing.testcasesketch.hierarchy-row-chevron-toggles-the-row-open-and-closed-wit
     created_at: 2026-12-22T01:41:47.516Z
     updated_at: 2026-12-22T01:41:47.516Z
     version: 1
+testing.testcasesketch.hierarchy-row-look-a-more-row-in-a-tree-is-an-action-so-it-is-a-treeitem-with-no-aria-selected:
+  id: ed0753e9-4e07-432a-872b-c00461441534
+  path: testing.testcasesketch.hierarchy-row-look-a-more-row-in-a-tree-is-an-action-so-it-is-a-treeitem-with-no-aria-selected
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: HierarchyRow look > a "more" row in a tree is an action, so it is a treeitem with no aria-selected
+  attributes:
+    status: automated
+  source_reference:
+    provenance: manual
+    locations:
+      - file: src/components/__tests__/hierarchyTree.test.tsx
+        symbol: HierarchyRow look > a "more" row in a tree is an action, so it is a treeitem with no aria-selected
+  metadata:
+    created_at: 2026-12-22T13:18:00.363Z
+    updated_at: 2026-12-22T13:18:00.363Z
+    version: 1
 testing.testcasesketch.hierarchy-row-look-on-its-own-a-row-stays-a-button-with-aria-pressed:
   id: 87cde217-a1c7-4ad2-8ef7-732b60b10aaf
   path: testing.testcasesketch.hierarchy-row-look-on-its-own-a-row-stays-a-button-with-aria-pressed
@@ -11256,6 +11274,24 @@ testing.testcasesketch.hierarchy-tree-keys-right-opens-a-closed-row-asking-the-c
     created_at: 2026-12-22T01:41:47.516Z
     updated_at: 2026-12-22T01:41:47.516Z
     version: 1
+testing.testcasesketch.hierarchy-tree-keys-space-on-a-row-without-on-select-is-kept-from-scrolling-the-page:
+  id: 72a2dca7-1258-4130-81ba-679fc8e75aab
+  path: testing.testcasesketch.hierarchy-tree-keys-space-on-a-row-without-on-select-is-kept-from-scrolling-the-page
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: HierarchyTree keys > Space on a row without onSelect is kept from scrolling the page
+  attributes:
+    status: automated
+  source_reference:
+    provenance: manual
+    locations:
+      - file: src/components/__tests__/hierarchyTree.test.tsx
+        symbol: HierarchyTree keys > Space on a row without onSelect is kept from scrolling the page
+  metadata:
+    created_at: 2026-12-22T13:18:00.362Z
+    updated_at: 2026-12-22T13:18:00.362Z
+    version: 1
 testing.testcasesketch.hierarchy-tree-roving-tabindex-gives-the-first-row-the-one-tab-stop-then-the-row-that-has-focus:
   id: 829e4e77-f702-4d8d-9ca1-c9a554c0ce56
   path: testing.testcasesketch.hierarchy-tree-roving-tabindex-gives-the-first-row-the-one-tab-stop-then-the-row-that-has-focus
@@ -11273,6 +11309,60 @@ testing.testcasesketch.hierarchy-tree-roving-tabindex-gives-the-first-row-the-on
   metadata:
     created_at: 2026-12-22T01:41:47.516Z
     updated_at: 2026-12-22T01:41:47.516Z
+    version: 1
+testing.testcasesketch.hierarchy-tree-roving-tabindex-leaves-focus-alone-when-it-was-outside-the-tree:
+  id: 80fd9817-25a8-472a-819a-1daf04818d2c
+  path: testing.testcasesketch.hierarchy-tree-roving-tabindex-leaves-focus-alone-when-it-was-outside-the-tree
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: HierarchyTree roving tabindex > leaves focus alone when it was outside the tree
+  attributes:
+    status: automated
+  source_reference:
+    provenance: manual
+    locations:
+      - file: src/components/__tests__/hierarchyTree.test.tsx
+        symbol: HierarchyTree roving tabindex > leaves focus alone when it was outside the tree
+  metadata:
+    created_at: 2026-12-22T13:18:00.362Z
+    updated_at: 2026-12-22T13:18:00.362Z
+    version: 1
+testing.testcasesketch.hierarchy-tree-roving-tabindex-moves-focus-to-the-row-that-holds-the-tab-stop-when-the-focused-row-e1f77822:
+  id: 5ee367b3-4d55-4d3f-b967-ea1f644727fc
+  path: testing.testcasesketch.hierarchy-tree-roving-tabindex-moves-focus-to-the-row-that-holds-the-tab-stop-when-the-focused-row-e1f77822
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: HierarchyTree roving tabindex > moves focus to the row that holds the tab stop when the focused row leaves the tree
+  attributes:
+    status: automated
+  source_reference:
+    provenance: manual
+    locations:
+      - file: src/components/__tests__/hierarchyTree.test.tsx
+        symbol: HierarchyTree roving tabindex > moves focus to the row that holds the tab stop when the focused row leaves the tree
+  metadata:
+    created_at: 2026-12-22T13:18:00.362Z
+    updated_at: 2026-12-22T13:18:00.362Z
+    version: 1
+testing.testcasesketch.hierarchy-tree-roving-tabindex-moves-focus-to-the-selected-row-when-there-is-one:
+  id: 5648aa40-0148-4112-8447-38cb026fc506
+  path: testing.testcasesketch.hierarchy-tree-roving-tabindex-moves-focus-to-the-selected-row-when-there-is-one
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: HierarchyTree roving tabindex > moves focus to the selected row when there is one
+  attributes:
+    status: automated
+  source_reference:
+    provenance: manual
+    locations:
+      - file: src/components/__tests__/hierarchyTree.test.tsx
+        symbol: HierarchyTree roving tabindex > moves focus to the selected row when there is one
+  metadata:
+    created_at: 2026-12-22T13:26:17.707Z
+    updated_at: 2026-12-22T13:26:17.707Z
     version: 1
 testing.testcasesketch.hierarchy-tree-roving-tabindex-moves-the-tab-stop-off-a-row-that-leaves-the-tree:
   id: f93a62d9-fdfc-409e-823a-5adc8c483e33
@@ -41513,6 +41603,24 @@ testing.testcasesketch.radio-draws-the-input-in-a-label-with-the-label-text-the-
     created_at: 2026-12-22T01:11:59.752Z
     updated_at: 2026-12-22T01:11:59.752Z
     version: 1
+testing.testcasesketch.radio-group-and-radio-an-ancestor-fieldset-that-is-disabled-dims-the-label-and-the-card-like-the-1faaa758:
+  id: 0d9d7a39-1d2e-4493-ab1e-537b4139c93d
+  path: testing.testcasesketch.radio-group-and-radio-an-ancestor-fieldset-that-is-disabled-dims-the-label-and-the-card-like-the-1faaa758
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: RadioGroup and Radio > an ancestor fieldset that is disabled dims the label and the card like the disabled prop
+  attributes:
+    status: automated
+  source_reference:
+    provenance: manual
+    locations:
+      - file: tests/radio-group.spec.ts
+        symbol: RadioGroup and Radio > an ancestor fieldset that is disabled dims the label and the card like the disabled prop
+  metadata:
+    created_at: 2026-12-22T13:18:00.363Z
+    updated_at: 2026-12-22T13:18:00.363Z
+    version: 1
 testing.testcasesketch.radio-group-and-radio-card-a-click-anywhere-in-the-card-selects-it-and-gives-it-the-amber-border:
   id: 505e5da8-b903-44cf-8a6d-f29af6b91340
   path: testing.testcasesketch.radio-group-and-radio-card-a-click-anywhere-in-the-card-selects-it-and-gives-it-the-amber-border
@@ -41657,6 +41765,24 @@ testing.testcasesketch.radio-group-and-radio-keys-tab-enters-at-the-selected-opt
     created_at: 2026-12-22T01:11:59.753Z
     updated_at: 2026-12-22T01:11:59.753Z
     version: 1
+testing.testcasesketch.radio-group-and-radio-keys-with-nothing-selected-shifttab-enters-at-the-last-option:
+  id: d31fdf31-b4dc-4fe3-85b5-1205fea1e804
+  path: testing.testcasesketch.radio-group-and-radio-keys-with-nothing-selected-shifttab-enters-at-the-last-option
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: "RadioGroup and Radio > keys: with nothing selected Shift+Tab enters at the last option"
+  attributes:
+    status: automated
+  source_reference:
+    provenance: manual
+    locations:
+      - file: tests/radio-group.spec.ts
+        symbol: "RadioGroup and Radio > keys: with nothing selected Shift+Tab enters at the last option"
+  metadata:
+    created_at: 2026-12-22T13:18:00.363Z
+    updated_at: 2026-12-22T13:18:00.363Z
+    version: 1
 testing.testcasesketch.radio-group-and-radio-keys-with-nothing-selected-tab-enters-at-the-first-option-and-an-arrow-selects:
   id: 0b8974e6-def4-44d4-a5ee-aab005d7b632
   path: testing.testcasesketch.radio-group-and-radio-keys-with-nothing-selected-tab-enters-at-the-first-option-and-an-arrow-selects
@@ -41764,6 +41890,24 @@ testing.testcasesketch.radio-group-controlled-value-decides-on-value-change-repo
   metadata:
     created_at: 2026-12-22T01:11:59.752Z
     updated_at: 2026-12-22T01:11:59.752Z
+    version: 1
+testing.testcasesketch.radio-group-controlled-value-null-is-controlled-with-nothing-selected-and-a-group-can-return-to-it:
+  id: e0c9e183-6eae-4a59-a73d-3f002ea9be83
+  path: testing.testcasesketch.radio-group-controlled-value-null-is-controlled-with-nothing-selected-and-a-group-can-return-to-it
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: "RadioGroup > controlled: value null is controlled with nothing selected, and a group can return to it"
+  attributes:
+    status: automated
+  source_reference:
+    provenance: manual
+    locations:
+      - file: src/components/__tests__/RadioGroup.test.tsx
+        symbol: "RadioGroup > controlled: value null is controlled with nothing selected, and a group can return to it"
+  metadata:
+    created_at: 2026-12-22T13:18:00.361Z
+    updated_at: 2026-12-22T13:18:00.361Z
     version: 1
 testing.testcasesketch.radio-group-disabled-the-group-disables-the-fieldset-and-every-option-one-option-can-be-disabled-dd0bcaf3:
   id: 285c91be-3566-4609-aa92-be5a76696fab
@@ -41908,6 +42052,24 @@ testing.testcasesketch.radio-group-uncontrolled-default-value-selects-a-change-m
   metadata:
     created_at: 2026-12-22T01:11:59.752Z
     updated_at: 2026-12-22T01:11:59.752Z
+    version: 1
+testing.testcasesketch.radio-group-value-undefined-stays-uncontrolled-and-keeps-its-own-selection:
+  id: 8bec0011-132d-49e8-975f-0e99480c32ab
+  path: testing.testcasesketch.radio-group-value-undefined-stays-uncontrolled-and-keeps-its-own-selection
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: RadioGroup > value undefined stays uncontrolled and keeps its own selection
+  attributes:
+    status: automated
+  source_reference:
+    provenance: manual
+    locations:
+      - file: src/components/__tests__/RadioGroup.test.tsx
+        symbol: RadioGroup > value undefined stays uncontrolled and keeps its own selection
+  metadata:
+    created_at: 2026-12-22T13:18:00.362Z
+    updated_at: 2026-12-22T13:18:00.362Z
     version: 1
 testing.testcasesketch.radio-label-and-description-take-any-content-and-the-input-is-named-and-described-by-them:
   id: 66efca11-a7d6-4b68-a30c-8491060b9cb9
@@ -44115,7 +44277,7 @@ testing.testcasesketch.shell-layout-chrome-variables-builds-the-heights-from-the
   type: testcasesketch
   layer_id: testing
   name: ShellLayout chrome variables > builds the heights from the bar-height variables, adds the insets on top, and keeps an absent bar at 0px
-  description: "Vitest, server render: with no variable set the `--shell-*-h` and `--shell-sticky-top` text and the root's scroll-padding name the bar-height variables with today's defaults (48px titlebar, 48px topbar, 27px statusbar); an absent bar is `0px`; the inset is added on top for a page shell and left out of an embedded one. The mobile header's variable (56px) is exercised by the Playwright spec, as the server HTML draws no mobile header."
+  description: "Vitest, server render: with no variable set the `--shell-*-h` and `--shell-sticky-top` text and the root's scroll-padding name the bar-height variables with today's defaults (48px titlebar, 48px topbar, 27px statusbar); an absent bar is `0px` (a page shell with no bar at the top edge takes the top inset for the sticky offset and the root's scroll-padding-top, #755); the inset is added on top for a page shell and left out of an embedded one. The mobile header's variable (56px) is exercised by the Playwright spec, as the server HTML draws no mobile header."
   attributes:
     status: automated
   source_reference:
@@ -44125,8 +44287,8 @@ testing.testcasesketch.shell-layout-chrome-variables-builds-the-heights-from-the
         symbol: ShellLayout chrome variables > builds the heights from the bar-height variables, adds the insets on top, and keeps an absent bar at 0px
   metadata:
     created_at: 2026-12-22T11:54:46.820Z
-    updated_at: 2026-12-22T12:07:33.202Z
-    version: 2
+    updated_at: 2026-12-22T13:30:24.537Z
+    version: 3
 testing.testcasesketch.shell-layout-chrome-variables-gives-each-shell-its-own-a-nested-one-included:
   id: 2a9be574-3931-4ee9-82db-c7ed43d852ac
   path: testing.testcasesketch.shell-layout-chrome-variables-gives-each-shell-its-own-a-nested-one-included
@@ -44206,7 +44368,7 @@ testing.testcasesketch.shell-layout-chrome-variables-sets-the-canvass-top-inset-
   type: testcasesketch
   layer_id: testing
   name: ShellLayout chrome variables > sets the canvas's top inset only for a page shell with nothing at the top edge
-  description: "Vitest, server render: --shell-canvas-inset-top is env(safe-area-inset-top, 0px) when there is no titlebar and no topbar (also with a statusbar or a sidebar and no top bar, and when the topbar is hidden), and 0px with a titlebar or a topbar or for a shell given --shell-height; --shell-sticky-top stays calc(0px + 0px). The mobile header's case is in the Playwright spec, as the server HTML draws none; an app's own --shell-content-inset-left is covered there too."
+  description: "Vitest, server render: --shell-canvas-inset-top is env(safe-area-inset-top, 0px) when there is no titlebar and no topbar (also with a statusbar or a sidebar and no top bar, and when the topbar is hidden), and 0px with a titlebar or a topbar or for a shell given --shell-height; --shell-sticky-top is covered by its own sketch (#755). The mobile header's case is in the Playwright spec, as the server HTML draws none; an app's own --shell-content-inset-left is covered there too."
   attributes:
     status: automated
   source_reference:
@@ -44216,8 +44378,8 @@ testing.testcasesketch.shell-layout-chrome-variables-sets-the-canvass-top-inset-
         symbol: ShellLayout chrome variables > sets the canvas's top inset only for a page shell with nothing at the top edge
   metadata:
     created_at: 2026-12-22T12:26:26.145Z
-    updated_at: 2026-12-22T12:26:26.145Z
-    version: 1
+    updated_at: 2026-12-22T13:30:24.537Z
+    version: 2
 testing.testcasesketch.shell-layout-chrome-variables-sets-the-heights-of-the-parts-present-and-0px-for-the-parts-absent-on-83ef1167:
   id: 9cf1213d-4c23-4ee3-8cb4-78c965de6064
   path: testing.testcasesketch.shell-layout-chrome-variables-sets-the-heights-of-the-parts-present-and-0px-for-the-parts-absent-on-83ef1167
@@ -44253,6 +44415,25 @@ testing.testcasesketch.shell-layout-chrome-variables-sets-the-side-insets-and-th
   metadata:
     created_at: 2026-12-22T03:02:09.611Z
     updated_at: 2026-12-22T03:02:09.611Z
+    version: 1
+testing.testcasesketch.shell-layout-chrome-variables-takes-the-top-inset-for-the-sticky-offset-and-the-roots-scroll-0347e7a8:
+  id: 0c1f1ec2-93e9-4fac-8728-628826eef8ef
+  path: testing.testcasesketch.shell-layout-chrome-variables-takes-the-top-inset-for-the-sticky-offset-and-the-roots-scroll-0347e7a8
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: ShellLayout chrome variables > takes the top inset for the sticky offset and the root's scroll-padding only for a page shell with nothing at the top edge
+  description: "Vitest, server render: `--shell-sticky-top` and the root's `scroll-padding-top` text is `env(safe-area-inset-top, 0px)` for a page shell with no titlebar and no topbar (also with a statusbar or a sidebar, and when the topbar is hidden). A shell with a titlebar or topbar keeps its bar-height sum with the inset added once, on the bar at the edge. A shell given --shell-height, with or without bars, keeps its bar-height sum and no inset (`calc(0px + 0px)` with no bars)."
+  attributes:
+    status: automated
+  source_reference:
+    provenance: manual
+    locations:
+      - file: src/components/__tests__/ShellLayout.test.tsx
+        symbol: ShellLayout chrome variables > takes the top inset for the sticky offset and the root's scroll-padding only for a page shell with nothing at the top edge
+  metadata:
+    created_at: 2026-12-22T13:05:35.292Z
+    updated_at: 2026-12-22T13:05:35.292Z
     version: 1
 testing.testcasesketch.shell-layout-document-flow-a-fill-page-is-exactly-the-window-edge-to-edge-and-its-regions-scroll-on-498f5927:
   id: a7eeced1-e684-4477-a53e-ef68b37a5bf8
@@ -44490,6 +44671,25 @@ testing.testcasesketch.shell-layout-safe-area-a-page-shell-with-nothing-at-the-t
   metadata:
     created_at: 2026-12-22T12:26:26.144Z
     updated_at: 2026-12-22T12:26:26.144Z
+    version: 1
+testing.testcasesketch.shell-layout-safe-area-a-page-shell-with-nothing-at-the-top-edge-sticks-an-apps-element-and-lands-60729f44:
+  id: a821eb3e-ae13-4904-81d1-558b9e96ef09
+  path: testing.testcasesketch.shell-layout-safe-area-a-page-shell-with-nothing-at-the-top-edge-sticks-an-apps-element-and-lands-60729f44
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: ShellLayout safe area > a page shell with nothing at the top edge sticks an app's element, and lands anchors and scrollIntoView, clear of the notch
+  description: "Playwright, insets emulated with `Emulation.setSafeAreaInsetsOverride` (top 47): with no titlebar, topbar or mobile header, `--shell-sticky-top` and the root's scroll-padding-top equal the inset, a sticky table header at `top: var(--shell-sticky-top)` sticks at it, and a hash jump and `scrollIntoView` put the target at the inset, not under the notch. Shells with a bar at the top edge and an embedded shell keep their values. Fails on the code before #755, where both were 0."
+  attributes:
+    status: automated
+  source_reference:
+    provenance: manual
+    locations:
+      - file: tests/shell-scroll.spec.ts
+        symbol: ShellLayout safe area > a page shell with nothing at the top edge sticks an app's element, and lands anchors and scrollIntoView, clear of the notch
+  metadata:
+    created_at: 2026-12-22T13:05:35.292Z
+    updated_at: 2026-12-22T13:05:35.292Z
     version: 1
 testing.testcasesketch.shell-layout-safe-area-an-apps-single-class-padding-on-a-bar-still-wins-over-the-side-insets:
   id: e483f8d8-bb95-4624-9f2b-d466f4f1ad46
@@ -45789,6 +45989,24 @@ testing.testcasesketch.table-footer-spans-the-select-column-too:
   metadata:
     created_at: 2026-12-22T02:14:36.946Z
     updated_at: 2026-12-22T02:14:36.946Z
+    version: 1
+testing.testcasesketch.table-loading-announces-the-load-in-a-polite-status-after-the-table-only-while-loading:
+  id: d7ffffe0-b362-4ae7-bf00-caa15ab0be2a
+  path: testing.testcasesketch.table-loading-announces-the-load-in-a-polite-status-after-the-table-only-while-loading
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: Table loading > announces the load in a polite status after the table, only while loading
+  attributes:
+    status: automated
+  source_reference:
+    provenance: manual
+    locations:
+      - file: src/components/__tests__/tableStates.test.tsx
+        symbol: Table loading > announces the load in a polite status after the table, only while loading
+  metadata:
+    created_at: 2026-12-22T13:18:00.362Z
+    updated_at: 2026-12-22T13:18:00.362Z
     version: 1
 testing.testcasesketch.table-loading-disables-select-all-while-loading-there-is-nothing-on-screen-to-select:
   id: cf762cc9-29bd-4f68-a206-1dede3b0e7c7

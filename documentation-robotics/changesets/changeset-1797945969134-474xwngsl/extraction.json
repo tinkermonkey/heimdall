@@ -1,0 +1,97 @@
+{
+  "version": 1,
+  "changesetId": "changeset-1797945969134-474xwngsl",
+  "changesetName": "as-built-758",
+  "gitHead": "16e6a191e6465c7afb4fa0f29a26555c42ffa005",
+  "since": "origin/main",
+  "base": "a7d5167b289100627b43006cb173a333546bdd39",
+  "layers": null,
+  "writtenAt": "2026-12-22T13:26:09.877Z",
+  "staged": [
+    {
+      "id": "testing.testcasesketch.hierarchy-tree-keys-space-on-a-row-without-on-select-is-kept-from-scrolling-the-page",
+      "file": "src/components/__tests__/hierarchyTree.test.tsx",
+      "symbol": "HierarchyTree keys > Space on a row without onSelect is kept from scrolling the page",
+      "name": "HierarchyTree keys > Space on a row without onSelect is kept from scrolling the page",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.hierarchy-tree-roving-tabindex-leaves-focus-alone-when-it-was-outside-the-tree",
+      "file": "src/components/__tests__/hierarchyTree.test.tsx",
+      "symbol": "HierarchyTree roving tabindex > leaves focus alone when it was outside the tree",
+      "name": "HierarchyTree roving tabindex > leaves focus alone when it was outside the tree",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.hierarchy-tree-roving-tabindex-moves-focus-to-the-row-that-holds-the-tab-stop-when-the-focused-row-e1f77822",
+      "file": "src/components/__tests__/hierarchyTree.test.tsx",
+      "symbol": "HierarchyTree roving tabindex > moves focus to the row that holds the tab stop when the focused row leaves the tree",
+      "name": "HierarchyTree roving tabindex > moves focus to the row that holds the tab stop when the focused row leaves the tree",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.hierarchy-tree-roving-tabindex-moves-focus-to-the-selected-row-when-there-is-one",
+      "file": "src/components/__tests__/hierarchyTree.test.tsx",
+      "symbol": "HierarchyTree roving tabindex > moves focus to the selected row when there is one",
+      "name": "HierarchyTree roving tabindex > moves focus to the selected row when there is one",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.radio-group-controlled-value-null-is-controlled-with-nothing-selected-and-a-group-can-return-to-it",
+      "file": "src/components/__tests__/RadioGroup.test.tsx",
+      "symbol": "RadioGroup > controlled: value null is controlled with nothing selected, and a group can return to it",
+      "name": "RadioGroup > controlled: value null is controlled with nothing selected, and a group can return to it",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.radio-group-value-undefined-stays-uncontrolled-and-keeps-its-own-selection",
+      "file": "src/components/__tests__/RadioGroup.test.tsx",
+      "symbol": "RadioGroup > value undefined stays uncontrolled and keeps its own selection",
+      "name": "RadioGroup > value undefined stays uncontrolled and keeps its own selection",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.table-loading-announces-the-load-in-a-polite-status-after-the-table-only-while-loading",
+      "file": "src/components/__tests__/tableStates.test.tsx",
+      "symbol": "Table loading > announces the load in a polite status after the table, only while loading",
+      "name": "Table loading > announces the load in a polite status after the table, only while loading",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.radio-group-and-radio-an-ancestor-fieldset-that-is-disabled-dims-the-label-and-the-card-like-the-1faaa758",
+      "file": "tests/radio-group.spec.ts",
+      "symbol": "RadioGroup and Radio > an ancestor fieldset that is disabled dims the label and the card like the disabled prop",
+      "name": "RadioGroup and Radio > an ancestor fieldset that is disabled dims the label and the card like the disabled prop",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.radio-group-and-radio-keys-with-nothing-selected-shifttab-enters-at-the-last-option",
+      "file": "tests/radio-group.spec.ts",
+      "symbol": "RadioGroup and Radio > keys: with nothing selected Shift+Tab enters at the last option",
+      "name": "RadioGroup and Radio > keys: with nothing selected Shift+Tab enters at the last option",
+      "origin": {
+        "by": "agent"
+      }
+    }
+  ],
+  "updated": [],
+  "candidateDeletes": [],
+  "suggestedLinks": [],
+  "suggestedDeletes": []
+}

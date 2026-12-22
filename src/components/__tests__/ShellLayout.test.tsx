@@ -91,7 +91,7 @@ describe('ShellLayout chrome variables', () => {
 
     const none = shellStyle(render({}))
     expect(none).toContain('--shell-topbar-h:0px')
-    expect(none).toContain('--shell-sticky-top:calc(0px + 0px)')
+    expect(none).toContain(`--shell-sticky-top:${TOP};`) // no bar at the top edge: the inset itself (#755)
   })
 
   // The device's safe-area insets (#743): the bar at the top edge and the statusbar add them to their
@@ -145,7 +145,7 @@ describe('ShellLayout chrome variables', () => {
     expect(none).toContain('--shell-titlebar-h:0px;')
     expect(none).toContain('--shell-topbar-h:0px;')
     expect(none).toContain('--shell-statusbar-h:0px;')
-    expect(none).toContain('--shell-sticky-top:calc(0px + 0px)')
+    expect(none).toContain(`--shell-sticky-top:${TOP};`) // no bar at the top edge: the inset itself (#755)
 
     // The root's scroll-padding reads the same variables, so a variable set on :root moves it with the bars.
     const css = /<style data-shell-root="">([^<]*)<\/style>/.exec(render(full))?.[1]
@@ -212,8 +212,38 @@ describe('ShellLayout chrome variables', () => {
     expect(canvasTop({ topbar: { ...full.topbar, hide: true } as ShellLayoutProps['topbar'] })).toBe(TOP)
     // A shell that is not the page is at no edge.
     expect(canvasTop({ style: { '--shell-height': '300px' } as React.CSSProperties })).toBe('0px')
-    // The sticky offset is unchanged: the canvas pads itself, nothing else follows.
-    expect(shellStyle(render({}))).toContain('--shell-sticky-top:calc(0px + 0px)')
+  })
+
+  // With no bar at the top edge the sticky offset and the root's scroll-padding-top are the inset too (#755),
+  // so an app's own sticky element at `top: var(--shell-sticky-top)` sticks under the notch and an anchor
+  // lands clear of it. Every other shell keeps the sum of its bars.
+  it('takes the top inset for the sticky offset and the root\'s scroll-padding only for a page shell with nothing at the top edge', () => {
+    const sticky = (props: ShellLayoutProps) => /--shell-sticky-top:([^;"]*)/.exec(shellStyle(render(props)))?.[1]
+    const rootCss = (props: ShellLayoutProps) => /<style data-shell-root="">([^<]*)<\/style>/.exec(render(props))?.[1]
+    const padding = (props: ShellLayoutProps) => /scroll-padding-top:([^;]*);/.exec(rootCss(props) ?? '')?.[1]
+    const embedded = { style: { '--shell-height': '300px' } as React.CSSProperties }
+
+    // Nothing at the top edge: no titlebar, no topbar (and no mobile header, which the server HTML never draws).
+    for (const props of [
+      {},
+      { statusbar: full.statusbar },
+      { sidebar: { sections }, statusbar: full.statusbar },
+      { topbar: { ...full.topbar, hide: true } as ShellLayoutProps['topbar'] },
+    ] as ShellLayoutProps[]) {
+      expect(sticky(props)).toBe(TOP)
+      expect(padding(props)).toBe(TOP)
+    }
+
+    // A bar at the top edge: the sum of the bars, the inset added once, on the bar at the edge.
+    expect(sticky({ titlebar: full.titlebar })).toBe(`calc(${TITLEBAR} + 0px + ${TOP})`)
+    expect(sticky({ topbar: full.topbar })).toBe(`calc(0px + ${TOPBAR} + ${TOP})`)
+    expect(sticky(full)).toBe(`calc(${TITLEBAR} + ${TOPBAR} + ${TOP})`)
+    expect(padding(full)).toBe(`calc(${TITLEBAR} + ${TOPBAR} + ${TOP})`)
+
+    // A shell that is not the page has no inset to clear: bars or no bars. (It renders no root rules.)
+    expect(sticky(embedded)).toBe('calc(0px + 0px)')
+    expect(sticky({ ...embedded, titlebar: full.titlebar, topbar: full.topbar })).toBe(`calc(${TITLEBAR} + ${TOPBAR})`)
+    expect(rootCss(embedded)).toBeUndefined()
   })
 
   it('keeps the app\'s own style, which wins over the variables, and an embedded height', () => {
@@ -273,7 +303,7 @@ describe('ShellLayout root styling in server HTML', () => {
 
   it('sets the padding from the chrome the shell draws', () => {
     expect(rootStyle(render({ topbar: full.topbar }))).toContain(`scroll-padding-top:calc(0px + ${TOPBAR} + ${TOP});scroll-padding-bottom:${BOTTOM}`)
-    expect(rootStyle(render({}))).toContain('scroll-padding-top:calc(0px + 0px);scroll-padding-bottom:' + BOTTOM)
+    expect(rootStyle(render({}))).toContain(`scroll-padding-top:${TOP};scroll-padding-bottom:${BOTTOM}`) // nothing at the top edge: the inset (#755)
   })
 
   it('renders none for a shell given a height, and none from a nested shell of one', () => {

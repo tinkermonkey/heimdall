@@ -1,0 +1,20 @@
+id: changeset-1797945453680-d733p7fsv
+name: component-review-fixes-758
+description: |-
+  Fixes from the post-merge reviews of RadioGroup (#662), Table loading (#663), HierarchyTree (#670) and ToastProvider (#671), all new in 0.27.0 (#758).
+
+  **In scope:**
+  - `ux.librarycomponent.radio-group`, `radio`: a controlled group takes `value: string | null` (`null` is controlled with nothing selected, `undefined` is uncontrolled); label and card variant dim under an ancestor `<fieldset disabled>`; Radio's styling wording is TriState's box, not Checkbox's.
+  - `ux.librarycomponent.table`: `loading` also announces "Loading" in a visually hidden polite status region, drawn nowhere.
+  - `ux.librarycomponent.hierarchy-tree`, `hierarchy-row`: focus moves to the row that holds the tab stop when the focused row leaves the tree; Space on a row with no `onSelect` does not scroll; the chevron on a standalone row is mouse-only.
+  - `testing.testcoveragetarget.radio-group`, `toast-provider`: source references name the unit test files their descriptions already name.
+  - New test sketches for the new tests and for the unsketched "more" row test. The catalog allows no direct link from a library component to an application function, so `hierarchy-tree` and `toast-provider` are tied to the application service that realizes the function they use (`data-display-components` for `hierarchy-tree-key-actions`, `overlay-components` for `use-toast`), with `serves`.
+
+  **Done when:** the model describes the code on the branch, `changeset_verify` against the as-built record accounts for every change, and the source references are adopted.
+created: 2026-12-22T13:17:33.725Z
+modified: 2026-12-22T13:31:07.935Z
+status: committed
+baseSnapshot: v2:sha256:4df82f86b557628e6f61dfec4c0e49c4c576878c51f1b60563448497eeed139f
+origin:
+  kind: plan
+purpose: plan

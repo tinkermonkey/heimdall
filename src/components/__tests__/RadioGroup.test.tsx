@@ -82,6 +82,40 @@ describe('RadioGroup', () => {
     expect(inputs(r).map((i) => i.props.checked)).toEqual([false, true, false])
   })
 
+  it('controlled: value null is controlled with nothing selected, and a group can return to it', () => {
+    const onValueChange = vi.fn()
+    let r!: ReactTestRenderer
+    act(() => {
+      r = create(three({ value: null, defaultValue: 'b', onValueChange }))
+    })
+    // null is a value, so the defaultValue is not used: nothing is selected.
+    expect(inputs(r).map((i) => i.props.checked)).toEqual([false, false, false])
+    // A pick is reported and, the owner not having changed `value`, does not select.
+    act(() => inputs(r)[1].props.onChange({ target: { value: 'b' } }))
+    expect(onValueChange).toHaveBeenCalledWith('b')
+    expect(inputs(r).map((i) => i.props.checked)).toEqual([false, false, false])
+    act(() => r.update(three({ value: 'b', onValueChange })))
+    expect(inputs(r).map((i) => i.props.checked)).toEqual([false, true, false])
+    // Back to null: empty again, and still the owner's. The group did not slip into its own state.
+    act(() => r.update(three({ value: null, onValueChange })))
+    expect(inputs(r).map((i) => i.props.checked)).toEqual([false, false, false])
+    act(() => inputs(r)[2].props.onChange({ target: { value: 'c' } }))
+    expect(inputs(r).map((i) => i.props.checked)).toEqual([false, false, false])
+    expect(onValueChange).toHaveBeenLastCalledWith('c')
+  })
+
+  it('value undefined stays uncontrolled and keeps its own selection', () => {
+    const onValueChange = vi.fn()
+    let r!: ReactTestRenderer
+    act(() => {
+      r = create(three({ value: undefined, defaultValue: 'a', onValueChange }))
+    })
+    expect(inputs(r).map((i) => i.props.checked)).toEqual([true, false, false])
+    act(() => inputs(r)[2].props.onChange({ target: { value: 'c' } }))
+    expect(onValueChange).toHaveBeenCalledWith('c')
+    expect(inputs(r).map((i) => i.props.checked)).toEqual([false, false, true])
+  })
+
   it('nothing is selected without a value or defaultValue', () => {
     const html = renderToStaticMarkup(three())
     expect(html).not.toContain('checked')

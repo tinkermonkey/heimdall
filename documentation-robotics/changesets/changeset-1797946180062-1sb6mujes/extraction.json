@@ -1,0 +1,34 @@
+{
+  "version": 1,
+  "changesetId": "changeset-1797946180062-1sb6mujes",
+  "changesetName": "as-built-shell-sticky-top-inset-755",
+  "gitHead": "febab81c2da1ee01d5ba66daeefb42b05d0f1af2",
+  "since": "origin/main",
+  "base": "a7d5167b289100627b43006cb173a333546bdd39",
+  "layers": null,
+  "writtenAt": "2026-12-22T13:29:52.437Z",
+  "staged": [
+    {
+      "id": "testing.testcasesketch.shell-layout-chrome-variables-takes-the-top-inset-for-the-sticky-offset-and-the-roots-scroll-0347e7a8",
+      "file": "src/components/__tests__/ShellLayout.test.tsx",
+      "symbol": "ShellLayout chrome variables > takes the top inset for the sticky offset and the root's scroll-padding only for a page shell with nothing at the top edge",
+      "name": "ShellLayout chrome variables > takes the top inset for the sticky offset and the root's scroll-padding only for a page shell with nothing at the top edge",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.shell-layout-safe-area-a-page-shell-with-nothing-at-the-top-edge-sticks-an-apps-element-and-lands-60729f44",
+      "file": "tests/shell-scroll.spec.ts",
+      "symbol": "ShellLayout safe area > a page shell with nothing at the top edge sticks an app's element, and lands anchors and scrollIntoView, clear of the notch",
+      "name": "ShellLayout safe area > a page shell with nothing at the top edge sticks an app's element, and lands anchors and scrollIntoView, clear of the notch",
+      "origin": {
+        "by": "agent"
+      }
+    }
+  ],
+  "updated": [],
+  "candidateDeletes": [],
+  "suggestedLinks": [],
+  "suggestedDeletes": []
+}

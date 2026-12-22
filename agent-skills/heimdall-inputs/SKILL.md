@@ -390,7 +390,7 @@ import { Checkbox } from '@tinkermonkey/heimdall-ui'
 
 ## RadioGroup
 
-A choose-one group of native `<input type="radio">` options in a `<fieldset>` with a `<legend>` (`role="radiogroup"`), drawn like `Checkbox`. The options share one `name`, so the browser does the keyboard work: Tab enters at the selected option (the first when none is), and the arrow keys move to the next enabled option and select it. Pill pickers stay `SegmentedControl`.
+A choose-one group of native `<input type="radio">` options in a `<fieldset>` with a `<legend>` (`role="radiogroup"`), each option drawn as a 14px round version of `TriState`'s box. The options share one `name`, so the browser does the keyboard work: Tab enters at the selected option (with none selected, at the first option, and Shift+Tab at the last), and the arrow keys move to the next enabled option and select it. Pill pickers stay `SegmentedControl`.
 
 ```tsx
 import { RadioGroup, Radio } from '@tinkermonkey/heimdall-ui'
@@ -401,7 +401,7 @@ import { RadioGroup, Radio } from '@tinkermonkey/heimdall-ui'
 | Prop | Type | Default | Description |
 | ---- | ---- | ------- | ----------- |
 | `legend` | `React.ReactNode` | — | The group's visible name, drawn as the `<legend>`. Without one, pass `aria-label` |
-| `value` | `string` | — | The selected option's `value` (controlled); pair it with `onValueChange` |
+| `value` | `string \| null` | — | The selected option's `value` (controlled); pair it with `onValueChange`. `null` is controlled with nothing selected; `undefined` is uncontrolled |
 | `defaultValue` | `string` | — | Initial selection when uncontrolled |
 | `onValueChange` | `(value: string) => void` | — | Called with the new value when the selection changes, by click or arrow key |
 | `name` | `string` | generated | The inputs' shared `name`, so a plain form submits the choice |
@@ -441,11 +441,12 @@ import { RadioGroup, Radio } from '@tinkermonkey/heimdall-ui'
 ### Gotchas
 
 - `onValueChange` takes the option's `value`, not the event. Values are strings; a number needs converting at both ends.
+- To clear a controlled group, set `value` to `null`, not `undefined`: `undefined` makes the group uncontrolled, and it then shows its own last state (or `defaultValue`) rather than an empty selection. Keep the state as `string | null`.
 - There is no key handler: do not add arrow-key handling or a `tabIndex`, which would fight the browser's own group behaviour. The options must stay in one group for it to apply.
 - `Radio` throws outside a `RadioGroup`; `type`, `name`, `checked`, `defaultChecked` and `onChange` are not Radio props, since the group owns them.
 - `className` on a `Radio` styles its label; `data-testid` goes on the input, so `getByTestId(...).check()` and `toBeChecked()` work.
 - `error` with a message links it to the group, not to a single option. A `Field` wrapper is not needed, and its `error` would not reach the radios.
-- Disabling the group also blocks the label's click; one disabled option is skipped by Tab and the arrows.
+- Disabling the group also blocks the label's click; one disabled option is skipped by Tab and the arrows. An ancestor `<fieldset disabled>` disables the options too, and the label and the card dim the same way (the CSS reads the input's `:disabled`).
 
 ---
 
