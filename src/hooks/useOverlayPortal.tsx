@@ -37,9 +37,9 @@ const serverSnapshot = () => false
 /**
  * Where an overlay opened from `anchor` renders: the fullscreen element when it holds the anchor
  * (nothing outside it is visible in native fullscreen), else the nearest `[data-overlay-root]`
- * ancestor, else `document.body`.
+ * ancestor, else `document.body`. Tooltip uses it too, so its card is visible in those hosts.
  */
-function resolveHost(anchor: Element | null): Element {
+export function resolveOverlayHost(anchor: Element | null): Element {
   const fullscreen = document.fullscreenElement
   if (fullscreen && anchor && fullscreen.contains(anchor)) return fullscreen
   return anchor?.closest(`[${OVERLAY_ROOT_ATTR}]`) ?? document.body
@@ -105,7 +105,7 @@ export function useOverlayPortal({ mounted, open, baseZIndex }: UseOverlayPortal
       return
     }
     const resolve = () => {
-      const next = resolveHost(anchorRef.current)
+      const next = resolveOverlayHost(anchorRef.current)
       if (container.parentElement !== next) next.appendChild(container)
       setHost(next)
     }

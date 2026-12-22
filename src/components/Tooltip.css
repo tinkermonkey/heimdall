@@ -51,3 +51,13 @@
   top: 50%;
   transform: translateY(-50%);
 }
+
+/* Portalled card (the default): fixed to the viewport. Tooltip sets top and left from the trigger's
+   rect; the natural width is kept whatever the position, so the measured size stays stable as the
+   card moves. */
+.tooltip--portal {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: max-content;
+}

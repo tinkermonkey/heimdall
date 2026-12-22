@@ -9,7 +9,7 @@ import { TextInputShowcase, TextAreaShowcase, NumberInputShowcase, SelectShowcas
 import { StatTileShowcase, StatGridShowcase, TableShowcase, KVGridShowcase, EmptyStateShowcase } from './showcases/DataDisplayShowcase'
 import { NavItemShowcase, SidebarShowcase, TopbarShowcase, TabBarShowcase } from './showcases/NavigationShowcase'
 import { TitlebarShowcase, AppTitleShowcase, StatusbarShowcase, ShellLayoutShowcase } from './showcases/ShellShowcase'
-import { ModalShowcase, ConfirmDialogShowcase, ToastShowcase, CommandPaletteShowcase, PopoverShowcase } from './showcases/OverlaysShowcase'
+import { ModalShowcase, ConfirmDialogShowcase, ToastShowcase, CommandPaletteShowcase, PopoverShowcase, TooltipShowcase } from './showcases/OverlaysShowcase'
 import { PanelShowcase, DrawerShowcase, SplitPaneShowcase, PaneRailShowcase } from './showcases/LayoutShowcase'
 import { ChartsOverviewShowcase, SparklineShowcase, LineChartShowcase, BarVShowcase, BarHShowcase, StackedBarShowcase, DonutShowcase, HeatmapShowcase, StatusTimelineShowcase, BarChartShowcase, ProgressBarShowcase, MetricRowShowcase, ChartWrapperShowcase } from './showcases/ChartsShowcase'
 import { PageHeaderShowcase, FilterBarShowcase, ActivityTimelineShowcase, AlertStripShowcase, QuickAccessGridShowcase } from './showcases/PagePatternsShowcase'
@@ -138,6 +138,7 @@ const SHOWCASE_MAP: Record<string, React.ComponentType> = {
   toast: ToastShowcase,
   'command-palette': CommandPaletteShowcase,
   popover: PopoverShowcase,
+  tooltip: TooltipShowcase,
   'workspace-switcher-dialog': WorkspaceSwitcherDialogShowcase,
   overlays: OverlayComponentsTestPage,
   'advanced-overlays': AdvancedOverlayComponentsTestPage,
@@ -304,6 +305,7 @@ const NAV_SECTIONS: NavSection[] = [
       { id: 'toast', label: 'Toast', icon: 'bell' },
       { id: 'command-palette', label: 'CommandPalette', icon: 'search' },
       { id: 'popover', label: 'Popover', icon: 'pin' },
+      { id: 'tooltip', label: 'Tooltip', icon: 'info' },
       { id: 'workspace-switcher-dialog', label: 'WorkspaceSwitcherDialog', icon: 'layout' },
     ],
   },

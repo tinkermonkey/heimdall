@@ -16,6 +16,7 @@ import HierarchyComponentTestPage from './test-pages/HierarchyComponentTestPage'
 import ShellFrameworkTestPage from './test-pages/ShellFrameworkTestPage'
 import AppTitleMarkTestPage from './test-pages/AppTitleMarkTestPage'
 import OverlayComponentsTestPage from './test-pages/OverlayComponentsTestPage'
+import TooltipPortalTestPage from './test-pages/TooltipPortalTestPage'
 import FeedbackStatesTestPage from './test-pages/FeedbackStatesTestPage'
 import AdvancedOverlayComponentsTestPage from './test-pages/AdvancedOverlayComponentsTestPage'
 import FoundationTestPage from './test-pages/FoundationTestPage'
@@ -149,6 +150,10 @@ export default function App() {
 
   if (exampleParam === 'overlays') {
     return <OverlayComponentsTestPage />
+  }
+
+  if (exampleParam === 'tooltip-portal') {
+    return <TooltipPortalTestPage />
   }
 
   if (exampleParam === 'advanced-overlays') {
