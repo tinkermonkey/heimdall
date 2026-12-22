@@ -1,0 +1,286 @@
+{
+  "version": 1,
+  "changesetId": "changeset-1797903406339-av5cp46xk",
+  "changesetName": "extract-64e5cf6..b2b5398",
+  "gitHead": "b2b539852f475b2ea991909bb5d53d107a1286f5",
+  "since": "origin/main",
+  "base": "64e5cf6f1c624de691980a712055a32da61b9084",
+  "layers": null,
+  "writtenAt": "2026-12-22T01:37:58.689Z",
+  "staged": [
+    {
+      "id": "ux.librarycomponent.toast-provider",
+      "file": "src/components/ToastProvider.tsx",
+      "symbol": "ToastProvider",
+      "name": "ToastProvider",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "application.applicationfunction.use-toast",
+      "file": "src/components/ToastProvider.tsx",
+      "symbol": "useToast",
+      "name": "useToast",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.default-durations-closes-a-plain-toast-after-4-s",
+      "file": "src/components/__tests__/ToastProvider.test.tsx",
+      "symbol": "default durations > closes a plain toast after 4 s",
+      "name": "default durations > closes a plain toast after 4 s",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.default-durations-gives-a-toast-with-an-action-8-s",
+      "file": "src/components/__tests__/ToastProvider.test.tsx",
+      "symbol": "default durations > gives a toast with an action 8 s",
+      "name": "default durations > gives a toast with an action 8 s",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.default-durations-keeps-an-error-that-has-an-action-until-it-is-dismissed-too",
+      "file": "src/components/__tests__/ToastProvider.test.tsx",
+      "symbol": "default durations > keeps an error that has an action until it is dismissed too",
+      "name": "default durations > keeps an error that has an action until it is dismissed too",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.default-durations-keeps-an-error-until-it-is-dismissed",
+      "file": "src/components/__tests__/ToastProvider.test.tsx",
+      "symbol": "default durations > keeps an error until it is dismissed",
+      "name": "default durations > keeps an error until it is dismissed",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.default-durations-lets-an-explicit-duration-win-0-included",
+      "file": "src/components/__tests__/ToastProvider.test.tsx",
+      "symbol": "default durations > lets an explicit duration win, 0 included",
+      "name": "default durations > lets an explicit duration win, 0 included",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.default-durations-times-each-toast-from-its-own-start",
+      "file": "src/components/__tests__/ToastProvider.test.tsx",
+      "symbol": "default durations > times each toast from its own start",
+      "name": "default durations > times each toast from its own start",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.live-regions-announces-a-toast-politely-as-a-status",
+      "file": "src/components/__tests__/ToastProvider.test.tsx",
+      "symbol": "live regions > announces a toast politely as a status",
+      "name": "live regions > announces a toast politely as a status",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.live-regions-announces-a-warning-politely",
+      "file": "src/components/__tests__/ToastProvider.test.tsx",
+      "symbol": "live regions > announces a warning politely",
+      "name": "live regions > announces a warning politely",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.live-regions-announces-an-error-assertively-as-an-alert",
+      "file": "src/components/__tests__/ToastProvider.test.tsx",
+      "symbol": "live regions > announces an error assertively as an alert",
+      "name": "live regions > announces an error assertively as an alert",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.pause-on-hover-and-focus-holds-a-toast-while-the-pointer-is-over-it-and-resumes-with-the-time-that-bc523e6a",
+      "file": "src/components/__tests__/ToastProvider.test.tsx",
+      "symbol": "pause on hover and focus > holds a toast while the pointer is over it and resumes with the time that was left",
+      "name": "pause on hover and focus > holds a toast while the pointer is over it and resumes with the time that was left",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.pause-on-hover-and-focus-holds-a-toast-with-an-action-while-focus-is-inside-it",
+      "file": "src/components/__tests__/ToastProvider.test.tsx",
+      "symbol": "pause on hover and focus > holds a toast with an action while focus is inside it",
+      "name": "pause on hover and focus > holds a toast with an action while focus is inside it",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.pause-on-hover-and-focus-pauses-one-toast-without-holding-the-others",
+      "file": "src/components/__tests__/ToastProvider.test.tsx",
+      "symbol": "pause on hover and focus > pauses one toast without holding the others",
+      "name": "pause on hover and focus > pauses one toast without holding the others",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.toast-provider-viewport-does-not-render-the-components-that-call-use-toast-when-toasts-come-and-go",
+      "file": "src/components/__tests__/ToastProvider.test.tsx",
+      "symbol": "ToastProvider viewport > does not render the components that call useToast when toasts come and go",
+      "name": "ToastProvider viewport > does not render the components that call useToast when toasts come and go",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.toast-provider-viewport-draws-the-variant-title-subtitle-and-action-through-toast",
+      "file": "src/components/__tests__/ToastProvider.test.tsx",
+      "symbol": "ToastProvider viewport > draws the variant, title, subtitle and action through Toast",
+      "name": "ToastProvider viewport > draws the variant, title, subtitle and action through Toast",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.toast-provider-viewport-is-a-labelled-region-that-is-there-before-any-toast-and-holds-them-in-the-215bedc2",
+      "file": "src/components/__tests__/ToastProvider.test.tsx",
+      "symbol": "ToastProvider viewport > is a labelled region that is there before any toast and holds them in the order they were shown",
+      "name": "ToastProvider viewport > is a labelled region that is there before any toast and holds them in the order they were shown",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.use-toast-closes-a-toast-from-its-own-dismiss-button",
+      "file": "src/components/__tests__/ToastProvider.test.tsx",
+      "symbol": "useToast > closes a toast from its own dismiss button",
+      "name": "useToast > closes a toast from its own dismiss button",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.use-toast-lets-an-action-dismiss-its-own-toast-by-the-id-toast-returned",
+      "file": "src/components/__tests__/ToastProvider.test.tsx",
+      "symbol": "useToast > lets an action dismiss its own toast by the id toast() returned",
+      "name": "useToast > lets an action dismiss its own toast by the id toast() returned",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.use-toast-returns-an-id-for-each-toast-and-dismiss-removes-that-toast-only",
+      "file": "src/components/__tests__/ToastProvider.test.tsx",
+      "symbol": "useToast > returns an id for each toast, and dismiss removes that toast only",
+      "name": "useToast > returns an id for each toast, and dismiss removes that toast only",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.use-toast-throws-outside-a-toast-provider",
+      "file": "src/components/__tests__/ToastProvider.test.tsx",
+      "symbol": "useToast > throws outside a ToastProvider",
+      "name": "useToast > throws outside a ToastProvider",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.use-toast-treats-an-id-that-is-gone-as-nothing-to-do",
+      "file": "src/components/__tests__/ToastProvider.test.tsx",
+      "symbol": "useToast > treats an id that is gone as nothing to do",
+      "name": "useToast > treats an id that is gone as nothing to do",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.toast-provider-a-stack-matches-the-snapshot-in-both-canvases",
+      "file": "tests/toast-provider.spec.ts",
+      "symbol": "ToastProvider > a stack matches the snapshot in both canvases",
+      "name": "ToastProvider > a stack matches the snapshot in both canvases",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.toast-provider-a-stack-runs-the-width-of-a-phone",
+      "file": "tests/toast-provider.spec.ts",
+      "symbol": "ToastProvider > a stack runs the width of a phone",
+      "name": "ToastProvider > a stack runs the width of a phone",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.toast-provider-a-stack-sits-bottom-right-with-the-newest-at-the-bottom",
+      "file": "tests/toast-provider.spec.ts",
+      "symbol": "ToastProvider > a stack sits bottom-right with the newest at the bottom",
+      "name": "ToastProvider > a stack sits bottom-right with the newest at the bottom",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.toast-provider-a-toast-slides-in-and-does-not-when-the-user-prefers-reduced-motion",
+      "file": "tests/toast-provider.spec.ts",
+      "symbol": "ToastProvider > a toast slides in, and does not when the user prefers reduced motion",
+      "name": "ToastProvider > a toast slides in, and does not when the user prefers reduced motion",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.toast-provider-dismissid-removes-that-toast",
+      "file": "tests/toast-provider.spec.ts",
+      "symbol": "ToastProvider > dismiss(id) removes that toast",
+      "name": "ToastProvider > dismiss(id) removes that toast",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.toast-provider-hover-keeps-a-toast-with-an-action-past-its-8-s",
+      "file": "tests/toast-provider.spec.ts",
+      "symbol": "ToastProvider > hover keeps a toast with an action past its 8 s",
+      "name": "ToastProvider > hover keeps a toast with an action past its 8 s",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.toast-provider-the-empty-viewport-lets-a-click-through-to-the-page",
+      "file": "tests/toast-provider.spec.ts",
+      "symbol": "ToastProvider > the empty viewport lets a click through to the page",
+      "name": "ToastProvider > the empty viewport lets a click through to the page",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.toast-provider-toasts-expire-by-the-default-durations-and-an-error-stays",
+      "file": "tests/toast-provider.spec.ts",
+      "symbol": "ToastProvider > toasts expire by the default durations and an error stays",
+      "name": "ToastProvider > toasts expire by the default durations and an error stays",
+      "origin": {
+        "by": "agent"
+      }
+    }
+  ],
+  "updated": [],
+  "candidateDeletes": [],
+  "suggestedLinks": [],
+  "suggestedDeletes": []
+}

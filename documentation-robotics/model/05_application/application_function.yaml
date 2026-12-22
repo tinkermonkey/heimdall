@@ -1942,6 +1942,23 @@ application.applicationfunction.tweened-animation:
     created_at: 2026-11-23T16:44:40.174Z
     updated_at: 2026-11-23T16:44:40.174Z
     version: 1
+application.applicationfunction.use-toast:
+  id: 12482dae-5f87-42c2-b00d-7d4e43c6b820
+  path: application.applicationfunction.use-toast
+  spec_node_id: application.applicationfunction
+  type: applicationfunction
+  layer_id: application
+  name: Use Toast
+  description: "useToast(): returns a stable `{ toast, dismiss }` from the enclosing ToastProvider and throws outside one. `toast({ variant, title, subtitle, duration, action })` shows a toast and returns its id; `dismiss(id)` removes it, and an unknown id does nothing (#671)."
+  source_reference:
+    provenance: manual
+    locations:
+      - file: src/components/ToastProvider.tsx
+        symbol: useToast
+  metadata:
+    created_at: 2026-12-22T01:29:13.443Z
+    updated_at: 2026-12-22T01:29:13.443Z
+    version: 1
 application.applicationfunction.virtualized-list-windowing:
   id: d564faf0-fda0-4575-bef0-708ad548ad28
   path: application.applicationfunction.virtualized-list-windowing

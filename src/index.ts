@@ -81,6 +81,7 @@ export {
   type FilterDropdownRadioProps,
 } from './components/FilterDropdown'
 export { Toast, type ToastProps, type ToastVariant, type ToastAction } from './components/Toast'
+export { ToastProvider, useToast, type ToastProviderProps, type ToastOptions, type ToastApi } from './components/ToastProvider'
 export { Tooltip, type TooltipProps, type TooltipPlacement } from './components/Tooltip'
 export {
   Popover,
