@@ -16447,6 +16447,12 @@
   layer: testing
   targetLayer: ux
   category: structural
+- source: testing.testcasesketch.shell-layout-chrome-variables-sets-the-canvass-top-inset-only-for-a-page-shell-with-nothing-at-the-a51b6e4a
+  target: ux.librarycomponent.shell-layout
+  predicate: tests
+  layer: testing
+  targetLayer: ux
+  category: structural
 - source: testing.testcasesketch.shell-layout-chrome-variables-sets-the-heights-of-the-parts-present-and-0px-for-the-parts-absent-on-83ef1167
   target: ux.librarycomponent.shell-layout
   predicate: tests
@@ -16513,8 +16519,38 @@
   layer: testing
   targetLayer: ux
   category: structural
+- source: testing.testcasesketch.shell-layout-safe-area-a-custom-mobile-breakpoint-keeps-the-contents-left-inset-in-step-with-the-7f67159a
+  target: ux.librarycomponent.shell-layout
+  predicate: tests
+  layer: testing
+  targetLayer: ux
+  category: structural
 - source: testing.testcasesketch.shell-layout-safe-area-a-landscape-phones-side-insets-pad-the-bars-content-and-move-the-sidebar-e0971983
   target: ux.librarycomponent.shell-layout
+  predicate: tests
+  layer: testing
+  targetLayer: ux
+  category: structural
+- source: testing.testcasesketch.shell-layout-safe-area-a-narrow-landscape-phones-server-html-pads-the-topbar-and-canvas-by-the-left-0f9e999e
+  target: ux.librarycomponent.shell-layout
+  predicate: tests
+  layer: testing
+  targetLayer: ux
+  category: structural
+- source: testing.testcasesketch.shell-layout-safe-area-a-narrow-landscape-phones-server-html-pads-the-topbar-and-canvas-by-the-left-0f9e999e
+  target: ux.librarycomponent.shell-page
+  predicate: tests
+  layer: testing
+  targetLayer: ux
+  category: structural
+- source: testing.testcasesketch.shell-layout-safe-area-a-page-shell-with-nothing-at-the-top-edge-keeps-its-canvas-content-below-the-b98b4182
+  target: ux.librarycomponent.shell-layout
+  predicate: tests
+  layer: testing
+  targetLayer: ux
+  category: structural
+- source: testing.testcasesketch.shell-layout-safe-area-a-page-shell-with-nothing-at-the-top-edge-keeps-its-canvas-content-below-the-b98b4182
+  target: ux.librarycomponent.shell-page
   predicate: tests
   layer: testing
   targetLayer: ux
@@ -32680,6 +32716,11 @@
   layer: testing
   category: structural
 - source: testing.testcoveragetarget.shell-scroll-model
+  target: testing.testcasesketch.shell-layout-chrome-variables-sets-the-canvass-top-inset-only-for-a-page-shell-with-nothing-at-the-a51b6e4a
+  predicate: composes
+  layer: testing
+  category: structural
+- source: testing.testcoveragetarget.shell-scroll-model
   target: testing.testcasesketch.shell-layout-chrome-variables-sets-the-heights-of-the-parts-present-and-0px-for-the-parts-absent-on-83ef1167
   predicate: composes
   layer: testing
@@ -32735,7 +32776,22 @@
   layer: testing
   category: structural
 - source: testing.testcoveragetarget.shell-scroll-model
+  target: testing.testcasesketch.shell-layout-safe-area-a-custom-mobile-breakpoint-keeps-the-contents-left-inset-in-step-with-the-7f67159a
+  predicate: composes
+  layer: testing
+  category: structural
+- source: testing.testcoveragetarget.shell-scroll-model
   target: testing.testcasesketch.shell-layout-safe-area-a-landscape-phones-side-insets-pad-the-bars-content-and-move-the-sidebar-e0971983
+  predicate: composes
+  layer: testing
+  category: structural
+- source: testing.testcoveragetarget.shell-scroll-model
+  target: testing.testcasesketch.shell-layout-safe-area-a-narrow-landscape-phones-server-html-pads-the-topbar-and-canvas-by-the-left-0f9e999e
+  predicate: composes
+  layer: testing
+  category: structural
+- source: testing.testcoveragetarget.shell-scroll-model
+  target: testing.testcasesketch.shell-layout-safe-area-a-page-shell-with-nothing-at-the-top-edge-keeps-its-canvas-content-below-the-b98b4182
   predicate: composes
   layer: testing
   category: structural

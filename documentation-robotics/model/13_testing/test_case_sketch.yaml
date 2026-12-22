@@ -44055,6 +44055,25 @@ testing.testcasesketch.shell-layout-chrome-variables-leaves-the-insets-out-of-a-
     created_at: 2026-12-22T02:36:43.079Z
     updated_at: 2026-12-22T02:36:43.079Z
     version: 1
+testing.testcasesketch.shell-layout-chrome-variables-sets-the-canvass-top-inset-only-for-a-page-shell-with-nothing-at-the-a51b6e4a:
+  id: 876809a5-7cbd-40f1-b437-3899e1e16a62
+  path: testing.testcasesketch.shell-layout-chrome-variables-sets-the-canvass-top-inset-only-for-a-page-shell-with-nothing-at-the-a51b6e4a
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: ShellLayout chrome variables > sets the canvas's top inset only for a page shell with nothing at the top edge
+  description: "Vitest, server render: --shell-canvas-inset-top is env(safe-area-inset-top, 0px) when there is no titlebar and no topbar (also with a statusbar or a sidebar and no top bar, and when the topbar is hidden), and 0px with a titlebar or a topbar or for a shell given --shell-height; --shell-sticky-top stays calc(0px + 0px). The mobile header's case is in the Playwright spec, as the server HTML draws none; an app's own --shell-content-inset-left is covered there too."
+  attributes:
+    status: automated
+  source_reference:
+    provenance: manual
+    locations:
+      - file: src/components/__tests__/ShellLayout.test.tsx
+        symbol: ShellLayout chrome variables > sets the canvas's top inset only for a page shell with nothing at the top edge
+  metadata:
+    created_at: 2026-12-22T12:26:26.145Z
+    updated_at: 2026-12-22T12:26:26.145Z
+    version: 1
 testing.testcasesketch.shell-layout-chrome-variables-sets-the-heights-of-the-parts-present-and-0px-for-the-parts-absent-on-83ef1167:
   id: 9cf1213d-4c23-4ee3-8cb4-78c965de6064
   path: testing.testcasesketch.shell-layout-chrome-variables-sets-the-heights-of-the-parts-present-and-0px-for-the-parts-absent-on-83ef1167
@@ -44253,6 +44272,25 @@ testing.testcasesketch.shell-layout-document-flow-the-sidebar-stays-beside-a-lon
     created_at: 2026-12-21T18:14:47.806Z
     updated_at: 2026-12-21T18:14:47.806Z
     version: 1
+testing.testcasesketch.shell-layout-safe-area-a-custom-mobile-breakpoint-keeps-the-contents-left-inset-in-step-with-the-7f67159a:
+  id: 2804c0ff-185d-4cbc-8359-89e507d52f27
+  path: testing.testcasesketch.shell-layout-safe-area-a-custom-mobile-breakpoint-keeps-the-contents-left-inset-in-step-with-the-7f67159a
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: ShellLayout safe area > a custom mobileBreakpoint keeps the content's left inset in step with the sidebar column
+  description: "With mobileBreakpoint 1024 or false the server HTML follows the 768px query like the sidebar column, and once hydrated data-mobile decides both: the column and the content's left inset never disagree."
+  attributes:
+    status: automated
+  source_reference:
+    provenance: manual
+    locations:
+      - file: tests/shell-scroll.spec.ts
+        symbol: ShellLayout safe area > a custom mobileBreakpoint keeps the content's left inset in step with the sidebar column
+  metadata:
+    created_at: 2026-12-22T12:26:26.145Z
+    updated_at: 2026-12-22T12:26:26.145Z
+    version: 1
 testing.testcasesketch.shell-layout-safe-area-a-landscape-phones-side-insets-pad-the-bars-content-and-move-the-sidebar-e0971983:
   id: c1a2ff2a-d493-4383-aebb-fe91beae64c7
   path: testing.testcasesketch.shell-layout-safe-area-a-landscape-phones-side-insets-pad-the-bars-content-and-move-the-sidebar-e0971983
@@ -44270,6 +44308,44 @@ testing.testcasesketch.shell-layout-safe-area-a-landscape-phones-side-insets-pad
   metadata:
     created_at: 2026-12-22T03:02:09.611Z
     updated_at: 2026-12-22T03:02:09.611Z
+    version: 1
+testing.testcasesketch.shell-layout-safe-area-a-narrow-landscape-phones-server-html-pads-the-topbar-and-canvas-by-the-left-0f9e999e:
+  id: c6705bb7-21b6-455e-8921-617904e3faf6
+  path: testing.testcasesketch.shell-layout-safe-area-a-narrow-landscape-phones-server-html-pads-the-topbar-and-canvas-by-the-left-0f9e999e
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: ShellLayout safe area > a narrow landscape phone's server HTML pads the topbar and canvas by the left inset before hydration
+  description: "The shell's server HTML, not hydrated, on a 700px landscape phone with a left inset of 47: the 768px query hides the sidebar column and the topbar, the scroll canvas and the fill canvas take the left inset; at 844px the column is drawn and they take none."
+  attributes:
+    status: automated
+  source_reference:
+    provenance: manual
+    locations:
+      - file: tests/shell-scroll.spec.ts
+        symbol: ShellLayout safe area > a narrow landscape phone's server HTML pads the topbar and canvas by the left inset before hydration
+  metadata:
+    created_at: 2026-12-22T12:26:26.145Z
+    updated_at: 2026-12-22T12:26:26.145Z
+    version: 1
+testing.testcasesketch.shell-layout-safe-area-a-page-shell-with-nothing-at-the-top-edge-keeps-its-canvas-content-below-the-b98b4182:
+  id: d4309826-0ee2-47c5-bb9e-8464e8ed00cc
+  path: testing.testcasesketch.shell-layout-safe-area-a-page-shell-with-nothing-at-the-top-edge-keeps-its-canvas-content-below-the-b98b4182
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: ShellLayout safe area > a page shell with nothing at the top edge keeps its canvas content below the notch
+  description: "Playwright with CDP safe-area insets: a page shell with no titlebar, topbar or mobile header pads its canvas top by the inset (14px+47 on a phone, 22px+47 on desktop, a fill canvas 47px with the fill page at y=47) while the canvas background still paints at y=0; a topbar, a titlebar, a phone's mobile header or an embedded shell add nothing; an app-pinned overlay at top:0, right:0 sits at the screen's edge, while top: var(--shell-canvas-inset-top) and right: var(--shell-inset-right) keep it inside by 47px."
+  attributes:
+    status: automated
+  source_reference:
+    provenance: manual
+    locations:
+      - file: tests/shell-scroll.spec.ts
+        symbol: ShellLayout safe area > a page shell with nothing at the top edge keeps its canvas content below the notch
+  metadata:
+    created_at: 2026-12-22T12:26:26.144Z
+    updated_at: 2026-12-22T12:26:26.144Z
     version: 1
 testing.testcasesketch.shell-layout-safe-area-an-apps-single-class-padding-on-a-bar-still-wins-over-the-side-insets:
   id: e483f8d8-bb95-4624-9f2b-d466f4f1ad46

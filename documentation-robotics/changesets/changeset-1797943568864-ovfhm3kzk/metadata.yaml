@@ -1,0 +1,14 @@
+id: changeset-1797943568864-ovfhm3kzk
+name: extract-b7801b3..4d94700
+description: "As-built record of #750 at the head after review fixes."
+created: 2026-12-22T12:46:08.888Z
+modified: 2026-12-22T12:46:52.815Z
+status: recorded
+baseSnapshot: v2:sha256:f8f86e4821c68522ae88addb6dad58032b6ccce260acb963cc9e8c2d23c925c1
+origin:
+  kind: extract
+purpose: verification
+verifies: changeset-1797942347517-fgozu7hzh
+scope:
+  since: origin/main
+  codeCommit: 4d947002241d6bde196f9b7535fe3847db3a9f06

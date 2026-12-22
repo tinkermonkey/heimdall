@@ -1,0 +1,18 @@
+id: changeset-1797942347517-fgozu7hzh
+name: shell-layout-notch-gaps-750
+description: |-
+  Close two notch gaps in `ShellLayout` left by the safe-area work (#743, #746), and say how an app keeps an overlay inside the inset (#750).
+
+  **In scope:** `ux.librarycomponent.shell-layout` (new `--shell-canvas-inset-top`; the left inset of the topbar and canvas decided in CSS before hydration) and `ux.librarycomponent.shell-page` (a fill canvas takes the top inset too); test sketches for the four new tests (three Playwright, one Vitest).
+
+  **Done when:**
+  - a page shell with no titlebar, no topbar and no mobile header pads its canvas (scroll and fill) by the top inset, its background still reaching the screen edge; an embedded shell takes none;
+  - a narrow landscape phone's server HTML pads the topbar and canvas by the left inset, because CSS under the same 768px media query decides it, as it does the sidebar column; a custom `mobileBreakpoint` or `false` follows the 768px rule until hydration, and is correct once `data-mobile` is set; a `--shell-content-inset-left` an app sets is still read as it was;
+  - nothing changes without insets.
+created: 2026-12-22T12:25:47.539Z
+modified: 2026-12-22T12:46:52.747Z
+status: committed
+baseSnapshot: v2:sha256:f8f86e4821c68522ae88addb6dad58032b6ccce260acb963cc9e8c2d23c925c1
+origin:
+  kind: plan
+purpose: plan
