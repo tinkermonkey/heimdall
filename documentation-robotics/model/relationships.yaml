@@ -9441,6 +9441,12 @@
   targetLayer: ux
   category: structural
 - source: testing.testcasesketch.integration-escape-through-the-overlay-stack-a-popover-with-focus-in-its-field-escape-still-closes-a434ca7f
+  target: application.applicationfunction.overlay-escape-stack
+  predicate: tests
+  layer: testing
+  targetLayer: application
+  category: structural
+- source: testing.testcasesketch.integration-escape-through-the-overlay-stack-a-popover-with-focus-in-its-field-escape-still-closes-a434ca7f
   target: ux.librarycomponent.popover
   predicate: tests
   layer: testing

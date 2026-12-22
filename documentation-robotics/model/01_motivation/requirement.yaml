@@ -120,15 +120,15 @@ motivation.requirement.escape-closes-only-the-topmost-overlay:
   type: requirement
   layer_id: motivation
   name: Escape Closes Only the Topmost Overlay
-  description: "Escape closes only the topmost open overlay, and the next Escape closes the one under it. Modal, ConfirmDialog, Drawer, Lightbox, Tooltip, dropdown panels, a drawn Popover panel, an open CommandPalette and MapCanvas's pin popover share one stack ordered by when they opened (#472, #665, #676, #744)."
+  description: "Escape closes only the topmost open overlay, and the next Escape closes the one under it. Modal, ConfirmDialog, Drawer, Lightbox, Tooltip, dropdown panels, a drawn Popover panel, an open CommandPalette, MapCanvas's pin popover and GraphCanvas's maximized view share one stack ordered by when they opened, through the overlay Escape stack function that satisfies this (#472, #665, #676, #744)."
   attributes:
     requirementType: functional
     priority: high
     obligation: must
   metadata:
     created_at: 2026-12-22T03:02:11.335Z
-    updated_at: 2026-12-22T03:02:11.335Z
-    version: 1
+    updated_at: 2026-12-22T03:06:50.459Z
+    version: 2
 motivation.requirement.every-exported-path-resolves-in-the-published-tarball:
   id: 60086144-ba0d-4933-938f-3640845ab1cb
   path: motivation.requirement.every-exported-path-resolves-in-the-published-tarball

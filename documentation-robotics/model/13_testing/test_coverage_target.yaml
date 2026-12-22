@@ -1921,10 +1921,11 @@ testing.testcoveragetarget.overlay-escape-stack:
     provenance: manual
     locations:
       - file: src/components/__tests__/popoverPaletteEscape.test.tsx
+      - file: tests/overlay-escape-stack.spec.ts
   metadata:
     created_at: 2026-12-22T03:02:11.335Z
-    updated_at: 2026-12-22T03:02:11.335Z
-    version: 1
+    updated_at: 2026-12-22T03:06:50.459Z
+    version: 2
 testing.testcoveragetarget.overlay-portal:
   id: 1eb3eeaa-a63e-4cd8-ad11-c00556617a17
   path: testing.testcoveragetarget.overlay-portal
