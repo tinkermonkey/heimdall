@@ -1281,7 +1281,7 @@ import { HierarchyRow } from '@tinkermonkey/heimdall-ui'
 
 - A click on the row only selects; a click on the chevron only opens or closes. Neither calls the other's handler.
 - No `expanded` and no `defaultExpanded`: no chevron (a leaf). The row never draws or hides its children; render them (or not) from `expanded`.
-- Inside a `HierarchyTree` the row is `role="treeitem"` with `aria-level`, `aria-expanded` and `aria-selected`, and the tree owns the tab stop. On its own it is a `role="button"` with `aria-pressed` and a tab stop when `onSelect` is set, and the chevron is mouse-only: use a tree for keyboard operation.
+- Inside a `HierarchyTree` the row is `role="treeitem"` with `aria-level`, `aria-expanded` and `aria-selected` (a `variant="more"` row has no `aria-selected`: it is an action), and the tree owns the tab stop. On its own it is a `role="button"` with `aria-pressed` and a tab stop when `onSelect` is set, and the chevron is mouse-only: use a tree for keyboard operation.
 - A connector line renders at `depth > 0` only.
 - Unknown `domain` strings fall back to `--dom-default`.
 - A `style` prop replaces the row's depth and domain CSS variables, losing indentation and swatch color. Use `className`.

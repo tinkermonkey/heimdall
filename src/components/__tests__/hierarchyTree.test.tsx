@@ -262,6 +262,17 @@ describe('HierarchyRow look', () => {
     expect(container.querySelector('.hierarchy-row__kind')).toBeNull()
   })
 
+  it('a "more" row in a tree is an action, so it is a treeitem with no aria-selected', () => {
+    const { container } = mount(
+      <HierarchyTree>
+        <HierarchyRow variant="more" label="+ 44 more" onSelect={() => {}} />
+      </HierarchyTree>,
+    )
+    const row = container.querySelector('[role="treeitem"]')!
+    expect(row).not.toBeNull()
+    expect(row.hasAttribute('aria-selected')).toBe(false)
+  })
+
   it('on its own a row stays a button with aria-pressed', () => {
     const { container } = mount(<HierarchyRow kind="class" domain="life" label="a" selected onSelect={() => {}} />)
     const row = container.querySelector('.hierarchy-row')!
