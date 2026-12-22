@@ -1,0 +1,58 @@
+{
+  "version": 1,
+  "changesetId": "changeset-1797905943624-45dwlf0ir",
+  "changesetName": "extract-review-fixes-734",
+  "gitHead": "e2f4fc30f5d095d0f122c0e248ed09a8003c9403",
+  "since": "origin/main",
+  "base": "d6e3767006df39a8c6c2c52513aa40f19874c75f",
+  "layers": [
+    "testing",
+    "ux",
+    "application"
+  ],
+  "writtenAt": "2026-12-22T02:19:04.490Z",
+  "staged": [
+    {
+      "id": "testing.testcasesketch.disclosure-controlled-a-parent-that-accepts-the-change-sees-the-element-open-once-never-closed-aa9dbffa",
+      "file": "src/components/__tests__/disclosure.test.tsx",
+      "symbol": "Disclosure > controlled: a parent that accepts the change sees the element open once, never closed again in between",
+      "name": "Disclosure > controlled: a parent that accepts the change sees the element open once, never closed again in between",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.show-more-expanded-content-that-fits-has-no-button-from-the-start",
+      "file": "src/components/__tests__/disclosure.test.tsx",
+      "symbol": "ShowMore > expanded content that fits has no button from the start",
+      "name": "ShowMore > expanded content that fits has no button from the start",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.show-more-expanded-show-less-stays-while-the-content-is-still-taller-than-the-clamp-and-no-button-2561b75b",
+      "file": "src/components/__tests__/disclosure.test.tsx",
+      "symbol": "ShowMore > expanded: Show less stays while the content is still taller than the clamp, and no button once it fits",
+      "name": "ShowMore > expanded: Show less stays while the content is still taller than the clamp, and no button once it fits",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.show-more-measures-the-expanded-content-clamped-and-leaves-it-unclamped",
+      "file": "src/components/__tests__/disclosure.test.tsx",
+      "symbol": "ShowMore > measures the expanded content clamped, and leaves it unclamped",
+      "name": "ShowMore > measures the expanded content clamped, and leaves it unclamped",
+      "origin": {
+        "by": "agent"
+      }
+    }
+  ],
+  "updated": [],
+  "candidateDeletes": [
+    "testing.testcasesketch.show-more-keeps-show-less-while-expanded-even-though-nothing-is-clipped-then"
+  ],
+  "suggestedLinks": [],
+  "suggestedDeletes": []
+}

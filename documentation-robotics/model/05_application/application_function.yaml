@@ -1647,7 +1647,7 @@ application.applicationfunction.overlay-escape-stack:
   type: applicationfunction
   layer_id: application
   name: Overlay Escape Stack
-  description: "useOverlayEscape(): one shared stack of open Modal, ConfirmDialog, Drawer and Lightbox overlays, open dropdown panels (RowMenu, Select, FilterDropdown, EntityPicker, through useDropdownMenu), a visible Tooltip, and GraphCanvas's maximized view; Escape closes only the topmost (#472, #541, #665, #676)."
+  description: "useOverlayEscape(): one shared stack of open Modal, ConfirmDialog, Drawer and Lightbox overlays, open dropdown panels (RowMenu, Select, FilterDropdown, EntityPicker, through useDropdownMenu), a drawn Popover panel, an open CommandPalette, MapCanvas's pin popover, a visible Tooltip, and GraphCanvas's maximized view; Escape closes only the topmost, so Escape in a Popover or palette over a Modal or Lightbox closes just that (#472, #541, #665, #676, #744)."
   source_reference:
     provenance: manual
     locations:
@@ -1655,8 +1655,8 @@ application.applicationfunction.overlay-escape-stack:
         symbol: useOverlayEscape
   metadata:
     created_at: 2026-12-12T02:24:43.166Z
-    updated_at: 2026-12-22T02:31:07.092Z
-    version: 3
+    updated_at: 2026-12-22T03:03:04.413Z
+    version: 4
 application.applicationfunction.overlay-portal:
   id: 55f15c85-346b-42bf-be8b-0bf7b9f27a7e
   path: application.applicationfunction.overlay-portal

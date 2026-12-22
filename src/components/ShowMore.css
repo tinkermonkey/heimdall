@@ -1,0 +1,39 @@
+.show-more__body {
+  font-size: 13px;
+  line-height: 1.5;
+  color: rgb(var(--canvas-fg-2));
+  overflow-wrap: anywhere;
+}
+
+.show-more__body--clamped {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: var(--show-more-lines, 3);
+  line-clamp: var(--show-more-lines, 3);
+  overflow: hidden;
+}
+
+.show-more__toggle {
+  margin-top: 4px;
+  padding: 0;
+  border: 0;
+  border-radius: var(--radius-sm);
+  background: none;
+  font: inherit;
+  font-size: 12px;
+  color: rgb(var(--accent-primary-deep));
+  cursor: pointer;
+  outline: none;
+}
+
+.show-more__toggle:hover {
+  text-decoration: underline;
+}
+
+.show-more__toggle:focus-visible {
+  box-shadow: var(--focus-ring);
+}
+
+body.dark-canvas .show-more__toggle {
+  color: rgb(var(--accent-primary));
+}

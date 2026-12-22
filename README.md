@@ -71,7 +71,7 @@ mkdir -p .claude/skills && for d in node_modules/@tinkermonkey/heimdall-ui/agent
 | `heimdall-navigation` | NavItem, Sidebar, Topbar, TabBar |
 | `heimdall-shell` | AppTitle, Titlebar, Statusbar, ShellLayout, ShellPage |
 | `heimdall-overlays` | Modal, ConfirmDialog, Toast, ToastProvider, Tooltip, Popover, CommandPalette, WorkspaceSwitcherDialog, Drawer, Lightbox |
-| `heimdall-layout` | Panel, SplitPane, PaneRail, `useMediaQuery` |
+| `heimdall-layout` | Panel, Disclosure, ShowMore, SplitPane, PaneRail, `useMediaQuery` |
 | `heimdall-charts` | ChartWrapper, Sparkline, LineChart, BarChart, BarV, BarH, StackedBar, Donut, Heatmap, StatusTimeline, ProgressBar, MetricRow |
 | `heimdall-page-patterns` | PageHeader, FilterBar, ActivityTimeline, AlertStrip, QuickAccessGrid, QuickAccessTile, ConfigTile, PipelineCard, FormCallout, RowMenu |
 | `heimdall-chat` | ChatMessage, ToolBlock, ThinkingBlock, ChatDivider, ChatSuggestions, ChatComposer, ChatContainer, ChatMarkdownContent |

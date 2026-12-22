@@ -5,6 +5,8 @@ import {
   Statusbar,
   ShellLayout,
   Panel,
+  Disclosure,
+  ShowMore,
   SplitPane,
   Button,
   Icon,
@@ -198,6 +200,65 @@ export function BarePanel() {
   )
 }
 
+export function BareDisclosure() {
+  return (
+    <BareSection name="Disclosure">
+      <AxisRow label="open and closed" align="stretch">
+        <div style={{ width: 480, display: 'flex', flexDirection: 'column', gap: 8 }}>
+          <Disclosure summary="Cancel out" count="3 pairs" defaultOpen>
+            Added, then removed in the same changeset, so landing changes nothing for them.
+          </Disclosure>
+          <Disclosure summary="Unchanged since your review" count={12}>
+            Decisions carried over.
+          </Disclosure>
+        </div>
+      </AxisRow>
+      <AxisRow label="variant=quiet" align="stretch">
+        <div style={{ width: 480 }}>
+          <Disclosure variant="quiet" summary="Identifier" defaultOpen>
+            application.service.changeset-api
+          </Disclosure>
+          <Disclosure variant="quiet" summary="Raw payload">
+            {'{ "id": "cls_organism" }'}
+          </Disclosure>
+        </div>
+      </AxisRow>
+      <AxisRow label="lazy" align="stretch">
+        <div style={{ width: 480 }}>
+          <Disclosure lazy summary="Rendered only while open">
+            Body.
+          </Disclosure>
+        </div>
+      </AxisRow>
+    </BareSection>
+  )
+}
+
+const LONG_TEXT =
+  'A changeset records a planned change to the model. It is staged through the dr MCP server, pressure-tested against the model with a brief and an impact report, built from its brief, and verified against an as-built changeset extracted from the code once the build is committed to git.'
+
+export function BareShowMore() {
+  return (
+    <BareSection name="ShowMore">
+      <AxisRow label="lines=3 (default)" align="stretch">
+        <div style={{ width: 420 }}>
+          <ShowMore>{LONG_TEXT}</ShowMore>
+        </div>
+      </AxisRow>
+      <AxisRow label="lines=2, expanded" align="stretch">
+        <div style={{ width: 420 }}>
+          <ShowMore lines={2} defaultExpanded>{LONG_TEXT}</ShowMore>
+        </div>
+      </AxisRow>
+      <AxisRow label="content that fits has no button" align="stretch">
+        <div style={{ width: 420 }}>
+          <ShowMore>A short note that fits.</ShowMore>
+        </div>
+      </AxisRow>
+    </BareSection>
+  )
+}
+
 export function BareSplitPane() {
   return (
     <BareSection name="SplitPane">
@@ -241,6 +302,8 @@ export function BareShell() {
       <BareStatusbar />
       <BareShellLayout />
       <BarePanel />
+      <BareDisclosure />
+      <BareShowMore />
       <BareSplitPane />
     </div>
   )

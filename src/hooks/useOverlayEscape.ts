@@ -32,7 +32,8 @@ export function createOverlayEscapeStack(): OverlayEscapeStack {
   }
 }
 
-// One stack, one document listener, shared by every Modal, ConfirmDialog and Drawer on the page.
+// One stack, one document listener, shared by every overlay on the page (Modal, ConfirmDialog, Drawer,
+// Lightbox, Tooltip, Popover, CommandPalette, dropdown panels and the others that call useOverlayEscape).
 const sharedStack = createOverlayEscapeStack()
 let listening = false
 

@@ -4442,9 +4442,9 @@ export const GraphCanvas = React.forwardRef<HTMLDivElement, GraphCanvasProps>(
       popoverTriggeringElementRef.current = null;
     }, []);
 
-    // Popover handles Escape while focus is inside its panel (and stops it there). This catches
-    // Escape everywhere else in the canvas — e.g. focus still on the node or edge that opened a
-    // popover with no focusable content.
+    // This closes the popover (or clears the lane selection) on any Escape inside the canvas and stops it
+    // here, so the event never reaches the overlay stack's document listener, where the Popover's own
+    // stack entry would also close it. That entry covers Escape pressed outside the canvas.
     const handleCanvasKeyDown = useCallback(
       (e: React.KeyboardEvent<HTMLDivElement>) => {
         if (e.key === "Escape" && popoverTarget) {

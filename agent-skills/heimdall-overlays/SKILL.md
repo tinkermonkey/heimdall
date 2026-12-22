@@ -80,7 +80,7 @@ import { Modal } from '@tinkermonkey/heimdall-ui'
 - Focus goes to the first focusable element when the dialog opens (the close button, whenever `title` is set) and returns to the element that opened it on close. Set `initialFocus` to a selector to start somewhere else, such as the first field of a form; it is a selector, not a ref, so it works for a control inside a child component. `useFocusTrap` takes the same selector as its `initialFocus` option.
 - Backdrop click closes only when the click lands on the backdrop itself, not on the dialog.
 - `dismissible={false}` is for a dialog whose action is running (`ConfirmDialog` sets it for `loading`). It stops the user's close paths only: `onClose` is still yours to call, and it still holds its place in the Escape order, so Escape never reaches an overlay under it. The close button needs `title`, like any header.
-- Escape closes only the topmost open overlay. Modal, ConfirmDialog and Drawer share one stack ordered by when they opened, so a Modal over a Drawer (or two modals) closes one at a time on Escape. A visible Tooltip is on the stack too (so Escape hides it first, then the overlay under it). A Popover or `DetailDrawer` is not.
+- Escape closes only the topmost open overlay. Modal, ConfirmDialog and Drawer share one stack ordered by when they opened, so a Modal over a Drawer (or two modals) closes one at a time on Escape. `Lightbox`, a visible Tooltip, a drawn Popover panel, an open dropdown panel, an open `CommandPalette`, `MapCanvas`'s pin popover and `GraphCanvas`'s maximized view are on the stack too, so Escape closes the topmost of them first and the overlay under it next. `DetailDrawer` is not. The stack listens on `document`, so a handler on an ancestor that calls `stopPropagation()` on Escape runs first and keeps the key from the overlay.
 - The footer is a left-aligned flex row with an 8px gap. Add a `flex: 1` spacer (as above) to right-align buttons.
 - The dialog caps at `90%` width and `90vh` height and scrolls internally (`overflow: auto`), which also clips a Popover inside it (a Tooltip's card is portalled, so it is not clipped).
 
@@ -489,7 +489,7 @@ The floating `role="dialog"` panel. Renders nothing while closed.
 - A Select, FilterDropdown, EntityPicker or RowMenu inside the panel renders its dropdown in a portal on `document.body`. Popover's outside-click check uses `containsAcrossPortals(container, target)`, so picking from that dropdown doesn't close the popover. Use the same helper in your own outside-click handlers.
 - The trigger child must forward refs (Heimdall `Button` does) and accept `onClick`/`onKeyDown`. Its own handlers still run. Its `id` is replaced with a generated one.
 - Controlled mode: `open` without `onOpenChange` is a type error and logs a console warning; the popover stays stuck. Omit both for uncontrolled mode.
-- Closes on Escape (focus returns to the trigger) and on any mousedown outside the wrapper unless `disableOutsideClick`. Escape is stopped at the wrapper, so a Popover inside a Modal closes without closing the Modal.
+- Closes on Escape (focus returns to the trigger) and on any mousedown outside the wrapper unless `disableOutsideClick`. Escape goes through the overlay Escape stack from the drawn panel: it closes only the topmost overlay, so a Popover inside a Modal or Lightbox closes first and the next Escape closes the Modal, and it works whatever has focus (not only inside the Popover), though an ancestor `onKeyDown` that stops Escape pre-empts it. A Popover that is closed, or open with no `Popover.Panel` drawn, takes no Escape.
 - Tab wraps inside the open panel. Focus moves into the panel only with `autoFocus`.
 - The panel has no padding; add your own. It uses shell colors (dark) in both canvas modes, `min-width: 200px`, `max-width: 360px`, `z-index: 1000`.
 - The panel is `position: absolute` in an inline-flex wrapper, so `overflow: hidden`/`auto` ancestors (Panel, Modal) clip it. Edge handling only flips to the opposite side (and, for `align` start or end, to the other edge). A centred panel (the default) is not moved to stay inside the viewport.
@@ -511,7 +511,7 @@ import { CommandPalette } from '@tinkermonkey/heimdall-ui'
 | ---- | ---- | ------- | ----------- |
 | `open` | `boolean` | required | Renders the palette when true |
 | `isOpen` | `boolean` | — | Deprecated alias for `open`; `open` wins when both are given |
-| `onClose` | `() => void` | required | Escape, backdrop click, or after a selection |
+| `onClose` | `() => void` | required | Escape (through the overlay stack, so over a Modal the first Escape closes only the palette, whatever has focus), backdrop click, or after a selection |
 | `commands` | `Command[]` | `[]` | Available commands |
 | `placeholder` | `string` | `'Search commands…'` | Input placeholder and aria-label |
 | `emptyMessage` | `string` | `'No commands found'` | Shown when nothing matches |

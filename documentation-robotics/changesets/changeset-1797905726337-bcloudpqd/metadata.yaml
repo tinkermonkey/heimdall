@@ -1,0 +1,10 @@
+id: changeset-1797905726337-bcloudpqd
+name: disclosure-show-more-review-fixes-734
+description: "Review fixes to Disclosure and ShowMore (#675, PR #734): ShowMore's button follows the content (an expanded section whose content fits has no Show less button), so one sketch is replaced by the cases that now cover it; Disclosure's controlled mode commits the parent's update before putting the element back, with a test for it."
+created: 2026-12-22T02:15:26.363Z
+modified: 2026-12-22T02:19:44.032Z
+status: committed
+baseSnapshot: v2:sha256:d69bcda7e68593bf21b72de7a339a59dede298254294441a760fd9ff194e2849
+origin:
+  kind: plan
+purpose: plan

@@ -19,6 +19,7 @@ import AppTitleMarkTestPage from './test-pages/AppTitleMarkTestPage'
 import OverlayComponentsTestPage from './test-pages/OverlayComponentsTestPage'
 import TooltipPortalTestPage from './test-pages/TooltipPortalTestPage'
 import LightboxTestPage from './test-pages/LightboxTestPage'
+import OverlayEscapeStackTestPage from './test-pages/OverlayEscapeStackTestPage'
 import FeedbackStatesTestPage from './test-pages/FeedbackStatesTestPage'
 import ToastProviderTestPage from './test-pages/ToastProviderTestPage'
 import RadioGroupTestPage from './test-pages/RadioGroupTestPage'
@@ -73,6 +74,7 @@ import MapCanvasTestPage from './test-pages/MapCanvasTestPage'
 import LineageRailTestPage from './test-pages/LineageRailTestPage'
 import LinksAndSelectTestPage from './test-pages/LinksAndSelectTestPage'
 import LoadingAndFieldLinkingTestPage from './test-pages/LoadingAndFieldLinkingTestPage'
+import DisclosureShowMoreTestPage from './test-pages/DisclosureShowMoreTestPage'
 import TableStatesTestPage from './test-pages/TableStatesTestPage'
 import PaginationTestPage from './test-pages/PaginationTestPage'
 import ControlledOpenTestPage from './test-pages/ControlledOpenTestPage'
@@ -178,6 +180,10 @@ export default function App() {
     return <LightboxTestPage />
   }
 
+  if (exampleParam === 'overlay-escape-stack') {
+    return <OverlayEscapeStackTestPage />
+  }
+
   if (exampleParam === 'advanced-overlays') {
     return <AdvancedOverlayComponentsTestPage />
   }
@@ -232,6 +238,10 @@ export default function App() {
 
   if (exampleParam === 'loading-and-field-linking') {
     return <LoadingAndFieldLinkingTestPage />
+  }
+
+  if (exampleParam === 'disclosure-show-more') {
+    return <DisclosureShowMoreTestPage />
   }
 
   if (exampleParam === 'table-states') {

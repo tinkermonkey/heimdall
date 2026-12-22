@@ -1,0 +1,10 @@
+id: changeset-1797908745992-8mf45pgvv
+name: overlay-escape-stack-744-links
+description: "Fixes to the landed overlay-escape-stack-744 found in review (#744): the focus-in-field Playwright sketch also tests the stack; the requirement's description names its members as examples, not as its satisfiers; the coverage target references both test files."
+created: 2026-12-22T03:05:46.009Z
+modified: 2026-12-22T03:06:51.571Z
+status: committed
+baseSnapshot: v2:sha256:196f9841b497752ba18ccf899226f3e42a59b2d4f31a7c38140dfec82f32edd5
+origin:
+  kind: plan
+purpose: plan

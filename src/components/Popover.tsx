@@ -10,6 +10,7 @@ import React, {
 } from 'react'
 import { useFocusTrap } from '../hooks/useFocusTrap'
 import { containsAcrossPortals } from '../hooks/useDropdownPortal'
+import { useOverlayEscape } from '../hooks/useOverlayEscape'
 import './Popover.css'
 
 export type PopoverPlacement = 'top' | 'bottom' | 'left' | 'right'
@@ -198,31 +199,6 @@ const PopoverComponent = React.forwardRef<
       [isControlled, onOpenChange]
     )
 
-    // Escape key handler
-    useEffect(() => {
-      if (!isOpen) return
-      const wrapperEl = wrapperRef.current
-      if (!wrapperEl) return
-
-      const handleEscape = (e: KeyboardEvent) => {
-        if (e.key === 'Escape') {
-          e.preventDefault()
-          e.stopPropagation()
-          handleOpenChange(false)
-          // Skip zero-size triggers — the parent handles its own focus restoration.
-          requestAnimationFrame(() => {
-            const trigger = triggerRef.current
-            if (trigger && trigger.offsetWidth > 0 && trigger.offsetHeight > 0) {
-              trigger.focus()
-            }
-          })
-        }
-      }
-
-      wrapperEl.addEventListener('keydown', handleEscape)
-      return () => wrapperEl.removeEventListener('keydown', handleEscape)
-    }, [isOpen, handleOpenChange])
-
     // Outside click handler
     useEffect(() => {
       if (!isOpen || disableOutsideClick) return
@@ -316,7 +292,20 @@ function PopoverPanel({
   className = '',
   children,
 }: PopoverPanelProps) {
-  const { isOpen, panelId, placement, align, offset, panelRef } = usePopoverContext()
+  const { isOpen, onOpenChange, panelId, placement, align, offset, panelRef, triggerRef } = usePopoverContext()
+
+  // A drawn panel is the topmost overlay: Escape closes it and only it, even inside a Modal or a Lightbox.
+  // It sits on the stack from here, not from the Popover, so a Popover with no panel drawn takes no Escape.
+  useOverlayEscape(isOpen, () => {
+    onOpenChange(false)
+    // Skip zero-size triggers: the parent handles its own focus restoration.
+    requestAnimationFrame(() => {
+      const trigger = triggerRef.current
+      if (trigger && trigger.offsetWidth > 0 && trigger.offsetHeight > 0) {
+        trigger.focus()
+      }
+    })
+  })
 
   if (!isOpen) {
     return null

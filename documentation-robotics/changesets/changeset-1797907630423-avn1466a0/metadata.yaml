@@ -1,0 +1,19 @@
+id: changeset-1797907630423-avn1466a0
+name: overlay-escape-stack-744
+description: |-
+  Popover and CommandPalette (and MapCanvas's pin popover) take Escape through the shared `useOverlayEscape` stack, so Escape in one inside a Modal or Lightbox closes only that overlay; the next Escape closes the outer one (#744).
+
+  **In scope:**
+  - `application.applicationfunction.overlay-escape-stack`: the list of stack members gains Popover (panel drawn), CommandPalette (open) and the MapCanvas pin popover.
+  - `ux.librarycomponent.popover`, `ux.librarycomponent.command-palette`, `ux.librarycomponent.map-canvas`: Escape goes through the stack, not a listener of their own.
+  - New requirement `escape-closes-only-the-topmost-overlay`, satisfied by the stack and the three components.
+  - New coverage target `overlay-escape-stack` composing the 19 new test sketches, which test the components and the stack.
+
+  **Done when:** Escape in an open Popover, palette or pin popover over a Modal or Lightbox closes only that; unit tests and the overlay specs pass with no baseline moving.
+created: 2026-12-22T02:47:10.444Z
+modified: 2026-12-22T03:03:06.480Z
+status: committed
+baseSnapshot: v2:sha256:867ac188b774dd866f780ca24404b6ad3cb9e977b4ed02234741c46e4203d1ab
+origin:
+  kind: plan
+purpose: plan
