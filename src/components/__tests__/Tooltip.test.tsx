@@ -4,6 +4,8 @@
 import { act, createRef } from 'react'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import { createElement as h } from 'react'
+import { renderToString } from 'react-dom/server'
+import { containsAcrossPortals } from '../../hooks/useDropdownPortal'
 import { Modal } from '../Modal'
 import { Tooltip, type TooltipProps } from '../Tooltip'
 import { mount, pressKey, unmountAll } from './domHelpers'
@@ -119,6 +121,35 @@ describe('Tooltip portal', () => {
     act(() => frames.splice(0).forEach((cb) => cb(0)))
     expect(card()!.style.top).toBe('114px')
     vi.unstubAllGlobals()
+  })
+})
+
+describe('Tooltip host and containment', () => {
+  it('renders in the nearest [data-overlay-root] instead of document.body', () => {
+    mount(h('div', { id: 'root', 'data-overlay-root': '' }, tip()))
+    hover()
+    expect(document.getElementById('root')!.contains(card())).toBe(true)
+    expect(card()!.parentElement).not.toBe(document.body)
+  })
+
+  it('counts a click on the portalled card as inside the surface that holds the trigger', () => {
+    const m = mount(h('div', { id: 'panel' }, tip()))
+    hover()
+    const panel = document.getElementById('panel')!
+    expect(panel.contains(card())).toBe(false)
+    expect(containsAcrossPortals(panel, card())).toBe(true)
+    expect(containsAcrossPortals(document.createElement('div'), card())).toBe(false)
+    m.unmount()
+  })
+
+  it('draws nothing for an open portalled tooltip on the server, and does not touch document', () => {
+    const html = renderToString(tip({ open: true }))
+    expect(html).toContain('tooltip-wrapper')
+    expect(html).not.toContain('role="tooltip"')
+  })
+
+  it('draws a portal={false} open tooltip inline on the server', () => {
+    expect(renderToString(tip({ open: true, portal: false }))).toContain('role="tooltip"')
   })
 })
 

@@ -66,7 +66,7 @@
    Rendered on document.body by useDropdownPortal, which writes top/left and
    the two custom properties from the trigger's rect. Fixed positioning means
    no scrolling or overflow-hidden ancestor can clip it. z-index sits above
-   Modal (200), Drawer (220) and Toast/Tooltip (300). A component that sets
+   Modal (200), Drawer (220) and Toast and an inline Tooltip (300); a portalled Tooltip (2000) sits above it. A component that sets
    min-width uses two classes (.dropdown-panel.row-menu__dropdown) to win. */
 .dropdown-panel--portal {
   position: fixed;

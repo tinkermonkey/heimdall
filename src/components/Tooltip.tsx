@@ -1,6 +1,7 @@
 import React, { forwardRef, useCallback, useEffect, useId, useLayoutEffect, useRef, useState } from 'react'
 import { createPortal } from 'react-dom'
 import { useOverlayEscape } from '../hooks/useOverlayEscape'
+import { DROPDOWN_PORTAL_ATTR, registerPortalOwner } from '../hooks/useDropdownPortal'
 import { resolveOverlayHost } from '../hooks/useOverlayPortal'
 import { computeTooltipPosition } from './tooltipPlacement'
 import './Tooltip.css'
@@ -201,6 +202,15 @@ export const Tooltip = forwardRef<HTMLSpanElement, TooltipProps>(function Toolti
     }
   }, [portalled, showTooltip, host, placement, offset, content])
 
+  // A click on the portalled card counts as inside whatever holds the trigger (a Popover or dropdown
+  // panel), so its outside-click handler (containsAcrossPortals) doesn't close that surface.
+  useIsomorphicLayoutEffect(() => {
+    const card = tooltipRef.current
+    const anchor = wrapperRef.current
+    if (!portalled || !showTooltip || !host || !card || !anchor) return
+    return registerPortalOwner(card, anchor)
+  }, [portalled, showTooltip, host])
+
   const show = () => {
     if (disabled || isControlled) return
     clearTimeout(hideTimer.current)
@@ -243,6 +253,7 @@ export const Tooltip = forwardRef<HTMLSpanElement, TooltipProps>(function Toolti
   const card = showTooltip && (
     <div
       {...cardProps}
+      {...(portal ? { [DROPDOWN_PORTAL_ATTR]: '' } : {})}
       ref={tooltipRef}
       role="tooltip"
       id={tooltipId}

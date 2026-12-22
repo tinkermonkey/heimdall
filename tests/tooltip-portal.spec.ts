@@ -80,4 +80,16 @@ test.describe('integration: Tooltip portal', () => {
     await page.mouse.move(600, 500)
     await expect(card).toHaveCount(0)
   })
+
+  test('draws above a portalled panel the trigger sits in (z-index 1000)', async ({ page }) => {
+    await page.getByRole('button', { name: 'Layered' }).hover()
+    const card = page.getByTestId('layered-card')
+    await expect(card).toBeVisible()
+    const box = (await card.boundingBox())!
+    const panel = (await page.getByTestId('layered').boundingBox())!
+    // The card overlaps the panel (it opens below the trigger, inside the panel's 60px of free space) and is on top of it.
+    expect(box.y + box.height).toBeGreaterThan(panel.y)
+    const hit = await page.evaluate(([x, y]) => document.elementFromPoint(x, y)?.closest('[role="tooltip"]')?.getAttribute('data-testid'), [box.x + box.width / 2, box.y + box.height / 2])
+    expect(hit).toBe('layered-card')
+  })
 })

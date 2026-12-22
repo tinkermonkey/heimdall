@@ -39,6 +39,16 @@ export default function TooltipPortalTestPage() {
         </Tooltip>
       </div>
 
+      <div
+        data-testid="layered"
+        style={{ position: 'fixed', top: 220, left: 320, zIndex: 1000, width: 220, padding: 24, background: 'rgb(var(--canvas-bg))', border: '1px solid rgb(var(--canvas-border))' }}
+      >
+        <Tooltip content="Above a portalled panel at z-index 1000." delay={0} placement="bottom" data-testid="layered-card">
+          <Button variant="secondary" size="sm">Layered</Button>
+        </Tooltip>
+        <div style={{ height: 60 }} />
+      </div>
+
       <div style={{ position: 'fixed', top: 4, right: 4 }}>
         <Tooltip content="A card that would run off the right edge of the viewport." delay={0} placement="right" data-testid="corner-card">
           <Button variant="secondary" size="sm">Corner</Button>

@@ -54,9 +54,12 @@
 
 /* Portalled card (the default): fixed to the viewport. Tooltip sets top and left from the trigger's
    rect; the natural width is kept whatever the position, so the measured size stays stable as the
-   card moves. */
+   card moves. z-index sits above every other portalled surface (dropdown panels 1000,
+   CommandPalette from 1000, one more per open overlay): a hint is transient and has to be on top
+   of the panel its trigger sits in. */
 .tooltip--portal {
   position: fixed;
+  z-index: 2000;
   top: 0;
   left: 0;
   width: max-content;
