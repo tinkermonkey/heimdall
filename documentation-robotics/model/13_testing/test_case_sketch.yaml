@@ -11377,13 +11377,11 @@ testing.testcasesketch.hierarchy-tree-roving-tabindex-moves-focus-to-the-first-l
     provenance: manual
     locations:
       - file: src/components/__tests__/hierarchyTree.test.tsx
-        symbol: HierarchyTree roving tabindex > moves focus to the row that holds the tab stop when the focused row leaves the tree
-      - file: src/components/__tests__/hierarchyTree.test.tsx
         symbol: HierarchyTree roving tabindex > moves focus to the first loaded row when the more row is replaced
   metadata:
     created_at: 2026-12-22T13:18:00.362Z
-    updated_at: 2026-12-22T14:14:26.229Z
-    version: 1
+    updated_at: 2026-12-22T14:29:40.367Z
+    version: 2
 testing.testcasesketch.hierarchy-tree-roving-tabindex-moves-focus-to-the-first-row-when-no-row-replaced-the-more-row-none-32444aa1:
   id: f9c3511c-2dea-45fd-a3f8-0220f62e55f6
   path: testing.testcasesketch.hierarchy-tree-roving-tabindex-moves-focus-to-the-first-row-when-no-row-replaced-the-more-row-none-32444aa1
@@ -11433,13 +11431,11 @@ testing.testcasesketch.hierarchy-tree-roving-tabindex-moves-focus-to-the-row-abo
     provenance: extracted
     locations:
       - file: src/components/__tests__/hierarchyTree.test.tsx
-        symbol: HierarchyTree roving tabindex > moves the tab stop off a row that leaves the tree
-      - file: src/components/__tests__/hierarchyTree.test.tsx
         symbol: HierarchyTree roving tabindex > moves focus to the row above when the focused row leaves with its parent
   metadata:
     created_at: 2026-12-22T01:41:47.516Z
-    updated_at: 2026-12-22T14:14:28.803Z
-    version: 1
+    updated_at: 2026-12-22T14:29:40.367Z
+    version: 2
 testing.testcasesketch.hierarchy-tree-roving-tabindex-moves-focus-to-the-selected-row-when-no-row-replaced-the-more-row-062343dc:
   id: 8558f052-e47e-431f-8e6b-02ee7977dc3c
   path: testing.testcasesketch.hierarchy-tree-roving-tabindex-moves-focus-to-the-selected-row-when-no-row-replaced-the-more-row-062343dc
@@ -11453,13 +11449,11 @@ testing.testcasesketch.hierarchy-tree-roving-tabindex-moves-focus-to-the-selecte
     provenance: manual
     locations:
       - file: src/components/__tests__/hierarchyTree.test.tsx
-        symbol: HierarchyTree roving tabindex > moves focus to the selected row when there is one
-      - file: src/components/__tests__/hierarchyTree.test.tsx
         symbol: HierarchyTree roving tabindex > moves focus to the selected row when no row replaced the more row and none is above
   metadata:
     created_at: 2026-12-22T13:26:17.707Z
-    updated_at: 2026-12-22T14:14:27.499Z
-    version: 1
+    updated_at: 2026-12-22T14:29:40.367Z
+    version: 2
 testing.testcasesketch.hierarchy-tree-roving-tabindex-starts-on-the-selected-row-when-there-is-one:
   id: 57e243cd-de44-4aba-817e-379d4910763c
   path: testing.testcasesketch.hierarchy-tree-roving-tabindex-starts-on-the-selected-row-when-there-is-one
@@ -41694,13 +41688,11 @@ testing.testcasesketch.radio-group-and-radio-an-ancestor-fieldset-that-is-disabl
     provenance: manual
     locations:
       - file: tests/radio-group.spec.ts
-        symbol: RadioGroup and Radio > an ancestor fieldset that is disabled dims the label and the card like the disabled prop
-      - file: tests/radio-group.spec.ts
         symbol: RadioGroup and Radio > an ancestor fieldset that is disabled dims the legend, the label and the card like the disabled prop
   metadata:
     created_at: 2026-12-22T13:18:00.363Z
-    updated_at: 2026-12-22T14:14:30.072Z
-    version: 1
+    updated_at: 2026-12-22T14:29:40.367Z
+    version: 2
 testing.testcasesketch.radio-group-and-radio-card-a-click-anywhere-in-the-card-selects-it-and-gives-it-the-amber-border:
   id: 505e5da8-b903-44cf-8a6d-f29af6b91340
   path: testing.testcasesketch.radio-group-and-radio-card-a-click-anywhere-in-the-card-selects-it-and-gives-it-the-amber-border

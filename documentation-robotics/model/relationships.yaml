@@ -15547,6 +15547,12 @@
   layer: testing
   targetLayer: ux
   category: structural
+- source: testing.testcasesketch.radio-group-and-radio-an-ancestor-fieldset-that-is-disabled-dims-the-legend-the-label-and-the-card-8b257e31
+  target: ux.librarycomponent.radio-group
+  predicate: tests
+  layer: testing
+  targetLayer: ux
+  category: structural
 - source: testing.testcasesketch.radio-group-and-radio-card-a-click-anywhere-in-the-card-selects-it-and-gives-it-the-amber-border
   target: ux.librarycomponent.radio-group
   predicate: tests
