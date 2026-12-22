@@ -83,7 +83,7 @@ export const RadioGroup = React.forwardRef<HTMLFieldSetElement, RadioGroupProps>
       [name, generatedName, current, disabled, select]
     )
 
-    const hasError = error != null && error !== false
+    const hasError = Boolean(error)
     const hasMessage = hasError && error !== true
     const classNames = [
       'radio-group',

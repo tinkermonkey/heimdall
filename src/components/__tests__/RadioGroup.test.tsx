@@ -118,6 +118,10 @@ describe('RadioGroup', () => {
     const none = renderToStaticMarkup(three())
     expect(none).not.toContain('aria-invalid')
     expect(none).not.toContain('radio-group--error')
+    // `error={missing && 'Choose one.'}` and an empty message are no error.
+    for (const empty of [false, '', undefined, null]) {
+      expect(renderToStaticMarkup(three({ error: empty }))).not.toContain('radio-group--error')
+    }
   })
 
   it('orientation and variant add their classes', () => {
