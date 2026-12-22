@@ -5015,6 +5015,114 @@ testing.testcasesketch.date-utils-is-today-takes-a-fixed-today-a-date-date-utils
     created_at: 2026-11-24T19:01:20.531Z
     updated_at: 2026-11-24T19:01:20.531Z
     version: 1
+testing.testcasesketch.default-durations-closes-a-plain-toast-after-4-s:
+  id: f66ccf5c-3ab6-4820-8dba-f9df4bdd7243
+  path: testing.testcasesketch.default-durations-closes-a-plain-toast-after-4-s
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: default durations > closes a plain toast after 4 s
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: src/components/__tests__/ToastProvider.test.tsx
+        symbol: default durations > closes a plain toast after 4 s
+  metadata:
+    created_at: 2026-12-22T01:38:33.758Z
+    updated_at: 2026-12-22T01:38:33.758Z
+    version: 1
+testing.testcasesketch.default-durations-gives-a-toast-with-an-action-8-s:
+  id: 4e3e42b0-722a-4836-8d1f-5ba7c17d12d1
+  path: testing.testcasesketch.default-durations-gives-a-toast-with-an-action-8-s
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: default durations > gives a toast with an action 8 s
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: src/components/__tests__/ToastProvider.test.tsx
+        symbol: default durations > gives a toast with an action 8 s
+  metadata:
+    created_at: 2026-12-22T01:38:33.758Z
+    updated_at: 2026-12-22T01:38:33.758Z
+    version: 1
+testing.testcasesketch.default-durations-keeps-an-error-that-has-an-action-until-it-is-dismissed-too:
+  id: ef118abd-27e2-4c8f-b314-2799c5711ab6
+  path: testing.testcasesketch.default-durations-keeps-an-error-that-has-an-action-until-it-is-dismissed-too
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: default durations > keeps an error that has an action until it is dismissed too
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: src/components/__tests__/ToastProvider.test.tsx
+        symbol: default durations > keeps an error that has an action until it is dismissed too
+  metadata:
+    created_at: 2026-12-22T01:38:33.758Z
+    updated_at: 2026-12-22T01:38:33.758Z
+    version: 1
+testing.testcasesketch.default-durations-keeps-an-error-until-it-is-dismissed:
+  id: 858a6be9-6415-4f04-b82d-891cb70f1220
+  path: testing.testcasesketch.default-durations-keeps-an-error-until-it-is-dismissed
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: default durations > keeps an error until it is dismissed
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: src/components/__tests__/ToastProvider.test.tsx
+        symbol: default durations > keeps an error until it is dismissed
+  metadata:
+    created_at: 2026-12-22T01:38:33.758Z
+    updated_at: 2026-12-22T01:38:33.758Z
+    version: 1
+testing.testcasesketch.default-durations-lets-an-explicit-duration-win-0-included:
+  id: 5301a22d-f2a3-4c22-8011-b6cfef8ed1fa
+  path: testing.testcasesketch.default-durations-lets-an-explicit-duration-win-0-included
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: default durations > lets an explicit duration win, 0 included
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: src/components/__tests__/ToastProvider.test.tsx
+        symbol: default durations > lets an explicit duration win, 0 included
+  metadata:
+    created_at: 2026-12-22T01:38:33.758Z
+    updated_at: 2026-12-22T01:38:33.758Z
+    version: 1
+testing.testcasesketch.default-durations-times-each-toast-from-its-own-start:
+  id: c36889e5-d2e2-423e-b9b6-1edefb40f506
+  path: testing.testcasesketch.default-durations-times-each-toast-from-its-own-start
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: default durations > times each toast from its own start
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: src/components/__tests__/ToastProvider.test.tsx
+        symbol: default durations > times each toast from its own start
+  metadata:
+    created_at: 2026-12-22T01:38:33.758Z
+    updated_at: 2026-12-22T01:38:33.758Z
+    version: 1
 testing.testcasesketch.drawer-slots-667-draws-no-title-or-label-for-an-empty-one:
   id: 62572b82-608e-4da2-913f-f82d90953b0d
   path: testing.testcasesketch.drawer-slots-667-draws-no-title-or-label-for-an-empty-one
@@ -31955,6 +32063,60 @@ testing.testcasesketch.links-and-select-visual-select-open-with-the-empty-choice
     created_at: 2026-12-21T22:05:08.676Z
     updated_at: 2026-12-21T22:05:08.676Z
     version: 1
+testing.testcasesketch.live-regions-announces-a-toast-politely-as-a-status:
+  id: 3f6a8ca6-d9b3-44c2-8f8a-f102d51036e7
+  path: testing.testcasesketch.live-regions-announces-a-toast-politely-as-a-status
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: live regions > announces a toast politely as a status
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: src/components/__tests__/ToastProvider.test.tsx
+        symbol: live regions > announces a toast politely as a status
+  metadata:
+    created_at: 2026-12-22T01:38:33.758Z
+    updated_at: 2026-12-22T01:38:33.758Z
+    version: 1
+testing.testcasesketch.live-regions-announces-a-warning-politely:
+  id: 14a08060-9280-4060-84e2-ad78bdccfec3
+  path: testing.testcasesketch.live-regions-announces-a-warning-politely
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: live regions > announces a warning politely
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: src/components/__tests__/ToastProvider.test.tsx
+        symbol: live regions > announces a warning politely
+  metadata:
+    created_at: 2026-12-22T01:38:33.758Z
+    updated_at: 2026-12-22T01:38:33.758Z
+    version: 1
+testing.testcasesketch.live-regions-announces-an-error-assertively-as-an-alert:
+  id: 5e721c3b-f336-40e6-b0dd-b986913b4ab6
+  path: testing.testcasesketch.live-regions-announces-an-error-assertively-as-an-alert
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: live regions > announces an error assertively as an alert
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: src/components/__tests__/ToastProvider.test.tsx
+        symbol: live regions > announces an error assertively as an alert
+  metadata:
+    created_at: 2026-12-22T01:38:33.758Z
+    updated_at: 2026-12-22T01:38:33.758Z
+    version: 1
 testing.testcasesketch.loading-states-and-field-linking-button-loading-a-loading-link-has-no-href-to-follow-and-does-not-2449854f:
   id: 4fc79c60-fa0a-41cc-8df6-c3b24cac03ac
   path: testing.testcasesketch.loading-states-and-field-linking-button-loading-a-loading-link-has-no-href-to-follow-and-does-not-2449854f
@@ -36020,6 +36182,60 @@ testing.testcasesketch.pane-rail-mark-keys-stays-unique-when-an-id-looks-like-a-
   metadata:
     created_at: 2026-11-25T23:32:47.368Z
     updated_at: 2026-11-25T23:32:47.368Z
+    version: 1
+testing.testcasesketch.pause-on-hover-and-focus-holds-a-toast-while-the-pointer-is-over-it-and-resumes-with-the-time-that-bc523e6a:
+  id: 9cb75f60-e31b-4bc0-8770-5b6d6e538cfe
+  path: testing.testcasesketch.pause-on-hover-and-focus-holds-a-toast-while-the-pointer-is-over-it-and-resumes-with-the-time-that-bc523e6a
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: pause on hover and focus > holds a toast while the pointer is over it and resumes with the time that was left
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: src/components/__tests__/ToastProvider.test.tsx
+        symbol: pause on hover and focus > holds a toast while the pointer is over it and resumes with the time that was left
+  metadata:
+    created_at: 2026-12-22T01:38:33.758Z
+    updated_at: 2026-12-22T01:38:33.758Z
+    version: 1
+testing.testcasesketch.pause-on-hover-and-focus-holds-a-toast-with-an-action-while-focus-is-inside-it:
+  id: e8e6fb0c-eb88-40b5-9d93-524e0a1e2a35
+  path: testing.testcasesketch.pause-on-hover-and-focus-holds-a-toast-with-an-action-while-focus-is-inside-it
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: pause on hover and focus > holds a toast with an action while focus is inside it
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: src/components/__tests__/ToastProvider.test.tsx
+        symbol: pause on hover and focus > holds a toast with an action while focus is inside it
+  metadata:
+    created_at: 2026-12-22T01:38:33.758Z
+    updated_at: 2026-12-22T01:38:33.758Z
+    version: 1
+testing.testcasesketch.pause-on-hover-and-focus-pauses-one-toast-without-holding-the-others:
+  id: 671cea53-a9f5-4949-b1ec-9c1f4e884750
+  path: testing.testcasesketch.pause-on-hover-and-focus-pauses-one-toast-without-holding-the-others
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: pause on hover and focus > pauses one toast without holding the others
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: src/components/__tests__/ToastProvider.test.tsx
+        symbol: pause on hover and focus > pauses one toast without holding the others
+  metadata:
+    created_at: 2026-12-22T01:38:33.758Z
+    updated_at: 2026-12-22T01:38:33.758Z
     version: 1
 testing.testcasesketch.place-edge-labels-drops-a-pill-with-no-clear-position:
   id: 4007b8db-312b-4a01-8ebc-17f8a7c397cb
@@ -40672,6 +40888,204 @@ testing.testcasesketch.toast-auto-dismiss-still-calls-the-handlers-the-caller-pa
     created_at: 2026-12-21T16:25:59.756Z
     updated_at: 2026-12-21T16:25:59.756Z
     version: 1
+testing.testcasesketch.toast-provider-a-stack-matches-the-snapshot-in-both-canvases:
+  id: 1360717c-8b0f-461d-882f-e7a45c50bf72
+  path: testing.testcasesketch.toast-provider-a-stack-matches-the-snapshot-in-both-canvases
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: ToastProvider > a stack matches the snapshot in both canvases
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: tests/toast-provider.spec.ts
+        symbol: ToastProvider > a stack matches the snapshot in both canvases
+  metadata:
+    created_at: 2026-12-22T01:38:33.759Z
+    updated_at: 2026-12-22T01:38:33.759Z
+    version: 1
+testing.testcasesketch.toast-provider-a-stack-runs-the-width-of-a-phone:
+  id: ef374f22-4ce7-4842-9c33-144c4df14dbd
+  path: testing.testcasesketch.toast-provider-a-stack-runs-the-width-of-a-phone
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: ToastProvider > a stack runs the width of a phone
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: tests/toast-provider.spec.ts
+        symbol: ToastProvider > a stack runs the width of a phone
+  metadata:
+    created_at: 2026-12-22T01:38:33.759Z
+    updated_at: 2026-12-22T01:38:33.759Z
+    version: 1
+testing.testcasesketch.toast-provider-a-stack-sits-bottom-right-with-the-newest-at-the-bottom:
+  id: cc0dfe16-c9e8-45f0-9c6b-6e9d2a0b7bbd
+  path: testing.testcasesketch.toast-provider-a-stack-sits-bottom-right-with-the-newest-at-the-bottom
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: ToastProvider > a stack sits bottom-right with the newest at the bottom
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: tests/toast-provider.spec.ts
+        symbol: ToastProvider > a stack sits bottom-right with the newest at the bottom
+  metadata:
+    created_at: 2026-12-22T01:38:33.759Z
+    updated_at: 2026-12-22T01:38:33.759Z
+    version: 1
+testing.testcasesketch.toast-provider-a-toast-slides-in-and-does-not-when-the-user-prefers-reduced-motion:
+  id: 43a018b6-11bd-4eb5-89d0-1e2a485b692f
+  path: testing.testcasesketch.toast-provider-a-toast-slides-in-and-does-not-when-the-user-prefers-reduced-motion
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: ToastProvider > a toast slides in, and does not when the user prefers reduced motion
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: tests/toast-provider.spec.ts
+        symbol: ToastProvider > a toast slides in, and does not when the user prefers reduced motion
+  metadata:
+    created_at: 2026-12-22T01:38:33.759Z
+    updated_at: 2026-12-22T01:38:33.759Z
+    version: 1
+testing.testcasesketch.toast-provider-dismissid-removes-that-toast:
+  id: df9bf622-b679-4e55-ac92-efd3b8fcb920
+  path: testing.testcasesketch.toast-provider-dismissid-removes-that-toast
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: ToastProvider > dismiss(id) removes that toast
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: tests/toast-provider.spec.ts
+        symbol: ToastProvider > dismiss(id) removes that toast
+  metadata:
+    created_at: 2026-12-22T01:38:33.759Z
+    updated_at: 2026-12-22T01:38:33.759Z
+    version: 1
+testing.testcasesketch.toast-provider-hover-keeps-a-toast-with-an-action-past-its-8-s:
+  id: b8482ea2-8d0e-4b3e-9022-2b7ee9f131bc
+  path: testing.testcasesketch.toast-provider-hover-keeps-a-toast-with-an-action-past-its-8-s
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: ToastProvider > hover keeps a toast with an action past its 8 s
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: tests/toast-provider.spec.ts
+        symbol: ToastProvider > hover keeps a toast with an action past its 8 s
+  metadata:
+    created_at: 2026-12-22T01:38:33.759Z
+    updated_at: 2026-12-22T01:38:33.759Z
+    version: 1
+testing.testcasesketch.toast-provider-the-empty-viewport-lets-a-click-through-to-the-page:
+  id: 0cc02f46-6723-4079-bef1-7bcf85d740f9
+  path: testing.testcasesketch.toast-provider-the-empty-viewport-lets-a-click-through-to-the-page
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: ToastProvider > the empty viewport lets a click through to the page
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: tests/toast-provider.spec.ts
+        symbol: ToastProvider > the empty viewport lets a click through to the page
+  metadata:
+    created_at: 2026-12-22T01:38:33.759Z
+    updated_at: 2026-12-22T01:38:33.759Z
+    version: 1
+testing.testcasesketch.toast-provider-toasts-expire-by-the-default-durations-and-an-error-stays:
+  id: a038d6ef-cd98-4e6f-8be5-b8d1159d542b
+  path: testing.testcasesketch.toast-provider-toasts-expire-by-the-default-durations-and-an-error-stays
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: ToastProvider > toasts expire by the default durations and an error stays
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: tests/toast-provider.spec.ts
+        symbol: ToastProvider > toasts expire by the default durations and an error stays
+  metadata:
+    created_at: 2026-12-22T01:38:33.759Z
+    updated_at: 2026-12-22T01:38:33.759Z
+    version: 1
+testing.testcasesketch.toast-provider-viewport-does-not-render-the-components-that-call-use-toast-when-toasts-come-and-go:
+  id: 1df54340-d37e-4bbd-89d3-e4ce526c710c
+  path: testing.testcasesketch.toast-provider-viewport-does-not-render-the-components-that-call-use-toast-when-toasts-come-and-go
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: ToastProvider viewport > does not render the components that call useToast when toasts come and go
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: src/components/__tests__/ToastProvider.test.tsx
+        symbol: ToastProvider viewport > does not render the components that call useToast when toasts come and go
+  metadata:
+    created_at: 2026-12-22T01:38:33.758Z
+    updated_at: 2026-12-22T01:38:33.758Z
+    version: 1
+testing.testcasesketch.toast-provider-viewport-draws-the-variant-title-subtitle-and-action-through-toast:
+  id: 58b9da8a-5844-477b-9cb1-7200f1fe8ea4
+  path: testing.testcasesketch.toast-provider-viewport-draws-the-variant-title-subtitle-and-action-through-toast
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: ToastProvider viewport > draws the variant, title, subtitle and action through Toast
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: src/components/__tests__/ToastProvider.test.tsx
+        symbol: ToastProvider viewport > draws the variant, title, subtitle and action through Toast
+  metadata:
+    created_at: 2026-12-22T01:38:33.758Z
+    updated_at: 2026-12-22T01:38:33.758Z
+    version: 1
+testing.testcasesketch.toast-provider-viewport-is-a-labelled-region-that-is-there-before-any-toast-and-holds-them-in-the-215bedc2:
+  id: 1639b097-867d-48c1-a277-ee3180a16a5f
+  path: testing.testcasesketch.toast-provider-viewport-is-a-labelled-region-that-is-there-before-any-toast-and-holds-them-in-the-215bedc2
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: ToastProvider viewport > is a labelled region that is there before any toast and holds them in the order they were shown
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: src/components/__tests__/ToastProvider.test.tsx
+        symbol: ToastProvider viewport > is a labelled region that is there before any toast and holds them in the order they were shown
+  metadata:
+    created_at: 2026-12-22T01:38:33.758Z
+    updated_at: 2026-12-22T01:38:33.758Z
+    version: 1
 testing.testcasesketch.topbar-search-carries-a-default-test-id-and-takes-attributes-through-search-input-props:
   id: a0fff5d9-b03e-4fc0-9d59-4ea342474cb3
   path: testing.testcasesketch.topbar-search-carries-a-default-test-id-and-takes-attributes-through-search-input-props
@@ -41753,6 +42167,96 @@ testing.testcasesketch.use-layered-graph-treats-a-selection-on-a-hidden-layer-as
   metadata:
     created_at: 2026-11-24T19:01:20.536Z
     updated_at: 2026-11-24T19:01:20.536Z
+    version: 1
+testing.testcasesketch.use-toast-closes-a-toast-from-its-own-dismiss-button:
+  id: f6fa28f5-4511-4425-90ce-fd42e1e76a57
+  path: testing.testcasesketch.use-toast-closes-a-toast-from-its-own-dismiss-button
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: useToast > closes a toast from its own dismiss button
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: src/components/__tests__/ToastProvider.test.tsx
+        symbol: useToast > closes a toast from its own dismiss button
+  metadata:
+    created_at: 2026-12-22T01:38:33.758Z
+    updated_at: 2026-12-22T01:38:33.758Z
+    version: 1
+testing.testcasesketch.use-toast-lets-an-action-dismiss-its-own-toast-by-the-id-toast-returned:
+  id: 8abd260e-c1fe-4234-9e49-adda89951c7f
+  path: testing.testcasesketch.use-toast-lets-an-action-dismiss-its-own-toast-by-the-id-toast-returned
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: useToast > lets an action dismiss its own toast by the id toast() returned
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: src/components/__tests__/ToastProvider.test.tsx
+        symbol: useToast > lets an action dismiss its own toast by the id toast() returned
+  metadata:
+    created_at: 2026-12-22T01:38:33.758Z
+    updated_at: 2026-12-22T01:38:33.758Z
+    version: 1
+testing.testcasesketch.use-toast-returns-an-id-for-each-toast-and-dismiss-removes-that-toast-only:
+  id: 5d6f499f-4a93-47c6-a1eb-05fb13ed0750
+  path: testing.testcasesketch.use-toast-returns-an-id-for-each-toast-and-dismiss-removes-that-toast-only
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: useToast > returns an id for each toast, and dismiss removes that toast only
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: src/components/__tests__/ToastProvider.test.tsx
+        symbol: useToast > returns an id for each toast, and dismiss removes that toast only
+  metadata:
+    created_at: 2026-12-22T01:38:33.758Z
+    updated_at: 2026-12-22T01:38:33.758Z
+    version: 1
+testing.testcasesketch.use-toast-throws-outside-a-toast-provider:
+  id: ce4ebee2-96f9-440a-86a3-6e7afea3f52b
+  path: testing.testcasesketch.use-toast-throws-outside-a-toast-provider
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: useToast > throws outside a ToastProvider
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: src/components/__tests__/ToastProvider.test.tsx
+        symbol: useToast > throws outside a ToastProvider
+  metadata:
+    created_at: 2026-12-22T01:38:33.758Z
+    updated_at: 2026-12-22T01:38:33.758Z
+    version: 1
+testing.testcasesketch.use-toast-treats-an-id-that-is-gone-as-nothing-to-do:
+  id: f8f47c8b-92fa-4fcd-8300-0dc779f1e319
+  path: testing.testcasesketch.use-toast-treats-an-id-that-is-gone-as-nothing-to-do
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: useToast > treats an id that is gone as nothing to do
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: src/components/__tests__/ToastProvider.test.tsx
+        symbol: useToast > treats an id that is gone as nothing to do
+  metadata:
+    created_at: 2026-12-22T01:38:33.759Z
+    updated_at: 2026-12-22T01:38:33.759Z
     version: 1
 testing.testcasesketch.yield-to-paint-never-runs-once-cancelled-at-any-stage:
   id: 33d799ed-2307-453f-8262-a2a58590e152

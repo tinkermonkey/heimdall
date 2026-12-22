@@ -1,0 +1,14 @@
+id: changeset-1797903406339-av5cp46xk
+name: extract-64e5cf6..b2b5398
+description: As-built record of the ToastProvider build since main, to verify the toast-provider-671 plan.
+created: 2026-12-22T01:36:46.361Z
+modified: 2026-12-22T01:40:14.825Z
+status: recorded
+baseSnapshot: v2:sha256:af02da7f4dfa90f4cedc2711f18c842dde170c90e4489dbc2ec606e9c7fdf3ef
+origin:
+  kind: extract
+purpose: verification
+verifies: changeset-1797902947430-crist2qgg
+scope:
+  since: origin/main
+  codeCommit: b2b539852f475b2ea991909bb5d53d107a1286f5
