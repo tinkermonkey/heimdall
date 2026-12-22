@@ -625,12 +625,6 @@ test.describe('ShellLayout safe area', () => {
       const top = (await pad(page, '.shell-layout__canvas')).top
       expect(top, query).toBe(query.startsWith('variant=fill') ? '0px' : size === SIZES[1] ? '14px' : '22px')
     }
-
-    // An embedded shell is at no edge, even with no bar at its top.
-    await open(page, 'variant=embedded', SIZES[0])
-    await setInsets(page, { top: 47, bottom: 34, left: 0, right: 0 })
-    await page.evaluate(() => document.querySelector('[data-testid="inner-shell"] > .shell-layout__main')!.remove())
-    expect(await page.locator('[data-testid="inner-shell"]').evaluate((el) => getComputedStyle(el).getPropertyValue('--shell-canvas-inset-top').trim())).toBe('0px')
   })
 
   // `isMobile` is false on the server and before hydration, but the CSS hides the sidebar column at
@@ -646,6 +640,16 @@ test.describe('ShellLayout safe area', () => {
     expect(await pad(page, '.shell-layout__canvas')).toMatchObject({ left: '67px', right: '67px' })
     expect((await rect(page, '.breadcrumbs')).left).toBeGreaterThanOrEqual(47)
     expect((await rect(page, '[data-testid="page-header"]')).left).toBeGreaterThanOrEqual(47)
+    // A shell nested in the canvas is at no edge: it does not inherit the outer content's left inset.
+    await open(page, 'variant=nested&sidebar=expanded&ssr=1', narrow)
+    await setInsets(page, SIDES)
+    expect(await pad(page, '[data-testid="inner-shell"] .topbar')).toMatchObject({ left: '16px' })
+    // An app's own `--shell-content-inset-left` (on the shell's style) is still read without insets. The emulated
+    // insets last across open(), so they are put back to 0 first.
+    await setInsets(page, { top: 0, bottom: 0, left: 0, right: 0 })
+    await open(page, 'variant=long&sidebar=expanded&ssr=1', narrow)
+    await page.locator('.shell-layout').evaluate((el) => (el as HTMLElement).style.setProperty('--shell-content-inset-left', '10px'))
+    expect(await pad(page, '.topbar')).toMatchObject({ left: '26px' })
     // A fill page too.
     await open(page, 'variant=fill&sidebar=expanded&ssr=1', narrow)
     await setInsets(page, SIDES)
