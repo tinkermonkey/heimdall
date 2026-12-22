@@ -18,6 +18,7 @@ import ShellFrameworkTestPage from './test-pages/ShellFrameworkTestPage'
 import AppTitleMarkTestPage from './test-pages/AppTitleMarkTestPage'
 import OverlayComponentsTestPage from './test-pages/OverlayComponentsTestPage'
 import TooltipPortalTestPage from './test-pages/TooltipPortalTestPage'
+import LightboxTestPage from './test-pages/LightboxTestPage'
 import FeedbackStatesTestPage from './test-pages/FeedbackStatesTestPage'
 import ToastProviderTestPage from './test-pages/ToastProviderTestPage'
 import RadioGroupTestPage from './test-pages/RadioGroupTestPage'
@@ -74,6 +75,7 @@ import LinksAndSelectTestPage from './test-pages/LinksAndSelectTestPage'
 import LoadingAndFieldLinkingTestPage from './test-pages/LoadingAndFieldLinkingTestPage'
 import DisclosureShowMoreTestPage from './test-pages/DisclosureShowMoreTestPage'
 import TableStatesTestPage from './test-pages/TableStatesTestPage'
+import PaginationTestPage from './test-pages/PaginationTestPage'
 import ControlledOpenTestPage from './test-pages/ControlledOpenTestPage'
 import ConfirmDialogStatesTestPage from './test-pages/ConfirmDialogStatesTestPage'
 import PaneRailTestPage from './test-pages/PaneRailTestPage'
@@ -173,6 +175,10 @@ export default function App() {
     return <TooltipPortalTestPage />
   }
 
+  if (exampleParam === 'lightbox') {
+    return <LightboxTestPage />
+  }
+
   if (exampleParam === 'advanced-overlays') {
     return <AdvancedOverlayComponentsTestPage />
   }
@@ -235,6 +241,10 @@ export default function App() {
 
   if (exampleParam === 'table-states') {
     return <TableStatesTestPage />
+  }
+
+  if (exampleParam === 'pagination') {
+    return <PaginationTestPage />
   }
 
   if (exampleParam === 'static-links') {

@@ -6,10 +6,10 @@ import { ColorsShowcase, TypographyShowcase, SpacingShowcase, RadiusShowcase, Ut
 import { IconShowcase, SkeletonShowcase, ButtonShowcase, ChipShowcase, BadgeShowcase, VersionPillShowcase, SegmentedControlShowcase } from './showcases/PrimitivesShowcase'
 import { AvatarShowcase } from './showcases/AvatarShowcase'
 import { TextInputShowcase, TextAreaShowcase, NumberInputShowcase, SelectShowcase, TriStateShowcase, CheckboxShowcase, RadioGroupShowcase, FieldShowcase } from './showcases/InputsShowcase'
-import { StatTileShowcase, StatGridShowcase, TableShowcase, KVGridShowcase, EmptyStateShowcase } from './showcases/DataDisplayShowcase'
+import { StatTileShowcase, StatGridShowcase, TableShowcase, PaginationShowcase, KVGridShowcase, EmptyStateShowcase } from './showcases/DataDisplayShowcase'
 import { NavItemShowcase, SidebarShowcase, TopbarShowcase, TabBarShowcase } from './showcases/NavigationShowcase'
 import { TitlebarShowcase, AppTitleShowcase, StatusbarShowcase, ShellLayoutShowcase } from './showcases/ShellShowcase'
-import { ModalShowcase, ConfirmDialogShowcase, ToastShowcase, ToastProviderShowcase, CommandPaletteShowcase, PopoverShowcase, TooltipShowcase } from './showcases/OverlaysShowcase'
+import { ModalShowcase, ConfirmDialogShowcase, ToastShowcase, ToastProviderShowcase, CommandPaletteShowcase, PopoverShowcase, TooltipShowcase, LightboxShowcase } from './showcases/OverlaysShowcase'
 import { PanelShowcase, DisclosureShowcase, ShowMoreShowcase, DrawerShowcase, SplitPaneShowcase, PaneRailShowcase } from './showcases/LayoutShowcase'
 import { ChartsOverviewShowcase, SparklineShowcase, LineChartShowcase, BarVShowcase, BarHShowcase, StackedBarShowcase, DonutShowcase, HeatmapShowcase, StatusTimelineShowcase, BarChartShowcase, ProgressBarShowcase, MetricRowShowcase, ChartWrapperShowcase } from './showcases/ChartsShowcase'
 import { PageHeaderShowcase, FilterBarShowcase, ActivityTimelineShowcase, AlertStripShowcase, QuickAccessGridShowcase } from './showcases/PagePatternsShowcase'
@@ -104,6 +104,7 @@ const SHOWCASE_MAP: Record<string, React.ComponentType> = {
   'stat-tile': StatTileShowcase,
   'stat-grid': StatGridShowcase,
   table: TableShowcase,
+  pagination: PaginationShowcase,
   'kv-grid': KVGridShowcase,
   'empty-state': EmptyStateShowcase,
   'inspector-panel': InspectorPanelShowcase,
@@ -141,6 +142,7 @@ const SHOWCASE_MAP: Record<string, React.ComponentType> = {
   'command-palette': CommandPaletteShowcase,
   popover: PopoverShowcase,
   tooltip: TooltipShowcase,
+  lightbox: LightboxShowcase,
   'workspace-switcher-dialog': WorkspaceSwitcherDialogShowcase,
   overlays: OverlayComponentsTestPage,
   'advanced-overlays': AdvancedOverlayComponentsTestPage,
@@ -270,6 +272,7 @@ const NAV_SECTIONS: NavSection[] = [
       { id: 'stat-tile', label: 'StatTile', icon: 'dashboard' },
       { id: 'stat-grid', label: 'StatGrid', icon: 'table' },
       { id: 'table', label: 'Table', icon: 'table' },
+      { id: 'pagination', label: 'Pagination', icon: 'chevronRight' },
       { id: 'kv-grid', label: 'KVGrid', icon: 'data' },
       { id: 'empty-state', label: 'EmptyState', icon: 'search' },
       { id: 'inspector-panel', label: 'InspectorPanel', icon: 'info' },
@@ -312,6 +315,7 @@ const NAV_SECTIONS: NavSection[] = [
       { id: 'command-palette', label: 'CommandPalette', icon: 'search' },
       { id: 'popover', label: 'Popover', icon: 'pin' },
       { id: 'tooltip', label: 'Tooltip', icon: 'info' },
+      { id: 'lightbox', label: 'Lightbox', icon: 'image' },
       { id: 'workspace-switcher-dialog', label: 'WorkspaceSwitcherDialog', icon: 'layout' },
     ],
   },

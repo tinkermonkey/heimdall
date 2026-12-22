@@ -61,11 +61,13 @@ export const EntityPicker = React.forwardRef<HTMLDivElement, EntityPickerProps>(
     const getOptionId = (id: string) => `${listboxId}-option-${id}`
 
     const handleClose = useCallback(() => setIsOpen(false), [])
+    const panelOpen = isOpen && results.length > 0
 
     const { focusedValue, setFocusedValue } = useDropdownMenu({
       triggerRef: inputRef,
       panelRef,
       isOpen,
+      panelVisible: panelOpen,
       onClose: handleClose,
       restoreFocus: false,
     })
@@ -122,7 +124,6 @@ export const EntityPicker = React.forwardRef<HTMLDivElement, EntityPickerProps>(
       setIsOpen(false)
     }
 
-    const panelOpen = isOpen && results.length > 0
     const floating = useDropdownPortal({
       anchorRef: containerRef,
       panelRef,

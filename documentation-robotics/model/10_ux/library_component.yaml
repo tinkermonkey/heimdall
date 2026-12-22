@@ -1344,6 +1344,27 @@ ux.librarycomponent.layered-graph-explorer:
     created_at: 2026-11-23T16:44:48.925Z
     updated_at: 2026-11-23T16:44:48.925Z
     version: 1
+ux.librarycomponent.lightbox:
+  id: c5f60955-88ba-430b-b529-8d224f74034c
+  path: ux.librarycomponent.lightbox
+  spec_node_id: ux.librarycomponent
+  type: librarycomponent
+  layer_id: ux
+  name: Lightbox
+  description: "Full-window image viewer frame with slots; the app renders the image. Props: open/onClose, label (dialog name), index/count/onIndexChange, stage, details, counter, thumbs ({key,src,alt}[]), pending ({at,label}) and shortcuts (key to handler). Renders through useOverlayPortal (base z-index 200) with useFocusTrap, useBodyOverflow and useOverlayEscape, not on Modal. The stage sits on canvas-bg-2 beside a 360-380px details column; previous/next stop at the ends; ArrowLeft/ArrowRight/Home/End move unless the key belongs to a field, menu or listbox; a touch swipe of at least 48px that is mostly horizontal moves; the filmstrip is one roving tab stop with aria-current and the current thumb scrolled into view; the counter is a polite live region; focus returns to where it was on close and is pulled back into the dialog when a move unmounts the focused control. Phone widths: full screen, no filmstrip, details below the stage."
+  attributes:
+    type: display
+    category: heimdall-overlays
+    label: Lightbox
+  source_reference:
+    provenance: manual
+    locations:
+      - file: src/components/Lightbox.tsx
+        symbol: Lightbox
+  metadata:
+    created_at: 2026-12-22T01:48:48.780Z
+    updated_at: 2026-12-22T01:48:48.780Z
+    version: 1
 ux.librarycomponent.line-chart:
   id: 1ed2a60b-4b02-488d-8b58-0efd937117df
   path: ux.librarycomponent.line-chart
@@ -1596,6 +1617,27 @@ ux.librarycomponent.page-header:
     created_at: 2026-11-23T16:44:48.924Z
     updated_at: 2026-12-21T16:37:55.914Z
     version: 2
+ux.librarycomponent.pagination:
+  id: 1fb0992e-9758-4193-8b8e-c2bb83926917
+  path: ux.librarycomponent.pagination
+  spec_node_id: ux.librarycomponent
+  type: librarycomponent
+  layer_id: ux
+  name: Pagination
+  description: 'Page-based pager: `page` (from 1), `pageSize`, `total`, `onPageChange`, optional `pageSizes` with `onPageSizeChange`, and `compact`. A `nav` labelled "Pagination" with the range label ("51–100 of 208") in a polite live region, then "Page 2 of 5", and previous and next icon buttons with `aria-label`s, disabled at the ends (no first or last). When the button just used becomes disabled, focus moves to the other, so a keyboard user is not dropped on the page. `pageSizes` with `onPageSizeChange` adds a small Select labelled "Rows". Renders nothing when `total` is 0. `compact` drops "Page X of Y" and the size picker. Sits in Table''s `footer` slot. A `page` past the last is clamped to it, and the current `pageSize` is added to the Rows list when `pageSizes` lacks it.'
+  attributes:
+    type: navigation
+    category: heimdall-data-display
+    label: Pagination
+  source_reference:
+    provenance: manual
+    locations:
+      - file: src/components/Pagination.tsx
+        symbol: Pagination
+  metadata:
+    created_at: 2026-12-22T01:42:52.965Z
+    updated_at: 2026-12-22T02:15:53.582Z
+    version: 3
 ux.librarycomponent.pane-rail:
   id: c24aeb60-0dfb-4896-858c-74b8afc887aa
   path: ux.librarycomponent.pane-rail
@@ -2275,7 +2317,7 @@ ux.librarycomponent.table:
   type: librarycomponent
   layer_id: ux
   name: Table
-  description: "Generic data table with sortable headers, checkbox selection, clickable rows and custom cell rendering. `rowHref(row, index)` makes a row a real link: an anchor in its first cell that covers the row, keyboard-focusable in place of the row; `onRowClick` is still called for a plain click and skipped for a modifier click. Clips with `overflow: clip`, so a sticky `.table__header` sticks to the window under the topbar. `loading` shows `loadingRows` (default 5) Skeleton rows in place of the body, sets `aria-busy`, and hides `emptyState`. `TableProps` extends the table's HTML attributes (`data-*`, `aria-*`), and `rowProps(row, index)` adds a `className`, `data-*` or `aria-*` to a row (typed `TableRowAttributes`). Sort is controllable: `sort` / `defaultSort` / `onSortChange(sort | null)` with the exported `TableSort` (`{ key, direction }`), and `onSort(key, direction)` kept as a deprecated alias. Select-all adds or removes only the rendered rows' keys and leaves other selected keys alone; the header checkbox is checked when every rendered row is selected and indeterminate when only some are. The data-display agent skill documents these props."
+  description: "Generic data table with sortable headers, checkbox selection, clickable rows and custom cell rendering. `rowHref(row, index)` makes a row a real link: an anchor in its first cell that covers the row, keyboard-focusable in place of the row; `onRowClick` is still called for a plain click and skipped for a modifier click. Clips with `overflow: clip`, so a sticky `.table__header` sticks to the window under the topbar. `loading` shows `loadingRows` (default 5) Skeleton rows in place of the body, sets `aria-busy`, and hides `emptyState`. `TableProps` extends the table's HTML attributes (`data-*`, `aria-*`), and `rowProps(row, index)` adds a `className`, `data-*` or `aria-*` to a row (typed `TableRowAttributes`). Sort is controllable: `sort` / `defaultSort` / `onSortChange(sort | null)` with the exported `TableSort` (`{ key, direction }`), and `onSort(key, direction)` kept as a deprecated alias. Select-all adds or removes only the rendered rows' keys and leaves other selected keys alone; the header checkbox is checked when every rendered row is selected and indeterminate when only some are. `footer` is a slot drawn as a `<tfoot>` row spanning every column (a Pagination goes there); Table owns the border between the body and the footer. A `null` or `false` footer draws no row, and a footer whose content renders nothing (a Pagination with `total` 0) leaves no border or padding. The data-display agent skill documents these props."
   attributes:
     type: table
     category: heimdall-data-display
@@ -2287,8 +2329,8 @@ ux.librarycomponent.table:
         symbol: Table
   metadata:
     created_at: 2026-11-23T16:44:48.924Z
-    updated_at: 2026-12-22T01:27:29.709Z
-    version: 4
+    updated_at: 2026-12-22T02:15:53.582Z
+    version: 6
 ux.librarycomponent.text-area:
   id: 9bf89ebb-620b-4ee0-86cf-0cd404574973
   path: ux.librarycomponent.text-area

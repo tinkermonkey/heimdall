@@ -5792,6 +5792,42 @@ testing.testcasesketch.empty-state-role-class-names-and-other-props-reach-the-ro
     created_at: 2026-12-21T16:25:59.756Z
     updated_at: 2026-12-21T16:25:59.756Z
     version: 1
+testing.testcasesketch.escape-with-a-dropdown-inside-a-modal-an-entity-picker-with-a-query-and-no-results-is-not-on-the-b8b5ad6e:
+  id: 41b596ee-ee91-4978-991b-eee3ee169c72
+  path: testing.testcasesketch.escape-with-a-dropdown-inside-a-modal-an-entity-picker-with-a-query-and-no-results-is-not-on-the-b8b5ad6e
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: "Escape with a dropdown inside a Modal > an EntityPicker with a query and no results is not on the stack: one Escape closes the Modal"
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: src/components/__tests__/Lightbox.test.tsx
+        symbol: "Escape with a dropdown inside a Modal > an EntityPicker with a query and no results is not on the stack: one Escape closes the Modal"
+  metadata:
+    created_at: 2026-12-22T02:23:47.456Z
+    updated_at: 2026-12-22T02:23:47.456Z
+    version: 1
+testing.testcasesketch.escape-with-a-dropdown-inside-a-modal-an-entity-picker-with-results-closes-its-panel-first-then-the-9006f672:
+  id: 91ed8d1c-eeea-4db3-a83e-90c8a17446b7
+  path: testing.testcasesketch.escape-with-a-dropdown-inside-a-modal-an-entity-picker-with-results-closes-its-panel-first-then-the-9006f672
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: Escape with a dropdown inside a Modal > an EntityPicker with results closes its panel first, then the Modal
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: src/components/__tests__/Lightbox.test.tsx
+        symbol: Escape with a dropdown inside a Modal > an EntityPicker with results closes its panel first, then the Modal
+  metadata:
+    created_at: 2026-12-22T02:23:47.456Z
+    updated_at: 2026-12-22T02:23:47.456Z
+    version: 1
 testing.testcasesketch.every-layout-engine-on-a-graph-with-duplicate-ids-duplicate-edges-self-loops-and-a-hub-573:
   id: 3fbfdd57-c462-4b07-a112-a0dc5a7ec6e2
   path: testing.testcasesketch.every-layout-engine-on-a-graph-with-duplicate-ids-duplicate-edges-self-loops-and-a-hub-573
@@ -30242,6 +30278,42 @@ testing.testcasesketch.keep-lattice-which-drawing-a-graph-the-lattice-could-not-
     created_at: 2026-12-13T22:22:29.103Z
     updated_at: 2026-12-13T22:22:29.103Z
     version: 1
+testing.testcasesketch.key-belongs-to-control-is-false-for-a-button-the-dialog-and-a-non-element:
+  id: b26b3def-0134-4927-a4d3-775ff2c0c618
+  path: testing.testcasesketch.key-belongs-to-control-is-false-for-a-button-the-dialog-and-a-non-element
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: keyBelongsToControl > is false for a button, the dialog and a non-element
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: src/components/__tests__/Lightbox.test.tsx
+        symbol: keyBelongsToControl > is false for a button, the dialog and a non-element
+  metadata:
+    created_at: 2026-12-22T02:11:08.433Z
+    updated_at: 2026-12-22T02:11:08.433Z
+    version: 1
+testing.testcasesketch.key-belongs-to-control-is-true-inside-fields-menus-and-listboxes:
+  id: d7fcdb42-6426-46ae-ad53-6218d276ef6b
+  path: testing.testcasesketch.key-belongs-to-control-is-true-inside-fields-menus-and-listboxes
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: keyBelongsToControl > is true inside fields, menus and listboxes
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: src/components/__tests__/Lightbox.test.tsx
+        symbol: keyBelongsToControl > is true inside fields, menus and listboxes
+  metadata:
+    created_at: 2026-12-22T02:11:08.433Z
+    updated_at: 2026-12-22T02:11:08.433Z
+    version: 1
 testing.testcasesketch.lane-keyboard-navigation-crosses-lanes-to-the-nearest-linked-node-else-the-nearest-node-preferring-5bb4dd3f:
   id: 1e86acaf-bad6-46bb-8e00-3ae33448be5e
   path: testing.testcasesketch.lane-keyboard-navigation-crosses-lanes-to-the-nearest-linked-node-else-the-nearest-node-preferring-5bb4dd3f
@@ -32602,6 +32674,1122 @@ testing.testcasesketch.layout-request-equality-keys-an-index-by-content:
   metadata:
     created_at: 2026-11-24T19:01:20.536Z
     updated_at: 2026-11-24T19:01:20.536Z
+    version: 1
+testing.testcasesketch.lightbox-a-dialog-on-top-focus-loss-pinch-and-odd-sets-does-not-count-a-pinch-as-a-swipe:
+  id: e9b7878b-a151-4ab6-a70b-5b42a391f9c9
+  path: testing.testcasesketch.lightbox-a-dialog-on-top-focus-loss-pinch-and-odd-sets-does-not-count-a-pinch-as-a-swipe
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: "Lightbox: a dialog on top, focus loss, pinch and odd sets > does not count a pinch as a swipe"
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: src/components/__tests__/Lightbox.test.tsx
+        symbol: "Lightbox: a dialog on top, focus loss, pinch and odd sets > does not count a pinch as a swipe"
+  metadata:
+    created_at: 2026-12-22T02:23:47.456Z
+    updated_at: 2026-12-22T02:23:47.456Z
+    version: 1
+testing.testcasesketch.lightbox-a-dialog-on-top-focus-loss-pinch-and-odd-sets-does-not-move-or-run-shortcuts-for-keys-a06278d9:
+  id: ef2a4078-bacf-4995-8ddc-481c2c963ee0
+  path: testing.testcasesketch.lightbox-a-dialog-on-top-focus-loss-pinch-and-odd-sets-does-not-move-or-run-shortcuts-for-keys-a06278d9
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: "Lightbox: a dialog on top, focus loss, pinch and odd sets > does not move or run shortcuts for keys pressed in something portalled out of the details"
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: src/components/__tests__/Lightbox.test.tsx
+        symbol: "Lightbox: a dialog on top, focus loss, pinch and odd sets > does not move or run shortcuts for keys pressed in something portalled out of the details"
+  metadata:
+    created_at: 2026-12-22T02:23:47.456Z
+    updated_at: 2026-12-22T02:23:47.456Z
+    version: 1
+testing.testcasesketch.lightbox-a-dialog-on-top-focus-loss-pinch-and-odd-sets-draws-no-strip-for-one-thumb-and-a-pending-165e6ea0:
+  id: 3e2b7971-92c6-4501-98e6-5102ce58129b
+  path: testing.testcasesketch.lightbox-a-dialog-on-top-focus-loss-pinch-and-odd-sets-draws-no-strip-for-one-thumb-and-a-pending-165e6ea0
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: "Lightbox: a dialog on top, focus loss, pinch and odd sets > draws no strip for one thumb and a pending cell that is out of range"
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: src/components/__tests__/Lightbox.test.tsx
+        symbol: "Lightbox: a dialog on top, focus loss, pinch and odd sets > draws no strip for one thumb and a pending cell that is out of range"
+  metadata:
+    created_at: 2026-12-22T02:23:47.456Z
+    updated_at: 2026-12-22T02:23:47.456Z
+    version: 1
+testing.testcasesketch.lightbox-a-dialog-on-top-focus-loss-pinch-and-odd-sets-keeps-one-tab-stop-in-the-strip-when-the-0175dba2:
+  id: 0427535f-7ff7-4e6b-a255-17644ede1dd4
+  path: testing.testcasesketch.lightbox-a-dialog-on-top-focus-loss-pinch-and-odd-sets-keeps-one-tab-stop-in-the-strip-when-the-0175dba2
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: "Lightbox: a dialog on top, focus loss, pinch and odd sets > keeps one tab stop in the strip when the current image has no thumbnail"
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: src/components/__tests__/Lightbox.test.tsx
+        symbol: "Lightbox: a dialog on top, focus loss, pinch and odd sets > keeps one tab stop in the strip when the current image has no thumbnail"
+  metadata:
+    created_at: 2026-12-22T02:23:47.456Z
+    updated_at: 2026-12-22T02:23:47.456Z
+    version: 1
+testing.testcasesketch.lightbox-a-dialog-on-top-focus-loss-pinch-and-odd-sets-reads-0-0-with-nothing-in-the-set:
+  id: d160106e-059f-4e38-be07-f1b00d75f72b
+  path: testing.testcasesketch.lightbox-a-dialog-on-top-focus-loss-pinch-and-odd-sets-reads-0-0-with-nothing-in-the-set
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: "Lightbox: a dialog on top, focus loss, pinch and odd sets > reads 0 / 0 with nothing in the set"
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: src/components/__tests__/Lightbox.test.tsx
+        symbol: "Lightbox: a dialog on top, focus loss, pinch and odd sets > reads 0 / 0 with nothing in the set"
+  metadata:
+    created_at: 2026-12-22T02:23:47.456Z
+    updated_at: 2026-12-22T02:23:47.456Z
+    version: 1
+testing.testcasesketch.lightbox-a-dialog-on-top-focus-loss-pinch-and-odd-sets-scrolls-the-current-thumb-into-view-when-it-a96f9e65:
+  id: 4508c4ae-7c6c-4a8a-9803-5d5dee37b79e
+  path: testing.testcasesketch.lightbox-a-dialog-on-top-focus-loss-pinch-and-odd-sets-scrolls-the-current-thumb-into-view-when-it-a96f9e65
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: "Lightbox: a dialog on top, focus loss, pinch and odd sets > scrolls the current thumb into view when it opens at a later image"
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: src/components/__tests__/Lightbox.test.tsx
+        symbol: "Lightbox: a dialog on top, focus loss, pinch and odd sets > scrolls the current thumb into view when it opens at a later image"
+  metadata:
+    created_at: 2026-12-22T02:23:47.456Z
+    updated_at: 2026-12-22T02:23:47.456Z
+    version: 1
+testing.testcasesketch.lightbox-a-dialog-on-top-focus-loss-pinch-and-odd-sets-takes-focus-back-when-a-control-in-the-5cfb0138:
+  id: 7d3c22dd-0ba6-4fb1-8881-f4cf8cff482d
+  path: testing.testcasesketch.lightbox-a-dialog-on-top-focus-loss-pinch-and-odd-sets-takes-focus-back-when-a-control-in-the-5cfb0138
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: "Lightbox: a dialog on top, focus loss, pinch and odd sets > takes focus back when a control in the details removes itself, with no render of the viewer"
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: src/components/__tests__/Lightbox.test.tsx
+        symbol: "Lightbox: a dialog on top, focus loss, pinch and odd sets > takes focus back when a control in the details removes itself, with no render of the viewer"
+  metadata:
+    created_at: 2026-12-22T02:23:47.456Z
+    updated_at: 2026-12-22T02:23:47.456Z
+    version: 1
+testing.testcasesketch.lightbox-desktop-a-click-on-the-scrim-closes-it:
+  id: 11bae808-2784-46d6-875d-9b9440f5f2fe
+  path: testing.testcasesketch.lightbox-desktop-a-click-on-the-scrim-closes-it
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: Lightbox desktop > a click on the scrim closes it
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: tests/lightbox.spec.ts
+        symbol: Lightbox desktop > a click on the scrim closes it
+  metadata:
+    created_at: 2026-12-22T02:11:08.438Z
+    updated_at: 2026-12-22T02:11:08.438Z
+    version: 1
+testing.testcasesketch.lightbox-desktop-arrow-keys-inside-the-open-menu-move-the-menu-not-the-viewer:
+  id: 1ffeb1a1-d48c-467d-a3bd-a3da4963af83
+  path: testing.testcasesketch.lightbox-desktop-arrow-keys-inside-the-open-menu-move-the-menu-not-the-viewer
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: Lightbox desktop > arrow keys inside the open menu move the menu, not the viewer
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: tests/lightbox.spec.ts
+        symbol: Lightbox desktop > arrow keys inside the open menu move the menu, not the viewer
+  metadata:
+    created_at: 2026-12-22T02:11:08.438Z
+    updated_at: 2026-12-22T02:11:08.438Z
+    version: 1
+testing.testcasesketch.lightbox-desktop-escape-with-a-row-menu-open-closes-only-the-menu-the-next-escape-closes-the-viewer:
+  id: 039bf744-2631-4302-b18b-d51a74255b58
+  path: testing.testcasesketch.lightbox-desktop-escape-with-a-row-menu-open-closes-only-the-menu-the-next-escape-closes-the-viewer
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: Lightbox desktop > Escape with a RowMenu open closes only the menu; the next Escape closes the viewer
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: tests/lightbox.spec.ts
+        symbol: Lightbox desktop > Escape with a RowMenu open closes only the menu; the next Escape closes the viewer
+  metadata:
+    created_at: 2026-12-22T02:11:08.438Z
+    updated_at: 2026-12-22T02:11:08.438Z
+    version: 1
+testing.testcasesketch.lightbox-desktop-filmstrip-a-click-on-a-thumbnail-moves-to-it:
+  id: 1cb63ad1-be42-43a6-9762-55bc03234d80
+  path: testing.testcasesketch.lightbox-desktop-filmstrip-a-click-on-a-thumbnail-moves-to-it
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: "Lightbox desktop > filmstrip: a click on a thumbnail moves to it"
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: tests/lightbox.spec.ts
+        symbol: "Lightbox desktop > filmstrip: a click on a thumbnail moves to it"
+  metadata:
+    created_at: 2026-12-22T02:11:08.438Z
+    updated_at: 2026-12-22T02:11:08.438Z
+    version: 1
+testing.testcasesketch.lightbox-desktop-filmstrip-an-arrow-key-on-the-current-thumbnail-moves-it-focus-follows-and-the-8a0a140a:
+  id: 99635671-8c10-40f3-9253-93d806efb053
+  path: testing.testcasesketch.lightbox-desktop-filmstrip-an-arrow-key-on-the-current-thumbnail-moves-it-focus-follows-and-the-8a0a140a
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: "Lightbox desktop > filmstrip: an arrow key on the current thumbnail moves it, focus follows, and the next Tab leaves the strip"
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: tests/lightbox.spec.ts
+        symbol: "Lightbox desktop > filmstrip: an arrow key on the current thumbnail moves it, focus follows, and the next Tab leaves the strip"
+  metadata:
+    created_at: 2026-12-22T02:11:08.438Z
+    updated_at: 2026-12-22T02:11:08.438Z
+    version: 1
+testing.testcasesketch.lightbox-desktop-filmstrip-the-current-thumbnail-is-scrolled-into-view-in-a-narrow-strip:
+  id: 8b044d25-74c0-492f-9a5a-7124296477d8
+  path: testing.testcasesketch.lightbox-desktop-filmstrip-the-current-thumbnail-is-scrolled-into-view-in-a-narrow-strip
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: "Lightbox desktop > filmstrip: the current thumbnail is scrolled into view in a narrow strip"
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: tests/lightbox.spec.ts
+        symbol: "Lightbox desktop > filmstrip: the current thumbnail is scrolled into view in a narrow strip"
+  metadata:
+    created_at: 2026-12-22T02:11:08.438Z
+    updated_at: 2026-12-22T02:11:08.438Z
+    version: 1
+testing.testcasesketch.lightbox-desktop-focus-returns-to-the-button-that-opened-the-viewer:
+  id: 0f8b21f3-345c-495d-8914-cde64d5a405e
+  path: testing.testcasesketch.lightbox-desktop-focus-returns-to-the-button-that-opened-the-viewer
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: Lightbox desktop > focus returns to the button that opened the viewer
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: tests/lightbox.spec.ts
+        symbol: Lightbox desktop > focus returns to the button that opened the viewer
+  metadata:
+    created_at: 2026-12-22T02:11:08.438Z
+    updated_at: 2026-12-22T02:11:08.438Z
+    version: 1
+testing.testcasesketch.lightbox-desktop-focus-starts-inside-is-trapped-by-tab-and-returns-to-the-button-that-opened-it:
+  id: 745793f8-87bd-409b-8aaf-16dddb196367
+  path: testing.testcasesketch.lightbox-desktop-focus-starts-inside-is-trapped-by-tab-and-returns-to-the-button-that-opened-it
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: "Lightbox desktop > focus: starts inside, is trapped by Tab, and returns to the button that opened it"
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: tests/lightbox.spec.ts
+        symbol: "Lightbox desktop > focus: starts inside, is trapped by Tab, and returns to the button that opened it"
+  metadata:
+    created_at: 2026-12-22T02:11:08.438Z
+    updated_at: 2026-12-22T02:11:08.438Z
+    version: 1
+testing.testcasesketch.lightbox-desktop-keys-a-field-in-the-details-keeps-its-arrow-keys:
+  id: b9e482ed-41be-4ddb-baf0-2b8aba83ff1d
+  path: testing.testcasesketch.lightbox-desktop-keys-a-field-in-the-details-keeps-its-arrow-keys
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: "Lightbox desktop > keys: a field in the details keeps its arrow keys"
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: tests/lightbox.spec.ts
+        symbol: "Lightbox desktop > keys: a field in the details keeps its arrow keys"
+  metadata:
+    created_at: 2026-12-22T02:11:08.438Z
+    updated_at: 2026-12-22T02:11:08.438Z
+    version: 1
+testing.testcasesketch.lightbox-desktop-keys-arrows-home-and-end-move-and-stop-at-the-ends-the-counter-follows:
+  id: 6bb79468-c265-47d0-90c5-46a39953e1db
+  path: testing.testcasesketch.lightbox-desktop-keys-arrows-home-and-end-move-and-stop-at-the-ends-the-counter-follows
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: "Lightbox desktop > keys: arrows, Home and End move and stop at the ends; the counter follows"
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: tests/lightbox.spec.ts
+        symbol: "Lightbox desktop > keys: arrows, Home and End move and stop at the ends; the counter follows"
+  metadata:
+    created_at: 2026-12-22T02:11:08.438Z
+    updated_at: 2026-12-22T02:11:08.438Z
+    version: 1
+testing.testcasesketch.lightbox-desktop-layout-stage-on-canvas-bg-2-a-360-380px-details-column-the-surface-inset-from-the-2ee6d149:
+  id: bdca713e-48dc-413a-87c7-5e54b069a304
+  path: testing.testcasesketch.lightbox-desktop-layout-stage-on-canvas-bg-2-a-360-380px-details-column-the-surface-inset-from-the-2ee6d149
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: "Lightbox desktop > layout: stage on canvas-bg-2, a 360-380px details column, the surface inset from the window"
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: tests/lightbox.spec.ts
+        symbol: "Lightbox desktop > layout: stage on canvas-bg-2, a 360-380px details column, the surface inset from the window"
+  metadata:
+    created_at: 2026-12-22T02:11:08.438Z
+    updated_at: 2026-12-22T02:11:08.438Z
+    version: 1
+testing.testcasesketch.lightbox-desktop-matches-the-snapshot-in-both-canvases:
+  id: b6abafe6-0af1-4475-8e03-56cca6b42955
+  path: testing.testcasesketch.lightbox-desktop-matches-the-snapshot-in-both-canvases
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: Lightbox desktop > matches the snapshot in both canvases
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: tests/lightbox.spec.ts
+        symbol: Lightbox desktop > matches the snapshot in both canvases
+  metadata:
+    created_at: 2026-12-22T02:11:08.438Z
+    updated_at: 2026-12-22T02:11:08.438Z
+    version: 1
+testing.testcasesketch.lightbox-desktop-shortcuts-a-single-key-runs-the-handler-but-not-inside-a-field:
+  id: bc8a67a3-64c3-4cbd-ac64-acedd095115f
+  path: testing.testcasesketch.lightbox-desktop-shortcuts-a-single-key-runs-the-handler-but-not-inside-a-field
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: "Lightbox desktop > shortcuts: a single key runs the handler, but not inside a field"
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: tests/lightbox.spec.ts
+        symbol: "Lightbox desktop > shortcuts: a single key runs the handler, but not inside a field"
+  metadata:
+    created_at: 2026-12-22T02:11:08.438Z
+    updated_at: 2026-12-22T02:11:08.438Z
+    version: 1
+testing.testcasesketch.lightbox-desktop-the-scrim-covers-the-page-behind-the-surface:
+  id: 4fd26f4b-ab2e-459e-9f3e-30963ea00708
+  path: testing.testcasesketch.lightbox-desktop-the-scrim-covers-the-page-behind-the-surface
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: Lightbox desktop > the scrim covers the page behind the surface
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: tests/lightbox.spec.ts
+        symbol: Lightbox desktop > the scrim covers the page behind the surface
+  metadata:
+    created_at: 2026-12-22T02:11:08.438Z
+    updated_at: 2026-12-22T02:11:08.438Z
+    version: 1
+testing.testcasesketch.lightbox-desktop-with-a-pending-cell-in-the-filmstrip-matches-the-snapshot-in-both-canvases:
+  id: ea7631da-55fc-435b-8847-9daba83f6d0c
+  path: testing.testcasesketch.lightbox-desktop-with-a-pending-cell-in-the-filmstrip-matches-the-snapshot-in-both-canvases
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: Lightbox desktop > with a pending cell in the filmstrip matches the snapshot in both canvases
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: tests/lightbox.spec.ts
+        symbol: Lightbox desktop > with a pending cell in the filmstrip matches the snapshot in both canvases
+  metadata:
+    created_at: 2026-12-22T02:11:08.438Z
+    updated_at: 2026-12-22T02:11:08.438Z
+    version: 1
+testing.testcasesketch.lightbox-escape-arrow-keys-inside-the-open-menu-move-the-menu-not-the-viewer:
+  id: b3d215c0-e4bf-4459-9a3f-88749b14d927
+  path: testing.testcasesketch.lightbox-escape-arrow-keys-inside-the-open-menu-move-the-menu-not-the-viewer
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: Lightbox Escape > arrow keys inside the open menu move the menu, not the viewer
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: src/components/__tests__/Lightbox.test.tsx
+        symbol: Lightbox Escape > arrow keys inside the open menu move the menu, not the viewer
+  metadata:
+    created_at: 2026-12-22T02:11:08.433Z
+    updated_at: 2026-12-22T02:11:08.433Z
+    version: 1
+testing.testcasesketch.lightbox-escape-closes-the-viewer:
+  id: b4cdd374-111d-4fc9-b927-1681fc63bfa5
+  path: testing.testcasesketch.lightbox-escape-closes-the-viewer
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: Lightbox Escape > closes the viewer
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: src/components/__tests__/Lightbox.test.tsx
+        symbol: Lightbox Escape > closes the viewer
+  metadata:
+    created_at: 2026-12-22T02:11:08.433Z
+    updated_at: 2026-12-22T02:11:08.433Z
+    version: 1
+testing.testcasesketch.lightbox-escape-with-a-row-menu-open-the-first-escape-closes-only-the-menu-and-the-second-closes-18dcef50:
+  id: b24e6102-1dd2-4e3c-91e1-e88666559783
+  path: testing.testcasesketch.lightbox-escape-with-a-row-menu-open-the-first-escape-closes-only-the-menu-and-the-second-closes-18dcef50
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: Lightbox Escape > with a RowMenu open, the first Escape closes only the menu and the second closes the viewer
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: src/components/__tests__/Lightbox.test.tsx
+        symbol: Lightbox Escape > with a RowMenu open, the first Escape closes only the menu and the second closes the viewer
+  metadata:
+    created_at: 2026-12-22T02:11:08.433Z
+    updated_at: 2026-12-22T02:11:08.433Z
+    version: 1
+testing.testcasesketch.lightbox-filmstrip-an-arrow-key-on-a-thumb-moves-and-focus-follows-the-current-thumb:
+  id: 96f8197e-80a2-4cf9-bd53-1f59d19ba391
+  path: testing.testcasesketch.lightbox-filmstrip-an-arrow-key-on-a-thumb-moves-and-focus-follows-the-current-thumb
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: Lightbox filmstrip > an arrow key on a thumb moves, and focus follows the current thumb
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: src/components/__tests__/Lightbox.test.tsx
+        symbol: Lightbox filmstrip > an arrow key on a thumb moves, and focus follows the current thumb
+  metadata:
+    created_at: 2026-12-22T02:11:08.433Z
+    updated_at: 2026-12-22T02:11:08.433Z
+    version: 1
+testing.testcasesketch.lightbox-filmstrip-draws-the-pending-cell-where-at-says-as-an-image-with-its-label:
+  id: 3888cd0e-638b-4adb-b9d5-d5943f240d2c
+  path: testing.testcasesketch.lightbox-filmstrip-draws-the-pending-cell-where-at-says-as-an-image-with-its-label
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: Lightbox filmstrip > draws the pending cell where `at` says, as an image with its label
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: src/components/__tests__/Lightbox.test.tsx
+        symbol: Lightbox filmstrip > draws the pending cell where `at` says, as an image with its label
+  metadata:
+    created_at: 2026-12-22T02:11:08.433Z
+    updated_at: 2026-12-22T02:11:08.433Z
+    version: 1
+testing.testcasesketch.lightbox-filmstrip-is-left-out-for-a-single-image-and-with-no-thumbs:
+  id: 9550e1c9-650c-4cb5-9e6e-5a68b5c15624
+  path: testing.testcasesketch.lightbox-filmstrip-is-left-out-for-a-single-image-and-with-no-thumbs
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: Lightbox filmstrip > is left out for a single image, and with no thumbs
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: src/components/__tests__/Lightbox.test.tsx
+        symbol: Lightbox filmstrip > is left out for a single image, and with no thumbs
+  metadata:
+    created_at: 2026-12-22T02:11:08.433Z
+    updated_at: 2026-12-22T02:11:08.433Z
+    version: 1
+testing.testcasesketch.lightbox-filmstrip-is-not-drawn-on-a-phone:
+  id: 5b8c4d31-51be-48da-baa4-d83758c3321a
+  path: testing.testcasesketch.lightbox-filmstrip-is-not-drawn-on-a-phone
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: Lightbox filmstrip > is not drawn on a phone
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: src/components/__tests__/Lightbox.test.tsx
+        symbol: Lightbox filmstrip > is not drawn on a phone
+  metadata:
+    created_at: 2026-12-22T02:11:08.434Z
+    updated_at: 2026-12-22T02:11:08.434Z
+    version: 1
+testing.testcasesketch.lightbox-filmstrip-is-one-roving-tab-stop-the-current-thumb-is-tabbable-and-marked-aria-current:
+  id: 9999db80-0862-4835-9c74-867c732c9133
+  path: testing.testcasesketch.lightbox-filmstrip-is-one-roving-tab-stop-the-current-thumb-is-tabbable-and-marked-aria-current
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: "Lightbox filmstrip > is one roving tab stop: the current thumb is tabbable and marked aria-current"
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: src/components/__tests__/Lightbox.test.tsx
+        symbol: "Lightbox filmstrip > is one roving tab stop: the current thumb is tabbable and marked aria-current"
+  metadata:
+    created_at: 2026-12-22T02:11:08.434Z
+    updated_at: 2026-12-22T02:11:08.434Z
+    version: 1
+testing.testcasesketch.lightbox-filmstrip-moves-to-a-thumb-when-it-is-clicked:
+  id: 2c4eaefa-7a84-45ff-8a1a-645991e9c144
+  path: testing.testcasesketch.lightbox-filmstrip-moves-to-a-thumb-when-it-is-clicked
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: Lightbox filmstrip > moves to a thumb when it is clicked
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: src/components/__tests__/Lightbox.test.tsx
+        symbol: Lightbox filmstrip > moves to a thumb when it is clicked
+  metadata:
+    created_at: 2026-12-22T02:11:08.434Z
+    updated_at: 2026-12-22T02:11:08.434Z
+    version: 1
+testing.testcasesketch.lightbox-filmstrip-puts-the-pending-cell-at-the-end-when-at-is-the-number-of-thumbs-and-not-past-it:
+  id: 72d6da29-c387-4cfa-82d1-1f7935d7ac33
+  path: testing.testcasesketch.lightbox-filmstrip-puts-the-pending-cell-at-the-end-when-at-is-the-number-of-thumbs-and-not-past-it
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: Lightbox filmstrip > puts the pending cell at the end when `at` is the number of thumbs, and not past it
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: src/components/__tests__/Lightbox.test.tsx
+        symbol: Lightbox filmstrip > puts the pending cell at the end when `at` is the number of thumbs, and not past it
+  metadata:
+    created_at: 2026-12-22T02:11:08.434Z
+    updated_at: 2026-12-22T02:11:08.434Z
+    version: 1
+testing.testcasesketch.lightbox-filmstrip-scrolls-the-current-thumb-into-view-when-the-index-changes:
+  id: 3969f8d1-95fa-4309-a99f-fe65b6d0ce50
+  path: testing.testcasesketch.lightbox-filmstrip-scrolls-the-current-thumb-into-view-when-the-index-changes
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: Lightbox filmstrip > scrolls the current thumb into view when the index changes
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: src/components/__tests__/Lightbox.test.tsx
+        symbol: Lightbox filmstrip > scrolls the current thumb into view when the index changes
+  metadata:
+    created_at: 2026-12-22T02:11:08.434Z
+    updated_at: 2026-12-22T02:11:08.434Z
+    version: 1
+testing.testcasesketch.lightbox-focus-leaves-focus-alone-when-it-is-still-inside:
+  id: b8f2d634-72b3-4a32-a02c-8c49ed24c287
+  path: testing.testcasesketch.lightbox-focus-leaves-focus-alone-when-it-is-still-inside
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: Lightbox focus > leaves focus alone when it is still inside
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: src/components/__tests__/Lightbox.test.tsx
+        symbol: Lightbox focus > leaves focus alone when it is still inside
+  metadata:
+    created_at: 2026-12-22T02:11:08.434Z
+    updated_at: 2026-12-22T02:11:08.434Z
+    version: 1
+testing.testcasesketch.lightbox-focus-moves-focus-into-the-dialog-on-open-and-gives-it-back-on-close:
+  id: 6039b27b-f6c9-4fd7-b4d5-77ee7033ec85
+  path: testing.testcasesketch.lightbox-focus-moves-focus-into-the-dialog-on-open-and-gives-it-back-on-close
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: Lightbox focus > moves focus into the dialog on open and gives it back on close
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: src/components/__tests__/Lightbox.test.tsx
+        symbol: Lightbox focus > moves focus into the dialog on open and gives it back on close
+  metadata:
+    created_at: 2026-12-22T02:11:08.434Z
+    updated_at: 2026-12-22T02:11:08.434Z
+    version: 1
+testing.testcasesketch.lightbox-focus-takes-focus-back-into-the-dialog-when-a-move-removes-the-focused-control:
+  id: 7a560e73-abc3-40f0-a80a-cb4d658fb35b
+  path: testing.testcasesketch.lightbox-focus-takes-focus-back-into-the-dialog-when-a-move-removes-the-focused-control
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: Lightbox focus > takes focus back into the dialog when a move removes the focused control
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: src/components/__tests__/Lightbox.test.tsx
+        symbol: Lightbox focus > takes focus back into the dialog when a move removes the focused control
+  metadata:
+    created_at: 2026-12-22T02:11:08.435Z
+    updated_at: 2026-12-22T02:11:08.435Z
+    version: 1
+testing.testcasesketch.lightbox-focus-wraps-shifttab-from-the-dialog-itself-to-the-last-control-instead-of-leaving-it:
+  id: 184ec63a-f162-4cf2-8d76-54b9fb4de7fa
+  path: testing.testcasesketch.lightbox-focus-wraps-shifttab-from-the-dialog-itself-to-the-last-control-instead-of-leaving-it
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: Lightbox focus > wraps Shift+Tab from the dialog itself to the last control instead of leaving it
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: src/components/__tests__/Lightbox.test.tsx
+        symbol: Lightbox focus > wraps Shift+Tab from the dialog itself to the last control instead of leaving it
+  metadata:
+    created_at: 2026-12-22T02:11:08.435Z
+    updated_at: 2026-12-22T02:11:08.435Z
+    version: 1
+testing.testcasesketch.lightbox-frame-closes-from-the-close-button-and-from-a-click-on-the-scrim-not-from-a-click-inside:
+  id: 2b6504cd-bfc9-4465-85cd-d1abd324a3db
+  path: testing.testcasesketch.lightbox-frame-closes-from-the-close-button-and-from-a-click-on-the-scrim-not-from-a-click-inside
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: Lightbox frame > closes from the close button and from a click on the scrim, not from a click inside
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: src/components/__tests__/Lightbox.test.tsx
+        symbol: Lightbox frame > closes from the close button and from a click on the scrim, not from a click inside
+  metadata:
+    created_at: 2026-12-22T02:11:08.435Z
+    updated_at: 2026-12-22T02:11:08.435Z
+    version: 1
+testing.testcasesketch.lightbox-frame-leaves-the-details-column-out-when-there-are-no-details:
+  id: ba39b470-804b-433f-9540-90fb3d9e70d6
+  path: testing.testcasesketch.lightbox-frame-leaves-the-details-column-out-when-there-are-no-details
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: Lightbox frame > leaves the details column out when there are no details
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: src/components/__tests__/Lightbox.test.tsx
+        symbol: Lightbox frame > leaves the details column out when there are no details
+  metadata:
+    created_at: 2026-12-22T02:11:08.435Z
+    updated_at: 2026-12-22T02:11:08.435Z
+    version: 1
+testing.testcasesketch.lightbox-frame-passes-other-props-to-the-dialog-and-runs-the-callers-on-key-down-first:
+  id: fa1dada5-9846-41d5-9c35-51268935bbad
+  path: testing.testcasesketch.lightbox-frame-passes-other-props-to-the-dialog-and-runs-the-callers-on-key-down-first
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: Lightbox frame > passes other props to the dialog and runs the caller's onKeyDown first
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: src/components/__tests__/Lightbox.test.tsx
+        symbol: Lightbox frame > passes other props to the dialog and runs the caller's onKeyDown first
+  metadata:
+    created_at: 2026-12-22T02:11:08.435Z
+    updated_at: 2026-12-22T02:11:08.435Z
+    version: 1
+testing.testcasesketch.lightbox-frame-renders-a-modal-dialog-named-by-label-with-the-stage-details-and-a-default-counter:
+  id: e9ca623a-dc04-47b5-a664-08319d9544c2
+  path: testing.testcasesketch.lightbox-frame-renders-a-modal-dialog-named-by-label-with-the-stage-details-and-a-default-counter
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: Lightbox frame > renders a modal dialog named by label, with the stage, details and a default counter
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: src/components/__tests__/Lightbox.test.tsx
+        symbol: Lightbox frame > renders a modal dialog named by label, with the stage, details and a default counter
+  metadata:
+    created_at: 2026-12-22T02:11:08.435Z
+    updated_at: 2026-12-22T02:11:08.435Z
+    version: 1
+testing.testcasesketch.lightbox-frame-renders-nothing-while-closed:
+  id: 6e664e1b-4929-4176-ab32-f86fc78b9b8f
+  path: testing.testcasesketch.lightbox-frame-renders-nothing-while-closed
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: Lightbox frame > renders nothing while closed
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: src/components/__tests__/Lightbox.test.tsx
+        symbol: Lightbox frame > renders nothing while closed
+  metadata:
+    created_at: 2026-12-22T02:11:08.435Z
+    updated_at: 2026-12-22T02:11:08.435Z
+    version: 1
+testing.testcasesketch.lightbox-frame-takes-the-counter-as-given:
+  id: 19f74a78-e7ea-4d7b-9bbf-4fa7c76c3b72
+  path: testing.testcasesketch.lightbox-frame-takes-the-counter-as-given
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: Lightbox frame > takes the counter as given
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: src/components/__tests__/Lightbox.test.tsx
+        symbol: Lightbox frame > takes the counter as given
+  metadata:
+    created_at: 2026-12-22T02:11:08.435Z
+    updated_at: 2026-12-22T02:11:08.435Z
+    version: 1
+testing.testcasesketch.lightbox-keys-arrow-left-and-arrow-right-move-one-home-and-end-jump-to-the-ends:
+  id: e74414a5-1423-4013-bde5-6c8ff18a16d7
+  path: testing.testcasesketch.lightbox-keys-arrow-left-and-arrow-right-move-one-home-and-end-jump-to-the-ends
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: Lightbox keys > ArrowLeft and ArrowRight move one, Home and End jump to the ends
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: src/components/__tests__/Lightbox.test.tsx
+        symbol: Lightbox keys > ArrowLeft and ArrowRight move one, Home and End jump to the ends
+  metadata:
+    created_at: 2026-12-22T02:11:08.435Z
+    updated_at: 2026-12-22T02:11:08.435Z
+    version: 1
+testing.testcasesketch.lightbox-keys-claims-the-key-it-moves-with-and-leaves-the-others-alone:
+  id: 092312d3-e176-4fa5-a6d7-b8f84bb48a16
+  path: testing.testcasesketch.lightbox-keys-claims-the-key-it-moves-with-and-leaves-the-others-alone
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: Lightbox keys > claims the key it moves with and leaves the others alone
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: src/components/__tests__/Lightbox.test.tsx
+        symbol: Lightbox keys > claims the key it moves with and leaves the others alone
+  metadata:
+    created_at: 2026-12-22T02:11:08.435Z
+    updated_at: 2026-12-22T02:11:08.435Z
+    version: 1
+testing.testcasesketch.lightbox-keys-does-not-move-on-the-keys-while-closed:
+  id: 59443996-78f1-4acd-b124-29f885f06535
+  path: testing.testcasesketch.lightbox-keys-does-not-move-on-the-keys-while-closed
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: Lightbox keys > does not move on the keys while closed
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: src/components/__tests__/Lightbox.test.tsx
+        symbol: Lightbox keys > does not move on the keys while closed
+  metadata:
+    created_at: 2026-12-22T02:11:08.435Z
+    updated_at: 2026-12-22T02:11:08.435Z
+    version: 1
+testing.testcasesketch.lightbox-keys-ignores-a-key-with-a-modifier-held:
+  id: a570faa7-f1e3-476d-9ec1-f89708be0dec
+  path: testing.testcasesketch.lightbox-keys-ignores-a-key-with-a-modifier-held
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: Lightbox keys > ignores a key with a modifier held
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: src/components/__tests__/Lightbox.test.tsx
+        symbol: Lightbox keys > ignores a key with a modifier held
+  metadata:
+    created_at: 2026-12-22T02:11:08.435Z
+    updated_at: 2026-12-22T02:11:08.435Z
+    version: 1
+testing.testcasesketch.lightbox-keys-leaves-the-keys-to-a-field-in-the-details:
+  id: 588283cf-5e30-4e21-b435-346c75fe3c51
+  path: testing.testcasesketch.lightbox-keys-leaves-the-keys-to-a-field-in-the-details
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: Lightbox keys > leaves the keys to a field in the details
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: src/components/__tests__/Lightbox.test.tsx
+        symbol: Lightbox keys > leaves the keys to a field in the details
+  metadata:
+    created_at: 2026-12-22T02:11:08.435Z
+    updated_at: 2026-12-22T02:11:08.435Z
+    version: 1
+testing.testcasesketch.lightbox-keys-leaves-the-keys-to-a-menu-and-a-listbox-in-the-dialog:
+  id: 466b84d4-51a2-458f-b6c8-0031ae64f4a2
+  path: testing.testcasesketch.lightbox-keys-leaves-the-keys-to-a-menu-and-a-listbox-in-the-dialog
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: Lightbox keys > leaves the keys to a menu and a listbox in the dialog
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: src/components/__tests__/Lightbox.test.tsx
+        symbol: Lightbox keys > leaves the keys to a menu and a listbox in the dialog
+  metadata:
+    created_at: 2026-12-22T02:23:47.456Z
+    updated_at: 2026-12-22T02:23:47.456Z
+    version: 1
+testing.testcasesketch.lightbox-keys-runs-a-shortcut-by-its-lower-case-key-and-not-while-a-field-has-the-key:
+  id: 66c68380-ef77-46fa-94e6-69ffd5bffe62
+  path: testing.testcasesketch.lightbox-keys-runs-a-shortcut-by-its-lower-case-key-and-not-while-a-field-has-the-key
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: Lightbox keys > runs a shortcut by its lower-case key and not while a field has the key
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: src/components/__tests__/Lightbox.test.tsx
+        symbol: Lightbox keys > runs a shortcut by its lower-case key and not while a field has the key
+  metadata:
+    created_at: 2026-12-22T02:11:08.435Z
+    updated_at: 2026-12-22T02:11:08.435Z
+    version: 1
+testing.testcasesketch.lightbox-keys-stops-at-the-ends-no-wrap-around-and-no-call-for-a-key-that-goes-nowhere:
+  id: 44baf0a4-beec-4512-a88c-a4a7401228dc
+  path: testing.testcasesketch.lightbox-keys-stops-at-the-ends-no-wrap-around-and-no-call-for-a-key-that-goes-nowhere
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: "Lightbox keys > stops at the ends: no wrap-around, and no call for a key that goes nowhere"
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: src/components/__tests__/Lightbox.test.tsx
+        symbol: "Lightbox keys > stops at the ends: no wrap-around, and no call for a key that goes nowhere"
+  metadata:
+    created_at: 2026-12-22T02:11:08.435Z
+    updated_at: 2026-12-22T02:11:08.435Z
+    version: 1
+testing.testcasesketch.lightbox-move-has-nowhere-to-go-with-nothing-in-the-set-and-ignores-other-keys:
+  id: d7c26377-2f03-488d-961a-5f2a8648341c
+  path: testing.testcasesketch.lightbox-move-has-nowhere-to-go-with-nothing-in-the-set-and-ignores-other-keys
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: lightboxMove > has nowhere to go with nothing in the set, and ignores other keys
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: src/components/__tests__/Lightbox.test.tsx
+        symbol: lightboxMove > has nowhere to go with nothing in the set, and ignores other keys
+  metadata:
+    created_at: 2026-12-22T02:11:08.435Z
+    updated_at: 2026-12-22T02:11:08.435Z
+    version: 1
+testing.testcasesketch.lightbox-move-maps-the-four-keys-and-stops-at-the-ends:
+  id: 70030313-b578-48b5-a47a-3b9b906ddb8a
+  path: testing.testcasesketch.lightbox-move-maps-the-four-keys-and-stops-at-the-ends
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: lightboxMove > maps the four keys and stops at the ends
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: src/components/__tests__/Lightbox.test.tsx
+        symbol: lightboxMove > maps the four keys and stops at the ends
+  metadata:
+    created_at: 2026-12-22T02:11:08.435Z
+    updated_at: 2026-12-22T02:11:08.435Z
+    version: 1
+testing.testcasesketch.lightbox-phone-layout-full-screen-no-filmstrip-the-details-below-the-stage:
+  id: 931cf251-5de8-49d7-9686-dd473cac0cd8
+  path: testing.testcasesketch.lightbox-phone-layout-full-screen-no-filmstrip-the-details-below-the-stage
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: "Lightbox phone > layout: full screen, no filmstrip, the details below the stage"
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: tests/lightbox.spec.ts
+        symbol: "Lightbox phone > layout: full screen, no filmstrip, the details below the stage"
+  metadata:
+    created_at: 2026-12-22T02:11:08.438Z
+    updated_at: 2026-12-22T02:11:08.438Z
+    version: 1
+testing.testcasesketch.lightbox-phone-matches-the-snapshot-in-both-canvases:
+  id: def6121d-06ef-4b7b-b416-dbb04043f7f5
+  path: testing.testcasesketch.lightbox-phone-matches-the-snapshot-in-both-canvases
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: Lightbox phone > matches the snapshot in both canvases
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: tests/lightbox.spec.ts
+        symbol: Lightbox phone > matches the snapshot in both canvases
+  metadata:
+    created_at: 2026-12-22T02:11:08.438Z
+    updated_at: 2026-12-22T02:11:08.438Z
+    version: 1
+testing.testcasesketch.lightbox-previous-and-next-moves-one-image-and-stops-at-the-ends-without-calling-out:
+  id: 91450c30-aa1b-45b7-8f7d-4e907148e79e
+  path: testing.testcasesketch.lightbox-previous-and-next-moves-one-image-and-stops-at-the-ends-without-calling-out
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: Lightbox previous and next > moves one image and stops at the ends without calling out
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: src/components/__tests__/Lightbox.test.tsx
+        symbol: Lightbox previous and next > moves one image and stops at the ends without calling out
+  metadata:
+    created_at: 2026-12-22T02:11:08.435Z
+    updated_at: 2026-12-22T02:11:08.435Z
+    version: 1
+testing.testcasesketch.lightbox-swipe-a-swipe-left-shows-the-next-image-a-swipe-right-the-previous-one:
+  id: 25b17e18-7458-4c0d-b43c-cc73e4ede157
+  path: testing.testcasesketch.lightbox-swipe-a-swipe-left-shows-the-next-image-a-swipe-right-the-previous-one
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: Lightbox swipe > a swipe left shows the next image, a swipe right the previous one
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: src/components/__tests__/Lightbox.test.tsx
+        symbol: Lightbox swipe > a swipe left shows the next image, a swipe right the previous one
+  metadata:
+    created_at: 2026-12-22T02:11:08.435Z
+    updated_at: 2026-12-22T02:11:08.435Z
+    version: 1
+testing.testcasesketch.lightbox-swipe-ignores-an-up-from-a-different-pointer-than-the-down:
+  id: f6489b79-9cf8-4284-8480-38ea8f6f717c
+  path: testing.testcasesketch.lightbox-swipe-ignores-an-up-from-a-different-pointer-than-the-down
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: Lightbox swipe > ignores an up from a different pointer than the down
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: src/components/__tests__/Lightbox.test.tsx
+        symbol: Lightbox swipe > ignores an up from a different pointer than the down
+  metadata:
+    created_at: 2026-12-22T02:11:08.435Z
+    updated_at: 2026-12-22T02:11:08.435Z
+    version: 1
+testing.testcasesketch.lightbox-swipe-is-for-touch-a-mouse-drag-does-not-move:
+  id: 5857c15a-67fc-4d6e-89ac-bb74ed0449b2
+  path: testing.testcasesketch.lightbox-swipe-is-for-touch-a-mouse-drag-does-not-move
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: "Lightbox swipe > is for touch: a mouse drag does not move"
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: src/components/__tests__/Lightbox.test.tsx
+        symbol: "Lightbox swipe > is for touch: a mouse drag does not move"
+  metadata:
+    created_at: 2026-12-22T02:11:08.435Z
+    updated_at: 2026-12-22T02:11:08.435Z
+    version: 1
+testing.testcasesketch.lightbox-swipe-is-horizontal-only-a-mostly-vertical-drag-does-not-move:
+  id: ab573631-43c1-4bdb-ba91-14fb0517c189
+  path: testing.testcasesketch.lightbox-swipe-is-horizontal-only-a-mostly-vertical-drag-does-not-move
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: "Lightbox swipe > is horizontal only: a mostly vertical drag does not move"
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: src/components/__tests__/Lightbox.test.tsx
+        symbol: "Lightbox swipe > is horizontal only: a mostly vertical drag does not move"
+  metadata:
+    created_at: 2026-12-22T02:11:08.435Z
+    updated_at: 2026-12-22T02:11:08.435Z
+    version: 1
+testing.testcasesketch.lightbox-swipe-needs-48px-47px-does-not-move:
+  id: cd854dac-8d0a-41a4-85dc-d77b5cbff43c
+  path: testing.testcasesketch.lightbox-swipe-needs-48px-47px-does-not-move
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: "Lightbox swipe > needs 48px: 47px does not move"
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: src/components/__tests__/Lightbox.test.tsx
+        symbol: "Lightbox swipe > needs 48px: 47px does not move"
+  metadata:
+    created_at: 2026-12-22T02:11:08.435Z
+    updated_at: 2026-12-22T02:11:08.435Z
+    version: 1
+testing.testcasesketch.lightbox-swipe-stops-at-the-ends:
+  id: 63bc37c8-79ee-4119-a010-eb02df0b255f
+  path: testing.testcasesketch.lightbox-swipe-stops-at-the-ends
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: Lightbox swipe > stops at the ends
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: src/components/__tests__/Lightbox.test.tsx
+        symbol: Lightbox swipe > stops at the ends
+  metadata:
+    created_at: 2026-12-22T02:11:08.435Z
+    updated_at: 2026-12-22T02:11:08.435Z
     version: 1
 testing.testcasesketch.lineage-rail-nodes-599-adds-a-tone-class-for-a-variant-and-none-for-neutral:
   id: 48305e79-82be-4454-a9d6-7f679b3ed0e4
@@ -37316,6 +38504,996 @@ testing.testcasesketch.page-trees-pack-onto-shelves-not-one-strip:
   metadata:
     created_at: 2026-12-15T17:26:50.123Z
     updated_at: 2026-12-15T17:26:50.123Z
+    version: 1
+testing.testcasesketch.pagination-attributes-adds-a-class-name-and-other-attributes-to-the-nav-and-forwards-the-ref:
+  id: abd6a6fe-d5be-4011-83b5-dd38002fe17c
+  path: testing.testcasesketch.pagination-attributes-adds-a-class-name-and-other-attributes-to-the-nav-and-forwards-the-ref
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: Pagination attributes > adds a class name and other attributes to the nav and forwards the ref
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: src/components/__tests__/pagination.test.tsx
+        symbol: Pagination attributes > adds a class name and other attributes to the nav and forwards the ref
+  metadata:
+    created_at: 2026-12-22T02:14:36.944Z
+    updated_at: 2026-12-22T02:14:36.944Z
+    version: 1
+testing.testcasesketch.pagination-compact-drops-page-x-of-y-and-the-picker-and-keeps-the-range-and-the-buttons:
+  id: 97580261-63e7-47d0-8d38-24f3b61e4c94
+  path: testing.testcasesketch.pagination-compact-drops-page-x-of-y-and-the-picker-and-keeps-the-range-and-the-buttons
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: Pagination compact > drops "Page X of Y" and the picker, and keeps the range and the buttons
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: src/components/__tests__/pagination.test.tsx
+        symbol: Pagination compact > drops "Page X of Y" and the picker, and keeps the range and the buttons
+  metadata:
+    created_at: 2026-12-22T02:14:36.944Z
+    updated_at: 2026-12-22T02:14:36.944Z
+    version: 1
+testing.testcasesketch.pagination-compact-keeps-the-live-region-the-end-states-and-the-nav-name:
+  id: c5fcad35-9f03-4234-9936-b929ed267d08
+  path: testing.testcasesketch.pagination-compact-keeps-the-live-region-the-end-states-and-the-nav-name
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: Pagination compact > keeps the live region, the end states and the nav name
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: src/components/__tests__/pagination.test.tsx
+        symbol: Pagination compact > keeps the live region, the end states and the nav name
+  metadata:
+    created_at: 2026-12-22T02:14:36.945Z
+    updated_at: 2026-12-22T02:14:36.945Z
+    version: 1
+testing.testcasesketch.pagination-compact-marks-the-nav-for-its-own-styling:
+  id: 2eb99fab-3d7b-4cd2-b686-e7e9c1ab6932
+  path: testing.testcasesketch.pagination-compact-marks-the-nav-for-its-own-styling
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: Pagination compact > marks the nav for its own styling
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: src/components/__tests__/pagination.test.tsx
+        symbol: Pagination compact > marks the nav for its own styling
+  metadata:
+    created_at: 2026-12-22T02:14:36.945Z
+    updated_at: 2026-12-22T02:14:36.945Z
+    version: 1
+testing.testcasesketch.pagination-compact-pages-under-an-owner:
+  id: 059acda1-1257-4f1f-aab4-1c5691ba4d98
+  path: testing.testcasesketch.pagination-compact-pages-under-an-owner
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: Pagination compact > pages under an owner
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: src/components/__tests__/pagination.test.tsx
+        symbol: Pagination compact > pages under an owner
+  metadata:
+    created_at: 2026-12-22T02:14:36.945Z
+    updated_at: 2026-12-22T02:14:36.945Z
+    version: 1
+testing.testcasesketch.pagination-focus-at-the-ends-does-not-take-focus-from-somewhere-else-when-the-owner-moves-the-page:
+  id: 6a780178-a051-4de7-af25-dba14e7fc74e
+  path: testing.testcasesketch.pagination-focus-at-the-ends-does-not-take-focus-from-somewhere-else-when-the-owner-moves-the-page
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: Pagination focus at the ends > does not take focus from somewhere else when the owner moves the page
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: src/components/__tests__/pagination.test.tsx
+        symbol: Pagination focus at the ends > does not take focus from somewhere else when the owner moves the page
+  metadata:
+    created_at: 2026-12-22T02:14:36.945Z
+    updated_at: 2026-12-22T02:14:36.945Z
+    version: 1
+testing.testcasesketch.pagination-focus-at-the-ends-leaves-focus-alone-when-the-button-is-still-enabled:
+  id: d407ea14-fc19-4596-bcfa-0fcf06ea83a0
+  path: testing.testcasesketch.pagination-focus-at-the-ends-leaves-focus-alone-when-the-button-is-still-enabled
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: Pagination focus at the ends > leaves focus alone when the button is still enabled
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: src/components/__tests__/pagination.test.tsx
+        symbol: Pagination focus at the ends > leaves focus alone when the button is still enabled
+  metadata:
+    created_at: 2026-12-22T02:14:36.945Z
+    updated_at: 2026-12-22T02:14:36.945Z
+    version: 1
+testing.testcasesketch.pagination-focus-at-the-ends-moves-focus-to-next-when-previous-is-used-and-becomes-disabled:
+  id: 57526c92-b85b-489a-a879-cd74f8006c00
+  path: testing.testcasesketch.pagination-focus-at-the-ends-moves-focus-to-next-when-previous-is-used-and-becomes-disabled
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: Pagination focus at the ends > moves focus to next when previous is used and becomes disabled
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: src/components/__tests__/pagination.test.tsx
+        symbol: Pagination focus at the ends > moves focus to next when previous is used and becomes disabled
+  metadata:
+    created_at: 2026-12-22T02:14:36.945Z
+    updated_at: 2026-12-22T02:14:36.945Z
+    version: 1
+testing.testcasesketch.pagination-focus-at-the-ends-moves-focus-to-the-other-button-when-next-is-used-and-becomes-disabled:
+  id: b136ae40-337c-4e5f-ab29-c5c1160d6af7
+  path: testing.testcasesketch.pagination-focus-at-the-ends-moves-focus-to-the-other-button-when-next-is-used-and-becomes-disabled
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: Pagination focus at the ends > moves focus to the other button when next is used and becomes disabled
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: src/components/__tests__/pagination.test.tsx
+        symbol: Pagination focus at the ends > moves focus to the other button when next is used and becomes disabled
+  metadata:
+    created_at: 2026-12-22T02:14:36.945Z
+    updated_at: 2026-12-22T02:14:36.945Z
+    version: 1
+testing.testcasesketch.pagination-focus-when-the-owner-is-slow-to-move-the-page-does-not-take-focus-from-the-body-when-an-3cd50d54:
+  id: b1919bb0-f4f9-44b0-9115-c1b48f24103f
+  path: testing.testcasesketch.pagination-focus-when-the-owner-is-slow-to-move-the-page-does-not-take-focus-from-the-body-when-an-3cd50d54
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: Pagination focus when the owner is slow to move the page > does not take focus from the body when an ignored click is followed by the last page for another reason
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: src/components/__tests__/pagination.test.tsx
+        symbol: Pagination focus when the owner is slow to move the page > does not take focus from the body when an ignored click is followed by the last page for another reason
+  metadata:
+    created_at: 2026-12-22T02:14:36.945Z
+    updated_at: 2026-12-22T02:14:36.945Z
+    version: 1
+testing.testcasesketch.pagination-focus-when-the-owner-is-slow-to-move-the-page-drops-the-request-when-the-page-goes-ed22ee9a:
+  id: 25710f3d-e726-4daf-9ba6-074d1fd453be
+  path: testing.testcasesketch.pagination-focus-when-the-owner-is-slow-to-move-the-page-drops-the-request-when-the-page-goes-ed22ee9a
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: Pagination focus when the owner is slow to move the page > drops the request when the page goes somewhere other than the one asked for
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: src/components/__tests__/pagination.test.tsx
+        symbol: Pagination focus when the owner is slow to move the page > drops the request when the page goes somewhere other than the one asked for
+  metadata:
+    created_at: 2026-12-22T02:14:36.945Z
+    updated_at: 2026-12-22T02:14:36.945Z
+    version: 1
+testing.testcasesketch.pagination-focus-when-the-owner-is-slow-to-move-the-page-still-hands-focus-over-when-the-owner-b3e5e6e0:
+  id: 5123b685-3656-4124-ac85-d21e7fc731ea
+  path: testing.testcasesketch.pagination-focus-when-the-owner-is-slow-to-move-the-page-still-hands-focus-over-when-the-owner-b3e5e6e0
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: Pagination focus when the owner is slow to move the page > still hands focus over when the owner renders something before it sets the page
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: src/components/__tests__/pagination.test.tsx
+        symbol: Pagination focus when the owner is slow to move the page > still hands focus over when the owner renders something before it sets the page
+  metadata:
+    created_at: 2026-12-22T02:14:36.945Z
+    updated_at: 2026-12-22T02:14:36.945Z
+    version: 1
+testing.testcasesketch.pagination-keyboard-and-screen-reader-compact-has-no-page-label-and-no-picker-but-keeps-the-range-ed864186:
+  id: 9eec30ab-6d4c-49bf-bd98-75e4fa6dc7aa
+  path: testing.testcasesketch.pagination-keyboard-and-screen-reader-compact-has-no-page-label-and-no-picker-but-keeps-the-range-ed864186
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: Pagination > keyboard and screen reader > compact has no Page label and no picker, but keeps the range and the buttons
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: tests/pagination.spec.ts
+        symbol: Pagination > keyboard and screen reader > compact has no Page label and no picker, but keeps the range and the buttons
+  metadata:
+    created_at: 2026-12-22T02:14:36.947Z
+    updated_at: 2026-12-22T02:14:36.947Z
+    version: 1
+testing.testcasesketch.pagination-keyboard-and-screen-reader-disabled-previous-is-skipped-by-tab:
+  id: 6fa955a3-722b-4e72-86b4-0d9d6b8de810
+  path: testing.testcasesketch.pagination-keyboard-and-screen-reader-disabled-previous-is-skipped-by-tab
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: Pagination > keyboard and screen reader > disabled previous is skipped by Tab
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: tests/pagination.spec.ts
+        symbol: Pagination > keyboard and screen reader > disabled previous is skipped by Tab
+  metadata:
+    created_at: 2026-12-22T02:14:36.947Z
+    updated_at: 2026-12-22T02:14:36.947Z
+    version: 1
+testing.testcasesketch.pagination-keyboard-and-screen-reader-enter-and-space-on-a-focused-button-page-and-shifttab-goes-ec329744:
+  id: 2b38e7a3-942f-482c-b73a-755f573adc03
+  path: testing.testcasesketch.pagination-keyboard-and-screen-reader-enter-and-space-on-a-focused-button-page-and-shifttab-goes-ec329744
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: Pagination > keyboard and screen reader > Enter and Space on a focused button page, and Shift+Tab goes back to previous
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: tests/pagination.spec.ts
+        symbol: Pagination > keyboard and screen reader > Enter and Space on a focused button page, and Shift+Tab goes back to previous
+  metadata:
+    created_at: 2026-12-22T02:14:36.947Z
+    updated_at: 2026-12-22T02:14:36.947Z
+    version: 1
+testing.testcasesketch.pagination-keyboard-and-screen-reader-paging-back-to-the-first-page-moves-focus-to-next:
+  id: 86fbf022-fec0-41e5-978a-ed0a5426e09d
+  path: testing.testcasesketch.pagination-keyboard-and-screen-reader-paging-back-to-the-first-page-moves-focus-to-next
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: Pagination > keyboard and screen reader > paging back to the first page moves focus to next
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: tests/pagination.spec.ts
+        symbol: Pagination > keyboard and screen reader > paging back to the first page moves focus to next
+  metadata:
+    created_at: 2026-12-22T02:14:36.947Z
+    updated_at: 2026-12-22T02:14:36.947Z
+    version: 1
+testing.testcasesketch.pagination-keyboard-and-screen-reader-paging-to-the-last-page-moves-focus-off-the-button-that-just-f7bc4f52:
+  id: 41505263-7f1e-4e6e-96db-3368de698cf8
+  path: testing.testcasesketch.pagination-keyboard-and-screen-reader-paging-to-the-last-page-moves-focus-off-the-button-that-just-f7bc4f52
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: Pagination > keyboard and screen reader > paging to the last page moves focus off the button that just went disabled
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: tests/pagination.spec.ts
+        symbol: Pagination > keyboard and screen reader > paging to the last page moves focus off the button that just went disabled
+  metadata:
+    created_at: 2026-12-22T02:14:36.947Z
+    updated_at: 2026-12-22T02:14:36.947Z
+    version: 1
+testing.testcasesketch.pagination-keyboard-and-screen-reader-tab-order-runs-from-the-rows-picker-to-previous-to-next:
+  id: 41003d54-116a-4c38-a471-079480d14531
+  path: testing.testcasesketch.pagination-keyboard-and-screen-reader-tab-order-runs-from-the-rows-picker-to-previous-to-next
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: Pagination > keyboard and screen reader > Tab order runs from the Rows picker to previous to next
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: tests/pagination.spec.ts
+        symbol: Pagination > keyboard and screen reader > Tab order runs from the Rows picker to previous to next
+  metadata:
+    created_at: 2026-12-22T02:14:36.947Z
+    updated_at: 2026-12-22T02:14:36.947Z
+    version: 1
+testing.testcasesketch.pagination-keyboard-and-screen-reader-the-live-label-and-the-page-label-read-150-of-208-page-1-of-5:
+  id: 39a2aeef-19ce-44fe-8a77-cd72d849b2ba
+  path: testing.testcasesketch.pagination-keyboard-and-screen-reader-the-live-label-and-the-page-label-read-150-of-208-page-1-of-5
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: Pagination > keyboard and screen reader > the live label and the page label read 1–50 of 208, Page 1 of 5
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: tests/pagination.spec.ts
+        symbol: Pagination > keyboard and screen reader > the live label and the page label read 1–50 of 208, Page 1 of 5
+  metadata:
+    created_at: 2026-12-22T02:14:36.947Z
+    updated_at: 2026-12-22T02:14:36.947Z
+    version: 1
+testing.testcasesketch.pagination-keyboard-and-screen-reader-the-rows-panel-opens-above-the-footer-without-being-clipped-fca8fd0f:
+  id: cfc5c9ae-6fea-4552-9b30-7e857d691014
+  path: testing.testcasesketch.pagination-keyboard-and-screen-reader-the-rows-panel-opens-above-the-footer-without-being-clipped-fca8fd0f
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: Pagination > keyboard and screen reader > the Rows panel opens above the footer without being clipped by the table
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: tests/pagination.spec.ts
+        symbol: Pagination > keyboard and screen reader > the Rows panel opens above the footer without being clipped by the table
+  metadata:
+    created_at: 2026-12-22T02:14:36.947Z
+    updated_at: 2026-12-22T02:14:36.947Z
+    version: 1
+testing.testcasesketch.pagination-keyboard-and-screen-reader-the-rows-picker-opens-from-the-keyboard-picks-a-size-and-0ea8c67b:
+  id: 1fb86ecb-6f2f-4ed1-856e-c8c769a7c638
+  path: testing.testcasesketch.pagination-keyboard-and-screen-reader-the-rows-picker-opens-from-the-keyboard-picks-a-size-and-0ea8c67b
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: Pagination > keyboard and screen reader > the Rows picker opens from the keyboard, picks a size and starts again at page 1
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: tests/pagination.spec.ts
+        symbol: Pagination > keyboard and screen reader > the Rows picker opens from the keyboard, picks a size and starts again at page 1
+  metadata:
+    created_at: 2026-12-22T02:14:36.947Z
+    updated_at: 2026-12-22T02:14:36.947Z
+    version: 1
+testing.testcasesketch.pagination-labels-ends-the-range-at-the-total-on-the-last-page:
+  id: 06962087-49ee-42c1-86ab-67fedd9c0240
+  path: testing.testcasesketch.pagination-labels-ends-the-range-at-the-total-on-the-last-page
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: Pagination labels > ends the range at the total on the last page
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: src/components/__tests__/pagination.test.tsx
+        symbol: Pagination labels > ends the range at the total on the last page
+  metadata:
+    created_at: 2026-12-22T02:14:36.945Z
+    updated_at: 2026-12-22T02:14:36.945Z
+    version: 1
+testing.testcasesketch.pagination-labels-is-one-page-when-the-total-fits-in-a-page:
+  id: 234cba88-b029-4f59-b41c-94d2f0d439cc
+  path: testing.testcasesketch.pagination-labels-is-one-page-when-the-total-fits-in-a-page
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: Pagination labels > is one page when the total fits in a page
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: src/components/__tests__/pagination.test.tsx
+        symbol: Pagination labels > is one page when the total fits in a page
+  metadata:
+    created_at: 2026-12-22T02:14:36.945Z
+    updated_at: 2026-12-22T02:14:36.945Z
+    version: 1
+testing.testcasesketch.pagination-labels-reads-51100-of-208-then-page-2-of-5:
+  id: 5386bb89-c342-4887-8624-126220aac6c1
+  path: testing.testcasesketch.pagination-labels-reads-51100-of-208-then-page-2-of-5
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: Pagination labels > reads "51–100 of 208", then "Page 2 of 5"
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: src/components/__tests__/pagination.test.tsx
+        symbol: Pagination labels > reads "51–100 of 208", then "Page 2 of 5"
+  metadata:
+    created_at: 2026-12-22T02:14:36.945Z
+    updated_at: 2026-12-22T02:14:36.945Z
+    version: 1
+testing.testcasesketch.pagination-labels-shows-a-page-past-the-last-as-the-last-and-a-page-below-1-as-the-first:
+  id: 3bbdad0e-b5c3-4f37-99e1-82dc2f251781
+  path: testing.testcasesketch.pagination-labels-shows-a-page-past-the-last-as-the-last-and-a-page-below-1-as-the-first
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: Pagination labels > shows a page past the last as the last, and a page below 1 as the first
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: src/components/__tests__/pagination.test.tsx
+        symbol: Pagination labels > shows a page past the last as the last, and a page below 1 as the first
+  metadata:
+    created_at: 2026-12-22T02:14:36.945Z
+    updated_at: 2026-12-22T02:14:36.945Z
+    version: 1
+testing.testcasesketch.pagination-labels-starts-at-1-on-the-first-page-and-reads-11-of-1-for-a-single-row:
+  id: 3e093fac-4752-464d-9976-14b88d280ad6
+  path: testing.testcasesketch.pagination-labels-starts-at-1-on-the-first-page-and-reads-11-of-1-for-a-single-row
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: Pagination labels > starts at 1 on the first page and reads "1–1 of 1" for a single row
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: src/components/__tests__/pagination.test.tsx
+        symbol: Pagination labels > starts at 1 on the first page and reads "1–1 of 1" for a single row
+  metadata:
+    created_at: 2026-12-22T02:14:36.945Z
+    updated_at: 2026-12-22T02:14:36.945Z
+    version: 1
+testing.testcasesketch.pagination-previous-and-next-asks-for-the-page-before-and-the-page-after:
+  id: 76dce40a-b4a1-4fca-9ff2-91661428c28f
+  path: testing.testcasesketch.pagination-previous-and-next-asks-for-the-page-before-and-the-page-after
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: Pagination previous and next > asks for the page before and the page after
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: src/components/__tests__/pagination.test.tsx
+        symbol: Pagination previous and next > asks for the page before and the page after
+  metadata:
+    created_at: 2026-12-22T02:14:36.945Z
+    updated_at: 2026-12-22T02:14:36.945Z
+    version: 1
+testing.testcasesketch.pagination-previous-and-next-disables-both-with-one-page:
+  id: c76e0c61-6538-4b4e-890b-e82c4bdfabbc
+  path: testing.testcasesketch.pagination-previous-and-next-disables-both-with-one-page
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: Pagination previous and next > disables both with one page
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: src/components/__tests__/pagination.test.tsx
+        symbol: Pagination previous and next > disables both with one page
+  metadata:
+    created_at: 2026-12-22T02:14:36.945Z
+    updated_at: 2026-12-22T02:14:36.945Z
+    version: 1
+testing.testcasesketch.pagination-previous-and-next-disables-next-on-the-last-page-and-leaves-previous-enabled:
+  id: 0c6a24e3-7aeb-476a-816f-8abda7ff1016
+  path: testing.testcasesketch.pagination-previous-and-next-disables-next-on-the-last-page-and-leaves-previous-enabled
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: Pagination previous and next > disables next on the last page and leaves previous enabled
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: src/components/__tests__/pagination.test.tsx
+        symbol: Pagination previous and next > disables next on the last page and leaves previous enabled
+  metadata:
+    created_at: 2026-12-22T02:14:36.945Z
+    updated_at: 2026-12-22T02:14:36.945Z
+    version: 1
+testing.testcasesketch.pagination-previous-and-next-disables-previous-on-the-first-page-and-leaves-next-enabled:
+  id: 2ae935b3-a6f5-4598-8d4d-13e3b2ca2a1e
+  path: testing.testcasesketch.pagination-previous-and-next-disables-previous-on-the-first-page-and-leaves-next-enabled
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: Pagination previous and next > disables previous on the first page and leaves next enabled
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: src/components/__tests__/pagination.test.tsx
+        symbol: Pagination previous and next > disables previous on the first page and leaves next enabled
+  metadata:
+    created_at: 2026-12-22T02:14:36.945Z
+    updated_at: 2026-12-22T02:14:36.945Z
+    version: 1
+testing.testcasesketch.pagination-previous-and-next-does-nothing-when-a-disabled-end-is-clicked:
+  id: 09451bd7-4166-4ae6-aec5-d9646e0a1c21
+  path: testing.testcasesketch.pagination-previous-and-next-does-nothing-when-a-disabled-end-is-clicked
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: Pagination previous and next > does nothing when a disabled end is clicked
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: src/components/__tests__/pagination.test.tsx
+        symbol: Pagination previous and next > does nothing when a disabled end is clicked
+  metadata:
+    created_at: 2026-12-22T02:14:36.945Z
+    updated_at: 2026-12-22T02:14:36.945Z
+    version: 1
+testing.testcasesketch.pagination-previous-and-next-is-controlled-it-shows-the-page-it-is-given-until-the-owner-changes-it:
+  id: d2a085a6-79ed-4557-9b08-072c33afde08
+  path: testing.testcasesketch.pagination-previous-and-next-is-controlled-it-shows-the-page-it-is-given-until-the-owner-changes-it
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: "Pagination previous and next > is controlled: it shows the page it is given until the owner changes it"
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: src/components/__tests__/pagination.test.tsx
+        symbol: "Pagination previous and next > is controlled: it shows the page it is given until the owner changes it"
+  metadata:
+    created_at: 2026-12-22T02:14:36.945Z
+    updated_at: 2026-12-22T02:14:36.945Z
+    version: 1
+testing.testcasesketch.pagination-previous-and-next-leaves-both-enabled-in-the-middle:
+  id: 4133307d-1426-454a-abe2-8e262335481e
+  path: testing.testcasesketch.pagination-previous-and-next-leaves-both-enabled-in-the-middle
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: Pagination previous and next > leaves both enabled in the middle
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: src/components/__tests__/pagination.test.tsx
+        symbol: Pagination previous and next > leaves both enabled in the middle
+  metadata:
+    created_at: 2026-12-22T02:14:36.945Z
+    updated_at: 2026-12-22T02:14:36.945Z
+    version: 1
+testing.testcasesketch.pagination-previous-and-next-steps-from-the-page-it-shows-not-from-one-past-the-end:
+  id: 35efbdee-5e58-4e4b-a934-9c9804e92a11
+  path: testing.testcasesketch.pagination-previous-and-next-steps-from-the-page-it-shows-not-from-one-past-the-end
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: Pagination previous and next > steps from the page it shows, not from one past the end
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: src/components/__tests__/pagination.test.tsx
+        symbol: Pagination previous and next > steps from the page it shows, not from one past the end
+  metadata:
+    created_at: 2026-12-22T02:14:36.946Z
+    updated_at: 2026-12-22T02:14:36.946Z
+    version: 1
+testing.testcasesketch.pagination-previous-and-next-walks-the-whole-list-under-an-owner-and-both-ends-read-as-disabled:
+  id: bde09254-015c-4c84-bae0-d386467b6d5f
+  path: testing.testcasesketch.pagination-previous-and-next-walks-the-whole-list-under-an-owner-and-both-ends-read-as-disabled
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: Pagination previous and next > walks the whole list under an owner, and both ends read as disabled
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: src/components/__tests__/pagination.test.tsx
+        symbol: Pagination previous and next > walks the whole list under an owner, and both ends read as disabled
+  metadata:
+    created_at: 2026-12-22T02:14:36.946Z
+    updated_at: 2026-12-22T02:14:36.946Z
+    version: 1
+testing.testcasesketch.pagination-screen-reader-behaviour-has-no-first-or-last-button:
+  id: aea01894-8a70-47dc-9d8f-07e7616e55c0
+  path: testing.testcasesketch.pagination-screen-reader-behaviour-has-no-first-or-last-button
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: Pagination screen reader behaviour > has no first or last button
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: src/components/__tests__/pagination.test.tsx
+        symbol: Pagination screen reader behaviour > has no first or last button
+  metadata:
+    created_at: 2026-12-22T02:14:36.946Z
+    updated_at: 2026-12-22T02:14:36.946Z
+    version: 1
+testing.testcasesketch.pagination-screen-reader-behaviour-is-a-nav-labelled-pagination:
+  id: 932a7ffa-88f2-490f-9137-17d37dece865
+  path: testing.testcasesketch.pagination-screen-reader-behaviour-is-a-nav-labelled-pagination
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: Pagination screen reader behaviour > is a nav labelled "Pagination"
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: src/components/__tests__/pagination.test.tsx
+        symbol: Pagination screen reader behaviour > is a nav labelled "Pagination"
+  metadata:
+    created_at: 2026-12-22T02:14:36.946Z
+    updated_at: 2026-12-22T02:14:36.946Z
+    version: 1
+testing.testcasesketch.pagination-screen-reader-behaviour-keeps-the-same-live-region-element-as-the-page-changes-so-the-b8d10a0a:
+  id: 519864ef-14f4-4155-b956-60b3cac22870
+  path: testing.testcasesketch.pagination-screen-reader-behaviour-keeps-the-same-live-region-element-as-the-page-changes-so-the-b8d10a0a
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: Pagination screen reader behaviour > keeps the same live region element as the page changes, so the change is announced
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: src/components/__tests__/pagination.test.tsx
+        symbol: Pagination screen reader behaviour > keeps the same live region element as the page changes, so the change is announced
+  metadata:
+    created_at: 2026-12-22T02:14:36.946Z
+    updated_at: 2026-12-22T02:14:36.946Z
+    version: 1
+testing.testcasesketch.pagination-screen-reader-behaviour-names-the-buttons-previous-page-and-next-page-and-hides-their-c5f03ca3:
+  id: 6c4d9a35-c86e-4d0d-8dd3-55f797c5eb44
+  path: testing.testcasesketch.pagination-screen-reader-behaviour-names-the-buttons-previous-page-and-next-page-and-hides-their-c5f03ca3
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: Pagination screen reader behaviour > names the buttons "Previous page" and "Next page" and hides their icons
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: src/components/__tests__/pagination.test.tsx
+        symbol: Pagination screen reader behaviour > names the buttons "Previous page" and "Next page" and hides their icons
+  metadata:
+    created_at: 2026-12-22T02:14:36.946Z
+    updated_at: 2026-12-22T02:14:36.946Z
+    version: 1
+testing.testcasesketch.pagination-screen-reader-behaviour-puts-the-range-and-only-the-range-in-a-polite-live-region-that-e42bdff4:
+  id: 0818d6f8-9414-4ebb-9b16-f154336cb0e1
+  path: testing.testcasesketch.pagination-screen-reader-behaviour-puts-the-range-and-only-the-range-in-a-polite-live-region-that-e42bdff4
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: Pagination screen reader behaviour > puts the range, and only the range, in a polite live region that is read whole
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: src/components/__tests__/pagination.test.tsx
+        symbol: Pagination screen reader behaviour > puts the range, and only the range, in a polite live region that is read whole
+  metadata:
+    created_at: 2026-12-22T02:14:36.946Z
+    updated_at: 2026-12-22T02:14:36.946Z
+    version: 1
+testing.testcasesketch.pagination-screen-reader-behaviour-takes-another-name-when-a-page-holds-more-than-one-pager:
+  id: 80f17e6c-6469-4704-946c-cdfd9f08f8da
+  path: testing.testcasesketch.pagination-screen-reader-behaviour-takes-another-name-when-a-page-holds-more-than-one-pager
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: Pagination screen reader behaviour > takes another name when a page holds more than one pager
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: src/components/__tests__/pagination.test.tsx
+        symbol: Pagination screen reader behaviour > takes another name when a page holds more than one pager
+  metadata:
+    created_at: 2026-12-22T02:14:36.946Z
+    updated_at: 2026-12-22T02:14:36.946Z
+    version: 1
+testing.testcasesketch.pagination-size-picker-does-not-call-on-page-change-itself-the-owner-decides-where-the-page-goes:
+  id: 6397d38c-2045-4aed-ba73-d98bda3cfc05
+  path: testing.testcasesketch.pagination-size-picker-does-not-call-on-page-change-itself-the-owner-decides-where-the-page-goes
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: "Pagination size picker > does not call onPageChange itself: the owner decides where the page goes"
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: src/components/__tests__/pagination.test.tsx
+        symbol: "Pagination size picker > does not call onPageChange itself: the owner decides where the page goes"
+  metadata:
+    created_at: 2026-12-22T02:14:36.946Z
+    updated_at: 2026-12-22T02:14:36.946Z
+    version: 1
+testing.testcasesketch.pagination-size-picker-offers-the-current-size-even-when-it-is-not-listed:
+  id: 1d78382d-3179-4045-9004-e642a7ca2fc3
+  path: testing.testcasesketch.pagination-size-picker-offers-the-current-size-even-when-it-is-not-listed
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: Pagination size picker > offers the current size even when it is not listed
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: src/components/__tests__/pagination.test.tsx
+        symbol: Pagination size picker > offers the current size even when it is not listed
+  metadata:
+    created_at: 2026-12-22T02:14:36.946Z
+    updated_at: 2026-12-22T02:14:36.946Z
+    version: 1
+testing.testcasesketch.pagination-size-picker-opens-from-the-keyboard-and-calls-on-page-size-change-with-the-size-as-a-9b1a04e3:
+  id: afcc21e4-0329-402d-8d07-2f42fed8a3ec
+  path: testing.testcasesketch.pagination-size-picker-opens-from-the-keyboard-and-calls-on-page-size-change-with-the-size-as-a-9b1a04e3
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: Pagination size picker > opens from the keyboard and calls onPageSizeChange with the size as a number
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: src/components/__tests__/pagination.test.tsx
+        symbol: Pagination size picker > opens from the keyboard and calls onPageSizeChange with the size as a number
+  metadata:
+    created_at: 2026-12-22T02:14:36.946Z
+    updated_at: 2026-12-22T02:14:36.946Z
+    version: 1
+testing.testcasesketch.pagination-size-picker-renders-a-select-whose-name-is-rows:
+  id: 178a04f0-68a2-4d5e-8bea-725eba54cb3a
+  path: testing.testcasesketch.pagination-size-picker-renders-a-select-whose-name-is-rows
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: Pagination size picker > renders a Select whose name is "Rows"
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: src/components/__tests__/pagination.test.tsx
+        symbol: Pagination size picker > renders a Select whose name is "Rows"
+  metadata:
+    created_at: 2026-12-22T02:14:36.946Z
+    updated_at: 2026-12-22T02:14:36.946Z
+    version: 1
+testing.testcasesketch.pagination-size-picker-shows-no-picker-with-page-sizes-alone-or-on-page-size-change-alone:
+  id: d77331f9-bb76-48e3-b203-eca23561867e
+  path: testing.testcasesketch.pagination-size-picker-shows-no-picker-with-page-sizes-alone-or-on-page-size-change-alone
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: Pagination size picker > shows no picker with pageSizes alone or onPageSizeChange alone
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: src/components/__tests__/pagination.test.tsx
+        symbol: Pagination size picker > shows no picker with pageSizes alone or onPageSizeChange alone
+  metadata:
+    created_at: 2026-12-22T02:14:36.946Z
+    updated_at: 2026-12-22T02:14:36.946Z
+    version: 1
+testing.testcasesketch.pagination-size-picker-shows-the-current-size-and-offers-the-sizes-ascending:
+  id: eec88860-ec95-4b73-b7e3-4b24ed575128
+  path: testing.testcasesketch.pagination-size-picker-shows-the-current-size-and-offers-the-sizes-ascending
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: Pagination size picker > shows the current size and offers the sizes, ascending
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: src/components/__tests__/pagination.test.tsx
+        symbol: Pagination size picker > shows the current size and offers the sizes, ascending
+  metadata:
+    created_at: 2026-12-22T02:14:36.946Z
+    updated_at: 2026-12-22T02:14:36.946Z
+    version: 1
+testing.testcasesketch.pagination-size-picker-works-under-an-owner-a-new-size-starts-again-at-page-1-and-changes-the-range-ed5c309c:
+  id: ca4dc0b0-3052-4764-aa76-a018b8ce6fdf
+  path: testing.testcasesketch.pagination-size-picker-works-under-an-owner-a-new-size-starts-again-at-page-1-and-changes-the-range-ed5c309c
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: "Pagination size picker > works under an owner: a new size starts again at page 1 and changes the range and the page count"
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: src/components/__tests__/pagination.test.tsx
+        symbol: "Pagination size picker > works under an owner: a new size starts again at page 1 and changes the range and the page count"
+  metadata:
+    created_at: 2026-12-22T02:14:36.946Z
+    updated_at: 2026-12-22T02:14:36.946Z
+    version: 1
+testing.testcasesketch.pagination-snapshots-section-matches-the-snapshot-in-both-canvases:
+  id: 9fdcbeae-0f3b-4e0e-92d3-925ee0485751
+  path: testing.testcasesketch.pagination-snapshots-section-matches-the-snapshot-in-both-canvases
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: Pagination > snapshots > ${section} matches the snapshot in both canvases
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: tests/pagination.spec.ts
+        symbol: Pagination > snapshots > ${section} matches the snapshot in both canvases
+  metadata:
+    created_at: 2026-12-22T02:14:36.947Z
+    updated_at: 2026-12-22T02:14:36.947Z
+    version: 1
+testing.testcasesketch.pagination-under-a-table-draws-no-bar-when-the-pager-renders-nothing:
+  id: d4a9dcc0-7520-4772-b16a-696a443a0f33
+  path: testing.testcasesketch.pagination-under-a-table-draws-no-bar-when-the-pager-renders-nothing
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: Pagination > under a Table > draws no bar when the pager renders nothing
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: tests/pagination.spec.ts
+        symbol: Pagination > under a Table > draws no bar when the pager renders nothing
+  metadata:
+    created_at: 2026-12-22T02:14:36.947Z
+    updated_at: 2026-12-22T02:14:36.947Z
+    version: 1
+testing.testcasesketch.pagination-under-a-table-is-a-nav-labelled-pagination-in-a-tfoot-row-that-spans-the-table:
+  id: 7078a2c9-cb63-406f-b781-ef4dc429de0e
+  path: testing.testcasesketch.pagination-under-a-table-is-a-nav-labelled-pagination-in-a-tfoot-row-that-spans-the-table
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: Pagination > under a Table > is a nav labelled "Pagination" in a tfoot row that spans the table
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: tests/pagination.spec.ts
+        symbol: Pagination > under a Table > is a nav labelled "Pagination" in a tfoot row that spans the table
+  metadata:
+    created_at: 2026-12-22T02:14:36.947Z
+    updated_at: 2026-12-22T02:14:36.947Z
+    version: 1
+testing.testcasesketch.pagination-under-a-table-the-table-draws-the-border-between-the-rows-and-the-footer-the-pager-draws-944d8d66:
+  id: d4513e57-d1a0-4eaf-ab9b-a7204e3ec6ef
+  path: testing.testcasesketch.pagination-under-a-table-the-table-draws-the-border-between-the-rows-and-the-footer-the-pager-draws-944d8d66
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: Pagination > under a Table > the table draws the border between the rows and the footer, the pager draws none
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: tests/pagination.spec.ts
+        symbol: Pagination > under a Table > the table draws the border between the rows and the footer, the pager draws none
+  metadata:
+    created_at: 2026-12-22T02:14:36.947Z
+    updated_at: 2026-12-22T02:14:36.947Z
+    version: 1
+testing.testcasesketch.pagination-with-no-rows-renders-again-once-rows-arrive:
+  id: 68c16b7c-63b4-4fb8-9718-a3bf09f69caa
+  path: testing.testcasesketch.pagination-with-no-rows-renders-again-once-rows-arrive
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: Pagination with no rows > renders again once rows arrive
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: src/components/__tests__/pagination.test.tsx
+        symbol: Pagination with no rows > renders again once rows arrive
+  metadata:
+    created_at: 2026-12-22T02:14:36.946Z
+    updated_at: 2026-12-22T02:14:36.946Z
+    version: 1
+testing.testcasesketch.pagination-with-no-rows-renders-nothing-for-a-negative-total-and-shows-a-zero-page-size-as-one-row-28b34fd2:
+  id: 3acf00b1-8b8b-4bf1-93ea-962776a52fc8
+  path: testing.testcasesketch.pagination-with-no-rows-renders-nothing-for-a-negative-total-and-shows-a-zero-page-size-as-one-row-28b34fd2
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: Pagination with no rows > renders nothing for a negative total, and shows a zero page size as one row per page
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: src/components/__tests__/pagination.test.tsx
+        symbol: Pagination with no rows > renders nothing for a negative total, and shows a zero page size as one row per page
+  metadata:
+    created_at: 2026-12-22T02:14:36.946Z
+    updated_at: 2026-12-22T02:14:36.946Z
+    version: 1
+testing.testcasesketch.pagination-with-no-rows-renders-nothing-when-total-is-0-whatever-else-it-is-given:
+  id: 62500295-f272-43ce-ac8c-50ed55080353
+  path: testing.testcasesketch.pagination-with-no-rows-renders-nothing-when-total-is-0-whatever-else-it-is-given
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: Pagination with no rows > renders nothing when total is 0, whatever else it is given
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: src/components/__tests__/pagination.test.tsx
+        symbol: Pagination with no rows > renders nothing when total is 0, whatever else it is given
+  metadata:
+    created_at: 2026-12-22T02:14:36.946Z
+    updated_at: 2026-12-22T02:14:36.946Z
     version: 1
 testing.testcasesketch.pane-rail-mark-keys-gives-duplicate-ids-distinct-keys-in-position-order:
   id: 331f28a6-4c30-4dfd-90c5-77cd603d8bbb
@@ -42380,6 +44558,42 @@ testing.testcasesketch.static-sites-server-render-hydration-mobile-hydrates-with
     created_at: 2026-11-24T19:01:20.584Z
     updated_at: 2026-11-24T19:01:20.584Z
     version: 1
+testing.testcasesketch.swipe-step-is-0-when-the-move-is-as-vertical-as-it-is-horizontal:
+  id: de3b84c3-d269-4182-ab21-f34e096b79bf
+  path: testing.testcasesketch.swipe-step-is-0-when-the-move-is-as-vertical-as-it-is-horizontal
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: swipeStep > is 0 when the move is as vertical as it is horizontal
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: src/components/__tests__/Lightbox.test.tsx
+        symbol: swipeStep > is 0 when the move is as vertical as it is horizontal
+  metadata:
+    created_at: 2026-12-22T02:11:08.436Z
+    updated_at: 2026-12-22T02:11:08.436Z
+    version: 1
+testing.testcasesketch.swipe-step-is-1-for-a-swipe-left-and-1-for-a-swipe-right-of-at-least-48px:
+  id: 1af0d3d2-b1fc-4ba4-bc6d-1c10e04b211b
+  path: testing.testcasesketch.swipe-step-is-1-for-a-swipe-left-and-1-for-a-swipe-right-of-at-least-48px
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: swipeStep > is 1 for a swipe left and -1 for a swipe right of at least 48px
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: src/components/__tests__/Lightbox.test.tsx
+        symbol: swipeStep > is 1 for a swipe left and -1 for a swipe right of at least 48px
+  metadata:
+    created_at: 2026-12-22T02:11:08.437Z
+    updated_at: 2026-12-22T02:11:08.437Z
+    version: 1
 testing.testcasesketch.tab-bar-links-656-calls-on-select-tab-with-the-event-for-a-plain-click-and-not-for-a-modifier-click:
   id: 97c502ec-4a54-4bb9-b792-3fe4c8642194
   path: testing.testcasesketch.tab-bar-links-656-calls-on-select-tab-with-the-event-for-a-plain-click-and-not-for-a-modifier-click
@@ -42559,6 +44773,114 @@ testing.testcasesketch.table-attributes-and-row-props-takes-no-row-props-as-befo
   metadata:
     created_at: 2026-12-22T01:09:57.505Z
     updated_at: 2026-12-22T01:09:57.505Z
+    version: 1
+testing.testcasesketch.table-footer-draws-no-footer-without-one:
+  id: 2a015200-799b-410a-81db-be74c0b92322
+  path: testing.testcasesketch.table-footer-draws-no-footer-without-one
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: Table footer > draws no footer without one
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: src/components/__tests__/pagination.test.tsx
+        symbol: Table footer > draws no footer without one
+  metadata:
+    created_at: 2026-12-22T02:14:36.946Z
+    updated_at: 2026-12-22T02:14:36.946Z
+    version: 1
+testing.testcasesketch.table-footer-draws-nothing-for-a-null-or-false-footer:
+  id: 6b6d3987-b899-44ce-a181-6939002b4b44
+  path: testing.testcasesketch.table-footer-draws-nothing-for-a-null-or-false-footer
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: Table footer > draws nothing for a null or false footer
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: src/components/__tests__/pagination.test.tsx
+        symbol: Table footer > draws nothing for a null or false footer
+  metadata:
+    created_at: 2026-12-22T02:14:36.946Z
+    updated_at: 2026-12-22T02:14:36.946Z
+    version: 1
+testing.testcasesketch.table-footer-draws-the-footer-in-a-tfoot-row-after-the-body-spanning-every-column:
+  id: 0bfaa100-ffa4-4a24-988e-2ce8f97567df
+  path: testing.testcasesketch.table-footer-draws-the-footer-in-a-tfoot-row-after-the-body-spanning-every-column
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: Table footer > draws the footer in a <tfoot> row after the body, spanning every column
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: src/components/__tests__/pagination.test.tsx
+        symbol: Table footer > draws the footer in a <tfoot> row after the body, spanning every column
+  metadata:
+    created_at: 2026-12-22T02:14:36.946Z
+    updated_at: 2026-12-22T02:14:36.946Z
+    version: 1
+testing.testcasesketch.table-footer-keeps-the-footer-row-out-of-the-data-rows:
+  id: 54e755f6-a019-4662-85eb-a0b0f5e02c89
+  path: testing.testcasesketch.table-footer-keeps-the-footer-row-out-of-the-data-rows
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: Table footer > keeps the footer row out of the data rows
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: src/components/__tests__/pagination.test.tsx
+        symbol: Table footer > keeps the footer row out of the data rows
+  metadata:
+    created_at: 2026-12-22T02:14:36.946Z
+    updated_at: 2026-12-22T02:14:36.946Z
+    version: 1
+testing.testcasesketch.table-footer-shows-a-pagination-in-the-footer-under-loading-and-under-the-empty-state:
+  id: 5d057450-b21d-4f11-9369-873cd68cedc2
+  path: testing.testcasesketch.table-footer-shows-a-pagination-in-the-footer-under-loading-and-under-the-empty-state
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: Table footer > shows a Pagination in the footer, under loading and under the empty state
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: src/components/__tests__/pagination.test.tsx
+        symbol: Table footer > shows a Pagination in the footer, under loading and under the empty state
+  metadata:
+    created_at: 2026-12-22T02:14:36.946Z
+    updated_at: 2026-12-22T02:14:36.946Z
+    version: 1
+testing.testcasesketch.table-footer-spans-the-select-column-too:
+  id: 1a81181a-a7dd-4431-bf62-bd739f6ef1ca
+  path: testing.testcasesketch.table-footer-spans-the-select-column-too
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: Table footer > spans the select column too
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: src/components/__tests__/pagination.test.tsx
+        symbol: Table footer > spans the select column too
+  metadata:
+    created_at: 2026-12-22T02:14:36.946Z
+    updated_at: 2026-12-22T02:14:36.946Z
     version: 1
 testing.testcasesketch.table-loading-disables-select-all-while-loading-there-is-nothing-on-screen-to-select:
   id: cf762cc9-29bd-4f68-a206-1dede3b0e7c7

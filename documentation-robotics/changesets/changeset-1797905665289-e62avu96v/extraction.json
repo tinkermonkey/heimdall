@@ -1,0 +1,567 @@
+{
+  "version": 1,
+  "changesetId": "changeset-1797905665289-e62avu96v",
+  "changesetName": "pagination-model-gaps-664-as-built",
+  "gitHead": "237b898b43aa30245fd70760bc981c79eb5ea302",
+  "since": "origin/main",
+  "base": "0c5a5dc28e10ad9b70460106c593940ff1e9d94d",
+  "layers": [
+    "testing"
+  ],
+  "writtenAt": "2026-12-22T02:14:25.981Z",
+  "staged": [
+    {
+      "id": "testing.testcasesketch.pagination-attributes-adds-a-class-name-and-other-attributes-to-the-nav-and-forwards-the-ref",
+      "file": "src/components/__tests__/pagination.test.tsx",
+      "symbol": "Pagination attributes > adds a class name and other attributes to the nav and forwards the ref",
+      "name": "Pagination attributes > adds a class name and other attributes to the nav and forwards the ref",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.pagination-compact-drops-page-x-of-y-and-the-picker-and-keeps-the-range-and-the-buttons",
+      "file": "src/components/__tests__/pagination.test.tsx",
+      "symbol": "Pagination compact > drops \"Page X of Y\" and the picker, and keeps the range and the buttons",
+      "name": "Pagination compact > drops \"Page X of Y\" and the picker, and keeps the range and the buttons",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.pagination-compact-keeps-the-live-region-the-end-states-and-the-nav-name",
+      "file": "src/components/__tests__/pagination.test.tsx",
+      "symbol": "Pagination compact > keeps the live region, the end states and the nav name",
+      "name": "Pagination compact > keeps the live region, the end states and the nav name",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.pagination-compact-marks-the-nav-for-its-own-styling",
+      "file": "src/components/__tests__/pagination.test.tsx",
+      "symbol": "Pagination compact > marks the nav for its own styling",
+      "name": "Pagination compact > marks the nav for its own styling",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.pagination-compact-pages-under-an-owner",
+      "file": "src/components/__tests__/pagination.test.tsx",
+      "symbol": "Pagination compact > pages under an owner",
+      "name": "Pagination compact > pages under an owner",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.pagination-focus-at-the-ends-does-not-take-focus-from-somewhere-else-when-the-owner-moves-the-page",
+      "file": "src/components/__tests__/pagination.test.tsx",
+      "symbol": "Pagination focus at the ends > does not take focus from somewhere else when the owner moves the page",
+      "name": "Pagination focus at the ends > does not take focus from somewhere else when the owner moves the page",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.pagination-focus-at-the-ends-leaves-focus-alone-when-the-button-is-still-enabled",
+      "file": "src/components/__tests__/pagination.test.tsx",
+      "symbol": "Pagination focus at the ends > leaves focus alone when the button is still enabled",
+      "name": "Pagination focus at the ends > leaves focus alone when the button is still enabled",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.pagination-focus-at-the-ends-moves-focus-to-next-when-previous-is-used-and-becomes-disabled",
+      "file": "src/components/__tests__/pagination.test.tsx",
+      "symbol": "Pagination focus at the ends > moves focus to next when previous is used and becomes disabled",
+      "name": "Pagination focus at the ends > moves focus to next when previous is used and becomes disabled",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.pagination-focus-at-the-ends-moves-focus-to-the-other-button-when-next-is-used-and-becomes-disabled",
+      "file": "src/components/__tests__/pagination.test.tsx",
+      "symbol": "Pagination focus at the ends > moves focus to the other button when next is used and becomes disabled",
+      "name": "Pagination focus at the ends > moves focus to the other button when next is used and becomes disabled",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.pagination-focus-when-the-owner-is-slow-to-move-the-page-does-not-take-focus-from-the-body-when-an-3cd50d54",
+      "file": "src/components/__tests__/pagination.test.tsx",
+      "symbol": "Pagination focus when the owner is slow to move the page > does not take focus from the body when an ignored click is followed by the last page for another reason",
+      "name": "Pagination focus when the owner is slow to move the page > does not take focus from the body when an ignored click is followed by the last page for another reason",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.pagination-focus-when-the-owner-is-slow-to-move-the-page-drops-the-request-when-the-page-goes-ed22ee9a",
+      "file": "src/components/__tests__/pagination.test.tsx",
+      "symbol": "Pagination focus when the owner is slow to move the page > drops the request when the page goes somewhere other than the one asked for",
+      "name": "Pagination focus when the owner is slow to move the page > drops the request when the page goes somewhere other than the one asked for",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.pagination-focus-when-the-owner-is-slow-to-move-the-page-still-hands-focus-over-when-the-owner-b3e5e6e0",
+      "file": "src/components/__tests__/pagination.test.tsx",
+      "symbol": "Pagination focus when the owner is slow to move the page > still hands focus over when the owner renders something before it sets the page",
+      "name": "Pagination focus when the owner is slow to move the page > still hands focus over when the owner renders something before it sets the page",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.pagination-labels-ends-the-range-at-the-total-on-the-last-page",
+      "file": "src/components/__tests__/pagination.test.tsx",
+      "symbol": "Pagination labels > ends the range at the total on the last page",
+      "name": "Pagination labels > ends the range at the total on the last page",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.pagination-labels-is-one-page-when-the-total-fits-in-a-page",
+      "file": "src/components/__tests__/pagination.test.tsx",
+      "symbol": "Pagination labels > is one page when the total fits in a page",
+      "name": "Pagination labels > is one page when the total fits in a page",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.pagination-labels-reads-51100-of-208-then-page-2-of-5",
+      "file": "src/components/__tests__/pagination.test.tsx",
+      "symbol": "Pagination labels > reads \"51–100 of 208\", then \"Page 2 of 5\"",
+      "name": "Pagination labels > reads \"51–100 of 208\", then \"Page 2 of 5\"",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.pagination-labels-shows-a-page-past-the-last-as-the-last-and-a-page-below-1-as-the-first",
+      "file": "src/components/__tests__/pagination.test.tsx",
+      "symbol": "Pagination labels > shows a page past the last as the last, and a page below 1 as the first",
+      "name": "Pagination labels > shows a page past the last as the last, and a page below 1 as the first",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.pagination-labels-starts-at-1-on-the-first-page-and-reads-11-of-1-for-a-single-row",
+      "file": "src/components/__tests__/pagination.test.tsx",
+      "symbol": "Pagination labels > starts at 1 on the first page and reads \"1–1 of 1\" for a single row",
+      "name": "Pagination labels > starts at 1 on the first page and reads \"1–1 of 1\" for a single row",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.pagination-previous-and-next-asks-for-the-page-before-and-the-page-after",
+      "file": "src/components/__tests__/pagination.test.tsx",
+      "symbol": "Pagination previous and next > asks for the page before and the page after",
+      "name": "Pagination previous and next > asks for the page before and the page after",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.pagination-previous-and-next-disables-both-with-one-page",
+      "file": "src/components/__tests__/pagination.test.tsx",
+      "symbol": "Pagination previous and next > disables both with one page",
+      "name": "Pagination previous and next > disables both with one page",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.pagination-previous-and-next-disables-next-on-the-last-page-and-leaves-previous-enabled",
+      "file": "src/components/__tests__/pagination.test.tsx",
+      "symbol": "Pagination previous and next > disables next on the last page and leaves previous enabled",
+      "name": "Pagination previous and next > disables next on the last page and leaves previous enabled",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.pagination-previous-and-next-disables-previous-on-the-first-page-and-leaves-next-enabled",
+      "file": "src/components/__tests__/pagination.test.tsx",
+      "symbol": "Pagination previous and next > disables previous on the first page and leaves next enabled",
+      "name": "Pagination previous and next > disables previous on the first page and leaves next enabled",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.pagination-previous-and-next-does-nothing-when-a-disabled-end-is-clicked",
+      "file": "src/components/__tests__/pagination.test.tsx",
+      "symbol": "Pagination previous and next > does nothing when a disabled end is clicked",
+      "name": "Pagination previous and next > does nothing when a disabled end is clicked",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.pagination-previous-and-next-is-controlled-it-shows-the-page-it-is-given-until-the-owner-changes-it",
+      "file": "src/components/__tests__/pagination.test.tsx",
+      "symbol": "Pagination previous and next > is controlled: it shows the page it is given until the owner changes it",
+      "name": "Pagination previous and next > is controlled: it shows the page it is given until the owner changes it",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.pagination-previous-and-next-leaves-both-enabled-in-the-middle",
+      "file": "src/components/__tests__/pagination.test.tsx",
+      "symbol": "Pagination previous and next > leaves both enabled in the middle",
+      "name": "Pagination previous and next > leaves both enabled in the middle",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.pagination-previous-and-next-steps-from-the-page-it-shows-not-from-one-past-the-end",
+      "file": "src/components/__tests__/pagination.test.tsx",
+      "symbol": "Pagination previous and next > steps from the page it shows, not from one past the end",
+      "name": "Pagination previous and next > steps from the page it shows, not from one past the end",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.pagination-previous-and-next-walks-the-whole-list-under-an-owner-and-both-ends-read-as-disabled",
+      "file": "src/components/__tests__/pagination.test.tsx",
+      "symbol": "Pagination previous and next > walks the whole list under an owner, and both ends read as disabled",
+      "name": "Pagination previous and next > walks the whole list under an owner, and both ends read as disabled",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.pagination-screen-reader-behaviour-has-no-first-or-last-button",
+      "file": "src/components/__tests__/pagination.test.tsx",
+      "symbol": "Pagination screen reader behaviour > has no first or last button",
+      "name": "Pagination screen reader behaviour > has no first or last button",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.pagination-screen-reader-behaviour-is-a-nav-labelled-pagination",
+      "file": "src/components/__tests__/pagination.test.tsx",
+      "symbol": "Pagination screen reader behaviour > is a nav labelled \"Pagination\"",
+      "name": "Pagination screen reader behaviour > is a nav labelled \"Pagination\"",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.pagination-screen-reader-behaviour-keeps-the-same-live-region-element-as-the-page-changes-so-the-b8d10a0a",
+      "file": "src/components/__tests__/pagination.test.tsx",
+      "symbol": "Pagination screen reader behaviour > keeps the same live region element as the page changes, so the change is announced",
+      "name": "Pagination screen reader behaviour > keeps the same live region element as the page changes, so the change is announced",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.pagination-screen-reader-behaviour-names-the-buttons-previous-page-and-next-page-and-hides-their-c5f03ca3",
+      "file": "src/components/__tests__/pagination.test.tsx",
+      "symbol": "Pagination screen reader behaviour > names the buttons \"Previous page\" and \"Next page\" and hides their icons",
+      "name": "Pagination screen reader behaviour > names the buttons \"Previous page\" and \"Next page\" and hides their icons",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.pagination-screen-reader-behaviour-puts-the-range-and-only-the-range-in-a-polite-live-region-that-e42bdff4",
+      "file": "src/components/__tests__/pagination.test.tsx",
+      "symbol": "Pagination screen reader behaviour > puts the range, and only the range, in a polite live region that is read whole",
+      "name": "Pagination screen reader behaviour > puts the range, and only the range, in a polite live region that is read whole",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.pagination-screen-reader-behaviour-takes-another-name-when-a-page-holds-more-than-one-pager",
+      "file": "src/components/__tests__/pagination.test.tsx",
+      "symbol": "Pagination screen reader behaviour > takes another name when a page holds more than one pager",
+      "name": "Pagination screen reader behaviour > takes another name when a page holds more than one pager",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.pagination-size-picker-does-not-call-on-page-change-itself-the-owner-decides-where-the-page-goes",
+      "file": "src/components/__tests__/pagination.test.tsx",
+      "symbol": "Pagination size picker > does not call onPageChange itself: the owner decides where the page goes",
+      "name": "Pagination size picker > does not call onPageChange itself: the owner decides where the page goes",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.pagination-size-picker-offers-the-current-size-even-when-it-is-not-listed",
+      "file": "src/components/__tests__/pagination.test.tsx",
+      "symbol": "Pagination size picker > offers the current size even when it is not listed",
+      "name": "Pagination size picker > offers the current size even when it is not listed",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.pagination-size-picker-opens-from-the-keyboard-and-calls-on-page-size-change-with-the-size-as-a-9b1a04e3",
+      "file": "src/components/__tests__/pagination.test.tsx",
+      "symbol": "Pagination size picker > opens from the keyboard and calls onPageSizeChange with the size as a number",
+      "name": "Pagination size picker > opens from the keyboard and calls onPageSizeChange with the size as a number",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.pagination-size-picker-renders-a-select-whose-name-is-rows",
+      "file": "src/components/__tests__/pagination.test.tsx",
+      "symbol": "Pagination size picker > renders a Select whose name is \"Rows\"",
+      "name": "Pagination size picker > renders a Select whose name is \"Rows\"",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.pagination-size-picker-shows-no-picker-with-page-sizes-alone-or-on-page-size-change-alone",
+      "file": "src/components/__tests__/pagination.test.tsx",
+      "symbol": "Pagination size picker > shows no picker with pageSizes alone or onPageSizeChange alone",
+      "name": "Pagination size picker > shows no picker with pageSizes alone or onPageSizeChange alone",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.pagination-size-picker-shows-the-current-size-and-offers-the-sizes-ascending",
+      "file": "src/components/__tests__/pagination.test.tsx",
+      "symbol": "Pagination size picker > shows the current size and offers the sizes, ascending",
+      "name": "Pagination size picker > shows the current size and offers the sizes, ascending",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.pagination-size-picker-works-under-an-owner-a-new-size-starts-again-at-page-1-and-changes-the-range-ed5c309c",
+      "file": "src/components/__tests__/pagination.test.tsx",
+      "symbol": "Pagination size picker > works under an owner: a new size starts again at page 1 and changes the range and the page count",
+      "name": "Pagination size picker > works under an owner: a new size starts again at page 1 and changes the range and the page count",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.pagination-with-no-rows-renders-again-once-rows-arrive",
+      "file": "src/components/__tests__/pagination.test.tsx",
+      "symbol": "Pagination with no rows > renders again once rows arrive",
+      "name": "Pagination with no rows > renders again once rows arrive",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.pagination-with-no-rows-renders-nothing-for-a-negative-total-and-shows-a-zero-page-size-as-one-row-28b34fd2",
+      "file": "src/components/__tests__/pagination.test.tsx",
+      "symbol": "Pagination with no rows > renders nothing for a negative total, and shows a zero page size as one row per page",
+      "name": "Pagination with no rows > renders nothing for a negative total, and shows a zero page size as one row per page",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.pagination-with-no-rows-renders-nothing-when-total-is-0-whatever-else-it-is-given",
+      "file": "src/components/__tests__/pagination.test.tsx",
+      "symbol": "Pagination with no rows > renders nothing when total is 0, whatever else it is given",
+      "name": "Pagination with no rows > renders nothing when total is 0, whatever else it is given",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.table-footer-draws-no-footer-without-one",
+      "file": "src/components/__tests__/pagination.test.tsx",
+      "symbol": "Table footer > draws no footer without one",
+      "name": "Table footer > draws no footer without one",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.table-footer-draws-nothing-for-a-null-or-false-footer",
+      "file": "src/components/__tests__/pagination.test.tsx",
+      "symbol": "Table footer > draws nothing for a null or false footer",
+      "name": "Table footer > draws nothing for a null or false footer",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.table-footer-draws-the-footer-in-a-tfoot-row-after-the-body-spanning-every-column",
+      "file": "src/components/__tests__/pagination.test.tsx",
+      "symbol": "Table footer > draws the footer in a <tfoot> row after the body, spanning every column",
+      "name": "Table footer > draws the footer in a <tfoot> row after the body, spanning every column",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.table-footer-keeps-the-footer-row-out-of-the-data-rows",
+      "file": "src/components/__tests__/pagination.test.tsx",
+      "symbol": "Table footer > keeps the footer row out of the data rows",
+      "name": "Table footer > keeps the footer row out of the data rows",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.table-footer-shows-a-pagination-in-the-footer-under-loading-and-under-the-empty-state",
+      "file": "src/components/__tests__/pagination.test.tsx",
+      "symbol": "Table footer > shows a Pagination in the footer, under loading and under the empty state",
+      "name": "Table footer > shows a Pagination in the footer, under loading and under the empty state",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.table-footer-spans-the-select-column-too",
+      "file": "src/components/__tests__/pagination.test.tsx",
+      "symbol": "Table footer > spans the select column too",
+      "name": "Table footer > spans the select column too",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.pagination-keyboard-and-screen-reader-compact-has-no-page-label-and-no-picker-but-keeps-the-range-ed864186",
+      "file": "tests/pagination.spec.ts",
+      "symbol": "Pagination > keyboard and screen reader > compact has no Page label and no picker, but keeps the range and the buttons",
+      "name": "Pagination > keyboard and screen reader > compact has no Page label and no picker, but keeps the range and the buttons",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.pagination-keyboard-and-screen-reader-disabled-previous-is-skipped-by-tab",
+      "file": "tests/pagination.spec.ts",
+      "symbol": "Pagination > keyboard and screen reader > disabled previous is skipped by Tab",
+      "name": "Pagination > keyboard and screen reader > disabled previous is skipped by Tab",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.pagination-keyboard-and-screen-reader-enter-and-space-on-a-focused-button-page-and-shifttab-goes-ec329744",
+      "file": "tests/pagination.spec.ts",
+      "symbol": "Pagination > keyboard and screen reader > Enter and Space on a focused button page, and Shift+Tab goes back to previous",
+      "name": "Pagination > keyboard and screen reader > Enter and Space on a focused button page, and Shift+Tab goes back to previous",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.pagination-keyboard-and-screen-reader-paging-back-to-the-first-page-moves-focus-to-next",
+      "file": "tests/pagination.spec.ts",
+      "symbol": "Pagination > keyboard and screen reader > paging back to the first page moves focus to next",
+      "name": "Pagination > keyboard and screen reader > paging back to the first page moves focus to next",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.pagination-keyboard-and-screen-reader-paging-to-the-last-page-moves-focus-off-the-button-that-just-f7bc4f52",
+      "file": "tests/pagination.spec.ts",
+      "symbol": "Pagination > keyboard and screen reader > paging to the last page moves focus off the button that just went disabled",
+      "name": "Pagination > keyboard and screen reader > paging to the last page moves focus off the button that just went disabled",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.pagination-keyboard-and-screen-reader-tab-order-runs-from-the-rows-picker-to-previous-to-next",
+      "file": "tests/pagination.spec.ts",
+      "symbol": "Pagination > keyboard and screen reader > Tab order runs from the Rows picker to previous to next",
+      "name": "Pagination > keyboard and screen reader > Tab order runs from the Rows picker to previous to next",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.pagination-keyboard-and-screen-reader-the-live-label-and-the-page-label-read-150-of-208-page-1-of-5",
+      "file": "tests/pagination.spec.ts",
+      "symbol": "Pagination > keyboard and screen reader > the live label and the page label read 1–50 of 208, Page 1 of 5",
+      "name": "Pagination > keyboard and screen reader > the live label and the page label read 1–50 of 208, Page 1 of 5",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.pagination-keyboard-and-screen-reader-the-rows-panel-opens-above-the-footer-without-being-clipped-fca8fd0f",
+      "file": "tests/pagination.spec.ts",
+      "symbol": "Pagination > keyboard and screen reader > the Rows panel opens above the footer without being clipped by the table",
+      "name": "Pagination > keyboard and screen reader > the Rows panel opens above the footer without being clipped by the table",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.pagination-keyboard-and-screen-reader-the-rows-picker-opens-from-the-keyboard-picks-a-size-and-0ea8c67b",
+      "file": "tests/pagination.spec.ts",
+      "symbol": "Pagination > keyboard and screen reader > the Rows picker opens from the keyboard, picks a size and starts again at page 1",
+      "name": "Pagination > keyboard and screen reader > the Rows picker opens from the keyboard, picks a size and starts again at page 1",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.pagination-snapshots-section-matches-the-snapshot-in-both-canvases",
+      "file": "tests/pagination.spec.ts",
+      "symbol": "Pagination > snapshots > ${section} matches the snapshot in both canvases",
+      "name": "Pagination > snapshots > ${section} matches the snapshot in both canvases",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.pagination-under-a-table-draws-no-bar-when-the-pager-renders-nothing",
+      "file": "tests/pagination.spec.ts",
+      "symbol": "Pagination > under a Table > draws no bar when the pager renders nothing",
+      "name": "Pagination > under a Table > draws no bar when the pager renders nothing",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.pagination-under-a-table-is-a-nav-labelled-pagination-in-a-tfoot-row-that-spans-the-table",
+      "file": "tests/pagination.spec.ts",
+      "symbol": "Pagination > under a Table > is a nav labelled \"Pagination\" in a tfoot row that spans the table",
+      "name": "Pagination > under a Table > is a nav labelled \"Pagination\" in a tfoot row that spans the table",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.pagination-under-a-table-the-table-draws-the-border-between-the-rows-and-the-footer-the-pager-draws-944d8d66",
+      "file": "tests/pagination.spec.ts",
+      "symbol": "Pagination > under a Table > the table draws the border between the rows and the footer, the pager draws none",
+      "name": "Pagination > under a Table > the table draws the border between the rows and the footer, the pager draws none",
+      "origin": {
+        "by": "agent"
+      }
+    }
+  ],
+  "updated": [],
+  "candidateDeletes": [],
+  "suggestedLinks": [],
+  "suggestedDeletes": []
+}

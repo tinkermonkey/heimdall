@@ -1616,6 +1616,25 @@ testing.testcoveragetarget.layered-snapshot-sanitization:
     created_at: 2026-11-23T16:46:06.887Z
     updated_at: 2026-11-23T16:46:06.887Z
     version: 1
+testing.testcoveragetarget.lightbox:
+  id: dc15af49-7e00-4d10-84d1-515870cdb942
+  path: testing.testcoveragetarget.lightbox
+  spec_node_id: testing.testcoveragetarget
+  type: testcoveragetarget
+  layer_id: testing
+  name: Lightbox
+  description: Vitest src/components/__tests__/Lightbox.test.tsx and Playwright spec tests/lightbox.spec.ts.
+  attributes:
+    targetType: ui-component
+    priority: medium
+  source_reference:
+    provenance: manual
+    locations:
+      - file: src/components/__tests__/Lightbox.test.tsx
+  metadata:
+    created_at: 2026-12-22T02:21:09.826Z
+    updated_at: 2026-12-22T02:21:09.826Z
+    version: 1
 testing.testcoveragetarget.line-chart-data-toggle:
   id: 3a7c609a-57f2-4c09-89b0-f632f6324e7e
   path: testing.testcoveragetarget.line-chart-data-toggle
@@ -1964,6 +1983,44 @@ testing.testcoveragetarget.page-pattern-components:
   metadata:
     created_at: 2026-11-23T16:46:06.885Z
     updated_at: 2026-11-23T16:46:06.885Z
+    version: 1
+testing.testcoveragetarget.pagination-snapshots:
+  id: 489cd834-4592-4047-ae57-0a7996114d4a
+  path: testing.testcoveragetarget.pagination-snapshots
+  spec_node_id: testing.testcoveragetarget
+  type: testcoveragetarget
+  layer_id: testing
+  name: Pagination snapshots
+  description: "Playwright tests/pagination.spec.ts on src/test-pages/PaginationTestPage.tsx (?example=pagination): Pagination under a Table and compact, in both canvases, plus the keyboard and live label in the browser."
+  attributes:
+    targetType: ui-component
+    priority: high
+  source_reference:
+    provenance: manual
+    locations:
+      - file: tests/pagination.spec.ts
+  metadata:
+    created_at: 2026-12-22T01:42:52.965Z
+    updated_at: 2026-12-22T01:42:52.965Z
+    version: 1
+testing.testcoveragetarget.pagination-unit-tests:
+  id: e61c152a-dc31-4bca-92ce-07b93b80398b
+  path: testing.testcoveragetarget.pagination-unit-tests
+  spec_node_id: testing.testcoveragetarget
+  type: testcoveragetarget
+  layer_id: testing
+  name: Pagination unit tests
+  description: "Vitest src/components/__tests__/pagination.test.tsx: the range label and page label, previous and next disabled at the ends, the polite live region, the Rows size picker, compact, nothing rendered for total 0, keyboard operation, and Table's footer slot."
+  attributes:
+    targetType: ui-component
+    priority: high
+  source_reference:
+    provenance: manual
+    locations:
+      - file: src/components/__tests__/pagination.test.tsx
+  metadata:
+    created_at: 2026-12-22T01:42:52.965Z
+    updated_at: 2026-12-22T01:42:52.965Z
     version: 1
 testing.testcoveragetarget.pan-and-zoom:
   id: ae11b810-79ad-4261-9592-167e02e22a62

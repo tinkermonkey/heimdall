@@ -1,0 +1,19 @@
+id: changeset-1797904120513-a9vlau6cx
+name: lightbox-676
+description: |-
+  Lightbox: a full-window image viewer frame that takes slots, generalised from image-board's ui/Lightbox.tsx (#676). The app renders the image.
+
+  **In scope:**
+  - New `ux.librarycomponent.lightbox` in heimdall-overlays: `open`/`onClose`, `label`, `index`/`count`/`onIndexChange`, `stage`, `details`, `counter`, `thumbs`, `pending`, `shortcuts`. Heimdall owns the scrim and surface (stage on canvas-bg-2, 360-380px details column), prev/next that stop at the ends, arrow/Home/End keys ignored inside fields, menus and listboxes, 48px horizontal touch swipe, the filmstrip (roving tab stop, aria-current, scrolled into view), a polite live-region counter, focus trap/return/recovery, and the phone layout. Built on useOverlayPortal, useFocusTrap, useOverlayEscape, useBodyOverflow; not on Modal.
+  - New `application.applicationfunction.lightbox-navigation`: the pure key, swipe and field-guard logic (src/utils/lightboxNavigation.ts).
+  - Update `application.applicationfunction.dropdown-menu-keyboard-navigation` and `overlay-escape-stack`: an open dropdown panel (RowMenu, Select, FilterDropdown, EntityPicker) joins the shared Escape stack, so Escape inside a Modal or Lightbox closes only the menu.
+  - New requirement: Lightbox frames the viewer and Escape closes only the topmost overlay.
+
+  **Out of scope:** zoom, preloading, fullscreen, wrap-around, autoplay; Popover's own wrapper Escape handler (not on the stack).
+created: 2026-12-22T01:48:40.534Z
+modified: 2026-12-22T02:31:09.260Z
+status: committed
+baseSnapshot: v2:sha256:b5007a1b531d0175d62a5016e81547181b74ac52819a27cb86fa7631d0c619bf
+origin:
+  kind: plan
+purpose: plan
