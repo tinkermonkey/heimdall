@@ -6,12 +6,16 @@ import {
   CommandPalette,
   Drawer,
   WorkspaceSwitcherDialog,
+  ToastProvider,
+  useToast,
+  Lightbox,
   Button,
   type ModalSize,
   type ConfirmDialogVariant,
   type ToastVariant,
 } from '@tinkermonkey/heimdall-ui'
 import { BareSection, AxisRow, Caption } from '../components/BareSection'
+import { BareSplitPane } from './Shell'
 
 const MODAL_SIZES: ModalSize[] = ['sm', 'md', 'lg', 'xl']
 const TOAST_VARIANTS: ToastVariant[] = ['success', 'error', 'warning', 'info']
@@ -117,6 +121,107 @@ export function BareToast() {
   )
 }
 
+function ToastTriggers() {
+  const { toast, dismiss } = useToast()
+  return (
+    <>
+      <AxisRow label="default">
+        <Button onClick={() => toast({ title: 'Saved', subtitle: 'cls_organism updated.' })}>Show default</Button>
+      </AxisRow>
+      <AxisRow label="variant">
+        {TOAST_VARIANTS.map(v => (
+          <Caption key={v} label={v}>
+            <Button onClick={() => toast({ variant: v, title: `${v} toast`, subtitle: 'Default styling demo.' })}>{v}</Button>
+          </Caption>
+        ))}
+      </AxisRow>
+      <AxisRow label="action">
+        <Button
+          onClick={() => {
+            const id = toast({
+              variant: 'info',
+              title: 'Record archived',
+              subtitle: 'cls_organism',
+              action: { label: 'Undo', onClick: () => dismiss(id) },
+            })
+          }}
+        >
+          Show with action
+        </Button>
+      </AxisRow>
+      <AxisRow label="duration">
+        <Caption label="duration=0 (stays)">
+          <Button onClick={() => toast({ title: 'Stays until dismissed', duration: 0 })}>Show sticky</Button>
+        </Caption>
+      </AxisRow>
+    </>
+  )
+}
+
+export function BareToastProvider() {
+  return (
+    <ToastProvider>
+      <BareSection name="ToastProvider">
+        <ToastTriggers />
+      </BareSection>
+    </ToastProvider>
+  )
+}
+
+const LIGHTBOX_HUES = [
+  ['#fbbf24', '#b45309'],
+  ['#22d3ee', '#0e7490'],
+  ['#34d399', '#047857'],
+  ['#a78bfa', '#5b21b6'],
+]
+
+function lightboxImage(i: number, w = 1200, h = 800): string {
+  const [a, b] = LIGHTBOX_HUES[i % LIGHTBOX_HUES.length]
+  const body = `<svg xmlns="http://www.w3.org/2000/svg" width="${w}" height="${h}" viewBox="0 0 ${w} ${h}"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="${a}"/><stop offset="1" stop-color="${b}"/></linearGradient></defs><rect width="${w}" height="${h}" fill="url(#g)"/><circle cx="${w * 0.3}" cy="${h * 0.38}" r="${h * 0.14}" fill="#fff" fill-opacity="0.85"/></svg>`
+  return `data:image/svg+xml;utf8,${encodeURIComponent(body)}`
+}
+
+const LIGHTBOX_IMAGES = LIGHTBOX_HUES.map((_, i) => ({
+  key: `img-${i}`,
+  src: lightboxImage(i),
+  thumb: lightboxImage(i, 96, 96),
+  alt: `Sample image ${i + 1}`,
+}))
+
+export function BareLightbox() {
+  const [open, setOpen] = useState(false)
+  const [index, setIndex] = useState(0)
+  const image = LIGHTBOX_IMAGES[index]
+  return (
+    <BareSection name="Lightbox">
+      <AxisRow label="default">
+        <Button onClick={() => setOpen(true)}>Open viewer</Button>
+      </AxisRow>
+      <Lightbox
+        open={open}
+        onClose={() => setOpen(false)}
+        label="Image viewer"
+        index={index}
+        count={LIGHTBOX_IMAGES.length}
+        onIndexChange={setIndex}
+        stage={
+          <img
+            src={image.src}
+            alt={image.alt}
+            style={{ maxWidth: '100%', maxHeight: '100%', objectFit: 'contain', display: 'block' }}
+          />
+        }
+        thumbs={LIGHTBOX_IMAGES.map(m => ({ key: m.key, src: m.thumb, alt: m.alt }))}
+        details={
+          <div style={{ padding: 20 }}>
+            <p style={{ margin: 0 }}>{image.alt}</p>
+          </div>
+        }
+      />
+    </BareSection>
+  )
+}
+
 export function BareCommandPalette() {
   const [open, setOpen] = useState(false)
   return (
@@ -189,6 +294,8 @@ export function BareOverlays() {
       <BareModal />
       <BareConfirmDialog />
       <BareToast />
+      <BareToastProvider />
+      <BareLightbox />
       <BareCommandPalette />
       <BareDrawer />
       <BareWorkspaceSwitcherDialog />

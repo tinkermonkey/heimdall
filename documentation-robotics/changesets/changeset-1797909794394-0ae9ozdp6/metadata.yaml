@@ -1,0 +1,10 @@
+id: changeset-1797909794394-0ae9ozdp6
+name: test-app-bare-pages-747
+description: Bare pages in test-app for Pagination, ToastProvider and Lightbox (#747). The consumer smoke test app is one application component; no element per page.
+created: 2026-12-22T03:23:14.420Z
+modified: 2026-12-22T03:26:45.732Z
+status: committed
+baseSnapshot: v2:sha256:45e90a2e0db8c1a0e38b8be29701693ae92eff5baa88f95987ef1f197c3caa37
+origin:
+  kind: plan
+purpose: plan

@@ -5,7 +5,7 @@ application.applicationcomponent.consumer-smoke-test-app:
   type: applicationcomponent
   layer_id: application
   name: Consumer Smoke Test App
-  description: "test-app/: a separate Vite 6 app that installs the package as a consumer would (file:..) and renders its components, with the library aliased to ../src. The CI Checks job builds it on every PR (npm ci + npm run build)."
+  description: "test-app/: a separate Vite 6 app that installs the package as a consumer would (file:..) and renders its components, a bare page per component and one per category with no app styling around it (listed in src/registry.ts, drawn by src/bare/*), with the library aliased to ../src. The CI Checks job builds it on every PR (npm ci + npm run build)."
   attributes:
     type: internal
   source_reference:
@@ -14,8 +14,8 @@ application.applicationcomponent.consumer-smoke-test-app:
       - file: test-app/package.json
   metadata:
     created_at: 2026-11-24T19:01:20.527Z
-    updated_at: 2026-11-24T19:01:20.527Z
-    version: 1
+    updated_at: 2026-12-22T03:26:45.695Z
+    version: 2
 application.applicationcomponent.heimdall-ui-library-module:
   id: 2b15e7f7-1810-4c5f-9a55-112e9c3702bd
   path: application.applicationcomponent.heimdall-ui-library-module
