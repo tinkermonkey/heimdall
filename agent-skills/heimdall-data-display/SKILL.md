@@ -102,10 +102,10 @@ import { StatGrid } from '@tinkermonkey/heimdall-ui'
 
 ## Table
 
-Generic data table with sortable headers, checkbox selection, clickable rows and custom cell rendering.
+Generic data table with sortable headers, checkbox selection, clickable rows, a loading state and custom cell rendering.
 
 ```tsx
-import { Table, type Column } from '@tinkermonkey/heimdall-ui'
+import { Table, type Column, type TableSort } from '@tinkermonkey/heimdall-ui'
 ```
 
 ### Props
@@ -120,9 +120,19 @@ import { Table, type Column } from '@tinkermonkey/heimdall-ui'
 | `onSelectRows` | `(rowKeys: (string \| number)[]) => void` | — | Called with the next selected keys |
 | `onRowClick` | `(row: T, rowKey: string \| number, event?: MouseEvent) => void` | — | Makes rows clickable and focusable. For a row with `rowHref`, called for plain clicks only, with the event |
 | `rowHref` | `(row: T, index: number) => string \| undefined` | — | Makes a row a real link: an anchor in the first data cell covers the row and is its tab stop. Return `undefined` for a row with no link |
-| `onSort` | `(key: string, direction: 'asc' \| 'desc' \| null) => void` | — | Called when a sortable header is activated |
-| `emptyState` | `ReactNode` | — | Single full-width row shown when `data` is empty |
+| `sort` | `TableSort \| null` | — | The sorted column and direction (controlled); `null` is no sort. Without it the table holds the sort itself |
+| `defaultSort` | `TableSort \| null` | `null` | The sort the table starts with when `sort` is not given |
+| `onSortChange` | `(sort: TableSort \| null) => void` | — | Called with the next sort when a sortable header is activated; `null` when it clears |
+| `onSort` | `(key: string, direction: 'asc' \| 'desc' \| null) => void` | — | **Deprecated**, use `onSortChange`. Still called when a sortable header is activated |
+| `rowProps` | `(row: T, index: number) => TableRowAttributes \| undefined` | — | Per-row attributes: `className` (added to the row's classes), `data-*`, `aria-*`, `style`, `id`. `onClick`, `onKeyDown` and `tabIndex` stay the table's (use `onRowClick`) |
+| `loading` | `boolean` | `false` | Draws `loadingRows` skeleton rows in place of the rows and sets `aria-busy`; `emptyState` is not shown |
+| `loadingRows` | `number` | `5` | Skeleton rows drawn while `loading` |
+| `emptyState` | `ReactNode` | — | Single full-width row shown when `data` is empty (and not `loading`) |
 | `className` | `string` | `''` | Extra class on the `<table>` |
+
+`TableProps` also takes the `<table>`'s own attributes (`data-testid`, `aria-label`, `id`, `style`, ...), put on the `<table>`.
+
+`TableSort` (exported) is `{ key: string; direction: 'asc' | 'desc' }`.
 
 ### Data types
 
@@ -180,12 +190,13 @@ const columns: Column<Host>[] = [
 
 function HostTable() {
   const [selected, setSelected] = useState<(string | number)[]>([])
-  const [sort, setSort] = useState<{ key: keyof Host; dir: 'asc' | 'desc' } | null>(null)
+  const [sort, setSort] = useState<TableSort | null>(null)
 
   const rows = sort
     ? [...hosts].sort((a, b) => {
-        const cmp = String(a[sort.key]).localeCompare(String(b[sort.key]))
-        return sort.dir === 'asc' ? cmp : -cmp
+        const key = sort.key as keyof Host
+        const cmp = String(a[key]).localeCompare(String(b[key]))
+        return sort.direction === 'asc' ? cmp : -cmp
       })
     : hosts
 
@@ -198,11 +209,30 @@ function HostTable() {
       selectedRows={selected}
       onSelectRows={setSelected}
       onRowClick={(row) => console.log(row.id)}
-      onSort={(key, dir) => setSort(dir ? { key: key as keyof Host, dir } : null)}
+      sort={sort}
+      onSortChange={setSort}
       emptyState="No hosts match these filters."
     />
   )
 }
+```
+
+```tsx
+// Loading, attributes, and a server-sorted, paged list that keeps its selection across pages
+<Table
+  columns={columns}
+  data={pageRows}
+  rowKey="id"
+  loading={isFetching}
+  aria-label="Hosts"
+  data-testid="hosts"
+  rowProps={(host) => ({ className: host.status === 'stopped' ? 'is-stopped' : undefined, 'data-host': host.id })}
+  sort={sort}                    // from the URL; set it to null to reset
+  onSortChange={setSortInUrl}
+  selectable
+  selectedRows={selected}        // may hold keys of rows on other pages
+  onSelectRows={setSelected}     // select-all adds or removes only the rows on this page
+/>
 ```
 
 ```tsx
@@ -221,13 +251,15 @@ function HostTable() {
 
 ### Gotchas
 
-- **The table never sorts `data`.** It only tracks which header is active and draws the arrow; sort the array yourself in `onSort`. Clicking the same header cycles asc → desc → none (`direction: null`).
-- Selection is fully controlled: without `onSelectRows`, checkboxes do not change. Select-all goes indeterminate when some rows are selected, and selects every row in `data` (keys from `rowKey`).
+- **The table never sorts `data`.** It only tracks which header is active and draws the arrow; sort the array yourself in `onSortChange`. Clicking the same header cycles asc → desc → none (`null`).
+- Sort is controllable: pass `sort` (`null` for none) and the table shows it and only reports clicks, so a list can start sorted from the URL and be reset by its owner; without `sort` the table holds it, from `defaultSort`. `onSort(key, direction)` still works but is deprecated.
+- Selection is fully controlled: without `onSelectRows`, checkboxes do not change. Select-all is about the rows in `data`: it adds their keys to `selectedRows` (or removes only those) and leaves other keys alone, so a paged table keeps the selection from other pages. The header checkbox is checked when every rendered row is selected and indeterminate when only some are; keys not in `data` are not counted.
+- `loading` replaces the rows with skeleton rows (hidden from assistive technology; the table carries `aria-busy`), keeps the header, disables select-all, and hides `emptyState`. Skeleton rows are as tall as a one-line row. The rows are hidden while `loading`, whatever `data` holds.
 - With `onRowClick`, rows get `tabIndex={0}` and Enter/Space trigger the click. Clicking a checkbox does not fire `onRowClick`.
 - With `rowHref`, a linked row is not a tab stop itself: its anchor is (Enter follows the link). Other buttons and links in the row stay clickable above the covering anchor. A row `rowHref` returns `undefined` for keeps the `onRowClick` behaviour.
 - The `rowHref` anchor wraps the first data cell's content and gives the link its name, so that column's `render` must return text or non-interactive content (no links or buttons: they would nest inside the anchor), and a first cell with no text is a link with no name. Put actions in another column.
 - When `data` is empty and `emptyState` is unset, the body renders nothing — no placeholder row.
-- `className` is the only DOM prop accepted; `TableProps` does not extend table attributes. A `ref` is forwarded to the `<table>`.
+- `TableProps` extends the `<table>`'s attributes and they go on the `<table>`; `rowProps` does the same for a row. A `ref` is forwarded to the `<table>`.
 - The table has `overflow: hidden` and `width: 100%`; wrap it in a scroll container for wide data.
 
 ---
