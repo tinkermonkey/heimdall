@@ -96,52 +96,89 @@ test.describe('GraphCanvas onToggleCollapse', () => {
 
   // tinkermonkey/heimdall#773: the control is drawn only while its node is hovered and sits outside the node, so
   // a real mouse crossing the gap used to un-hover the node and unmount the control under the pointer.
+
+  // Counts every time the control leaves the DOM from now on, so a flicker the next assertion would miss still fails.
+  async function countControlRemovals(page: Page) {
+    await page.evaluate(() => {
+      const w = window as unknown as { __controlRemovals: number }
+      w.__controlRemovals = 0
+      new MutationObserver((records) => {
+        for (const r of records) {
+          r.removedNodes.forEach((n) => {
+            if (n instanceof Element && (n.matches('[data-testid^="graph-collapse-control-"]') || n.querySelector('[data-testid^="graph-collapse-control-"]'))) {
+              w.__controlRemovals++
+            }
+          })
+        }
+      }).observe(document.body, { childList: true, subtree: true })
+    })
+  }
+  const controlRemovals = (page: Page) =>
+    page.evaluate(() => (window as unknown as { __controlRemovals: number }).__controlRemovals)
+  async function centreOf(locator: ReturnType<Page['locator']>) {
+    const box = (await locator.boundingBox())!
+    return { x: box.x + box.width / 2, y: box.y + box.height / 2 }
+  }
+
   test('GraphCollapseControl stays while the pointer moves from its node onto it, and a mouse click toggles', async ({ page }) => {
     await open(page)
     await page.locator('[data-testid="graph-node-parent"]').hover()
     const control = page.locator('[data-testid="graph-collapse-control-parent"]')
     await expect(control).toBeVisible()
-    const box = (await control.boundingBox())!
-    await page.mouse.move(box.x + box.width / 2, box.y + box.height / 2, { steps: 12 })
-    await page.waitForTimeout(300)
+    await countControlRemovals(page)
+
+    // Rest on the gap between the node and the control: it is the gap hit area alone that holds the control there.
+    const gap = await centreOf(page.locator('.graph-collapse-control-gap'))
+    await page.mouse.move(gap.x, gap.y, { steps: 12 })
+    await page.waitForTimeout(100)
+    expect(await page.evaluate(([x, y]) => document.elementFromPoint(x, y)?.getAttribute('class'), [gap.x, gap.y])).toBe('graph-collapse-control-gap')
     await expect(control).toBeVisible()
-    // The control is held by its own state: onNodeHover still reads the pointer on the node only (node, then off it).
+
+    const target = await centreOf(control)
+    await page.mouse.move(target.x, target.y, { steps: 12 })
+    await page.waitForTimeout(100)
+    await expect(control).toBeVisible()
+    // onNodeHover still reads the pointer on the node only (node, then off it): the control is held by its own state.
     const hovers = (await page.evaluate(() => window.__graphHovers))!
     expect(hovers.slice(hovers.indexOf('parent'))).toEqual(['parent', null])
+
     await page.mouse.down()
     await page.mouse.up()
     expect(await calls(page)).toEqual([{ type: 'toggle', nodeId: 'parent' }])
     await expect(page.locator('[data-testid="graph-node-child_a"]')).not.toBeAttached()
     // The pointer is still on it, so it stays, now offering the opposite action.
     await expect(control).toHaveAccessibleName('Expand Parent')
+    expect(await controlRemovals(page)).toBe(0)
   })
 
   test('GraphCollapseControl goes when the pointer leaves the control and its node together', async ({ page }) => {
     await open(page)
+    const node = page.locator('[data-testid="graph-node-parent"]')
     const control = page.locator('[data-testid="graph-collapse-control-parent"]')
     const { x: ex, y: ey } = await emptySpot(page)
 
-    // Node -> control -> empty canvas.
-    await page.locator('[data-testid="graph-node-parent"]').hover()
+    // Node -> control -> straight off its far side onto empty canvas, never back across the node.
+    await node.hover()
     const box = (await control.boundingBox())!
     await page.mouse.move(box.x + box.width / 2, box.y + box.height / 2, { steps: 12 })
-    await page.waitForTimeout(300)
     await expect(control).toBeVisible()
-    await page.mouse.move(ex, ey, { steps: 12 })
+    await page.mouse.move(box.x + box.width + 60, box.y + box.height / 2, { steps: 12 })
     await expect(control).not.toBeAttached()
 
     // Node -> empty canvas, never touching the control.
-    await page.locator('[data-testid="graph-node-parent"]').hover()
+    await node.hover()
     await expect(control).toBeVisible()
     await page.mouse.move(ex, ey, { steps: 12 })
     await expect(control).not.toBeAttached()
 
-    // Control -> back onto the node keeps it; then off the node clears it.
-    await page.locator('[data-testid="graph-node-parent"]').hover()
-    await page.mouse.move(box.x + box.width / 2, box.y + box.height / 2, { steps: 12 })
-    await page.locator('[data-testid="graph-node-parent"]').hover()
-    await page.waitForTimeout(300)
+    // Control -> back onto the node keeps the control without a flicker; then off the node clears it.
+    await node.hover()
+    const at = await centreOf(control)
+    await page.mouse.move(at.x, at.y, { steps: 12 })
+    await countControlRemovals(page)
+    await node.hover()
     await expect(control).toBeVisible()
+    expect(await controlRemovals(page)).toBe(0)
     await page.mouse.move(ex, ey, { steps: 12 })
     await expect(control).not.toBeAttached()
   })

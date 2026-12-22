@@ -142,10 +142,6 @@ const EDITABLE_SELECTOR = 'input, textarea, select, [contenteditable]:not([conte
 const isEditableTarget = (target: EventTarget | null): boolean =>
   typeof (target as Element | null)?.closest === "function" && (target as Element).closest(EDITABLE_SELECTOR) !== null;
 
-/** Whether a pointer event's relatedTarget sits inside the element carrying `attr="value"`. */
-const isInsideElementFor = (target: EventTarget | null, attr: string, value: string): boolean =>
-  target instanceof Element && target.closest(`[${attr}="${CSS.escape(value)}"]`) !== null;
-
 /** Sanitize an ID for use as an HTML id attribute. Replaces invalid characters with underscores. */
 const sanitizeId = (id: string): string =>
   id.replace(/[^\w:.-]/g, "_");
@@ -1593,7 +1589,9 @@ export const GraphCanvas = React.forwardRef<HTMLDivElement, GraphCanvasProps>(
     // The node whose collapse control the pointer moved onto from the node: the control sits outside the
     // node, so while the pointer is on it (or the gap) hoveredNodeId is already clear, and this keeps the
     // control mounted. Deliberately separate from hoveredNodeId so onNodeHover, edge reveal and tooltips
-    // read the pointer on the node only, as before. See the controls layer below (#773).
+    // read the pointer on the node only, as before. The controls layer sets it on pointerenter and clears it on
+    // pointerleave; React dispatches the node's leave and the layer's enter (and the reverse) from one native
+    // event in one batch, so the control never unmounts in between. A node's pointerenter clears it (#773).
     const [controlHoldId, setControlHoldId] = useState<string | undefined>();
     const controlNodeId = controlHoldId ?? hoveredNodeId;
     const [hoveredEdgeId, setHoveredEdgeId] = useState<string | undefined>();
@@ -3648,13 +3646,9 @@ export const GraphCanvas = React.forwardRef<HTMLDivElement, GraphCanvasProps>(
       }
     }, [nodeTooltip, tooltipDelay]);
 
-    // toControl: the pointer left the node for its collapse control or the gap before it, so the control stays.
-    const handleNodeHoverEndWithDelay = useCallback((id: string, toControl = false) => {
+    const handleNodeHoverEndWithDelay = useCallback((id: string) => {
       setHoveredNodeId((current) =>
         current === id ? undefined : current,
-      );
-      setControlHoldId((current) =>
-        toControl ? id : current === id ? undefined : current,
       );
       if (tooltipDelayRef.current.nodeTimer)
         clearTimeout(tooltipDelayRef.current.nodeTimer);
@@ -4934,12 +4928,7 @@ export const GraphCanvas = React.forwardRef<HTMLDivElement, GraphCanvasProps>(
                       aria-expanded={renderNode && hierarchy.hasChildren && hierarchy.onToggleCollapse ? !hierarchy.collapsed : undefined}
                       aria-label={renderNode && hierarchy.hasChildren && hierarchy.onToggleCollapse ? node.label : undefined}
                       onPointerEnter={() => handleNodeHoverStart(node.id)}
-                      onPointerLeave={(e) =>
-                        handleNodeHoverEndWithDelay(
-                          node.id,
-                          isInsideElementFor(e.relatedTarget, "data-collapse-controls-for", node.id),
-                        )
-                      }
+                      onPointerLeave={() => handleNodeHoverEndWithDelay(node.id)}
                       onFocus={renderNode ? () => {
                         if (hierarchy.hasChildren && hierarchy.onToggleCollapse) {
                           handleNodeHoverStart(node.id);
@@ -5037,13 +5026,10 @@ export const GraphCanvas = React.forwardRef<HTMLDivElement, GraphCanvasProps>(
               {controlNodeId && (
                 <g
                   className="graph-collapse-controls"
-                  data-collapse-controls-for={controlNodeId}
                   onPointerEnter={() => setControlHoldId(controlNodeId)}
-                  onPointerLeave={(e) => {
-                    // Back onto the node: its pointerenter takes over, so the control never drops in between.
-                    if (isInsideElementFor(e.relatedTarget, "data-node-id", controlNodeId)) return;
-                    setControlHoldId((current) => (current === controlNodeId ? undefined : current));
-                  }}
+                  onPointerLeave={() =>
+                    setControlHoldId((current) => (current === controlNodeId ? undefined : current))
+                  }
                 >
                   {(() => {
                     const nodeRect = getNodeRect(controlNodeId);
