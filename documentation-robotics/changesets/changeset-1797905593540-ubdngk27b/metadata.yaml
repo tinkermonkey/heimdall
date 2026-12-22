@@ -1,0 +1,17 @@
+id: changeset-1797905593540-ubdngk27b
+name: pagination-model-gaps-664
+description: |-
+  Review fixes to the DR model for Pagination (#664), found by the fresh DR check on the PR.
+
+  **In scope:**
+  - `ux.librarycomponent.pagination` and `ux.librarycomponent.table`: the element `description` (what model_show and the viewer display) says what the code does now: the focus handoff, and Table's `footer` slot (a null, false or empty footer draws no row). The duplicate `attributes.description` is removed.
+  - `testing.testcasesketch.*`: a sketch for each test case in `src/components/__tests__/pagination.test.tsx` and `tests/pagination.spec.ts`, each `tests` Pagination or Table and composed by its coverage target.
+
+  **Done when:** the model's displayed descriptions match `Pagination.tsx` and `Table.tsx`, and every Pagination test case has a sketch.
+created: 2026-12-22T02:13:13.559Z
+modified: 2026-12-22T02:15:55.528Z
+status: committed
+baseSnapshot: v2:sha256:c3737a60061545e57643f6a54d6293f6b3d10213e0b95fef6245a6148689aac3
+origin:
+  kind: plan
+purpose: plan

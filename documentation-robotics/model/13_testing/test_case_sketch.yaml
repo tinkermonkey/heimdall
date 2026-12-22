@@ -36939,6 +36939,996 @@ testing.testcasesketch.page-trees-pack-onto-shelves-not-one-strip:
     created_at: 2026-12-15T17:26:50.123Z
     updated_at: 2026-12-15T17:26:50.123Z
     version: 1
+testing.testcasesketch.pagination-attributes-adds-a-class-name-and-other-attributes-to-the-nav-and-forwards-the-ref:
+  id: abd6a6fe-d5be-4011-83b5-dd38002fe17c
+  path: testing.testcasesketch.pagination-attributes-adds-a-class-name-and-other-attributes-to-the-nav-and-forwards-the-ref
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: Pagination attributes > adds a class name and other attributes to the nav and forwards the ref
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: src/components/__tests__/pagination.test.tsx
+        symbol: Pagination attributes > adds a class name and other attributes to the nav and forwards the ref
+  metadata:
+    created_at: 2026-12-22T02:14:36.944Z
+    updated_at: 2026-12-22T02:14:36.944Z
+    version: 1
+testing.testcasesketch.pagination-compact-drops-page-x-of-y-and-the-picker-and-keeps-the-range-and-the-buttons:
+  id: 97580261-63e7-47d0-8d38-24f3b61e4c94
+  path: testing.testcasesketch.pagination-compact-drops-page-x-of-y-and-the-picker-and-keeps-the-range-and-the-buttons
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: Pagination compact > drops "Page X of Y" and the picker, and keeps the range and the buttons
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: src/components/__tests__/pagination.test.tsx
+        symbol: Pagination compact > drops "Page X of Y" and the picker, and keeps the range and the buttons
+  metadata:
+    created_at: 2026-12-22T02:14:36.944Z
+    updated_at: 2026-12-22T02:14:36.944Z
+    version: 1
+testing.testcasesketch.pagination-compact-keeps-the-live-region-the-end-states-and-the-nav-name:
+  id: c5fcad35-9f03-4234-9936-b929ed267d08
+  path: testing.testcasesketch.pagination-compact-keeps-the-live-region-the-end-states-and-the-nav-name
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: Pagination compact > keeps the live region, the end states and the nav name
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: src/components/__tests__/pagination.test.tsx
+        symbol: Pagination compact > keeps the live region, the end states and the nav name
+  metadata:
+    created_at: 2026-12-22T02:14:36.945Z
+    updated_at: 2026-12-22T02:14:36.945Z
+    version: 1
+testing.testcasesketch.pagination-compact-marks-the-nav-for-its-own-styling:
+  id: 2eb99fab-3d7b-4cd2-b686-e7e9c1ab6932
+  path: testing.testcasesketch.pagination-compact-marks-the-nav-for-its-own-styling
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: Pagination compact > marks the nav for its own styling
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: src/components/__tests__/pagination.test.tsx
+        symbol: Pagination compact > marks the nav for its own styling
+  metadata:
+    created_at: 2026-12-22T02:14:36.945Z
+    updated_at: 2026-12-22T02:14:36.945Z
+    version: 1
+testing.testcasesketch.pagination-compact-pages-under-an-owner:
+  id: 059acda1-1257-4f1f-aab4-1c5691ba4d98
+  path: testing.testcasesketch.pagination-compact-pages-under-an-owner
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: Pagination compact > pages under an owner
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: src/components/__tests__/pagination.test.tsx
+        symbol: Pagination compact > pages under an owner
+  metadata:
+    created_at: 2026-12-22T02:14:36.945Z
+    updated_at: 2026-12-22T02:14:36.945Z
+    version: 1
+testing.testcasesketch.pagination-focus-at-the-ends-does-not-take-focus-from-somewhere-else-when-the-owner-moves-the-page:
+  id: 6a780178-a051-4de7-af25-dba14e7fc74e
+  path: testing.testcasesketch.pagination-focus-at-the-ends-does-not-take-focus-from-somewhere-else-when-the-owner-moves-the-page
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: Pagination focus at the ends > does not take focus from somewhere else when the owner moves the page
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: src/components/__tests__/pagination.test.tsx
+        symbol: Pagination focus at the ends > does not take focus from somewhere else when the owner moves the page
+  metadata:
+    created_at: 2026-12-22T02:14:36.945Z
+    updated_at: 2026-12-22T02:14:36.945Z
+    version: 1
+testing.testcasesketch.pagination-focus-at-the-ends-leaves-focus-alone-when-the-button-is-still-enabled:
+  id: d407ea14-fc19-4596-bcfa-0fcf06ea83a0
+  path: testing.testcasesketch.pagination-focus-at-the-ends-leaves-focus-alone-when-the-button-is-still-enabled
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: Pagination focus at the ends > leaves focus alone when the button is still enabled
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: src/components/__tests__/pagination.test.tsx
+        symbol: Pagination focus at the ends > leaves focus alone when the button is still enabled
+  metadata:
+    created_at: 2026-12-22T02:14:36.945Z
+    updated_at: 2026-12-22T02:14:36.945Z
+    version: 1
+testing.testcasesketch.pagination-focus-at-the-ends-moves-focus-to-next-when-previous-is-used-and-becomes-disabled:
+  id: 57526c92-b85b-489a-a879-cd74f8006c00
+  path: testing.testcasesketch.pagination-focus-at-the-ends-moves-focus-to-next-when-previous-is-used-and-becomes-disabled
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: Pagination focus at the ends > moves focus to next when previous is used and becomes disabled
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: src/components/__tests__/pagination.test.tsx
+        symbol: Pagination focus at the ends > moves focus to next when previous is used and becomes disabled
+  metadata:
+    created_at: 2026-12-22T02:14:36.945Z
+    updated_at: 2026-12-22T02:14:36.945Z
+    version: 1
+testing.testcasesketch.pagination-focus-at-the-ends-moves-focus-to-the-other-button-when-next-is-used-and-becomes-disabled:
+  id: b136ae40-337c-4e5f-ab29-c5c1160d6af7
+  path: testing.testcasesketch.pagination-focus-at-the-ends-moves-focus-to-the-other-button-when-next-is-used-and-becomes-disabled
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: Pagination focus at the ends > moves focus to the other button when next is used and becomes disabled
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: src/components/__tests__/pagination.test.tsx
+        symbol: Pagination focus at the ends > moves focus to the other button when next is used and becomes disabled
+  metadata:
+    created_at: 2026-12-22T02:14:36.945Z
+    updated_at: 2026-12-22T02:14:36.945Z
+    version: 1
+testing.testcasesketch.pagination-focus-when-the-owner-is-slow-to-move-the-page-does-not-take-focus-from-the-body-when-an-3cd50d54:
+  id: b1919bb0-f4f9-44b0-9115-c1b48f24103f
+  path: testing.testcasesketch.pagination-focus-when-the-owner-is-slow-to-move-the-page-does-not-take-focus-from-the-body-when-an-3cd50d54
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: Pagination focus when the owner is slow to move the page > does not take focus from the body when an ignored click is followed by the last page for another reason
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: src/components/__tests__/pagination.test.tsx
+        symbol: Pagination focus when the owner is slow to move the page > does not take focus from the body when an ignored click is followed by the last page for another reason
+  metadata:
+    created_at: 2026-12-22T02:14:36.945Z
+    updated_at: 2026-12-22T02:14:36.945Z
+    version: 1
+testing.testcasesketch.pagination-focus-when-the-owner-is-slow-to-move-the-page-drops-the-request-when-the-page-goes-ed22ee9a:
+  id: 25710f3d-e726-4daf-9ba6-074d1fd453be
+  path: testing.testcasesketch.pagination-focus-when-the-owner-is-slow-to-move-the-page-drops-the-request-when-the-page-goes-ed22ee9a
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: Pagination focus when the owner is slow to move the page > drops the request when the page goes somewhere other than the one asked for
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: src/components/__tests__/pagination.test.tsx
+        symbol: Pagination focus when the owner is slow to move the page > drops the request when the page goes somewhere other than the one asked for
+  metadata:
+    created_at: 2026-12-22T02:14:36.945Z
+    updated_at: 2026-12-22T02:14:36.945Z
+    version: 1
+testing.testcasesketch.pagination-focus-when-the-owner-is-slow-to-move-the-page-still-hands-focus-over-when-the-owner-b3e5e6e0:
+  id: 5123b685-3656-4124-ac85-d21e7fc731ea
+  path: testing.testcasesketch.pagination-focus-when-the-owner-is-slow-to-move-the-page-still-hands-focus-over-when-the-owner-b3e5e6e0
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: Pagination focus when the owner is slow to move the page > still hands focus over when the owner renders something before it sets the page
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: src/components/__tests__/pagination.test.tsx
+        symbol: Pagination focus when the owner is slow to move the page > still hands focus over when the owner renders something before it sets the page
+  metadata:
+    created_at: 2026-12-22T02:14:36.945Z
+    updated_at: 2026-12-22T02:14:36.945Z
+    version: 1
+testing.testcasesketch.pagination-keyboard-and-screen-reader-compact-has-no-page-label-and-no-picker-but-keeps-the-range-ed864186:
+  id: 9eec30ab-6d4c-49bf-bd98-75e4fa6dc7aa
+  path: testing.testcasesketch.pagination-keyboard-and-screen-reader-compact-has-no-page-label-and-no-picker-but-keeps-the-range-ed864186
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: Pagination > keyboard and screen reader > compact has no Page label and no picker, but keeps the range and the buttons
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: tests/pagination.spec.ts
+        symbol: Pagination > keyboard and screen reader > compact has no Page label and no picker, but keeps the range and the buttons
+  metadata:
+    created_at: 2026-12-22T02:14:36.947Z
+    updated_at: 2026-12-22T02:14:36.947Z
+    version: 1
+testing.testcasesketch.pagination-keyboard-and-screen-reader-disabled-previous-is-skipped-by-tab:
+  id: 6fa955a3-722b-4e72-86b4-0d9d6b8de810
+  path: testing.testcasesketch.pagination-keyboard-and-screen-reader-disabled-previous-is-skipped-by-tab
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: Pagination > keyboard and screen reader > disabled previous is skipped by Tab
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: tests/pagination.spec.ts
+        symbol: Pagination > keyboard and screen reader > disabled previous is skipped by Tab
+  metadata:
+    created_at: 2026-12-22T02:14:36.947Z
+    updated_at: 2026-12-22T02:14:36.947Z
+    version: 1
+testing.testcasesketch.pagination-keyboard-and-screen-reader-enter-and-space-on-a-focused-button-page-and-shifttab-goes-ec329744:
+  id: 2b38e7a3-942f-482c-b73a-755f573adc03
+  path: testing.testcasesketch.pagination-keyboard-and-screen-reader-enter-and-space-on-a-focused-button-page-and-shifttab-goes-ec329744
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: Pagination > keyboard and screen reader > Enter and Space on a focused button page, and Shift+Tab goes back to previous
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: tests/pagination.spec.ts
+        symbol: Pagination > keyboard and screen reader > Enter and Space on a focused button page, and Shift+Tab goes back to previous
+  metadata:
+    created_at: 2026-12-22T02:14:36.947Z
+    updated_at: 2026-12-22T02:14:36.947Z
+    version: 1
+testing.testcasesketch.pagination-keyboard-and-screen-reader-paging-back-to-the-first-page-moves-focus-to-next:
+  id: 86fbf022-fec0-41e5-978a-ed0a5426e09d
+  path: testing.testcasesketch.pagination-keyboard-and-screen-reader-paging-back-to-the-first-page-moves-focus-to-next
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: Pagination > keyboard and screen reader > paging back to the first page moves focus to next
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: tests/pagination.spec.ts
+        symbol: Pagination > keyboard and screen reader > paging back to the first page moves focus to next
+  metadata:
+    created_at: 2026-12-22T02:14:36.947Z
+    updated_at: 2026-12-22T02:14:36.947Z
+    version: 1
+testing.testcasesketch.pagination-keyboard-and-screen-reader-paging-to-the-last-page-moves-focus-off-the-button-that-just-f7bc4f52:
+  id: 41505263-7f1e-4e6e-96db-3368de698cf8
+  path: testing.testcasesketch.pagination-keyboard-and-screen-reader-paging-to-the-last-page-moves-focus-off-the-button-that-just-f7bc4f52
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: Pagination > keyboard and screen reader > paging to the last page moves focus off the button that just went disabled
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: tests/pagination.spec.ts
+        symbol: Pagination > keyboard and screen reader > paging to the last page moves focus off the button that just went disabled
+  metadata:
+    created_at: 2026-12-22T02:14:36.947Z
+    updated_at: 2026-12-22T02:14:36.947Z
+    version: 1
+testing.testcasesketch.pagination-keyboard-and-screen-reader-tab-order-runs-from-the-rows-picker-to-previous-to-next:
+  id: 41003d54-116a-4c38-a471-079480d14531
+  path: testing.testcasesketch.pagination-keyboard-and-screen-reader-tab-order-runs-from-the-rows-picker-to-previous-to-next
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: Pagination > keyboard and screen reader > Tab order runs from the Rows picker to previous to next
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: tests/pagination.spec.ts
+        symbol: Pagination > keyboard and screen reader > Tab order runs from the Rows picker to previous to next
+  metadata:
+    created_at: 2026-12-22T02:14:36.947Z
+    updated_at: 2026-12-22T02:14:36.947Z
+    version: 1
+testing.testcasesketch.pagination-keyboard-and-screen-reader-the-live-label-and-the-page-label-read-150-of-208-page-1-of-5:
+  id: 39a2aeef-19ce-44fe-8a77-cd72d849b2ba
+  path: testing.testcasesketch.pagination-keyboard-and-screen-reader-the-live-label-and-the-page-label-read-150-of-208-page-1-of-5
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: Pagination > keyboard and screen reader > the live label and the page label read 1–50 of 208, Page 1 of 5
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: tests/pagination.spec.ts
+        symbol: Pagination > keyboard and screen reader > the live label and the page label read 1–50 of 208, Page 1 of 5
+  metadata:
+    created_at: 2026-12-22T02:14:36.947Z
+    updated_at: 2026-12-22T02:14:36.947Z
+    version: 1
+testing.testcasesketch.pagination-keyboard-and-screen-reader-the-rows-panel-opens-above-the-footer-without-being-clipped-fca8fd0f:
+  id: cfc5c9ae-6fea-4552-9b30-7e857d691014
+  path: testing.testcasesketch.pagination-keyboard-and-screen-reader-the-rows-panel-opens-above-the-footer-without-being-clipped-fca8fd0f
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: Pagination > keyboard and screen reader > the Rows panel opens above the footer without being clipped by the table
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: tests/pagination.spec.ts
+        symbol: Pagination > keyboard and screen reader > the Rows panel opens above the footer without being clipped by the table
+  metadata:
+    created_at: 2026-12-22T02:14:36.947Z
+    updated_at: 2026-12-22T02:14:36.947Z
+    version: 1
+testing.testcasesketch.pagination-keyboard-and-screen-reader-the-rows-picker-opens-from-the-keyboard-picks-a-size-and-0ea8c67b:
+  id: 1fb86ecb-6f2f-4ed1-856e-c8c769a7c638
+  path: testing.testcasesketch.pagination-keyboard-and-screen-reader-the-rows-picker-opens-from-the-keyboard-picks-a-size-and-0ea8c67b
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: Pagination > keyboard and screen reader > the Rows picker opens from the keyboard, picks a size and starts again at page 1
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: tests/pagination.spec.ts
+        symbol: Pagination > keyboard and screen reader > the Rows picker opens from the keyboard, picks a size and starts again at page 1
+  metadata:
+    created_at: 2026-12-22T02:14:36.947Z
+    updated_at: 2026-12-22T02:14:36.947Z
+    version: 1
+testing.testcasesketch.pagination-labels-ends-the-range-at-the-total-on-the-last-page:
+  id: 06962087-49ee-42c1-86ab-67fedd9c0240
+  path: testing.testcasesketch.pagination-labels-ends-the-range-at-the-total-on-the-last-page
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: Pagination labels > ends the range at the total on the last page
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: src/components/__tests__/pagination.test.tsx
+        symbol: Pagination labels > ends the range at the total on the last page
+  metadata:
+    created_at: 2026-12-22T02:14:36.945Z
+    updated_at: 2026-12-22T02:14:36.945Z
+    version: 1
+testing.testcasesketch.pagination-labels-is-one-page-when-the-total-fits-in-a-page:
+  id: 234cba88-b029-4f59-b41c-94d2f0d439cc
+  path: testing.testcasesketch.pagination-labels-is-one-page-when-the-total-fits-in-a-page
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: Pagination labels > is one page when the total fits in a page
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: src/components/__tests__/pagination.test.tsx
+        symbol: Pagination labels > is one page when the total fits in a page
+  metadata:
+    created_at: 2026-12-22T02:14:36.945Z
+    updated_at: 2026-12-22T02:14:36.945Z
+    version: 1
+testing.testcasesketch.pagination-labels-reads-51100-of-208-then-page-2-of-5:
+  id: 5386bb89-c342-4887-8624-126220aac6c1
+  path: testing.testcasesketch.pagination-labels-reads-51100-of-208-then-page-2-of-5
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: Pagination labels > reads "51–100 of 208", then "Page 2 of 5"
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: src/components/__tests__/pagination.test.tsx
+        symbol: Pagination labels > reads "51–100 of 208", then "Page 2 of 5"
+  metadata:
+    created_at: 2026-12-22T02:14:36.945Z
+    updated_at: 2026-12-22T02:14:36.945Z
+    version: 1
+testing.testcasesketch.pagination-labels-shows-a-page-past-the-last-as-the-last-and-a-page-below-1-as-the-first:
+  id: 3bbdad0e-b5c3-4f37-99e1-82dc2f251781
+  path: testing.testcasesketch.pagination-labels-shows-a-page-past-the-last-as-the-last-and-a-page-below-1-as-the-first
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: Pagination labels > shows a page past the last as the last, and a page below 1 as the first
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: src/components/__tests__/pagination.test.tsx
+        symbol: Pagination labels > shows a page past the last as the last, and a page below 1 as the first
+  metadata:
+    created_at: 2026-12-22T02:14:36.945Z
+    updated_at: 2026-12-22T02:14:36.945Z
+    version: 1
+testing.testcasesketch.pagination-labels-starts-at-1-on-the-first-page-and-reads-11-of-1-for-a-single-row:
+  id: 3e093fac-4752-464d-9976-14b88d280ad6
+  path: testing.testcasesketch.pagination-labels-starts-at-1-on-the-first-page-and-reads-11-of-1-for-a-single-row
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: Pagination labels > starts at 1 on the first page and reads "1–1 of 1" for a single row
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: src/components/__tests__/pagination.test.tsx
+        symbol: Pagination labels > starts at 1 on the first page and reads "1–1 of 1" for a single row
+  metadata:
+    created_at: 2026-12-22T02:14:36.945Z
+    updated_at: 2026-12-22T02:14:36.945Z
+    version: 1
+testing.testcasesketch.pagination-previous-and-next-asks-for-the-page-before-and-the-page-after:
+  id: 76dce40a-b4a1-4fca-9ff2-91661428c28f
+  path: testing.testcasesketch.pagination-previous-and-next-asks-for-the-page-before-and-the-page-after
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: Pagination previous and next > asks for the page before and the page after
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: src/components/__tests__/pagination.test.tsx
+        symbol: Pagination previous and next > asks for the page before and the page after
+  metadata:
+    created_at: 2026-12-22T02:14:36.945Z
+    updated_at: 2026-12-22T02:14:36.945Z
+    version: 1
+testing.testcasesketch.pagination-previous-and-next-disables-both-with-one-page:
+  id: c76e0c61-6538-4b4e-890b-e82c4bdfabbc
+  path: testing.testcasesketch.pagination-previous-and-next-disables-both-with-one-page
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: Pagination previous and next > disables both with one page
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: src/components/__tests__/pagination.test.tsx
+        symbol: Pagination previous and next > disables both with one page
+  metadata:
+    created_at: 2026-12-22T02:14:36.945Z
+    updated_at: 2026-12-22T02:14:36.945Z
+    version: 1
+testing.testcasesketch.pagination-previous-and-next-disables-next-on-the-last-page-and-leaves-previous-enabled:
+  id: 0c6a24e3-7aeb-476a-816f-8abda7ff1016
+  path: testing.testcasesketch.pagination-previous-and-next-disables-next-on-the-last-page-and-leaves-previous-enabled
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: Pagination previous and next > disables next on the last page and leaves previous enabled
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: src/components/__tests__/pagination.test.tsx
+        symbol: Pagination previous and next > disables next on the last page and leaves previous enabled
+  metadata:
+    created_at: 2026-12-22T02:14:36.945Z
+    updated_at: 2026-12-22T02:14:36.945Z
+    version: 1
+testing.testcasesketch.pagination-previous-and-next-disables-previous-on-the-first-page-and-leaves-next-enabled:
+  id: 2ae935b3-a6f5-4598-8d4d-13e3b2ca2a1e
+  path: testing.testcasesketch.pagination-previous-and-next-disables-previous-on-the-first-page-and-leaves-next-enabled
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: Pagination previous and next > disables previous on the first page and leaves next enabled
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: src/components/__tests__/pagination.test.tsx
+        symbol: Pagination previous and next > disables previous on the first page and leaves next enabled
+  metadata:
+    created_at: 2026-12-22T02:14:36.945Z
+    updated_at: 2026-12-22T02:14:36.945Z
+    version: 1
+testing.testcasesketch.pagination-previous-and-next-does-nothing-when-a-disabled-end-is-clicked:
+  id: 09451bd7-4166-4ae6-aec5-d9646e0a1c21
+  path: testing.testcasesketch.pagination-previous-and-next-does-nothing-when-a-disabled-end-is-clicked
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: Pagination previous and next > does nothing when a disabled end is clicked
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: src/components/__tests__/pagination.test.tsx
+        symbol: Pagination previous and next > does nothing when a disabled end is clicked
+  metadata:
+    created_at: 2026-12-22T02:14:36.945Z
+    updated_at: 2026-12-22T02:14:36.945Z
+    version: 1
+testing.testcasesketch.pagination-previous-and-next-is-controlled-it-shows-the-page-it-is-given-until-the-owner-changes-it:
+  id: d2a085a6-79ed-4557-9b08-072c33afde08
+  path: testing.testcasesketch.pagination-previous-and-next-is-controlled-it-shows-the-page-it-is-given-until-the-owner-changes-it
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: "Pagination previous and next > is controlled: it shows the page it is given until the owner changes it"
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: src/components/__tests__/pagination.test.tsx
+        symbol: "Pagination previous and next > is controlled: it shows the page it is given until the owner changes it"
+  metadata:
+    created_at: 2026-12-22T02:14:36.945Z
+    updated_at: 2026-12-22T02:14:36.945Z
+    version: 1
+testing.testcasesketch.pagination-previous-and-next-leaves-both-enabled-in-the-middle:
+  id: 4133307d-1426-454a-abe2-8e262335481e
+  path: testing.testcasesketch.pagination-previous-and-next-leaves-both-enabled-in-the-middle
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: Pagination previous and next > leaves both enabled in the middle
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: src/components/__tests__/pagination.test.tsx
+        symbol: Pagination previous and next > leaves both enabled in the middle
+  metadata:
+    created_at: 2026-12-22T02:14:36.945Z
+    updated_at: 2026-12-22T02:14:36.945Z
+    version: 1
+testing.testcasesketch.pagination-previous-and-next-steps-from-the-page-it-shows-not-from-one-past-the-end:
+  id: 35efbdee-5e58-4e4b-a934-9c9804e92a11
+  path: testing.testcasesketch.pagination-previous-and-next-steps-from-the-page-it-shows-not-from-one-past-the-end
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: Pagination previous and next > steps from the page it shows, not from one past the end
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: src/components/__tests__/pagination.test.tsx
+        symbol: Pagination previous and next > steps from the page it shows, not from one past the end
+  metadata:
+    created_at: 2026-12-22T02:14:36.946Z
+    updated_at: 2026-12-22T02:14:36.946Z
+    version: 1
+testing.testcasesketch.pagination-previous-and-next-walks-the-whole-list-under-an-owner-and-both-ends-read-as-disabled:
+  id: bde09254-015c-4c84-bae0-d386467b6d5f
+  path: testing.testcasesketch.pagination-previous-and-next-walks-the-whole-list-under-an-owner-and-both-ends-read-as-disabled
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: Pagination previous and next > walks the whole list under an owner, and both ends read as disabled
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: src/components/__tests__/pagination.test.tsx
+        symbol: Pagination previous and next > walks the whole list under an owner, and both ends read as disabled
+  metadata:
+    created_at: 2026-12-22T02:14:36.946Z
+    updated_at: 2026-12-22T02:14:36.946Z
+    version: 1
+testing.testcasesketch.pagination-screen-reader-behaviour-has-no-first-or-last-button:
+  id: aea01894-8a70-47dc-9d8f-07e7616e55c0
+  path: testing.testcasesketch.pagination-screen-reader-behaviour-has-no-first-or-last-button
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: Pagination screen reader behaviour > has no first or last button
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: src/components/__tests__/pagination.test.tsx
+        symbol: Pagination screen reader behaviour > has no first or last button
+  metadata:
+    created_at: 2026-12-22T02:14:36.946Z
+    updated_at: 2026-12-22T02:14:36.946Z
+    version: 1
+testing.testcasesketch.pagination-screen-reader-behaviour-is-a-nav-labelled-pagination:
+  id: 932a7ffa-88f2-490f-9137-17d37dece865
+  path: testing.testcasesketch.pagination-screen-reader-behaviour-is-a-nav-labelled-pagination
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: Pagination screen reader behaviour > is a nav labelled "Pagination"
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: src/components/__tests__/pagination.test.tsx
+        symbol: Pagination screen reader behaviour > is a nav labelled "Pagination"
+  metadata:
+    created_at: 2026-12-22T02:14:36.946Z
+    updated_at: 2026-12-22T02:14:36.946Z
+    version: 1
+testing.testcasesketch.pagination-screen-reader-behaviour-keeps-the-same-live-region-element-as-the-page-changes-so-the-b8d10a0a:
+  id: 519864ef-14f4-4155-b956-60b3cac22870
+  path: testing.testcasesketch.pagination-screen-reader-behaviour-keeps-the-same-live-region-element-as-the-page-changes-so-the-b8d10a0a
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: Pagination screen reader behaviour > keeps the same live region element as the page changes, so the change is announced
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: src/components/__tests__/pagination.test.tsx
+        symbol: Pagination screen reader behaviour > keeps the same live region element as the page changes, so the change is announced
+  metadata:
+    created_at: 2026-12-22T02:14:36.946Z
+    updated_at: 2026-12-22T02:14:36.946Z
+    version: 1
+testing.testcasesketch.pagination-screen-reader-behaviour-names-the-buttons-previous-page-and-next-page-and-hides-their-c5f03ca3:
+  id: 6c4d9a35-c86e-4d0d-8dd3-55f797c5eb44
+  path: testing.testcasesketch.pagination-screen-reader-behaviour-names-the-buttons-previous-page-and-next-page-and-hides-their-c5f03ca3
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: Pagination screen reader behaviour > names the buttons "Previous page" and "Next page" and hides their icons
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: src/components/__tests__/pagination.test.tsx
+        symbol: Pagination screen reader behaviour > names the buttons "Previous page" and "Next page" and hides their icons
+  metadata:
+    created_at: 2026-12-22T02:14:36.946Z
+    updated_at: 2026-12-22T02:14:36.946Z
+    version: 1
+testing.testcasesketch.pagination-screen-reader-behaviour-puts-the-range-and-only-the-range-in-a-polite-live-region-that-e42bdff4:
+  id: 0818d6f8-9414-4ebb-9b16-f154336cb0e1
+  path: testing.testcasesketch.pagination-screen-reader-behaviour-puts-the-range-and-only-the-range-in-a-polite-live-region-that-e42bdff4
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: Pagination screen reader behaviour > puts the range, and only the range, in a polite live region that is read whole
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: src/components/__tests__/pagination.test.tsx
+        symbol: Pagination screen reader behaviour > puts the range, and only the range, in a polite live region that is read whole
+  metadata:
+    created_at: 2026-12-22T02:14:36.946Z
+    updated_at: 2026-12-22T02:14:36.946Z
+    version: 1
+testing.testcasesketch.pagination-screen-reader-behaviour-takes-another-name-when-a-page-holds-more-than-one-pager:
+  id: 80f17e6c-6469-4704-946c-cdfd9f08f8da
+  path: testing.testcasesketch.pagination-screen-reader-behaviour-takes-another-name-when-a-page-holds-more-than-one-pager
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: Pagination screen reader behaviour > takes another name when a page holds more than one pager
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: src/components/__tests__/pagination.test.tsx
+        symbol: Pagination screen reader behaviour > takes another name when a page holds more than one pager
+  metadata:
+    created_at: 2026-12-22T02:14:36.946Z
+    updated_at: 2026-12-22T02:14:36.946Z
+    version: 1
+testing.testcasesketch.pagination-size-picker-does-not-call-on-page-change-itself-the-owner-decides-where-the-page-goes:
+  id: 6397d38c-2045-4aed-ba73-d98bda3cfc05
+  path: testing.testcasesketch.pagination-size-picker-does-not-call-on-page-change-itself-the-owner-decides-where-the-page-goes
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: "Pagination size picker > does not call onPageChange itself: the owner decides where the page goes"
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: src/components/__tests__/pagination.test.tsx
+        symbol: "Pagination size picker > does not call onPageChange itself: the owner decides where the page goes"
+  metadata:
+    created_at: 2026-12-22T02:14:36.946Z
+    updated_at: 2026-12-22T02:14:36.946Z
+    version: 1
+testing.testcasesketch.pagination-size-picker-offers-the-current-size-even-when-it-is-not-listed:
+  id: 1d78382d-3179-4045-9004-e642a7ca2fc3
+  path: testing.testcasesketch.pagination-size-picker-offers-the-current-size-even-when-it-is-not-listed
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: Pagination size picker > offers the current size even when it is not listed
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: src/components/__tests__/pagination.test.tsx
+        symbol: Pagination size picker > offers the current size even when it is not listed
+  metadata:
+    created_at: 2026-12-22T02:14:36.946Z
+    updated_at: 2026-12-22T02:14:36.946Z
+    version: 1
+testing.testcasesketch.pagination-size-picker-opens-from-the-keyboard-and-calls-on-page-size-change-with-the-size-as-a-9b1a04e3:
+  id: afcc21e4-0329-402d-8d07-2f42fed8a3ec
+  path: testing.testcasesketch.pagination-size-picker-opens-from-the-keyboard-and-calls-on-page-size-change-with-the-size-as-a-9b1a04e3
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: Pagination size picker > opens from the keyboard and calls onPageSizeChange with the size as a number
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: src/components/__tests__/pagination.test.tsx
+        symbol: Pagination size picker > opens from the keyboard and calls onPageSizeChange with the size as a number
+  metadata:
+    created_at: 2026-12-22T02:14:36.946Z
+    updated_at: 2026-12-22T02:14:36.946Z
+    version: 1
+testing.testcasesketch.pagination-size-picker-renders-a-select-whose-name-is-rows:
+  id: 178a04f0-68a2-4d5e-8bea-725eba54cb3a
+  path: testing.testcasesketch.pagination-size-picker-renders-a-select-whose-name-is-rows
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: Pagination size picker > renders a Select whose name is "Rows"
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: src/components/__tests__/pagination.test.tsx
+        symbol: Pagination size picker > renders a Select whose name is "Rows"
+  metadata:
+    created_at: 2026-12-22T02:14:36.946Z
+    updated_at: 2026-12-22T02:14:36.946Z
+    version: 1
+testing.testcasesketch.pagination-size-picker-shows-no-picker-with-page-sizes-alone-or-on-page-size-change-alone:
+  id: d77331f9-bb76-48e3-b203-eca23561867e
+  path: testing.testcasesketch.pagination-size-picker-shows-no-picker-with-page-sizes-alone-or-on-page-size-change-alone
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: Pagination size picker > shows no picker with pageSizes alone or onPageSizeChange alone
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: src/components/__tests__/pagination.test.tsx
+        symbol: Pagination size picker > shows no picker with pageSizes alone or onPageSizeChange alone
+  metadata:
+    created_at: 2026-12-22T02:14:36.946Z
+    updated_at: 2026-12-22T02:14:36.946Z
+    version: 1
+testing.testcasesketch.pagination-size-picker-shows-the-current-size-and-offers-the-sizes-ascending:
+  id: eec88860-ec95-4b73-b7e3-4b24ed575128
+  path: testing.testcasesketch.pagination-size-picker-shows-the-current-size-and-offers-the-sizes-ascending
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: Pagination size picker > shows the current size and offers the sizes, ascending
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: src/components/__tests__/pagination.test.tsx
+        symbol: Pagination size picker > shows the current size and offers the sizes, ascending
+  metadata:
+    created_at: 2026-12-22T02:14:36.946Z
+    updated_at: 2026-12-22T02:14:36.946Z
+    version: 1
+testing.testcasesketch.pagination-size-picker-works-under-an-owner-a-new-size-starts-again-at-page-1-and-changes-the-range-ed5c309c:
+  id: ca4dc0b0-3052-4764-aa76-a018b8ce6fdf
+  path: testing.testcasesketch.pagination-size-picker-works-under-an-owner-a-new-size-starts-again-at-page-1-and-changes-the-range-ed5c309c
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: "Pagination size picker > works under an owner: a new size starts again at page 1 and changes the range and the page count"
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: src/components/__tests__/pagination.test.tsx
+        symbol: "Pagination size picker > works under an owner: a new size starts again at page 1 and changes the range and the page count"
+  metadata:
+    created_at: 2026-12-22T02:14:36.946Z
+    updated_at: 2026-12-22T02:14:36.946Z
+    version: 1
+testing.testcasesketch.pagination-snapshots-section-matches-the-snapshot-in-both-canvases:
+  id: 9fdcbeae-0f3b-4e0e-92d3-925ee0485751
+  path: testing.testcasesketch.pagination-snapshots-section-matches-the-snapshot-in-both-canvases
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: Pagination > snapshots > ${section} matches the snapshot in both canvases
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: tests/pagination.spec.ts
+        symbol: Pagination > snapshots > ${section} matches the snapshot in both canvases
+  metadata:
+    created_at: 2026-12-22T02:14:36.947Z
+    updated_at: 2026-12-22T02:14:36.947Z
+    version: 1
+testing.testcasesketch.pagination-under-a-table-draws-no-bar-when-the-pager-renders-nothing:
+  id: d4a9dcc0-7520-4772-b16a-696a443a0f33
+  path: testing.testcasesketch.pagination-under-a-table-draws-no-bar-when-the-pager-renders-nothing
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: Pagination > under a Table > draws no bar when the pager renders nothing
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: tests/pagination.spec.ts
+        symbol: Pagination > under a Table > draws no bar when the pager renders nothing
+  metadata:
+    created_at: 2026-12-22T02:14:36.947Z
+    updated_at: 2026-12-22T02:14:36.947Z
+    version: 1
+testing.testcasesketch.pagination-under-a-table-is-a-nav-labelled-pagination-in-a-tfoot-row-that-spans-the-table:
+  id: 7078a2c9-cb63-406f-b781-ef4dc429de0e
+  path: testing.testcasesketch.pagination-under-a-table-is-a-nav-labelled-pagination-in-a-tfoot-row-that-spans-the-table
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: Pagination > under a Table > is a nav labelled "Pagination" in a tfoot row that spans the table
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: tests/pagination.spec.ts
+        symbol: Pagination > under a Table > is a nav labelled "Pagination" in a tfoot row that spans the table
+  metadata:
+    created_at: 2026-12-22T02:14:36.947Z
+    updated_at: 2026-12-22T02:14:36.947Z
+    version: 1
+testing.testcasesketch.pagination-under-a-table-the-table-draws-the-border-between-the-rows-and-the-footer-the-pager-draws-944d8d66:
+  id: d4513e57-d1a0-4eaf-ab9b-a7204e3ec6ef
+  path: testing.testcasesketch.pagination-under-a-table-the-table-draws-the-border-between-the-rows-and-the-footer-the-pager-draws-944d8d66
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: Pagination > under a Table > the table draws the border between the rows and the footer, the pager draws none
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: tests/pagination.spec.ts
+        symbol: Pagination > under a Table > the table draws the border between the rows and the footer, the pager draws none
+  metadata:
+    created_at: 2026-12-22T02:14:36.947Z
+    updated_at: 2026-12-22T02:14:36.947Z
+    version: 1
+testing.testcasesketch.pagination-with-no-rows-renders-again-once-rows-arrive:
+  id: 68c16b7c-63b4-4fb8-9718-a3bf09f69caa
+  path: testing.testcasesketch.pagination-with-no-rows-renders-again-once-rows-arrive
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: Pagination with no rows > renders again once rows arrive
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: src/components/__tests__/pagination.test.tsx
+        symbol: Pagination with no rows > renders again once rows arrive
+  metadata:
+    created_at: 2026-12-22T02:14:36.946Z
+    updated_at: 2026-12-22T02:14:36.946Z
+    version: 1
+testing.testcasesketch.pagination-with-no-rows-renders-nothing-for-a-negative-total-and-shows-a-zero-page-size-as-one-row-28b34fd2:
+  id: 3acf00b1-8b8b-4bf1-93ea-962776a52fc8
+  path: testing.testcasesketch.pagination-with-no-rows-renders-nothing-for-a-negative-total-and-shows-a-zero-page-size-as-one-row-28b34fd2
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: Pagination with no rows > renders nothing for a negative total, and shows a zero page size as one row per page
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: src/components/__tests__/pagination.test.tsx
+        symbol: Pagination with no rows > renders nothing for a negative total, and shows a zero page size as one row per page
+  metadata:
+    created_at: 2026-12-22T02:14:36.946Z
+    updated_at: 2026-12-22T02:14:36.946Z
+    version: 1
+testing.testcasesketch.pagination-with-no-rows-renders-nothing-when-total-is-0-whatever-else-it-is-given:
+  id: 62500295-f272-43ce-ac8c-50ed55080353
+  path: testing.testcasesketch.pagination-with-no-rows-renders-nothing-when-total-is-0-whatever-else-it-is-given
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: Pagination with no rows > renders nothing when total is 0, whatever else it is given
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: src/components/__tests__/pagination.test.tsx
+        symbol: Pagination with no rows > renders nothing when total is 0, whatever else it is given
+  metadata:
+    created_at: 2026-12-22T02:14:36.946Z
+    updated_at: 2026-12-22T02:14:36.946Z
+    version: 1
 testing.testcasesketch.pane-rail-mark-keys-gives-duplicate-ids-distinct-keys-in-position-order:
   id: 331f28a6-4c30-4dfd-90c5-77cd603d8bbb
   path: testing.testcasesketch.pane-rail-mark-keys-gives-duplicate-ids-distinct-keys-in-position-order
@@ -42019,6 +43009,114 @@ testing.testcasesketch.table-attributes-and-row-props-takes-no-row-props-as-befo
   metadata:
     created_at: 2026-12-22T01:09:57.505Z
     updated_at: 2026-12-22T01:09:57.505Z
+    version: 1
+testing.testcasesketch.table-footer-draws-no-footer-without-one:
+  id: 2a015200-799b-410a-81db-be74c0b92322
+  path: testing.testcasesketch.table-footer-draws-no-footer-without-one
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: Table footer > draws no footer without one
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: src/components/__tests__/pagination.test.tsx
+        symbol: Table footer > draws no footer without one
+  metadata:
+    created_at: 2026-12-22T02:14:36.946Z
+    updated_at: 2026-12-22T02:14:36.946Z
+    version: 1
+testing.testcasesketch.table-footer-draws-nothing-for-a-null-or-false-footer:
+  id: 6b6d3987-b899-44ce-a181-6939002b4b44
+  path: testing.testcasesketch.table-footer-draws-nothing-for-a-null-or-false-footer
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: Table footer > draws nothing for a null or false footer
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: src/components/__tests__/pagination.test.tsx
+        symbol: Table footer > draws nothing for a null or false footer
+  metadata:
+    created_at: 2026-12-22T02:14:36.946Z
+    updated_at: 2026-12-22T02:14:36.946Z
+    version: 1
+testing.testcasesketch.table-footer-draws-the-footer-in-a-tfoot-row-after-the-body-spanning-every-column:
+  id: 0bfaa100-ffa4-4a24-988e-2ce8f97567df
+  path: testing.testcasesketch.table-footer-draws-the-footer-in-a-tfoot-row-after-the-body-spanning-every-column
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: Table footer > draws the footer in a <tfoot> row after the body, spanning every column
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: src/components/__tests__/pagination.test.tsx
+        symbol: Table footer > draws the footer in a <tfoot> row after the body, spanning every column
+  metadata:
+    created_at: 2026-12-22T02:14:36.946Z
+    updated_at: 2026-12-22T02:14:36.946Z
+    version: 1
+testing.testcasesketch.table-footer-keeps-the-footer-row-out-of-the-data-rows:
+  id: 54e755f6-a019-4662-85eb-a0b0f5e02c89
+  path: testing.testcasesketch.table-footer-keeps-the-footer-row-out-of-the-data-rows
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: Table footer > keeps the footer row out of the data rows
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: src/components/__tests__/pagination.test.tsx
+        symbol: Table footer > keeps the footer row out of the data rows
+  metadata:
+    created_at: 2026-12-22T02:14:36.946Z
+    updated_at: 2026-12-22T02:14:36.946Z
+    version: 1
+testing.testcasesketch.table-footer-shows-a-pagination-in-the-footer-under-loading-and-under-the-empty-state:
+  id: 5d057450-b21d-4f11-9369-873cd68cedc2
+  path: testing.testcasesketch.table-footer-shows-a-pagination-in-the-footer-under-loading-and-under-the-empty-state
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: Table footer > shows a Pagination in the footer, under loading and under the empty state
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: src/components/__tests__/pagination.test.tsx
+        symbol: Table footer > shows a Pagination in the footer, under loading and under the empty state
+  metadata:
+    created_at: 2026-12-22T02:14:36.946Z
+    updated_at: 2026-12-22T02:14:36.946Z
+    version: 1
+testing.testcasesketch.table-footer-spans-the-select-column-too:
+  id: 1a81181a-a7dd-4431-bf62-bd739f6ef1ca
+  path: testing.testcasesketch.table-footer-spans-the-select-column-too
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: Table footer > spans the select column too
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: src/components/__tests__/pagination.test.tsx
+        symbol: Table footer > spans the select column too
+  metadata:
+    created_at: 2026-12-22T02:14:36.946Z
+    updated_at: 2026-12-22T02:14:36.946Z
     version: 1
 testing.testcasesketch.table-loading-disables-select-all-while-loading-there-is-nothing-on-screen-to-select:
   id: cf762cc9-29bd-4f68-a206-1dede3b0e7c7
