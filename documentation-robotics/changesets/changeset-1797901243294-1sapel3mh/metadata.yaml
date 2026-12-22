@@ -1,0 +1,17 @@
+id: changeset-1797901243294-1sapel3mh
+name: browser-launch-check-724
+description: |-
+  One script installs the Playwright browsers and fails, naming the browser, when one cannot launch; ci.yml, release.yml, update-snapshots.yml and Dockerfile.agent all call it (#724).
+
+  **In scope:**
+  - New `technology.artifact.playwright-browser-install-script` (scripts/install-playwright-browsers.mjs): runs `playwright install --with-deps chromium firefox webkit` (900 s), falls back to the browsers alone, then launches each browser headless and exits 1 naming every one that cannot.
+  - The three workflows and `Dockerfile.agent` call it in place of their four copies of the install-and-fall-back shell.
+
+  **Out of scope:** the Playwright config, the test suite, the snapshots.
+created: 2026-12-22T01:00:43.320Z
+modified: 2026-12-22T01:14:53.552Z
+status: committed
+baseSnapshot: v2:sha256:2e9c52e70e0397df966de4ea874abf3ddf460fca4d0655e8a75361d64b41f5ba
+origin:
+  kind: plan
+purpose: plan

@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { TextInput, TextArea, NumberInput, Select, TriState, Checkbox, Field } from '@tinkermonkey/heimdall-ui'
+import { TextInput, TextArea, NumberInput, Select, TriState, Checkbox, RadioGroup, Radio, Chip, Field } from '@tinkermonkey/heimdall-ui'
 import { PageHeader, ShowcaseSection, DemoRow, DemoGrid, DemoCard, PropsTable, PropRow } from '../components/ShowcaseSection'
 
 /** Portal section shared by the dropdown pages (behaviour change in 0.11). */
@@ -374,6 +374,81 @@ export function CheckboxShowcase() {
           <PropRow name="indeterminate" type="boolean" def="false" description="Shows the dash; sets aria-checked to mixed." />
           <PropRow name="className" type="string" description="Class names for the wrapping label." />
           <PropRow name="...InputHTMLAttributes" type="" description="Everything else goes onto the input (name, value, id, aria-*)." />
+        </PropsTable>
+      </ShowcaseSection>
+    </div>
+  )
+}
+
+export function RadioGroupShowcase() {
+  const [policy, setPolicy] = useState('plan')
+  const [definition, setDefinition] = useState('c1')
+  return (
+    <div>
+      <PageHeader name="RadioGroup" description="A choose-one group of native radio inputs in a fieldset with a legend, drawn like Checkbox. The options share one name, so the browser does the keyboard work: Tab enters at the selected option, and the arrow keys move to the next enabled option and select it." />
+      <ShowcaseSection label="Controlled" description="value and onValueChange; label and description take any content. A disabled option is skipped by the arrow keys.">
+        <RadioGroup legend="When a change conflicts" value={policy} onValueChange={setPolicy}>
+          <Radio value="model" label="Keep the model's version" description="The plan's change is dropped." />
+          <Radio value="plan" label="Take the plan's version" description="The model is overwritten on landing." />
+          <Radio value="ask" label="Ask each time" description="Needs a reviewer on the changeset." disabled />
+        </RadioGroup>
+        <div style={{ marginTop: 8, fontFamily: 'var(--font-mono)', fontSize: 11, color: 'rgb(var(--canvas-fg-2))' }}>policy: {policy}</div>
+      </ShowcaseSection>
+      <ShowcaseSection label="Uncontrolled and horizontal" description="defaultValue leaves the state to the group; name is what a plain form submits.">
+        <RadioGroup legend="Density" orientation="horizontal" defaultValue="cozy" name="density">
+          <Radio value="compact" label="Compact" />
+          <Radio value="cozy" label="Cozy" />
+          <Radio value="roomy" label="Roomy" />
+        </RadioGroup>
+      </ShowcaseSection>
+      <ShowcaseSection label="Disabled and error" description="error is a flag or a message; a message is linked to the group with aria-describedby.">
+        <DemoGrid cols={2} gap={24}>
+          <RadioGroup legend="Disabled group" defaultValue="b" disabled>
+            <Radio value="a" label="Option A" />
+            <Radio value="b" label="Option B" />
+          </RadioGroup>
+          <RadioGroup legend="With an error" error="Choose one before landing.">
+            <Radio value="a" label="Option A" />
+            <Radio value="b" label="Option B" />
+          </RadioGroup>
+        </DemoGrid>
+      </ShowcaseSection>
+      <ShowcaseSection label='variant="card"' description="Each option is a bordered card that selects on a click anywhere in it, with an amber border when selected. The label can hold badges.">
+        <RadioGroup legend="Definition for cls_organism" variant="card" value={definition} onValueChange={setDefinition}>
+          <Radio
+            value="c1"
+            label={<span style={{ display: 'inline-flex', gap: 8, alignItems: 'center' }}>Candidate 1 <Chip>0.91</Chip> <Chip>wikidata</Chip></span>}
+            description="Any individual living thing: a plant, animal, fungus or microbe."
+          />
+          <Radio
+            value="c2"
+            label={<span style={{ display: 'inline-flex', gap: 8, alignItems: 'center' }}>Candidate 2 <Chip>0.74</Chip> <Chip>source text</Chip></span>}
+            description="A form of life considered as an entity, an animal, plant, fungus or micro-organism."
+          />
+        </RadioGroup>
+      </ShowcaseSection>
+      <ShowcaseSection label="RadioGroup props">
+        <PropsTable>
+          <PropRow name="legend" type="ReactNode" description="The group's visible name, drawn as the legend. Without one, pass aria-label." />
+          <PropRow name="value" type="string" description="The selected option's value (controlled); pair with onValueChange." />
+          <PropRow name="defaultValue" type="string" description="Initial selection when uncontrolled." />
+          <PropRow name="onValueChange" type="(value: string) => void" description="Called with the new value when the selection changes, by click or arrow key." />
+          <PropRow name="name" type="string" description="The inputs' shared name, so a plain form submits the choice. Default: generated." />
+          <PropRow name="error" type="ReactNode" description="true draws the error state; any other content is shown under the options and linked with aria-describedby." />
+          <PropRow name="disabled" type="boolean" def="false" description="Disables every option, through the fieldset." />
+          <PropRow name="orientation" type="'vertical' | 'horizontal'" def="'vertical'" description="Which way the options run." />
+          <PropRow name="variant" type="'default' | 'card'" def="'default'" description="card draws each option as a bordered card." />
+          <PropRow name="...FieldsetHTMLAttributes" type="" description="Everything else, className included, goes onto the fieldset." />
+        </PropsTable>
+      </ShowcaseSection>
+      <ShowcaseSection label="Radio props">
+        <PropsTable>
+          <PropRow name="value" type="string" description="What the group's value becomes when this option is selected." />
+          <PropRow name="label" type="ReactNode" description="The option's text; clicking it selects the option. Without one, pass aria-label." />
+          <PropRow name="description" type="ReactNode" description="A second line under the label; linked with aria-describedby." />
+          <PropRow name="disabled" type="boolean" def="false" description="Disables this option." />
+          <PropRow name="className" type="string" description="Class names for the wrapping label." />
+          <PropRow name="...InputHTMLAttributes" type="" description="Everything else goes onto the input: data-testid, id, aria-*, onClick." />
         </PropsTable>
       </ShowcaseSection>
     </div>

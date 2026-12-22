@@ -1,0 +1,14 @@
+id: changeset-1797901753086-z6m504r6l
+name: extract-d732801..39c6578
+description: As-built record of the Table loading, attributes, controlled sort and select-all build (#663), to verify the table-loading-sort-selection-663 plan.
+created: 2026-12-22T01:09:13.113Z
+modified: 2026-12-22T01:27:32.013Z
+status: recorded
+baseSnapshot: v2:sha256:2e9c52e70e0397df966de4ea874abf3ddf460fca4d0655e8a75361d64b41f5ba
+origin:
+  kind: extract
+purpose: verification
+verifies: changeset-1797901200816-4q2ch6yin
+scope:
+  since: origin/main
+  codeCommit: 39c6578bb4cf167310680cc78e675e5fb426b91d

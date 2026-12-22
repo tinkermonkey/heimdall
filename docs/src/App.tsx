@@ -5,7 +5,7 @@ import { IntroductionShowcase } from './showcases/IntroductionShowcase'
 import { ColorsShowcase, TypographyShowcase, SpacingShowcase, RadiusShowcase, UtilitiesShowcase } from './showcases/FoundationShowcase'
 import { IconShowcase, SkeletonShowcase, ButtonShowcase, ChipShowcase, BadgeShowcase, VersionPillShowcase, SegmentedControlShowcase } from './showcases/PrimitivesShowcase'
 import { AvatarShowcase } from './showcases/AvatarShowcase'
-import { TextInputShowcase, TextAreaShowcase, NumberInputShowcase, SelectShowcase, TriStateShowcase, CheckboxShowcase, FieldShowcase } from './showcases/InputsShowcase'
+import { TextInputShowcase, TextAreaShowcase, NumberInputShowcase, SelectShowcase, TriStateShowcase, CheckboxShowcase, RadioGroupShowcase, FieldShowcase } from './showcases/InputsShowcase'
 import { StatTileShowcase, StatGridShowcase, TableShowcase, KVGridShowcase, EmptyStateShowcase } from './showcases/DataDisplayShowcase'
 import { NavItemShowcase, SidebarShowcase, TopbarShowcase, TabBarShowcase } from './showcases/NavigationShowcase'
 import { TitlebarShowcase, AppTitleShowcase, StatusbarShowcase, ShellLayoutShowcase } from './showcases/ShellShowcase'
@@ -97,6 +97,7 @@ const SHOWCASE_MAP: Record<string, React.ComponentType> = {
   select: SelectShowcase,
   'tri-state': TriStateShowcase,
   checkbox: CheckboxShowcase,
+  'radio-group': RadioGroupShowcase,
   field: FieldShowcase,
   'filter-dropdown': FilterDropdownShowcase,
   // Data Display
@@ -254,6 +255,7 @@ const NAV_SECTIONS: NavSection[] = [
       { id: 'select', label: 'Select', icon: 'chevronDown' },
       { id: 'tri-state', label: 'TriState', icon: 'check' },
       { id: 'checkbox', label: 'Checkbox', icon: 'check' },
+      { id: 'radio-group', label: 'RadioGroup', icon: 'check' },
       { id: 'field', label: 'Field', icon: 'layout' },
       { id: 'filter-dropdown', label: 'FilterDropdown', icon: 'filter' },
     ],

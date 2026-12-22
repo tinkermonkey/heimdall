@@ -38039,6 +38039,492 @@ testing.testcasesketch.radial-tree-layout-trunk-boundaries-does-not-overlap-boun
     created_at: 2026-11-24T19:01:20.544Z
     updated_at: 2026-11-24T19:01:20.544Z
     version: 1
+testing.testcasesketch.radio-card-variant-each-option-is-a-label-the-card-styles-hang-on-the-selected-one-is-marked:
+  id: 423241f6-e03e-4c7a-8565-cb4ed21aee97
+  path: testing.testcasesketch.radio-card-variant-each-option-is-a-label-the-card-styles-hang-on-the-selected-one-is-marked
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: "Radio > card variant: each option is a label the card styles hang on; the selected one is marked"
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: src/components/__tests__/RadioGroup.test.tsx
+        symbol: "Radio > card variant: each option is a label the card styles hang on; the selected one is marked"
+  metadata:
+    created_at: 2026-12-22T01:11:59.752Z
+    updated_at: 2026-12-22T01:11:59.752Z
+    version: 1
+testing.testcasesketch.radio-data-testid-the-ref-and-other-props-go-on-the-input-class-name-goes-on-the-label:
+  id: eb6fe432-a914-4d89-97f8-69336ec0736d
+  path: testing.testcasesketch.radio-data-testid-the-ref-and-other-props-go-on-the-input-class-name-goes-on-the-label
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: Radio > data-testid, the ref and other props go on the input; className goes on the label
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: src/components/__tests__/RadioGroup.test.tsx
+        symbol: Radio > data-testid, the ref and other props go on the input; className goes on the label
+  metadata:
+    created_at: 2026-12-22T01:11:59.752Z
+    updated_at: 2026-12-22T01:11:59.752Z
+    version: 1
+testing.testcasesketch.radio-draws-the-input-in-a-label-with-the-label-text-the-selected-option-is-marked:
+  id: adabd42f-db82-46c4-9c82-700c6866486a
+  path: testing.testcasesketch.radio-draws-the-input-in-a-label-with-the-label-text-the-selected-option-is-marked
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: Radio > draws the input in a label with the label text; the selected option is marked
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: src/components/__tests__/RadioGroup.test.tsx
+        symbol: Radio > draws the input in a label with the label text; the selected option is marked
+  metadata:
+    created_at: 2026-12-22T01:11:59.752Z
+    updated_at: 2026-12-22T01:11:59.752Z
+    version: 1
+testing.testcasesketch.radio-group-and-radio-card-a-click-anywhere-in-the-card-selects-it-and-gives-it-the-amber-border:
+  id: 505e5da8-b903-44cf-8a6d-f29af6b91340
+  path: testing.testcasesketch.radio-group-and-radio-card-a-click-anywhere-in-the-card-selects-it-and-gives-it-the-amber-border
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: "RadioGroup and Radio > card: a click anywhere in the card selects it and gives it the amber border"
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: tests/radio-group.spec.ts
+        symbol: "RadioGroup and Radio > card: a click anywhere in the card selects it and gives it the amber border"
+  metadata:
+    created_at: 2026-12-22T01:11:59.753Z
+    updated_at: 2026-12-22T01:11:59.753Z
+    version: 1
+testing.testcasesketch.radio-group-and-radio-card-variant-matches-the-snapshot-in-both-canvases:
+  id: bcdc1498-4820-4f01-a88b-fcef1eea6bd0
+  path: testing.testcasesketch.radio-group-and-radio-card-variant-matches-the-snapshot-in-both-canvases
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: RadioGroup and Radio > card variant matches the snapshot in both canvases
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: tests/radio-group.spec.ts
+        symbol: RadioGroup and Radio > card variant matches the snapshot in both canvases
+  metadata:
+    created_at: 2026-12-22T01:11:59.753Z
+    updated_at: 2026-12-22T01:11:59.753Z
+    version: 1
+testing.testcasesketch.radio-group-and-radio-disabled-group-every-option-is-disabled:
+  id: 4a16740b-7035-4d7d-822b-854a842e6811
+  path: testing.testcasesketch.radio-group-and-radio-disabled-group-every-option-is-disabled
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: "RadioGroup and Radio > disabled group: every option is disabled"
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: tests/radio-group.spec.ts
+        symbol: "RadioGroup and Radio > disabled group: every option is disabled"
+  metadata:
+    created_at: 2026-12-22T01:11:59.753Z
+    updated_at: 2026-12-22T01:11:59.753Z
+    version: 1
+testing.testcasesketch.radio-group-and-radio-each-option-names-itself-and-its-description-for-assistive-tech:
+  id: 2a9a375b-f5d0-4fcf-87d5-c1e2ad7b7d2a
+  path: testing.testcasesketch.radio-group-and-radio-each-option-names-itself-and-its-description-for-assistive-tech
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: RadioGroup and Radio > each option names itself and its description for assistive tech
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: tests/radio-group.spec.ts
+        symbol: RadioGroup and Radio > each option names itself and its description for assistive tech
+  metadata:
+    created_at: 2026-12-22T01:11:59.753Z
+    updated_at: 2026-12-22T01:11:59.753Z
+    version: 1
+testing.testcasesketch.radio-group-and-radio-error-the-group-is-invalid-and-its-message-is-linked:
+  id: 40dc2af4-221b-4e22-99a8-6734e07b5273
+  path: testing.testcasesketch.radio-group-and-radio-error-the-group-is-invalid-and-its-message-is-linked
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: "RadioGroup and Radio > error: the group is invalid and its message is linked"
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: tests/radio-group.spec.ts
+        symbol: "RadioGroup and Radio > error: the group is invalid and its message is linked"
+  metadata:
+    created_at: 2026-12-22T01:11:59.753Z
+    updated_at: 2026-12-22T01:11:59.753Z
+    version: 1
+testing.testcasesketch.radio-group-and-radio-focus-ring-tab-onto-the-selected-option-draws-it-in-both-canvases:
+  id: f5fb1e45-6c04-49c0-bd58-57656b7cea23
+  path: testing.testcasesketch.radio-group-and-radio-focus-ring-tab-onto-the-selected-option-draws-it-in-both-canvases
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: "RadioGroup and Radio > focus ring: Tab onto the selected option draws it, in both canvases"
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: tests/radio-group.spec.ts
+        symbol: "RadioGroup and Radio > focus ring: Tab onto the selected option draws it, in both canvases"
+  metadata:
+    created_at: 2026-12-22T01:11:59.753Z
+    updated_at: 2026-12-22T01:11:59.753Z
+    version: 1
+testing.testcasesketch.radio-group-and-radio-horizontal-group-matches-the-snapshot-in-both-canvases:
+  id: 3b830184-74e4-4c9f-90c8-2cd19418073a
+  path: testing.testcasesketch.radio-group-and-radio-horizontal-group-matches-the-snapshot-in-both-canvases
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: RadioGroup and Radio > horizontal group matches the snapshot in both canvases
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: tests/radio-group.spec.ts
+        symbol: RadioGroup and Radio > horizontal group matches the snapshot in both canvases
+  metadata:
+    created_at: 2026-12-22T01:11:59.753Z
+    updated_at: 2026-12-22T01:11:59.753Z
+    version: 1
+testing.testcasesketch.radio-group-and-radio-keys-tab-enters-at-the-selected-option-arrows-move-and-select-skipping-a-369aa82e:
+  id: 987275e0-d3cf-4c49-8e9f-d51079a6449b
+  path: testing.testcasesketch.radio-group-and-radio-keys-tab-enters-at-the-selected-option-arrows-move-and-select-skipping-a-369aa82e
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: "RadioGroup and Radio > keys: Tab enters at the selected option; arrows move and select, skipping a disabled one"
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: tests/radio-group.spec.ts
+        symbol: "RadioGroup and Radio > keys: Tab enters at the selected option; arrows move and select, skipping a disabled one"
+  metadata:
+    created_at: 2026-12-22T01:11:59.753Z
+    updated_at: 2026-12-22T01:11:59.753Z
+    version: 1
+testing.testcasesketch.radio-group-and-radio-keys-with-nothing-selected-tab-enters-at-the-first-option-and-an-arrow-selects:
+  id: 0b8974e6-def4-44d4-a5ee-aab005d7b632
+  path: testing.testcasesketch.radio-group-and-radio-keys-with-nothing-selected-tab-enters-at-the-first-option-and-an-arrow-selects
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: "RadioGroup and Radio > keys: with nothing selected Tab enters at the first option, and an arrow selects"
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: tests/radio-group.spec.ts
+        symbol: "RadioGroup and Radio > keys: with nothing selected Tab enters at the first option, and an arrow selects"
+  metadata:
+    created_at: 2026-12-22T01:11:59.753Z
+    updated_at: 2026-12-22T01:11:59.753Z
+    version: 1
+testing.testcasesketch.radio-group-and-radio-on-value-change-a-click-on-the-label-text-selects-and-a-disabled-option-does-5530c465:
+  id: 7d76db25-26ed-482b-9bb7-8daefb7b2368
+  path: testing.testcasesketch.radio-group-and-radio-on-value-change-a-click-on-the-label-text-selects-and-a-disabled-option-does-5530c465
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: "RadioGroup and Radio > onValueChange: a click on the label text selects, and a disabled option does not"
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: tests/radio-group.spec.ts
+        symbol: "RadioGroup and Radio > onValueChange: a click on the label text selects, and a disabled option does not"
+  metadata:
+    created_at: 2026-12-22T01:11:59.753Z
+    updated_at: 2026-12-22T01:11:59.753Z
+    version: 1
+testing.testcasesketch.radio-group-and-radio-states-selected-disabled-and-error-match-the-snapshot-in-both-canvases:
+  id: 1afb4510-ff28-444d-b51f-3a2ac7824ed5
+  path: testing.testcasesketch.radio-group-and-radio-states-selected-disabled-and-error-match-the-snapshot-in-both-canvases
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: "RadioGroup and Radio > states: selected, disabled and error match the snapshot in both canvases"
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: tests/radio-group.spec.ts
+        symbol: "RadioGroup and Radio > states: selected, disabled and error match the snapshot in both canvases"
+  metadata:
+    created_at: 2026-12-22T01:11:59.752Z
+    updated_at: 2026-12-22T01:11:59.752Z
+    version: 1
+testing.testcasesketch.radio-group-and-radio-the-options-share-one-name-so-a-plain-form-submits-the-choice:
+  id: 3dbbef3b-4514-469e-925c-06b91ff41a24
+  path: testing.testcasesketch.radio-group-and-radio-the-options-share-one-name-so-a-plain-form-submits-the-choice
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: RadioGroup and Radio > the options share one name, so a plain form submits the choice
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: tests/radio-group.spec.ts
+        symbol: RadioGroup and Radio > the options share one name, so a plain form submits the choice
+  metadata:
+    created_at: 2026-12-22T01:11:59.753Z
+    updated_at: 2026-12-22T01:11:59.753Z
+    version: 1
+testing.testcasesketch.radio-group-class-name-and-the-rest-of-the-props-go-on-the-fieldset-the-ref-is-the-fieldset:
+  id: 5c41ea6b-632d-4955-ba08-b54b3d2698ff
+  path: testing.testcasesketch.radio-group-class-name-and-the-rest-of-the-props-go-on-the-fieldset-the-ref-is-the-fieldset
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: RadioGroup > className and the rest of the props go on the fieldset; the ref is the fieldset
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: src/components/__tests__/RadioGroup.test.tsx
+        symbol: RadioGroup > className and the rest of the props go on the fieldset; the ref is the fieldset
+  metadata:
+    created_at: 2026-12-22T01:11:59.752Z
+    updated_at: 2026-12-22T01:11:59.752Z
+    version: 1
+testing.testcasesketch.radio-group-controlled-value-decides-on-value-change-reports-and-a-refused-change-leaves-the-c91a3a47:
+  id: 05eeeb69-ca6c-47b1-aea6-6a69ebbb7c1d
+  path: testing.testcasesketch.radio-group-controlled-value-decides-on-value-change-reports-and-a-refused-change-leaves-the-c91a3a47
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: "RadioGroup > controlled: value decides, onValueChange reports, and a refused change leaves the selection"
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: src/components/__tests__/RadioGroup.test.tsx
+        symbol: "RadioGroup > controlled: value decides, onValueChange reports, and a refused change leaves the selection"
+  metadata:
+    created_at: 2026-12-22T01:11:59.752Z
+    updated_at: 2026-12-22T01:11:59.752Z
+    version: 1
+testing.testcasesketch.radio-group-disabled-the-group-disables-the-fieldset-and-every-option-one-option-can-be-disabled-dd0bcaf3:
+  id: 285c91be-3566-4609-aa92-be5a76696fab
+  path: testing.testcasesketch.radio-group-disabled-the-group-disables-the-fieldset-and-every-option-one-option-can-be-disabled-dd0bcaf3
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: "RadioGroup > disabled: the group disables the fieldset and every option; one option can be disabled alone"
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: src/components/__tests__/RadioGroup.test.tsx
+        symbol: "RadioGroup > disabled: the group disables the fieldset and every option; one option can be disabled alone"
+  metadata:
+    created_at: 2026-12-22T01:11:59.752Z
+    updated_at: 2026-12-22T01:11:59.752Z
+    version: 1
+testing.testcasesketch.radio-group-draws-a-radiogroup-fieldset-with-a-legend-over-native-radio-inputs:
+  id: 62a9191d-23b9-40a8-a269-49eeae260a6c
+  path: testing.testcasesketch.radio-group-draws-a-radiogroup-fieldset-with-a-legend-over-native-radio-inputs
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: RadioGroup > draws a radiogroup fieldset with a legend over native radio inputs
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: src/components/__tests__/RadioGroup.test.tsx
+        symbol: RadioGroup > draws a radiogroup fieldset with a legend over native radio inputs
+  metadata:
+    created_at: 2026-12-22T01:11:59.751Z
+    updated_at: 2026-12-22T01:11:59.751Z
+    version: 1
+testing.testcasesketch.radio-group-error-true-marks-the-group-any-other-content-is-a-message-linked-with-aria-describedby:
+  id: cbd533f0-8b6f-4995-a4a1-7d63d1bf9d74
+  path: testing.testcasesketch.radio-group-error-true-marks-the-group-any-other-content-is-a-message-linked-with-aria-describedby
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: "RadioGroup > error: true marks the group; any other content is a message linked with aria-describedby"
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: src/components/__tests__/RadioGroup.test.tsx
+        symbol: "RadioGroup > error: true marks the group; any other content is a message linked with aria-describedby"
+  metadata:
+    created_at: 2026-12-22T01:11:59.752Z
+    updated_at: 2026-12-22T01:11:59.752Z
+    version: 1
+testing.testcasesketch.radio-group-keys-the-options-share-one-name-and-carry-no-key-handler-so-the-browser-moves-and-d69b2067:
+  id: 0b18f8e9-d9f9-4dad-a870-a6ad4d56f240
+  path: testing.testcasesketch.radio-group-keys-the-options-share-one-name-and-carry-no-key-handler-so-the-browser-moves-and-d69b2067
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: "RadioGroup > keys: the options share one name and carry no key handler, so the browser moves and selects"
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: src/components/__tests__/RadioGroup.test.tsx
+        symbol: "RadioGroup > keys: the options share one name and carry no key handler, so the browser moves and selects"
+  metadata:
+    created_at: 2026-12-22T01:11:59.752Z
+    updated_at: 2026-12-22T01:11:59.752Z
+    version: 1
+testing.testcasesketch.radio-group-nothing-is-selected-without-a-value-or-default-value:
+  id: de5fdd89-0f4d-49f5-920d-e28cad5143a8
+  path: testing.testcasesketch.radio-group-nothing-is-selected-without-a-value-or-default-value
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: RadioGroup > nothing is selected without a value or defaultValue
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: src/components/__tests__/RadioGroup.test.tsx
+        symbol: RadioGroup > nothing is selected without a value or defaultValue
+  metadata:
+    created_at: 2026-12-22T01:11:59.752Z
+    updated_at: 2026-12-22T01:11:59.752Z
+    version: 1
+testing.testcasesketch.radio-group-orientation-and-variant-add-their-classes:
+  id: d30a6b6e-46ca-4fe8-8b2e-ab3c714d4a09
+  path: testing.testcasesketch.radio-group-orientation-and-variant-add-their-classes
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: RadioGroup > orientation and variant add their classes
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: src/components/__tests__/RadioGroup.test.tsx
+        symbol: RadioGroup > orientation and variant add their classes
+  metadata:
+    created_at: 2026-12-22T01:11:59.752Z
+    updated_at: 2026-12-22T01:11:59.752Z
+    version: 1
+testing.testcasesketch.radio-group-two-groups-get-different-names:
+  id: e9f4455c-7b5e-41e6-a329-f838d2073147
+  path: testing.testcasesketch.radio-group-two-groups-get-different-names
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: RadioGroup > two groups get different names
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: src/components/__tests__/RadioGroup.test.tsx
+        symbol: RadioGroup > two groups get different names
+  metadata:
+    created_at: 2026-12-22T01:11:59.752Z
+    updated_at: 2026-12-22T01:11:59.752Z
+    version: 1
+testing.testcasesketch.radio-group-uncontrolled-default-value-selects-a-change-moves-the-selection-and-reports-it:
+  id: 3d6e5543-42ab-4fb6-8cbc-6cb2964ffd67
+  path: testing.testcasesketch.radio-group-uncontrolled-default-value-selects-a-change-moves-the-selection-and-reports-it
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: "RadioGroup > uncontrolled: defaultValue selects, a change moves the selection and reports it"
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: src/components/__tests__/RadioGroup.test.tsx
+        symbol: "RadioGroup > uncontrolled: defaultValue selects, a change moves the selection and reports it"
+  metadata:
+    created_at: 2026-12-22T01:11:59.752Z
+    updated_at: 2026-12-22T01:11:59.752Z
+    version: 1
+testing.testcasesketch.radio-label-and-description-take-any-content-and-the-input-is-named-and-described-by-them:
+  id: 66efca11-a7d6-4b68-a30c-8491060b9cb9
+  path: testing.testcasesketch.radio-label-and-description-take-any-content-and-the-input-is-named-and-described-by-them
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: Radio > label and description take any content, and the input is named and described by them
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: src/components/__tests__/RadioGroup.test.tsx
+        symbol: Radio > label and description take any content, and the input is named and described by them
+  metadata:
+    created_at: 2026-12-22T01:11:59.752Z
+    updated_at: 2026-12-22T01:11:59.752Z
+    version: 1
+testing.testcasesketch.radio-must-be-inside-a-radio-group:
+  id: a70d3217-8fa8-4f7d-890a-afeeae14cbf6
+  path: testing.testcasesketch.radio-must-be-inside-a-radio-group
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: Radio > must be inside a RadioGroup
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: src/components/__tests__/RadioGroup.test.tsx
+        symbol: Radio > must be inside a RadioGroup
+  metadata:
+    created_at: 2026-12-22T01:11:59.752Z
+    updated_at: 2026-12-22T01:11:59.752Z
+    version: 1
 testing.testcasesketch.reach-inspector-renders-from-the-enclosing-provider:
   id: 143d3712-5bd0-4ec5-bdcd-53c686c369ef
   path: testing.testcasesketch.reach-inspector-renders-from-the-enclosing-provider
@@ -41084,6 +41570,222 @@ testing.testcasesketch.tab-bar-links-656-still-calls-on-select-tab-with-the-id-a
     created_at: 2026-12-21T22:05:08.676Z
     updated_at: 2026-12-21T22:05:08.676Z
     version: 1
+testing.testcasesketch.table-attributes-and-row-props-adds-a-row-props-class-name-to-the-row-classes-and-leaves-the-tables-047a09da:
+  id: 7f57d434-63e9-4ac5-b3cc-a2896123d1a7
+  path: testing.testcasesketch.table-attributes-and-row-props-adds-a-row-props-class-name-to-the-row-classes-and-leaves-the-tables-047a09da
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: Table attributes and rowProps > adds a rowProps className to the row classes, and leaves the table's own attributes alone
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: src/components/__tests__/tableStates.test.tsx
+        symbol: Table attributes and rowProps > adds a rowProps className to the row classes, and leaves the table's own attributes alone
+  metadata:
+    created_at: 2026-12-22T01:09:57.504Z
+    updated_at: 2026-12-22T01:09:57.504Z
+    version: 1
+testing.testcasesketch.table-attributes-and-row-props-puts-the-class-name-data-and-aria-row-props-gives-on-each-row-with-a6ac27bd:
+  id: dd23bf9b-35d2-49b1-b89c-7601dd9406f3
+  path: testing.testcasesketch.table-attributes-and-row-props-puts-the-class-name-data-and-aria-row-props-gives-on-each-row-with-a6ac27bd
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: Table attributes and rowProps > puts the className, data-* and aria-* rowProps gives on each row, with the row index
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: src/components/__tests__/tableStates.test.tsx
+        symbol: Table attributes and rowProps > puts the className, data-* and aria-* rowProps gives on each row, with the row index
+  metadata:
+    created_at: 2026-12-22T01:09:57.505Z
+    updated_at: 2026-12-22T01:09:57.505Z
+    version: 1
+testing.testcasesketch.table-attributes-and-row-props-puts-the-table-attributes-on-the-table-beside-the-classes:
+  id: f3729177-4855-4332-908a-fcdadad24301
+  path: testing.testcasesketch.table-attributes-and-row-props-puts-the-table-attributes-on-the-table-beside-the-classes
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: Table attributes and rowProps > puts the table attributes on the <table>, beside the classes
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: src/components/__tests__/tableStates.test.tsx
+        symbol: Table attributes and rowProps > puts the table attributes on the <table>, beside the classes
+  metadata:
+    created_at: 2026-12-22T01:09:57.505Z
+    updated_at: 2026-12-22T01:09:57.505Z
+    version: 1
+testing.testcasesketch.table-attributes-and-row-props-row-props-cannot-take-a-rows-click-or-tab-stop-from-on-row-click:
+  id: 73cfa7b8-35e7-4dbd-9027-a3c109899264
+  path: testing.testcasesketch.table-attributes-and-row-props-row-props-cannot-take-a-rows-click-or-tab-stop-from-on-row-click
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: Table attributes and rowProps > rowProps cannot take a row's click or tab stop from onRowClick
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: src/components/__tests__/tableStates.test.tsx
+        symbol: Table attributes and rowProps > rowProps cannot take a row's click or tab stop from onRowClick
+  metadata:
+    created_at: 2026-12-22T01:09:57.505Z
+    updated_at: 2026-12-22T01:09:57.505Z
+    version: 1
+testing.testcasesketch.table-attributes-and-row-props-takes-no-row-props-as-before-and-an-undefined-result-as-no-attributes:
+  id: 1caee09f-5946-4a57-a6a8-3a192047b19e
+  path: testing.testcasesketch.table-attributes-and-row-props-takes-no-row-props-as-before-and-an-undefined-result-as-no-attributes
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: Table attributes and rowProps > takes no rowProps as before, and an undefined result as no attributes
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: src/components/__tests__/tableStates.test.tsx
+        symbol: Table attributes and rowProps > takes no rowProps as before, and an undefined result as no attributes
+  metadata:
+    created_at: 2026-12-22T01:09:57.505Z
+    updated_at: 2026-12-22T01:09:57.505Z
+    version: 1
+testing.testcasesketch.table-loading-disables-select-all-while-loading-there-is-nothing-on-screen-to-select:
+  id: cf762cc9-29bd-4f68-a206-1dede3b0e7c7
+  path: testing.testcasesketch.table-loading-disables-select-all-while-loading-there-is-nothing-on-screen-to-select
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: "Table loading > disables select-all while loading: there is nothing on screen to select"
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: src/components/__tests__/tableStates.test.tsx
+        symbol: "Table loading > disables select-all while loading: there is nothing on screen to select"
+  metadata:
+    created_at: 2026-12-22T01:09:57.505Z
+    updated_at: 2026-12-22T01:09:57.505Z
+    version: 1
+testing.testcasesketch.table-loading-does-not-show-empty-state-while-loading-and-does-when-loading-ends:
+  id: b393d488-a19d-4e02-aa06-98f61424622f
+  path: testing.testcasesketch.table-loading-does-not-show-empty-state-while-loading-and-does-when-loading-ends
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: Table loading > does not show emptyState while loading, and does when loading ends
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: src/components/__tests__/tableStates.test.tsx
+        symbol: Table loading > does not show emptyState while loading, and does when loading ends
+  metadata:
+    created_at: 2026-12-22T01:09:57.505Z
+    updated_at: 2026-12-22T01:09:57.505Z
+    version: 1
+testing.testcasesketch.table-loading-draws-5-skeleton-rows-by-default-in-place-of-the-data-with-aria-busy:
+  id: 8efdf65d-9c67-4f3f-9778-cf3972dd3123
+  path: testing.testcasesketch.table-loading-draws-5-skeleton-rows-by-default-in-place-of-the-data-with-aria-busy
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: Table loading > draws 5 skeleton rows by default, in place of the data, with aria-busy
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: src/components/__tests__/tableStates.test.tsx
+        symbol: Table loading > draws 5 skeleton rows by default, in place of the data, with aria-busy
+  metadata:
+    created_at: 2026-12-22T01:09:57.505Z
+    updated_at: 2026-12-22T01:09:57.505Z
+    version: 1
+testing.testcasesketch.table-loading-hides-the-skeleton-rows-from-assistive-technology-and-gives-selectable-tables-a-cell-babb3a32:
+  id: 4639eb2d-758b-4c95-8261-c1a2c203aeea
+  path: testing.testcasesketch.table-loading-hides-the-skeleton-rows-from-assistive-technology-and-gives-selectable-tables-a-cell-babb3a32
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: Table loading > hides the skeleton rows from assistive technology, and gives selectable tables a cell for the checkbox column
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: src/components/__tests__/tableStates.test.tsx
+        symbol: Table loading > hides the skeleton rows from assistive technology, and gives selectable tables a cell for the checkbox column
+  metadata:
+    created_at: 2026-12-22T01:09:57.505Z
+    updated_at: 2026-12-22T01:09:57.505Z
+    version: 1
+testing.testcasesketch.table-loading-keeps-the-header-while-loading:
+  id: 5dd96398-a826-4e5a-8437-fa2390e249e3
+  path: testing.testcasesketch.table-loading-keeps-the-header-while-loading
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: Table loading > keeps the header while loading
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: src/components/__tests__/tableStates.test.tsx
+        symbol: Table loading > keeps the header while loading
+  metadata:
+    created_at: 2026-12-22T01:09:57.505Z
+    updated_at: 2026-12-22T01:09:57.505Z
+    version: 1
+testing.testcasesketch.table-loading-loading-rows-sets-how-many-rows-and-one-skeleton-block-fills-each-cell:
+  id: 72ae5ae5-9cb3-493c-835f-55585e141f72
+  path: testing.testcasesketch.table-loading-loading-rows-sets-how-many-rows-and-one-skeleton-block-fills-each-cell
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: Table loading > loadingRows sets how many rows, and one skeleton block fills each cell
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: src/components/__tests__/tableStates.test.tsx
+        symbol: Table loading > loadingRows sets how many rows, and one skeleton block fills each cell
+  metadata:
+    created_at: 2026-12-22T01:09:57.505Z
+    updated_at: 2026-12-22T01:09:57.505Z
+    version: 1
+testing.testcasesketch.table-loading-sets-no-aria-busy-when-not-loading-and-passes-a-caller-aria-busy-through:
+  id: 35103b59-b236-4faa-b6ae-661ee38e034c
+  path: testing.testcasesketch.table-loading-sets-no-aria-busy-when-not-loading-and-passes-a-caller-aria-busy-through
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: Table loading > sets no aria-busy when not loading, and passes a caller aria-busy through
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: src/components/__tests__/tableStates.test.tsx
+        symbol: Table loading > sets no aria-busy when not loading, and passes a caller aria-busy through
+  metadata:
+    created_at: 2026-12-22T01:09:57.505Z
+    updated_at: 2026-12-22T01:09:57.505Z
+    version: 1
 testing.testcasesketch.table-row-href-656-calls-on-row-click-with-just-the-row-and-key-for-a-row-without-a-link:
   id: b9a76847-7e69-48f1-b8f6-0d7b95b986b5
   path: testing.testcasesketch.table-row-href-656-calls-on-row-click-with-just-the-row-and-key-for-a-row-without-a-link
@@ -41155,6 +41857,528 @@ testing.testcasesketch.table-row-href-656-renders-the-row-link-in-the-first-cell
   metadata:
     created_at: 2026-12-21T22:05:08.676Z
     updated_at: 2026-12-21T22:05:08.676Z
+    version: 1
+testing.testcasesketch.table-select-all-a-row-checkbox-adds-or-removes-its-own-key-and-keeps-the-rest:
+  id: a0fbf9d7-da92-40c9-9e99-1c83130ce3dd
+  path: testing.testcasesketch.table-select-all-a-row-checkbox-adds-or-removes-its-own-key-and-keeps-the-rest
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: Table select-all > a row checkbox adds or removes its own key and keeps the rest
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: src/components/__tests__/tableStates.test.tsx
+        symbol: Table select-all > a row checkbox adds or removes its own key and keeps the rest
+  metadata:
+    created_at: 2026-12-22T01:09:57.505Z
+    updated_at: 2026-12-22T01:09:57.505Z
+    version: 1
+testing.testcasesketch.table-select-all-adds-only-the-rendered-rows-keys-and-leaves-the-other-selected-keys-alone:
+  id: 507f95e4-fa6f-4560-8a77-057dec73c6ed
+  path: testing.testcasesketch.table-select-all-adds-only-the-rendered-rows-keys-and-leaves-the-other-selected-keys-alone
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: Table select-all > adds only the rendered rows' keys and leaves the other selected keys alone
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: src/components/__tests__/tableStates.test.tsx
+        symbol: Table select-all > adds only the rendered rows' keys and leaves the other selected keys alone
+  metadata:
+    created_at: 2026-12-22T01:09:57.505Z
+    updated_at: 2026-12-22T01:09:57.505Z
+    version: 1
+testing.testcasesketch.table-select-all-follows-the-rows-on-screen-a-new-page-selects-its-own-rows-and-keeps-the-first-8a5e3767:
+  id: c44bfefb-c7ce-473d-b135-011a53b3800b
+  path: testing.testcasesketch.table-select-all-follows-the-rows-on-screen-a-new-page-selects-its-own-rows-and-keeps-the-first-8a5e3767
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: "Table select-all > follows the rows on screen: a new page selects its own rows and keeps the first page's"
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: src/components/__tests__/tableStates.test.tsx
+        symbol: "Table select-all > follows the rows on screen: a new page selects its own rows and keeps the first page's"
+  metadata:
+    created_at: 2026-12-22T01:09:57.505Z
+    updated_at: 2026-12-22T01:09:57.505Z
+    version: 1
+testing.testcasesketch.table-select-all-is-checked-when-every-rendered-row-is-selected-even-with-other-keys-selected:
+  id: 54964021-6031-4fd0-b505-e39727495090
+  path: testing.testcasesketch.table-select-all-is-checked-when-every-rendered-row-is-selected-even-with-other-keys-selected
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: Table select-all > is checked when every rendered row is selected, even with other keys selected
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: src/components/__tests__/tableStates.test.tsx
+        symbol: Table select-all > is checked when every rendered row is selected, even with other keys selected
+  metadata:
+    created_at: 2026-12-22T01:09:57.505Z
+    updated_at: 2026-12-22T01:09:57.505Z
+    version: 1
+testing.testcasesketch.table-select-all-is-indeterminate-when-only-some-rendered-rows-are-selected-and-not-for-keys-that-dd8a3d6d:
+  id: 72111415-e45c-4336-a656-274b074799ed
+  path: testing.testcasesketch.table-select-all-is-indeterminate-when-only-some-rendered-rows-are-selected-and-not-for-keys-that-dd8a3d6d
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: Table select-all > is indeterminate when only some rendered rows are selected, and not for keys that are not on screen
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: src/components/__tests__/tableStates.test.tsx
+        symbol: Table select-all > is indeterminate when only some rendered rows are selected, and not for keys that are not on screen
+  metadata:
+    created_at: 2026-12-22T01:09:57.505Z
+    updated_at: 2026-12-22T01:09:57.505Z
+    version: 1
+testing.testcasesketch.table-select-all-removes-only-the-rendered-rows-keys-when-all-of-them-are-selected:
+  id: 180487d8-b309-47e3-af3b-267cdc43be7c
+  path: testing.testcasesketch.table-select-all-removes-only-the-rendered-rows-keys-when-all-of-them-are-selected
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: Table select-all > removes only the rendered rows' keys when all of them are selected
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: src/components/__tests__/tableStates.test.tsx
+        symbol: Table select-all > removes only the rendered rows' keys when all of them are selected
+  metadata:
+    created_at: 2026-12-22T01:09:57.505Z
+    updated_at: 2026-12-22T01:09:57.505Z
+    version: 1
+testing.testcasesketch.table-select-all-selects-every-rendered-row-from-an-empty-selection-and-clears-it-again:
+  id: 42b0bde0-a93b-4eef-a54e-920d886369ef
+  path: testing.testcasesketch.table-select-all-selects-every-rendered-row-from-an-empty-selection-and-clears-it-again
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: Table select-all > selects every rendered row from an empty selection, and clears it again
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: src/components/__tests__/tableStates.test.tsx
+        symbol: Table select-all > selects every rendered row from an empty selection, and clears it again
+  metadata:
+    created_at: 2026-12-22T01:09:57.505Z
+    updated_at: 2026-12-22T01:09:57.505Z
+    version: 1
+testing.testcasesketch.table-sort-a-controlled-table-follows-its-owner-through-a-click:
+  id: bc41e7ec-d5b4-4760-b78e-0f9810c3711d
+  path: testing.testcasesketch.table-sort-a-controlled-table-follows-its-owner-through-a-click
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: Table sort > a controlled table follows its owner through a click
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: src/components/__tests__/tableStates.test.tsx
+        symbol: Table sort > a controlled table follows its owner through a click
+  metadata:
+    created_at: 2026-12-22T01:09:57.506Z
+    updated_at: 2026-12-22T01:09:57.506Z
+    version: 1
+testing.testcasesketch.table-sort-another-header-starts-at-asc:
+  id: e8e7b59a-b624-4e29-b859-da1f85447014
+  path: testing.testcasesketch.table-sort-another-header-starts-at-asc
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: Table sort > another header starts at asc
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: src/components/__tests__/tableStates.test.tsx
+        symbol: Table sort > another header starts at asc
+  metadata:
+    created_at: 2026-12-22T01:09:57.506Z
+    updated_at: 2026-12-22T01:09:57.506Z
+    version: 1
+testing.testcasesketch.table-sort-default-sort-starts-the-table-sorted-and-the-table-goes-on-from-there:
+  id: 49ad4ec7-2256-4df4-b067-d8addd054de6
+  path: testing.testcasesketch.table-sort-default-sort-starts-the-table-sorted-and-the-table-goes-on-from-there
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: Table sort > defaultSort starts the table sorted, and the table goes on from there
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: src/components/__tests__/tableStates.test.tsx
+        symbol: Table sort > defaultSort starts the table sorted, and the table goes on from there
+  metadata:
+    created_at: 2026-12-22T01:09:57.506Z
+    updated_at: 2026-12-22T01:09:57.506Z
+    version: 1
+testing.testcasesketch.table-sort-enter-and-space-on-a-sortable-header-sort-it-a-column-that-is-not-sortable-has-no-tab-dd22d94d:
+  id: 5cd5288d-a462-4bd5-a681-1247b7bbb521
+  path: testing.testcasesketch.table-sort-enter-and-space-on-a-sortable-header-sort-it-a-column-that-is-not-sortable-has-no-tab-dd22d94d
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: Table sort > Enter and Space on a sortable header sort it; a column that is not sortable has no tab stop
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: src/components/__tests__/tableStates.test.tsx
+        symbol: Table sort > Enter and Space on a sortable header sort it; a column that is not sortable has no tab stop
+  metadata:
+    created_at: 2026-12-22T01:09:57.506Z
+    updated_at: 2026-12-22T01:09:57.506Z
+    version: 1
+testing.testcasesketch.table-sort-holds-its-own-sort-without-sort-as-before-asc-desc-then-none:
+  id: 361b9a54-f41f-4e2d-91bc-444b808d7d1a
+  path: testing.testcasesketch.table-sort-holds-its-own-sort-without-sort-as-before-asc-desc-then-none
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: "Table sort > holds its own sort without `sort`, as before: asc, desc, then none"
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: src/components/__tests__/tableStates.test.tsx
+        symbol: "Table sort > holds its own sort without `sort`, as before: asc, desc, then none"
+  metadata:
+    created_at: 2026-12-22T01:09:57.506Z
+    updated_at: 2026-12-22T01:09:57.506Z
+    version: 1
+testing.testcasesketch.table-sort-on-sort-alone-keeps-working-with-the-key-and-the-direction:
+  id: bae21dfe-290c-4e67-87d3-dd3166c0c2ac
+  path: testing.testcasesketch.table-sort-on-sort-alone-keeps-working-with-the-key-and-the-direction
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: Table sort > onSort alone keeps working, with the key and the direction
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: src/components/__tests__/tableStates.test.tsx
+        symbol: Table sort > onSort alone keeps working, with the key and the direction
+  metadata:
+    created_at: 2026-12-22T01:09:57.506Z
+    updated_at: 2026-12-22T01:09:57.506Z
+    version: 1
+testing.testcasesketch.table-sort-sort-wins-over-default-sort-and-the-owner-can-reset-it-with-null:
+  id: b47f5882-2846-4ed2-8658-c08c3399bbb6
+  path: testing.testcasesketch.table-sort-sort-wins-over-default-sort-and-the-owner-can-reset-it-with-null
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: Table sort > `sort` wins over defaultSort, and the owner can reset it with null
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: src/components/__tests__/tableStates.test.tsx
+        symbol: Table sort > `sort` wins over defaultSort, and the owner can reset it with null
+  metadata:
+    created_at: 2026-12-22T01:09:57.505Z
+    updated_at: 2026-12-22T01:09:57.505Z
+    version: 1
+testing.testcasesketch.table-sort-with-sort-shows-that-sort-and-changes-only-when-the-owner-does:
+  id: 512f32ef-039d-41b1-8485-7671e57e14e6
+  path: testing.testcasesketch.table-sort-with-sort-shows-that-sort-and-changes-only-when-the-owner-does
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: Table sort > with `sort`, shows that sort and changes only when the owner does
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: src/components/__tests__/tableStates.test.tsx
+        symbol: Table sort > with `sort`, shows that sort and changes only when the owner does
+  metadata:
+    created_at: 2026-12-22T01:09:57.506Z
+    updated_at: 2026-12-22T01:09:57.506Z
+    version: 1
+testing.testcasesketch.table-states-attributes-and-row-props-a-row-click-still-reaches-on-row-click:
+  id: a21d93f1-4326-4fa3-b3fa-147aa3bdf862
+  path: testing.testcasesketch.table-states-attributes-and-row-props-a-row-click-still-reaches-on-row-click
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: Table states > attributes and rowProps > a row click still reaches onRowClick
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: tests/table-states.spec.ts
+        symbol: Table states > attributes and rowProps > a row click still reaches onRowClick
+  metadata:
+    created_at: 2026-12-22T01:09:57.506Z
+    updated_at: 2026-12-22T01:09:57.506Z
+    version: 1
+testing.testcasesketch.table-states-attributes-and-row-props-puts-the-attributes-on-the-table-and-row-props-on-each-row:
+  id: 045799b6-2b64-4413-aac0-b320d2c934a9
+  path: testing.testcasesketch.table-states-attributes-and-row-props-puts-the-attributes-on-the-table-and-row-props-on-each-row
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: Table states > attributes and rowProps > puts the attributes on the table and rowProps on each row
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: tests/table-states.spec.ts
+        symbol: Table states > attributes and rowProps > puts the attributes on the table and rowProps on each row
+  metadata:
+    created_at: 2026-12-22T01:09:57.506Z
+    updated_at: 2026-12-22T01:09:57.506Z
+    version: 1
+testing.testcasesketch.table-states-controlled-sort-a-header-click-is-reported-to-the-owner-who-applies-it:
+  id: 11d032b4-df90-4a78-908c-a9aac17c85ee
+  path: testing.testcasesketch.table-states-controlled-sort-a-header-click-is-reported-to-the-owner-who-applies-it
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: Table states > controlled sort > a header click is reported to the owner, who applies it
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: tests/table-states.spec.ts
+        symbol: Table states > controlled sort > a header click is reported to the owner, who applies it
+  metadata:
+    created_at: 2026-12-22T01:09:57.506Z
+    updated_at: 2026-12-22T01:09:57.506Z
+    version: 1
+testing.testcasesketch.table-states-controlled-sort-starts-sorted-as-the-owner-says:
+  id: 040c287f-4cc3-475e-a2d3-103213d54046
+  path: testing.testcasesketch.table-states-controlled-sort-starts-sorted-as-the-owner-says
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: Table states > controlled sort > starts sorted as the owner says
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: tests/table-states.spec.ts
+        symbol: Table states > controlled sort > starts sorted as the owner says
+  metadata:
+    created_at: 2026-12-22T01:09:57.506Z
+    updated_at: 2026-12-22T01:09:57.506Z
+    version: 1
+testing.testcasesketch.table-states-controlled-sort-the-keyboard-sorts-a-header:
+  id: 5662f94b-5fe0-4bfd-9918-f5e0ca77ee63
+  path: testing.testcasesketch.table-states-controlled-sort-the-keyboard-sorts-a-header
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: Table states > controlled sort > the keyboard sorts a header
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: tests/table-states.spec.ts
+        symbol: Table states > controlled sort > the keyboard sorts a header
+  metadata:
+    created_at: 2026-12-22T01:09:57.506Z
+    updated_at: 2026-12-22T01:09:57.506Z
+    version: 1
+testing.testcasesketch.table-states-controlled-sort-the-owner-can-set-the-sort-and-reset-it:
+  id: 94cbdfee-eb2a-42c4-b1b8-0f03fad883e3
+  path: testing.testcasesketch.table-states-controlled-sort-the-owner-can-set-the-sort-and-reset-it
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: Table states > controlled sort > the owner can set the sort and reset it
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: tests/table-states.spec.ts
+        symbol: Table states > controlled sort > the owner can set the sort and reset it
+  metadata:
+    created_at: 2026-12-22T01:09:57.506Z
+    updated_at: 2026-12-22T01:09:57.506Z
+    version: 1
+testing.testcasesketch.table-states-loading-a-loading-selectable-table-has-its-select-all-disabled:
+  id: 2fbe3a88-04bd-4ef8-b420-a9c8f9dc4896
+  path: testing.testcasesketch.table-states-loading-a-loading-selectable-table-has-its-select-all-disabled
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: Table states > loading > a loading selectable table has its select-all disabled
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: tests/table-states.spec.ts
+        symbol: Table states > loading > a loading selectable table has its select-all disabled
+  metadata:
+    created_at: 2026-12-22T01:09:57.506Z
+    updated_at: 2026-12-22T01:09:57.506Z
+    version: 1
+testing.testcasesketch.table-states-loading-a-skeleton-row-is-as-tall-as-a-data-row-so-the-table-does-not-jump-when-the-a3c4a65f:
+  id: 4cd6ff29-2d84-4ad6-adfe-31653cefefba
+  path: testing.testcasesketch.table-states-loading-a-skeleton-row-is-as-tall-as-a-data-row-so-the-table-does-not-jump-when-the-a3c4a65f
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: Table states > loading > a skeleton row is as tall as a data row, so the table does not jump when the data arrives
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: tests/table-states.spec.ts
+        symbol: Table states > loading > a skeleton row is as tall as a data row, so the table does not jump when the data arrives
+  metadata:
+    created_at: 2026-12-22T01:09:57.506Z
+    updated_at: 2026-12-22T01:09:57.506Z
+    version: 1
+testing.testcasesketch.table-states-loading-draws-5-skeleton-rows-sets-aria-busy-and-keeps-the-header:
+  id: 0ed46120-d275-4d19-ab96-5a518ee29ee5
+  path: testing.testcasesketch.table-states-loading-draws-5-skeleton-rows-sets-aria-busy-and-keeps-the-header
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: Table states > loading > draws 5 skeleton rows, sets aria-busy and keeps the header
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: tests/table-states.spec.ts
+        symbol: Table states > loading > draws 5 skeleton rows, sets aria-busy and keeps the header
+  metadata:
+    created_at: 2026-12-22T01:09:57.506Z
+    updated_at: 2026-12-22T01:09:57.506Z
+    version: 1
+testing.testcasesketch.table-states-loading-hides-the-empty-state-while-loading-and-shows-it-once-the-load-ends:
+  id: c1a68ed1-44c8-4cfa-b8b2-ea28621831e8
+  path: testing.testcasesketch.table-states-loading-hides-the-empty-state-while-loading-and-shows-it-once-the-load-ends
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: Table states > loading > hides the emptyState while loading and shows it once the load ends
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: tests/table-states.spec.ts
+        symbol: Table states > loading > hides the emptyState while loading and shows it once the load ends
+  metadata:
+    created_at: 2026-12-22T01:09:57.506Z
+    updated_at: 2026-12-22T01:09:57.506Z
+    version: 1
+testing.testcasesketch.table-states-loading-shows-the-rows-when-the-load-ends:
+  id: 5ab931cb-1702-439c-a241-4c59b271e866
+  path: testing.testcasesketch.table-states-loading-shows-the-rows-when-the-load-ends
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: Table states > loading > shows the rows when the load ends
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: tests/table-states.spec.ts
+        symbol: Table states > loading > shows the rows when the load ends
+  metadata:
+    created_at: 2026-12-22T01:09:57.506Z
+    updated_at: 2026-12-22T01:09:57.506Z
+    version: 1
+testing.testcasesketch.table-states-loading-snapshots-with-reduced-motion-section-matches-the-snapshot-in-both-canvases:
+  id: 5ce53a47-611e-4d1c-85f4-dda845ffc127
+  path: testing.testcasesketch.table-states-loading-snapshots-with-reduced-motion-section-matches-the-snapshot-in-both-canvases
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: Table states > loading snapshots, with reduced motion > ${section} matches the snapshot in both canvases
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: tests/table-states.spec.ts
+        symbol: Table states > loading snapshots, with reduced motion > ${section} matches the snapshot in both canvases
+  metadata:
+    created_at: 2026-12-22T01:09:57.506Z
+    updated_at: 2026-12-22T01:09:57.506Z
+    version: 1
+testing.testcasesketch.table-states-selection-across-pages-select-all-selects-the-rendered-rows-and-leaves-the-first-pages-fd942943:
+  id: 444c0a2a-a553-4d78-816c-830748a50067
+  path: testing.testcasesketch.table-states-selection-across-pages-select-all-selects-the-rendered-rows-and-leaves-the-first-pages-fd942943
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: Table states > selection across pages > select-all selects the rendered rows, and leaves the first page's selection alone on the next page
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: tests/table-states.spec.ts
+        symbol: Table states > selection across pages > select-all selects the rendered rows, and leaves the first page's selection alone on the next page
+  metadata:
+    created_at: 2026-12-22T01:09:57.506Z
+    updated_at: 2026-12-22T01:09:57.506Z
+    version: 1
+testing.testcasesketch.table-states-selection-across-pages-the-header-is-indeterminate-when-only-some-rendered-rows-are-8eeb0cbf:
+  id: 6c27c5a1-515a-40b6-a27e-a9644f40d40d
+  path: testing.testcasesketch.table-states-selection-across-pages-the-header-is-indeterminate-when-only-some-rendered-rows-are-8eeb0cbf
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: Table states > selection across pages > the header is indeterminate when only some rendered rows are selected
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: tests/table-states.spec.ts
+        symbol: Table states > selection across pages > the header is indeterminate when only some rendered rows are selected
+  metadata:
+    created_at: 2026-12-22T01:09:57.506Z
+    updated_at: 2026-12-22T01:09:57.506Z
     version: 1
 testing.testcasesketch.theme-override-ships-after-the-tokens:
   id: a6c96738-6811-4d8f-ab25-edfcde9f6a8f

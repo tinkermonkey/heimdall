@@ -1,0 +1,16 @@
+id: changeset-1797902001078-ygjdjvv49
+name: freeze-layered-fixture-725
+description: |-
+  The layered-graph test fixture is documented as a frozen test graph, not a mirror of the current DR model (#725; decided by Austin 2026-12-21).
+
+  **In scope:**
+  - `technology.artifact.layered-graph-fixture-builder`: description says the checked-in `layeredGraphFixtures.ts` is a fixed 48-node test graph taken from the DR model at spec 0.10.0 on 2026-11-06, kept as is on purpose; what regenerating would move; that the script needs a sibling `documentation_robotics/spec` checkout.
+
+  **Done when:** the element description says so, matching the fixture header and the script's top comment. No baseline, unit test or script behaviour changes.
+created: 2026-12-22T01:13:21.101Z
+modified: 2026-12-22T01:14:23.969Z
+status: committed
+baseSnapshot: v2:sha256:2e9c52e70e0397df966de4ea874abf3ddf460fca4d0655e8a75361d64b41f5ba
+origin:
+  kind: plan
+purpose: plan

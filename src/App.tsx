@@ -18,6 +18,7 @@ import ShellFrameworkTestPage from './test-pages/ShellFrameworkTestPage'
 import AppTitleMarkTestPage from './test-pages/AppTitleMarkTestPage'
 import OverlayComponentsTestPage from './test-pages/OverlayComponentsTestPage'
 import FeedbackStatesTestPage from './test-pages/FeedbackStatesTestPage'
+import RadioGroupTestPage from './test-pages/RadioGroupTestPage'
 import AdvancedOverlayComponentsTestPage from './test-pages/AdvancedOverlayComponentsTestPage'
 import FoundationTestPage from './test-pages/FoundationTestPage'
 import NavigationComponentTestPage from './test-pages/NavigationComponentTestPage'
@@ -69,6 +70,7 @@ import MapCanvasTestPage from './test-pages/MapCanvasTestPage'
 import LineageRailTestPage from './test-pages/LineageRailTestPage'
 import LinksAndSelectTestPage from './test-pages/LinksAndSelectTestPage'
 import LoadingAndFieldLinkingTestPage from './test-pages/LoadingAndFieldLinkingTestPage'
+import TableStatesTestPage from './test-pages/TableStatesTestPage'
 import ControlledOpenTestPage from './test-pages/ControlledOpenTestPage'
 import ConfirmDialogStatesTestPage from './test-pages/ConfirmDialogStatesTestPage'
 import PaneRailTestPage from './test-pages/PaneRailTestPage'
@@ -152,6 +154,10 @@ export default function App() {
     return <FeedbackStatesTestPage />
   }
 
+  if (exampleParam === 'radio-group') {
+    return <RadioGroupTestPage />
+  }
+
   if (exampleParam === 'overlays') {
     return <OverlayComponentsTestPage />
   }
@@ -210,6 +216,10 @@ export default function App() {
 
   if (exampleParam === 'loading-and-field-linking') {
     return <LoadingAndFieldLinkingTestPage />
+  }
+
+  if (exampleParam === 'table-states') {
+    return <TableStatesTestPage />
   }
 
   if (exampleParam === 'static-links') {
