@@ -1,0 +1,81 @@
+{
+  "version": 1,
+  "changesetId": "changeset-1797949205479-d1znaeuz7",
+  "changesetName": "legend-and-more-row-focus-762-as-built",
+  "gitHead": "2ad05b4ebb707da89ebbe23198f02612399170ea",
+  "since": "origin/main",
+  "base": "a63efe2fa8c8e5252bedc8943380f497993bbf47",
+  "layers": null,
+  "writtenAt": "2026-12-22T14:20:38.150Z",
+  "staged": [
+    {
+      "id": "testing.testcasesketch.hierarchy-tree-roving-tabindex-moves-focus-to-the-first-loaded-row-when-the-more-row-is-replaced",
+      "file": "src/components/__tests__/hierarchyTree.test.tsx",
+      "symbol": "HierarchyTree roving tabindex > moves focus to the first loaded row when the more row is replaced",
+      "name": "HierarchyTree roving tabindex > moves focus to the first loaded row when the more row is replaced",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.hierarchy-tree-roving-tabindex-moves-focus-to-the-first-row-when-no-row-replaced-the-more-row-none-32444aa1",
+      "file": "src/components/__tests__/hierarchyTree.test.tsx",
+      "symbol": "HierarchyTree roving tabindex > moves focus to the first row when no row replaced the more row, none is above and none is selected",
+      "name": "HierarchyTree roving tabindex > moves focus to the first row when no row replaced the more row, none is above and none is selected",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.hierarchy-tree-roving-tabindex-moves-focus-to-the-row-above-when-no-row-replaces-the-more-row",
+      "file": "src/components/__tests__/hierarchyTree.test.tsx",
+      "symbol": "HierarchyTree roving tabindex > moves focus to the row above when no row replaces the more row",
+      "name": "HierarchyTree roving tabindex > moves focus to the row above when no row replaces the more row",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.hierarchy-tree-roving-tabindex-moves-focus-to-the-row-above-when-the-focused-row-leaves-with-its-f0fb252e",
+      "file": "src/components/__tests__/hierarchyTree.test.tsx",
+      "symbol": "HierarchyTree roving tabindex > moves focus to the row above when the focused row leaves with its parent",
+      "name": "HierarchyTree roving tabindex > moves focus to the row above when the focused row leaves with its parent",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.hierarchy-tree-roving-tabindex-moves-focus-to-the-selected-row-when-no-row-replaced-the-more-row-062343dc",
+      "file": "src/components/__tests__/hierarchyTree.test.tsx",
+      "symbol": "HierarchyTree roving tabindex > moves focus to the selected row when no row replaced the more row and none is above",
+      "name": "HierarchyTree roving tabindex > moves focus to the selected row when no row replaced the more row and none is above",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.hierarchy-tree-keyboard-enter-on-the-more-row-loads-the-rows-and-focus-lands-on-the-first-loaded-row",
+      "file": "tests/hierarchy-tree.spec.ts",
+      "symbol": "HierarchyTree keyboard > Enter on the more row loads the rows and focus lands on the first loaded row",
+      "name": "HierarchyTree keyboard > Enter on the more row loads the rows and focus lands on the first loaded row",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.radio-group-and-radio-an-ancestor-fieldset-that-is-disabled-dims-the-legend-the-label-and-the-card-8b257e31",
+      "file": "tests/radio-group.spec.ts",
+      "symbol": "RadioGroup and Radio > an ancestor fieldset that is disabled dims the legend, the label and the card like the disabled prop",
+      "name": "RadioGroup and Radio > an ancestor fieldset that is disabled dims the legend, the label and the card like the disabled prop",
+      "origin": {
+        "by": "agent"
+      }
+    }
+  ],
+  "updated": [],
+  "candidateDeletes": [
+    "testing.testcasesketch.hierarchy-tree-roving-tabindex-moves-the-tab-stop-off-a-row-that-leaves-the-tree"
+  ],
+  "suggestedLinks": [],
+  "suggestedDeletes": []
+}

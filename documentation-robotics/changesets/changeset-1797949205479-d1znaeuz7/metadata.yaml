@@ -1,0 +1,13 @@
+id: changeset-1797949205479-d1znaeuz7
+name: legend-and-more-row-focus-762-as-built
+description: "As-built record of #762 since origin/main, to verify the legend-and-more-row-focus-762 plan."
+created: 2026-12-22T14:20:05.497Z
+status: staged
+baseSnapshot: v2:sha256:d8f58a7169aa9f7127dccf1819c508ff9727462673085badf3eca5a0f0886887
+origin:
+  kind: extract
+purpose: verification
+verifies: changeset-1797948834919-tg1elxmft
+scope:
+  since: origin/main
+  codeCommit: 2ad05b4ebb707da89ebbe23198f02612399170ea
