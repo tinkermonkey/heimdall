@@ -526,6 +526,26 @@ motivation.requirement.server-rendered-output-hydrates-without-mismatch:
     created_at: 2026-11-23T16:44:40.170Z
     updated_at: 2026-11-23T16:44:40.170Z
     version: 1
+motivation.requirement.tooltip-is-dismissible-hoverable-and-persistent:
+  id: e0d6112c-c7f4-4828-ac3c-12a552c493ef
+  path: motivation.requirement.tooltip-is-dismissible-hoverable-and-persistent
+  spec_node_id: motivation.requirement
+  type: requirement
+  layer_id: motivation
+  name: Tooltip Is Dismissible, Hoverable and Persistent
+  description: "Decision #665 (WCAG 1.4.13): Tooltip's card renders in a portal on document.body so an overflow ancestor cannot clip it; Escape hides it without moving focus; the pointer can move onto the card without closing it; the trigger's own aria-describedby is kept, with the tooltip id appended."
+  attributes:
+    requirementType: functional
+    priority: medium
+  source_reference:
+    provenance: manual
+    locations:
+      - file: src/components/Tooltip.tsx
+        symbol: Tooltip
+  metadata:
+    created_at: 2026-12-22T01:00:39.076Z
+    updated_at: 2026-12-22T01:00:39.076Z
+    version: 1
 motivation.requirement.upstream-publishing-workflows-are-inert-in-a-mirror:
   id: 3de7e031-6424-4600-8f90-4f9023e62e48
   path: motivation.requirement.upstream-publishing-workflows-are-inert-in-a-mirror
