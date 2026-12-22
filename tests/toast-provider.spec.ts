@@ -54,6 +54,29 @@ test.describe('ToastProvider', () => {
     await expect(page.getByRole('alert')).toContainText('Apply failed')
   })
 
+  // Chromium emulates the device insets without `viewport-fit=cover`; the other tests run with insets of 0.
+  test('a stack keeps its gap above the device safe area (#740)', async ({ page }) => {
+    const cdp = await page.context().newCDPSession(page)
+    const setInsets = (insets: { top: number; bottom: number; left: number; right: number }) =>
+      cdp.send('Emulation.setSafeAreaInsetsOverride', { insets })
+    const gapsOfLastToast = async () => {
+      const size = page.viewportSize()!
+      const box = (await page.locator('.toast-viewport .toast').last().boundingBox())!
+      return { right: size.width - (box.x + box.width), bottom: size.height - (box.y + box.height), left: box.x }
+    }
+
+    // A portrait phone: the bottom inset lifts the stack, the 12px gap stays.
+    await page.setViewportSize({ width: 390, height: 844 })
+    await setInsets({ top: 47, bottom: 34, left: 0, right: 0 })
+    await showStackAtRest(page)
+    expect(await gapsOfLastToast()).toEqual({ right: 12, bottom: 12 + 34, left: 12 })
+
+    // A landscape phone (wider than 640px): the side and bottom insets add to the 24px gap.
+    await page.setViewportSize({ width: 844, height: 390 })
+    await setInsets({ top: 0, bottom: 21, left: 47, right: 47 })
+    expect(await gapsOfLastToast()).toMatchObject({ right: 24 + 47, bottom: 24 + 21 })
+  })
+
   test('toasts expire by the default durations and an error stays', async ({ page }) => {
     await page.clock.install()
     await page.getByTestId('show-defaults').click()

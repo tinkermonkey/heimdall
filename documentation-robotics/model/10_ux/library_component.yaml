@@ -2359,7 +2359,7 @@ ux.librarycomponent.toast-provider:
   type: librarycomponent
   layer_id: ux
   name: ToastProvider
-  description: 'Wraps the app once and stacks its toasts (#671). Renders a fixed bottom-right `role="region"` `aria-label="Notifications"` viewport, full width on a phone, newest toast at the bottom, each drawn by `Toast` (its action slot and pause on hover or focus from #637 are not repeated). Default durations: 4 s; `error` until dismissed; with an `action` 8 s; an explicit `duration` wins. Each toast is its own live region: `role="status"` polite, `role="alert"` assertive for `error` only. The plain `Toast` keeps working on its own.'
+  description: 'Wraps the app once and stacks its toasts (#671). Renders a fixed bottom-right `role="region"` `aria-label="Notifications"` viewport, full width on a phone, newest toast at the bottom, each drawn by `Toast` (its action slot and pause on hover or focus from #637 are not repeated). The viewport''s offsets keep their gap above the device''s safe area (#740): each adds `env(safe-area-inset-*)`, which is 0 unless the page sets `viewport-fit=cover`. Default durations: 4 s; `error` until dismissed; with an `action` 8 s; an explicit `duration` wins. Each toast is its own live region: `role="status"` polite, `role="alert"` assertive for `error` only. The plain `Toast` keeps working on its own.'
   attributes:
     type: feedback
     category: heimdall-overlays
@@ -2371,8 +2371,8 @@ ux.librarycomponent.toast-provider:
         symbol: ToastProvider
   metadata:
     created_at: 2026-12-22T01:29:13.443Z
-    updated_at: 2026-12-22T01:29:13.443Z
-    version: 1
+    updated_at: 2026-12-22T02:16:16.837Z
+    version: 2
 ux.librarycomponent.tool-block:
   id: a3828801-b1d7-418f-91f5-e4faff5c13f9
   path: ux.librarycomponent.tool-block

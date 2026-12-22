@@ -1,15 +1,17 @@
-/* The fixed stack ToastProvider draws its toasts in: bottom-right, newest at the bottom. */
+/* The fixed stack ToastProvider draws its toasts in: bottom-right, newest at the bottom. The offsets keep their
+   gap above the device's safe area (a notch, a rounded corner, the home indicator): the insets are 0 unless the
+   page sets `viewport-fit=cover`, so a page without it sees the plain offsets (#740). */
 .toast-viewport {
   position: fixed;
-  right: 24px;
-  bottom: 24px;
+  right: calc(24px + env(safe-area-inset-right, 0px));
+  bottom: calc(24px + env(safe-area-inset-bottom, 0px));
   z-index: 300;
   display: flex;
   flex-direction: column;
   align-items: flex-end;
   gap: 8px;
   width: 380px;
-  max-width: calc(100vw - 48px);
+  max-width: calc(100vw - 48px - env(safe-area-inset-left, 0px) - env(safe-area-inset-right, 0px));
   /* The empty viewport and the gaps between toasts never catch a click meant for the page. */
   pointer-events: none;
 }
@@ -22,9 +24,9 @@
 /* On a phone the stack runs the width of the screen. */
 @media (max-width: 640px) {
   .toast-viewport {
-    left: 12px;
-    right: 12px;
-    bottom: 12px;
+    left: calc(12px + env(safe-area-inset-left, 0px));
+    right: calc(12px + env(safe-area-inset-right, 0px));
+    bottom: calc(12px + env(safe-area-inset-bottom, 0px));
     width: auto;
     max-width: none;
   }
