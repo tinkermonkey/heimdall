@@ -14,6 +14,24 @@ function itemsOf(root: HTMLElement): HTMLElement[] {
   return Array.from(root.querySelectorAll<HTMLElement>(ITEM)).filter((el) => el.closest('[role="tree"]') === root)
 }
 
+const idOf = (el: HTMLElement) => el.dataset.hierarchyId ?? ''
+
+/**
+ * Where focus goes when the row that had it has left the tree: the row that took its place (a row that was
+ * not in the tree before, the first one loaded in place of a "+ N more" row), else the row above it, else
+ * `undefined` (the caller falls back to the selected row, else the first). `before` is the rows' ids at the
+ * last commit, top to bottom, and `items` the rows now.
+ */
+function rowInPlaceOf(removedId: string, before: readonly string[], items: readonly HTMLElement[]): HTMLElement | undefined {
+  const was = before.indexOf(removedId)
+  if (was < 0) return undefined
+  const now = new Set(items.map(idOf))
+  // The removed row's slot is after the rows above it that are still there.
+  const slot = before.slice(0, was).filter((id) => now.has(id)).length
+  const replacement = items[slot]
+  return replacement && !before.includes(idOf(replacement)) ? replacement : items[slot - 1]
+}
+
 /**
  * The container for `HierarchyRow`s, an ARIA tree. Its rows are treeitems and focus is a roving
  * tabindex (one tab stop). Up and Down move between rows, Right opens a closed row or steps into its
@@ -21,8 +39,10 @@ function itemsOf(root: HTMLElement): HTMLElement[] {
  * row; Enter and Space select (Space on a row with no `onSelect` still does not scroll the page). The
  * app keeps the rows, their expanded state and any lazy loading. When the row that has focus leaves
  * the tree (Enter on "+ N more" swaps it for the loaded rows, or its parent closes) and the tree
- * re-renders for it (keep that state in a parent of the tree), the tab stop and focus move to the
- * selected row, else the first; focus that was outside the tree is left alone.
+ * re-renders for it (keep that state in a parent of the tree), the tab stop and focus move to the row
+ * that took its place (the first loaded row), else the row above it, else the selected row, else the
+ * first. Focus that was outside the tree is left alone, and the tab stop goes to the selected row,
+ * else the first.
  */
 export const HierarchyTree = React.forwardRef<HTMLDivElement, HierarchyTreeProps>(
   ({ className = '', children, onKeyDown, ...props }, ref) => {
@@ -44,25 +64,37 @@ export const HierarchyTree = React.forwardRef<HTMLDivElement, HierarchyTreeProps
     const focusWasInside = React.useRef(false)
     focusWasInside.current = typeof document !== 'undefined' && !!rootRef.current?.contains(document.activeElement)
     const restoreFocus = React.useRef(false)
+    // The rows' ids at the last commit, to find where a row that left stood.
+    const rowIds = React.useRef<string[]>([])
 
-    // The tab stop is the row that last had focus; when there is none, or it left the tree (its parent
-    // closed), the selected row, else the first. Focus that was in the tree follows the tab stop.
+    // The tab stop is the row that last had focus; when there is none, or it left the tree (its loading
+    // row was replaced, or its parent closed), it goes to the selected row, else the first. Focus that
+    // was in the tree follows the tab stop, which then goes to the row in the removed row's place, else
+    // the row above it, before the selected-or-first rule.
     React.useEffect(() => {
       const root = rootRef.current
       if (!root) return
       const items = itemsOf(root)
-      if (items.length === 0 || items.some((el) => el.dataset.hierarchyId === activeId)) return
-      const pick = items.find((el) => el.getAttribute('aria-selected') === 'true') ?? items[0]
-      if (focusWasInside.current && !root.contains(document.activeElement)) restoreFocus.current = true
-      setActiveId(pick.dataset.hierarchyId ?? null)
+      if (items.length === 0 || items.some((el) => idOf(el) === activeId)) return
+      const takeFocus = focusWasInside.current && !root.contains(document.activeElement)
+      const pick =
+        (takeFocus && activeId !== null ? rowInPlaceOf(activeId, rowIds.current, items) : undefined) ??
+        items.find((el) => el.getAttribute('aria-selected') === 'true') ??
+        items[0]
+      if (takeFocus) restoreFocus.current = true
+      setActiveId(idOf(pick) || null)
     })
     React.useEffect(() => {
       const root = rootRef.current
       if (!restoreFocus.current || !root || activeId === null) return
-      const row = itemsOf(root).find((el) => el.dataset.hierarchyId === activeId)
+      const row = itemsOf(root).find((el) => idOf(el) === activeId)
       if (!row) return
       restoreFocus.current = false
       row.focus()
+    })
+    React.useEffect(() => {
+      const root = rootRef.current
+      if (root) rowIds.current = itemsOf(root).map(idOf)
     })
 
     const handleKeyDown = (event: React.KeyboardEvent<HTMLDivElement>) => {

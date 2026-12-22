@@ -1330,7 +1330,7 @@ Focus is a roving tabindex: one row is the tab stop (the one that last had focus
 ### Gotchas
 
 - The app keeps the data, the open state and any lazy loading: render only the rows that are visible, in order, with `depth` giving the level. The tree reads the rows from the DOM, so a closed row's children must not be rendered.
-- When the row that has focus leaves the tree (Enter on a "+ N more" row swaps it for the loaded rows, or its parent closes) and the tree re-renders for it (keep the open and loaded state in a parent of the tree, not in a component between the tree and its rows), the tab stop moves to the selected row, else the first, and focus moves with it. Focus that was outside the tree is not taken.
+- When the row that has focus leaves the tree (Enter on a "+ N more" row swaps it for the loaded rows, or its parent closes) and the tree re-renders for it (keep the open and loaded state in a parent of the tree, not in a component between the tree and its rows), the tab stop and focus move to the row that took its place (the first loaded row), else the row above it, else the selected row, else the first. Focus that was outside the tree is not taken, and the tab stop then goes to the selected row, else the first.
 - Space on a row with no `onSelect` is kept from scrolling the page; it does nothing else.
 - Right on an open row with no child rendered yet (still loading) does nothing.
 - No virtualization.

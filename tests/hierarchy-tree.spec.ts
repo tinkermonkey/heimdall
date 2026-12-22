@@ -86,6 +86,23 @@ test.describe('HierarchyTree keyboard', () => {
     await expect(rows.nth(2)).toHaveAttribute('aria-selected', 'false')
   })
 
+  test('Enter on the more row loads the rows and focus lands on the first loaded row', async ({ page }) => {
+    const rows = page.getByRole('tree', { name: 'Lazy list' }).getByRole('treeitem')
+    await expect(rows).toHaveCount(25)
+    await rows.first().focus()
+    await page.keyboard.press('End') // the more row, below the fold
+    const more = rows.last()
+    await expect(more).toBeFocused()
+    await page.keyboard.press('Enter')
+    await expect(rows).toHaveCount(30)
+    // The row in the more row's place, in view where the more row was: not the first row, which would scroll the list away.
+    const firstLoaded = rows.nth(24)
+    await expect(firstLoaded).toContainText('ind_25')
+    await expect(firstLoaded).toBeFocused()
+    await expect(firstLoaded).toBeInViewport()
+    await expect(page.getByRole('tree', { name: 'Lazy list' }).locator('[role="treeitem"][tabindex="0"]')).toHaveCount(1)
+  })
+
   test('one row is a tab stop', async ({ page }) => {
     const stops = page.getByRole('tree', { name: 'Navigator' }).locator('[role="treeitem"][tabindex="0"]')
     await expect(stops).toHaveCount(1)

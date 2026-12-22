@@ -51,6 +51,19 @@ function Navigator() {
   )
 }
 
+/** A list long enough to scroll, with a "+ 6 more" row at its end: Enter loads the rows in its place. */
+function LazyList() {
+  const [loaded, setLoaded] = useState(false)
+  const rows = (from: number, to: number) =>
+    Array.from({ length: to - from + 1 }, (_, i) => <HierarchyRow key={from + i} depth={0} kind="individual" tone="emerald" label={`ind_${from + i}`} onSelect={() => {}} />)
+  return (
+    <HierarchyTree aria-label="Lazy list">
+      {rows(1, 24)}
+      {loaded ? rows(25, 30) : <HierarchyRow depth={0} variant="more" label="+ 6 more" onSelect={() => setLoaded(true)} />}
+    </HierarchyTree>
+  )
+}
+
 export default function HierarchyTreeStatesTestPage() {
   return (
     <div style={{ padding: '22px 24px', backgroundColor: 'rgb(var(--canvas-bg))', minHeight: '100vh' }}>
@@ -92,6 +105,10 @@ export default function HierarchyTreeStatesTestPage() {
 
       <Section id="ht-navigator" label="navigator">
         <Navigator />
+      </Section>
+
+      <Section id="ht-lazy" label="lazy list">
+        <LazyList />
       </Section>
     </div>
   )

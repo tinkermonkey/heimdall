@@ -446,7 +446,7 @@ import { RadioGroup, Radio } from '@tinkermonkey/heimdall-ui'
 - `Radio` throws outside a `RadioGroup`; `type`, `name`, `checked`, `defaultChecked` and `onChange` are not Radio props, since the group owns them.
 - `className` on a `Radio` styles its label; `data-testid` goes on the input, so `getByTestId(...).check()` and `toBeChecked()` work.
 - `error` with a message links it to the group, not to a single option. A `Field` wrapper is not needed, and its `error` would not reach the radios.
-- Disabling the group also blocks the label's click; one disabled option is skipped by Tab and the arrows. An ancestor `<fieldset disabled>` disables the options too, and the label and the card dim the same way (the CSS reads the input's `:disabled`).
+- Disabling the group also blocks the label's click; one disabled option is skipped by Tab and the arrows. An ancestor `<fieldset disabled>` disables the options too, and the legend, the label and the card dim the same way as for the `disabled` prop (the CSS reads the input's and the group's `:disabled`).
 
 ---
 
