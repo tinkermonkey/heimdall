@@ -1,0 +1,14 @@
+id: changeset-1797909004538-9jf6yttkj
+name: as-built-shell-layout-side-insets-746
+description: As-built record of the ShellLayout side-inset change (#746) since origin/main, to verify the shell-layout-side-insets-746 plan against the build.
+created: 2026-12-22T03:10:04.562Z
+modified: 2026-12-22T11:24:00.634Z
+status: recorded
+baseSnapshot: v2:sha256:23e774d5a7fb329a1c3bbc7f06f0310757128b995f2aff99c400ea704a8ba4f6
+origin:
+  kind: extract
+purpose: verification
+verifies: changeset-1797908522408-m7m76jzie
+scope:
+  since: origin/main
+  codeCommit: e1d99ed1947f220e724d630c9bda60817148374a

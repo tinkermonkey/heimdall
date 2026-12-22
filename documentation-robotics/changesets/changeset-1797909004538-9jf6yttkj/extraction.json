@@ -1,0 +1,52 @@
+{
+  "version": 1,
+  "changesetId": "changeset-1797909004538-9jf6yttkj",
+  "changesetName": "as-built-shell-layout-side-insets-746",
+  "gitHead": "18a9ee041606a7dcab6eb1ce3038edece969c4b2",
+  "since": "origin/main",
+  "base": "818c0cd8cfece3923ea5b611eef92e8d5af52836",
+  "layers": null,
+  "writtenAt": "2026-12-22T03:17:13.429Z",
+  "staged": [
+    {
+      "id": "testing.testcasesketch.shell-layout-chrome-variables-sets-the-side-insets-and-the-sidebar-columns-insets-for-a-shell-that-513e7ce0",
+      "file": "src/components/__tests__/ShellLayout.test.tsx",
+      "symbol": "ShellLayout chrome variables > sets the side insets and the sidebar column's insets for a shell that is the page, and 0px for one that is not",
+      "name": "ShellLayout chrome variables > sets the side insets and the sidebar column's insets for a shell that is the page, and 0px for one that is not",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.shell-layout-safe-area-a-landscape-phones-side-insets-pad-the-bars-content-and-move-the-sidebar-e0971983",
+      "file": "tests/shell-scroll.spec.ts",
+      "symbol": "ShellLayout safe area > a landscape phone's side insets pad the bars' content and move the sidebar column in, the backgrounds still reaching the edges",
+      "name": "ShellLayout safe area > a landscape phone's side insets pad the bars' content and move the sidebar column in, the backgrounds still reaching the edges",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.shell-layout-safe-area-the-canvas-and-topbar-take-the-left-inset-when-there-is-no-sidebar-column-98cda8cc",
+      "file": "tests/shell-scroll.spec.ts",
+      "symbol": "ShellLayout safe area > the canvas and topbar take the left inset when there is no sidebar column, and the right inset always",
+      "name": "ShellLayout safe area > the canvas and topbar take the left inset when there is no sidebar column, and the right inset always",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.shell-layout-safe-area-the-sidebar-column-takes-the-top-inset-without-a-titlebar-and-the-bottom-621c7cef",
+      "file": "tests/shell-scroll.spec.ts",
+      "symbol": "ShellLayout safe area > the sidebar column takes the top inset without a titlebar and the bottom inset without a statusbar",
+      "name": "ShellLayout safe area > the sidebar column takes the top inset without a titlebar and the bottom inset without a statusbar",
+      "origin": {
+        "by": "agent"
+      }
+    }
+  ],
+  "updated": [],
+  "candidateDeletes": [],
+  "suggestedLinks": [],
+  "suggestedDeletes": []
+}

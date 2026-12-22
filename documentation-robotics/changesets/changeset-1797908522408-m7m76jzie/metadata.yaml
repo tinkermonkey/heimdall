@@ -1,0 +1,17 @@
+id: changeset-1797908522408-m7m76jzie
+name: shell-layout-side-insets-746
+description: |-
+  ShellLayout's chrome and page clear a landscape phone's side notch, and the sidebar column clears the top notch and home indicator when no titlebar or statusbar does (#746).
+
+  **In scope:**
+  - `ux.librarycomponent.shell-layout`: new `--shell-inset-left`, `--shell-inset-right`, `--shell-content-inset-left`, `--shell-main-inset-top` and `--shell-main-inset-bottom` variables (all `0px` for a shell that is not the page); the titlebar, topbar, mobile header and statusbar pad their content by the side insets with their backgrounds still reaching the screen's edge; the sidebar column pads itself by the left inset, and by the top inset when there is no titlebar and the bottom inset when there is no statusbar, in the sidebar's own surface colour; the canvas takes the side insets when it is at the screen's edge and the bottom inset when there is no statusbar. The mobile menu drawer's safe-area band takes the Sidebar's surface so no darker strip shows.
+  - Test sketches for the new tests.
+
+  **Done when:** with side, top and bottom insets emulated, no sidebar, bar, or canvas content sits under a notch or the home indicator; existing snapshots do not change (insets are 0 without `viewport-fit=cover`).
+created: 2026-12-22T03:02:02.426Z
+modified: 2026-12-22T11:24:00.570Z
+status: committed
+baseSnapshot: v2:sha256:23e774d5a7fb329a1c3bbc7f06f0310757128b995f2aff99c400ea704a8ba4f6
+origin:
+  kind: plan
+purpose: plan

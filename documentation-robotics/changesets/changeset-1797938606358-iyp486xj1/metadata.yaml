@@ -1,0 +1,14 @@
+id: changeset-1797938606358-iyp486xj1
+name: asbuilt-746-final
+description: "As-built verification record for the #746 plan: what the final head of PR #749 builds."
+created: 2026-12-22T11:23:26.381Z
+modified: 2026-12-22T11:24:00.637Z
+status: recorded
+baseSnapshot: v2:sha256:23e774d5a7fb329a1c3bbc7f06f0310757128b995f2aff99c400ea704a8ba4f6
+origin:
+  kind: extract
+purpose: verification
+verifies: changeset-1797908522408-m7m76jzie
+scope:
+  since: origin/main
+  codeCommit: ed2b47b472986c537a1a71d4429442301d169d10

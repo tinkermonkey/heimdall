@@ -43295,6 +43295,24 @@ testing.testcasesketch.shell-layout-chrome-variables-sets-the-heights-of-the-par
     created_at: 2026-12-21T19:47:16.435Z
     updated_at: 2026-12-21T19:47:16.435Z
     version: 1
+testing.testcasesketch.shell-layout-chrome-variables-sets-the-side-insets-and-the-sidebar-columns-insets-for-a-shell-that-513e7ce0:
+  id: cb6f3d46-ab08-4910-aa06-17d8ee82f0dd
+  path: testing.testcasesketch.shell-layout-chrome-variables-sets-the-side-insets-and-the-sidebar-columns-insets-for-a-shell-that-513e7ce0
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: ShellLayout chrome variables > sets the side insets and the sidebar column's insets for a shell that is the page, and 0px for one that is not
+  attributes:
+    status: automated
+  source_reference:
+    provenance: manual
+    locations:
+      - file: src/components/__tests__/ShellLayout.test.tsx
+        symbol: ShellLayout chrome variables > sets the side insets and the sidebar column's insets for a shell that is the page, and 0px for one that is not
+  metadata:
+    created_at: 2026-12-22T03:02:09.611Z
+    updated_at: 2026-12-22T03:02:09.611Z
+    version: 1
 testing.testcasesketch.shell-layout-document-flow-a-fill-page-is-exactly-the-window-edge-to-edge-and-its-regions-scroll-on-498f5927:
   id: a7eeced1-e684-4477-a53e-ef68b37a5bf8
   path: testing.testcasesketch.shell-layout-document-flow-a-fill-page-is-exactly-the-window-edge-to-edge-and-its-regions-scroll-on-498f5927
@@ -43457,6 +43475,42 @@ testing.testcasesketch.shell-layout-document-flow-the-sidebar-stays-beside-a-lon
     created_at: 2026-12-21T18:14:47.806Z
     updated_at: 2026-12-21T18:14:47.806Z
     version: 1
+testing.testcasesketch.shell-layout-safe-area-a-landscape-phones-side-insets-pad-the-bars-content-and-move-the-sidebar-e0971983:
+  id: c1a2ff2a-d493-4383-aebb-fe91beae64c7
+  path: testing.testcasesketch.shell-layout-safe-area-a-landscape-phones-side-insets-pad-the-bars-content-and-move-the-sidebar-e0971983
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: ShellLayout safe area > a landscape phone's side insets pad the bars' content and move the sidebar column in, the backgrounds still reaching the edges
+  attributes:
+    status: automated
+  source_reference:
+    provenance: manual
+    locations:
+      - file: tests/shell-scroll.spec.ts
+        symbol: ShellLayout safe area > a landscape phone's side insets pad the bars' content and move the sidebar column in, the backgrounds still reaching the edges
+  metadata:
+    created_at: 2026-12-22T03:02:09.611Z
+    updated_at: 2026-12-22T03:02:09.611Z
+    version: 1
+testing.testcasesketch.shell-layout-safe-area-an-apps-single-class-padding-on-a-bar-still-wins-over-the-side-insets:
+  id: e483f8d8-bb95-4624-9f2b-d466f4f1ad46
+  path: testing.testcasesketch.shell-layout-safe-area-an-apps-single-class-padding-on-a-bar-still-wins-over-the-side-insets
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: ShellLayout safe area > an app's single-class padding on a bar still wins over the side insets
+  attributes:
+    status: automated
+  source_reference:
+    provenance: manual
+    locations:
+      - file: tests/shell-scroll.spec.ts
+        symbol: ShellLayout safe area > an app's single-class padding on a bar still wins over the side insets
+  metadata:
+    created_at: 2026-12-22T11:22:46.618Z
+    updated_at: 2026-12-22T11:22:46.618Z
+    version: 1
 testing.testcasesketch.shell-layout-safe-area-an-embedded-shell-is-not-at-the-screens-edges-and-takes-no-inset:
   id: 513ae8dd-cf9f-479a-b1d6-fef165724ab5
   path: testing.testcasesketch.shell-layout-safe-area-an-embedded-shell-is-not-at-the-screens-edges-and-takes-no-inset
@@ -43492,6 +43546,42 @@ testing.testcasesketch.shell-layout-safe-area-on-a-phone-the-mobile-header-takes
   metadata:
     created_at: 2026-12-22T02:36:43.078Z
     updated_at: 2026-12-22T02:36:43.078Z
+    version: 1
+testing.testcasesketch.shell-layout-safe-area-the-canvas-and-topbar-take-the-left-inset-when-there-is-no-sidebar-column-98cda8cc:
+  id: bd803d48-f44c-4ee7-8133-b8ab88fcb499
+  path: testing.testcasesketch.shell-layout-safe-area-the-canvas-and-topbar-take-the-left-inset-when-there-is-no-sidebar-column-98cda8cc
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: ShellLayout safe area > the canvas and topbar take the left inset when there is no sidebar column, and the right inset always
+  attributes:
+    status: automated
+  source_reference:
+    provenance: manual
+    locations:
+      - file: tests/shell-scroll.spec.ts
+        symbol: ShellLayout safe area > the canvas and topbar take the left inset when there is no sidebar column, and the right inset always
+  metadata:
+    created_at: 2026-12-22T03:02:09.611Z
+    updated_at: 2026-12-22T03:02:09.611Z
+    version: 1
+testing.testcasesketch.shell-layout-safe-area-the-sidebar-column-takes-the-top-inset-without-a-titlebar-and-the-bottom-621c7cef:
+  id: b2924ef1-8b00-4142-8235-9ca1a8612eda
+  path: testing.testcasesketch.shell-layout-safe-area-the-sidebar-column-takes-the-top-inset-without-a-titlebar-and-the-bottom-621c7cef
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: ShellLayout safe area > the sidebar column takes the top inset without a titlebar and the bottom inset without a statusbar
+  attributes:
+    status: automated
+  source_reference:
+    provenance: manual
+    locations:
+      - file: tests/shell-scroll.spec.ts
+        symbol: ShellLayout safe area > the sidebar column takes the top inset without a titlebar and the bottom inset without a statusbar
+  metadata:
+    created_at: 2026-12-22T03:02:09.611Z
+    updated_at: 2026-12-22T03:02:09.611Z
     version: 1
 testing.testcasesketch.shell-layout-safe-area-the-titlebar-topbar-and-statusbar-add-the-insets-to-their-heights-and-the-174e9905:
   id: 5992dd0a-c29e-4e28-b1d4-daaa99be7cfb
