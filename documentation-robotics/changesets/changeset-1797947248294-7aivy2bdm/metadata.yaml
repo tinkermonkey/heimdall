@@ -1,0 +1,24 @@
+id: changeset-1797947248294-7aivy2bdm
+name: release-guard-756
+description: |-
+  A release tag without its CHANGELOG.md section fails the release workflow's test job before anything publishes, and the model says where the changelog script runs (#756).
+
+  **In scope (technology and testing layers):**
+  - `technology.artifact.changelog-gather-script`: gains `--expect-section <version>` (fails when CHANGELOG.md has no non-empty `## [version]` section); `--expect-none`'s message carries the recovery (nothing has published: gather, commit, delete the tag, retag, push); `main()` is exported and tested.
+  - `technology.technologyprocess.release-to-npm` and `technology.technologyprocess.ci-checks-workflow` `accesses` the script (release.yml's two guard steps, ci.yml's `Check changelog fragments`); the CI description names that step.
+  - `technology.technologyfunction.release-changelog-gathering` `flows-to` `release-to-npm` (the manual gather precedes the tag that triggers the release).
+  - `technology.artifact.layered-graph-fixture-builder`: description says both halves of the frozen fixture, the docs showcases and `--full`.
+  - `testing.testcoveragetarget.changelog-gather-script-tests` (composed by `heimdall-ui-test-coverage`) with a sketch per test in `scripts/gather-changelog.test.mjs`. The catalog has no `covers` or `tests` link to `technology.artifact`, so the target covers nothing.
+
+  **Pressure test (changeset_brief, changeset_impact):** no gaps; impact reaches only technology artifacts and processes already linked to the CI and release workflows; intent is untraced like the script's existing links (tooling, no goal). Changed: added the target to the coverage model, which the unwired list showed; fixed the sketch titles to the test titles now planned.
+
+  **Verified against the as-built record (extract-756-as-built):** 21 sketches match the test cases this PR added or changed; 17 sketches are for tests the PR did not touch (the parseFragment, readFragments, buildSection, insertSection and gather suites), which extraction leaves alone in a since run; they are in the test file and pass. Descriptions, the target and the links are what extraction cannot see.
+
+  **Done when:** `model_validate` passes and the changeset is landed as the PR's last commit.
+created: 2026-12-22T13:47:28.312Z
+modified: 2026-12-22T13:54:57.681Z
+status: committed
+baseSnapshot: v2:sha256:8acc7e4296dbf04e6f065599a48339eec6a0dabd059c0d131d75b14a5b644702
+origin:
+  kind: plan
+purpose: plan

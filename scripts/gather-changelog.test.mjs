@@ -2,7 +2,16 @@ import fs from 'node:fs'
 import os from 'node:os'
 import path from 'node:path'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
-import { buildSection, gather, insertSection, parseFragment, readFragments } from './gather-changelog.mjs'
+import {
+  buildSection,
+  expectSection,
+  gather,
+  insertSection,
+  main,
+  parseFragment,
+  readFragments,
+  sectionBody,
+} from './gather-changelog.mjs'
 
 const CHANGELOG = `# Changelog
 
@@ -28,6 +37,7 @@ const write = (name, text) => {
 beforeEach(() => {
   root = fs.mkdtempSync(path.join(os.tmpdir(), 'changelog-'))
   fs.writeFileSync(path.join(root, 'CHANGELOG.md'), CHANGELOG)
+  fs.writeFileSync(path.join(root, 'package.json'), '{ "version": "0.27.0" }\n')
 })
 afterEach(() => fs.rmSync(root, { recursive: true, force: true }))
 
@@ -180,5 +190,174 @@ describe('gather', () => {
     expect(() => gather({ root, version: '0.26.0', date: '2027-01-05' })).toThrow(/already has a section for 0\.26\.0/)
     fs.unlinkSync(path.join(root, 'changelog.d', '1-a.md'))
     expect(() => gather({ root, version: '0.27.0', date: '2027-01-05' })).toThrow(/nothing to gather/)
+  })
+})
+
+describe('sectionBody', () => {
+  it('returns the text up to the next section', () => {
+    expect(sectionBody(CHANGELOG, '0.26.0')).toBe('\nLead.\n\n### Added\n\n- Old entry.\n')
+    const two = CHANGELOG.replace('## [0.26.0]', '## [0.27.0] - 2027-01-05\n\n### Fixed\n\n- New.\n\n## [0.26.0]')
+    expect(sectionBody(two, '0.27.0')).toBe('\n### Fixed\n\n- New.\n\n')
+  })
+
+  it('is null when the version has no heading', () => {
+    expect(sectionBody(CHANGELOG, '0.27.0')).toBeNull()
+    expect(sectionBody('Mentions ## [0.27.0] mid-line.\n', '0.27.0')).toBeNull()
+  })
+
+  it('matches the whole version, not a longer one', () => {
+    const changelog = CHANGELOG.replace('## [0.26.0]', '## [0.26.10]')
+    expect(sectionBody(changelog, '0.26.1')).toBeNull()
+    expect(sectionBody(changelog, '0.26.10')).toContain('Old entry')
+    // The dots are literal: 0x26y0 is not 0.26.0.
+    expect(sectionBody(CHANGELOG.replace('0.26.0', '0x26y0'), '0.26.0')).toBeNull()
+  })
+})
+
+describe('expectSection', () => {
+  it('passes when CHANGELOG.md has the section with entries', () => {
+    expect(() => expectSection({ root, version: '0.26.0' })).not.toThrow()
+  })
+
+  it('fails, with the recovery, when the version has no section', () => {
+    expect(() => expectSection({ root, version: '0.27.1' })).toThrow(
+      /no "## \[0\.27\.1\]" section.*stub.*nothing has published.*git tag -d v0\.27\.1 && git push origin :refs\/tags\/v0\.27\.1/,
+    )
+    // Gathering again would release whatever merged since under this version.
+    expect(() => expectSection({ root, version: '0.27.1' })).not.toThrow(/run npm run changelog/)
+  })
+
+  it('fails when the section has no entries', () => {
+    fs.writeFileSync(path.join(root, 'CHANGELOG.md'), CHANGELOG.replace('## [0.26.0] - 2026-12-21', '## [0.26.1]\n\n## [0.26.0] - 2026-12-21'))
+    expect(() => expectSection({ root, version: '0.26.1' })).toThrow(/"## \[0\.26\.1\]" heading with nothing under it/)
+  })
+})
+
+describe('main --expect-none', () => {
+  it('passes when no fragment is left', () => {
+    write('README.md', 'How.\n')
+    const out = []
+    main(['--expect-none'], { root, print: (text) => out.push(text) })
+    expect(out.join('')).toContain('no fragments left')
+  })
+
+  it('fails naming the fragments left, with the recovery after a pushed tag', () => {
+    write('3-c.md', '### Added\n\n- C.\n')
+    write('1-a.md', '### Added\n\n- A.\n')
+    expect(() => main(['--expect-none'], { root, print: () => {} })).toThrow(
+      /1-a\.md, 3-c\.md not gathered: run npm run changelog.*already pushed, nothing has published.*git tag -d vX\.Y\.Z/,
+    )
+    // package.json can still name the previous release before the tag is checked against it: the
+    // message must not tell anyone to delete that tag.
+    fs.writeFileSync(path.join(root, 'package.json'), '{ "version": "0.26.0" }\n')
+    expect(() => main(['--expect-none'], { root, print: () => {} })).toThrow(/^(?!.*v0\.26\.0)/s)
+  })
+})
+
+describe('main --expect-section', () => {
+  it('passes for a gathered version', () => {
+    write('1-a.md', '### Added\n\n- A.\n')
+    main(['0.27.0', '--date', '2027-01-05'], { root, print: () => {} })
+    const out = []
+    main(['--expect-section', '0.27.0'], { root, print: (text) => out.push(text) })
+    expect(out.join('')).toContain('has a section for 0.27.0')
+  })
+
+  it('fails when a tag is bumped past the gathered version', () => {
+    write('1-a.md', '### Added\n\n- A.\n')
+    main(['0.27.0', '--date', '2027-01-05'], { root, print: () => {} })
+    fs.writeFileSync(path.join(root, 'package.json'), '{ "version": "0.27.1" }\n')
+    // --expect-none passes (nothing is left), which is why --expect-section exists.
+    expect(() => main(['--expect-none'], { root, print: () => {} })).not.toThrow()
+    expect(() => main(['--expect-section', '0.27.1'], { root, print: () => {} })).toThrow(/no "## \[0\.27\.1\]" section/)
+  })
+
+  it('needs a version', () => {
+    expect(() => main(['--expect-section'], { root, print: () => {} })).toThrow(/--expect-section needs a version/)
+  })
+
+  it('rejects a value that is not a version', () => {
+    expect(() => main(['--expect-section', 'v0.27.0'], { root, print: () => {} })).toThrow(/"v0\.27\.0" is not a version/)
+  })
+
+  it('rejects options it does not use', () => {
+    for (const extra of [['0.27.0'], ['--date', '2027-01-05'], ['--dry-run'], ['--check']]) {
+      expect(() => main(['--expect-section', '0.26.0', ...extra], { root, print: () => {} })).toThrow(/take no version/)
+    }
+    expect(() => main(['--expect-none', '--dry-run'], { root, print: () => {} })).toThrow(/take no version/)
+  })
+
+  it('does not write anything', () => {
+    main(['--expect-section', '0.26.0'], { root, print: () => {} })
+    expect(fs.readFileSync(path.join(root, 'CHANGELOG.md'), 'utf8')).toBe(CHANGELOG)
+  })
+})
+
+describe('main --check', () => {
+  it('validates the fragments and writes nothing', () => {
+    write('1-a.md', '### Added\n\n- A.\n')
+    const out = []
+    main(['--check'], { root, print: (text) => out.push(text) })
+    expect(out.join('')).toBe('changelog.d: 1 fragment(s) valid\n')
+    expect(fs.readFileSync(path.join(root, 'CHANGELOG.md'), 'utf8')).toBe(CHANGELOG)
+    expect(fs.readdirSync(path.join(root, 'changelog.d'))).toEqual(['1-a.md'])
+  })
+
+  it('fails on an invalid fragment', () => {
+    write('1-a.md', '### Nope\n\n- A.\n')
+    expect(() => main(['--check'], { root, print: () => {} })).toThrow(/1-a\.md: unknown heading/)
+  })
+})
+
+describe('main options', () => {
+  it("gathers for package.json's version, dated today", () => {
+    write('1-a.md', '### Added\n\n- A.\n')
+    const out = []
+    main([], { root, print: (text) => out.push(text) })
+    expect(fs.readFileSync(path.join(root, 'CHANGELOG.md'), 'utf8')).toMatch(/^## \[0\.27\.0\] - \d{4}-\d{2}-\d{2}$/m)
+    expect(out.join('')).toBe('CHANGELOG.md: added ## [0.27.0] from 1 fragment(s); deleted 1-a.md\n')
+  })
+
+  it('takes a version and a --date', () => {
+    write('1-a.md', '### Added\n\n- A.\n')
+    main(['--date', '2027-01-05', '1.0.0-rc.1'], { root, print: () => {} })
+    expect(fs.readFileSync(path.join(root, 'CHANGELOG.md'), 'utf8')).toContain('## [1.0.0-rc.1] - 2027-01-05\n')
+  })
+
+  it('prints the section and writes nothing with --dry-run', () => {
+    write('1-a.md', '### Added\n\n- A.\n')
+    const out = []
+    main(['--dry-run', '--date', '2027-01-05'], { root, print: (text) => out.push(text) })
+    expect(out.join('')).toBe('## [0.27.0] - 2027-01-05\n\n### Added\n\n- A.\n')
+    expect(fs.readFileSync(path.join(root, 'CHANGELOG.md'), 'utf8')).toBe(CHANGELOG)
+    expect(fs.readdirSync(path.join(root, 'changelog.d'))).toEqual(['1-a.md'])
+  })
+
+  it('rejects an unknown option', () => {
+    expect(() => main(['--expect-nothing'], { root, print: () => {} })).toThrow(/unknown option --expect-nothing/)
+  })
+
+  it('rejects --date without a value', () => {
+    expect(() => main(['--date'], { root, print: () => {} })).toThrow(/--date needs a value/)
+  })
+
+  it('rejects a malformed version and a malformed date', () => {
+    write('1-a.md', '### Added\n\n- A.\n')
+    expect(() => main(['0.27'], { root, print: () => {} })).toThrow(/"0\.27" is not a version/)
+    expect(() => main(['--date', '05/01/2027'], { root, print: () => {} })).toThrow(/"05\/01\/2027" is not a date/)
+    expect(fs.readdirSync(path.join(root, 'changelog.d'))).toEqual(['1-a.md'])
+  })
+})
+
+describe('release.yml', () => {
+  it('runs both changelog guards in the test job, ahead of the release job', () => {
+    const workflow = fs.readFileSync(new URL('../.github/workflows/release.yml', import.meta.url), 'utf8')
+    const releaseJob = workflow.indexOf('\n  release:')
+    const testJob = workflow.slice(0, releaseJob)
+    expect(releaseJob).toBeGreaterThan(0)
+    expect(testJob).toContain('run: node scripts/gather-changelog.mjs --expect-none\n')
+    expect(testJob).toContain('run: node scripts/gather-changelog.mjs --expect-section "${GITHUB_REF_NAME#v}"\n')
+    expect(workflow.slice(releaseJob)).not.toContain('--expect-')
+    expect(workflow.slice(releaseJob)).toMatch(/needs: \[test\]/)
   })
 })

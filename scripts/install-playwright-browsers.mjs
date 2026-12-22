@@ -6,10 +6,12 @@
 //
 // `playwright install --with-deps` also installs the browsers' system libraries with apt, which
 // fails on an unreachable or slow Ubuntu mirror (the 900 s timeout is for WebKit's ~140 MB of
-// libraries, #717). Installing the browsers alone then works, but Firefox and WebKit can't launch
-// without their libraries and the failure used to surface later as launch errors inside the tests.
-// So after the install, whichever way it went, this starts each browser headless and closes it, and
-// exits 1 with the name of every browser that didn't start and the reason.
+// libraries, #717). Installing the browsers alone then works, but a browser whose system libraries
+// are missing can't launch (WebKit failed that way in #724's demos; Chromium and Firefox launched)
+// and the failure used to surface later as launch errors inside the tests. So after the install,
+// whichever way it went, this starts each browser headless and closes it, and exits 1 with the name
+// of every browser that didn't start and the reason. On GitHub Actions each line is an error
+// annotation (`::error::webkit cannot launch: ...`); elsewhere it starts `error:`.
 //
 // Run it from the directory whose node_modules holds @playwright/test (the repo root in CI,
 // /opt/deps in the agent image): both `npx playwright` and the launch check resolve from there.
@@ -62,6 +64,6 @@ for (const name of BROWSERS) {
 }
 
 if (failures.length > 0) {
-  note('error', `Playwright setup failed: ${failures.join(', ')} cannot launch. If the apt install above failed, re-run once the mirrors answer.`)
+  note('error', `Playwright setup failed: ${failures.join(', ')} cannot launch. If the system libraries or a browser download failed above, re-run once the mirrors and download hosts answer.`)
   process.exit(1)
 }

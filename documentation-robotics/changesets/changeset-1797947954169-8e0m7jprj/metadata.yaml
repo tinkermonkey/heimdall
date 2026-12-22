@@ -1,0 +1,15 @@
+id: changeset-1797947954169-8e0m7jprj
+name: release-guard-756-review-fixes
+description: |-
+  Review fixes for the release guard (#756, PR #763): the model matches the guard's messages and its two new tests.
+
+  **In scope:** `technology.artifact.changelog-gather-script` description (recovery names the pushed tag, never package.json's version; no advice to gather again; the exit modes take no other options); two sketches in `testing.testcoveragetarget.changelog-gather-script-tests` (`main --expect-section > rejects options it does not use`, `release.yml > runs both changelog guards in the test job, ahead of the release job`); `technology.artifact.playwright-browser-install-script` description (annotation on Actions, `error:` elsewhere, closing line covers a failed download); `security.countermeasure.trusted-publishing-with-provenance` description names the changelog guard.
+
+  **Done when:** model_validate passes and it is landed as the PR's last commit.
+created: 2026-12-22T13:59:14.186Z
+modified: 2026-12-22T13:59:56.104Z
+status: committed
+baseSnapshot: v2:sha256:7bae72ed98f06aea446b7946ddf1c0f0f72810627279700ce5669821fcf2d646
+origin:
+  kind: plan
+purpose: plan
