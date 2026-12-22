@@ -1,0 +1,14 @@
+id: changeset-1797903391641-digaq89qc
+name: extract-64e5cf6..4433504
+description: As-built record of Disclosure and ShowMore (#675) since main, to verify the disclosure-show-more-675 plan against the build.
+created: 2026-12-22T01:36:31.663Z
+modified: 2026-12-22T01:40:24.895Z
+status: recorded
+baseSnapshot: v2:sha256:af02da7f4dfa90f4cedc2711f18c842dde170c90e4489dbc2ec606e9c7fdf3ef
+origin:
+  kind: extract
+purpose: verification
+verifies: changeset-1797902898935-taf47s4n2
+scope:
+  since: origin/main
+  codeCommit: 4433504b4cda8d2536e169a0afb34f4949d48ec9

@@ -6914,6 +6914,132 @@
   layer: testing
   targetLayer: ux
   category: structural
+- source: testing.testcasesketch.disclosure-and-show-more-disclosure-controlled-a-parent-that-refuses-keeps-it-closed
+  target: ux.librarycomponent.disclosure
+  predicate: tests
+  layer: testing
+  targetLayer: ux
+  category: structural
+- source: testing.testcasesketch.disclosure-and-show-more-disclosure-controlled-the-parent-holds-the-state
+  target: ux.librarycomponent.disclosure
+  predicate: tests
+  layer: testing
+  targetLayer: ux
+  category: structural
+- source: testing.testcasesketch.disclosure-and-show-more-disclosure-is-a-native-details-with-the-browser-as-its-control
+  target: ux.librarycomponent.disclosure
+  predicate: tests
+  layer: testing
+  targetLayer: ux
+  category: structural
+- source: testing.testcasesketch.disclosure-and-show-more-disclosure-lazy-renders-the-children-only-while-open
+  target: ux.librarycomponent.disclosure
+  predicate: tests
+  layer: testing
+  targetLayer: ux
+  category: structural
+- source: testing.testcasesketch.disclosure-and-show-more-disclosure-opens-and-closes-from-the-keyboard-and-reports-on-open-change
+  target: ux.librarycomponent.disclosure
+  predicate: tests
+  layer: testing
+  targetLayer: ux
+  category: structural
+- source: testing.testcasesketch.disclosure-and-show-more-disclosure-the-chevron-turns-when-it-opens
+  target: ux.librarycomponent.disclosure
+  predicate: tests
+  layer: testing
+  targetLayer: ux
+  category: structural
+- source: testing.testcasesketch.disclosure-and-show-more-section-matches-the-snapshot-in-both-canvases
+  target: ux.librarycomponent.disclosure
+  predicate: tests
+  layer: testing
+  targetLayer: ux
+  category: structural
+- source: testing.testcasesketch.disclosure-and-show-more-section-matches-the-snapshot-in-both-canvases
+  target: ux.librarycomponent.show-more
+  predicate: tests
+  layer: testing
+  targetLayer: ux
+  category: structural
+- source: testing.testcasesketch.disclosure-and-show-more-show-more-shows-a-button-on-cut-off-content-and-not-on-content-that-fits
+  target: ux.librarycomponent.show-more
+  predicate: tests
+  layer: testing
+  targetLayer: ux
+  category: structural
+- source: testing.testcasesketch.disclosure-and-show-more-show-more-the-button-goes-away-when-the-text-is-made-to-fit-and-returns-bb70b931
+  target: ux.librarycomponent.show-more
+  predicate: tests
+  layer: testing
+  targetLayer: ux
+  category: structural
+- source: testing.testcasesketch.disclosure-and-show-more-show-more-the-button-toggles-the-text-and-keeps-aria-expanded-and-aria-a88c1d98
+  target: ux.librarycomponent.show-more
+  predicate: tests
+  layer: testing
+  targetLayer: ux
+  category: structural
+- source: testing.testcasesketch.disclosure-controlled-a-parent-that-accepts-the-change-sees-the-element-open-once-never-closed-aa9dbffa
+  target: ux.librarycomponent.disclosure
+  predicate: tests
+  layer: testing
+  targetLayer: ux
+  category: structural
+- source: testing.testcasesketch.disclosure-controlled-a-parent-that-does-not-accept-the-change-keeps-it-closed
+  target: ux.librarycomponent.disclosure
+  predicate: tests
+  layer: testing
+  targetLayer: ux
+  category: structural
+- source: testing.testcasesketch.disclosure-controlled-follows-the-prop-and-asks-the-parent-when-the-browser-toggles-it
+  target: ux.librarycomponent.disclosure
+  predicate: tests
+  layer: testing
+  targetLayer: ux
+  category: structural
+- source: testing.testcasesketch.disclosure-default-open-opens-it-variant-quiet-adds-the-class-no-count-draws-none
+  target: ux.librarycomponent.disclosure
+  predicate: tests
+  layer: testing
+  targetLayer: ux
+  category: structural
+- source: testing.testcasesketch.disclosure-does-not-report-the-change-react-makes-itself-when-open-changes
+  target: ux.librarycomponent.disclosure
+  predicate: tests
+  layer: testing
+  targetLayer: ux
+  category: structural
+- source: testing.testcasesketch.disclosure-is-a-details-with-the-summary-first-closed-by-default
+  target: ux.librarycomponent.disclosure
+  predicate: tests
+  layer: testing
+  targetLayer: ux
+  category: structural
+- source: testing.testcasesketch.disclosure-keeps-the-callers-own-on-toggle-class-name-and-attributes
+  target: ux.librarycomponent.disclosure
+  predicate: tests
+  layer: testing
+  targetLayer: ux
+  category: structural
+- source: testing.testcasesketch.disclosure-lazy-the-children-render-only-while-open
+  target: ux.librarycomponent.disclosure
+  predicate: tests
+  layer: testing
+  targetLayer: ux
+  category: structural
+- source: testing.testcasesketch.disclosure-reports-on-open-change-when-the-browser-toggles-it-uncontrolled
+  target: ux.librarycomponent.disclosure
+  predicate: tests
+  layer: testing
+  targetLayer: ux
+  category: structural
+- source: testing.testcasesketch.disclosure-without-lazy-the-children-are-in-the-document-while-closed-find-in-page-can-open-it
+  target: ux.librarycomponent.disclosure
+  predicate: tests
+  layer: testing
+  targetLayer: ux
+  category: structural
 - source: testing.testcasesketch.drawer-slots-667-draws-no-title-or-label-for-an-empty-one
   target: ux.librarycomponent.drawer
   predicate: tests
@@ -16435,6 +16561,60 @@
   layer: testing
   targetLayer: ux
   category: structural
+- source: testing.testcasesketch.show-more-controlled-expanded-decides
+  target: ux.librarycomponent.show-more
+  predicate: tests
+  layer: testing
+  targetLayer: ux
+  category: structural
+- source: testing.testcasesketch.show-more-expanded-content-that-fits-has-no-button-from-the-start
+  target: ux.librarycomponent.show-more
+  predicate: tests
+  layer: testing
+  targetLayer: ux
+  category: structural
+- source: testing.testcasesketch.show-more-expanded-show-less-stays-while-the-content-is-still-taller-than-the-clamp-and-no-button-2561b75b
+  target: ux.librarycomponent.show-more
+  predicate: tests
+  layer: testing
+  targetLayer: ux
+  category: structural
+- source: testing.testcasesketch.show-more-follows-a-resize-the-button-goes-when-the-content-comes-to-fit-and-returns-when-cut-again
+  target: ux.librarycomponent.show-more
+  predicate: tests
+  layer: testing
+  targetLayer: ux
+  category: structural
+- source: testing.testcasesketch.show-more-hides-the-button-when-nothing-is-clipped
+  target: ux.librarycomponent.show-more
+  predicate: tests
+  layer: testing
+  targetLayer: ux
+  category: structural
+- source: testing.testcasesketch.show-more-measures-the-expanded-content-clamped-and-leaves-it-unclamped
+  target: ux.librarycomponent.show-more
+  predicate: tests
+  layer: testing
+  targetLayer: ux
+  category: structural
+- source: testing.testcasesketch.show-more-renders-on-the-server-without-a-button-nothing-is-measured-yet
+  target: ux.librarycomponent.show-more
+  predicate: tests
+  layer: testing
+  targetLayer: ux
+  category: structural
+- source: testing.testcasesketch.show-more-shows-show-more-when-the-content-is-cut-off-with-aria-expanded-and-aria-controls
+  target: ux.librarycomponent.show-more
+  predicate: tests
+  layer: testing
+  targetLayer: ux
+  category: structural
+- source: testing.testcasesketch.show-more-the-button-toggles-to-show-less-and-back-reporting-on-expanded-change
+  target: ux.librarycomponent.show-more
+  predicate: tests
+  layer: testing
+  targetLayer: ux
+  category: structural
 - source: testing.testcasesketch.skeleton-aspect-ratio-sets-the-ratio-and-lets-the-height-follow-the-width
   target: ux.librarycomponent.skeleton
   predicate: tests
@@ -18241,6 +18421,11 @@
   category: structural
 - source: testing.testcoveragemodel.heimdall-ui-test-coverage
   target: testing.testcoveragetarget.diff-viewer-components
+  predicate: composes
+  layer: testing
+  category: structural
+- source: testing.testcoveragemodel.heimdall-ui-test-coverage
+  target: testing.testcoveragetarget.disclosure-and-show-more
   predicate: composes
   layer: testing
   category: structural
@@ -21470,6 +21655,163 @@
   category: structural
 - source: testing.testcoveragetarget.diff-viewer-components
   target: ux.librarycomponent.side-by-side-diff
+  predicate: covers
+  layer: testing
+  targetLayer: ux
+  category: structural
+- source: testing.testcoveragetarget.disclosure-and-show-more
+  target: testing.testcasesketch.disclosure-and-show-more-disclosure-controlled-a-parent-that-refuses-keeps-it-closed
+  predicate: composes
+  layer: testing
+  category: structural
+- source: testing.testcoveragetarget.disclosure-and-show-more
+  target: testing.testcasesketch.disclosure-and-show-more-disclosure-controlled-the-parent-holds-the-state
+  predicate: composes
+  layer: testing
+  category: structural
+- source: testing.testcoveragetarget.disclosure-and-show-more
+  target: testing.testcasesketch.disclosure-and-show-more-disclosure-is-a-native-details-with-the-browser-as-its-control
+  predicate: composes
+  layer: testing
+  category: structural
+- source: testing.testcoveragetarget.disclosure-and-show-more
+  target: testing.testcasesketch.disclosure-and-show-more-disclosure-lazy-renders-the-children-only-while-open
+  predicate: composes
+  layer: testing
+  category: structural
+- source: testing.testcoveragetarget.disclosure-and-show-more
+  target: testing.testcasesketch.disclosure-and-show-more-disclosure-opens-and-closes-from-the-keyboard-and-reports-on-open-change
+  predicate: composes
+  layer: testing
+  category: structural
+- source: testing.testcoveragetarget.disclosure-and-show-more
+  target: testing.testcasesketch.disclosure-and-show-more-disclosure-the-chevron-turns-when-it-opens
+  predicate: composes
+  layer: testing
+  category: structural
+- source: testing.testcoveragetarget.disclosure-and-show-more
+  target: testing.testcasesketch.disclosure-and-show-more-section-matches-the-snapshot-in-both-canvases
+  predicate: composes
+  layer: testing
+  category: structural
+- source: testing.testcoveragetarget.disclosure-and-show-more
+  target: testing.testcasesketch.disclosure-and-show-more-show-more-shows-a-button-on-cut-off-content-and-not-on-content-that-fits
+  predicate: composes
+  layer: testing
+  category: structural
+- source: testing.testcoveragetarget.disclosure-and-show-more
+  target: testing.testcasesketch.disclosure-and-show-more-show-more-the-button-goes-away-when-the-text-is-made-to-fit-and-returns-bb70b931
+  predicate: composes
+  layer: testing
+  category: structural
+- source: testing.testcoveragetarget.disclosure-and-show-more
+  target: testing.testcasesketch.disclosure-and-show-more-show-more-the-button-toggles-the-text-and-keeps-aria-expanded-and-aria-a88c1d98
+  predicate: composes
+  layer: testing
+  category: structural
+- source: testing.testcoveragetarget.disclosure-and-show-more
+  target: testing.testcasesketch.disclosure-controlled-a-parent-that-accepts-the-change-sees-the-element-open-once-never-closed-aa9dbffa
+  predicate: composes
+  layer: testing
+  category: structural
+- source: testing.testcoveragetarget.disclosure-and-show-more
+  target: testing.testcasesketch.disclosure-controlled-a-parent-that-does-not-accept-the-change-keeps-it-closed
+  predicate: composes
+  layer: testing
+  category: structural
+- source: testing.testcoveragetarget.disclosure-and-show-more
+  target: testing.testcasesketch.disclosure-controlled-follows-the-prop-and-asks-the-parent-when-the-browser-toggles-it
+  predicate: composes
+  layer: testing
+  category: structural
+- source: testing.testcoveragetarget.disclosure-and-show-more
+  target: testing.testcasesketch.disclosure-default-open-opens-it-variant-quiet-adds-the-class-no-count-draws-none
+  predicate: composes
+  layer: testing
+  category: structural
+- source: testing.testcoveragetarget.disclosure-and-show-more
+  target: testing.testcasesketch.disclosure-does-not-report-the-change-react-makes-itself-when-open-changes
+  predicate: composes
+  layer: testing
+  category: structural
+- source: testing.testcoveragetarget.disclosure-and-show-more
+  target: testing.testcasesketch.disclosure-is-a-details-with-the-summary-first-closed-by-default
+  predicate: composes
+  layer: testing
+  category: structural
+- source: testing.testcoveragetarget.disclosure-and-show-more
+  target: testing.testcasesketch.disclosure-keeps-the-callers-own-on-toggle-class-name-and-attributes
+  predicate: composes
+  layer: testing
+  category: structural
+- source: testing.testcoveragetarget.disclosure-and-show-more
+  target: testing.testcasesketch.disclosure-lazy-the-children-render-only-while-open
+  predicate: composes
+  layer: testing
+  category: structural
+- source: testing.testcoveragetarget.disclosure-and-show-more
+  target: testing.testcasesketch.disclosure-reports-on-open-change-when-the-browser-toggles-it-uncontrolled
+  predicate: composes
+  layer: testing
+  category: structural
+- source: testing.testcoveragetarget.disclosure-and-show-more
+  target: testing.testcasesketch.disclosure-without-lazy-the-children-are-in-the-document-while-closed-find-in-page-can-open-it
+  predicate: composes
+  layer: testing
+  category: structural
+- source: testing.testcoveragetarget.disclosure-and-show-more
+  target: testing.testcasesketch.show-more-controlled-expanded-decides
+  predicate: composes
+  layer: testing
+  category: structural
+- source: testing.testcoveragetarget.disclosure-and-show-more
+  target: testing.testcasesketch.show-more-expanded-content-that-fits-has-no-button-from-the-start
+  predicate: composes
+  layer: testing
+  category: structural
+- source: testing.testcoveragetarget.disclosure-and-show-more
+  target: testing.testcasesketch.show-more-expanded-show-less-stays-while-the-content-is-still-taller-than-the-clamp-and-no-button-2561b75b
+  predicate: composes
+  layer: testing
+  category: structural
+- source: testing.testcoveragetarget.disclosure-and-show-more
+  target: testing.testcasesketch.show-more-follows-a-resize-the-button-goes-when-the-content-comes-to-fit-and-returns-when-cut-again
+  predicate: composes
+  layer: testing
+  category: structural
+- source: testing.testcoveragetarget.disclosure-and-show-more
+  target: testing.testcasesketch.show-more-hides-the-button-when-nothing-is-clipped
+  predicate: composes
+  layer: testing
+  category: structural
+- source: testing.testcoveragetarget.disclosure-and-show-more
+  target: testing.testcasesketch.show-more-measures-the-expanded-content-clamped-and-leaves-it-unclamped
+  predicate: composes
+  layer: testing
+  category: structural
+- source: testing.testcoveragetarget.disclosure-and-show-more
+  target: testing.testcasesketch.show-more-renders-on-the-server-without-a-button-nothing-is-measured-yet
+  predicate: composes
+  layer: testing
+  category: structural
+- source: testing.testcoveragetarget.disclosure-and-show-more
+  target: testing.testcasesketch.show-more-shows-show-more-when-the-content-is-cut-off-with-aria-expanded-and-aria-controls
+  predicate: composes
+  layer: testing
+  category: structural
+- source: testing.testcoveragetarget.disclosure-and-show-more
+  target: testing.testcasesketch.show-more-the-button-toggles-to-show-less-and-back-reporting-on-expanded-change
+  predicate: composes
+  layer: testing
+  category: structural
+- source: testing.testcoveragetarget.disclosure-and-show-more
+  target: ux.librarycomponent.disclosure
+  predicate: covers
+  layer: testing
+  targetLayer: ux
+  category: structural
+- source: testing.testcoveragetarget.disclosure-and-show-more
+  target: ux.librarycomponent.show-more
   predicate: covers
   layer: testing
   targetLayer: ux
@@ -34176,6 +34518,23 @@
   layer: ux
   targetLayer: motivation
   category: structural
+- source: ux.librarycomponent.disclosure
+  target: technology.systemsoftware.web-browser
+  predicate: depends-on
+  layer: ux
+  targetLayer: technology
+  category: structural
+- source: ux.librarycomponent.disclosure
+  target: motivation.principle.two-surface-shell-and-canvas
+  predicate: satisfies
+  layer: ux
+  targetLayer: motivation
+  category: structural
+- source: ux.librarycomponent.disclosure
+  target: ux.librarycomponent.icon
+  predicate: uses
+  layer: ux
+  category: structural
 - source: ux.librarycomponent.donut
   target: technology.systemsoftware.web-browser
   predicate: depends-on
@@ -35818,6 +36177,18 @@
   predicate: uses
   layer: ux
   category: structural
+- source: ux.librarycomponent.show-more
+  target: technology.systemsoftware.web-browser
+  predicate: depends-on
+  layer: ux
+  targetLayer: technology
+  category: structural
+- source: ux.librarycomponent.show-more
+  target: motivation.principle.two-surface-shell-and-canvas
+  predicate: satisfies
+  layer: ux
+  targetLayer: motivation
+  category: structural
 - source: ux.librarycomponent.side-by-side-diff
   target: ux.librarycomponent.version-pill
   predicate: composes
@@ -36556,6 +36927,11 @@
   layer: ux
   category: structural
 - source: ux.uxlibrary.heimdall-ui
+  target: ux.librarycomponent.disclosure
+  predicate: aggregates
+  layer: ux
+  category: structural
+- source: ux.uxlibrary.heimdall-ui
   target: ux.librarycomponent.donut
   predicate: aggregates
   layer: ux
@@ -36882,6 +37258,11 @@
   category: structural
 - source: ux.uxlibrary.heimdall-ui
   target: ux.librarycomponent.shell-page
+  predicate: aggregates
+  layer: ux
+  category: structural
+- source: ux.uxlibrary.heimdall-ui
+  target: ux.librarycomponent.show-more
   predicate: aggregates
   layer: ux
   category: structural

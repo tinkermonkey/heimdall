@@ -1,0 +1,18 @@
+id: changeset-1797902898935-taf47s4n2
+name: disclosure-show-more-675
+description: |-
+  Disclosure and ShowMore (#675): two new library components.
+
+  **In scope:**
+  - `ux.librarycomponent.disclosure`: a section that opens and closes, on native `<details>`/`<summary>`. Props `summary`, `count`, `open`/`onOpenChange`/`defaultOpen`, `lazy`, `variant="quiet"`. Chevron rotates on open; keyboard, expanded state and find-in-page opening come from the browser.
+  - `ux.librarycomponent.show-more`: clamps content to `lines` and shows a Show more / Show less button (`aria-expanded`, `aria-controls`) only when the content is cut off, measured with a ResizeObserver.
+  - Test coverage: Vitest unit tests and a Playwright visual spec (open, closed, quiet, clamp; both canvases).
+
+  **Out of scope:** a collapsible `Panel`; an accordion.
+created: 2026-12-22T01:28:18.953Z
+modified: 2026-12-22T01:40:24.534Z
+status: committed
+baseSnapshot: v2:sha256:af02da7f4dfa90f4cedc2711f18c842dde170c90e4489dbc2ec606e9c7fdf3ef
+origin:
+  kind: plan
+purpose: plan

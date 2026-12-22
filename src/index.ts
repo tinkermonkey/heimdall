@@ -95,6 +95,8 @@ export {
 } from './components/Popover'
 export { CommandPalette, defaultCommandFilter, type Command, type CommandFilter, type CommandPaletteProps } from './components/CommandPalette'
 export { Panel, type PanelProps } from './components/Panel'
+export { Disclosure, type DisclosureProps } from './components/Disclosure'
+export { ShowMore, type ShowMoreProps } from './components/ShowMore'
 export { Drawer, type DrawerProps } from './components/Drawer'
 export { SplitPane, type SplitPaneProps } from './components/SplitPane'
 export { PaneRail, type PaneRailProps, type PaneRailMark } from './components/PaneRail'
