@@ -122,15 +122,29 @@ describe('HierarchyTree roving tabindex', () => {
 
   /**
    * A lazily loaded list: Enter on "+ N more" swaps that row for the rows it loads (none, for `loads: []`).
-   * `above` and `below` are the rows around the "more" row; one button sits outside the tree.
+   * `above` and `below` are the rows around the "more" row, and `added` rows appear at the top of the tree as
+   * it loads; one button sits outside the tree.
    */
-  function Lazy({ above = ['first'], loads = ['loaded_1', 'loaded_2'], below = [], selected }: { above?: string[]; loads?: string[]; below?: string[]; selected?: string }) {
+  function Lazy({
+    above = ['first'],
+    loads = ['loaded_1', 'loaded_2'],
+    below = [],
+    added = [],
+    selected,
+  }: {
+    above?: string[]
+    loads?: string[]
+    below?: string[]
+    added?: string[]
+    selected?: string
+  }) {
     const [loaded, setLoaded] = useState(false)
     const row = (label: string) => <HierarchyRow key={label} depth={0} kind="class" label={label} onSelect={() => {}} selected={selected === label} />
     return (
       <>
         <button type="button">outside</button>
         <HierarchyTree aria-label="Lazy">
+          {loaded && added.map(row)}
           {above.map(row)}
           {loaded ? loads.map(row) : <HierarchyRow variant="more" label={`+ ${loads.length} more`} onSelect={() => setLoaded(true)} />}
           {below.map(row)}
@@ -151,6 +165,15 @@ describe('HierarchyTree roving tabindex', () => {
     expect(focused()).toBe('loaded_1')
     expect(document.activeElement).toBe(items(container)[1])
     expect(items(container).map((r) => r.tabIndex)).toEqual([-1, 0, -1, -1])
+  })
+
+  it('moves focus to the first loaded row when another row appears at the top of the tree with it', () => {
+    const { container } = mount(<Lazy above={['a']} below={['b']} added={['new_top']} selected="b" />)
+    const more = items(container)[1]
+    act(() => more.focus())
+    key(more, 'Enter')
+    expect(names(container)).toEqual(['new_top', 'a', 'loaded_1', 'loaded_2', 'b'])
+    expect(focused()).toBe('loaded_1')
   })
 
   it('moves focus to the row above when no row replaces the more row', () => {
@@ -183,7 +206,7 @@ describe('HierarchyTree roving tabindex', () => {
   })
 
   it('leaves focus alone when it was outside the tree', () => {
-    const { container } = mount(<Lazy selected="loaded_1" />)
+    const { container } = mount(<Lazy selected="loaded_2" />)
     const more = items(container)[1]
     act(() => more.focus()) // the row held the tab stop...
     const outside = container.querySelector('button')!
@@ -191,8 +214,8 @@ describe('HierarchyTree roving tabindex', () => {
     click(more) // the more row loads (a click does not move focus in jsdom)
     expect(names(container)).toEqual(['first', 'loaded_1', 'loaded_2'])
     expect(document.activeElement).toBe(outside)
-    // The tab stop is still repaired, to the selected row as before (not to the loaded row).
-    expect(items(container).map((r) => r.tabIndex)).toEqual([-1, 0, -1])
+    // The tab stop is still repaired, to the selected row as before (not to the first loaded row).
+    expect(items(container).map((r) => r.tabIndex)).toEqual([-1, -1, 0])
   })
 })
 

@@ -25,11 +25,11 @@ const idOf = (el: HTMLElement) => el.dataset.hierarchyId ?? ''
 function rowInPlaceOf(removedId: string, before: readonly string[], items: readonly HTMLElement[]): HTMLElement | undefined {
   const was = before.indexOf(removedId)
   if (was < 0) return undefined
-  const now = new Set(items.map(idOf))
-  // The removed row's slot is after the rows above it that are still there.
-  const slot = before.slice(0, was).filter((id) => now.has(id)).length
-  const replacement = items[slot]
-  return replacement && !before.includes(idOf(replacement)) ? replacement : items[slot - 1]
+  // The nearest row above the removed one that is still in the tree; the removed row's place follows it.
+  let above = -1
+  for (let i = was - 1; i >= 0 && above < 0; i--) above = items.findIndex((el) => idOf(el) === before[i])
+  const replacement = items[above + 1]
+  return replacement && !before.includes(idOf(replacement)) ? replacement : items[above]
 }
 
 /**
@@ -67,7 +67,7 @@ export const HierarchyTree = React.forwardRef<HTMLDivElement, HierarchyTreeProps
     // The rows' ids at the last commit, to find where a row that left stood.
     const rowIds = React.useRef<string[]>([])
 
-    // The tab stop is the row that last had focus; when there is none, or it left the tree (its loading
+    // The tab stop is the row that last had focus; when there is none, or it left the tree (its "+ N more"
     // row was replaced, or its parent closed), it goes to the selected row, else the first. Focus that
     // was in the tree follows the tab stop, which then goes to the row in the removed row's place, else
     // the row above it, before the selected-or-first rule.
