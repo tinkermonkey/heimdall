@@ -146,11 +146,13 @@ export function sectionBody(changelog, version) {
 /**
  * What to do when one of release.yml's guards fails. They fire on the tag push, so the tag is
  * already on origin, but they run before the release job: nothing has published, and the tag can
- * still be replaced.
+ * still be replaced. `tag` is the pushed tag's name, or a placeholder where the check was not
+ * told which tag it is (never package.json's version: before the release job compares the two, it
+ * can be the previous release's, whose tag must not be deleted).
  */
-const recovery = (version) =>
+const recovery = (tag) =>
   `If the tag is already pushed, nothing has published, so: fix it, commit, delete the tag ` +
-  `(\`git tag -d v${version} && git push origin :refs/tags/v${version}\`), tag the new commit and push the tag.`
+  `(\`git tag -d ${tag} && git push origin :refs/tags/${tag}\`), tag the new commit and push the tag.`
 
 /**
  * Throws unless CHANGELOG.md in `root` has a `## [version]` section with something under it.
@@ -161,15 +163,15 @@ export function expectSection({ root, version }) {
   if (body === null) {
     throw new Error(
       `CHANGELOG.md has no "## [${version}]" section, so the GitHub Release for v${version} would be a stub. ` +
-        `If the tag names the wrong version, tag the version CHANGELOG.md has; otherwise run ` +
-        `npm run changelog -- ${version} (or write the section by hand if the fragments were gathered under another version). ` +
-        recovery(version),
+        `Either the tag names the wrong version (tag the version CHANGELOG.md has, with package.json at that ` +
+        `version), or the section has another heading (correct it by hand). Do not gather again for this: ` +
+        `fragments merged since would be released under ${version}. ${recovery(`v${version}`)}`,
     )
   }
   if (!body.trim()) {
     throw new Error(
       `CHANGELOG.md has a "## [${version}]" heading with nothing under it, so the GitHub Release would be empty. ` +
-        `Write the section's entries. ${recovery(version)}`,
+        `Write the section's entries. ${recovery(`v${version}`)}`,
     )
   }
 }
@@ -226,12 +228,15 @@ export function main(argv, { root = ROOT, print = (text) => process.stdout.write
     else args.version = arg
   }
   if (args.expectNone || args.expectSection !== undefined) {
+    if (args.version !== undefined || args.date !== undefined || args.dryRun || args.check) {
+      throw new Error('--expect-none and --expect-section take no version, --date, --dry-run or --check')
+    }
     if (args.expectNone) {
       const left = readFragments(path.join(root, 'changelog.d')).map((f) => f.name)
       if (left.length) {
         throw new Error(
           `${left.join(', ')} not gathered: run npm run changelog before the release commit. ` +
-            recovery(packageVersion(root)),
+            `${recovery('vX.Y.Z')} (vX.Y.Z is the tag you pushed.)`,
         )
       }
       print('changelog.d: no fragments left\n')

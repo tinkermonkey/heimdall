@@ -223,6 +223,8 @@ describe('expectSection', () => {
     expect(() => expectSection({ root, version: '0.27.1' })).toThrow(
       /no "## \[0\.27\.1\]" section.*stub.*nothing has published.*git tag -d v0\.27\.1 && git push origin :refs\/tags\/v0\.27\.1/,
     )
+    // Gathering again would release whatever merged since under this version.
+    expect(() => expectSection({ root, version: '0.27.1' })).not.toThrow(/run npm run changelog/)
   })
 
   it('fails when the section has no entries', () => {
@@ -243,8 +245,12 @@ describe('main --expect-none', () => {
     write('3-c.md', '### Added\n\n- C.\n')
     write('1-a.md', '### Added\n\n- A.\n')
     expect(() => main(['--expect-none'], { root, print: () => {} })).toThrow(
-      /1-a\.md, 3-c\.md not gathered: run npm run changelog.*already pushed, nothing has published.*git tag -d v0\.27\.0/,
+      /1-a\.md, 3-c\.md not gathered: run npm run changelog.*already pushed, nothing has published.*git tag -d vX\.Y\.Z/,
     )
+    // package.json can still name the previous release before the tag is checked against it: the
+    // message must not tell anyone to delete that tag.
+    fs.writeFileSync(path.join(root, 'package.json'), '{ "version": "0.26.0" }\n')
+    expect(() => main(['--expect-none'], { root, print: () => {} })).toThrow(/^(?!.*v0\.26\.0)/s)
   })
 })
 
@@ -272,6 +278,13 @@ describe('main --expect-section', () => {
 
   it('rejects a value that is not a version', () => {
     expect(() => main(['--expect-section', 'v0.27.0'], { root, print: () => {} })).toThrow(/"v0\.27\.0" is not a version/)
+  })
+
+  it('rejects options it does not use', () => {
+    for (const extra of [['0.27.0'], ['--date', '2027-01-05'], ['--dry-run'], ['--check']]) {
+      expect(() => main(['--expect-section', '0.26.0', ...extra], { root, print: () => {} })).toThrow(/take no version/)
+    }
+    expect(() => main(['--expect-none', '--dry-run'], { root, print: () => {} })).toThrow(/take no version/)
   })
 
   it('does not write anything', () => {
@@ -333,5 +346,18 @@ describe('main options', () => {
     expect(() => main(['0.27'], { root, print: () => {} })).toThrow(/"0\.27" is not a version/)
     expect(() => main(['--date', '05/01/2027'], { root, print: () => {} })).toThrow(/"05\/01\/2027" is not a date/)
     expect(fs.readdirSync(path.join(root, 'changelog.d'))).toEqual(['1-a.md'])
+  })
+})
+
+describe('release.yml', () => {
+  it('runs both changelog guards in the test job, ahead of the release job', () => {
+    const workflow = fs.readFileSync(new URL('../.github/workflows/release.yml', import.meta.url), 'utf8')
+    const releaseJob = workflow.indexOf('\n  release:')
+    const testJob = workflow.slice(0, releaseJob)
+    expect(releaseJob).toBeGreaterThan(0)
+    expect(testJob).toContain('run: node scripts/gather-changelog.mjs --expect-none\n')
+    expect(testJob).toContain('run: node scripts/gather-changelog.mjs --expect-section "${GITHUB_REF_NAME#v}"\n')
+    expect(workflow.slice(releaseJob)).not.toContain('--expect-')
+    expect(workflow.slice(releaseJob)).toMatch(/needs: \[test\]/)
   })
 })

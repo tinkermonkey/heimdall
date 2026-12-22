@@ -46,8 +46,11 @@ workflow (`.github/workflows/release.yml`).
 
 If one of the changelog checks fails, the tag is already on origin, but the
 `release` job needs `test`, so nothing has published and the tag can be
-replaced. Fix the cause (`npm run changelog`, or the tag's version), commit it
-to `main`, then delete the tag locally and on origin and tag the new commit:
+replaced. Fix the cause (fragments left: `npm run changelog`; no section for
+the tag's version: tag the version `CHANGELOG.md` has, or correct its heading by
+hand, since gathering again would release whatever merged since under that
+version), commit it to `main`, then delete the tag locally and on origin and
+tag the new commit:
 
 ```bash
 git tag -d vX.Y.Z
