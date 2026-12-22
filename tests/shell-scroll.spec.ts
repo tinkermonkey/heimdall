@@ -632,6 +632,15 @@ test.describe('ShellLayout bar height variables', () => {
     expect(await lengthOf(page, '.shell-layout', '--shell-titlebar-h')).toBe(0)
     expect(await lengthOf(page, '.shell-layout', '--shell-sticky-top')).toBe(48)
     expect(await rootPadding(page)).toEqual({ top: '48px', bottom: '0px' })
+
+    // Set on the shell itself (a class on `.shell-layout`), the bars and what is sized by them follow, but the
+    // page root's scroll-padding cannot see the variable: documented, so an app sets them on :root.
+    await open(page, 'variant=long&sidebar=expanded', SIZES[0])
+    await page.addStyleTag({ content: '.shell-layout { --shell-statusbar-height: 30px }' })
+    const onShell = await rect(page, '.statusbar')
+    expect([onShell.height, onShell.bottom]).toEqual([30, await innerHeightOf(page)])
+    expect((await rect(page, '.shell-layout__sidebar-col')).bottom).toBe(onShell.top)
+    expect(await rootPadding(page)).toEqual({ top: '48px', bottom: '27px' })
   })
 
   test('the safe-area insets are still added on top of an app\'s heights', async ({ page }) => {
