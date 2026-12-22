@@ -29,6 +29,16 @@ jobs:
   update-snapshots:
     name: Regenerate Linux snapshots
     runs-on: ubuntu-latest
+    # Playwright's official image: its browsers and system libraries are the ones @playwright/test
+    # drives, so nothing is installed or downloaded at test time (#769). The tag must be the exact
+    # installed version (scripts/check-playwright-image.mjs; "Bumping Playwright" in RELEASE.md).
+    # HOME: Actions points it at /github/home, and Firefox needs a HOME it can write (root's);
+    # --ipc=host: Chromium's shared memory outgrows a container's default 64 MB.
+    container:
+      image: mcr.microsoft.com/playwright:v1.63.0-noble
+      options: --ipc=host
+      env:
+        HOME: /root
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
 
@@ -41,11 +51,14 @@ jobs:
       - name: Install dependencies
         run: npm ci
 
-      # Installs Chromium, Firefox and WebKit with their system libraries (falling back to the
-      # browsers alone if apt fails), then launches each one: a browser that can't launch fails
-      # this step by name instead of the tests (#724). Dockerfile.agent runs the same script.
-      - name: Install Playwright browsers
-        run: node scripts/install-playwright-browsers.mjs
+      # Fails naming both versions when this job's image and the installed @playwright/test differ.
+      - name: Check the Playwright image matches @playwright/test
+        run: node scripts/check-playwright-image.mjs
+
+      # No install: the image holds the browsers. Launches each one and fails naming any that can't
+      # (#724), the guard that the image and the installed version agree.
+      - name: Check the Playwright browsers launch
+        run: node scripts/install-playwright-browsers.mjs --check-only
 
       - name: Update snapshots
         run: npx playwright test ${{ github.event.inputs.spec }} --update-snapshots=${{ github.event.inputs.mode || 'changed' }} --reporter=line

@@ -102,9 +102,10 @@ RUN --mount=type=cache,target=/root/.npm \
 # ============================================================================
 # Install the Playwright browsers: Chromium, Firefox and WebKit, with their
 # system libraries (the `firefox` and `webkit` projects in playwright.config.ts
-# run tests/shell-focus-chrome.spec.ts). The same script the CI workflows run
-# (.github/workflows/ci.yml): it installs with the libraries, falls back to the
-# browsers alone if apt fails, then launches each browser, so the build fails
+# run tests/shell-focus-chrome.spec.ts). The CI jobs run in Playwright's official
+# image and only run this script's launch check (--check-only, #769); this image
+# is not that one, so it installs with the libraries, falls back to the browsers
+# alone if apt fails, then launches each browser, so the build fails
 # naming a browser that can't launch instead of producing an image whose
 # Firefox or WebKit don't work (#724). Runs from /opt/deps, which holds
 # node_modules.
