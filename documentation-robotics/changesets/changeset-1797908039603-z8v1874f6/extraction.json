@@ -1,0 +1,187 @@
+{
+  "version": 1,
+  "changesetId": "changeset-1797908039603-z8v1874f6",
+  "changesetName": "extract-42db4ae..083a86b",
+  "gitHead": "083a86b0070d5d2f6e9e9e2c9c1ee998a888c33c",
+  "since": "origin/main",
+  "base": "42db4ae3edb2dee899fc4fcb7cc74d028c829ae3",
+  "layers": null,
+  "writtenAt": "2026-12-22T02:54:00.260Z",
+  "staged": [
+    {
+      "id": "testing.testcasesketch.command-palette-escape-closes-an-open-palette",
+      "file": "src/components/__tests__/popoverPaletteEscape.test.tsx",
+      "symbol": "CommandPalette Escape > closes an open palette",
+      "name": "CommandPalette Escape > closes an open palette",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.command-palette-escape-ignores-escape-while-closed",
+      "file": "src/components/__tests__/popoverPaletteEscape.test.tsx",
+      "symbol": "CommandPalette Escape > ignores Escape while closed",
+      "name": "CommandPalette Escape > ignores Escape while closed",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.command-palette-escape-opened-later-than-a-modal-that-is-already-open-it-sits-above-it",
+      "file": "src/components/__tests__/popoverPaletteEscape.test.tsx",
+      "symbol": "CommandPalette Escape > opened later than a Modal that is already open, it sits above it",
+      "name": "CommandPalette Escape > opened later than a Modal that is already open, it sits above it",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.command-palette-escape-over-a-modal-the-first-escape-closes-only-the-palette-and-the-second-closes-4600e59d",
+      "file": "src/components/__tests__/popoverPaletteEscape.test.tsx",
+      "symbol": "CommandPalette Escape > over a Modal, the first Escape closes only the palette and the second closes the Modal",
+      "name": "CommandPalette Escape > over a Modal, the first Escape closes only the palette and the second closes the Modal",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.command-palette-escape-takes-escape-with-focus-outside-the-palette",
+      "file": "src/components/__tests__/popoverPaletteEscape.test.tsx",
+      "symbol": "CommandPalette Escape > takes Escape with focus outside the palette",
+      "name": "CommandPalette Escape > takes Escape with focus outside the palette",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.map-canvas-pin-popover-inside-a-modal-the-first-escape-closes-only-the-pin-popover-the-second-e5147256",
+      "file": "src/components/__tests__/popoverPaletteEscape.test.tsx",
+      "symbol": "MapCanvas pin popover inside a Modal > the first Escape closes only the pin popover, the second closes the Modal",
+      "name": "MapCanvas pin popover inside a Modal > the first Escape closes only the pin popover, the second closes the Modal",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.popover-escape-on-its-own-closes-an-open-popover-and-returns-focus-to-the-trigger",
+      "file": "src/components/__tests__/popoverPaletteEscape.test.tsx",
+      "symbol": "Popover Escape on its own > closes an open popover and returns focus to the trigger",
+      "name": "Popover Escape on its own > closes an open popover and returns focus to the trigger",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.popover-escape-on-its-own-closes-on-escape-pressed-on-an-element-inside-the-panel",
+      "file": "src/components/__tests__/popoverPaletteEscape.test.tsx",
+      "symbol": "Popover Escape on its own > closes on Escape pressed on an element inside the panel",
+      "name": "Popover Escape on its own > closes on Escape pressed on an element inside the panel",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.popover-escape-on-its-own-ignores-escape-while-closed",
+      "file": "src/components/__tests__/popoverPaletteEscape.test.tsx",
+      "symbol": "Popover Escape on its own > ignores Escape while closed",
+      "name": "Popover Escape on its own > ignores Escape while closed",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.popover-escape-on-its-own-reports-escape-to-a-controlled-popover-which-stays-open-until-the-caller-ec542274",
+      "file": "src/components/__tests__/popoverPaletteEscape.test.tsx",
+      "symbol": "Popover Escape on its own > reports Escape to a controlled popover, which stays open until the caller closes it",
+      "name": "Popover Escape on its own > reports Escape to a controlled popover, which stays open until the caller closes it",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.popover-escape-on-its-own-takes-escape-wherever-focus-is-not-only-inside-its-wrapper",
+      "file": "src/components/__tests__/popoverPaletteEscape.test.tsx",
+      "symbol": "Popover Escape on its own > takes Escape wherever focus is, not only inside its wrapper",
+      "name": "Popover Escape on its own > takes Escape wherever focus is, not only inside its wrapper",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.popover-inside-a-lightbox-the-first-escape-closes-only-the-popover-the-second-closes-the-viewer",
+      "file": "src/components/__tests__/popoverPaletteEscape.test.tsx",
+      "symbol": "Popover inside a Lightbox > the first Escape closes only the popover, the second closes the viewer",
+      "name": "Popover inside a Lightbox > the first Escape closes only the popover, the second closes the viewer",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.popover-inside-a-modal-a-closed-popover-is-not-on-the-stack-one-escape-closes-the-modal",
+      "file": "src/components/__tests__/popoverPaletteEscape.test.tsx",
+      "symbol": "Popover inside a Modal > a closed popover is not on the stack: one Escape closes the Modal",
+      "name": "Popover inside a Modal > a closed popover is not on the stack: one Escape closes the Modal",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.popover-inside-a-modal-an-open-popover-with-no-panel-drawn-is-not-on-the-stack-one-escape-closes-43d9602f",
+      "file": "src/components/__tests__/popoverPaletteEscape.test.tsx",
+      "symbol": "Popover inside a Modal > an open popover with no panel drawn is not on the stack: one Escape closes the Modal",
+      "name": "Popover inside a Modal > an open popover with no panel drawn is not on the stack: one Escape closes the Modal",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.popover-inside-a-modal-the-first-escape-closes-only-the-popover-the-second-closes-the-modal",
+      "file": "src/components/__tests__/popoverPaletteEscape.test.tsx",
+      "symbol": "Popover inside a Modal > the first Escape closes only the popover, the second closes the Modal",
+      "name": "Popover inside a Modal > the first Escape closes only the popover, the second closes the Modal",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.integration-escape-through-the-overlay-stack-a-command-palette-over-a-modal-the-first-escape-closes-be235956",
+      "file": "tests/overlay-escape-stack.spec.ts",
+      "symbol": "integration: Escape through the overlay stack > a CommandPalette over a Modal: the first Escape closes the palette, the second the Modal",
+      "name": "integration: Escape through the overlay stack > a CommandPalette over a Modal: the first Escape closes the palette, the second the Modal",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.integration-escape-through-the-overlay-stack-a-popover-in-a-lightbox-the-first-escape-closes-the-c1248b5a",
+      "file": "tests/overlay-escape-stack.spec.ts",
+      "symbol": "integration: Escape through the overlay stack > a Popover in a Lightbox: the first Escape closes the popover, the second the viewer",
+      "name": "integration: Escape through the overlay stack > a Popover in a Lightbox: the first Escape closes the popover, the second the viewer",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.integration-escape-through-the-overlay-stack-a-popover-in-a-modal-the-first-escape-closes-the-d9917ad3",
+      "file": "tests/overlay-escape-stack.spec.ts",
+      "symbol": "integration: Escape through the overlay stack > a Popover in a Modal: the first Escape closes the popover, the second the Modal",
+      "name": "integration: Escape through the overlay stack > a Popover in a Modal: the first Escape closes the popover, the second the Modal",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.integration-escape-through-the-overlay-stack-a-popover-with-focus-in-its-field-escape-still-closes-a434ca7f",
+      "file": "tests/overlay-escape-stack.spec.ts",
+      "symbol": "integration: Escape through the overlay stack > a Popover with focus in its field: Escape still closes only the popover",
+      "name": "integration: Escape through the overlay stack > a Popover with focus in its field: Escape still closes only the popover",
+      "origin": {
+        "by": "agent"
+      }
+    }
+  ],
+  "updated": [],
+  "candidateDeletes": [],
+  "suggestedLinks": [],
+  "suggestedDeletes": []
+}

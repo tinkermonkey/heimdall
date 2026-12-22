@@ -2578,6 +2578,12 @@
   layer: application
   category: structural
 - source: application.applicationfunction.overlay-escape-stack
+  target: motivation.requirement.escape-closes-only-the-topmost-overlay
+  predicate: satisfies
+  layer: application
+  targetLayer: motivation
+  category: structural
+- source: application.applicationfunction.overlay-escape-stack
   target: motivation.requirement.lightbox-frames-the-viewer-and-escape-closes-only-the-topmost-overlay
   predicate: satisfies
   layer: application
@@ -6338,6 +6344,48 @@
   layer: testing
   targetLayer: product
   category: structural
+- source: testing.testcasesketch.command-palette-escape-closes-an-open-palette
+  target: ux.librarycomponent.command-palette
+  predicate: tests
+  layer: testing
+  targetLayer: ux
+  category: structural
+- source: testing.testcasesketch.command-palette-escape-ignores-escape-while-closed
+  target: ux.librarycomponent.command-palette
+  predicate: tests
+  layer: testing
+  targetLayer: ux
+  category: structural
+- source: testing.testcasesketch.command-palette-escape-opened-later-than-a-modal-that-is-already-open-it-sits-above-it
+  target: application.applicationfunction.overlay-escape-stack
+  predicate: tests
+  layer: testing
+  targetLayer: application
+  category: structural
+- source: testing.testcasesketch.command-palette-escape-opened-later-than-a-modal-that-is-already-open-it-sits-above-it
+  target: ux.librarycomponent.command-palette
+  predicate: tests
+  layer: testing
+  targetLayer: ux
+  category: structural
+- source: testing.testcasesketch.command-palette-escape-over-a-modal-the-first-escape-closes-only-the-palette-and-the-second-closes-4600e59d
+  target: application.applicationfunction.overlay-escape-stack
+  predicate: tests
+  layer: testing
+  targetLayer: application
+  category: structural
+- source: testing.testcasesketch.command-palette-escape-over-a-modal-the-first-escape-closes-only-the-palette-and-the-second-closes-4600e59d
+  target: ux.librarycomponent.command-palette
+  predicate: tests
+  layer: testing
+  targetLayer: ux
+  category: structural
+- source: testing.testcasesketch.command-palette-escape-takes-escape-with-focus-outside-the-palette
+  target: ux.librarycomponent.command-palette
+  predicate: tests
+  layer: testing
+  targetLayer: ux
+  category: structural
 - source: testing.testcasesketch.command-palette-filter-a-filter-function-decides-per-command
   target: ux.librarycomponent.command-palette
   predicate: tests
@@ -9358,6 +9406,54 @@
   category: structural
 - source: testing.testcasesketch.integration-diff-viewer-components-side-by-side-diff-gutter-labels-are-visually-hidden
   target: ux.librarycomponent.diff-viewer
+  predicate: tests
+  layer: testing
+  targetLayer: ux
+  category: structural
+- source: testing.testcasesketch.integration-escape-through-the-overlay-stack-a-command-palette-over-a-modal-the-first-escape-closes-be235956
+  target: application.applicationfunction.overlay-escape-stack
+  predicate: tests
+  layer: testing
+  targetLayer: application
+  category: structural
+- source: testing.testcasesketch.integration-escape-through-the-overlay-stack-a-command-palette-over-a-modal-the-first-escape-closes-be235956
+  target: ux.librarycomponent.command-palette
+  predicate: tests
+  layer: testing
+  targetLayer: ux
+  category: structural
+- source: testing.testcasesketch.integration-escape-through-the-overlay-stack-a-popover-in-a-lightbox-the-first-escape-closes-the-c1248b5a
+  target: application.applicationfunction.overlay-escape-stack
+  predicate: tests
+  layer: testing
+  targetLayer: application
+  category: structural
+- source: testing.testcasesketch.integration-escape-through-the-overlay-stack-a-popover-in-a-lightbox-the-first-escape-closes-the-c1248b5a
+  target: ux.librarycomponent.popover
+  predicate: tests
+  layer: testing
+  targetLayer: ux
+  category: structural
+- source: testing.testcasesketch.integration-escape-through-the-overlay-stack-a-popover-in-a-modal-the-first-escape-closes-the-d9917ad3
+  target: application.applicationfunction.overlay-escape-stack
+  predicate: tests
+  layer: testing
+  targetLayer: application
+  category: structural
+- source: testing.testcasesketch.integration-escape-through-the-overlay-stack-a-popover-in-a-modal-the-first-escape-closes-the-d9917ad3
+  target: ux.librarycomponent.popover
+  predicate: tests
+  layer: testing
+  targetLayer: ux
+  category: structural
+- source: testing.testcasesketch.integration-escape-through-the-overlay-stack-a-popover-with-focus-in-its-field-escape-still-closes-a434ca7f
+  target: application.applicationfunction.overlay-escape-stack
+  predicate: tests
+  layer: testing
+  targetLayer: application
+  category: structural
+- source: testing.testcasesketch.integration-escape-through-the-overlay-stack-a-popover-with-focus-in-its-field-escape-still-closes-a434ca7f
+  target: ux.librarycomponent.popover
   predicate: tests
   layer: testing
   targetLayer: ux
@@ -12781,6 +12877,18 @@
   layer: testing
   targetLayer: application
   category: structural
+- source: testing.testcasesketch.map-canvas-pin-popover-inside-a-modal-the-first-escape-closes-only-the-pin-popover-the-second-e5147256
+  target: application.applicationfunction.overlay-escape-stack
+  predicate: tests
+  layer: testing
+  targetLayer: application
+  category: structural
+- source: testing.testcasesketch.map-canvas-pin-popover-inside-a-modal-the-first-escape-closes-only-the-pin-popover-the-second-e5147256
+  target: ux.librarycomponent.map-canvas
+  predicate: tests
+  layer: testing
+  targetLayer: ux
+  category: structural
 - source: testing.testcasesketch.modal-dismissible-668-a-modal-that-cannot-be-dismissed-still-takes-escape-so-an-overlay-under-it-a08320f5
   target: ux.librarycomponent.modal
   predicate: tests
@@ -14870,6 +14978,84 @@
   targetLayer: ux
   category: structural
 - source: testing.testcasesketch.popover-align-666-rejects-an-unknown-alignment-at-compile-time
+  target: ux.librarycomponent.popover
+  predicate: tests
+  layer: testing
+  targetLayer: ux
+  category: structural
+- source: testing.testcasesketch.popover-escape-on-its-own-closes-an-open-popover-and-returns-focus-to-the-trigger
+  target: ux.librarycomponent.popover
+  predicate: tests
+  layer: testing
+  targetLayer: ux
+  category: structural
+- source: testing.testcasesketch.popover-escape-on-its-own-closes-on-escape-pressed-on-an-element-inside-the-panel
+  target: ux.librarycomponent.popover
+  predicate: tests
+  layer: testing
+  targetLayer: ux
+  category: structural
+- source: testing.testcasesketch.popover-escape-on-its-own-ignores-escape-while-closed
+  target: ux.librarycomponent.popover
+  predicate: tests
+  layer: testing
+  targetLayer: ux
+  category: structural
+- source: testing.testcasesketch.popover-escape-on-its-own-reports-escape-to-a-controlled-popover-which-stays-open-until-the-caller-ec542274
+  target: ux.librarycomponent.popover
+  predicate: tests
+  layer: testing
+  targetLayer: ux
+  category: structural
+- source: testing.testcasesketch.popover-escape-on-its-own-takes-escape-wherever-focus-is-not-only-inside-its-wrapper
+  target: ux.librarycomponent.popover
+  predicate: tests
+  layer: testing
+  targetLayer: ux
+  category: structural
+- source: testing.testcasesketch.popover-inside-a-lightbox-the-first-escape-closes-only-the-popover-the-second-closes-the-viewer
+  target: application.applicationfunction.overlay-escape-stack
+  predicate: tests
+  layer: testing
+  targetLayer: application
+  category: structural
+- source: testing.testcasesketch.popover-inside-a-lightbox-the-first-escape-closes-only-the-popover-the-second-closes-the-viewer
+  target: ux.librarycomponent.popover
+  predicate: tests
+  layer: testing
+  targetLayer: ux
+  category: structural
+- source: testing.testcasesketch.popover-inside-a-modal-a-closed-popover-is-not-on-the-stack-one-escape-closes-the-modal
+  target: application.applicationfunction.overlay-escape-stack
+  predicate: tests
+  layer: testing
+  targetLayer: application
+  category: structural
+- source: testing.testcasesketch.popover-inside-a-modal-a-closed-popover-is-not-on-the-stack-one-escape-closes-the-modal
+  target: ux.librarycomponent.popover
+  predicate: tests
+  layer: testing
+  targetLayer: ux
+  category: structural
+- source: testing.testcasesketch.popover-inside-a-modal-an-open-popover-with-no-panel-drawn-is-not-on-the-stack-one-escape-closes-43d9602f
+  target: application.applicationfunction.overlay-escape-stack
+  predicate: tests
+  layer: testing
+  targetLayer: application
+  category: structural
+- source: testing.testcasesketch.popover-inside-a-modal-an-open-popover-with-no-panel-drawn-is-not-on-the-stack-one-escape-closes-43d9602f
+  target: ux.librarycomponent.popover
+  predicate: tests
+  layer: testing
+  targetLayer: ux
+  category: structural
+- source: testing.testcasesketch.popover-inside-a-modal-the-first-escape-closes-only-the-popover-the-second-closes-the-modal
+  target: application.applicationfunction.overlay-escape-stack
+  predicate: tests
+  layer: testing
+  targetLayer: application
+  category: structural
+- source: testing.testcasesketch.popover-inside-a-modal-the-first-escape-closes-only-the-popover-the-second-closes-the-modal
   target: ux.librarycomponent.popover
   predicate: tests
   layer: testing
@@ -18350,6 +18536,11 @@
   category: structural
 - source: testing.testcoveragemodel.heimdall-ui-test-coverage
   target: testing.testcoveragetarget.overlay-components
+  predicate: composes
+  layer: testing
+  category: structural
+- source: testing.testcoveragemodel.heimdall-ui-test-coverage
+  target: testing.testcoveragetarget.overlay-escape-stack
   predicate: composes
   layer: testing
   category: structural
@@ -29515,6 +29706,125 @@
   layer: testing
   targetLayer: ux
   category: structural
+- source: testing.testcoveragetarget.overlay-escape-stack
+  target: testing.testcasesketch.command-palette-escape-closes-an-open-palette
+  predicate: composes
+  layer: testing
+  category: structural
+- source: testing.testcoveragetarget.overlay-escape-stack
+  target: testing.testcasesketch.command-palette-escape-ignores-escape-while-closed
+  predicate: composes
+  layer: testing
+  category: structural
+- source: testing.testcoveragetarget.overlay-escape-stack
+  target: testing.testcasesketch.command-palette-escape-opened-later-than-a-modal-that-is-already-open-it-sits-above-it
+  predicate: composes
+  layer: testing
+  category: structural
+- source: testing.testcoveragetarget.overlay-escape-stack
+  target: testing.testcasesketch.command-palette-escape-over-a-modal-the-first-escape-closes-only-the-palette-and-the-second-closes-4600e59d
+  predicate: composes
+  layer: testing
+  category: structural
+- source: testing.testcoveragetarget.overlay-escape-stack
+  target: testing.testcasesketch.command-palette-escape-takes-escape-with-focus-outside-the-palette
+  predicate: composes
+  layer: testing
+  category: structural
+- source: testing.testcoveragetarget.overlay-escape-stack
+  target: testing.testcasesketch.integration-escape-through-the-overlay-stack-a-command-palette-over-a-modal-the-first-escape-closes-be235956
+  predicate: composes
+  layer: testing
+  category: structural
+- source: testing.testcoveragetarget.overlay-escape-stack
+  target: testing.testcasesketch.integration-escape-through-the-overlay-stack-a-popover-in-a-lightbox-the-first-escape-closes-the-c1248b5a
+  predicate: composes
+  layer: testing
+  category: structural
+- source: testing.testcoveragetarget.overlay-escape-stack
+  target: testing.testcasesketch.integration-escape-through-the-overlay-stack-a-popover-in-a-modal-the-first-escape-closes-the-d9917ad3
+  predicate: composes
+  layer: testing
+  category: structural
+- source: testing.testcoveragetarget.overlay-escape-stack
+  target: testing.testcasesketch.integration-escape-through-the-overlay-stack-a-popover-with-focus-in-its-field-escape-still-closes-a434ca7f
+  predicate: composes
+  layer: testing
+  category: structural
+- source: testing.testcoveragetarget.overlay-escape-stack
+  target: testing.testcasesketch.map-canvas-pin-popover-inside-a-modal-the-first-escape-closes-only-the-pin-popover-the-second-e5147256
+  predicate: composes
+  layer: testing
+  category: structural
+- source: testing.testcoveragetarget.overlay-escape-stack
+  target: testing.testcasesketch.popover-escape-on-its-own-closes-an-open-popover-and-returns-focus-to-the-trigger
+  predicate: composes
+  layer: testing
+  category: structural
+- source: testing.testcoveragetarget.overlay-escape-stack
+  target: testing.testcasesketch.popover-escape-on-its-own-closes-on-escape-pressed-on-an-element-inside-the-panel
+  predicate: composes
+  layer: testing
+  category: structural
+- source: testing.testcoveragetarget.overlay-escape-stack
+  target: testing.testcasesketch.popover-escape-on-its-own-ignores-escape-while-closed
+  predicate: composes
+  layer: testing
+  category: structural
+- source: testing.testcoveragetarget.overlay-escape-stack
+  target: testing.testcasesketch.popover-escape-on-its-own-reports-escape-to-a-controlled-popover-which-stays-open-until-the-caller-ec542274
+  predicate: composes
+  layer: testing
+  category: structural
+- source: testing.testcoveragetarget.overlay-escape-stack
+  target: testing.testcasesketch.popover-escape-on-its-own-takes-escape-wherever-focus-is-not-only-inside-its-wrapper
+  predicate: composes
+  layer: testing
+  category: structural
+- source: testing.testcoveragetarget.overlay-escape-stack
+  target: testing.testcasesketch.popover-inside-a-lightbox-the-first-escape-closes-only-the-popover-the-second-closes-the-viewer
+  predicate: composes
+  layer: testing
+  category: structural
+- source: testing.testcoveragetarget.overlay-escape-stack
+  target: testing.testcasesketch.popover-inside-a-modal-a-closed-popover-is-not-on-the-stack-one-escape-closes-the-modal
+  predicate: composes
+  layer: testing
+  category: structural
+- source: testing.testcoveragetarget.overlay-escape-stack
+  target: testing.testcasesketch.popover-inside-a-modal-an-open-popover-with-no-panel-drawn-is-not-on-the-stack-one-escape-closes-43d9602f
+  predicate: composes
+  layer: testing
+  category: structural
+- source: testing.testcoveragetarget.overlay-escape-stack
+  target: testing.testcasesketch.popover-inside-a-modal-the-first-escape-closes-only-the-popover-the-second-closes-the-modal
+  predicate: composes
+  layer: testing
+  category: structural
+- source: testing.testcoveragetarget.overlay-escape-stack
+  target: application.applicationfunction.overlay-escape-stack
+  predicate: covers
+  layer: testing
+  targetLayer: application
+  category: structural
+- source: testing.testcoveragetarget.overlay-escape-stack
+  target: ux.librarycomponent.command-palette
+  predicate: covers
+  layer: testing
+  targetLayer: ux
+  category: structural
+- source: testing.testcoveragetarget.overlay-escape-stack
+  target: ux.librarycomponent.map-canvas
+  predicate: covers
+  layer: testing
+  targetLayer: ux
+  category: structural
+- source: testing.testcoveragetarget.overlay-escape-stack
+  target: ux.librarycomponent.popover
+  predicate: covers
+  layer: testing
+  targetLayer: ux
+  category: structural
 - source: testing.testcoveragetarget.overlay-portal
   target: testing.testcasesketch.overlay-portal-a-click-in-a-modal-opened-from-a-popover-does-not-close-the-popover
   predicate: composes
@@ -33771,6 +34081,12 @@
   layer: ux
   targetLayer: motivation
   category: structural
+- source: ux.librarycomponent.command-palette
+  target: motivation.requirement.escape-closes-only-the-topmost-overlay
+  predicate: satisfies
+  layer: ux
+  targetLayer: motivation
+  category: structural
 - source: ux.librarycomponent.config-tile
   target: ux.librarycomponent.icon
   predicate: composes
@@ -34868,6 +35184,12 @@
   layer: ux
   targetLayer: motivation
   category: structural
+- source: ux.librarycomponent.map-canvas
+  target: motivation.requirement.escape-closes-only-the-topmost-overlay
+  predicate: satisfies
+  layer: ux
+  targetLayer: motivation
+  category: structural
 - source: ux.librarycomponent.metric-row
   target: ux.librarycomponent.progress-bar
   predicate: composes
@@ -35122,6 +35444,12 @@
   category: structural
 - source: ux.librarycomponent.popover
   target: motivation.principle.two-surface-shell-and-canvas
+  predicate: satisfies
+  layer: ux
+  targetLayer: motivation
+  category: structural
+- source: ux.librarycomponent.popover
+  target: motivation.requirement.escape-closes-only-the-topmost-overlay
   predicate: satisfies
   layer: ux
   targetLayer: motivation
