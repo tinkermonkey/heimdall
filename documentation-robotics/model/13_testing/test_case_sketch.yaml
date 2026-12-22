@@ -10950,6 +10950,24 @@ testing.testcasesketch.hierarchy-row-chevron-toggles-the-row-open-and-closed-wit
     created_at: 2026-12-22T01:41:47.516Z
     updated_at: 2026-12-22T01:41:47.516Z
     version: 1
+testing.testcasesketch.hierarchy-row-look-a-more-row-in-a-tree-is-an-action-so-it-is-a-treeitem-with-no-aria-selected:
+  id: ed0753e9-4e07-432a-872b-c00461441534
+  path: testing.testcasesketch.hierarchy-row-look-a-more-row-in-a-tree-is-an-action-so-it-is-a-treeitem-with-no-aria-selected
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: HierarchyRow look > a "more" row in a tree is an action, so it is a treeitem with no aria-selected
+  attributes:
+    status: automated
+  source_reference:
+    provenance: manual
+    locations:
+      - file: src/components/__tests__/hierarchyTree.test.tsx
+        symbol: HierarchyRow look > a "more" row in a tree is an action, so it is a treeitem with no aria-selected
+  metadata:
+    created_at: 2026-12-22T13:18:00.363Z
+    updated_at: 2026-12-22T13:18:00.363Z
+    version: 1
 testing.testcasesketch.hierarchy-row-look-on-its-own-a-row-stays-a-button-with-aria-pressed:
   id: 87cde217-a1c7-4ad2-8ef7-732b60b10aaf
   path: testing.testcasesketch.hierarchy-row-look-on-its-own-a-row-stays-a-button-with-aria-pressed
@@ -11238,6 +11256,24 @@ testing.testcasesketch.hierarchy-tree-keys-right-opens-a-closed-row-asking-the-c
     created_at: 2026-12-22T01:41:47.516Z
     updated_at: 2026-12-22T01:41:47.516Z
     version: 1
+testing.testcasesketch.hierarchy-tree-keys-space-on-a-row-without-on-select-is-kept-from-scrolling-the-page:
+  id: 72a2dca7-1258-4130-81ba-679fc8e75aab
+  path: testing.testcasesketch.hierarchy-tree-keys-space-on-a-row-without-on-select-is-kept-from-scrolling-the-page
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: HierarchyTree keys > Space on a row without onSelect is kept from scrolling the page
+  attributes:
+    status: automated
+  source_reference:
+    provenance: manual
+    locations:
+      - file: src/components/__tests__/hierarchyTree.test.tsx
+        symbol: HierarchyTree keys > Space on a row without onSelect is kept from scrolling the page
+  metadata:
+    created_at: 2026-12-22T13:18:00.362Z
+    updated_at: 2026-12-22T13:18:00.362Z
+    version: 1
 testing.testcasesketch.hierarchy-tree-roving-tabindex-gives-the-first-row-the-one-tab-stop-then-the-row-that-has-focus:
   id: 829e4e77-f702-4d8d-9ca1-c9a554c0ce56
   path: testing.testcasesketch.hierarchy-tree-roving-tabindex-gives-the-first-row-the-one-tab-stop-then-the-row-that-has-focus
@@ -11255,6 +11291,60 @@ testing.testcasesketch.hierarchy-tree-roving-tabindex-gives-the-first-row-the-on
   metadata:
     created_at: 2026-12-22T01:41:47.516Z
     updated_at: 2026-12-22T01:41:47.516Z
+    version: 1
+testing.testcasesketch.hierarchy-tree-roving-tabindex-leaves-focus-alone-when-it-was-outside-the-tree:
+  id: 80fd9817-25a8-472a-819a-1daf04818d2c
+  path: testing.testcasesketch.hierarchy-tree-roving-tabindex-leaves-focus-alone-when-it-was-outside-the-tree
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: HierarchyTree roving tabindex > leaves focus alone when it was outside the tree
+  attributes:
+    status: automated
+  source_reference:
+    provenance: manual
+    locations:
+      - file: src/components/__tests__/hierarchyTree.test.tsx
+        symbol: HierarchyTree roving tabindex > leaves focus alone when it was outside the tree
+  metadata:
+    created_at: 2026-12-22T13:18:00.362Z
+    updated_at: 2026-12-22T13:18:00.362Z
+    version: 1
+testing.testcasesketch.hierarchy-tree-roving-tabindex-moves-focus-to-the-row-that-holds-the-tab-stop-when-the-focused-row-e1f77822:
+  id: 5ee367b3-4d55-4d3f-b967-ea1f644727fc
+  path: testing.testcasesketch.hierarchy-tree-roving-tabindex-moves-focus-to-the-row-that-holds-the-tab-stop-when-the-focused-row-e1f77822
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: HierarchyTree roving tabindex > moves focus to the row that holds the tab stop when the focused row leaves the tree
+  attributes:
+    status: automated
+  source_reference:
+    provenance: manual
+    locations:
+      - file: src/components/__tests__/hierarchyTree.test.tsx
+        symbol: HierarchyTree roving tabindex > moves focus to the row that holds the tab stop when the focused row leaves the tree
+  metadata:
+    created_at: 2026-12-22T13:18:00.362Z
+    updated_at: 2026-12-22T13:18:00.362Z
+    version: 1
+testing.testcasesketch.hierarchy-tree-roving-tabindex-moves-focus-to-the-selected-row-when-there-is-one:
+  id: 5648aa40-0148-4112-8447-38cb026fc506
+  path: testing.testcasesketch.hierarchy-tree-roving-tabindex-moves-focus-to-the-selected-row-when-there-is-one
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: HierarchyTree roving tabindex > moves focus to the selected row when there is one
+  attributes:
+    status: automated
+  source_reference:
+    provenance: manual
+    locations:
+      - file: src/components/__tests__/hierarchyTree.test.tsx
+        symbol: HierarchyTree roving tabindex > moves focus to the selected row when there is one
+  metadata:
+    created_at: 2026-12-22T13:26:17.707Z
+    updated_at: 2026-12-22T13:26:17.707Z
     version: 1
 testing.testcasesketch.hierarchy-tree-roving-tabindex-moves-the-tab-stop-off-a-row-that-leaves-the-tree:
   id: f93a62d9-fdfc-409e-823a-5adc8c483e33
@@ -41369,6 +41459,24 @@ testing.testcasesketch.radio-draws-the-input-in-a-label-with-the-label-text-the-
     created_at: 2026-12-22T01:11:59.752Z
     updated_at: 2026-12-22T01:11:59.752Z
     version: 1
+testing.testcasesketch.radio-group-and-radio-an-ancestor-fieldset-that-is-disabled-dims-the-label-and-the-card-like-the-1faaa758:
+  id: 0d9d7a39-1d2e-4493-ab1e-537b4139c93d
+  path: testing.testcasesketch.radio-group-and-radio-an-ancestor-fieldset-that-is-disabled-dims-the-label-and-the-card-like-the-1faaa758
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: RadioGroup and Radio > an ancestor fieldset that is disabled dims the label and the card like the disabled prop
+  attributes:
+    status: automated
+  source_reference:
+    provenance: manual
+    locations:
+      - file: tests/radio-group.spec.ts
+        symbol: RadioGroup and Radio > an ancestor fieldset that is disabled dims the label and the card like the disabled prop
+  metadata:
+    created_at: 2026-12-22T13:18:00.363Z
+    updated_at: 2026-12-22T13:18:00.363Z
+    version: 1
 testing.testcasesketch.radio-group-and-radio-card-a-click-anywhere-in-the-card-selects-it-and-gives-it-the-amber-border:
   id: 505e5da8-b903-44cf-8a6d-f29af6b91340
   path: testing.testcasesketch.radio-group-and-radio-card-a-click-anywhere-in-the-card-selects-it-and-gives-it-the-amber-border
@@ -41513,6 +41621,24 @@ testing.testcasesketch.radio-group-and-radio-keys-tab-enters-at-the-selected-opt
     created_at: 2026-12-22T01:11:59.753Z
     updated_at: 2026-12-22T01:11:59.753Z
     version: 1
+testing.testcasesketch.radio-group-and-radio-keys-with-nothing-selected-shifttab-enters-at-the-last-option:
+  id: d31fdf31-b4dc-4fe3-85b5-1205fea1e804
+  path: testing.testcasesketch.radio-group-and-radio-keys-with-nothing-selected-shifttab-enters-at-the-last-option
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: "RadioGroup and Radio > keys: with nothing selected Shift+Tab enters at the last option"
+  attributes:
+    status: automated
+  source_reference:
+    provenance: manual
+    locations:
+      - file: tests/radio-group.spec.ts
+        symbol: "RadioGroup and Radio > keys: with nothing selected Shift+Tab enters at the last option"
+  metadata:
+    created_at: 2026-12-22T13:18:00.363Z
+    updated_at: 2026-12-22T13:18:00.363Z
+    version: 1
 testing.testcasesketch.radio-group-and-radio-keys-with-nothing-selected-tab-enters-at-the-first-option-and-an-arrow-selects:
   id: 0b8974e6-def4-44d4-a5ee-aab005d7b632
   path: testing.testcasesketch.radio-group-and-radio-keys-with-nothing-selected-tab-enters-at-the-first-option-and-an-arrow-selects
@@ -41620,6 +41746,24 @@ testing.testcasesketch.radio-group-controlled-value-decides-on-value-change-repo
   metadata:
     created_at: 2026-12-22T01:11:59.752Z
     updated_at: 2026-12-22T01:11:59.752Z
+    version: 1
+testing.testcasesketch.radio-group-controlled-value-null-is-controlled-with-nothing-selected-and-a-group-can-return-to-it:
+  id: e0c9e183-6eae-4a59-a73d-3f002ea9be83
+  path: testing.testcasesketch.radio-group-controlled-value-null-is-controlled-with-nothing-selected-and-a-group-can-return-to-it
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: "RadioGroup > controlled: value null is controlled with nothing selected, and a group can return to it"
+  attributes:
+    status: automated
+  source_reference:
+    provenance: manual
+    locations:
+      - file: src/components/__tests__/RadioGroup.test.tsx
+        symbol: "RadioGroup > controlled: value null is controlled with nothing selected, and a group can return to it"
+  metadata:
+    created_at: 2026-12-22T13:18:00.361Z
+    updated_at: 2026-12-22T13:18:00.361Z
     version: 1
 testing.testcasesketch.radio-group-disabled-the-group-disables-the-fieldset-and-every-option-one-option-can-be-disabled-dd0bcaf3:
   id: 285c91be-3566-4609-aa92-be5a76696fab
@@ -41764,6 +41908,24 @@ testing.testcasesketch.radio-group-uncontrolled-default-value-selects-a-change-m
   metadata:
     created_at: 2026-12-22T01:11:59.752Z
     updated_at: 2026-12-22T01:11:59.752Z
+    version: 1
+testing.testcasesketch.radio-group-value-undefined-stays-uncontrolled-and-keeps-its-own-selection:
+  id: 8bec0011-132d-49e8-975f-0e99480c32ab
+  path: testing.testcasesketch.radio-group-value-undefined-stays-uncontrolled-and-keeps-its-own-selection
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: RadioGroup > value undefined stays uncontrolled and keeps its own selection
+  attributes:
+    status: automated
+  source_reference:
+    provenance: manual
+    locations:
+      - file: src/components/__tests__/RadioGroup.test.tsx
+        symbol: RadioGroup > value undefined stays uncontrolled and keeps its own selection
+  metadata:
+    created_at: 2026-12-22T13:18:00.362Z
+    updated_at: 2026-12-22T13:18:00.362Z
     version: 1
 testing.testcasesketch.radio-label-and-description-take-any-content-and-the-input-is-named-and-described-by-them:
   id: 66efca11-a7d6-4b68-a30c-8491060b9cb9
@@ -45591,6 +45753,24 @@ testing.testcasesketch.table-footer-spans-the-select-column-too:
   metadata:
     created_at: 2026-12-22T02:14:36.946Z
     updated_at: 2026-12-22T02:14:36.946Z
+    version: 1
+testing.testcasesketch.table-loading-announces-the-load-in-a-polite-status-after-the-table-only-while-loading:
+  id: d7ffffe0-b362-4ae7-bf00-caa15ab0be2a
+  path: testing.testcasesketch.table-loading-announces-the-load-in-a-polite-status-after-the-table-only-while-loading
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: Table loading > announces the load in a polite status after the table, only while loading
+  attributes:
+    status: automated
+  source_reference:
+    provenance: manual
+    locations:
+      - file: src/components/__tests__/tableStates.test.tsx
+        symbol: Table loading > announces the load in a polite status after the table, only while loading
+  metadata:
+    created_at: 2026-12-22T13:18:00.362Z
+    updated_at: 2026-12-22T13:18:00.362Z
     version: 1
 testing.testcasesketch.table-loading-disables-select-all-while-loading-there-is-nothing-on-screen-to-select:
   id: cf762cc9-29bd-4f68-a206-1dede3b0e7c7

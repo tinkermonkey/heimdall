@@ -81,6 +81,24 @@ describe('Table loading', () => {
     expect(renderToStaticMarkup(<Table {...base} aria-busy="true" />)).toContain('aria-busy="true"')
   })
 
+  it('announces the load in a polite status after the table, only while loading', () => {
+    const statusOf = (r: ReturnType<typeof render>) => r.root.findAll((n) => n.props?.role === 'status')
+    const r = render(<Table {...base} loading />)
+    // The status is a live region outside the busy table, which would hold the announcement back.
+    expect(statusOf(r)).toHaveLength(1)
+    expect(statusOf(r)[0].props.className).toBe('heimdall-visually-hidden')
+    expect(byType(r.root, 'table')[0].findAll((n) => n.props?.role === 'status')).toHaveLength(0)
+    // It is there before it says anything, then says "Loading".
+    expect(statusOf(r)[0].children).toEqual(['Loading'])
+    expect(renderToStaticMarkup(<Table {...base} loading />)).toMatch(/<\/table><span role="status" class="heimdall-visually-hidden"><\/span>$/)
+    // Not loading: no status, and the table's own markup is as before.
+    act(() => r.update(<Table {...base} />))
+    expect(statusOf(r)).toHaveLength(0)
+    expect(renderToStaticMarkup(<Table {...base} />)).not.toContain('role="status"')
+    act(() => r.update(<Table {...base} loading />))
+    expect(statusOf(r)[0].children).toEqual(['Loading'])
+  })
+
   it('disables select-all while loading: there is nothing on screen to select', () => {
     const loading = render(<Table {...base} selectable loading />).root
     expect(selectAll(loading).props.disabled).toBe(true)

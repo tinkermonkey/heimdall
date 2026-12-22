@@ -117,6 +117,61 @@ describe('HierarchyTree roving tabindex', () => {
     expect(names(container)).toEqual(['life', 'life.linnaean', 'climate'])
     expect(items(container).map((r) => r.tabIndex)).toEqual([0, -1, -1])
   })
+
+  /** A lazily loaded list: Enter on "+ 2 more" swaps that row for the rows it loads. */
+  function LazyList({ selectedLabel }: { selectedLabel?: string }) {
+    const [loaded, setLoaded] = useState(false)
+    return (
+      <>
+        <button type="button">outside</button>
+        <HierarchyTree aria-label="Lazy">
+          <HierarchyRow depth={0} kind="class" label="first" onSelect={() => {}} selected={selectedLabel === 'first'} />
+          {loaded ? (
+            <>
+              <HierarchyRow depth={0} kind="class" label="loaded_1" onSelect={() => {}} selected={selectedLabel === 'loaded_1'} />
+              <HierarchyRow depth={0} kind="class" label="loaded_2" onSelect={() => {}} />
+            </>
+          ) : (
+            <HierarchyRow variant="more" label="+ 2 more" onSelect={() => setLoaded(true)} />
+          )}
+        </HierarchyTree>
+      </>
+    )
+  }
+
+  it('moves focus to the row that holds the tab stop when the focused row leaves the tree', () => {
+    const { container } = mount(<LazyList />)
+    const more = items(container)[1]
+    act(() => more.focus())
+    expect(document.activeElement).toBe(more)
+    key(more, 'Enter') // the more row is replaced by the loaded rows
+    expect(names(container)).toEqual(['first', 'loaded_1', 'loaded_2'])
+    const stop = items(container).find((r) => r.tabIndex === 0)!
+    expect(stop.querySelector('.hierarchy-row__label')!.textContent).toBe('first')
+    expect(document.activeElement).toBe(stop)
+  })
+
+  it('moves focus to the selected row when there is one', () => {
+    const { container } = mount(<LazyList selectedLabel="loaded_1" />)
+    const more = items(container)[1]
+    act(() => more.focus())
+    key(more, 'Enter')
+    expect(document.activeElement).toBe(items(container)[1])
+    expect(items(container)[1].tabIndex).toBe(0)
+  })
+
+  it('leaves focus alone when it was outside the tree', () => {
+    const { container } = mount(<LazyList />)
+    const more = items(container)[1]
+    act(() => more.focus()) // the row held the tab stop...
+    const outside = container.querySelector('button')!
+    act(() => outside.focus()) // ...then focus went elsewhere
+    click(more) // the more row loads (a click does not move focus in jsdom)
+    expect(names(container)).toEqual(['first', 'loaded_1', 'loaded_2'])
+    expect(document.activeElement).toBe(outside)
+    // The tab stop is still repaired.
+    expect(items(container).map((r) => r.tabIndex)).toEqual([0, -1, -1])
+  })
 })
 
 describe('HierarchyTree keys', () => {
@@ -175,6 +230,28 @@ describe('HierarchyTree keys', () => {
       document.activeElement!.dispatchEvent(down)
     })
     expect(down.defaultPrevented).toBe(true)
+  })
+
+  it('Space on a row without onSelect is kept from scrolling the page', () => {
+    const { container } = mount(
+      <HierarchyTree aria-label="Plain">
+        <HierarchyRow depth={0} kind="class" label="a" />
+        <HierarchyRow depth={0} kind="class" label="b" />
+      </HierarchyTree>,
+    )
+    act(() => items(container)[0].focus())
+    const space = new KeyboardEvent('keydown', { key: ' ', bubbles: true, cancelable: true })
+    act(() => {
+      document.activeElement!.dispatchEvent(space)
+    })
+    expect(space.defaultPrevented).toBe(true)
+    // A key the tree has no use for is left to the browser, and the row has not moved.
+    const other = new KeyboardEvent('keydown', { key: 'a', bubbles: true, cancelable: true })
+    act(() => {
+      document.activeElement!.dispatchEvent(other)
+    })
+    expect(other.defaultPrevented).toBe(false)
+    expect(document.activeElement).toBe(items(container)[0])
   })
 
   it('leaves keys alone when a modifier is held', () => {

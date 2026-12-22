@@ -1,4 +1,5 @@
 import React from 'react'
+import { useControllable } from '../hooks/useControllable'
 import './RadioGroup.css'
 
 export type RadioGroupOrientation = 'vertical' | 'horizontal'
@@ -8,8 +9,12 @@ export interface RadioGroupProps
   extends Omit<React.FieldsetHTMLAttributes<HTMLFieldSetElement>, 'onChange' | 'defaultValue' | 'value'> {
   /** The group's visible name, drawn as the `<legend>`. Without one, give the group an `aria-label`. */
   legend?: React.ReactNode
-  /** The selected option's `value` (controlled); pair it with `onValueChange`. */
-  value?: string
+  /**
+   * The selected option's `value` (controlled); pair it with `onValueChange`. `null` is controlled
+   * with nothing selected, so a controlled group can go back to empty; `undefined` is uncontrolled,
+   * and a group that goes from a string to `undefined` keeps its own state, not an empty one.
+   */
+  value?: string | null
   /** Initial selection when uncontrolled. */
   defaultValue?: string
   /** Called with the new option's `value` when the selection changes, by click or arrow key. */
@@ -30,7 +35,7 @@ export interface RadioGroupProps
 
 interface RadioGroupContextValue {
   name: string
-  value: string | undefined
+  value: string | null
   disabled: boolean
   select: (value: string) => void
 }
@@ -39,8 +44,8 @@ const RadioGroupContext = React.createContext<RadioGroupContextValue | null>(nul
 
 /**
  * A choose-one group of native radio inputs in a `<fieldset>`. The options share one `name`, so the
- * browser does the keyboard work: Tab enters at the selected option (the first when none is), and
- * the arrow keys move to the next enabled option and select it. `value` / `onValueChange` /
+ * browser does the keyboard work: Tab enters at the selected option (with none selected, at the first
+ * option, and Shift+Tab at the last), and the arrow keys move to the next enabled option and select it. `value` / `onValueChange` /
  * `defaultValue` follow the state-prop rule; the group draws the legend, the error and the layout.
  */
 export const RadioGroup = React.forwardRef<HTMLFieldSetElement, RadioGroupProps>(
@@ -64,19 +69,10 @@ export const RadioGroup = React.forwardRef<HTMLFieldSetElement, RadioGroupProps>
   ) => {
     const generatedName = React.useId()
     const errorId = `${generatedName}-error`
-    const [inner, setInner] = React.useState(defaultValue)
-    const controlled = value !== undefined
-    const current = controlled ? value : inner
-
-    const onValueChangeRef = React.useRef(onValueChange)
-    onValueChangeRef.current = onValueChange
-    const select = React.useCallback(
-      (next: string) => {
-        if (!controlled) setInner(next)
-        onValueChangeRef.current?.(next)
-      },
-      [controlled]
-    )
+    // `null` is a value: controlled with nothing selected. Only `undefined` leaves the group its own.
+    const [current, select] = useControllable<string | null>(value, defaultValue ?? null, (next) => {
+      if (next !== null) onValueChange?.(next)
+    })
 
     const context = React.useMemo(
       () => ({ name: name ?? generatedName, value: current, disabled, select }),

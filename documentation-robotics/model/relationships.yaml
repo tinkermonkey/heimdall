@@ -2934,6 +2934,12 @@
   layer: application
   targetLayer: product
   category: structural
+- source: application.applicationservice.data-display-components
+  target: ux.librarycomponent.hierarchy-tree
+  predicate: serves
+  layer: application
+  targetLayer: ux
+  category: structural
 - source: application.applicationservice.dropdown-portal-containment
   target: product.softwarecapability.overlays-and-dialogs
   predicate: realizes
@@ -3235,6 +3241,12 @@
   predicate: realizes
   layer: application
   targetLayer: product
+  category: structural
+- source: application.applicationservice.overlay-components
+  target: ux.librarycomponent.toast-provider
+  predicate: serves
+  layer: application
+  targetLayer: ux
   category: structural
 - source: application.applicationservice.page-pattern-components
   target: product.softwarecapability.page-patterns
@@ -8702,6 +8714,12 @@
   layer: testing
   targetLayer: ux
   category: structural
+- source: testing.testcasesketch.hierarchy-row-look-a-more-row-in-a-tree-is-an-action-so-it-is-a-treeitem-with-no-aria-selected
+  target: ux.librarycomponent.hierarchy-row
+  predicate: tests
+  layer: testing
+  targetLayer: ux
+  category: structural
 - source: testing.testcasesketch.hierarchy-row-look-on-its-own-a-row-stays-a-button-with-aria-pressed
   target: ux.librarycomponent.hierarchy-row
   predicate: tests
@@ -8798,7 +8816,31 @@
   layer: testing
   targetLayer: ux
   category: structural
+- source: testing.testcasesketch.hierarchy-tree-keys-space-on-a-row-without-on-select-is-kept-from-scrolling-the-page
+  target: ux.librarycomponent.hierarchy-tree
+  predicate: tests
+  layer: testing
+  targetLayer: ux
+  category: structural
 - source: testing.testcasesketch.hierarchy-tree-roving-tabindex-gives-the-first-row-the-one-tab-stop-then-the-row-that-has-focus
+  target: ux.librarycomponent.hierarchy-tree
+  predicate: tests
+  layer: testing
+  targetLayer: ux
+  category: structural
+- source: testing.testcasesketch.hierarchy-tree-roving-tabindex-leaves-focus-alone-when-it-was-outside-the-tree
+  target: ux.librarycomponent.hierarchy-tree
+  predicate: tests
+  layer: testing
+  targetLayer: ux
+  category: structural
+- source: testing.testcasesketch.hierarchy-tree-roving-tabindex-moves-focus-to-the-row-that-holds-the-tab-stop-when-the-focused-row-e1f77822
+  target: ux.librarycomponent.hierarchy-tree
+  predicate: tests
+  layer: testing
+  targetLayer: ux
+  category: structural
+- source: testing.testcasesketch.hierarchy-tree-roving-tabindex-moves-focus-to-the-selected-row-when-there-is-one
   target: ux.librarycomponent.hierarchy-tree
   predicate: tests
   layer: testing
@@ -15373,6 +15415,12 @@
   layer: testing
   targetLayer: ux
   category: structural
+- source: testing.testcasesketch.radio-group-and-radio-an-ancestor-fieldset-that-is-disabled-dims-the-label-and-the-card-like-the-1faaa758
+  target: ux.librarycomponent.radio
+  predicate: tests
+  layer: testing
+  targetLayer: ux
+  category: structural
 - source: testing.testcasesketch.radio-group-and-radio-card-a-click-anywhere-in-the-card-selects-it-and-gives-it-the-amber-border
   target: ux.librarycomponent.radio-group
   predicate: tests
@@ -15421,6 +15469,12 @@
   layer: testing
   targetLayer: ux
   category: structural
+- source: testing.testcasesketch.radio-group-and-radio-keys-with-nothing-selected-shifttab-enters-at-the-last-option
+  target: ux.librarycomponent.radio-group
+  predicate: tests
+  layer: testing
+  targetLayer: ux
+  category: structural
 - source: testing.testcasesketch.radio-group-and-radio-keys-with-nothing-selected-tab-enters-at-the-first-option-and-an-arrow-selects
   target: ux.librarycomponent.radio-group
   predicate: tests
@@ -15452,6 +15506,12 @@
   targetLayer: ux
   category: structural
 - source: testing.testcasesketch.radio-group-controlled-value-decides-on-value-change-reports-and-a-refused-change-leaves-the-c91a3a47
+  target: ux.librarycomponent.radio-group
+  predicate: tests
+  layer: testing
+  targetLayer: ux
+  category: structural
+- source: testing.testcasesketch.radio-group-controlled-value-null-is-controlled-with-nothing-selected-and-a-group-can-return-to-it
   target: ux.librarycomponent.radio-group
   predicate: tests
   layer: testing
@@ -15500,6 +15560,12 @@
   targetLayer: ux
   category: structural
 - source: testing.testcasesketch.radio-group-uncontrolled-default-value-selects-a-change-moves-the-selection-and-reports-it
+  target: ux.librarycomponent.radio-group
+  predicate: tests
+  layer: testing
+  targetLayer: ux
+  category: structural
+- source: testing.testcasesketch.radio-group-value-undefined-stays-uncontrolled-and-keeps-its-own-selection
   target: ux.librarycomponent.radio-group
   predicate: tests
   layer: testing
@@ -16922,6 +16988,12 @@
   targetLayer: ux
   category: structural
 - source: testing.testcasesketch.table-footer-spans-the-select-column-too
+  target: ux.librarycomponent.table
+  predicate: tests
+  layer: testing
+  targetLayer: ux
+  category: structural
+- source: testing.testcasesketch.table-loading-announces-the-load-in-a-polite-status-after-the-table-only-while-loading
   target: ux.librarycomponent.table
   predicate: tests
   layer: testing
@@ -25674,6 +25746,11 @@
   layer: testing
   category: structural
 - source: testing.testcoveragetarget.hierarchy-tree-unit-tests
+  target: testing.testcasesketch.hierarchy-row-look-a-more-row-in-a-tree-is-an-action-so-it-is-a-treeitem-with-no-aria-selected
+  predicate: composes
+  layer: testing
+  category: structural
+- source: testing.testcoveragetarget.hierarchy-tree-unit-tests
   target: testing.testcasesketch.hierarchy-row-look-on-its-own-a-row-stays-a-button-with-aria-pressed
   predicate: composes
   layer: testing
@@ -25734,7 +25811,27 @@
   layer: testing
   category: structural
 - source: testing.testcoveragetarget.hierarchy-tree-unit-tests
+  target: testing.testcasesketch.hierarchy-tree-keys-space-on-a-row-without-on-select-is-kept-from-scrolling-the-page
+  predicate: composes
+  layer: testing
+  category: structural
+- source: testing.testcoveragetarget.hierarchy-tree-unit-tests
   target: testing.testcasesketch.hierarchy-tree-roving-tabindex-gives-the-first-row-the-one-tab-stop-then-the-row-that-has-focus
+  predicate: composes
+  layer: testing
+  category: structural
+- source: testing.testcoveragetarget.hierarchy-tree-unit-tests
+  target: testing.testcasesketch.hierarchy-tree-roving-tabindex-leaves-focus-alone-when-it-was-outside-the-tree
+  predicate: composes
+  layer: testing
+  category: structural
+- source: testing.testcoveragetarget.hierarchy-tree-unit-tests
+  target: testing.testcasesketch.hierarchy-tree-roving-tabindex-moves-focus-to-the-row-that-holds-the-tab-stop-when-the-focused-row-e1f77822
+  predicate: composes
+  layer: testing
+  category: structural
+- source: testing.testcoveragetarget.hierarchy-tree-unit-tests
+  target: testing.testcasesketch.hierarchy-tree-roving-tabindex-moves-focus-to-the-selected-row-when-there-is-one
   predicate: composes
   layer: testing
   category: structural
@@ -31855,6 +31952,11 @@
   layer: testing
   category: structural
 - source: testing.testcoveragetarget.radio-group
+  target: testing.testcasesketch.radio-group-and-radio-an-ancestor-fieldset-that-is-disabled-dims-the-label-and-the-card-like-the-1faaa758
+  predicate: composes
+  layer: testing
+  category: structural
+- source: testing.testcoveragetarget.radio-group
   target: testing.testcasesketch.radio-group-and-radio-card-a-click-anywhere-in-the-card-selects-it-and-gives-it-the-amber-border
   predicate: composes
   layer: testing
@@ -31895,6 +31997,11 @@
   layer: testing
   category: structural
 - source: testing.testcoveragetarget.radio-group
+  target: testing.testcasesketch.radio-group-and-radio-keys-with-nothing-selected-shifttab-enters-at-the-last-option
+  predicate: composes
+  layer: testing
+  category: structural
+- source: testing.testcoveragetarget.radio-group
   target: testing.testcasesketch.radio-group-and-radio-keys-with-nothing-selected-tab-enters-at-the-first-option-and-an-arrow-selects
   predicate: composes
   layer: testing
@@ -31921,6 +32028,11 @@
   category: structural
 - source: testing.testcoveragetarget.radio-group
   target: testing.testcasesketch.radio-group-controlled-value-decides-on-value-change-reports-and-a-refused-change-leaves-the-c91a3a47
+  predicate: composes
+  layer: testing
+  category: structural
+- source: testing.testcoveragetarget.radio-group
+  target: testing.testcasesketch.radio-group-controlled-value-null-is-controlled-with-nothing-selected-and-a-group-can-return-to-it
   predicate: composes
   layer: testing
   category: structural
@@ -31961,6 +32073,11 @@
   category: structural
 - source: testing.testcoveragetarget.radio-group
   target: testing.testcasesketch.radio-group-uncontrolled-default-value-selects-a-change-moves-the-selection-and-reports-it
+  predicate: composes
+  layer: testing
+  category: structural
+- source: testing.testcoveragetarget.radio-group
+  target: testing.testcasesketch.radio-group-value-undefined-stays-uncontrolled-and-keeps-its-own-selection
   predicate: composes
   layer: testing
   category: structural
@@ -33216,6 +33333,11 @@
   category: structural
 - source: testing.testcoveragetarget.table-states-unit-tests
   target: testing.testcasesketch.table-attributes-and-row-props-takes-no-row-props-as-before-and-an-undefined-result-as-no-attributes
+  predicate: composes
+  layer: testing
+  category: structural
+- source: testing.testcoveragetarget.table-states-unit-tests
+  target: testing.testcasesketch.table-loading-announces-the-load-in-a-polite-status-after-the-table-only-while-loading
   predicate: composes
   layer: testing
   category: structural
