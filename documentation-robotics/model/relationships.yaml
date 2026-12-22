@@ -4520,6 +4520,11 @@
   layer: technology
   category: structural
 - source: technology.artifact.heimdall-agent-environment-image
+  target: technology.artifact.playwright-browser-install-script
+  predicate: depends-on
+  layer: technology
+  category: structural
+- source: technology.artifact.heimdall-agent-environment-image
   target: technology.artifact.switchyard-orchestrator
   predicate: depends-on
   layer: technology
@@ -4661,6 +4666,11 @@
   layer: technology
   category: structural
 - source: technology.technologyfunction.automated-test-execution
+  target: technology.artifact.playwright-browser-install-script
+  predicate: accesses
+  layer: technology
+  category: structural
+- source: technology.technologyfunction.automated-test-execution
   target: technology.artifact.playwright-test-runner
   predicate: accesses
   layer: technology
@@ -4757,6 +4767,11 @@
   layer: technology
   category: structural
 - source: technology.technologyprocess.ci-checks-workflow
+  target: technology.artifact.playwright-browser-install-script
+  predicate: accesses
+  layer: technology
+  category: structural
+- source: technology.technologyprocess.ci-checks-workflow
   target: technology.artifact.tailwind-css
   predicate: accesses
   layer: technology
@@ -4807,6 +4822,11 @@
   layer: technology
   category: structural
 - source: technology.technologyprocess.release-to-npm
+  target: technology.artifact.playwright-browser-install-script
+  predicate: accesses
+  layer: technology
+  category: structural
+- source: technology.technologyprocess.release-to-npm
   target: technology.technologyprocess.npm-run-build-vite-build
   predicate: composes
   layer: technology
@@ -4814,6 +4834,11 @@
 - source: technology.technologyprocess.release-to-npm
   target: technology.technologyprocess.npm-test-npm-run-testunit
   predicate: composes
+  layer: technology
+  category: structural
+- source: technology.technologyprocess.update-visual-snapshots-workflow
+  target: technology.artifact.playwright-browser-install-script
+  predicate: accesses
   layer: technology
   category: structural
 - source: technology.technologyprocess.update-visual-snapshots-workflow
