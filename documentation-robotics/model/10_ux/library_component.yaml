@@ -540,7 +540,7 @@ ux.librarycomponent.command-palette:
   type: librarycomponent
   layer_id: ux
   name: CommandPalette
-  description: Keyboard-driven command launcher with optional groups. Shown by `open`; `isOpen` is a deprecated alias and `open` wins when both are given (#684). Renders in a portal on document.body above the other overlays (#706). The query can be controlled (`query` / `onQueryChange` / `defaultQuery`, which an uncontrolled palette takes each time it opens), the built-in substring filter (`defaultCommandFilter`, matching string labels, descriptions and `searchText`) can be replaced or switched off (`filter`), labels and descriptions can be nodes, a new query puts the selection on the first match and the selection stays on a row when the list shrinks, and attributes and test ids reach the dialog, input and items.
+  description: Keyboard-driven command launcher with optional groups. Shown by `open`; `isOpen` is a deprecated alias and `open` wins when both are given (#684). Renders in a portal on document.body above the other overlays (#706). The query can be controlled (`query` / `onQueryChange` / `defaultQuery`, which an uncontrolled palette takes each time it opens), the built-in substring filter (`defaultCommandFilter`, matching string labels, descriptions and `searchText`) can be replaced or switched off (`filter`), labels and descriptions can be nodes, a new query puts the selection on the first match and the selection stays on a row when the list shrinks, and attributes and test ids reach the dialog, input and items. An open palette is on the overlay Escape stack, so Escape closes it alone over a Modal (#744).
   attributes:
     type: navigation
     category: heimdall-overlays
@@ -554,8 +554,8 @@ ux.librarycomponent.command-palette:
         symbol: defaultCommandFilter
   metadata:
     created_at: 2026-11-23T16:44:48.924Z
-    updated_at: 2026-12-21T22:12:09.729Z
-    version: 5
+    updated_at: 2026-12-22T03:03:04.413Z
+    version: 6
 ux.librarycomponent.config-tile:
   id: f4e9154e-393a-4a4b-bf08-e2f0b9e5eb65
   path: ux.librarycomponent.config-tile
@@ -689,7 +689,7 @@ ux.librarycomponent.drawer:
   type: librarycomponent
   layer_id: ux
   name: Drawer
-  description: Modal slide-in side panel with backdrop, optional title, and configurable edge and width. `title` is a node, `headerAction` sits before the close button, `footer` is pinned below the scrolling body and `hideClose` drops the close button; `aria-labelledby` names the title node (#667). Shown by `open`; `isOpen` is a deprecated alias and `open` wins when both are given (#684). Renders in a portal on document.body (also while `keepMounted` and closed), stacked in open order with Modal (#706).
+  description: Modal slide-in side panel with backdrop, optional title, and configurable edge and width. `title` is a node, `headerAction` sits before the close button, `footer` is pinned below the scrolling body and `hideClose` drops the close button; `aria-labelledby` names the title node (#667). Shown by `open`; `isOpen` is a deprecated alias and `open` wins when both are given (#684). Renders in a portal on document.body (also while `keepMounted` and closed), stacked in open order with Modal (#706). The panel pads its top and bottom by `env(safe-area-inset-top)` and `env(safe-area-inset-bottom)` and its outer side (left for `position="left"`, right for `"right"`) by that side's inset, so the header, last row and edge content clear a notch, the home indicator and a landscape side notch (#742); the insets are 0 unless the page sets `viewport-fit=cover`, and the panel's background still reaches the screen edge.
   attributes:
     type: layout
     category: heimdall-overlays
@@ -701,8 +701,8 @@ ux.librarycomponent.drawer:
         symbol: Drawer
   metadata:
     created_at: 2026-11-23T16:44:48.924Z
-    updated_at: 2026-12-21T20:03:50.682Z
-    version: 4
+    updated_at: 2026-12-22T02:44:56.283Z
+    version: 5
 ux.librarycomponent.empty-state:
   id: 67d7d3fb-c67f-4825-b752-4dc90c471de5
   path: ux.librarycomponent.empty-state
@@ -1456,7 +1456,7 @@ ux.librarycomponent.map-canvas:
   type: librarycomponent
   layer_id: ux
   name: MapCanvas
-  description: Pan/zoom Web Mercator map that renders pins, a track polyline, or a heatmap, over a grid or optional raster tiles.
+  description: "Pan/zoom Web Mercator map that renders pins, a track polyline, or a heatmap, over a grid or optional raster tiles. A pin popover opens from a click on a pin and is on the overlay Escape stack: Escape closes it and calls onSelectPin(null), and inside a Modal the next Escape closes the Modal (#744)."
   attributes:
     type: display
     category: heimdall-data-display
@@ -1468,8 +1468,8 @@ ux.librarycomponent.map-canvas:
         symbol: MapCanvas
   metadata:
     created_at: 2026-11-23T16:44:48.925Z
-    updated_at: 2026-11-23T16:44:48.925Z
-    version: 1
+    updated_at: 2026-12-22T03:03:04.424Z
+    version: 2
 ux.librarycomponent.metric-row:
   id: 75bbb14a-3816-4bf8-9150-c52055ea8520
   path: ux.librarycomponent.metric-row
@@ -1729,7 +1729,7 @@ ux.librarycomponent.popover:
   type: librarycomponent
   layer_id: ux
   name: Popover
-  description: "Click-to-open non-modal panel anchored to a trigger. Compound component: `Popover` + `Popover.Trigger` + `Popover.Panel`. `placement` picks the side; `align` (`start` | `center` | `end`, default `center`) picks which edge of the trigger the panel lines up with, and a start or end panel that would leave the viewport swaps to the other edge (#666)."
+  description: "Click-to-open non-modal panel anchored to a trigger. Compound component: `Popover` + `Popover.Trigger` + `Popover.Panel`. `placement` picks the side; `align` (`start` | `center` | `end`, default `center`) picks which edge of the trigger the panel lines up with, and a start or end panel that would leave the viewport swaps to the other edge (#666). A drawn panel is on the overlay Escape stack: Escape closes it and returns focus to the trigger, and inside a Modal or Lightbox the next Escape closes the outer overlay (#744)."
   attributes:
     type: layout
     category: heimdall-overlays
@@ -1741,8 +1741,8 @@ ux.librarycomponent.popover:
         symbol: Popover
   metadata:
     created_at: 2026-11-23T16:44:48.924Z
-    updated_at: 2026-12-21T16:37:55.914Z
-    version: 2
+    updated_at: 2026-12-22T03:03:04.413Z
+    version: 3
 ux.librarycomponent.predicate-label-control:
   id: c43e9d5e-b98f-4d50-b50d-1dc14a0b0186
   path: ux.librarycomponent.predicate-label-control
@@ -2002,7 +2002,7 @@ ux.librarycomponent.shell-layout:
   type: librarycomponent
   layer_id: ux
   name: ShellLayout
-  description: 'IDE chrome as an ordinary web page: optional Titlebar on top, Sidebar (with AppTitle) on the left, Topbar above the canvas `<main>`, optional Statusbar at the bottom, and a drawer-based sidebar below a mobile breakpoint. The shell is `min-height: 100dvh` (`--shell-height`, `100vh` where unsupported) with no fixed height: it grows with its page and the window scrolls, so the browser''s own scroll restoration, find in page and keyboard scrolling work (#610). The titlebar, topbar (or the 56px mobile header), statusbar and the sidebar column are `position: sticky` (z-index 20; Modal, Drawer and CommandPalette are in a body portal above them, #706); the sidebar column is the window''s height between the titlebar and statusbar, its nav scrolling inside itself. The shell sets `--shell-titlebar-h`, `--shell-topbar-h`, `--shell-statusbar-h` and `--shell-sticky-top` (titlebar plus topbar height) as inline style on its own element, computed from the slots it renders: per shell, in server-rendered HTML, with no :root:has() rule (#705). Only a shell that fills the window (one not given `--shell-height` in its `style` prop, which is known on the server) styles the page''s root, with a `<style data-shell-root>` it renders (it takes a `nonce` for a Content-Security-Policy): `scroll-padding` so anchors, `scrollIntoView` and focus land clear of the chrome, the shell''s background on `html`, and `scrollbar-color` for the window''s scrollbar (#707). The rules are in server-rendered HTML (#715), a plain `<style>` that React 18 and 19 both leave in place, and go when the shell unmounts. A `--shell-height` set from a class is read in an effect after mounting, and the `<style>` then comes out (a layout effect would warn when a page is rendered to a string in the browser). An embedded or nested shell leaves the page around it alone. Focus that moves into the page shell''s own sticky chrome (Tab, Shift+Tab, `element.focus()`) does not scroll the window, which the root''s scroll-padding would make the browser do: a `focusin` handler restores the scroll position (Chromium scrolls before `focusin`), and where the window has not moved yet (WebKit scrolls after) it holds the position for a few frames, until the user scrolls, presses a key or clicks. `scroll-margin` on the chrome does not do it in Chromium or WebKit (#713). A `window.scrollTo()` made in the same task as a `focus()` into the chrome is undone with it. A Topbar, Titlebar or Statusbar the app puts in the canvas, or a nested shell''s, is not the shell''s own chrome and scrolls into view as before. The canvas is a plain padded block (`position: relative`, the containing block for a page''s absolutely positioned content; the page grows to hold it), at least as tall as the room left so a short page reaches the statusbar; it is not a scroll container and reserves no scrollbar gutter. A page that needs a window-tall region wraps itself in `ShellPage mode="fill"`, which switches the shell to `height: var(--shell-height)`. Without a sidebar (`sidebar` left out, `false`, or `{ hide: true }` with no `sections`) there is no left column and no app title rail: the app''s mark leads the topbar instead, named for the app, and the name and version are not drawn; `appTitle` needs no `title` when hidden (#608, #609).'
+  description: 'IDE chrome as an ordinary web page: optional Titlebar on top, Sidebar (with AppTitle) on the left, Topbar above the canvas `<main>`, optional Statusbar at the bottom, and a drawer-based sidebar below a mobile breakpoint. The shell is `min-height: 100dvh` (`--shell-height`, `100vh` where unsupported) with no fixed height: it grows with its page and the window scrolls, so the browser''s own scroll restoration, find in page and keyboard scrolling work (#610). The titlebar, topbar (or the 56px mobile header), statusbar and the sidebar column are `position: sticky` (z-index 20; Modal, Drawer and CommandPalette are in a body portal above them, #706); the sidebar column is the window''s height between the titlebar and statusbar, its nav scrolling inside itself. The shell sets `--shell-titlebar-h`, `--shell-topbar-h`, `--shell-statusbar-h` and `--shell-sticky-top` (titlebar plus topbar height) as inline style on its own element, computed from the slots it renders: per shell, in server-rendered HTML, with no :root:has() rule (#705). The bars at the screen''s edges include the device''s safe-area inset in those heights (#743): the titlebar (or, without one, the topbar or mobile header) adds `env(safe-area-inset-top)` and pads its content by it, the statusbar adds `env(safe-area-inset-bottom)`, and `--shell-sticky-top`, the sidebar column''s height and the root''s `scroll-padding` take the same values, so they stay equal to the bars; the insets are 0 unless the page sets `viewport-fit=cover`. Only a shell that fills the window is at the screen''s edges: one given `--shell-height` in its `style` prop, embedded or nested, adds no inset and keeps plain heights. The part of each height that is inset is also set as `--shell-titlebar-inset`, `--shell-topbar-inset` and `--shell-statusbar-inset` (`0px` for a bar not at an edge), which the bars pad themselves by. The `--shell-*-h` variables are lengths (`calc(48px + env(safe-area-inset-top, 0px))`), not plain pixel values: read them through `var()`, not by parsing the text. Only the top and bottom insets are handled; a landscape phone''s side insets are not (#746). Only a shell that fills the window (one not given `--shell-height` in its `style` prop, which is known on the server) styles the page''s root, with a `<style data-shell-root>` it renders (it takes a `nonce` for a Content-Security-Policy): `scroll-padding` so anchors, `scrollIntoView` and focus land clear of the chrome, the shell''s background on `html`, and `scrollbar-color` for the window''s scrollbar (#707). The rules are in server-rendered HTML (#715), a plain `<style>` that React 18 and 19 both leave in place, and go when the shell unmounts. A `--shell-height` set from a class is read in an effect after mounting, and the `<style>` then comes out (a layout effect would warn when a page is rendered to a string in the browser). An embedded or nested shell leaves the page around it alone. Focus that moves into the page shell''s own sticky chrome (Tab, Shift+Tab, `element.focus()`) does not scroll the window, which the root''s scroll-padding would make the browser do: a `focusin` handler restores the scroll position (Chromium scrolls before `focusin`), and where the window has not moved yet (WebKit scrolls after) it holds the position for a few frames, until the user scrolls, presses a key or clicks. `scroll-margin` on the chrome does not do it in Chromium or WebKit (#713). A `window.scrollTo()` made in the same task as a `focus()` into the chrome is undone with it. A Topbar, Titlebar or Statusbar the app puts in the canvas, or a nested shell''s, is not the shell''s own chrome and scrolls into view as before. The canvas is a plain padded block (`position: relative`, the containing block for a page''s absolutely positioned content; the page grows to hold it), at least as tall as the room left so a short page reaches the statusbar; it is not a scroll container and reserves no scrollbar gutter. A page that needs a window-tall region wraps itself in `ShellPage mode="fill"`, which switches the shell to `height: var(--shell-height)`. Without a sidebar (`sidebar` left out, `false`, or `{ hide: true }` with no `sections`) there is no left column and no app title rail: the app''s mark leads the topbar instead, named for the app, and the name and version are not drawn; `appTitle` needs no `title` when hidden (#608, #609).'
   attributes:
     type: layout
     category: heimdall-shell
@@ -2014,8 +2014,8 @@ ux.librarycomponent.shell-layout:
         symbol: ShellLayout
   metadata:
     created_at: 2026-11-23T16:44:48.924Z
-    updated_at: 2026-12-21T21:25:07.292Z
-    version: 6
+    updated_at: 2026-12-22T02:44:56.283Z
+    version: 7
 ux.librarycomponent.shell-page:
   id: 90618974-f2bb-4b83-92f8-1d03820f185d
   path: ux.librarycomponent.shell-page

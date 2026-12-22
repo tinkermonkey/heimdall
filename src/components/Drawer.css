@@ -6,10 +6,15 @@
   animation: fadeIn 80ms ease-out;
 }
 
+/* The panel's own padding keeps its header, last row and outer edge clear of the device's safe area (a
+   notch, the home indicator): the background still reaches the screen's edge. The insets are 0 unless
+   the page sets `viewport-fit=cover`, so a page without it sees no padding (#742). */
 .drawer {
   position: fixed;
   top: 0;
   bottom: 0;
+  padding-top: env(safe-area-inset-top, 0px);
+  padding-bottom: env(safe-area-inset-bottom, 0px);
   background: rgb(var(--canvas-card));
   border: 1px solid rgb(var(--canvas-border));
   display: flex;
@@ -19,11 +24,13 @@
 
 .drawer--left {
   left: 0;
+  padding-left: env(safe-area-inset-left, 0px);
   animation: slideInFromLeft 120ms ease-out;
 }
 
 .drawer--right {
   right: 0;
+  padding-right: env(safe-area-inset-right, 0px);
   animation: slideInFromRight 120ms ease-out;
 }
 

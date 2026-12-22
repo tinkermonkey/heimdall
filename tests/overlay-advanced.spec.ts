@@ -173,6 +173,53 @@ test.describe('integration: Advanced Overlay Components', () => {
       })
     })
 
+    // Chromium emulates the device insets without `viewport-fit=cover`; the other tests run with insets of 0.
+    test('keeps its header and last row clear of the device safe area (#742)', async ({ page }) => {
+      const cdp = await page.context().newCDPSession(page)
+      const setInsets = (insets: { top: number; bottom: number; left: number; right: number }) =>
+        cdp.send('Emulation.setSafeAreaInsetsOverride', { insets })
+      const rects = () =>
+        page.evaluate(() => {
+          const box = (selector: string) => document.querySelector(selector)!.getBoundingClientRect()
+          const drawer = document.querySelector('.drawer')!
+          const style = getComputedStyle(drawer)
+          return {
+            padding: { top: style.paddingTop, bottom: style.paddingBottom, left: style.paddingLeft, right: style.paddingRight },
+            drawer: { top: box('.drawer').top, bottom: box('.drawer').bottom, right: box('.drawer').right },
+            header: { top: box('.drawer__header').top },
+            title: { top: box('.drawer__title').top },
+            close: { top: box('.drawer__close').top, right: box('.drawer__close').right },
+            body: { bottom: box('.drawer__body').bottom },
+            viewport: { width: window.innerWidth, height: window.innerHeight },
+          }
+        })
+
+      // A portrait phone: the top inset pushes the header down, the bottom inset lifts the body.
+      await page.setViewportSize({ width: 390, height: 844 })
+      await setInsets({ top: 47, bottom: 34, left: 0, right: 0 })
+      await page.locator('button:has-text("Open Drawer")').first().click()
+      await expect(page.locator('.drawer')).toBeVisible()
+      // At rest, not part-way through the slide-in.
+      await page.addStyleTag({ content: '.drawer { animation: none !important }' })
+      let m = await rects()
+      expect(m.padding).toEqual({ top: '47px', bottom: '34px', left: '0px', right: '0px' })
+      // The panel's background still reaches the top and bottom edges.
+      expect(m.drawer.top).toBe(0)
+      expect(m.drawer.bottom).toBe(m.viewport.height)
+      expect(m.title.top).toBeGreaterThanOrEqual(47)
+      expect(m.close.top).toBeGreaterThanOrEqual(47)
+      expect(m.body.bottom).toBeLessThanOrEqual(m.viewport.height - 34)
+
+      // A landscape phone: the outer (right) side clears the side notch; the left, inner side takes none.
+      await page.setViewportSize({ width: 844, height: 390 })
+      await setInsets({ top: 0, bottom: 21, left: 47, right: 47 })
+      m = await rects()
+      expect(m.padding).toEqual({ top: '0px', bottom: '21px', left: '0px', right: '47px' })
+      expect(m.drawer.right).toBe(m.viewport.width)
+      expect(m.close.right).toBeLessThanOrEqual(m.viewport.width - 47)
+      expect(m.body.bottom).toBeLessThanOrEqual(m.viewport.height - 21)
+    })
+
     test('should close when Escape key is pressed', async ({ page }) => {
       // Open drawer
       const drawerTrigger = page.locator('button:has-text("Open Drawer")').first()

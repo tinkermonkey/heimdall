@@ -1,0 +1,14 @@
+id: changeset-1797907242955-suauolvj9
+name: extract-57d8c47..9e0248c
+description: "As-built record of the Drawer and ShellLayout safe-area change (#742, #743), to verify the 742-safe-area-drawer-shell plan. Test cases I read in the diff are the added Playwright and Vitest cases; the helpers and suites are not elements."
+created: 2026-12-22T02:40:42.975Z
+modified: 2026-12-22T02:44:58.191Z
+status: recorded
+baseSnapshot: v2:sha256:9ab3b1bc0fef6a566cddfcad1f2da5260799421483f66679590d4378ed4b37ea
+origin:
+  kind: extract
+purpose: verification
+verifies: changeset-1797906710772-q4i9z1lia
+scope:
+  since: origin/main
+  codeCommit: 9e0248cba43f7acf7a373efe69946f2f71f54fab

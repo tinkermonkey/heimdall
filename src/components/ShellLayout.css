@@ -15,7 +15,15 @@
    A shell that fills the window (one not given `--shell-height`) also renders a <style> with the
    root's rules (`scroll-padding`, which keeps anchors, scrollIntoView and focus out from under the
    sticky chrome, and the shell's background and scrollbar colour): see `rootRules` in ShellLayout.tsx.
-   Rendered, not set in an effect, so they are in server HTML. */
+   Rendered, not set in an effect, so they are in server HTML.
+
+   On a page that sets `viewport-fit=cover` the chrome's edges are under the device's notch and home
+   indicator. The bar at the top edge (the titlebar, else the topbar or mobile header) and the statusbar
+   add `env(safe-area-inset-top)` and `env(safe-area-inset-bottom)` to their heights and pad their
+   content by them: ShellLayout.tsx puts the inset in the variables above, so the sidebar column,
+   `--shell-sticky-top` and the root's scroll-padding follow the bars, and in `--shell-titlebar-inset`,
+   `--shell-topbar-inset` and `--shell-statusbar-inset` (0px for a bar not at an edge, and for a shell
+   that is not the page). The insets are 0 without `viewport-fit=cover` (#743). */
 
 .shell-layout {
   --shell-height: 100vh;
@@ -41,10 +49,19 @@
 
 .shell-layout > .titlebar {
   top: 0;
+  height: var(--shell-titlebar-h, 48px);
+  padding-top: var(--shell-titlebar-inset, 0px);
 }
 
 .shell-layout > .statusbar {
   bottom: 0;
+  height: var(--shell-statusbar-h, 27px);
+  padding-bottom: var(--shell-statusbar-inset, 0px);
+}
+
+.shell-layout__content > .topbar {
+  height: var(--shell-topbar-h, 48px);
+  padding-top: var(--shell-topbar-inset, 0px);
 }
 
 .shell-layout__sidebar-col,
@@ -193,8 +210,8 @@ body.dark-canvas .shell-layout__content {
   display: flex;
   align-items: center;
   box-sizing: border-box;
-  height: 56px;
-  padding: 0 14px;
+  height: var(--shell-topbar-h, 56px);
+  padding: var(--shell-topbar-inset, 0px) 14px 0;
   border-bottom: 1px solid rgb(var(--shell-border));
   background: rgb(var(--shell-bg));
 }

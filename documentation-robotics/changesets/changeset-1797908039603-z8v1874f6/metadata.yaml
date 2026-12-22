@@ -1,0 +1,14 @@
+id: changeset-1797908039603-z8v1874f6
+name: extract-42db4ae..083a86b
+description: "As-built record of the #744 build (Popover, CommandPalette and MapCanvas pin popover on the overlay Escape stack) since origin/main, to verify the overlay-escape-stack-744 plan."
+created: 2026-12-22T02:53:59.623Z
+modified: 2026-12-22T03:03:06.537Z
+status: recorded
+baseSnapshot: v2:sha256:867ac188b774dd866f780ca24404b6ad3cb9e977b4ed02234741c46e4203d1ab
+origin:
+  kind: extract
+purpose: verification
+verifies: changeset-1797907630423-avn1466a0
+scope:
+  since: origin/main
+  codeCommit: 083a86b0070d5d2f6e9e9e2c9c1ee998a888c33c

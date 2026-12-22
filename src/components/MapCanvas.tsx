@@ -1,6 +1,7 @@
 import React, { useState, useRef, useCallback, useEffect, useId } from 'react'
 import { usePanZoom } from '../hooks/usePanZoom'
 import { useFocusTrap } from '../hooks/useFocusTrap'
+import { useOverlayEscape } from '../hooks/useOverlayEscape'
 import './MapCanvas.css'
 
 // ─── Mercator Projection ──────────────────────────────────────────────────────
@@ -138,18 +139,8 @@ function PinPopover({ pin, x, y, onClose }: PinPopoverProps) {
   const popoverRef = useRef<HTMLDivElement>(null)
   useFocusTrap(popoverRef, true, { mode: 'popup' })
 
-  useEffect(() => {
-    const handleEscape = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') {
-        onClose()
-      }
-    }
-
-    document.addEventListener('keydown', handleEscape)
-    return () => {
-      document.removeEventListener('keydown', handleEscape)
-    }
-  }, [onClose])
+  // The popover is the topmost overlay while it is drawn: Escape closes it and only it, even inside a Modal.
+  useOverlayEscape(true, onClose)
 
   return (
     <div
