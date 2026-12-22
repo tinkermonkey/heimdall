@@ -49,7 +49,7 @@ test.describe('HierarchyTree keyboard', () => {
     await expect(rows.nth(3)).not.toHaveAttribute('aria-expanded')
   })
 
-  test('Tab reaches one row, and the arrow keys walk, open and close the tree', async ({ page }) => {
+  test('the arrow keys walk, open and close the tree', async ({ page }) => {
     const tree = page.getByRole('tree', { name: 'Navigator' })
     const rows = tree.getByRole('treeitem')
     await tree.getByRole('treeitem').first().focus()
