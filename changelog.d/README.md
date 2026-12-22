@@ -9,7 +9,9 @@ release (see [RELEASE.md](../RELEASE.md)). This file is not a fragment.
 Name the file `<issue>-<slug>.md`: the issue number, then a lowercase kebab-case slug
 (`712-changelog-fragments.md`). Inside, put the entry under Keep a Changelog headings,
 `### Added`, `### Changed`, `### Deprecated`, `### Removed`, `### Fixed` or `### Security`, as
-many as the PR needs and each at most once. Text outside a heading is an error.
+many as the PR needs and each at most once. Text outside a heading is an error. A PR with no issue of its own
+uses the number of the issue that tracks its milestone work: open one first, as every PR has one.
+A code fence in an entry is closed as in CommonMark (a bare run of the same character, at least as long).
 
 ```md
 ### Added

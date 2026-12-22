@@ -10,7 +10,7 @@ A design system repository:
 
 ## Changelog Entries
 
-A PR never edits `CHANGELOG.md`: parallel PRs would conflict on it. Each PR that changes what the package does adds a fragment, `changelog.d/<issue>-<slug>.md`, holding its entry under Keep a Changelog headings (`### Added`, `### Changed`, `### Deprecated`, `### Removed`, `### Fixed`; format and an example in `changelog.d/README.md`). Entries are written as in `CHANGELOG.md` today: bold lead, issue and PR numbers, what a consumer must do. `npm run check:changelog` (CI) validates the fragments. At release, `npm run changelog` gathers them into the new `## [x.y.z]` section and deletes them (RELEASE.md).
+A PR never edits `CHANGELOG.md`: parallel PRs would conflict on it. Each PR that changes what the package does adds a fragment, `changelog.d/<issue>-<slug>.md`, holding its entry under Keep a Changelog headings (`### Added`, `### Changed`, `### Deprecated`, `### Removed`, `### Fixed`, `### Security`; format and an example in `changelog.d/README.md`). Entries are written as in `CHANGELOG.md` today: bold lead, issue and PR numbers, what a consumer must do. `npm run check:changelog` (CI) validates the fragments. At release, `npm run changelog` gathers them into the new `## [x.y.z]` section and deletes them (RELEASE.md).
 
 ## Scratch Files
 

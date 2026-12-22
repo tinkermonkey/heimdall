@@ -28,7 +28,9 @@ workflow (`.github/workflows/release.yml`).
    git push origin main --tags
    ```
 6. The `Release` workflow runs automatically on the tag push:
-   - `test` — `npm ci`, `check:skills`, `build` + `check:package`, installs
+   - `test` — `npm ci`, a check that `changelog.d/` holds no fragment (a
+     forgotten `npm run changelog` fails the release before anything is
+     published), `check:skills`, `build` + `check:package`, installs
      the Playwright browsers (Chromium, Firefox and WebKit), then `npm test`
      (visual regression against the committed linux baselines).
    - `release` (needs `test`) — verifies the tag matches `package.json`'s

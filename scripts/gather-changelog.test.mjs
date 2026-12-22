@@ -1,7 +1,7 @@
 import fs from 'node:fs'
 import os from 'node:os'
 import path from 'node:path'
-import { afterEach, beforeEach, describe, expect, it } from 'vitest'
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import { buildSection, gather, insertSection, parseFragment, readFragments } from './gather-changelog.mjs'
 
 const CHANGELOG = `# Changelog
@@ -41,6 +41,16 @@ describe('parseFragment', () => {
   it('does not take a ### line in a code fence for a heading', () => {
     const sections = parseFragment('### Added\n\n- A:\n\n  ```md\n  ### Changed\n  ```\n', 'f.md')
     expect([...sections.keys()]).toEqual(['Added'])
+  })
+
+  it('closes a fence only with a bare run at least as long as the opener', () => {
+    const text = '### Added\n\n- A:\n\n  ````md\n  ```\n  ### Changed\n  ```\n  ````\n\n- B.\n'
+    expect([...parseFragment(text, 'f.md').keys()]).toEqual(['Added'])
+  })
+
+  it('does not take inline code that starts a line for a fence', () => {
+    const sections = parseFragment('### Added\n\n```inline``` is code.\n\n### Fixed\n\n- B.\n', 'f.md')
+    expect([...sections.keys()]).toEqual(['Added', 'Fixed'])
   })
 
   it.each([
@@ -151,6 +161,18 @@ describe('gather', () => {
     expect(() => gather({ root, version: '0.27.0', date: '2027-01-05' })).toThrow(/unknown heading/)
     expect(fs.readFileSync(path.join(root, 'CHANGELOG.md'), 'utf8')).toBe(CHANGELOG)
     expect(fs.readdirSync(path.join(root, 'changelog.d'))).toEqual(['1-a.md', '2-b.md'])
+  })
+
+  it('names the recovery when a fragment cannot be deleted', () => {
+    write('1-a.md', '### Added\n\n- A.\n')
+    const unlink = vi.spyOn(fs, 'unlinkSync').mockImplementation(() => {
+      throw new Error('EACCES')
+    })
+    try {
+      expect(() => gather({ root, version: '0.27.0', date: '2027-01-05' })).toThrow(/git checkout CHANGELOG\.md/)
+    } finally {
+      unlink.mockRestore()
+    }
   })
 
   it('refuses a version that already has a section, and an empty changelog.d', () => {

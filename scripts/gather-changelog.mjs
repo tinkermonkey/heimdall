@@ -17,6 +17,7 @@
 //   npm run changelog -- --date 2026-12-31
 //   npm run changelog -- --dry-run     print the section; write and delete nothing
 //   npm run changelog -- --check       validate the fragments only (CI runs this)
+//   node scripts/gather-changelog.mjs --expect-none   fail while fragments remain (release.yml)
 //
 // A lead paragraph for the release is written by hand under the new `## [x.y.z]` line after
 // gathering (RELEASE.md).
@@ -40,7 +41,7 @@ export function parseFragment(text, file) {
   const sections = new Map()
   let current = null
   let lines = []
-  let fence = null
+  let fence = null // the opening fence's character and run length while inside a code block
   const close = () => {
     if (current === null) return
     const body = lines.join('\n').trim()
@@ -48,10 +49,15 @@ export function parseFragment(text, file) {
     sections.set(current, body)
   }
   for (const line of text.replace(/\r\n/g, '\n').split('\n')) {
-    const fenceMark = /^\s*(```+|~~~+)/.exec(line)
+    const fenceMark = /^ {0,3}(`{3,}|~{3,})(.*)$/.exec(line)
     if (fenceMark) {
-      if (fence === null) fence = fenceMark[1][0]
-      else if (fenceMark[1][0] === fence) fence = null
+      const [, run, rest] = fenceMark
+      if (fence === null) {
+        // A backtick fence's info string cannot hold a backtick (so ```x``` is inline code).
+        if (!(run[0] === '`' && rest.includes('`'))) fence = { char: run[0], length: run.length }
+      } else if (run[0] === fence.char && run.length >= fence.length && !rest.trim()) {
+        fence = null
+      }
     }
     const heading = fence === null ? /^###\s+(.*?)\s*$/.exec(line) : null
     if (heading) {
@@ -136,21 +142,38 @@ export function gather({ root, version, date, dryRun = false, check = false }) {
   const section = buildSection(fragments, version, date)
   if (!dryRun) {
     fs.writeFileSync(changelogPath, insertSection(changelog, section))
-    for (const name of files) fs.unlinkSync(path.join(dir, name))
+    try {
+      for (const name of files) fs.unlinkSync(path.join(dir, name))
+    } catch (error) {
+      throw new Error(
+        `CHANGELOG.md has the new section but a fragment could not be deleted (${error.message}): ` +
+          'run `git checkout CHANGELOG.md`, fix the permissions and run it again',
+      )
+    }
   }
   return { section, files }
 }
 
 function main(argv) {
   const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..')
-  const args = { dryRun: false, check: false, version: undefined, date: undefined }
+  const args = { dryRun: false, check: false, expectNone: false, version: undefined, date: undefined }
   for (let i = 0; i < argv.length; i++) {
     const arg = argv[i]
     if (arg === '--dry-run') args.dryRun = true
     else if (arg === '--check') args.check = true
-    else if (arg === '--date') args.date = argv[++i]
+    else if (arg === '--expect-none') args.expectNone = true
+    else if (arg === '--date') {
+      args.date = argv[++i]
+      if (args.date === undefined) throw new Error('--date needs a value like 2026-12-31')
+    }
     else if (arg.startsWith('-')) throw new Error(`unknown option ${arg}`)
     else args.version = arg
+  }
+  if (args.expectNone) {
+    const left = readFragments(path.join(root, 'changelog.d')).map((f) => f.name)
+    if (left.length) throw new Error(`${left.join(', ')} not gathered: run npm run changelog before the release commit`)
+    console.log('changelog.d: no fragments left')
+    return
   }
   const version = args.version ?? JSON.parse(fs.readFileSync(path.join(root, 'package.json'), 'utf8')).version
   if (!/^\d+\.\d+\.\d+(-[0-9A-Za-z.-]+)?$/.test(version)) throw new Error(`"${version}" is not a version like 1.2.3`)
