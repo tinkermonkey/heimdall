@@ -38465,24 +38465,6 @@ testing.testcasesketch.orthogonal-layout-channel-router-graphs-the-lattice-route
     created_at: 2026-11-24T19:01:20.542Z
     updated_at: 2026-11-24T19:01:20.542Z
     version: 1
-testing.testcasesketch.orthogonal-layout-channel-router-graphs-the-lattice-router-cannot-route-lets-bus-members-share-only-1acbb144:
-  id: e0bf416c-efc7-424b-beae-5f9bfff05a9e
-  path: testing.testcasesketch.orthogonal-layout-channel-router-graphs-the-lattice-router-cannot-route-lets-bus-members-share-only-1acbb144
-  spec_node_id: testing.testcasesketch
-  type: testcasesketch
-  layer_id: testing
-  name: orthogonalLayout channel router (graphs the lattice router cannot route) > lets bus members share only with each other on the channel path
-  attributes:
-    status: automated
-  source_reference:
-    provenance: extracted
-    locations:
-      - file: src/utils/__tests__/orthogonalLayout.test.ts
-        symbol: orthogonalLayout channel router (graphs the lattice router cannot route) > lets bus members share only with each other on the channel path
-  metadata:
-    created_at: 2026-11-24T19:01:20.542Z
-    updated_at: 2026-11-24T19:01:20.542Z
-    version: 1
 testing.testcasesketch.orthogonal-layout-channel-router-graphs-the-lattice-router-cannot-route-never-puts-two-pinned-nodes-5d79576a:
   id: c905b5c9-d80c-4554-aa9a-7c27f1c34afc
   path: testing.testcasesketch.orthogonal-layout-channel-router-graphs-the-lattice-router-cannot-route-never-puts-two-pinned-nodes-5d79576a
@@ -39448,23 +39430,23 @@ testing.testcasesketch.orthogonal-layout-port-slots-across-edge-classes-554-neve
     created_at: 2026-12-13T03:53:23.311Z
     updated_at: 2026-12-13T03:53:23.311Z
     version: 1
-testing.testcasesketch.orthogonal-layout-port-slots-across-edge-classes-554-shares-no-slot-across-classes-on-random-page-93879e36:
-  id: c01a9956-309d-4530-8f3e-bd433def09d8
-  path: testing.testcasesketch.orthogonal-layout-port-slots-across-edge-classes-554-shares-no-slot-across-classes-on-random-page-93879e36
+testing.testcasesketch.orthogonal-layout-port-slots-across-edge-classes-554-shares-no-slot-across-classes-on-random-page-67f8f95f:
+  id: d9b39055-d7dc-44e6-838e-a1725db3eefb
+  path: testing.testcasesketch.orthogonal-layout-port-slots-across-edge-classes-554-shares-no-slot-across-classes-on-random-page-67f8f95f
   spec_node_id: testing.testcasesketch
   type: testcasesketch
   layer_id: testing
-  name: orthogonalLayout port slots across edge classes (#554) > shares no slot across classes on random page / view / route graphs, with and without wrapping or tree buses
+  name: orthogonalLayout port slots across edge classes (#554) > shares no slot across classes on random page / view / route graphs, with and without wrapping
   attributes:
     status: automated
   source_reference:
     provenance: extracted
     locations:
       - file: src/utils/__tests__/orthogonalLayout.test.ts
-        symbol: orthogonalLayout port slots across edge classes (#554) > shares no slot across classes on random page / view / route graphs, with and without wrapping or tree buses
+        symbol: orthogonalLayout port slots across edge classes (#554) > shares no slot across classes on random page / view / route graphs, with and without wrapping
   metadata:
     created_at: 2026-12-13T03:53:23.312Z
-    updated_at: 2026-12-13T03:53:23.312Z
+    updated_at: 2026-12-22T21:07:29.950Z
     version: 1
 testing.testcasesketch.orthogonal-layout-port-slots-across-edge-classes-554-still-shares-one-port-within-a-class-on-a-64afddb6:
   id: 76f1b3c6-92e8-45e1-98c0-51872ab6e016
@@ -39704,24 +39686,6 @@ testing.testcasesketch.orthogonal-layout-routes-no-edge-within-the-clearance-of-
   metadata:
     created_at: 2026-12-21T15:38:43.675Z
     updated_at: 2026-12-21T15:38:43.675Z
-    version: 1
-testing.testcasesketch.orthogonal-layout-shares-one-trunk-per-parent-with-bus-tree-edges-and-reports-the-groups:
-  id: d33bb05e-944d-41a2-82bb-e6cbec9391e6
-  path: testing.testcasesketch.orthogonal-layout-shares-one-trunk-per-parent-with-bus-tree-edges-and-reports-the-groups
-  spec_node_id: testing.testcasesketch
-  type: testcasesketch
-  layer_id: testing
-  name: orthogonalLayout > shares one trunk per parent with busTreeEdges and reports the groups
-  attributes:
-    status: automated
-  source_reference:
-    provenance: extracted
-    locations:
-      - file: src/utils/__tests__/orthogonalLayout.test.ts
-        symbol: orthogonalLayout > shares one trunk per parent with busTreeEdges and reports the groups
-  metadata:
-    created_at: 2026-11-24T19:01:20.542Z
-    updated_at: 2026-11-24T19:01:20.542Z
     version: 1
 testing.testcasesketch.orthogonal-layout-sizes-cells-from-the-largest-node-and-honors-mixed-node-sizes:
   id: 422f07ae-b1aa-49b3-a4d7-f1201ba06226
@@ -44609,23 +44573,23 @@ testing.testcasesketch.row-pair-crossings-matches-the-pairwise-count-on-random-r
     created_at: 2026-11-24T19:01:20.543Z
     updated_at: 2026-11-24T19:01:20.543Z
     version: 1
-testing.testcasesketch.s-open-state-684-is-hidden-by-open-false-and-by-leaving-both-props-out:
-  id: 21f95c00-02d1-42d8-b27c-560590b5a4ea
-  path: testing.testcasesketch.s-open-state-684-is-hidden-by-open-false-and-by-leaving-both-props-out
+testing.testcasesketch.s-open-state-684-is-hidden-by-open-false-and-by-leaving-it-out:
+  id: a17ebb26-17f6-4643-9368-89aa661bed8f
+  path: testing.testcasesketch.s-open-state-684-is-hidden-by-open-false-and-by-leaving-it-out
   spec_node_id: testing.testcasesketch
   type: testcasesketch
   layer_id: testing
-  name: "%s open state (#684) > is hidden by `open={false}` and by leaving both props out"
+  name: "%s open state (#684) > is hidden by `open={false}` and by leaving it out"
   attributes:
     status: automated
   source_reference:
     provenance: manual
     locations:
       - file: src/components/__tests__/openProp.test.tsx
-        symbol: "%s open state (#684) > is hidden by `open={false}` and by leaving both props out"
+        symbol: "%s open state (#684) > is hidden by `open={false}` and by leaving it out"
   metadata:
     created_at: 2026-12-21T18:08:52.452Z
-    updated_at: 2026-12-21T18:08:52.452Z
+    updated_at: 2026-12-22T21:07:30.055Z
     version: 1
 testing.testcasesketch.s-open-state-684-is-shown-by-open:
   id: 1286b443-98b0-498f-b74d-0590570165b1
@@ -44645,59 +44609,23 @@ testing.testcasesketch.s-open-state-684-is-shown-by-open:
     created_at: 2026-12-21T18:08:52.452Z
     updated_at: 2026-12-21T18:08:52.452Z
     version: 1
-testing.testcasesketch.s-open-state-684-lets-open-win-when-both-are-given:
-  id: 06dc23f7-bcce-42df-af33-5bfa0c60a903
-  path: testing.testcasesketch.s-open-state-684-lets-open-win-when-both-are-given
+testing.testcasesketch.s-open-state-684-warns-about-nothing-and-leaves-open-off-the-dom:
+  id: cf6d3236-dad0-42e9-a30e-18d5176a992f
+  path: testing.testcasesketch.s-open-state-684-warns-about-nothing-and-leaves-open-off-the-dom
   spec_node_id: testing.testcasesketch
   type: testcasesketch
   layer_id: testing
-  name: "%s open state (#684) > lets `open` win when both are given"
+  name: "%s open state (#684) > warns about nothing and leaves `open` off the DOM"
   attributes:
     status: automated
   source_reference:
     provenance: manual
     locations:
       - file: src/components/__tests__/openProp.test.tsx
-        symbol: "%s open state (#684) > lets `open` win when both are given"
+        symbol: "%s open state (#684) > warns about nothing and leaves `open` off the DOM"
   metadata:
     created_at: 2026-12-21T18:08:52.452Z
-    updated_at: 2026-12-21T18:08:52.452Z
-    version: 1
-testing.testcasesketch.s-open-state-684-still-works-with-the-deprecated-is-open:
-  id: 7330a905-6511-426e-a4da-875c22dd55a4
-  path: testing.testcasesketch.s-open-state-684-still-works-with-the-deprecated-is-open
-  spec_node_id: testing.testcasesketch
-  type: testcasesketch
-  layer_id: testing
-  name: "%s open state (#684) > still works with the deprecated `isOpen`"
-  attributes:
-    status: automated
-  source_reference:
-    provenance: manual
-    locations:
-      - file: src/components/__tests__/openProp.test.tsx
-        symbol: "%s open state (#684) > still works with the deprecated `isOpen`"
-  metadata:
-    created_at: 2026-12-21T18:08:52.452Z
-    updated_at: 2026-12-21T18:08:52.452Z
-    version: 1
-testing.testcasesketch.s-open-state-684-warns-about-nothing-and-leaves-neither-prop-on-the-dom:
-  id: 367c9b89-d133-455b-982f-950ab140ec36
-  path: testing.testcasesketch.s-open-state-684-warns-about-nothing-and-leaves-neither-prop-on-the-dom
-  spec_node_id: testing.testcasesketch
-  type: testcasesketch
-  layer_id: testing
-  name: "%s open state (#684) > warns about nothing and leaves neither prop on the DOM"
-  attributes:
-    status: automated
-  source_reference:
-    provenance: manual
-    locations:
-      - file: src/components/__tests__/openProp.test.tsx
-        symbol: "%s open state (#684) > warns about nothing and leaves neither prop on the DOM"
-  metadata:
-    created_at: 2026-12-21T18:08:52.452Z
-    updated_at: 2026-12-21T18:08:52.452Z
+    updated_at: 2026-12-22T21:07:30.155Z
     version: 1
 testing.testcasesketch.sanitize-layered-graph-explorer-snapshot-checks-the-view-labels-and-stack-camera:
   id: 7a8c7156-bfd4-4cbb-ba58-25ab63fe5bec

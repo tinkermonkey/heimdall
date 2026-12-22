@@ -1,0 +1,55 @@
+{
+  "version": 1,
+  "changesetId": "changeset-1797974141450-i5gmsfi17",
+  "changesetName": "extract-b0c739c..8db911d",
+  "gitHead": "8db911d95425736fff34d68a047896155af6a599",
+  "since": "origin/main",
+  "base": "b0c739c856269f20b3bebc6657b4b2cf85d2cd01",
+  "layers": null,
+  "writtenAt": "2026-12-22T21:15:42.239Z",
+  "staged": [
+    {
+      "id": "testing.testcasesketch.s-open-state-684-is-hidden-by-open-false-and-by-leaving-it-out",
+      "file": "src/components/__tests__/openProp.test.tsx",
+      "symbol": "%s open state (#684) > is hidden by `open={false}` and by leaving it out",
+      "name": "%s open state (#684) > is hidden by `open={false}` and by leaving it out",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.s-open-state-684-warns-about-nothing-and-leaves-open-off-the-dom",
+      "file": "src/components/__tests__/openProp.test.tsx",
+      "symbol": "%s open state (#684) > warns about nothing and leaves `open` off the DOM",
+      "name": "%s open state (#684) > warns about nothing and leaves `open` off the DOM",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.orthogonal-layout-port-slots-across-edge-classes-554-shares-no-slot-across-classes-on-random-page-67f8f95f",
+      "file": "src/utils/__tests__/orthogonalLayout.test.ts",
+      "symbol": "orthogonalLayout port slots across edge classes (#554) > shares no slot across classes on random page / view / route graphs, with and without wrapping",
+      "name": "orthogonalLayout port slots across edge classes (#554) > shares no slot across classes on random page / view / route graphs, with and without wrapping",
+      "origin": {
+        "by": "agent"
+      }
+    }
+  ],
+  "updated": [],
+  "candidateDeletes": [
+    "testing.testcasesketch.orthogonal-layout-channel-router-graphs-the-lattice-router-cannot-route-lets-bus-members-share-only-1acbb144",
+    "testing.testcasesketch.orthogonal-layout-port-slots-across-edge-classes-554-shares-no-slot-across-classes-on-random-page-93879e36",
+    "testing.testcasesketch.orthogonal-layout-shares-one-trunk-per-parent-with-bus-tree-edges-and-reports-the-groups",
+    "testing.testcoveragetarget.radial-tree-layout-algorithm"
+  ],
+  "suggestedLinks": [
+    "application.applicationservice.orthogonal-layout::serves::application.applicationfunction.orthogonal-layout-algorithm"
+  ],
+  "suggestedDeletes": [
+    "testing.testcasesketch.orthogonal-layout-channel-router-graphs-the-lattice-router-cannot-route-lets-bus-members-share-only-1acbb144",
+    "testing.testcasesketch.orthogonal-layout-port-slots-across-edge-classes-554-shares-no-slot-across-classes-on-random-page-93879e36",
+    "testing.testcasesketch.orthogonal-layout-shares-one-trunk-per-parent-with-bus-tree-edges-and-reports-the-groups",
+    "testing.testcoveragetarget.radial-tree-layout-algorithm"
+  ]
+}

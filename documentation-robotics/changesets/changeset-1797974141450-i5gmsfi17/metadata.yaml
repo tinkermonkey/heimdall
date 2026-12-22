@@ -1,0 +1,14 @@
+id: changeset-1797974141450-i5gmsfi17
+name: extract-b0c739c..8db911d
+description: "As-built record of PR #778 (#711): description and test-sketch edits only; verifies plan remove-0-26-deprecations-711"
+created: 2026-12-22T21:15:41.471Z
+modified: 2026-12-22T21:20:15.969Z
+status: recorded
+baseSnapshot: v2:sha256:dc3fdea70ad11f547532ba915343997c11ce0700c4a9ef091de5bf7613d098c9
+origin:
+  kind: extract
+purpose: verification
+verifies: changeset-1797973590707-35oyonpin
+scope:
+  since: origin/main
+  codeCommit: 8db911d95425736fff34d68a047896155af6a599
