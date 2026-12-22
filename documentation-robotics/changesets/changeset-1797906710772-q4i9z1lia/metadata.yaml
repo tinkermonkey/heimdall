@@ -1,0 +1,18 @@
+id: changeset-1797906710772-q4i9z1lia
+name: 742-safe-area-drawer-shell
+description: |-
+  Drawer and ShellLayout keep their content clear of the device's safe area (#742, #743). Insets are 0 unless the page sets `viewport-fit=cover`, so nothing visible changes without it.
+
+  **In scope:**
+  - `ux.librarycomponent.drawer`: `.drawer` pads its top and bottom by `env(safe-area-inset-top/bottom)` and its outer side by the left or right inset.
+  - `ux.librarycomponent.shell-layout`: the inset is part of the heights the layout computes (`--shell-titlebar-h`, `--shell-topbar-h`, `--shell-statusbar-h`, `--shell-sticky-top`, the root's `scroll-padding`), so the sidebar column and scroll padding follow; the titlebar (or, without one, the topbar or mobile header) takes the top inset, the statusbar the bottom.
+  - Test sketches for the Playwright tests that emulate insets with CDP `Emulation.setSafeAreaInsetsOverride`.
+
+  **Done when:** with insets set, the Drawer's header and footer and the shell's bars clear the notch and home indicator; with insets 0 every existing snapshot is unchanged.
+created: 2026-12-22T02:31:50.791Z
+modified: 2026-12-22T02:44:58.140Z
+status: committed
+baseSnapshot: v2:sha256:9ab3b1bc0fef6a566cddfcad1f2da5260799421483f66679590d4378ed4b37ea
+origin:
+  kind: plan
+purpose: plan

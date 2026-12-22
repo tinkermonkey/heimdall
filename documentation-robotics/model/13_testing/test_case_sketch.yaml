@@ -12209,6 +12209,24 @@ testing.testcasesketch.integration-advanced-overlay-components-dark-canvas-split
     created_at: 2026-11-24T19:01:20.578Z
     updated_at: 2026-11-24T19:01:20.578Z
     version: 1
+testing.testcasesketch.integration-advanced-overlay-components-drawer-component-keeps-its-header-and-last-row-clear-of-the-e16f6d77:
+  id: 1a42aab3-8b66-48aa-9f06-ed9acaa06c2d
+  path: testing.testcasesketch.integration-advanced-overlay-components-drawer-component-keeps-its-header-and-last-row-clear-of-the-e16f6d77
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: "integration: Advanced Overlay Components > Drawer Component > keeps its header and last row clear of the device safe area (#742)"
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: tests/overlay-advanced.spec.ts
+        symbol: "integration: Advanced Overlay Components > Drawer Component > keeps its header and last row clear of the device safe area (#742)"
+  metadata:
+    created_at: 2026-12-22T02:36:43.078Z
+    updated_at: 2026-12-22T02:36:43.078Z
+    version: 1
 testing.testcasesketch.integration-advanced-overlay-components-drawer-component-should-close-when-backdrop-is-clicked:
   id: 5cadd2cf-d12a-4782-affa-6d419dea271a
   path: testing.testcasesketch.integration-advanced-overlay-components-drawer-component-should-close-when-backdrop-is-clicked
@@ -41981,6 +41999,24 @@ testing.testcasesketch.shell-layout-chrome-the-app-mark-leads-the-topbar-named-f
     created_at: 2026-12-21T15:28:39.202Z
     updated_at: 2026-12-21T15:28:39.202Z
     version: 1
+testing.testcasesketch.shell-layout-chrome-variables-adds-the-safe-area-insets-to-the-bars-at-the-screens-edges-and-to-c70959f8:
+  id: 575d0266-1c79-4b5d-b04d-e98c01006d70
+  path: testing.testcasesketch.shell-layout-chrome-variables-adds-the-safe-area-insets-to-the-bars-at-the-screens-edges-and-to-c70959f8
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: ShellLayout chrome variables > adds the safe-area insets to the bars at the screen's edges, and to what is sized by them
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: src/components/__tests__/ShellLayout.test.tsx
+        symbol: ShellLayout chrome variables > adds the safe-area insets to the bars at the screen's edges, and to what is sized by them
+  metadata:
+    created_at: 2026-12-22T02:36:43.079Z
+    updated_at: 2026-12-22T02:36:43.079Z
+    version: 1
 testing.testcasesketch.shell-layout-chrome-variables-gives-each-shell-its-own-a-nested-one-included:
   id: 2a9be574-3931-4ee9-82db-c7ed43d852ac
   path: testing.testcasesketch.shell-layout-chrome-variables-gives-each-shell-its-own-a-nested-one-included
@@ -42034,6 +42070,24 @@ testing.testcasesketch.shell-layout-chrome-variables-keeps-the-apps-own-style-wh
   metadata:
     created_at: 2026-12-21T19:47:16.435Z
     updated_at: 2026-12-21T19:47:16.435Z
+    version: 1
+testing.testcasesketch.shell-layout-chrome-variables-leaves-the-insets-out-of-a-shell-that-is-not-the-page-one-embedded-in-7cab8399:
+  id: 51460c5e-a3ee-4414-bd6a-6b0c99693aa7
+  path: testing.testcasesketch.shell-layout-chrome-variables-leaves-the-insets-out-of-a-shell-that-is-not-the-page-one-embedded-in-7cab8399
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: "ShellLayout chrome variables > leaves the insets out of a shell that is not the page: one embedded in a box or nested in another"
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: src/components/__tests__/ShellLayout.test.tsx
+        symbol: "ShellLayout chrome variables > leaves the insets out of a shell that is not the page: one embedded in a box or nested in another"
+  metadata:
+    created_at: 2026-12-22T02:36:43.079Z
+    updated_at: 2026-12-22T02:36:43.079Z
     version: 1
 testing.testcasesketch.shell-layout-chrome-variables-sets-the-heights-of-the-parts-present-and-0px-for-the-parts-absent-on-83ef1167:
   id: 9cf1213d-4c23-4ee3-8cb4-78c965de6064
@@ -42214,6 +42268,78 @@ testing.testcasesketch.shell-layout-document-flow-the-sidebar-stays-beside-a-lon
   metadata:
     created_at: 2026-12-21T18:14:47.806Z
     updated_at: 2026-12-21T18:14:47.806Z
+    version: 1
+testing.testcasesketch.shell-layout-safe-area-an-embedded-shell-is-not-at-the-screens-edges-and-takes-no-inset:
+  id: 513ae8dd-cf9f-479a-b1d6-fef165724ab5
+  path: testing.testcasesketch.shell-layout-safe-area-an-embedded-shell-is-not-at-the-screens-edges-and-takes-no-inset
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: ShellLayout safe area > an embedded shell is not at the screen's edges and takes no inset
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: tests/shell-scroll.spec.ts
+        symbol: ShellLayout safe area > an embedded shell is not at the screen's edges and takes no inset
+  metadata:
+    created_at: 2026-12-22T02:36:43.079Z
+    updated_at: 2026-12-22T02:36:43.079Z
+    version: 1
+testing.testcasesketch.shell-layout-safe-area-on-a-phone-the-mobile-header-takes-the-top-inset-and-the-menu-drawer-clears-88f136dd:
+  id: c73d3da2-da4d-47a3-a929-2cfc951f1db4
+  path: testing.testcasesketch.shell-layout-safe-area-on-a-phone-the-mobile-header-takes-the-top-inset-and-the-menu-drawer-clears-88f136dd
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: ShellLayout safe area > on a phone the mobile header takes the top inset and the menu drawer clears the notch
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: tests/shell-scroll.spec.ts
+        symbol: ShellLayout safe area > on a phone the mobile header takes the top inset and the menu drawer clears the notch
+  metadata:
+    created_at: 2026-12-22T02:36:43.078Z
+    updated_at: 2026-12-22T02:36:43.078Z
+    version: 1
+testing.testcasesketch.shell-layout-safe-area-the-titlebar-topbar-and-statusbar-add-the-insets-to-their-heights-and-the-174e9905:
+  id: 5992dd0a-c29e-4e28-b1d4-daaa99be7cfb
+  path: testing.testcasesketch.shell-layout-safe-area-the-titlebar-topbar-and-statusbar-add-the-insets-to-their-heights-and-the-174e9905
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: ShellLayout safe area > the titlebar, topbar and statusbar add the insets to their heights, and the sidebar and scroll padding follow
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: tests/shell-scroll.spec.ts
+        symbol: ShellLayout safe area > the titlebar, topbar and statusbar add the insets to their heights, and the sidebar and scroll padding follow
+  metadata:
+    created_at: 2026-12-22T02:36:43.078Z
+    updated_at: 2026-12-22T02:36:43.078Z
+    version: 1
+testing.testcasesketch.shell-layout-safe-area-without-a-titlebar-the-topbar-takes-the-top-inset:
+  id: d27d7e3e-d5be-4372-86f6-18ba4a5f5c0b
+  path: testing.testcasesketch.shell-layout-safe-area-without-a-titlebar-the-topbar-takes-the-top-inset
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: ShellLayout safe area > without a titlebar the topbar takes the top inset
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: tests/shell-scroll.spec.ts
+        symbol: ShellLayout safe area > without a titlebar the topbar takes the top inset
+  metadata:
+    created_at: 2026-12-22T02:36:43.078Z
+    updated_at: 2026-12-22T02:36:43.078Z
     version: 1
 testing.testcasesketch.shell-layout-slots-a-hidden-sidebar-needs-no-sections-and-draws-no-app-title-rail:
   id: e416dc5a-fdfd-4ebc-86db-110284731bfc
