@@ -10,7 +10,7 @@ import { StatTileShowcase, StatGridShowcase, TableShowcase, KVGridShowcase, Empt
 import { NavItemShowcase, SidebarShowcase, TopbarShowcase, TabBarShowcase } from './showcases/NavigationShowcase'
 import { TitlebarShowcase, AppTitleShowcase, StatusbarShowcase, ShellLayoutShowcase } from './showcases/ShellShowcase'
 import { ModalShowcase, ConfirmDialogShowcase, ToastShowcase, CommandPaletteShowcase, PopoverShowcase } from './showcases/OverlaysShowcase'
-import { PanelShowcase, DrawerShowcase, SplitPaneShowcase, PaneRailShowcase } from './showcases/LayoutShowcase'
+import { PanelShowcase, DisclosureShowcase, ShowMoreShowcase, DrawerShowcase, SplitPaneShowcase, PaneRailShowcase } from './showcases/LayoutShowcase'
 import { ChartsOverviewShowcase, SparklineShowcase, LineChartShowcase, BarVShowcase, BarHShowcase, StackedBarShowcase, DonutShowcase, HeatmapShowcase, StatusTimelineShowcase, BarChartShowcase, ProgressBarShowcase, MetricRowShowcase, ChartWrapperShowcase } from './showcases/ChartsShowcase'
 import { PageHeaderShowcase, FilterBarShowcase, ActivityTimelineShowcase, AlertStripShowcase, QuickAccessGridShowcase } from './showcases/PagePatternsShowcase'
 import { ChatMessageShowcase, ToolBlockShowcase, ThinkingBlockShowcase, ChatDividerShowcase, ChatSuggestionsShowcase, ChatComposerShowcase, ChatMarkdownContentShowcase, ChatContainerShowcase } from './showcases/ChatShowcase'
@@ -143,6 +143,8 @@ const SHOWCASE_MAP: Record<string, React.ComponentType> = {
   'advanced-overlays': AdvancedOverlayComponentsTestPage,
   // Layout
   panel: PanelShowcase,
+  disclosure: DisclosureShowcase,
+  'show-more': ShowMoreShowcase,
   drawer: DrawerShowcase,
   'split-pane': SplitPaneShowcase,
   'pane-rail': PaneRailShowcase,
@@ -311,6 +313,8 @@ const NAV_SECTIONS: NavSection[] = [
     title: 'Layout',
     items: [
       { id: 'panel', label: 'Panel', icon: 'layout' },
+      { id: 'disclosure', label: 'Disclosure', icon: 'chevronRight' },
+      { id: 'show-more', label: 'ShowMore', icon: 'chevronDown' },
       { id: 'drawer', label: 'Drawer', icon: 'chevronLeft' },
       { id: 'split-pane', label: 'SplitPane', icon: 'layout' },
       { id: 'pane-rail', label: 'PaneRail', icon: 'chevronRight' },

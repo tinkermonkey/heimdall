@@ -1,0 +1,91 @@
+/* Disclosure: native <details>/<summary>, styled. The browser owns the keyboard, the expanded state
+   and find-in-page opening; this file only draws it. */
+
+.disclosure {
+  border: 1px solid rgb(var(--canvas-border));
+  border-radius: var(--radius-md);
+  background: rgb(var(--canvas-card));
+}
+
+.disclosure__summary {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 9px 12px;
+  font-size: 13px;
+  color: rgb(var(--canvas-fg-1));
+  cursor: pointer;
+  list-style: none;
+  border-radius: var(--radius-md);
+  outline: none;
+}
+
+.disclosure__summary::-webkit-details-marker {
+  display: none;
+}
+
+.disclosure__summary:hover {
+  background: rgb(var(--canvas-surface-2));
+}
+
+.disclosure__summary:focus-visible {
+  box-shadow: var(--focus-ring);
+}
+
+.disclosure__chevron {
+  display: inline-flex;
+  flex-shrink: 0;
+  color: rgb(var(--canvas-fg-3));
+  transition: transform 120ms ease;
+}
+
+.disclosure[open] > .disclosure__summary > .disclosure__chevron {
+  transform: rotate(90deg);
+}
+
+.disclosure__label {
+  min-width: 0;
+  flex: 1 1 auto;
+}
+
+.disclosure__count {
+  flex-shrink: 0;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-variant-numeric: tabular-nums;
+  color: rgb(var(--canvas-fg-3));
+}
+
+.disclosure__body {
+  padding: 4px 12px 12px 32px;
+  font-size: 13px;
+  color: rgb(var(--canvas-fg-2));
+}
+
+/* quiet: no border or fill; a small muted summary. */
+.disclosure--quiet {
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+}
+
+.disclosure--quiet > .disclosure__summary {
+  padding: 4px 0;
+  font-size: 12px;
+  color: rgb(var(--canvas-fg-3));
+}
+
+.disclosure--quiet > .disclosure__summary:hover {
+  background: transparent;
+  color: rgb(var(--canvas-fg-2));
+}
+
+.disclosure--quiet > .disclosure__body {
+  padding: 2px 0 8px 20px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .disclosure__chevron {
+    transition: none;
+  }
+}

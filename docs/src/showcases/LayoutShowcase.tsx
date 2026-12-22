@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react'
-import { Panel, Drawer, SplitPane, PaneRail, Button, Chip, Icon, type PaneRailMark } from '@tinkermonkey/heimdall-ui'
+import { Panel, Disclosure, ShowMore, Drawer, SplitPane, PaneRail, Button, Chip, Icon, type PaneRailMark } from '@tinkermonkey/heimdall-ui'
 import { PageHeader, ShowcaseSection, DemoRow, PropsTable, PropRow } from '../components/ShowcaseSection'
 
 const border = 'rgb(var(--canvas-border, 229 231 235))'
@@ -65,6 +65,87 @@ export function PanelShowcase() {
           <PropRow name="bordered" type="boolean" def="true" description="Show/hide the outer border" />
           <PropRow name="noPadding" type="boolean" def="false" description="Remove body padding for edge-to-edge content" />
           <PropRow name="children" type="ReactNode" description="Panel body" />
+        </PropsTable>
+      </ShowcaseSection>
+    </div>
+  )
+}
+
+export function DisclosureShowcase() {
+  const [open, setOpen] = useState(false)
+  return (
+    <div>
+      <PageHeader name="Disclosure" description="A section that opens and closes, on the native details and summary elements: the keyboard, the expanded state for assistive technology and find-in-page opening come from the browser. Sections open independently; it is not an accordion." />
+      <ShowcaseSection label="Open and closed, with a count">
+        <DemoRow>
+          <div style={{ flex: 1, display: 'flex', flexDirection: 'column', gap: 8 }}>
+            <Disclosure summary={<><strong>Cancel out</strong> · added, then removed in the same changeset</>} count="3 pairs" defaultOpen>
+              <code>api.endpoint.get-user</code> and two others were added and removed again, so landing changes nothing for them.
+            </Disclosure>
+            <Disclosure summary="Unchanged since your review" count="12">Hidden until opened.</Disclosure>
+            <Disclosure summary="Steps" count="7">Seven steps.</Disclosure>
+          </div>
+        </DemoRow>
+      </ShowcaseSection>
+      <ShowcaseSection label='variant="quiet"'>
+        <Disclosure summary="Identifier" variant="quiet" defaultOpen>
+          <code>application.service.changeset-api</code>
+        </Disclosure>
+        <Disclosure summary="Raw payload" variant="quiet">
+          <code>{'{ "id": "cls_4f3a" }'}</code>
+        </Disclosure>
+      </ShowcaseSection>
+      <ShowcaseSection label="Controlled">
+        <DemoRow>
+          <Button size="sm" variant="secondary" onClick={() => setOpen(!open)}>{open ? 'Close' : 'Open'} from outside</Button>
+        </DemoRow>
+        <Disclosure summary="Controlled section" open={open} onOpenChange={setOpen}>
+          The summary and the button above change the same state.
+        </Disclosure>
+      </ShowcaseSection>
+      <ShowcaseSection label="lazy">
+        <Disclosure summary="Reply" lazy>
+          Mounted on open, unmounted on close: use it for a body that is costly or that fetches. A closed lazy section's text is not found by find-in-page.
+        </Disclosure>
+      </ShowcaseSection>
+      <ShowcaseSection label="Props">
+        <PropsTable>
+          <PropRow name="summary" type="ReactNode" required description="The always-visible row; any content" />
+          <PropRow name="count" type="ReactNode" description="A tally in mono type beside the summary" />
+          <PropRow name="open" type="boolean" description="Controlled open state; pair with onOpenChange" />
+          <PropRow name="defaultOpen" type="boolean" def="false" description="Initial open state when uncontrolled" />
+          <PropRow name="onOpenChange" type="(open: boolean) => void" description="Called on every change, including the browser opening it for a find-in-page match" />
+          <PropRow name="lazy" type="boolean" def="false" description="Render the children only while open" />
+          <PropRow name="variant" type="'quiet'" description="No border or fill; a small muted summary" />
+        </PropsTable>
+      </ShowcaseSection>
+    </div>
+  )
+}
+
+const LONG_TEXT =
+  'A changeset records a planned change to the model. It is staged through the dr MCP server, pressure-tested against the model with a brief and an impact report, built from its brief, and verified against an as-built changeset extracted from the code once the build is committed. When it lands, the merged model describes the merged code.'
+
+export function ShowMoreShowcase() {
+  return (
+    <div>
+      <PageHeader name="ShowMore" description="Text cut to a number of lines, with a Show more / Show less button that appears only when the text is actually cut off." />
+      <ShowcaseSection label="lines={3}">
+        <div style={{ maxWidth: 520 }}>
+          <ShowMore lines={3}>{LONG_TEXT}</ShowMore>
+        </div>
+      </ShowcaseSection>
+      <ShowcaseSection label="Fits: no button">
+        <div style={{ maxWidth: 520 }}>
+          <ShowMore lines={3}>A short note that fits in three lines.</ShowMore>
+        </div>
+      </ShowcaseSection>
+      <ShowcaseSection label="Props">
+        <PropsTable>
+          <PropRow name="lines" type="number" def="3" description="Lines shown while collapsed" />
+          <PropRow name="expanded" type="boolean" description="Controlled expanded state; pair with onExpandedChange" />
+          <PropRow name="defaultExpanded" type="boolean" def="false" description="Initial expanded state when uncontrolled" />
+          <PropRow name="onExpandedChange" type="(expanded: boolean) => void" description="Called when the button is pressed" />
         </PropsTable>
       </ShowcaseSection>
     </div>
