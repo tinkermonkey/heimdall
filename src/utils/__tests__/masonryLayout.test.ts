@@ -85,6 +85,13 @@ describe('placeMasonry', () => {
     expect(empty.columnItems).toEqual([[], [], []])
   })
 
+  it('survives input that is not a finite number', () => {
+    expect(columnsOf([1, 1], Infinity)).toEqual([0, 0])
+    expect(resolveMasonryColumns(NaN, 800)).toBe(1)
+    const bad = placeMasonry({ ratios: [1], columns: 2, width: 200, gap: NaN, extraHeight: NaN })
+    expect(bad.placements[0]).toEqual({ column: 0, row: 0, left: 0, top: 0, width: 100, height: 100 })
+  })
+
   it('treats a column count under 1 as 1 and survives a zero width', () => {
     expect(columnsOf([1, 1], 0)).toEqual([0, 0])
     const zero = placeMasonry({ ratios: [1], columns: 3, width: 0, gap: 12 })

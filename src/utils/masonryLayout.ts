@@ -15,9 +15,14 @@ export const DEFAULT_MASONRY_COLUMNS: Readonly<Record<number, number>> = { 0: 2,
 /** The aspect ratio (width / height) a tile gets when its own is missing or not a positive number. */
 export const DEFAULT_MASONRY_ASPECT_RATIO = 4 / 3
 
+/** A column count as a whole number of at least 1; anything that is not a finite number is 1. */
+function wholeColumns(n: number): number {
+  return Number.isFinite(n) ? Math.max(1, Math.floor(n)) : 1
+}
+
 /** The column count for a grid `width` px wide, never less than 1. */
 export function resolveMasonryColumns(columns: MasonryColumns, width: number): number {
-  if (typeof columns === 'number') return Math.max(1, Math.floor(columns) || 1)
+  if (typeof columns === 'number') return wholeColumns(columns)
   const breakpoints = Object.keys(columns)
     .map(Number)
     .filter((min) => Number.isFinite(min))
@@ -25,7 +30,7 @@ export function resolveMasonryColumns(columns: MasonryColumns, width: number): n
   if (breakpoints.length === 0) return 1
   let chosen = breakpoints[0]!
   for (const min of breakpoints) if (min <= width) chosen = min
-  return Math.max(1, Math.floor(columns[chosen]!) || 1)
+  return wholeColumns(columns[chosen]!)
 }
 
 /** A tile's ratio, or the default when it is missing, zero, negative or not finite. */
@@ -81,10 +86,11 @@ const EPSILON = 1e-6
  * moved for a later one.
  */
 export function placeMasonry(input: MasonryLayoutInput): MasonryLayout {
-  const columns = Math.max(1, Math.floor(input.columns) || 1)
-  const gap = Math.max(0, input.gap ?? 0)
-  const extraHeight = Math.max(0, input.extraHeight ?? 0)
-  const width = Math.max(0, input.width)
+  const columns = wholeColumns(input.columns)
+  const nonNegative = (n: number | undefined) => (typeof n === 'number' && Number.isFinite(n) ? Math.max(0, n) : 0)
+  const gap = nonNegative(input.gap)
+  const extraHeight = nonNegative(input.extraHeight)
+  const width = nonNegative(input.width)
   const columnWidth = Math.max(0, (width - gap * (columns - 1)) / columns)
   // A column's running height, with the gap that follows its last tile left out until another tile joins.
   const heights: number[] = new Array<number>(columns).fill(0)

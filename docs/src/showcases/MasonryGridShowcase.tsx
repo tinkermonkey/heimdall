@@ -131,6 +131,7 @@ export function MasonryGridShowcase() {
           <li>The markup is a flat &lt;ul role="list"&gt; of &lt;li&gt; in item order, positioned absolutely, so reading order and Tab order are item order. No focus is trapped.</li>
           <li>Before the grid has a width (server render, a hidden grid) the tiles stack in one column.</li>
           <li>The tile's height is the column width divided by its ratio, plus extraHeight. A tile taller than its slot is not clipped; give the tile its own overflow rule.</li>
+          <li>The tiles are positioned from the list's own box: the &lt;ul&gt; takes no padding or border. Pad a wrapper.</li>
         </ul>
       </ShowcaseSection>
     </div>

@@ -65,13 +65,15 @@ function MasonryGridInner<T>(
   useIsomorphicLayoutEffect(() => {
     const el = listRef.current
     if (!el) return
-    const measure = (w: number) => setWidth(w > 0 ? w : null)
-    measure(el.getBoundingClientRect().width)
+    // The same measure each time, so the first layout and the observed ones agree. The tiles are
+    // positioned from the list's own box, so the list takes no padding or border: pad a wrapper instead.
+    const measure = () => {
+      const w = el.getBoundingClientRect().width
+      setWidth(w > 0 ? w : null)
+    }
+    measure()
     if (typeof ResizeObserver === 'undefined') return
-    const observer = new ResizeObserver((entries) => {
-      const entry = entries[entries.length - 1]
-      if (entry) measure(entry.contentRect.width)
-    })
+    const observer = new ResizeObserver(measure)
     observer.observe(el)
     return () => observer.disconnect()
   }, [])

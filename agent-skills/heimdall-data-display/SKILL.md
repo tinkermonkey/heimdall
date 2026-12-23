@@ -771,7 +771,7 @@ A tile with a caption under the image: give the caption a fixed height and pass 
 - The markup is a flat `<ul role="list">` of `<li>` in item order, absolutely positioned, so reading order and Tab order are item order. No focus is trapped.
 - A tile's height is the column width divided by its ratio, plus `extraHeight`. A tile taller than its slot overflows it, unclipped; size the tile's content to fit, or give it an `overflow` rule.
 - Before the grid has a width (server render, a hidden grid) the tiles stack in one column; they place themselves as soon as it is measured.
-- Passing `style` keeps the grid's own `height`; do not set `position` or `height` on the `<ul>`.
+- The tiles are positioned from the `<ul>`'s own box: give the `<ul>` no padding, border, `position` or `height` (a `style` you pass keeps the grid's own `height`); put padding on a wrapper.
 
 ---
 
