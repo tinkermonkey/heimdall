@@ -515,7 +515,7 @@ motivation.requirement.orthogonal-pinned-re-layout-keeps-every-cell:
   description: |-
     An orthogonal layout pinned at its own output keeps every node where it was (the #444 rule; heimdall #588 found graphs where it did not). So does one moved as a whole by any offset.
 
-    With every node pinned and one dragged (what GraphCanvas does on any drag), the held pin keeps its place and every other node keeps its cell. At most one node may change cell: the one whose cell the dragged node lands on. A pin moves only where a gap between it and the held pin needs more room, and then away from the held pin. On a held grid a gap first packs its channel's extra tracks as close as a node side's port lines, then pushes (#596). A drag should open no gap between two neighbouring lines of held nodes wider than a whole cell pitch (#600). The layout loop measures this on each Stage 3 fixture's one drag. A star's leaf dropped between its hub and its fan still opens about 29 pitches (#607).
+    With every node pinned and one dragged (what GraphCanvas does on any drag), the held pin keeps its place and every other node keeps its cell. At most one node may change cell: the one whose cell the dragged node lands on. A pin moves only where a gap between it and the held pin needs more room, and then away from the held pin. On a held grid a gap first packs its channel's extra tracks as close as a node side's port lines, then pushes (#596). A drag should open no gap between two neighbouring lines of held nodes wider than a whole cell pitch (#600). The layout loop measures this on each Stage 3 fixture's one drag, and heimdall's own unit tests measure it on the star, spec/all, spec/structural/all and sitemap-500 fixtures (orthogonalPinnedMeasures.test.ts, #786): the gap a drag or hub drop opens, the pins held, a still re-run, and the pins that move when a node is added or removed. A star's leaf dropped between its hub and its fan opened about 29 pitches (#607) and a hub dropped into the bottom row 1.4 pitches (#622) until channel-path routing (#629); both read within the bar on main. Three nodes added to spec/all still move 10 pins (#623).
 
     The held pin is the first pinned node by id among the pins on the most common grid offset whose cell no other of them takes. A pin dropped off the grid is never held, nor is a pin that shares its grid point with another, so dropping a node onto the held pin's cell leaves the held pin in place.
 
@@ -524,11 +524,11 @@ motivation.requirement.orthogonal-pinned-re-layout-keeps-every-cell:
     requirementType: functional
     priority: high
     obligation: must
-    documentation: "Verified by heimdall's orthogonalLayout and orthogonalSnap unit tests (re-run on own output, one-node drag, the #596/#597/#600 cases), and by the layout loop's pinned-drag-held and pinned-drag-gap checks, which read every Stage 3 fixture at every card profile."
+    documentation: "Verified by heimdall's orthogonalLayout and orthogonalSnap unit tests (re-run on own output, one-node drag, the #596/#597/#600 cases), by the pinned measures in orthogonalPinnedMeasures.test.ts (#786), and by the layout loop's pinned-drag-held and pinned-drag-gap checks, which read every Stage 3 fixture at every card profile."
   metadata:
     created_at: 2026-12-13T18:20:21.248Z
-    updated_at: 2026-12-13T18:20:21.248Z
-    version: 1
+    updated_at: 2026-12-23T16:02:56.431Z
+    version: 2
 motivation.requirement.orthogonal-routes-clear-nodes-and-other-routes-on-large-graphs:
   id: 1bac38dd-30ef-43c0-87f8-9970756b0739
   path: motivation.requirement.orthogonal-routes-clear-nodes-and-other-routes-on-large-graphs

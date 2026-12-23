@@ -1,0 +1,19 @@
+id: changeset-1798039539397-cxdk219ax
+name: pinned-drag-measures-786
+description: |-
+  Heimdall's own unit tests measure how far a pinned drag opens the orthogonal layout and how many pins move (#786), so the fixes for #607, #622 and #623 are judged by numbers `npm run test:unit` reproduces, not by the layout loop's Stage 3. Test-only: no layout engine code, no published API, no changelog fragment.
+
+  **In scope:**
+  - Test helpers (`src/utils/__tests__/helpers/pinnedMeasures.ts`, `pinnedScenarios.ts`) porting the loop's `pinned-drag-gap`, `pinned-drag-gap@hub-drop`, `pinned-drag-held` and `pinned-still-held`, plus a pins-moved count for a changed node set.
+  - Four trimmed fixtures (star, spec/all, spec/structural/all, sitemap-500) under `src/utils/__tests__/fixtures/pinned-measures/`, with a README for their provenance and the issues' numbers against main's.
+  - `testing.testcoveragetarget.orthogonal-pinned-measures-tests` and one `testing.testcasesketch` per test case in `orthogonalPinnedMeasures.test.ts` (each tests the orthogonal layout algorithm; all but the two known-bad spec/all cases satisfy the pinned re-layout requirement) and `pinnedMeasures.test.ts` (helper tests on hand-built geometry: composed by the target, linked to the algorithm only for the one case that runs a real layout).
+  - The requirement `orthogonal-pinned-re-layout-keeps-every-cell`: its description now says heimdall's unit tests measure it, and that #607 and #622 read within the bar on main since #629.
+
+  **Done when:** each measure has a helper and a test on those fixtures; spec/all with three nodes added (10 pins move on main) is recorded as known-bad (`it.fails` for the bar, a ceiling at 10) so CI is green and its fix flips the test.
+created: 2026-12-23T15:25:39.682Z
+modified: 2026-12-23T16:02:58.933Z
+status: committed
+baseSnapshot: v2:sha256:fc81ee4ea2123586c4b173afbb14655c47863bc27bb876c25c8bccc47a133518
+origin:
+  kind: plan
+purpose: plan
