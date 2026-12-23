@@ -322,7 +322,8 @@ body.dark-canvas .branch-map-centered__dropped-control text {
 }
 
 /* The head's hit area: its mark, its label's box and the gap between, so a click or hover anywhere on the head lands on it.
-   A sibling of the head, so the head's own bounds stay what is drawn. */
+   A sibling of the head, so the head's own bounds stay what is drawn. The label's text takes no pointer events (below):
+   this rect is the only target, and it stops short of the next column's line. */
 .branch-map-centered__head-hit {
   fill: transparent;
   stroke: none;
@@ -335,6 +336,12 @@ body.dark-canvas .branch-map-centered__dropped-control text {
 
 .branch-map-centered__head {
   cursor: pointer;
+}
+
+/* SVG text hit-tests on its character cells, which can cross a neighbouring column's line in a narrow column; the hit
+   rect already covers the label's box, clamped to the column, so the text leaves the pointer to what is under it. */
+.branch-map-centered__head .branch-map-centered__label {
+  pointer-events: none;
 }
 
 .branch-map-centered__label {
