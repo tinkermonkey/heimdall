@@ -359,6 +359,25 @@ testing.testcoveragetarget.chat-markdown-hydration:
     created_at: 2026-12-21T20:20:54.133Z
     updated_at: 2026-12-21T20:20:54.133Z
     version: 1
+testing.testcoveragetarget.chip-unit-tests:
+  id: bf8b86d4-4cdc-4458-a712-408a78d92beb
+  path: testing.testcoveragetarget.chip-unit-tests
+  spec_node_id: testing.testcoveragetarget
+  type: testcoveragetarget
+  layer_id: testing
+  name: Chip unit tests
+  description: "Vitest src/components/__tests__/Chip.test.tsx: span without onClick, button with onClick, disabled, accent, ref (#617)."
+  attributes:
+    targetType: ui-component
+    priority: high
+  source_reference:
+    provenance: manual
+    locations:
+      - file: src/components/__tests__/Chip.test.tsx
+  metadata:
+    created_at: 2026-12-23T16:39:04.084Z
+    updated_at: 2026-12-23T16:39:04.084Z
+    version: 1
 testing.testcoveragetarget.collapse-toggling:
   id: 62433803-4b4b-41d1-996b-ac88812915d2
   path: testing.testcoveragetarget.collapse-toggling
@@ -1425,6 +1444,25 @@ testing.testcoveragetarget.inspector-panel-and-kvgrid:
   metadata:
     created_at: 2026-11-23T16:46:06.885Z
     updated_at: 2026-11-23T16:46:06.885Z
+    version: 1
+testing.testcoveragetarget.install-preflight-script-tests:
+  id: fdbc3a2e-5561-4156-863f-9ea252187ed1
+  path: testing.testcoveragetarget.install-preflight-script-tests
+  spec_node_id: testing.testcoveragetarget
+  type: testcoveragetarget
+  layer_id: testing
+  name: Install Preflight Script Tests
+  description: "Vitest file scripts/check-install.test.mjs: the versions taken from package.json and the lockfile; the problems for no node_modules, a missing package, a lockfile pinning nothing and a long list; the warning for another version; main()'s exit code and npm ci message; that a node_modules in a directory above the checkout is not read."
+  attributes:
+    targetType: application-component
+    priority: high
+  source_reference:
+    provenance: manual
+    locations:
+      - file: scripts/check-install.test.mjs
+  metadata:
+    created_at: 2026-12-23T16:26:47.831Z
+    updated_at: 2026-12-23T16:26:47.831Z
     version: 1
 testing.testcoveragetarget.kanban-board:
   id: e190b382-a14f-41c1-a8d4-36d4d8e3352b

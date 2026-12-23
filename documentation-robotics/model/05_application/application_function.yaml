@@ -963,6 +963,23 @@ application.applicationfunction.house-to-centered-branch-map:
     created_at: 2026-12-10T13:55:48.804Z
     updated_at: 2026-12-10T13:55:48.804Z
     version: 1
+application.applicationfunction.install-preflight-checking:
+  id: cb46fbaf-f4dc-4ef0-b8c1-0641e2db1bf1
+  path: application.applicationfunction.install-preflight-checking
+  spec_node_id: application.applicationfunction
+  type: applicationfunction
+  layer_id: application
+  name: Install Preflight Checking
+  description: "expectedVersions(), findProblems(), readInputs() and main() in scripts/check-install.mjs: takes each dependencies and devDependencies package at the version package-lock.json pins, reads only the checkout's own node_modules (never a parent's), and reports as problems a missing node_modules, a lockfile that pins none of the packages and packages not installed (lists shortened past six), and as warnings packages at another version; main() returns 1 saying to run `npm ci` in the checkout on a problem, 0 otherwise."
+  source_reference:
+    provenance: manual
+    locations:
+      - file: scripts/check-install.mjs
+        symbol: findProblems
+  metadata:
+    created_at: 2026-12-23T16:26:47.831Z
+    updated_at: 2026-12-23T16:26:47.831Z
+    version: 1
 application.applicationfunction.joint-edge-label-placement:
   id: 17202703-9e0f-42db-860f-afb534dc88e3
   path: application.applicationfunction.joint-edge-label-placement

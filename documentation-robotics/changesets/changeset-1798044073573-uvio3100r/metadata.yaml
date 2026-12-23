@@ -1,0 +1,14 @@
+id: changeset-1798044073573-uvio3100r
+name: extract-chip-pressable-617-as-built
+description: As-built record of the Chip pressable form (#617) after review fixes, to verify the chip-pressable-617 plan
+created: 2026-12-23T16:41:13.599Z
+modified: 2026-12-23T16:41:39.686Z
+status: recorded
+baseSnapshot: v2:sha256:df0e859455fdeba21f3d4a17970b59b6b8fbf8ca94ad54eb68b9fb430187ae29
+origin:
+  kind: extract
+purpose: verification
+verifies: changeset-1798043239100-hhfvg93gh
+scope:
+  since: origin/main
+  codeCommit: b2b4cf96ae186395fd77b7e6e5687074cac4b023

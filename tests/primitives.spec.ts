@@ -223,6 +223,76 @@ test.describe('integration: Primitive Components', () => {
     await expect(formSection).toHaveScreenshot('chip-forms.png')
   })
 
+  test('Chip component - pressable form takes the focus ring and blocks a press when disabled', async ({ page }) => {
+    const row = page.getByTestId('chip-pressable')
+    const ocean = row.getByTestId('chip-press-ocean')
+
+    // onClick makes a button; without it the chip is still a span.
+    expect(await ocean.evaluate((el) => el.tagName)).toBe('BUTTON')
+    await expect(ocean).toHaveAttribute('type', 'button')
+    expect(await row.getByTestId('chip-static-accent').evaluate((el) => el.tagName)).toBe('SPAN')
+
+    // A press calls onClick.
+    await ocean.click()
+    await expect(row.getByTestId('chip-pressed')).toHaveText('ocean')
+
+    // Keyboard focus draws the --focus-ring token.
+    // (The click focused it; Tab away and Shift+Tab back so the browser's focus-visible heuristic
+    // sees the keyboard.)
+    await page.keyboard.press('Tab')
+    await page.keyboard.press('Shift+Tab')
+    await expectFocusRing(ocean)
+
+    // Hover lifts the fill one neutral step.
+    const fill = (loc: typeof ocean) => loc.evaluate((el) => getComputedStyle(el).backgroundImage)
+    await page.mouse.move(0, 0)
+    expect(await fill(ocean)).toBe('none')
+    await ocean.hover()
+    expect(await fill(ocean)).toContain('linear-gradient')
+
+    // Accent is an amber border on the accent chip only.
+    const border = (loc: typeof ocean) => loc.evaluate((el) => getComputedStyle(el).borderTopColor)
+    const amber = await page.evaluate(() => {
+      const probe = document.createElement('span')
+      probe.style.cssText = 'position:absolute;visibility:hidden;color:rgb(var(--accent-primary))'
+      document.body.appendChild(probe)
+      const c = getComputedStyle(probe).color
+      probe.remove()
+      return c
+    })
+    expect(await border(row.getByTestId('chip-press-accent'))).toBe(amber)
+    expect(await border(row.getByTestId('chip-static-accent'))).toBe(amber)
+    expect(await border(ocean)).not.toBe(amber)
+
+    // Disabled: the button is disabled, takes no click and is not lifted by hover.
+    const disabled = row.getByTestId('chip-press-disabled')
+    await expect(disabled).toBeDisabled()
+    await disabled.click({ force: true })
+    await expect(row.getByTestId('chip-pressed')).toHaveText('ocean')
+    await expect(disabled).toHaveCSS('cursor', 'not-allowed')
+    await expect(disabled).toHaveCSS('opacity', '0.5')
+  })
+
+  for (const theme of ['light', 'dark'] as const) {
+    test(`Chip component - pressable form visual snapshot, ${theme} canvas`, async ({ page }) => {
+      if (theme === 'dark') await applyDarkCanvasMode(page)
+      await freezeAnimations(page)
+      const row = page.getByTestId('chip-pressable')
+      await page.mouse.move(0, 0)
+      await expect(row).toHaveScreenshot(`chip-pressable-${theme}.png`)
+
+      await row.getByTestId('chip-press-ocean').hover()
+      await expect(row).toHaveScreenshot(`chip-pressable-hover-${theme}.png`)
+
+      // Keyboard focus on the accent chip: Tab from the page start lands on the first chip, then the next.
+      await page.mouse.move(0, 0)
+      await page.getByTestId('chip-press-ocean').focus()
+      await page.keyboard.press('Tab')
+      await expectFocusRing(row.getByTestId('chip-press-accent'))
+      await expect(row).toHaveScreenshot(`chip-pressable-focus-${theme}.png`)
+    })
+  }
+
   test('Chip component - inferred form ignores variant', async ({ page }) => {
     // Verify that inferred form renders with fixed styling regardless of variant
     const inferredChips = page.locator('.chip--inferred')

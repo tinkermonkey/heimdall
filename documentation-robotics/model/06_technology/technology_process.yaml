@@ -54,7 +54,7 @@ technology.technologyprocess.npm-test-npm-run-testunit:
   type: technologyprocess
   layer_id: technology
   name: npm test / npm run test:unit
-  description: The package.json scripts invoking Playwright ('test'/'test:ui') and Vitest ('test:unit') against the graph-visualization test suite.
+  description: The package.json scripts invoking Playwright ('test'/'test:ui') and Vitest ('test:unit') against the graph-visualization test suite. 'test:unit' is preceded by 'pretest:unit' (scripts/check-install.mjs), which fails at once, saying to run npm ci, when the checkout has no node_modules of its own or lacks a package package-lock.json pins (#784).
   source_reference:
     provenance: extracted
     locations:
@@ -62,8 +62,8 @@ technology.technologyprocess.npm-test-npm-run-testunit:
         symbol: scripts.test
   metadata:
     created_at: 2026-09-18T14:45:06.110Z
-    updated_at: 2026-09-18T14:45:06.110Z
-    version: 1
+    updated_at: 2026-12-23T16:36:31.256Z
+    version: 2
 technology.technologyprocess.release-to-npm:
   id: 4a6034d0-5422-445b-b36d-105a82ac7db7
   path: technology.technologyprocess.release-to-npm

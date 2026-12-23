@@ -247,7 +247,7 @@ npm install          # also builds dist/ (the prepare script)
 npm run dev          # Vite dev app: the test pages, chosen with ?example=<page>
 npm run build        # build the package into dist/
 npm run lint         # ESLint over src/, docs/src/ and scripts/
-npm run test:unit    # Vitest unit tests (watch mode; add -- --run for one pass)
+npm run test:unit    # Vitest unit tests (watch mode; add -- --run for one pass); a worktree needs its own npm ci first
 npm test             # Playwright visual regression suite
 npm run test:ui      # the same suite in Playwright's UI
 ```

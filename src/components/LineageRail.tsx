@@ -127,7 +127,9 @@ const LineageNodeElement: React.FC<LineageNodeElementProps> = ({ node, isHead })
       role="listitem"
       aria-current={isHead ? 'step' : undefined}
       {...node.attributes}
-      onClick={node.onClick}
+      // Capture phase: a Chip given `onClick` becomes a <button>, and this node stays a span chip
+      // (role listitem, tabIndex, key handler). Nothing inside it handles clicks, so capture is the same.
+      onClickCapture={node.onClick}
       onKeyDown={node.onClick ? handleKeyDown : undefined}
       tabIndex={node.onClick ? 0 : undefined}
     >
