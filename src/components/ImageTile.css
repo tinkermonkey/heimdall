@@ -103,6 +103,7 @@
 
 .image-tile--selected .image-tile__bar,
 .image-tile--keep-bar .image-tile__bar,
+.image-tile--menu-open .image-tile__bar,
 .image-tile:focus-visible .image-tile__bar {
   opacity: 1;
   transform: none;

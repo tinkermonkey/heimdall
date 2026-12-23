@@ -171,6 +171,18 @@ test.describe('integration: ImageTile', () => {
     await tile.getByRole('button', { name: 'More' }).click()
     const item = page.getByRole('menuitem', { name: 'Remove' })
     await expect(item).toBeVisible()
+    // The menu's keys stay the menu's: the toolbar's tab stop and focus do not move, and a tile
+    // shortcut typed in the menu does not run its action.
+    const toolbar = tile.getByRole('toolbar')
+    const stops = () => toolbar.locator('button[tabindex="0"]').evaluateAll((els) => els.map((el) => el.getAttribute('aria-label') ?? el.textContent?.trim()))
+    const before = await stops()
+    await page.keyboard.press('ArrowDown')
+    await page.keyboard.press('ArrowLeft')
+    await page.keyboard.press('Home')
+    await page.keyboard.press('v')
+    await expect(logOf(page)).not.toHaveText('live:view')
+    expect(await stops()).toEqual(before)
+    await expect(page.getByRole('menu')).toBeVisible()
     await item.click()
     await expect(logOf(page)).toHaveText('live:remove')
   })
@@ -279,6 +291,22 @@ test.describe('integration: ImageTile on a phone', () => {
     await expect(tile).toHaveClass(/image-tile--selected/)
     await tile.locator('img').tap()
     await expect(tile).not.toHaveClass(/image-tile--selected/)
+  })
+
+  test('opening the More menu keeps the tile selected and its bar shown', async ({ page }) => {
+    const tile = page.getByTestId('tile-interactive')
+    await tile.scrollIntoViewIfNeeded()
+    await tile.locator('img').tap()
+    await expect(tile).toHaveClass(/image-tile--selected/)
+    await tile.getByRole('button', { name: 'More' }).tap()
+    const item = page.getByRole('menuitem', { name: 'Remove' })
+    await expect(item).toBeVisible()
+    // Focus is now in a menu portalled to the body; the tile still counts it as its own.
+    await page.waitForTimeout(100)
+    await expect(tile).toHaveClass(/image-tile--selected/)
+    await expect(barOf(tile)).toHaveCSS('opacity', '1')
+    await item.tap()
+    await expect(logOf(page)).toHaveText('live:remove')
   })
 
   test('a phone tile at rest', async ({ page }) => {

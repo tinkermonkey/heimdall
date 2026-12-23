@@ -6,6 +6,7 @@
 import { useState } from 'react'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import { act } from 'react'
+import { createPortal } from 'react-dom'
 import { renderToStaticMarkup } from 'react-dom/server'
 import { ImageTile, type ImageTileAction } from '../ImageTile'
 import { click, mount, pressKey, unmountAll } from './domHelpers'
@@ -268,6 +269,78 @@ describe('ImageTile shortcuts', () => {
     expect(press('q')).toBe(false)
   })
 
+  it('does not run an action again while its key is held down', () => {
+    const { actions, run } = actionsWith()
+    const { container } = render(<ImageTile src="/a.jpg" alt="A" actions={actions} />)
+    pressKey('g', tileOf(container))
+    pressKey('g', tileOf(container), { repeat: true })
+    expect(run.generate).toHaveBeenCalledTimes(1)
+  })
+
+  it('opens on Enter or Space from the focused tile when no action claims the key', () => {
+    const onOpen = vi.fn()
+    const { actions } = actionsWith()
+    const { container } = render(<ImageTile src="/a.jpg" alt="A" actions={actions} onOpen={onOpen} />)
+    pressKey('Enter', tileOf(container))
+    pressKey(' ', tileOf(container))
+    expect(onOpen).toHaveBeenCalledTimes(2)
+    // Not from a control inside the tile, and not when an action owns the key.
+    pressKey('Enter', buttonsOf(container)[0])
+    expect(onOpen).toHaveBeenCalledTimes(2)
+    const claimed = render(<ImageTile src="/a.jpg" alt="A" actions={[{ id: 'e', label: 'E', onSelect: () => {}, shortcut: 'enter' }]} onOpen={onOpen} />)
+    pressKey('Enter', tileOf(claimed.container))
+    expect(onOpen).toHaveBeenCalledTimes(2)
+  })
+
+  it('ignores keys, clicks and focus from a menu portalled out of the tile', () => {
+    mockHover(true)
+    const onOpen = vi.fn()
+    const { actions, run } = actionsWith()
+    const menuHost = document.createElement('div')
+    document.body.appendChild(menuHost)
+    const { container } = render(
+      <ImageTile
+        src="/a.jpg"
+        alt="A"
+        actions={actions}
+        onOpen={onOpen}
+        extra={createPortal(
+          <button type="button" id="in-menu">
+            item
+          </button>,
+          menuHost,
+        )}
+      />,
+    )
+    const item = menuHost.querySelector('#in-menu') as HTMLElement
+    focus(buttonsOf(container)[0])
+    // Toolbar arrow keys and shortcuts from the portalled item do nothing.
+    pressKey('ArrowRight', item)
+    pressKey('g', item)
+    expect(document.activeElement).toBe(buttonsOf(container)[0])
+    expect(run.generate).not.toHaveBeenCalled()
+    click(item)
+    expect(tileOf(container).className).not.toContain('image-tile--selected')
+    expect(onOpen).not.toHaveBeenCalled()
+    menuHost.remove()
+  })
+
+  it('a tile inside a toolbar, a link or an editable region still selects and takes shortcuts', () => {
+    mockHover(true)
+    const { actions, run } = actionsWith()
+    const { container } = render(
+      <div role="toolbar" aria-label="Outer">
+        <div contentEditable suppressContentEditableWarning>
+          <ImageTile src="/a.jpg" alt="A" actions={actions} />
+        </div>
+      </div>,
+    )
+    click(tileOf(container).querySelector('img')!)
+    expect(tileOf(container).className).toContain('image-tile--selected')
+    pressKey('g', tileOf(container))
+    expect(run.generate).toHaveBeenCalledTimes(1)
+  })
+
   it('a button click runs its action', () => {
     const { actions, run } = actionsWith()
     const { container } = render(<ImageTile src="/a.jpg" alt="A" actions={actions} />)
@@ -396,14 +469,84 @@ describe('ImageTile selection and first tap', () => {
       </div>,
     )
     const tile = tileOf(container)
+    vi.useFakeTimers()
+    const settle = () => act(() => void vi.advanceTimersByTime(5))
     focus(tile)
     click(tile.querySelector('img')!)
     expect(tile.className).toContain('image-tile--selected')
     focus(buttonsOf(container)[1])
+    settle()
     expect(tile.className).toContain('image-tile--selected')
     focus(container.querySelector('#outside') as HTMLElement)
+    settle()
     expect(tile.className).not.toContain('image-tile--selected')
     expect(onSelectedChange).toHaveBeenLastCalledWith(false)
+    vi.useRealTimers()
+  })
+
+  it('focus in a menu portalled out of the tile counts as inside: the selection stays and the bar is held open', () => {
+    mockHover(true)
+    vi.useFakeTimers()
+    const settle = () => act(() => void vi.advanceTimersByTime(5))
+    const { actions } = actionsWith()
+    const menuHost = document.createElement('div')
+    document.body.appendChild(menuHost)
+    const { container } = render(
+      <ImageTile
+        src="/a.jpg"
+        alt="A"
+        actions={actions}
+        extra={createPortal(
+          <button type="button" id="in-menu">
+            item
+          </button>,
+          menuHost,
+        )}
+      />,
+    )
+    const tile = tileOf(container)
+    focus(tile)
+    click(tile.querySelector('img')!)
+    focus(menuHost.querySelector('#in-menu') as HTMLElement)
+    settle()
+    expect(tile.className).toContain('image-tile--selected')
+    expect(tile.className).toContain('image-tile--menu-open')
+    // Focus returning to a control of the tile ends the hold.
+    focus(buttonsOf(container)[0])
+    settle()
+    expect(tile.className).not.toContain('image-tile--menu-open')
+    menuHost.remove()
+    vi.useRealTimers()
+  })
+
+  it('a selection the host set is not cleared when focus leaves', () => {
+    vi.useFakeTimers()
+    const onSelectedChange = vi.fn()
+    const { container } = render(
+      <div>
+        <ImageTile src="/a.jpg" alt="A" actions={[]} defaultSelected onSelectedChange={onSelectedChange} />
+        <button type="button" id="outside">
+          outside
+        </button>
+      </div>,
+    )
+    focus(tileOf(container))
+    focus(container.querySelector('#outside') as HTMLElement)
+    act(() => void vi.advanceTimersByTime(5))
+    expect(tileOf(container).className).toContain('image-tile--selected')
+    expect(onSelectedChange).not.toHaveBeenCalled()
+    vi.useRealTimers()
+  })
+
+  it('a touch tap selects even where the primary input can hover; a mouse click opens', () => {
+    const onOpen = vi.fn()
+    const { container } = render(<ImageTile src="/a.jpg" alt="A" actions={[]} onOpen={onOpen} />)
+    const img = tileOf(container).querySelector('img')!
+    const tap = new MouseEvent('click', { bubbles: true, cancelable: true })
+    Object.defineProperty(tap, 'pointerType', { value: 'touch' })
+    act(() => void img.dispatchEvent(tap))
+    expect(tileOf(container).className).toContain('image-tile--selected')
+    expect(onOpen).not.toHaveBeenCalled()
   })
 
   it('selected is controlled: the tile follows the prop and reports taps', () => {

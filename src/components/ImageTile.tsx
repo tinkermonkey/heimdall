@@ -81,10 +81,17 @@ function keyShortcutName(shortcut: string): string {
   return shortcut.length === 1 ? shortcut.toUpperCase() : shortcut.charAt(0).toUpperCase() + shortcut.slice(1)
 }
 
-const TOOLBAR_ITEMS = 'button:not(:disabled), a[href]'
+// A menu panel an `extra` RowMenu draws without a portal sits inside the toolbar; its items are the menu's, not the toolbar's.
+const TOOLBAR_ITEMS = 'button:not(:disabled):not([role="menuitem"]), a[href]:not([role="menuitem"])'
 // Controls that use Enter and Space themselves; a shortcut on those keys leaves them alone.
 const PRESSABLE = 'button, a[href], [role="button"], [role="menuitem"], [role="option"]'
 const EDITABLE = 'input, textarea, select, [contenteditable=""], [contenteditable="true"]'
+
+/** The closest ancestor of `el` matching `selector` that is inside `root` (a match above the tile is not the tile's). */
+const closestWithin = (el: HTMLElement, selector: string, root: HTMLElement) => {
+  const match = el.closest(selector)
+  return match && root.contains(match) ? match : null
+}
 
 /**
  * An image at its own ratio with an action bar on hover, focus or selection, a caption and a status
@@ -117,6 +124,7 @@ export const ImageTile = React.forwardRef<HTMLElement, ImageTileProps>(
       onClick,
       onKeyDown,
       onBlur,
+      onFocus,
       ...props
     },
     ref,
@@ -125,6 +133,17 @@ export const ImageTile = React.forwardRef<HTMLElement, ImageTileProps>(
     const [brokenSrc, setBrokenSrc] = React.useState<string | null>(null)
     const broken = brokenSrc === src
     const ratio = width && height ? `${width} / ${height}` : undefined
+
+    // Focus counts as inside the tile when it is in a menu portalled out of the toolbar: React focus
+    // events bubble through portals, the DOM's `relatedTarget` does not.
+    const [portalFocus, setPortalFocus] = React.useState(false)
+    const focusWithin = React.useRef(false)
+    const selectedNow = React.useRef(selected)
+    selectedNow.current = selected
+    // Only a selection made by a tap is cleared when focus leaves; one the host set stays.
+    const tapSelected = React.useRef(false)
+    const blurTimer = React.useRef<ReturnType<typeof setTimeout>>()
+    React.useEffect(() => () => clearTimeout(blurTimer.current), [])
 
     // Roving tabindex: one toolbar item is a tab stop, kept in step with every render and with focus.
     const toolbarRef = React.useRef<HTMLDivElement>(null)
@@ -165,13 +184,22 @@ export const ImageTile = React.forwardRef<HTMLElement, ImageTileProps>(
       if (e.defaultPrevented || e.metaKey || e.ctrlKey || e.altKey) return
       const target = e.target as HTMLElement
       // Only keys from this tile's own DOM (not a menu portalled out of it), and not from a field.
-      if (!e.currentTarget.contains(target) || target.closest(EDITABLE)) return
-      if (target !== e.currentTarget && (e.key === 'Enter' || e.key === ' ') && target.closest(PRESSABLE)) return
+      if (!e.currentTarget.contains(target) || closestWithin(target, EDITABLE, e.currentTarget)) return
+      const pressKey = e.key === 'Enter' || e.key === ' '
+      if (target !== e.currentTarget && pressKey && closestWithin(target, PRESSABLE, e.currentTarget)) return
       const key = e.key.toLowerCase()
       const action = actions.find((a) => a.shortcut?.toLowerCase() === key)
-      if (!action) return
-      e.preventDefault()
-      if (!action.disabled) action.onSelect()
+      if (action) {
+        e.preventDefault()
+        // Holding a key down does not run the action again.
+        if (!action.disabled && !e.repeat) action.onSelect()
+        return
+      }
+      // The focused tile opens with Enter or Space when no action claims the key, as a click opens it.
+      if (target === e.currentTarget && pressKey && onOpen) {
+        e.preventDefault()
+        if (!e.repeat) onOpen()
+      }
     }
 
     const handleClick = (e: React.MouseEvent<HTMLElement>) => {
@@ -179,14 +207,35 @@ export const ImageTile = React.forwardRef<HTMLElement, ImageTileProps>(
       if (e.defaultPrevented) return
       const target = e.target as HTMLElement
       // A press on a button, link or the toolbar is theirs; so is anything portalled out of the tile.
-      if (!e.currentTarget.contains(target) || target.closest('button, a, [role="toolbar"]')) return
-      if (window.matchMedia?.('(hover: none)').matches) setSelected(!selected)
-      else onOpen?.()
+      if (!e.currentTarget.contains(target) || closestWithin(target, 'button, a, [role="toolbar"]', e.currentTarget)) return
+      // A touch tap selects, as does any press where the device cannot hover; a mouse click opens.
+      const touch = (e.nativeEvent as Partial<PointerEvent>).pointerType === 'touch'
+      if (touch || window.matchMedia?.('(hover: none)').matches) {
+        tapSelected.current = !selected
+        setSelected(!selected)
+      } else onOpen?.()
+    }
+
+    const handleFocus = (e: React.FocusEvent<HTMLElement>) => {
+      onFocus?.(e)
+      clearTimeout(blurTimer.current)
+      focusWithin.current = true
+      setPortalFocus(!e.currentTarget.contains(e.target as Node))
     }
 
     const handleBlur = (e: React.FocusEvent<HTMLElement>) => {
       onBlur?.(e)
-      if (selected && !e.currentTarget.contains(e.relatedTarget as Node | null)) setSelected(false)
+      focusWithin.current = false
+      // Focus moving to another control of the tile (or its menu) is a blur then a focus: wait for the focus.
+      clearTimeout(blurTimer.current)
+      blurTimer.current = setTimeout(() => {
+        if (focusWithin.current) return
+        setPortalFocus(false)
+        if (selectedNow.current && tapSelected.current) {
+          tapSelected.current = false
+          setSelected(false)
+        }
+      }, 0)
     }
 
     const shortcuts = actions
@@ -197,6 +246,7 @@ export const ImageTile = React.forwardRef<HTMLElement, ImageTileProps>(
     const classNames = [
       'image-tile',
       selected && 'image-tile--selected',
+      portalFocus && 'image-tile--menu-open',
       busy && 'image-tile--busy',
       keepBar && 'image-tile--keep-bar',
       className,
@@ -215,6 +265,7 @@ export const ImageTile = React.forwardRef<HTMLElement, ImageTileProps>(
         className={classNames}
         onClick={handleClick}
         onKeyDown={handleKeyDown}
+        onFocus={handleFocus}
         onBlur={handleBlur}
       >
         <div className="image-tile__media">

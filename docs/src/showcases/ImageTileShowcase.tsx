@@ -156,7 +156,7 @@ export function ImageTileShowcase() {
           <PropRow name="extra" type="ReactNode" description="Drawn in the toolbar after the actions (a More menu); its buttons join the arrow-key roving" />
           <PropRow name="compact" type="boolean" def="false" description="Every action as an icon button, the first still accent" />
           <PropRow name="keepBar" type="boolean" def="false" description="Shows the bar without hover, focus or selection" />
-          <PropRow name="selected / defaultSelected / onSelectedChange" type="boolean" def="false" description="Selection; the first tap under (hover: none) selects, and focus leaving the tile clears it" />
+          <PropRow name="selected / defaultSelected / onSelectedChange" type="boolean" def="defaultSelected: false" description="Selection; the first touch tap (or press where hover is not available) selects, and focus leaving the tile clears a selection made that way. A host may set it to mark a tile" />
           <PropRow name="onOpen" type="() => void" description="A click on the image where a mouse hovers" />
           <PropRow name="onImageError" type="() => void" description="The image failed to load (the fallback block shows as well)" />
           <PropRow name="...figureProps" type="HTMLAttributes<HTMLElement>" description="Remaining props spread onto the figure; the ref is the figure" />

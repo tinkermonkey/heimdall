@@ -690,8 +690,8 @@ import { ImageTile, type ImageTileAction, type ImageTileTag } from '@tinkermonke
 | `keepBar` | `boolean` | `false` | Shows the bar without hover, focus or selection |
 | `selected` | `boolean` | — | Controlled selection (amber border, bar shown) |
 | `defaultSelected` | `boolean` | `false` | Initial selection when uncontrolled |
-| `onSelectedChange` | `(selected: boolean) => void` | — | Called when a tap or focus leaving the tile changes the selection |
-| `onOpen` | `() => void` | — | A click on the image (not on a button) where a mouse hovers |
+| `onSelectedChange` | `(selected: boolean) => void` | — | Called when a tap, or focus leaving the tile after a tap selected it, changes the selection |
+| `onOpen` | `() => void` | — | A click on the image (not on a button) where a mouse hovers, and Enter or Space on the focused tile when no action claims the key |
 | `onImageError` | `() => void` | — | The image failed to load; the fallback block shows as well |
 | `...figureProps` | | | Remaining props (`className`, `data-*`, `onClick`, `onKeyDown`, `onBlur`) spread onto the `<figure>`; the ref is the figure |
 
@@ -727,8 +727,8 @@ const actions: ImageTileAction[] = [
 
 - Pass `width` and `height` (an asset record's own) so the tile holds its shape before the image loads. Without both there is no `aspect-ratio`: the tile is as tall as the image once it loads, and a broken image's fallback block is 4:3.
 - The `<figure>` is focusable. Its bar is a WAI-ARIA `toolbar` with one tab stop: Tab goes from the tile to the bar, Left, Right, Home and End move along it (it stops at the ends), and Tab leaves it. Disabled buttons are skipped.
-- A shortcut runs while the tile, or a button or link inside it, has focus, never from elsewhere on the page. With focus on a control inside, Enter and Space stay that control's own, so a `'enter'` or `' '` shortcut only fires from the tile itself. Keys typed into an input in `extra`, and any key with Ctrl, Cmd or Alt, are left alone. Each button and the tile get `aria-keyshortcuts`.
-- Where nothing hovers (`(hover: none)`, a phone) the first tap on the image selects the tile and shows the bar, a second tap or focus leaving the tile clears it, and `onOpen` is not called: offer an action (such as "View full size") that opens the image. Where a mouse hovers, a click on the image calls `onOpen` and does not select.
+- A shortcut runs while the tile, or a button or link inside it, has focus, never from elsewhere on the page. With focus on a control inside, Enter and Space stay that control's own, so a `'enter'` or `' '` shortcut only fires from the tile itself. Keys typed into an input in `extra`, and any key with Ctrl, Cmd or Alt, are left alone. Holding the key down runs the action once. Each button and the tile get `aria-keyshortcuts`.
+- Where nothing hovers (`(hover: none)`, a phone) the first tap on the image selects the tile and shows the bar (a touch tap does so even on a device whose primary input can hover), a second tap or focus leaving the tile clears it, and `onOpen` is not called. A selection the host set (`selected`, `defaultSelected`) is not cleared by focus leaving; focus inside a menu portalled out of the toolbar counts as inside the tile and keeps the bar shown: offer an action (such as "View full size") that opens the image. Where a mouse hovers, a click on the image calls `onOpen` and does not select.
 - The bar is drawn on the shell tokens, so it is dark on both canvases; its secondary buttons and a `RowMenu` trigger are drawn light. A tile too narrow for the bar's buttons wraps them onto a second row: use `compact`.
 - A broken image shows an `image` icon on a neutral block; `onImageError` is called as well, so a gallery can drop the tile. Changing `src` tries again.
 - Not a grid: it takes the width of its container. A tile without a caption is the image alone in its border.
