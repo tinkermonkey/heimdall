@@ -1,0 +1,14 @@
+id: changeset-1798048201931-tqwholcjc
+name: extract-00a3698..5b9f722
+description: "As-built record of #616: reads the code that builds useFileDrop and DropZone, to verify the plan file-drop-616."
+created: 2026-12-23T17:50:01.957Z
+modified: 2026-12-23T18:01:34.749Z
+status: recorded
+baseSnapshot: v2:sha256:184946b7df146bf4473403d04a2579481f32b289a6c4d827c760c6d756e2a7e1
+origin:
+  kind: extract
+purpose: verification
+verifies: changeset-1798047604181-wiwqx6vyx
+scope:
+  since: origin/main
+  codeCommit: 5b9f722561941c7e4137a03924cbda6a437e0e6e
