@@ -1,0 +1,34 @@
+{
+  "version": 1,
+  "changesetId": "changeset-1798044655104-ndhthii4i",
+  "changesetName": "extract-50282a0..e22f886",
+  "gitHead": "e22f886adf8461f6f36111facef886adbf9e823d",
+  "since": "origin/main",
+  "base": "50282a0c11b372dc8118459893bc05a63b379ef5",
+  "layers": null,
+  "writtenAt": "2026-12-23T16:50:55.974Z",
+  "staged": [
+    {
+      "id": "testing.testcasesketch.collapse-control-corridor-holds-the-nodes-full-height-from-its-right-edge-to-the-controls-far-edge",
+      "file": "src/components/GraphCollapseControl.test.ts",
+      "symbol": "collapseControlCorridor > holds the node's full height from its right edge to the control's far edge",
+      "name": "collapseControlCorridor > holds the node's full height from its right edge to the control's far edge",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.graph-canvas-on-toggle-collapse-graph-collapse-control-leaves-an-edge-in-its-corridor-hoverable-and-3fa0324a",
+      "file": "tests/graph-callbacks.spec.ts",
+      "symbol": "GraphCanvas onToggleCollapse > GraphCollapseControl leaves an edge in its corridor hoverable and selectable",
+      "name": "GraphCanvas onToggleCollapse > GraphCollapseControl leaves an edge in its corridor hoverable and selectable",
+      "origin": {
+        "by": "agent"
+      }
+    }
+  ],
+  "updated": [],
+  "candidateDeletes": [],
+  "suggestedLinks": [],
+  "suggestedDeletes": []
+}

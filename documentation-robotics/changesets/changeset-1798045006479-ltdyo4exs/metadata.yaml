@@ -1,0 +1,14 @@
+id: changeset-1798045006479-ltdyo4exs
+name: extract-798-review
+description: "As-built record of the #798 review follow-up"
+created: 2026-12-23T16:56:46.506Z
+modified: 2026-12-23T16:57:45.415Z
+status: recorded
+baseSnapshot: v2:sha256:b481737a8e992ed437762cb7df18e83276d03eac62f7ba75064a565b575fe927
+origin:
+  kind: extract
+purpose: verification
+verifies: changeset-1798044977753-mo8dbcgdp
+scope:
+  since: origin/main
+  codeCommit: c4add6a49366d684a498be7a1ebafbe15111c8af

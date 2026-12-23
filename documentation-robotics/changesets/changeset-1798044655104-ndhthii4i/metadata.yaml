@@ -1,0 +1,14 @@
+id: changeset-1798044655104-ndhthii4i
+name: extract-50282a0..e22f886
+description: "As-built record of #798 (pointer-move corridor for the collapse control), to verify against plan graph-collapse-control-pointer-corridor-798"
+created: 2026-12-23T16:50:55.128Z
+modified: 2026-12-23T16:51:16.131Z
+status: recorded
+baseSnapshot: v2:sha256:df0e859455fdeba21f3d4a17970b59b6b8fbf8ca94ad54eb68b9fb430187ae29
+origin:
+  kind: extract
+purpose: verification
+verifies: changeset-1798044314163-9cwas63am
+scope:
+  since: origin/main
+  codeCommit: e22f886adf8461f6f36111facef886adbf9e823d

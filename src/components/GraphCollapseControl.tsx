@@ -14,17 +14,36 @@ export interface GraphCollapseControlProps {
   y: number;
   /** Node width for positioning offset */
   nodeWidth: number;
-  /** Node height. With `bridgeGap`, the bridge is this tall (never less than the control's own height), so the
-   *  pointer can leave a node taller than the control by any point on its right side. */
-  nodeHeight?: number;
-  /** Draw an invisible bridge from the node's right edge to the control's far edge, as tall as the node, so any
-   *  straight path from the node's right side onto the control stays inside it and the pointer stays over the
-   *  control's layer (GraphCanvas keeps the control mounted off that). */
+  /** @deprecated No effect. The control draws no hit area beside the node: GraphCanvas keeps it open with a
+   *  pointer-move check over the corridor (`collapseControlCorridor`), so nothing here takes pointer events (#798). */
   bridgeGap?: boolean;
 }
 
 const CONTROL_SIZE = 24;
 const CONTROL_OFFSET = 4;
+
+export interface CollapseControlCorridor {
+  left: number;
+  right: number;
+  top: number;
+  bottom: number;
+}
+
+/**
+ * The corridor GraphCanvas keeps a node's collapse control open over while the pointer crosses from the node to the
+ * control: the node's full height (never under the control's own), from the node's right edge to the control's far
+ * edge, in the same space as `node`. Any straight path from a point on the node's right side onto the control lies
+ * inside it. It is geometry only: nothing is drawn or hit-tested, so edges and the canvas under it keep the pointer.
+ */
+export function collapseControlCorridor(node: { x: number; y: number; width: number; height: number }): CollapseControlCorridor {
+  const half = Math.max(node.height, CONTROL_SIZE) / 2;
+  const left = node.x + node.width / 2;
+  return { left, right: left + CONTROL_OFFSET + CONTROL_SIZE, top: node.y - half, bottom: node.y + half };
+}
+
+export function pointInCollapseControlCorridor(c: CollapseControlCorridor, x: number, y: number): boolean {
+  return x >= c.left && x <= c.right && y >= c.top && y <= c.bottom;
+}
 
 export const GraphCollapseControl = React.forwardRef<
   HTMLButtonElement,
@@ -40,8 +59,6 @@ export const GraphCollapseControl = React.forwardRef<
       x,
       y,
       nodeWidth,
-      nodeHeight = CONTROL_SIZE,
-      bridgeGap = false,
     },
     ref,
   ) => {
@@ -78,22 +95,9 @@ export const GraphCollapseControl = React.forwardRef<
     // - controlY centers the 24px control vertically (center_y - half_control_size)
     const controlX = x + nodeWidth / 2 + CONTROL_OFFSET;
     const controlY = y - CONTROL_SIZE / 2;
-    // The bridge: one rectangle from the node's right edge to the control's far edge, as tall as the node (never
-    // under the control's height). Every straight path from the node's right side onto the control lies inside it.
-    // The control draws over it.
-    const bridgeHeight = Math.max(nodeHeight, CONTROL_SIZE);
 
     return (
       <>
-        {bridgeGap && (
-          <rect
-            className="graph-collapse-control-gap"
-            x={x + nodeWidth / 2}
-            y={y - bridgeHeight / 2}
-            width={CONTROL_OFFSET + CONTROL_SIZE}
-            height={bridgeHeight}
-          />
-        )}
         <foreignObject
           x={controlX}
           y={controlY}

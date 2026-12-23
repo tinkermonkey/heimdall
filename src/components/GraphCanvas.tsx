@@ -74,7 +74,7 @@ import {
 import GraphNode from "./GraphNode";
 import { GraphEdgeShape } from "./GraphEdgeShape";
 import { GraphToolbar, type GraphToolbarPosition } from "./GraphToolbar";
-import { GraphCollapseControl } from "./GraphCollapseControl";
+import { GraphCollapseControl, collapseControlCorridor, pointInCollapseControlCorridor } from "./GraphCollapseControl";
 import { computeTooltipPosition, type TooltipPosition, type TooltipRect } from "./tooltipPlacement";
 import { Popover } from "./Popover";
 import { StatusBadge } from "./Badge";
@@ -1587,13 +1587,18 @@ export const GraphCanvas = React.forwardRef<HTMLDivElement, GraphCanvasProps>(
     );
     const [hoveredNodeId, setHoveredNodeId] = useState<string | undefined>();
     // The node whose collapse control the pointer moved onto from the node: the control sits outside the
-    // node, so while the pointer is on it (or the gap) hoveredNodeId is already clear, and this keeps the
-    // control mounted. Deliberately separate from hoveredNodeId so onNodeHover, edge reveal and tooltips
-    // read the pointer on the node only, as before. The controls layer sets it on pointerenter and clears it on
-    // pointerleave; React dispatches the node's leave and the layer's enter (and the reverse) from one native
-    // event in one batch, so the control never unmounts in between. A node's pointerenter clears it (#773).
+    // node, so while the pointer is on it hoveredNodeId is already clear, and this keeps the control mounted.
+    // Deliberately separate from hoveredNodeId so onNodeHover, edge reveal and tooltips read the pointer on the
+    // node only, as before. The controls layer sets it on pointerenter and clears it on pointerleave; React
+    // dispatches the node's leave and the layer's enter (and the reverse) from one native event in one batch, so
+    // the control never unmounts in between. A node's pointerenter clears it (#773).
     const [controlHoldId, setControlHoldId] = useState<string | undefined>();
-    const controlNodeId = controlHoldId ?? hoveredNodeId;
+    // The node whose pointer left it for its collapse control's corridor (the node's full height, from its right
+    // edge to the control's far edge). Set on that pointerleave when the pointer is inside the corridor, and cleared
+    // by a pointer-move check once the pointer is outside it, so the control stays open over the strip between the
+    // node and the control without a hit area there: edges and the canvas under it get the pointer (#798).
+    const [corridorNodeId, setCorridorNodeId] = useState<string | undefined>();
+    const controlNodeId = controlHoldId ?? corridorNodeId ?? hoveredNodeId;
     const [hoveredEdgeId, setHoveredEdgeId] = useState<string | undefined>();
     const [delayedHoveredNodeId, setDelayedHoveredNodeId] =
       useState<string | undefined>();
@@ -1944,6 +1949,9 @@ export const GraphCanvas = React.forwardRef<HTMLDivElement, GraphCanvasProps>(
       if (controlHoldId && !visibleNodes.some((n) => n.id === controlHoldId)) {
         setControlHoldId(undefined);
       }
+      if (corridorNodeId && !visibleNodes.some((n) => n.id === corridorNodeId)) {
+        setCorridorNodeId(undefined);
+      }
       if (!hoveredNodeId) return;
       const nodeStillVisible = visibleNodes.some((n) => n.id === hoveredNodeId);
       if (!nodeStillVisible) {
@@ -1952,7 +1960,7 @@ export const GraphCanvas = React.forwardRef<HTMLDivElement, GraphCanvasProps>(
           clearTimeout(tooltipDelayRef.current.nodeTimer);
         setDelayedHoveredNodeId(undefined);
       }
-    }, [hoveredNodeId, controlHoldId, visibleNodes]);
+    }, [hoveredNodeId, controlHoldId, corridorNodeId, visibleNodes]);
 
     // Only populated when layout='force-clustered' — top-level cluster
     // bounding circles, for the optional bubble-boundary render layer.
@@ -2027,6 +2035,7 @@ export const GraphCanvas = React.forwardRef<HTMLDivElement, GraphCanvasProps>(
     if (layoutError) throw layoutError;
 
     const containerRef = useRef<HTMLDivElement>(null);
+    const viewportGroupRef = useRef<SVGGElement>(null);
     const measureRefs = useRef<Record<string, HTMLDivElement | null>>({});
     const measureProbeRef = useRef<HTMLDivElement>(null);
     // Node ids already warned about measuring 0x0 (dev only), so each warns once, not per pass.
@@ -3631,6 +3640,7 @@ export const GraphCanvas = React.forwardRef<HTMLDivElement, GraphCanvasProps>(
     const handleNodeHoverStart = useCallback((id: string) => {
       setHoveredNodeId(id);
       setControlHoldId(undefined);
+      setCorridorNodeId(undefined);
       if (nodeTooltip) {
         if (tooltipDelayRef.current.nodeTimer)
           clearTimeout(tooltipDelayRef.current.nodeTimer);
@@ -3687,6 +3697,52 @@ export const GraphCanvas = React.forwardRef<HTMLDivElement, GraphCanvasProps>(
       },
       [nodes, visibleNodes, dims, getNodePosition, galaxyRadii, layout, computedGroups, hiddenIds, forest],
     );
+
+    // Whether a client-space point lies in the node's collapse-control corridor. The point is mapped into the
+    // viewport group's own space through its screen transform, so the current zoom, pan and any scale a host
+    // ancestor applies are all accounted for.
+    const pointerInCorridor = useCallback(
+      (id: string, clientX: number, clientY: number) => {
+        const rect = getNodeRect(id);
+        const ctm = viewportGroupRef.current?.getScreenCTM?.();
+        if (!rect || !ctm) return false;
+        const m = ctm.inverse();
+        return pointInCollapseControlCorridor(
+          collapseControlCorridor(rect),
+          m.a * clientX + m.c * clientY + m.e,
+          m.b * clientX + m.d * clientY + m.f,
+        );
+      },
+      [getNodeRect],
+    );
+
+    // A pointer leaving a node that has a collapse control keeps that control open when it leaves into the
+    // corridor between the node and the control (the pointer-move check below closes it again).
+    const handleNodePointerLeave = useCallback(
+      (id: string, e: React.PointerEvent) => {
+        handleNodeHoverEndWithDelay(id);
+        if (!onToggleCollapse || !(forest.childrenOf.get(id)?.length ?? 0)) return;
+        if (pointerInCorridor(id, e.clientX, e.clientY)) setCorridorNodeId(id);
+      },
+      [handleNodeHoverEndWithDelay, onToggleCollapse, forest, pointerInCorridor],
+    );
+
+    // While the control is held open by the corridor, any pointer movement outside the corridor closes it. The
+    // listener lives only while corridorNodeId is set, so it is gone once the control unmounts. Nothing here
+    // draws or hit-tests anything: the control itself is reached through its own layer (controlHoldId).
+    useEffect(() => {
+      if (!corridorNodeId) return;
+      const close = () => setCorridorNodeId(undefined);
+      const onMove = (e: PointerEvent) => {
+        if (!pointerInCorridor(corridorNodeId, e.clientX, e.clientY)) close();
+      };
+      document.addEventListener("pointermove", onMove);
+      document.documentElement.addEventListener("pointerleave", close);
+      return () => {
+        document.removeEventListener("pointermove", onMove);
+        document.documentElement.removeEventListener("pointerleave", close);
+      };
+    }, [corridorNodeId, pointerInCorridor]);
 
     // Node dragging. Pointer capture is deliberately NOT taken on pointerdown — capturing
     // retargets every subsequent event for that pointer to the capturing element, including the
@@ -4646,6 +4702,7 @@ export const GraphCanvas = React.forwardRef<HTMLDivElement, GraphCanvasProps>(
 
             {/* Single viewport transform — edges and nodes share this coordinate space */}
             <g
+              ref={viewportGroupRef}
               className="graph-viewport"
               data-testid="graph-viewport"
               transform={transform}
@@ -4922,7 +4979,7 @@ export const GraphCanvas = React.forwardRef<HTMLDivElement, GraphCanvasProps>(
                       aria-expanded={renderNode && hierarchy.hasChildren && hierarchy.onToggleCollapse ? !hierarchy.collapsed : undefined}
                       aria-label={renderNode && hierarchy.hasChildren && hierarchy.onToggleCollapse ? node.label : undefined}
                       onPointerEnter={() => handleNodeHoverStart(node.id)}
-                      onPointerLeave={() => handleNodeHoverEndWithDelay(node.id)}
+                      onPointerLeave={(e) => handleNodePointerLeave(node.id, e)}
                       onFocus={renderNode ? () => {
                         if (hierarchy.hasChildren && hierarchy.onToggleCollapse) {
                           handleNodeHoverStart(node.id);
@@ -5041,8 +5098,6 @@ export const GraphCanvas = React.forwardRef<HTMLDivElement, GraphCanvasProps>(
                         x={nodeRect.x}
                         y={nodeRect.y}
                         nodeWidth={nodeRect.width}
-                        nodeHeight={nodeRect.height}
-                        bridgeGap
                       />
                     );
                   })()}

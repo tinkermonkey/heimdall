@@ -6487,6 +6487,12 @@
   layer: testing
   targetLayer: application
   category: structural
+- source: testing.testcasesketch.collapse-control-corridor-holds-the-nodes-full-height-from-its-right-edge-to-the-controls-far-edge
+  target: application.applicationfunction.collapse-toggling
+  predicate: tests
+  layer: testing
+  targetLayer: application
+  category: structural
 - source: testing.testcasesketch.color-literal-check-rejects-a-component-literal
   target: motivation.requirement.a-mirror-can-restyle-the-library-from-one-file
   predicate: satisfies
@@ -8792,6 +8798,18 @@
   targetLayer: ux
   category: structural
 - source: testing.testcasesketch.graph-canvas-on-toggle-collapse-graph-collapse-control-goes-when-the-pointer-leaves-the-control-and-b896ff2c
+  target: application.applicationfunction.collapse-toggling
+  predicate: tests
+  layer: testing
+  targetLayer: application
+  category: structural
+- source: testing.testcasesketch.graph-canvas-on-toggle-collapse-graph-collapse-control-leaves-an-edge-in-its-corridor-hoverable-and-3fa0324a
+  target: application.applicationfunction.collapse-toggling
+  predicate: tests
+  layer: testing
+  targetLayer: application
+  category: structural
+- source: testing.testcasesketch.graph-canvas-on-toggle-collapse-graph-collapse-control-stays-through-a-corner-exit-after-a-zoom-and-261d7ceb
   target: application.applicationfunction.collapse-toggling
   predicate: tests
   layer: testing
@@ -22770,6 +22788,11 @@
   targetLayer: ux
   category: structural
 - source: testing.testcoveragetarget.collapse-toggling
+  target: testing.testcasesketch.collapse-control-corridor-holds-the-nodes-full-height-from-its-right-edge-to-the-controls-far-edge
+  predicate: composes
+  layer: testing
+  category: structural
+- source: testing.testcoveragetarget.collapse-toggling
   target: testing.testcasesketch.graph-canvas-on-toggle-collapse-a-leaf-node-reports-nothing-and-offers-no-control
   predicate: composes
   layer: testing
@@ -22785,7 +22808,17 @@
   layer: testing
   category: structural
 - source: testing.testcoveragetarget.collapse-toggling
+  target: testing.testcasesketch.graph-canvas-on-toggle-collapse-graph-collapse-control-leaves-an-edge-in-its-corridor-hoverable-and-3fa0324a
+  predicate: composes
+  layer: testing
+  category: structural
+- source: testing.testcoveragetarget.collapse-toggling
   target: testing.testcasesketch.graph-canvas-on-toggle-collapse-graph-collapse-control-reports-the-node-id-and-the-caller-collapses-93d1251e
+  predicate: composes
+  layer: testing
+  category: structural
+- source: testing.testcoveragetarget.collapse-toggling
+  target: testing.testcasesketch.graph-canvas-on-toggle-collapse-graph-collapse-control-stays-through-a-corner-exit-after-a-zoom-and-261d7ceb
   predicate: composes
   layer: testing
   category: structural
