@@ -195,6 +195,75 @@ test.describe('BranchMap, centered layout', () => {
     })
   })
 
+  // A narrow layout (layoutwidth) crowds the columns: each is a fraction of its side, narrower than the 54px a head's
+  // label reaches from its line (14 to the label, 40 minimum text width). The head's hit rect stays inside its column,
+  // so the next column's line still takes a click and a hover where the head's label would have reached.
+  for (const layoutWidth of [400, 600]) {
+    test(`a head's hit area stays off the neighbouring columns' lines in a narrow layout (${layoutWidth}px)`, async ({ page }) => {
+      await page.setViewportSize({ width: 1280, height: 1400 })
+      await open(page, `&fold=0&data=dense&layoutwidth=${layoutWidth}`)
+      const heads = await map(page).locator('[data-head-hit-id]').count()
+      expect(heads).toBeGreaterThan(0)
+
+      const result = await page.evaluate(() => {
+        const root = document.querySelector('[data-testid="branch-map-centered"]')!
+        const paths = [...root.querySelectorAll<SVGPathElement>('.branch-map__line-hit')]
+        const out: { id: string; width: number; covered: string[]; reached: string[]; probed: number }[] = []
+        for (const hit of root.querySelectorAll<SVGRectElement>('[data-head-hit-id]')) {
+          const id = hit.getAttribute('data-head-hit-id')!
+          const x0 = hit.x.baseVal.value
+          const x1 = x0 + hit.width.baseVal.value
+          const y0 = hit.y.baseVal.value
+          const y1 = y0 + hit.height.baseVal.value
+          // The head's own lane: its head id is the lane id and an `-h`.
+          const ownLane = id.replace(/-h\d*$/, '')
+          const head = root.querySelector(`[data-head-id="${id}"]`)!
+          const markBox = head.querySelector('.branch-map-centered__head-mark')!.getBoundingClientRect()
+          hit.scrollIntoView({ block: 'center' })
+          const covered: string[] = []
+          const reached: string[] = []
+          let probed = 0
+          for (const path of paths) {
+            const lane = path.closest('[data-line-id]')?.getAttribute('data-line-id') ?? '?'
+            if (lane === ownLane) continue
+            const len = path.getTotalLength()
+            // How far this line's drawn casing reaches from its centre, so the probe lands on its visible edge.
+            const casing = Math.max(0, ...[...path.closest('[data-line-id]')!.querySelectorAll('.branch-map-centered__casing')].map((c) => Number(c.getAttribute('stroke-width'))))
+            for (let at = 0; at <= len; at += 1) {
+              const p = path.getPointAtLength(at)
+              if (p.y < y0 || p.y > y1) continue
+              // The rect covering another lane's line, centre line, is the defect.
+              if (p.x >= x0 && p.x <= x1) { covered.push(lane); break }
+            }
+            // A point on that line at the head's own height, near the head, picks that line and not this head.
+            for (let at = 0; at <= len; at += 1) {
+              const p = path.getPointAtLength(at)
+              if (Math.abs(p.y - (y0 + y1) / 2) > 0.5 || Math.abs(p.x - (x0 + x1) / 2) > 80) continue
+              // The line's edge nearest the head, not its centre.
+              const edge = p.x + Math.sign((x0 + x1) / 2 - p.x) * Math.max(0, casing / 2 - 1)
+              const screen = new DOMPoint(edge, p.y).matrixTransform(path.getScreenCTM()!)
+              // Not under this head's own mark either (the mark is drawn, and takes its own click).
+              if (screen.x >= markBox.left - 1 && screen.x <= markBox.right + 1) continue
+              probed++
+              const top = document.elementFromPoint(screen.x, screen.y)
+              if (top && (top === hit || top.closest(`[data-head-id="${id}"]`))) { reached.push(lane); break }
+            }
+          }
+          out.push({ id, width: x1 - x0, covered, reached, probed })
+        }
+        return out
+      })
+
+      for (const r of result) {
+        expect(r.covered, `${r.id}: its hit rect covers no other lane's line`).toEqual([])
+        expect(r.reached, `${r.id}: a point on another lane's line, at the head's height, does not hit this head`).toEqual([])
+      }
+      expect(result.reduce((n, r) => n + r.probed, 0), 'points on neighbouring lines were probed').toBeGreaterThan(0)
+      // The clamp is what keeps it off: the label's own reach (54px) would not have fitted these columns.
+      expect(Math.min(...result.map((r) => r.width)), 'some head sits in a column narrower than its label reaches').toBeLessThan(54)
+    })
+  }
+
   test('a head draws what its run waits on after its label, and its line says so', async ({ page }) => {
     await open(page)
     const head = map(page).locator('[data-head-id="organic-h0"]')
