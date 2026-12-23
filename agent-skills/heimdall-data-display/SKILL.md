@@ -1,6 +1,6 @@
 ---
 name: heimdall-data-display
-description: Heimdall component guide for Data Display: StatTile, StatGrid, Table, Pagination, KVGrid, InspectorPanel, ResultCard, AssetCard, AssetGrid, MapCanvas, EmptyState
+description: Heimdall component guide for Data Display: StatTile, StatGrid, Table, Pagination, KVGrid, InspectorPanel, ResultCard, AssetCard, AssetGrid, MasonryGrid, MapCanvas, EmptyState
 ---
 
 Import all components from `@tinkermonkey/heimdall-ui`. Import the CSS once at your app entry point:
@@ -713,6 +713,65 @@ import { AssetGrid } from '@tinkermonkey/heimdall-ui'
 
 - Columns collapse responsively regardless of `columns`: at ≤1400px to `max(2, columns − 1)`, at ≤1024px to 2, at ≤640px to 1.
 - `columns` and `gap` are applied as inline CSS variables; passing `style` replaces them and the grid loses its column count. Use `className` instead.
+
+---
+
+## MasonryGrid
+
+Columns of tiles at their own aspect ratio. Items keep their order and each goes in the shortest column (a tie goes to the leftmost), so the grid reads across: the first items are the top row. Not CSS `column-count`, which reads down each column. `AssetGrid` is the uniform grid of equal cards; use this for images of different shapes.
+
+```tsx
+import { MasonryGrid, placeMasonry, resolveMasonryColumns } from '@tinkermonkey/heimdall-ui'
+```
+
+### Props
+
+| Prop | Type | Default | Description |
+| ---- | ---- | ------- | ----------- |
+| `items` | `readonly T[]` | required | The tiles' data, in reading order |
+| `getKey` | `(item: T, index: number) => Key` | required | A stable key per item |
+| `renderItem` | `(item: T, index: number) => ReactNode` | required | The tile; it fills its slot (`width: 100%; height: 100%`), the grid sizes the slot |
+| `getAspectRatio` | `(item: T) => number \| null \| undefined` | | The item's width / height, e.g. from an asset record. Used before any image loads, so tiles never move |
+| `defaultAspectRatio` | `number` | `4 / 3` | Ratio for an item `getAspectRatio` gives nothing (or a non-positive number) for |
+| `columns` | `number \| Record<number, number>` | `{ 0: 2, 768: 3, 1100: 4, 1400: 5 }` | A count, or a map of min-width px to count, matched against the grid's own width |
+| `gap` | `number` | `12` | Px between tiles, across and down |
+| `extraHeight` | `number` | `0` | Px added under each tile's image-shaped box, for a caption of fixed height |
+| `...ulProps` | | | Remaining props (`aria-label`, `className`, `id`, `ref`) go on the `<ul>` |
+
+### Usage
+
+```tsx
+<MasonryGrid
+  aria-label="Results"
+  items={assets}
+  getKey={(a) => a.id}
+  getAspectRatio={(a) => (a.width && a.height ? a.width / a.height : undefined)}
+  renderItem={(a) => <img src={a.url} alt={a.alt} style={{ width: '100%', height: '100%', objectFit: 'cover' }} />}
+/>
+```
+
+A tile with a caption under the image: give the caption a fixed height and pass it as `extraHeight`.
+
+```tsx
+<MasonryGrid
+  items={assets}
+  gap={16}
+  extraHeight={36}
+  getKey={(a) => a.id}
+  getAspectRatio={(a) => a.width / a.height}
+  renderItem={(a) => <ImageTile asset={a} captionHeight={36} />}
+/>
+```
+
+`placeMasonry({ ratios, columns, width, gap?, extraHeight?, defaultRatio? })` is the same placement as a pure function: it returns each item's `column`, `row`, `left`, `top`, `width` and `height`, plus `columnItems` (the item indices in each column, top to bottom), for arrow-key navigation by column. `resolveMasonryColumns(columns, width)` is the column count for a width. `DEFAULT_MASONRY_COLUMNS` and `DEFAULT_MASONRY_ASPECT_RATIO` are the defaults above.
+
+### Gotchas
+
+- Columns follow the grid's own width (a `ResizeObserver`), not the viewport, so a gallery beside a side panel counts the room it has. Breakpoints are min-widths: `768: 3` means 3 columns from 768px.
+- The markup is a flat `<ul role="list">` of `<li>` in item order, absolutely positioned, so reading order and Tab order are item order. No focus is trapped.
+- A tile's height is the column width divided by its ratio, plus `extraHeight`. A tile taller than its slot overflows it, unclipped; size the tile's content to fit, or give it an `overflow` rule.
+- Before the grid has a width (server render, a hidden grid) the tiles stack in one column; they place themselves as soon as it is measured.
+- Passing `style` keeps the grid's own `height`; do not set `position` or `height` on the `<ul>`.
 
 ---
 

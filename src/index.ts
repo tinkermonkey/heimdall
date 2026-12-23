@@ -546,6 +546,17 @@ export { useMediaQuery } from './hooks/useMediaQuery'
 export { useControllable } from './hooks/useControllable'
 export { AssetCard, type AssetCardProps, type AssetThumb } from './components/AssetCard'
 export { AssetGrid, type AssetGridProps } from './components/AssetGrid'
+export { MasonryGrid, type MasonryGridProps } from './components/MasonryGrid'
+export {
+  placeMasonry,
+  resolveMasonryColumns,
+  DEFAULT_MASONRY_COLUMNS,
+  DEFAULT_MASONRY_ASPECT_RATIO,
+  type MasonryColumns,
+  type MasonryLayout,
+  type MasonryLayoutInput,
+  type MasonryPlacement,
+} from './utils/masonryLayout'
 export {
   Calendar,
   type CalendarView,
