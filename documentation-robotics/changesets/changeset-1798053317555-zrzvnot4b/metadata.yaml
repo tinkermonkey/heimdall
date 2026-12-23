@@ -1,0 +1,14 @@
+id: changeset-1798053317555-zrzvnot4b
+name: extract-0da63c4..306ab36
+description: "As-built record of the review fixes to MasonryGrid (#811, PR #814): sketches for the new Vitest cases."
+created: 2026-12-23T19:15:17.583Z
+modified: 2026-12-23T19:16:08.260Z
+status: recorded
+baseSnapshot: v2:sha256:5b01af9b1b140a4c2c76df907fc79d2dd69f206a61882235a32c334e74b2b1bc
+origin:
+  kind: extract
+purpose: verification
+verifies: changeset-1798053296606-4vbbybste
+scope:
+  since: origin/main
+  codeCommit: 306ab364fd9644fec3dc43ff4c8e7293b2e0c4ed

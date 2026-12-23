@@ -1,0 +1,13 @@
+id: changeset-1798053296606-4vbbybste
+name: masonry-grid-measure-811-review
+description: |-
+  Review follow-up to masonry-grid-measure-811 (#811, PR #814): the new MasonryGrid test sketches are composed by `testing.testcoveragetarget.masonry-grid` and linked to the component, and the three tests added in review get sketches.
+
+  **In scope:** `compose` links from the coverage target to the 16 sketches the first plan added (7 had no relationship at all), `tests` links from the 7 component and Playwright sketches, and sketches for the review's new Vitest cases.
+created: 2026-12-23T19:14:56.631Z
+modified: 2026-12-23T19:16:08.151Z
+status: committed
+baseSnapshot: v2:sha256:5b01af9b1b140a4c2c76df907fc79d2dd69f206a61882235a32c334e74b2b1bc
+origin:
+  kind: plan
+purpose: plan

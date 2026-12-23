@@ -39350,6 +39350,24 @@ testing.testcasesketch.masonry-grid-renders-a-list-with-one-item-per-entry-in-it
     created_at: 2026-12-23T17:23:24.413Z
     updated_at: 2026-12-23T17:23:24.413Z
     version: 1
+testing.testcasesketch.masonry-grid-renders-the-same-under-strict-mode-measured-and-not:
+  id: ca9921e7-c57b-4902-8055-fb2fd441c9ea
+  path: testing.testcasesketch.masonry-grid-renders-the-same-under-strict-mode-measured-and-not
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: MasonryGrid > renders the same under StrictMode, measured and not
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: src/components/__tests__/MasonryGrid.test.tsx
+        symbol: MasonryGrid > renders the same under StrictMode, measured and not
+  metadata:
+    created_at: 2026-12-23T19:15:36.836Z
+    updated_at: 2026-12-23T19:15:36.836Z
+    version: 1
 testing.testcasesketch.masonry-grid-responsive-to-its-own-width-re-counts-its-columns-when-the-window-is-resized:
   id: 9abbe14c-8266-43cf-8a3e-76836dcafd35
   path: testing.testcasesketch.masonry-grid-responsive-to-its-own-width-re-counts-its-columns-when-the-window-is-resized
@@ -39403,6 +39421,24 @@ testing.testcasesketch.masonry-grid-stays-unplaced-while-the-grid-has-no-width-a
   metadata:
     created_at: 2026-12-23T17:23:24.413Z
     updated_at: 2026-12-23T17:23:24.413Z
+    version: 1
+testing.testcasesketch.masonry-grid-survives-a-gap-that-is-not-a-usable-number-before-it-is-measured:
+  id: e9017c98-20fd-4304-b3d3-31cc9f3911aa
+  path: testing.testcasesketch.masonry-grid-survives-a-gap-that-is-not-a-usable-number-before-it-is-measured
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: MasonryGrid > survives a gap that is not a usable number, before it is measured
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: src/components/__tests__/MasonryGrid.test.tsx
+        symbol: MasonryGrid > survives a gap that is not a usable number, before it is measured
+  metadata:
+    created_at: 2026-12-23T19:15:36.837Z
+    updated_at: 2026-12-23T19:15:36.837Z
     version: 1
 testing.testcasesketch.masonry-grid-uses-a-fixed-column-count-or-the-narrowest-entry-of-a-map-that-starts-above-0-as-the-69af2200:
   id: 609eedaa-0535-4516-8690-69bfdadb1f1a
@@ -51288,6 +51324,24 @@ testing.testcasesketch.sticky-masonry-columns-follows-the-width-once-it-is-more-
   metadata:
     created_at: 2026-12-23T19:08:07.067Z
     updated_at: 2026-12-23T19:08:07.067Z
+    version: 1
+testing.testcasesketch.sticky-masonry-columns-holds-a-count-across-breakpoints-closer-together-than-the-margin:
+  id: 39ee2db0-1588-44e8-a8d7-c048d8e87cd6
+  path: testing.testcasesketch.sticky-masonry-columns-holds-a-count-across-breakpoints-closer-together-than-the-margin
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: stickyMasonryColumns > holds a count across breakpoints closer together than the margin
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: src/utils/__tests__/masonryLayout.test.ts
+        symbol: stickyMasonryColumns > holds a count across breakpoints closer together than the margin
+  metadata:
+    created_at: 2026-12-23T19:15:36.837Z
+    updated_at: 2026-12-23T19:15:36.837Z
     version: 1
 testing.testcasesketch.sticky-masonry-columns-is-a-function-of-the-width-and-the-previous-count-alone-and-ignores-a-fixed-252377d2:
   id: 408903fe-a117-48c6-b48a-df628271c293

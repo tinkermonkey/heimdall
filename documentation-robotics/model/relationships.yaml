@@ -14247,6 +14247,60 @@
   layer: testing
   targetLayer: ux
   category: structural
+- source: testing.testcasesketch.masonry-grid-at-a-breakpoint-edge-keeps-3-columns-while-the-width-wobbles-by-a-scrollbar-below-768-f06fcaad
+  target: ux.librarycomponent.masonry-grid
+  predicate: tests
+  layer: testing
+  targetLayer: ux
+  category: structural
+- source: testing.testcasesketch.masonry-grid-at-a-breakpoint-edge-leaves-the-count-alone-away-from-every-edge
+  target: ux.librarycomponent.masonry-grid
+  predicate: tests
+  layer: testing
+  targetLayer: ux
+  category: structural
+- source: testing.testcasesketch.masonry-grid-before-its-first-measure-server-markup-811-gives-every-tile-a-height-and-a-place-at-692e594e
+  target: ux.librarycomponent.masonry-grid
+  predicate: tests
+  layer: testing
+  targetLayer: ux
+  category: structural
+- source: testing.testcasesketch.masonry-grid-before-its-first-measure-server-markup-811-scales-with-the-grids-width
+  target: ux.librarycomponent.masonry-grid
+  predicate: tests
+  layer: testing
+  targetLayer: ux
+  category: structural
+- source: testing.testcasesketch.masonry-grid-gives-every-tile-a-position-and-a-height-before-it-is-measured-at-the-smallest-5e235aa6
+  target: ux.librarycomponent.masonry-grid
+  predicate: tests
+  layer: testing
+  targetLayer: ux
+  category: structural
+- source: testing.testcasesketch.masonry-grid-renders-the-same-under-strict-mode-measured-and-not
+  target: ux.librarycomponent.masonry-grid
+  predicate: tests
+  layer: testing
+  targetLayer: ux
+  category: structural
+- source: testing.testcasesketch.masonry-grid-settles-on-one-column-count-when-its-own-width-depends-on-the-count-at-a-breakpoint-17fda9c9
+  target: ux.librarycomponent.masonry-grid
+  predicate: tests
+  layer: testing
+  targetLayer: ux
+  category: structural
+- source: testing.testcasesketch.masonry-grid-survives-a-gap-that-is-not-a-usable-number-before-it-is-measured
+  target: ux.librarycomponent.masonry-grid
+  predicate: tests
+  layer: testing
+  targetLayer: ux
+  category: structural
+- source: testing.testcasesketch.masonry-grid-uses-a-fixed-column-count-or-the-narrowest-entry-of-a-map-that-starts-above-0-as-the-69af2200
+  target: ux.librarycomponent.masonry-grid
+  predicate: tests
+  layer: testing
+  targetLayer: ux
+  category: structural
 - source: testing.testcasesketch.median-is-the-middle-of-three-and-the-lower-of-two
   target: motivation.requirement.layout-engines-are-timed-against-their-scaling-budgets
   predicate: satisfies
@@ -18508,6 +18562,12 @@
   targetLayer: application
   category: structural
 - source: testing.testcasesketch.sticky-masonry-columns-follows-the-width-once-it-is-more-than-the-margin-past-a-breakpoint-both-ways
+  target: ux.librarycomponent.masonry-grid
+  predicate: tests
+  layer: testing
+  targetLayer: ux
+  category: structural
+- source: testing.testcasesketch.sticky-masonry-columns-holds-a-count-across-breakpoints-closer-together-than-the-margin
   target: ux.librarycomponent.masonry-grid
   predicate: tests
   layer: testing
@@ -33089,6 +33149,16 @@
   targetLayer: ux
   category: structural
 - source: testing.testcoveragetarget.masonry-grid
+  target: testing.testcasesketch.masonry-grid-at-a-breakpoint-edge-keeps-3-columns-while-the-width-wobbles-by-a-scrollbar-below-768-f06fcaad
+  predicate: composes
+  layer: testing
+  category: structural
+- source: testing.testcoveragetarget.masonry-grid
+  target: testing.testcasesketch.masonry-grid-at-a-breakpoint-edge-leaves-the-count-alone-away-from-every-edge
+  predicate: composes
+  layer: testing
+  category: structural
+- source: testing.testcoveragetarget.masonry-grid
   target: testing.testcasesketch.masonry-grid-at-width-px-has-columns-columns-the-first-row-on-top-and-each-tile-in-the-shortest-f64d9871
   predicate: composes
   layer: testing
@@ -33114,7 +33184,22 @@
   layer: testing
   category: structural
 - source: testing.testcoveragetarget.masonry-grid
+  target: testing.testcasesketch.masonry-grid-before-its-first-measure-server-markup-811-gives-every-tile-a-height-and-a-place-at-692e594e
+  predicate: composes
+  layer: testing
+  category: structural
+- source: testing.testcoveragetarget.masonry-grid
+  target: testing.testcasesketch.masonry-grid-before-its-first-measure-server-markup-811-scales-with-the-grids-width
+  predicate: composes
+  layer: testing
+  category: structural
+- source: testing.testcoveragetarget.masonry-grid
   target: testing.testcasesketch.masonry-grid-counts-columns-from-the-grids-own-width-through-the-breakpoint-map
+  predicate: composes
+  layer: testing
+  category: structural
+- source: testing.testcoveragetarget.masonry-grid
+  target: testing.testcasesketch.masonry-grid-gives-every-tile-a-position-and-a-height-before-it-is-measured-at-the-smallest-5e235aa6
   predicate: composes
   layer: testing
   category: structural
@@ -33134,12 +33219,32 @@
   layer: testing
   category: structural
 - source: testing.testcoveragetarget.masonry-grid
+  target: testing.testcasesketch.masonry-grid-renders-the-same-under-strict-mode-measured-and-not
+  predicate: composes
+  layer: testing
+  category: structural
+- source: testing.testcoveragetarget.masonry-grid
   target: testing.testcasesketch.masonry-grid-responsive-to-its-own-width-re-counts-its-columns-when-the-window-is-resized
   predicate: composes
   layer: testing
   category: structural
 - source: testing.testcoveragetarget.masonry-grid
+  target: testing.testcasesketch.masonry-grid-settles-on-one-column-count-when-its-own-width-depends-on-the-count-at-a-breakpoint-17fda9c9
+  predicate: composes
+  layer: testing
+  category: structural
+- source: testing.testcoveragetarget.masonry-grid
   target: testing.testcasesketch.masonry-grid-stays-unplaced-while-the-grid-has-no-width-and-renders-an-empty-list
+  predicate: composes
+  layer: testing
+  category: structural
+- source: testing.testcoveragetarget.masonry-grid
+  target: testing.testcasesketch.masonry-grid-survives-a-gap-that-is-not-a-usable-number-before-it-is-measured
+  predicate: composes
+  layer: testing
+  category: structural
+- source: testing.testcoveragetarget.masonry-grid
+  target: testing.testcasesketch.masonry-grid-uses-a-fixed-column-count-or-the-narrowest-entry-of-a-map-that-starts-above-0-as-the-69af2200
   predicate: composes
   layer: testing
   category: structural
@@ -33175,6 +33280,26 @@
   category: structural
 - source: testing.testcoveragetarget.masonry-grid
   target: testing.testcasesketch.place-masonry-does-not-move-a-tile-for-a-later-one
+  predicate: composes
+  layer: testing
+  category: structural
+- source: testing.testcoveragetarget.masonry-grid
+  target: testing.testcasesketch.place-masonry-fallback-counts-the-gap-and-the-caption-in-the-lengths-and-matches-place-masonry-at-93e86581
+  predicate: composes
+  layer: testing
+  category: structural
+- source: testing.testcoveragetarget.masonry-grid
+  target: testing.testcasesketch.place-masonry-fallback-gives-each-tile-a-height-and-a-position-that-match-place-masonry-at-any-width
+  predicate: composes
+  layer: testing
+  category: structural
+- source: testing.testcoveragetarget.masonry-grid
+  target: testing.testcasesketch.place-masonry-fallback-has-no-height-for-no-items-and-survives-bad-input
+  predicate: composes
+  layer: testing
+  category: structural
+- source: testing.testcoveragetarget.masonry-grid
+  target: testing.testcasesketch.place-masonry-fallback-writes-a-length-as-a-calc-in-container-query-units
   predicate: composes
   layer: testing
   category: structural
@@ -33235,6 +33360,36 @@
   category: structural
 - source: testing.testcoveragetarget.masonry-grid
   target: testing.testcasesketch.resolve-masonry-columns-uses-the-narrowest-entry-below-a-map-that-starts-above-0
+  predicate: composes
+  layer: testing
+  category: structural
+- source: testing.testcoveragetarget.masonry-grid
+  target: testing.testcasesketch.sticky-masonry-columns-follows-the-width-once-it-is-more-than-the-margin-past-a-breakpoint-both-ways
+  predicate: composes
+  layer: testing
+  category: structural
+- source: testing.testcoveragetarget.masonry-grid
+  target: testing.testcasesketch.sticky-masonry-columns-holds-a-count-across-breakpoints-closer-together-than-the-margin
+  predicate: composes
+  layer: testing
+  category: structural
+- source: testing.testcoveragetarget.masonry-grid
+  target: testing.testcasesketch.sticky-masonry-columns-is-a-function-of-the-width-and-the-previous-count-alone-and-ignores-a-fixed-252377d2
+  predicate: composes
+  layer: testing
+  category: structural
+- source: testing.testcoveragetarget.masonry-grid
+  target: testing.testcasesketch.sticky-masonry-columns-is-resolve-masonry-columns-before-the-first-measure-and-away-from-every-773d4e62
+  predicate: composes
+  layer: testing
+  category: structural
+- source: testing.testcoveragetarget.masonry-grid
+  target: testing.testcasesketch.sticky-masonry-columns-keeps-the-count-a-scrollbar-wide-wobble-across-a-breakpoint-would-flip
+  predicate: composes
+  layer: testing
+  category: structural
+- source: testing.testcoveragetarget.masonry-grid
+  target: testing.testcasesketch.sticky-masonry-columns-wobbles-of-a-scrollbar-at-every-default-breakpoint-keep-one-count
   predicate: composes
   layer: testing
   category: structural

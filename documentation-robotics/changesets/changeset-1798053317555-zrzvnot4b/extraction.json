@@ -1,0 +1,43 @@
+{
+  "version": 1,
+  "changesetId": "changeset-1798053317555-zrzvnot4b",
+  "changesetName": "extract-0da63c4..306ab36",
+  "gitHead": "306ab364fd9644fec3dc43ff4c8e7293b2e0c4ed",
+  "since": "origin/main",
+  "base": "0da63c4ddb791c81429b32332472e588862d6c22",
+  "layers": null,
+  "writtenAt": "2026-12-23T19:15:31.210Z",
+  "staged": [
+    {
+      "id": "testing.testcasesketch.masonry-grid-renders-the-same-under-strict-mode-measured-and-not",
+      "file": "src/components/__tests__/MasonryGrid.test.tsx",
+      "symbol": "MasonryGrid > renders the same under StrictMode, measured and not",
+      "name": "MasonryGrid > renders the same under StrictMode, measured and not",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.masonry-grid-survives-a-gap-that-is-not-a-usable-number-before-it-is-measured",
+      "file": "src/components/__tests__/MasonryGrid.test.tsx",
+      "symbol": "MasonryGrid > survives a gap that is not a usable number, before it is measured",
+      "name": "MasonryGrid > survives a gap that is not a usable number, before it is measured",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.sticky-masonry-columns-holds-a-count-across-breakpoints-closer-together-than-the-margin",
+      "file": "src/utils/__tests__/masonryLayout.test.ts",
+      "symbol": "stickyMasonryColumns > holds a count across breakpoints closer together than the margin",
+      "name": "stickyMasonryColumns > holds a count across breakpoints closer together than the margin",
+      "origin": {
+        "by": "agent"
+      }
+    }
+  ],
+  "updated": [],
+  "candidateDeletes": [],
+  "suggestedLinks": [],
+  "suggestedDeletes": []
+}
