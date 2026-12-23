@@ -1175,6 +1175,23 @@ application.applicationfunction.layered-reach-computation:
     created_at: 2026-11-23T16:44:40.173Z
     updated_at: 2026-11-23T16:44:40.173Z
     version: 1
+application.applicationfunction.layout-benchmarking:
+  id: f3a09ce0-2bb4-445a-bfe8-17d9d49930cf
+  path: application.applicationfunction.layout-benchmarking
+  spec_node_id: application.applicationfunction
+  type: applicationfunction
+  layer_id: application
+  name: Layout Benchmarking
+  description: "main() in scripts/bench-layout.mjs with selectSuite() in scripts/bench-layout/suite.mjs and formatTable() in scripts/bench-layout/report.mjs: lays out each engine's scaling fixtures cold and pinned in a worker, takes the median of up to 3 runs, and prints it against the budget (1 s up to 250 nodes, 3 s above, pinned re-layout at most 1.25 x cold + 25 ms, galaxy drag frame 16.7 ms) with an ok / OVER mark."
+  source_reference:
+    provenance: manual
+    locations:
+      - file: scripts/bench-layout.mjs
+        symbol: main
+  metadata:
+    created_at: 2026-12-23T17:20:22.674Z
+    updated_at: 2026-12-23T17:20:22.674Z
+    version: 1
 application.applicationfunction.layout-input-cleaning:
   id: 7821cdb5-49bd-48cf-a647-a20d5e6b0d57
   path: application.applicationfunction.layout-input-cleaning
