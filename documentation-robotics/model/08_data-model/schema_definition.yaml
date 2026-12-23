@@ -895,7 +895,7 @@ data-model.schemadefinition.orthogonal-layout-options:
   type: schemadefinition
   layer_id: data-model
   name: OrthogonalLayoutOptions
-  description: "Tuning for orthogonalLayout: clearance, laneSpacing, lanes, bendPenalty, crossingPenalty, componentGap, orderingSweeps, isPageNode, viewWrap (wrap a page's view fan after that many cells; default 0), hubBuses (declare bus groups; default true: on the lattice the port plan buses a node side only when its node cannot hold its ends or the router cannot reach them from their own ports, #587; on the channel router a side past BUS_PORT_LIMIT when a routing leaves edges unrouted, #563), sidePorts (deprecated since #587, no effect), scope (auto, cold, sketch) and refine. drawnGrid (#606): the grid a previous run drew (its result's `grid`), passed with that run's own output pinned, the same nodes at the same sizes; read only when every node is pinned off the base lattice and on its lines, so a still re-run keeps the lines a drag emptied. It is one run's input: orthogonalLayout() reads it from these options and OrthogonalLayout.layout from its third argument, while the OrthogonalLayout constructor ignores it."
+  description: "Tuning for orthogonalLayout: clearance, laneSpacing, lanes, bendPenalty, crossingPenalty, componentGap, orderingSweeps, isPageNode, viewWrap (wrap a page's view fan after that many cells; default 0), hubBuses (declare bus groups; default true: on the lattice the port plan buses a node side only when its node cannot hold its ends or the router cannot reach them from their own ports, #587; on the channel router a side past BUS_PORT_LIMIT when a routing leaves edges unrouted, #563), sidePorts (deprecated since #587, no effect), scope (auto, cold, sketch) and refine. drawnGrid (#606): the grid a previous run drew (its result's `grid`), passed with that run's own output, the same nodes at the same sizes, every node pinned there or (#633) positioned there in a sketch; read only when a node is off the base lattice's lines and every node is on the grid's lines, so a still re-run keeps the lines a drag emptied. A sketch read on it is held as pins are (#633). It is one run's input: orthogonalLayout() reads it from these options and OrthogonalLayout.layout from its third argument, while the OrthogonalLayout constructor ignores it."
   attributes:
     title: OrthogonalLayoutOptions
     type: object
@@ -906,8 +906,8 @@ data-model.schemadefinition.orthogonal-layout-options:
         symbol: OrthogonalLayoutOptions
   metadata:
     created_at: 2026-11-23T16:44:40.174Z
-    updated_at: 2026-12-22T21:20:13.622Z
-    version: 3
+    updated_at: 2026-12-23T16:19:48.964Z
+    version: 4
 data-model.schemadefinition.orthogonal-layout-result:
   id: 175a0c5e-b44a-4e47-9906-bb00e0b9af75
   path: data-model.schemadefinition.orthogonal-layout-result
@@ -915,7 +915,7 @@ data-model.schemadefinition.orthogonal-layout-result:
   type: schemadefinition
   layer_id: data-model
   name: OrthogonalLayoutResult
-  description: "Return shape of orthogonalLayout: positions, routes (one polyline per input edge, box boundary to box boundary; an empty one for an edge the engine drops, a self-loop or an edge with an unknown end, counted in stats.droppedEdges, #570), groups (the bus group per edge: hub buses, from either router, #563), grid (the x and y lines node centres sit on, sized per row and column with the channel router, #444; passed back as the next pinned run's drawnGrid, #606), cell (the base pitch), origin and stats."
+  description: "Return shape of orthogonalLayout: positions, routes (one polyline per input edge, box boundary to box boundary; an empty one for an edge the engine drops, a self-loop or an edge with an unknown end, counted in stats.droppedEdges, #570), groups (the bus group per edge: hub buses, from either router, #563), grid (the x and y lines node centres sit on, sized per row and column with the channel router, #444; passed back as the next run's drawnGrid, its nodes pinned or (#633) sketched there, #606), cell (the base pitch), origin and stats."
   attributes:
     title: OrthogonalLayoutResult
     type: object
@@ -926,8 +926,8 @@ data-model.schemadefinition.orthogonal-layout-result:
         symbol: OrthogonalLayoutResult
   metadata:
     created_at: 2026-11-23T16:44:40.174Z
-    updated_at: 2026-12-22T21:20:13.622Z
-    version: 3
+    updated_at: 2026-12-23T16:19:48.964Z
+    version: 4
 data-model.schemadefinition.orthogonal-layout-stats:
   id: 429ea216-1d20-4e50-9678-951b5942bd79
   path: data-model.schemadefinition.orthogonal-layout-stats
@@ -935,7 +935,7 @@ data-model.schemadefinition.orthogonal-layout-stats:
   type: schemadefinition
   layer_id: data-model
   name: OrthogonalLayoutStats
-  description: 'Diagnostics returned with an orthogonal layout, including router: "lattice" (exact, graphs up to 150 edges) or "channel" (orthogonalChannelRouter, larger graphs), plus fallbackRoutes (edges no router could fit in its capacity: a direct L on the lattice, a route over capacity around the nodes on the channel path, #563; 0 is the goal), droppedEdges (self-loops and edges with an unknown end, which get an empty route, #570), portExceptions (lattice only, #587: edges not routed from their planned ports and routed from a free port instead, including those taken off plan to stay within the bend bar; 0 is the goal), portClashes (channel router only, #630: facing stubs on one line that no order of their turns could separate; 0 is the goal), stackedEnds (both routers, #625: the edge ends the port plan put on a line another end of their side already holds, because the node is too full for its ends; 0 is the goal), pitch counts, busEdges (edges in a declared hub bus group), and for anchored input (pins or a sketch, #588) anchorGrid, the grid it was read on (''lattice'', ''cold'', ''own'' or ''drawn''; ''drawn'' is the previous run''s grid passed back as drawnGrid, a still re-run, #606), and heldPin, the id of the pin the grid is drawn around.'
+  description: 'Diagnostics returned with an orthogonal layout, including router: "lattice" (exact, graphs up to 150 edges) or "channel" (orthogonalChannelRouter, larger graphs), plus fallbackRoutes (edges no router could fit in its capacity: a direct L on the lattice, a route over capacity around the nodes on the channel path, #563; 0 is the goal), droppedEdges (self-loops and edges with an unknown end, which get an empty route, #570), portExceptions (lattice only, #587: edges not routed from their planned ports and routed from a free port instead, including those taken off plan to stay within the bend bar; 0 is the goal), portClashes (channel router only, #630: facing stubs on one line that no order of their turns could separate; 0 is the goal), stackedEnds (both routers, #625: the edge ends the port plan put on a line another end of their side already holds, because the node is too full for its ends; 0 is the goal), pitch counts, busEdges (edges in a declared hub bus group), and for anchored input (pins or a sketch, #588) anchorGrid, the grid it was read on (''lattice'', ''cold'', ''own'' or ''drawn''; ''drawn'' is the previous run''s grid passed back as drawnGrid, a still re-run, #606), and heldPin, the id of the pin the grid is drawn around (a sketch held on the drawn grid reports none, #633).'
   attributes:
     title: OrthogonalLayoutStats
     type: object
@@ -946,8 +946,8 @@ data-model.schemadefinition.orthogonal-layout-stats:
         symbol: OrthogonalLayoutStats
   metadata:
     created_at: 2026-11-23T16:44:40.174Z
-    updated_at: 2026-12-22T21:20:13.629Z
-    version: 3
+    updated_at: 2026-12-23T16:19:48.964Z
+    version: 4
 data-model.schemadefinition.otlp-traces-data:
   id: 60da11f0-82f7-4c4a-9810-90828b6e69d7
   path: data-model.schemadefinition.otlp-traces-data

@@ -912,6 +912,40 @@ testing.testcasesketch.anchor-snap-reading-pins-on-the-drawn-grid-606-reads-a-sk
     created_at: 2026-12-15T15:10:29.737Z
     updated_at: 2026-12-15T15:10:29.737Z
     version: 1
+testing.testcasesketch.anchor-snap-reading-pins-on-the-drawn-grid-606-reads-a-sketch-that-looks-uniform-on-the-drawn-grid-2909efba:
+  id: 13765af7-1ee4-4105-b0d0-92645bf2dda3
+  path: testing.testcasesketch.anchor-snap-reading-pins-on-the-drawn-grid-606-reads-a-sketch-that-looks-uniform-on-the-drawn-grid-2909efba
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: AnchorSnap reading pins on the drawn grid (#606) > reads a sketch that looks uniform on the drawn grid, and leaves one on the lattice's lines to the lattice
+  description: "#633: a 4x3 sketch (no pins) whose rows 0/146/308 are off the 100 px lattice, passed uniformSketch true: reads 'drawn' and keeps row 146. A uniform sketch all on the lattice's lines is not read on the drawn grid. Fails before the fix."
+  attributes:
+    status: automated
+  source_reference:
+    provenance: manual
+    locations:
+      - file: src/utils/__tests__/orthogonalSnap.test.ts
+        symbol: AnchorSnap reading pins on the drawn grid (#606) > reads a sketch that looks uniform on the drawn grid, and leaves one on the lattice's lines to the lattice
+  accepted_gaps:
+    - direction: incoming
+      predicate: composes
+      other_spec_node_id: testing.testcoveragetarget
+      reason: "Like its sibling #606, #627 and #633 drawn-grid sketches in this suite, which no coverage target composes; it tests the anchor snap stage directly."
+      decided_by: agent
+      decided_at: 2026-12-23T16:09:21.482Z
+      changeset: changeset-1798042117297-xenks9env
+    - direction: outgoing
+      predicate: validates
+      other_spec_node_id: testing.coveragerequirement
+      reason: Its sibling drawn-grid sketches validate no coverage requirement either; it satisfies motivation.requirement.orthogonal-pinned-re-layout-keeps-every-cell.
+      decided_by: agent
+      decided_at: 2026-12-23T16:09:28.593Z
+      changeset: changeset-1798042117297-xenks9env
+  metadata:
+    created_at: 2026-12-23T16:08:57.655Z
+    updated_at: 2026-12-23T16:08:57.655Z
+    version: 1
 testing.testcasesketch.anchor-snap-reading-pins-on-the-drawn-grid-606-reads-pins-all-on-the-drawn-grid-on-it-the-emptied-f764f777:
   id: 89cc7bff-6bda-472c-8c1d-e9976a3cfe2d
   path: testing.testcasesketch.anchor-snap-reading-pins-on-the-drawn-grid-606-reads-pins-all-on-the-drawn-grid-on-it-the-emptied-f764f777
@@ -39651,6 +39685,108 @@ testing.testcasesketch.orthogonal-layout-re-run-given-the-grid-it-drew-606-reads
   metadata:
     created_at: 2026-12-14T22:56:32.068Z
     updated_at: 2026-12-14T22:56:32.068Z
+    version: 1
+testing.testcasesketch.orthogonal-layout-re-run-of-a-sketch-of-its-own-channel-output-given-the-grid-it-drew-633-keeps-993497e6:
+  id: 27628eb8-a26f-42bd-9a0e-f9e049c928b9
+  path: testing.testcasesketch.orthogonal-layout-re-run-of-a-sketch-of-its-own-channel-output-given-the-grid-it-drew-633-keeps-993497e6
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: orthogonalLayout re-run of a sketch of its own channel output, given the grid it drew (#633) > keeps every node of a sketch of each drag's output (${name}, %s cards)
+  description: "Motivation and apm layers at four card profiles: every node dragged two ways, the drag's output re-run as a sketch with the grid it drew moves no node and reports no heldPin. The motivation cases fail with the uniform-sketch read alone (up to 10 nodes moved); apm guards the lattice's side."
+  attributes:
+    status: automated
+  source_reference:
+    provenance: manual
+    locations:
+      - file: src/utils/__tests__/orthogonalSnap.test.ts
+        symbol: orthogonalLayout re-run of a sketch of its own channel output, given the grid it drew (#633) > keeps every node of a sketch of each drag's output (${name}, %s cards)
+  accepted_gaps:
+    - direction: incoming
+      predicate: composes
+      other_spec_node_id: testing.testcoveragetarget
+      reason: "Like its sibling #606, #627 and #633 drawn-grid sketches in this suite, which no coverage target composes; it tests the anchor snap stage directly."
+      decided_by: agent
+      decided_at: 2026-12-23T16:09:25.727Z
+      changeset: changeset-1798042117297-xenks9env
+    - direction: outgoing
+      predicate: validates
+      other_spec_node_id: testing.coveragerequirement
+      reason: Its sibling drawn-grid sketches validate no coverage requirement either; it satisfies motivation.requirement.orthogonal-pinned-re-layout-keeps-every-cell.
+      decided_by: agent
+      decided_at: 2026-12-23T16:09:32.335Z
+      changeset: changeset-1798042117297-xenks9env
+  metadata:
+    created_at: 2026-12-23T16:08:57.656Z
+    updated_at: 2026-12-23T16:08:57.656Z
+    version: 1
+testing.testcasesketch.orthogonal-layout-re-run-of-a-sketch-of-its-own-channel-output-given-the-grid-it-drew-633-keeps-ed30d353:
+  id: 7aceb4de-cb3a-4c3d-b504-0b901ceeb215
+  path: testing.testcasesketch.orthogonal-layout-re-run-of-a-sketch-of-its-own-channel-output-given-the-grid-it-drew-633-keeps-ed30d353
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: orthogonalLayout re-run of a sketch of its own channel output, given the grid it drew (#633) > keeps every node of a sketch of its cold output (%s cards)
+  description: "DR spec motivation layer (fixture dr-spec-motivation-intra.json) at default, narrow, wide and labelled cards: a sketch of the cold channel output, scope 'sketch' and 'auto', with its drawn grid reads 'drawn', is drawn by the channel router, reports no heldPin and moves no node. Fails before the fix at default (9 moved), narrow (3) and wide cards."
+  attributes:
+    status: automated
+  source_reference:
+    provenance: manual
+    locations:
+      - file: src/utils/__tests__/orthogonalSnap.test.ts
+        symbol: orthogonalLayout re-run of a sketch of its own channel output, given the grid it drew (#633) > keeps every node of a sketch of its cold output (%s cards)
+  accepted_gaps:
+    - direction: incoming
+      predicate: composes
+      other_spec_node_id: testing.testcoveragetarget
+      reason: "Like its sibling #606, #627 and #633 drawn-grid sketches in this suite, which no coverage target composes; it tests the anchor snap stage directly."
+      decided_by: agent
+      decided_at: 2026-12-23T16:09:24.697Z
+      changeset: changeset-1798042117297-xenks9env
+    - direction: outgoing
+      predicate: validates
+      other_spec_node_id: testing.coveragerequirement
+      reason: Its sibling drawn-grid sketches validate no coverage requirement either; it satisfies motivation.requirement.orthogonal-pinned-re-layout-keeps-every-cell.
+      decided_by: agent
+      decided_at: 2026-12-23T16:09:30.131Z
+      changeset: changeset-1798042117297-xenks9env
+  metadata:
+    created_at: 2026-12-23T16:08:57.656Z
+    updated_at: 2026-12-23T16:08:57.656Z
+    version: 1
+testing.testcasesketch.orthogonal-layout-re-run-of-a-sketch-of-its-own-channel-output-given-the-grid-it-drew-633-lays-out-e247cf94:
+  id: f9c14196-81e5-4f7c-ada3-4e19d5aec58b
+  path: testing.testcasesketch.orthogonal-layout-re-run-of-a-sketch-of-its-own-channel-output-given-the-grid-it-drew-633-lays-out-e247cf94
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: orthogonalLayout re-run of a sketch of its own channel output, given the grid it drew (#633) > lays out a stacked auto-scope input as without holding a sketch node
+  description: "Motivation layer, default cards: the cold output re-run under scope 'auto' with its drawn grid, node 0 dropped exactly onto node 1's place. Not a sketch (two nodes on one cell), it is laid out cold and every other node keeps its place. Fails when the hold ignores whether the run placed a sketch (every node shifted 162 px; PR #795 review)."
+  attributes:
+    status: automated
+  source_reference:
+    provenance: manual
+    locations:
+      - file: src/utils/__tests__/orthogonalSnap.test.ts
+        symbol: orthogonalLayout re-run of a sketch of its own channel output, given the grid it drew (#633) > lays out a stacked auto-scope input as without holding a sketch node
+  accepted_gaps:
+    - direction: incoming
+      predicate: composes
+      other_spec_node_id: testing.testcoveragetarget
+      reason: "Like its sibling #606, #627 and #633 drawn-grid sketches in this suite, which no coverage target composes; it tests the anchor snap stage directly."
+      decided_by: agent
+      decided_at: 2026-12-23T16:17:43.362Z
+      changeset: changeset-1798042117297-xenks9env
+    - direction: outgoing
+      predicate: validates
+      other_spec_node_id: testing.coveragerequirement
+      reason: Its sibling drawn-grid sketches validate no coverage requirement either; it satisfies motivation.requirement.orthogonal-pinned-re-layout-keeps-every-cell.
+      decided_by: agent
+      decided_at: 2026-12-23T16:17:45.407Z
+      changeset: changeset-1798042117297-xenks9env
+  metadata:
+    created_at: 2026-12-23T16:17:37.216Z
+    updated_at: 2026-12-23T16:17:37.216Z
     version: 1
 testing.testcasesketch.orthogonal-layout-refined-golden-output-keeps-the-refined-layout-of-a-hub-with-leaves-and-cycles:
   id: cf678d3e-c6ad-4fdd-9758-e8f89fc51e80
