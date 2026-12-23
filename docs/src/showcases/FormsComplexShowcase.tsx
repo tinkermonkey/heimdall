@@ -1,5 +1,8 @@
-import { useState } from 'react'
+import { useRef, useState } from 'react'
 import {
+  Button,
+  Checkbox,
+  DropZone,
   EntityPicker,
   KeyValueEditor,
   OrderedList,
@@ -12,8 +15,9 @@ import {
   type OrderedItem,
   type RowMenuAction,
   type RelationshipBuilderValue,
+  type RejectedFile,
 } from '@tinkermonkey/heimdall-ui'
-import { PageHeader, ShowcaseSection, PropsTable, PropRow } from '../components/ShowcaseSection'
+import { PageHeader, ShowcaseSection, DemoRow, PropsTable, PropRow } from '../components/ShowcaseSection'
 
 const fg2 = 'rgb(var(--canvas-fg-2, 55 65 81))'
 
@@ -637,6 +641,112 @@ export function FormCalloutShowcase() {
           <PropRow name="variant" type="'info' | 'warn' | 'error'" def="'info'" description="Controls border accent color, background tint, icon color, and ARIA role" />
           <PropRow name="icon" type="IconName" description="Optional icon shown at the left edge of the callout" />
           <PropRow name="children" type="ReactNode" description="Callout body content. Backtick-wrapped tokens in plain strings are rendered as inline code." />
+        </PropsTable>
+      </ShowcaseSection>
+    </div>
+  )
+}
+
+const pre = {
+  margin: 0,
+  padding: '10px 12px',
+  background: 'rgb(var(--canvas-bg-2))',
+  border: '1px solid rgb(var(--canvas-border))',
+  borderRadius: 6,
+  fontFamily: 'var(--font-mono)',
+  fontSize: 12,
+  overflowX: 'auto' as const,
+}
+
+export function DropZoneShowcase() {
+  const [wholePage, setWholePage] = useState(false)
+  const [multiple, setMultiple] = useState(true)
+  const [received, setReceived] = useState<string[]>([])
+  const [rejected, setRejected] = useState<string[]>([])
+  const areaRef = useRef<HTMLDivElement>(null)
+  const pickerRef = useRef<HTMLInputElement>(null)
+
+  const take = (files: File[]) => setReceived((r) => [...files.map((f) => f.name), ...r].slice(0, 6))
+  const turnAway = (list: RejectedFile[]) => setRejected((r) => [...list.map((x) => `${x.file.name} (${x.reason})`), ...r].slice(0, 6))
+
+  return (
+    <div>
+      <PageHeader name="DropZone" description="A drop target for files and pasted images, over the window or one element. While a file is dragged over, an amber dashed overlay covers the target with a label and a status region announces it. useFileDrop is the hook underneath, for a different overlay." />
+      <ShowcaseSection
+        label="Try it"
+        description="Drag an image from the desktop over the area (or, with the box checked, anywhere on this page), or paste one while the area has focus. Images up to 5 MB are taken; anything else is turned away with its reason. Dragging cannot be done from the keyboard, so a file-picker button sits beside the zone and sends its files through the same handler."
+      >
+        <DemoRow>
+          <Button variant="secondary" onClick={() => pickerRef.current?.click()}>
+            Choose a file
+          </Button>
+          <input
+            ref={pickerRef}
+            type="file"
+            accept="image/*"
+            multiple={multiple}
+            hidden
+            onChange={(e) => {
+              const picked = Array.from(e.target.files ?? [])
+              if (picked.length) take(picked)
+              e.target.value = ''
+            }}
+          />
+          <Checkbox label="Whole page" checked={wholePage} onChange={(e) => setWholePage(e.target.checked)} />
+          <Checkbox label="Several files at once" checked={multiple} onChange={(e) => setMultiple(e.target.checked)} />
+        </DemoRow>
+        <div
+          ref={areaRef}
+          tabIndex={0}
+          aria-label="Photo drop area"
+          style={{ marginTop: 12, minHeight: 160, padding: 20, border: '1px solid rgb(var(--canvas-border))', borderRadius: 8, fontSize: 14, color: 'rgb(var(--canvas-fg-2))' }}
+        >
+          Taken: <span style={{ fontFamily: 'var(--font-mono)' }}>{received.join(', ') || 'none yet'}</span>
+          <br />
+          Turned away: <span style={{ fontFamily: 'var(--font-mono)' }}>{rejected.join(', ') || 'none yet'}</span>
+        </div>
+        <DropZone
+          accept="image/*"
+          maxBytes={5 * 1024 * 1024}
+          multiple={multiple}
+          target={wholePage ? undefined : areaRef}
+          label={wholePage ? 'Drop images anywhere on the page' : 'Drop images here'}
+          onFiles={take}
+          onRejected={turnAway}
+        />
+      </ShowcaseSection>
+      <ShowcaseSection label="Usage">
+        <pre style={pre}>
+          {`<DropZone
+  accept="image/*"
+  maxBytes={10 * 1024 * 1024}
+  onFiles={([file]) => search(file)}
+  onRejected={(list) => toast(list[0].reason)} // 'type' | 'size' | 'too-many'
+  label="Drop to find similar images"
+/>
+
+// Over one element: pass a ref to it
+<DropZone target={areaRef} onFiles={add} multiple />
+
+// Your own overlay
+const { dragging } = useFileDrop({ onFiles, accept: 'image/*' })`}
+        </pre>
+      </ShowcaseSection>
+      <ShowcaseSection label="Props" description="DropZone takes every option of useFileDrop, plus label.">
+        <PropsTable>
+          <PropRow name="onFiles" type="(files: File[]) => void" required description="The files that passed, from a drop or a paste; not called when none did" />
+          <PropRow name="onRejected" type="(rejected: { file: File; reason: 'type' | 'size' | 'too-many' }[]) => void" description="The files turned away and why; not called when none were" />
+          <PropRow name="accept" type="string" description="What to take, in the <input accept> syntax: MIME types, image/*, extensions such as .pdf. Omitted: every file" />
+          <PropRow name="maxBytes" type="number" description="The largest file to take, in bytes. Omitted: no limit" />
+          <PropRow name="multiple" type="boolean" def="false" description="Take more than one file. Off, the first file that passes is taken and the rest are rejected as too-many" />
+          <PropRow name="enabled" type="boolean" def="true" description="While false nothing is listened for, nothing is drawn and the browser handles a dropped file as usual" />
+          <PropRow name="target" type="RefObject<HTMLElement | null>" description="Listen on and cover this element instead of the window. A paste is taken while focus is inside it" />
+          <PropRow name="label" type="string" def="'Drop files here'" description="The overlay text, and what a screen reader hears while a file is dragged over" />
+        </PropsTable>
+      </ShowcaseSection>
+      <ShowcaseSection label="useFileDrop" description="Returns { dragging: boolean }, true while a file is dragged over the window or the target. It takes the options above, without label.">
+        <PropsTable>
+          <PropRow name="dragging" type="boolean" description="A drag that carries files is over the target. Drags of text, links and tiles inside the page never set it" />
         </PropsTable>
       </ShowcaseSection>
     </div>
