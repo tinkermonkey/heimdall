@@ -545,6 +545,7 @@ export {
 export { useMediaQuery } from './hooks/useMediaQuery'
 export { useControllable } from './hooks/useControllable'
 export { AssetCard, type AssetCardProps, type AssetThumb } from './components/AssetCard'
+export { ImageTile, type ImageTileProps, type ImageTileAction, type ImageTileTag } from './components/ImageTile'
 export { AssetGrid, type AssetGridProps } from './components/AssetGrid'
 export {
   Calendar,

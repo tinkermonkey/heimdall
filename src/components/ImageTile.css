@@ -1,0 +1,157 @@
+/* ImageTile (#615): the figure is the card. A 1px border and the 8px card radius, no shadow; the
+   amber --focus-ring on keyboard focus; the bar over the image's foot on the shell tokens, so it is
+   dark on both canvases. */
+.image-tile {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  margin: 0;
+  overflow: hidden;
+  background: rgb(var(--canvas-card));
+  border: 1px solid rgb(var(--canvas-border));
+  border-radius: var(--radius-lg);
+  outline: none;
+  transition: border-color 120ms ease;
+}
+
+.image-tile:focus-visible {
+  border-color: rgb(var(--accent-primary));
+  box-shadow: var(--focus-ring);
+}
+
+.image-tile--selected {
+  border-color: rgb(var(--accent-primary));
+}
+
+/* A tapped tile stays hovered on a phone, so hover only counts where a pointer really hovers. */
+@media (hover: hover) {
+  .image-tile:hover {
+    border-color: rgb(var(--canvas-border-strong));
+  }
+
+  .image-tile--selected:hover {
+    border-color: rgb(var(--accent-primary));
+  }
+}
+
+.image-tile__media {
+  position: relative;
+  background: rgb(var(--canvas-surface-2));
+}
+
+.image-tile__image {
+  display: block;
+  width: 100%;
+  height: auto;
+  object-fit: cover;
+}
+
+.image-tile__broken {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: rgb(var(--canvas-fg-3));
+}
+
+.image-tile__progress {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+}
+
+.image-tile__tag {
+  position: absolute;
+  top: 8px;
+  left: 8px;
+}
+
+.image-tile__tag .chip {
+  gap: 4px;
+}
+
+.image-tile__caption {
+  padding: 8px 10px;
+  border-top: 1px solid rgb(var(--canvas-border));
+  color: rgb(var(--canvas-fg-2));
+  font-size: 12px;
+  line-height: 1.4;
+  overflow-wrap: anywhere;
+}
+
+/* The toolbar: hidden until the tile is hovered, focused by keyboard, selected or kept. It stays in
+   the tab order while hidden, so a keyboard user reaches it from the tile. */
+.image-tile__bar {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px;
+  padding: 8px;
+  background: rgb(var(--shell-bg) / 0.86);
+  opacity: 0;
+  transform: translateY(4px);
+  transition: opacity 120ms ease, transform 120ms ease;
+  pointer-events: none;
+}
+
+.image-tile--selected .image-tile__bar,
+.image-tile--keep-bar .image-tile__bar,
+.image-tile:focus-visible .image-tile__bar {
+  opacity: 1;
+  transform: none;
+  pointer-events: auto;
+}
+
+/* A separate rule: a browser without :has() drops a whole selector list that holds one. */
+.image-tile:has(:focus-visible) .image-tile__bar {
+  opacity: 1;
+  transform: none;
+  pointer-events: auto;
+}
+
+@media (hover: hover) {
+  .image-tile:hover .image-tile__bar {
+    opacity: 1;
+    transform: none;
+    pointer-events: auto;
+  }
+}
+
+/* A button keeps its size; a bar too narrow for them wraps rather than squeezing or clipping one. */
+.image-tile__bar > * {
+  flex: none;
+}
+
+/* The bar is dark on both canvases, so the secondary buttons on it are drawn light. */
+.image-tile__bar .btn--secondary {
+  background: transparent;
+  color: rgb(var(--shell-fg-1));
+  border-color: rgb(var(--shell-border-2));
+}
+
+.image-tile__bar .btn--secondary:not(:disabled):hover {
+  background: rgb(var(--shell-surface-2));
+  color: rgb(var(--shell-fg-1));
+  border-color: rgb(var(--shell-border-2));
+}
+
+/* A RowMenu trigger in `extra` is a canvas-coloured icon: light it the same way. */
+.image-tile__bar .row-menu__trigger {
+  color: rgb(var(--shell-fg-1));
+}
+
+.image-tile__bar .row-menu__trigger:hover {
+  background: rgb(var(--shell-surface-2));
+  color: rgb(var(--shell-fg-1));
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .image-tile,
+  .image-tile__bar {
+    transition: none;
+  }
+}

@@ -11,6 +11,7 @@ import {
 } from './index'
 import type { Column } from './components/Table'
 import PrimitivesTestPage from './test-pages/PrimitivesTestPage'
+import ImageTileTestPage from './test-pages/ImageTileTestPage'
 import DataDisplayTestPage from './test-pages/DataDisplayTestPage'
 import HierarchyComponentTestPage from './test-pages/HierarchyComponentTestPage'
 import HierarchyTreeStatesTestPage from './test-pages/HierarchyTreeStatesTestPage'
@@ -135,6 +136,10 @@ export default function App() {
 
   if (exampleParam === 'primitives') {
     return <PrimitivesTestPage />
+  }
+
+  if (exampleParam === 'image-tile') {
+    return <ImageTileTestPage />
   }
 
   if (exampleParam === 'data-display') {

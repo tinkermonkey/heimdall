@@ -1,0 +1,300 @@
+import React from 'react'
+import './ImageTile.css'
+import { Button } from './Button'
+import { Chip, type ChipVariant } from './Chip'
+import { Icon, type IconName } from './Icon'
+import { ProgressBar } from './ProgressBar'
+import { useControllable } from '../hooks/useControllable'
+
+export interface ImageTileAction {
+  /** Stable key for the action. */
+  id: string
+  /** Accessible name of the button, and its text when it is drawn labelled. */
+  label: string
+  icon?: IconName
+  disabled?: boolean
+  onSelect: () => void
+  /**
+   * A single key that runs the action while the tile (or a control inside it) has focus, matched
+   * against `KeyboardEvent.key` ignoring case: `'g'`, `'enter'`, `' '`. Declared to assistive
+   * technology with `aria-keyshortcuts` on the button and on the tile. Not used with Ctrl, Cmd or Alt.
+   */
+  shortcut?: string
+}
+
+export interface ImageTileTag {
+  label: string
+  /** Chip color; defaults to `neutral`. */
+  variant?: ChipVariant
+  icon?: IconName
+}
+
+export interface ImageTileProps extends Omit<React.HTMLAttributes<HTMLElement>, 'children'> {
+  src: string
+  /** Sized copies to choose from, with `sizes` saying how wide the tile is drawn. */
+  srcSet?: string
+  sizes?: string
+  /** Names the tile (`aria-label` on the figure); the image itself is drawn with an empty `alt`. */
+  alt: string
+  /**
+   * The image's size in pixels. Together they set `aspect-ratio` before the image loads, so the tile
+   * holds its shape. Without both, the tile takes the image's own ratio once it loads.
+   */
+  width?: number | null
+  height?: number | null
+  /** Under the image, as the figure's `<figcaption>`. */
+  caption?: React.ReactNode
+  /** A status tag in the image's top-left corner. */
+  tag?: ImageTileTag | null
+  /** Work is under way: a 3px cyan bar runs along the image's top edge and the figure is `aria-busy`. */
+  busy?: boolean
+  /** Names the busy bar for assistive technology. Defaults to "Working". */
+  busyLabel?: string
+  /**
+   * The toolbar's buttons. The first is drawn as a labelled accent button and the rest as secondary
+   * icon buttons, unless `compact`. An action without an `icon` is drawn labelled.
+   */
+  actions: ImageTileAction[]
+  /** Drawn in the toolbar after the actions (a More menu, say). Its buttons and links join the toolbar's arrow-key roving. */
+  extra?: React.ReactNode
+  /** Every action is an icon button (the first still accent), for a tile too narrow for a labelled one. */
+  compact?: boolean
+  /** Keeps the toolbar showing without hover, focus or selection. */
+  keepBar?: boolean
+  /**
+   * Selection state. With no hover (`(hover: none)`, a phone), the first tap on the tile selects it
+   * and shows its toolbar; a second tap, or focus leaving the tile, clears it. A host may also set it
+   * to mark a tile. Controlled with `selected` + `onSelectedChange`.
+   */
+  selected?: boolean
+  defaultSelected?: boolean
+  onSelectedChange?: (selected: boolean) => void
+  /** A click on the image (not on a button) where a mouse hovers. Under `(hover: none)` the tap selects instead. */
+  onOpen?: () => void
+  /** The image failed to load. The tile shows its fallback block as well. */
+  onImageError?: () => void
+}
+
+/** The value `aria-keyshortcuts` takes for a `KeyboardEvent.key`-style shortcut. */
+function keyShortcutName(shortcut: string): string {
+  if (shortcut === ' ') return 'Space'
+  return shortcut.length === 1 ? shortcut.toUpperCase() : shortcut.charAt(0).toUpperCase() + shortcut.slice(1)
+}
+
+const TOOLBAR_ITEMS = 'button:not(:disabled), a[href]'
+// Controls that use Enter and Space themselves; a shortcut on those keys leaves them alone.
+const PRESSABLE = 'button, a[href], [role="button"], [role="menuitem"], [role="option"]'
+const EDITABLE = 'input, textarea, select, [contenteditable=""], [contenteditable="true"]'
+
+/**
+ * An image at its own ratio with an action bar on hover, focus or selection, a caption and a status
+ * tag. The figure takes focus; the bar is a WAI-ARIA `toolbar` of Buttons with one tab stop and
+ * arrow-key movement, drawn on shell tokens so it is dark on both canvases.
+ */
+export const ImageTile = React.forwardRef<HTMLElement, ImageTileProps>(
+  (
+    {
+      src,
+      srcSet,
+      sizes,
+      alt,
+      width,
+      height,
+      caption,
+      tag,
+      busy = false,
+      busyLabel = 'Working',
+      actions,
+      extra,
+      compact = false,
+      keepBar = false,
+      selected: selectedProp,
+      defaultSelected = false,
+      onSelectedChange,
+      onOpen,
+      onImageError,
+      className = '',
+      onClick,
+      onKeyDown,
+      onBlur,
+      ...props
+    },
+    ref,
+  ) => {
+    const [selected, setSelected] = useControllable(selectedProp, defaultSelected, onSelectedChange)
+    const [brokenSrc, setBrokenSrc] = React.useState<string | null>(null)
+    const broken = brokenSrc === src
+    const ratio = width && height ? `${width} / ${height}` : undefined
+
+    // Roving tabindex: one toolbar item is a tab stop, kept in step with every render and with focus.
+    const toolbarRef = React.useRef<HTMLDivElement>(null)
+    const activeItem = React.useRef(0)
+    const toolbarItems = () => Array.from(toolbarRef.current?.querySelectorAll<HTMLElement>(TOOLBAR_ITEMS) ?? [])
+    const syncTabStops = () => {
+      const items = toolbarItems()
+      const active = Math.min(activeItem.current, items.length - 1)
+      items.forEach((item, i) => {
+        item.tabIndex = i === active ? 0 : -1
+      })
+    }
+    React.useEffect(syncTabStops)
+
+    const moveToolbarFocus = (to: (index: number, count: number) => number) => {
+      const items = toolbarItems()
+      if (items.length === 0) return
+      const current = items.indexOf(document.activeElement as HTMLElement)
+      const next = to(current < 0 ? activeItem.current : current, items.length)
+      activeItem.current = next
+      syncTabStops()
+      items[next].focus()
+    }
+
+    const onToolbarKeyDown = (e: React.KeyboardEvent<HTMLDivElement>) => {
+      // Not keys from a menu that `extra` portals out of the toolbar.
+      if (!e.currentTarget.contains(e.target as Node) || e.metaKey || e.ctrlKey || e.altKey || e.shiftKey) return
+      if (e.key === 'ArrowRight') moveToolbarFocus((i, n) => Math.min(i + 1, n - 1))
+      else if (e.key === 'ArrowLeft') moveToolbarFocus((i) => Math.max(i - 1, 0))
+      else if (e.key === 'Home') moveToolbarFocus(() => 0)
+      else if (e.key === 'End') moveToolbarFocus((_, n) => n - 1)
+      else return
+      e.preventDefault()
+    }
+
+    const handleKeyDown = (e: React.KeyboardEvent<HTMLElement>) => {
+      onKeyDown?.(e)
+      if (e.defaultPrevented || e.metaKey || e.ctrlKey || e.altKey) return
+      const target = e.target as HTMLElement
+      // Only keys from this tile's own DOM (not a menu portalled out of it), and not from a field.
+      if (!e.currentTarget.contains(target) || target.closest(EDITABLE)) return
+      if (target !== e.currentTarget && (e.key === 'Enter' || e.key === ' ') && target.closest(PRESSABLE)) return
+      const key = e.key.toLowerCase()
+      const action = actions.find((a) => a.shortcut?.toLowerCase() === key)
+      if (!action) return
+      e.preventDefault()
+      if (!action.disabled) action.onSelect()
+    }
+
+    const handleClick = (e: React.MouseEvent<HTMLElement>) => {
+      onClick?.(e)
+      if (e.defaultPrevented) return
+      const target = e.target as HTMLElement
+      // A press on a button, link or the toolbar is theirs; so is anything portalled out of the tile.
+      if (!e.currentTarget.contains(target) || target.closest('button, a, [role="toolbar"]')) return
+      if (window.matchMedia?.('(hover: none)').matches) setSelected(!selected)
+      else onOpen?.()
+    }
+
+    const handleBlur = (e: React.FocusEvent<HTMLElement>) => {
+      onBlur?.(e)
+      if (selected && !e.currentTarget.contains(e.relatedTarget as Node | null)) setSelected(false)
+    }
+
+    const shortcuts = actions
+      .filter((a) => a.shortcut && !a.disabled)
+      .map((a) => keyShortcutName(a.shortcut as string))
+      .join(' ')
+
+    const classNames = [
+      'image-tile',
+      selected && 'image-tile--selected',
+      busy && 'image-tile--busy',
+      keepBar && 'image-tile--keep-bar',
+      className,
+    ]
+      .filter(Boolean)
+      .join(' ')
+
+    return (
+      <figure
+        ref={ref}
+        tabIndex={0}
+        aria-label={alt}
+        aria-busy={busy || undefined}
+        aria-keyshortcuts={shortcuts || undefined}
+        {...props}
+        className={classNames}
+        onClick={handleClick}
+        onKeyDown={handleKeyDown}
+        onBlur={handleBlur}
+      >
+        <div className="image-tile__media">
+          {broken ? (
+            <div className="image-tile__broken" style={{ aspectRatio: ratio ?? '4 / 3' }}>
+              <Icon name="image" size={20} />
+            </div>
+          ) : (
+            <img
+              className="image-tile__image"
+              src={src}
+              srcSet={srcSet}
+              sizes={srcSet ? sizes : undefined}
+              alt=""
+              style={{ aspectRatio: ratio }}
+              loading="lazy"
+              draggable={false}
+              onError={() => {
+                setBrokenSrc(src)
+                onImageError?.()
+              }}
+            />
+          )}
+          {busy && (
+            <div className="image-tile__progress">
+              <ProgressBar indeterminate color="cyan" height={3} label={busyLabel} />
+            </div>
+          )}
+          {tag && (
+            <span className="image-tile__tag">
+              <Chip variant={tag.variant} dot={false}>
+                {tag.icon && <Icon name={tag.icon} size={11} />}
+                {tag.label}
+              </Chip>
+            </span>
+          )}
+          <div
+            ref={toolbarRef}
+            className="image-tile__bar"
+            role="toolbar"
+            aria-label={`Actions for ${alt}`}
+            aria-orientation="horizontal"
+            onKeyDown={onToolbarKeyDown}
+            onFocus={(e) => {
+              const index = toolbarItems().indexOf(e.target as HTMLElement)
+              if (index >= 0 && index !== activeItem.current) {
+                activeItem.current = index
+                syncTabStops()
+              }
+            }}
+          >
+            {actions.map((a, i) => {
+              const labelled = (i === 0 && !compact) || !a.icon
+              const shortcut = a.shortcut ? keyShortcutName(a.shortcut) : undefined
+              return (
+                <Button
+                  key={a.id}
+                  variant={i === 0 ? 'accent' : 'secondary'}
+                  size="sm"
+                  icon={!labelled}
+                  disabled={a.disabled}
+                  aria-label={labelled ? undefined : a.label}
+                  title={labelled ? undefined : a.label}
+                  aria-keyshortcuts={shortcut}
+                  onClick={a.onSelect}
+                >
+                  {a.icon && <Icon name={a.icon} size={13} />}
+                  {labelled && a.label}
+                </Button>
+              )
+            })}
+            {extra}
+          </div>
+        </div>
+        {caption != null && caption !== false && <figcaption className="image-tile__caption">{caption}</figcaption>}
+      </figure>
+    )
+  },
+)
+
+ImageTile.displayName = 'ImageTile'
+
+export default ImageTile
