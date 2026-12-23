@@ -39407,6 +39407,42 @@ testing.testcasesketch.map-canvas-pin-popover-inside-a-modal-the-first-escape-cl
     created_at: 2026-12-22T02:55:23.442Z
     updated_at: 2026-12-22T02:55:23.442Z
     version: 1
+testing.testcasesketch.masonry-grid-at-a-breakpoint-edge-keeps-3-columns-while-the-width-wobbles-by-a-scrollbar-below-768-f06fcaad:
+  id: e400593e-10fb-4872-ac8d-63f86d85fec3
+  path: testing.testcasesketch.masonry-grid-at-a-breakpoint-edge-keeps-3-columns-while-the-width-wobbles-by-a-scrollbar-below-768-f06fcaad
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: MasonryGrid at a breakpoint edge > keeps 3 columns while the width wobbles by a scrollbar below 768, and 2 above it
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: tests/masonry-grid.spec.ts
+        symbol: MasonryGrid at a breakpoint edge > keeps 3 columns while the width wobbles by a scrollbar below 768, and 2 above it
+  metadata:
+    created_at: 2026-12-23T19:08:07.067Z
+    updated_at: 2026-12-23T19:08:07.067Z
+    version: 1
+testing.testcasesketch.masonry-grid-at-a-breakpoint-edge-leaves-the-count-alone-away-from-every-edge:
+  id: 81cf99ab-d6c7-478f-936e-625a7c4ea103
+  path: testing.testcasesketch.masonry-grid-at-a-breakpoint-edge-leaves-the-count-alone-away-from-every-edge
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: MasonryGrid at a breakpoint edge > leaves the count alone away from every edge
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: tests/masonry-grid.spec.ts
+        symbol: MasonryGrid at a breakpoint edge > leaves the count alone away from every edge
+  metadata:
+    created_at: 2026-12-23T19:08:07.067Z
+    updated_at: 2026-12-23T19:08:07.067Z
+    version: 1
 testing.testcasesketch.masonry-grid-at-width-px-has-columns-columns-the-first-row-on-top-and-each-tile-in-the-shortest-f64d9871:
   id: 5b8e493e-252e-456f-adbb-563fb581fb20
   path: testing.testcasesketch.masonry-grid-at-width-px-has-columns-columns-the-first-row-on-top-and-each-tile-in-the-shortest-f64d9871
@@ -39497,6 +39533,42 @@ testing.testcasesketch.masonry-grid-at-width-px-tiles-are-the-column-width-wide-
     created_at: 2026-12-23T17:23:24.414Z
     updated_at: 2026-12-23T17:23:24.414Z
     version: 1
+testing.testcasesketch.masonry-grid-before-its-first-measure-server-markup-811-gives-every-tile-a-height-and-a-place-at-692e594e:
+  id: 8c205457-2601-415f-8b4f-e935dbdbe040
+  path: testing.testcasesketch.masonry-grid-before-its-first-measure-server-markup-811-gives-every-tile-a-height-and-a-place-at-692e594e
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: "MasonryGrid before its first measure (server markup, #811) > gives every tile a height and a place at the smallest breakpoint's column count"
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: tests/masonry-grid.spec.ts
+        symbol: "MasonryGrid before its first measure (server markup, #811) > gives every tile a height and a place at the smallest breakpoint's column count"
+  metadata:
+    created_at: 2026-12-23T19:08:07.067Z
+    updated_at: 2026-12-23T19:08:07.067Z
+    version: 1
+testing.testcasesketch.masonry-grid-before-its-first-measure-server-markup-811-scales-with-the-grids-width:
+  id: 75de41e9-9037-4a33-ac07-6dca212d6c55
+  path: testing.testcasesketch.masonry-grid-before-its-first-measure-server-markup-811-scales-with-the-grids-width
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: "MasonryGrid before its first measure (server markup, #811) > scales with the grid's width"
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: tests/masonry-grid.spec.ts
+        symbol: "MasonryGrid before its first measure (server markup, #811) > scales with the grid's width"
+  metadata:
+    created_at: 2026-12-23T19:08:07.067Z
+    updated_at: 2026-12-23T19:08:07.067Z
+    version: 1
 testing.testcasesketch.masonry-grid-counts-columns-from-the-grids-own-width-through-the-breakpoint-map:
   id: 6c812bec-012a-4e1b-b3d5-132a6023e006
   path: testing.testcasesketch.masonry-grid-counts-columns-from-the-grids-own-width-through-the-breakpoint-map
@@ -39514,6 +39586,24 @@ testing.testcasesketch.masonry-grid-counts-columns-from-the-grids-own-width-thro
   metadata:
     created_at: 2026-12-23T17:23:24.412Z
     updated_at: 2026-12-23T17:23:24.412Z
+    version: 1
+testing.testcasesketch.masonry-grid-gives-every-tile-a-position-and-a-height-before-it-is-measured-at-the-smallest-5e235aa6:
+  id: 79cd9def-2449-4d7a-ada5-8d43a2d7695f
+  path: testing.testcasesketch.masonry-grid-gives-every-tile-a-position-and-a-height-before-it-is-measured-at-the-smallest-5e235aa6
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: MasonryGrid > gives every tile a position and a height before it is measured, at the smallest breakpoint's count (#811)
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: src/components/__tests__/MasonryGrid.test.tsx
+        symbol: MasonryGrid > gives every tile a position and a height before it is measured, at the smallest breakpoint's count (#811)
+  metadata:
+    created_at: 2026-12-23T19:08:07.066Z
+    updated_at: 2026-12-23T19:08:07.066Z
     version: 1
 testing.testcasesketch.masonry-grid-keeps-the-dom-order-as-the-item-order-once-placed-and-places-by-shortest-column:
   id: 250a457e-2ea8-442a-a7ad-220ad7da4339
@@ -39569,6 +39659,24 @@ testing.testcasesketch.masonry-grid-renders-a-list-with-one-item-per-entry-in-it
     created_at: 2026-12-23T17:23:24.413Z
     updated_at: 2026-12-23T17:23:24.413Z
     version: 1
+testing.testcasesketch.masonry-grid-renders-the-same-under-strict-mode-measured-and-not:
+  id: ca9921e7-c57b-4902-8055-fb2fd441c9ea
+  path: testing.testcasesketch.masonry-grid-renders-the-same-under-strict-mode-measured-and-not
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: MasonryGrid > renders the same under StrictMode, measured and not
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: src/components/__tests__/MasonryGrid.test.tsx
+        symbol: MasonryGrid > renders the same under StrictMode, measured and not
+  metadata:
+    created_at: 2026-12-23T19:15:36.836Z
+    updated_at: 2026-12-23T19:15:36.836Z
+    version: 1
 testing.testcasesketch.masonry-grid-responsive-to-its-own-width-re-counts-its-columns-when-the-window-is-resized:
   id: 9abbe14c-8266-43cf-8a3e-76836dcafd35
   path: testing.testcasesketch.masonry-grid-responsive-to-its-own-width-re-counts-its-columns-when-the-window-is-resized
@@ -39587,6 +39695,24 @@ testing.testcasesketch.masonry-grid-responsive-to-its-own-width-re-counts-its-co
     created_at: 2026-12-23T17:23:24.414Z
     updated_at: 2026-12-23T17:23:24.414Z
     version: 1
+testing.testcasesketch.masonry-grid-settles-on-one-column-count-when-its-own-width-depends-on-the-count-at-a-breakpoint-17fda9c9:
+  id: 6dd9f201-4d0c-4fe0-876e-fbeca13b3f38
+  path: testing.testcasesketch.masonry-grid-settles-on-one-column-count-when-its-own-width-depends-on-the-count-at-a-breakpoint-17fda9c9
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: MasonryGrid > settles on one column count when its own width depends on the count, at a breakpoint edge
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: src/components/__tests__/MasonryGrid.test.tsx
+        symbol: MasonryGrid > settles on one column count when its own width depends on the count, at a breakpoint edge
+  metadata:
+    created_at: 2026-12-23T19:08:07.066Z
+    updated_at: 2026-12-23T19:08:07.066Z
+    version: 1
 testing.testcasesketch.masonry-grid-stays-unplaced-while-the-grid-has-no-width-and-renders-an-empty-list:
   id: a6869adf-1cff-466f-9137-5d65daa06908
   path: testing.testcasesketch.masonry-grid-stays-unplaced-while-the-grid-has-no-width-and-renders-an-empty-list
@@ -39604,6 +39730,42 @@ testing.testcasesketch.masonry-grid-stays-unplaced-while-the-grid-has-no-width-a
   metadata:
     created_at: 2026-12-23T17:23:24.413Z
     updated_at: 2026-12-23T17:23:24.413Z
+    version: 1
+testing.testcasesketch.masonry-grid-survives-a-gap-that-is-not-a-usable-number-before-it-is-measured:
+  id: e9017c98-20fd-4304-b3d3-31cc9f3911aa
+  path: testing.testcasesketch.masonry-grid-survives-a-gap-that-is-not-a-usable-number-before-it-is-measured
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: MasonryGrid > survives a gap that is not a usable number, before it is measured
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: src/components/__tests__/MasonryGrid.test.tsx
+        symbol: MasonryGrid > survives a gap that is not a usable number, before it is measured
+  metadata:
+    created_at: 2026-12-23T19:15:36.837Z
+    updated_at: 2026-12-23T19:15:36.837Z
+    version: 1
+testing.testcasesketch.masonry-grid-uses-a-fixed-column-count-or-the-narrowest-entry-of-a-map-that-starts-above-0-as-the-69af2200:
+  id: 609eedaa-0535-4516-8690-69bfdadb1f1a
+  path: testing.testcasesketch.masonry-grid-uses-a-fixed-column-count-or-the-narrowest-entry-of-a-map-that-starts-above-0-as-the-69af2200
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: MasonryGrid > uses a fixed column count, or the narrowest entry of a map that starts above 0, as the fallback
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: src/components/__tests__/MasonryGrid.test.tsx
+        symbol: MasonryGrid > uses a fixed column count, or the narrowest entry of a map that starts above 0, as the fallback
+  metadata:
+    created_at: 2026-12-23T19:08:07.066Z
+    updated_at: 2026-12-23T19:08:07.066Z
     version: 1
 testing.testcasesketch.masonry-grid-uses-a-gap-and-an-extra-height-and-takes-the-ratio-fallback-and-a-custom-map:
   id: b44fe4f9-9a51-4245-9488-db757d59982b
@@ -45913,6 +46075,78 @@ testing.testcasesketch.place-masonry-does-not-move-a-tile-for-a-later-one:
     created_at: 2026-12-23T17:23:24.413Z
     updated_at: 2026-12-23T17:23:24.413Z
     version: 1
+testing.testcasesketch.place-masonry-fallback-counts-the-gap-and-the-caption-in-the-lengths-and-matches-place-masonry-at-93e86581:
+  id: 24ac9b64-f354-42dc-ae88-9ff602930039
+  path: testing.testcasesketch.place-masonry-fallback-counts-the-gap-and-the-caption-in-the-lengths-and-matches-place-masonry-at-93e86581
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: placeMasonryFallback > counts the gap and the caption in the lengths, and matches placeMasonry at the width it chose columns at
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: src/utils/__tests__/masonryLayout.test.ts
+        symbol: placeMasonryFallback > counts the gap and the caption in the lengths, and matches placeMasonry at the width it chose columns at
+  metadata:
+    created_at: 2026-12-23T19:08:07.067Z
+    updated_at: 2026-12-23T19:08:07.067Z
+    version: 1
+testing.testcasesketch.place-masonry-fallback-gives-each-tile-a-height-and-a-position-that-match-place-masonry-at-any-width:
+  id: e9490b00-8677-4bb9-95de-3e565e6ef1d4
+  path: testing.testcasesketch.place-masonry-fallback-gives-each-tile-a-height-and-a-position-that-match-place-masonry-at-any-width
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: placeMasonryFallback > gives each tile a height and a position that match placeMasonry at any width
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: src/utils/__tests__/masonryLayout.test.ts
+        symbol: placeMasonryFallback > gives each tile a height and a position that match placeMasonry at any width
+  metadata:
+    created_at: 2026-12-23T19:08:07.067Z
+    updated_at: 2026-12-23T19:08:07.067Z
+    version: 1
+testing.testcasesketch.place-masonry-fallback-has-no-height-for-no-items-and-survives-bad-input:
+  id: 35e6d666-6531-46b1-a451-3fd0c6d08e1c
+  path: testing.testcasesketch.place-masonry-fallback-has-no-height-for-no-items-and-survives-bad-input
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: placeMasonryFallback > has no height for no items, and survives bad input
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: src/utils/__tests__/masonryLayout.test.ts
+        symbol: placeMasonryFallback > has no height for no items, and survives bad input
+  metadata:
+    created_at: 2026-12-23T19:08:07.067Z
+    updated_at: 2026-12-23T19:08:07.067Z
+    version: 1
+testing.testcasesketch.place-masonry-fallback-writes-a-length-as-a-calc-in-container-query-units:
+  id: f56bdf24-3fc7-4c1e-abae-85de7712479d
+  path: testing.testcasesketch.place-masonry-fallback-writes-a-length-as-a-calc-in-container-query-units
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: placeMasonryFallback > writes a length as a calc() in container query units
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: src/utils/__tests__/masonryLayout.test.ts
+        symbol: placeMasonryFallback > writes a length as a calc() in container query units
+  metadata:
+    created_at: 2026-12-23T19:08:07.067Z
+    updated_at: 2026-12-23T19:08:07.067Z
+    version: 1
 testing.testcasesketch.place-masonry-gives-each-tile-the-column-width-and-a-height-from-its-ratio-stacked-with-the-gap:
   id: 22d50442-9f62-4e28-b0ed-5898f5bf86ac
   path: testing.testcasesketch.place-masonry-gives-each-tile-the-column-width-and-a-height-from-its-ratio-stacked-with-the-gap
@@ -51813,6 +52047,114 @@ testing.testcasesketch.static-sites-server-render-hydration-mobile-hydrates-with
   metadata:
     created_at: 2026-11-24T19:01:20.584Z
     updated_at: 2026-11-24T19:01:20.584Z
+    version: 1
+testing.testcasesketch.sticky-masonry-columns-follows-the-width-once-it-is-more-than-the-margin-past-a-breakpoint-both-ways:
+  id: e2555fa3-6f50-4117-adc2-33e851de4ae7
+  path: testing.testcasesketch.sticky-masonry-columns-follows-the-width-once-it-is-more-than-the-margin-past-a-breakpoint-both-ways
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: stickyMasonryColumns > follows the width once it is more than the margin past a breakpoint, both ways
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: src/utils/__tests__/masonryLayout.test.ts
+        symbol: stickyMasonryColumns > follows the width once it is more than the margin past a breakpoint, both ways
+  metadata:
+    created_at: 2026-12-23T19:08:07.067Z
+    updated_at: 2026-12-23T19:08:07.067Z
+    version: 1
+testing.testcasesketch.sticky-masonry-columns-holds-a-count-across-breakpoints-closer-together-than-the-margin:
+  id: 39ee2db0-1588-44e8-a8d7-c048d8e87cd6
+  path: testing.testcasesketch.sticky-masonry-columns-holds-a-count-across-breakpoints-closer-together-than-the-margin
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: stickyMasonryColumns > holds a count across breakpoints closer together than the margin
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: src/utils/__tests__/masonryLayout.test.ts
+        symbol: stickyMasonryColumns > holds a count across breakpoints closer together than the margin
+  metadata:
+    created_at: 2026-12-23T19:15:36.837Z
+    updated_at: 2026-12-23T19:15:36.837Z
+    version: 1
+testing.testcasesketch.sticky-masonry-columns-is-a-function-of-the-width-and-the-previous-count-alone-and-ignores-a-fixed-252377d2:
+  id: 408903fe-a117-48c6-b48a-df628271c293
+  path: testing.testcasesketch.sticky-masonry-columns-is-a-function-of-the-width-and-the-previous-count-alone-and-ignores-a-fixed-252377d2
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: stickyMasonryColumns > is a function of the width and the previous count alone, and ignores a fixed count
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: src/utils/__tests__/masonryLayout.test.ts
+        symbol: stickyMasonryColumns > is a function of the width and the previous count alone, and ignores a fixed count
+  metadata:
+    created_at: 2026-12-23T19:08:07.067Z
+    updated_at: 2026-12-23T19:08:07.067Z
+    version: 1
+testing.testcasesketch.sticky-masonry-columns-is-resolve-masonry-columns-before-the-first-measure-and-away-from-every-773d4e62:
+  id: 57bf4583-34d9-41f6-8217-dfe46fe09ea2
+  path: testing.testcasesketch.sticky-masonry-columns-is-resolve-masonry-columns-before-the-first-measure-and-away-from-every-773d4e62
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: stickyMasonryColumns > is resolveMasonryColumns before the first measure, and away from every breakpoint
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: src/utils/__tests__/masonryLayout.test.ts
+        symbol: stickyMasonryColumns > is resolveMasonryColumns before the first measure, and away from every breakpoint
+  metadata:
+    created_at: 2026-12-23T19:08:07.067Z
+    updated_at: 2026-12-23T19:08:07.067Z
+    version: 1
+testing.testcasesketch.sticky-masonry-columns-keeps-the-count-a-scrollbar-wide-wobble-across-a-breakpoint-would-flip:
+  id: 2dd0f360-0e4d-4d1f-a873-65d29e87a4fa
+  path: testing.testcasesketch.sticky-masonry-columns-keeps-the-count-a-scrollbar-wide-wobble-across-a-breakpoint-would-flip
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: stickyMasonryColumns > keeps the count a scrollbar-wide wobble across a breakpoint would flip
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: src/utils/__tests__/masonryLayout.test.ts
+        symbol: stickyMasonryColumns > keeps the count a scrollbar-wide wobble across a breakpoint would flip
+  metadata:
+    created_at: 2026-12-23T19:08:07.067Z
+    updated_at: 2026-12-23T19:08:07.067Z
+    version: 1
+testing.testcasesketch.sticky-masonry-columns-wobbles-of-a-scrollbar-at-every-default-breakpoint-keep-one-count:
+  id: 71ceb8a4-7493-49ba-b94e-98052b452b3d
+  path: testing.testcasesketch.sticky-masonry-columns-wobbles-of-a-scrollbar-at-every-default-breakpoint-keep-one-count
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: stickyMasonryColumns > wobbles of a scrollbar at every default breakpoint keep one count
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: src/utils/__tests__/masonryLayout.test.ts
+        symbol: stickyMasonryColumns > wobbles of a scrollbar at every default breakpoint keep one count
+  metadata:
+    created_at: 2026-12-23T19:08:07.067Z
+    updated_at: 2026-12-23T19:08:07.067Z
     version: 1
 testing.testcasesketch.still-moved-pinned-still-held-counts-a-node-the-re-run-dropped-as-moved:
   id: 1aada420-674e-4551-a42c-c81beb349a14

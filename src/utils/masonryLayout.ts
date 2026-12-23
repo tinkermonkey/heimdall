@@ -33,6 +33,44 @@ export function resolveMasonryColumns(columns: MasonryColumns, width: number): n
   return wholeColumns(columns[chosen]!)
 }
 
+/**
+ * How far past a breakpoint, in px, the grid's width must move before the column count follows it. A
+ * classic scrollbar is up to about 17px wide and shows or hides with the grid's own height, which a
+ * column change moves: without a margin wider than it, a count that makes the page taller (or shorter)
+ * narrows (or widens) the grid back across the breakpoint, and the count flickers between the two.
+ */
+export const MASONRY_COLUMN_HYSTERESIS = 24
+
+/**
+ * The column count for a grid `width` px wide that already shows `previous` columns (null before the
+ * first measure). Far from a breakpoint it is `resolveMasonryColumns`; within `margin` px of one it keeps
+ * `previous`, so a width that wobbles by a scrollbar across the edge does not change the count. Pure: the
+ * same width and previous count always give the same answer.
+ */
+export function stickyMasonryColumns(
+  columns: MasonryColumns,
+  width: number,
+  previous: number | null,
+  margin: number = MASONRY_COLUMN_HYSTERESIS
+): number {
+  const exact = resolveMasonryColumns(columns, width)
+  if (previous === null || previous === exact) return exact
+  const m = Number.isFinite(margin) ? Math.max(0, margin) : 0
+  // The counts a width within `m` px of this one could have: at both ends of that span and at every
+  // breakpoint inside it (just below and at it), so breakpoints closer than 2 * m are all seen. The low end
+  // is a hair lower, so the count follows only once the width is *more than* `m` px past a breakpoint.
+  const low = width - m - 1e-6
+  const high = width + m
+  const near = [resolveMasonryColumns(columns, low), resolveMasonryColumns(columns, high)]
+  if (typeof columns !== 'number') {
+    for (const key of Object.keys(columns)) {
+      const edge = Number(key)
+      if (edge > low && edge <= high) near.push(resolveMasonryColumns(columns, edge), resolveMasonryColumns(columns, edge - 1e-6))
+    }
+  }
+  return near.includes(previous) ? previous : exact
+}
+
 /** A tile's ratio, or the default when it is missing, zero, negative or not finite. */
 export function masonryRatio(ratio: number | null | undefined, fallback: number = DEFAULT_MASONRY_ASPECT_RATIO): number {
   if (typeof ratio === 'number' && Number.isFinite(ratio) && ratio > 0) return ratio
@@ -124,4 +162,86 @@ export function placeMasonry(input: MasonryLayoutInput): MasonryLayout {
     columnHeights: heights,
     columnItems,
   }
+}
+
+/**
+ * A length that scales with the column width: `columns` column widths plus `px`. The layout before the
+ * grid has been measured is written in these, because the width is not known then.
+ */
+export interface MasonryLength {
+  columns: number
+  px: number
+}
+
+export interface MasonryFallbackPlacement {
+  column: number
+  row: number
+  left: MasonryLength
+  top: MasonryLength
+  width: MasonryLength
+  height: MasonryLength
+}
+
+export interface MasonryFallbackLayout {
+  /** The column count used. */
+  columns: number
+  placements: MasonryFallbackPlacement[]
+  /** Each column's height, left to right: the grid is as tall as the largest, at whatever width it has. */
+  columnHeights: MasonryLength[]
+}
+
+export interface MasonryFallbackInput {
+  ratios: ReadonlyArray<number | null | undefined>
+  columns: number
+  gap?: number
+  extraHeight?: number
+  defaultRatio?: number
+}
+
+// The width the tiles are assigned to columns at, when the real one is not known. Column choice depends
+// on the width only through `gap` and `extraHeight`, so any plausible width gives the same layout for the
+// usual case (no caption, a small gap).
+const FALLBACK_NOMINAL_WIDTH = 480
+
+/**
+ * The layout of `placeMasonry` without a width: the same column choice at a nominal width, and every
+ * left, top, width and height as a length in column widths plus px (`columnWidth = (width - gap *
+ * (columns - 1)) / columns`), so CSS can place the tiles at whatever width the grid turns out to have.
+ */
+export function placeMasonryFallback(input: MasonryFallbackInput): MasonryFallbackLayout {
+  const nonNegative = (n: number | undefined) => (typeof n === 'number' && Number.isFinite(n) ? Math.max(0, n) : 0)
+  const gap = nonNegative(input.gap)
+  const extraHeight = nonNegative(input.extraHeight)
+  const nominal = placeMasonry({ ...input, width: FALLBACK_NOMINAL_WIDTH, gap, extraHeight })
+  const inverse = input.ratios.map((raw) => 1 / masonryRatio(raw, input.defaultRatio))
+  // Each column's running sum of 1 / ratio, for the tiles above the one being placed.
+  const above: number[] = new Array<number>(nominal.columns).fill(0)
+  const placements = nominal.placements.map((p, index): MasonryFallbackPlacement => {
+    const top = { columns: above[p.column]!, px: p.row * (extraHeight + gap) }
+    above[p.column] = above[p.column]! + inverse[index]!
+    return {
+      column: p.column,
+      row: p.row,
+      left: { columns: p.column, px: p.column * gap },
+      top,
+      width: { columns: 1, px: 0 },
+      height: { columns: inverse[index]!, px: extraHeight },
+    }
+  })
+  const columnHeights = nominal.columnItems.map((items): MasonryLength => ({
+    columns: items.reduce((sum, i) => sum + inverse[i]!, 0),
+    px: items.length === 0 ? 0 : items.length * extraHeight + (items.length - 1) * gap,
+  }))
+  return { columns: nominal.columns, placements, columnHeights }
+}
+
+/**
+ * A `MasonryLength` as a CSS length, for a grid of `columns` columns and `gap` px between them, in the
+ * container query width unit: the grid has to be a size container (`container-type: inline-size`) and
+ * the length has to sit on one of its descendants.
+ */
+export function masonryLengthCss(length: MasonryLength, columns: number, gap: number): string {
+  const n = wholeColumns(columns)
+  const between = typeof gap === 'number' && Number.isFinite(gap) ? Math.max(0, gap) : 0
+  return `calc(${length.columns / n} * (100cqw - ${between * (n - 1)}px) + ${length.px}px)`
 }

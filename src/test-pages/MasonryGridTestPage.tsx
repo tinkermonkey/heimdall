@@ -1,6 +1,8 @@
+import { useState } from 'react'
+import { renderToStaticMarkup } from 'react-dom/server'
 import { MasonryGrid } from '../components/MasonryGrid'
 
-// MasonryGrid fixtures (#614). Tiles are plain boxes shaped by width / height, so the screenshots do not
+// MasonryGrid fixtures (#614, #811). Tiles are plain boxes shaped by width / height, so the screenshots do not
 // depend on a network image, and each shows its own number and ratio so the reading order is visible.
 
 interface Tile {
@@ -83,6 +85,29 @@ function TileView({ tile, caption = false }: { tile: Tile; caption?: boolean }) 
   )
 }
 
+// What a server render sends: static markup, never hydrated, so the grid stays in the layout it has before
+// its first measure (#811). Rendered when this page is, not when the module loads: every test page is
+// imported by the app, and a browser warns that a layout effect does nothing on the server (the grid takes
+// the layout effect branch because `window` exists here; a real server has none), which would fail the
+// no-console-errors checks of every other spec.
+function unmeasuredHtml(): string {
+  const error = console.error
+  console.error = () => {}
+  try {
+    return renderToStaticMarkup(
+      <MasonryGrid
+        aria-label="Tiles before the first measure"
+        items={TILES.slice(0, 8)}
+        getKey={(t) => t.id}
+        getAspectRatio={(t) => t.ratio}
+        renderItem={(t) => <TileView tile={t} />}
+      />
+    )
+  } finally {
+    console.error = error
+  }
+}
+
 const eyebrow = {
   fontFamily: 'var(--font-mono)',
   fontSize: '10px',
@@ -93,6 +118,7 @@ const eyebrow = {
 }
 
 export default function MasonryGridTestPage() {
+  const [unmeasured] = useState(unmeasuredHtml)
   return (
     <div style={{ padding: '22px 24px', backgroundColor: 'rgb(var(--canvas-bg))', minHeight: '100vh' }}>
       <style>{css}</style>
@@ -119,6 +145,11 @@ export default function MasonryGridTestPage() {
           getAspectRatio={(t) => t.ratio}
           renderItem={(t) => <TileView tile={t} caption />}
         />
+      </section>
+
+      <section id="masonry-unmeasured" style={{ marginBottom: '32px' }}>
+        <div style={eyebrow}>MasonryGrid · server markup, before the first measure</div>
+        <div dangerouslySetInnerHTML={{ __html: unmeasured }} />
       </section>
     </div>
   )

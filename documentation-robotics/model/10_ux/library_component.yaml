@@ -1540,7 +1540,7 @@ ux.librarycomponent.masonry-grid:
   type: librarycomponent
   layer_id: ux
   name: MasonryGrid
-  description: A `<ul role="list">` of `<li>` tiles at their own aspect ratio in columns, generic over the item type (`items`, `getKey`, `renderItem`; the ref goes to the `<ul>`). Each item, in item order, goes to the shortest column (ties go left), so the grid reads across and DOM and Tab order are item order. Placement is a pure function of per-item aspect ratios (`getAspectRatio`, `defaultAspectRatio` 4/3), exported as `placeMasonry` with `resolveMasonryColumns`; `extraHeight` adds fixed px under each tile for a caption. `columns` is a number or a min-width breakpoint map (default 2, 3 from 768, 4 from 1100, 5 from 1400) matched against the grid's own width; `gap` defaults to 12px. Before the grid is measured, or while hidden, the tiles stack in one column.
+  description: 'A `<ul role="list">` of `<li>` tiles at their own aspect ratio in columns, generic over the item type (`items`, `getKey`, `renderItem`; the ref goes to the `<ul>`). Each item, in item order, goes to the shortest column (ties go left), so the grid reads across and DOM and Tab order are item order. Placement is a pure function of per-item aspect ratios (`getAspectRatio`, `defaultAspectRatio` 4/3), exported as `placeMasonry` with `resolveMasonryColumns`; `extraHeight` adds fixed px under each tile for a caption. `columns` is a number or a min-width breakpoint map (default 2, 3 from 768, 4 from 1100, 5 from 1400) matched against the grid''s own width; `gap` defaults to 12px. The column count has hysteresis: it changes only once the width is more than 24px past a breakpoint, so a classic scrollbar showing or hiding cannot flip it back and forth. The grid is measured on the client: before the first measure (server render, a hidden grid) the tiles are placed in CSS (container-query units) at the smallest breakpoint''s column count, each with its height, so the page does not jump from zero.'
   attributes:
     type: layout
     category: heimdall-data-display
@@ -1554,8 +1554,8 @@ ux.librarycomponent.masonry-grid:
         symbol: placeMasonry
   metadata:
     created_at: 2026-12-23T17:14:24.093Z
-    updated_at: 2026-12-23T17:14:24.093Z
-    version: 1
+    updated_at: 2026-12-23T19:08:37.185Z
+    version: 2
 ux.librarycomponent.metric-row:
   id: 75bbb14a-3816-4bf8-9150-c52055ea8520
   path: ux.librarycomponent.metric-row

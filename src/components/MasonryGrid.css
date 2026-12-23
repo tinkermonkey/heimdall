@@ -1,6 +1,7 @@
 /* Tiles are positioned by MasonryGrid.tsx from their aspect ratios, in item order, so the DOM and the Tab
-   order are the reading order. Until the grid has been measured (server render, a hidden grid) the tiles
-   stack in one column. */
+   order are the reading order. Until the grid has been measured (server render, a hidden grid) each tile
+   is placed from the grid's own width in container query units, at the smallest breakpoint's column
+   count; the measured layout replaces that on the client. */
 .masonry-grid {
   position: relative;
   list-style: none;
@@ -8,22 +9,25 @@
   padding: 0;
 }
 
+/* Unmeasured: the grid is a size container, so a tile's calc() can use the grid's width (100cqw), and a
+   spacer stands in for the tiles' height, which no absolutely positioned tile gives the list. */
 .masonry-grid:not(.masonry-grid--placed) {
-  display: flex;
-  flex-direction: column;
-  gap: var(--masonry-gap, 12px);
+  container-type: inline-size;
+}
+
+.masonry-grid:not(.masonry-grid--placed)::after {
+  content: '';
+  display: block;
+  height: var(--masonry-fallback-height, 0);
 }
 
 .masonry-grid__item {
+  position: absolute;
   display: grid;
   margin: 0;
   padding: 0;
   min-width: 0;
   box-sizing: border-box;
-}
-
-.masonry-grid--placed > .masonry-grid__item {
-  position: absolute;
 }
 
 /* The slot has the size the layout gave it; its tile fills it. */

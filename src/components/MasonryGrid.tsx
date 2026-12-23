@@ -2,8 +2,11 @@ import React from 'react'
 import {
   DEFAULT_MASONRY_ASPECT_RATIO,
   DEFAULT_MASONRY_COLUMNS,
+  masonryLengthCss,
   placeMasonry,
+  placeMasonryFallback,
   resolveMasonryColumns,
+  stickyMasonryColumns,
   type MasonryColumns,
 } from '../utils/masonryLayout'
 import './MasonryGrid.css'
@@ -22,7 +25,9 @@ export interface MasonryGridProps<T> extends Omit<React.HTMLAttributes<HTMLUList
   /**
    * Columns: a number, or a map of min-width (px) to count, matched against the grid's own width (not
    * the viewport), so a gallery beside a side panel counts the room it has. Default
-   * `{ 0: 2, 768: 3, 1100: 4, 1400: 5 }`.
+   * `{ 0: 2, 768: 3, 1100: 4, 1400: 5 }`. The count follows the width only once it is more than 24px
+   * past a breakpoint, so a scrollbar showing or hiding at the edge cannot flip it back and forth.
+   * Before the grid is measured (server render) the tiles use the smallest breakpoint's count.
    */
   columns?: MasonryColumns
   /** Px between tiles, across and down. Default 12. */
@@ -78,22 +83,47 @@ function MasonryGridInner<T>(
     return () => observer.disconnect()
   }, [])
 
+  // The column count in use. Once measured it follows the width with hysteresis (see
+  // `stickyMasonryColumns`), which needs the count it had; set here, while rendering, from the width and
+  // the previous count only, so a render that repeats gives the same answer.
+  const [count, setCount] = React.useState<number | null>(null)
+  const columnCount = width === null ? null : stickyMasonryColumns(columns, width, count)
+  if (columnCount !== count) setCount(columnCount)
+
   const layout = React.useMemo(
     () =>
-      width === null
+      width === null || columnCount === null
         ? null
         : placeMasonry({
             ratios: items.map((item) => getAspectRatio?.(item)),
-            columns: resolveMasonryColumns(columns, width),
+            columns: columnCount,
             width,
             gap,
             extraHeight,
             defaultRatio: defaultAspectRatio,
           }),
-    [items, getAspectRatio, columns, width, gap, extraHeight, defaultAspectRatio]
+    [items, getAspectRatio, columnCount, width, gap, extraHeight, defaultAspectRatio]
+  )
+
+  // Before the first measure (server render, a hidden grid) there is no width, so each tile is placed in
+  // CSS from the grid's own width, at the smallest breakpoint's count: it has a height from the start.
+  const fallback = React.useMemo(
+    () =>
+      layout
+        ? null
+        : placeMasonryFallback({
+            ratios: items.map((item) => getAspectRatio?.(item)),
+            columns: resolveMasonryColumns(columns, 0),
+            gap,
+            extraHeight,
+            defaultRatio: defaultAspectRatio,
+          }),
+    [layout, items, getAspectRatio, columns, gap, extraHeight, defaultAspectRatio]
   )
 
   const classNames = ['masonry-grid', layout ? 'masonry-grid--placed' : '', className].filter(Boolean).join(' ')
+  const css = (length: Parameters<typeof masonryLengthCss>[0]) =>
+    masonryLengthCss(length, fallback!.columns, gap)
 
   return (
     <ul
@@ -101,10 +131,15 @@ function MasonryGridInner<T>(
       {...props}
       ref={setRefs}
       className={classNames}
-      style={{ ...style, height: layout ? layout.height : undefined, ['--masonry-gap' as string]: `${gap}px` }}
+      style={{
+        ...style,
+        height: layout ? layout.height : undefined,
+        ...(fallback ? { ['--masonry-fallback-height' as string]: `max(${fallback.columnHeights.map(css).join(', ')})` } : null),
+      }}
     >
       {items.map((item, index) => {
         const place = layout?.placements[index]
+        const guess = fallback?.placements[index]
         return (
           <li
             key={getKey(item, index)}
@@ -113,7 +148,12 @@ function MasonryGridInner<T>(
             style={
               place
                 ? { left: place.left, top: place.top, width: place.width, height: place.height }
-                : undefined
+                : guess && {
+                    left: css(guess.left),
+                    top: css(guess.top),
+                    width: css(guess.width),
+                    height: css(guess.height),
+                  }
             }
           >
             {renderItem(item, index)}
