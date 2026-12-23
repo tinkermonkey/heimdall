@@ -1,6 +1,6 @@
 ---
 name: heimdall-overlays
-description: Heimdall component guide for Overlays: Modal, ConfirmDialog, Toast, ToastProvider, Tooltip, Popover, CommandPalette, WorkspaceSwitcherDialog, Drawer, Lightbox
+description: Heimdall component guide for Overlays: Modal, ConfirmDialog, Toast, ToastProvider, Tooltip, Popover, CommandPalette, WorkspaceSwitcherDialog, Drawer, BottomSheet, Lightbox
 ---
 
 Import all components from `@tinkermonkey/heimdall-ui`. Import the CSS once at your app entry point:
@@ -19,7 +19,7 @@ Tests and upgrades, for what changed without an error:
 - In JavaScript, and in a test mock that reads `isOpen`, an overlay given only `isOpen` stays closed with no error: search for `isOpen=` and pass `open`.
 - One Escape closes only the topmost overlay (0.27.0): a test that presses Escape once to close a dialog and the panel, `Popover` or `CommandPalette` open inside it presses it twice.
 
-For a non-modal side panel that leaves the page interactive, use `DetailDrawer` (documented in the `heimdall-graph` skill) instead of `Drawer`.
+For a non-modal side panel that leaves the page interactive, use `DetailDrawer` (documented in the `heimdall-graph` skill) instead of `Drawer`; for one on the bottom edge of a phone-sized layout, use `BottomSheet`.
 
 ## Modal
 
@@ -757,6 +757,60 @@ import { Drawer } from '@tinkermonkey/heimdall-ui'
 - Body has 16px padding and scrolls vertically.
 - The panel pads its top and bottom by `env(safe-area-inset-top)` and `env(safe-area-inset-bottom)`, and its outer side (left for `position="left"`, right for `"right"`) by that side's inset, so on a notched phone the header and last row clear the status bar and home indicator while the background still reaches the screen's edge. The insets are 0 unless the page sets `viewport-fit=cover`; do not add safe-area padding around a `Drawer`.
 - Escape closes only the topmost open overlay (see Modal): a Modal or second Drawer opened from inside a Drawer closes first, and the outer Drawer keeps its state. A `keepMounted` Drawer that is closed is not on the stack.
+
+---
+
+## BottomSheet
+
+A non-modal panel on the bottom edge of its nearest positioned ancestor that rests at one of several heights: a peek that shows a header, and taller ones. It stays on screen and never blocks the page (no backdrop, no focus trap, no scroll lock, no modal variant). Same surface as `DetailDrawer`, on a phone's bottom edge. Use `Drawer` for a modal side panel, `DetailDrawer` for a non-modal side panel.
+
+```tsx
+import { BottomSheet } from '@tinkermonkey/heimdall-ui'
+```
+
+### Props
+
+| Prop | Type | Default | Description |
+| ---- | ---- | ------- | ----------- |
+| `snapPoints` | `BottomSheetSnapPoint[]` (a `number`, or a `'N%'` string) | required | The heights it rests at, lowest first. A number is px; `'62%'` is a percent of the container's height. The first is the peek. Example: `[56, '62%', '100%']` |
+| `snap` | `number` | — | The snap point it is at, an index into `snapPoints`. Pass it with `onSnapChange` to control the sheet |
+| `defaultSnap` | `number` | `0` | The snap point it starts at when uncontrolled (the peek) |
+| `onSnapChange` | `(snap: number) => void` | — | Called with the new index when the handle, an arrow key or a swipe moves the sheet to another snap point; not called when nothing moved |
+| `header` | `ReactNode` | — | What stays visible beside the handle at the peek: a title, a chip, counts |
+| `handleLabel` | `string` | `'Resize sheet'` | The grab handle's accessible name |
+| `children` | `ReactNode` | — | The body, scrolling under the header |
+| `...divProps` | | | `className`, `style`, `id`, `aria-label` and the rest go on the sheet's `<div role="region">`. Give it an `aria-label` |
+
+### Usage
+
+```tsx
+// The parent is positioned and has a height: the sheet is pinned to its bottom edge.
+<div style={{ position: 'relative', height: '100%' }}>
+  <Grid />
+  <BottomSheet
+    aria-label="Board"
+    snapPoints={[56, '62%', '100%']}
+    snap={snap}
+    onSnapChange={setSnap}
+    header={<><strong>Nook ideas</strong><Chip dot={false}>Interiors</Chip><span>9 picks</span></>}
+  >
+    <SegmentedControl aria-label="Board sections" value={tab} onChange={setTab} options={TABS} />
+    <PanelBody tab={tab} />
+  </BottomSheet>
+</div>
+```
+
+### Gotchas
+
+- What it is pinned to: `position: absolute; left: 0; right: 0; bottom: 0` against the nearest positioned ancestor, as `DetailDrawer` is against its right edge. Percent snap points are percents of that ancestor's height, so it needs a height. For a sheet over the whole window, use `className` or `style` to make it `position: fixed` (a percent is then a percent of the window). Viewport units are not a snap-point form: use a number or a percent.
+- The grab handle is a disclosure button (`aria-expanded` above the lowest snap point, `aria-controls` the body). Click, Enter or Space moves to the next snap point and, from the last, back to the first. Arrow Up and Arrow Down move between snap points and stop at the ends. With one snap point it is disabled.
+- A swipe on the handle or the header drags the sheet with the pointer (touch, pen or mouse) and settles on the snap point nearest where the pointer lifted, or, for a fling faster than 0.5px/ms, on the next one in that direction. A tap on the header does not move it: the header may hold buttons, and a press on one is that button's click until the pointer has travelled 6px. The head has `touch-action: none`, so a drag that starts on it never scrolls the page.
+- The peek (`snapPoints[0]`) has to fit the 24px handle zone and the header: 56px leaves a 32px header row.
+- The body stays mounted at the peek and is `inert` there, so its state survives and nothing in it takes focus; it is live above the peek.
+- `snap` is an index, not a height. Controlled, the sheet shows `snap` and only asks for changes; a swipe the parent refuses springs back. An out-of-range index is held to the last snap point.
+- Under `prefers-reduced-motion: reduce` the 160ms height change is dropped. While a swipe is under the pointer the sheet follows it with no transition.
+- `z-index` is 2, like `DetailDrawer`. A sheet over a tall sticky layer sets its own through `style` or `className`. On a page with `viewport-fit=cover`, move it clear of the home indicator with `style={{ bottom: 'var(--shell-main-inset-bottom, 0px)' }}` inside a shell, or `env(safe-area-inset-bottom)` outside one.
+- Not built: a modal sheet, closing to nothing (it always keeps at least the peek on screen), and snapping to the content's height.
 
 ---
 

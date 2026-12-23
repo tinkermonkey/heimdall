@@ -20,6 +20,7 @@ import OverlayComponentsTestPage from './test-pages/OverlayComponentsTestPage'
 import TooltipPortalTestPage from './test-pages/TooltipPortalTestPage'
 import LightboxTestPage from './test-pages/LightboxTestPage'
 import DropZoneTestPage from './test-pages/DropZoneTestPage'
+import BottomSheetTestPage from './test-pages/BottomSheetTestPage'
 import OverlayEscapeStackTestPage from './test-pages/OverlayEscapeStackTestPage'
 import FeedbackStatesTestPage from './test-pages/FeedbackStatesTestPage'
 import ToastProviderTestPage from './test-pages/ToastProviderTestPage'
@@ -184,6 +185,10 @@ export default function App() {
 
   if (exampleParam === 'drop-zone') {
     return <DropZoneTestPage />
+  }
+
+  if (exampleParam === 'bottom-sheet') {
+    return <BottomSheetTestPage />
   }
 
   if (exampleParam === 'overlay-escape-stack') {
