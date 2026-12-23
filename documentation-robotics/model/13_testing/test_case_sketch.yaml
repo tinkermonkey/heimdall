@@ -1715,6 +1715,60 @@ testing.testcasesketch.branch-map-visual-theme-canvas-three-projects-from-now:
     created_at: 2026-11-25T17:41:12.937Z
     updated_at: 2026-11-25T17:41:12.937Z
     version: 1
+testing.testcasesketch.budgets-the-loops-stage-3-gives-1-s-up-to-250-nodes-and-3-s-above:
+  id: 2267d407-d863-49fd-a18b-1eef601d49dd
+  path: testing.testcasesketch.budgets-the-loops-stage-3-gives-1-s-up-to-250-nodes-and-3-s-above
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: budgets (the loop's Stage 3) > gives 1 s up to 250 nodes and 3 s above
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: scripts/bench-layout/suite.test.mjs
+        symbol: budgets (the loop's Stage 3) > gives 1 s up to 250 nodes and 3 s above
+  metadata:
+    created_at: 2026-12-23T17:13:50.504Z
+    updated_at: 2026-12-23T17:13:50.504Z
+    version: 1
+testing.testcasesketch.budgets-the-loops-stage-3-is-over-for-a-median-past-the-budget-or-not-a-number-and-not-at-it:
+  id: c8f23ebd-1070-4935-a23a-6d9026d61b5b
+  path: testing.testcasesketch.budgets-the-loops-stage-3-is-over-for-a-median-past-the-budget-or-not-a-number-and-not-at-it
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: budgets (the loop's Stage 3) > is over for a median past the budget or not a number, and not at it
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: scripts/bench-layout/suite.test.mjs
+        symbol: budgets (the loop's Stage 3) > is over for a median past the budget or not a number, and not at it
+  metadata:
+    created_at: 2026-12-23T17:13:50.504Z
+    updated_at: 2026-12-23T17:13:50.504Z
+    version: 1
+testing.testcasesketch.budgets-the-loops-stage-3-lets-a-pinned-re-layout-cost-1-25-x-the-cold-median-plus-25-ms:
+  id: 66c083bc-c002-41fa-b208-df77088a405e
+  path: testing.testcasesketch.budgets-the-loops-stage-3-lets-a-pinned-re-layout-cost-1-25-x-the-cold-median-plus-25-ms
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: budgets (the loop's Stage 3) > lets a pinned re-layout cost 1.25 x the cold median plus 25 ms
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: scripts/bench-layout/suite.test.mjs
+        symbol: budgets (the loop's Stage 3) > lets a pinned re-layout cost 1.25 x the cold median plus 25 ms
+  metadata:
+    created_at: 2026-12-23T17:13:50.504Z
+    updated_at: 2026-12-23T17:13:50.504Z
+    version: 1
 testing.testcasesketch.build-layered-index-applies-the-multi-value-policies:
   id: 71ac4f81-bccc-4c4e-86f2-8d1ea691e130
   path: testing.testcasesketch.build-layered-index-applies-the-multi-value-policies
@@ -7655,6 +7709,24 @@ testing.testcasesketch.finite-positions-returns-the-same-map-when-every-position
     created_at: 2026-12-21T22:05:08.676Z
     updated_at: 2026-12-21T22:05:08.676Z
     version: 1
+testing.testcasesketch.fmt-ms-reads-milliseconds-under-a-second-and-seconds-above:
+  id: da4ef80b-34e5-4982-849e-55ebc29fbc37
+  path: testing.testcasesketch.fmt-ms-reads-milliseconds-under-a-second-and-seconds-above
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: fmtMs > reads milliseconds under a second and seconds above
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: scripts/bench-layout/report.test.mjs
+        symbol: fmtMs > reads milliseconds under a second and seconds above
+  metadata:
+    created_at: 2026-12-23T17:13:50.503Z
+    updated_at: 2026-12-23T17:13:50.503Z
+    version: 1
 testing.testcasesketch.force-layout-holds-pinned-nodes-exactly-while-clearing-the-overlaps-round-them:
   id: bb425424-c88a-49c7-929d-7fdfd1288234
   path: testing.testcasesketch.force-layout-holds-pinned-nodes-exactly-while-clearing-the-overlaps-round-them
@@ -7909,6 +7981,96 @@ testing.testcasesketch.force-layout-respects-pinned-nodes-their-position-never-c
   metadata:
     created_at: 2026-11-24T19:01:20.568Z
     updated_at: 2026-11-24T19:01:20.568Z
+    version: 1
+testing.testcasesketch.format-row-says-the-run-count-and-marks-a-median-past-its-budget-over:
+  id: 7fb19633-710c-4104-98ee-8c8eb27ad3d0
+  path: testing.testcasesketch.format-row-says-the-run-count-and-marks-a-median-past-its-budget-over
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: formatRow > says the run count and marks a median past its budget OVER
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: scripts/bench-layout/report.test.mjs
+        symbol: formatRow > says the run count and marks a median past its budget OVER
+  metadata:
+    created_at: 2026-12-23T17:13:50.503Z
+    updated_at: 2026-12-23T17:13:50.503Z
+    version: 1
+testing.testcasesketch.format-row-says-when-a-run-stood-alone-for-being-past-3x-its-budget:
+  id: cc71ba9a-6401-43ab-aff7-d537faa0c131
+  path: testing.testcasesketch.format-row-says-when-a-run-stood-alone-for-being-past-3x-its-budget
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: formatRow > says when a run stood alone for being past 3x its budget
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: scripts/bench-layout/report.test.mjs
+        symbol: formatRow > says when a run stood alone for being past 3x its budget
+  metadata:
+    created_at: 2026-12-23T17:13:50.503Z
+    updated_at: 2026-12-23T17:13:50.503Z
+    version: 1
+testing.testcasesketch.format-row-shows-a-stopped-measurement-as-at-least-its-time-and-a-pinned-budget-as-a-ceiling:
+  id: 69db6c72-7a20-4972-ac5e-656caf8012b5
+  path: testing.testcasesketch.format-row-shows-a-stopped-measurement-as-at-least-its-time-and-a-pinned-budget-as-a-ceiling
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: formatRow > shows a stopped measurement as at least its time, and a pinned budget as a ceiling
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: scripts/bench-layout/report.test.mjs
+        symbol: formatRow > shows a stopped measurement as at least its time, and a pinned budget as a ceiling
+  metadata:
+    created_at: 2026-12-23T17:13:50.503Z
+    updated_at: 2026-12-23T17:13:50.503Z
+    version: 1
+testing.testcasesketch.format-table-and-summarize-counts-the-measurements-over-budget-and-names-their-fixtures-once:
+  id: 4cf68f39-69d5-4935-990c-902cd81b37c3
+  path: testing.testcasesketch.format-table-and-summarize-counts-the-measurements-over-budget-and-names-their-fixtures-once
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: formatTable and summarize > counts the measurements over budget and names their fixtures once
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: scripts/bench-layout/report.test.mjs
+        symbol: formatTable and summarize > counts the measurements over budget and names their fixtures once
+  metadata:
+    created_at: 2026-12-23T17:13:50.503Z
+    updated_at: 2026-12-23T17:13:50.503Z
+    version: 1
+testing.testcasesketch.format-table-and-summarize-is-a-markdown-table-with-a-row-each:
+  id: 5a47100d-0395-440b-876e-8c0753bb81ce
+  path: testing.testcasesketch.format-table-and-summarize-is-a-markdown-table-with-a-row-each
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: formatTable and summarize > is a markdown table with a row each
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: scripts/bench-layout/report.test.mjs
+        symbol: formatTable and summarize > is a markdown table with a row each
+  metadata:
+    created_at: 2026-12-23T17:13:50.503Z
+    updated_at: 2026-12-23T17:13:50.503Z
     version: 1
 testing.testcasesketch.format-timestamp-with-a-fixed-now-activity-timeline-server-html-is-the-same-in-every-timezone:
   id: 5221b58c-01e1-434a-907d-6e7c136bcea1
@@ -37730,6 +37892,24 @@ testing.testcasesketch.matrix-window-with-no-overscan-ends-exactly-at-the-last-r
     created_at: 2026-11-24T19:01:20.538Z
     updated_at: 2026-11-24T19:01:20.538Z
     version: 1
+testing.testcasesketch.median-is-the-middle-of-three-and-the-lower-of-two:
+  id: 20c59aa9-896a-4f28-9c22-84fbd07e7902
+  path: testing.testcasesketch.median-is-the-middle-of-three-and-the-lower-of-two
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: median > is the middle of three, and the lower of two
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: scripts/bench-layout/suite.test.mjs
+        symbol: median > is the middle of three, and the lower of two
+  metadata:
+    created_at: 2026-12-23T17:13:50.504Z
+    updated_at: 2026-12-23T17:13:50.504Z
+    version: 1
 testing.testcasesketch.modal-dismissible-668-a-modal-that-cannot-be-dismissed-still-takes-escape-so-an-overlay-under-it-a08320f5:
   id: da37af4f-b63f-4504-8572-34f09be7ac43
   path: testing.testcasesketch.modal-dismissible-668-a-modal-that-cannot-be-dismissed-still-takes-escape-so-an-overlay-under-it-a08320f5
@@ -38361,6 +38541,42 @@ testing.testcasesketch.node-click-selection-shift-click-adds-at-the-end-or-remov
   metadata:
     created_at: 2026-12-12T02:56:56.075Z
     updated_at: 2026-12-12T02:56:56.075Z
+    version: 1
+testing.testcasesketch.npm-run-benchlayout-the-script-exits-1-with-the-usage-on-a-bad-argument:
+  id: a6bd98c6-0773-4575-b522-5db5b1c9925c
+  path: testing.testcasesketch.npm-run-benchlayout-the-script-exits-1-with-the-usage-on-a-bad-argument
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: npm run bench:layout (the script) > exits 1 with the usage on a bad argument
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: scripts/bench-layout/cli.test.mjs
+        symbol: npm run bench:layout (the script) > exits 1 with the usage on a bad argument
+  metadata:
+    created_at: 2026-12-23T17:20:38.688Z
+    updated_at: 2026-12-23T17:20:38.688Z
+    version: 1
+testing.testcasesketch.npm-run-benchlayout-the-script-times-one-fixture-in-a-worker-and-prints-its-row-exiting-0:
+  id: 8d22da18-26fa-40f2-86b4-3ed00686766c
+  path: testing.testcasesketch.npm-run-benchlayout-the-script-times-one-fixture-in-a-worker-and-prints-its-row-exiting-0
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: npm run bench:layout (the script) > times one fixture in a worker and prints its row, exiting 0
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: scripts/bench-layout/cli.test.mjs
+        symbol: npm run bench:layout (the script) > times one fixture in a worker and prints its row, exiting 0
+  metadata:
+    created_at: 2026-12-23T17:20:38.688Z
+    updated_at: 2026-12-23T17:20:38.688Z
     version: 1
 testing.testcasesketch.on-bus-branch-398-keeps-the-drawn-route-and-confines-label-anchors-and-sampling-to-the-branch:
   id: 8bb2228c-ad69-44f7-9a6b-1811a288559a
@@ -42127,6 +42343,60 @@ testing.testcasesketch.pane-rail-mark-keys-stays-unique-when-an-id-looks-like-a-
   metadata:
     created_at: 2026-11-25T23:32:47.368Z
     updated_at: 2026-11-25T23:32:47.368Z
+    version: 1
+testing.testcasesketch.parse-args-defaults-to-every-engine-three-runs-and-every-card-profile:
+  id: ca0557b1-6967-4377-9c6e-3e5c6f824387
+  path: testing.testcasesketch.parse-args-defaults-to-every-engine-three-runs-and-every-card-profile
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: parseArgs > defaults to every engine, three runs and every card profile
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: scripts/bench-layout/cli.test.mjs
+        symbol: parseArgs > defaults to every engine, three runs and every card profile
+  metadata:
+    created_at: 2026-12-23T17:20:38.688Z
+    updated_at: 2026-12-23T17:20:38.688Z
+    version: 1
+testing.testcasesketch.parse-args-refuses-an-unknown-flag-a-missing-value-and-a-bad-count:
+  id: d0dec7cd-641d-4671-a918-3d0ec6809e6b
+  path: testing.testcasesketch.parse-args-refuses-an-unknown-flag-a-missing-value-and-a-bad-count
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: parseArgs > refuses an unknown flag, a missing value and a bad count
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: scripts/bench-layout/cli.test.mjs
+        symbol: parseArgs > refuses an unknown flag, a missing value and a bad count
+  metadata:
+    created_at: 2026-12-23T17:20:38.688Z
+    updated_at: 2026-12-23T17:20:38.688Z
+    version: 1
+testing.testcasesketch.parse-args-takes-comma-separated-or-repeated-values:
+  id: 77ea2f2c-88a3-4730-8aca-ff51e74a4d49
+  path: testing.testcasesketch.parse-args-takes-comma-separated-or-repeated-values
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: parseArgs > takes comma-separated or repeated values
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: scripts/bench-layout/cli.test.mjs
+        symbol: parseArgs > takes comma-separated or repeated values
+  metadata:
+    created_at: 2026-12-23T17:20:38.688Z
+    updated_at: 2026-12-23T17:20:38.688Z
     version: 1
 testing.testcasesketch.parse-fragment-closes-a-fence-only-with-a-bare-run-at-least-as-long-as-the-opener:
   id: 61c44642-88d0-4d5f-9d92-f17c12d8ef3e
@@ -46428,6 +46698,60 @@ testing.testcasesketch.select-stays-open-after-a-pick-in-multi-mode-and-reports-
     created_at: 2026-12-21T22:05:08.676Z
     updated_at: 2026-12-21T22:05:08.676Z
     version: 1
+testing.testcasesketch.select-suite-lists-every-engines-fixtures-in-order-with-galaxys-own-budgets:
+  id: 28f2461d-b744-446a-8e77-f19da698d852
+  path: testing.testcasesketch.select-suite-lists-every-engines-fixtures-in-order-with-galaxys-own-budgets
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: selectSuite > lists every engine's fixtures in order, with galaxy's own budgets
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: scripts/bench-layout/suite.test.mjs
+        symbol: selectSuite > lists every engine's fixtures in order, with galaxy's own budgets
+  metadata:
+    created_at: 2026-12-23T17:13:50.504Z
+    updated_at: 2026-12-23T17:13:50.504Z
+    version: 1
+testing.testcasesketch.select-suite-narrows-by-engine-and-by-part-of-a-fixture-name:
+  id: 2f7ab6d4-8939-4d16-a1ca-42e749145668
+  path: testing.testcasesketch.select-suite-narrows-by-engine-and-by-part-of-a-fixture-name
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: selectSuite > narrows by engine and by part of a fixture name
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: scripts/bench-layout/suite.test.mjs
+        symbol: selectSuite > narrows by engine and by part of a fixture name
+  metadata:
+    created_at: 2026-12-23T17:13:50.504Z
+    updated_at: 2026-12-23T17:13:50.504Z
+    version: 1
+testing.testcasesketch.select-suite-refuses-an-unknown-engine-and-a-filter-that-leaves-nothing:
+  id: 0ce638d1-0990-4340-93bf-7cdf8ab0ec26
+  path: testing.testcasesketch.select-suite-refuses-an-unknown-engine-and-a-filter-that-leaves-nothing
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: selectSuite > refuses an unknown engine and a filter that leaves nothing
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: scripts/bench-layout/suite.test.mjs
+        symbol: selectSuite > refuses an unknown engine and a filter that leaves nothing
+  metadata:
+    created_at: 2026-12-23T17:13:50.504Z
+    updated_at: 2026-12-23T17:13:50.504Z
+    version: 1
 testing.testcasesketch.select-test-ids-and-item-attributes-sets-no-derived-test-ids-without-a-root-id:
   id: 19b783d8-a6eb-4741-896c-9bb431aa86e2
   path: testing.testcasesketch.select-test-ids-and-item-attributes-sets-no-derived-test-ids-without-a-root-id
@@ -49759,6 +50083,42 @@ testing.testcasesketch.table-states-selection-across-pages-the-header-is-indeter
     created_at: 2026-12-22T01:09:57.506Z
     updated_at: 2026-12-22T01:09:57.506Z
     version: 1
+testing.testcasesketch.the-fixtures-s-is-a-graph-whose-edges-join-its-nodes:
+  id: 9ece5a04-d5e4-4053-9cff-8f409e85ce64
+  path: testing.testcasesketch.the-fixtures-s-is-a-graph-whose-edges-join-its-nodes
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: the fixtures > %s is a graph whose edges join its nodes
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: scripts/bench-layout/suite.test.mjs
+        symbol: the fixtures > %s is a graph whose edges join its nodes
+  metadata:
+    created_at: 2026-12-23T17:13:50.504Z
+    updated_at: 2026-12-23T17:13:50.504Z
+    version: 1
+testing.testcasesketch.the-fixtures-s-s-is-a-fixture:
+  id: fd499c11-dbbd-4dea-97be-659dab6f81a9
+  path: testing.testcasesketch.the-fixtures-s-s-is-a-fixture
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: "the fixtures > %s: %s is a fixture"
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: scripts/bench-layout/suite.test.mjs
+        symbol: "the fixtures > %s: %s is a fixture"
+  metadata:
+    created_at: 2026-12-23T17:13:50.504Z
+    updated_at: 2026-12-23T17:13:50.504Z
+    version: 1
 testing.testcasesketch.the-gap-measure-on-a-real-layout-reads-the-star-at-the-narrow-cards-the-607-graph-with-its-bottom-02cc22db:
   id: 8977712c-cc8a-4947-bda5-77c03ad6cc89
   path: testing.testcasesketch.the-gap-measure-on-a-real-layout-reads-the-star-at-the-narrow-cards-the-607-graph-with-its-bottom-02cc22db
@@ -49797,6 +50157,78 @@ testing.testcasesketch.theme-override-ships-after-the-tokens:
   metadata:
     created_at: 2026-11-24T21:49:32.045Z
     updated_at: 2026-11-24T21:49:32.045Z
+    version: 1
+testing.testcasesketch.time-runs-keeps-timing-a-run-just-under-3x-the-budget:
+  id: ca955791-c0b2-46af-b396-6e62ac562473
+  path: testing.testcasesketch.time-runs-keeps-timing-a-run-just-under-3x-the-budget
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: timeRuns > keeps timing a run just under 3x the budget
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: scripts/bench-layout/suite.test.mjs
+        symbol: timeRuns > keeps timing a run just under 3x the budget
+  metadata:
+    created_at: 2026-12-23T17:13:50.504Z
+    updated_at: 2026-12-23T17:13:50.504Z
+    version: 1
+testing.testcasesketch.time-runs-stops-after-one-run-that-is-past-3x-the-budget-since-the-verdict-cannot-change:
+  id: ef542346-ec4a-45df-874a-e50cd5119431
+  path: testing.testcasesketch.time-runs-stops-after-one-run-that-is-past-3x-the-budget-since-the-verdict-cannot-change
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: timeRuns > stops after one run that is past 3x the budget, since the verdict cannot change
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: scripts/bench-layout/suite.test.mjs
+        symbol: timeRuns > stops after one run that is past 3x the budget, since the verdict cannot change
+  metadata:
+    created_at: 2026-12-23T17:13:50.504Z
+    updated_at: 2026-12-23T17:13:50.504Z
+    version: 1
+testing.testcasesketch.time-runs-takes-fewer-runs-when-asked:
+  id: 99a810cf-1804-47af-9832-0a51a842821f
+  path: testing.testcasesketch.time-runs-takes-fewer-runs-when-asked
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: timeRuns > takes fewer runs when asked
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: scripts/bench-layout/suite.test.mjs
+        symbol: timeRuns > takes fewer runs when asked
+  metadata:
+    created_at: 2026-12-23T17:13:50.504Z
+    updated_at: 2026-12-23T17:13:50.504Z
+    version: 1
+testing.testcasesketch.time-runs-takes-the-median-of-three-runs-and-keeps-the-first-runs-result:
+  id: a2753aac-f96c-41e4-8000-e6059cad9835
+  path: testing.testcasesketch.time-runs-takes-the-median-of-three-runs-and-keeps-the-first-runs-result
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: timeRuns > takes the median of three runs and keeps the first run's result
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: scripts/bench-layout/suite.test.mjs
+        symbol: timeRuns > takes the median of three runs and keeps the first run's result
+  metadata:
+    created_at: 2026-12-23T17:13:50.504Z
+    updated_at: 2026-12-23T17:13:50.504Z
     version: 1
 testing.testcasesketch.toast-action-draws-no-action-button-without-one:
   id: 3287f871-5b90-4158-88ce-cf8c632d5837

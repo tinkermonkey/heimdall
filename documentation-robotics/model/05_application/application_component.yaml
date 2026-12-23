@@ -78,6 +78,24 @@ application.applicationcomponent.install-preflight-checker:
     created_at: 2026-12-23T16:26:47.830Z
     updated_at: 2026-12-23T16:26:47.830Z
     version: 1
+application.applicationcomponent.layout-benchmark:
+  id: a5d8032e-7814-4fb8-8566-79d7283a29fa
+  path: application.applicationcomponent.layout-benchmark
+  spec_node_id: application.applicationcomponent
+  type: applicationcomponent
+  layer_id: application
+  name: Layout Benchmark
+  description: "scripts/bench-layout.mjs taken as the repo tooling component that times the layout engines on the scaling fixtures: it selects the suite, runs each engine and fixture in a worker thread, and prints the medians against the budgets. On demand (npm run bench:layout), never in CI."
+  attributes:
+    type: runnable-unit
+  source_reference:
+    provenance: manual
+    locations:
+      - file: scripts/bench-layout.mjs
+  metadata:
+    created_at: 2026-12-23T17:20:27.081Z
+    updated_at: 2026-12-23T17:20:27.081Z
+    version: 1
 application.applicationcomponent.playwright-browser-launch-checker:
   id: c197fd78-9464-4cfd-9f65-1367fec1765c
   path: application.applicationcomponent.playwright-browser-launch-checker
