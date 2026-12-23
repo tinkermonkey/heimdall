@@ -10,7 +10,7 @@ import { StatTileShowcase, StatGridShowcase, TableShowcase, PaginationShowcase, 
 import { NavItemShowcase, SidebarShowcase, TopbarShowcase, TabBarShowcase } from './showcases/NavigationShowcase'
 import { TitlebarShowcase, AppTitleShowcase, StatusbarShowcase, ShellLayoutShowcase } from './showcases/ShellShowcase'
 import { ModalShowcase, ConfirmDialogShowcase, ToastShowcase, ToastProviderShowcase, CommandPaletteShowcase, PopoverShowcase, TooltipShowcase, LightboxShowcase } from './showcases/OverlaysShowcase'
-import { PanelShowcase, DisclosureShowcase, ShowMoreShowcase, DrawerShowcase, SplitPaneShowcase, PaneRailShowcase } from './showcases/LayoutShowcase'
+import { PanelShowcase, DisclosureShowcase, ShowMoreShowcase, DrawerShowcase, BottomSheetShowcase, SplitPaneShowcase, PaneRailShowcase } from './showcases/LayoutShowcase'
 import { ChartsOverviewShowcase, SparklineShowcase, LineChartShowcase, BarVShowcase, BarHShowcase, StackedBarShowcase, DonutShowcase, HeatmapShowcase, StatusTimelineShowcase, BarChartShowcase, ProgressBarShowcase, MetricRowShowcase, ChartWrapperShowcase } from './showcases/ChartsShowcase'
 import { PageHeaderShowcase, FilterBarShowcase, ActivityTimelineShowcase, AlertStripShowcase, QuickAccessGridShowcase } from './showcases/PagePatternsShowcase'
 import { ChatMessageShowcase, ToolBlockShowcase, ThinkingBlockShowcase, ChatDividerShowcase, ChatSuggestionsShowcase, ChatComposerShowcase, ChatMarkdownContentShowcase, ChatContainerShowcase } from './showcases/ChatShowcase'
@@ -155,6 +155,7 @@ const SHOWCASE_MAP: Record<string, React.ComponentType> = {
   disclosure: DisclosureShowcase,
   'show-more': ShowMoreShowcase,
   drawer: DrawerShowcase,
+  'bottom-sheet': BottomSheetShowcase,
   'split-pane': SplitPaneShowcase,
   'pane-rail': PaneRailShowcase,
   // Charts
@@ -333,6 +334,7 @@ const NAV_SECTIONS: NavSection[] = [
       { id: 'disclosure', label: 'Disclosure', icon: 'chevronRight' },
       { id: 'show-more', label: 'ShowMore', icon: 'chevronDown' },
       { id: 'drawer', label: 'Drawer', icon: 'chevronLeft' },
+      { id: 'bottom-sheet', label: 'BottomSheet', icon: 'chevronUp' },
       { id: 'split-pane', label: 'SplitPane', icon: 'layout' },
       { id: 'pane-rail', label: 'PaneRail', icon: 'chevronRight' },
     ],

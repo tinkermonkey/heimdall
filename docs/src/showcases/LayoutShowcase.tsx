@@ -1,5 +1,5 @@
-import { useEffect, useState } from 'react'
-import { Panel, Disclosure, ShowMore, Drawer, SplitPane, PaneRail, Button, Chip, Icon, type PaneRailMark } from '@tinkermonkey/heimdall-ui'
+import { useEffect, useState, type ReactNode } from 'react'
+import { Panel, Disclosure, ShowMore, Drawer, BottomSheet, SegmentedControl, SplitPane, PaneRail, Button, Chip, Icon, type PaneRailMark } from '@tinkermonkey/heimdall-ui'
 import { PageHeader, ShowcaseSection, DemoRow, PropsTable, PropRow } from '../components/ShowcaseSection'
 
 const border = 'rgb(var(--canvas-border, 229 231 235))'
@@ -233,6 +233,99 @@ export function DrawerShowcase() {
           <PropRow name="width" type="string" def="'320px'" description="Drawer width (any CSS length)" />
           <PropRow name="children" type="ReactNode" description="Drawer body" />
           <PropRow name="className" type="string" description="Additional class names applied to the drawer panel" />
+        </PropsTable>
+      </ShowcaseSection>
+    </div>
+  )
+}
+
+const SHEET_SNAPS = [56, '62%', '100%'] as const
+
+function SheetFrame({ children }: { children: ReactNode }) {
+  // The sheet is pinned to the nearest positioned ancestor: this frame, standing in for a phone's screen.
+  return (
+    <div style={{ position: 'relative', width: '100%', maxWidth: 375, height: 520, overflow: 'hidden', border: `1px solid ${border}`, borderRadius: 8 }}>
+      <div style={{ padding: 12, display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 10 }}>
+        {Array.from({ length: 8 }, (_, i) => (
+          <div key={i} style={{ height: 80 + (i % 3) * 24, borderRadius: 8, border: `1px solid ${border}`, background: 'rgb(var(--canvas-bg-2))' }} />
+        ))}
+      </div>
+      {children}
+    </div>
+  )
+}
+
+export function BottomSheetShowcase() {
+  const [snap, setSnap] = useState(0)
+  const [tab, setTab] = useState<string | number>('picks')
+
+  return (
+    <div>
+      <PageHeader
+        name="BottomSheet"
+        description="A panel on the bottom edge of its positioned ancestor that rests at one of several heights: a peek showing a header, and taller ones. Not modal: no backdrop, focus trap or scroll lock, so the page behind stays operable."
+      />
+      <ShowcaseSection
+        label="Peek, 62% and full height"
+        description="snapPoints is [56, '62%', '100%']: a number is px, a string is a percent of the container (the frame here). The grab handle is a disclosure button: click or Enter moves to the next snap point and, from the last, back to the first; Arrow Up and Down move between them. A swipe on the handle or the header follows the pointer and settles on the nearest snap point, or on the next one in the direction of a fast fling."
+      >
+        <SheetFrame>
+          <BottomSheet
+            aria-label="Board"
+            snapPoints={SHEET_SNAPS}
+            header={
+              <>
+                <span style={{ fontWeight: 600, fontSize: 14 }}>Nook ideas</span>
+                <Chip dot={false}>Interiors</Chip>
+                <span style={{ marginLeft: 'auto', whiteSpace: 'nowrap', fontFamily: 'var(--font-mono)', fontSize: 11, color: fg3 }}>9 picks · 7 gens</span>
+              </>
+            }
+          >
+            <div style={{ display: 'flex', justifyContent: 'center', padding: '4px 0 10px' }}>
+              <SegmentedControl
+                aria-label="Board sections"
+                value={tab}
+                onChange={setTab}
+                options={[
+                  { value: 'picks', label: 'Picks' },
+                  { value: 'generate', label: 'Generate' },
+                ]}
+              />
+            </div>
+            <div style={{ display: 'flex', flexDirection: 'column', gap: 8, fontSize: 13, color: fg2 }}>
+              {Array.from({ length: 8 }, (_, i) => (
+                <div key={i} style={{ padding: 10, borderRadius: 8, border: `1px solid ${border}` }}>
+                  Pick {i + 1}
+                </div>
+              ))}
+            </div>
+          </BottomSheet>
+        </SheetFrame>
+      </ShowcaseSection>
+      <ShowcaseSection label="Controlled" description="snap is the index into snapPoints. The page holds it, so a button outside the sheet can move it, and onSnapChange is told about the handle, the keys and a swipe. Without snap the sheet holds its own, starting at defaultSnap.">
+        <DemoRow>
+          {SHEET_SNAPS.map((_, i) => (
+            <Button key={i} size="sm" variant={snap === i ? 'primary' : 'secondary'} onClick={() => setSnap(i)}>
+              Snap {i}
+            </Button>
+          ))}
+        </DemoRow>
+        <SheetFrame>
+          <BottomSheet aria-label="Details" snapPoints={SHEET_SNAPS} snap={snap} onSnapChange={setSnap} header={<span style={{ fontWeight: 600, fontSize: 14 }}>Details · snap {snap}</span>}>
+            <p style={{ margin: 0, fontSize: 13, color: fg2 }}>The body stays mounted at the peek, inert, so what it holds keeps its state.</p>
+          </BottomSheet>
+        </SheetFrame>
+      </ShowcaseSection>
+      <ShowcaseSection label="Props">
+        <PropsTable>
+          <PropRow name="snapPoints" type="BottomSheetSnapPoint[]" description="The heights the sheet rests at, lowest first. A number is px; '62%' is a percent of the container, the nearest positioned ancestor. The first is the peek and must fit the handle (24px) and the header" />
+          <PropRow name="snap" type="number" description="The snap point the sheet is at, as an index into snapPoints. Pass it with onSnapChange to control the sheet" />
+          <PropRow name="defaultSnap" type="number" def="0" description="The snap point it starts at when uncontrolled" />
+          <PropRow name="onSnapChange" type="(snap: number) => void" description="Called with the new index when the handle, an arrow key or a swipe moves the sheet to another snap point" />
+          <PropRow name="header" type="ReactNode" description="What stays visible beside the handle at the peek. A swipe on it moves the sheet, a tap does not, so it may hold buttons" />
+          <PropRow name="handleLabel" type="string" def="'Resize sheet'" description="The grab handle's accessible name" />
+          <PropRow name="children" type="ReactNode" description="The body. Mounted at the peek and inert there" />
+          <PropRow name="className / style / aria-label" type="" description="Applied to the sheet. z-index is 2, as DetailDrawer's: set another on a sheet that has to sit over a taller layer. Give the region an aria-label" />
         </PropsTable>
       </ShowcaseSection>
     </div>

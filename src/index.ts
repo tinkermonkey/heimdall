@@ -98,6 +98,7 @@ export { Panel, type PanelProps } from './components/Panel'
 export { Disclosure, type DisclosureProps } from './components/Disclosure'
 export { ShowMore, type ShowMoreProps } from './components/ShowMore'
 export { Drawer, type DrawerProps } from './components/Drawer'
+export { BottomSheet, type BottomSheetProps, type BottomSheetSnapPoint } from './components/BottomSheet'
 export { SplitPane, type SplitPaneProps } from './components/SplitPane'
 export { PaneRail, type PaneRailProps, type PaneRailMark } from './components/PaneRail'
 export {

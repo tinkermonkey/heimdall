@@ -1,0 +1,15 @@
+id: changeset-1798050157128-2ocm5x1ek
+name: bottom-sheet-612
+description: |-
+  Add `BottomSheet` (#612): a non-modal sheet on the bottom edge of its positioned ancestor, with snap points, a disclosure grab handle and swipe, for the image board's phone panel.
+
+  **In scope:** `ux.librarycomponent.bottom-sheet` (the sheet, its handle, header and body), `application.applicationfunction.bottom-sheet-snapping` (the pure snap-point resolution: px and percent sizes, next/previous, nearest and flung), `motivation.requirement.bottom-sheet-snaps-by-handle-key-and-swipe` (Austin's 2026-12-23 design).
+
+  **Done when:** `BottomSheet` is exported from `src/index.ts`, covered by unit tests and a Playwright spec, the docs showcase and the heimdall-overlays skill.
+created: 2026-12-23T18:22:37.356Z
+modified: 2026-12-23T18:49:43.880Z
+status: committed
+baseSnapshot: v2:sha256:9561e0cd87666dde375c43e76b9d9553980fab26fe308ed24f855a81b3dba904
+origin:
+  kind: plan
+purpose: plan

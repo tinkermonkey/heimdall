@@ -231,6 +231,27 @@ ux.librarycomponent.bar-v:
     created_at: 2026-11-23T16:44:48.924Z
     updated_at: 2026-11-23T16:44:48.924Z
     version: 1
+ux.librarycomponent.bottom-sheet:
+  id: bbc62d1e-bf52-46d0-a440-4ca8aca7607b
+  path: ux.librarycomponent.bottom-sheet
+  spec_node_id: ux.librarycomponent
+  type: librarycomponent
+  layer_id: ux
+  name: BottomSheet
+  description: "Non-modal sheet on the bottom edge of its nearest positioned ancestor (the same surface as DetailDrawer: canvas-card at 0.9 alpha over an 8px blur, canvas-border top edge, 8px top radius, z-index 2). Its height is one of `snapPoints` (px numbers or percent strings of the container), chosen by `snap` / `defaultSnap` / `onSnapChange` (an index). A grab handle button (aria-expanded when above the lowest snap point, aria-controls the body) moves to the next snap point on click or Enter (wrapping to the lowest) and between them on Arrow Up and Down; a swipe on the handle or the `header` follows the pointer and settles on the nearest snap point, or the next one in a fling's direction. The body stays mounted and goes inert at the lowest snap point. The height transition (160ms) is dropped under prefers-reduced-motion (#612)."
+  attributes:
+    type: layout
+    category: heimdall-overlays
+    label: BottomSheet
+  source_reference:
+    provenance: manual
+    locations:
+      - file: src/components/BottomSheet.tsx
+        symbol: BottomSheet
+  metadata:
+    created_at: 2026-12-23T18:22:57.627Z
+    updated_at: 2026-12-23T18:22:57.627Z
+    version: 1
 ux.librarycomponent.branch-map:
   id: 93a52678-8b62-4a21-8f09-b10723be3a48
   path: ux.librarycomponent.branch-map

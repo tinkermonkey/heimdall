@@ -117,6 +117,23 @@ application.applicationfunction.body-scroll-lock:
     created_at: 2026-11-23T16:44:40.174Z
     updated_at: 2026-12-21T20:03:50.682Z
     version: 2
+application.applicationfunction.bottom-sheet-snapping:
+  id: 7c7d97de-21bc-4a69-aa93-40141e437c8c
+  path: application.applicationfunction.bottom-sheet-snapping
+  spec_node_id: application.applicationfunction
+  type: applicationfunction
+  layer_id: application
+  name: Bottom Sheet Snapping
+  description: "The pure snap-point arithmetic under BottomSheet: resolves each snap point (px, or percent of the container height) to a height clamped to the container; nextSnap steps to the next snap point and wraps from the last to the first, stepSnap steps up or down and stops at the ends; and snapAfterSwipe picks the snap point a swipe ends on (the nearest to the released height, or the next one in the direction of a fling of at least 0.5 px/ms, measured over the last 100ms by swipeVelocity)."
+  source_reference:
+    provenance: manual
+    locations:
+      - file: src/utils/bottomSheetSnap.ts
+        symbol: snapAfterSwipe
+  metadata:
+    created_at: 2026-12-23T18:22:57.627Z
+    updated_at: 2026-12-23T18:22:57.627Z
+    version: 1
 application.applicationfunction.branch-map-label-placement:
   id: 32362735-cf60-4334-96a5-14153be11cfb
   path: application.applicationfunction.branch-map-label-placement

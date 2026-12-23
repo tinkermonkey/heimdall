@@ -1,0 +1,130 @@
+/* The bottom edge of the nearest positioned ancestor, as DetailDrawer is its right edge: the same mostly opaque
+   canvas-card over a blur, so the page showing through never costs the header its contrast, and the same
+   z-index. The border is the top edge only, and the top corners take the 8px panel radius. */
+.bottom-sheet {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  box-sizing: border-box;
+  /* A px snap point taller than the container is held to it, as the swipe holds it. */
+  max-height: 100%;
+  background: rgb(var(--canvas-card) / 0.9);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  border-top: 1px solid rgb(var(--canvas-border));
+  border-radius: 8px 8px 0 0;
+  transition: height 160ms ease;
+  z-index: 2;
+}
+
+/* Following the pointer: no transition, or the sheet lags the finger. */
+.bottom-sheet--dragging {
+  transition: none;
+}
+
+/* The handle and the header are the swipe surface. touch-action stops the browser scrolling or pulling the
+   page to refresh under a drag that starts there; the body keeps its own scrolling. */
+.bottom-sheet__head {
+  flex: none;
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+/* The handle is a short button centred in the head, not the head's full width, so its focus ring draws all the way
+   round instead of being cut off by the sheet's edges. Its hit area (the ::after) reaches past it: 136px by 28px. */
+.bottom-sheet__handle {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 88px;
+  height: 20px;
+  margin: 4px auto 0;
+  padding: 0;
+  border: none;
+  border-radius: 6px;
+  background: transparent;
+  cursor: grab;
+  outline: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.bottom-sheet__handle::after {
+  content: '';
+  position: absolute;
+  inset: -4px -24px;
+}
+
+.bottom-sheet--dragging .bottom-sheet__handle {
+  cursor: grabbing;
+}
+
+.bottom-sheet__handle:disabled {
+  cursor: default;
+}
+
+.bottom-sheet__grip {
+  display: block;
+  width: 36px;
+  height: 4px;
+  border-radius: 2px;
+  background: rgb(var(--canvas-border-strong));
+  transition: background 100ms ease-out;
+}
+
+/* Hover lifts the grip one neutral step; it never takes a tint. */
+.bottom-sheet__handle:hover:not(:disabled) .bottom-sheet__grip,
+.bottom-sheet--dragging .bottom-sheet__grip {
+  background: rgb(var(--canvas-fg-3));
+}
+
+.bottom-sheet__handle:focus-visible {
+  box-shadow: var(--focus-ring);
+}
+
+.bottom-sheet__header {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+  padding: 0 16px 8px;
+  color: rgb(var(--canvas-fg-1));
+}
+
+.bottom-sheet__body {
+  flex: 1;
+  min-height: 0;
+  padding: 0 14px 14px;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+  scrollbar-color: rgb(var(--canvas-border-strong)) transparent;
+}
+
+.bottom-sheet__body::-webkit-scrollbar {
+  width: 8px;
+}
+
+.bottom-sheet__body::-webkit-scrollbar-thumb {
+  background: rgb(var(--canvas-border-strong));
+  border-radius: 4px;
+}
+
+/* Reduced motion: the sheet jumps to its height. The attribute covers a hydrated page the media query
+   already matched; the media query covers the first paint before React has read it. */
+.bottom-sheet[data-motion='reduced'],
+.bottom-sheet[data-motion='reduced'] .bottom-sheet__grip {
+  transition: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bottom-sheet,
+  .bottom-sheet__grip {
+    transition: none;
+  }
+}

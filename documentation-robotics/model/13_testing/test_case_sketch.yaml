@@ -1382,6 +1382,24 @@ testing.testcasesketch.batch-links-widths-within-one-step-share-a-path-drawn-at-
     created_at: 2026-11-24T19:01:20.537Z
     updated_at: 2026-11-24T19:01:20.537Z
     version: 1
+testing.testcasesketch.bottom-sheet-spec-swipe-works-from-the-header-as-from-the-handle:
+  id: cb9f7408-9f21-4c40-89c3-25d260eb0ba0
+  path: testing.testcasesketch.bottom-sheet-spec-swipe-works-from-the-header-as-from-the-handle
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: bottom-sheet.spec swipe > works from the header as from the handle
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: tests/bottom-sheet.spec.ts
+        symbol: swipe > works from the header as from the handle
+  metadata:
+    created_at: 2026-12-23T18:47:30.631Z
+    updated_at: 2026-12-23T18:47:30.631Z
+    version: 1
 testing.testcasesketch.box-overlaps-counts-boxes-that-share-area-not-boxes-that-touch:
   id: 386bc18c-001e-483b-b24a-2ba04c93742c
   path: testing.testcasesketch.box-overlaps-counts-boxes-that-share-area-not-boxes-that-touch
@@ -3502,6 +3520,60 @@ testing.testcasesketch.clamp-pane-rail-position-sends-non-finite-positions-to-0:
     created_at: 2026-11-25T23:32:47.368Z
     updated_at: 2026-11-25T23:32:47.368Z
     version: 1
+testing.testcasesketch.clamp-snap-next-snap-step-snap-holds-an-index-inside-the-snap-points:
+  id: f04bed09-6bc3-4211-a29d-9eb09c16a947
+  path: testing.testcasesketch.clamp-snap-next-snap-step-snap-holds-an-index-inside-the-snap-points
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: clampSnap, nextSnap, stepSnap > holds an index inside the snap points
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: src/utils/__tests__/bottomSheetSnap.test.ts
+        symbol: clampSnap, nextSnap, stepSnap > holds an index inside the snap points
+  metadata:
+    created_at: 2026-12-23T18:47:30.629Z
+    updated_at: 2026-12-23T18:47:30.629Z
+    version: 1
+testing.testcasesketch.clamp-snap-next-snap-step-snap-moves-to-the-next-snap-point-and-wraps-from-the-last-to-the-first:
+  id: c2a9f9b5-46a8-4639-a158-a5dd45a696e8
+  path: testing.testcasesketch.clamp-snap-next-snap-step-snap-moves-to-the-next-snap-point-and-wraps-from-the-last-to-the-first
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: clampSnap, nextSnap, stepSnap > moves to the next snap point and wraps from the last to the first
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: src/utils/__tests__/bottomSheetSnap.test.ts
+        symbol: clampSnap, nextSnap, stepSnap > moves to the next snap point and wraps from the last to the first
+  metadata:
+    created_at: 2026-12-23T18:47:30.629Z
+    updated_at: 2026-12-23T18:47:30.629Z
+    version: 1
+testing.testcasesketch.clamp-snap-next-snap-step-snap-steps-up-and-down-and-stops-at-the-ends:
+  id: b26b21b1-f8ca-432c-88db-557aaf494e50
+  path: testing.testcasesketch.clamp-snap-next-snap-step-snap-steps-up-and-down-and-stops-at-the-ends
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: clampSnap, nextSnap, stepSnap > steps up and down and stops at the ends
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: src/utils/__tests__/bottomSheetSnap.test.ts
+        symbol: clampSnap, nextSnap, stepSnap > steps up and down and stops at the ends
+  metadata:
+    created_at: 2026-12-23T18:47:30.630Z
+    updated_at: 2026-12-23T18:47:30.630Z
+    version: 1
 testing.testcasesketch.clean-layout-graph-drops-self-loops-and-unknown-ends-merges-a-repeated-pair-keeps-the-reverse-edge-fc09d984:
   id: b8d8c877-06de-492b-a928-a28684e58d97
   path: testing.testcasesketch.clean-layout-graph-drops-self-loops-and-unknown-ends-merges-a-repeated-pair-keeps-the-reverse-edge-fc09d984
@@ -5058,6 +5130,42 @@ testing.testcasesketch.confirm-dialog-pending-state-668-the-default-dialog-has-n
     created_at: 2026-12-21T20:20:54.134Z
     updated_at: 2026-12-21T20:20:54.134Z
     version: 1
+testing.testcasesketch.controlled-focus-in-the-body-moves-to-the-handle-when-the-page-collapses-the-sheet-not-to-the-page:
+  id: a1ab3aa1-f371-4810-96de-f9c981778f7c
+  path: testing.testcasesketch.controlled-focus-in-the-body-moves-to-the-handle-when-the-page-collapses-the-sheet-not-to-the-page
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: controlled > focus in the body moves to the handle when the page collapses the sheet, not to the page
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: tests/bottom-sheet.spec.ts
+        symbol: controlled > focus in the body moves to the handle when the page collapses the sheet, not to the page
+  metadata:
+    created_at: 2026-12-23T18:47:30.630Z
+    updated_at: 2026-12-23T18:47:30.630Z
+    version: 1
+testing.testcasesketch.controlled-follows-the-parent-when-it-accepts-the-change-and-when-it-moves-the-sheet-itself:
+  id: feba85ac-b195-4a51-9c75-f321c85aa785
+  path: testing.testcasesketch.controlled-follows-the-parent-when-it-accepts-the-change-and-when-it-moves-the-sheet-itself
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: controlled > follows the parent when it accepts the change and when it moves the sheet itself
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: src/components/__tests__/BottomSheet.test.tsx
+        symbol: controlled > follows the parent when it accepts the change and when it moves the sheet itself
+  metadata:
+    created_at: 2026-12-23T18:47:30.628Z
+    updated_at: 2026-12-23T18:47:30.628Z
+    version: 1
 testing.testcasesketch.controlled-open-default-open-a-filter-dropdown-mounts-open-with-the-first-row-focused-and-working-60f36ad9:
   id: 4b92af1b-2c78-4ce6-bed4-8fcdcab02322
   path: testing.testcasesketch.controlled-open-default-open-a-filter-dropdown-mounts-open-with-the-first-row-focused-and-working-60f36ad9
@@ -5237,6 +5345,78 @@ testing.testcasesketch.controlled-search-topbar-search-is-cleared-submitted-and-
   metadata:
     created_at: 2026-12-21T17:02:20.168Z
     updated_at: 2026-12-21T17:02:20.168Z
+    version: 1
+testing.testcasesketch.controlled-shows-the-snap-it-is-given-and-only-asks-for-a-change-the-parent-decides:
+  id: 10d11da8-aed0-41f8-aa70-6e0c474f3165
+  path: testing.testcasesketch.controlled-shows-the-snap-it-is-given-and-only-asks-for-a-change-the-parent-decides
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: "controlled > shows the snap it is given and only asks for a change: the parent decides"
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: src/components/__tests__/BottomSheet.test.tsx
+        symbol: "controlled > shows the snap it is given and only asks for a change: the parent decides"
+  metadata:
+    created_at: 2026-12-23T18:47:30.628Z
+    updated_at: 2026-12-23T18:47:30.628Z
+    version: 1
+testing.testcasesketch.controlled-shows-the-snap-the-page-holds-and-reports-changes-it-asks-for:
+  id: 80808da0-9941-46d1-8e97-74df8745a505
+  path: testing.testcasesketch.controlled-shows-the-snap-the-page-holds-and-reports-changes-it-asks-for
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: controlled > shows the snap the page holds, and reports changes it asks for
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: tests/bottom-sheet.spec.ts
+        symbol: controlled > shows the snap the page holds, and reports changes it asks for
+  metadata:
+    created_at: 2026-12-23T18:47:30.630Z
+    updated_at: 2026-12-23T18:47:30.630Z
+    version: 1
+testing.testcasesketch.controlled-springs-back-to-the-controlled-snap-when-a-swipe-is-refused:
+  id: 748c4ccc-11fd-4512-bb67-9c259bb1b4f0
+  path: testing.testcasesketch.controlled-springs-back-to-the-controlled-snap-when-a-swipe-is-refused
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: controlled > springs back to the controlled snap when a swipe is refused
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: src/components/__tests__/BottomSheet.test.tsx
+        symbol: controlled > springs back to the controlled snap when a swipe is refused
+  metadata:
+    created_at: 2026-12-23T18:47:30.628Z
+    updated_at: 2026-12-23T18:47:30.628Z
+    version: 1
+testing.testcasesketch.controlled-starts-at-default-snap-when-uncontrolled:
+  id: dd6e558a-1ee1-48ca-abfb-cb8ade144f79
+  path: testing.testcasesketch.controlled-starts-at-default-snap-when-uncontrolled
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: controlled > starts at defaultSnap when uncontrolled
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: tests/bottom-sheet.spec.ts
+        symbol: controlled > starts at defaultSnap when uncontrolled
+  metadata:
+    created_at: 2026-12-23T18:47:30.630Z
+    updated_at: 2026-12-23T18:47:30.630Z
     version: 1
 testing.testcasesketch.create-projector-farther-points-have-larger-depth-and-smaller-scale-perspective-divide:
   id: 043ef977-f551-4481-b7b1-315d6b37ab3c
@@ -8053,6 +8233,42 @@ testing.testcasesketch.fmt-ms-reads-milliseconds-under-a-second-and-seconds-abov
   metadata:
     created_at: 2026-12-23T17:13:50.503Z
     updated_at: 2026-12-23T17:13:50.503Z
+    version: 1
+testing.testcasesketch.focus-when-the-body-goes-inert-leaves-focus-alone-when-it-is-outside-the-body:
+  id: 4d98e5e9-51ce-4f08-b960-20f700b404e1
+  path: testing.testcasesketch.focus-when-the-body-goes-inert-leaves-focus-alone-when-it-is-outside-the-body
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: focus when the body goes inert > leaves focus alone when it is outside the body
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: src/components/__tests__/BottomSheet.test.tsx
+        symbol: focus when the body goes inert > leaves focus alone when it is outside the body
+  metadata:
+    created_at: 2026-12-23T18:47:30.628Z
+    updated_at: 2026-12-23T18:47:30.628Z
+    version: 1
+testing.testcasesketch.focus-when-the-body-goes-inert-moves-focus-from-the-body-to-the-handle-when-the-sheet-collapses-so-098319d5:
+  id: 88673cde-5270-4468-ac2d-2c4997310941
+  path: testing.testcasesketch.focus-when-the-body-goes-inert-moves-focus-from-the-body-to-the-handle-when-the-sheet-collapses-so-098319d5
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: focus when the body goes inert > moves focus from the body to the handle when the sheet collapses, so it is not dropped to the page
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: src/components/__tests__/BottomSheet.test.tsx
+        symbol: focus when the body goes inert > moves focus from the body to the handle when the sheet collapses, so it is not dropped to the page
+  metadata:
+    created_at: 2026-12-23T18:47:30.628Z
+    updated_at: 2026-12-23T18:47:30.628Z
     version: 1
 testing.testcasesketch.force-layout-holds-pinned-nodes-exactly-while-clearing-the-overlaps-round-them:
   id: bb425424-c88a-49c7-929d-7fdfd1288234
@@ -12241,6 +12457,96 @@ testing.testcasesketch.grid-axis-with-pins-a-channel-packs-its-tracks-before-it-
   metadata:
     created_at: 2026-12-14T15:31:13.667Z
     updated_at: 2026-12-14T15:31:13.667Z
+    version: 1
+testing.testcasesketch.handle-and-keyboard-arrow-up-and-arrow-down-move-between-snap-points-and-stop-at-the-ends:
+  id: 056a6e2b-8f53-4b7d-b69b-915db8400119
+  path: testing.testcasesketch.handle-and-keyboard-arrow-up-and-arrow-down-move-between-snap-points-and-stop-at-the-ends
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: handle and keyboard > Arrow Up and Arrow Down move between snap points and stop at the ends
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: tests/bottom-sheet.spec.ts
+        symbol: handle and keyboard > Arrow Up and Arrow Down move between snap points and stop at the ends
+  metadata:
+    created_at: 2026-12-23T18:47:30.630Z
+    updated_at: 2026-12-23T18:47:30.630Z
+    version: 1
+testing.testcasesketch.handle-and-keyboard-enter-and-space-move-to-the-next-snap-point-and-wrap-from-the-last-to-the-first:
+  id: e15e354a-2a9a-4e40-9165-a0ea22576b17
+  path: testing.testcasesketch.handle-and-keyboard-enter-and-space-move-to-the-next-snap-point-and-wrap-from-the-last-to-the-first
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: handle and keyboard > Enter and Space move to the next snap point and wrap from the last to the first
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: tests/bottom-sheet.spec.ts
+        symbol: handle and keyboard > Enter and Space move to the next snap point and wrap from the last to the first
+  metadata:
+    created_at: 2026-12-23T18:47:30.630Z
+    updated_at: 2026-12-23T18:47:30.630Z
+    version: 1
+testing.testcasesketch.handle-and-keyboard-tab-reaches-the-handle-and-draws-the-focus-ring-on-it:
+  id: 8d38844e-4357-4754-a42b-68f40811feba
+  path: testing.testcasesketch.handle-and-keyboard-tab-reaches-the-handle-and-draws-the-focus-ring-on-it
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: handle and keyboard > Tab reaches the handle and draws the focus ring on it
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: tests/bottom-sheet.spec.ts
+        symbol: handle and keyboard > Tab reaches the handle and draws the focus ring on it
+  metadata:
+    created_at: 2026-12-23T18:47:30.630Z
+    updated_at: 2026-12-23T18:47:30.630Z
+    version: 1
+testing.testcasesketch.handle-and-keyboard-the-body-is-inert-at-the-peek-and-live-above-it-and-keeps-what-it-holds-mounted:
+  id: 684d49a4-f92f-4c32-a2bc-4d0a4d811879
+  path: testing.testcasesketch.handle-and-keyboard-the-body-is-inert-at-the-peek-and-live-above-it-and-keeps-what-it-holds-mounted
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: handle and keyboard > the body is inert at the peek and live above it, and keeps what it holds mounted
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: tests/bottom-sheet.spec.ts
+        symbol: handle and keyboard > the body is inert at the peek and live above it, and keeps what it holds mounted
+  metadata:
+    created_at: 2026-12-23T18:47:30.630Z
+    updated_at: 2026-12-23T18:47:30.630Z
+    version: 1
+testing.testcasesketch.handle-and-keyboard-the-handle-is-a-disclosure-button-that-names-the-body-it-controls:
+  id: 30686da7-4351-4120-8559-ea85501ca09c
+  path: testing.testcasesketch.handle-and-keyboard-the-handle-is-a-disclosure-button-that-names-the-body-it-controls
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: handle and keyboard > the handle is a disclosure button that names the body it controls
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: tests/bottom-sheet.spec.ts
+        symbol: handle and keyboard > the handle is a disclosure button that names the body it controls
+  metadata:
+    created_at: 2026-12-23T18:47:30.630Z
+    updated_at: 2026-12-23T18:47:30.630Z
     version: 1
 testing.testcasesketch.has-files-is-false-for-text-a-link-and-a-drag-with-nothing:
   id: 7716a804-4be5-4ded-b7b3-d9bd7c68bf21
@@ -39821,6 +40127,42 @@ testing.testcasesketch.modal-initial-focus-718-gives-focus-back-to-the-opener-wh
     created_at: 2026-12-21T20:59:28.854Z
     updated_at: 2026-12-21T20:59:28.854Z
     version: 1
+testing.testcasesketch.motion-the-height-changes-over-160ms-by-default:
+  id: 37aa9da5-ae54-408d-9a97-12e1ee8e4e5a
+  path: testing.testcasesketch.motion-the-height-changes-over-160ms-by-default
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: motion > the height changes over 160ms by default
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: tests/bottom-sheet.spec.ts
+        symbol: motion > the height changes over 160ms by default
+  metadata:
+    created_at: 2026-12-23T18:47:30.630Z
+    updated_at: 2026-12-23T18:47:30.630Z
+    version: 1
+testing.testcasesketch.motion-there-is-no-transition-when-the-person-prefers-reduced-motion:
+  id: b9991166-4126-43b2-9c03-a0c38dffd997
+  path: testing.testcasesketch.motion-there-is-no-transition-when-the-person-prefers-reduced-motion
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: motion > there is no transition when the person prefers reduced motion
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: tests/bottom-sheet.spec.ts
+        symbol: motion > there is no transition when the person prefers reduced motion
+  metadata:
+    created_at: 2026-12-23T18:47:30.631Z
+    updated_at: 2026-12-23T18:47:30.631Z
+    version: 1
 testing.testcasesketch.name-open-state-controlled-follows-open-in-either-direction-without-reporting-what-the-caller-set:
   id: a025b548-7f7e-4379-85ea-f41aa7cc4bcd
   path: testing.testcasesketch.name-open-state-controlled-follows-open-in-either-direction-without-reporting-what-the-caller-set
@@ -40036,6 +40378,24 @@ testing.testcasesketch.name-open-state-uncontrolled-starts-open-with-default-ope
   metadata:
     created_at: 2026-12-21T22:05:08.676Z
     updated_at: 2026-12-21T22:05:08.676Z
+    version: 1
+testing.testcasesketch.name-width-each-snap-point-sets-the-sheets-height-and-aria-expanded-on-both-canvases:
+  id: c027167e-97bb-422e-9a82-6c168670933e
+  path: testing.testcasesketch.name-width-each-snap-point-sets-the-sheets-height-and-aria-expanded-on-both-canvases
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: ${name} width > each snap point sets the sheet’s height and aria-expanded, on both canvases
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: tests/bottom-sheet.spec.ts
+        symbol: ${name} width > each snap point sets the sheet’s height and aria-expanded, on both canvases
+  metadata:
+    created_at: 2026-12-23T18:47:30.630Z
+    updated_at: 2026-12-23T18:47:30.630Z
     version: 1
 testing.testcasesketch.navigation-routes-pay-the-normal-crossing-cost:
   id: ff24cd7f-c272-4f51-8b42-7af9707bb288
@@ -40254,6 +40614,24 @@ testing.testcasesketch.node-click-selection-shift-click-adds-at-the-end-or-remov
   metadata:
     created_at: 2026-12-12T02:56:56.075Z
     updated_at: 2026-12-12T02:56:56.075Z
+    version: 1
+testing.testcasesketch.not-modal-the-page-behind-stays-operable-with-the-sheet-open-no-backdrop-trap-or-scroll-lock:
+  id: 5c8b2683-0514-41fd-8cbd-a39f3b29a554
+  path: testing.testcasesketch.not-modal-the-page-behind-stays-operable-with-the-sheet-open-no-backdrop-trap-or-scroll-lock
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: "not modal > the page behind stays operable with the sheet open: no backdrop, trap or scroll lock"
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: tests/bottom-sheet.spec.ts
+        symbol: "not modal > the page behind stays operable with the sheet open: no backdrop, trap or scroll lock"
+  metadata:
+    created_at: 2026-12-23T18:47:30.631Z
+    updated_at: 2026-12-23T18:47:30.631Z
     version: 1
 testing.testcasesketch.npm-run-benchlayout-the-script-exits-1-with-the-usage-on-a-bad-argument:
   id: a6bd98c6-0773-4575-b522-5db5b1c9925c
@@ -46417,6 +46795,42 @@ testing.testcasesketch.progress-bar-the-stylesheet-slides-the-fill-and-holds-it-
     created_at: 2026-12-21T16:25:59.756Z
     updated_at: 2026-12-21T16:25:59.756Z
     version: 1
+testing.testcasesketch.props-forwards-its-ref-to-the-sheet:
+  id: 3c5014b3-13c8-4229-aea4-684cd068b70b
+  path: testing.testcasesketch.props-forwards-its-ref-to-the-sheet
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: props > forwards its ref to the sheet
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: src/components/__tests__/BottomSheet.test.tsx
+        symbol: props > forwards its ref to the sheet
+  metadata:
+    created_at: 2026-12-23T18:47:30.628Z
+    updated_at: 2026-12-23T18:47:30.628Z
+    version: 1
+testing.testcasesketch.props-passes-class-name-style-and-other-attributes-to-the-sheet-and-lets-a-consumer-set-z-index:
+  id: f0ece2ba-8af6-4e13-b091-ef91a221b568
+  path: testing.testcasesketch.props-passes-class-name-style-and-other-attributes-to-the-sheet-and-lets-a-consumer-set-z-index
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: props > passes className, style and other attributes to the sheet, and lets a consumer set z-index
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: src/components/__tests__/BottomSheet.test.tsx
+        symbol: props > passes className, style and other attributes to the sheet, and lets a consumer set z-index
+  metadata:
+    created_at: 2026-12-23T18:47:30.628Z
+    updated_at: 2026-12-23T18:47:30.628Z
+    version: 1
 testing.testcasesketch.prune-samples-keeps-the-sample-before-the-window-so-release-velocity-is-unchanged:
   id: 89e909a7-e585-4ad0-982a-6f546cc8fa3f
   path: testing.testcasesketch.prune-samples-keeps-the-sample-before-the-window-so-release-velocity-is-unchanged
@@ -47543,6 +47957,42 @@ testing.testcasesketch.read-fragments-rejects-a-name-that-is-not-issue-slug-md:
     created_at: 2026-12-22T13:48:22.400Z
     updated_at: 2026-12-22T13:48:22.400Z
     version: 1
+testing.testcasesketch.reduced-motion-keeps-the-transition-otherwise:
+  id: 53dd3b78-c7bc-406a-93d3-824007f8f1a1
+  path: testing.testcasesketch.reduced-motion-keeps-the-transition-otherwise
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: reduced motion > keeps the transition otherwise
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: src/components/__tests__/BottomSheet.test.tsx
+        symbol: reduced motion > keeps the transition otherwise
+  metadata:
+    created_at: 2026-12-23T18:47:30.628Z
+    updated_at: 2026-12-23T18:47:30.628Z
+    version: 1
+testing.testcasesketch.reduced-motion-marks-the-sheet-so-its-css-drops-the-height-transition-when-the-person-asks-for-less-50570001:
+  id: 83f89761-b928-4011-b9e9-5bd3bab2d2b3
+  path: testing.testcasesketch.reduced-motion-marks-the-sheet-so-its-css-drops-the-height-transition-when-the-person-asks-for-less-50570001
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: reduced motion > marks the sheet so its CSS drops the height transition, when the person asks for less motion
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: src/components/__tests__/BottomSheet.test.tsx
+        symbol: reduced motion > marks the sheet so its CSS drops the height transition, when the person asks for less motion
+  metadata:
+    created_at: 2026-12-23T18:47:30.628Z
+    updated_at: 2026-12-23T18:47:30.628Z
+    version: 1
 testing.testcasesketch.release-velocity-counts-a-short-hold-against-the-velocity:
   id: 7db31e00-debe-4273-a1eb-81cd1a0d7fbf
   path: testing.testcasesketch.release-velocity-counts-a-short-hold-against-the-velocity
@@ -47686,6 +48136,96 @@ testing.testcasesketch.release-yml-runs-both-changelog-guards-in-the-test-job-ah
   metadata:
     created_at: 2026-12-22T13:59:35.897Z
     updated_at: 2026-12-22T13:59:35.897Z
+    version: 1
+testing.testcasesketch.rendering-holds-a-snap-that-is-out-of-range-to-the-last-snap-point:
+  id: f274d615-e990-4fc0-ae2b-d9e3e7a08ecc
+  path: testing.testcasesketch.rendering-holds-a-snap-that-is-out-of-range-to-the-last-snap-point
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: rendering > holds a snap that is out of range to the last snap point
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: src/components/__tests__/BottomSheet.test.tsx
+        symbol: rendering > holds a snap that is out of range to the last snap point
+  metadata:
+    created_at: 2026-12-23T18:47:30.628Z
+    updated_at: 2026-12-23T18:47:30.628Z
+    version: 1
+testing.testcasesketch.rendering-is-not-modal-no-backdrop-no-dialog-role-no-aria-modal-and-the-body-does-not-lock-scrolling:
+  id: 0649f45c-44f8-4043-8604-8574d9786bf8
+  path: testing.testcasesketch.rendering-is-not-modal-no-backdrop-no-dialog-role-no-aria-modal-and-the-body-does-not-lock-scrolling
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: "rendering > is not modal: no backdrop, no dialog role, no aria-modal, and the body does not lock scrolling"
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: src/components/__tests__/BottomSheet.test.tsx
+        symbol: "rendering > is not modal: no backdrop, no dialog role, no aria-modal, and the body does not lock scrolling"
+  metadata:
+    created_at: 2026-12-23T18:47:30.628Z
+    updated_at: 2026-12-23T18:47:30.628Z
+    version: 1
+testing.testcasesketch.rendering-names-the-handle-by-default-and-by-handle-label:
+  id: f6668afb-132f-456c-9448-15f8998161fb
+  path: testing.testcasesketch.rendering-names-the-handle-by-default-and-by-handle-label
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: rendering > names the handle, by default and by handleLabel
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: src/components/__tests__/BottomSheet.test.tsx
+        symbol: rendering > names the handle, by default and by handleLabel
+  metadata:
+    created_at: 2026-12-23T18:47:30.628Z
+    updated_at: 2026-12-23T18:47:30.628Z
+    version: 1
+testing.testcasesketch.rendering-shows-the-header-beside-the-handle-and-the-children-in-the-body:
+  id: 85ef8809-1e0a-47cd-8306-5cd91c9a6d22
+  path: testing.testcasesketch.rendering-shows-the-header-beside-the-handle-and-the-children-in-the-body
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: rendering > shows the header beside the handle and the children in the body
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: src/components/__tests__/BottomSheet.test.tsx
+        symbol: rendering > shows the header beside the handle and the children in the body
+  metadata:
+    created_at: 2026-12-23T18:47:30.628Z
+    updated_at: 2026-12-23T18:47:30.628Z
+    version: 1
+testing.testcasesketch.rendering-starts-at-the-first-snap-point-sized-in-px-for-a-number-and-in-percent-for-a-string:
+  id: bb34895e-18a5-4ccd-aeee-9926396b312d
+  path: testing.testcasesketch.rendering-starts-at-the-first-snap-point-sized-in-px-for-a-number-and-in-percent-for-a-string
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: rendering > starts at the first snap point, sized in px for a number and in percent for a string
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: src/components/__tests__/BottomSheet.test.tsx
+        symbol: rendering > starts at the first snap point, sized in px for a number and in percent for a string
+  metadata:
+    created_at: 2026-12-23T18:47:30.628Z
+    updated_at: 2026-12-23T18:47:30.628Z
     version: 1
 testing.testcasesketch.reorder-a-reversal-reaches-the-reversed-order:
   id: 7e8214f8-f0bc-4d8e-9aa2-0cd09da29e50
@@ -47848,6 +48388,60 @@ testing.testcasesketch.resolve-masonry-columns-uses-the-narrowest-entry-below-a-
   metadata:
     created_at: 2026-12-23T17:23:24.414Z
     updated_at: 2026-12-23T17:23:24.414Z
+    version: 1
+testing.testcasesketch.resolve-snap-height-holds-a-height-inside-the-container-never-below-0-or-above-it:
+  id: 0f294c7c-edc0-4d46-8578-a355025ac9e4
+  path: testing.testcasesketch.resolve-snap-height-holds-a-height-inside-the-container-never-below-0-or-above-it
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: "resolveSnapHeight > holds a height inside the container: never below 0 or above it"
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: src/utils/__tests__/bottomSheetSnap.test.ts
+        symbol: "resolveSnapHeight > holds a height inside the container: never below 0 or above it"
+  metadata:
+    created_at: 2026-12-23T18:47:30.630Z
+    updated_at: 2026-12-23T18:47:30.630Z
+    version: 1
+testing.testcasesketch.resolve-snap-height-reads-a-number-as-px-and-a-percent-string-as-a-share-of-the-container:
+  id: af0a22f4-af84-421f-91ac-d31cefeca31e
+  path: testing.testcasesketch.resolve-snap-height-reads-a-number-as-px-and-a-percent-string-as-a-share-of-the-container
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: resolveSnapHeight > reads a number as px and a percent string as a share of the container
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: src/utils/__tests__/bottomSheetSnap.test.ts
+        symbol: resolveSnapHeight > reads a number as px and a percent string as a share of the container
+  metadata:
+    created_at: 2026-12-23T18:47:30.630Z
+    updated_at: 2026-12-23T18:47:30.630Z
+    version: 1
+testing.testcasesketch.resolve-snap-height-reads-anything-it-cannot-parse-as-0:
+  id: 7a072dd4-1f99-48db-ae95-012df60b14d9
+  path: testing.testcasesketch.resolve-snap-height-reads-anything-it-cannot-parse-as-0
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: resolveSnapHeight > reads anything it cannot parse as 0
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: src/utils/__tests__/bottomSheetSnap.test.ts
+        symbol: resolveSnapHeight > reads anything it cannot parse as 0
+  metadata:
+    created_at: 2026-12-23T18:47:30.630Z
+    updated_at: 2026-12-23T18:47:30.630Z
     version: 1
 testing.testcasesketch.result-card-action-links-656-calls-a-button-action-with-no-arguments-as-before:
   id: 1442936f-21ad-407c-bde3-840c9605e120
@@ -50698,6 +51292,150 @@ testing.testcasesketch.small-page-maps-refine-their-views-beside-or-below-their-
     created_at: 2026-12-15T17:01:37.821Z
     updated_at: 2026-12-15T17:01:37.821Z
     version: 1
+testing.testcasesketch.snap-after-swipe-goes-on-to-the-next-snap-point-down-for-a-fast-downward-fling:
+  id: 821417d5-1c25-4db5-8922-bc7ffd5d96e8
+  path: testing.testcasesketch.snap-after-swipe-goes-on-to-the-next-snap-point-down-for-a-fast-downward-fling
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: snapAfterSwipe > goes on to the next snap point down for a fast downward fling
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: src/utils/__tests__/bottomSheetSnap.test.ts
+        symbol: snapAfterSwipe > goes on to the next snap point down for a fast downward fling
+  metadata:
+    created_at: 2026-12-23T18:47:30.630Z
+    updated_at: 2026-12-23T18:47:30.630Z
+    version: 1
+testing.testcasesketch.snap-after-swipe-goes-on-to-the-next-snap-point-up-for-a-fast-upward-fling-even-from-a-short-drag:
+  id: 392e2ec4-a3b5-4882-b4a7-d074aff3310d
+  path: testing.testcasesketch.snap-after-swipe-goes-on-to-the-next-snap-point-up-for-a-fast-upward-fling-even-from-a-short-drag
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: snapAfterSwipe > goes on to the next snap point up for a fast upward fling, even from a short drag
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: src/utils/__tests__/bottomSheetSnap.test.ts
+        symbol: snapAfterSwipe > goes on to the next snap point up for a fast upward fling, even from a short drag
+  metadata:
+    created_at: 2026-12-23T18:47:30.630Z
+    updated_at: 2026-12-23T18:47:30.630Z
+    version: 1
+testing.testcasesketch.snap-after-swipe-goes-to-the-end-of-the-range-when-a-fling-has-nowhere-further-to-go:
+  id: f40854a3-8de0-42b5-889e-9770446f6c7f
+  path: testing.testcasesketch.snap-after-swipe-goes-to-the-end-of-the-range-when-a-fling-has-nowhere-further-to-go
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: snapAfterSwipe > goes to the end of the range when a fling has nowhere further to go
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: src/utils/__tests__/bottomSheetSnap.test.ts
+        symbol: snapAfterSwipe > goes to the end of the range when a fling has nowhere further to go
+  metadata:
+    created_at: 2026-12-23T18:47:30.630Z
+    updated_at: 2026-12-23T18:47:30.630Z
+    version: 1
+testing.testcasesketch.snap-after-swipe-has-index-0-for-no-snap-points:
+  id: 07cdd464-7398-49ca-80d5-5a06b9b3edcd
+  path: testing.testcasesketch.snap-after-swipe-has-index-0-for-no-snap-points
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: snapAfterSwipe > has index 0 for no snap points
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: src/utils/__tests__/bottomSheetSnap.test.ts
+        symbol: snapAfterSwipe > has index 0 for no snap points
+  metadata:
+    created_at: 2026-12-23T18:47:30.630Z
+    updated_at: 2026-12-23T18:47:30.630Z
+    version: 1
+testing.testcasesketch.snap-after-swipe-settles-on-the-snap-point-nearest-where-the-pointer-lifted:
+  id: 068bf0b5-82fc-4881-ab8d-2ac1c12a900e
+  path: testing.testcasesketch.snap-after-swipe-settles-on-the-snap-point-nearest-where-the-pointer-lifted
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: snapAfterSwipe > settles on the snap point nearest where the pointer lifted
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: src/utils/__tests__/bottomSheetSnap.test.ts
+        symbol: snapAfterSwipe > settles on the snap point nearest where the pointer lifted
+  metadata:
+    created_at: 2026-12-23T18:47:30.630Z
+    updated_at: 2026-12-23T18:47:30.630Z
+    version: 1
+testing.testcasesketch.snap-after-swipe-takes-the-lower-of-two-equally-near-snap-points:
+  id: 502e0168-78cd-4707-a39e-111632c919d8
+  path: testing.testcasesketch.snap-after-swipe-takes-the-lower-of-two-equally-near-snap-points
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: snapAfterSwipe > takes the lower of two equally near snap points
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: src/utils/__tests__/bottomSheetSnap.test.ts
+        symbol: snapAfterSwipe > takes the lower of two equally near snap points
+  metadata:
+    created_at: 2026-12-23T18:47:30.630Z
+    updated_at: 2026-12-23T18:47:30.630Z
+    version: 1
+testing.testcasesketch.snap-after-swipe-treats-a-fling-a-hair-slower-than-the-threshold-as-a-drag:
+  id: de2c8c4f-1388-4db5-9750-88879d29abe9
+  path: testing.testcasesketch.snap-after-swipe-treats-a-fling-a-hair-slower-than-the-threshold-as-a-drag
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: snapAfterSwipe > treats a fling a hair slower than the threshold as a drag
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: src/utils/__tests__/bottomSheetSnap.test.ts
+        symbol: snapAfterSwipe > treats a fling a hair slower than the threshold as a drag
+  metadata:
+    created_at: 2026-12-23T18:47:30.630Z
+    updated_at: 2026-12-23T18:47:30.630Z
+    version: 1
+testing.testcasesketch.snap-point-css-gives-px-for-a-number-and-the-percent-for-a-percent-string-which-the-container-30f92ed0:
+  id: 477f6546-4107-4ead-98ce-6f71abc35576
+  path: testing.testcasesketch.snap-point-css-gives-px-for-a-number-and-the-percent-for-a-percent-string-which-the-container-30f92ed0
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: snapPointCss > gives px for a number and the percent for a percent string, which the container resolves
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: src/utils/__tests__/bottomSheetSnap.test.ts
+        symbol: snapPointCss > gives px for a number and the percent for a percent string, which the container resolves
+  metadata:
+    created_at: 2026-12-23T18:47:30.630Z
+    updated_at: 2026-12-23T18:47:30.630Z
+    version: 1
 testing.testcasesketch.stack-geometry-a-focused-layer-pushes-the-others-apart-by-push-amount-and-stays-put-itself:
   id: aec13ca6-9024-4a3b-91b5-0d6544c68d3a
   path: testing.testcasesketch.stack-geometry-a-focused-layer-pushes-the-others-apart-by-push-amount-and-stays-put-itself
@@ -51166,6 +51904,348 @@ testing.testcasesketch.strict-mode-registers-an-overlay-once-one-escape-closes-i
     created_at: 2026-12-22T13:27:34.373Z
     updated_at: 2026-12-22T13:36:14.502Z
     version: 1
+testing.testcasesketch.swipe-a-drag-past-the-62-settles-on-the-top:
+  id: b49e378d-a970-40a6-9664-af1ad3a585fb
+  path: testing.testcasesketch.swipe-a-drag-past-the-62-settles-on-the-top
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: swipe > a drag past the 62% settles on the top
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: tests/bottom-sheet.spec.ts
+        symbol: swipe > a drag past the 62% settles on the top
+  metadata:
+    created_at: 2026-12-23T18:47:30.631Z
+    updated_at: 2026-12-23T18:47:30.631Z
+    version: 1
+testing.testcasesketch.swipe-a-fast-flick-down-from-the-top-goes-to-the-next-snap-point-down-not-to-the-peek:
+  id: 2aa00927-5df1-4c9a-89b6-e0a57f5a200c
+  path: testing.testcasesketch.swipe-a-fast-flick-down-from-the-top-goes-to-the-next-snap-point-down-not-to-the-peek
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: swipe > a fast flick down from the top goes to the next snap point down, not to the peek
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: tests/bottom-sheet.spec.ts
+        symbol: swipe > a fast flick down from the top goes to the next snap point down, not to the peek
+  metadata:
+    created_at: 2026-12-23T18:47:30.631Z
+    updated_at: 2026-12-23T18:47:30.631Z
+    version: 1
+testing.testcasesketch.swipe-a-fast-flick-from-the-peek-goes-to-the-next-snap-point-though-the-drag-was-short:
+  id: 7caf38f5-7dd8-483f-a5d7-7fbea483ca16
+  path: testing.testcasesketch.swipe-a-fast-flick-from-the-peek-goes-to-the-next-snap-point-though-the-drag-was-short
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: swipe > a fast flick from the peek goes to the next snap point, though the drag was short
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: tests/bottom-sheet.spec.ts
+        symbol: swipe > a fast flick from the peek goes to the next snap point, though the drag was short
+  metadata:
+    created_at: 2026-12-23T18:47:30.631Z
+    updated_at: 2026-12-23T18:47:30.631Z
+    version: 1
+testing.testcasesketch.swipe-a-short-slow-drag-settles-back-on-the-peek-and-reports-no-change:
+  id: b3b33eea-6894-415d-988c-14b1172f5132
+  path: testing.testcasesketch.swipe-a-short-slow-drag-settles-back-on-the-peek-and-reports-no-change
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: swipe > a short slow drag settles back on the peek and reports no change
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: tests/bottom-sheet.spec.ts
+        symbol: swipe > a short slow drag settles back on the peek and reports no change
+  metadata:
+    created_at: 2026-12-23T18:47:30.631Z
+    updated_at: 2026-12-23T18:47:30.631Z
+    version: 1
+testing.testcasesketch.swipe-a-slow-drag-follows-the-pointer-and-settles-on-the-snap-point-nearest-where-it-lifts:
+  id: 011b732a-7b39-42c6-8063-9cb778bac348
+  path: testing.testcasesketch.swipe-a-slow-drag-follows-the-pointer-and-settles-on-the-snap-point-nearest-where-it-lifts
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: swipe > a slow drag follows the pointer and settles on the snap point nearest where it lifts
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: tests/bottom-sheet.spec.ts
+        symbol: swipe > a slow drag follows the pointer and settles on the snap point nearest where it lifts
+  metadata:
+    created_at: 2026-12-23T18:47:30.631Z
+    updated_at: 2026-12-23T18:47:30.631Z
+    version: 1
+testing.testcasesketch.swipe-does-not-fling-when-the-pointer-slowed-before-it-lifted:
+  id: 0742cd17-1621-4b50-9327-c4e2e4e6781b
+  path: testing.testcasesketch.swipe-does-not-fling-when-the-pointer-slowed-before-it-lifted
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: swipe > does not fling when the pointer slowed before it lifted
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: src/components/__tests__/BottomSheet.test.tsx
+        symbol: swipe > does not fling when the pointer slowed before it lifted
+  metadata:
+    created_at: 2026-12-23T18:47:30.628Z
+    updated_at: 2026-12-23T18:47:30.628Z
+    version: 1
+testing.testcasesketch.swipe-does-not-treat-the-click-that-ends-a-drag-on-the-handle-as-a-press:
+  id: 704ea67b-8227-4fa0-a66b-4ae1fad10b5c
+  path: testing.testcasesketch.swipe-does-not-treat-the-click-that-ends-a-drag-on-the-handle-as-a-press
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: swipe > does not treat the click that ends a drag on the handle as a press
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: src/components/__tests__/BottomSheet.test.tsx
+        symbol: swipe > does not treat the click that ends a drag on the handle as a press
+  metadata:
+    created_at: 2026-12-23T18:47:30.628Z
+    updated_at: 2026-12-23T18:47:30.628Z
+    version: 1
+testing.testcasesketch.swipe-drops-the-swipe-when-the-browser-cancels-the-pointer:
+  id: 56206ce1-8a47-4400-a78b-4d6c56d10ec6
+  path: testing.testcasesketch.swipe-drops-the-swipe-when-the-browser-cancels-the-pointer
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: swipe > drops the swipe when the browser cancels the pointer
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: src/components/__tests__/BottomSheet.test.tsx
+        symbol: swipe > drops the swipe when the browser cancels the pointer
+  metadata:
+    created_at: 2026-12-23T18:47:30.628Z
+    updated_at: 2026-12-23T18:47:30.628Z
+    version: 1
+testing.testcasesketch.swipe-follows-the-pointer-while-it-moves-between-the-lowest-and-highest-snap-point:
+  id: ec066b50-3c52-4558-8f9e-fd7862fdfd01
+  path: testing.testcasesketch.swipe-follows-the-pointer-while-it-moves-between-the-lowest-and-highest-snap-point
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: swipe > follows the pointer while it moves, between the lowest and highest snap point
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: src/components/__tests__/BottomSheet.test.tsx
+        symbol: swipe > follows the pointer while it moves, between the lowest and highest snap point
+  metadata:
+    created_at: 2026-12-23T18:47:30.628Z
+    updated_at: 2026-12-23T18:47:30.628Z
+    version: 1
+testing.testcasesketch.swipe-goes-to-the-next-snap-point-down-on-a-fast-downward-flick:
+  id: 93219294-46d0-46d2-85ec-02b83444633c
+  path: testing.testcasesketch.swipe-goes-to-the-next-snap-point-down-on-a-fast-downward-flick
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: swipe > goes to the next snap point down on a fast downward flick
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: src/components/__tests__/BottomSheet.test.tsx
+        symbol: swipe > goes to the next snap point down on a fast downward flick
+  metadata:
+    created_at: 2026-12-23T18:47:30.628Z
+    updated_at: 2026-12-23T18:47:30.628Z
+    version: 1
+testing.testcasesketch.swipe-goes-to-the-next-snap-point-up-on-a-fast-flick-even-from-a-short-drag:
+  id: abf911a5-f624-43a0-afd3-497764b1d4a5
+  path: testing.testcasesketch.swipe-goes-to-the-next-snap-point-up-on-a-fast-flick-even-from-a-short-drag
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: swipe > goes to the next snap point up on a fast flick, even from a short drag
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: src/components/__tests__/BottomSheet.test.tsx
+        symbol: swipe > goes to the next snap point up on a fast flick, even from a short drag
+  metadata:
+    created_at: 2026-12-23T18:47:30.629Z
+    updated_at: 2026-12-23T18:47:30.629Z
+    version: 1
+testing.testcasesketch.swipe-ignores-a-press-that-has-not-moved-far-enough-to-be-a-swipe:
+  id: 373f37fb-132b-4750-9f04-43ca512ff1d2
+  path: testing.testcasesketch.swipe-ignores-a-press-that-has-not-moved-far-enough-to-be-a-swipe
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: swipe > ignores a press that has not moved far enough to be a swipe
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: src/components/__tests__/BottomSheet.test.tsx
+        symbol: swipe > ignores a press that has not moved far enough to be a swipe
+  metadata:
+    created_at: 2026-12-23T18:47:30.629Z
+    updated_at: 2026-12-23T18:47:30.629Z
+    version: 1
+testing.testcasesketch.swipe-keeps-to-the-first-pointer-when-a-second-finger-comes-down:
+  id: 8b3f538b-4ece-46b1-93f8-13b5ec937d3a
+  path: testing.testcasesketch.swipe-keeps-to-the-first-pointer-when-a-second-finger-comes-down
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: swipe > keeps to the first pointer when a second finger comes down
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: src/components/__tests__/BottomSheet.test.tsx
+        symbol: swipe > keeps to the first pointer when a second finger comes down
+  metadata:
+    created_at: 2026-12-23T18:47:30.629Z
+    updated_at: 2026-12-23T18:47:30.629Z
+    version: 1
+testing.testcasesketch.swipe-leaves-a-press-that-a-header-control-already-handled-to-that-control:
+  id: 1aba3eaf-a8cb-4be2-a71b-573f11109e73
+  path: testing.testcasesketch.swipe-leaves-a-press-that-a-header-control-already-handled-to-that-control
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: swipe > leaves a press that a header control already handled to that control
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: src/components/__tests__/BottomSheet.test.tsx
+        symbol: swipe > leaves a press that a header control already handled to that control
+  metadata:
+    created_at: 2026-12-23T18:47:30.629Z
+    updated_at: 2026-12-23T18:47:30.629Z
+    version: 1
+testing.testcasesketch.swipe-lets-a-press-on-a-header-button-stay-that-buttons-click-until-the-pointer-moves:
+  id: ada4867a-46b9-4567-ba01-015f67477e6d
+  path: testing.testcasesketch.swipe-lets-a-press-on-a-header-button-stay-that-buttons-click-until-the-pointer-moves
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: swipe > lets a press on a header button stay that button’s click until the pointer moves
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: src/components/__tests__/BottomSheet.test.tsx
+        symbol: swipe > lets a press on a header button stay that button’s click until the pointer moves
+  metadata:
+    created_at: 2026-12-23T18:47:30.629Z
+    updated_at: 2026-12-23T18:47:30.629Z
+    version: 1
+testing.testcasesketch.swipe-settles-at-the-snap-point-when-a-press-that-moved-and-never-lifted-is-followed-by-a-tap:
+  id: 8164bc8e-2614-40a4-9206-94da6449b91f
+  path: testing.testcasesketch.swipe-settles-at-the-snap-point-when-a-press-that-moved-and-never-lifted-is-followed-by-a-tap
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: swipe > settles at the snap point when a press that moved and never lifted is followed by a tap
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: src/components/__tests__/BottomSheet.test.tsx
+        symbol: swipe > settles at the snap point when a press that moved and never lifted is followed by a tap
+  metadata:
+    created_at: 2026-12-23T18:47:30.629Z
+    updated_at: 2026-12-23T18:47:30.629Z
+    version: 1
+testing.testcasesketch.swipe-settles-back-on-the-peek-when-the-drag-was-short:
+  id: d1b54337-b042-4b0b-b1ee-35750d65dbb1
+  path: testing.testcasesketch.swipe-settles-back-on-the-peek-when-the-drag-was-short
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: swipe > settles back on the peek when the drag was short
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: src/components/__tests__/BottomSheet.test.tsx
+        symbol: swipe > settles back on the peek when the drag was short
+  metadata:
+    created_at: 2026-12-23T18:47:30.629Z
+    updated_at: 2026-12-23T18:47:30.629Z
+    version: 1
+testing.testcasesketch.swipe-settles-on-the-nearest-snap-point-when-the-pointer-lifts-slowly:
+  id: 2deb7f9b-fda7-4f97-869c-dd3e947f51a8
+  path: testing.testcasesketch.swipe-settles-on-the-nearest-snap-point-when-the-pointer-lifts-slowly
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: swipe > settles on the nearest snap point when the pointer lifts slowly
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: src/components/__tests__/BottomSheet.test.tsx
+        symbol: swipe > settles on the nearest snap point when the pointer lifts slowly
+  metadata:
+    created_at: 2026-12-23T18:47:30.629Z
+    updated_at: 2026-12-23T18:47:30.629Z
+    version: 1
+testing.testcasesketch.swipe-starts-a-new-swipe-after-a-press-whose-lift-never-came:
+  id: 870bc5dc-5405-4cc3-a944-d336614b2b08
+  path: testing.testcasesketch.swipe-starts-a-new-swipe-after-a-press-whose-lift-never-came
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: swipe > starts a new swipe after a press whose lift never came
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: src/components/__tests__/BottomSheet.test.tsx
+        symbol: swipe > starts a new swipe after a press whose lift never came
+  metadata:
+    created_at: 2026-12-23T18:47:30.629Z
+    updated_at: 2026-12-23T18:47:30.629Z
+    version: 1
 testing.testcasesketch.swipe-step-is-0-when-the-move-is-as-vertical-as-it-is-horizontal:
   id: de3b84c3-d269-4182-ab21-f34e096b79bf
   path: testing.testcasesketch.swipe-step-is-0-when-the-move-is-as-vertical-as-it-is-horizontal
@@ -51201,6 +52281,132 @@ testing.testcasesketch.swipe-step-is-1-for-a-swipe-left-and-1-for-a-swipe-right-
   metadata:
     created_at: 2026-12-22T02:11:08.437Z
     updated_at: 2026-12-22T02:11:08.437Z
+    version: 1
+testing.testcasesketch.swipe-takes-no-swipe-with-a-single-snap-point:
+  id: 30ad7687-fef3-49f5-905b-1ce886727029
+  path: testing.testcasesketch.swipe-takes-no-swipe-with-a-single-snap-point
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: swipe > takes no swipe with a single snap point
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: src/components/__tests__/BottomSheet.test.tsx
+        symbol: swipe > takes no swipe with a single snap point
+  metadata:
+    created_at: 2026-12-23T18:47:30.629Z
+    updated_at: 2026-12-23T18:47:30.629Z
+    version: 1
+testing.testcasesketch.swipe-takes-the-click-of-a-plain-tap-on-the-handle:
+  id: 11b46241-06cd-46e2-be8f-03679c7cbcd3
+  path: testing.testcasesketch.swipe-takes-the-click-of-a-plain-tap-on-the-handle
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: swipe > takes the click of a plain tap on the handle
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: src/components/__tests__/BottomSheet.test.tsx
+        symbol: swipe > takes the click of a plain tap on the handle
+  metadata:
+    created_at: 2026-12-23T18:47:30.629Z
+    updated_at: 2026-12-23T18:47:30.629Z
+    version: 1
+testing.testcasesketch.swipe-the-real-mouse-drags-the-handle-it-follows-the-pointer-then-settles:
+  id: 5af35b1c-dce2-47bd-8c9b-cf862047ad81
+  path: testing.testcasesketch.swipe-the-real-mouse-drags-the-handle-it-follows-the-pointer-then-settles
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: "swipe > the real mouse drags the handle: it follows the pointer, then settles"
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: tests/bottom-sheet.spec.ts
+        symbol: "swipe > the real mouse drags the handle: it follows the pointer, then settles"
+  metadata:
+    created_at: 2026-12-23T18:47:30.631Z
+    updated_at: 2026-12-23T18:47:30.631Z
+    version: 1
+testing.testcasesketch.swipe-velocity-is-0-with-fewer-than-two-samples-or-no-time-between-them:
+  id: 08d058f4-e008-476c-a592-7d71c683368e
+  path: testing.testcasesketch.swipe-velocity-is-0-with-fewer-than-two-samples-or-no-time-between-them
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: swipeVelocity > is 0 with fewer than two samples or no time between them
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: src/utils/__tests__/bottomSheetSnap.test.ts
+        symbol: swipeVelocity > is 0 with fewer than two samples or no time between them
+  metadata:
+    created_at: 2026-12-23T18:47:30.630Z
+    updated_at: 2026-12-23T18:47:30.630Z
+    version: 1
+testing.testcasesketch.swipe-velocity-is-px-per-ms-positive-for-a-pointer-moving-up:
+  id: 3f99cded-e4e4-4d66-aa5a-7f0b17503008
+  path: testing.testcasesketch.swipe-velocity-is-px-per-ms-positive-for-a-pointer-moving-up
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: swipeVelocity > is px per ms, positive for a pointer moving up
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: src/utils/__tests__/bottomSheetSnap.test.ts
+        symbol: swipeVelocity > is px per ms, positive for a pointer moving up
+  metadata:
+    created_at: 2026-12-23T18:47:30.630Z
+    updated_at: 2026-12-23T18:47:30.630Z
+    version: 1
+testing.testcasesketch.swipe-velocity-reads-only-the-last-100ms-so-a-pointer-that-slowed-before-it-lifted-is-not-a-fling:
+  id: 4a876a6e-f130-49fd-8c7d-2bdf8ab27ab9
+  path: testing.testcasesketch.swipe-velocity-reads-only-the-last-100ms-so-a-pointer-that-slowed-before-it-lifted-is-not-a-fling
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: swipeVelocity > reads only the last 100ms, so a pointer that slowed before it lifted is not a fling
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: src/utils/__tests__/bottomSheetSnap.test.ts
+        symbol: swipeVelocity > reads only the last 100ms, so a pointer that slowed before it lifted is not a fling
+  metadata:
+    created_at: 2026-12-23T18:47:30.630Z
+    updated_at: 2026-12-23T18:47:30.630Z
+    version: 1
+testing.testcasesketch.swipe-works-from-the-header-as-from-the-handle:
+  id: d83b45ea-666a-4bab-9191-53293efb22c0
+  path: testing.testcasesketch.swipe-works-from-the-header-as-from-the-handle
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: swipe > works from the header as from the handle
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: src/components/__tests__/BottomSheet.test.tsx
+        symbol: swipe > works from the header as from the handle
+  metadata:
+    created_at: 2026-12-23T18:47:30.629Z
+    updated_at: 2026-12-23T18:47:30.629Z
     version: 1
 testing.testcasesketch.tab-bar-links-656-calls-on-select-tab-with-the-event-for-a-plain-click-and-not-for-a-modifier-click:
   id: 97c502ec-4a54-4bb9-b792-3fe4c8642194
@@ -52342,6 +53548,150 @@ testing.testcasesketch.the-gap-measure-on-a-real-layout-reads-the-star-at-the-na
   metadata:
     created_at: 2026-12-23T15:43:05.902Z
     updated_at: 2026-12-23T15:43:05.902Z
+    version: 1
+testing.testcasesketch.the-handle-as-a-disclosure-button-cancels-the-arrow-keys-it-takes-and-leaves-the-others:
+  id: 6be78874-a755-4d98-ba8c-fdbd46463a25
+  path: testing.testcasesketch.the-handle-as-a-disclosure-button-cancels-the-arrow-keys-it-takes-and-leaves-the-others
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: the handle as a disclosure button > cancels the arrow keys it takes, and leaves the others
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: src/components/__tests__/BottomSheet.test.tsx
+        symbol: the handle as a disclosure button > cancels the arrow keys it takes, and leaves the others
+  metadata:
+    created_at: 2026-12-23T18:47:30.629Z
+    updated_at: 2026-12-23T18:47:30.629Z
+    version: 1
+testing.testcasesketch.the-handle-as-a-disclosure-button-is-a-button-with-aria-expanded-false-at-the-peek-and-true-above-73d769fd:
+  id: c14ab54d-6327-46a0-9eab-313edaf2c3b9
+  path: testing.testcasesketch.the-handle-as-a-disclosure-button-is-a-button-with-aria-expanded-false-at-the-peek-and-true-above-73d769fd
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: the handle as a disclosure button > is a button with aria-expanded false at the peek and true above it, and aria-controls naming the body
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: src/components/__tests__/BottomSheet.test.tsx
+        symbol: the handle as a disclosure button > is a button with aria-expanded false at the peek and true above it, and aria-controls naming the body
+  metadata:
+    created_at: 2026-12-23T18:47:30.629Z
+    updated_at: 2026-12-23T18:47:30.629Z
+    version: 1
+testing.testcasesketch.the-handle-as-a-disclosure-button-is-a-native-button-so-enter-and-space-reach-the-same-click-the-ded2eea8:
+  id: 44462737-0ffc-4123-86ad-4a9ad9ab77a0
+  path: testing.testcasesketch.the-handle-as-a-disclosure-button-is-a-native-button-so-enter-and-space-reach-the-same-click-the-ded2eea8
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: the handle as a disclosure button > is a native button, so Enter and Space reach the same click (the Playwright spec presses the keys)
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: src/components/__tests__/BottomSheet.test.tsx
+        symbol: the handle as a disclosure button > is a native button, so Enter and Space reach the same click (the Playwright spec presses the keys)
+  metadata:
+    created_at: 2026-12-23T18:47:30.629Z
+    updated_at: 2026-12-23T18:47:30.629Z
+    version: 1
+testing.testcasesketch.the-handle-as-a-disclosure-button-is-disabled-with-a-single-snap-point-since-there-is-nowhere-to-go:
+  id: c79bd02b-9b87-4d4e-ba3c-2ba3eeacf714
+  path: testing.testcasesketch.the-handle-as-a-disclosure-button-is-disabled-with-a-single-snap-point-since-there-is-nowhere-to-go
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: the handle as a disclosure button > is disabled with a single snap point, since there is nowhere to go
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: src/components/__tests__/BottomSheet.test.tsx
+        symbol: the handle as a disclosure button > is disabled with a single snap point, since there is nowhere to go
+  metadata:
+    created_at: 2026-12-23T18:47:30.629Z
+    updated_at: 2026-12-23T18:47:30.629Z
+    version: 1
+testing.testcasesketch.the-handle-as-a-disclosure-button-makes-the-body-inert-at-the-peek-and-live-above-it-keeping-it-1b05bbb5:
+  id: 51eb794f-0533-4762-a555-91a542b6b17e
+  path: testing.testcasesketch.the-handle-as-a-disclosure-button-makes-the-body-inert-at-the-peek-and-live-above-it-keeping-it-1b05bbb5
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: the handle as a disclosure button > makes the body inert at the peek and live above it, keeping it mounted
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: src/components/__tests__/BottomSheet.test.tsx
+        symbol: the handle as a disclosure button > makes the body inert at the peek and live above it, keeping it mounted
+  metadata:
+    created_at: 2026-12-23T18:47:30.629Z
+    updated_at: 2026-12-23T18:47:30.629Z
+    version: 1
+testing.testcasesketch.the-handle-as-a-disclosure-button-moves-to-the-next-snap-point-on-a-click-and-wraps-from-the-last-de776142:
+  id: d39f5835-c2aa-4fb8-b4b2-236a58ee0fe3
+  path: testing.testcasesketch.the-handle-as-a-disclosure-button-moves-to-the-next-snap-point-on-a-click-and-wraps-from-the-last-de776142
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: the handle as a disclosure button > moves to the next snap point on a click and wraps from the last to the first
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: src/components/__tests__/BottomSheet.test.tsx
+        symbol: the handle as a disclosure button > moves to the next snap point on a click and wraps from the last to the first
+  metadata:
+    created_at: 2026-12-23T18:47:30.629Z
+    updated_at: 2026-12-23T18:47:30.629Z
+    version: 1
+testing.testcasesketch.the-handle-as-a-disclosure-button-moves-up-on-arrow-up-and-down-on-arrow-down-and-stops-at-the-ends:
+  id: e722d3d6-8c65-413a-ba23-c2b6147011c2
+  path: testing.testcasesketch.the-handle-as-a-disclosure-button-moves-up-on-arrow-up-and-down-on-arrow-down-and-stops-at-the-ends
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: the handle as a disclosure button > moves up on Arrow Up and down on Arrow Down, and stops at the ends
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: src/components/__tests__/BottomSheet.test.tsx
+        symbol: the handle as a disclosure button > moves up on Arrow Up and down on Arrow Down, and stops at the ends
+  metadata:
+    created_at: 2026-12-23T18:47:30.629Z
+    updated_at: 2026-12-23T18:47:30.629Z
+    version: 1
+testing.testcasesketch.the-handle-as-a-disclosure-button-toggles-between-two-snap-points:
+  id: 90e2732a-8519-472f-8f30-a2ed52ca85d8
+  path: testing.testcasesketch.the-handle-as-a-disclosure-button-toggles-between-two-snap-points
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: the handle as a disclosure button > toggles between two snap points
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: src/components/__tests__/BottomSheet.test.tsx
+        symbol: the handle as a disclosure button > toggles between two snap points
+  metadata:
+    created_at: 2026-12-23T18:47:30.629Z
+    updated_at: 2026-12-23T18:47:30.629Z
     version: 1
 testing.testcasesketch.theme-override-ships-after-the-tokens:
   id: a6c96738-6811-4d8f-ab25-edfcde9f6a8f
@@ -54362,6 +55712,42 @@ testing.testcasesketch.two-u-leads-to-one-node-in-one-gap-nest-instead-of-crossi
   metadata:
     created_at: 2026-12-16T18:42:27.249Z
     updated_at: 2026-12-16T18:42:27.249Z
+    version: 1
+testing.testcasesketch.uncontrolled-does-not-call-on-snap-change-when-nothing-moved:
+  id: b1995ea8-8607-448c-9e97-a168f710670f
+  path: testing.testcasesketch.uncontrolled-does-not-call-on-snap-change-when-nothing-moved
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: uncontrolled > does not call onSnapChange when nothing moved
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: src/components/__tests__/BottomSheet.test.tsx
+        symbol: uncontrolled > does not call onSnapChange when nothing moved
+  metadata:
+    created_at: 2026-12-23T18:47:30.629Z
+    updated_at: 2026-12-23T18:47:30.629Z
+    version: 1
+testing.testcasesketch.uncontrolled-holds-its-own-snap-starting-at-default-snap-and-reports-each-change:
+  id: fe8924ad-8b7b-42c8-bb5e-095a29bc6b32
+  path: testing.testcasesketch.uncontrolled-holds-its-own-snap-starting-at-default-snap-and-reports-each-change
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: uncontrolled > holds its own snap, starting at defaultSnap, and reports each change
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: src/components/__tests__/BottomSheet.test.tsx
+        symbol: uncontrolled > holds its own snap, starting at defaultSnap, and reports each change
+  metadata:
+    created_at: 2026-12-23T18:47:30.629Z
+    updated_at: 2026-12-23T18:47:30.629Z
     version: 1
 testing.testcasesketch.unmounting-an-overlay-hands-escape-back-an-open-palette-that-unmounts-the-next-escape-closes-the-f0b2af18:
   id: a38684c1-b498-41ec-8990-828ca450ee10

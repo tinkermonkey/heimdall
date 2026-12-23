@@ -77,6 +77,7 @@ export { Panel, type PanelProps } from './Panel'
 export { EmptyState, type EmptyStateProps } from './EmptyState'
 
 export { Drawer, type DrawerProps } from './Drawer'
+export { BottomSheet, type BottomSheetProps, type BottomSheetSnapPoint } from './BottomSheet'
 
 export { SplitPane, type SplitPaneProps } from './SplitPane'
 

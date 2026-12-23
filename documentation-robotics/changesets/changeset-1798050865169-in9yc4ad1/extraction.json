@@ -1,0 +1,682 @@
+{
+  "version": 1,
+  "changesetId": "changeset-1798050865169-in9yc4ad1",
+  "changesetName": "extract-ba546c8..27de61d",
+  "gitHead": "27de61db17ed28df0c7e28fe7f954b1b2889d3a2",
+  "since": "origin/main",
+  "base": "ba546c8fe3926e26838af7f3fc195b2029f28471",
+  "layers": null,
+  "writtenAt": "2026-12-23T18:36:07.891Z",
+  "staged": [
+    {
+      "id": "ux.librarycomponent.bottom-sheet",
+      "file": "src/components/BottomSheet.tsx",
+      "symbol": "BottomSheet",
+      "name": "BottomSheet",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.controlled-follows-the-parent-when-it-accepts-the-change-and-when-it-moves-the-sheet-itself",
+      "file": "src/components/__tests__/BottomSheet.test.tsx",
+      "symbol": "controlled > follows the parent when it accepts the change and when it moves the sheet itself",
+      "name": "controlled > follows the parent when it accepts the change and when it moves the sheet itself",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.controlled-shows-the-snap-it-is-given-and-only-asks-for-a-change-the-parent-decides",
+      "file": "src/components/__tests__/BottomSheet.test.tsx",
+      "symbol": "controlled > shows the snap it is given and only asks for a change: the parent decides",
+      "name": "controlled > shows the snap it is given and only asks for a change: the parent decides",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.controlled-springs-back-to-the-controlled-snap-when-a-swipe-is-refused",
+      "file": "src/components/__tests__/BottomSheet.test.tsx",
+      "symbol": "controlled > springs back to the controlled snap when a swipe is refused",
+      "name": "controlled > springs back to the controlled snap when a swipe is refused",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.props-forwards-its-ref-to-the-sheet",
+      "file": "src/components/__tests__/BottomSheet.test.tsx",
+      "symbol": "props > forwards its ref to the sheet",
+      "name": "props > forwards its ref to the sheet",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.props-passes-class-name-style-and-other-attributes-to-the-sheet-and-lets-a-consumer-set-z-index",
+      "file": "src/components/__tests__/BottomSheet.test.tsx",
+      "symbol": "props > passes className, style and other attributes to the sheet, and lets a consumer set z-index",
+      "name": "props > passes className, style and other attributes to the sheet, and lets a consumer set z-index",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.reduced-motion-keeps-the-transition-otherwise",
+      "file": "src/components/__tests__/BottomSheet.test.tsx",
+      "symbol": "reduced motion > keeps the transition otherwise",
+      "name": "reduced motion > keeps the transition otherwise",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.reduced-motion-marks-the-sheet-so-its-css-drops-the-height-transition-when-the-person-asks-for-less-50570001",
+      "file": "src/components/__tests__/BottomSheet.test.tsx",
+      "symbol": "reduced motion > marks the sheet so its CSS drops the height transition, when the person asks for less motion",
+      "name": "reduced motion > marks the sheet so its CSS drops the height transition, when the person asks for less motion",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.rendering-holds-a-snap-that-is-out-of-range-to-the-last-snap-point",
+      "file": "src/components/__tests__/BottomSheet.test.tsx",
+      "symbol": "rendering > holds a snap that is out of range to the last snap point",
+      "name": "rendering > holds a snap that is out of range to the last snap point",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.rendering-is-not-modal-no-backdrop-no-dialog-role-no-aria-modal-and-the-body-does-not-lock-scrolling",
+      "file": "src/components/__tests__/BottomSheet.test.tsx",
+      "symbol": "rendering > is not modal: no backdrop, no dialog role, no aria-modal, and the body does not lock scrolling",
+      "name": "rendering > is not modal: no backdrop, no dialog role, no aria-modal, and the body does not lock scrolling",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.rendering-names-the-handle-by-default-and-by-handle-label",
+      "file": "src/components/__tests__/BottomSheet.test.tsx",
+      "symbol": "rendering > names the handle, by default and by handleLabel",
+      "name": "rendering > names the handle, by default and by handleLabel",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.rendering-shows-the-header-beside-the-handle-and-the-children-in-the-body",
+      "file": "src/components/__tests__/BottomSheet.test.tsx",
+      "symbol": "rendering > shows the header beside the handle and the children in the body",
+      "name": "rendering > shows the header beside the handle and the children in the body",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.rendering-starts-at-the-first-snap-point-sized-in-px-for-a-number-and-in-percent-for-a-string",
+      "file": "src/components/__tests__/BottomSheet.test.tsx",
+      "symbol": "rendering > starts at the first snap point, sized in px for a number and in percent for a string",
+      "name": "rendering > starts at the first snap point, sized in px for a number and in percent for a string",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.swipe-does-not-fling-when-the-pointer-slowed-before-it-lifted",
+      "file": "src/components/__tests__/BottomSheet.test.tsx",
+      "symbol": "swipe > does not fling when the pointer slowed before it lifted",
+      "name": "swipe > does not fling when the pointer slowed before it lifted",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.swipe-does-not-treat-the-click-that-ends-a-drag-on-the-handle-as-a-press",
+      "file": "src/components/__tests__/BottomSheet.test.tsx",
+      "symbol": "swipe > does not treat the click that ends a drag on the handle as a press",
+      "name": "swipe > does not treat the click that ends a drag on the handle as a press",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.swipe-drops-the-swipe-when-the-browser-cancels-the-pointer",
+      "file": "src/components/__tests__/BottomSheet.test.tsx",
+      "symbol": "swipe > drops the swipe when the browser cancels the pointer",
+      "name": "swipe > drops the swipe when the browser cancels the pointer",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.swipe-follows-the-pointer-while-it-moves-between-the-lowest-and-highest-snap-point",
+      "file": "src/components/__tests__/BottomSheet.test.tsx",
+      "symbol": "swipe > follows the pointer while it moves, between the lowest and highest snap point",
+      "name": "swipe > follows the pointer while it moves, between the lowest and highest snap point",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.swipe-goes-to-the-next-snap-point-down-on-a-fast-downward-flick",
+      "file": "src/components/__tests__/BottomSheet.test.tsx",
+      "symbol": "swipe > goes to the next snap point down on a fast downward flick",
+      "name": "swipe > goes to the next snap point down on a fast downward flick",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.swipe-goes-to-the-next-snap-point-up-on-a-fast-flick-even-from-a-short-drag",
+      "file": "src/components/__tests__/BottomSheet.test.tsx",
+      "symbol": "swipe > goes to the next snap point up on a fast flick, even from a short drag",
+      "name": "swipe > goes to the next snap point up on a fast flick, even from a short drag",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.swipe-ignores-a-press-that-has-not-moved-far-enough-to-be-a-swipe",
+      "file": "src/components/__tests__/BottomSheet.test.tsx",
+      "symbol": "swipe > ignores a press that has not moved far enough to be a swipe",
+      "name": "swipe > ignores a press that has not moved far enough to be a swipe",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.swipe-keeps-to-the-first-pointer-when-a-second-finger-comes-down",
+      "file": "src/components/__tests__/BottomSheet.test.tsx",
+      "symbol": "swipe > keeps to the first pointer when a second finger comes down",
+      "name": "swipe > keeps to the first pointer when a second finger comes down",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.swipe-lets-a-press-on-a-header-button-stay-that-buttons-click-until-the-pointer-moves",
+      "file": "src/components/__tests__/BottomSheet.test.tsx",
+      "symbol": "swipe > lets a press on a header button stay that button’s click until the pointer moves",
+      "name": "swipe > lets a press on a header button stay that button’s click until the pointer moves",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.swipe-settles-back-on-the-peek-when-the-drag-was-short",
+      "file": "src/components/__tests__/BottomSheet.test.tsx",
+      "symbol": "swipe > settles back on the peek when the drag was short",
+      "name": "swipe > settles back on the peek when the drag was short",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.swipe-settles-on-the-nearest-snap-point-when-the-pointer-lifts-slowly",
+      "file": "src/components/__tests__/BottomSheet.test.tsx",
+      "symbol": "swipe > settles on the nearest snap point when the pointer lifts slowly",
+      "name": "swipe > settles on the nearest snap point when the pointer lifts slowly",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.swipe-starts-a-new-swipe-after-a-press-whose-lift-never-came",
+      "file": "src/components/__tests__/BottomSheet.test.tsx",
+      "symbol": "swipe > starts a new swipe after a press whose lift never came",
+      "name": "swipe > starts a new swipe after a press whose lift never came",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.swipe-takes-no-swipe-with-a-single-snap-point",
+      "file": "src/components/__tests__/BottomSheet.test.tsx",
+      "symbol": "swipe > takes no swipe with a single snap point",
+      "name": "swipe > takes no swipe with a single snap point",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.swipe-takes-the-click-of-a-plain-tap-on-the-handle",
+      "file": "src/components/__tests__/BottomSheet.test.tsx",
+      "symbol": "swipe > takes the click of a plain tap on the handle",
+      "name": "swipe > takes the click of a plain tap on the handle",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.swipe-works-from-the-header-as-from-the-handle",
+      "file": "src/components/__tests__/BottomSheet.test.tsx",
+      "symbol": "swipe > works from the header as from the handle",
+      "name": "swipe > works from the header as from the handle",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.the-handle-as-a-disclosure-button-cancels-the-arrow-keys-it-takes-and-leaves-the-others",
+      "file": "src/components/__tests__/BottomSheet.test.tsx",
+      "symbol": "the handle as a disclosure button > cancels the arrow keys it takes, and leaves the others",
+      "name": "the handle as a disclosure button > cancels the arrow keys it takes, and leaves the others",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.the-handle-as-a-disclosure-button-is-a-button-with-aria-expanded-false-at-the-peek-and-true-above-73d769fd",
+      "file": "src/components/__tests__/BottomSheet.test.tsx",
+      "symbol": "the handle as a disclosure button > is a button with aria-expanded false at the peek and true above it, and aria-controls naming the body",
+      "name": "the handle as a disclosure button > is a button with aria-expanded false at the peek and true above it, and aria-controls naming the body",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.the-handle-as-a-disclosure-button-is-a-native-button-so-enter-and-space-reach-the-same-click-the-ded2eea8",
+      "file": "src/components/__tests__/BottomSheet.test.tsx",
+      "symbol": "the handle as a disclosure button > is a native button, so Enter and Space reach the same click (the Playwright spec presses the keys)",
+      "name": "the handle as a disclosure button > is a native button, so Enter and Space reach the same click (the Playwright spec presses the keys)",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.the-handle-as-a-disclosure-button-is-disabled-with-a-single-snap-point-since-there-is-nowhere-to-go",
+      "file": "src/components/__tests__/BottomSheet.test.tsx",
+      "symbol": "the handle as a disclosure button > is disabled with a single snap point, since there is nowhere to go",
+      "name": "the handle as a disclosure button > is disabled with a single snap point, since there is nowhere to go",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.the-handle-as-a-disclosure-button-makes-the-body-inert-at-the-peek-and-live-above-it-keeping-it-1b05bbb5",
+      "file": "src/components/__tests__/BottomSheet.test.tsx",
+      "symbol": "the handle as a disclosure button > makes the body inert at the peek and live above it, keeping it mounted",
+      "name": "the handle as a disclosure button > makes the body inert at the peek and live above it, keeping it mounted",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.the-handle-as-a-disclosure-button-moves-to-the-next-snap-point-on-a-click-and-wraps-from-the-last-de776142",
+      "file": "src/components/__tests__/BottomSheet.test.tsx",
+      "symbol": "the handle as a disclosure button > moves to the next snap point on a click and wraps from the last to the first",
+      "name": "the handle as a disclosure button > moves to the next snap point on a click and wraps from the last to the first",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.the-handle-as-a-disclosure-button-moves-up-on-arrow-up-and-down-on-arrow-down-and-stops-at-the-ends",
+      "file": "src/components/__tests__/BottomSheet.test.tsx",
+      "symbol": "the handle as a disclosure button > moves up on Arrow Up and down on Arrow Down, and stops at the ends",
+      "name": "the handle as a disclosure button > moves up on Arrow Up and down on Arrow Down, and stops at the ends",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.the-handle-as-a-disclosure-button-toggles-between-two-snap-points",
+      "file": "src/components/__tests__/BottomSheet.test.tsx",
+      "symbol": "the handle as a disclosure button > toggles between two snap points",
+      "name": "the handle as a disclosure button > toggles between two snap points",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.uncontrolled-does-not-call-on-snap-change-when-nothing-moved",
+      "file": "src/components/__tests__/BottomSheet.test.tsx",
+      "symbol": "uncontrolled > does not call onSnapChange when nothing moved",
+      "name": "uncontrolled > does not call onSnapChange when nothing moved",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.uncontrolled-holds-its-own-snap-starting-at-default-snap-and-reports-each-change",
+      "file": "src/components/__tests__/BottomSheet.test.tsx",
+      "symbol": "uncontrolled > holds its own snap, starting at defaultSnap, and reports each change",
+      "name": "uncontrolled > holds its own snap, starting at defaultSnap, and reports each change",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.clamp-snap-next-snap-step-snap-holds-an-index-inside-the-snap-points",
+      "file": "src/utils/__tests__/bottomSheetSnap.test.ts",
+      "symbol": "clampSnap, nextSnap, stepSnap > holds an index inside the snap points",
+      "name": "clampSnap, nextSnap, stepSnap > holds an index inside the snap points",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.clamp-snap-next-snap-step-snap-moves-to-the-next-snap-point-and-wraps-from-the-last-to-the-first",
+      "file": "src/utils/__tests__/bottomSheetSnap.test.ts",
+      "symbol": "clampSnap, nextSnap, stepSnap > moves to the next snap point and wraps from the last to the first",
+      "name": "clampSnap, nextSnap, stepSnap > moves to the next snap point and wraps from the last to the first",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.clamp-snap-next-snap-step-snap-steps-up-and-down-and-stops-at-the-ends",
+      "file": "src/utils/__tests__/bottomSheetSnap.test.ts",
+      "symbol": "clampSnap, nextSnap, stepSnap > steps up and down and stops at the ends",
+      "name": "clampSnap, nextSnap, stepSnap > steps up and down and stops at the ends",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.resolve-snap-height-holds-a-height-inside-the-container-never-below-0-or-above-it",
+      "file": "src/utils/__tests__/bottomSheetSnap.test.ts",
+      "symbol": "resolveSnapHeight > holds a height inside the container: never below 0 or above it",
+      "name": "resolveSnapHeight > holds a height inside the container: never below 0 or above it",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.resolve-snap-height-reads-a-number-as-px-and-a-percent-string-as-a-share-of-the-container",
+      "file": "src/utils/__tests__/bottomSheetSnap.test.ts",
+      "symbol": "resolveSnapHeight > reads a number as px and a percent string as a share of the container",
+      "name": "resolveSnapHeight > reads a number as px and a percent string as a share of the container",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.resolve-snap-height-reads-anything-it-cannot-parse-as-0",
+      "file": "src/utils/__tests__/bottomSheetSnap.test.ts",
+      "symbol": "resolveSnapHeight > reads anything it cannot parse as 0",
+      "name": "resolveSnapHeight > reads anything it cannot parse as 0",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.snap-after-swipe-goes-on-to-the-next-snap-point-down-for-a-fast-downward-fling",
+      "file": "src/utils/__tests__/bottomSheetSnap.test.ts",
+      "symbol": "snapAfterSwipe > goes on to the next snap point down for a fast downward fling",
+      "name": "snapAfterSwipe > goes on to the next snap point down for a fast downward fling",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.snap-after-swipe-goes-on-to-the-next-snap-point-up-for-a-fast-upward-fling-even-from-a-short-drag",
+      "file": "src/utils/__tests__/bottomSheetSnap.test.ts",
+      "symbol": "snapAfterSwipe > goes on to the next snap point up for a fast upward fling, even from a short drag",
+      "name": "snapAfterSwipe > goes on to the next snap point up for a fast upward fling, even from a short drag",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.snap-after-swipe-goes-to-the-end-of-the-range-when-a-fling-has-nowhere-further-to-go",
+      "file": "src/utils/__tests__/bottomSheetSnap.test.ts",
+      "symbol": "snapAfterSwipe > goes to the end of the range when a fling has nowhere further to go",
+      "name": "snapAfterSwipe > goes to the end of the range when a fling has nowhere further to go",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.snap-after-swipe-has-index-0-for-no-snap-points",
+      "file": "src/utils/__tests__/bottomSheetSnap.test.ts",
+      "symbol": "snapAfterSwipe > has index 0 for no snap points",
+      "name": "snapAfterSwipe > has index 0 for no snap points",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.snap-after-swipe-settles-on-the-snap-point-nearest-where-the-pointer-lifted",
+      "file": "src/utils/__tests__/bottomSheetSnap.test.ts",
+      "symbol": "snapAfterSwipe > settles on the snap point nearest where the pointer lifted",
+      "name": "snapAfterSwipe > settles on the snap point nearest where the pointer lifted",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.snap-after-swipe-takes-the-lower-of-two-equally-near-snap-points",
+      "file": "src/utils/__tests__/bottomSheetSnap.test.ts",
+      "symbol": "snapAfterSwipe > takes the lower of two equally near snap points",
+      "name": "snapAfterSwipe > takes the lower of two equally near snap points",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.snap-after-swipe-treats-a-fling-a-hair-slower-than-the-threshold-as-a-drag",
+      "file": "src/utils/__tests__/bottomSheetSnap.test.ts",
+      "symbol": "snapAfterSwipe > treats a fling a hair slower than the threshold as a drag",
+      "name": "snapAfterSwipe > treats a fling a hair slower than the threshold as a drag",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.snap-point-css-gives-px-for-a-number-and-the-percent-for-a-percent-string-which-the-container-30f92ed0",
+      "file": "src/utils/__tests__/bottomSheetSnap.test.ts",
+      "symbol": "snapPointCss > gives px for a number and the percent for a percent string, which the container resolves",
+      "name": "snapPointCss > gives px for a number and the percent for a percent string, which the container resolves",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.swipe-velocity-is-0-with-fewer-than-two-samples-or-no-time-between-them",
+      "file": "src/utils/__tests__/bottomSheetSnap.test.ts",
+      "symbol": "swipeVelocity > is 0 with fewer than two samples or no time between them",
+      "name": "swipeVelocity > is 0 with fewer than two samples or no time between them",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.swipe-velocity-is-px-per-ms-positive-for-a-pointer-moving-up",
+      "file": "src/utils/__tests__/bottomSheetSnap.test.ts",
+      "symbol": "swipeVelocity > is px per ms, positive for a pointer moving up",
+      "name": "swipeVelocity > is px per ms, positive for a pointer moving up",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.swipe-velocity-reads-only-the-last-100ms-so-a-pointer-that-slowed-before-it-lifted-is-not-a-fling",
+      "file": "src/utils/__tests__/bottomSheetSnap.test.ts",
+      "symbol": "swipeVelocity > reads only the last 100ms, so a pointer that slowed before it lifted is not a fling",
+      "name": "swipeVelocity > reads only the last 100ms, so a pointer that slowed before it lifted is not a fling",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.name-width-each-snap-point-sets-the-sheets-height-and-aria-expanded-on-both-canvases",
+      "file": "tests/bottom-sheet.spec.ts",
+      "symbol": "${name} width > each snap point sets the sheet’s height and aria-expanded, on both canvases",
+      "name": "${name} width > each snap point sets the sheet’s height and aria-expanded, on both canvases",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.controlled-shows-the-snap-the-page-holds-and-reports-changes-it-asks-for",
+      "file": "tests/bottom-sheet.spec.ts",
+      "symbol": "controlled > shows the snap the page holds, and reports changes it asks for",
+      "name": "controlled > shows the snap the page holds, and reports changes it asks for",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.controlled-starts-at-default-snap-when-uncontrolled",
+      "file": "tests/bottom-sheet.spec.ts",
+      "symbol": "controlled > starts at defaultSnap when uncontrolled",
+      "name": "controlled > starts at defaultSnap when uncontrolled",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.handle-and-keyboard-arrow-up-and-arrow-down-move-between-snap-points-and-stop-at-the-ends",
+      "file": "tests/bottom-sheet.spec.ts",
+      "symbol": "handle and keyboard > Arrow Up and Arrow Down move between snap points and stop at the ends",
+      "name": "handle and keyboard > Arrow Up and Arrow Down move between snap points and stop at the ends",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.handle-and-keyboard-enter-and-space-move-to-the-next-snap-point-and-wrap-from-the-last-to-the-first",
+      "file": "tests/bottom-sheet.spec.ts",
+      "symbol": "handle and keyboard > Enter and Space move to the next snap point and wrap from the last to the first",
+      "name": "handle and keyboard > Enter and Space move to the next snap point and wrap from the last to the first",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.handle-and-keyboard-tab-reaches-the-handle-and-draws-the-focus-ring-on-it",
+      "file": "tests/bottom-sheet.spec.ts",
+      "symbol": "handle and keyboard > Tab reaches the handle and draws the focus ring on it",
+      "name": "handle and keyboard > Tab reaches the handle and draws the focus ring on it",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.handle-and-keyboard-the-body-is-inert-at-the-peek-and-live-above-it-and-keeps-what-it-holds-mounted",
+      "file": "tests/bottom-sheet.spec.ts",
+      "symbol": "handle and keyboard > the body is inert at the peek and live above it, and keeps what it holds mounted",
+      "name": "handle and keyboard > the body is inert at the peek and live above it, and keeps what it holds mounted",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.handle-and-keyboard-the-handle-is-a-disclosure-button-that-names-the-body-it-controls",
+      "file": "tests/bottom-sheet.spec.ts",
+      "symbol": "handle and keyboard > the handle is a disclosure button that names the body it controls",
+      "name": "handle and keyboard > the handle is a disclosure button that names the body it controls",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.motion-the-height-changes-over-160ms-by-default",
+      "file": "tests/bottom-sheet.spec.ts",
+      "symbol": "motion > the height changes over 160ms by default",
+      "name": "motion > the height changes over 160ms by default",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.motion-there-is-no-transition-when-the-person-prefers-reduced-motion",
+      "file": "tests/bottom-sheet.spec.ts",
+      "symbol": "motion > there is no transition when the person prefers reduced motion",
+      "name": "motion > there is no transition when the person prefers reduced motion",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.not-modal-the-page-behind-stays-operable-with-the-sheet-open-no-backdrop-trap-or-scroll-lock",
+      "file": "tests/bottom-sheet.spec.ts",
+      "symbol": "not modal > the page behind stays operable with the sheet open: no backdrop, trap or scroll lock",
+      "name": "not modal > the page behind stays operable with the sheet open: no backdrop, trap or scroll lock",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.swipe-a-drag-past-the-62-settles-on-the-top",
+      "file": "tests/bottom-sheet.spec.ts",
+      "symbol": "swipe > a drag past the 62% settles on the top",
+      "name": "swipe > a drag past the 62% settles on the top",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.swipe-a-fast-flick-down-from-the-top-goes-to-the-next-snap-point-down-not-to-the-peek",
+      "file": "tests/bottom-sheet.spec.ts",
+      "symbol": "swipe > a fast flick down from the top goes to the next snap point down, not to the peek",
+      "name": "swipe > a fast flick down from the top goes to the next snap point down, not to the peek",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.swipe-a-fast-flick-from-the-peek-goes-to-the-next-snap-point-though-the-drag-was-short",
+      "file": "tests/bottom-sheet.spec.ts",
+      "symbol": "swipe > a fast flick from the peek goes to the next snap point, though the drag was short",
+      "name": "swipe > a fast flick from the peek goes to the next snap point, though the drag was short",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.swipe-a-short-slow-drag-settles-back-on-the-peek-and-reports-no-change",
+      "file": "tests/bottom-sheet.spec.ts",
+      "symbol": "swipe > a short slow drag settles back on the peek and reports no change",
+      "name": "swipe > a short slow drag settles back on the peek and reports no change",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.swipe-a-slow-drag-follows-the-pointer-and-settles-on-the-snap-point-nearest-where-it-lifts",
+      "file": "tests/bottom-sheet.spec.ts",
+      "symbol": "swipe > a slow drag follows the pointer and settles on the snap point nearest where it lifts",
+      "name": "swipe > a slow drag follows the pointer and settles on the snap point nearest where it lifts",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.swipe-the-real-mouse-drags-the-handle-it-follows-the-pointer-then-settles",
+      "file": "tests/bottom-sheet.spec.ts",
+      "symbol": "swipe > the real mouse drags the handle: it follows the pointer, then settles",
+      "name": "swipe > the real mouse drags the handle: it follows the pointer, then settles",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.bottom-sheet-spec-swipe-works-from-the-header-as-from-the-handle",
+      "file": "tests/bottom-sheet.spec.ts",
+      "symbol": "swipe > works from the header as from the handle",
+      "name": "bottom-sheet.spec swipe > works from the header as from the handle",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "application.applicationfunction.snap-after-swipe",
+      "file": "src/utils/bottomSheetSnap.ts",
+      "symbol": "snapAfterSwipe",
+      "name": "snapAfterSwipe",
+      "origin": {
+        "by": "agent"
+      }
+    }
+  ],
+  "updated": [],
+  "candidateDeletes": [],
+  "suggestedLinks": [],
+  "suggestedDeletes": []
+}
