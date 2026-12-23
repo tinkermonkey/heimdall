@@ -156,10 +156,10 @@ test.describe('GraphCanvas onToggleCollapse', () => {
     expect(await controlRemovals(page)).toBe(0)
   })
 
-  // tinkermonkey/heimdall#777: the bridge only covered the control's 24-unit band, so for a node taller than that a
-  // pointer leaving the node's right edge above or below the band crossed bare canvas and the control unmounted.
-  // The bridge is now one rectangle as tall as the node, from its right edge to the control's far edge, so a straight
-  // path from any point on the node's right side onto the control stays inside it.
+  // tinkermonkey/heimdall#777: the control was only held over the control's 24-unit band, so for a node taller than that
+  // a pointer leaving the node's right edge above or below the band crossed bare canvas and the control unmounted.
+  // The corridor is the node's full height, from its right edge to the control's far edge, so a straight path from
+  // any point on the node's right side onto the control stays inside it (#798 holds it by a pointer-move check).
   for (const corner of ['top', 'bottom'] as const) {
     for (const path of ['diagonal', 'slide'] as const) {
       const how = path === 'diagonal' ? 'in a straight line to the control' : 'sliding along the edge to the control'
@@ -176,7 +176,7 @@ test.describe('GraphCanvas onToggleCollapse', () => {
         // The node is taller than the control, so its corners lie outside the control's band.
         expect(nodeBox.height).toBeGreaterThan(controlBox.height)
         const right = nodeBox.x + nodeBox.width
-        // A few percent in from the corner, so the point stays inside the bridge at any fit zoom.
+        // A few percent in from the corner, so the point stays inside the corridor at any fit zoom.
         const inset = nodeBox.height * 0.06
         const cornerY = corner === 'top' ? nodeBox.y + inset : nodeBox.y + nodeBox.height - inset
         const target = await centreOf(control)
@@ -206,6 +206,36 @@ test.describe('GraphCanvas onToggleCollapse', () => {
       })
     }
   }
+
+  // The corridor is mapped through the current zoom and pan, not the fit framing: zoom in and pan, then leave a tall node
+  // at its bottom-right corner straight to the control.
+  test('GraphCollapseControl stays through a corner exit after a zoom and a pan', async ({ page }) => {
+    await open(page, '&tall=1')
+    const { x: ex, y: ey } = await emptySpot(page)
+    const transform = () => page.locator('[data-testid="graph-viewport"]').getAttribute('transform')
+    const fit = await transform()
+    await page.mouse.move(ex, ey)
+    await page.mouse.wheel(0, -300)
+    await page.waitForTimeout(300)
+    await press(page, 30, 20)
+    expect(await transform()).not.toBe(fit)
+
+    const node = page.locator('[data-testid="graph-node-parent"]')
+    const control = page.locator('[data-testid="graph-collapse-control-parent"]')
+    await node.hover()
+    await expect(control).toBeVisible()
+    await countControlRemovals(page)
+    const nodeBox = (await node.boundingBox())!
+    const target = await centreOf(control)
+    await page.mouse.move(nodeBox.x + nodeBox.width - 3, nodeBox.y + nodeBox.height * 0.94, { steps: 4 })
+    await page.mouse.move(target.x, target.y, { steps: 16 })
+    await page.waitForTimeout(100)
+    await expect(control).toBeVisible()
+    expect(await controlRemovals(page)).toBe(0)
+    await page.mouse.down()
+    await page.mouse.up()
+    expect(await calls(page)).toEqual([{ type: 'toggle', nodeId: 'parent' }])
+  })
 
   // tinkermonkey/heimdall#798: the corridor holds the control by a pointer-move check, not a hit area, so an edge that
   // crosses it keeps its hover, click and cursor while the control shows, and a press on it is the edge's, not the

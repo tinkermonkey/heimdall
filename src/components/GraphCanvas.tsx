@@ -3704,10 +3704,14 @@ export const GraphCanvas = React.forwardRef<HTMLDivElement, GraphCanvasProps>(
     const pointerInCorridor = useCallback(
       (id: string, clientX: number, clientY: number) => {
         const rect = getNodeRect(id);
-        const ctm = viewportGroupRef.current?.getScreenCTM();
+        const ctm = viewportGroupRef.current?.getScreenCTM?.();
         if (!rect || !ctm) return false;
-        const p = new DOMPoint(clientX, clientY).matrixTransform(ctm.inverse());
-        return pointInCollapseControlCorridor(collapseControlCorridor(rect), p.x, p.y);
+        const m = ctm.inverse();
+        return pointInCollapseControlCorridor(
+          collapseControlCorridor(rect),
+          m.a * clientX + m.c * clientY + m.e,
+          m.b * clientX + m.d * clientY + m.f,
+        );
       },
       [getNodeRect],
     );
