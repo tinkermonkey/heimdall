@@ -20339,6 +20339,11 @@
   layer: testing
   category: structural
 - source: testing.testcoveragemodel.heimdall-ui-test-coverage
+  target: testing.testcoveragetarget.masonry-grid
+  predicate: composes
+  layer: testing
+  category: structural
+- source: testing.testcoveragemodel.heimdall-ui-test-coverage
   target: testing.testcoveragetarget.modal-initial-focus
   predicate: composes
   layer: testing
@@ -31197,6 +31202,162 @@
   layer: testing
   targetLayer: ux
   category: structural
+- source: testing.testcoveragetarget.masonry-grid
+  target: testing.testcasesketch.masonry-grid-at-width-px-has-columns-columns-the-first-row-on-top-and-each-tile-in-the-shortest-f64d9871
+  predicate: composes
+  layer: testing
+  category: structural
+- source: testing.testcoveragetarget.masonry-grid
+  target: testing.testcasesketch.masonry-grid-at-width-px-keeps-the-dom-and-so-the-reading-order-in-item-order
+  predicate: composes
+  layer: testing
+  category: structural
+- source: testing.testcoveragetarget.masonry-grid
+  target: testing.testcasesketch.masonry-grid-at-width-px-matches-the-snapshot-in-both-canvases
+  predicate: composes
+  layer: testing
+  category: structural
+- source: testing.testcoveragetarget.masonry-grid
+  target: testing.testcasesketch.masonry-grid-at-width-px-tab-visits-the-tiles-in-item-order
+  predicate: composes
+  layer: testing
+  category: structural
+- source: testing.testcoveragetarget.masonry-grid
+  target: testing.testcasesketch.masonry-grid-at-width-px-tiles-are-the-column-width-wide-and-ratio-shaped-12px-apart
+  predicate: composes
+  layer: testing
+  category: structural
+- source: testing.testcoveragetarget.masonry-grid
+  target: testing.testcasesketch.masonry-grid-counts-columns-from-the-grids-own-width-through-the-breakpoint-map
+  predicate: composes
+  layer: testing
+  category: structural
+- source: testing.testcoveragetarget.masonry-grid
+  target: testing.testcasesketch.masonry-grid-keeps-the-dom-order-as-the-item-order-once-placed-and-places-by-shortest-column
+  predicate: composes
+  layer: testing
+  category: structural
+- source: testing.testcoveragetarget.masonry-grid
+  target: testing.testcasesketch.masonry-grid-passes-list-attributes-and-the-ref-to-the-ul
+  predicate: composes
+  layer: testing
+  category: structural
+- source: testing.testcoveragetarget.masonry-grid
+  target: testing.testcasesketch.masonry-grid-renders-a-list-with-one-item-per-entry-in-item-order-before-it-is-measured
+  predicate: composes
+  layer: testing
+  category: structural
+- source: testing.testcoveragetarget.masonry-grid
+  target: testing.testcasesketch.masonry-grid-responsive-to-its-own-width-re-counts-its-columns-when-the-window-is-resized
+  predicate: composes
+  layer: testing
+  category: structural
+- source: testing.testcoveragetarget.masonry-grid
+  target: testing.testcasesketch.masonry-grid-stays-unplaced-while-the-grid-has-no-width-and-renders-an-empty-list
+  predicate: composes
+  layer: testing
+  category: structural
+- source: testing.testcoveragetarget.masonry-grid
+  target: testing.testcasesketch.masonry-grid-uses-a-gap-and-an-extra-height-and-takes-the-ratio-fallback-and-a-custom-map
+  predicate: composes
+  layer: testing
+  category: structural
+- source: testing.testcoveragetarget.masonry-grid
+  target: testing.testcasesketch.masonry-grid-with-a-caption-under-each-tile-adds-extra-height-to-each-tile-places-by-it-and-uses-c4ad2c46
+  predicate: composes
+  layer: testing
+  category: structural
+- source: testing.testcoveragetarget.masonry-grid
+  target: testing.testcasesketch.masonry-grid-with-a-caption-under-each-tile-matches-the-snapshot-in-both-canvases
+  predicate: composes
+  layer: testing
+  category: structural
+- source: testing.testcoveragetarget.masonry-grid
+  target: testing.testcasesketch.place-masonry-adds-extra-height-under-every-tile
+  predicate: composes
+  layer: testing
+  category: structural
+- source: testing.testcoveragetarget.masonry-grid
+  target: testing.testcasesketch.place-masonry-breaks-a-tie-toward-the-leftmost-column
+  predicate: composes
+  layer: testing
+  category: structural
+- source: testing.testcoveragetarget.masonry-grid
+  target: testing.testcasesketch.place-masonry-counts-the-gap-when-it-picks-the-shortest-column
+  predicate: composes
+  layer: testing
+  category: structural
+- source: testing.testcoveragetarget.masonry-grid
+  target: testing.testcasesketch.place-masonry-does-not-move-a-tile-for-a-later-one
+  predicate: composes
+  layer: testing
+  category: structural
+- source: testing.testcoveragetarget.masonry-grid
+  target: testing.testcasesketch.place-masonry-gives-each-tile-the-column-width-and-a-height-from-its-ratio-stacked-with-the-gap
+  predicate: composes
+  layer: testing
+  category: structural
+- source: testing.testcoveragetarget.masonry-grid
+  target: testing.testcasesketch.place-masonry-lists-each-columns-tiles-top-to-bottom-and-gives-an-empty-grid-no-height
+  predicate: composes
+  layer: testing
+  category: structural
+- source: testing.testcoveragetarget.masonry-grid
+  target: testing.testcasesketch.place-masonry-places-each-tile-in-the-shortest-column-in-item-order
+  predicate: composes
+  layer: testing
+  category: structural
+- source: testing.testcoveragetarget.masonry-grid
+  target: testing.testcasesketch.place-masonry-puts-the-first-tiles-in-the-top-row-left-to-right-whatever-their-heights
+  predicate: composes
+  layer: testing
+  category: structural
+- source: testing.testcoveragetarget.masonry-grid
+  target: testing.testcasesketch.place-masonry-survives-input-that-is-not-a-finite-number
+  predicate: composes
+  layer: testing
+  category: structural
+- source: testing.testcoveragetarget.masonry-grid
+  target: testing.testcasesketch.place-masonry-treats-a-column-count-under-1-as-1-and-survives-a-zero-width
+  predicate: composes
+  layer: testing
+  category: structural
+- source: testing.testcoveragetarget.masonry-grid
+  target: testing.testcasesketch.place-masonry-uses-the-default-ratio-for-a-missing-or-invalid-one
+  predicate: composes
+  layer: testing
+  category: structural
+- source: testing.testcoveragetarget.masonry-grid
+  target: testing.testcasesketch.resolve-masonry-columns-answers-1-for-an-empty-map
+  predicate: composes
+  layer: testing
+  category: structural
+- source: testing.testcoveragetarget.masonry-grid
+  target: testing.testcasesketch.resolve-masonry-columns-counts-2-below-768-3-from-768-4-from-1100-and-5-from-1400
+  predicate: composes
+  layer: testing
+  category: structural
+- source: testing.testcoveragetarget.masonry-grid
+  target: testing.testcasesketch.resolve-masonry-columns-does-not-depend-on-the-order-the-entries-were-written-in
+  predicate: composes
+  layer: testing
+  category: structural
+- source: testing.testcoveragetarget.masonry-grid
+  target: testing.testcasesketch.resolve-masonry-columns-takes-a-fixed-number-as-it-is-at-least-1
+  predicate: composes
+  layer: testing
+  category: structural
+- source: testing.testcoveragetarget.masonry-grid
+  target: testing.testcasesketch.resolve-masonry-columns-uses-the-narrowest-entry-below-a-map-that-starts-above-0
+  predicate: composes
+  layer: testing
+  category: structural
+- source: testing.testcoveragetarget.masonry-grid
+  target: ux.librarycomponent.masonry-grid
+  predicate: covers
+  layer: testing
+  targetLayer: ux
+  category: structural
 - source: testing.testcoveragetarget.modal-initial-focus
   target: testing.testcasesketch.confirm-dialog-opening-focus-718-falls-back-to-the-first-focusable-element-when-a-typed-dialog-24fc6f4f
   predicate: composes
@@ -38682,6 +38843,18 @@
   layer: ux
   targetLayer: motivation
   category: structural
+- source: ux.librarycomponent.masonry-grid
+  target: technology.systemsoftware.web-browser
+  predicate: depends-on
+  layer: ux
+  targetLayer: technology
+  category: structural
+- source: ux.librarycomponent.masonry-grid
+  target: motivation.principle.two-surface-shell-and-canvas
+  predicate: satisfies
+  layer: ux
+  targetLayer: motivation
+  category: structural
 - source: ux.librarycomponent.metric-row
   target: ux.librarycomponent.progress-bar
   predicate: composes
@@ -40256,6 +40429,11 @@
   category: structural
 - source: ux.uxlibrary.heimdall-ui
   target: ux.librarycomponent.map-canvas
+  predicate: aggregates
+  layer: ux
+  category: structural
+- source: ux.uxlibrary.heimdall-ui
+  target: ux.librarycomponent.masonry-grid
   predicate: aggregates
   layer: ux
   category: structural
