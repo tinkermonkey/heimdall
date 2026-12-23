@@ -64,6 +64,9 @@
   position: absolute;
   top: 8px;
   left: 8px;
+  /* A chip's dark-canvas tint is translucent; over a photo it needs a card behind it to read. */
+  background: rgb(var(--canvas-card));
+  border-radius: var(--radius-sm);
 }
 
 .image-tile__tag .chip {
