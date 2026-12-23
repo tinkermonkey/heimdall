@@ -14,7 +14,7 @@ import { PanelShowcase, DisclosureShowcase, ShowMoreShowcase, DrawerShowcase, Sp
 import { ChartsOverviewShowcase, SparklineShowcase, LineChartShowcase, BarVShowcase, BarHShowcase, StackedBarShowcase, DonutShowcase, HeatmapShowcase, StatusTimelineShowcase, BarChartShowcase, ProgressBarShowcase, MetricRowShowcase, ChartWrapperShowcase } from './showcases/ChartsShowcase'
 import { PageHeaderShowcase, FilterBarShowcase, ActivityTimelineShowcase, AlertStripShowcase, QuickAccessGridShowcase } from './showcases/PagePatternsShowcase'
 import { ChatMessageShowcase, ToolBlockShowcase, ThinkingBlockShowcase, ChatDividerShowcase, ChatSuggestionsShowcase, ChatComposerShowcase, ChatMarkdownContentShowcase, ChatContainerShowcase } from './showcases/ChatShowcase'
-import { EntityPickerShowcase, KeyValueEditorShowcase, OrderedListShowcase, RelationshipBuilderShowcase, RowMenuShowcase, PipelineCardShowcase, FormCalloutShowcase } from './showcases/FormsComplexShowcase'
+import { EntityPickerShowcase, KeyValueEditorShowcase, OrderedListShowcase, RelationshipBuilderShowcase, DropZoneShowcase, RowMenuShowcase, PipelineCardShowcase, FormCalloutShowcase } from './showcases/FormsComplexShowcase'
 import { GraphNodeShowcase, GraphCanvasShowcase, GraphInspectorShowcase, GraphEdgeInspectorShowcase, TopologyNodeShowcase, GraphEdgeShowcase } from './showcases/GraphShowcase'
 import { GraphLayoutsShowcase } from './showcases/GraphLayoutsShowcase'
 import { LayeredGraphsShowcase } from './showcases/LayeredGraphsShowcase'
@@ -199,6 +199,7 @@ const SHOWCASE_MAP: Record<string, React.ComponentType> = {
   'key-value-editor': KeyValueEditorShowcase,
   'ordered-list': OrderedListShowcase,
   'relationship-builder': RelationshipBuilderShowcase,
+  'drop-zone': DropZoneShowcase,
   'row-menu': RowMenuShowcase,
   'form-callout': FormCalloutShowcase,
   forms: FormsShowcase,
@@ -383,6 +384,7 @@ const NAV_SECTIONS: NavSection[] = [
       { id: 'key-value-editor', label: 'KeyValueEditor', icon: 'edit' },
       { id: 'ordered-list', label: 'OrderedList', icon: 'arrowDown' },
       { id: 'relationship-builder', label: 'RelationshipBuilder', icon: 'schema' },
+      { id: 'drop-zone', label: 'DropZone', icon: 'upload' },
       { id: 'row-menu', label: 'RowMenu', icon: 'menu' },
       { id: 'form-callout', label: 'FormCallout', icon: 'info' },
     ],

@@ -1,0 +1,15 @@
+id: changeset-1798047604181-wiwqx6vyx
+name: file-drop-616
+description: |-
+  Add `useFileDrop` and `DropZone` (#616): a file drop and image paste target for the window or one element, for the image board's whole-page drop.
+
+  **In scope:** `application.applicationfunction.file-drop-intake` (the hook and its pure helpers: accept matching, size and count checks, file-drag detection, text-field detection), `ux.librarycomponent.drop-zone` (the overlay and its live region), `motivation.requirement.file-drops-and-pastes-are-validated-and-announced` (Austin's 2026-12-23 design).
+
+  **Done when:** both are exported from `src/index.ts`, covered by unit tests, a Playwright spec, the docs showcase and the heimdall-inputs skill.
+created: 2026-12-23T17:40:04.237Z
+modified: 2026-12-23T18:01:34.680Z
+status: committed
+baseSnapshot: v2:sha256:184946b7df146bf4473403d04a2579481f32b289a6c4d827c760c6d756e2a7e1
+origin:
+  kind: plan
+purpose: plan

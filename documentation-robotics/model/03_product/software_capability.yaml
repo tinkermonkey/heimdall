@@ -166,7 +166,7 @@ product.softwarecapability.form-input:
   type: softwarecapability
   layer_id: product
   name: Form Input
-  description: "Shipped capability: Text, number, select, tri-state and structured inputs (pickers, key-value and relationship editors) with field labels and errors."
+  description: "Shipped capability: Text, number, select, tri-state and structured inputs (pickers, key-value and relationship editors) with field labels and errors, and file drop and paste intake."
   attributes:
     status: delivered
   source_reference:
@@ -175,8 +175,8 @@ product.softwarecapability.form-input:
       - file: agent-skills/heimdall-inputs/SKILL.md
   metadata:
     created_at: 2026-11-24T19:01:20.529Z
-    updated_at: 2026-11-24T19:01:20.529Z
-    version: 1
+    updated_at: 2026-12-23T18:01:31.858Z
+    version: 2
 product.softwarecapability.galaxy-radial-orbit-layout:
   id: 3f9102df-1aac-4ffb-b8e2-4a3824e440a1
   path: product.softwarecapability.galaxy-radial-orbit-layout

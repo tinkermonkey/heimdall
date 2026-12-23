@@ -740,6 +740,31 @@ application.applicationfunction.extend-bounding-box-by-rects:
     created_at: 2026-12-12T02:49:04.654Z
     updated_at: 2026-12-12T02:49:04.654Z
     version: 1
+application.applicationfunction.file-drop-intake:
+  id: 6c0ca229-9d42-4ebf-bd9a-b9ff618a0d14
+  path: application.applicationfunction.file-drop-intake
+  spec_node_id: application.applicationfunction
+  type: applicationfunction
+  layer_id: application
+  name: File Drop Intake
+  description: "useFileDrop(options): listens on the window, or on the element a `target` ref holds, for dragenter/dragover/dragleave/drop and paste. Drags count enters and leaves (in the capture phase, so a nearer handler that stops propagation cannot leave a drag stuck); a drag reacts only when dataTransfer.types holds Files and it did not begin in the page (a dragstart in the document ignores it until dragend, since Chromium carries a dragged image as a file); a paste is ignored while an input, textarea or contenteditable has focus. Each file is checked against `accept` (<input accept> syntax: MIME types, type/*, extensions) and `maxBytes`; with `multiple` off the first accepted file passes and the rest are rejected as too-many. Accepted files go to onFiles, the rest to onRejected with a reason (type, size, too-many). Returns { dragging }. A drop an inner zone already took (defaultPrevented) is not delivered again. Cleans up its listeners on unmount, and when `enabled` turns false (#616)."
+  source_reference:
+    provenance: manual
+    locations:
+      - file: src/hooks/useFileDrop.ts
+        symbol: useFileDrop
+      - file: src/utils/fileDrop.ts
+        symbol: partitionFiles
+      - file: src/utils/fileDrop.ts
+        symbol: acceptsFile
+      - file: src/utils/fileDrop.ts
+        symbol: hasFiles
+      - file: src/utils/fileDrop.ts
+        symbol: isTextField
+  metadata:
+    created_at: 2026-12-23T17:40:17.638Z
+    updated_at: 2026-12-23T17:40:17.638Z
+    version: 1
 application.applicationfunction.filter-dropdown-search-matching:
   id: 93a0aad8-21e1-4725-9579-860c2ab20944
   path: application.applicationfunction.filter-dropdown-search-matching
