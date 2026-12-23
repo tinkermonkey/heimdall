@@ -1749,6 +1749,63 @@ testing.testcoveragetarget.layered-snapshot-sanitization:
     created_at: 2026-11-23T16:46:06.887Z
     updated_at: 2026-11-23T16:46:06.887Z
     version: 1
+testing.testcoveragetarget.layout-benchmark-cli-tests:
+  id: 1fb052be-e698-400c-98ba-290608b3e1a0
+  path: testing.testcoveragetarget.layout-benchmark-cli-tests
+  spec_node_id: testing.testcoveragetarget
+  type: testcoveragetarget
+  layer_id: testing
+  name: Layout Benchmark CLI Tests
+  description: "Vitest file scripts/bench-layout/cli.test.mjs: the argument parser, and one end-to-end run of scripts/bench-layout.mjs on one fixture (exit 0 and an ok row) and a bad argument (usage, exit 1)."
+  attributes:
+    targetType: application-component
+    priority: medium
+  source_reference:
+    provenance: manual
+    locations:
+      - file: scripts/bench-layout/cli.test.mjs
+  metadata:
+    created_at: 2026-12-23T17:20:38.688Z
+    updated_at: 2026-12-23T17:20:38.688Z
+    version: 1
+testing.testcoveragetarget.layout-benchmark-report-tests:
+  id: 38a0ca92-2c03-481b-b3d6-ad2dbf1a5c2a
+  path: testing.testcoveragetarget.layout-benchmark-report-tests
+  spec_node_id: testing.testcoveragetarget
+  type: testcoveragetarget
+  layer_id: testing
+  name: Layout Benchmark Report Tests
+  description: "Vitest file scripts/bench-layout/report.test.mjs: the table and summary formatting (time units, run counts, OVER and ok marks, stopped measurements)."
+  attributes:
+    targetType: application-component
+    priority: medium
+  source_reference:
+    provenance: manual
+    locations:
+      - file: scripts/bench-layout/report.test.mjs
+  metadata:
+    created_at: 2026-12-23T17:20:22.674Z
+    updated_at: 2026-12-23T17:20:22.674Z
+    version: 1
+testing.testcoveragetarget.layout-benchmark-suite-tests:
+  id: afa7f5c0-ed49-41ee-b478-d66bde6906f3
+  path: testing.testcoveragetarget.layout-benchmark-suite-tests
+  spec_node_id: testing.testcoveragetarget
+  type: testcoveragetarget
+  layer_id: testing
+  name: Layout Benchmark Suite Tests
+  description: "Vitest file scripts/bench-layout/suite.test.mjs: the budgets, the median and run rules, suite selection, and every fixture file's shape."
+  attributes:
+    targetType: application-component
+    priority: medium
+  source_reference:
+    provenance: manual
+    locations:
+      - file: scripts/bench-layout/suite.test.mjs
+  metadata:
+    created_at: 2026-12-23T17:20:22.674Z
+    updated_at: 2026-12-23T17:20:22.674Z
+    version: 1
 testing.testcoveragetarget.lightbox:
   id: dc15af49-7e00-4d10-84d1-515870cdb942
   path: testing.testcoveragetarget.lightbox

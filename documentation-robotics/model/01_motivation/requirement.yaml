@@ -317,6 +317,22 @@ motivation.requirement.large-layouts-do-not-block-the-first-paint:
     created_at: 2026-11-24T19:01:20.527Z
     updated_at: 2026-11-24T19:01:20.527Z
     version: 1
+motivation.requirement.layout-engines-are-timed-against-their-scaling-budgets:
+  id: 36795f19-b009-4907-83b5-a9f68f9cdbcd
+  path: motivation.requirement.layout-engines-are-timed-against-their-scaling-budgets
+  spec_node_id: motivation.requirement
+  type: requirement
+  layer_id: motivation
+  name: Layout Engines Are Timed Against Their Scaling Budgets
+  description: "Each layout engine's time on the scaling fixtures, cold and (orthogonal, galaxy) pinned, is measured in Heimdall on demand and read against its budget: 1 s up to 250 nodes, 3 s above, a pinned re-layout at most 1.25 x cold + 25 ms, and a galaxy drag frame under 16.7 ms. The layout engines' scaling issues are closed against this measurement, not against the layout loop's."
+  attributes:
+    requirementType: non-functional
+    priority: medium
+    obligation: should
+  metadata:
+    created_at: 2026-12-23T17:01:52.853Z
+    updated_at: 2026-12-23T17:01:52.853Z
+    version: 1
 motivation.requirement.layout-engines-must-be-pluggable-without-breaking-existing-callers:
   id: 98547c4a-0f8d-45aa-8000-9a9304c6461b
   path: motivation.requirement.layout-engines-must-be-pluggable-without-breaking-existing-callers
