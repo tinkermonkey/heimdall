@@ -1,0 +1,17 @@
+id: changeset-1798039338359-60rixx3zx
+name: graph-collapse-control-tall-nodes-777
+description: |-
+  GraphCanvas keeps a node's collapse control reachable when the pointer leaves a node taller than the control above or below the gap strip (#777, follow-up to #773).
+
+  **In scope:** `ux.librarycomponent.graph-collapse-control-ux` (the `bridgeGap` hit area spans the node's full height on its right edge, not only the control's 24-unit band); one new test sketch in `tests/graph-callbacks.spec.ts`.
+
+  **Not changed:** `onNodeHover`, keyboard behaviour, visible chrome.
+
+  **Done when:** a gradual move from the node's top-right corner onto the control, then a click, fires `onToggleCollapse`; the test fails on `main`.
+created: 2026-12-23T15:22:18.388Z
+modified: 2026-12-23T15:53:15.365Z
+status: committed
+baseSnapshot: v2:sha256:fc81ee4ea2123586c4b173afbb14655c47863bc27bb876c25c8bccc47a133518
+origin:
+  kind: plan
+purpose: plan

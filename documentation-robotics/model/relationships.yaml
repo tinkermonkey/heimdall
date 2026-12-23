@@ -8716,6 +8716,12 @@
   layer: testing
   targetLayer: application
   category: structural
+- source: testing.testcasesketch.graph-canvas-on-toggle-collapse-graph-collapse-control-stays-when-the-pointer-leaves-a-tall-node-8e7da833
+  target: application.applicationfunction.collapse-toggling
+  predicate: tests
+  layer: testing
+  targetLayer: application
+  category: structural
 - source: testing.testcasesketch.graph-canvas-on-toggle-collapse-graph-collapse-control-stays-while-the-pointer-moves-from-its-node-c2de8f73
   target: application.applicationfunction.collapse-toggling
   predicate: tests
@@ -22395,6 +22401,11 @@
   category: structural
 - source: testing.testcoveragetarget.collapse-toggling
   target: testing.testcasesketch.graph-canvas-on-toggle-collapse-graph-collapse-control-reports-the-node-id-and-the-caller-collapses-93d1251e
+  predicate: composes
+  layer: testing
+  category: structural
+- source: testing.testcoveragetarget.collapse-toggling
+  target: testing.testcasesketch.graph-canvas-on-toggle-collapse-graph-collapse-control-stays-when-the-pointer-leaves-a-tall-node-8e7da833
   predicate: composes
   layer: testing
   category: structural
