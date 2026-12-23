@@ -137,8 +137,7 @@ test.describe('BranchMap, centered layout', () => {
 
   test('clicking a workstream head selects its line', async ({ page }) => {
     await open(page)
-    // The head's own mark: the centre of the whole head's box can fall between its mark and its label, where the
-    // click lands on the svg behind (it did in the Playwright image, whose fonts set the label's width).
+    // The head's own mark; a click on the head itself is checked on every head below.
     await map(page).locator('[data-head-id]').first().locator('.branch-map-centered__head-mark').click()
     await expect(selection(page)).not.toHaveText('selected none')
     await expect(map(page).locator('[data-line-id][aria-pressed="true"]')).toHaveCount(1)
@@ -264,6 +263,95 @@ test.describe('BranchMap, centered layout', () => {
     })
   }
 
+  // The head itself is the click target (#800): a plain click on it, at its centre, reaches the head on every head,
+  // whether the centre falls on the mark, the label's box or the gap between (Playwright's actionability check passes).
+  for (const [name, query] of [['the default sample', ''], ['subs', '&data=subs'], ['a dense period, 600px', '&fold=0&data=dense&layoutwidth=600']] as const) {
+    test(`clicking a head selects its line, on every head (${name})`, async ({ page }) => {
+      await page.setViewportSize({ width: 1280, height: 1400 })
+      await open(page, query)
+      const ids = await map(page).locator('[data-head-id]').evaluateAll((els) => els.map((el) => el.getAttribute('data-head-id')!))
+      expect(ids.length).toBeGreaterThan(0)
+      for (const id of ids) {
+        await map(page).locator(`[data-head-id="${id}"]`).click()
+        const lane = id.replace(/-h\d*$/, '')
+        await expect(map(page).locator(`[data-line-id="${lane}"]`), `${id}: its line is selected`).toHaveAttribute('aria-pressed', 'true')
+        // A second click on a selected head clears it, so the next head starts from none.
+        await map(page).locator(`[data-head-id="${id}"]`).click()
+        await expect(selection(page)).toHaveText('selected none')
+      }
+    })
+  }
+
+  // A head's label text takes no pointer events (#800): where its characters cross another lane's line (a narrow
+  // layout), that line takes the click and the hover, not the head. The point goes to the crossed lane (its line, or
+  // its own head when that lane's head sits there), never to the head whose label it is.
+  // 400px crowds the heads onto each other's lines, so its points go to the crossed lane's own head with or without
+  // the rule; 600px has bare lines under the text, which the rule is what frees.
+  for (const layoutWidth of [600]) {
+    test(`a head label's text leaves the pointer to a neighbouring column's line it crosses (${layoutWidth}px)`, async ({ page }) => {
+      await page.setViewportSize({ width: 1280, height: 1400 })
+      await open(page, `&fold=0&data=dense&layoutwidth=${layoutWidth}`)
+
+      for (const part of ['label--head', 'meta']) {
+        await expect(map(page).locator(`[data-head-id] .branch-map-centered__${part}`).first()).toHaveCSS('pointer-events', 'none')
+      }
+
+      const result = await page.evaluate(() => {
+        const root = document.querySelector('[data-testid="branch-map-centered"]')!
+        const paths = [...root.querySelectorAll<SVGPathElement>('.branch-map__line-hit')]
+        const laneOf = (el: Element | null) => {
+          const id = el?.closest('[data-head-id]')?.getAttribute('data-head-id') ?? el?.getAttribute('data-head-hit-id')
+          return id ? id.replace(/-h\d*$/, '') : el?.closest('[data-line-id]')?.getAttribute('data-line-id') ?? null
+        }
+        const wrong: { head: string; crossed: string; got: string | null; tag: string }[] = []
+        let probed = 0
+        let underText = 0
+        for (const head of root.querySelectorAll<SVGGElement>('[data-head-id]')) {
+          const id = head.getAttribute('data-head-id')!
+          const ownLane = id.replace(/-h\d*$/, '')
+          head.scrollIntoView({ block: 'center' })
+          for (const text of head.querySelectorAll('.branch-map-centered__label')) {
+            const box = text.getBoundingClientRect()
+            for (const path of paths) {
+              const crossed = path.closest('[data-line-id]')?.getAttribute('data-line-id') ?? '?'
+              if (crossed === ownLane) continue
+              const ctm = path.getScreenCTM()!
+              const len = path.getTotalLength()
+              for (let at = 0; at <= len; at += 1) {
+                const q = path.getPointAtLength(at)
+                const p = new DOMPoint(q.x, q.y).matrixTransform(ctm)
+                // Inside the label's box, on the line's centre.
+                if (p.x < box.left + 1 || p.x > box.right - 1 || p.y < box.top + 1 || p.y > box.bottom - 1) continue
+                probed++
+                // Under a glyph's own box, where the text would have taken the pointer.
+                if ([...text.querySelectorAll('tspan')].some((t) => { const r = t.getBoundingClientRect(); return p.x >= r.left && p.x <= r.right && p.y >= r.top && p.y <= r.bottom })) underText++
+                const top = document.elementFromPoint(p.x, p.y)
+                if (laneOf(top) !== crossed) wrong.push({ head: id, crossed, got: laneOf(top), tag: top?.tagName ?? 'none' })
+              }
+            }
+          }
+        }
+        return { wrong, probed, underText }
+      })
+      expect(result.probed, 'points where a head label crosses another lane’s line were probed').toBeGreaterThan(0)
+      expect(result.underText, 'some of them lie under a glyph box of the label, where its text would have taken the pointer').toBeGreaterThan(0)
+      expect(result.wrong, 'every probed point goes to the lane whose line it is on').toEqual([])
+    })
+  }
+
+  test('hovering a head’s label area still hovers the head', async ({ page }) => {
+    await open(page)
+    const head = map(page).locator('[data-head-id]').first()
+    await head.scrollIntoViewIfNeeded()
+    const spot = await head.evaluate((head) => {
+      const box = head.querySelector('.branch-map-centered__label--head')!.getBoundingClientRect()
+      const title = [...head.querySelectorAll('.branch-map-centered__label--head > tspan')].map((t) => t.textContent).join(' ').replace(/\s+/g, ' ').trim()
+      return { x: box.left + Math.min(8, box.width / 2), y: box.top + 4, title }
+    })
+    await page.mouse.move(spot.x, spot.y)
+    await expect(map(page).getByRole('tooltip')).toContainText(spot.title)
+  })
+
   test('a head draws what its run waits on after its label, and its line says so', async ({ page }) => {
     await open(page)
     const head = map(page).locator('[data-head-id="organic-h0"]')
@@ -312,7 +400,7 @@ test.describe('BranchMap, centered layout', () => {
 
     test('clicking its head selects the sub-workstream’s line', async ({ page }) => {
       await open(page, '&data=subs')
-      await map(page).locator('[data-head-id="bus-h0"] text').first().click()
+      await map(page).locator('[data-head-id="bus-h0"]').click()
       await expect(selection(page)).toHaveText('selected bus')
     })
 

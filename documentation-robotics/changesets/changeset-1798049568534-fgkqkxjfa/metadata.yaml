@@ -1,0 +1,15 @@
+id: changeset-1798049568534-fgkqkxjfa
+name: branchmap-head-label-pointer-none
+description: |-
+  A workstream head's label and meta text in `BranchMapCentered` stop taking pointer events (`pointer-events: none` on `.branch-map-centered__head .branch-map-centered__label`), so the head's clamped hit rect and its mark take the click and hover there, and a neighbouring column's line under the label's characters takes its own (#800, Austin's ruling: option (a)). The hit rect moves inside the head as its first child (option B, Austin's follow-up ruling), so a click on `[data-head-id]` works on every head.
+
+  **In scope:** `application.applicationfunction.centered-branch-map-view` (description; the stylesheet as a source), `testing.testcoveragetarget.centered-branch-map-view-tests`, three new test sketches; the component, stylesheet, spec, the `centered-head-waits` baselines (the head's bounding box grows by the rect), the heimdall-graph skill, a changelog fragment.
+
+  **Done when:** `document.elementFromPoint` at points where a head label crosses another lane's line returns that lane (at 600; at 400 the heads crowd each other's lines, so those points go to the crossed lane's own head with or without the rule); a plain click on `[data-head-id]` selects its line on every head; hovering the label area still hovers the head.
+created: 2026-12-23T18:12:48.565Z
+modified: 2026-12-23T19:43:44.228Z
+status: committed
+baseSnapshot: v2:sha256:d503e1e7f7bd6099c4404388be94b450c9a937f0e576dff8e96a1862b70f7c52
+origin:
+  kind: plan
+purpose: plan

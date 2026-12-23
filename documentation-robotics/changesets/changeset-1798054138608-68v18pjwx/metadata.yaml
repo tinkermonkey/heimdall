@@ -1,0 +1,14 @@
+id: changeset-1798054138608-68v18pjwx
+name: extract-7cdf0ce..5beb479
+description: "As-built record for #800: head label pointer-events none, hit rect inside the head."
+created: 2026-12-23T19:28:58.652Z
+modified: 2026-12-23T19:43:44.294Z
+status: recorded
+baseSnapshot: v2:sha256:d503e1e7f7bd6099c4404388be94b450c9a937f0e576dff8e96a1862b70f7c52
+origin:
+  kind: extract
+purpose: verification
+verifies: changeset-1798049568534-fgkqkxjfa
+scope:
+  since: origin/main
+  codeCommit: 5beb47990295272cae9aacc6ce36073e87744550
