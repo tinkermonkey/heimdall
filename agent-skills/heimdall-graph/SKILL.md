@@ -904,7 +904,8 @@ import { GraphCollapseControl } from '@tinkermonkey/heimdall-ui'
 | `x` | `number` | required | Node center x, world space |
 | `y` | `number` | required | Node center y, world space |
 | `nodeWidth` | `number` | required | Node width; the control sits 4 px past the right edge |
-| `bridgeGap` | `boolean` | `false` | Draws an invisible hit area over the 4 px gap between node and control; GraphCanvas sets it so its hover logic can keep the control while the pointer crosses |
+| `nodeHeight` | `number` | `24` | Node height; with `bridgeGap` the bridge is this tall (never under 24) |
+| `bridgeGap` | `boolean` | `false` | Draws an invisible rectangle, as tall as the node, from its right edge to the control's far edge, so any straight path from the node's right side onto the control stays inside it; GraphCanvas sets it so its hover logic can keep the control while the pointer leaves a node of any height |
 
 ### Usage
 

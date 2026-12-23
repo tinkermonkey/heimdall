@@ -1,0 +1,25 @@
+{
+  "version": 1,
+  "changesetId": "changeset-1798040693187-7h7vdae08",
+  "changesetName": "extract-c032ece..0eb9259",
+  "gitHead": "0eb9259ff940fc233ef518eb9897074036ae213f",
+  "since": "c032ece6",
+  "base": "c032ece63722bea1f06b6b0ebf6350eb21379998",
+  "layers": null,
+  "writtenAt": "2026-12-23T15:44:54.131Z",
+  "staged": [
+    {
+      "id": "testing.testcasesketch.graph-canvas-on-toggle-collapse-graph-collapse-control-stays-when-the-pointer-leaves-a-tall-node-at-0ffec21e",
+      "file": "tests/graph-callbacks.spec.ts",
+      "symbol": "GraphCanvas onToggleCollapse > GraphCollapseControl stays when the pointer leaves a tall node at its ${corner}-right corner ${how}, and a mouse click toggles",
+      "name": "GraphCanvas onToggleCollapse > GraphCollapseControl stays when the pointer leaves a tall node at its ${corner}-right corner ${how}, and a mouse click toggles",
+      "origin": {
+        "by": "agent"
+      }
+    }
+  ],
+  "updated": [],
+  "candidateDeletes": [],
+  "suggestedLinks": [],
+  "suggestedDeletes": []
+}

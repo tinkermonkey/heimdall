@@ -10107,6 +10107,25 @@ testing.testcasesketch.graph-canvas-on-toggle-collapse-graph-collapse-control-re
     created_at: 2026-12-04T17:51:12.635Z
     updated_at: 2026-12-04T17:51:12.635Z
     version: 1
+testing.testcasesketch.graph-canvas-on-toggle-collapse-graph-collapse-control-stays-when-the-pointer-leaves-a-tall-node-8e7da833:
+  id: 50b59c21-c9d9-4453-a2dd-13aee6ffb693
+  path: testing.testcasesketch.graph-canvas-on-toggle-collapse-graph-collapse-control-stays-when-the-pointer-leaves-a-tall-node-8e7da833
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: GraphCanvas onToggleCollapse > GraphCollapseControl stays when the pointer leaves a tall node at either right corner
+  description: Leaving a node taller than the control at its top or bottom right corner, in a straight line to the control or sliding along the edge to it, keeps the control mounted, and a real click fires onToggleCollapse with the node id (#777). Run for both corners and both paths.
+  attributes:
+    status: automated
+  source_reference:
+    provenance: manual
+    locations:
+      - file: tests/graph-callbacks.spec.ts
+        symbol: GraphCanvas onToggleCollapse > GraphCollapseControl stays when the pointer leaves a tall node at its ${corner}-right corner ${how}, and a mouse click toggles
+  metadata:
+    created_at: 2026-12-23T15:22:23.562Z
+    updated_at: 2026-12-23T15:22:23.562Z
+    version: 1
 testing.testcasesketch.graph-canvas-on-toggle-collapse-graph-collapse-control-stays-while-the-pointer-moves-from-its-node-c2de8f73:
   id: 293c158d-134b-4cc7-b729-0c45805e8236
   path: testing.testcasesketch.graph-canvas-on-toggle-collapse-graph-collapse-control-stays-while-the-pointer-moves-from-its-node-c2de8f73

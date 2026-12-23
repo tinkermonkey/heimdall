@@ -48,7 +48,7 @@
   pointer-events: none;
 }
 
-/* Invisible: it only carries the pointer over the gap between a node and its control. */
+/* Invisible: it only carries the pointer from a node's right edge onto its control. */
 .graph-collapse-control-gap {
   fill: none;
   pointer-events: all;

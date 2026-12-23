@@ -14,8 +14,12 @@ export interface GraphCollapseControlProps {
   y: number;
   /** Node width for positioning offset */
   nodeWidth: number;
-  /** Draw an invisible hit area from the node's right edge to the control, so the pointer crosses the gap
-   *  between them while still over the control's layer (GraphCanvas keeps the control mounted off that). */
+  /** Node height. With `bridgeGap`, the bridge is this tall (never less than the control's own height), so the
+   *  pointer can leave a node taller than the control by any point on its right side. */
+  nodeHeight?: number;
+  /** Draw an invisible bridge from the node's right edge to the control's far edge, as tall as the node, so any
+   *  straight path from the node's right side onto the control stays inside it and the pointer stays over the
+   *  control's layer (GraphCanvas keeps the control mounted off that). */
   bridgeGap?: boolean;
 }
 
@@ -36,6 +40,7 @@ export const GraphCollapseControl = React.forwardRef<
       x,
       y,
       nodeWidth,
+      nodeHeight = CONTROL_SIZE,
       bridgeGap = false,
     },
     ref,
@@ -73,6 +78,10 @@ export const GraphCollapseControl = React.forwardRef<
     // - controlY centers the 24px control vertically (center_y - half_control_size)
     const controlX = x + nodeWidth / 2 + CONTROL_OFFSET;
     const controlY = y - CONTROL_SIZE / 2;
+    // The bridge: one rectangle from the node's right edge to the control's far edge, as tall as the node (never
+    // under the control's height). Every straight path from the node's right side onto the control lies inside it.
+    // The control draws over it.
+    const bridgeHeight = Math.max(nodeHeight, CONTROL_SIZE);
 
     return (
       <>
@@ -80,9 +89,9 @@ export const GraphCollapseControl = React.forwardRef<
           <rect
             className="graph-collapse-control-gap"
             x={x + nodeWidth / 2}
-            y={controlY}
-            width={CONTROL_OFFSET}
-            height={CONTROL_SIZE}
+            y={y - bridgeHeight / 2}
+            width={CONTROL_OFFSET + CONTROL_SIZE}
+            height={bridgeHeight}
           />
         )}
         <foreignObject

@@ -1,0 +1,14 @@
+id: changeset-1798040693187-7h7vdae08
+name: extract-c032ece..0eb9259
+description: "As-built record of #777 against main c032ece6 at the full-height rectangle bridge, to verify the plan graph-collapse-control-tall-nodes-777."
+created: 2026-12-23T15:44:53.213Z
+modified: 2026-12-23T15:53:15.548Z
+status: recorded
+baseSnapshot: v2:sha256:fc81ee4ea2123586c4b173afbb14655c47863bc27bb876c25c8bccc47a133518
+origin:
+  kind: extract
+purpose: verification
+verifies: changeset-1798039338359-60rixx3zx
+scope:
+  since: c032ece6
+  codeCommit: 0eb9259ff940fc233ef518eb9897074036ae213f

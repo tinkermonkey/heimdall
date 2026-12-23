@@ -7,7 +7,8 @@ import { GraphCanvas, type GraphNodeData, type GraphEdgeData } from '../index'
 // owns collapsedNodeIds and flips the node's entry when onToggleCollapse fires.
 //
 // Query param: custom=1 draws nodes through a custom renderNode, which is where GraphCanvas
-// handles Shift+Enter on a focused node.
+// handles Shift+Enter on a focused node. tall=1 does the same with nodes 72 units tall, taller than the
+// 24-unit collapse control, for the pointer paths that leave a node away from the control's band (#777).
 
 const NODES: GraphNodeData[] = [
   { id: 'parent', label: 'Parent', kind: 'C', x: 200, y: 120 },
@@ -31,7 +32,9 @@ declare global {
 }
 
 export default function GraphCallbacksTestPage() {
-  const custom = useMemo(() => new URLSearchParams(window.location.search).get('custom') === '1', [])
+  const params = useMemo(() => new URLSearchParams(window.location.search), [])
+  const custom = params.get('custom') === '1'
+  const tall = params.get('tall') === '1'
   const [collapsed, setCollapsed] = useState<ReadonlySet<string>>(new Set())
 
   if (!window.__graphCallbacks) window.__graphCallbacks = []
@@ -66,7 +69,13 @@ export default function GraphCallbacksTestPage() {
         onToggleCollapse={handleToggleCollapse}
         onBackgroundClick={handleBackgroundClick}
         onNodeHover={handleNodeHover}
-        renderNode={custom ? (node) => <div style={{ padding: '6px 12px' }}>{node.label}</div> : undefined}
+        renderNode={
+          tall
+            ? (node) => <div style={{ padding: '6px 12px', minHeight: 72 }}>{node.label}</div>
+            : custom
+              ? (node) => <div style={{ padding: '6px 12px' }}>{node.label}</div>
+              : undefined
+        }
         style={{ height: '100%' }}
       />
     </div>
