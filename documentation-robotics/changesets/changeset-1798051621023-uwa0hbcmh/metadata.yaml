@@ -1,0 +1,14 @@
+id: changeset-1798051621023-uwa0hbcmh
+name: extract-ba546c8..e71a144
+description: As-built extraction of the code at e71a144, files changed since origin/main. Staged by codebase_extract.
+created: 2026-12-23T18:47:01.047Z
+modified: 2026-12-23T18:49:43.965Z
+status: recorded
+baseSnapshot: v2:sha256:9561e0cd87666dde375c43e76b9d9553980fab26fe308ed24f855a81b3dba904
+origin:
+  kind: extract
+purpose: verification
+verifies: changeset-1798050157128-2ocm5x1ek
+scope:
+  since: origin/main
+  codeCommit: e71a144688016ee8751b54d4af58167fb60396b4

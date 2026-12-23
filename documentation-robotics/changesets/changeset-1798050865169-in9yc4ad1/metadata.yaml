@@ -1,0 +1,14 @@
+id: changeset-1798050865169-in9yc4ad1
+name: extract-ba546c8..27de61d
+description: "As-built record of #612: reads the code that builds BottomSheet and its snap arithmetic, to verify the plan bottom-sheet-612."
+created: 2026-12-23T18:34:25.199Z
+modified: 2026-12-23T18:49:43.953Z
+status: recorded
+baseSnapshot: v2:sha256:9561e0cd87666dde375c43e76b9d9553980fab26fe308ed24f855a81b3dba904
+origin:
+  kind: extract
+purpose: verification
+verifies: changeset-1798050157128-2ocm5x1ek
+scope:
+  since: origin/main
+  codeCommit: 27de61db17ed28df0c7e28fe7f954b1b2889d3a2

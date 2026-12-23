@@ -34,6 +34,26 @@ motivation.requirement.a-tree-exposes-levels-and-expanded-state-and-works-from-t
     created_at: 2026-12-22T01:30:05.022Z
     updated_at: 2026-12-22T01:30:05.022Z
     version: 1
+motivation.requirement.bottom-sheet-snaps-by-handle-key-and-swipe:
+  id: 1a60df5c-d75c-4a71-92f6-c24e11ed5151
+  path: motivation.requirement.bottom-sheet-snaps-by-handle-key-and-swipe
+  spec_node_id: motivation.requirement
+  type: requirement
+  layer_id: motivation
+  name: Bottom Sheet Snaps By Handle, Key And Swipe
+  description: "Decision #612 (Austin, 2026-12-23): a bottom sheet stays on screen and never blocks the page (non-modal: no focus trap, backdrop or scroll lock; no modal version). `snapPoints` lists its heights in px (a number) or as a percent of the container (`'62%'`); `snap` / `onSnapChange` / `defaultSnap` are the snap index, controlled or not (#683). The grab handle is a disclosure button (`aria-expanded`, `aria-controls`): click or Enter moves to the next snap point, Arrow Up and Down move between them. A swipe on the handle or header picks the nearest snap point, or the next in the direction of a fling. Motion respects prefers-reduced-motion."
+  attributes:
+    requirementType: functional
+    priority: medium
+  source_reference:
+    provenance: manual
+    locations:
+      - file: src/components/BottomSheet.tsx
+        symbol: BottomSheet
+  metadata:
+    created_at: 2026-12-23T18:22:57.626Z
+    updated_at: 2026-12-23T18:22:57.626Z
+    version: 1
 motivation.requirement.branch-map-groups-stay-within-a-lane-budget:
   id: fb6bf071-96f3-4bc0-aaab-d5f0f35dae7a
   path: motivation.requirement.branch-map-groups-stay-within-a-lane-budget

@@ -73,6 +73,25 @@ testing.testcoveragetarget.avatar:
     created_at: 2026-11-23T16:46:06.884Z
     updated_at: 2026-11-23T16:46:06.884Z
     version: 1
+testing.testcoveragetarget.bottom-sheet:
+  id: e6caeba7-8841-4550-991e-f9683b96e997
+  path: testing.testcoveragetarget.bottom-sheet
+  spec_node_id: testing.testcoveragetarget
+  type: testcoveragetarget
+  layer_id: testing
+  name: BottomSheet
+  description: "Vitest src/utils/__tests__/bottomSheetSnap.test.ts (snap arithmetic: heights, next and step, fling and nearest, velocity) and src/components/__tests__/BottomSheet.test.tsx (the disclosure handle, controlled and uncontrolled snap, swipe, focus into an inert body, reduced motion, props), and Playwright spec tests/bottom-sheet.spec.ts (phone and tablet at each snap in both canvases, keyboard and focus ring, non-modal, synthetic and real swipes, motion)."
+  attributes:
+    targetType: ui-component
+    priority: medium
+  source_reference:
+    provenance: manual
+    locations:
+      - file: tests/bottom-sheet.spec.ts
+  metadata:
+    created_at: 2026-12-23T18:47:55.141Z
+    updated_at: 2026-12-23T18:47:55.141Z
+    version: 1
 testing.testcoveragetarget.branch-map-layout-tests:
   id: 28282f0b-4874-45c1-965c-0935b77dbeef
   path: testing.testcoveragetarget.branch-map-layout-tests

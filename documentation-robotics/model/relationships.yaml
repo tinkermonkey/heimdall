@@ -102,6 +102,11 @@
   layer: application
   category: structural
 - source: application.applicationcomponent.heimdall-ui-library-module
+  target: application.applicationfunction.bottom-sheet-snapping
+  predicate: assigned-to
+  layer: application
+  category: structural
+- source: application.applicationcomponent.heimdall-ui-library-module
   target: application.applicationfunction.branch-map-label-placement
   predicate: assigned-to
   layer: application
@@ -893,6 +898,17 @@
   target: application.applicationservice.overlay-components
   predicate: realizes
   layer: application
+  category: structural
+- source: application.applicationfunction.bottom-sheet-snapping
+  target: application.applicationservice.overlay-components
+  predicate: realizes
+  layer: application
+  category: structural
+- source: application.applicationfunction.bottom-sheet-snapping
+  target: motivation.requirement.bottom-sheet-snaps-by-handle-key-and-swipe
+  predicate: satisfies
+  layer: application
+  targetLayer: motivation
   category: structural
 - source: application.applicationfunction.branch-map-label-placement
   target: data-model.schemadefinition.branch-map-layout
@@ -3327,6 +3343,12 @@
   predicate: realizes
   layer: application
   targetLayer: product
+  category: structural
+- source: application.applicationservice.overlay-components
+  target: ux.librarycomponent.bottom-sheet
+  predicate: serves
+  layer: application
+  targetLayer: ux
   category: structural
 - source: application.applicationservice.overlay-components
   target: ux.librarycomponent.toast-provider
@@ -6522,6 +6544,24 @@
   category: structural
 - source: testing.testcasesketch.clamp-pane-rail-position-sends-non-finite-positions-to-0
   target: application.applicationfunction.pane-rail-marks
+  predicate: tests
+  layer: testing
+  targetLayer: application
+  category: structural
+- source: testing.testcasesketch.clamp-snap-next-snap-step-snap-holds-an-index-inside-the-snap-points
+  target: application.applicationfunction.bottom-sheet-snapping
+  predicate: tests
+  layer: testing
+  targetLayer: application
+  category: structural
+- source: testing.testcasesketch.clamp-snap-next-snap-step-snap-moves-to-the-next-snap-point-and-wraps-from-the-last-to-the-first
+  target: application.applicationfunction.bottom-sheet-snapping
+  predicate: tests
+  layer: testing
+  targetLayer: application
+  category: structural
+- source: testing.testcasesketch.clamp-snap-next-snap-step-snap-steps-up-and-down-and-stops-at-the-ends
+  target: application.applicationfunction.bottom-sheet-snapping
   predicate: tests
   layer: testing
   targetLayer: application
@@ -17301,6 +17341,24 @@
   layer: testing
   targetLayer: application
   category: structural
+- source: testing.testcasesketch.resolve-snap-height-holds-a-height-inside-the-container-never-below-0-or-above-it
+  target: application.applicationfunction.bottom-sheet-snapping
+  predicate: tests
+  layer: testing
+  targetLayer: application
+  category: structural
+- source: testing.testcasesketch.resolve-snap-height-reads-a-number-as-px-and-a-percent-string-as-a-share-of-the-container
+  target: application.applicationfunction.bottom-sheet-snapping
+  predicate: tests
+  layer: testing
+  targetLayer: application
+  category: structural
+- source: testing.testcasesketch.resolve-snap-height-reads-anything-it-cannot-parse-as-0
+  target: application.applicationfunction.bottom-sheet-snapping
+  predicate: tests
+  layer: testing
+  targetLayer: application
+  category: structural
 - source: testing.testcasesketch.result-card-action-links-656-calls-a-button-action-with-no-arguments-as-before
   target: ux.librarycomponent.result-card
   predicate: tests
@@ -18411,6 +18469,54 @@
   layer: testing
   targetLayer: application
   category: structural
+- source: testing.testcasesketch.snap-after-swipe-goes-on-to-the-next-snap-point-down-for-a-fast-downward-fling
+  target: application.applicationfunction.bottom-sheet-snapping
+  predicate: tests
+  layer: testing
+  targetLayer: application
+  category: structural
+- source: testing.testcasesketch.snap-after-swipe-goes-on-to-the-next-snap-point-up-for-a-fast-upward-fling-even-from-a-short-drag
+  target: application.applicationfunction.bottom-sheet-snapping
+  predicate: tests
+  layer: testing
+  targetLayer: application
+  category: structural
+- source: testing.testcasesketch.snap-after-swipe-goes-to-the-end-of-the-range-when-a-fling-has-nowhere-further-to-go
+  target: application.applicationfunction.bottom-sheet-snapping
+  predicate: tests
+  layer: testing
+  targetLayer: application
+  category: structural
+- source: testing.testcasesketch.snap-after-swipe-has-index-0-for-no-snap-points
+  target: application.applicationfunction.bottom-sheet-snapping
+  predicate: tests
+  layer: testing
+  targetLayer: application
+  category: structural
+- source: testing.testcasesketch.snap-after-swipe-settles-on-the-snap-point-nearest-where-the-pointer-lifted
+  target: application.applicationfunction.bottom-sheet-snapping
+  predicate: tests
+  layer: testing
+  targetLayer: application
+  category: structural
+- source: testing.testcasesketch.snap-after-swipe-takes-the-lower-of-two-equally-near-snap-points
+  target: application.applicationfunction.bottom-sheet-snapping
+  predicate: tests
+  layer: testing
+  targetLayer: application
+  category: structural
+- source: testing.testcasesketch.snap-after-swipe-treats-a-fling-a-hair-slower-than-the-threshold-as-a-drag
+  target: application.applicationfunction.bottom-sheet-snapping
+  predicate: tests
+  layer: testing
+  targetLayer: application
+  category: structural
+- source: testing.testcasesketch.snap-point-css-gives-px-for-a-number-and-the-percent-for-a-percent-string-which-the-container-30f92ed0
+  target: application.applicationfunction.bottom-sheet-snapping
+  predicate: tests
+  layer: testing
+  targetLayer: application
+  category: structural
 - source: testing.testcasesketch.stack-geometry-a-focused-layer-pushes-the-others-apart-by-push-amount-and-stays-put-itself
   target: application.applicationfunction.layer-stack-3d-projection
   predicate: tests
@@ -18509,6 +18615,24 @@
   category: structural
 - source: testing.testcasesketch.swipe-step-is-1-for-a-swipe-left-and-1-for-a-swipe-right-of-at-least-48px
   target: application.applicationfunction.lightbox-navigation
+  predicate: tests
+  layer: testing
+  targetLayer: application
+  category: structural
+- source: testing.testcasesketch.swipe-velocity-is-0-with-fewer-than-two-samples-or-no-time-between-them
+  target: application.applicationfunction.bottom-sheet-snapping
+  predicate: tests
+  layer: testing
+  targetLayer: application
+  category: structural
+- source: testing.testcasesketch.swipe-velocity-is-px-per-ms-positive-for-a-pointer-moving-up
+  target: application.applicationfunction.bottom-sheet-snapping
+  predicate: tests
+  layer: testing
+  targetLayer: application
+  category: structural
+- source: testing.testcasesketch.swipe-velocity-reads-only-the-last-100ms-so-a-pointer-that-slowed-before-it-lifted-is-not-a-fling
+  target: application.applicationfunction.bottom-sheet-snapping
   predicate: tests
   layer: testing
   targetLayer: application
@@ -20862,6 +20986,11 @@
   layer: testing
   category: structural
 - source: testing.testcoveragemodel.heimdall-ui-test-coverage
+  target: testing.testcoveragetarget.bottom-sheet
+  predicate: composes
+  layer: testing
+  category: structural
+- source: testing.testcoveragemodel.heimdall-ui-test-coverage
   target: testing.testcoveragetarget.branch-map-view
   predicate: composes
   layer: testing
@@ -21994,6 +22123,403 @@
   category: structural
 - source: testing.testcoveragetarget.avatar
   target: ux.librarycomponent.avatar
+  predicate: covers
+  layer: testing
+  targetLayer: ux
+  category: structural
+- source: testing.testcoveragetarget.bottom-sheet
+  target: testing.testcasesketch.bottom-sheet-spec-swipe-works-from-the-header-as-from-the-handle
+  predicate: composes
+  layer: testing
+  category: structural
+- source: testing.testcoveragetarget.bottom-sheet
+  target: testing.testcasesketch.clamp-snap-next-snap-step-snap-holds-an-index-inside-the-snap-points
+  predicate: composes
+  layer: testing
+  category: structural
+- source: testing.testcoveragetarget.bottom-sheet
+  target: testing.testcasesketch.clamp-snap-next-snap-step-snap-moves-to-the-next-snap-point-and-wraps-from-the-last-to-the-first
+  predicate: composes
+  layer: testing
+  category: structural
+- source: testing.testcoveragetarget.bottom-sheet
+  target: testing.testcasesketch.clamp-snap-next-snap-step-snap-steps-up-and-down-and-stops-at-the-ends
+  predicate: composes
+  layer: testing
+  category: structural
+- source: testing.testcoveragetarget.bottom-sheet
+  target: testing.testcasesketch.controlled-focus-in-the-body-moves-to-the-handle-when-the-page-collapses-the-sheet-not-to-the-page
+  predicate: composes
+  layer: testing
+  category: structural
+- source: testing.testcoveragetarget.bottom-sheet
+  target: testing.testcasesketch.controlled-follows-the-parent-when-it-accepts-the-change-and-when-it-moves-the-sheet-itself
+  predicate: composes
+  layer: testing
+  category: structural
+- source: testing.testcoveragetarget.bottom-sheet
+  target: testing.testcasesketch.controlled-shows-the-snap-it-is-given-and-only-asks-for-a-change-the-parent-decides
+  predicate: composes
+  layer: testing
+  category: structural
+- source: testing.testcoveragetarget.bottom-sheet
+  target: testing.testcasesketch.controlled-shows-the-snap-the-page-holds-and-reports-changes-it-asks-for
+  predicate: composes
+  layer: testing
+  category: structural
+- source: testing.testcoveragetarget.bottom-sheet
+  target: testing.testcasesketch.controlled-springs-back-to-the-controlled-snap-when-a-swipe-is-refused
+  predicate: composes
+  layer: testing
+  category: structural
+- source: testing.testcoveragetarget.bottom-sheet
+  target: testing.testcasesketch.controlled-starts-at-default-snap-when-uncontrolled
+  predicate: composes
+  layer: testing
+  category: structural
+- source: testing.testcoveragetarget.bottom-sheet
+  target: testing.testcasesketch.focus-when-the-body-goes-inert-leaves-focus-alone-when-it-is-outside-the-body
+  predicate: composes
+  layer: testing
+  category: structural
+- source: testing.testcoveragetarget.bottom-sheet
+  target: testing.testcasesketch.focus-when-the-body-goes-inert-moves-focus-from-the-body-to-the-handle-when-the-sheet-collapses-so-098319d5
+  predicate: composes
+  layer: testing
+  category: structural
+- source: testing.testcoveragetarget.bottom-sheet
+  target: testing.testcasesketch.handle-and-keyboard-arrow-up-and-arrow-down-move-between-snap-points-and-stop-at-the-ends
+  predicate: composes
+  layer: testing
+  category: structural
+- source: testing.testcoveragetarget.bottom-sheet
+  target: testing.testcasesketch.handle-and-keyboard-enter-and-space-move-to-the-next-snap-point-and-wrap-from-the-last-to-the-first
+  predicate: composes
+  layer: testing
+  category: structural
+- source: testing.testcoveragetarget.bottom-sheet
+  target: testing.testcasesketch.handle-and-keyboard-tab-reaches-the-handle-and-draws-the-focus-ring-on-it
+  predicate: composes
+  layer: testing
+  category: structural
+- source: testing.testcoveragetarget.bottom-sheet
+  target: testing.testcasesketch.handle-and-keyboard-the-body-is-inert-at-the-peek-and-live-above-it-and-keeps-what-it-holds-mounted
+  predicate: composes
+  layer: testing
+  category: structural
+- source: testing.testcoveragetarget.bottom-sheet
+  target: testing.testcasesketch.handle-and-keyboard-the-handle-is-a-disclosure-button-that-names-the-body-it-controls
+  predicate: composes
+  layer: testing
+  category: structural
+- source: testing.testcoveragetarget.bottom-sheet
+  target: testing.testcasesketch.motion-the-height-changes-over-160ms-by-default
+  predicate: composes
+  layer: testing
+  category: structural
+- source: testing.testcoveragetarget.bottom-sheet
+  target: testing.testcasesketch.motion-there-is-no-transition-when-the-person-prefers-reduced-motion
+  predicate: composes
+  layer: testing
+  category: structural
+- source: testing.testcoveragetarget.bottom-sheet
+  target: testing.testcasesketch.name-width-each-snap-point-sets-the-sheets-height-and-aria-expanded-on-both-canvases
+  predicate: composes
+  layer: testing
+  category: structural
+- source: testing.testcoveragetarget.bottom-sheet
+  target: testing.testcasesketch.not-modal-the-page-behind-stays-operable-with-the-sheet-open-no-backdrop-trap-or-scroll-lock
+  predicate: composes
+  layer: testing
+  category: structural
+- source: testing.testcoveragetarget.bottom-sheet
+  target: testing.testcasesketch.props-forwards-its-ref-to-the-sheet
+  predicate: composes
+  layer: testing
+  category: structural
+- source: testing.testcoveragetarget.bottom-sheet
+  target: testing.testcasesketch.props-passes-class-name-style-and-other-attributes-to-the-sheet-and-lets-a-consumer-set-z-index
+  predicate: composes
+  layer: testing
+  category: structural
+- source: testing.testcoveragetarget.bottom-sheet
+  target: testing.testcasesketch.reduced-motion-keeps-the-transition-otherwise
+  predicate: composes
+  layer: testing
+  category: structural
+- source: testing.testcoveragetarget.bottom-sheet
+  target: testing.testcasesketch.reduced-motion-marks-the-sheet-so-its-css-drops-the-height-transition-when-the-person-asks-for-less-50570001
+  predicate: composes
+  layer: testing
+  category: structural
+- source: testing.testcoveragetarget.bottom-sheet
+  target: testing.testcasesketch.rendering-holds-a-snap-that-is-out-of-range-to-the-last-snap-point
+  predicate: composes
+  layer: testing
+  category: structural
+- source: testing.testcoveragetarget.bottom-sheet
+  target: testing.testcasesketch.rendering-is-not-modal-no-backdrop-no-dialog-role-no-aria-modal-and-the-body-does-not-lock-scrolling
+  predicate: composes
+  layer: testing
+  category: structural
+- source: testing.testcoveragetarget.bottom-sheet
+  target: testing.testcasesketch.rendering-names-the-handle-by-default-and-by-handle-label
+  predicate: composes
+  layer: testing
+  category: structural
+- source: testing.testcoveragetarget.bottom-sheet
+  target: testing.testcasesketch.rendering-shows-the-header-beside-the-handle-and-the-children-in-the-body
+  predicate: composes
+  layer: testing
+  category: structural
+- source: testing.testcoveragetarget.bottom-sheet
+  target: testing.testcasesketch.rendering-starts-at-the-first-snap-point-sized-in-px-for-a-number-and-in-percent-for-a-string
+  predicate: composes
+  layer: testing
+  category: structural
+- source: testing.testcoveragetarget.bottom-sheet
+  target: testing.testcasesketch.resolve-snap-height-holds-a-height-inside-the-container-never-below-0-or-above-it
+  predicate: composes
+  layer: testing
+  category: structural
+- source: testing.testcoveragetarget.bottom-sheet
+  target: testing.testcasesketch.resolve-snap-height-reads-a-number-as-px-and-a-percent-string-as-a-share-of-the-container
+  predicate: composes
+  layer: testing
+  category: structural
+- source: testing.testcoveragetarget.bottom-sheet
+  target: testing.testcasesketch.resolve-snap-height-reads-anything-it-cannot-parse-as-0
+  predicate: composes
+  layer: testing
+  category: structural
+- source: testing.testcoveragetarget.bottom-sheet
+  target: testing.testcasesketch.snap-after-swipe-goes-on-to-the-next-snap-point-down-for-a-fast-downward-fling
+  predicate: composes
+  layer: testing
+  category: structural
+- source: testing.testcoveragetarget.bottom-sheet
+  target: testing.testcasesketch.snap-after-swipe-goes-on-to-the-next-snap-point-up-for-a-fast-upward-fling-even-from-a-short-drag
+  predicate: composes
+  layer: testing
+  category: structural
+- source: testing.testcoveragetarget.bottom-sheet
+  target: testing.testcasesketch.snap-after-swipe-goes-to-the-end-of-the-range-when-a-fling-has-nowhere-further-to-go
+  predicate: composes
+  layer: testing
+  category: structural
+- source: testing.testcoveragetarget.bottom-sheet
+  target: testing.testcasesketch.snap-after-swipe-has-index-0-for-no-snap-points
+  predicate: composes
+  layer: testing
+  category: structural
+- source: testing.testcoveragetarget.bottom-sheet
+  target: testing.testcasesketch.snap-after-swipe-settles-on-the-snap-point-nearest-where-the-pointer-lifted
+  predicate: composes
+  layer: testing
+  category: structural
+- source: testing.testcoveragetarget.bottom-sheet
+  target: testing.testcasesketch.snap-after-swipe-takes-the-lower-of-two-equally-near-snap-points
+  predicate: composes
+  layer: testing
+  category: structural
+- source: testing.testcoveragetarget.bottom-sheet
+  target: testing.testcasesketch.snap-after-swipe-treats-a-fling-a-hair-slower-than-the-threshold-as-a-drag
+  predicate: composes
+  layer: testing
+  category: structural
+- source: testing.testcoveragetarget.bottom-sheet
+  target: testing.testcasesketch.snap-point-css-gives-px-for-a-number-and-the-percent-for-a-percent-string-which-the-container-30f92ed0
+  predicate: composes
+  layer: testing
+  category: structural
+- source: testing.testcoveragetarget.bottom-sheet
+  target: testing.testcasesketch.swipe-a-drag-past-the-62-settles-on-the-top
+  predicate: composes
+  layer: testing
+  category: structural
+- source: testing.testcoveragetarget.bottom-sheet
+  target: testing.testcasesketch.swipe-a-fast-flick-down-from-the-top-goes-to-the-next-snap-point-down-not-to-the-peek
+  predicate: composes
+  layer: testing
+  category: structural
+- source: testing.testcoveragetarget.bottom-sheet
+  target: testing.testcasesketch.swipe-a-fast-flick-from-the-peek-goes-to-the-next-snap-point-though-the-drag-was-short
+  predicate: composes
+  layer: testing
+  category: structural
+- source: testing.testcoveragetarget.bottom-sheet
+  target: testing.testcasesketch.swipe-a-short-slow-drag-settles-back-on-the-peek-and-reports-no-change
+  predicate: composes
+  layer: testing
+  category: structural
+- source: testing.testcoveragetarget.bottom-sheet
+  target: testing.testcasesketch.swipe-a-slow-drag-follows-the-pointer-and-settles-on-the-snap-point-nearest-where-it-lifts
+  predicate: composes
+  layer: testing
+  category: structural
+- source: testing.testcoveragetarget.bottom-sheet
+  target: testing.testcasesketch.swipe-does-not-fling-when-the-pointer-slowed-before-it-lifted
+  predicate: composes
+  layer: testing
+  category: structural
+- source: testing.testcoveragetarget.bottom-sheet
+  target: testing.testcasesketch.swipe-does-not-treat-the-click-that-ends-a-drag-on-the-handle-as-a-press
+  predicate: composes
+  layer: testing
+  category: structural
+- source: testing.testcoveragetarget.bottom-sheet
+  target: testing.testcasesketch.swipe-drops-the-swipe-when-the-browser-cancels-the-pointer
+  predicate: composes
+  layer: testing
+  category: structural
+- source: testing.testcoveragetarget.bottom-sheet
+  target: testing.testcasesketch.swipe-follows-the-pointer-while-it-moves-between-the-lowest-and-highest-snap-point
+  predicate: composes
+  layer: testing
+  category: structural
+- source: testing.testcoveragetarget.bottom-sheet
+  target: testing.testcasesketch.swipe-goes-to-the-next-snap-point-down-on-a-fast-downward-flick
+  predicate: composes
+  layer: testing
+  category: structural
+- source: testing.testcoveragetarget.bottom-sheet
+  target: testing.testcasesketch.swipe-goes-to-the-next-snap-point-up-on-a-fast-flick-even-from-a-short-drag
+  predicate: composes
+  layer: testing
+  category: structural
+- source: testing.testcoveragetarget.bottom-sheet
+  target: testing.testcasesketch.swipe-ignores-a-press-that-has-not-moved-far-enough-to-be-a-swipe
+  predicate: composes
+  layer: testing
+  category: structural
+- source: testing.testcoveragetarget.bottom-sheet
+  target: testing.testcasesketch.swipe-keeps-to-the-first-pointer-when-a-second-finger-comes-down
+  predicate: composes
+  layer: testing
+  category: structural
+- source: testing.testcoveragetarget.bottom-sheet
+  target: testing.testcasesketch.swipe-leaves-a-press-that-a-header-control-already-handled-to-that-control
+  predicate: composes
+  layer: testing
+  category: structural
+- source: testing.testcoveragetarget.bottom-sheet
+  target: testing.testcasesketch.swipe-lets-a-press-on-a-header-button-stay-that-buttons-click-until-the-pointer-moves
+  predicate: composes
+  layer: testing
+  category: structural
+- source: testing.testcoveragetarget.bottom-sheet
+  target: testing.testcasesketch.swipe-settles-at-the-snap-point-when-a-press-that-moved-and-never-lifted-is-followed-by-a-tap
+  predicate: composes
+  layer: testing
+  category: structural
+- source: testing.testcoveragetarget.bottom-sheet
+  target: testing.testcasesketch.swipe-settles-back-on-the-peek-when-the-drag-was-short
+  predicate: composes
+  layer: testing
+  category: structural
+- source: testing.testcoveragetarget.bottom-sheet
+  target: testing.testcasesketch.swipe-settles-on-the-nearest-snap-point-when-the-pointer-lifts-slowly
+  predicate: composes
+  layer: testing
+  category: structural
+- source: testing.testcoveragetarget.bottom-sheet
+  target: testing.testcasesketch.swipe-starts-a-new-swipe-after-a-press-whose-lift-never-came
+  predicate: composes
+  layer: testing
+  category: structural
+- source: testing.testcoveragetarget.bottom-sheet
+  target: testing.testcasesketch.swipe-takes-no-swipe-with-a-single-snap-point
+  predicate: composes
+  layer: testing
+  category: structural
+- source: testing.testcoveragetarget.bottom-sheet
+  target: testing.testcasesketch.swipe-takes-the-click-of-a-plain-tap-on-the-handle
+  predicate: composes
+  layer: testing
+  category: structural
+- source: testing.testcoveragetarget.bottom-sheet
+  target: testing.testcasesketch.swipe-the-real-mouse-drags-the-handle-it-follows-the-pointer-then-settles
+  predicate: composes
+  layer: testing
+  category: structural
+- source: testing.testcoveragetarget.bottom-sheet
+  target: testing.testcasesketch.swipe-velocity-is-0-with-fewer-than-two-samples-or-no-time-between-them
+  predicate: composes
+  layer: testing
+  category: structural
+- source: testing.testcoveragetarget.bottom-sheet
+  target: testing.testcasesketch.swipe-velocity-is-px-per-ms-positive-for-a-pointer-moving-up
+  predicate: composes
+  layer: testing
+  category: structural
+- source: testing.testcoveragetarget.bottom-sheet
+  target: testing.testcasesketch.swipe-velocity-reads-only-the-last-100ms-so-a-pointer-that-slowed-before-it-lifted-is-not-a-fling
+  predicate: composes
+  layer: testing
+  category: structural
+- source: testing.testcoveragetarget.bottom-sheet
+  target: testing.testcasesketch.swipe-works-from-the-header-as-from-the-handle
+  predicate: composes
+  layer: testing
+  category: structural
+- source: testing.testcoveragetarget.bottom-sheet
+  target: testing.testcasesketch.the-handle-as-a-disclosure-button-cancels-the-arrow-keys-it-takes-and-leaves-the-others
+  predicate: composes
+  layer: testing
+  category: structural
+- source: testing.testcoveragetarget.bottom-sheet
+  target: testing.testcasesketch.the-handle-as-a-disclosure-button-is-a-button-with-aria-expanded-false-at-the-peek-and-true-above-73d769fd
+  predicate: composes
+  layer: testing
+  category: structural
+- source: testing.testcoveragetarget.bottom-sheet
+  target: testing.testcasesketch.the-handle-as-a-disclosure-button-is-a-native-button-so-enter-and-space-reach-the-same-click-the-ded2eea8
+  predicate: composes
+  layer: testing
+  category: structural
+- source: testing.testcoveragetarget.bottom-sheet
+  target: testing.testcasesketch.the-handle-as-a-disclosure-button-is-disabled-with-a-single-snap-point-since-there-is-nowhere-to-go
+  predicate: composes
+  layer: testing
+  category: structural
+- source: testing.testcoveragetarget.bottom-sheet
+  target: testing.testcasesketch.the-handle-as-a-disclosure-button-makes-the-body-inert-at-the-peek-and-live-above-it-keeping-it-1b05bbb5
+  predicate: composes
+  layer: testing
+  category: structural
+- source: testing.testcoveragetarget.bottom-sheet
+  target: testing.testcasesketch.the-handle-as-a-disclosure-button-moves-to-the-next-snap-point-on-a-click-and-wraps-from-the-last-de776142
+  predicate: composes
+  layer: testing
+  category: structural
+- source: testing.testcoveragetarget.bottom-sheet
+  target: testing.testcasesketch.the-handle-as-a-disclosure-button-moves-up-on-arrow-up-and-down-on-arrow-down-and-stops-at-the-ends
+  predicate: composes
+  layer: testing
+  category: structural
+- source: testing.testcoveragetarget.bottom-sheet
+  target: testing.testcasesketch.the-handle-as-a-disclosure-button-toggles-between-two-snap-points
+  predicate: composes
+  layer: testing
+  category: structural
+- source: testing.testcoveragetarget.bottom-sheet
+  target: testing.testcasesketch.uncontrolled-does-not-call-on-snap-change-when-nothing-moved
+  predicate: composes
+  layer: testing
+  category: structural
+- source: testing.testcoveragetarget.bottom-sheet
+  target: testing.testcasesketch.uncontrolled-holds-its-own-snap-starting-at-default-snap-and-reports-each-change
+  predicate: composes
+  layer: testing
+  category: structural
+- source: testing.testcoveragetarget.bottom-sheet
+  target: application.applicationfunction.bottom-sheet-snapping
+  predicate: covers
+  layer: testing
+  targetLayer: application
+  category: structural
+- source: testing.testcoveragetarget.bottom-sheet
+  target: ux.librarycomponent.bottom-sheet
   predicate: covers
   layer: testing
   targetLayer: ux
@@ -38813,6 +39339,24 @@
   layer: ux
   targetLayer: motivation
   category: structural
+- source: ux.librarycomponent.bottom-sheet
+  target: technology.systemsoftware.web-browser
+  predicate: depends-on
+  layer: ux
+  targetLayer: technology
+  category: structural
+- source: ux.librarycomponent.bottom-sheet
+  target: motivation.principle.two-surface-shell-and-canvas
+  predicate: satisfies
+  layer: ux
+  targetLayer: motivation
+  category: structural
+- source: ux.librarycomponent.bottom-sheet
+  target: motivation.requirement.bottom-sheet-snaps-by-handle-key-and-swipe
+  predicate: satisfies
+  layer: ux
+  targetLayer: motivation
+  category: structural
 - source: ux.librarycomponent.branch-map
   target: technology.systemsoftware.web-browser
   predicate: depends-on
@@ -41692,6 +42236,11 @@
   category: structural
 - source: ux.uxlibrary.heimdall-ui
   target: ux.librarycomponent.bar-v
+  predicate: aggregates
+  layer: ux
+  category: structural
+- source: ux.uxlibrary.heimdall-ui
+  target: ux.librarycomponent.bottom-sheet
   predicate: aggregates
   layer: ux
   category: structural

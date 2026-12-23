@@ -293,13 +293,13 @@ product.softwarecapability.overlays-and-dialogs:
   type: softwarecapability
   layer_id: product
   name: Overlays and Dialogs
-  description: "Shipped capability: modal, confirm dialog, drawer, toast, tooltip, popover, lightbox image viewer, command palette and workspace switcher, with focus trapping and portal-aware dismissal."
+  description: "Shipped capability: modal, confirm dialog, drawer, bottom sheet, toast, tooltip, popover, lightbox image viewer, command palette and workspace switcher, with focus trapping and portal-aware dismissal."
   attributes:
     status: delivered
   metadata:
     created_at: 2026-11-23T16:44:40.171Z
-    updated_at: 2026-12-22T02:31:07.117Z
-    version: 2
+    updated_at: 2026-12-23T18:49:41.213Z
+    version: 3
 product.softwarecapability.page-patterns:
   id: 2dff61a6-f41b-4176-93b0-64ff2c003f29
   path: product.softwarecapability.page-patterns
