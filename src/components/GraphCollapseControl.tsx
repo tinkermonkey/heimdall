@@ -14,11 +14,12 @@ export interface GraphCollapseControlProps {
   y: number;
   /** Node width for positioning offset */
   nodeWidth: number;
-  /** Node height. With `bridgeGap`, the hit area runs this far down the node's right edge (never less than the
+  /** Node height. With `bridgeGap`, the bridge is as tall as the node on its right edge (never less than the
    *  control's own height), so the pointer can leave a node taller than the control at any height. */
   nodeHeight?: number;
-  /** Draw an invisible hit area down the node's right edge and across the gap to the control, so the pointer
-   *  reaches the control while still over the control's layer (GraphCanvas keeps the control mounted off that). */
+  /** Draw an invisible bridge from the node's whole right edge to the control: a trapezoid that narrows from the
+   *  node's height to the control's, so any straight path from the node's side onto the control stays inside it
+   *  and the pointer stays over the control's layer (GraphCanvas keeps the control mounted off that). */
   bridgeGap?: boolean;
 }
 
@@ -77,20 +78,24 @@ export const GraphCollapseControl = React.forwardRef<
     // - controlY centers the 24px control vertically (center_y - half_control_size)
     const controlX = x + nodeWidth / 2 + CONTROL_OFFSET;
     const controlY = y - CONTROL_SIZE / 2;
-    // The bridge is the node's full height (at least the control's), centred on the same mid-height.
-    const bridgeHeight = Math.max(nodeHeight, CONTROL_SIZE);
+    // The bridge: from the node's whole right edge, narrowing to the control's far side. A convex hull of the
+    // right-edge segment and the control, so every straight line from a point on that edge to a point on the control
+    // lies inside it. The control draws over it.
+    const edgeX = x + nodeWidth / 2;
+    const bridgeHalf = Math.max(nodeHeight, CONTROL_SIZE) / 2;
+    const controlRight = controlX + CONTROL_SIZE;
+    const bridgePoints = [
+      [edgeX, y - bridgeHalf],
+      [controlRight, controlY],
+      [controlRight, controlY + CONTROL_SIZE],
+      [edgeX, y + bridgeHalf],
+    ]
+      .map(([px, py]) => `${px},${py}`)
+      .join(' ');
 
     return (
       <>
-        {bridgeGap && (
-          <rect
-            className="graph-collapse-control-gap"
-            x={x + nodeWidth / 2}
-            y={y - bridgeHeight / 2}
-            width={CONTROL_OFFSET}
-            height={bridgeHeight}
-          />
-        )}
+        {bridgeGap && <polygon className="graph-collapse-control-gap" points={bridgePoints} />}
         <foreignObject
           x={controlX}
           y={controlY}
