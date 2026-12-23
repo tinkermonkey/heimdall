@@ -1,12 +1,13 @@
 /*
  * DropZone: while a file is dragged over, a scrim over the window (or over one element) with an amber dashed
- * box and a label. It sits above the open overlays (a Modal is 200 and up, the CommandPalette 1000) and lets
- * every pointer event through, so the drag keeps reaching the page underneath.
+ * box and a label. It sits just under a Modal (Popover 190, DropZone 195, Modal and Lightbox 200, Drawer 210-220,
+ * Toast and Tooltip 300, dropdown panels and CommandPalette 1000), so a dialog that is open stays on top of it,
+ * and it lets every pointer event through, so the drag keeps reaching the page underneath.
  */
 .drop-zone {
   position: fixed;
   inset: 0;
-  z-index: 1100;
+  z-index: 195;
   box-sizing: border-box;
   padding: 16px;
   background: rgb(var(--canvas-bg) / 0.82);

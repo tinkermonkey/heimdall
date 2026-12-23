@@ -105,7 +105,7 @@ test.describe('window mode', () => {
     })
     expect(css.position).toBe('fixed')
     expect(css.pointerEvents).toBe('none')
-    expect(Number(css.zIndex)).toBeGreaterThan(1000)
+    expect(Number(css.zIndex)).toBe(195) // just under a Modal (200)
     expect(css.boxBorderStyle).toBe('dashed')
     expect(css.boxBorderWidth).toBe('2px')
     expect(css.boxBorderColor).toBe(css.amber)
