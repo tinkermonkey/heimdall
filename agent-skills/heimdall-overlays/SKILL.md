@@ -13,6 +13,12 @@ Modal, ConfirmDialog, CommandPalette, WorkspaceSwitcherDialog, Drawer and Lightb
 
 Modal, ConfirmDialog, Toast, CommandPalette, WorkspaceSwitcherDialog and Drawer take their open state as `open` (Lightbox is new and takes only `open`). The `isOpen` alias that 0.26.0 deprecated was removed in 0.27.0: pass `open`.
 
+Tests and upgrades, for what changed without an error:
+
+- Query an overlay from `document` (`screen` in Testing Library, `page` in Playwright), not from a wrapper element (`within(container)`, `container.querySelector`, a locator scoped to the page): `Modal`, `ConfirmDialog`, `Drawer` and `CommandPalette` have been portalled since 0.26.0, and a Tooltip's card since 0.27.0 (`portal={false}` keeps it inline). Style an overlay through its `className`, not through the page it is rendered from (`.my-page .modal`).
+- In JavaScript, and in a test mock that reads `isOpen`, an overlay given only `isOpen` stays closed with no error: search for `isOpen=` and pass `open`.
+- One Escape closes only the topmost overlay (0.27.0): a test that presses Escape once to close a dialog and the panel, `Popover` or `CommandPalette` open inside it presses it twice.
+
 For a non-modal side panel that leaves the page interactive, use `DetailDrawer` (documented in the `heimdall-graph` skill) instead of `Drawer`.
 
 ## Modal

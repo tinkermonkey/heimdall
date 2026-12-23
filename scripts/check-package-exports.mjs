@@ -3,7 +3,7 @@
 //
 // Checks every path in `exports` (all conditions, all subpaths) plus `main`, `module` and `types`
 // against the file list `npm pack` would publish. Run after `npm run build`: dist/ must exist.
-// Also checks that the tarball holds only dist/ and agent-skills/ (no source, tests or CJS build),
+// Also checks that the tarball holds only dist/, agent-skills/ and CHANGELOG.md (no source, tests or CJS build),
 // that declarations don't import unpublished source, that every JS module leaves its dependencies
 // external, that relative imports between modules resolve, that no JS module imports CSS and plain
 // Node can import the entry (SSR), that every stylesheet is reachable through an export and each
@@ -85,8 +85,8 @@ if (typeof cssTarget === 'string' && files.has(cssTarget.replace(/^\.\//, ''))) 
   }
 }
 
-// Only the build output and the agent skills ship (tinkermonkey/heimdall#343). Source, the
-// Playwright test pages, fixtures and unit tests used to ship and doubled the unpacked size.
+// Only the build output, the agent skills and the changelog ship (tinkermonkey/heimdall#343). Source,
+// the Playwright test pages, fixtures and unit tests used to ship and doubled the unpacked size.
 const SHIPPED_ROOTS = ['package.json', 'README.md', 'LICENSE', 'CHANGELOG.md', 'dist/', 'agent-skills/']
 const UNSHIPPABLE = [
   { re: /(^|\/)test-pages\//, what: 'a test page' },
@@ -99,12 +99,16 @@ const UNSHIPPABLE = [
 ]
 for (const file of files.keys()) {
   if (!SHIPPED_ROOTS.some((r) => (r.endsWith('/') ? file.startsWith(r) : file === r))) {
-    problems.push(`files: ${file} is published, but only dist/ and agent-skills/ should be`)
+    problems.push(`files: ${file} is published, but only dist/, agent-skills/ and CHANGELOG.md should be`)
     continue
   }
   const hit = UNSHIPPABLE.find(({ re }) => re.test(file))
   if (hit) problems.push(`files: ${file} is ${hit.what} and should not be published`)
 }
+
+// An app upgrading reads the migration notes in node_modules (tinkermonkey/heimdall#785), so the
+// changelog must be in the tarball, not only on GitHub.
+if (!files.has('CHANGELOG.md')) problems.push('files: CHANGELOG.md is not published (add it to package.json "files")')
 
 // Declarations must not import source that doesn't ship.
 for (const file of files.keys()) {

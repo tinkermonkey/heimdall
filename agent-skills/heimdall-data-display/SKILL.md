@@ -262,7 +262,9 @@ function HostTable() {
 - When `data` is empty and `emptyState` is unset, the body renders nothing — no placeholder row.
 - `TableProps` extends the `<table>`'s attributes and they go on the `<table>`; `rowProps` does the same for a row. A `ref` is forwarded to the `<table>`.
 - `footer` takes the whole footer content, not a row: pass `<Pagination />` (or any node) and the table wraps it in the `<tfoot>` row and draws the divider, so the content needs no border or background of its own. A footer stays while `loading` and under an `emptyState`.
-- The table has `overflow: hidden` and `width: 100%`; wrap it in a scroll container for wide data.
+- The table clips with `overflow: clip` and has `width: 100%`; wrap it in a scroll container for wide data. `clip` does not make it a scroll container, so a `.table__header` an app makes `position: sticky` sticks to the window: give it `top: var(--shell-sticky-top)` inside a `ShellLayout` and a background of its own, or the rows show through it.
+- Each row has `scroll-margin-top: var(--table-header-height)`, the header's own height, so a row scrolled into view (`scrollIntoView`, Playwright's scroll-into-view and keyboard focus) stops below a sticky header, not under it, and a click on it lands on the row. Drop an app's own `.table__row { scroll-margin-top }` workaround. An app that restyles the header's padding or type sets `--table-header-padding-y`, `--table-header-font-size` or `--table-header-line-height` (a unitless number) on the table, by `className` or `style` (not the height, and not on `:root`), so the two stay equal; a selectable table's margin includes its checkbox's extra 3px; a table with no sticky header just stops that far below the window's top.
+- Tests: the `loading` status element is a sibling after the `<table>`, so `getByRole('status')` finds it and the container has one more child while loading.
 
 ---
 

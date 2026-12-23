@@ -41,7 +41,7 @@ motivation.constraint.package-ships-esm-dist-and-agent-skills-only:
   type: constraint
   layer_id: motivation
   name: Package Ships ESM dist and agent-skills Only
-  description: "Decision #343: files is [dist, agent-skills]; no src/, no CJS build; d3-delaunay, d3-hierarchy, react-markdown and remark-gfm are externalized and kept in dependencies; sideEffects limited to CSS. Checked in CI by check:package."
+  description: "Decision #343: files is [dist, agent-skills, CHANGELOG.md] (the changelog ships since #785, so an app upgrading reads the migration notes from node_modules); no src/, no CJS build; d3-delaunay, d3-hierarchy, react-markdown and remark-gfm are externalized and kept in dependencies; sideEffects limited to CSS. Checked in CI by check:package, which also fails when CHANGELOG.md is missing from the tarball."
   attributes:
     constraintType: technical
   source_reference:
@@ -50,8 +50,8 @@ motivation.constraint.package-ships-esm-dist-and-agent-skills-only:
       - file: package.json
   metadata:
     created_at: 2026-11-24T19:01:20.527Z
-    updated_at: 2026-11-24T19:01:20.527Z
-    version: 1
+    updated_at: 2026-12-23T17:56:52.596Z
+    version: 2
 motivation.constraint.visual-changes-pass-per-os-screenshot-baselines:
   id: 172b74c6-b3d9-4793-a900-418e8bb34c2e
   path: motivation.constraint.visual-changes-pass-per-os-screenshot-baselines

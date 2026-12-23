@@ -18,7 +18,8 @@
   "types": "./dist/index.d.ts",
   "files": [
     "dist",
-    "agent-skills"
+    "agent-skills",
+    "CHANGELOG.md"
   ],
   "sideEffects": [
     "**/*.css"

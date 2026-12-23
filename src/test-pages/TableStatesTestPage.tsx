@@ -17,6 +17,13 @@ const FILES: File[] = [
   { id: 'f_06', name: 'cls_database', kind: 'class', size: 11 },
 ]
 
+const LONG_LIST: File[] = Array.from({ length: 30 }, (_, i) => ({
+  id: `l_${String(i + 1).padStart(2, '0')}`,
+  name: `cls_item_${i + 1}`,
+  kind: i % 2 ? 'index' : 'class',
+  size: i + 1,
+}))
+
 const columns: Column<File>[] = [
   { key: 'name', label: 'Name', sortable: true, render: (v) => <span style={{ fontFamily: 'var(--font-mono)', fontSize: 12 }}>{String(v)}</span> },
   { key: 'kind', label: 'Kind', sortable: true },
@@ -61,6 +68,7 @@ export default function TableStatesTestPage() {
   const [page, setPage] = useState(0)
   const [selected, setSelected] = useState<(string | number)[]>([])
   const [clicked, setClicked] = useState('')
+  const [stickyClicked, setStickyClicked] = useState('')
 
   const pageRows = FILES.slice(page * 3, page * 3 + 3)
 
@@ -147,6 +155,21 @@ export default function TableStatesTestPage() {
           data-testid="pages-table"
         />
         <div style={note} data-testid="selected">{selected.length ? `Selected: ${selected.join(', ')}` : 'Selected: none'}</div>
+      </Section>
+
+      <Section title="Sticky header, row scrolled into view" testId="table-sticky">
+        {/* The sticky header is the app's own, as in an app on ShellLayout: Table leaves its header in
+            flow and only clears its rows of one (#785). */}
+        <style>{`.sticky-header-table .table__header { position: sticky; top: 0; z-index: 1; background: rgb(var(--canvas-card)) }`}</style>
+        <Table
+          columns={columns}
+          data={LONG_LIST}
+          rowKey="id"
+          className="sticky-header-table"
+          data-testid="sticky-table"
+          onRowClick={(row) => setStickyClicked(row.id)}
+        />
+        <div style={note} data-testid="sticky-clicked">{stickyClicked ? `Clicked: ${stickyClicked}` : 'Click a row'}</div>
       </Section>
     </div>
   )
