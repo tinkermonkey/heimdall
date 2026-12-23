@@ -1,3 +1,5 @@
 ### Fixed
 
 - **An orthogonal sketch re-run given the grid it drew keeps its nodes (#633).** A sketch (every node positioned, none pinned) of `orthogonalLayout`'s own channel output, passed back with that run's `grid` as `drawnGrid`, was read as a sketch on a uniform grid of its own when most of its rows sat one pitch apart, and the lattice router redrew it: on the DR spec's motivation layer, 9 nodes moved at 138 x 30 cards and 3 at 48 x 20. It is now read on the drawn grid and drawn by the channel router on the cells it sits on. A sketch whose nodes all sit on the base lattice's lines is still left to the lattice router. GraphCanvas pins every positioned node, so its layouts do not change. Nothing to do.
+
+  A sketch read on the drawn grid is now also held as pins on it are: its first node by id keeps its place exactly, the routes keep to the grid's room, and a channel packs its tracks before it pushes a cell. Before, a sketch of a drag's output re-run with its grid routed free of that room, its channels widened and every node could move (motivation layer: up to all 10 nodes, in 4 to 10 of 20 drags per card size). `stats.heldPin` still names only a pin.
