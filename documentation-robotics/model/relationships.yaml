@@ -15717,6 +15717,12 @@
   layer: testing
   targetLayer: application
   category: structural
+- source: testing.testcasesketch.plan-ports-587-buses-reports-the-groups-it-declares-numbered-from-0-with-a-hub-each-and-takes-none-82de182b
+  target: application.applicationfunction.orthogonal-port-plan
+  predicate: tests
+  layer: testing
+  targetLayer: application
+  category: structural
 - source: testing.testcasesketch.plan-ports-587-invariants-holds-on-trials-random-graphs-at-w-x-h
   target: application.applicationfunction.orthogonal-port-plan
   predicate: tests
@@ -16521,7 +16527,7 @@
   layer: testing
   targetLayer: application
   category: structural
-- source: testing.testcasesketch.route-channels-hub-buses-and-overflow-routes-563-routes-every-edge-when-they-are-declared-one-bus-0d9f800f
+- source: testing.testcasesketch.route-channels-hub-buses-and-overflow-routes-563-routes-every-edge-into-a-hub-the-plan-declares-one-a19976f9
   target: application.applicationfunction.orthogonal-channel-edge-routing
   predicate: tests
   layer: testing
@@ -31334,6 +31340,11 @@
   category: structural
 - source: testing.testcoveragetarget.orthogonal-port-plan
   target: testing.testcasesketch.plan-ports-587-buses-declares-no-bus-with-buses-false-counting-what-the-full-hub-cannot-hold-instead
+  predicate: composes
+  layer: testing
+  category: structural
+- source: testing.testcoveragetarget.orthogonal-port-plan
+  target: testing.testcasesketch.plan-ports-587-buses-reports-the-groups-it-declares-numbered-from-0-with-a-hub-each-and-takes-none-82de182b
   predicate: composes
   layer: testing
   category: structural

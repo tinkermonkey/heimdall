@@ -1,0 +1,10 @@
+id: changeset-1798039331945-g2dtfb5yl
+name: port-plan-groups-input-783
+description: "Remove the unused caller-supplied `groups` and `hubOf` input from planPorts (#783). Internal refactor: output identical, no public API change. In scope: application.applicationfunction.orthogonal-port-plan (description says the plan declares every bus itself, nothing is given in); the one channel-router test that fed groups/hubOf into the plan now reaches the plan's own declared bus. Out of scope: any layout behaviour, PortPlan output (groups, hubOf stay reported)."
+created: 2026-12-23T15:22:11.974Z
+modified: 2026-12-23T15:35:28.878Z
+status: committed
+baseSnapshot: v2:sha256:fc81ee4ea2123586c4b173afbb14655c47863bc27bb876c25c8bccc47a133518
+origin:
+  kind: plan
+purpose: plan

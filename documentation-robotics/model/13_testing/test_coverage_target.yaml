@@ -1964,7 +1964,7 @@ testing.testcoveragetarget.orthogonal-port-plan:
   type: testcoveragetarget
   layer_id: testing
   name: Orthogonal Port Plan
-  description: "Vitest unit test src/utils/__tests__/orthogonalPorts.test.ts (#587): planPorts() on hand-built grids (describe 'planPorts (#587) sides': rule B's sides with an edge's L picked by crossings, Us over or under a row, detours through gaps, tree edges, null ends; 'buses': a bus only where a node cannot hold its ends, or on the sides holding ends the router could not reach (busEnds), none with buses: false; 'order and spacing': 16 px round the middle, 8 px when 16 does not fit, order by turn, the outermost unit round the corner, determinism; 'invariants' on random graphs), and orthogonalLayout routing every lattice edge from its planned ports with no two ends of different buses closer than 8 px."
+  description: "Vitest unit test src/utils/__tests__/orthogonalPorts.test.ts (#587): planPorts() on hand-built grids (describe 'planPorts (#587) sides': rule B's sides with an edge's L picked by crossings, Us over or under a row, detours through gaps, tree edges, null ends; 'buses': a bus only where a node cannot hold its ends, or on the sides holding ends the router could not reach (busEnds), none with buses: false, and the groups the plan declares numbered from 0 with a hub each (#783); 'order and spacing': 16 px round the middle, 8 px when 16 does not fit, order by turn, the outermost unit round the corner, determinism; 'invariants' on random graphs), and orthogonalLayout routing every lattice edge from its planned ports with no two ends of different buses closer than 8 px."
   attributes:
     targetType: application-component
     priority: high
@@ -1982,8 +1982,8 @@ testing.testcoveragetarget.orthogonal-port-plan:
       changeset: changeset-1797278705801-iseaovx9m
   metadata:
     created_at: 2026-12-13T14:05:17.919Z
-    updated_at: 2026-12-14T20:05:55.044Z
-    version: 1
+    updated_at: 2026-12-23T15:35:25.178Z
+    version: 2
 testing.testcoveragetarget.overlay-components:
   id: 29d78630-ef65-404f-92df-4edf90efb509
   path: testing.testcoveragetarget.overlay-components
