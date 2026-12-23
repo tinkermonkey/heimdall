@@ -414,7 +414,8 @@ function buildComponentSolver(
   // Deliberate deviation from design-material's `min(L, 2L·sin(π/k))`: the ring is capped at the
   // hop-2 ideal (2L), not L. Capping at L pulls every star's leaves inside their hop distance and
   // raised scale-fitted stress on real/miserables (many stars) from 0.129 to 0.142, past the
-  // Stage 1 gate's 0.132; the cap only matters for k <= 6 anyway.
+  // 0.132 stress bar the layout shipped against (the layout loop's Stage 1 gate); the cap only
+  // matters for k <= 6 anyway.
   // A star whose spokes carry preferred lengths (edge labels) puts its leaves on a ring of that
   // radius, so the leaves spread with the spokes instead of bunching at the shorter chord.
   // A star with far more leaves than its ring can hold (pathological/star: 400) gets a halo

@@ -2,7 +2,8 @@ import { test, expect } from '@playwright/test'
 
 // layout="organic" smoke: DOM assertions only (no screenshot baselines) so the spec is
 // platform-independent. The engine's own post-conditions are unit-tested in
-// src/utils/__tests__/organicLayout.test.ts and gated by heimdall-layout-loop's Stage 1 checks;
+// src/utils/__tests__/organicLayout.test.ts and held by Heimdall's own checks (those unit tests, the layout
+// time budgets of `npm run bench:layout`, and the layered-graph baselines, which draw with it);
 // this verifies the GraphCanvas wiring renders every node, overlap-free, with no console errors.
 test.describe('integration: Organic Layout', () => {
   test('renders every node without overlapping bounding boxes', async ({ page }) => {
