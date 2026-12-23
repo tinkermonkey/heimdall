@@ -698,6 +698,7 @@ export function DropZoneShowcase() {
         <div
           ref={areaRef}
           tabIndex={0}
+          role="group"
           aria-label="Photo drop area"
           style={{ marginTop: 12, minHeight: 160, padding: 20, border: '1px solid rgb(var(--canvas-border))', borderRadius: 8, fontSize: 14, color: 'rgb(var(--canvas-fg-2))' }}
         >
@@ -746,7 +747,7 @@ const { dragging } = useFileDrop({ onFiles, accept: 'image/*' })`}
       </ShowcaseSection>
       <ShowcaseSection label="useFileDrop" description="Returns { dragging: boolean }, true while a file is dragged over the window or the target. It takes the options above, without label.">
         <PropsTable>
-          <PropRow name="dragging" type="boolean" description="A drag that carries files is over the target. Drags of text, links and tiles inside the page never set it" />
+          <PropRow name="dragging" type="boolean" description="A drag that carries files is over the target. Drags of text, links, tiles and images inside the page never set it" />
         </PropsTable>
       </ShowcaseSection>
     </div>

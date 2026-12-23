@@ -75,6 +75,7 @@ export default function DropZoneTestPage() {
           ref={targetRef}
           data-testid="drop-target"
           tabIndex={0}
+          role="group"
           aria-label="Photo drop area"
           style={{
             minHeight: 200,

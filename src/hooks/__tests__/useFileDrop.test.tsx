@@ -116,6 +116,48 @@ describe('useFileDrop: drags', () => {
   })
 })
 
+describe('useFileDrop: drags that something else stops or starts', () => {
+  it('ends the drag on a drop even when a handler further in stops it from bubbling', () => {
+    const { seen, onFiles } = setup()
+    const area = document.createElement('div')
+    area.addEventListener('drop', (e) => {
+      e.preventDefault()
+      e.stopPropagation()
+    })
+    document.body.append(area)
+    drag(area, 'dragenter')
+    expect(seen.dragging).toBe(true)
+    drag(area, 'drop', { files: [png()] })
+    expect(seen.dragging).toBe(false)
+    expect(onFiles).not.toHaveBeenCalled() // the nearer handler took it
+  })
+
+  it('keeps the count when a handler further in stops a leave from bubbling', () => {
+    const { seen } = setup()
+    const area = document.createElement('div')
+    area.addEventListener('dragleave', (e) => e.stopPropagation())
+    document.body.append(area)
+    drag(area, 'dragenter')
+    drag(area, 'dragleave')
+    expect(seen.dragging).toBe(false)
+  })
+
+  it('ignores a drag that began in the page, such as an image carried as a file, until it ends', () => {
+    const { seen, onFiles } = setup()
+    const img = document.createElement('img')
+    document.body.append(img)
+    drag(img, 'dragstart', { types: ['Files'] })
+    drag(img, 'dragenter', { files: [png()] })
+    expect(seen.dragging).toBe(false)
+    const drop = drag(img, 'drop', { files: [png()] })
+    expect(drop.defaultPrevented).toBe(false)
+    expect(onFiles).not.toHaveBeenCalled()
+    drag(img, 'dragend')
+    drag(img, 'dragenter', { files: [png()] }) // the next drag, from the desktop
+    expect(seen.dragging).toBe(true)
+  })
+})
+
 describe('useFileDrop: accept, maxBytes and multiple', () => {
   it('turns away a file of another type as `type`, and calls onFiles only for the rest', () => {
     const { onFiles, onRejected } = setup({ accept: 'image/*', multiple: true })
@@ -174,7 +216,7 @@ describe('useFileDrop: accept, maxBytes and multiple', () => {
       return null
     }
     const mounted = mount(h(Probe, { cb: first, accept: 'image/*' }))
-    const drops = () => add.mock.calls.filter(([type]) => type === 'drop').length
+    const drops = () => add.mock.calls.filter(([type, , capture]) => type === 'drop' && capture !== true).length
     expect(drops()).toBe(1)
     mounted.render(h(Probe, { cb: second, accept: '.txt' }))
     expect(drops()).toBe(1)
@@ -364,11 +406,16 @@ describe('useFileDrop: cleanup', () => {
     const add = vi.spyOn(window, 'addEventListener')
     const remove = vi.spyOn(window, 'removeEventListener')
     const { onFiles, mounted } = setup()
-    const added = add.mock.calls.map(([type]) => type).filter((t) => ['dragenter', 'dragover', 'dragleave', 'drop', 'paste'].includes(t as string))
-    expect(added.sort()).toEqual(['dragenter', 'dragleave', 'dragover', 'drop', 'paste'])
+    const pairs = (spy: typeof add) =>
+      spy.mock.calls
+        .filter(([type]) => ['dragstart', 'dragend', 'dragenter', 'dragover', 'dragleave', 'drop', 'paste'].includes(type as string))
+        .map(([type, , capture]) => `${type}:${capture === true}`)
+        .sort()
+    const added = pairs(add)
+    expect(added).toContain('paste:false')
+    expect(added).toContain('dragenter:true')
     mounted.unmount()
-    const removed = remove.mock.calls.map(([type]) => type).filter((t) => ['dragenter', 'dragover', 'dragleave', 'drop', 'paste'].includes(t as string))
-    expect(removed.sort()).toEqual(['dragenter', 'dragleave', 'dragover', 'drop', 'paste'])
+    expect(pairs(remove)).toEqual(added)
     const enter = drag(document.body, 'dragenter')
     drag(document.body, 'drop', { files: [png()] })
     paste(document.body, [png()])
@@ -389,7 +436,7 @@ describe('useFileDrop: cleanup', () => {
     const zone = ref.current!
     const remove = vi.spyOn(zone, 'removeEventListener')
     unmountAll()
-    expect(remove.mock.calls.map(([type]) => type).sort()).toEqual(['dragenter', 'dragleave', 'dragover', 'drop', 'paste'])
+    expect(remove.mock.calls.map(([type]) => type)).toEqual(expect.arrayContaining(['dragenter', 'dragleave', 'dragover', 'drop', 'paste']))
     drag(zone, 'drop', { files: [png()] })
     expect(onFiles).not.toHaveBeenCalled()
   })

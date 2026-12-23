@@ -1009,7 +1009,7 @@ import type { RejectedFile } from '@tinkermonkey/heimdall-ui'
 // One element: the ref goes on the element, and the element takes focus for paste
 const area = useRef<HTMLDivElement>(null)
 
-<div ref={area} tabIndex={0} aria-label="Photos">…</div>
+<div ref={area} tabIndex={0} role="group" aria-label="Photos">…</div>
 <DropZone target={area} multiple accept=".jpg,.png,.webp" onFiles={addPhotos} />
 ```
 
@@ -1029,12 +1029,12 @@ return <div data-dragging={dragging || undefined}>…</div>
 ### Gotchas
 
 - **Always pair it with a file-picker button.** Dragging cannot be done from the keyboard, so the keyboard path is a button that opens an `<input type="file">` and sends its files through the same handler. A drop zone alone is not accessible.
-- Only a drag that carries files reacts (`dataTransfer.types` includes `Files`). Dragging text, a link or a tile inside the page leaves the page alone: no overlay, no `preventDefault`.
+- Only a drag that carries files reacts (`dataTransfer.types` includes `Files`). Dragging text, a link, a tile or an image inside the page (a drag that began in the page) leaves the page alone: no overlay, no `preventDefault`. A drop handler that calls `stopPropagation` does not leave the overlay up.
 - Enters and leaves are counted, so moving from one child to the next does not hide the overlay. A drop, `enabled` turning false and unmounting each end the drag.
 - A paste is ignored while an `<input>` that takes text, a `<textarea>` or a `contenteditable` element has focus, so people can still paste text. A paste with no files is left alone, so text pastes everywhere else.
 - Each file is checked for its type, then its size, then the `multiple` limit; `onFiles` gets those that passed and `onRejected` the rest, both in one call per drop or paste.
 - The overlay lets pointer events through, so it never takes the drop. It is fixed over the window (z-index 1100, above Modal and CommandPalette) or, with `target`, over the target's rectangle, which it follows while the page scrolls. The target needs no `position`.
-- With `target`, listeners go on the element, so a drag that leaves it ends the drag, and a paste arrives only while focus is inside it (give it `tabIndex={0}`). A `target` ref with no element listens for nothing; it never falls back to the window.
+- With `target`, listeners go on the element, so a drag that leaves it ends the drag, and a paste arrives only while focus is inside it (give it `tabIndex={0}`, a `role` such as `group` and an `aria-label`, so the focus stop has a name). A `target` ref with no element listens for nothing; it never falls back to the window.
 - A window zone and an element zone can share a page: the element takes a drop over it, and the window zone, which sees the drop's `preventDefault`, does not deliver it again.
 - The overlay fades in over 120ms and not at all under `prefers-reduced-motion: reduce`.
 - Keep `label` short and in the sentence case of the rest of the interface; it is read aloud as it is.

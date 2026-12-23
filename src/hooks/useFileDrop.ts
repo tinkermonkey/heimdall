@@ -31,7 +31,8 @@ export interface UseFileDropReturn {
  * Files dropped on the window (or on one element) and files pasted from the clipboard, checked against `accept`,
  * `maxBytes` and `multiple`.
  *
- * Only a drag that carries files reacts, so dragging text, a link or a tile inside the page leaves the page alone.
+ * Only a drag that carries files from outside the page reacts, so dragging text, a link, a tile or an image inside the
+ * page leaves the page alone.
  * Enters and leaves are counted, so crossing from one child to the next does not end the drag. A paste is ignored
  * while an input, a textarea or an editable element has focus. A drop or paste that something nearer already took
  * (it called `preventDefault`, as an inner zone does) is not delivered a second time.
@@ -55,6 +56,10 @@ export function useFileDrop(options: UseFileDropOptions): UseFileDropReturn {
     if (!scope) return
 
     let depth = 0
+    // A drag that began in this page (an <img> or a link the user is moving) can carry `Files` in Chromium, but it is
+    // not a file from outside: ignore it from its `dragstart` to its `dragend`. A drag from the desktop starts no
+    // `dragstart` in the document.
+    let inPage = false
     const end = () => {
       depth = 0
       setDragging(false)
@@ -66,32 +71,46 @@ export function useFileDrop(options: UseFileDropOptions): UseFileDropReturn {
       if (accepted.length > 0) onFiles(accepted)
       if (rejected.length > 0) onRejected?.(rejected)
     }
+    const carriesFiles = (e: Event) => !inPage && hasFiles((e as DragEvent).dataTransfer)
 
+    // The counting and the end of a drag run in the capture phase, so a handler further in that stops propagation
+    // (an upload area's own onDrop) cannot leave the overlay up. Delivery runs in the bubble phase, after anything
+    // nearer has had its say.
+    const onStart = () => {
+      inPage = true
+    }
+    const onDragEnd = () => {
+      inPage = false
+      end()
+    }
     const onEnter = (e: Event) => {
-      const event = e as DragEvent
-      if (!hasFiles(event.dataTransfer)) return
-      event.preventDefault()
+      if (!carriesFiles(e)) return
       depth += 1
       setDragging(true)
     }
-    const onOver = (e: Event) => {
-      const event = e as DragEvent
-      if (!hasFiles(event.dataTransfer)) return
-      event.preventDefault() // without this the browser opens the file instead of dropping it
-      if (event.dataTransfer) event.dataTransfer.dropEffect = 'copy'
-    }
     const onLeave = (e: Event) => {
-      if (!hasFiles((e as DragEvent).dataTransfer)) return
+      if (!carriesFiles(e)) return
       depth = Math.max(0, depth - 1)
       if (depth === 0) setDragging(false)
     }
-    const onDrop = (e: Event) => {
-      const event = e as DragEvent
-      if (!hasFiles(event.dataTransfer)) return
-      const taken = event.defaultPrevented
-      event.preventDefault()
+    const onDropCapture = (e: Event) => {
+      if (!carriesFiles(e)) return
       end()
-      if (!taken) deliver(event.dataTransfer?.files)
+    }
+    const onEnterBubble = (e: Event) => {
+      if (carriesFiles(e)) e.preventDefault()
+    }
+    const onOver = (e: Event) => {
+      if (!carriesFiles(e)) return
+      e.preventDefault() // without this the browser opens the file instead of dropping it
+      const { dataTransfer } = e as DragEvent
+      if (dataTransfer) dataTransfer.dropEffect = 'copy'
+    }
+    const onDrop = (e: Event) => {
+      if (!carriesFiles(e)) return
+      const taken = e.defaultPrevented
+      e.preventDefault()
+      if (!taken) deliver((e as DragEvent).dataTransfer?.files)
     }
     const onPaste = (e: Event) => {
       const event = e as ClipboardEvent
@@ -102,15 +121,23 @@ export function useFileDrop(options: UseFileDropOptions): UseFileDropReturn {
       deliver(list)
     }
 
-    scope.addEventListener('dragenter', onEnter)
+    window.addEventListener('dragstart', onStart, true)
+    window.addEventListener('dragend', onDragEnd, true)
+    scope.addEventListener('dragenter', onEnter, true)
+    scope.addEventListener('dragleave', onLeave, true)
+    scope.addEventListener('drop', onDropCapture, true)
+    scope.addEventListener('dragenter', onEnterBubble)
     scope.addEventListener('dragover', onOver)
-    scope.addEventListener('dragleave', onLeave)
     scope.addEventListener('drop', onDrop)
     scope.addEventListener('paste', onPaste)
     return () => {
-      scope.removeEventListener('dragenter', onEnter)
+      window.removeEventListener('dragstart', onStart, true)
+      window.removeEventListener('dragend', onDragEnd, true)
+      scope.removeEventListener('dragenter', onEnter, true)
+      scope.removeEventListener('dragleave', onLeave, true)
+      scope.removeEventListener('drop', onDropCapture, true)
+      scope.removeEventListener('dragenter', onEnterBubble)
       scope.removeEventListener('dragover', onOver)
-      scope.removeEventListener('dragleave', onLeave)
       scope.removeEventListener('drop', onDrop)
       scope.removeEventListener('paste', onPaste)
       end()
