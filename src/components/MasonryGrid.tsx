@@ -134,7 +134,7 @@ function MasonryGridInner<T>(
       style={{
         ...style,
         height: layout ? layout.height : undefined,
-        ...(fallback ? { ['--masonry-fallback-height' as string]: css(fallback.height) } : null),
+        ...(fallback ? { ['--masonry-fallback-height' as string]: `max(${fallback.columnHeights.map(css).join(', ')})` } : null),
       }}
     >
       {items.map((item, index) => {

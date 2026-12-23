@@ -1,7 +1,7 @@
 // MasonryGrid (#614): a <ul> of <li> in item order, positioned from the items' ratios once the grid's own
 // width is known. react-test-renderer drives it, with the grid's width given through createNodeMock.
 import { describe, expect, it } from 'vitest'
-import { createRef } from 'react'
+import { createRef, StrictMode } from 'react'
 import { renderToStaticMarkup } from 'react-dom/server'
 import { act, create, type ReactTestRenderer } from 'react-test-renderer'
 import { MasonryGrid } from '../MasonryGrid'
@@ -65,7 +65,25 @@ describe('MasonryGrid', () => {
     expect(styles[1]).toContain('left:calc(0.5 * (100cqw - 12px) + 12px)')
     expect(styles[0]).toContain('left:calc(0 * (100cqw - 12px) + 0px)')
     // The list takes the tiles' height from a spacer, so the page does not start at zero.
-    expect(html).toMatch(/--masonry-fallback-height:calc\(/)
+    expect(html).toMatch(/--masonry-fallback-height:max\(calc\(/)
+  })
+
+  it('survives a gap that is not a usable number, before it is measured', () => {
+    const html = renderToStaticMarkup(grid({ gap: NaN }))
+    expect(html).not.toContain('NaN')
+    expect(html).toContain('calc(')
+  })
+
+  it('renders the same under StrictMode, measured and not', () => {
+    const html = renderToStaticMarkup(<StrictMode>{grid()}</StrictMode>)
+    expect(html).toBe(renderToStaticMarkup(grid()))
+    let r!: ReactTestRenderer
+    act(() => {
+      r = create(<StrictMode>{grid({ columns: 3 })}</StrictMode>, {
+        createNodeMock: () => ({ getBoundingClientRect: () => ({ width: 324 }) }),
+      })
+    })
+    expect(items(r).map((li) => li.props['data-column'])).toEqual([0, 1, 2, 2, 0])
   })
 
   it('uses a fixed column count, or the narrowest entry of a map that starts above 0, as the fallback', () => {

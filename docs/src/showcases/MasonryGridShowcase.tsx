@@ -104,15 +104,15 @@ export function MasonryGridShowcase() {
 
       <ShowcaseSection
         label="Measured on the client"
-        description="The grid reads its own width in the browser, so a server render does not know it. Until the first measure the tiles are placed in CSS at the smallest breakpoint's column count (2 for the default map), each at its own height, so the page does not start at zero; the first client layout replaces that before it paints, or on hydration. Pass columns as a number to make the first paint and the measured layout the same. Near a breakpoint the count has a 24px margin: a classic scrollbar showing or hiding changes the grid's width by about 15px, and without the margin a column change that shows the scrollbar would change the count back. scrollbar-gutter: stable on the scrolling element keeps the width steady as well, and is worth setting; the grid does not depend on it."
+        description="The grid reads its own width in the browser, so a server render does not know it. Until the first measure the tiles are placed in CSS at the smallest breakpoint's column count (2 for the default map), each at its own height, so the page does not start at zero; a server-rendered page paints that, and the first client layout replaces it on hydration; a client-only page is measured before it paints. The first paint is close to the measured layout, and identical only with a numeric columns, no gap and no extraHeight. Near a breakpoint the count has a 24px margin: a classic scrollbar showing or hiding changes the grid's width by about 15px, and without the margin a column change that shows the scrollbar would change the count back. scrollbar-gutter: stable on the scrolling element keeps the width steady as well, and is worth setting; the grid does not depend on it."
       >
-        <pre style={code}>{`// server render: tiles at 2 columns, then on the client:
-<MasonryGrid columns={{ 0: 2, 768: 3, 1100: 4 }} ... />   // first paint 2 columns, measured 3 or 4`}</pre>
+        <pre style={code}>{`// server render: tiles at 2 columns (the count at width 0), then on the client:
+<MasonryGrid columns={{ 0: 2, 768: 3, 1100: 4 }} ... />   // measured 2, 3 or 4`}</pre>
       </ShowcaseSection>
 
       <ShowcaseSection
         label="placeMasonry"
-        description="The placement is a pure function, exported so an app can walk the grid (arrow keys by column, say) without measuring the DOM. Here, five squares in two columns of 100px:"
+        description="The placement is a pure function, exported so an app can walk the grid (arrow keys by column, say) without measuring the DOM. It does not apply the 24px margin at breakpoints: for the count the grid shows, read each tile's data-column. Here, five squares in two columns of 100px:"
       >
         <pre style={code}>{JSON.stringify(
           placeMasonry({ ratios: [1, 1, 1, 1, 1], columns: 2, width: 212, gap: 12 }).columnItems

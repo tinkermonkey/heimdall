@@ -180,18 +180,31 @@ describe('stickyMasonryColumns', () => {
           count = stickyMasonryColumns(DEFAULT_MASONRY_COLUMNS, w, count)
           seen.add(count)
         }
-        // From one side the count may change once, when the width truly crosses the edge, not back again.
-        expect([...seen].length).toBeLessThanOrEqual(2)
+        // The wobble never leaves the 24px band around the edge, so the count never changes.
+        expect([...seen]).toHaveLength(1)
       }
     }
   })
 
   it('follows the width once it is more than the margin past a breakpoint, both ways', () => {
     const m = MASONRY_COLUMN_HYSTERESIS
+    // Exactly the margin is still inside it, on both sides.
+    expect(stickyMasonryColumns(DEFAULT_MASONRY_COLUMNS, 768 + m, 2)).toBe(2)
+    expect(stickyMasonryColumns(DEFAULT_MASONRY_COLUMNS, 768 - m, 3)).toBe(3)
     expect(stickyMasonryColumns(DEFAULT_MASONRY_COLUMNS, 768 + m - 1, 2)).toBe(2)
     expect(stickyMasonryColumns(DEFAULT_MASONRY_COLUMNS, 768 + m + 1, 2)).toBe(3)
     expect(stickyMasonryColumns(DEFAULT_MASONRY_COLUMNS, 768 - m + 1, 3)).toBe(3)
     expect(stickyMasonryColumns(DEFAULT_MASONRY_COLUMNS, 768 - m - 1, 3)).toBe(2)
+  })
+
+  it('holds a count across breakpoints closer together than the margin', () => {
+    // 400, 420 and 440 are all within 24px of 420: the count 2 (from 400) is still near.
+    const close = { 0: 1, 400: 2, 420: 3, 440: 4 }
+    expect(stickyMasonryColumns(close, 420, 2)).toBe(2)
+    expect(stickyMasonryColumns(close, 420, 3)).toBe(3)
+    expect(stickyMasonryColumns(close, 420, 4)).toBe(4)
+    expect(stickyMasonryColumns(close, 420, 1)).toBe(1)
+    expect(stickyMasonryColumns(close, 600, 1)).toBe(4)
   })
 
   it('is a function of the width and the previous count alone, and ignores a fixed count', () => {
@@ -222,7 +235,7 @@ describe('placeMasonryFallback', () => {
         expect(at(f.width, 3, 0, width)).toBeCloseTo(e.width)
         expect(at(f.height, 3, 0, width)).toBeCloseTo(e.height)
       })
-      expect(at(fallback.height, 3, 0, width)).toBeCloseTo(exact.height)
+      expect(Math.max(...fallback.columnHeights.map((h) => at(h, 3, 0, width)))).toBeCloseTo(exact.height)
     }
   })
 
@@ -236,13 +249,13 @@ describe('placeMasonryFallback', () => {
       expect(at(f.top, 3, 12, 480)).toBeCloseTo(e.top)
       expect(at(f.height, 3, 12, 480)).toBeCloseTo(e.height)
     })
-    expect(at(fallback.height, 3, 12, 480)).toBeCloseTo(exact.height)
+    expect(Math.max(...fallback.columnHeights.map((h) => at(h, 3, 12, 480)))).toBeCloseTo(exact.height)
     // Heights are positive at any width: never zero before the measure.
     expect(fallback.placements.every((f) => at(f.height, 3, 12, 300) > 0)).toBe(true)
   })
 
   it('has no height for no items, and survives bad input', () => {
-    expect(placeMasonryFallback({ ratios: [], columns: 2 }).height).toEqual({ columns: 0, px: 0 })
+    expect(placeMasonryFallback({ ratios: [], columns: 2 }).columnHeights).toEqual([{ columns: 0, px: 0 }, { columns: 0, px: 0 }])
     const bad = placeMasonryFallback({ ratios: [0, NaN, -1], columns: 0, gap: NaN, extraHeight: -5 })
     expect(bad.columns).toBe(1)
     expect(bad.placements.every((p) => Number.isFinite(p.height.columns) && p.height.columns > 0)).toBe(true)
@@ -251,5 +264,8 @@ describe('placeMasonryFallback', () => {
   it('writes a length as a calc() in container query units', () => {
     expect(masonryLengthCss({ columns: 1, px: 0 }, 2, 12)).toBe('calc(0.5 * (100cqw - 12px) + 0px)')
     expect(masonryLengthCss({ columns: 3, px: 40 }, 3, 10)).toBe('calc(1 * (100cqw - 20px) + 40px)')
+    // A gap that is not a usable number is 0, as in placeMasonry: never NaN or a negative in the CSS.
+    expect(masonryLengthCss({ columns: 1, px: 0 }, 2, NaN)).toBe('calc(0.5 * (100cqw - 0px) + 0px)')
+    expect(masonryLengthCss({ columns: 1, px: 0 }, 2, -5)).toBe('calc(0.5 * (100cqw - 0px) + 0px)')
   })
 })

@@ -56,7 +56,18 @@ export function stickyMasonryColumns(
   const exact = resolveMasonryColumns(columns, width)
   if (previous === null || previous === exact) return exact
   const m = Number.isFinite(margin) ? Math.max(0, margin) : 0
-  const near = [resolveMasonryColumns(columns, width - m), resolveMasonryColumns(columns, width + m)]
+  // The counts a width within `m` px of this one could have: at both ends of that span and at every
+  // breakpoint inside it (just below and at it), so breakpoints closer than 2 * m are all seen. The low end
+  // is a hair lower, so the count follows only once the width is *more than* `m` px past a breakpoint.
+  const low = width - m - 1e-6
+  const high = width + m
+  const near = [resolveMasonryColumns(columns, low), resolveMasonryColumns(columns, high)]
+  if (typeof columns !== 'number') {
+    for (const key of Object.keys(columns)) {
+      const edge = Number(key)
+      if (edge > low && edge <= high) near.push(resolveMasonryColumns(columns, edge), resolveMasonryColumns(columns, edge - 1e-6))
+    }
+  }
   return near.includes(previous) ? previous : exact
 }
 
@@ -175,8 +186,8 @@ export interface MasonryFallbackLayout {
   /** The column count used. */
   columns: number
   placements: MasonryFallbackPlacement[]
-  /** The tallest column's height. */
-  height: MasonryLength
+  /** Each column's height, left to right: the grid is as tall as the largest, at whatever width it has. */
+  columnHeights: MasonryLength[]
 }
 
 export interface MasonryFallbackInput {
@@ -203,32 +214,25 @@ export function placeMasonryFallback(input: MasonryFallbackInput): MasonryFallba
   const extraHeight = nonNegative(input.extraHeight)
   const nominal = placeMasonry({ ...input, width: FALLBACK_NOMINAL_WIDTH, gap, extraHeight })
   const inverse = input.ratios.map((raw) => 1 / masonryRatio(raw, input.defaultRatio))
+  // Each column's running sum of 1 / ratio, for the tiles above the one being placed.
+  const above: number[] = new Array<number>(nominal.columns).fill(0)
   const placements = nominal.placements.map((p, index): MasonryFallbackPlacement => {
-    const above = nominal.columnItems[p.column]!.slice(0, p.row)
+    const top = { columns: above[p.column]!, px: p.row * (extraHeight + gap) }
+    above[p.column] = above[p.column]! + inverse[index]!
     return {
       column: p.column,
       row: p.row,
       left: { columns: p.column, px: p.column * gap },
-      top: { columns: above.reduce((sum, i) => sum + inverse[i]!, 0), px: p.row * (extraHeight + gap) },
+      top,
       width: { columns: 1, px: 0 },
       height: { columns: inverse[index]!, px: extraHeight },
     }
   })
-  let height: MasonryLength = { columns: 0, px: 0 }
-  let tallest = -1
-  nominal.columnItems.forEach((items) => {
-    if (items.length === 0) return
-    const candidate = {
-      columns: items.reduce((sum, i) => sum + inverse[i]!, 0),
-      px: items.length * extraHeight + (items.length - 1) * gap,
-    }
-    const at = candidate.columns * nominal.columnWidth + candidate.px
-    if (at > tallest) {
-      tallest = at
-      height = candidate
-    }
-  })
-  return { columns: nominal.columns, placements, height }
+  const columnHeights = nominal.columnItems.map((items): MasonryLength => ({
+    columns: items.reduce((sum, i) => sum + inverse[i]!, 0),
+    px: items.length === 0 ? 0 : items.length * extraHeight + (items.length - 1) * gap,
+  }))
+  return { columns: nominal.columns, placements, columnHeights }
 }
 
 /**
@@ -238,5 +242,6 @@ export function placeMasonryFallback(input: MasonryFallbackInput): MasonryFallba
  */
 export function masonryLengthCss(length: MasonryLength, columns: number, gap: number): string {
   const n = wholeColumns(columns)
-  return `calc(${length.columns / n} * (100cqw - ${gap * (n - 1)}px) + ${length.px}px)`
+  const between = typeof gap === 'number' && Number.isFinite(gap) ? Math.max(0, gap) : 0
+  return `calc(${length.columns / n} * (100cqw - ${between * (n - 1)}px) + ${length.px}px)`
 }
