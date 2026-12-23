@@ -41,6 +41,7 @@
     "build": "vite build",
     "test": "playwright test",
     "test:ui": "playwright test --ui",
+    "pretest:unit": "node scripts/check-install.mjs",
     "test:unit": "vitest",
     "check:skills": "node scripts/check-skill-coverage.mjs",
     "check:colors": "node scripts/check-color-literals.mjs",

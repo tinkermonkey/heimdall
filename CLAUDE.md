@@ -32,6 +32,8 @@ npm run build
 npm test
 ```
 
+**Unit tests in a worktree:** run `npm ci` in the worktree first. A worktree has no `node_modules` of its own and would resolve the main checkout's, which may lack a devDependency such as `jsdom`; `npm run test:unit` runs `scripts/check-install.mjs` first and fails at once, saying to run `npm ci` here, when the worktree's install is missing or differs from `package-lock.json`. It never installs anything, and CI is unaffected (it runs `npm ci` first).
+
 **PR CI** (`.github/workflows/ci.yml`, on PRs to `main` and pushes to `main`): `Checks` runs `tsc --noEmit`, `npm run lint`, `npm run test:unit -- --run` (Vitest: `src/**/*.test.{ts,tsx}` and `scripts/**/*.test.mjs` only), `check:skills`, `check:colors`, `check:changelog`, `check:playwright-image`, `build` + `check:package`, then `npm ci` + `npm run build` in `docs/` and `test-app/`. `Visual regression` runs the full Playwright suite in Playwright's official container image (`mcr.microsoft.com/playwright:v<version>-noble`, the exact `@playwright/test` version; RELEASE.md, "Bumping Playwright") with `CI=true` sharded across 4 runners (each still 1 worker, 2 retries, checking `-linux.png` baselines); it is skipped only when every changed file is under `docs/`, `test-app/`, `design-reference/`, `agent-skills/`, `.claude/`, `documentation-robotics/` or is Markdown. On failure, download the `playwright-report-shard-N` artifact. A newer push to the PR cancels the older run.
 
 **Before starting any dev server**, check whether one is already running to avoid accumulating orphaned processes:
