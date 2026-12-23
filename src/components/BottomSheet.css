@@ -10,6 +10,8 @@
   flex-direction: column;
   overflow: hidden;
   box-sizing: border-box;
+  /* A px snap point taller than the container is held to it, as the swipe holds it. */
+  max-height: 100%;
   background: rgb(var(--canvas-card) / 0.9);
   backdrop-filter: blur(8px);
   -webkit-backdrop-filter: blur(8px);

@@ -1,4 +1,4 @@
-import React, { useCallback, useEffect, useId, useRef, useState } from 'react'
+import React, { useCallback, useEffect, useId, useLayoutEffect, useRef, useState } from 'react'
 import { useControllable } from '../hooks/useControllable'
 import { useMediaQuery } from '../hooks/useMediaQuery'
 import {
@@ -39,10 +39,15 @@ export interface BottomSheetProps extends Omit<React.HTMLAttributes<HTMLDivEleme
 
 const DEFAULT_HANDLE_LABEL = 'Resize sheet'
 
-/** The height of the sheet's container in px: its nearest positioned ancestor, or the window when it has none. */
+const useIsomorphicLayoutEffect = typeof window !== 'undefined' ? useLayoutEffect : useEffect
+
+/** The height of the sheet's container in px, the box its percent heights resolve against: its nearest positioned
+ *  ancestor, or the initial containing block (the viewport, less a scrollbar) when it has none. */
 function containerHeightOf(el: HTMLElement): number {
   const parent = el.offsetParent as HTMLElement | null
-  if (!parent || parent === document.body) return window.innerHeight
+  const root = document.documentElement
+  if (!parent) return root.clientHeight
+  if (parent === document.body && getComputedStyle(parent).position === 'static') return root.clientHeight
   return parent.clientHeight
 }
 
@@ -92,6 +97,7 @@ export const BottomSheet = React.forwardRef<HTMLDivElement, BottomSheetProps>(
 
     const sheetRef = useRef<HTMLDivElement | null>(null)
     const bodyRef = useRef<HTMLDivElement | null>(null)
+    const handleRef = useRef<HTMLButtonElement | null>(null)
     const setRefs = useCallback(
       (element: HTMLDivElement | null) => {
         sheetRef.current = element
@@ -108,9 +114,13 @@ export const BottomSheet = React.forwardRef<HTMLDivElement, BottomSheetProps>(
     // The body stays mounted at the peek (so its state survives) but must not stay reachable: it is clipped
     // away, and aria-hidden alone would leave its controls in the Tab order. `inert` covers both. It is set as a
     // DOM property because @types/react does not know the attribute and an `inert="false"` string still inerts.
+    // Focus inside a body that goes inert is dropped to the page, so it moves to the handle first, before paint.
     const collapsed = snap === 0
-    useEffect(() => {
-      if (bodyRef.current) bodyRef.current.inert = collapsed
+    useIsomorphicLayoutEffect(() => {
+      const body = bodyRef.current
+      if (!body) return
+      if (collapsed && body.contains(document.activeElement)) handleRef.current?.focus()
+      body.inert = collapsed
     }, [collapsed])
 
     // --- swipe -----------------------------------------------------------------------------------------
@@ -126,6 +136,8 @@ export const BottomSheet = React.forwardRef<HTMLDivElement, BottomSheetProps>(
 
     const onPointerDown = (e: React.PointerEvent<HTMLDivElement>) => {
       if (e.pointerType === 'mouse' && e.button !== 0) return
+      // A header control that handles its own press (a slider, say) keeps it.
+      if (e.defaultPrevented) return
       const sheet = sheetRef.current
       // A second finger while one is down is not a second swipe.
       if (!sheet || latest.current.count < 2 || (e.pointerType === 'touch' && !e.isPrimary)) return
@@ -165,7 +177,6 @@ export const BottomSheet = React.forwardRef<HTMLDivElement, BottomSheetProps>(
         setTimeout(() => {
           swallowClick.current = false
         }, 0)
-        setDragHeight(null)
         if (cancelled) return
         g.samples.push({ y: ev.clientY, t: ev.timeStamp })
         latest.current.goTo(snapAfterSwipe(g.heights, g.height, swipeVelocity(g.samples)))
@@ -177,6 +188,8 @@ export const BottomSheet = React.forwardRef<HTMLDivElement, BottomSheetProps>(
         window.removeEventListener('pointerup', up)
         window.removeEventListener('pointercancel', cancel)
         stopGesture.current = null
+        // A gesture that stops without its lift (a new press, an unmount) must not leave the sheet at the drag height.
+        setDragHeight(null)
       }
       window.addEventListener('pointermove', move)
       window.addEventListener('pointerup', up)
@@ -217,6 +230,7 @@ export const BottomSheet = React.forwardRef<HTMLDivElement, BottomSheetProps>(
           onClickCapture={onClickCapture}
         >
           <button
+            ref={handleRef}
             type="button"
             className="bottom-sheet__handle"
             aria-label={handleLabel}

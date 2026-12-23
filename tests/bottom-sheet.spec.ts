@@ -247,7 +247,7 @@ test.describe('swipe', () => {
     await page.mouse.down()
     await page.mouse.move(x, y - 150, { steps: 6 })
     await page.mouse.move(x, y - 300, { steps: 6 })
-    expect(await heightOf(sheet(page))).toBeGreaterThan(300)
+    await expect.poll(() => heightOf(sheet(page))).toBeGreaterThan(300)
     await expect(sheet(page)).toHaveClass(/bottom-sheet--dragging/)
     await page.waitForTimeout(160) // stopped for longer than the speed window: a drag, not a flick
     await page.mouse.up()
@@ -272,6 +272,18 @@ test.describe('controlled', () => {
     await expect(page.getByTestId('snap-index')).toHaveText('0')
     await expectHeight(page, SNAP_HEIGHT[0])
     await expect(page.getByTestId('changes')).toHaveText('0')
+  })
+
+  test('focus in the body moves to the handle when the page collapses the sheet, not to the page', async ({ page }) => {
+    await open(page, '&controlled=1')
+    await page.getByTestId('set-snap-1').click()
+    await expectHeight(page, SNAP_HEIGHT[1])
+    await page.getByTestId('inside-button').focus()
+    await expect(page.getByTestId('inside-button')).toBeFocused()
+    // A script's click, as a timer or a store would make: a real click would take focus to the button first.
+    await page.getByTestId('set-snap-0').evaluate((el) => (el as HTMLElement).click())
+    await expect(page.getByTestId('snap-index')).toHaveText('0')
+    await expect(handle(page)).toBeFocused()
   })
 
   test('starts at defaultSnap when uncontrolled', async ({ page }) => {

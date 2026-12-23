@@ -219,6 +219,24 @@ describe('controlled', () => {
   })
 })
 
+describe('focus when the body goes inert', () => {
+  it('moves focus from the body to the handle when the sheet collapses, so it is not dropped to the page', () => {
+    render({ defaultSnap: 1 })
+    const inside = body().querySelector<HTMLButtonElement>('button')!
+    inside.focus()
+    expect(document.activeElement).toBe(inside)
+    swipe(300, [[500, 1000], [700, 2000]])
+    expect(body().inert).toBe(true)
+    expect(document.activeElement).toBe(handle())
+  })
+  it('leaves focus alone when it is outside the body', () => {
+    render({ defaultSnap: 1 })
+    handle().focus()
+    key('ArrowDown')
+    expect(document.activeElement).toBe(handle())
+  })
+})
+
 describe('swipe', () => {
   it('follows the pointer while it moves, between the lowest and highest snap point', () => {
     render()
@@ -322,6 +340,26 @@ describe('swipe', () => {
     pointer('pointerdown', 700, 0)
     swipe(700, [[500, 1000], [300, 2000]])
     expect(onSnapChange).toHaveBeenLastCalledWith(1)
+  })
+  it('settles at the snap point when a press that moved and never lifted is followed by a tap', () => {
+    render()
+    pointer('pointerdown', 700, 0)
+    pointer('pointermove', 500, 50)
+    expect(heightOf()).toBe('256px')
+    // The lift never came (the window lost focus). The next press ends that gesture and drops its drag height.
+    pointer('pointerdown', 700, 5000, handle())
+    pointer('pointerup', 700, 5040, handle())
+    click(handle())
+    expect(sheet().classList.contains('bottom-sheet--dragging')).toBe(false)
+    expect(heightOf()).toBe('62%')
+  })
+  it('leaves a press that a header control already handled to that control', () => {
+    render({ header: h('input', { type: 'range', className: 'in-header', onPointerDown: (e: { preventDefault: () => void }) => e.preventDefault() }) })
+    const control = document.querySelector<HTMLElement>('.in-header')!
+    pointer('pointerdown', 700, 0, control)
+    pointer('pointermove', 400, 100, control)
+    expect(sheet().classList.contains('bottom-sheet--dragging')).toBe(false)
+    expect(heightOf()).toBe('56px')
   })
   it('takes no swipe with a single snap point', () => {
     render({ snapPoints: [56] })
