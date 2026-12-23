@@ -286,7 +286,9 @@ test.describe('BranchMap, centered layout', () => {
   // A head's label text takes no pointer events (#800): where its characters cross another lane's line (a narrow
   // layout), that line takes the click and the hover, not the head. The point goes to the crossed lane (its line, or
   // its own head when that lane's head sits there), never to the head whose label it is.
-  for (const layoutWidth of [400, 600]) {
+  // 400px crowds the heads onto each other's lines, so its points go to the crossed lane's own head with or without
+  // the rule; 600px has bare lines under the text, which the rule is what frees.
+  for (const layoutWidth of [600]) {
     test(`a head label's text leaves the pointer to a neighbouring column's line it crosses (${layoutWidth}px)`, async ({ page }) => {
       await page.setViewportSize({ width: 1280, height: 1400 })
       await open(page, `&fold=0&data=dense&layoutwidth=${layoutWidth}`)
@@ -304,6 +306,7 @@ test.describe('BranchMap, centered layout', () => {
         }
         const wrong: { head: string; crossed: string; got: string | null; tag: string }[] = []
         let probed = 0
+        let underText = 0
         for (const head of root.querySelectorAll<SVGGElement>('[data-head-id]')) {
           const id = head.getAttribute('data-head-id')!
           const ownLane = id.replace(/-h\d*$/, '')
@@ -321,15 +324,18 @@ test.describe('BranchMap, centered layout', () => {
                 // Inside the label's box, on the line's centre.
                 if (p.x < box.left + 1 || p.x > box.right - 1 || p.y < box.top + 1 || p.y > box.bottom - 1) continue
                 probed++
+                // Under a glyph's own box, where the text would have taken the pointer.
+                if ([...text.querySelectorAll('tspan')].some((t) => { const r = t.getBoundingClientRect(); return p.x >= r.left && p.x <= r.right && p.y >= r.top && p.y <= r.bottom })) underText++
                 const top = document.elementFromPoint(p.x, p.y)
                 if (laneOf(top) !== crossed) wrong.push({ head: id, crossed, got: laneOf(top), tag: top?.tagName ?? 'none' })
               }
             }
           }
         }
-        return { wrong, probed }
+        return { wrong, probed, underText }
       })
       expect(result.probed, 'points where a head label crosses another lane’s line were probed').toBeGreaterThan(0)
+      expect(result.underText, 'some of them lie under a glyph box of the label, where its text would have taken the pointer').toBeGreaterThan(0)
       expect(result.wrong, 'every probed point goes to the lane whose line it is on').toEqual([])
     })
   }
