@@ -137,8 +137,7 @@ test.describe('BranchMap, centered layout', () => {
 
   test('clicking a workstream head selects its line', async ({ page }) => {
     await open(page)
-    // The head's own mark: the centre of the whole head's box can fall between its mark and its label, where the
-    // click lands on the svg behind (it did in the Playwright image, whose fonts set the label's width).
+    // The head's own mark; a click on the head itself is checked on every head below.
     await map(page).locator('[data-head-id]').first().locator('.branch-map-centered__head-mark').click()
     await expect(selection(page)).not.toHaveText('selected none')
     await expect(map(page).locator('[data-line-id][aria-pressed="true"]')).toHaveCount(1)
