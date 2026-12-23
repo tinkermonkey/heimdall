@@ -847,7 +847,8 @@ A tile with a caption under the image: give the caption a fixed height and pass 
 - Columns follow the grid's own width (a `ResizeObserver`), not the viewport, so a gallery beside a side panel counts the room it has. Breakpoints are min-widths: `768: 3` means 3 columns from 768px.
 - The markup is a flat `<ul role="list">` of `<li>` in item order, absolutely positioned, so reading order and Tab order are item order. No focus is trapped.
 - A tile's height is the column width divided by its ratio, plus `extraHeight`. A tile taller than its slot overflows it, unclipped; size the tile's content to fit, or give it an `overflow` rule.
-- Before the grid has a width (server render, a hidden grid) the tiles stack in one column; they place themselves as soon as it is measured.
+- The grid is measured on the client, so a server render does not know its width. Until the first measure (server render, a hidden grid) each tile is placed in CSS, at its own height, at the smallest breakpoint's column count (2 for the default map); the first client layout replaces it before it paints. With `columns` as a number the first paint and the measured layout are the same; with a map, the page can change column count once, when it hydrates.
+- The count has a 24px margin at each breakpoint: it follows the width only once that is more than 24px past it, so a classic scrollbar (about 15px) showing or hiding as a column change grows or shrinks the page cannot change the count back and forth. Away from breakpoints the count is exactly the map's. `scrollbar-gutter: stable` on the scrolling element also keeps the width steady, and is worth setting, but the grid does not depend on it.
 - The tiles are positioned from the `<ul>`'s own box: give the `<ul>` no padding, border, `position` or `height` (a `style` you pass keeps the grid's own `height`); put padding on a wrapper.
 
 ---

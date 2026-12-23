@@ -103,6 +103,14 @@ export function MasonryGridShowcase() {
       </ShowcaseSection>
 
       <ShowcaseSection
+        label="Measured on the client"
+        description="The grid reads its own width in the browser, so a server render does not know it. Until the first measure the tiles are placed in CSS at the smallest breakpoint's column count (2 for the default map), each at its own height, so the page does not start at zero; the first client layout replaces that before it paints, or on hydration. Pass columns as a number to make the first paint and the measured layout the same. Near a breakpoint the count has a 24px margin: a classic scrollbar showing or hiding changes the grid's width by about 15px, and without the margin a column change that shows the scrollbar would change the count back. scrollbar-gutter: stable on the scrolling element keeps the width steady as well, and is worth setting; the grid does not depend on it."
+      >
+        <pre style={code}>{`// server render: tiles at 2 columns, then on the client:
+<MasonryGrid columns={{ 0: 2, 768: 3, 1100: 4 }} ... />   // first paint 2 columns, measured 3 or 4`}</pre>
+      </ShowcaseSection>
+
+      <ShowcaseSection
         label="placeMasonry"
         description="The placement is a pure function, exported so an app can walk the grid (arrow keys by column, say) without measuring the DOM. Here, five squares in two columns of 100px:"
       >
@@ -118,7 +126,7 @@ export function MasonryGridShowcase() {
           <PropRow name="renderItem" type="(item: T, index: number) => ReactNode" description="The tile for an item. It fills its slot (width and height 100%); the grid sizes the slot" required />
           <PropRow name="getAspectRatio" type="(item: T) => number | null | undefined" description="The item's width / height. Placement uses it before any image loads, so tiles do not move" />
           <PropRow name="defaultAspectRatio" type="number" def="4 / 3" description="Ratio for an item getAspectRatio gives nothing (or a non-positive number) for" />
-          <PropRow name="columns" type="number | Record<number, number>" def="{ 0: 2, 768: 3, 1100: 4, 1400: 5 }" description="A count, or a map of min-width (px) to count, matched against the grid's own width" />
+          <PropRow name="columns" type="number | Record<number, number>" def="{ 0: 2, 768: 3, 1100: 4, 1400: 5 }" description="A count, or a map of min-width (px) to count, matched against the grid's own width. The count follows the width once it is more than 24px past a breakpoint" />
           <PropRow name="gap" type="number" def="12" description="Px between tiles, across and down" />
           <PropRow name="extraHeight" type="number" def="0" description="Px added under each tile's image-shaped box, for a caption of fixed height" />
           <PropRow name="...rest" type="HTMLAttributes<HTMLUListElement>" description="aria-label, className, id and so on go to the <ul>" />

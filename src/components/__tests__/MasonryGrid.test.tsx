@@ -47,9 +47,34 @@ describe('MasonryGrid', () => {
     expect(html).toMatch(/^<ul role="list" aria-label="Tiles" class="masonry-grid"/)
     expect(html.match(/<li /g)).toHaveLength(5)
     expect([...html.matchAll(/data-tile="(\w)"/g)].map((m) => m[1])).toEqual(['a', 'b', 'c', 'd', 'e'])
-    // Unplaced: no position styles and no column.
+    // Unplaced: no measured column.
     expect(html).not.toContain('data-column')
     expect(html).not.toContain('masonry-grid--placed')
+  })
+
+  it('gives every tile a position and a height before it is measured, at the smallest breakpoint\'s count (#811)', () => {
+    const html = renderToStaticMarkup(grid())
+    const styles = [...html.matchAll(/<li [^>]*style="([^"]*)"/g)].map((m) => m[1]!)
+    expect(styles).toHaveLength(5)
+    for (const style of styles) {
+      for (const property of ['left', 'top', 'width', 'height']) expect(style).toMatch(new RegExp(`${property}:calc\\(`))
+      expect(style).toContain('cqw')
+    }
+    // The default map starts at 2 columns: tiles a and b lead, each half the width less half the gap.
+    expect(styles[0]).toContain('width:calc(0.5 * (100cqw - 12px) + 0px)')
+    expect(styles[1]).toContain('left:calc(0.5 * (100cqw - 12px) + 12px)')
+    expect(styles[0]).toContain('left:calc(0 * (100cqw - 12px) + 0px)')
+    // The list takes the tiles' height from a spacer, so the page does not start at zero.
+    expect(html).toMatch(/--masonry-fallback-height:calc\(/)
+  })
+
+  it('uses a fixed column count, or the narrowest entry of a map that starts above 0, as the fallback', () => {
+    const lefts = (columns: React.ComponentProps<typeof MasonryGrid<Tile>>['columns']) =>
+      [...renderToStaticMarkup(grid({ columns })).matchAll(/left:calc\(([\d.]+) \*/g)].map((m) => Number(m[1]))
+    // 3 columns, five tiles: a, b, c across, then d under the shortest (c), e under a.
+    expect(lefts(3)).toEqual([0, 1 / 3, 2 / 3, 2 / 3, 0])
+    // 4 columns, five tiles: the fifth goes under the shortest (the third, ratio 2), in the last column.
+    expect(lefts({ 600: 4, 900: 5 })).toEqual([0, 0.25, 0.5, 0.75, 0.5])
   })
 
   it('keeps the DOM order as the item order once placed, and places by shortest column', () => {
@@ -96,6 +121,44 @@ describe('MasonryGrid', () => {
     const empty = renderAt(400, grid({ items: [] }))
     expect(items(empty)).toHaveLength(0)
     expect(empty.root.findByType('ul').props.style.height).toBe(0)
+  })
+
+  // A classic scrollbar takes about 15px from the grid when the page grows tall enough to scroll, and
+  // gives it back when it does not (#811). Here 3 columns make the page tall (scrollbar, 760px wide) and
+  // 2 columns do not (no scrollbar, 775px wide), across the 768px breakpoint: without a margin the
+  // count flips for ever.
+  it('settles on one column count when its own width depends on the count, at a breakpoint edge', () => {
+    let notify: () => void = () => {}
+    let columnsNow = 0
+    const widthFor = (count: number) => (count === 3 ? 760 : 775)
+    class FakeObserver {
+      constructor(cb: () => void) {
+        notify = cb
+      }
+      observe() {}
+      disconnect() {}
+    }
+    const original = globalThis.ResizeObserver
+    globalThis.ResizeObserver = FakeObserver as unknown as typeof ResizeObserver
+    try {
+      let r!: ReactTestRenderer
+      act(() => {
+        r = create(grid(), {
+          createNodeMock: () => ({ getBoundingClientRect: () => ({ width: widthFor(columnsNow) }) }),
+        })
+      })
+      const seen: number[] = []
+      for (let step = 0; step < 12; step++) {
+        const used = new Set(items(r).map((li) => li.props['data-column'])).size
+        seen.push(used)
+        columnsNow = used
+        act(() => notify())
+      }
+      // Five tiles, so as many columns as the count; once it has settled it must not change again.
+      expect(new Set(seen.slice(2)).size).toBe(1)
+    } finally {
+      globalThis.ResizeObserver = original
+    }
   })
 
   it('passes list attributes and the ref to the <ul>', () => {

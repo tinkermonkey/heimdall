@@ -2,9 +2,13 @@
 import { describe, expect, it } from 'vitest'
 import {
   DEFAULT_MASONRY_COLUMNS,
+  MASONRY_COLUMN_HYSTERESIS,
+  masonryLengthCss,
   placeMasonry,
+  placeMasonryFallback,
   masonryRatio,
   resolveMasonryColumns,
+  stickyMasonryColumns,
 } from '../masonryLayout'
 
 /** Column of each tile, in tile order. */
@@ -130,5 +134,122 @@ describe('resolveMasonryColumns', () => {
 
   it('answers 1 for an empty map', () => {
     expect(resolveMasonryColumns({}, 800)).toBe(1)
+  })
+})
+
+// A classic scrollbar is about 15px wide: the width of a grid at a breakpoint wobbles by that much as the
+// scrollbar shows and hides with the grid's height (#811).
+describe('stickyMasonryColumns', () => {
+  const SCROLLBAR = 15
+
+  it('is resolveMasonryColumns before the first measure, and away from every breakpoint', () => {
+    for (const w of [0, 320, 500, 700, 800, 1000, 1200, 1300, 1500, 2400]) {
+      const exact = resolveMasonryColumns(DEFAULT_MASONRY_COLUMNS, w)
+      expect(stickyMasonryColumns(DEFAULT_MASONRY_COLUMNS, w, null)).toBe(exact)
+      // Whatever count it had, a width well clear of a breakpoint takes the exact count.
+      if ([w - MASONRY_COLUMN_HYSTERESIS, w + MASONRY_COLUMN_HYSTERESIS].every((x) => resolveMasonryColumns(DEFAULT_MASONRY_COLUMNS, x) === exact)) {
+        for (const previous of [1, 2, 3, 4, 5, 6]) {
+          expect(stickyMasonryColumns(DEFAULT_MASONRY_COLUMNS, w, previous)).toBe(exact)
+        }
+      }
+    }
+  })
+
+  it('keeps the count a scrollbar-wide wobble across a breakpoint would flip', () => {
+    // Reproduces the loop: 3 columns from 768. The grid is 775px wide without the scrollbar and 760px with
+    // it. Resolving each width alone gives 3, 2, 3, 2, ...
+    const wobble = [775, 760, 775, 760, 775, 760, 775, 760]
+    const plain = wobble.map((w) => resolveMasonryColumns(DEFAULT_MASONRY_COLUMNS, w))
+    expect(plain).toEqual([3, 2, 3, 2, 3, 2, 3, 2])
+    // With the previous count fed back, it settles on the first one and stays.
+    let count: number | null = null
+    const sticky = wobble.map((w) => (count = stickyMasonryColumns(DEFAULT_MASONRY_COLUMNS, w, count)))
+    expect(sticky).toEqual([3, 3, 3, 3, 3, 3, 3, 3])
+    // The same from the narrow side.
+    count = null
+    const narrow = [760, 775, 760, 775].map((w) => (count = stickyMasonryColumns(DEFAULT_MASONRY_COLUMNS, w, count)))
+    expect(narrow).toEqual([2, 2, 2, 2])
+  })
+
+  it('wobbles of a scrollbar at every default breakpoint keep one count', () => {
+    for (const edge of [768, 1100, 1400]) {
+      for (const start of [edge - 40, edge + 40]) {
+        let count: number | null = null
+        const seen = new Set<number>()
+        for (const w of [start, edge + 3, edge - 12, edge + 3, edge - 12, edge + SCROLLBAR - 12, edge - 12]) {
+          count = stickyMasonryColumns(DEFAULT_MASONRY_COLUMNS, w, count)
+          seen.add(count)
+        }
+        // From one side the count may change once, when the width truly crosses the edge, not back again.
+        expect([...seen].length).toBeLessThanOrEqual(2)
+      }
+    }
+  })
+
+  it('follows the width once it is more than the margin past a breakpoint, both ways', () => {
+    const m = MASONRY_COLUMN_HYSTERESIS
+    expect(stickyMasonryColumns(DEFAULT_MASONRY_COLUMNS, 768 + m - 1, 2)).toBe(2)
+    expect(stickyMasonryColumns(DEFAULT_MASONRY_COLUMNS, 768 + m + 1, 2)).toBe(3)
+    expect(stickyMasonryColumns(DEFAULT_MASONRY_COLUMNS, 768 - m + 1, 3)).toBe(3)
+    expect(stickyMasonryColumns(DEFAULT_MASONRY_COLUMNS, 768 - m - 1, 3)).toBe(2)
+  })
+
+  it('is a function of the width and the previous count alone, and ignores a fixed count', () => {
+    expect(stickyMasonryColumns(DEFAULT_MASONRY_COLUMNS, 770, 2)).toBe(stickyMasonryColumns(DEFAULT_MASONRY_COLUMNS, 770, 2))
+    expect(stickyMasonryColumns(4, 770, 2)).toBe(4)
+    expect(stickyMasonryColumns({ 0: 1 }, 5000, 7)).toBe(1)
+  })
+})
+
+// The layout before the grid has a width (server render): the same column choice, as lengths in column
+// widths plus px that CSS resolves against the grid's real width (#811).
+describe('placeMasonryFallback', () => {
+  const ratios = [1, 0.5, 2, 1, undefined, 1.5]
+  const at = (len: { columns: number; px: number }, columns: number, gap: number, width: number) =>
+    (len.columns * (width - gap * (columns - 1))) / columns + len.px
+
+  it('gives each tile a height and a position that match placeMasonry at any width', () => {
+    // No gap and no caption: the column choice does not depend on the width, so the fallback and the
+    // measured layout agree at every width.
+    for (const width of [200, 480, 913]) {
+      const fallback = placeMasonryFallback({ ratios, columns: 3 })
+      const exact = placeMasonry({ ratios, columns: 3, width })
+      fallback.placements.forEach((f, i) => {
+        const e = exact.placements[i]!
+        expect(f.column).toBe(e.column)
+        expect(at(f.left, 3, 0, width)).toBeCloseTo(e.left)
+        expect(at(f.top, 3, 0, width)).toBeCloseTo(e.top)
+        expect(at(f.width, 3, 0, width)).toBeCloseTo(e.width)
+        expect(at(f.height, 3, 0, width)).toBeCloseTo(e.height)
+      })
+      expect(at(fallback.height, 3, 0, width)).toBeCloseTo(exact.height)
+    }
+  })
+
+  it('counts the gap and the caption in the lengths, and matches placeMasonry at the width it chose columns at', () => {
+    const fallback = placeMasonryFallback({ ratios, columns: 3, gap: 12, extraHeight: 30 })
+    const exact = placeMasonry({ ratios, columns: 3, width: 480, gap: 12, extraHeight: 30 })
+    fallback.placements.forEach((f, i) => {
+      const e = exact.placements[i]!
+      expect(f.column).toBe(e.column)
+      expect(at(f.left, 3, 12, 480)).toBeCloseTo(e.left)
+      expect(at(f.top, 3, 12, 480)).toBeCloseTo(e.top)
+      expect(at(f.height, 3, 12, 480)).toBeCloseTo(e.height)
+    })
+    expect(at(fallback.height, 3, 12, 480)).toBeCloseTo(exact.height)
+    // Heights are positive at any width: never zero before the measure.
+    expect(fallback.placements.every((f) => at(f.height, 3, 12, 300) > 0)).toBe(true)
+  })
+
+  it('has no height for no items, and survives bad input', () => {
+    expect(placeMasonryFallback({ ratios: [], columns: 2 }).height).toEqual({ columns: 0, px: 0 })
+    const bad = placeMasonryFallback({ ratios: [0, NaN, -1], columns: 0, gap: NaN, extraHeight: -5 })
+    expect(bad.columns).toBe(1)
+    expect(bad.placements.every((p) => Number.isFinite(p.height.columns) && p.height.columns > 0)).toBe(true)
+  })
+
+  it('writes a length as a calc() in container query units', () => {
+    expect(masonryLengthCss({ columns: 1, px: 0 }, 2, 12)).toBe('calc(0.5 * (100cqw - 12px) + 0px)')
+    expect(masonryLengthCss({ columns: 3, px: 40 }, 3, 10)).toBe('calc(1 * (100cqw - 20px) + 40px)')
   })
 })
