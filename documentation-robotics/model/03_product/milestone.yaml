@@ -82,11 +82,11 @@ product.milestone.hierarchical-layout:
   description: A hierarchical (Sugiyama, layered) GraphCanvas mode, the second phase of the layout engine direction, with its design material written before it is built.
   attributes:
     status: proposed
-    documentation: 'A hierarchical (Sugiyama, layered) GraphCanvas mode, the second phase of the layout engine direction, with its design material written before it is built. Done when: design-material/hierarchical/ written in the layout loop; layout="hierarchical" meets the four hard requirements (no overlap, separate routing, deterministic and incremental, headless); Passes Stage 1 in the layout loop.'
+    documentation: 'A hierarchical (Sugiyama, layered) GraphCanvas mode, the second phase of the layout engine direction, with its design material written before it is built. Done when: design-material/hierarchical/ written in the layout loop''s repo; layout="hierarchical" meets the four hard requirements (no overlap, separate routing, deterministic and incremental, headless); It is judged by the refinement system that ''Redefine refinement and optimization'' defines, in place of Stage 1 of the layout loop (set aside on 2026-12-23 until its revamp).'
   metadata:
     created_at: 2026-12-13T13:53:37.185Z
-    updated_at: 2026-12-13T13:53:37.185Z
-    version: 1
+    updated_at: 2026-12-23T19:13:54.058Z
+    version: 2
 product.milestone.layered-graph-family:
   id: 20906e8c-7fa7-424d-8193-56a30447dcf5
   path: product.milestone.layered-graph-family
@@ -102,6 +102,21 @@ product.milestone.layered-graph-family:
     created_at: 2026-12-13T13:53:34.164Z
     updated_at: 2026-12-13T13:53:34.164Z
     version: 1
+product.milestone.layout-modes-readable-on-their-hard-graphs:
+  id: b9a20e12-e2d3-410d-9af7-b2539b76a419
+  path: product.milestone.layout-modes-readable-on-their-hard-graphs
+  spec_node_id: product.milestone
+  type: milestone
+  layer_id: product
+  name: Layout modes readable on their hard graphs
+  description: force, organic, radial-tree and galaxy fix the defects the layout loop's 2026-12-13 re-baseline found, each judged by a deterministic check in Heimdall's own tests or benchmark rather than by loop runs.
+  attributes:
+    status: active
+    documentation: "force, organic, radial-tree and galaxy fix the defects the layout loop's 2026-12-13 re-baseline found, each judged by a deterministic check in Heimdall's own tests or benchmark rather than by loop runs. Done when: Heimdall's tests measure community separation, fit-to-view legibility, long edges and edges through nodes (#791); force and force-clustered separate karate-club's communities, community-separation >= 1.48 (#592); organic leaves no node on an edge that dominates the bounding box on motivation-cross-layer (#593); radial-tree fit-to-view legibility >= 12 on us-budget and technology-layer (#594); galaxy draws no edge across a node body on dr-business, and a gbif-rodentia drag frame stays within 16.7 ms (#595). GitHub milestone 20."
+  metadata:
+    created_at: 2026-12-23T19:08:54.995Z
+    updated_at: 2026-12-23T19:08:54.995Z
+    version: 1
 product.milestone.layout-scene-model-and-svg-exporter:
   id: e735ba35-9b34-4685-85a5-bb90d0168d7d
   path: product.milestone.layout-scene-model-and-svg-exporter
@@ -112,11 +127,11 @@ product.milestone.layout-scene-model-and-svg-exporter:
   description: The layout engine emits a renderer-independent scene model (positions, node shapes, layer index as z, per-edge polylines) that the SVG canvas renders, plus a pure SVG exporter that gives portable vector output and headless rendering.
   attributes:
     status: proposed
-    documentation: "The layout engine emits a renderer-independent scene model (positions, node shapes, layer index as z, per-edge polylines) that the SVG canvas renders, plus a pure SVG exporter that gives portable vector output and headless rendering. Done when: Every layout mode returns a scene model, not canvas state; GraphCanvas renders from the scene model; A pure exportSvg(scene) function produces standalone SVG; The layout loop renders headlessly through the exporter."
+    documentation: "The layout engine emits a renderer-independent scene model (positions, node shapes, layer index as z, per-edge polylines) that the SVG canvas renders, plus a pure SVG exporter that gives portable vector output and headless rendering. Done when: Every layout mode returns a scene model, not canvas state; GraphCanvas renders from the scene model; A pure exportSvg(scene) function produces standalone SVG; Headless tools, the layout loop's renderer among them (the loop is set aside since 2026-12-23), render through the exporter."
   metadata:
     created_at: 2026-12-13T13:53:36.806Z
-    updated_at: 2026-12-13T13:53:36.806Z
-    version: 1
+    updated_at: 2026-12-23T19:13:54.058Z
+    version: 2
 product.milestone.n-0-16-2-theme-fonts-and-security-updates:
   id: 3c2f1a76-bae2-47b3-b043-cdcf858faeb8
   path: product.milestone.n-0-16-2-theme-fonts-and-security-updates
@@ -289,14 +304,14 @@ product.milestone.organic-without-stranded-outliers:
   type: milestone
   layer_id: product
   name: Organic without stranded outliers
-  description: The organic layout settles a weakly connected node near what it connects to, not at the edge of the frame.
+  description: "The organic layout settles a weakly connected node near what it connects to, not at the edge of the frame, as its vision asks. Named a defect for its own Layout run on 2026-11-17 (layout-loop #25). Set aside on 2026-12-23: it waits for 'Redefine refinement and optimization'."
   attributes:
-    status: active
-    documentation: "The organic layout settles a weakly connected node near what it connects to, not at the edge of the frame. Done when: No compactness critical from organic's Stage 1 judge on motivation-cross-layer; The hard tier holds on every organic fixture; The layered views that use organicLayout keep their baselines or change for the better."
+    status: proposed
+    documentation: "Set aside. The organic layout settles a weakly connected node near what it connects to, not at the edge of the frame, as its vision asks. Named a defect for its own Layout run on 2026-11-17 (layout-loop #25). Set aside on 2026-12-23 with the layout loop; it waits for 'Redefine refinement and optimization' to be reached, and its criteria that name the loop's judge will be restated then. Done when: No compactness critical from organic's Stage 1 judge on motivation-cross-layer; The hard tier holds on every organic fixture; The layered views that use organicLayout keep their baselines or change for the better."
   metadata:
     created_at: 2026-12-13T13:53:36.025Z
-    updated_at: 2026-12-13T13:53:36.025Z
-    version: 1
+    updated_at: 2026-12-23T19:13:54.058Z
+    version: 2
 product.milestone.orthogonal-grid-and-bus-trunks:
   id: f0f6895e-2766-4999-bd97-f0a16d8c3266
   path: product.milestone.orthogonal-grid-and-bus-trunks
@@ -319,14 +334,14 @@ product.milestone.orthogonal-passes-stage-1:
   type: milestone
   layer_id: product
   name: Orthogonal passes Stage 1
-  description: The orthogonal layout's placement is fixed so the mode passes Stage 1 of the layout loop, labels included, and ships under the amended ship rule.
+  description: The orthogonal layout's placement is fixed so the mode passes Stage 1 of the layout loop, labels included, and ships under the amended ship rule. Reached on 2026-12-12; the loop was set aside on 2026-12-23.
   attributes:
     status: completed
-    documentation: "The orthogonal layout's placement is fixed so the mode passes Stage 1 of the layout loop, labels included, and ships under the amended ship rule. Done when: Orthogonal passes Stage 1 on every Stage 1 fixture, judge majority of 3; motivation-cross-layer on today's label-aware baselines: bends <= 1.0, crossings <= 5; No new label-label-overlap or label-node-overlap failures; The placement change ships in a heimdall PR with the demo guard passing. Reached on 2026-12-12."
+    documentation: "The orthogonal layout's placement is fixed so the mode passes Stage 1 of the layout loop, labels included, and ships under the amended ship rule. Done when: Orthogonal passes Stage 1 on every Stage 1 fixture, judge majority of 3; motivation-cross-layer on today's label-aware baselines: bends <= 1.0, crossings <= 5; No new label-label-overlap or label-node-overlap failures; The placement change ships in a heimdall PR with the demo guard passing. Reached on 2026-12-12, on the layout loop's judges. The loop, its stages, judges and demo guard were set aside on 2026-12-23 until its revamp; layout changes are judged by Heimdall's own checks now."
   metadata:
     created_at: 2026-12-13T13:53:35.582Z
-    updated_at: 2026-12-13T13:53:35.582Z
-    version: 1
+    updated_at: 2026-12-23T19:13:54.058Z
+    version: 2
 product.milestone.orthogonal-router-at-scale:
   id: cbe7904c-a507-4126-bb8c-f1c1b09245c4
   path: product.milestone.orthogonal-router-at-scale
@@ -341,4 +356,19 @@ product.milestone.orthogonal-router-at-scale:
   metadata:
     created_at: 2026-12-13T13:53:34.523Z
     updated_at: 2026-12-13T13:53:34.523Z
+    version: 1
+product.milestone.redefine-refinement-and-optimization:
+  id: b3ac53e8-5bb3-4d73-aff0-1648d734572d
+  path: product.milestone.redefine-refinement-and-optimization
+  spec_node_id: product.milestone
+  type: milestone
+  layer_id: product
+  name: Redefine refinement and optimization
+  description: A new definition of how Heimdall's layouts are refined and optimized, to replace the layout loop and its tiers, stages and judges, which were set aside on 2026-12-23 for costing a lot of tokens for little gain. The loop's open milestones wait on it.
+  attributes:
+    status: active
+    documentation: "A new definition of how Heimdall's layouts are refined and optimized, to replace the layout loop and its tiers, stages and judges, which were set aside on 2026-12-23 for costing a lot of tokens for little gain. The loop's open milestones wait on it. Done when: A scalable way to measure and judge improvements and regressions in the layout stack, with dependable results; A structure that keeps a human judge in the refinement system while the system is built."
+  metadata:
+    created_at: 2026-12-23T19:08:54.995Z
+    updated_at: 2026-12-23T19:08:54.995Z
     version: 1

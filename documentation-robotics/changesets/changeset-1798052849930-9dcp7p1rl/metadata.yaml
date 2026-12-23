@@ -1,0 +1,18 @@
+id: changeset-1798052849930-9dcp7p1rl
+name: layout-loop-set-aside-789
+description: |-
+  The DR model stops naming the layout loop (tinkermonkey/heimdall-layout-loop) as the judge of layout changes (#789). On 2026-12-23 the loop was set aside until its revamp, with no runs; what judges a layout change now is Heimdall's own checks: unit tests, the pinned-drag measures (#786), the `npm run bench:layout` benchmark (#787), Playwright baselines, and a person reviewing renders in the PR.
+
+  **In scope:**
+  - Motivation: the driver, stakeholder, principle and requirements that name the loop, rewritten to say what judges now and that the loop is set aside, not removed; one new requirement, `motivation.requirement.layout-changes-are-judged-by-heimdalls-own-checks`, wired to the checks that satisfy it.
+  - Product: milestone mirror (dr-milestones): new `Redefine refinement and optimization` and `Layout modes readable on their hard graphs`; `Organic without stranded outliers` set aside behind the first; loop wording in milestones that still name it.
+  - Technology and testing: benchmark artifacts and the ux-navigation acceptance target reworded.
+
+  **Done when:** no element says the loop judges layout changes, each says it is set aside (decided 2026-12-23), and `model_validate` is clean. No code changes.
+created: 2026-12-23T19:07:29.958Z
+modified: 2026-12-23T19:13:56.759Z
+status: committed
+baseSnapshot: v2:sha256:850615f6f637efb4e0df00d72994d3b3db1902d9a199de7e4dd558b81a0386d9
+origin:
+  kind: plan
+purpose: plan

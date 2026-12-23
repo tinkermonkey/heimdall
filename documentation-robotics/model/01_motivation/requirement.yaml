@@ -254,7 +254,7 @@ motivation.requirement.galaxy-keeps-orbits-even-over-round-systems:
   type: requirement
   layer_id: motivation
   name: Galaxy Keeps Orbits Even Over Round Systems
-  description: "Decision #288 (2026-11-09): for parents with many satellites or one dominant branch, even orbit slots win over round systems; the trade-off is documented next to SLOT_EVENNESS_BAND and the layout-loop gate is relaxed."
+  description: "Decision #288 (2026-11-09): for parents with many satellites or one dominant branch, even orbit slots win over round systems; the trade-off is documented next to SLOT_EVENNESS_BAND, and the layout loop's gate was relaxed to match (the loop is set aside since 2026-12-23, until its revamp)."
   attributes:
     requirementType: quality
     priority: medium
@@ -264,8 +264,8 @@ motivation.requirement.galaxy-keeps-orbits-even-over-round-systems:
       - file: design-reference/issue-decisions-2026-11.md
   metadata:
     created_at: 2026-11-24T19:01:20.527Z
-    updated_at: 2026-11-24T19:01:20.527Z
-    version: 1
+    updated_at: 2026-12-23T19:13:54.057Z
+    version: 2
 motivation.requirement.graph-layout-and-edge-routing-are-separate-headless-stages:
   id: aef0f0aa-8629-4723-b7a3-232920bc9d15
   path: motivation.requirement.graph-layout-and-edge-routing-are-separate-headless-stages
@@ -338,6 +338,38 @@ motivation.requirement.large-layouts-do-not-block-the-first-paint:
   metadata:
     created_at: 2026-11-24T19:01:20.527Z
     updated_at: 2026-11-24T19:01:20.527Z
+    version: 1
+motivation.requirement.layout-changes-are-judged-by-heimdalls-own-checks:
+  id: 8226a597-e6e5-4b44-af50-75e7ff8ed4c7
+  path: motivation.requirement.layout-changes-are-judged-by-heimdalls-own-checks
+  spec_node_id: motivation.requirement
+  type: requirement
+  layer_id: motivation
+  name: Layout Changes Are Judged by Heimdall's Own Checks
+  description: "A layout change is judged by checks that run in this repo, not by the layout loop (the sibling heimdall-layout-loop harness, set aside on 2026-12-23 until its revamp, with no runs until then). The judges are: unit tests (layout engines, pinned re-layout, edge routing); the pinned-drag measures (#786, orthogonalPinnedMeasures.test.ts: the gap a drag opens, the pins held, a still re-run, the pins moved when the node set changes); the layout benchmark (#787, npm run bench:layout: each engine's time on the scaling fixtures against its budget, on demand and never in CI); the Playwright visual baselines; and a person reviewing the renders in the PR. The revamp that replaces the loop is the milestone 'Redefine refinement and optimization'."
+  attributes:
+    requirementType: quality
+    priority: high
+    obligation: must
+    documentation: "Decided 2026-12-23 (issue #789): the loop cost many tokens for little gain. Until its revamp ('Redefine refinement and optimization') is reached, these are the judges of a layout change, and no layout-loop run judges, gates or blesses one."
+  accepted_gaps:
+    - direction: incoming
+      predicate: satisfies
+      other_spec_node_id: application.applicationfunction
+      reason: "A process requirement about which checks judge a layout change, not a behaviour of one function. The checks that satisfy it are wired: the benchmark script, Vitest, the Playwright runner and the graph-layout test coverage model."
+      decided_by: agent
+      decided_at: 2026-12-23T19:09:43.266Z
+      changeset: changeset-1798052849930-9dcp7p1rl
+    - direction: incoming
+      predicate: satisfies
+      other_spec_node_id: testing.testcasesketch
+      reason: The individual test sketches already satisfy the requirement each verifies (pinned re-layout, scaling budgets, routes clear of nodes); this one is satisfied at the level of the graph-layout test coverage model, which composes their targets.
+      decided_by: agent
+      decided_at: 2026-12-23T19:09:46.213Z
+      changeset: changeset-1798052849930-9dcp7p1rl
+  metadata:
+    created_at: 2026-12-23T19:08:19.731Z
+    updated_at: 2026-12-23T19:08:19.731Z
     version: 1
 motivation.requirement.layout-engines-are-timed-against-their-scaling-budgets:
   id: 36795f19-b009-4907-83b5-a9f68f9cdbcd
@@ -523,11 +555,11 @@ motivation.requirement.orthogonal-edge-ends-follow-one-port-rule:
     requirementType: quality
     priority: high
     obligation: must
-    documentation: "The rule (Austin's rule B, amended 2026-12-14): an edge takes the simplest shape its cells allow: straight; an L out of the source's top or bottom and into the target's facing side, or the other L where a node blocks it or it crosses fewer planned legs; else a U or Z through the gap whose legs cross fewest. A side that cannot hold its ends turns some round its corners; ends of one direction and class share one port as a bus only when the node is full, or when the lattice cannot reach them from their own ports, in which case the plan is made again with those sides bused and kept when fewer edges leave it (Austin, 2026-12-14: option b and 'Yes, add it', replacing #443's trigger of more than 4 ends). Ends are ordered by where their leads turn and spaced 16 px apart (8 px when 16 does not fit) around the side's middle. Verified by src/utils/__tests__/orthogonalPorts.test.ts and the layout loop's port checks (stacked-ports hard, port-order and port-spacing soft). Part 1 (lattice path, up to 150 edges) in 0.25.0; part 2 (the channel router) follows."
+    documentation: "The rule (Austin's rule B, amended 2026-12-14): an edge takes the simplest shape its cells allow: straight; an L out of the source's top or bottom and into the target's facing side, or the other L where a node blocks it or it crosses fewer planned legs; else a U or Z through the gap whose legs cross fewest. A side that cannot hold its ends turns some round its corners; ends of one direction and class share one port as a bus only when the node is full, or when the lattice cannot reach them from their own ports, in which case the plan is made again with those sides bused and kept when fewer edges leave it (Austin, 2026-12-14: option b and 'Yes, add it', replacing #443's trigger of more than 4 ends). Ends are ordered by where their leads turn and spaced 16 px apart (8 px when 16 does not fit) around the side's middle. Verified by src/utils/__tests__/orthogonalPorts.test.ts and the Playwright baselines of the orthogonal layouts, read by a person reviewing the renders in the PR. The layout loop's port checks (stacked-ports hard, port-order and port-spacing soft) verified it until the loop was set aside on 2026-12-23, until its revamp. Part 1 (lattice path, up to 150 edges) in 0.25.0; part 2 (the channel router) follows."
   metadata:
     created_at: 2026-12-14T20:05:38.449Z
-    updated_at: 2026-12-14T20:05:38.449Z
-    version: 1
+    updated_at: 2026-12-23T19:13:54.057Z
+    version: 2
 motivation.requirement.orthogonal-page-maps-meet-the-survey-bars:
   id: c43e1338-44c9-4b12-98fe-6fea2e52c9da
   path: motivation.requirement.orthogonal-page-maps-meet-the-survey-bars
@@ -535,14 +567,14 @@ motivation.requirement.orthogonal-page-maps-meet-the-survey-bars:
   type: requirement
   layer_id: motivation
   name: Orthogonal Page Maps Meet the Survey Bars
-  description: "An orthogonal page map (pages joined by contains, views fanned from their page, navigation routes between them) is drawn within the layout-loop survey's bars: at most 1.0 bends per edge and 4 on any edge, crossings at most ceil(0.1·E), no route detour and planned port order, on a grid, at sizes up to sitemap-150; and at most 1.5 bends per edge on a grid at sitemap-150 and sitemap-500 (heimdall #559). Pages sit by the page tree alone: navigation routes do not decide position."
+  description: "An orthogonal page map (pages joined by contains, views fanned from their page, navigation routes between them) is drawn within the bars the layout loop's ux-navigation survey set, now held by Heimdall's own unit tests (navMapAcceptance.test.ts) and baselines, the loop being set aside since 2026-12-23: at most 1.0 bends per edge and 4 on any edge, crossings at most ceil(0.1·E), no route detour and planned port order, on a grid, at sizes up to sitemap-150; and at most 1.5 bends per edge on a grid at sitemap-150 and sitemap-500 (heimdall #559). Pages sit by the page tree alone: navigation routes do not decide position."
   attributes:
     priority: high
     requirementType: quality
   metadata:
     created_at: 2026-12-15T16:42:40.306Z
-    updated_at: 2026-12-15T16:42:40.306Z
-    version: 1
+    updated_at: 2026-12-23T19:13:54.057Z
+    version: 2
 motivation.requirement.orthogonal-pinned-re-layout-keeps-every-cell:
   id: ece39090-875b-4643-b2fc-9995d17ff897
   path: motivation.requirement.orthogonal-pinned-re-layout-keeps-every-cell
@@ -553,7 +585,7 @@ motivation.requirement.orthogonal-pinned-re-layout-keeps-every-cell:
   description: |-
     An orthogonal layout pinned at its own output keeps every node where it was (the #444 rule; heimdall #588 found graphs where it did not). So does one moved as a whole by any offset.
 
-    With every node pinned and one dragged (what GraphCanvas does on any drag), the held pin keeps its place and every other node keeps its cell. At most one node may change cell: the one whose cell the dragged node lands on. A pin moves only where a gap between it and the held pin needs more room, and then away from the held pin. On a held grid a gap first packs its channel's extra tracks as close as a node side's port lines, then pushes (#596). A drag should open no gap between two neighbouring lines of held nodes wider than a whole cell pitch (#600). The layout loop measures this on each Stage 3 fixture's one drag, and heimdall's own unit tests measure it on the star, spec/all, spec/structural/all and sitemap-500 fixtures (orthogonalPinnedMeasures.test.ts, #786): the gap a drag or hub drop opens, the pins held, a still re-run, and the pins that move when a node is added or removed. A star's leaf dropped between its hub and its fan opened about 29 pitches (#607) and a hub dropped into the bottom row 1.4 pitches (#622) until channel-path routing (#629); both read within the bar on main. Three nodes added to spec/all still move 10 pins (#623).
+    With every node pinned and one dragged (what GraphCanvas does on any drag), the held pin keeps its place and every other node keeps its cell. At most one node may change cell: the one whose cell the dragged node lands on. A pin moves only where a gap between it and the held pin needs more room, and then away from the held pin. On a held grid a gap first packs its channel's extra tracks as close as a node side's port lines, then pushes (#596). A drag should open no gap between two neighbouring lines of held nodes wider than a whole cell pitch (#600). Heimdall's own unit tests measure this on the star, spec/all, spec/structural/all and sitemap-500 fixtures (orthogonalPinnedMeasures.test.ts, #786): the gap a drag or hub drop opens, the pins held, a still re-run, and the pins that move when a node is added or removed. (The layout loop measured it on each Stage 3 fixture's one drag until it was set aside on 2026-12-23, until its revamp.) A star's leaf dropped between its hub and its fan opened about 29 pitches (#607) and a hub dropped into the bottom row 1.4 pitches (#622) until channel-path routing (#629); both read within the bar on main. Three nodes added to spec/all still move 10 pins (#623).
 
     The held pin is the first pinned node by id among the pins on the most common grid offset whose cell no other of them takes. A pin dropped off the grid is never held, nor is a pin that shares its grid point with another, so dropping a node onto the held pin's cell leaves the held pin in place.
 
@@ -562,11 +594,11 @@ motivation.requirement.orthogonal-pinned-re-layout-keeps-every-cell:
     requirementType: functional
     priority: high
     obligation: must
-    documentation: "Verified by heimdall's orthogonalLayout and orthogonalSnap unit tests (re-run on own output, one-node drag, the #596/#597/#600 cases), by the pinned measures in orthogonalPinnedMeasures.test.ts (#786), and by the layout loop's pinned-drag-held and pinned-drag-gap checks, which read every Stage 3 fixture at every card profile."
+    documentation: "Verified by heimdall's orthogonalLayout and orthogonalSnap unit tests (re-run on own output, one-node drag, the #596/#597/#600 cases) and by the pinned measures in orthogonalPinnedMeasures.test.ts (#786). The layout loop's pinned-drag-held and pinned-drag-gap checks, which read every Stage 3 fixture at every card profile, verified it too until the loop was set aside on 2026-12-23, until its revamp."
   metadata:
     created_at: 2026-12-13T18:20:21.248Z
-    updated_at: 2026-12-23T16:02:56.431Z
-    version: 2
+    updated_at: 2026-12-23T19:13:54.057Z
+    version: 3
 motivation.requirement.orthogonal-routes-clear-nodes-and-other-routes-on-large-graphs:
   id: 1bac38dd-30ef-43c0-87f8-9970756b0739
   path: motivation.requirement.orthogonal-routes-clear-nodes-and-other-routes-on-large-graphs
@@ -579,11 +611,11 @@ motivation.requirement.orthogonal-routes-clear-nodes-and-other-routes-on-large-g
     requirementType: quality
     priority: high
     obligation: must
-    documentation: Verified by the layout loop's Stage 3 checks edge-through-node (10 px clearance) and segment-overlap (bus groups exempt) on spec/all and pathological/star, and by the orthogonalLayout channel router capacity (#563) unit tests.
+    documentation: "Verified by the orthogonalLayout unit tests: the channel router capacity (#563) tests and the through-node and shared-segment checks in orthogonalLayout.test.ts, which run on seeded random graphs, hub graphs and a synthetic star. The layout loop ran edge-through-node (10 px clearance) and segment-overlap (bus groups exempt) as Stage 3 checks on the spec/all and pathological/star fixtures until it was set aside on 2026-12-23, until its revamp."
   metadata:
     created_at: 2026-12-13T16:56:26.336Z
-    updated_at: 2026-12-13T16:56:26.336Z
-    version: 1
+    updated_at: 2026-12-23T19:13:54.057Z
+    version: 2
 motivation.requirement.package-loads-as-plain-esm-in-node-ssr-and-test-runners:
   id: 23503859-7a79-43f5-8da8-bd7383cd8178
   path: motivation.requirement.package-loads-as-plain-esm-in-node-ssr-and-test-runners
