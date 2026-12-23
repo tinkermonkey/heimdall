@@ -41967,6 +41967,24 @@ testing.testcasesketch.plan-ports-587-buses-declares-no-bus-with-buses-false-cou
     created_at: 2026-12-14T21:23:25.170Z
     updated_at: 2026-12-14T21:23:25.170Z
     version: 1
+testing.testcasesketch.plan-ports-587-buses-reports-the-groups-it-declares-numbered-from-0-with-a-hub-each-and-takes-none-82de182b:
+  id: b5fd6343-d7ec-4cc3-bbc9-f4a789495c8c
+  path: testing.testcasesketch.plan-ports-587-buses-reports-the-groups-it-declares-numbered-from-0-with-a-hub-each-and-takes-none-82de182b
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: planPorts (#587) buses > reports the groups it declares, numbered from 0 with a hub each, and takes none in (#783)
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: src/utils/__tests__/orthogonalPorts.test.ts
+        symbol: planPorts (#587) buses > reports the groups it declares, numbered from 0 with a hub each, and takes none in (#783)
+  metadata:
+    created_at: 2026-12-23T15:30:40.610Z
+    updated_at: 2026-12-23T15:30:40.610Z
+    version: 1
 testing.testcasesketch.plan-ports-587-invariants-holds-on-trials-random-graphs-at-w-x-h:
   id: 4b6ec2f8-6094-4b23-b9a4-c8cdbb8fe734
   path: testing.testcasesketch.plan-ports-587-invariants-holds-on-trials-random-graphs-at-w-x-h
@@ -44195,23 +44213,23 @@ testing.testcasesketch.route-channels-hub-buses-and-overflow-routes-563-draws-ev
     created_at: 2026-12-13T22:22:29.103Z
     updated_at: 2026-12-15T22:05:31.609Z
     version: 1
-testing.testcasesketch.route-channels-hub-buses-and-overflow-routes-563-routes-every-edge-when-they-are-declared-one-bus-0d9f800f:
-  id: c8b4f921-b740-4d2e-8ee9-bf9fcdeb18c8
-  path: testing.testcasesketch.route-channels-hub-buses-and-overflow-routes-563-routes-every-edge-when-they-are-declared-one-bus-0d9f800f
+testing.testcasesketch.route-channels-hub-buses-and-overflow-routes-563-routes-every-edge-into-a-hub-the-plan-declares-one-a19976f9:
+  id: ca27f574-e7a2-4629-ba79-9b6090ff8da2
+  path: testing.testcasesketch.route-channels-hub-buses-and-overflow-routes-563-routes-every-edge-into-a-hub-the-plan-declares-one-a19976f9
   spec_node_id: testing.testcasesketch
   type: testcasesketch
   layer_id: testing
-  name: routeChannels hub buses and overflow routes (#563) > routes every edge when they are declared one bus on their hub (hubOf)
+  name: routeChannels hub buses and overflow routes (#563) > routes every edge into a hub the plan declares one bus on
   attributes:
     status: automated
   source_reference:
     provenance: extracted
     locations:
       - file: src/utils/__tests__/orthogonalChannelRouter.test.ts
-        symbol: routeChannels hub buses and overflow routes (#563) > routes every edge when they are declared one bus on their hub (hubOf)
+        symbol: routeChannels hub buses and overflow routes (#563) > routes every edge into a hub the plan declares one bus on
   metadata:
     created_at: 2026-12-13T22:22:29.103Z
-    updated_at: 2026-12-13T22:22:29.103Z
+    updated_at: 2026-12-23T15:22:30.109Z
     version: 1
 testing.testcasesketch.route-channels-with-a-port-plan-587-deals-a-sides-planned-lines-among-its-ends-by-where-their-paths-cbbe21cc:
   id: 471f0103-66d2-4e22-a08d-c3e599f58db3

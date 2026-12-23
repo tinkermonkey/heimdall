@@ -90,8 +90,10 @@ describe('routeChannels hub buses and overflow routes (#563)', () => {
     r.geometry(Array.from({ length: 11 }, (_, t) => t * 100), Array.from({ length: 11 }, (_, t) => t * 80)).forEach(pl => expect(pl.length).toBeGreaterThanOrEqual(2))
   })
 
-  it('routes every edge when they are declared one bus on their hub (hubOf)', () => {
-    const r = routeChannels(input({ groups: edgeEnds.map(() => 0), hubOf: new Map([[0, hub]]) }))
+  it('routes every edge into a hub the plan declares one bus on', () => {
+    const planOut = input()
+    expect(planOut.groups!.some(g => g !== undefined)).toBe(true) // the hub's sides are full: the plan buses their ends itself
+    const r = routeChannels(planOut)
     expect(r.failed).toEqual([])
     expect(r.overflow).toEqual([])
   })

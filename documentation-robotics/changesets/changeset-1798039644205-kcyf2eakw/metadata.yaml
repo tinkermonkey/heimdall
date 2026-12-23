@@ -1,0 +1,14 @@
+id: changeset-1798039644205-kcyf2eakw
+name: extract-c032ece..5ddba42
+description: "As-built record of #783 (unused groups input removed from planPorts) since origin/main, to verify the port-plan-groups-input-783 plan."
+created: 2026-12-23T15:27:24.228Z
+modified: 2026-12-23T15:35:29.213Z
+status: recorded
+baseSnapshot: v2:sha256:fc81ee4ea2123586c4b173afbb14655c47863bc27bb876c25c8bccc47a133518
+origin:
+  kind: extract
+purpose: verification
+verifies: changeset-1798039331945-g2dtfb5yl
+scope:
+  since: origin/main
+  codeCommit: 5ddba42f042ac97af718ddae307be331f763f280

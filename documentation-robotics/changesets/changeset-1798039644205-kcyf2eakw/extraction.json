@@ -1,0 +1,41 @@
+{
+  "version": 1,
+  "changesetId": "changeset-1798039644205-kcyf2eakw",
+  "changesetName": "extract-c032ece..5ddba42",
+  "gitHead": "4bdc7d81c10ee91195d892491cb98ec623f70fab",
+  "since": "origin/main",
+  "base": "c032ece63722bea1f06b6b0ebf6350eb21379998",
+  "layers": null,
+  "writtenAt": "2026-12-23T15:34:47.671Z",
+  "staged": [
+    {
+      "id": "testing.testcasesketch.route-channels-hub-buses-and-overflow-routes-563-routes-every-edge-into-a-hub-the-plan-declares-one-a19976f9",
+      "file": "src/utils/__tests__/orthogonalChannelRouter.test.ts",
+      "symbol": "routeChannels hub buses and overflow routes (#563) > routes every edge into a hub the plan declares one bus on",
+      "name": "routeChannels hub buses and overflow routes (#563) > routes every edge into a hub the plan declares one bus on",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.plan-ports-587-buses-reports-the-groups-it-declares-numbered-from-0-with-a-hub-each-and-takes-none-82de182b",
+      "file": "src/utils/__tests__/orthogonalPorts.test.ts",
+      "symbol": "planPorts (#587) buses > reports the groups it declares, numbered from 0 with a hub each, and takes none in (#783)",
+      "name": "planPorts (#587) buses > reports the groups it declares, numbered from 0 with a hub each, and takes none in (#783)",
+      "origin": {
+        "by": "agent"
+      }
+    }
+  ],
+  "updated": [],
+  "candidateDeletes": [
+    "testing.testcasesketch.route-channels-hub-buses-and-overflow-routes-563-routes-every-edge-when-they-are-declared-one-bus-0d9f800f"
+  ],
+  "suggestedLinks": [
+    "testing.testcasesketch.route-channels-deferred-line-refinement-563-refines-a-routing-made-with-refine-false-to-exactly-the-bb6fd8c2::tests::application.applicationfunction.orthogonal-port-plan",
+    "testing.testcasesketch.route-channels-deferred-line-refinement-563-refines-to-the-same-drawing-as-before-618-sped-up-its-04c767bd::tests::application.applicationfunction.orthogonal-port-plan",
+    "testing.testcasesketch.route-channels-hub-buses-and-overflow-routes-563-draws-every-edge-into-a-hub-whose-sides-cannot-1613d1cb::tests::application.applicationfunction.orthogonal-port-plan",
+    "testing.testcasesketch.route-channels-hub-buses-and-overflow-routes-563-routes-every-edge-into-a-hub-the-plan-declares-one-a19976f9::tests::application.applicationfunction.orthogonal-port-plan"
+  ],
+  "suggestedDeletes": []
+}

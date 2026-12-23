@@ -117,6 +117,23 @@ describe('planPorts (#587) buses', () => {
   // rest through the L's other branch would differ: the leaves sit in its column band via tree edges).
   const leaves = (k: number): Array<[number, number]> => Array.from({ length: k }, (_, i) => [i, 1])
 
+  it('reports the groups it declares, numbered from 0 with a hub each, and takes none in (#783)', () => {
+    // The plan alone declares buses: ids run 0, 1, 2 ... in the order declared, every group has its hub in hubOf, and
+    // every member of a group has that hub for an end. A 48 x 20 hub with 12 children down a diagonal fills its bottom.
+    const cells: Array<[number, number]> = Array.from({ length: 13 }, (_, i) => [i, i])
+    const edges: Array<[number, number]> = Array.from({ length: 12 }, (_, i) => [0, i + 1])
+    const p = plan(cells, edges, { slotClass: edges.map(() => 0) }, [48, 20])
+    const ids = [...new Set(p.groups.filter((g): g is number => g !== undefined))].sort((a, b) => a - b)
+    expect(ids.length).toBeGreaterThan(0)
+    expect(ids).toEqual(ids.map((_, i) => i))
+    expect([...p.hubOf.keys()].sort((a, b) => a - b)).toEqual(ids)
+    p.groups.forEach((g, ei) => { if (g !== undefined) expect(edges[ei]).toContain(p.hubOf.get(g)) })
+    // Re-planned from the same input: the same groups.
+    const again = plan(cells, edges, { slotClass: edges.map(() => 0) }, [48, 20])
+    expect(again.groups).toEqual(p.groups)
+    expect([...again.hubOf]).toEqual([...p.hubOf])
+  })
+
   it('buses a side only when its node cannot hold its ends: one port per side, direction and class', () => {
     // Austin, 2026-12-14: no bus while the ends fit (#443's trigger of more than 4 ends is gone). A 48 x 20 hub
     // with children down a diagonal: every L leaves its bottom, which has 5 lines, its left and right 1 each.
@@ -286,7 +303,7 @@ describe('planPorts (#587) invariants', () => {
         p.ports.forEach((pp, ei) => pp!.forEach((q, end) => {
           const node = edges[ei][end], b = boxes[node]
           if (Math.abs(q.offset) > (q.side === 1 || q.side === 3 ? b.hw : b.hh) - 3 + 1e-9) past++
-          const g = p.groups[ei], shared = g !== undefined && (p.hubOf.get(g) ?? edges[ei][0]) === node
+          const g = p.groups[ei], shared = g !== undefined && p.hubOf.get(g) === node
           const key = node * 4 + q.side
           ;(units.get(key) ?? units.set(key, new Map()).get(key)!).set(shared ? `g${g}` : `e${ei}:${end}`, q.offset)
         }))
