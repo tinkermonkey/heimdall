@@ -1,0 +1,10 @@
+id: changeset-1798049380984-gtpv797k1
+name: image-tile-615-badge-corner
+description: "Follow-up to the landed image-tile-615 plan (#615): ImageTile gains `badge` (an always-visible top-right mark) and `corner` (a top-right control shown with the bar), and its caption is set in mono, per Austin's ruling on the PR. Adds the unit and Playwright test cases for them to the existing coverage targets."
+created: 2026-12-23T18:09:41.019Z
+modified: 2026-12-23T18:11:40.915Z
+status: committed
+baseSnapshot: v2:sha256:04613222e1d185f7760e4faf0bd7da9852d37d62a1315317f0bc8f219c17892a
+origin:
+  kind: plan
+purpose: plan

@@ -14560,6 +14560,24 @@ testing.testcasesketch.image-tile-shortcuts-runs-an-action-when-its-key-is-press
     created_at: 2026-12-23T17:40:29.580Z
     updated_at: 2026-12-23T17:40:29.580Z
     version: 1
+testing.testcasesketch.image-tile-structure-a-click-on-the-corner-control-or-the-corner-around-it-neither-opens-nor-selects:
+  id: b9a1ff3b-1ef7-4adf-94c5-a059adedd027
+  path: testing.testcasesketch.image-tile-structure-a-click-on-the-corner-control-or-the-corner-around-it-neither-opens-nor-selects
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: ImageTile structure > a click on the corner control, or the corner around it, neither opens nor selects
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: src/components/__tests__/ImageTile.test.tsx
+        symbol: ImageTile structure > a click on the corner control, or the corner around it, neither opens nor selects
+  metadata:
+    created_at: 2026-12-23T18:10:15.480Z
+    updated_at: 2026-12-23T18:10:15.480Z
+    version: 1
 testing.testcasesketch.image-tile-structure-compact-draws-every-action-as-an-icon-button-the-first-still-accent-an-action-dd056399:
   id: f6ee5a5c-5b74-4254-b87c-03064bc86f12
   path: testing.testcasesketch.image-tile-structure-compact-draws-every-action-as-an-icon-button-the-first-still-accent-an-action-dd056399
@@ -14577,6 +14595,24 @@ testing.testcasesketch.image-tile-structure-compact-draws-every-action-as-an-ico
   metadata:
     created_at: 2026-12-23T17:40:29.580Z
     updated_at: 2026-12-23T17:40:29.580Z
+    version: 1
+testing.testcasesketch.image-tile-structure-draws-a-badge-and-a-corner-control-in-the-image-the-corner-after-the-toolbar-09f64db7:
+  id: 5e8f99a0-264f-4b99-9d86-210e813dd38f
+  path: testing.testcasesketch.image-tile-structure-draws-a-badge-and-a-corner-control-in-the-image-the-corner-after-the-toolbar-09f64db7
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: ImageTile structure > draws a badge and a corner control in the image, the corner after the toolbar in the DOM
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: src/components/__tests__/ImageTile.test.tsx
+        symbol: ImageTile structure > draws a badge and a corner control in the image, the corner after the toolbar in the DOM
+  metadata:
+    created_at: 2026-12-23T18:10:15.480Z
+    updated_at: 2026-12-23T18:10:15.480Z
     version: 1
 testing.testcasesketch.image-tile-structure-draws-no-figcaption-without-a-caption:
   id: d04245e1-d040-48e1-8a31-33dfd146036d
@@ -25680,6 +25716,24 @@ testing.testcasesketch.integration-image-tile-single-key-shortcuts-act-only-whil
   metadata:
     created_at: 2026-12-23T17:40:29.581Z
     updated_at: 2026-12-23T17:40:29.581Z
+    version: 1
+testing.testcasesketch.integration-image-tile-the-badge-always-shows-the-corner-control-shows-with-the-bar:
+  id: 60881b4b-35d7-47fe-9184-98cbdccd3377
+  path: testing.testcasesketch.integration-image-tile-the-badge-always-shows-the-corner-control-shows-with-the-bar
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: "integration: ImageTile > the badge always shows; the corner control shows with the bar"
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: tests/image-tile.spec.ts
+        symbol: "integration: ImageTile > the badge always shows; the corner control shows with the bar"
+  metadata:
+    created_at: 2026-12-23T18:10:15.480Z
+    updated_at: 2026-12-23T18:10:15.480Z
     version: 1
 testing.testcasesketch.integration-image-tile-the-bar-shows-on-hover-and-on-keyboard-focus-not-at-rest:
   id: a2fbe74b-4188-4048-8e64-e16fa20d5a8e

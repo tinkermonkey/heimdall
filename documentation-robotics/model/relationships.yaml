@@ -28595,6 +28595,11 @@
   layer: testing
   category: structural
 - source: testing.testcoveragetarget.image-tile-integration-tests
+  target: testing.testcasesketch.integration-image-tile-the-badge-always-shows-the-corner-control-shows-with-the-bar
+  predicate: composes
+  layer: testing
+  category: structural
+- source: testing.testcoveragetarget.image-tile-integration-tests
   target: testing.testcasesketch.integration-image-tile-the-bar-shows-on-hover-and-on-keyboard-focus-not-at-rest
   predicate: composes
   layer: testing
@@ -28756,7 +28761,17 @@
   layer: testing
   category: structural
 - source: testing.testcoveragetarget.image-tile-unit-tests
+  target: testing.testcasesketch.image-tile-structure-a-click-on-the-corner-control-or-the-corner-around-it-neither-opens-nor-selects
+  predicate: composes
+  layer: testing
+  category: structural
+- source: testing.testcoveragetarget.image-tile-unit-tests
   target: testing.testcasesketch.image-tile-structure-compact-draws-every-action-as-an-icon-button-the-first-still-accent-an-action-dd056399
+  predicate: composes
+  layer: testing
+  category: structural
+- source: testing.testcoveragetarget.image-tile-unit-tests
+  target: testing.testcasesketch.image-tile-structure-draws-a-badge-and-a-corner-control-in-the-image-the-corner-after-the-toolbar-09f64db7
   predicate: composes
   layer: testing
   category: structural

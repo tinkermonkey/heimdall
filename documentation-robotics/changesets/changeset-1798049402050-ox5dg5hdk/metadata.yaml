@@ -1,0 +1,14 @@
+id: changeset-1798049402050-ox5dg5hdk
+name: extract-615-badge-corner
+description: As-built record of the ImageTile badge and corner follow-up (#615), to verify the image-tile-615-badge-corner plan
+created: 2026-12-23T18:10:02.079Z
+modified: 2026-12-23T18:11:40.985Z
+status: recorded
+baseSnapshot: v2:sha256:04613222e1d185f7760e4faf0bd7da9852d37d62a1315317f0bc8f219c17892a
+origin:
+  kind: extract
+purpose: verification
+verifies: changeset-1798049380984-gtpv797k1
+scope:
+  since: origin/main
+  codeCommit: 49554eac3fc7d4c564ded903b6b5d1426092eee3
