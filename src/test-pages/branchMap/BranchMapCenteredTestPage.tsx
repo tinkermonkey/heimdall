@@ -8,7 +8,7 @@ import './BranchMapCenteredTestPage.css'
 
 // The centered branch map on Heimdall's own project (fixtures/branchMapCenteredSample.ts), in a page
 // that scrolls: the map fits the page width and takes its content height.
-//   ?example=branch-map-centered&fold=0|1&dropped=0|1&select=<id>&dark=1&autoheight=0|1&data=subs|dense|house&width=tasks
+//   ?example=branch-map-centered&fold=0|1&dropped=0|1&select=<id>&dark=1&autoheight=0|1&data=subs|dense|house&width=tasks&layoutwidth=<px>
 const params = new URLSearchParams(window.location.search)
 
 const nameOf = (item: BranchMapCenteredItem) => (item.kind === 'lane' ? item.lane.line.label : (item.node.station?.label ?? item.node.text))
@@ -36,6 +36,10 @@ export default function BranchMapCenteredTestPage() {
       : branchMapCenteredSample
     return { ...picked, fold: undefined }
   }, [source])
+
+  // layoutwidth: the layout's own width in px (default 1440). A narrow one crowds the columns, each a fraction of a side.
+  const layoutWidth = Number(params.get('layoutwidth')) || undefined
+  const layoutOptions = useMemo(() => (layoutWidth ? { width: layoutWidth } : undefined), [layoutWidth])
 
   // Line widths by tasks carried, and the legend the page draws from the scene's scale.
   const weighted = params.get('width') === 'tasks'
@@ -70,6 +74,7 @@ export default function BranchMapCenteredTestPage() {
         className="bmcen__map"
         data-testid="branch-map-centered"
         data={data}
+        layoutOptions={layoutOptions}
         width={weighted ? 'tasks' : 'off'}
         autoHeight={autoHeight}
         foldHistory={folded}
