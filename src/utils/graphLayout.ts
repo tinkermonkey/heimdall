@@ -904,8 +904,10 @@ export function finitePositions(
 // forceLayout() above treats every node as equally repelled from every
 // other node, pulled toward one shared center — it spreads nodes evenly,
 // which is the opposite of what a graph with real community structure
-// wants for readability (see docs/layout-loop-design.md's clustering
-// section). clusteredForceLayout() is strictly additive/opt-in: it doesn't
+// wants for readability (the layout loop's design note on clustering, which
+// is set aside but still the fullest account of why:
+// https://github.com/tinkermonkey/heimdall-layout-loop/blob/0c5e48c798624430c6decc819f0ea051f761366e/docs/layout-loop-design.md#L718).
+// clusteredForceLayout() is strictly additive/opt-in: it doesn't
 // change forceLayout()'s behavior for any existing caller, and is only
 // reached if a caller explicitly chooses it (GraphCanvas's
 // layout="force-clustered").
@@ -956,8 +958,8 @@ export interface ClusteredLayoutOptions extends ForceLayoutOptions {
 // node's, and using node-scale constants unmodified would under-space
 // clusters relative to their own size. These are a reasonable starting
 // heuristic, not a tuned result — expected to be refined like any other
-// forceLayout constant via this repo's normal PROPOSE loop
-// (docs/layout-loop-design.md), not treated as final here.
+// forceLayout constant (tune on the fixtures, judge the renders), not
+// treated as final here.
 const MACRO_SPRING_LENGTH_FACTOR = 1.2
 const MACRO_MIN_SPRING_LENGTH = 160
 const BASE_SPRING_LENGTH = 160

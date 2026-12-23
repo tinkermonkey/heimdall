@@ -447,7 +447,7 @@ describe('orthogonalLayout channel router (graphs the lattice router cannot rout
     }
   }, 60_000)
 
-  it('lays out a 400-node component well inside the Stage 3 budget', () => {
+  it('lays out a 400-node component well inside the 3 s large-graph budget (the one npm run bench:layout reports against)', () => {
     const { nodes, edges } = hubGraph(400, 400, 3)
     // Best of three, against a budget with headroom: one slow run under load (3007ms once, on a busy
     // machine, against a 3000ms bound) must not fail the test, while a real slowdown makes every run

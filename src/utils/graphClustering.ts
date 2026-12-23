@@ -3,16 +3,19 @@
 // Used to derive relationship-based clusters for the opt-in
 // clusteredForceLayout() (see graphLayout.ts) — cluster membership comes
 // from the graph's own edge structure, not from node metadata, since most
-// fixtures don't carry a usable group/kind field (see
-// docs/layout-loop-design.md's clustering section for why).
+// graphs don't carry a usable group/kind field (the set-aside layout loop's
+// design note has the reasoning, under "Pipeline", graphClustering.ts:
+// https://github.com/tinkermonkey/heimdall-layout-loop/blob/0c5e48c798624430c6decc819f0ea051f761366e/docs/layout-loop-design.md#L718).
 //
-// Determinism is required (not just nice-to-have): the layout loop's
-// scoring depends on reproducible layouts across runs of the same input,
-// same discipline scripts/generate-corpus.mjs already documents for fixture
-// generation. This implementation never uses Math.random or wall-clock
-// time, always iterates nodes/communities in a fixed order (the order
-// `nodeIds` was passed in, or ascending numeric index derived from it), and
-// breaks every tie by preferring the lowest community index.
+// Determinism is required (not just nice-to-have): Heimdall's unit tests and
+// Playwright baselines compare a layout against a stored result, so the same
+// input must give the same clusters on every run; and an incremental or
+// pinned re-layout starts from the clusters the last layout drew, so a small
+// change to the input must not reshuffle them. This implementation never
+// uses Math.random or wall-clock time, always iterates nodes/communities in
+// a fixed order (the order `nodeIds` was passed in, or ascending numeric
+// index derived from it), and breaks every tie by preferring the lowest
+// community index.
 //
 // Standard two-phase Louvain (Blondel et al. 2008):
 //   Phase 1 (local moving): repeatedly move each node into whichever

@@ -2,7 +2,8 @@ import { test, expect } from '@playwright/test'
 
 // layout="orthogonal" smoke: DOM assertions only (no screenshot baselines) so the spec is
 // platform-independent. The engine's own post-conditions are unit-tested in
-// src/utils/__tests__/orthogonalLayout.test.ts and gated by heimdall-layout-loop's Stage 1 checks;
+// src/utils/__tests__/orthogonalLayout.test.ts and held by Heimdall's own checks (those unit tests, the pinned-drag
+// measures in orthogonalPinnedMeasures.test.ts, `npm run bench:layout`, and the Playwright baselines);
 // this verifies the GraphCanvas wiring renders every node, overlap-free, with no console errors.
 test.describe('integration: Orthogonal Layout', () => {
   test('renders every node without overlapping bounding boxes', async ({ page }) => {
