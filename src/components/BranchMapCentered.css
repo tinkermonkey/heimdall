@@ -323,7 +323,7 @@ body.dark-canvas .branch-map-centered__dropped-control text {
 
 /* The head's hit area: its mark, its label's box and the gap between, so a click or hover anywhere on the head lands on it.
    A sibling of the head, so the head's own bounds stay what is drawn. The label's text takes no pointer events (below):
-   this rect is the only target, and it stops short of the next column's line. */
+   this rect and the mark take the pointer, and the rect stops short of the next column's line. */
 .branch-map-centered__head-hit {
   fill: transparent;
   stroke: none;

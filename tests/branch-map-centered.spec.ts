@@ -265,46 +265,55 @@ test.describe('BranchMap, centered layout', () => {
   }
 
   // A head's label text takes no pointer events (#800): where its characters cross another lane's line (a narrow
-  // layout), that line takes the click and the hover, not the head.
-  test('a head label’s text leaves the pointer to a neighbouring column’s line it crosses', async ({ page }) => {
-    await page.setViewportSize({ width: 1280, height: 1400 })
-    await open(page, '&fold=0&data=dense&layoutwidth=600')
+  // layout), that line takes the click and the hover, not the head. The point goes to the crossed lane (its line, or
+  // its own head when that lane's head sits there), never to the head whose label it is.
+  for (const layoutWidth of [400, 600]) {
+    test(`a head label's text leaves the pointer to a neighbouring column's line it crosses (${layoutWidth}px)`, async ({ page }) => {
+      await page.setViewportSize({ width: 1280, height: 1400 })
+      await open(page, `&fold=0&data=dense&layoutwidth=${layoutWidth}`)
 
-    await expect(map(page).locator('[data-head-id] .branch-map-centered__label--head').first()).toHaveCSS('pointer-events', 'none')
+      for (const part of ['label--head', 'meta']) {
+        await expect(map(page).locator(`[data-head-id] .branch-map-centered__${part}`).first()).toHaveCSS('pointer-events', 'none')
+      }
 
-    const result = await page.evaluate(() => {
-      const root = document.querySelector('[data-testid="branch-map-centered"]')!
-      const paths = [...root.querySelectorAll<SVGPathElement>('.branch-map__line-hit')]
-      const out: { id: string; lane: string; tag: string }[] = []
-      let probed = 0
-      for (const head of root.querySelectorAll<SVGGElement>('[data-head-id]')) {
-        const id = head.getAttribute('data-head-id')!
-        const ownLane = id.replace(/-h\d*$/, '')
-        head.scrollIntoView({ block: 'center' })
-        for (const text of head.querySelectorAll('.branch-map-centered__label')) {
-          const box = text.getBoundingClientRect()
-          for (const path of paths) {
-            const lane = path.closest('[data-line-id]')?.getAttribute('data-line-id') ?? '?'
-            if (lane === ownLane) continue
-            const ctm = path.getScreenCTM()!
-            const len = path.getTotalLength()
-            for (let at = 0; at <= len; at += 1) {
-              const p = new DOMPoint(path.getPointAtLength(at).x, path.getPointAtLength(at).y).matrixTransform(ctm)
-              // Inside the label's box, on the line's centre.
-              if (p.x < box.left + 1 || p.x > box.right - 1 || p.y < box.top + 1 || p.y > box.bottom - 1) continue
-              probed++
-              const top = document.elementFromPoint(p.x, p.y)
-              const own = top && (top.closest(`[data-head-id="${id}"]`) || top.getAttribute('data-head-hit-id') === id)
-              if (own) out.push({ id, lane, tag: top!.tagName })
+      const result = await page.evaluate(() => {
+        const root = document.querySelector('[data-testid="branch-map-centered"]')!
+        const paths = [...root.querySelectorAll<SVGPathElement>('.branch-map__line-hit')]
+        const laneOf = (el: Element | null) => {
+          const id = el?.closest('[data-head-id]')?.getAttribute('data-head-id') ?? el?.getAttribute('data-head-hit-id')
+          return id ? id.replace(/-h\d*$/, '') : el?.closest('[data-line-id]')?.getAttribute('data-line-id') ?? null
+        }
+        const wrong: { head: string; crossed: string; got: string | null; tag: string }[] = []
+        let probed = 0
+        for (const head of root.querySelectorAll<SVGGElement>('[data-head-id]')) {
+          const id = head.getAttribute('data-head-id')!
+          const ownLane = id.replace(/-h\d*$/, '')
+          head.scrollIntoView({ block: 'center' })
+          for (const text of head.querySelectorAll('.branch-map-centered__label')) {
+            const box = text.getBoundingClientRect()
+            for (const path of paths) {
+              const crossed = path.closest('[data-line-id]')?.getAttribute('data-line-id') ?? '?'
+              if (crossed === ownLane) continue
+              const ctm = path.getScreenCTM()!
+              const len = path.getTotalLength()
+              for (let at = 0; at <= len; at += 1) {
+                const q = path.getPointAtLength(at)
+                const p = new DOMPoint(q.x, q.y).matrixTransform(ctm)
+                // Inside the label's box, on the line's centre.
+                if (p.x < box.left + 1 || p.x > box.right - 1 || p.y < box.top + 1 || p.y > box.bottom - 1) continue
+                probed++
+                const top = document.elementFromPoint(p.x, p.y)
+                if (laneOf(top) !== crossed) wrong.push({ head: id, crossed, got: laneOf(top), tag: top?.tagName ?? 'none' })
+              }
             }
           }
         }
-      }
-      return { out, probed }
+        return { wrong, probed }
+      })
+      expect(result.probed, 'points where a head label crosses another lane’s line were probed').toBeGreaterThan(0)
+      expect(result.wrong, 'every probed point goes to the lane whose line it is on').toEqual([])
     })
-    expect(result.probed, 'points where a head label crosses another lane’s line were probed').toBeGreaterThan(0)
-    expect(result.out, 'no probed point on another lane’s line is taken by the head').toEqual([])
-  })
+  }
 
   test('hovering a head’s label area still hovers the head', async ({ page }) => {
     await open(page)
@@ -312,10 +321,11 @@ test.describe('BranchMap, centered layout', () => {
     await head.scrollIntoViewIfNeeded()
     const spot = await head.evaluate((head) => {
       const box = head.querySelector('.branch-map-centered__label--head')!.getBoundingClientRect()
-      return { x: box.left + Math.min(8, box.width / 2), y: box.top + 4 }
+      const title = [...head.querySelectorAll('.branch-map-centered__label--head > tspan')].map((t) => t.textContent).join(' ').replace(/\s+/g, ' ').trim()
+      return { x: box.left + Math.min(8, box.width / 2), y: box.top + 4, title }
     })
     await page.mouse.move(spot.x, spot.y)
-    await expect(map(page).getByRole('tooltip')).toBeVisible()
+    await expect(map(page).getByRole('tooltip')).toContainText(spot.title)
   })
 
   test('a head draws what its run waits on after its label, and its line says so', async ({ page }) => {
