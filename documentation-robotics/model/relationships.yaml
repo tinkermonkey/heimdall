@@ -157,6 +157,11 @@
   layer: application
   category: structural
 - source: application.applicationcomponent.heimdall-ui-library-module
+  target: application.applicationfunction.centered-branch-map-head-hit-rect
+  predicate: assigned-to
+  layer: application
+  category: structural
+- source: application.applicationcomponent.heimdall-ui-library-module
   target: application.applicationfunction.centered-branch-map-line-weights
   predicate: assigned-to
   layer: application
@@ -751,6 +756,11 @@
   predicate: assigned-to
   layer: application
   category: structural
+- source: application.applicationcomponent.layout-benchmark
+  target: application.applicationfunction.layout-benchmarking
+  predicate: assigned-to
+  layer: application
+  category: structural
 - source: application.applicationcomponent.playwright-browser-launch-checker
   target: application.applicationfunction.playwright-browser-launch-checking
   predicate: assigned-to
@@ -1111,6 +1121,11 @@
   layer: application
   targetLayer: motivation
   category: structural
+- source: application.applicationfunction.centered-branch-map-head-hit-rect
+  target: application.applicationservice.branch-map-layout
+  predicate: realizes
+  layer: application
+  category: structural
 - source: application.applicationfunction.centered-branch-map-line-weights
   target: data-model.schemadefinition.centered-branch-map-layout
   predicate: accesses
@@ -1225,6 +1240,11 @@
   category: structural
 - source: application.applicationfunction.centered-branch-map-view
   target: application.applicationfunction.centered-branch-map-dropped-work
+  predicate: depends-on
+  layer: application
+  category: structural
+- source: application.applicationfunction.centered-branch-map-view
+  target: application.applicationfunction.centered-branch-map-head-hit-rect
   predicate: depends-on
   layer: application
   category: structural
@@ -2033,6 +2053,12 @@
   target: application.applicationservice.layered-graph-visualization
   predicate: realizes
   layer: application
+  category: structural
+- source: application.applicationfunction.layout-benchmarking
+  target: motivation.requirement.layout-engines-are-timed-against-their-scaling-budgets
+  predicate: satisfies
+  layer: application
+  targetLayer: motivation
   category: structural
 - source: application.applicationfunction.layout-input-cleaning
   target: application.applicationservice.graph-layout-engine-service
@@ -3833,6 +3859,11 @@
   predicate: realizes
   layer: motivation
   category: structural
+- source: motivation.requirement.layout-engines-are-timed-against-their-scaling-budgets
+  target: motivation.goal.layout-algorithms-that-scale-to-large-dense-and-pathological-graphs
+  predicate: realizes
+  layer: motivation
+  category: structural
 - source: motivation.requirement.layout-output-is-deterministic-for-a-given-input
   target: motivation.principle.deterministic-reproducible-layout-output
   predicate: realizes
@@ -4749,6 +4780,29 @@
   layer: technology
   targetLayer: application
   category: structural
+- source: technology.artifact.layout-benchmark-fixtures
+  target: motivation.requirement.layout-engines-are-timed-against-their-scaling-budgets
+  predicate: satisfies
+  layer: technology
+  targetLayer: motivation
+  category: structural
+- source: technology.artifact.layout-benchmark-script
+  target: technology.artifact.layout-benchmark-fixtures
+  predicate: depends-on
+  layer: technology
+  category: structural
+- source: technology.artifact.layout-benchmark-script
+  target: application.applicationcomponent.layout-benchmark
+  predicate: realizes
+  layer: technology
+  targetLayer: application
+  category: structural
+- source: technology.artifact.layout-benchmark-script
+  target: motivation.requirement.layout-engines-are-timed-against-their-scaling-budgets
+  predicate: satisfies
+  layer: technology
+  targetLayer: motivation
+  category: structural
 - source: technology.artifact.legacy-css-forwarder
   target: technology.artifact.bundled-stylesheet
   predicate: depends-on
@@ -4808,6 +4862,11 @@
   category: structural
 - source: technology.technologyfunction.automated-test-execution
   target: technology.artifact.layered-graph-fixture-builder
+  predicate: accesses
+  layer: technology
+  category: structural
+- source: technology.technologyfunction.automated-test-execution
+  target: technology.artifact.layout-benchmark-script
   predicate: accesses
   layer: technology
   category: structural
@@ -5713,6 +5772,12 @@
   layer: testing
   targetLayer: application
   category: structural
+- source: testing.testcasesketch.branch-map-centered-layout-a-heads-hit-area-stays-off-the-neighbouring-columns-lines-in-a-narrow-18993ef7
+  target: application.applicationfunction.centered-branch-map-view
+  predicate: tests
+  layer: testing
+  targetLayer: application
+  category: structural
 - source: testing.testcasesketch.branch-map-centered-layout-a-pointer-in-the-gap-between-a-heads-mark-and-its-label-hovers-the-head
   target: application.applicationfunction.centered-branch-map-view
   predicate: tests
@@ -5886,6 +5951,42 @@
   predicate: tests
   layer: testing
   targetLayer: ux
+  category: structural
+- source: testing.testcasesketch.budgets-the-loops-stage-3-gives-1-s-up-to-250-nodes-and-3-s-above
+  target: motivation.requirement.layout-engines-are-timed-against-their-scaling-budgets
+  predicate: satisfies
+  layer: testing
+  targetLayer: motivation
+  category: structural
+- source: testing.testcasesketch.budgets-the-loops-stage-3-gives-1-s-up-to-250-nodes-and-3-s-above
+  target: application.applicationfunction.layout-benchmarking
+  predicate: tests
+  layer: testing
+  targetLayer: application
+  category: structural
+- source: testing.testcasesketch.budgets-the-loops-stage-3-is-over-for-a-median-past-the-budget-or-not-a-number-and-not-at-it
+  target: motivation.requirement.layout-engines-are-timed-against-their-scaling-budgets
+  predicate: satisfies
+  layer: testing
+  targetLayer: motivation
+  category: structural
+- source: testing.testcasesketch.budgets-the-loops-stage-3-is-over-for-a-median-past-the-budget-or-not-a-number-and-not-at-it
+  target: application.applicationfunction.layout-benchmarking
+  predicate: tests
+  layer: testing
+  targetLayer: application
+  category: structural
+- source: testing.testcasesketch.budgets-the-loops-stage-3-lets-a-pinned-re-layout-cost-1-25-x-the-cold-median-plus-25-ms
+  target: motivation.requirement.layout-engines-are-timed-against-their-scaling-budgets
+  predicate: satisfies
+  layer: testing
+  targetLayer: motivation
+  category: structural
+- source: testing.testcasesketch.budgets-the-loops-stage-3-lets-a-pinned-re-layout-cost-1-25-x-the-cold-median-plus-25-ms
+  target: application.applicationfunction.layout-benchmarking
+  predicate: tests
+  layer: testing
+  targetLayer: application
   category: structural
 - source: testing.testcasesketch.build-section-merges-the-same-heading-across-fragments-in-canonical-order
   target: application.applicationfunction.changelog-gathering
@@ -7825,6 +7926,18 @@
   layer: testing
   targetLayer: application
   category: structural
+- source: testing.testcasesketch.fmt-ms-reads-milliseconds-under-a-second-and-seconds-above
+  target: motivation.requirement.layout-engines-are-timed-against-their-scaling-budgets
+  predicate: satisfies
+  layer: testing
+  targetLayer: motivation
+  category: structural
+- source: testing.testcasesketch.fmt-ms-reads-milliseconds-under-a-second-and-seconds-above
+  target: application.applicationfunction.layout-benchmarking
+  predicate: tests
+  layer: testing
+  targetLayer: application
+  category: structural
 - source: testing.testcasesketch.force-layout-holds-pinned-nodes-exactly-while-clearing-the-overlaps-round-them
   target: application.applicationfunction.force-directed-layout-algorithm
   predicate: tests
@@ -7887,6 +8000,66 @@
   category: structural
 - source: testing.testcasesketch.force-layout-leaves-no-overlapping-pair-on-football
   target: application.applicationfunction.force-directed-layout-algorithm
+  predicate: tests
+  layer: testing
+  targetLayer: application
+  category: structural
+- source: testing.testcasesketch.format-row-says-the-run-count-and-marks-a-median-past-its-budget-over
+  target: motivation.requirement.layout-engines-are-timed-against-their-scaling-budgets
+  predicate: satisfies
+  layer: testing
+  targetLayer: motivation
+  category: structural
+- source: testing.testcasesketch.format-row-says-the-run-count-and-marks-a-median-past-its-budget-over
+  target: application.applicationfunction.layout-benchmarking
+  predicate: tests
+  layer: testing
+  targetLayer: application
+  category: structural
+- source: testing.testcasesketch.format-row-says-when-a-run-stood-alone-for-being-past-3x-its-budget
+  target: motivation.requirement.layout-engines-are-timed-against-their-scaling-budgets
+  predicate: satisfies
+  layer: testing
+  targetLayer: motivation
+  category: structural
+- source: testing.testcasesketch.format-row-says-when-a-run-stood-alone-for-being-past-3x-its-budget
+  target: application.applicationfunction.layout-benchmarking
+  predicate: tests
+  layer: testing
+  targetLayer: application
+  category: structural
+- source: testing.testcasesketch.format-row-shows-a-stopped-measurement-as-at-least-its-time-and-a-pinned-budget-as-a-ceiling
+  target: motivation.requirement.layout-engines-are-timed-against-their-scaling-budgets
+  predicate: satisfies
+  layer: testing
+  targetLayer: motivation
+  category: structural
+- source: testing.testcasesketch.format-row-shows-a-stopped-measurement-as-at-least-its-time-and-a-pinned-budget-as-a-ceiling
+  target: application.applicationfunction.layout-benchmarking
+  predicate: tests
+  layer: testing
+  targetLayer: application
+  category: structural
+- source: testing.testcasesketch.format-table-and-summarize-counts-the-measurements-over-budget-and-names-their-fixtures-once
+  target: motivation.requirement.layout-engines-are-timed-against-their-scaling-budgets
+  predicate: satisfies
+  layer: testing
+  targetLayer: motivation
+  category: structural
+- source: testing.testcasesketch.format-table-and-summarize-counts-the-measurements-over-budget-and-names-their-fixtures-once
+  target: application.applicationfunction.layout-benchmarking
+  predicate: tests
+  layer: testing
+  targetLayer: application
+  category: structural
+- source: testing.testcasesketch.format-table-and-summarize-is-a-markdown-table-with-a-row-each
+  target: motivation.requirement.layout-engines-are-timed-against-their-scaling-budgets
+  predicate: satisfies
+  layer: testing
+  targetLayer: motivation
+  category: structural
+- source: testing.testcasesketch.format-table-and-summarize-is-a-markdown-table-with-a-row-each
+  target: application.applicationfunction.layout-benchmarking
   predicate: tests
   layer: testing
   targetLayer: application
@@ -9051,6 +9224,60 @@
   category: structural
 - source: testing.testcasesketch.grid-axis-with-pins-a-channel-packs-its-tracks-before-it-pushes-a-cell-596-pushes-the-cells-past-a-d02f64d4
   target: application.applicationfunction.orthogonal-anchor-snap-stage
+  predicate: tests
+  layer: testing
+  targetLayer: application
+  category: structural
+- source: testing.testcasesketch.head-hit-rect-collapses-to-nothing-in-a-column-no-wider-than-the-hit-half-width
+  target: application.applicationfunction.centered-branch-map-head-hit-rect
+  predicate: tests
+  layer: testing
+  targetLayer: application
+  category: structural
+- source: testing.testcasesketch.head-hit-rect-keeps-the-vertical-extent-whatever-the-column
+  target: application.applicationfunction.centered-branch-map-head-hit-rect
+  predicate: tests
+  layer: testing
+  targetLayer: application
+  category: structural
+- source: testing.testcasesketch.head-hit-rect-leaves-the-rect-whole-at-the-narrowest-column-that-still-holds-the-label
+  target: application.applicationfunction.centered-branch-map-head-hit-rect
+  predicate: tests
+  layer: testing
+  targetLayer: application
+  category: structural
+- source: testing.testcasesketch.head-hit-rect-never-reaches-the-next-column-whatever-the-width
+  target: application.applicationfunction.centered-branch-map-head-hit-rect
+  predicate: tests
+  layer: testing
+  targetLayer: application
+  category: structural
+- source: testing.testcasesketch.head-hit-rect-spans-the-mark-and-the-label-box-in-a-column-with-room
+  target: application.applicationfunction.centered-branch-map-head-hit-rect
+  predicate: tests
+  layer: testing
+  targetLayer: application
+  category: structural
+- source: testing.testcasesketch.head-hit-rect-stops-a-line-hit-half-width-short-of-the-next-column-on-the-label-side
+  target: application.applicationfunction.centered-branch-map-head-hit-rect
+  predicate: tests
+  layer: testing
+  targetLayer: application
+  category: structural
+- source: testing.testcasesketch.head-hit-rect-stops-short-by-the-line-reach-when-lines-are-drawn-heavier-than-their-hit-stroke
+  target: application.applicationfunction.centered-branch-map-head-hit-rect
+  predicate: tests
+  layer: testing
+  targetLayer: application
+  category: structural
+- source: testing.testcasesketch.head-hit-rect-stops-short-of-the-previous-column-on-the-mark-side-too
+  target: application.applicationfunction.centered-branch-map-head-hit-rect
+  predicate: tests
+  layer: testing
+  targetLayer: application
+  category: structural
+- source: testing.testcasesketch.head-hit-rect-takes-the-label-to-the-left-of-the-line-the-same-way
+  target: application.applicationfunction.centered-branch-map-head-hit-rect
   predicate: tests
   layer: testing
   targetLayer: application
@@ -13860,6 +14087,18 @@
   layer: testing
   targetLayer: ux
   category: structural
+- source: testing.testcasesketch.median-is-the-middle-of-three-and-the-lower-of-two
+  target: motivation.requirement.layout-engines-are-timed-against-their-scaling-budgets
+  predicate: satisfies
+  layer: testing
+  targetLayer: motivation
+  category: structural
+- source: testing.testcasesketch.median-is-the-middle-of-three-and-the-lower-of-two
+  target: application.applicationfunction.layout-benchmarking
+  predicate: tests
+  layer: testing
+  targetLayer: application
+  category: structural
 - source: testing.testcasesketch.modal-dismissible-668-a-modal-that-cannot-be-dismissed-still-takes-escape-so-an-overlay-under-it-a08320f5
   target: ux.librarycomponent.modal
   predicate: tests
@@ -14072,6 +14311,30 @@
   category: structural
 - source: testing.testcasesketch.node-click-selection-shift-click-adds-at-the-end-or-removes-a-selected-node
   target: application.applicationfunction.node-click-selection
+  predicate: tests
+  layer: testing
+  targetLayer: application
+  category: structural
+- source: testing.testcasesketch.npm-run-benchlayout-the-script-exits-1-with-the-usage-on-a-bad-argument
+  target: motivation.requirement.layout-engines-are-timed-against-their-scaling-budgets
+  predicate: satisfies
+  layer: testing
+  targetLayer: motivation
+  category: structural
+- source: testing.testcasesketch.npm-run-benchlayout-the-script-exits-1-with-the-usage-on-a-bad-argument
+  target: application.applicationfunction.layout-benchmarking
+  predicate: tests
+  layer: testing
+  targetLayer: application
+  category: structural
+- source: testing.testcasesketch.npm-run-benchlayout-the-script-times-one-fixture-in-a-worker-and-prints-its-row-exiting-0
+  target: motivation.requirement.layout-engines-are-timed-against-their-scaling-budgets
+  predicate: satisfies
+  layer: testing
+  targetLayer: motivation
+  category: structural
+- source: testing.testcasesketch.npm-run-benchlayout-the-script-times-one-fixture-in-a-worker-and-prints-its-row-exiting-0
+  target: application.applicationfunction.layout-benchmarking
   predicate: tests
   layer: testing
   targetLayer: application
@@ -15684,6 +15947,42 @@
   layer: testing
   targetLayer: application
   category: structural
+- source: testing.testcasesketch.parse-args-defaults-to-every-engine-three-runs-and-every-card-profile
+  target: motivation.requirement.layout-engines-are-timed-against-their-scaling-budgets
+  predicate: satisfies
+  layer: testing
+  targetLayer: motivation
+  category: structural
+- source: testing.testcasesketch.parse-args-defaults-to-every-engine-three-runs-and-every-card-profile
+  target: application.applicationfunction.layout-benchmarking
+  predicate: tests
+  layer: testing
+  targetLayer: application
+  category: structural
+- source: testing.testcasesketch.parse-args-refuses-an-unknown-flag-a-missing-value-and-a-bad-count
+  target: motivation.requirement.layout-engines-are-timed-against-their-scaling-budgets
+  predicate: satisfies
+  layer: testing
+  targetLayer: motivation
+  category: structural
+- source: testing.testcasesketch.parse-args-refuses-an-unknown-flag-a-missing-value-and-a-bad-count
+  target: application.applicationfunction.layout-benchmarking
+  predicate: tests
+  layer: testing
+  targetLayer: application
+  category: structural
+- source: testing.testcasesketch.parse-args-takes-comma-separated-or-repeated-values
+  target: motivation.requirement.layout-engines-are-timed-against-their-scaling-budgets
+  predicate: satisfies
+  layer: testing
+  targetLayer: motivation
+  category: structural
+- source: testing.testcasesketch.parse-args-takes-comma-separated-or-repeated-values
+  target: application.applicationfunction.layout-benchmarking
+  predicate: tests
+  layer: testing
+  targetLayer: application
+  category: structural
 - source: testing.testcasesketch.parse-fragment-closes-a-fence-only-with-a-bare-run-at-least-as-long-as-the-opener
   target: application.applicationfunction.changelog-gathering
   predicate: tests
@@ -17274,6 +17573,42 @@
   layer: testing
   targetLayer: application
   category: structural
+- source: testing.testcasesketch.select-suite-lists-every-engines-fixtures-in-order-with-galaxys-own-budgets
+  target: motivation.requirement.layout-engines-are-timed-against-their-scaling-budgets
+  predicate: satisfies
+  layer: testing
+  targetLayer: motivation
+  category: structural
+- source: testing.testcasesketch.select-suite-lists-every-engines-fixtures-in-order-with-galaxys-own-budgets
+  target: application.applicationfunction.layout-benchmarking
+  predicate: tests
+  layer: testing
+  targetLayer: application
+  category: structural
+- source: testing.testcasesketch.select-suite-narrows-by-engine-and-by-part-of-a-fixture-name
+  target: motivation.requirement.layout-engines-are-timed-against-their-scaling-budgets
+  predicate: satisfies
+  layer: testing
+  targetLayer: motivation
+  category: structural
+- source: testing.testcasesketch.select-suite-narrows-by-engine-and-by-part-of-a-fixture-name
+  target: application.applicationfunction.layout-benchmarking
+  predicate: tests
+  layer: testing
+  targetLayer: application
+  category: structural
+- source: testing.testcasesketch.select-suite-refuses-an-unknown-engine-and-a-filter-that-leaves-nothing
+  target: motivation.requirement.layout-engines-are-timed-against-their-scaling-budgets
+  predicate: satisfies
+  layer: testing
+  targetLayer: motivation
+  category: structural
+- source: testing.testcasesketch.select-suite-refuses-an-unknown-engine-and-a-filter-that-leaves-nothing
+  target: application.applicationfunction.layout-benchmarking
+  predicate: tests
+  layer: testing
+  targetLayer: application
+  category: structural
 - source: testing.testcasesketch.select-test-ids-and-item-attributes-sets-no-derived-test-ids-without-a-root-id
   target: ux.librarycomponent.select
   predicate: tests
@@ -18312,6 +18647,30 @@
   layer: testing
   targetLayer: ux
   category: structural
+- source: testing.testcasesketch.the-fixtures-s-is-a-graph-whose-edges-join-its-nodes
+  target: motivation.requirement.layout-engines-are-timed-against-their-scaling-budgets
+  predicate: satisfies
+  layer: testing
+  targetLayer: motivation
+  category: structural
+- source: testing.testcasesketch.the-fixtures-s-is-a-graph-whose-edges-join-its-nodes
+  target: application.applicationfunction.layout-benchmarking
+  predicate: tests
+  layer: testing
+  targetLayer: application
+  category: structural
+- source: testing.testcasesketch.the-fixtures-s-s-is-a-fixture
+  target: motivation.requirement.layout-engines-are-timed-against-their-scaling-budgets
+  predicate: satisfies
+  layer: testing
+  targetLayer: motivation
+  category: structural
+- source: testing.testcasesketch.the-fixtures-s-s-is-a-fixture
+  target: application.applicationfunction.layout-benchmarking
+  predicate: tests
+  layer: testing
+  targetLayer: application
+  category: structural
 - source: testing.testcasesketch.the-gap-measure-on-a-real-layout-reads-the-star-at-the-narrow-cards-the-607-graph-with-its-bottom-02cc22db
   target: application.applicationfunction.orthogonal-layout-algorithm
   predicate: tests
@@ -18329,6 +18688,54 @@
   predicate: tests
   layer: testing
   targetLayer: product
+  category: structural
+- source: testing.testcasesketch.time-runs-keeps-timing-a-run-just-under-3x-the-budget
+  target: motivation.requirement.layout-engines-are-timed-against-their-scaling-budgets
+  predicate: satisfies
+  layer: testing
+  targetLayer: motivation
+  category: structural
+- source: testing.testcasesketch.time-runs-keeps-timing-a-run-just-under-3x-the-budget
+  target: application.applicationfunction.layout-benchmarking
+  predicate: tests
+  layer: testing
+  targetLayer: application
+  category: structural
+- source: testing.testcasesketch.time-runs-stops-after-one-run-that-is-past-3x-the-budget-since-the-verdict-cannot-change
+  target: motivation.requirement.layout-engines-are-timed-against-their-scaling-budgets
+  predicate: satisfies
+  layer: testing
+  targetLayer: motivation
+  category: structural
+- source: testing.testcasesketch.time-runs-stops-after-one-run-that-is-past-3x-the-budget-since-the-verdict-cannot-change
+  target: application.applicationfunction.layout-benchmarking
+  predicate: tests
+  layer: testing
+  targetLayer: application
+  category: structural
+- source: testing.testcasesketch.time-runs-takes-fewer-runs-when-asked
+  target: motivation.requirement.layout-engines-are-timed-against-their-scaling-budgets
+  predicate: satisfies
+  layer: testing
+  targetLayer: motivation
+  category: structural
+- source: testing.testcasesketch.time-runs-takes-fewer-runs-when-asked
+  target: application.applicationfunction.layout-benchmarking
+  predicate: tests
+  layer: testing
+  targetLayer: application
+  category: structural
+- source: testing.testcasesketch.time-runs-takes-the-median-of-three-runs-and-keeps-the-first-runs-result
+  target: motivation.requirement.layout-engines-are-timed-against-their-scaling-budgets
+  predicate: satisfies
+  layer: testing
+  targetLayer: motivation
+  category: structural
+- source: testing.testcasesketch.time-runs-takes-the-median-of-three-runs-and-keeps-the-first-runs-result
+  target: application.applicationfunction.layout-benchmarking
+  predicate: tests
+  layer: testing
+  targetLayer: application
   category: structural
 - source: testing.testcasesketch.toast-action-draws-no-action-button-without-one
   target: ux.librarycomponent.toast
@@ -19974,6 +20381,11 @@
   layer: testing
   category: structural
 - source: testing.testcoveragemodel.heimdall-ui-test-coverage
+  target: testing.testcoveragetarget.centered-branch-map-head-hit-rect
+  predicate: composes
+  layer: testing
+  category: structural
+- source: testing.testcoveragemodel.heimdall-ui-test-coverage
   target: testing.testcoveragetarget.changelog-gather-script-tests
   predicate: composes
   layer: testing
@@ -20300,6 +20712,21 @@
   category: structural
 - source: testing.testcoveragemodel.heimdall-ui-test-coverage
   target: testing.testcoveragetarget.layered-snapshot-sanitization
+  predicate: composes
+  layer: testing
+  category: structural
+- source: testing.testcoveragemodel.heimdall-ui-test-coverage
+  target: testing.testcoveragetarget.layout-benchmark-cli-tests
+  predicate: composes
+  layer: testing
+  category: structural
+- source: testing.testcoveragemodel.heimdall-ui-test-coverage
+  target: testing.testcoveragetarget.layout-benchmark-report-tests
+  predicate: composes
+  layer: testing
+  category: structural
+- source: testing.testcoveragemodel.heimdall-ui-test-coverage
+  target: testing.testcoveragetarget.layout-benchmark-suite-tests
   predicate: composes
   layer: testing
   category: structural
@@ -21773,6 +22200,63 @@
   layer: testing
   targetLayer: application
   category: structural
+- source: testing.testcoveragetarget.centered-branch-map-head-hit-rect
+  target: testing.testcasesketch.head-hit-rect-collapses-to-nothing-in-a-column-no-wider-than-the-hit-half-width
+  predicate: composes
+  layer: testing
+  category: structural
+- source: testing.testcoveragetarget.centered-branch-map-head-hit-rect
+  target: testing.testcasesketch.head-hit-rect-keeps-the-vertical-extent-whatever-the-column
+  predicate: composes
+  layer: testing
+  category: structural
+- source: testing.testcoveragetarget.centered-branch-map-head-hit-rect
+  target: testing.testcasesketch.head-hit-rect-leaves-the-rect-whole-at-the-narrowest-column-that-still-holds-the-label
+  predicate: composes
+  layer: testing
+  category: structural
+- source: testing.testcoveragetarget.centered-branch-map-head-hit-rect
+  target: testing.testcasesketch.head-hit-rect-never-reaches-the-next-column-whatever-the-width
+  predicate: composes
+  layer: testing
+  category: structural
+- source: testing.testcoveragetarget.centered-branch-map-head-hit-rect
+  target: testing.testcasesketch.head-hit-rect-spans-the-mark-and-the-label-box-in-a-column-with-room
+  predicate: composes
+  layer: testing
+  category: structural
+- source: testing.testcoveragetarget.centered-branch-map-head-hit-rect
+  target: testing.testcasesketch.head-hit-rect-stops-a-line-hit-half-width-short-of-the-next-column-on-the-label-side
+  predicate: composes
+  layer: testing
+  category: structural
+- source: testing.testcoveragetarget.centered-branch-map-head-hit-rect
+  target: testing.testcasesketch.head-hit-rect-stops-short-by-the-line-reach-when-lines-are-drawn-heavier-than-their-hit-stroke
+  predicate: composes
+  layer: testing
+  category: structural
+- source: testing.testcoveragetarget.centered-branch-map-head-hit-rect
+  target: testing.testcasesketch.head-hit-rect-stops-short-of-the-previous-column-on-the-mark-side-too
+  predicate: composes
+  layer: testing
+  category: structural
+- source: testing.testcoveragetarget.centered-branch-map-head-hit-rect
+  target: testing.testcasesketch.head-hit-rect-takes-the-label-to-the-left-of-the-line-the-same-way
+  predicate: composes
+  layer: testing
+  category: structural
+- source: testing.testcoveragetarget.centered-branch-map-head-hit-rect
+  target: application.applicationfunction.centered-branch-map-head-hit-rect
+  predicate: covers
+  layer: testing
+  targetLayer: application
+  category: structural
+- source: testing.testcoveragetarget.centered-branch-map-head-hit-rect
+  target: ux.librarycomponent.branch-map
+  predicate: covers
+  layer: testing
+  targetLayer: ux
+  category: structural
 - source: testing.testcoveragetarget.centered-branch-map-layout-tests
   target: application.applicationfunction.centered-branch-map-placement
   predicate: covers
@@ -21793,6 +22277,11 @@
   category: structural
 - source: testing.testcoveragetarget.centered-branch-map-view-tests
   target: testing.testcasesketch.branch-map-centered-layout-a-click-in-the-gap-between-a-heads-mark-and-its-label-selects-its-line
+  predicate: composes
+  layer: testing
+  category: structural
+- source: testing.testcoveragetarget.centered-branch-map-view-tests
+  target: testing.testcasesketch.branch-map-centered-layout-a-heads-hit-area-stays-off-the-neighbouring-columns-lines-in-a-narrow-18993ef7
   predicate: composes
   layer: testing
   category: structural
@@ -29866,6 +30355,144 @@
   predicate: covers
   layer: testing
   targetLayer: ux
+  category: structural
+- source: testing.testcoveragetarget.layout-benchmark-cli-tests
+  target: testing.testcasesketch.npm-run-benchlayout-the-script-exits-1-with-the-usage-on-a-bad-argument
+  predicate: composes
+  layer: testing
+  category: structural
+- source: testing.testcoveragetarget.layout-benchmark-cli-tests
+  target: testing.testcasesketch.npm-run-benchlayout-the-script-times-one-fixture-in-a-worker-and-prints-its-row-exiting-0
+  predicate: composes
+  layer: testing
+  category: structural
+- source: testing.testcoveragetarget.layout-benchmark-cli-tests
+  target: testing.testcasesketch.parse-args-defaults-to-every-engine-three-runs-and-every-card-profile
+  predicate: composes
+  layer: testing
+  category: structural
+- source: testing.testcoveragetarget.layout-benchmark-cli-tests
+  target: testing.testcasesketch.parse-args-refuses-an-unknown-flag-a-missing-value-and-a-bad-count
+  predicate: composes
+  layer: testing
+  category: structural
+- source: testing.testcoveragetarget.layout-benchmark-cli-tests
+  target: testing.testcasesketch.parse-args-takes-comma-separated-or-repeated-values
+  predicate: composes
+  layer: testing
+  category: structural
+- source: testing.testcoveragetarget.layout-benchmark-cli-tests
+  target: application.applicationfunction.layout-benchmarking
+  predicate: covers
+  layer: testing
+  targetLayer: application
+  category: structural
+- source: testing.testcoveragetarget.layout-benchmark-report-tests
+  target: testing.testcasesketch.fmt-ms-reads-milliseconds-under-a-second-and-seconds-above
+  predicate: composes
+  layer: testing
+  category: structural
+- source: testing.testcoveragetarget.layout-benchmark-report-tests
+  target: testing.testcasesketch.format-row-says-the-run-count-and-marks-a-median-past-its-budget-over
+  predicate: composes
+  layer: testing
+  category: structural
+- source: testing.testcoveragetarget.layout-benchmark-report-tests
+  target: testing.testcasesketch.format-row-says-when-a-run-stood-alone-for-being-past-3x-its-budget
+  predicate: composes
+  layer: testing
+  category: structural
+- source: testing.testcoveragetarget.layout-benchmark-report-tests
+  target: testing.testcasesketch.format-row-shows-a-stopped-measurement-as-at-least-its-time-and-a-pinned-budget-as-a-ceiling
+  predicate: composes
+  layer: testing
+  category: structural
+- source: testing.testcoveragetarget.layout-benchmark-report-tests
+  target: testing.testcasesketch.format-table-and-summarize-counts-the-measurements-over-budget-and-names-their-fixtures-once
+  predicate: composes
+  layer: testing
+  category: structural
+- source: testing.testcoveragetarget.layout-benchmark-report-tests
+  target: testing.testcasesketch.format-table-and-summarize-is-a-markdown-table-with-a-row-each
+  predicate: composes
+  layer: testing
+  category: structural
+- source: testing.testcoveragetarget.layout-benchmark-report-tests
+  target: application.applicationfunction.layout-benchmarking
+  predicate: covers
+  layer: testing
+  targetLayer: application
+  category: structural
+- source: testing.testcoveragetarget.layout-benchmark-suite-tests
+  target: testing.testcasesketch.budgets-the-loops-stage-3-gives-1-s-up-to-250-nodes-and-3-s-above
+  predicate: composes
+  layer: testing
+  category: structural
+- source: testing.testcoveragetarget.layout-benchmark-suite-tests
+  target: testing.testcasesketch.budgets-the-loops-stage-3-is-over-for-a-median-past-the-budget-or-not-a-number-and-not-at-it
+  predicate: composes
+  layer: testing
+  category: structural
+- source: testing.testcoveragetarget.layout-benchmark-suite-tests
+  target: testing.testcasesketch.budgets-the-loops-stage-3-lets-a-pinned-re-layout-cost-1-25-x-the-cold-median-plus-25-ms
+  predicate: composes
+  layer: testing
+  category: structural
+- source: testing.testcoveragetarget.layout-benchmark-suite-tests
+  target: testing.testcasesketch.median-is-the-middle-of-three-and-the-lower-of-two
+  predicate: composes
+  layer: testing
+  category: structural
+- source: testing.testcoveragetarget.layout-benchmark-suite-tests
+  target: testing.testcasesketch.select-suite-lists-every-engines-fixtures-in-order-with-galaxys-own-budgets
+  predicate: composes
+  layer: testing
+  category: structural
+- source: testing.testcoveragetarget.layout-benchmark-suite-tests
+  target: testing.testcasesketch.select-suite-narrows-by-engine-and-by-part-of-a-fixture-name
+  predicate: composes
+  layer: testing
+  category: structural
+- source: testing.testcoveragetarget.layout-benchmark-suite-tests
+  target: testing.testcasesketch.select-suite-refuses-an-unknown-engine-and-a-filter-that-leaves-nothing
+  predicate: composes
+  layer: testing
+  category: structural
+- source: testing.testcoveragetarget.layout-benchmark-suite-tests
+  target: testing.testcasesketch.the-fixtures-s-is-a-graph-whose-edges-join-its-nodes
+  predicate: composes
+  layer: testing
+  category: structural
+- source: testing.testcoveragetarget.layout-benchmark-suite-tests
+  target: testing.testcasesketch.the-fixtures-s-s-is-a-fixture
+  predicate: composes
+  layer: testing
+  category: structural
+- source: testing.testcoveragetarget.layout-benchmark-suite-tests
+  target: testing.testcasesketch.time-runs-keeps-timing-a-run-just-under-3x-the-budget
+  predicate: composes
+  layer: testing
+  category: structural
+- source: testing.testcoveragetarget.layout-benchmark-suite-tests
+  target: testing.testcasesketch.time-runs-stops-after-one-run-that-is-past-3x-the-budget-since-the-verdict-cannot-change
+  predicate: composes
+  layer: testing
+  category: structural
+- source: testing.testcoveragetarget.layout-benchmark-suite-tests
+  target: testing.testcasesketch.time-runs-takes-fewer-runs-when-asked
+  predicate: composes
+  layer: testing
+  category: structural
+- source: testing.testcoveragetarget.layout-benchmark-suite-tests
+  target: testing.testcasesketch.time-runs-takes-the-median-of-three-runs-and-keeps-the-first-runs-result
+  predicate: composes
+  layer: testing
+  category: structural
+- source: testing.testcoveragetarget.layout-benchmark-suite-tests
+  target: application.applicationfunction.layout-benchmarking
+  predicate: covers
+  layer: testing
+  targetLayer: application
   category: structural
 - source: testing.testcoveragetarget.lightbox
   target: testing.testcasesketch.escape-with-a-dropdown-inside-a-modal-an-entity-picker-with-a-query-and-no-results-is-not-on-the-b8b5ad6e

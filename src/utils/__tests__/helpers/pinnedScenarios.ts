@@ -15,14 +15,20 @@ import {
  * a changed node set on top. Test-only.
  */
 export type FixtureName = 'star' | 'spec-all' | 'spec-structural-all' | 'sitemap-500'
-/** The card sizes the loop runs: its default 138 x 30, and `narrow`, the smallest cards GraphCanvas renders (48 x 20). */
-export type CardProfile = 'default' | 'narrow'
+/**
+ * The card sizes the loop runs: its default 138 x 30, `narrow`, the smallest cards GraphCanvas renders (48 x 20), and
+ * `wide`, the widest (280 x 20). The loop's `labelled` profile (each card as wide as its label) needs the labels the
+ * trimmed fixtures drop, so it is not here.
+ */
+export type CardProfile = 'default' | 'narrow' | 'wide'
 const CARDS: Record<CardProfile, { width: number; height: number }> = {
   default: { width: 138, height: 30 },
   narrow: { width: 48, height: 20 },
+  wide: { width: 280, height: 20 },
 }
 
-interface FixtureFile {
+/** A trimmed loop fixture (fixtures/pinned-measures/README.md; `scripts/bench-layout/fixtures` uses the same shape). */
+export interface FixtureFile {
   nodes: string[]
   pages?: string[]
   edges: string[][]
@@ -47,7 +53,7 @@ class PageMapLayout extends OrthogonalLayout<PageNode, PageEdge> {
 export type Grid = OrthogonalLayoutResult['grid']
 
 export interface Scenario {
-  name: FixtureName
+  name: string
   cards: CardProfile
   /** Every node unplaced, at the card size. */
   nodes: PageNode[]
@@ -58,15 +64,20 @@ export interface Scenario {
 }
 
 export function scenarioOf(name: FixtureName, cards: CardProfile): Scenario {
-  const f = FIXTURES[name]
+  return scenarioFromFixture(name, FIXTURES[name], cards)
+}
+
+/** `scenarioOf` for a fixture that is not one of the four above (the layout benchmark's, scripts/bench-layout). */
+export function scenarioFromFixture(name: string, f: FixtureFile, cards: CardProfile): Scenario {
   const size = CARDS[cards]
   const pages = new Set(f.pages ?? [])
   const pageMap = f.pages !== undefined
   // The loop gives a page map (and nothing else) unplaced NaN nodes with their page flag; the others sit at 0, 0, unpinned.
   const nodes: PageNode[] = f.nodes.map(id => ({ id, x: pageMap ? NaN : 0, y: pageMap ? NaN : 0, ...size, ...(pageMap ? { page: pages.has(id) } : {}) }))
   const edges: PageEdge[] = f.edges.map(([source, target, label]) => ({ source, target, ...(label ? { label } : {}) }))
-  const engine = pageMap ? new PageMapLayout() : new OrthogonalLayout<PageNode, PageEdge>()
-  return { name, cards, nodes, edges, ids: f.nodes, layout: (ns, es, grid) => engine.layout(ns, es, grid) }
+  // An engine per run, as the loop builds one: nothing carries over from one layout to the next.
+  const engine = () => (pageMap ? new PageMapLayout() : new OrthogonalLayout<PageNode, PageEdge>())
+  return { name, cards, nodes, edges, ids: f.nodes, layout: (ns, es, grid) => engine().layout(ns, es, grid) }
 }
 
 const cache = new Map<string, OrthogonalLayoutResult>()

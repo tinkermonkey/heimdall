@@ -337,6 +337,23 @@ application.applicationfunction.centered-branch-map-fold:
     created_at: 2026-12-09T21:15:23.529Z
     updated_at: 2026-12-09T21:15:23.529Z
     version: 1
+application.applicationfunction.centered-branch-map-head-hit-rect:
+  id: 4aee7824-1d20-4585-b64a-114504268175
+  path: application.applicationfunction.centered-branch-map-head-hit-rect
+  spec_node_id: application.applicationfunction
+  type: applicationfunction
+  layer_id: application
+  name: Centered Branch Map Head Hit Rect
+  description: "headHitRect() in src/components/branchMapHeadHit.ts: the rect that takes a workstream head's click and hover in the centered branch map. It joins the head's mark and its label's layout box and keeps the result within the column: on either side it stops lineReach short of the next column's line, which is the column's width from the head's own, so a click or hover on that line is not taken by the head. lineReach is how far a line takes the pointer from its centre: LINE_HIT_HALF (6, the hit stroke) by default, or half the widest route casing when weighted lines are drawn wider (CenteredBranchMap computes it). A pure function of the head's centre and half-size, the label box, the lane's column width and lineReach; zero width in a column no wider than lineReach."
+  source_reference:
+    provenance: manual
+    locations:
+      - file: src/components/branchMapHeadHit.ts
+        symbol: headHitRect
+  metadata:
+    created_at: 2026-12-23T16:58:02.452Z
+    updated_at: 2026-12-23T16:58:02.452Z
+    version: 1
 application.applicationfunction.centered-branch-map-line-weights:
   id: 5064949d-dba5-453f-af49-e7fe6a970f3f
   path: application.applicationfunction.centered-branch-map-line-weights
@@ -433,7 +450,7 @@ application.applicationfunction.centered-branch-map-view:
   type: applicationfunction
   layer_id: application
   name: Centered Branch Map View
-  description: 'CenteredBranchMap in src/components/BranchMapCentered.tsx: BranchMap with layout="centered". Hides dropped work when asked (showDropped, defaultShowDropped default true, onShowDroppedChange; withoutDroppedWork before the fold) and shows a "Hide/Show dropped (N)" control beside the fold''s when there is any. Folds history by default (foldCenteredHistory) with a control to show it all, lays out and routes the scene, and draws the now rule, trunk, waits, lanes, plates and task dots at page width with height following content. Labels are drawn in the lines wrapCenteredNodeText gives, the ones the layout counted. A head says its own done/total; a head with waits draws "waits for …" in the wait tone on its own line under its label, and the line''s accessible name says so; a sub-workstream''s head says SUB-WORKSTREAM, and a parent head counts its subs ("1 SUB"). A head''s whole box takes the click and the hover (selecting its line, as the mark and label already did): a transparent rect (branch-map-centered__head-hit) spanning its mark, its label''s layout box and the gap between them, drawn beside the head so the head''s own bounds are what is drawn. Reuses the toolbar, selection, hover, tooltips, keyboard and measureText; line width comes from each route''s pieces, uniform by default or with width="tasks" by the tasks a line carries (dots, head squares and dashes grow with the line; a planned trunk is a pale band with dashes down its middle); colours from tokens only.'
+  description: 'CenteredBranchMap in src/components/BranchMapCentered.tsx: BranchMap with layout="centered". Hides dropped work when asked (showDropped, defaultShowDropped default true, onShowDroppedChange; withoutDroppedWork before the fold) and shows a "Hide/Show dropped (N)" control beside the fold''s when there is any. Folds history by default (foldCenteredHistory) with a control to show it all, lays out and routes the scene, and draws the now rule, trunk, waits, lanes, plates and task dots at page width with height following content. Labels are drawn in the lines wrapCenteredNodeText gives, the ones the layout counted. A head says its own done/total; a head with waits draws "waits for …" in the wait tone on its own line under its label, and the line''s accessible name says so; a sub-workstream''s head says SUB-WORKSTREAM, and a parent head counts its subs ("1 SUB"). A head''s whole box takes the click and the hover (selecting its line, as the mark and label already did): a transparent rect (branch-map-centered__head-hit) spanning its mark, its label''s layout box and the gap between them, drawn beside the head so the head''s own bounds are what is drawn. The rect is kept inside the head''s own column (headHitRect): it stops short of the next column''s line by that line''s reach (its 6px hit half-width, or half the widest route casing when weighted lines are wider), on both sides, so in a column narrower than the label''s reach a click or hover on a neighbouring line picks that line; in a column with room it is the whole box, as before. Reuses the toolbar, selection, hover, tooltips, keyboard and measureText; line width comes from each route''s pieces, uniform by default or with width="tasks" by the tasks a line carries (dots, head squares and dashes grow with the line; a planned trunk is a pale band with dashes down its middle); colours from tokens only.'
   source_reference:
     provenance: manual
     locations:
@@ -441,8 +458,8 @@ application.applicationfunction.centered-branch-map-view:
         symbol: CenteredBranchMap
   metadata:
     created_at: 2026-12-10T02:02:21.317Z
-    updated_at: 2026-12-22T19:15:05.828Z
-    version: 2
+    updated_at: 2026-12-23T17:10:57.406Z
+    version: 3
 application.applicationfunction.changelog-gathering:
   id: c23e9b83-a979-444b-beda-47a85756799b
   path: application.applicationfunction.changelog-gathering
@@ -1174,6 +1191,23 @@ application.applicationfunction.layered-reach-computation:
   metadata:
     created_at: 2026-11-23T16:44:40.173Z
     updated_at: 2026-11-23T16:44:40.173Z
+    version: 1
+application.applicationfunction.layout-benchmarking:
+  id: f3a09ce0-2bb4-445a-bfe8-17d9d49930cf
+  path: application.applicationfunction.layout-benchmarking
+  spec_node_id: application.applicationfunction
+  type: applicationfunction
+  layer_id: application
+  name: Layout Benchmarking
+  description: "main() in scripts/bench-layout.mjs with selectSuite() in scripts/bench-layout/suite.mjs and formatTable() in scripts/bench-layout/report.mjs: lays out each engine's scaling fixtures cold and pinned in a worker, takes the median of up to 3 runs, and prints it against the budget (1 s up to 250 nodes, 3 s above, pinned re-layout at most 1.25 x cold + 25 ms, galaxy drag frame 16.7 ms) with an ok / OVER mark."
+  source_reference:
+    provenance: manual
+    locations:
+      - file: scripts/bench-layout.mjs
+        symbol: main
+  metadata:
+    created_at: 2026-12-23T17:20:22.674Z
+    updated_at: 2026-12-23T17:20:22.674Z
     version: 1
 application.applicationfunction.layout-input-cleaning:
   id: 7821cdb5-49bd-48cf-a647-a20d5e6b0d57

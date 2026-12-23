@@ -1,0 +1,18 @@
+id: changeset-1798044694521-06rrh6its
+name: branchmap-head-hit-column-782
+description: |-
+  A workstream head's hit rect in BranchMapCentered stays inside its own column (#782), so a click or hover on a neighbouring column's line picks that line, not this head.
+
+  **In scope:**
+  - `application.applicationfunction.centered-branch-map-view`: its description says the head's hit rect is kept inside the head's column.
+  - New `application.applicationfunction.centered-branch-map-head-hit-rect` (`headHitRect`, `src/components/branchMapHeadHit.ts`): the rect stops a line hit half-width short of the next column's line, on both sides.
+  - Test sketches: the helper's unit tests, and the Playwright narrow-layout check (`layoutwidth` on the test page).
+
+  **Done when:** no hit rect reaches the next column's line at any column width; wide-column layouts draw and hit exactly as before; no baseline moves.
+created: 2026-12-23T16:51:34.545Z
+modified: 2026-12-23T17:11:00.759Z
+status: committed
+baseSnapshot: v2:sha256:e82c2bfa8f3cbb1bd68ecf83bbb16f137516d924d2ac031c4f9ca514d9f9f213
+origin:
+  kind: plan
+purpose: plan

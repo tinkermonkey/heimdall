@@ -1,0 +1,19 @@
+id: changeset-1798045307563-abied3b72
+name: layout-benchmark-787
+description: |-
+  Heimdall times each layout engine on the loop's scaling fixtures, cold and pinned, against the loop's budgets, with `npm run bench:layout` (#787).
+
+  **In scope:**
+  - New `technology.artifact.layout-benchmark-script`: `scripts/bench-layout.mjs` and its suite, worker and report modules in `scripts/bench-layout/`.
+  - New `technology.artifact.layout-benchmark-fixtures`: the scaling fixtures in `scripts/bench-layout/fixtures/`, with provenance (loop commit and path).
+  - New `motivation.requirement.layout-engines-are-timed-against-their-scaling-budgets`: the budgets (1 s to 250 nodes, 3 s above; pinned 1.25 x cold + 25 ms) are measured on demand, in Heimdall.
+  - `pinnedScenarios.ts` test helper takes any trimmed fixture and a `wide` card profile (code only, not modelled).
+
+  **Done when:** one npm script prints each engine's cold and pinned median against its budget with a pass/over mark; CLAUDE.md says how to run it.
+created: 2026-12-23T17:01:47.593Z
+modified: 2026-12-23T17:24:08.571Z
+status: committed
+baseSnapshot: v2:sha256:892f5c2f43aa556128f38fa306e064f35147d7056e469de7257e3274d362e121
+origin:
+  kind: plan
+purpose: plan
