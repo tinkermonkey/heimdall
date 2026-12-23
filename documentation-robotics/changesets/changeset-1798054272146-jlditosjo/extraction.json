@@ -1,0 +1,43 @@
+{
+  "version": 1,
+  "changesetId": "changeset-1798054272146-jlditosjo",
+  "changesetName": "extract-7cdf0ce..0b0030d",
+  "gitHead": "0b0030dcced51ef6fcebd0d8c3bed0f380af6668",
+  "since": "origin/main",
+  "base": "7cdf0cebc82e7e048233b480aee54b5895816e83",
+  "layers": null,
+  "writtenAt": "2026-12-23T19:31:12.898Z",
+  "staged": [
+    {
+      "id": "testing.testcasesketch.branch-map-centered-layout-a-head-labels-text-leaves-the-pointer-to-a-neighbouring-columns-line-it-6adfe85b",
+      "file": "tests/branch-map-centered.spec.ts",
+      "symbol": "BranchMap, centered layout > a head label's text leaves the pointer to a neighbouring column's line it crosses (${layoutWidth}px)",
+      "name": "BranchMap, centered layout > a head label's text leaves the pointer to a neighbouring column's line it crosses (${layoutWidth}px)",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.branch-map-centered-layout-clicking-a-head-selects-its-line-on-every-head-name",
+      "file": "tests/branch-map-centered.spec.ts",
+      "symbol": "BranchMap, centered layout > clicking a head selects its line, on every head (${name})",
+      "name": "BranchMap, centered layout > clicking a head selects its line, on every head (${name})",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.branch-map-centered-layout-hovering-a-heads-label-area-still-hovers-the-head",
+      "file": "tests/branch-map-centered.spec.ts",
+      "symbol": "BranchMap, centered layout > hovering a head’s label area still hovers the head",
+      "name": "BranchMap, centered layout > hovering a head’s label area still hovers the head",
+      "origin": {
+        "by": "agent"
+      }
+    }
+  ],
+  "updated": [],
+  "candidateDeletes": [],
+  "suggestedLinks": [],
+  "suggestedDeletes": []
+}

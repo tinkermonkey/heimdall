@@ -1365,6 +1365,25 @@ testing.testcasesketch.branch-map-centered-layout-a-click-in-the-gap-between-a-h
     created_at: 2026-12-22T19:01:07.922Z
     updated_at: 2026-12-22T19:01:07.922Z
     version: 1
+testing.testcasesketch.branch-map-centered-layout-a-head-labels-text-leaves-the-pointer-to-a-neighbouring-columns-line-it-6adfe85b:
+  id: 42d3c47d-f467-416f-99ef-a556c0beccb7
+  path: testing.testcasesketch.branch-map-centered-layout-a-head-labels-text-leaves-the-pointer-to-a-neighbouring-columns-line-it-6adfe85b
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: BranchMap, centered layout > a head label's text leaves the pointer to a neighbouring column's line it crosses (${layoutWidth}px)
+  description: In a 600px layout, at points on another lane's line inside a head's label or meta box (some under a glyph box of the text), elementFromPoint is that lane's line or head, never the head whose label it is; the label and meta pointer-events are none.
+  attributes:
+    status: automated
+  source_reference:
+    provenance: manual
+    locations:
+      - file: tests/branch-map-centered.spec.ts
+        symbol: BranchMap, centered layout > a head label's text leaves the pointer to a neighbouring column's line it crosses (${layoutWidth}px)
+  metadata:
+    created_at: 2026-12-23T18:17:07.091Z
+    updated_at: 2026-12-23T18:24:43.481Z
+    version: 1
 testing.testcasesketch.branch-map-centered-layout-a-heads-hit-area-stays-off-the-neighbouring-columns-lines-in-a-narrow-18993ef7:
   id: 71f1846e-5682-4884-8113-805a7c2b6966
   path: testing.testcasesketch.branch-map-centered-layout-a-heads-hit-area-stays-off-the-neighbouring-columns-lines-in-a-narrow-18993ef7
@@ -1402,6 +1421,44 @@ testing.testcasesketch.branch-map-centered-layout-a-pointer-in-the-gap-between-a
   metadata:
     created_at: 2026-12-22T19:01:07.922Z
     updated_at: 2026-12-22T19:01:07.922Z
+    version: 1
+testing.testcasesketch.branch-map-centered-layout-clicking-a-head-selects-its-line-on-every-head-name:
+  id: 52fe6d10-f36c-47a0-aa83-4cf1b3fde0a1
+  path: testing.testcasesketch.branch-map-centered-layout-clicking-a-head-selects-its-line-on-every-head-name
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: BranchMap, centered layout > clicking a head selects its line, on every head (${name})
+  description: In the default, subs and dense (600px) samples, a plain click on each [data-head-id] selects that lane's line and a second click clears it.
+  attributes:
+    status: automated
+  source_reference:
+    provenance: manual
+    locations:
+      - file: tests/branch-map-centered.spec.ts
+        symbol: BranchMap, centered layout > clicking a head selects its line, on every head (${name})
+  metadata:
+    created_at: 2026-12-23T19:20:20.911Z
+    updated_at: 2026-12-23T19:20:20.911Z
+    version: 1
+testing.testcasesketch.branch-map-centered-layout-hovering-a-heads-label-area-still-hovers-the-head:
+  id: 830b4b00-e7d2-455d-91af-0377b294a5e4
+  path: testing.testcasesketch.branch-map-centered-layout-hovering-a-heads-label-area-still-hovers-the-head
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: BranchMap, centered layout > hovering a head’s label area still hovers the head
+  description: The pointer over a head's label box, which its hit rect covers, shows the head's tooltip.
+  attributes:
+    status: automated
+  source_reference:
+    provenance: manual
+    locations:
+      - file: tests/branch-map-centered.spec.ts
+        symbol: BranchMap, centered layout > hovering a head’s label area still hovers the head
+  metadata:
+    created_at: 2026-12-23T18:17:07.091Z
+    updated_at: 2026-12-23T18:17:07.091Z
     version: 1
 testing.testcasesketch.branch-map-click-and-keyboard-select-stations-and-lines-escape-clears:
   id: c3bb1834-bf04-4fd4-8d2b-c09d718bed5e

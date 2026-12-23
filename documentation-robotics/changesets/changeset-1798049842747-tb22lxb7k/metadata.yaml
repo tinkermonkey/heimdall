@@ -1,0 +1,14 @@
+id: changeset-1798049842747-tb22lxb7k
+name: extract-7cdf0ce..51b32db
+description: "As-built record for #800: head label pointer-events none."
+created: 2026-12-23T18:17:22.783Z
+modified: 2026-12-23T19:43:44.290Z
+status: recorded
+baseSnapshot: v2:sha256:d503e1e7f7bd6099c4404388be94b450c9a937f0e576dff8e96a1862b70f7c52
+origin:
+  kind: extract
+purpose: verification
+verifies: changeset-1798049568534-fgkqkxjfa
+scope:
+  since: origin/main
+  codeCommit: 51b32db3b8880324678f8c974e9ccfb92d075bbf
