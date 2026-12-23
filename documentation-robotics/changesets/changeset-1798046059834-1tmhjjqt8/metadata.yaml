@@ -1,0 +1,14 @@
+id: changeset-1798046059834-1tmhjjqt8
+name: masonry-grid-614
+description: |-
+  New `MasonryGrid` (#614): a `<ul>` of tiles at their own aspect ratio, each placed in the shortest column in item order (ties go left), columns from a min-width breakpoint map on the grid's own width, 12px gap. Placement is a pure function of per-item aspect ratios (`placeMasonry`), no measuring, so the DOM and Tab order stay item order.
+
+  **In scope:** `ux.librarycomponent.masonry-grid` (new, src/components/MasonryGrid.tsx), aggregated by `ux.uxlibrary.heimdall-ui`; a Playwright coverage target `masonry-grid` (tests/masonry-grid.spec.ts) that covers it; Vitest unit tests for placement and column choice.
+  **Out of scope:** AssetGrid, image-board's own copy.
+created: 2026-12-23T17:14:19.859Z
+modified: 2026-12-23T17:29:03.379Z
+status: committed
+baseSnapshot: v2:sha256:9e02f60976deb46fa9ab119f8fb37dedb254a9c705f83e75b7c244129ecc23a6
+origin:
+  kind: plan
+purpose: plan

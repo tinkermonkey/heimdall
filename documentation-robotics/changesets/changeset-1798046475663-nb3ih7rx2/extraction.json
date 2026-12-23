@@ -1,0 +1,286 @@
+{
+  "version": 1,
+  "changesetId": "changeset-1798046475663-nb3ih7rx2",
+  "changesetName": "extract-f440778..6011671",
+  "gitHead": "6011671d50074d4918ce8558e421ec39ad27ec4b",
+  "since": "origin/main",
+  "base": "f4407785c9b5ff719ecc93c3af178cd60c812870",
+  "layers": null,
+  "writtenAt": "2026-12-23T17:22:55.061Z",
+  "staged": [
+    {
+      "id": "testing.testcasesketch.masonry-grid-counts-columns-from-the-grids-own-width-through-the-breakpoint-map",
+      "file": "src/components/__tests__/MasonryGrid.test.tsx",
+      "symbol": "MasonryGrid > counts columns from the grid's own width through the breakpoint map",
+      "name": "MasonryGrid > counts columns from the grid's own width through the breakpoint map",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.masonry-grid-keeps-the-dom-order-as-the-item-order-once-placed-and-places-by-shortest-column",
+      "file": "src/components/__tests__/MasonryGrid.test.tsx",
+      "symbol": "MasonryGrid > keeps the DOM order as the item order once placed, and places by shortest column",
+      "name": "MasonryGrid > keeps the DOM order as the item order once placed, and places by shortest column",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.masonry-grid-passes-list-attributes-and-the-ref-to-the-ul",
+      "file": "src/components/__tests__/MasonryGrid.test.tsx",
+      "symbol": "MasonryGrid > passes list attributes and the ref to the <ul>",
+      "name": "MasonryGrid > passes list attributes and the ref to the <ul>",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.masonry-grid-renders-a-list-with-one-item-per-entry-in-item-order-before-it-is-measured",
+      "file": "src/components/__tests__/MasonryGrid.test.tsx",
+      "symbol": "MasonryGrid > renders a list with one item per entry, in item order, before it is measured",
+      "name": "MasonryGrid > renders a list with one item per entry, in item order, before it is measured",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.masonry-grid-stays-unplaced-while-the-grid-has-no-width-and-renders-an-empty-list",
+      "file": "src/components/__tests__/MasonryGrid.test.tsx",
+      "symbol": "MasonryGrid > stays unplaced while the grid has no width, and renders an empty list",
+      "name": "MasonryGrid > stays unplaced while the grid has no width, and renders an empty list",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.masonry-grid-uses-a-gap-and-an-extra-height-and-takes-the-ratio-fallback-and-a-custom-map",
+      "file": "src/components/__tests__/MasonryGrid.test.tsx",
+      "symbol": "MasonryGrid > uses a gap and an extra height, and takes the ratio fallback and a custom map",
+      "name": "MasonryGrid > uses a gap and an extra height, and takes the ratio fallback and a custom map",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "ux.librarycomponent.masonry-grid",
+      "file": "src/components/MasonryGrid.tsx",
+      "symbol": "MasonryGrid",
+      "name": "MasonryGrid",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.place-masonry-adds-extra-height-under-every-tile",
+      "file": "src/utils/__tests__/masonryLayout.test.ts",
+      "symbol": "placeMasonry > adds extraHeight under every tile",
+      "name": "placeMasonry > adds extraHeight under every tile",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.place-masonry-breaks-a-tie-toward-the-leftmost-column",
+      "file": "src/utils/__tests__/masonryLayout.test.ts",
+      "symbol": "placeMasonry > breaks a tie toward the leftmost column",
+      "name": "placeMasonry > breaks a tie toward the leftmost column",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.place-masonry-counts-the-gap-when-it-picks-the-shortest-column",
+      "file": "src/utils/__tests__/masonryLayout.test.ts",
+      "symbol": "placeMasonry > counts the gap when it picks the shortest column",
+      "name": "placeMasonry > counts the gap when it picks the shortest column",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.place-masonry-does-not-move-a-tile-for-a-later-one",
+      "file": "src/utils/__tests__/masonryLayout.test.ts",
+      "symbol": "placeMasonry > does not move a tile for a later one",
+      "name": "placeMasonry > does not move a tile for a later one",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.place-masonry-gives-each-tile-the-column-width-and-a-height-from-its-ratio-stacked-with-the-gap",
+      "file": "src/utils/__tests__/masonryLayout.test.ts",
+      "symbol": "placeMasonry > gives each tile the column width and a height from its ratio, stacked with the gap",
+      "name": "placeMasonry > gives each tile the column width and a height from its ratio, stacked with the gap",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.place-masonry-lists-each-columns-tiles-top-to-bottom-and-gives-an-empty-grid-no-height",
+      "file": "src/utils/__tests__/masonryLayout.test.ts",
+      "symbol": "placeMasonry > lists each column's tiles top to bottom and gives an empty grid no height",
+      "name": "placeMasonry > lists each column's tiles top to bottom and gives an empty grid no height",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.place-masonry-places-each-tile-in-the-shortest-column-in-item-order",
+      "file": "src/utils/__tests__/masonryLayout.test.ts",
+      "symbol": "placeMasonry > places each tile in the shortest column, in item order",
+      "name": "placeMasonry > places each tile in the shortest column, in item order",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.place-masonry-puts-the-first-tiles-in-the-top-row-left-to-right-whatever-their-heights",
+      "file": "src/utils/__tests__/masonryLayout.test.ts",
+      "symbol": "placeMasonry > puts the first tiles in the top row, left to right, whatever their heights",
+      "name": "placeMasonry > puts the first tiles in the top row, left to right, whatever their heights",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.place-masonry-treats-a-column-count-under-1-as-1-and-survives-a-zero-width",
+      "file": "src/utils/__tests__/masonryLayout.test.ts",
+      "symbol": "placeMasonry > treats a column count under 1 as 1 and survives a zero width",
+      "name": "placeMasonry > treats a column count under 1 as 1 and survives a zero width",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.place-masonry-uses-the-default-ratio-for-a-missing-or-invalid-one",
+      "file": "src/utils/__tests__/masonryLayout.test.ts",
+      "symbol": "placeMasonry > uses the default ratio for a missing or invalid one",
+      "name": "placeMasonry > uses the default ratio for a missing or invalid one",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.resolve-masonry-columns-answers-1-for-an-empty-map",
+      "file": "src/utils/__tests__/masonryLayout.test.ts",
+      "symbol": "resolveMasonryColumns > answers 1 for an empty map",
+      "name": "resolveMasonryColumns > answers 1 for an empty map",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.resolve-masonry-columns-counts-2-below-768-3-from-768-4-from-1100-and-5-from-1400",
+      "file": "src/utils/__tests__/masonryLayout.test.ts",
+      "symbol": "resolveMasonryColumns > counts 2 below 768, 3 from 768, 4 from 1100 and 5 from 1400",
+      "name": "resolveMasonryColumns > counts 2 below 768, 3 from 768, 4 from 1100 and 5 from 1400",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.resolve-masonry-columns-does-not-depend-on-the-order-the-entries-were-written-in",
+      "file": "src/utils/__tests__/masonryLayout.test.ts",
+      "symbol": "resolveMasonryColumns > does not depend on the order the entries were written in",
+      "name": "resolveMasonryColumns > does not depend on the order the entries were written in",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.resolve-masonry-columns-takes-a-fixed-number-as-it-is-at-least-1",
+      "file": "src/utils/__tests__/masonryLayout.test.ts",
+      "symbol": "resolveMasonryColumns > takes a fixed number as it is, at least 1",
+      "name": "resolveMasonryColumns > takes a fixed number as it is, at least 1",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.resolve-masonry-columns-uses-the-narrowest-entry-below-a-map-that-starts-above-0",
+      "file": "src/utils/__tests__/masonryLayout.test.ts",
+      "symbol": "resolveMasonryColumns > uses the narrowest entry below a map that starts above 0",
+      "name": "resolveMasonryColumns > uses the narrowest entry below a map that starts above 0",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.masonry-grid-at-width-px-has-columns-columns-the-first-row-on-top-and-each-tile-in-the-shortest-f64d9871",
+      "file": "tests/masonry-grid.spec.ts",
+      "symbol": "MasonryGrid at ${width}px > has ${columns} columns, the first row on top and each tile in the shortest column",
+      "name": "MasonryGrid at ${width}px > has ${columns} columns, the first row on top and each tile in the shortest column",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.masonry-grid-at-width-px-keeps-the-dom-and-so-the-reading-order-in-item-order",
+      "file": "tests/masonry-grid.spec.ts",
+      "symbol": "MasonryGrid at ${width}px > keeps the DOM, and so the reading order, in item order",
+      "name": "MasonryGrid at ${width}px > keeps the DOM, and so the reading order, in item order",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.masonry-grid-at-width-px-matches-the-snapshot-in-both-canvases",
+      "file": "tests/masonry-grid.spec.ts",
+      "symbol": "MasonryGrid at ${width}px > matches the snapshot in both canvases",
+      "name": "MasonryGrid at ${width}px > matches the snapshot in both canvases",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.masonry-grid-at-width-px-tab-visits-the-tiles-in-item-order",
+      "file": "tests/masonry-grid.spec.ts",
+      "symbol": "MasonryGrid at ${width}px > Tab visits the tiles in item order",
+      "name": "MasonryGrid at ${width}px > Tab visits the tiles in item order",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.masonry-grid-at-width-px-tiles-are-the-column-width-wide-and-ratio-shaped-12px-apart",
+      "file": "tests/masonry-grid.spec.ts",
+      "symbol": "MasonryGrid at ${width}px > tiles are the column width wide and ratio-shaped, 12px apart",
+      "name": "MasonryGrid at ${width}px > tiles are the column width wide and ratio-shaped, 12px apart",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.masonry-grid-with-a-caption-under-each-tile-adds-extra-height-to-each-tile-places-by-it-and-uses-c4ad2c46",
+      "file": "tests/masonry-grid.spec.ts",
+      "symbol": "MasonryGrid with a caption under each tile > adds extraHeight to each tile, places by it and uses the 16px gap",
+      "name": "MasonryGrid with a caption under each tile > adds extraHeight to each tile, places by it and uses the 16px gap",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.masonry-grid-with-a-caption-under-each-tile-matches-the-snapshot-in-both-canvases",
+      "file": "tests/masonry-grid.spec.ts",
+      "symbol": "MasonryGrid with a caption under each tile > matches the snapshot in both canvases",
+      "name": "MasonryGrid with a caption under each tile > matches the snapshot in both canvases",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.masonry-grid-responsive-to-its-own-width-re-counts-its-columns-when-the-window-is-resized",
+      "file": "tests/masonry-grid.spec.ts",
+      "symbol": "MasonryGrid, responsive to its own width > re-counts its columns when the window is resized",
+      "name": "MasonryGrid, responsive to its own width > re-counts its columns when the window is resized",
+      "origin": {
+        "by": "agent"
+      }
+    }
+  ],
+  "updated": [],
+  "candidateDeletes": [],
+  "suggestedLinks": [],
+  "suggestedDeletes": []
+}
