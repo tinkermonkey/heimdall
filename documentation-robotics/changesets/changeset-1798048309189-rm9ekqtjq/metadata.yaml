@@ -1,0 +1,14 @@
+id: changeset-1798048309189-rm9ekqtjq
+name: extract-615-final
+description: As-built record of the ImageTile build after review fixes (#615), to verify the image-tile-615 plan
+created: 2026-12-23T17:51:49.223Z
+modified: 2026-12-23T17:52:43.542Z
+status: recorded
+baseSnapshot: v2:sha256:184946b7df146bf4473403d04a2579481f32b289a6c4d827c760c6d756e2a7e1
+origin:
+  kind: extract
+purpose: verification
+verifies: changeset-1798046904154-cj0t7d4ky
+scope:
+  since: origin/main
+  codeCommit: dca25d405a35a8890041fb148fa4526bebaf6708

@@ -1,0 +1,14 @@
+id: changeset-1798047592143-qhsjs1kov
+name: extract-dedf3b7..9545f5b
+description: As-built record of the ImageTile build (#615), to verify the image-tile-615 plan
+created: 2026-12-23T17:39:52.180Z
+modified: 2026-12-23T17:52:43.535Z
+status: recorded
+baseSnapshot: v2:sha256:d5eaac954b6d1b74856cafb655ff2abd9417795502417b7ff8b96b7552d51006
+origin:
+  kind: extract
+purpose: verification
+verifies: changeset-1798046904154-cj0t7d4ky
+scope:
+  since: origin/main
+  codeCommit: 9545f5b89b5dba41688cd388e8bfd75777ae20fa

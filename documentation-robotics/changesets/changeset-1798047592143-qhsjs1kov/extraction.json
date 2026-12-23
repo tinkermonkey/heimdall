@@ -1,0 +1,448 @@
+{
+  "version": 1,
+  "changesetId": "changeset-1798047592143-qhsjs1kov",
+  "changesetName": "extract-dedf3b7..9545f5b",
+  "gitHead": "9545f5b89b5dba41688cd388e8bfd75777ae20fa",
+  "since": "origin/main",
+  "base": "dedf3b73a603515def1d64ebed23e0f5c32577f8",
+  "layers": null,
+  "writtenAt": "2026-12-23T17:40:07.462Z",
+  "staged": [
+    {
+      "id": "testing.testcasesketch.image-tile-broken-image-shows-the-fallback-without-on-image-error-43-when-the-size-is-unknown",
+      "file": "src/components/__tests__/ImageTile.test.tsx",
+      "symbol": "ImageTile broken image > shows the fallback without onImageError, 4:3 when the size is unknown",
+      "name": "ImageTile broken image > shows the fallback without onImageError, 4:3 when the size is unknown",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.image-tile-broken-image-swaps-the-image-for-a-fallback-block-with-an-icon-at-the-given-ratio-and-cdd4ee87",
+      "file": "src/components/__tests__/ImageTile.test.tsx",
+      "symbol": "ImageTile broken image > swaps the image for a fallback block with an icon, at the given ratio, and calls onImageError",
+      "name": "ImageTile broken image > swaps the image for a fallback block with an icon, at the given ratio, and calls onImageError",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.image-tile-broken-image-tries-again-when-src-changes",
+      "file": "src/components/__tests__/ImageTile.test.tsx",
+      "symbol": "ImageTile broken image > tries again when src changes",
+      "name": "ImageTile broken image > tries again when src changes",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.image-tile-busy-bar-defaults-the-bar-label-to-working-and-draws-no-bar-when-idle",
+      "file": "src/components/__tests__/ImageTile.test.tsx",
+      "symbol": "ImageTile busy bar > defaults the bar label to Working, and draws no bar when idle",
+      "name": "ImageTile busy bar > defaults the bar label to Working, and draws no bar when idle",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.image-tile-busy-bar-shows-a-named-indeterminate-3px-progress-bar-and-aria-busy-while-busy",
+      "file": "src/components/__tests__/ImageTile.test.tsx",
+      "symbol": "ImageTile busy bar > shows a named, indeterminate 3px progress bar and aria-busy while busy",
+      "name": "ImageTile busy bar > shows a named, indeterminate 3px progress bar and aria-busy while busy",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.image-tile-selection-and-first-tap-a-click-handler-that-prevents-the-default-stops-the-tap-from-ecb0a3eb",
+      "file": "src/components/__tests__/ImageTile.test.tsx",
+      "symbol": "ImageTile selection and first tap > a click handler that prevents the default stops the tap from selecting",
+      "name": "ImageTile selection and first tap > a click handler that prevents the default stops the tap from selecting",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.image-tile-selection-and-first-tap-a-tap-on-a-toolbar-button-runs-it-and-does-not-select",
+      "file": "src/components/__tests__/ImageTile.test.tsx",
+      "symbol": "ImageTile selection and first tap > a tap on a toolbar button runs it and does not select",
+      "name": "ImageTile selection and first tap > a tap on a toolbar button runs it and does not select",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.image-tile-selection-and-first-tap-default-selected-starts-selected",
+      "file": "src/components/__tests__/ImageTile.test.tsx",
+      "symbol": "ImageTile selection and first tap > defaultSelected starts selected",
+      "name": "ImageTile selection and first tap > defaultSelected starts selected",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.image-tile-selection-and-first-tap-focus-leaving-the-tile-clears-a-selection-focus-moving-inside-it-d2af1d86",
+      "file": "src/components/__tests__/ImageTile.test.tsx",
+      "symbol": "ImageTile selection and first tap > focus leaving the tile clears a selection; focus moving inside it does not",
+      "name": "ImageTile selection and first tap > focus leaving the tile clears a selection; focus moving inside it does not",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.image-tile-selection-and-first-tap-selected-is-controlled-the-tile-follows-the-prop-and-reports-taps",
+      "file": "src/components/__tests__/ImageTile.test.tsx",
+      "symbol": "ImageTile selection and first tap > selected is controlled: the tile follows the prop and reports taps",
+      "name": "ImageTile selection and first tap > selected is controlled: the tile follows the prop and reports taps",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.image-tile-selection-and-first-tap-under-hover-none-the-first-tap-selects-the-second-clears-and-on-97e2c69e",
+      "file": "src/components/__tests__/ImageTile.test.tsx",
+      "symbol": "ImageTile selection and first tap > under (hover: none) the first tap selects, the second clears, and onOpen is not called",
+      "name": "ImageTile selection and first tap > under (hover: none) the first tap selects, the second clears, and onOpen is not called",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.image-tile-selection-and-first-tap-where-a-mouse-hovers-a-click-on-the-image-calls-on-open-and-does-a2fe6b4a",
+      "file": "src/components/__tests__/ImageTile.test.tsx",
+      "symbol": "ImageTile selection and first tap > where a mouse hovers, a click on the image calls onOpen and does not select; a button click does not open",
+      "name": "ImageTile selection and first tap > where a mouse hovers, a click on the image calls onOpen and does not select; a button click does not open",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.image-tile-shortcuts-a-button-click-runs-its-action",
+      "file": "src/components/__tests__/ImageTile.test.tsx",
+      "symbol": "ImageTile shortcuts > a button click runs its action",
+      "name": "ImageTile shortcuts > a button click runs its action",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.image-tile-shortcuts-declares-them-with-aria-keyshortcuts-on-each-button-and-on-the-tile",
+      "file": "src/components/__tests__/ImageTile.test.tsx",
+      "symbol": "ImageTile shortcuts > declares them with aria-keyshortcuts on each button and on the tile",
+      "name": "ImageTile shortcuts > declares them with aria-keyshortcuts on each button and on the tile",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.image-tile-shortcuts-does-not-run-a-disabled-action-and-prevents-the-default-only-for-a-key-it-owns",
+      "file": "src/components/__tests__/ImageTile.test.tsx",
+      "symbol": "ImageTile shortcuts > does not run a disabled action, and prevents the default only for a key it owns",
+      "name": "ImageTile shortcuts > does not run a disabled action, and prevents the default only for a key it owns",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.image-tile-shortcuts-does-not-run-a-shortcut-when-focus-is-elsewhere",
+      "file": "src/components/__tests__/ImageTile.test.tsx",
+      "symbol": "ImageTile shortcuts > does not run a shortcut when focus is elsewhere",
+      "name": "ImageTile shortcuts > does not run a shortcut when focus is elsewhere",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.image-tile-shortcuts-ignores-a-shortcut-typed-into-a-field-inside-the-tile-and-any-key-with-ctrl-cbd9057b",
+      "file": "src/components/__tests__/ImageTile.test.tsx",
+      "symbol": "ImageTile shortcuts > ignores a shortcut typed into a field inside the tile, and any key with Ctrl, Cmd or Alt",
+      "name": "ImageTile shortcuts > ignores a shortcut typed into a field inside the tile, and any key with Ctrl, Cmd or Alt",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.image-tile-shortcuts-runs-a-shortcut-while-a-control-inside-the-tile-has-focus-but-leaves-enter-and-b14fc2df",
+      "file": "src/components/__tests__/ImageTile.test.tsx",
+      "symbol": "ImageTile shortcuts > runs a shortcut while a control inside the tile has focus, but leaves Enter and Space to that control",
+      "name": "ImageTile shortcuts > runs a shortcut while a control inside the tile has focus, but leaves Enter and Space to that control",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.image-tile-shortcuts-runs-an-action-when-its-key-is-pressed-on-the-focused-tile-ignoring-case",
+      "file": "src/components/__tests__/ImageTile.test.tsx",
+      "symbol": "ImageTile shortcuts > runs an action when its key is pressed on the focused tile, ignoring case",
+      "name": "ImageTile shortcuts > runs an action when its key is pressed on the focused tile, ignoring case",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.image-tile-structure-compact-draws-every-action-as-an-icon-button-the-first-still-accent-an-action-dd056399",
+      "file": "src/components/__tests__/ImageTile.test.tsx",
+      "symbol": "ImageTile structure > compact draws every action as an icon button, the first still accent; an action without an icon stays labelled",
+      "name": "ImageTile structure > compact draws every action as an icon button, the first still accent; an action without an icon stays labelled",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.image-tile-structure-draws-no-figcaption-without-a-caption",
+      "file": "src/components/__tests__/ImageTile.test.tsx",
+      "symbol": "ImageTile structure > draws no figcaption without a caption",
+      "name": "ImageTile structure > draws no figcaption without a caption",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.image-tile-structure-draws-the-first-action-as-a-labelled-accent-button-and-the-rest-as-secondary-6f89dbda",
+      "file": "src/components/__tests__/ImageTile.test.tsx",
+      "symbol": "ImageTile structure > draws the first action as a labelled accent button and the rest as secondary icon buttons",
+      "name": "ImageTile structure > draws the first action as a labelled accent button and the rest as secondary icon buttons",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.image-tile-structure-draws-the-tag-as-a-dotless-chip-with-its-icon",
+      "file": "src/components/__tests__/ImageTile.test.tsx",
+      "symbol": "ImageTile structure > draws the tag as a dotless Chip, with its icon",
+      "name": "ImageTile structure > draws the tag as a dotless Chip, with its icon",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.image-tile-structure-forwards-the-ref-to-the-figure-and-spreads-other-attributes-onto-it",
+      "file": "src/components/__tests__/ImageTile.test.tsx",
+      "symbol": "ImageTile structure > forwards the ref to the figure and spreads other attributes onto it",
+      "name": "ImageTile structure > forwards the ref to the figure and spreads other attributes onto it",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.image-tile-structure-is-a-focusable-figure-named-by-alt-with-an-empty-alt-image-and-a-toolbar",
+      "file": "src/components/__tests__/ImageTile.test.tsx",
+      "symbol": "ImageTile structure > is a focusable figure named by alt, with an empty-alt image and a toolbar",
+      "name": "ImageTile structure > is a focusable figure named by alt, with an empty-alt image and a toolbar",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.image-tile-structure-keep-bar-adds-its-modifier",
+      "file": "src/components/__tests__/ImageTile.test.tsx",
+      "symbol": "ImageTile structure > keepBar adds its modifier",
+      "name": "ImageTile structure > keepBar adds its modifier",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.image-tile-structure-passes-src-set-and-sizes-to-the-image-sizes-only-with-a-src-set",
+      "file": "src/components/__tests__/ImageTile.test.tsx",
+      "symbol": "ImageTile structure > passes srcSet and sizes to the image (sizes only with a srcSet)",
+      "name": "ImageTile structure > passes srcSet and sizes to the image (sizes only with a srcSet)",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.image-tile-structure-sets-aspect-ratio-from-width-and-height-and-none-without-both",
+      "file": "src/components/__tests__/ImageTile.test.tsx",
+      "symbol": "ImageTile structure > sets aspect-ratio from width and height, and none without both",
+      "name": "ImageTile structure > sets aspect-ratio from width and height, and none without both",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.image-tile-toolbar-keyboard-pattern-is-a-horizontal-toolbar-with-one-tab-stop-the-first-button",
+      "file": "src/components/__tests__/ImageTile.test.tsx",
+      "symbol": "ImageTile toolbar keyboard pattern > is a horizontal toolbar with one tab stop, the first button",
+      "name": "ImageTile toolbar keyboard pattern > is a horizontal toolbar with one tab stop, the first button",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.image-tile-toolbar-keyboard-pattern-moves-focus-and-the-tab-stop-with-left-right-home-and-end-da4b48cf",
+      "file": "src/components/__tests__/ImageTile.test.tsx",
+      "symbol": "ImageTile toolbar keyboard pattern > moves focus and the tab stop with Left, Right, Home and End, stopping at the ends",
+      "name": "ImageTile toolbar keyboard pattern > moves focus and the tab stop with Left, Right, Home and End, stopping at the ends",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.image-tile-toolbar-keyboard-pattern-prevents-the-default-for-arrow-keys-it-moves-with-and-leaves-b9a5f5e3",
+      "file": "src/components/__tests__/ImageTile.test.tsx",
+      "symbol": "ImageTile toolbar keyboard pattern > prevents the default for arrow keys it moves with, and leaves other keys alone",
+      "name": "ImageTile toolbar keyboard pattern > prevents the default for arrow keys it moves with, and leaves other keys alone",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.image-tile-toolbar-keyboard-pattern-remembers-the-last-focused-item-as-the-tab-stop-also-when-a-fa090781",
+      "file": "src/components/__tests__/ImageTile.test.tsx",
+      "symbol": "ImageTile toolbar keyboard pattern > remembers the last focused item as the tab stop, also when a button is focused another way",
+      "name": "ImageTile toolbar keyboard pattern > remembers the last focused item as the tab stop, also when a button is focused another way",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.image-tile-toolbar-keyboard-pattern-skips-a-disabled-button-and-puts-extra-controls-in-the-roving",
+      "file": "src/components/__tests__/ImageTile.test.tsx",
+      "symbol": "ImageTile toolbar keyboard pattern > skips a disabled button, and puts extra controls in the roving",
+      "name": "ImageTile toolbar keyboard pattern > skips a disabled button, and puts extra controls in the roving",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.integration-image-tile-a-click-on-the-image-opens-it-a-click-on-a-button-runs-the-button-and-does-79394b56",
+      "file": "tests/image-tile.spec.ts",
+      "symbol": "integration: ImageTile > a click on the image opens it; a click on a button runs the button and does not open",
+      "name": "integration: ImageTile > a click on the image opens it; a click on a button runs the button and does not open",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.integration-image-tile-a-tag-is-a-chip-busy-draws-a-3px-named-progress-bar-broken-draws-the-fallback",
+      "file": "tests/image-tile.spec.ts",
+      "symbol": "integration: ImageTile > a tag is a Chip; busy draws a 3px named progress bar; broken draws the fallback",
+      "name": "integration: ImageTile > a tag is a Chip; busy draws a 3px named progress bar; broken draws the fallback",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.integration-image-tile-controlled-selection-the-tile-follows-the-prop",
+      "file": "tests/image-tile.spec.ts",
+      "symbol": "integration: ImageTile > controlled selection: the tile follows the prop",
+      "name": "integration: ImageTile > controlled selection: the tile follows the prop",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.integration-image-tile-each-image-holds-its-own-ratio",
+      "file": "tests/image-tile.spec.ts",
+      "symbol": "integration: ImageTile > each image holds its own ratio",
+      "name": "integration: ImageTile > each image holds its own ratio",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.integration-image-tile-image-tile-visual-snapshots-theme-canvas",
+      "file": "tests/image-tile.spec.ts",
+      "symbol": "integration: ImageTile > ImageTile visual snapshots, ${theme} canvas",
+      "name": "integration: ImageTile > ImageTile visual snapshots, ${theme} canvas",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.integration-image-tile-keyboard-focus-draws-the-focus-ring-on-the-tile",
+      "file": "tests/image-tile.spec.ts",
+      "symbol": "integration: ImageTile > keyboard focus draws the --focus-ring on the tile",
+      "name": "integration: ImageTile > keyboard focus draws the --focus-ring on the tile",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.integration-image-tile-single-key-shortcuts-act-only-while-the-tile-has-focus",
+      "file": "tests/image-tile.spec.ts",
+      "symbol": "integration: ImageTile > single-key shortcuts act only while the tile has focus",
+      "name": "integration: ImageTile > single-key shortcuts act only while the tile has focus",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.integration-image-tile-the-bar-shows-on-hover-and-on-keyboard-focus-not-at-rest",
+      "file": "tests/image-tile.spec.ts",
+      "symbol": "integration: ImageTile > the bar shows on hover and on keyboard focus, not at rest",
+      "name": "integration: ImageTile > the bar shows on hover and on keyboard focus, not at rest",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.integration-image-tile-the-more-menu-opens-from-the-toolbar-and-its-keys-do-not-move-the-toolbar",
+      "file": "tests/image-tile.spec.ts",
+      "symbol": "integration: ImageTile > the More menu opens from the toolbar, and its keys do not move the toolbar",
+      "name": "integration: ImageTile > the More menu opens from the toolbar, and its keys do not move the toolbar",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.integration-image-tile-the-tile-is-a-focusable-figure-with-a-toolbar-of-buttons-shortcuts-declared",
+      "file": "tests/image-tile.spec.ts",
+      "symbol": "integration: ImageTile > the tile is a focusable figure with a toolbar of buttons, shortcuts declared",
+      "name": "integration: ImageTile > the tile is a focusable figure with a toolbar of buttons, shortcuts declared",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.integration-image-tile-the-toolbar-is-dark-on-both-canvases-with-its-secondary-buttons-drawn-light",
+      "file": "tests/image-tile.spec.ts",
+      "symbol": "integration: ImageTile > the toolbar is dark on both canvases, with its secondary buttons drawn light",
+      "name": "integration: ImageTile > the toolbar is dark on both canvases, with its secondary buttons drawn light",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.integration-image-tile-the-toolbar-takes-one-tab-stop-and-arrow-keys-move-along-it",
+      "file": "tests/image-tile.spec.ts",
+      "symbol": "integration: ImageTile > the toolbar takes one tab stop and arrow keys move along it",
+      "name": "integration: ImageTile > the toolbar takes one tab stop and arrow keys move along it",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.integration-image-tile-on-a-phone-a-phone-tile-at-rest",
+      "file": "tests/image-tile.spec.ts",
+      "symbol": "integration: ImageTile on a phone > a phone tile at rest",
+      "name": "integration: ImageTile on a phone > a phone tile at rest",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.integration-image-tile-on-a-phone-the-first-tap-selects-the-tile-and-shows-its-bar-a-tap-on-a-c59e1923",
+      "file": "tests/image-tile.spec.ts",
+      "symbol": "integration: ImageTile on a phone > the first tap selects the tile and shows its bar; a tap on a button runs it; a tap elsewhere clears",
+      "name": "integration: ImageTile on a phone > the first tap selects the tile and shows its bar; a tap on a button runs it; a tap elsewhere clears",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "ux.librarycomponent.image-tile",
+      "file": "src/components/ImageTile.tsx",
+      "symbol": "ImageTile",
+      "name": "ImageTile",
+      "origin": {
+        "by": "agent"
+      }
+    }
+  ],
+  "updated": [],
+  "candidateDeletes": [],
+  "suggestedLinks": [],
+  "suggestedDeletes": []
+}
