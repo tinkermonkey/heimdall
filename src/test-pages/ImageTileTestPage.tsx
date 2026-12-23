@@ -1,5 +1,7 @@
 import { useState } from 'react'
 import { ImageTile, type ImageTileAction } from '../components/ImageTile'
+import { Button } from '../components/Button'
+import { Icon } from '../components/Icon'
 import { RowMenu } from '../components/RowMenu'
 
 // ImageTile (#615). The images are inline SVG data URIs, so screenshots are the same on every run.
@@ -31,6 +33,13 @@ const eyebrow = {
   color: 'rgb(var(--canvas-fg-3))',
   marginBottom: 10,
 }
+
+// An anchor's star: always visible, top right.
+const star = (
+  <span data-testid="badge" style={{ display: 'flex', color: 'rgb(var(--accent-primary))' }}>
+    <Icon name="star" size={18} />
+  </span>
+)
 
 function Section({ title, testId, children }: { title: string; testId: string; children: React.ReactNode }) {
   return (
@@ -64,10 +73,10 @@ export default function ImageTileTestPage() {
     <div style={{ padding: '22px 14px', backgroundColor: 'rgb(var(--canvas-bg))', minHeight: '100vh' }}>
       <Section title="At rest: three ratios, no bar" testId="tiles-rest">
         <Col>
-          <ImageTile src={art(0, 640, 480)} width={640} height={480} alt="Landscape 4:3" caption="harbour at dusk" actions={actions('rest-a')} />
+          <ImageTile src={art(0, 640, 480)} width={640} height={480} alt="Landscape 4:3" caption="harbour.example" badge={star} actions={actions('rest-a')} />
         </Col>
         <Col width={180}>
-          <ImageTile src={art(1, 480, 640)} width={480} height={640} alt="Portrait 3:4" caption="tall pines, two lines of caption to show the wrap" actions={actions('rest-b')} />
+          <ImageTile src={art(1, 480, 640)} width={480} height={640} alt="Portrait 3:4" caption="tall-pines.example/a-path-long-enough-to-wrap-onto-a-second-line" actions={actions('rest-b')} />
         </Col>
         <Col width={260}>
           <ImageTile src={art(2, 1280, 720)} width={1280} height={720} alt="Wide 16:9" actions={actions('rest-c')} />
@@ -76,7 +85,7 @@ export default function ImageTileTestPage() {
 
       <Section title="Bar shown (keepBar): labelled, and compact" testId="tiles-bar">
         <Col width={300}>
-          <ImageTile src={art(3, 640, 480)} width={640} height={480} alt="With the bar" caption="example.com" keepBar actions={actions('bar-a')} extra={<RowMenu triggerIcon="moreHorizontal" triggerLabel="More" actions={[{ id: 'remove', label: 'Remove', icon: 'trash' }]} onAction={(id) => note(`bar-a:${id}`)} />} />
+          <ImageTile src={art(3, 640, 480)} width={640} height={480} alt="With the bar" caption="example.com" keepBar corner={<Button variant="secondary" size="sm" icon aria-label="What made it" onClick={() => note('bar-a:origin')}><Icon name="info" size={13} /></Button>} actions={actions('bar-a')} extra={<RowMenu triggerIcon="moreHorizontal" triggerLabel="More" actions={[{ id: 'remove', label: 'Remove', icon: 'trash' }]} onAction={(id) => note(`bar-a:${id}`)} />} />
         </Col>
         <Col width={180}>
           <ImageTile src={art(4, 640, 480)} width={640} height={480} alt="Compact bar" compact keepBar actions={actions('bar-b')} />
@@ -113,6 +122,12 @@ export default function ImageTileTestPage() {
             height={480}
             alt="Interactive"
             caption="example.com"
+            badge={star}
+            corner={
+              <Button variant="secondary" size="sm" icon aria-label="What made it" onClick={() => note('live:origin')}>
+                <Icon name="info" size={13} />
+              </Button>
+            }
             actions={actions('live')}
             onOpen={() => setOpened((n) => n + 1)}
             extra={<RowMenu triggerIcon="moreHorizontal" triggerLabel="More" actions={[{ id: 'remove', label: 'Remove', icon: 'trash' }]} onAction={(id) => note(`live:${id}`)} />}

@@ -46,6 +46,13 @@ export interface ImageTileProps extends Omit<React.HTMLAttributes<HTMLElement>, 
   caption?: React.ReactNode
   /** A status tag in the image's top-left corner. */
   tag?: ImageTileTag | null
+  /** A mark in the image's top-right corner that always shows (an anchor's star, say). */
+  badge?: React.ReactNode
+  /**
+   * A control in the image's top-right corner, shown with the bar (hover, keyboard focus, selection or
+   * `keepBar`) and drawn over `badge` when both are set. It comes after the toolbar in the tab order and is not part of its arrow-key roving.
+   */
+  corner?: React.ReactNode
   /** Work is under way: a 3px cyan bar runs along the image's top edge and the figure is `aria-busy`. */
   busy?: boolean
   /** Names the busy bar for assistive technology. Defaults to "Working". */
@@ -109,6 +116,8 @@ export const ImageTile = React.forwardRef<HTMLElement, ImageTileProps>(
       height,
       caption,
       tag,
+      badge,
+      corner,
       busy = false,
       busyLabel = 'Working',
       actions,
@@ -207,7 +216,7 @@ export const ImageTile = React.forwardRef<HTMLElement, ImageTileProps>(
       if (e.defaultPrevented) return
       const target = e.target as HTMLElement
       // A press on a button, link or the toolbar is theirs; so is anything portalled out of the tile.
-      if (!e.currentTarget.contains(target) || closestWithin(target, 'button, a, [role="toolbar"]', e.currentTarget)) return
+      if (!e.currentTarget.contains(target) || closestWithin(target, 'button, a, [role="toolbar"], .image-tile__corner', e.currentTarget)) return
       // A touch tap selects, as does any press where the device cannot hover; a mouse click opens.
       const touch = (e.nativeEvent as Partial<PointerEvent>).pointerType === 'touch'
       if (touch || window.matchMedia?.('(hover: none)').matches) {
@@ -302,6 +311,7 @@ export const ImageTile = React.forwardRef<HTMLElement, ImageTileProps>(
               </Chip>
             </span>
           )}
+          {badge && <span className="image-tile__badge">{badge}</span>}
           <div
             ref={toolbarRef}
             className="image-tile__bar"
@@ -339,6 +349,7 @@ export const ImageTile = React.forwardRef<HTMLElement, ImageTileProps>(
             })}
             {extra}
           </div>
+          {corner && <span className="image-tile__corner">{corner}</span>}
         </div>
         {caption != null && caption !== false && <figcaption className="image-tile__caption">{caption}</figcaption>}
       </figure>

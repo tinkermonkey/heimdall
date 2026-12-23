@@ -681,8 +681,10 @@ import { ImageTile, type ImageTileAction, type ImageTileTag } from '@tinkermonke
 | `height` | `number \| null` | — | Image height in px |
 | `srcSet` | `string` | — | Sized copies of the image |
 | `sizes` | `string` | — | How wide the tile is drawn, for `srcSet` (only written with a `srcSet`) |
-| `caption` | `ReactNode` | — | The `<figcaption>`, under the image inside the tile's border |
+| `caption` | `ReactNode` | — | The `<figcaption>`, under the image inside the tile's border, set in mono for the image's domain |
 | `tag` | `ImageTileTag \| null` | — | Status tag in the image's top-left corner: `{ label, variant?, icon? }`, drawn as a dotless `Chip` |
+| `badge` | `ReactNode` | — | A mark in the image's top-right corner that always shows (an anchor's star) |
+| `corner` | `ReactNode` | — | A control in the image's top-right corner, shown with the bar and drawn over `badge`; after the toolbar in the tab order, outside its arrow-key roving |
 | `busy` | `boolean` | `false` | Work is under way: a 3px cyan indeterminate `ProgressBar` along the top, and `aria-busy` on the figure |
 | `busyLabel` | `string` | `'Working'` | Names the busy bar |
 | `extra` | `ReactNode` | — | Drawn in the toolbar after the actions (a `RowMenu` "More" menu); its buttons join the arrow-key roving |

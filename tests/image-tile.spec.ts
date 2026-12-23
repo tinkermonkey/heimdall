@@ -68,7 +68,7 @@ test.describe('integration: ImageTile', () => {
     for (const dark of [false, true]) {
       if (dark) await applyDarkCanvasMode(page)
       await tile.hover()
-      await expect(bar).toHaveCSS('background-color', await resolveColor(page, 'rgb(var(--shell-bg) / 0.86)'))
+      await expect(bar).toHaveCSS('background-color', await resolveColor(page, 'rgb(var(--shell-bg) / 0.78)'))
       await expect(secondary).toHaveCSS('color', await resolveColor(page, 'rgb(var(--shell-fg-1))'))
       await expect(secondary).toHaveCSS('border-top-color', await resolveColor(page, 'rgb(var(--shell-border-2))'))
     }
@@ -85,6 +85,27 @@ test.describe('integration: ImageTile', () => {
     await expect(bar).toHaveCSS('opacity', '0')
     await keyboardFocus(page, tile)
     await expect(bar).toHaveCSS('opacity', '1')
+  })
+
+  test('the badge always shows; the corner control shows with the bar', async ({ page }) => {
+    const tile = page.getByTestId('tile-interactive')
+    const corner = tile.locator('.image-tile__corner')
+    await page.mouse.move(0, 0)
+    await expect(tile.getByTestId('badge')).toBeVisible()
+    await expect(corner).toHaveCSS('opacity', '0')
+    await tile.hover()
+    await expect(corner).toHaveCSS('opacity', '1')
+    await expect(corner).toHaveCSS('background-color', await resolveColor(page, 'rgb(var(--shell-bg) / 0.78)'))
+    await corner.getByRole('button', { name: 'What made it' }).click()
+    await expect(logOf(page)).toHaveText('live:origin')
+    await expect(page.getByTestId('opened')).toHaveText('opened:0')
+    // Tab order: the tile, then the toolbar, then the corner.
+    await page.mouse.move(0, 0)
+    await keyboardFocus(page, tile)
+    await page.keyboard.press('Tab')
+    await expect(tile.getByRole('toolbar').locator('button[tabindex="0"]')).toBeFocused()
+    await page.keyboard.press('Tab')
+    await expect(corner.getByRole('button')).toBeFocused()
   })
 
   test('keyboard focus draws the --focus-ring on the tile', async ({ page }) => {
@@ -147,7 +168,11 @@ test.describe('integration: ImageTile', () => {
     await page.keyboard.press('ArrowRight')
     await page.keyboard.press('Tab')
     await expect(tile.getByRole('toolbar').getByRole('button').nth(1)).not.toBeFocused()
+    // Next is the corner control (after the toolbar in the tab order), then the next tile.
+    await expect(tile.locator('.image-tile__corner').getByRole('button')).toBeFocused()
+    await page.keyboard.press('Tab')
     await expect(page.getByTestId('tile-controlled')).toBeFocused()
+    await page.keyboard.press('Shift+Tab')
     await page.keyboard.press('Shift+Tab')
     await expect(buttons.nth(1)).toBeFocused() // back on the toolbar's remembered stop
     await page.keyboard.press('Shift+Tab')

@@ -126,6 +126,55 @@ describe('ImageTile structure', () => {
     expect(tileOf(container).className).toContain('mine')
   })
 
+  it('draws a badge and a corner control in the image, the corner after the toolbar in the DOM', () => {
+    const { container } = render(
+      <ImageTile
+        src="/a.jpg"
+        alt="A"
+        actions={[]}
+        badge={<span id="star">star</span>}
+        corner={
+          <button type="button" id="origin">
+            origin
+          </button>
+        }
+      />,
+    )
+    const media = container.querySelector('.image-tile__media') as HTMLElement
+    expect(media.querySelector('.image-tile__badge #star')).not.toBeNull()
+    const corner = media.querySelector('.image-tile__corner') as HTMLElement
+    expect(corner.querySelector('#origin')).not.toBeNull()
+    // Not inside the toolbar, so its arrow keys and tab stop are the toolbar's own; after it in tab order.
+    expect(toolbarOf(container).contains(corner)).toBe(false)
+    expect(toolbarOf(container).compareDocumentPosition(corner) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy()
+    const none = render(<ImageTile src="/a.jpg" alt="A" actions={[]} />)
+    expect(none.container.querySelector('.image-tile__badge, .image-tile__corner')).toBeNull()
+  })
+
+  it('a click on the corner control, or the corner around it, neither opens nor selects', () => {
+    mockHover(true)
+    const onOpen = vi.fn()
+    const onOrigin = vi.fn()
+    const { container } = render(
+      <ImageTile
+        src="/a.jpg"
+        alt="A"
+        actions={[]}
+        onOpen={onOpen}
+        corner={
+          <button type="button" id="origin" onClick={onOrigin}>
+            origin
+          </button>
+        }
+      />,
+    )
+    click(container.querySelector('#origin') as HTMLElement)
+    click(container.querySelector('.image-tile__corner') as HTMLElement)
+    expect(onOrigin).toHaveBeenCalledTimes(1)
+    expect(onOpen).not.toHaveBeenCalled()
+    expect(tileOf(container).className).not.toContain('image-tile--selected')
+  })
+
   it('keepBar adds its modifier', () => {
     const { container } = render(<ImageTile src="/a.jpg" alt="A" actions={[]} keepBar />)
     expect(tileOf(container).className).toContain('image-tile--keep-bar')

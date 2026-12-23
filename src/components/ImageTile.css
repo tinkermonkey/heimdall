@@ -69,6 +69,27 @@
   border-radius: var(--radius-sm);
 }
 
+.image-tile__badge {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  display: flex;
+}
+
+/* Over the badge, on the same dark backing as the bar, and shown with the bar. */
+.image-tile__corner {
+  position: absolute;
+  top: 6px;
+  right: 6px;
+  display: flex;
+  border-radius: var(--radius-md);
+  background: rgb(var(--shell-bg) / 0.78);
+  opacity: 0;
+  transform: translateY(-4px);
+  transition: opacity 120ms ease, transform 120ms ease;
+  pointer-events: none;
+}
+
 .image-tile__tag .chip {
   gap: 4px;
 }
@@ -77,7 +98,9 @@
   padding: 8px 10px;
   border-top: 1px solid rgb(var(--canvas-border));
   color: rgb(var(--canvas-fg-2));
-  font-size: 12px;
+  /* The caption is usually an identifier (the image's domain): mono. */
+  font-family: var(--font-mono);
+  font-size: 11px;
   line-height: 1.4;
   overflow-wrap: anywhere;
 }
@@ -94,7 +117,7 @@
   flex-wrap: wrap;
   gap: 6px;
   padding: 8px;
-  background: rgb(var(--shell-bg) / 0.86);
+  background: rgb(var(--shell-bg) / 0.78);
   opacity: 0;
   transform: translateY(4px);
   transition: opacity 120ms ease, transform 120ms ease;
@@ -104,21 +127,27 @@
 .image-tile--selected .image-tile__bar,
 .image-tile--keep-bar .image-tile__bar,
 .image-tile--menu-open .image-tile__bar,
-.image-tile:focus-visible .image-tile__bar {
+.image-tile:focus-visible .image-tile__bar,
+.image-tile--selected .image-tile__corner,
+.image-tile--keep-bar .image-tile__corner,
+.image-tile--menu-open .image-tile__corner,
+.image-tile:focus-visible .image-tile__corner {
   opacity: 1;
   transform: none;
   pointer-events: auto;
 }
 
 /* A separate rule: a browser without :has() drops a whole selector list that holds one. */
-.image-tile:has(:focus-visible) .image-tile__bar {
+.image-tile:has(:focus-visible) .image-tile__bar,
+.image-tile:has(:focus-visible) .image-tile__corner {
   opacity: 1;
   transform: none;
   pointer-events: auto;
 }
 
 @media (hover: hover) {
-  .image-tile:hover .image-tile__bar {
+  .image-tile:hover .image-tile__bar,
+  .image-tile:hover .image-tile__corner {
     opacity: 1;
     transform: none;
     pointer-events: auto;
@@ -131,13 +160,15 @@
 }
 
 /* The bar is dark on both canvases, so the secondary buttons on it are drawn light. */
-.image-tile__bar .btn--secondary {
+.image-tile__bar .btn--secondary,
+.image-tile__corner .btn--secondary {
   background: transparent;
   color: rgb(var(--shell-fg-1));
   border-color: rgb(var(--shell-border-2));
 }
 
-.image-tile__bar .btn--secondary:not(:disabled):hover {
+.image-tile__bar .btn--secondary:not(:disabled):hover,
+.image-tile__corner .btn--secondary:not(:disabled):hover {
   background: rgb(var(--shell-surface-2));
   color: rgb(var(--shell-fg-1));
   border-color: rgb(var(--shell-border-2));
@@ -155,7 +186,8 @@
 
 @media (prefers-reduced-motion: reduce) {
   .image-tile,
-  .image-tile__bar {
+  .image-tile__bar,
+  .image-tile__corner {
     transition: none;
   }
 }

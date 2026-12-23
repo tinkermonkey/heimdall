@@ -42,10 +42,10 @@ export function ImageTileShowcase() {
       <ShowcaseSection label="At rest: three ratios">
         <div style={row}>
           <div style={{ width: 220 }}>
-            <ImageTile src={art(0, 640, 480)} width={640} height={480} alt="Harbour at dusk" caption="harbour at dusk" actions={actions} />
+            <ImageTile src={art(0, 640, 480)} width={640} height={480} alt="Harbour at dusk" caption="harbour.example" actions={actions} />
           </div>
           <div style={{ width: 170 }}>
-            <ImageTile src={art(1, 480, 640)} width={480} height={640} alt="Tall pines" caption="tall pines" actions={actions} />
+            <ImageTile src={art(1, 480, 640)} width={480} height={640} alt="Tall pines" caption="tall-pines.example" actions={actions} />
           </div>
           <div style={{ width: 260 }}>
             <ImageTile src={art(2, 1280, 720)} width={1280} height={720} alt="Wide shore" actions={actions} />
@@ -152,6 +152,8 @@ export function ImageTileShowcase() {
           <PropRow name="srcSet / sizes" type="string" description="Sized copies for the image" />
           <PropRow name="caption" type="ReactNode" description="The figure's figcaption, under the image" />
           <PropRow name="tag" type="{ label, variant?, icon? }" description="Status tag (a dotless Chip) in the top-left corner" />
+          <PropRow name="badge" type="ReactNode" description="A mark in the top-right corner that always shows (an anchor's star)" />
+          <PropRow name="corner" type="ReactNode" description="A control in the top-right corner shown with the bar, over the badge; after the toolbar in tab order" />
           <PropRow name="busy / busyLabel" type="boolean / string" def="false / 'Working'" description="A 3px cyan indeterminate bar along the top, named by busyLabel; the figure is aria-busy" />
           <PropRow name="extra" type="ReactNode" description="Drawn in the toolbar after the actions (a More menu); its buttons join the arrow-key roving" />
           <PropRow name="compact" type="boolean" def="false" description="Every action as an icon button, the first still accent" />
