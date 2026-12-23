@@ -48,6 +48,13 @@ describe('headHitRect', () => {
     expect(headHitRect(head, label(40), 0).width).toBe(0)
   })
 
+  it('stops short by the line reach when lines are drawn heavier than their hit stroke', () => {
+    const rect = headHitRect(head, label(40), 40, 11)
+    expect(rect.x + rect.width).toBe(head.x + 40 - 11)
+    // The mark side keeps to the same reach: a 12px column leaves 1px.
+    expect(headHitRect(head, label(40), 12, 11).x).toBe(head.x - 1)
+  })
+
   it('keeps the vertical extent whatever the column', () => {
     expect(headHitRect(head, label(40), 5)).toMatchObject({ y: 40, height: 20 })
   })

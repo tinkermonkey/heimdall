@@ -29,7 +29,7 @@ import type { BranchMapCenteredItem } from './BranchMap'
 import './BranchMap.css'
 import './BranchMapCentered.css'
 import { compareText } from '../utils/layoutInput'
-import { headHitRect } from './branchMapHeadHit'
+import { headHitRect, LINE_HIT_HALF } from './branchMapHeadHit'
 
 /** The centered layout of `BranchMap` (`layout="centered"`): one project, its trunk down the middle and a lane beside it for every line. */
 export interface BranchMapCenteredProps extends Omit<React.HTMLAttributes<HTMLDivElement>, 'onSelect'> {
@@ -291,7 +291,9 @@ export const CenteredBranchMap = React.forwardRef<HTMLDivElement, BranchMapCente
           return [l.id, { done: tasks.filter((t) => t?.kind === 'task' && t.status === 'done').length, total: tasks.length }] as const
         }),
       )
-      return { items, headOf, nodeOf, routeOf, colors, counts }
+      // How far a line takes the pointer from its centre: its hit stroke, or half its casing when that is wider (weighted lines).
+      const lineReach = Math.max(LINE_HIT_HALF, ...scene.routes.map((r) => r.casing / 2))
+      return { items, headOf, nodeOf, routeOf, colors, counts, lineReach }
     }, [scene, data.groups])
     const resolve = useCallback((id: string | null | undefined) => (id == null ? null : index.items.has(id) ? id : (index.headOf.get(id) ?? null)), [index])
     const itemOf = useCallback((id: string | null) => (id ? (index.items.get(id) ?? null) : null), [index])
@@ -859,7 +861,7 @@ export const CenteredBranchMap = React.forwardRef<HTMLDivElement, BranchMapCente
                       const top = n.y - (lines.length * lh + 16) / 2
                       const headHalf = Math.max(HEAD_HALF, (index.routeOf.get(lane.id)?.nodeWidths[n.id] ?? 0) / 2 + DOT_GROW)
                       // The whole head takes the click and the hover: its mark, its label's box and the gap between them, kept inside its column.
-                      const hit = headHitRect({ x: n.x, y: n.y, half: headHalf }, n.box, lane.columnWidth)
+                      const hit = headHitRect({ x: n.x, y: n.y, half: headHalf }, n.box, lane.columnWidth, index.lineReach)
                       return (
                         <Fragment key={n.id}>
                           {/* Beside the head, not in it: the head's own bounds stay what is drawn. */}

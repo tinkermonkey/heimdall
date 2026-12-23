@@ -227,6 +227,8 @@ test.describe('BranchMap, centered layout', () => {
             const lane = path.closest('[data-line-id]')?.getAttribute('data-line-id') ?? '?'
             if (lane === ownLane) continue
             const len = path.getTotalLength()
+            // How far this line's drawn casing reaches from its centre, so the probe lands on its visible edge.
+            const casing = Math.max(0, ...[...path.closest('[data-line-id]')!.querySelectorAll('.branch-map-centered__casing')].map((c) => Number(c.getAttribute('stroke-width'))))
             for (let at = 0; at <= len; at += 1) {
               const p = path.getPointAtLength(at)
               if (p.y < y0 || p.y > y1) continue
@@ -237,7 +239,9 @@ test.describe('BranchMap, centered layout', () => {
             for (let at = 0; at <= len; at += 1) {
               const p = path.getPointAtLength(at)
               if (Math.abs(p.y - (y0 + y1) / 2) > 0.5 || Math.abs(p.x - (x0 + x1) / 2) > 80) continue
-              const screen = new DOMPoint(p.x, p.y).matrixTransform(path.getScreenCTM()!)
+              // The line's edge nearest the head, not its centre.
+              const edge = p.x + Math.sign((x0 + x1) / 2 - p.x) * Math.max(0, casing / 2 - 1)
+              const screen = new DOMPoint(edge, p.y).matrixTransform(path.getScreenCTM()!)
               // Not under this head's own mark either (the mark is drawn, and takes its own click).
               if (screen.x >= markBox.left - 1 && screen.x <= markBox.right + 1) continue
               probed++
