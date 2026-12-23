@@ -14092,6 +14092,726 @@ testing.testcasesketch.image-references-reads-a-floating-tag-or-none-as-no-versi
     created_at: 2026-12-22T19:33:06.709Z
     updated_at: 2026-12-22T19:33:06.709Z
     version: 1
+testing.testcasesketch.image-tile-broken-image-shows-the-fallback-without-on-image-error-43-when-the-size-is-unknown:
+  id: bb907227-41cb-4b61-983b-12029cc9a5a7
+  path: testing.testcasesketch.image-tile-broken-image-shows-the-fallback-without-on-image-error-43-when-the-size-is-unknown
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: ImageTile broken image > shows the fallback without onImageError, 4:3 when the size is unknown
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: src/components/__tests__/ImageTile.test.tsx
+        symbol: ImageTile broken image > shows the fallback without onImageError, 4:3 when the size is unknown
+  metadata:
+    created_at: 2026-12-23T17:40:29.579Z
+    updated_at: 2026-12-23T17:40:29.579Z
+    version: 1
+testing.testcasesketch.image-tile-broken-image-swaps-the-image-for-a-fallback-block-with-an-icon-at-the-given-ratio-and-cdd4ee87:
+  id: b7ce961d-62ee-406d-83ab-17a6b7ee9014
+  path: testing.testcasesketch.image-tile-broken-image-swaps-the-image-for-a-fallback-block-with-an-icon-at-the-given-ratio-and-cdd4ee87
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: ImageTile broken image > swaps the image for a fallback block with an icon, at the given ratio, and calls onImageError
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: src/components/__tests__/ImageTile.test.tsx
+        symbol: ImageTile broken image > swaps the image for a fallback block with an icon, at the given ratio, and calls onImageError
+  metadata:
+    created_at: 2026-12-23T17:40:29.579Z
+    updated_at: 2026-12-23T17:40:29.579Z
+    version: 1
+testing.testcasesketch.image-tile-broken-image-tries-again-when-src-changes:
+  id: 805c588a-f96a-4c1a-b07f-aec7a535c97b
+  path: testing.testcasesketch.image-tile-broken-image-tries-again-when-src-changes
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: ImageTile broken image > tries again when src changes
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: src/components/__tests__/ImageTile.test.tsx
+        symbol: ImageTile broken image > tries again when src changes
+  metadata:
+    created_at: 2026-12-23T17:40:29.579Z
+    updated_at: 2026-12-23T17:40:29.579Z
+    version: 1
+testing.testcasesketch.image-tile-busy-bar-defaults-the-bar-label-to-working-and-draws-no-bar-when-idle:
+  id: dd763d4d-d877-4e7a-9d1b-587c6f0151d9
+  path: testing.testcasesketch.image-tile-busy-bar-defaults-the-bar-label-to-working-and-draws-no-bar-when-idle
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: ImageTile busy bar > defaults the bar label to Working, and draws no bar when idle
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: src/components/__tests__/ImageTile.test.tsx
+        symbol: ImageTile busy bar > defaults the bar label to Working, and draws no bar when idle
+  metadata:
+    created_at: 2026-12-23T17:40:29.579Z
+    updated_at: 2026-12-23T17:40:29.579Z
+    version: 1
+testing.testcasesketch.image-tile-busy-bar-shows-a-named-indeterminate-3px-progress-bar-and-aria-busy-while-busy:
+  id: ceec5091-f2fb-4fc8-b95b-7bad9fa85fe5
+  path: testing.testcasesketch.image-tile-busy-bar-shows-a-named-indeterminate-3px-progress-bar-and-aria-busy-while-busy
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: ImageTile busy bar > shows a named, indeterminate 3px progress bar and aria-busy while busy
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: src/components/__tests__/ImageTile.test.tsx
+        symbol: ImageTile busy bar > shows a named, indeterminate 3px progress bar and aria-busy while busy
+  metadata:
+    created_at: 2026-12-23T17:40:29.579Z
+    updated_at: 2026-12-23T17:40:29.579Z
+    version: 1
+testing.testcasesketch.image-tile-selection-and-first-tap-a-click-handler-that-prevents-the-default-stops-the-tap-from-ecb0a3eb:
+  id: 405a40c9-51be-4b87-85fc-6da6813aa96d
+  path: testing.testcasesketch.image-tile-selection-and-first-tap-a-click-handler-that-prevents-the-default-stops-the-tap-from-ecb0a3eb
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: ImageTile selection and first tap > a click handler that prevents the default stops the tap from selecting
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: src/components/__tests__/ImageTile.test.tsx
+        symbol: ImageTile selection and first tap > a click handler that prevents the default stops the tap from selecting
+  metadata:
+    created_at: 2026-12-23T17:40:29.579Z
+    updated_at: 2026-12-23T17:40:29.579Z
+    version: 1
+testing.testcasesketch.image-tile-selection-and-first-tap-a-selection-the-host-set-is-not-cleared-when-focus-leaves:
+  id: c31a84ee-46da-4e21-ab3a-cc8ec9c20880
+  path: testing.testcasesketch.image-tile-selection-and-first-tap-a-selection-the-host-set-is-not-cleared-when-focus-leaves
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: ImageTile selection and first tap > a selection the host set is not cleared when focus leaves
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: src/components/__tests__/ImageTile.test.tsx
+        symbol: ImageTile selection and first tap > a selection the host set is not cleared when focus leaves
+  metadata:
+    created_at: 2026-12-23T17:52:06.563Z
+    updated_at: 2026-12-23T17:52:06.563Z
+    version: 1
+testing.testcasesketch.image-tile-selection-and-first-tap-a-tap-on-a-toolbar-button-runs-it-and-does-not-select:
+  id: 7e751ab6-e758-4195-bf57-d9fec77d3fb8
+  path: testing.testcasesketch.image-tile-selection-and-first-tap-a-tap-on-a-toolbar-button-runs-it-and-does-not-select
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: ImageTile selection and first tap > a tap on a toolbar button runs it and does not select
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: src/components/__tests__/ImageTile.test.tsx
+        symbol: ImageTile selection and first tap > a tap on a toolbar button runs it and does not select
+  metadata:
+    created_at: 2026-12-23T17:40:29.579Z
+    updated_at: 2026-12-23T17:40:29.579Z
+    version: 1
+testing.testcasesketch.image-tile-selection-and-first-tap-a-touch-tap-selects-even-where-the-primary-input-can-hover-a-57658e8a:
+  id: 46beb743-f3d5-4175-aa65-7b71302edb9b
+  path: testing.testcasesketch.image-tile-selection-and-first-tap-a-touch-tap-selects-even-where-the-primary-input-can-hover-a-57658e8a
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: ImageTile selection and first tap > a touch tap selects even where the primary input can hover; a mouse click opens
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: src/components/__tests__/ImageTile.test.tsx
+        symbol: ImageTile selection and first tap > a touch tap selects even where the primary input can hover; a mouse click opens
+  metadata:
+    created_at: 2026-12-23T17:52:06.563Z
+    updated_at: 2026-12-23T17:52:06.563Z
+    version: 1
+testing.testcasesketch.image-tile-selection-and-first-tap-default-selected-starts-selected:
+  id: 405e38eb-da36-4169-bb71-8dee7ba4ce46
+  path: testing.testcasesketch.image-tile-selection-and-first-tap-default-selected-starts-selected
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: ImageTile selection and first tap > defaultSelected starts selected
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: src/components/__tests__/ImageTile.test.tsx
+        symbol: ImageTile selection and first tap > defaultSelected starts selected
+  metadata:
+    created_at: 2026-12-23T17:40:29.579Z
+    updated_at: 2026-12-23T17:40:29.579Z
+    version: 1
+testing.testcasesketch.image-tile-selection-and-first-tap-focus-in-a-menu-portalled-out-of-the-tile-counts-as-inside-the-f5086dba:
+  id: 6776d0b1-312b-40a0-84a1-2c614186c6fa
+  path: testing.testcasesketch.image-tile-selection-and-first-tap-focus-in-a-menu-portalled-out-of-the-tile-counts-as-inside-the-f5086dba
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: "ImageTile selection and first tap > focus in a menu portalled out of the tile counts as inside: the selection stays and the bar is held open"
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: src/components/__tests__/ImageTile.test.tsx
+        symbol: "ImageTile selection and first tap > focus in a menu portalled out of the tile counts as inside: the selection stays and the bar is held open"
+  metadata:
+    created_at: 2026-12-23T17:52:06.563Z
+    updated_at: 2026-12-23T17:52:06.563Z
+    version: 1
+testing.testcasesketch.image-tile-selection-and-first-tap-focus-leaving-the-tile-clears-a-selection-focus-moving-inside-it-d2af1d86:
+  id: b77d31eb-8c8e-47e9-8b49-ad3f008f25df
+  path: testing.testcasesketch.image-tile-selection-and-first-tap-focus-leaving-the-tile-clears-a-selection-focus-moving-inside-it-d2af1d86
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: ImageTile selection and first tap > focus leaving the tile clears a selection; focus moving inside it does not
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: src/components/__tests__/ImageTile.test.tsx
+        symbol: ImageTile selection and first tap > focus leaving the tile clears a selection; focus moving inside it does not
+  metadata:
+    created_at: 2026-12-23T17:40:29.579Z
+    updated_at: 2026-12-23T17:40:29.579Z
+    version: 1
+testing.testcasesketch.image-tile-selection-and-first-tap-selected-is-controlled-the-tile-follows-the-prop-and-reports-taps:
+  id: 60811ad2-4dce-4c54-b65d-f0e41748c85a
+  path: testing.testcasesketch.image-tile-selection-and-first-tap-selected-is-controlled-the-tile-follows-the-prop-and-reports-taps
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: "ImageTile selection and first tap > selected is controlled: the tile follows the prop and reports taps"
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: src/components/__tests__/ImageTile.test.tsx
+        symbol: "ImageTile selection and first tap > selected is controlled: the tile follows the prop and reports taps"
+  metadata:
+    created_at: 2026-12-23T17:40:29.580Z
+    updated_at: 2026-12-23T17:40:29.580Z
+    version: 1
+testing.testcasesketch.image-tile-selection-and-first-tap-under-hover-none-the-first-tap-selects-the-second-clears-and-on-97e2c69e:
+  id: 76a70a45-26ad-424d-b57a-ba15c0da17c2
+  path: testing.testcasesketch.image-tile-selection-and-first-tap-under-hover-none-the-first-tap-selects-the-second-clears-and-on-97e2c69e
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: "ImageTile selection and first tap > under (hover: none) the first tap selects, the second clears, and onOpen is not called"
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: src/components/__tests__/ImageTile.test.tsx
+        symbol: "ImageTile selection and first tap > under (hover: none) the first tap selects, the second clears, and onOpen is not called"
+  metadata:
+    created_at: 2026-12-23T17:40:29.580Z
+    updated_at: 2026-12-23T17:40:29.580Z
+    version: 1
+testing.testcasesketch.image-tile-selection-and-first-tap-where-a-mouse-hovers-a-click-on-the-image-calls-on-open-and-does-a2fe6b4a:
+  id: 3a215d29-c706-441c-872a-eb6dc8db0f05
+  path: testing.testcasesketch.image-tile-selection-and-first-tap-where-a-mouse-hovers-a-click-on-the-image-calls-on-open-and-does-a2fe6b4a
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: ImageTile selection and first tap > where a mouse hovers, a click on the image calls onOpen and does not select; a button click does not open
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: src/components/__tests__/ImageTile.test.tsx
+        symbol: ImageTile selection and first tap > where a mouse hovers, a click on the image calls onOpen and does not select; a button click does not open
+  metadata:
+    created_at: 2026-12-23T17:40:29.580Z
+    updated_at: 2026-12-23T17:40:29.580Z
+    version: 1
+testing.testcasesketch.image-tile-shortcuts-a-button-click-runs-its-action:
+  id: 0265e2e6-f475-4378-aed2-25050414e242
+  path: testing.testcasesketch.image-tile-shortcuts-a-button-click-runs-its-action
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: ImageTile shortcuts > a button click runs its action
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: src/components/__tests__/ImageTile.test.tsx
+        symbol: ImageTile shortcuts > a button click runs its action
+  metadata:
+    created_at: 2026-12-23T17:40:29.580Z
+    updated_at: 2026-12-23T17:40:29.580Z
+    version: 1
+testing.testcasesketch.image-tile-shortcuts-a-tile-inside-a-toolbar-a-link-or-an-editable-region-still-selects-and-takes-7b5d9f8f:
+  id: 8b2cef20-ee57-463f-b018-1f82907ef580
+  path: testing.testcasesketch.image-tile-shortcuts-a-tile-inside-a-toolbar-a-link-or-an-editable-region-still-selects-and-takes-7b5d9f8f
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: ImageTile shortcuts > a tile inside a toolbar, a link or an editable region still selects and takes shortcuts
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: src/components/__tests__/ImageTile.test.tsx
+        symbol: ImageTile shortcuts > a tile inside a toolbar, a link or an editable region still selects and takes shortcuts
+  metadata:
+    created_at: 2026-12-23T17:52:06.563Z
+    updated_at: 2026-12-23T17:52:06.563Z
+    version: 1
+testing.testcasesketch.image-tile-shortcuts-declares-them-with-aria-keyshortcuts-on-each-button-and-on-the-tile:
+  id: 9f2d5ba5-933f-4c6c-a5bd-d37de1fbbc2d
+  path: testing.testcasesketch.image-tile-shortcuts-declares-them-with-aria-keyshortcuts-on-each-button-and-on-the-tile
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: ImageTile shortcuts > declares them with aria-keyshortcuts on each button and on the tile
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: src/components/__tests__/ImageTile.test.tsx
+        symbol: ImageTile shortcuts > declares them with aria-keyshortcuts on each button and on the tile
+  metadata:
+    created_at: 2026-12-23T17:40:29.580Z
+    updated_at: 2026-12-23T17:40:29.580Z
+    version: 1
+testing.testcasesketch.image-tile-shortcuts-does-not-run-a-disabled-action-and-prevents-the-default-only-for-a-key-it-owns:
+  id: 4e4dacfc-1dcf-4982-8ab6-cdea766254bb
+  path: testing.testcasesketch.image-tile-shortcuts-does-not-run-a-disabled-action-and-prevents-the-default-only-for-a-key-it-owns
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: ImageTile shortcuts > does not run a disabled action, and prevents the default only for a key it owns
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: src/components/__tests__/ImageTile.test.tsx
+        symbol: ImageTile shortcuts > does not run a disabled action, and prevents the default only for a key it owns
+  metadata:
+    created_at: 2026-12-23T17:40:29.580Z
+    updated_at: 2026-12-23T17:40:29.580Z
+    version: 1
+testing.testcasesketch.image-tile-shortcuts-does-not-run-a-shortcut-when-focus-is-elsewhere:
+  id: d0a0d68b-ed88-4e67-a725-1cf05238b3cd
+  path: testing.testcasesketch.image-tile-shortcuts-does-not-run-a-shortcut-when-focus-is-elsewhere
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: ImageTile shortcuts > does not run a shortcut when focus is elsewhere
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: src/components/__tests__/ImageTile.test.tsx
+        symbol: ImageTile shortcuts > does not run a shortcut when focus is elsewhere
+  metadata:
+    created_at: 2026-12-23T17:40:29.580Z
+    updated_at: 2026-12-23T17:40:29.580Z
+    version: 1
+testing.testcasesketch.image-tile-shortcuts-does-not-run-an-action-again-while-its-key-is-held-down:
+  id: d0a919d7-644a-4fd8-9c22-9a0fdf4054a5
+  path: testing.testcasesketch.image-tile-shortcuts-does-not-run-an-action-again-while-its-key-is-held-down
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: ImageTile shortcuts > does not run an action again while its key is held down
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: src/components/__tests__/ImageTile.test.tsx
+        symbol: ImageTile shortcuts > does not run an action again while its key is held down
+  metadata:
+    created_at: 2026-12-23T17:52:06.563Z
+    updated_at: 2026-12-23T17:52:06.563Z
+    version: 1
+testing.testcasesketch.image-tile-shortcuts-ignores-a-shortcut-typed-into-a-field-inside-the-tile-and-any-key-with-ctrl-cbd9057b:
+  id: 26af7462-97e2-4fb5-9407-9b94673f189f
+  path: testing.testcasesketch.image-tile-shortcuts-ignores-a-shortcut-typed-into-a-field-inside-the-tile-and-any-key-with-ctrl-cbd9057b
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: ImageTile shortcuts > ignores a shortcut typed into a field inside the tile, and any key with Ctrl, Cmd or Alt
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: src/components/__tests__/ImageTile.test.tsx
+        symbol: ImageTile shortcuts > ignores a shortcut typed into a field inside the tile, and any key with Ctrl, Cmd or Alt
+  metadata:
+    created_at: 2026-12-23T17:40:29.580Z
+    updated_at: 2026-12-23T17:40:29.580Z
+    version: 1
+testing.testcasesketch.image-tile-shortcuts-ignores-keys-clicks-and-focus-from-a-menu-portalled-out-of-the-tile:
+  id: 74e14026-8863-4cbd-bd8b-106ac03195af
+  path: testing.testcasesketch.image-tile-shortcuts-ignores-keys-clicks-and-focus-from-a-menu-portalled-out-of-the-tile
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: ImageTile shortcuts > ignores keys, clicks and focus from a menu portalled out of the tile
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: src/components/__tests__/ImageTile.test.tsx
+        symbol: ImageTile shortcuts > ignores keys, clicks and focus from a menu portalled out of the tile
+  metadata:
+    created_at: 2026-12-23T17:52:06.563Z
+    updated_at: 2026-12-23T17:52:06.563Z
+    version: 1
+testing.testcasesketch.image-tile-shortcuts-opens-on-enter-or-space-from-the-focused-tile-when-no-action-claims-the-key:
+  id: 2c8d68c5-f31d-49f0-9434-e16a33765bef
+  path: testing.testcasesketch.image-tile-shortcuts-opens-on-enter-or-space-from-the-focused-tile-when-no-action-claims-the-key
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: ImageTile shortcuts > opens on Enter or Space from the focused tile when no action claims the key
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: src/components/__tests__/ImageTile.test.tsx
+        symbol: ImageTile shortcuts > opens on Enter or Space from the focused tile when no action claims the key
+  metadata:
+    created_at: 2026-12-23T17:52:06.563Z
+    updated_at: 2026-12-23T17:52:06.563Z
+    version: 1
+testing.testcasesketch.image-tile-shortcuts-runs-a-shortcut-while-a-control-inside-the-tile-has-focus-but-leaves-enter-and-b14fc2df:
+  id: dd33f659-e419-407f-a8d6-5acecf92d236
+  path: testing.testcasesketch.image-tile-shortcuts-runs-a-shortcut-while-a-control-inside-the-tile-has-focus-but-leaves-enter-and-b14fc2df
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: ImageTile shortcuts > runs a shortcut while a control inside the tile has focus, but leaves Enter and Space to that control
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: src/components/__tests__/ImageTile.test.tsx
+        symbol: ImageTile shortcuts > runs a shortcut while a control inside the tile has focus, but leaves Enter and Space to that control
+  metadata:
+    created_at: 2026-12-23T17:40:29.580Z
+    updated_at: 2026-12-23T17:40:29.580Z
+    version: 1
+testing.testcasesketch.image-tile-shortcuts-runs-an-action-when-its-key-is-pressed-on-the-focused-tile-ignoring-case:
+  id: cf9c5bc9-50f8-4649-86a5-d5aaa0338e2d
+  path: testing.testcasesketch.image-tile-shortcuts-runs-an-action-when-its-key-is-pressed-on-the-focused-tile-ignoring-case
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: ImageTile shortcuts > runs an action when its key is pressed on the focused tile, ignoring case
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: src/components/__tests__/ImageTile.test.tsx
+        symbol: ImageTile shortcuts > runs an action when its key is pressed on the focused tile, ignoring case
+  metadata:
+    created_at: 2026-12-23T17:40:29.580Z
+    updated_at: 2026-12-23T17:40:29.580Z
+    version: 1
+testing.testcasesketch.image-tile-structure-compact-draws-every-action-as-an-icon-button-the-first-still-accent-an-action-dd056399:
+  id: f6ee5a5c-5b74-4254-b87c-03064bc86f12
+  path: testing.testcasesketch.image-tile-structure-compact-draws-every-action-as-an-icon-button-the-first-still-accent-an-action-dd056399
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: ImageTile structure > compact draws every action as an icon button, the first still accent; an action without an icon stays labelled
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: src/components/__tests__/ImageTile.test.tsx
+        symbol: ImageTile structure > compact draws every action as an icon button, the first still accent; an action without an icon stays labelled
+  metadata:
+    created_at: 2026-12-23T17:40:29.580Z
+    updated_at: 2026-12-23T17:40:29.580Z
+    version: 1
+testing.testcasesketch.image-tile-structure-draws-no-figcaption-without-a-caption:
+  id: d04245e1-d040-48e1-8a31-33dfd146036d
+  path: testing.testcasesketch.image-tile-structure-draws-no-figcaption-without-a-caption
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: ImageTile structure > draws no figcaption without a caption
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: src/components/__tests__/ImageTile.test.tsx
+        symbol: ImageTile structure > draws no figcaption without a caption
+  metadata:
+    created_at: 2026-12-23T17:40:29.580Z
+    updated_at: 2026-12-23T17:40:29.580Z
+    version: 1
+testing.testcasesketch.image-tile-structure-draws-the-first-action-as-a-labelled-accent-button-and-the-rest-as-secondary-6f89dbda:
+  id: 898fb94f-a533-4904-870a-e96b1ef7eebb
+  path: testing.testcasesketch.image-tile-structure-draws-the-first-action-as-a-labelled-accent-button-and-the-rest-as-secondary-6f89dbda
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: ImageTile structure > draws the first action as a labelled accent button and the rest as secondary icon buttons
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: src/components/__tests__/ImageTile.test.tsx
+        symbol: ImageTile structure > draws the first action as a labelled accent button and the rest as secondary icon buttons
+  metadata:
+    created_at: 2026-12-23T17:40:29.580Z
+    updated_at: 2026-12-23T17:40:29.580Z
+    version: 1
+testing.testcasesketch.image-tile-structure-draws-the-tag-as-a-dotless-chip-with-its-icon:
+  id: b0bcd71f-3c4e-43a9-bee2-dae76628d0bf
+  path: testing.testcasesketch.image-tile-structure-draws-the-tag-as-a-dotless-chip-with-its-icon
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: ImageTile structure > draws the tag as a dotless Chip, with its icon
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: src/components/__tests__/ImageTile.test.tsx
+        symbol: ImageTile structure > draws the tag as a dotless Chip, with its icon
+  metadata:
+    created_at: 2026-12-23T17:40:29.580Z
+    updated_at: 2026-12-23T17:40:29.580Z
+    version: 1
+testing.testcasesketch.image-tile-structure-forwards-the-ref-to-the-figure-and-spreads-other-attributes-onto-it:
+  id: 909621e6-a103-4027-a4b6-8d6d346bff44
+  path: testing.testcasesketch.image-tile-structure-forwards-the-ref-to-the-figure-and-spreads-other-attributes-onto-it
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: ImageTile structure > forwards the ref to the figure and spreads other attributes onto it
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: src/components/__tests__/ImageTile.test.tsx
+        symbol: ImageTile structure > forwards the ref to the figure and spreads other attributes onto it
+  metadata:
+    created_at: 2026-12-23T17:40:29.580Z
+    updated_at: 2026-12-23T17:40:29.580Z
+    version: 1
+testing.testcasesketch.image-tile-structure-is-a-focusable-figure-named-by-alt-with-an-empty-alt-image-and-a-toolbar:
+  id: ecd0bd89-5ac4-47ac-ab9f-fe678743b612
+  path: testing.testcasesketch.image-tile-structure-is-a-focusable-figure-named-by-alt-with-an-empty-alt-image-and-a-toolbar
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: ImageTile structure > is a focusable figure named by alt, with an empty-alt image and a toolbar
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: src/components/__tests__/ImageTile.test.tsx
+        symbol: ImageTile structure > is a focusable figure named by alt, with an empty-alt image and a toolbar
+  metadata:
+    created_at: 2026-12-23T17:40:29.580Z
+    updated_at: 2026-12-23T17:40:29.580Z
+    version: 1
+testing.testcasesketch.image-tile-structure-keep-bar-adds-its-modifier:
+  id: a3d022ac-a084-4207-80cc-993ae6b0120a
+  path: testing.testcasesketch.image-tile-structure-keep-bar-adds-its-modifier
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: ImageTile structure > keepBar adds its modifier
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: src/components/__tests__/ImageTile.test.tsx
+        symbol: ImageTile structure > keepBar adds its modifier
+  metadata:
+    created_at: 2026-12-23T17:40:29.580Z
+    updated_at: 2026-12-23T17:40:29.580Z
+    version: 1
+testing.testcasesketch.image-tile-structure-passes-src-set-and-sizes-to-the-image-sizes-only-with-a-src-set:
+  id: 7d6fa247-0008-4856-ae79-a0fee614c727
+  path: testing.testcasesketch.image-tile-structure-passes-src-set-and-sizes-to-the-image-sizes-only-with-a-src-set
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: ImageTile structure > passes srcSet and sizes to the image (sizes only with a srcSet)
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: src/components/__tests__/ImageTile.test.tsx
+        symbol: ImageTile structure > passes srcSet and sizes to the image (sizes only with a srcSet)
+  metadata:
+    created_at: 2026-12-23T17:40:29.580Z
+    updated_at: 2026-12-23T17:40:29.580Z
+    version: 1
+testing.testcasesketch.image-tile-structure-sets-aspect-ratio-from-width-and-height-and-none-without-both:
+  id: e80a6b3c-a3ad-4eb2-8c55-f29527a2a22c
+  path: testing.testcasesketch.image-tile-structure-sets-aspect-ratio-from-width-and-height-and-none-without-both
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: ImageTile structure > sets aspect-ratio from width and height, and none without both
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: src/components/__tests__/ImageTile.test.tsx
+        symbol: ImageTile structure > sets aspect-ratio from width and height, and none without both
+  metadata:
+    created_at: 2026-12-23T17:40:29.580Z
+    updated_at: 2026-12-23T17:40:29.580Z
+    version: 1
+testing.testcasesketch.image-tile-toolbar-keyboard-pattern-is-a-horizontal-toolbar-with-one-tab-stop-the-first-button:
+  id: 9c817f9e-be64-435d-9b12-3b248efca3b8
+  path: testing.testcasesketch.image-tile-toolbar-keyboard-pattern-is-a-horizontal-toolbar-with-one-tab-stop-the-first-button
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: ImageTile toolbar keyboard pattern > is a horizontal toolbar with one tab stop, the first button
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: src/components/__tests__/ImageTile.test.tsx
+        symbol: ImageTile toolbar keyboard pattern > is a horizontal toolbar with one tab stop, the first button
+  metadata:
+    created_at: 2026-12-23T17:40:29.580Z
+    updated_at: 2026-12-23T17:40:29.580Z
+    version: 1
+testing.testcasesketch.image-tile-toolbar-keyboard-pattern-moves-focus-and-the-tab-stop-with-left-right-home-and-end-da4b48cf:
+  id: 2f65a460-9052-45bf-8b7e-674416c61641
+  path: testing.testcasesketch.image-tile-toolbar-keyboard-pattern-moves-focus-and-the-tab-stop-with-left-right-home-and-end-da4b48cf
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: ImageTile toolbar keyboard pattern > moves focus and the tab stop with Left, Right, Home and End, stopping at the ends
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: src/components/__tests__/ImageTile.test.tsx
+        symbol: ImageTile toolbar keyboard pattern > moves focus and the tab stop with Left, Right, Home and End, stopping at the ends
+  metadata:
+    created_at: 2026-12-23T17:40:29.580Z
+    updated_at: 2026-12-23T17:40:29.580Z
+    version: 1
+testing.testcasesketch.image-tile-toolbar-keyboard-pattern-prevents-the-default-for-arrow-keys-it-moves-with-and-leaves-b9a5f5e3:
+  id: 6b1554c0-c8a3-47b9-a12d-81c823191d90
+  path: testing.testcasesketch.image-tile-toolbar-keyboard-pattern-prevents-the-default-for-arrow-keys-it-moves-with-and-leaves-b9a5f5e3
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: ImageTile toolbar keyboard pattern > prevents the default for arrow keys it moves with, and leaves other keys alone
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: src/components/__tests__/ImageTile.test.tsx
+        symbol: ImageTile toolbar keyboard pattern > prevents the default for arrow keys it moves with, and leaves other keys alone
+  metadata:
+    created_at: 2026-12-23T17:40:29.581Z
+    updated_at: 2026-12-23T17:40:29.581Z
+    version: 1
+testing.testcasesketch.image-tile-toolbar-keyboard-pattern-remembers-the-last-focused-item-as-the-tab-stop-also-when-a-fa090781:
+  id: 374b0efd-3f02-4612-abbc-b0916fb33e3f
+  path: testing.testcasesketch.image-tile-toolbar-keyboard-pattern-remembers-the-last-focused-item-as-the-tab-stop-also-when-a-fa090781
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: ImageTile toolbar keyboard pattern > remembers the last focused item as the tab stop, also when a button is focused another way
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: src/components/__tests__/ImageTile.test.tsx
+        symbol: ImageTile toolbar keyboard pattern > remembers the last focused item as the tab stop, also when a button is focused another way
+  metadata:
+    created_at: 2026-12-23T17:40:29.581Z
+    updated_at: 2026-12-23T17:40:29.581Z
+    version: 1
+testing.testcasesketch.image-tile-toolbar-keyboard-pattern-skips-a-disabled-button-and-puts-extra-controls-in-the-roving:
+  id: c18efdf3-c9fa-41a3-b955-aa0f7a30f5e6
+  path: testing.testcasesketch.image-tile-toolbar-keyboard-pattern-skips-a-disabled-button-and-puts-extra-controls-in-the-roving
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: ImageTile toolbar keyboard pattern > skips a disabled button, and puts extra controls in the roving
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: src/components/__tests__/ImageTile.test.tsx
+        symbol: ImageTile toolbar keyboard pattern > skips a disabled button, and puts extra controls in the roving
+  metadata:
+    created_at: 2026-12-23T17:40:29.581Z
+    updated_at: 2026-12-23T17:40:29.581Z
+    version: 1
 testing.testcasesketch.ime-composition-757-an-enter-during-a-composition-does-not-run-the-highlighted-command-or-close-the-6fc1aa70:
   id: e3142a2f-df0d-40d8-b3fd-15a89216b843
   path: testing.testcasesketch.ime-composition-757-an-enter-during-a-composition-does-not-run-the-highlighted-command-or-close-the-6fc1aa70
@@ -24780,6 +25500,276 @@ testing.testcasesketch.integration-graph-canvas-viewport-history-the-toolbar-zoo
   metadata:
     created_at: 2026-11-24T19:01:20.571Z
     updated_at: 2026-11-24T19:01:20.571Z
+    version: 1
+testing.testcasesketch.integration-image-tile-a-click-on-the-image-opens-it-a-click-on-a-button-runs-the-button-and-does-79394b56:
+  id: d60ceb8f-4e9f-4608-873e-faa368b9214e
+  path: testing.testcasesketch.integration-image-tile-a-click-on-the-image-opens-it-a-click-on-a-button-runs-the-button-and-does-79394b56
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: "integration: ImageTile > a click on the image opens it; a click on a button runs the button and does not open"
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: tests/image-tile.spec.ts
+        symbol: "integration: ImageTile > a click on the image opens it; a click on a button runs the button and does not open"
+  metadata:
+    created_at: 2026-12-23T17:40:29.581Z
+    updated_at: 2026-12-23T17:40:29.581Z
+    version: 1
+testing.testcasesketch.integration-image-tile-a-tag-is-a-chip-busy-draws-a-3px-named-progress-bar-broken-draws-the-fallback:
+  id: 25d595ec-8e78-4688-8598-00b7d87e86be
+  path: testing.testcasesketch.integration-image-tile-a-tag-is-a-chip-busy-draws-a-3px-named-progress-bar-broken-draws-the-fallback
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: "integration: ImageTile > a tag is a Chip; busy draws a 3px named progress bar; broken draws the fallback"
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: tests/image-tile.spec.ts
+        symbol: "integration: ImageTile > a tag is a Chip; busy draws a 3px named progress bar; broken draws the fallback"
+  metadata:
+    created_at: 2026-12-23T17:40:29.581Z
+    updated_at: 2026-12-23T17:40:29.581Z
+    version: 1
+testing.testcasesketch.integration-image-tile-controlled-selection-the-tile-follows-the-prop:
+  id: 8c6e7562-77e2-4066-a91d-3859026bdd9c
+  path: testing.testcasesketch.integration-image-tile-controlled-selection-the-tile-follows-the-prop
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: "integration: ImageTile > controlled selection: the tile follows the prop"
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: tests/image-tile.spec.ts
+        symbol: "integration: ImageTile > controlled selection: the tile follows the prop"
+  metadata:
+    created_at: 2026-12-23T17:40:29.581Z
+    updated_at: 2026-12-23T17:40:29.581Z
+    version: 1
+testing.testcasesketch.integration-image-tile-each-image-holds-its-own-ratio:
+  id: e5c2cde2-2ccd-4a3c-8cf2-212fc1311f10
+  path: testing.testcasesketch.integration-image-tile-each-image-holds-its-own-ratio
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: "integration: ImageTile > each image holds its own ratio"
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: tests/image-tile.spec.ts
+        symbol: "integration: ImageTile > each image holds its own ratio"
+  metadata:
+    created_at: 2026-12-23T17:40:29.581Z
+    updated_at: 2026-12-23T17:40:29.581Z
+    version: 1
+testing.testcasesketch.integration-image-tile-image-tile-visual-snapshots-theme-canvas:
+  id: 6aa25927-2827-49ef-ac26-14a4547fa5ce
+  path: testing.testcasesketch.integration-image-tile-image-tile-visual-snapshots-theme-canvas
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: "integration: ImageTile > ImageTile visual snapshots, ${theme} canvas"
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: tests/image-tile.spec.ts
+        symbol: "integration: ImageTile > ImageTile visual snapshots, ${theme} canvas"
+  metadata:
+    created_at: 2026-12-23T17:40:29.581Z
+    updated_at: 2026-12-23T17:40:29.581Z
+    version: 1
+testing.testcasesketch.integration-image-tile-keyboard-focus-draws-the-focus-ring-on-the-tile:
+  id: bf7b0f19-79c1-4cfc-bfde-273851660c9a
+  path: testing.testcasesketch.integration-image-tile-keyboard-focus-draws-the-focus-ring-on-the-tile
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: "integration: ImageTile > keyboard focus draws the --focus-ring on the tile"
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: tests/image-tile.spec.ts
+        symbol: "integration: ImageTile > keyboard focus draws the --focus-ring on the tile"
+  metadata:
+    created_at: 2026-12-23T17:40:29.581Z
+    updated_at: 2026-12-23T17:40:29.581Z
+    version: 1
+testing.testcasesketch.integration-image-tile-on-a-phone-a-phone-tile-at-rest:
+  id: e021ffc9-4969-4816-b924-cf7bb16c70bf
+  path: testing.testcasesketch.integration-image-tile-on-a-phone-a-phone-tile-at-rest
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: "integration: ImageTile on a phone > a phone tile at rest"
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: tests/image-tile.spec.ts
+        symbol: "integration: ImageTile on a phone > a phone tile at rest"
+  metadata:
+    created_at: 2026-12-23T17:40:29.581Z
+    updated_at: 2026-12-23T17:40:29.581Z
+    version: 1
+testing.testcasesketch.integration-image-tile-on-a-phone-opening-the-more-menu-keeps-the-tile-selected-and-its-bar-shown:
+  id: 025e8413-9a54-4fe6-8029-1bd95ca16f07
+  path: testing.testcasesketch.integration-image-tile-on-a-phone-opening-the-more-menu-keeps-the-tile-selected-and-its-bar-shown
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: "integration: ImageTile on a phone > opening the More menu keeps the tile selected and its bar shown"
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: tests/image-tile.spec.ts
+        symbol: "integration: ImageTile on a phone > opening the More menu keeps the tile selected and its bar shown"
+  metadata:
+    created_at: 2026-12-23T17:52:06.563Z
+    updated_at: 2026-12-23T17:52:06.563Z
+    version: 1
+testing.testcasesketch.integration-image-tile-on-a-phone-the-first-tap-selects-the-tile-and-shows-its-bar-a-tap-on-a-c59e1923:
+  id: 78152f38-746a-4aca-9f68-3e66e70a41d2
+  path: testing.testcasesketch.integration-image-tile-on-a-phone-the-first-tap-selects-the-tile-and-shows-its-bar-a-tap-on-a-c59e1923
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: "integration: ImageTile on a phone > the first tap selects the tile and shows its bar; a tap on a button runs it; a tap elsewhere clears"
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: tests/image-tile.spec.ts
+        symbol: "integration: ImageTile on a phone > the first tap selects the tile and shows its bar; a tap on a button runs it; a tap elsewhere clears"
+  metadata:
+    created_at: 2026-12-23T17:40:29.581Z
+    updated_at: 2026-12-23T17:40:29.581Z
+    version: 1
+testing.testcasesketch.integration-image-tile-single-key-shortcuts-act-only-while-the-tile-has-focus:
+  id: ecdbd7a4-3faf-4f99-8be8-d3979ae06b8f
+  path: testing.testcasesketch.integration-image-tile-single-key-shortcuts-act-only-while-the-tile-has-focus
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: "integration: ImageTile > single-key shortcuts act only while the tile has focus"
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: tests/image-tile.spec.ts
+        symbol: "integration: ImageTile > single-key shortcuts act only while the tile has focus"
+  metadata:
+    created_at: 2026-12-23T17:40:29.581Z
+    updated_at: 2026-12-23T17:40:29.581Z
+    version: 1
+testing.testcasesketch.integration-image-tile-the-bar-shows-on-hover-and-on-keyboard-focus-not-at-rest:
+  id: a2fbe74b-4188-4048-8e64-e16fa20d5a8e
+  path: testing.testcasesketch.integration-image-tile-the-bar-shows-on-hover-and-on-keyboard-focus-not-at-rest
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: "integration: ImageTile > the bar shows on hover and on keyboard focus, not at rest"
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: tests/image-tile.spec.ts
+        symbol: "integration: ImageTile > the bar shows on hover and on keyboard focus, not at rest"
+  metadata:
+    created_at: 2026-12-23T17:40:29.581Z
+    updated_at: 2026-12-23T17:40:29.581Z
+    version: 1
+testing.testcasesketch.integration-image-tile-the-more-menu-opens-from-the-toolbar-and-its-keys-do-not-move-the-toolbar:
+  id: 88106bc2-67ac-48f9-a630-aee69b5908a5
+  path: testing.testcasesketch.integration-image-tile-the-more-menu-opens-from-the-toolbar-and-its-keys-do-not-move-the-toolbar
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: "integration: ImageTile > the More menu opens from the toolbar, and its keys do not move the toolbar"
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: tests/image-tile.spec.ts
+        symbol: "integration: ImageTile > the More menu opens from the toolbar, and its keys do not move the toolbar"
+  metadata:
+    created_at: 2026-12-23T17:40:29.581Z
+    updated_at: 2026-12-23T17:40:29.581Z
+    version: 1
+testing.testcasesketch.integration-image-tile-the-tile-is-a-focusable-figure-with-a-toolbar-of-buttons-shortcuts-declared:
+  id: 9b2c3c37-d2e4-4afb-aa1a-03397c6f112c
+  path: testing.testcasesketch.integration-image-tile-the-tile-is-a-focusable-figure-with-a-toolbar-of-buttons-shortcuts-declared
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: "integration: ImageTile > the tile is a focusable figure with a toolbar of buttons, shortcuts declared"
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: tests/image-tile.spec.ts
+        symbol: "integration: ImageTile > the tile is a focusable figure with a toolbar of buttons, shortcuts declared"
+  metadata:
+    created_at: 2026-12-23T17:40:29.581Z
+    updated_at: 2026-12-23T17:40:29.581Z
+    version: 1
+testing.testcasesketch.integration-image-tile-the-toolbar-is-dark-on-both-canvases-with-its-secondary-buttons-drawn-light:
+  id: 3e55df7b-4240-4768-b92a-c65506935956
+  path: testing.testcasesketch.integration-image-tile-the-toolbar-is-dark-on-both-canvases-with-its-secondary-buttons-drawn-light
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: "integration: ImageTile > the toolbar is dark on both canvases, with its secondary buttons drawn light"
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: tests/image-tile.spec.ts
+        symbol: "integration: ImageTile > the toolbar is dark on both canvases, with its secondary buttons drawn light"
+  metadata:
+    created_at: 2026-12-23T17:40:29.581Z
+    updated_at: 2026-12-23T17:40:29.581Z
+    version: 1
+testing.testcasesketch.integration-image-tile-the-toolbar-takes-one-tab-stop-and-arrow-keys-move-along-it:
+  id: a7fea9c1-f3ce-40aa-9e7f-304e0b80557a
+  path: testing.testcasesketch.integration-image-tile-the-toolbar-takes-one-tab-stop-and-arrow-keys-move-along-it
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: "integration: ImageTile > the toolbar takes one tab stop and arrow keys move along it"
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: tests/image-tile.spec.ts
+        symbol: "integration: ImageTile > the toolbar takes one tab stop and arrow keys move along it"
+  metadata:
+    created_at: 2026-12-23T17:40:29.581Z
+    updated_at: 2026-12-23T17:40:29.581Z
     version: 1
 testing.testcasesketch.integration-inspector-panel-kvgrid-components-dark-canvas-inspector-panel-full-page-dark-snapshot:
   id: 88f7b8b8-e587-4286-9c90-ded1a4787330

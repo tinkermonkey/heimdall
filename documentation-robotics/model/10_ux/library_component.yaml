@@ -1157,6 +1157,27 @@ ux.librarycomponent.icon:
     created_at: 2026-11-23T16:44:48.923Z
     updated_at: 2026-12-21T18:14:02.292Z
     version: 3
+ux.librarycomponent.image-tile:
+  id: cb0af6de-1f53-488c-94f5-888629176356
+  path: ux.librarycomponent.image-tile
+  spec_node_id: ux.librarycomponent
+  type: librarycomponent
+  layer_id: ux
+  name: ImageTile
+  description: An image at its own ratio in a bordered figure, with a hover/focus/selected action bar (a WAI-ARIA toolbar of Buttons on shell tokens, roving focus, single-key shortcuts while the tile has focus), a figcaption, a status tag Chip, a 3px busy ProgressBar and an Icon fallback for a broken image. With no hover the first tap selects the tile and shows its bar.
+  attributes:
+    type: display
+    category: heimdall-data-display
+    label: ImageTile
+  source_reference:
+    provenance: manual
+    locations:
+      - file: src/components/ImageTile.tsx
+        symbol: ImageTile
+  metadata:
+    created_at: 2026-12-23T17:28:28.274Z
+    updated_at: 2026-12-23T17:28:28.274Z
+    version: 1
 ux.librarycomponent.inspector-panel:
   id: 47986451-3db5-4eb4-86c4-a047791ff6a4
   path: ux.librarycomponent.inspector-panel
