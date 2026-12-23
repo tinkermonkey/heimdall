@@ -103,10 +103,6 @@ export interface PortPlanInput {
   edgeEnds: ReadonlyArray<readonly [number, number] | null>
   /** Per edge: 0 tree, 1 fan (a page's structural edge to a view), 2 relational, 3 route (#554). */
   slotClass: ReadonlyArray<number>
-  /** Bus groups given in by the caller, per edge (`orthogonalLayout` declares none: the plan declares the hub buses). */
-  groups?: ReadonlyArray<number | undefined>
-  /** Hub node per given group; a group without one has its hub at the source. */
-  hubOf?: ReadonlyMap<number, number>
   /** Declare buses at all (the layout's `hubBuses`). Default true. */
   buses?: boolean
   /** Lanes in each gap between rows or columns (the router's `lanes`). Default 4. */
@@ -122,9 +118,9 @@ export interface PortPlanInput {
 export interface PortPlan {
   /** Per edge: [source port, target port], or null for an edge not drawn. */
   ports: Array<[PlannedPort, PlannedPort] | null>
-  /** Bus group per edge: the groups given in and the ones the plan declared. */
+  /** Bus group per edge: the ones the plan declared. */
   groups: Array<number | undefined>
-  /** Hub node per declared group (given hubs kept). */
+  /** Hub node per declared group. */
   hubOf: Map<number, number>
   /** Units that went round a corner (step 3). */
   turned: number
@@ -246,13 +242,12 @@ export function planPorts(input: PortPlanInput): PortPlan {
   const { boxes, col, row, edgeEnds, slotClass } = input
   const buses = input.buses !== false
   const n = boxes.length
-  const groups: Array<number | undefined> = edgeEnds.map((_, i) => input.groups?.[i])
-  const hubOf = new Map<number, number>(input.hubOf ?? [])
+  const groups: Array<number | undefined> = edgeEnds.map(() => undefined)
+  const hubOf = new Map<number, number>()
   let nextGroup = 0
-  for (const g of groups) if (g !== undefined && g >= nextGroup) nextGroup = g + 1
   const hubEnd = (ei: number): number => {
     const g = groups[ei]
-    return g === undefined ? -1 : (hubOf.get(g) ?? edgeEnds[ei]![0])
+    return g === undefined ? -1 : hubOf.get(g)!
   }
 
   // Cells by row and by column, for "a node stands between them".
