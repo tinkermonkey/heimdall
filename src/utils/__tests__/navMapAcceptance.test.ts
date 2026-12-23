@@ -4,12 +4,11 @@ import type { LayoutNode } from '../graphLayout'
 import type { Point } from '../graph'
 
 // What the page-map layout (the retired layout="ux-navigation") promised, held on the orthogonal
-// engine through the `OrthogonalLayout` subclass a caller writes: heimdall-layout-loop's Stage 1
-// post-conditions for a page tree with view fans and navigation routes (every node placed, none
-// overlapping, children below their parent, views beside or below their page (#559, Austin
-// 2026-12-15: "B, amend vision and test"), routes axis-parallel,
-// clear of the boxes and ending on their own). The same checks run over the loop's fixtures
-// before each release; this keeps the shape in the unit suite.
+// engine through the `OrthogonalLayout` subclass a caller writes: the post-conditions for a page
+// tree with view fans and navigation routes (every node placed, none overlapping, children below
+// their parent, views beside or below their page (#559, Austin 2026-12-15: "B, amend vision and
+// test"), routes axis-parallel, clear of the boxes and ending on their own). They began as the
+// layout loop's Stage 1 checks; this unit suite is what holds them now.
 
 type PageNode = LayoutNode & { page: boolean }
 type PageEdge = OrthogonalLayoutEdge & { label: 'contains' | 'navigatesTo' }
