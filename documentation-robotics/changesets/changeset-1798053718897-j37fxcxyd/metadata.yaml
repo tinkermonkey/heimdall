@@ -1,0 +1,13 @@
+id: changeset-1798053718897-j37fxcxyd
+name: layout-loop-set-aside-789-wording
+description: |-
+  Aligns two descriptions with the code comments #788 (PR #813) rewrote: `motivation.principle.deterministic-reproducible-layout-output` gives Heimdall's own reasons for determinism (stored-result tests and baselines, incremental and pinned re-layout), and `testing.testcoveragetarget.ux-navigation-acceptance-on-the-orthogonal-engine` says the checks began as the loop's and the unit suite holds them now. Follow-up to `layout-loop-set-aside-789` (#789).
+
+  **Done when:** both read as the code does, and `model_validate` is clean.
+created: 2026-12-23T19:21:58.929Z
+modified: 2026-12-23T19:22:12.697Z
+status: committed
+baseSnapshot: v2:sha256:768554d74c103b5a55a6135ab144b1e5c3f9e239b9665ed868f3f59cf37e37fe
+origin:
+  kind: plan
+purpose: plan
