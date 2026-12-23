@@ -37,4 +37,4 @@ deletes the fragments. A release's lead paragraph is written by hand afterwards.
 `npm run changelog -- --dry-run` prints the section without writing; `npm run check:changelog`
 validates the fragments and runs in CI.
 
-Nothing here is published: the package's `files` list holds only `dist` and `agent-skills`.
+Nothing here is published: the package's `files` list holds only `dist`, `agent-skills` and `CHANGELOG.md`.

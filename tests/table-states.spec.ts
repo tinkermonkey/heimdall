@@ -165,4 +165,33 @@ test.describe('Table states', () => {
       await expect(selectAll(page)).toBeChecked()
     })
   })
+
+  test.describe('scroll margin under a sticky header (#785)', () => {
+    test.beforeEach(async ({ page }) => {
+      // A window shorter than the long table, so a row has to be scrolled to.
+      await open(page)
+      await page.setViewportSize({ width: 800, height: 600 })
+    })
+
+    const header = (page: Page) => page.locator('[data-testid="sticky-table"] thead th').first()
+    const row = (page: Page) => page.locator('[data-testid="sticky-table"] tbody tr[data-row-key="l_15"]')
+
+    test('a row takes the header\'s height as its scroll margin', async ({ page }) => {
+      const headerHeight = (await header(page).boundingBox())!.height
+      const margin = await row(page).evaluate((el) => parseFloat(getComputedStyle(el).scrollMarginTop))
+      expect(margin).toBeCloseTo(headerHeight, 0)
+    })
+
+    test('a click on a row scrolled under a sticky header lands on the row', async ({ page }) => {
+      // scrollIntoView honours scroll-margin-top, as Playwright's own scroll-into-view and keyboard
+      // focus do: without the margin the row's top edge goes to the window's top, under the header.
+      await row(page).evaluate((el) => el.scrollIntoView({ block: 'start' }))
+      const headerBox = (await header(page).boundingBox())!
+      const rowBox = (await row(page).boundingBox())!
+      expect(rowBox.y).toBeGreaterThanOrEqual(headerBox.y + headerBox.height - 0.5)
+
+      await page.mouse.click(rowBox.x + rowBox.width / 2, rowBox.y + rowBox.height / 2)
+      await expect(page.getByTestId('sticky-clicked')).toHaveText('Clicked: l_15')
+    })
+  })
 })

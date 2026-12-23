@@ -21,6 +21,16 @@ Components the apps asked for: `RadioGroup`, `Pagination`, `Disclosure` and `Sho
 - `ShellLayout`'s `--shell-*-h` and `--shell-sticky-top` variables include the safe-area inset (`calc(...)`, not a plain pixel value): read them through `var()` (#743, #746, #750, #755). Pages without `viewport-fit=cover` see no visual change.
 - In `GraphCanvas`, keys pressed in a popover's field or button go to it, not to pan and zoom (#768), and a node's collapse control now stays while the pointer crosses the strip between the node and the control (#773). On a node taller than the control, a pointer that leaves above or below that strip still loses it (#777, planned for 0.28.0). In `BranchMap`'s centered layout, the whole workstream head takes the click and hover (#772).
 
+**Upgrading from 0.26.0: what breaks without an error**
+
+- Code that passes `isOpen` to `Modal`, `ConfirmDialog`, `Drawer`, `CommandPalette`, `Toast` or `WorkspaceSwitcherDialog`: pass `open`. In JavaScript, and in a test mock that reads `isOpen`, the overlay given only `isOpen` stays closed with no error (#711).
+- Tests that find a `HierarchyRow` with `getByRole('button')`, or check `aria-pressed`: use `getByRole('treeitem')` and `aria-selected`. The tree is one tab stop with a roving tabindex, so a test that Tabs from row to row must use the arrow keys (#670).
+- Tests that look for a `Tooltip` card inside its wrapper (`wrapper.querySelector('[role="tooltip"]')`): query `document`, or pass `portal={false}`. The card hides 100ms after the pointer leaves, not at once: assert with a retrying `expect` (#665).
+- Tests that press Escape once to close a `Modal` or `Drawer` and an open panel, `Popover` or `CommandPalette` inside it: the first Escape closes only the panel, the second the dialog (#676, #744).
+- Tests that count a `Table`'s container children, or `getByRole('status')`, while it loads: a visually hidden `role="status"` element follows the `<table>` while `loading` is set (#663).
+- Tests that expect `Table` select-all to replace the selection: it adds or removes only the rendered rows and keeps other selected keys (#663).
+- Code that reads a `--shell-*-h` variable's computed text as pixels: it is a `calc()` with the safe-area inset, so read it through `var()` as a length, or measure the element (#743).
+
 **New:** `RadioGroup` and `Radio`, `Pagination` and `Table`'s `footer`, `ToastProvider` and `useToast()`, `Disclosure` and `ShowMore`, `Lightbox`, `HierarchyRow`'s `kind`, `tone`, chevron and "more" variant, `Tooltip`'s `portal`, `onOpenChange` and `defaultOpen`, and `ShellLayout`'s bar-height variables (under Added). `Table`'s `onSort` is deprecated in favour of `onSortChange`.
 
 ### Added
@@ -126,6 +136,17 @@ Layout engines that hold on any graph, and a `ShellLayout` that is an ordinary p
 - `Modal`, `ConfirmDialog`, `Drawer` and `CommandPalette` render in a portal on `document.body` (#706, PR #714). CSS that reaches into a dialog through the page's ancestors, and tests that query inside the page's container, no longer find it.
 - `force` and `force-clustered` change appearance (#567, #568, #698, PRs #680 and #702): springs scale with a node's degree, so connected nodes are held looser, and no overlapping pair is left after cleanup. New, exported from `graphLayout.ts` for the layouts' own use: `clearOverlaps()`, `settleOverlaps()` and `finitePositions()`.
 - `Select`'s trigger is `role="combobox"` (#690), and a `Select.Item` with value `''` is a choice of its own (#660). `ChatMarkdownContent` opens internal links in the same tab (#696). `Command.label` is a `ReactNode`, `ProgressBarProps` is a union and `Field`'s hint is outside the `<label>`.
+
+**Upgrading from 0.25.0: what breaks without an error**
+
+- Tests that query a `Modal`, `ConfirmDialog`, `Drawer` or `CommandPalette` inside a wrapper element (`within(container)`, `container.querySelector`, a page-scoped locator): query from `document` (`screen` in Testing Library, `page` in Playwright). They render in a portal on `document.body` (#706). CSS that reaches in through the page (`.my-page .modal`) no longer matches: style the dialog through its `className`.
+- Tests that find a `Select`'s trigger with `getByRole('button')`: use `getByRole('combobox')`. It is named by `aria-label`, `aria-labelledby` or a `<label>`, not by the value it shows, so give a Select a label or `ariaLabel`. `.select__trigger` and the `<id>-trigger` test id are unchanged (#690).
+- Tests that click a row under a `Table` header the app made sticky (`top: var(--shell-sticky-top)`, possible since `Table` clips with `overflow: clip`): Playwright reports the `th` intercepting the click, because a row scrolled to the window's top sits under the header. From 0.28.0 each `Table` row takes `scroll-margin-top: var(--table-header-height)`; before that, set `.table__row { scroll-margin-top }` to the header's height (#785).
+- Tests and code that treat the canvas as the scroller: read `window.scrollY`, not the canvas's `scrollTop`; `position: sticky; top: 0` in the canvas is `top: var(--shell-sticky-top)`; a page that filled the canvas's height is `<ShellPage mode="fill">`. Read `--shell-sticky-top` and the other `--shell-*-h` variables from an element inside the shell, not `:root` (#610, #705). The root's `data-shell-page` attribute is gone (#715).
+- Tests that match a `Field`'s control by a name that includes its hint: the hint is outside the `<label>` and is the control's description (`aria-describedby`, `toHaveAccessibleDescription`), not part of its name (#661).
+- Tests that read `href` from a disabled link-form `Button`: a disabled link has no `href` and `role="link"` (#672).
+- Tests that expect `ChatMarkdownContent`'s internal links to open a new tab: a relative, `#hash` or same-origin link has no `target` now (#696).
+- Code that passes `isOpen` to an overlay: it works in 0.26.0 and is deprecated; pass `open` before 0.27.0 removes it (#684, #711).
 
 **Deprecated, removed in 0.27.0 (#711):** the `isOpen` alias on six overlays, `LayoutNode.gravityTarget` and `gravityStrength`, `OrthogonalLayoutOptions.busTreeEdges`, and `radialTreeLayout`'s `edges` argument. They all still work; see Deprecated.
 

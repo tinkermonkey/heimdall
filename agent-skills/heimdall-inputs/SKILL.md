@@ -173,7 +173,7 @@ Single mode is the default. `value` / `defaultValue` / `onChange` apply only to 
 
 `DropdownPlacement` is `'bottom-start' | 'bottom-end' | 'top-start' | 'top-end'`: `top`/`bottom` is the side the panel opens to, `start`/`end` is the trigger edge it aligns with.
 
-The trigger is a `<button role="combobox">` (the WAI-ARIA select-only combobox pattern) with `aria-haspopup="listbox"`, `aria-expanded` and `aria-controls` pointing at the listbox, which is what makes `aria-required`, `aria-invalid` and `aria-errormessage` valid on it. A combobox takes its name from `aria-label`, `aria-labelledby` or a `<label>` (`Field`'s `htmlFor` does it), never from the value it shows: always give a Select one. Find it with `getByRole('combobox')`, not `getByRole('button')`; `.select__trigger` and `<id>-trigger` are unchanged.
+The trigger is a `<button role="combobox">` (the WAI-ARIA select-only combobox pattern) with `aria-haspopup="listbox"`, `aria-expanded` and `aria-controls` pointing at the listbox, which is what makes `aria-required`, `aria-invalid` and `aria-errormessage` valid on it. A combobox takes its name from `aria-label`, `aria-labelledby` or a `<label>` (`Field`'s `htmlFor` does it), never from the value it shows: always give a Select one. Find it with `getByRole('combobox')`, not `getByRole('button')` (tests written before 0.26.0 used `button` and fail with no other error); `.select__trigger` and `<id>-trigger` are unchanged.
 
 ### Usage
 
@@ -516,6 +516,7 @@ import { Field } from '@tinkermonkey/heimdall-ui'
 - `disabled` only dims the text. Set `disabled` on the child input too.
 - `error` on `Field` does not style the child; also pass `error` to the input.
 - `hint` renders without a `label` too, in a row of its own.
+- The hint is outside the `<label>` (0.26.0): the control's accessible name is the label text alone, and the hint is its description (`aria-describedby`; `toHaveAccessibleDescription` in Playwright). A test that matched the control by a name including the hint (`getByLabel('Name Optional')`) matches by the label only.
 
 ---
 
