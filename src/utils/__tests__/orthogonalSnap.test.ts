@@ -6,6 +6,7 @@ import type { LayoutNode } from '../graphLayout'
 import dataModelLabelled from './fixtures/still-rerun-data-model-cross-labelled.json'
 import miserablesNarrow from './fixtures/still-rerun-miserables-narrow.json'
 import mixedHubLabelled from './fixtures/still-rerun-mixed-size-hub-labelled.json'
+import motivationIntra from './fixtures/dr-spec-motivation-intra.json'
 
 // Seeded sparse graphs with hubs (the layout loop's probe generator, as in orthogonalLayout.test.ts).
 function hubGraph(n: number, extra: number, seed: number, w: number, h: number): { nodes: LayoutNode[]; edges: OrthogonalLayoutEdge[] } {
@@ -378,6 +379,23 @@ describe('AnchorSnap reading pins on the drawn grid (#606)', () => {
     })
   })
 
+  // #633: a sketch that looks uniform (most of its rows a pitch apart) used to skip the drawn grid: read as a sketch of
+  // its own uniform grid, it was redrawn by the lattice router and its nodes moved.
+  it('reads a sketch that looks uniform on the drawn grid, and leaves one on the lattice\'s lines to the lattice', () => {
+    const sketchDecide = (ns: LayoutNode[], d: { x: number[]; y: number[] }) =>
+      new AnchorSnap(ns, ns.map(() => false), { ...opt, drawn: d }).decideGrid(ns.map((_, i) => i), true, 20, 150, () => cold)
+    // Rows at 0, 146 and 308 (a channel drawing's): off the 100 px lattice's lines.
+    const rows = [0, 200, 400, 600].flatMap((x, i) => [0, 146, 308].map((y, j) => ({ ...at(`n${i}${j}`, x, y), pinned: false })))
+    const r = sketchDecide(rows, { x: [0, 200, 400, 600], y: [0, 146, 308] })
+    expect(r.anchorGrid).toBe('drawn')
+    expect(r.grid!.y.pos(r.grid!.y.index(146))).toBe(146)
+    // Every node on the lattice's lines: left to the lattice router, as a uniform sketch always was.
+    const onLattice = pins().map(nd => ({ ...nd, pinned: false }))
+    const l = sketchDecide(onLattice, drawn)
+    expect(l.anchorGrid).not.toBe('drawn')
+    expect(l.onLattice).toBe(false)
+  })
+
   it('ignores a drawn grid with an empty, unsorted or non-finite axis, and the own-grid retry', () => {
     expect(decide(pins(), { x: [], y: [0, 100, 200] }).anchorGrid).not.toBe('drawn')
     expect(decide(pins(), { x: [0, 400, 200, 600], y: [0, 100, 200] }).anchorGrid).not.toBe('drawn')
@@ -420,4 +438,33 @@ describe('channelRoomOf (#630)', () => {
       }
     }
   })
+})
+
+// #633: a sketch (every node positioned, none pinned) of the engine's own channel output, given the grid it drew. The DR
+// spec's motivation layer at the layout loop's card profiles: default 138 x 30, narrow 48 x 20, wide 280 x 20, and
+// labelled (each card 6 px a character of its label plus 30, 48 to 280 wide, 20 tall).
+describe('orthogonalLayout re-run of a sketch of its own channel output, given the grid it drew (#633)', () => {
+  const profiles: Array<[string, (id: string) => { width: number; height: number }]> = [
+    ['default', () => ({ width: 138, height: 30 })],
+    ['narrow', () => ({ width: 48, height: 20 })],
+    ['wide', () => ({ width: 280, height: 20 })],
+    ['labelled', id => ({ width: Math.min(280, Math.max(48, 6 * (motivationIntra.labels as Record<string, string>)[id].length + 30)), height: 20 })],
+  ]
+  const edges: OrthogonalLayoutEdge[] = motivationIntra.edges.map(([source, target]) => ({ source, target }))
+  const sketchOf = (nodes: LayoutNode[], res: OrthogonalLayoutResult) => nodes.map(nd => ({ ...nd, ...res.positions.get(nd.id)! }))
+
+  // Its rows sit 146 and 162 apart at default cards, which reads as a uniform grid: the drawn grid was skipped, and the
+  // lattice router redrew it (9 nodes moved at default cards, 3 at narrow).
+  it.each(profiles)('keeps every node of a sketch of its cold output (%s cards)', (_, size) => {
+    const nodes: LayoutNode[] = motivationIntra.nodes.map(id => ({ id, x: 0, y: 0, ...size(id) }))
+    const cold = orthogonalLayout(nodes, edges)
+    expect(cold.stats.router).toBe('channel')
+    for (const scope of ['sketch', 'auto'] as const) {
+      const again = orthogonalLayout(sketchOf(nodes, cold), edges, { scope, drawnGrid: cold.grid })
+      expect(again.stats.anchorGrid).toBe('drawn')
+      expect(again.stats.router).toBe('channel')
+      expect(again.stats.heldPin).toBeUndefined()
+      expect(moved(cold, again)).toEqual([])
+    }
+  }, 30_000)
 })
