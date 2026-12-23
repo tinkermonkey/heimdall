@@ -549,6 +549,7 @@ export { useControllable } from './hooks/useControllable'
 export { useFileDrop, type UseFileDropOptions, type UseFileDropReturn } from './hooks/useFileDrop'
 export type { FileRejectReason, RejectedFile } from './utils/fileDrop'
 export { AssetCard, type AssetCardProps, type AssetThumb } from './components/AssetCard'
+export { ImageTile, type ImageTileProps, type ImageTileAction, type ImageTileTag } from './components/ImageTile'
 export { AssetGrid, type AssetGridProps } from './components/AssetGrid'
 export { MasonryGrid, type MasonryGridProps } from './components/MasonryGrid'
 export {

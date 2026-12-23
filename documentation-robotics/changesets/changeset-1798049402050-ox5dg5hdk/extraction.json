@@ -1,0 +1,43 @@
+{
+  "version": 1,
+  "changesetId": "changeset-1798049402050-ox5dg5hdk",
+  "changesetName": "extract-615-badge-corner",
+  "gitHead": "49554eac3fc7d4c564ded903b6b5d1426092eee3",
+  "since": "origin/main",
+  "base": "00a36986bfae7163c920087cb3e8433fc127799e",
+  "layers": null,
+  "writtenAt": "2026-12-23T18:10:02.876Z",
+  "staged": [
+    {
+      "id": "testing.testcasesketch.image-tile-structure-a-click-on-the-corner-control-or-the-corner-around-it-neither-opens-nor-selects",
+      "file": "src/components/__tests__/ImageTile.test.tsx",
+      "symbol": "ImageTile structure > a click on the corner control, or the corner around it, neither opens nor selects",
+      "name": "ImageTile structure > a click on the corner control, or the corner around it, neither opens nor selects",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.image-tile-structure-draws-a-badge-and-a-corner-control-in-the-image-the-corner-after-the-toolbar-09f64db7",
+      "file": "src/components/__tests__/ImageTile.test.tsx",
+      "symbol": "ImageTile structure > draws a badge and a corner control in the image, the corner after the toolbar in the DOM",
+      "name": "ImageTile structure > draws a badge and a corner control in the image, the corner after the toolbar in the DOM",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.integration-image-tile-the-badge-always-shows-the-corner-control-shows-with-the-bar",
+      "file": "tests/image-tile.spec.ts",
+      "symbol": "integration: ImageTile > the badge always shows; the corner control shows with the bar",
+      "name": "integration: ImageTile > the badge always shows; the corner control shows with the bar",
+      "origin": {
+        "by": "agent"
+      }
+    }
+  ],
+  "updated": [],
+  "candidateDeletes": [],
+  "suggestedLinks": [],
+  "suggestedDeletes": []
+}

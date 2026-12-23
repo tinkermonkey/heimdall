@@ -1486,6 +1486,44 @@ testing.testcoveragetarget.house-to-centered-branch-map-tests:
     created_at: 2026-12-10T13:55:48.804Z
     updated_at: 2026-12-10T13:55:48.804Z
     version: 1
+testing.testcoveragetarget.image-tile-integration-tests:
+  id: 1e5a896c-6be0-42ab-981e-b4bfb801ee19
+  path: testing.testcoveragetarget.image-tile-integration-tests
+  spec_node_id: testing.testcoveragetarget
+  type: testcoveragetarget
+  layer_id: testing
+  name: ImageTile integration tests
+  description: "Playwright tests/image-tile.spec.ts on ?example=image-tile: toolbar role and keys, focus ring, dark bar on both canvases, ratios, tag, busy, broken, phone first tap, and screenshots in light and dark canvas (#615)."
+  attributes:
+    targetType: ui-component
+    priority: high
+  source_reference:
+    provenance: manual
+    locations:
+      - file: tests/image-tile.spec.ts
+  metadata:
+    created_at: 2026-12-23T17:40:31.985Z
+    updated_at: 2026-12-23T17:40:31.985Z
+    version: 1
+testing.testcoveragetarget.image-tile-unit-tests:
+  id: 318faac1-0031-4305-87aa-61c40a5856e0
+  path: testing.testcoveragetarget.image-tile-unit-tests
+  spec_node_id: testing.testcoveragetarget
+  type: testcoveragetarget
+  layer_id: testing
+  name: ImageTile unit tests
+  description: "Vitest src/components/__tests__/ImageTile.test.tsx (jsdom): structure and ratio, busy bar, broken-image fallback, shortcuts only with focus, aria-keyshortcuts, the toolbar's keyboard pattern, first-tap select under (hover: none) with matchMedia mocked (#615)."
+  attributes:
+    targetType: ui-component
+    priority: high
+  source_reference:
+    provenance: manual
+    locations:
+      - file: src/components/__tests__/ImageTile.test.tsx
+  metadata:
+    created_at: 2026-12-23T17:40:31.984Z
+    updated_at: 2026-12-23T17:40:31.984Z
+    version: 1
 testing.testcoveragetarget.inspector-panel-and-kvgrid:
   id: 621695da-c99b-4f4d-8fd0-35b6bec90002
   path: testing.testcoveragetarget.inspector-panel-and-kvgrid
