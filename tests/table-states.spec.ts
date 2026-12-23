@@ -177,14 +177,22 @@ test.describe('Table states', () => {
     const row = (page: Page) => page.locator('[data-testid="sticky-table"] tbody tr[data-row-key="l_15"]')
 
     // A selectable table's header holds the select-all checkbox, whose own margin makes the header taller.
-    for (const [kind, testId] of [['a plain', 'sticky-table'], ['a selectable', 'pages-table']]) {
-      test(`${kind} table's row takes the header's height as its scroll margin`, async ({ page }) => {
-        const th = page.locator(`[data-testid="${testId}"] thead th`).first()
-        const headerHeight = (await th.boundingBox())!.height
-        const margin = await page.locator(`[data-testid="${testId}"] tbody tr`).first().evaluate((el) => parseFloat(getComputedStyle(el).scrollMarginTop))
-        expect(margin).toBeCloseTo(headerHeight, 1)
-      })
+    const marginEqualsHeader = async (page: Page, testId: string) => {
+      const headerHeight = (await page.locator(`[data-testid="${testId}"] thead th`).first().boundingBox())!.height
+      const margin = await page
+        .locator(`[data-testid="${testId}"] tbody tr`)
+        .first()
+        .evaluate((el) => parseFloat(getComputedStyle(el).scrollMarginTop))
+      expect(margin).toBeCloseTo(headerHeight, 1)
     }
+
+    test("a plain table's row takes the header's height as its scroll margin", async ({ page }) => {
+      await marginEqualsHeader(page, 'sticky-table')
+    })
+
+    test("a selectable table's row takes the header's height as its scroll margin", async ({ page }) => {
+      await marginEqualsHeader(page, 'pages-table')
+    })
 
     test('a click on a row scrolled under a sticky header lands on the row', async ({ page }) => {
       // scrollIntoView honours scroll-margin-top, as Playwright's own scroll-into-view and keyboard
