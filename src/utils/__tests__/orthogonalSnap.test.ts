@@ -6,6 +6,8 @@ import type { LayoutNode } from '../graphLayout'
 import dataModelLabelled from './fixtures/still-rerun-data-model-cross-labelled.json'
 import miserablesNarrow from './fixtures/still-rerun-miserables-narrow.json'
 import mixedHubLabelled from './fixtures/still-rerun-mixed-size-hub-labelled.json'
+import motivationIntra from './fixtures/dr-spec-motivation-intra.json'
+import apmIntra from './fixtures/dr-spec-apm-intra.json'
 
 // Seeded sparse graphs with hubs (the layout loop's probe generator, as in orthogonalLayout.test.ts).
 function hubGraph(n: number, extra: number, seed: number, w: number, h: number): { nodes: LayoutNode[]; edges: OrthogonalLayoutEdge[] } {
@@ -378,6 +380,23 @@ describe('AnchorSnap reading pins on the drawn grid (#606)', () => {
     })
   })
 
+  // #633: a sketch that looks uniform (most of its rows a pitch apart) used to skip the drawn grid: read as a sketch of
+  // its own uniform grid, it was redrawn by the lattice router and its nodes moved.
+  it('reads a sketch that looks uniform on the drawn grid, and leaves one on the lattice\'s lines to the lattice', () => {
+    const sketchDecide = (ns: LayoutNode[], d: { x: number[]; y: number[] }) =>
+      new AnchorSnap(ns, ns.map(() => false), { ...opt, drawn: d }).decideGrid(ns.map((_, i) => i), true, 20, 150, () => cold)
+    // Rows at 0, 146 and 308 (a channel drawing's): off the 100 px lattice's lines.
+    const rows = [0, 200, 400, 600].flatMap((x, i) => [0, 146, 308].map((y, j) => ({ ...at(`n${i}${j}`, x, y), pinned: false })))
+    const r = sketchDecide(rows, { x: [0, 200, 400, 600], y: [0, 146, 308] })
+    expect(r.anchorGrid).toBe('drawn')
+    expect(r.grid!.y.pos(r.grid!.y.index(146))).toBe(146)
+    // Every node on the lattice's lines: left to the lattice router, as a uniform sketch always was.
+    const onLattice = pins().map(nd => ({ ...nd, pinned: false }))
+    const l = sketchDecide(onLattice, drawn)
+    expect(l.anchorGrid).not.toBe('drawn')
+    expect(l.onLattice).toBe(false)
+  })
+
   it('ignores a drawn grid with an empty, unsorted or non-finite axis, and the own-grid retry', () => {
     expect(decide(pins(), { x: [], y: [0, 100, 200] }).anchorGrid).not.toBe('drawn')
     expect(decide(pins(), { x: [0, 400, 200, 600], y: [0, 100, 200] }).anchorGrid).not.toBe('drawn')
@@ -420,4 +439,67 @@ describe('channelRoomOf (#630)', () => {
       }
     }
   })
+})
+
+// #633: a sketch (every node positioned, none pinned) of the engine's own channel output, given the grid it drew. The DR
+// spec's motivation layer at the layout loop's card profiles: default 138 x 30, narrow 48 x 20, wide 280 x 20, and
+// labelled (each card 6 px a character of its label plus 30, 48 to 280 wide, 20 tall).
+describe('orthogonalLayout re-run of a sketch of its own channel output, given the grid it drew (#633)', () => {
+  // A card's size under each profile, from its label.
+  const profiles: Array<[string, (label: string) => { width: number; height: number }]> = [
+    ['default', () => ({ width: 138, height: 30 })],
+    ['narrow', () => ({ width: 48, height: 20 })],
+    ['wide', () => ({ width: 280, height: 20 })],
+    ['labelled', label => ({ width: Math.min(280, Math.max(48, 6 * label.length + 30)), height: 20 })],
+  ]
+  type Fixture = { nodes: string[]; edges: string[][]; labels: Record<string, string> }
+  const cards = (f: Fixture, size: (label: string) => { width: number; height: number }): LayoutNode[] =>
+    f.nodes.map(id => ({ id, x: 0, y: 0, ...size(f.labels[id]) }))
+  const edges: OrthogonalLayoutEdge[] = motivationIntra.edges.map(([source, target]) => ({ source, target }))
+  const sketchOf = (nodes: LayoutNode[], res: OrthogonalLayoutResult) => nodes.map(nd => ({ ...nd, ...res.positions.get(nd.id)! }))
+
+  // Its rows sit 146 and 162 apart at default cards, which reads as a uniform grid: the drawn grid was skipped, and it was
+  // redrawn on a uniform pitch, by the lattice router at default cards (9 nodes moved) and the channel router at narrow (3).
+  it.each(profiles)('keeps every node of a sketch of its cold output (%s cards)', (_, size) => {
+    const nodes = cards(motivationIntra, size)
+    const cold = orthogonalLayout(nodes, edges)
+    expect(cold.stats.router).toBe('channel')
+    for (const scope of ['sketch', 'auto'] as const) {
+      const again = orthogonalLayout(sketchOf(nodes, cold), edges, { scope, drawnGrid: cold.grid })
+      expect(again.stats.anchorGrid).toBe('drawn')
+      expect(again.stats.router).toBe('channel')
+      expect(again.stats.heldPin).toBeUndefined()
+      expect(moved(cold, again)).toEqual([])
+    }
+  }, 30_000)
+
+  // A node dropped exactly onto another's place under scope 'auto': not a sketch (two nodes on one cell), laid out
+  // cold as without the drawn grid. Holding the dropped node's input place shifted every node 162 px (PR #795 review).
+  it('lays out a stacked auto-scope input as without holding a sketch node', () => {
+    const nodes = cards(motivationIntra, profiles[0][1])
+    const cold = orthogonalLayout(nodes, edges)
+    const stacked = sketchOf(nodes, cold).map((nd, i, all) => (i === 0 ? { ...nd, x: all[1].x, y: all[1].y } : nd))
+    const again = orthogonalLayout(stacked, edges, { scope: 'auto', drawnGrid: cold.grid })
+    expect(again.stats.sketch).toBe(false)
+    expect(moved(cold, again, nodes[0].id)).toEqual([])
+  }, 30_000)
+
+  // A drag's output (the grid it drew passed back) re-run as a sketch: read on the drawn grid but held by no cell, its
+  // channels routed free of the grid's room and widened, and every cell moved (motivation, before: 4 of 20 drags moved
+  // nodes at default cards, 10 at narrow, 7 at wide, 9 labelled, up to every node). Held as pins are, none moves.
+  // apm-intra's drawings are the lattice's and moved none before either: it guards the lattice's side.
+  const drags: Array<[number, number]> = [[37, 53], [-160, 90]]
+  for (const [name, f] of [['motivation', motivationIntra], ['apm', apmIntra]] as const) {
+    it.each(profiles)(`keeps every node of a sketch of each drag's output (${name}, %s cards)`, (_, size) => {
+      const nodes = cards(f, size)
+      const fEdges: OrthogonalLayoutEdge[] = f.edges.map(([source, target]) => ({ source, target }))
+      const cold = orthogonalLayout(nodes, fEdges)
+      for (let i = 0; i < nodes.length; i++) for (const drag of drags) {
+        const out = orthogonalLayout(pinAt(nodes, cold, [i, ...drag]), fEdges, { drawnGrid: cold.grid })
+        const again = orthogonalLayout(sketchOf(nodes, out), fEdges, { scope: 'sketch', drawnGrid: out.grid })
+        expect(again.stats.heldPin).toBeUndefined()
+        expect(moved(out, again)).toEqual([])
+      }
+    }, 60_000)
+  }
 })
