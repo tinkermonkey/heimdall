@@ -121,7 +121,8 @@ export interface OrthogonalLayoutOptions {
   /**
    * The grid the previous run of this layout drew: its result's `grid`, passed back when every node is
    * pinned at that run's output (#606), or positioned there in a sketch (#633). Anchors all on its lines are
-   * read on it, so a line a drag emptied and a node a drag left alone keep their cells and no node moves. Read
+   * read on it, so a line a drag emptied and a node a drag left alone keep their cells and no node moves; a sketch
+   * read on it is held as pins are (its first node by id kept exactly, the routes kept to the grid's room). Read
    * only when every node is pinned or (with no pins) positioned, a node
    * is off the base lattice's lines (#627), and each sits on the grid's lines; otherwise ignored (a drag, a cold
    * layout, a grid with an empty or unsorted axis). Pass it only with the same nodes at the same sizes as
@@ -645,6 +646,10 @@ function runOrthogonalLayout(
   type Routed = { pitch: { w: number; h: number }; origin: Point; positions: Map<string, Point>; points: Point[][]; fallbacks: number; exceptions?: number; offPlan?: number; portClashes?: number; router: 'lattice' | 'channel'; groups?: Array<number | undefined> | null; hubOf?: ReadonlyMap<number, number> | null; lines?: { x: number[]; y: number[] }; stacked: number }
   let result: Routed | null = null
   let held = firstPin
+  // A sketch read on the grid the previous run drew (#633: every node positioned on its lines, none pinned) is that
+  // run's output re-run, held as pins on it are: its first node by id is the held cell, the routes keep to the grid's
+  // room and a channel packs its tracks before it pushes a cell. Freed, the channels widened and every cell moved.
+  const sketchHeld = firstPin < 0 && decision.anchorGrid === 'drawn' ? anchors[0] : -1
   // Snap rounds. Anchored input on a rectilinear grid (decided above) is drawn on the cells it snaps
   // to there, in one round (#588). Anchored input on no grid, on a channel-routed layout whose pitch
   // widened past the snap pitch, is snapped again at the wider pitch, so pins land on their nearest
@@ -732,16 +737,19 @@ function runOrthogonalLayout(
     const anchored = firstPin >= 0 || sketch
     const rect = !anchored || rectSnap || latticeInput
     // A pin held on the grid it sits on: the routes keep to the room that grid's channels have (#596).
-    const room = rect && anchored && held >= 0 ? heldRoom(col, row, sx, sy) : undefined
+    // Only a sketch placed as one, its held node on the cell it snapped to: under scope 'auto' input with two nodes
+    // on one cell is laid out cold, and holding a node there would shift the whole drawing (PR #795 review).
+    const hold = held >= 0 ? held : sketch && sketchHeld >= 0 && anchorsHere.includes(sketchHeld) ? sketchHeld : -1
+    const room = rect && anchored && hold >= 0 ? heldRoom(col, row, sx, sy) : undefined
     const { routing, groups: channelGroups, hubOf: channelHubOf, stacked: channelStacked } = channelRoutingOf(col, row, room)
     const pw = Math.max(sx.pitch ?? cw, maxW + 2 * clearance + Math.max(lanes, routing.tracksV) * laneSpacing)
     const ph = Math.max(sy.pitch ?? ch, maxH + 2 * clearance + Math.max(lanes, routing.tracksH) * laneSpacing)
     const grid = rect
-      ? rectGrid(routing, col, row, anchored ? sx : null, anchored ? sy : null, anchorsHere, held)
+      ? rectGrid(routing, col, row, anchored ? sx : null, anchored ? sy : null, anchorsHere, hold)
       : uniformGrid(routing, pw, ph)
     const ax = (i: number) => grid.x.at[col[i] - grid.minCol], ay = (i: number) => grid.y.at[row[i] - grid.minRow]
     // The held pin sits exactly on its pin.
-    const o2: Point = held >= 0 ? { x: sorted[held].x - ax(held), y: sorted[held].y - ay(held) } : { x: 0, y: 0 }
+    const o2: Point = hold >= 0 ? { x: sorted[hold].x - ax(hold), y: sorted[hold].y - ay(hold) } : { x: 0, y: 0 }
     const positions = new Map<string, Point>()
     const boxes: Box[] = sorted.map((nd, i) => {
       const p = { x: o2.x + ax(i), y: o2.y + ay(i) }

@@ -5530,6 +5530,18 @@
   layer: testing
   targetLayer: application
   category: structural
+- source: testing.testcasesketch.anchor-snap-reading-pins-on-the-drawn-grid-606-reads-a-sketch-that-looks-uniform-on-the-drawn-grid-2909efba
+  target: motivation.requirement.orthogonal-pinned-re-layout-keeps-every-cell
+  predicate: satisfies
+  layer: testing
+  targetLayer: motivation
+  category: structural
+- source: testing.testcasesketch.anchor-snap-reading-pins-on-the-drawn-grid-606-reads-a-sketch-that-looks-uniform-on-the-drawn-grid-2909efba
+  target: application.applicationfunction.orthogonal-anchor-snap-stage
+  predicate: tests
+  layer: testing
+  targetLayer: application
+  category: structural
 - source: testing.testcasesketch.anchor-snap-reading-pins-on-the-drawn-grid-606-reads-pins-all-on-the-drawn-grid-on-it-the-emptied-f764f777
   target: motivation.requirement.orthogonal-pinned-re-layout-keeps-every-cell
   predicate: satisfies
@@ -14825,6 +14837,42 @@
   category: structural
 - source: testing.testcasesketch.orthogonal-layout-re-run-given-the-grid-it-drew-606-reads-the-drawn-grid-given-to-orthogonal-layout-b5855986
   target: application.applicationservice.orthogonal-layout
+  predicate: tests
+  layer: testing
+  targetLayer: application
+  category: structural
+- source: testing.testcasesketch.orthogonal-layout-re-run-of-a-sketch-of-its-own-channel-output-given-the-grid-it-drew-633-keeps-993497e6
+  target: motivation.requirement.orthogonal-pinned-re-layout-keeps-every-cell
+  predicate: satisfies
+  layer: testing
+  targetLayer: motivation
+  category: structural
+- source: testing.testcasesketch.orthogonal-layout-re-run-of-a-sketch-of-its-own-channel-output-given-the-grid-it-drew-633-keeps-993497e6
+  target: application.applicationfunction.orthogonal-anchor-snap-stage
+  predicate: tests
+  layer: testing
+  targetLayer: application
+  category: structural
+- source: testing.testcasesketch.orthogonal-layout-re-run-of-a-sketch-of-its-own-channel-output-given-the-grid-it-drew-633-keeps-ed30d353
+  target: motivation.requirement.orthogonal-pinned-re-layout-keeps-every-cell
+  predicate: satisfies
+  layer: testing
+  targetLayer: motivation
+  category: structural
+- source: testing.testcasesketch.orthogonal-layout-re-run-of-a-sketch-of-its-own-channel-output-given-the-grid-it-drew-633-keeps-ed30d353
+  target: application.applicationfunction.orthogonal-anchor-snap-stage
+  predicate: tests
+  layer: testing
+  targetLayer: application
+  category: structural
+- source: testing.testcasesketch.orthogonal-layout-re-run-of-a-sketch-of-its-own-channel-output-given-the-grid-it-drew-633-lays-out-e247cf94
+  target: motivation.requirement.orthogonal-pinned-re-layout-keeps-every-cell
+  predicate: satisfies
+  layer: testing
+  targetLayer: motivation
+  category: structural
+- source: testing.testcasesketch.orthogonal-layout-re-run-of-a-sketch-of-its-own-channel-output-given-the-grid-it-drew-633-lays-out-e247cf94
+  target: application.applicationfunction.orthogonal-anchor-snap-stage
   predicate: tests
   layer: testing
   targetLayer: application

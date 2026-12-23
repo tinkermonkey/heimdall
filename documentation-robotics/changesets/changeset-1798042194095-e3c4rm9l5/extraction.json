@@ -1,0 +1,54 @@
+{
+  "version": 1,
+  "changesetId": "changeset-1798042194095-e3c4rm9l5",
+  "changesetName": "extract-239800b..2619a2f",
+  "gitHead": "124502cd68a9988f8ffcb9f7fdc7505a172bb19d",
+  "since": "239800ba",
+  "base": "239800bae34ca3613c548d8f7f755a33d2e3b927",
+  "layers": null,
+  "writtenAt": "2026-12-23T16:18:14.678Z",
+  "staged": [
+    {
+      "id": "testing.testcasesketch.anchor-snap-reading-pins-on-the-drawn-grid-606-reads-a-sketch-that-looks-uniform-on-the-drawn-grid-2909efba",
+      "file": "src/utils/__tests__/orthogonalSnap.test.ts",
+      "symbol": "AnchorSnap reading pins on the drawn grid (#606) > reads a sketch that looks uniform on the drawn grid, and leaves one on the lattice's lines to the lattice",
+      "name": "AnchorSnap reading pins on the drawn grid (#606) > reads a sketch that looks uniform on the drawn grid, and leaves one on the lattice's lines to the lattice",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.orthogonal-layout-re-run-of-a-sketch-of-its-own-channel-output-given-the-grid-it-drew-633-keeps-993497e6",
+      "file": "src/utils/__tests__/orthogonalSnap.test.ts",
+      "symbol": "orthogonalLayout re-run of a sketch of its own channel output, given the grid it drew (#633) > keeps every node of a sketch of each drag's output (${name}, %s cards)",
+      "name": "orthogonalLayout re-run of a sketch of its own channel output, given the grid it drew (#633) > keeps every node of a sketch of each drag's output (${name}, %s cards)",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.orthogonal-layout-re-run-of-a-sketch-of-its-own-channel-output-given-the-grid-it-drew-633-keeps-ed30d353",
+      "file": "src/utils/__tests__/orthogonalSnap.test.ts",
+      "symbol": "orthogonalLayout re-run of a sketch of its own channel output, given the grid it drew (#633) > keeps every node of a sketch of its cold output (%s cards)",
+      "name": "orthogonalLayout re-run of a sketch of its own channel output, given the grid it drew (#633) > keeps every node of a sketch of its cold output (%s cards)",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.orthogonal-layout-re-run-of-a-sketch-of-its-own-channel-output-given-the-grid-it-drew-633-lays-out-e247cf94",
+      "file": "src/utils/__tests__/orthogonalSnap.test.ts",
+      "symbol": "orthogonalLayout re-run of a sketch of its own channel output, given the grid it drew (#633) > lays out a stacked auto-scope input as without holding a sketch node",
+      "name": "orthogonalLayout re-run of a sketch of its own channel output, given the grid it drew (#633) > lays out a stacked auto-scope input as without holding a sketch node",
+      "origin": {
+        "by": "agent"
+      }
+    }
+  ],
+  "updated": [],
+  "candidateDeletes": [],
+  "suggestedLinks": [
+    "testing.testcasesketch.anchor-snap-reading-pins-on-the-drawn-grid-606-reads-a-sketch-that-looks-uniform-on-the-drawn-grid-2909efba::tests::application.applicationfunction.orthogonal-anchor-snap-stage"
+  ],
+  "suggestedDeletes": []
+}

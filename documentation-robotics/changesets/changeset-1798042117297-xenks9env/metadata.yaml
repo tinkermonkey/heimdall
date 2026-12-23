@@ -1,0 +1,10 @@
+id: changeset-1798042117297-xenks9env
+name: hold-a-sketch-on-its-drawn-grid-633
+description: "#633: a full unpinned sketch of the orthogonal engine's own channel output, passed back with the grid it drew, is read on that grid even when it looks uniform (part 1), and held there as pins are (part 2: first node by id held, routes kept to the grid's room, channels packed before they push). Sketches with no drawn grid are unchanged; GraphCanvas never runs an unpinned sketch."
+created: 2026-12-23T16:08:37.324Z
+modified: 2026-12-23T16:19:51.387Z
+status: committed
+baseSnapshot: v2:sha256:9c17eacf4fade5670abb89ae88e766474622ca380c2263a82a2d8058e7886ff3
+origin:
+  kind: plan
+purpose: plan

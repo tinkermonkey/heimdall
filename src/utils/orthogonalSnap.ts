@@ -417,26 +417,33 @@ export class AnchorSnap {
    * pushed. A drag (a pin off the drawn grid) is read as before: keeping an emptied line on a drag pushes
    * cells as dropping one does on a still re-run.
    *
-   * `anchors`: the anchored nodes. `uniformSketch`: a sketch (no pins) on a uniform grid of its own.
+   * `anchors`: the anchored nodes. `uniformSketch`: a sketch (no pins) on a uniform grid of its own; it is still read on
+   * the drawn grid when every node sits on that grid's lines and not all on the lattice's (#633).
    * `routable`: the edges a router draws; `latticeMax`: the most the lattice router takes. `coldGrid`:
    * the cold layout's rectilinear grid as snap axes, computed on first use.
    */
   decideGrid(anchors: readonly number[], uniformSketch: boolean, routable: number, latticeMax: number, coldGrid: () => SnapGrid, force?: 'own'): AnchorGridDecision {
     const sorted = this.nodes
     const { cell } = this.opt
-    const gridded = anchors.length >= 2 && routable > 0 && !uniformSketch && new Set(anchors.map(i => `${sorted[i].x},${sorted[i].y}`)).size >= 0.9 * anchors.length
+    const distinct = anchors.length >= 2 && routable > 0 && new Set(anchors.map(i => `${sorted[i].x},${sorted[i].y}`)).size >= 0.9 * anchors.length
+    const gridded = distinct && !uniformSketch
     const lattice = { x: uniformAxis(cell.w), y: uniformAxis(cell.h) }
     const pinsOwn = this.firstPin >= 0 && anchors.length >= 0.9 * sorted.length
     const lined = pinsOwn ? this.lined(anchors) : anchors
     // A drag's output the cold grid fits exactly is the cold grid's, though the lattice fits all but a pin
     // or two of it (rows a packed drag left one base pitch apart): the lattice would snap those (#597 review).
-    const onLattice = gridded && routable <= latticeMax && this.onAxes(lattice, anchors) &&
+    // `latticeFits`: the anchors sit on the lattice's lines, a sketch that looks uniform too (it is still read on its
+    // uniform pitch, not `onLattice`). The drawn grid reads on it, so a uniform-looking sketch on lattice lines is not taken
+    // from the lattice router (#633).
+    const latticeFits = distinct && routable <= latticeMax && this.onAxes(lattice, anchors) &&
       !(pinsOwn && !!this.offLines(lattice, lined)?.length && this.offLines(coldGrid(), lined)?.length === 0)
-    // The drawn grid first, when every node is anchored on it: pinned (#606) or positioned in a sketch (#633). Pins on the lattice but for a pin or two
+    const onLattice = latticeFits && !uniformSketch
+    // The drawn grid first, when every node is anchored on it: pinned (#606) or positioned in a sketch (#633), one that looks
+    // uniform too (a channel drawing whose rows are mostly one pitch apart: read on that pitch, the lattice redrew it). Pins on the lattice but for a pin or two
     // are read on it too, when a pin is off the lattice's lines: the channel router drew them, and the lattice
     // router, whose rows are not that drawing's, would move a node (#627).
-    const drawn = gridded && anchors.length === sorted.length && force !== 'own' ? this.drawnGrid() : null
-    if (drawn && this.offLines(drawn, anchors)?.length === 0 && (!onLattice || !!this.offLines(lattice, anchors)?.length))
+    const drawn = distinct && anchors.length === sorted.length && force !== 'own' ? this.drawnGrid() : null
+    if (drawn && this.offLines(drawn, anchors)?.length === 0 && (!latticeFits || !!this.offLines(lattice, anchors)?.length))
       return { grid: drawn, onLattice: false, anchorGrid: 'drawn' }
     let anchorGrid: AnchorGridKind | undefined = anchors.length ? (onLattice ? 'lattice' : 'uniform') : undefined
     let grid: SnapGrid | null = null
