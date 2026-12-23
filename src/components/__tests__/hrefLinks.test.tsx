@@ -148,6 +148,10 @@ describe('LineageRail nodes (#599)', () => {
     expect(chip.props.tabIndex).toBe(0)
     chip.props.onKeyDown({ key: 'Enter', preventDefault: () => {} })
     expect(onClick).toHaveBeenCalledTimes(1)
+    // A click reaches it too, and it stays a span: a Chip given onClick would become a button (#617).
+    chip.props.onClickCapture({})
+    expect(onClick).toHaveBeenCalledTimes(2)
+    expect(root.findAll((n) => n.type === 'button')).toHaveLength(0)
   })
 
   it('forwards attributes to the link, or to the chip of a node without href', () => {

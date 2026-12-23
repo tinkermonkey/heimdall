@@ -359,6 +359,25 @@ testing.testcoveragetarget.chat-markdown-hydration:
     created_at: 2026-12-21T20:20:54.133Z
     updated_at: 2026-12-21T20:20:54.133Z
     version: 1
+testing.testcoveragetarget.chip-unit-tests:
+  id: bf8b86d4-4cdc-4458-a712-408a78d92beb
+  path: testing.testcoveragetarget.chip-unit-tests
+  spec_node_id: testing.testcoveragetarget
+  type: testcoveragetarget
+  layer_id: testing
+  name: Chip unit tests
+  description: "Vitest src/components/__tests__/Chip.test.tsx: span without onClick, button with onClick, disabled, accent, ref (#617)."
+  attributes:
+    targetType: ui-component
+    priority: high
+  source_reference:
+    provenance: manual
+    locations:
+      - file: src/components/__tests__/Chip.test.tsx
+  metadata:
+    created_at: 2026-12-23T16:39:04.084Z
+    updated_at: 2026-12-23T16:39:04.084Z
+    version: 1
 testing.testcoveragetarget.collapse-toggling:
   id: 62433803-4b4b-41d1-996b-ac88812915d2
   path: testing.testcoveragetarget.collapse-toggling

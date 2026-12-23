@@ -15,6 +15,7 @@ import { SegmentedControl } from '../components/SegmentedControl'
 export default function PrimitivesTestPage() {
   const [selectedCheckbox, setSelectedCheckbox] = useState(false)
   const [segmentedValue, setSegmentedValue] = useState<string | number>('all')
+  const [pressedChip, setPressedChip] = useState<string | null>(null)
 
   return (
     <div style={{ padding: '22px 28px', backgroundColor: 'rgb(var(--canvas-bg))', minHeight: '100vh' }}>
@@ -393,6 +394,44 @@ export default function PrimitivesTestPage() {
           <Field label="Email" required error="Please enter a valid email address">
             <TextInput defaultValue="invalid" />
           </Field>
+        </div>
+      </section>
+
+      <section style={{ marginBottom: '32px' }}>
+        <div
+          style={{
+            fontFamily: 'var(--font-mono)',
+            fontSize: '10px',
+            letterSpacing: '0.1em',
+            textTransform: 'uppercase',
+            color: 'rgb(var(--canvas-fg-3))',
+            marginBottom: '14px',
+          }}
+        >
+          Chip Component · Pressable
+        </div>
+        <div data-testid="chip-pressable" style={{ display: 'flex', gap: '8px', flexWrap: 'wrap', alignItems: 'center' }}>
+          <Chip dot={false} onClick={() => setPressedChip('ocean')} data-testid="chip-press-ocean">
+            ocean
+          </Chip>
+          <Chip dot={false} accent onClick={() => setPressedChip('sunset')} data-testid="chip-press-accent">
+            sunset (best guess)
+          </Chip>
+          <Chip variant="emerald" onClick={() => setPressedChip('running')} data-testid="chip-press-emerald">
+            running
+          </Chip>
+          <Chip form="id-tag" onClick={() => setPressedChip('id')} data-testid="chip-press-id-tag">
+            cls_4f3a
+          </Chip>
+          <Chip dot={false} disabled onClick={() => setPressedChip('disabled')} data-testid="chip-press-disabled">
+            disabled
+          </Chip>
+          <Chip dot={false} accent data-testid="chip-static-accent">
+            accent span
+          </Chip>
+          <span data-testid="chip-pressed" style={{ fontFamily: 'var(--font-mono)', fontSize: '11px', color: 'rgb(var(--canvas-fg-3))' }}>
+            {pressedChip ?? 'none pressed'}
+          </span>
         </div>
       </section>
     </div>

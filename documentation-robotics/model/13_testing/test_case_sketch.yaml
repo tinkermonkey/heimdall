@@ -3208,6 +3208,98 @@ testing.testcasesketch.checkcolors-font-family-rule-still-checks-colors-in-src-i
     created_at: 2026-12-01T14:18:37.149Z
     updated_at: 2026-12-01T14:18:37.149Z
     version: 1
+testing.testcasesketch.chip-a-disabled-pressable-chip-renders-the-disabled-attribute:
+  id: 803442e3-863f-42e0-82ce-87feba320c5a
+  path: testing.testcasesketch.chip-a-disabled-pressable-chip-renders-the-disabled-attribute
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: Chip > a disabled pressable chip renders the disabled attribute
+  attributes:
+    status: automated
+  source_reference:
+    provenance: manual
+    locations:
+      - file: src/components/__tests__/Chip.test.tsx
+        symbol: Chip > a disabled pressable chip does not call onClick
+      - file: src/components/__tests__/Chip.test.tsx
+        symbol: Chip > a disabled pressable chip renders the disabled attribute
+  metadata:
+    created_at: 2026-12-23T16:27:31.706Z
+    updated_at: 2026-12-23T16:39:01.663Z
+    version: 1
+testing.testcasesketch.chip-accent-adds-chip-accent-to-either-form:
+  id: a04e077e-b7a4-4be9-8759-d2c148e509fc
+  path: testing.testcasesketch.chip-accent-adds-chip-accent-to-either-form
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: Chip > accent adds chip--accent to either form
+  attributes:
+    status: automated
+  source_reference:
+    provenance: manual
+    locations:
+      - file: src/components/__tests__/Chip.test.tsx
+        symbol: Chip > accent adds chip--accent to either form
+  metadata:
+    created_at: 2026-12-23T16:27:31.706Z
+    updated_at: 2026-12-23T16:27:31.706Z
+    version: 1
+testing.testcasesketch.chip-forwards-the-ref-to-the-span-or-the-button:
+  id: de032f70-74b8-4fe5-9f88-9d87cc491a13
+  path: testing.testcasesketch.chip-forwards-the-ref-to-the-span-or-the-button
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: Chip > forwards the ref to the span or the button
+  attributes:
+    status: automated
+  source_reference:
+    provenance: manual
+    locations:
+      - file: src/components/__tests__/Chip.test.tsx
+        symbol: Chip > forwards the ref to the span or the button
+  metadata:
+    created_at: 2026-12-23T16:32:52.410Z
+    updated_at: 2026-12-23T16:32:52.410Z
+    version: 1
+testing.testcasesketch.chip-renders-a-button-of-type-button-with-on-click-and-calls-it:
+  id: 25052756-b800-45b2-a3a9-6c866668a9b6
+  path: testing.testcasesketch.chip-renders-a-button-of-type-button-with-on-click-and-calls-it
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: Chip > renders a button of type button with onClick and calls it
+  attributes:
+    status: automated
+  source_reference:
+    provenance: manual
+    locations:
+      - file: src/components/__tests__/Chip.test.tsx
+        symbol: Chip > renders a button of type button with onClick and calls it
+  metadata:
+    created_at: 2026-12-23T16:27:31.706Z
+    updated_at: 2026-12-23T16:27:31.706Z
+    version: 1
+testing.testcasesketch.chip-renders-a-span-without-on-click-as-before:
+  id: 0e2e20d1-f072-4f7f-85f4-f75008625b5c
+  path: testing.testcasesketch.chip-renders-a-span-without-on-click-as-before
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: Chip > renders a span without onClick, as before
+  attributes:
+    status: automated
+  source_reference:
+    provenance: manual
+    locations:
+      - file: src/components/__tests__/Chip.test.tsx
+        symbol: Chip > renders a span without onClick, as before
+  metadata:
+    created_at: 2026-12-23T16:27:31.706Z
+    updated_at: 2026-12-23T16:27:31.706Z
+    version: 1
 testing.testcasesketch.clamp-pane-rail-position-clamps-positions-outside-0-1:
   id: f565e9f0-f43d-4d50-8387-30734c274e07
   path: testing.testcasesketch.clamp-pane-rail-position-clamps-positions-outside-0-1
@@ -28734,6 +28826,42 @@ testing.testcasesketch.integration-primitive-components-chip-component-inferred-
   metadata:
     created_at: 2026-11-24T19:01:20.581Z
     updated_at: 2026-11-24T19:01:20.581Z
+    version: 1
+testing.testcasesketch.integration-primitive-components-chip-component-pressable-form-takes-the-focus-ring-and-blocks-a-3873c95a:
+  id: 6267139d-bc25-4640-89bf-394b8b3040cb
+  path: testing.testcasesketch.integration-primitive-components-chip-component-pressable-form-takes-the-focus-ring-and-blocks-a-3873c95a
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: "integration: Primitive Components > Chip component - pressable form takes the focus ring and blocks a press when disabled"
+  attributes:
+    status: automated
+  source_reference:
+    provenance: manual
+    locations:
+      - file: tests/primitives.spec.ts
+        symbol: "integration: Primitive Components > Chip component - pressable form takes the focus ring and blocks a press when disabled"
+  metadata:
+    created_at: 2026-12-23T16:27:31.706Z
+    updated_at: 2026-12-23T16:27:31.706Z
+    version: 1
+testing.testcasesketch.integration-primitive-components-chip-component-pressable-form-visual-snapshot-theme-canvas:
+  id: 549b8b56-0da9-4dd4-98e5-adb1005596c4
+  path: testing.testcasesketch.integration-primitive-components-chip-component-pressable-form-visual-snapshot-theme-canvas
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: "integration: Primitive Components > Chip component - pressable form visual snapshot, ${theme} canvas"
+  attributes:
+    status: automated
+  source_reference:
+    provenance: manual
+    locations:
+      - file: tests/primitives.spec.ts
+        symbol: "integration: Primitive Components > Chip component - pressable form visual snapshot, ${theme} canvas"
+  metadata:
+    created_at: 2026-12-23T16:27:31.706Z
+    updated_at: 2026-12-23T16:32:51.370Z
     version: 1
 testing.testcasesketch.integration-primitive-components-chip-component-semantic-color-variants:
   id: 01bbdc4d-d07e-44ae-a362-b2e788730b7f
