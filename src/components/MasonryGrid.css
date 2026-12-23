@@ -1,0 +1,33 @@
+/* Tiles are positioned by MasonryGrid.tsx from their aspect ratios, in item order, so the DOM and the Tab
+   order are the reading order. Until the grid has been measured (server render, a hidden grid) the tiles
+   stack in one column. */
+.masonry-grid {
+  position: relative;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.masonry-grid:not(.masonry-grid--placed) {
+  display: flex;
+  flex-direction: column;
+  gap: var(--masonry-gap, 12px);
+}
+
+.masonry-grid__item {
+  display: grid;
+  margin: 0;
+  padding: 0;
+  min-width: 0;
+  box-sizing: border-box;
+}
+
+.masonry-grid--placed > .masonry-grid__item {
+  position: absolute;
+}
+
+/* The slot has the size the layout gave it; its tile fills it. */
+.masonry-grid__item > * {
+  min-width: 0;
+  min-height: 0;
+}

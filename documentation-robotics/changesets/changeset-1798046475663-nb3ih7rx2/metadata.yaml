@@ -1,0 +1,14 @@
+id: changeset-1798046475663-nb3ih7rx2
+name: extract-f440778..6011671
+description: As-built record of MasonryGrid (#614), to verify the masonry-grid-614 plan
+created: 2026-12-23T17:21:15.689Z
+modified: 2026-12-23T17:29:03.456Z
+status: recorded
+baseSnapshot: v2:sha256:9e02f60976deb46fa9ab119f8fb37dedb254a9c705f83e75b7c244129ecc23a6
+origin:
+  kind: extract
+purpose: verification
+verifies: changeset-1798046059834-1tmhjjqt8
+scope:
+  since: origin/main
+  codeCommit: 6011671d50074d4918ce8558e421ec39ad27ec4b

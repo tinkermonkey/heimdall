@@ -60,6 +60,7 @@ import { VersionTimelineShowcase } from './showcases/VersionTimelineShowcase'
 import { DiffViewerShowcase } from './showcases/DiffViewerShowcase'
 import { ResultCardShowcase } from './showcases/ResultCardShowcase'
 import { AssetCardShowcase } from './showcases/AssetCardShowcase'
+import { MasonryGridShowcase } from './showcases/MasonryGridShowcase'
 import { LogStreamShowcase } from './showcases/LogStreamShowcase'
 import { TraceViewerShowcase } from './showcases/TraceViewerShowcase'
 import { version } from '../../package.json'
@@ -114,6 +115,7 @@ const SHOWCASE_MAP: Record<string, React.ComponentType> = {
   'cards-and-lists': CardsAndListsTestPage,
   'result-card': ResultCardShowcase,
   'asset-card': AssetCardShowcase,
+  'masonry-grid': MasonryGridShowcase,
   'log-stream': LogStreamShowcase,
   calendar: CalendarShowcase,
   'calendar-test': CalendarTestPage,
@@ -282,6 +284,7 @@ const NAV_SECTIONS: NavSection[] = [
       { id: 'cards-and-lists', label: 'Cards & Lists', icon: 'layout' },
       { id: 'result-card', label: 'ResultCard', icon: 'layout' },
       { id: 'asset-card', label: 'AssetCard', icon: 'image' },
+      { id: 'masonry-grid', label: 'MasonryGrid', icon: 'layout' },
       { id: 'log-stream', label: 'LogStream', icon: 'code' },
       { id: 'calendar', label: 'Calendar', icon: 'calendar' },
       { id: 'map-canvas', label: 'MapCanvas', icon: 'map' },

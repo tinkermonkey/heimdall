@@ -38054,6 +38054,258 @@ testing.testcasesketch.map-canvas-pin-popover-inside-a-modal-the-first-escape-cl
     created_at: 2026-12-22T02:55:23.442Z
     updated_at: 2026-12-22T02:55:23.442Z
     version: 1
+testing.testcasesketch.masonry-grid-at-width-px-has-columns-columns-the-first-row-on-top-and-each-tile-in-the-shortest-f64d9871:
+  id: 5b8e493e-252e-456f-adbb-563fb581fb20
+  path: testing.testcasesketch.masonry-grid-at-width-px-has-columns-columns-the-first-row-on-top-and-each-tile-in-the-shortest-f64d9871
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: MasonryGrid at ${width}px > has ${columns} columns, the first row on top and each tile in the shortest column
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: tests/masonry-grid.spec.ts
+        symbol: MasonryGrid at ${width}px > has ${columns} columns, the first row on top and each tile in the shortest column
+  metadata:
+    created_at: 2026-12-23T17:23:24.414Z
+    updated_at: 2026-12-23T17:23:24.414Z
+    version: 1
+testing.testcasesketch.masonry-grid-at-width-px-keeps-the-dom-and-so-the-reading-order-in-item-order:
+  id: 3f8fbbfa-441a-4398-a8de-3d1ca0b9db65
+  path: testing.testcasesketch.masonry-grid-at-width-px-keeps-the-dom-and-so-the-reading-order-in-item-order
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: MasonryGrid at ${width}px > keeps the DOM, and so the reading order, in item order
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: tests/masonry-grid.spec.ts
+        symbol: MasonryGrid at ${width}px > keeps the DOM, and so the reading order, in item order
+  metadata:
+    created_at: 2026-12-23T17:23:24.414Z
+    updated_at: 2026-12-23T17:23:24.414Z
+    version: 1
+testing.testcasesketch.masonry-grid-at-width-px-matches-the-snapshot-in-both-canvases:
+  id: 197ab103-80ff-486f-b6d9-302b6d634d11
+  path: testing.testcasesketch.masonry-grid-at-width-px-matches-the-snapshot-in-both-canvases
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: MasonryGrid at ${width}px > matches the snapshot in both canvases
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: tests/masonry-grid.spec.ts
+        symbol: MasonryGrid at ${width}px > matches the snapshot in both canvases
+  metadata:
+    created_at: 2026-12-23T17:23:24.414Z
+    updated_at: 2026-12-23T17:23:24.414Z
+    version: 1
+testing.testcasesketch.masonry-grid-at-width-px-tab-visits-the-tiles-in-item-order:
+  id: b35a05c7-d86b-4911-8ea7-cfc19be003be
+  path: testing.testcasesketch.masonry-grid-at-width-px-tab-visits-the-tiles-in-item-order
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: MasonryGrid at ${width}px > Tab visits the tiles in item order
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: tests/masonry-grid.spec.ts
+        symbol: MasonryGrid at ${width}px > Tab visits the tiles in item order
+  metadata:
+    created_at: 2026-12-23T17:23:24.414Z
+    updated_at: 2026-12-23T17:23:24.414Z
+    version: 1
+testing.testcasesketch.masonry-grid-at-width-px-tiles-are-the-column-width-wide-and-ratio-shaped-12px-apart:
+  id: 5c58bfe4-fed1-4c23-8998-34df747b07d1
+  path: testing.testcasesketch.masonry-grid-at-width-px-tiles-are-the-column-width-wide-and-ratio-shaped-12px-apart
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: MasonryGrid at ${width}px > tiles are the column width wide and ratio-shaped, 12px apart
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: tests/masonry-grid.spec.ts
+        symbol: MasonryGrid at ${width}px > tiles are the column width wide and ratio-shaped, 12px apart
+  metadata:
+    created_at: 2026-12-23T17:23:24.414Z
+    updated_at: 2026-12-23T17:23:24.414Z
+    version: 1
+testing.testcasesketch.masonry-grid-counts-columns-from-the-grids-own-width-through-the-breakpoint-map:
+  id: 6c812bec-012a-4e1b-b3d5-132a6023e006
+  path: testing.testcasesketch.masonry-grid-counts-columns-from-the-grids-own-width-through-the-breakpoint-map
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: MasonryGrid > counts columns from the grid's own width through the breakpoint map
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: src/components/__tests__/MasonryGrid.test.tsx
+        symbol: MasonryGrid > counts columns from the grid's own width through the breakpoint map
+  metadata:
+    created_at: 2026-12-23T17:23:24.412Z
+    updated_at: 2026-12-23T17:23:24.412Z
+    version: 1
+testing.testcasesketch.masonry-grid-keeps-the-dom-order-as-the-item-order-once-placed-and-places-by-shortest-column:
+  id: 250a457e-2ea8-442a-a7ad-220ad7da4339
+  path: testing.testcasesketch.masonry-grid-keeps-the-dom-order-as-the-item-order-once-placed-and-places-by-shortest-column
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: MasonryGrid > keeps the DOM order as the item order once placed, and places by shortest column
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: src/components/__tests__/MasonryGrid.test.tsx
+        symbol: MasonryGrid > keeps the DOM order as the item order once placed, and places by shortest column
+  metadata:
+    created_at: 2026-12-23T17:23:24.413Z
+    updated_at: 2026-12-23T17:23:24.413Z
+    version: 1
+testing.testcasesketch.masonry-grid-passes-list-attributes-and-the-ref-to-the-ul:
+  id: 2eef31cb-a765-4c45-a42c-f77ac0064175
+  path: testing.testcasesketch.masonry-grid-passes-list-attributes-and-the-ref-to-the-ul
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: MasonryGrid > passes list attributes and the ref to the <ul>
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: src/components/__tests__/MasonryGrid.test.tsx
+        symbol: MasonryGrid > passes list attributes and the ref to the <ul>
+  metadata:
+    created_at: 2026-12-23T17:23:24.413Z
+    updated_at: 2026-12-23T17:23:24.413Z
+    version: 1
+testing.testcasesketch.masonry-grid-renders-a-list-with-one-item-per-entry-in-item-order-before-it-is-measured:
+  id: e7ced622-4ddc-4fea-bce7-80683be40d4e
+  path: testing.testcasesketch.masonry-grid-renders-a-list-with-one-item-per-entry-in-item-order-before-it-is-measured
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: MasonryGrid > renders a list with one item per entry, in item order, before it is measured
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: src/components/__tests__/MasonryGrid.test.tsx
+        symbol: MasonryGrid > renders a list with one item per entry, in item order, before it is measured
+  metadata:
+    created_at: 2026-12-23T17:23:24.413Z
+    updated_at: 2026-12-23T17:23:24.413Z
+    version: 1
+testing.testcasesketch.masonry-grid-responsive-to-its-own-width-re-counts-its-columns-when-the-window-is-resized:
+  id: 9abbe14c-8266-43cf-8a3e-76836dcafd35
+  path: testing.testcasesketch.masonry-grid-responsive-to-its-own-width-re-counts-its-columns-when-the-window-is-resized
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: MasonryGrid, responsive to its own width > re-counts its columns when the window is resized
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: tests/masonry-grid.spec.ts
+        symbol: MasonryGrid, responsive to its own width > re-counts its columns when the window is resized
+  metadata:
+    created_at: 2026-12-23T17:23:24.414Z
+    updated_at: 2026-12-23T17:23:24.414Z
+    version: 1
+testing.testcasesketch.masonry-grid-stays-unplaced-while-the-grid-has-no-width-and-renders-an-empty-list:
+  id: a6869adf-1cff-466f-9137-5d65daa06908
+  path: testing.testcasesketch.masonry-grid-stays-unplaced-while-the-grid-has-no-width-and-renders-an-empty-list
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: MasonryGrid > stays unplaced while the grid has no width, and renders an empty list
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: src/components/__tests__/MasonryGrid.test.tsx
+        symbol: MasonryGrid > stays unplaced while the grid has no width, and renders an empty list
+  metadata:
+    created_at: 2026-12-23T17:23:24.413Z
+    updated_at: 2026-12-23T17:23:24.413Z
+    version: 1
+testing.testcasesketch.masonry-grid-uses-a-gap-and-an-extra-height-and-takes-the-ratio-fallback-and-a-custom-map:
+  id: b44fe4f9-9a51-4245-9488-db757d59982b
+  path: testing.testcasesketch.masonry-grid-uses-a-gap-and-an-extra-height-and-takes-the-ratio-fallback-and-a-custom-map
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: MasonryGrid > uses a gap and an extra height, and takes the ratio fallback and a custom map
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: src/components/__tests__/MasonryGrid.test.tsx
+        symbol: MasonryGrid > uses a gap and an extra height, and takes the ratio fallback and a custom map
+  metadata:
+    created_at: 2026-12-23T17:23:24.413Z
+    updated_at: 2026-12-23T17:23:24.413Z
+    version: 1
+testing.testcasesketch.masonry-grid-with-a-caption-under-each-tile-adds-extra-height-to-each-tile-places-by-it-and-uses-c4ad2c46:
+  id: e025ee71-283b-4806-b44c-7ff7765e708c
+  path: testing.testcasesketch.masonry-grid-with-a-caption-under-each-tile-adds-extra-height-to-each-tile-places-by-it-and-uses-c4ad2c46
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: MasonryGrid with a caption under each tile > adds extraHeight to each tile, places by it and uses the 16px gap
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: tests/masonry-grid.spec.ts
+        symbol: MasonryGrid with a caption under each tile > adds extraHeight to each tile, places by it and uses the 16px gap
+  metadata:
+    created_at: 2026-12-23T17:23:24.414Z
+    updated_at: 2026-12-23T17:23:24.414Z
+    version: 1
+testing.testcasesketch.masonry-grid-with-a-caption-under-each-tile-matches-the-snapshot-in-both-canvases:
+  id: f03c085d-f443-4f31-a4de-911473873ec5
+  path: testing.testcasesketch.masonry-grid-with-a-caption-under-each-tile-matches-the-snapshot-in-both-canvases
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: MasonryGrid with a caption under each tile > matches the snapshot in both canvases
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: tests/masonry-grid.spec.ts
+        symbol: MasonryGrid with a caption under each tile > matches the snapshot in both canvases
+  metadata:
+    created_at: 2026-12-23T17:23:24.414Z
+    updated_at: 2026-12-23T17:23:24.414Z
+    version: 1
 testing.testcasesketch.matrix-cell-step-home-and-end-go-to-the-ends-of-the-row-other-keys-do-nothing:
   id: 7c4aec52-8b80-4c6c-8660-0c0256ae03a2
   path: testing.testcasesketch.matrix-cell-step-home-and-end-go-to-the-ends-of-the-row-other-keys-do-nothing
@@ -44164,6 +44416,204 @@ testing.testcasesketch.place-lane-tags-vertical-puts-a-tag-right-of-its-chip:
     created_at: 2026-11-24T19:01:20.535Z
     updated_at: 2026-11-24T19:01:20.535Z
     version: 1
+testing.testcasesketch.place-masonry-adds-extra-height-under-every-tile:
+  id: b2aa3b92-7e0a-471b-8962-126872bbe42d
+  path: testing.testcasesketch.place-masonry-adds-extra-height-under-every-tile
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: placeMasonry > adds extraHeight under every tile
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: src/utils/__tests__/masonryLayout.test.ts
+        symbol: placeMasonry > adds extraHeight under every tile
+  metadata:
+    created_at: 2026-12-23T17:23:24.413Z
+    updated_at: 2026-12-23T17:23:24.413Z
+    version: 1
+testing.testcasesketch.place-masonry-breaks-a-tie-toward-the-leftmost-column:
+  id: 6c87ff58-947f-464b-afbb-b5a906d27ccc
+  path: testing.testcasesketch.place-masonry-breaks-a-tie-toward-the-leftmost-column
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: placeMasonry > breaks a tie toward the leftmost column
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: src/utils/__tests__/masonryLayout.test.ts
+        symbol: placeMasonry > breaks a tie toward the leftmost column
+  metadata:
+    created_at: 2026-12-23T17:23:24.413Z
+    updated_at: 2026-12-23T17:23:24.413Z
+    version: 1
+testing.testcasesketch.place-masonry-counts-the-gap-when-it-picks-the-shortest-column:
+  id: cb250d73-09f8-4864-bcd1-73bf32b34c8e
+  path: testing.testcasesketch.place-masonry-counts-the-gap-when-it-picks-the-shortest-column
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: placeMasonry > counts the gap when it picks the shortest column
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: src/utils/__tests__/masonryLayout.test.ts
+        symbol: placeMasonry > counts the gap when it picks the shortest column
+  metadata:
+    created_at: 2026-12-23T17:23:24.413Z
+    updated_at: 2026-12-23T17:23:24.413Z
+    version: 1
+testing.testcasesketch.place-masonry-does-not-move-a-tile-for-a-later-one:
+  id: 84bb9978-36cd-4560-8c6e-1ba7fae006ee
+  path: testing.testcasesketch.place-masonry-does-not-move-a-tile-for-a-later-one
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: placeMasonry > does not move a tile for a later one
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: src/utils/__tests__/masonryLayout.test.ts
+        symbol: placeMasonry > does not move a tile for a later one
+  metadata:
+    created_at: 2026-12-23T17:23:24.413Z
+    updated_at: 2026-12-23T17:23:24.413Z
+    version: 1
+testing.testcasesketch.place-masonry-gives-each-tile-the-column-width-and-a-height-from-its-ratio-stacked-with-the-gap:
+  id: 22d50442-9f62-4e28-b0ed-5898f5bf86ac
+  path: testing.testcasesketch.place-masonry-gives-each-tile-the-column-width-and-a-height-from-its-ratio-stacked-with-the-gap
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: placeMasonry > gives each tile the column width and a height from its ratio, stacked with the gap
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: src/utils/__tests__/masonryLayout.test.ts
+        symbol: placeMasonry > gives each tile the column width and a height from its ratio, stacked with the gap
+  metadata:
+    created_at: 2026-12-23T17:23:24.413Z
+    updated_at: 2026-12-23T17:23:24.413Z
+    version: 1
+testing.testcasesketch.place-masonry-lists-each-columns-tiles-top-to-bottom-and-gives-an-empty-grid-no-height:
+  id: 13290bfb-f142-4300-a6b8-bfcae281f677
+  path: testing.testcasesketch.place-masonry-lists-each-columns-tiles-top-to-bottom-and-gives-an-empty-grid-no-height
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: placeMasonry > lists each column's tiles top to bottom and gives an empty grid no height
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: src/utils/__tests__/masonryLayout.test.ts
+        symbol: placeMasonry > lists each column's tiles top to bottom and gives an empty grid no height
+  metadata:
+    created_at: 2026-12-23T17:23:24.413Z
+    updated_at: 2026-12-23T17:23:24.413Z
+    version: 1
+testing.testcasesketch.place-masonry-places-each-tile-in-the-shortest-column-in-item-order:
+  id: aa01bd9a-da6c-4995-a52c-f0849c9bcd49
+  path: testing.testcasesketch.place-masonry-places-each-tile-in-the-shortest-column-in-item-order
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: placeMasonry > places each tile in the shortest column, in item order
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: src/utils/__tests__/masonryLayout.test.ts
+        symbol: placeMasonry > places each tile in the shortest column, in item order
+  metadata:
+    created_at: 2026-12-23T17:23:24.413Z
+    updated_at: 2026-12-23T17:23:24.413Z
+    version: 1
+testing.testcasesketch.place-masonry-puts-the-first-tiles-in-the-top-row-left-to-right-whatever-their-heights:
+  id: 6bc0ab1d-3a67-4f76-b7d3-f908945a3a24
+  path: testing.testcasesketch.place-masonry-puts-the-first-tiles-in-the-top-row-left-to-right-whatever-their-heights
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: placeMasonry > puts the first tiles in the top row, left to right, whatever their heights
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: src/utils/__tests__/masonryLayout.test.ts
+        symbol: placeMasonry > puts the first tiles in the top row, left to right, whatever their heights
+  metadata:
+    created_at: 2026-12-23T17:23:24.413Z
+    updated_at: 2026-12-23T17:23:24.413Z
+    version: 1
+testing.testcasesketch.place-masonry-survives-input-that-is-not-a-finite-number:
+  id: ec113d9c-6b38-418e-9fab-57933a90f8ce
+  path: testing.testcasesketch.place-masonry-survives-input-that-is-not-a-finite-number
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: placeMasonry > survives input that is not a finite number
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: src/utils/__tests__/masonryLayout.test.ts
+        symbol: placeMasonry > survives input that is not a finite number
+  metadata:
+    created_at: 2026-12-23T17:28:42.269Z
+    updated_at: 2026-12-23T17:28:42.269Z
+    version: 1
+testing.testcasesketch.place-masonry-treats-a-column-count-under-1-as-1-and-survives-a-zero-width:
+  id: f498f1ca-5509-435a-a26b-3671bf94ec3b
+  path: testing.testcasesketch.place-masonry-treats-a-column-count-under-1-as-1-and-survives-a-zero-width
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: placeMasonry > treats a column count under 1 as 1 and survives a zero width
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: src/utils/__tests__/masonryLayout.test.ts
+        symbol: placeMasonry > treats a column count under 1 as 1 and survives a zero width
+  metadata:
+    created_at: 2026-12-23T17:23:24.413Z
+    updated_at: 2026-12-23T17:23:24.413Z
+    version: 1
+testing.testcasesketch.place-masonry-uses-the-default-ratio-for-a-missing-or-invalid-one:
+  id: 95400dd9-f104-44e4-a420-430ae8fac19e
+  path: testing.testcasesketch.place-masonry-uses-the-default-ratio-for-a-missing-or-invalid-one
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: placeMasonry > uses the default ratio for a missing or invalid one
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: src/utils/__tests__/masonryLayout.test.ts
+        symbol: placeMasonry > uses the default ratio for a missing or invalid one
+  metadata:
+    created_at: 2026-12-23T17:23:24.413Z
+    updated_at: 2026-12-23T17:23:24.413Z
+    version: 1
 testing.testcasesketch.plan-ports-587-buses-buses-a-side-only-when-its-node-cannot-hold-its-ends-one-port-per-side-f1050a0d:
   id: 2246b013-e427-4f2f-99be-5aa87e789653
   path: testing.testcasesketch.plan-ports-587-buses-buses-a-side-only-when-its-node-cannot-hold-its-ends-one-port-per-side-f1050a0d
@@ -46261,6 +46711,96 @@ testing.testcasesketch.reorder-reaches-the-wanted-order-moving-only-what-lies-ou
   metadata:
     created_at: 2026-11-24T19:01:20.537Z
     updated_at: 2026-11-24T19:01:20.537Z
+    version: 1
+testing.testcasesketch.resolve-masonry-columns-answers-1-for-an-empty-map:
+  id: 797b5011-181e-4be5-b90a-b810a50596e6
+  path: testing.testcasesketch.resolve-masonry-columns-answers-1-for-an-empty-map
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: resolveMasonryColumns > answers 1 for an empty map
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: src/utils/__tests__/masonryLayout.test.ts
+        symbol: resolveMasonryColumns > answers 1 for an empty map
+  metadata:
+    created_at: 2026-12-23T17:23:24.413Z
+    updated_at: 2026-12-23T17:23:24.413Z
+    version: 1
+testing.testcasesketch.resolve-masonry-columns-counts-2-below-768-3-from-768-4-from-1100-and-5-from-1400:
+  id: 8826df52-3fb8-4d89-aa18-b3e3e00c2514
+  path: testing.testcasesketch.resolve-masonry-columns-counts-2-below-768-3-from-768-4-from-1100-and-5-from-1400
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: resolveMasonryColumns > counts 2 below 768, 3 from 768, 4 from 1100 and 5 from 1400
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: src/utils/__tests__/masonryLayout.test.ts
+        symbol: resolveMasonryColumns > counts 2 below 768, 3 from 768, 4 from 1100 and 5 from 1400
+  metadata:
+    created_at: 2026-12-23T17:23:24.413Z
+    updated_at: 2026-12-23T17:23:24.413Z
+    version: 1
+testing.testcasesketch.resolve-masonry-columns-does-not-depend-on-the-order-the-entries-were-written-in:
+  id: 734dfe6b-d9ed-4039-9430-0c9c92faf308
+  path: testing.testcasesketch.resolve-masonry-columns-does-not-depend-on-the-order-the-entries-were-written-in
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: resolveMasonryColumns > does not depend on the order the entries were written in
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: src/utils/__tests__/masonryLayout.test.ts
+        symbol: resolveMasonryColumns > does not depend on the order the entries were written in
+  metadata:
+    created_at: 2026-12-23T17:23:24.413Z
+    updated_at: 2026-12-23T17:23:24.413Z
+    version: 1
+testing.testcasesketch.resolve-masonry-columns-takes-a-fixed-number-as-it-is-at-least-1:
+  id: 672fbde4-8bcc-4016-b7a2-1285cdc83a25
+  path: testing.testcasesketch.resolve-masonry-columns-takes-a-fixed-number-as-it-is-at-least-1
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: resolveMasonryColumns > takes a fixed number as it is, at least 1
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: src/utils/__tests__/masonryLayout.test.ts
+        symbol: resolveMasonryColumns > takes a fixed number as it is, at least 1
+  metadata:
+    created_at: 2026-12-23T17:23:24.413Z
+    updated_at: 2026-12-23T17:23:24.413Z
+    version: 1
+testing.testcasesketch.resolve-masonry-columns-uses-the-narrowest-entry-below-a-map-that-starts-above-0:
+  id: bc1813ce-d5ca-4e72-8867-e3ddd388220c
+  path: testing.testcasesketch.resolve-masonry-columns-uses-the-narrowest-entry-below-a-map-that-starts-above-0
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: resolveMasonryColumns > uses the narrowest entry below a map that starts above 0
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: src/utils/__tests__/masonryLayout.test.ts
+        symbol: resolveMasonryColumns > uses the narrowest entry below a map that starts above 0
+  metadata:
+    created_at: 2026-12-23T17:23:24.414Z
+    updated_at: 2026-12-23T17:23:24.414Z
     version: 1
 testing.testcasesketch.result-card-action-links-656-calls-a-button-action-with-no-arguments-as-before:
   id: 1442936f-21ad-407c-bde3-840c9605e120
