@@ -38,11 +38,12 @@ describe('Chip', () => {
     expect(onClick).toHaveBeenCalledTimes(1)
   })
 
-  it('a disabled pressable chip does not call onClick', () => {
+  it('a disabled pressable chip renders the disabled attribute', () => {
     const onClick = vi.fn()
     const html = renderToStaticMarkup(<Chip onClick={onClick} disabled>ocean</Chip>)
     expect(html).toMatch(/^<button type="button" [^>]*disabled=""/)
-    // A disabled <button> takes no click from the browser: the attribute is what blocks it.
+    // A disabled <button> takes no click from the browser: the attribute is what blocks it. The
+    // click itself is asserted in tests/primitives.spec.ts, where a real browser drops it.
     const r = render(<Chip onClick={onClick} disabled>ocean</Chip>)
     expect(r.root.findByType('button').props.disabled).toBe(true)
   })

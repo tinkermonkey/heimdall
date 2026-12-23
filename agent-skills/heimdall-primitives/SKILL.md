@@ -305,7 +305,7 @@ import { Chip } from '@tinkermonkey/heimdall-ui'
 ### Gotchas
 
 - A chip is a `<span>` unless it has `onClick`; there is no `as` prop. With `onClick` it is a `<button type="button">` that takes the focus ring on keyboard focus and lifts one neutral step on hover (every variant keeps its hue). `disabled` fades it and blocks the click; it does nothing on a span.
-- `accent` outranks the variant's border colour in both canvases; on the `amber` variant it shows no difference.
+- `accent` outranks the variant's border colour in both canvases; it is least distinct on the `amber` variant, which already has an amber border.
 - A control inside a pressable chip (a close button, say) is a button inside a button, which is invalid HTML: give such a chip no `onClick`.
 - `variant` is ignored for every `form` other than `'default'`.
 - `form='default'` and `form='env'` always render a leading 6px dot; there is no prop to hide it. The other forms have no dot.
