@@ -155,8 +155,8 @@ test.describe('GraphCanvas onToggleCollapse', () => {
 
   // tinkermonkey/heimdall#777: the bridge only covered the control's 24-unit band, so for a node taller than that a
   // pointer leaving the node's right edge above or below the band crossed bare canvas and the control unmounted.
-  // The bridge is now a trapezoid from the node's whole right edge to the control, so a straight path from any
-  // point on that edge onto the control stays inside it.
+  // The bridge is now one rectangle as tall as the node, from its right edge to the control's far edge, so a straight
+  // path from any point on the node's right side onto the control stays inside it.
   for (const corner of ['top', 'bottom'] as const) {
     for (const path of ['diagonal', 'slide'] as const) {
       const how = path === 'diagonal' ? 'in a straight line to the control' : 'sliding along the edge to the control'
