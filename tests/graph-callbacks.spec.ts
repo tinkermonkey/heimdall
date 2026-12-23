@@ -4,7 +4,7 @@ import { test, expect, type Page } from '@playwright/test'
 // Behaviour only, no screenshots. GraphCallbacksTestPage records every call on
 // window.__graphCallbacks.
 
-type CallbackEvent = { type: 'toggle'; nodeId: string } | { type: 'background' }
+type CallbackEvent = { type: 'toggle'; nodeId: string } | { type: 'background' } | { type: 'edgeSelect'; edgeId: string }
 
 async function open(page: Page, query = '') {
   await page.goto('/?example=graph-callbacks' + query)
@@ -128,14 +128,15 @@ test.describe('GraphCanvas onToggleCollapse', () => {
     await countControlRemovals(page)
 
     // Rest on the gap between the node and the control, midway between the node's edge and the control at mid-height
-    // (so the point stays off the button at any fit scale): it is the bridge hit area alone that holds the control there.
+    // (so the point stays off the button at any fit scale): the pointer-move check over the corridor alone holds the
+    // control there (#798), and nothing in the gap takes the pointer, so what is under it is the canvas.
     const nodeBox = (await page.locator('[data-testid="graph-node-parent"]').boundingBox())!
     const controlBox = (await control.boundingBox())!
     const nodeRight = nodeBox.x + nodeBox.width
     const gap = { x: nodeRight + (controlBox.x - nodeRight) / 2, y: nodeBox.y + nodeBox.height / 2 }
     await page.mouse.move(gap.x, gap.y, { steps: 12 })
     await page.waitForTimeout(100)
-    expect(await page.evaluate(([x, y]) => document.elementFromPoint(x, y)?.getAttribute('class'), [gap.x, gap.y])).toBe('graph-collapse-control-gap')
+    expect(await page.evaluate(([x, y]) => !!document.elementFromPoint(x, y)?.closest('.graph-collapse-controls'), [gap.x, gap.y])).toBe(false)
     await expect(control).toBeVisible()
 
     const target = await centreOf(control)
@@ -205,6 +206,76 @@ test.describe('GraphCanvas onToggleCollapse', () => {
       })
     }
   }
+
+  // tinkermonkey/heimdall#798: the corridor holds the control by a pointer-move check, not a hit area, so an edge that
+  // crosses it keeps its hover, click and cursor while the control shows, and a press on it is the edge's, not the
+  // canvas's. `e3` leaves parent's right side below the control (tall page).
+  test('GraphCollapseControl leaves an edge in its corridor hoverable and selectable', async ({ page }) => {
+    await open(page, '&tall=1')
+    const node = page.locator('[data-testid="graph-node-parent"]')
+    const control = page.locator('[data-testid="graph-collapse-control-parent"]')
+    await node.hover()
+    await expect(control).toBeVisible()
+    await countControlRemovals(page)
+
+    // A point on e3 inside the corridor (past the node's right edge, short of the control's far edge) and clear of the
+    // control's own band, in client space.
+    const nodeBox = (await node.boundingBox())!
+    const controlBox = (await control.boundingBox())!
+    const onEdge = await page.evaluate(
+      ({ right, farX, bandTop, bandBottom, top, bottom }) => {
+        const hit = document.querySelector<SVGPathElement>('[data-testid="graph-edge-e3"] .graph-edge__hit')!
+        const ctm = hit.getScreenCTM()!
+        const total = hit.getTotalLength()
+        for (let i = 0; i <= 400; i++) {
+          const p = hit.getPointAtLength((total * i) / 400)
+          const s = new DOMPoint(p.x, p.y).matrixTransform(ctm)
+          if (s.x > right + 3 && s.x < farX - 3 && s.y > top + 2 && s.y < bottom - 2 && (s.y < bandTop - 3 || s.y > bandBottom + 3)) return { x: s.x, y: s.y }
+        }
+        return null
+      },
+      {
+        right: nodeBox.x + nodeBox.width,
+        farX: controlBox.x + controlBox.width,
+        bandTop: controlBox.y,
+        bandBottom: controlBox.y + controlBox.height,
+        top: nodeBox.y,
+        bottom: nodeBox.y + nodeBox.height,
+      },
+    )
+    expect(onEdge).not.toBeNull()
+    const { x, y } = onEdge!
+
+    await page.mouse.move(x, y, { steps: 12 })
+    await page.waitForTimeout(100)
+    // The control is still open, and the edge under the pointer is its own: it reported the hover and shows its cursor.
+    await expect(control).toBeVisible()
+    const under = await page.evaluate(([px, py]) => {
+      const el = document.elementFromPoint(px, py)
+      return { cls: el?.getAttribute('class'), cursor: el ? getComputedStyle(el).cursor : null, inControls: !!el?.closest('.graph-collapse-controls') }
+    }, [x, y])
+    expect(under).toEqual({ cls: 'graph-edge__hit', cursor: 'pointer', inControls: false })
+    expect((await page.evaluate(() => window.__graphEdgeHovers))!.filter((id) => id !== null)).toEqual(['e3'])
+    // onNodeHover still reads the pointer on the node only.
+    const hovers = (await page.evaluate(() => window.__graphHovers))!
+    expect(hovers.slice(hovers.indexOf('parent'))).toEqual(['parent', null])
+
+    // A press on it selects the edge; it is not a background click, and no pan starts.
+    const transform = () => page.locator('[data-testid="graph-viewport"]').getAttribute('transform')
+    const before = await transform()
+    await page.mouse.down()
+    await page.mouse.move(x + 1, y + 1)
+    await page.mouse.up()
+    expect(await calls(page)).toEqual([{ type: 'edgeSelect', edgeId: 'e3' }])
+    expect(await transform()).toBe(before)
+    await expect(control).toBeVisible()
+    expect(await controlRemovals(page)).toBe(0)
+
+    // Out of the corridor, and the control goes.
+    const { x: ex, y: ey } = await emptySpot(page)
+    await page.mouse.move(ex, ey, { steps: 12 })
+    await expect(control).not.toBeAttached()
+  })
 
   test('GraphCollapseControl goes when the pointer leaves the control and its node together', async ({ page }) => {
     await open(page)
