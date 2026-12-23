@@ -2895,7 +2895,7 @@ testing.testcoveragetarget.ux-navigation-acceptance-on-the-orthogonal-engine:
   type: testcoveragetarget
   layer_id: testing
   name: UX Navigation Acceptance on the Orthogonal Engine
-  description: The layout-loop ux-navigation Stage 1 and Stage 3 checks run on an OrthogonalLayout subclass.
+  description: Heimdall's own port of the layout loop's ux-navigation Stage 1 and Stage 3 checks, run on an OrthogonalLayout subclass (navMapAcceptance.test.ts). It holds the page-map bars now that the loop is set aside (2026-12-23).
   attributes:
     targetType: library
   source_reference:
@@ -2904,8 +2904,8 @@ testing.testcoveragetarget.ux-navigation-acceptance-on-the-orthogonal-engine:
       - file: src/utils/__tests__/navMapAcceptance.test.ts
   metadata:
     created_at: 2026-12-13T03:44:51.174Z
-    updated_at: 2026-12-13T03:44:51.174Z
-    version: 1
+    updated_at: 2026-12-23T19:13:54.057Z
+    version: 2
 testing.testcoveragetarget.version-timeline:
   id: aacad013-3c10-432a-abfd-d3296028f9be
   path: testing.testcoveragetarget.version-timeline

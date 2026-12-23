@@ -350,7 +350,7 @@ technology.artifact.layout-benchmark-fixtures:
   type: artifact
   layer_id: technology
   name: Layout Benchmark Fixtures
-  description: "scripts/bench-layout/fixtures: the layout loop's Stage 3 scaling fixtures, trimmed to what the layouts read, with the loop commit and path of each in a README."
+  description: "scripts/bench-layout/fixtures: the scaling fixtures the benchmark lays out, copied from the layout loop's Stage 3 fixtures (the loop is set aside since 2026-12-23; these copies are Heimdall's own now) and trimmed to what the layouts read, with the loop commit and path of each in a README."
   attributes:
     artifactType: file
   source_reference:
@@ -359,8 +359,8 @@ technology.artifact.layout-benchmark-fixtures:
       - file: scripts/bench-layout/fixtures/README.md
   metadata:
     created_at: 2026-12-23T17:01:52.853Z
-    updated_at: 2026-12-23T17:01:52.853Z
-    version: 1
+    updated_at: 2026-12-23T19:13:54.057Z
+    version: 2
 technology.artifact.layout-benchmark-script:
   id: 4d9c7625-ebbe-4151-b562-10f17d2a8db1
   path: technology.artifact.layout-benchmark-script
@@ -368,7 +368,7 @@ technology.artifact.layout-benchmark-script:
   type: artifact
   layer_id: technology
   name: Layout Benchmark Script
-  description: "scripts/bench-layout.mjs: on-demand benchmark that lays out each layout engine's scaling fixtures cold and pinned and prints median times against the loop's budgets (npm run bench:layout). Not run in CI: times depend on the machine."
+  description: "scripts/bench-layout.mjs: on-demand benchmark that lays out each layout engine's scaling fixtures cold and pinned and prints median times against its budgets (npm run bench:layout; the budgets were the layout loop's Stage 3 budgets, now Heimdall's own). One of the checks that judge layout changes, since the layout loop was set aside on 2026-12-23. Not run in CI: times depend on the machine."
   attributes:
     artifactType: script
   source_reference:
@@ -378,8 +378,8 @@ technology.artifact.layout-benchmark-script:
         symbol: main
   metadata:
     created_at: 2026-12-23T17:01:52.853Z
-    updated_at: 2026-12-23T17:01:52.853Z
-    version: 1
+    updated_at: 2026-12-23T19:13:54.057Z
+    version: 2
 technology.artifact.legacy-css-forwarder:
   id: 5ab892d5-40a4-47b4-a033-7639975c9c55
   path: technology.artifact.legacy-css-forwarder
@@ -662,7 +662,7 @@ technology.artifact.type-script-compiler-configuration:
   type: artifact
   layer_id: technology
   name: TypeScript Compiler Configuration
-  description: tsconfig.json — strict TypeScript configuration, including allowImportingTsExtensions so scripts/render-and-score.mjs (in the sibling layout-loop harness) can import graphLayout.ts directly via Node's --experimental-strip-types without a build step.
+  description: tsconfig.json — strict TypeScript configuration, including allowImportingTsExtensions so scripts that run graphLayout.ts directly via Node's --experimental-strip-types without a build step can import it (scripts/render-and-score.mjs in the sibling layout-loop harness did, until the loop was set aside on 2026-12-23; the setting stays).
   attributes:
     artifactType: configuration
   source_reference:
@@ -672,8 +672,8 @@ technology.artifact.type-script-compiler-configuration:
         symbol: compilerOptions
   metadata:
     created_at: 2026-09-18T14:33:14.947Z
-    updated_at: 2026-09-18T14:33:14.947Z
-    version: 1
+    updated_at: 2026-12-23T19:13:54.057Z
+    version: 2
 technology.artifact.vite:
   id: b21a5e66-186f-4d5d-9313-f2bd0498b7ba
   path: technology.artifact.vite

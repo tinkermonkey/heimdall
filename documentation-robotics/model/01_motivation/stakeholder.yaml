@@ -37,7 +37,7 @@ motivation.stakeholder.heimdall-layout-loop-quality-harness:
   type: stakeholder
   layer_id: motivation
   name: heimdall-layout-loop Quality Harness
-  description: Inferred from CHANGELOG.md's reference to 'the project's own layout-quality test loop' — an external, automated regression harness that renders/scores heimdall's layout output and gates which proposed algorithm changes are kept.
+  description: "The external, automated regression harness (the heimdall-layout-loop repo) that renders and scores Heimdall's layout output and, until 2026-12-23, gated which proposed algorithm changes were kept (CHANGELOG.md: 'the project's own layout-quality test loop'). Set aside on 2026-12-23 until it is revamped, with no runs until then: it no longer judges layout changes, Heimdall's own checks do. It stays as the stakeholder the revamp ('Redefine refinement and optimization') will serve."
   attributes:
     type: system
   source_reference:
@@ -47,8 +47,8 @@ motivation.stakeholder.heimdall-layout-loop-quality-harness:
         symbol: Graph force layout
   metadata:
     created_at: 2026-09-18T14:43:26.878Z
-    updated_at: 2026-09-18T14:43:26.878Z
-    version: 1
+    updated_at: 2026-12-23T19:13:54.057Z
+    version: 2
 motivation.stakeholder.mirror-maintainer:
   id: 0273c287-f9b6-4a88-810d-556f8d594150
   path: motivation.stakeholder.mirror-maintainer

@@ -1794,6 +1794,7 @@ testing.testcasesketch.budgets-the-loops-stage-3-gives-1-s-up-to-250-nodes-and-3
   type: testcasesketch
   layer_id: testing
   name: budgets (the loop's Stage 3) > gives 1 s up to 250 nodes and 3 s above
+  description: "The budgets are the layout loop's Stage 3 budgets, which are Heimdall's own now that the loop is set aside (2026-12-23): 1 s up to 250 nodes, 3 s above."
   attributes:
     status: automated
   source_reference:
@@ -1803,8 +1804,8 @@ testing.testcasesketch.budgets-the-loops-stage-3-gives-1-s-up-to-250-nodes-and-3
         symbol: budgets (the loop's Stage 3) > gives 1 s up to 250 nodes and 3 s above
   metadata:
     created_at: 2026-12-23T17:13:50.504Z
-    updated_at: 2026-12-23T17:13:50.504Z
-    version: 1
+    updated_at: 2026-12-23T19:13:54.058Z
+    version: 2
 testing.testcasesketch.budgets-the-loops-stage-3-is-over-for-a-median-past-the-budget-or-not-a-number-and-not-at-it:
   id: c8f23ebd-1070-4935-a23a-6d9026d61b5b
   path: testing.testcasesketch.budgets-the-loops-stage-3-is-over-for-a-median-past-the-budget-or-not-a-number-and-not-at-it
@@ -1812,6 +1813,7 @@ testing.testcasesketch.budgets-the-loops-stage-3-is-over-for-a-median-past-the-b
   type: testcasesketch
   layer_id: testing
   name: budgets (the loop's Stage 3) > is over for a median past the budget or not a number, and not at it
+  description: "The budgets are the layout loop's Stage 3 budgets, which are Heimdall's own now that the loop is set aside (2026-12-23): a median past the budget is OVER."
   attributes:
     status: automated
   source_reference:
@@ -1821,8 +1823,8 @@ testing.testcasesketch.budgets-the-loops-stage-3-is-over-for-a-median-past-the-b
         symbol: budgets (the loop's Stage 3) > is over for a median past the budget or not a number, and not at it
   metadata:
     created_at: 2026-12-23T17:13:50.504Z
-    updated_at: 2026-12-23T17:13:50.504Z
-    version: 1
+    updated_at: 2026-12-23T19:13:54.058Z
+    version: 2
 testing.testcasesketch.budgets-the-loops-stage-3-lets-a-pinned-re-layout-cost-1-25-x-the-cold-median-plus-25-ms:
   id: 66c083bc-c002-41fa-b208-df77088a405e
   path: testing.testcasesketch.budgets-the-loops-stage-3-lets-a-pinned-re-layout-cost-1-25-x-the-cold-median-plus-25-ms
@@ -1830,6 +1832,7 @@ testing.testcasesketch.budgets-the-loops-stage-3-lets-a-pinned-re-layout-cost-1-
   type: testcasesketch
   layer_id: testing
   name: budgets (the loop's Stage 3) > lets a pinned re-layout cost 1.25 x the cold median plus 25 ms
+  description: "The budgets are the layout loop's Stage 3 budgets, which are Heimdall's own now that the loop is set aside (2026-12-23): a pinned re-layout costs at most 1.25 x the cold median plus 25 ms."
   attributes:
     status: automated
   source_reference:
@@ -1839,8 +1842,8 @@ testing.testcasesketch.budgets-the-loops-stage-3-lets-a-pinned-re-layout-cost-1-
         symbol: budgets (the loop's Stage 3) > lets a pinned re-layout cost 1.25 x the cold median plus 25 ms
   metadata:
     created_at: 2026-12-23T17:13:50.504Z
-    updated_at: 2026-12-23T17:13:50.504Z
-    version: 1
+    updated_at: 2026-12-23T19:13:54.058Z
+    version: 2
 testing.testcasesketch.build-layered-index-applies-the-multi-value-policies:
   id: 71ac4f81-bccc-4c4e-86f2-8d1ea691e130
   path: testing.testcasesketch.build-layered-index-applies-the-multi-value-policies
@@ -42844,14 +42847,14 @@ testing.testcasesketch.page-map-fixtures-meet-the-survey-bars:
   type: testcasesketch
   layer_id: testing
   name: Page Map Fixtures Meet the Survey Bars
-  description: 'storefront-sitemap, docs-app-pages and heimdall-test-page drawn by the orthogonal engine are held to Stage 1''s bends, max-bends and crossings bars; sitemap-150 and sitemap-500 to Stage 3''s 1.5 bends per edge. As built for #559 (5e1f226), storefront (0.67 bends per edge, 5 crossings, from 1.31 and 21) and sitemap-150 (1.43, from 1.71) meet them. docs-app (1.20 and 3, from 1.32 and 11), heimdall-test-page (1.08 and 0, from 1.32 and 11) and sitemap-500 (1.62, from 1.89) are still over their bend bars and ship by Austin''s ruling, 2026-12-15 ("we want to ship this now"), with heimdall #636 as the follow-up.'
+  description: 'storefront-sitemap, docs-app-pages and heimdall-test-page drawn by the orthogonal engine are held to the layout loop''s Stage 1 bends, max-bends and crossings bars (copied into this test; the loop is set aside since 2026-12-23); sitemap-150 and sitemap-500 to Stage 3''s 1.5 bends per edge. As built for #559 (5e1f226), storefront (0.67 bends per edge, 5 crossings, from 1.31 and 21) and sitemap-150 (1.43, from 1.71) meet them. docs-app (1.20 and 3, from 1.32 and 11), heimdall-test-page (1.08 and 0, from 1.32 and 11) and sitemap-500 (1.62, from 1.89) are still over their bend bars and ship by Austin''s ruling, 2026-12-15 ("we want to ship this now"), with heimdall #636 as the follow-up.'
   attributes:
     status: draft
     implementationFormat: automated
   metadata:
     created_at: 2026-12-15T16:42:34.000Z
-    updated_at: 2026-12-15T16:42:34.000Z
-    version: 1
+    updated_at: 2026-12-23T19:13:54.057Z
+    version: 2
 testing.testcasesketch.page-map-roots-joined-to-a-tree-above-them-sit-level-with-it-not-inside-its-rows:
   id: 7c70b81d-32d1-443b-915a-dab20d19ee9e
   path: testing.testcasesketch.page-map-roots-joined-to-a-tree-above-them-sit-level-with-it-not-inside-its-rows

@@ -10,7 +10,8 @@ description: |-
 
   **Done when:** no element says the loop judges layout changes, each says it is set aside (decided 2026-12-23), and `model_validate` is clean. No code changes.
 created: 2026-12-23T19:07:29.958Z
-status: staged
+modified: 2026-12-23T19:13:56.759Z
+status: committed
 baseSnapshot: v2:sha256:850615f6f637efb4e0df00d72994d3b3db1902d9a199de7e4dd558b81a0386d9
 origin:
   kind: plan

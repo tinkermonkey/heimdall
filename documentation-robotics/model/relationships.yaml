@@ -3772,6 +3772,11 @@
   layer: motivation
   category: structural
 - source: motivation.driver.external-regression-gated-layout-quality-loop
+  target: motivation.requirement.layout-changes-are-judged-by-heimdalls-own-checks
+  predicate: influence
+  layer: motivation
+  category: structural
+- source: motivation.driver.external-regression-gated-layout-quality-loop
   target: motivation.requirement.layout-engines-must-be-pluggable-without-breaking-existing-callers
   predicate: influence
   layer: motivation
@@ -3878,6 +3883,21 @@
   category: structural
 - source: motivation.requirement.large-layouts-do-not-block-the-first-paint
   target: motivation.goal.layout-algorithms-that-scale-to-large-dense-and-pathological-graphs
+  predicate: realizes
+  layer: motivation
+  category: structural
+- source: motivation.requirement.layout-changes-are-judged-by-heimdalls-own-checks
+  target: motivation.goal.layout-algorithms-that-scale-to-large-dense-and-pathological-graphs
+  predicate: realizes
+  layer: motivation
+  category: structural
+- source: motivation.requirement.layout-changes-are-judged-by-heimdalls-own-checks
+  target: motivation.goal.readable-layout-for-structurally-complex-graphs
+  predicate: realizes
+  layer: motivation
+  category: structural
+- source: motivation.requirement.layout-changes-are-judged-by-heimdalls-own-checks
+  target: motivation.principle.deterministic-reproducible-layout-output
   predicate: realizes
   layer: motivation
   category: structural
@@ -4012,6 +4032,11 @@
   layer: motivation
   category: structural
 - source: motivation.stakeholder.end-user-of-an-embedding-application
+  target: motivation.requirement.layout-changes-are-judged-by-heimdalls-own-checks
+  predicate: associated-with
+  layer: motivation
+  category: structural
+- source: motivation.stakeholder.end-user-of-an-embedding-application
   target: motivation.requirement.orthogonal-pinned-re-layout-keeps-every-cell
   predicate: associated-with
   layer: motivation
@@ -4038,6 +4063,11 @@
   category: structural
 - source: motivation.stakeholder.heimdall-layout-loop-quality-harness
   target: motivation.requirement.graph-layout-and-edge-routing-are-separate-headless-stages
+  predicate: associated-with
+  layer: motivation
+  category: structural
+- source: motivation.stakeholder.heimdall-layout-loop-quality-harness
+  target: motivation.requirement.layout-changes-are-judged-by-heimdalls-own-checks
   predicate: associated-with
   layer: motivation
   category: structural
@@ -4244,6 +4274,12 @@
   predicate: precedes
   layer: product
   category: structural
+- source: product.milestone.layout-modes-readable-on-their-hard-graphs
+  target: motivation.goal.readable-layout-for-structurally-complex-graphs
+  predicate: supports
+  layer: product
+  targetLayer: motivation
+  category: structural
 - source: product.milestone.n-0-19-0-c4-for-the-viewer
   target: product.milestone.n-0-23-0-orthogonal-grid-and-bus-trunks
   predicate: precedes
@@ -4276,6 +4312,17 @@
   target: product.milestone.n-0-23-0-orthogonal-grid-and-bus-trunks
   predicate: precedes
   layer: product
+  category: structural
+- source: product.milestone.redefine-refinement-and-optimization
+  target: product.milestone.organic-without-stranded-outliers
+  predicate: precedes
+  layer: product
+  category: structural
+- source: product.milestone.redefine-refinement-and-optimization
+  target: motivation.requirement.layout-changes-are-judged-by-heimdalls-own-checks
+  predicate: satisfies
+  layer: product
+  targetLayer: motivation
   category: structural
 - source: product.persona.application-developer-embedding-a-graph-view
   target: motivation.stakeholder.embedding-application-developer-npm-consumer
@@ -4820,6 +4867,12 @@
   targetLayer: application
   category: structural
 - source: technology.artifact.layout-benchmark-script
+  target: motivation.requirement.layout-changes-are-judged-by-heimdalls-own-checks
+  predicate: satisfies
+  layer: technology
+  targetLayer: motivation
+  category: structural
+- source: technology.artifact.layout-benchmark-script
   target: motivation.requirement.layout-engines-are-timed-against-their-scaling-budgets
   predicate: satisfies
   layer: technology
@@ -4847,6 +4900,12 @@
   layer: technology
   targetLayer: application
   category: structural
+- source: technology.artifact.playwright-test-runner
+  target: motivation.requirement.layout-changes-are-judged-by-heimdalls-own-checks
+  predicate: satisfies
+  layer: technology
+  targetLayer: motivation
+  category: structural
 - source: technology.artifact.react-markdown
   target: technology.artifact.remark-gfm
   predicate: depends-on
@@ -4856,6 +4915,12 @@
   target: technology.artifact.design-token-stylesheet
   predicate: depends-on
   layer: technology
+  category: structural
+- source: technology.artifact.vitest
+  target: motivation.requirement.layout-changes-are-judged-by-heimdalls-own-checks
+  predicate: satisfies
+  layer: technology
+  targetLayer: motivation
   category: structural
 - source: technology.node.git-hub-actions-ubuntu-latest-runner
   target: technology.technologyfunction.automated-test-execution
@@ -20825,6 +20890,12 @@
   category: structural
 - source: testing.testcoveragemodel.heimdall-graph-layout-test-coverage
   target: motivation.principle.zero-literal-node-overlap-guarantee
+  predicate: satisfies
+  layer: testing
+  targetLayer: motivation
+  category: structural
+- source: testing.testcoveragemodel.heimdall-graph-layout-test-coverage
+  target: motivation.requirement.layout-changes-are-judged-by-heimdalls-own-checks
   predicate: satisfies
   layer: testing
   targetLayer: motivation
