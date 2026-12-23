@@ -16551,6 +16551,30 @@
   layer: testing
   targetLayer: application
   category: structural
+- source: testing.testcasesketch.place-masonry-fallback-counts-the-gap-and-the-caption-in-the-lengths-and-matches-place-masonry-at-93e86581
+  target: ux.librarycomponent.masonry-grid
+  predicate: tests
+  layer: testing
+  targetLayer: ux
+  category: structural
+- source: testing.testcasesketch.place-masonry-fallback-gives-each-tile-a-height-and-a-position-that-match-place-masonry-at-any-width
+  target: ux.librarycomponent.masonry-grid
+  predicate: tests
+  layer: testing
+  targetLayer: ux
+  category: structural
+- source: testing.testcasesketch.place-masonry-fallback-has-no-height-for-no-items-and-survives-bad-input
+  target: ux.librarycomponent.masonry-grid
+  predicate: tests
+  layer: testing
+  targetLayer: ux
+  category: structural
+- source: testing.testcasesketch.place-masonry-fallback-writes-a-length-as-a-calc-in-container-query-units
+  target: ux.librarycomponent.masonry-grid
+  predicate: tests
+  layer: testing
+  targetLayer: ux
+  category: structural
 - source: testing.testcasesketch.plan-ports-587-buses-buses-a-side-only-when-its-node-cannot-hold-its-ends-one-port-per-side-f1050a0d
   target: application.applicationfunction.orthogonal-port-plan
   predicate: tests
@@ -18482,6 +18506,36 @@
   predicate: tests
   layer: testing
   targetLayer: application
+  category: structural
+- source: testing.testcasesketch.sticky-masonry-columns-follows-the-width-once-it-is-more-than-the-margin-past-a-breakpoint-both-ways
+  target: ux.librarycomponent.masonry-grid
+  predicate: tests
+  layer: testing
+  targetLayer: ux
+  category: structural
+- source: testing.testcasesketch.sticky-masonry-columns-is-a-function-of-the-width-and-the-previous-count-alone-and-ignores-a-fixed-252377d2
+  target: ux.librarycomponent.masonry-grid
+  predicate: tests
+  layer: testing
+  targetLayer: ux
+  category: structural
+- source: testing.testcasesketch.sticky-masonry-columns-is-resolve-masonry-columns-before-the-first-measure-and-away-from-every-773d4e62
+  target: ux.librarycomponent.masonry-grid
+  predicate: tests
+  layer: testing
+  targetLayer: ux
+  category: structural
+- source: testing.testcasesketch.sticky-masonry-columns-keeps-the-count-a-scrollbar-wide-wobble-across-a-breakpoint-would-flip
+  target: ux.librarycomponent.masonry-grid
+  predicate: tests
+  layer: testing
+  targetLayer: ux
+  category: structural
+- source: testing.testcasesketch.sticky-masonry-columns-wobbles-of-a-scrollbar-at-every-default-breakpoint-keep-one-count
+  target: ux.librarycomponent.masonry-grid
+  predicate: tests
+  layer: testing
+  targetLayer: ux
   category: structural
 - source: testing.testcasesketch.strict-mode-keeps-the-order-a-popover-in-a-modal-closes-first-the-modal-on-the-second-escape
   target: application.applicationfunction.overlay-escape-stack

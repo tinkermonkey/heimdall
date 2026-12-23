@@ -1,0 +1,17 @@
+id: changeset-1798052498406-yzp644cx2
+name: masonry-grid-measure-811
+description: |-
+  MasonryGrid keeps a stable column count at a breakpoint edge, and lays tiles out at a fallback column count before its first measure (#811).
+
+  **In scope:**
+  - `ux.librarycomponent.masonry-grid`: the column count only changes once the grid's width is more than 24px past a breakpoint (hysteresis, so a classic scrollbar appearing cannot flip it back); before the first measure (server render) tiles are placed in CSS at the smallest breakpoint's count instead of stacking in one column.
+  - Tests: scrollbar-flicker loop and fallback placement, in Vitest and Playwright.
+
+  **Out of scope:** a new prop (the fallback is the smallest breakpoint's count), `scrollbar-gutter` (docs advice only).
+created: 2026-12-23T19:01:38.436Z
+modified: 2026-12-23T19:08:39.967Z
+status: committed
+baseSnapshot: v2:sha256:850615f6f637efb4e0df00d72994d3b3db1902d9a199de7e4dd558b81a0386d9
+origin:
+  kind: plan
+purpose: plan

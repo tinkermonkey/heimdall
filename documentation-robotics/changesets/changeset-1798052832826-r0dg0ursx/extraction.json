@@ -1,0 +1,160 @@
+{
+  "version": 1,
+  "changesetId": "changeset-1798052832826-r0dg0ursx",
+  "changesetName": "extract-0da63c4..45cc083",
+  "gitHead": "45cc08300035ff8121f9189d834ca21ad84ee874",
+  "since": "origin/main",
+  "base": "0da63c4ddb791c81429b32332472e588862d6c22",
+  "layers": null,
+  "writtenAt": "2026-12-23T19:07:48.892Z",
+  "staged": [
+    {
+      "id": "testing.testcasesketch.masonry-grid-gives-every-tile-a-position-and-a-height-before-it-is-measured-at-the-smallest-5e235aa6",
+      "file": "src/components/__tests__/MasonryGrid.test.tsx",
+      "symbol": "MasonryGrid > gives every tile a position and a height before it is measured, at the smallest breakpoint's count (#811)",
+      "name": "MasonryGrid > gives every tile a position and a height before it is measured, at the smallest breakpoint's count (#811)",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.masonry-grid-settles-on-one-column-count-when-its-own-width-depends-on-the-count-at-a-breakpoint-17fda9c9",
+      "file": "src/components/__tests__/MasonryGrid.test.tsx",
+      "symbol": "MasonryGrid > settles on one column count when its own width depends on the count, at a breakpoint edge",
+      "name": "MasonryGrid > settles on one column count when its own width depends on the count, at a breakpoint edge",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.masonry-grid-uses-a-fixed-column-count-or-the-narrowest-entry-of-a-map-that-starts-above-0-as-the-69af2200",
+      "file": "src/components/__tests__/MasonryGrid.test.tsx",
+      "symbol": "MasonryGrid > uses a fixed column count, or the narrowest entry of a map that starts above 0, as the fallback",
+      "name": "MasonryGrid > uses a fixed column count, or the narrowest entry of a map that starts above 0, as the fallback",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.place-masonry-fallback-counts-the-gap-and-the-caption-in-the-lengths-and-matches-place-masonry-at-93e86581",
+      "file": "src/utils/__tests__/masonryLayout.test.ts",
+      "symbol": "placeMasonryFallback > counts the gap and the caption in the lengths, and matches placeMasonry at the width it chose columns at",
+      "name": "placeMasonryFallback > counts the gap and the caption in the lengths, and matches placeMasonry at the width it chose columns at",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.place-masonry-fallback-gives-each-tile-a-height-and-a-position-that-match-place-masonry-at-any-width",
+      "file": "src/utils/__tests__/masonryLayout.test.ts",
+      "symbol": "placeMasonryFallback > gives each tile a height and a position that match placeMasonry at any width",
+      "name": "placeMasonryFallback > gives each tile a height and a position that match placeMasonry at any width",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.place-masonry-fallback-has-no-height-for-no-items-and-survives-bad-input",
+      "file": "src/utils/__tests__/masonryLayout.test.ts",
+      "symbol": "placeMasonryFallback > has no height for no items, and survives bad input",
+      "name": "placeMasonryFallback > has no height for no items, and survives bad input",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.place-masonry-fallback-writes-a-length-as-a-calc-in-container-query-units",
+      "file": "src/utils/__tests__/masonryLayout.test.ts",
+      "symbol": "placeMasonryFallback > writes a length as a calc() in container query units",
+      "name": "placeMasonryFallback > writes a length as a calc() in container query units",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.sticky-masonry-columns-follows-the-width-once-it-is-more-than-the-margin-past-a-breakpoint-both-ways",
+      "file": "src/utils/__tests__/masonryLayout.test.ts",
+      "symbol": "stickyMasonryColumns > follows the width once it is more than the margin past a breakpoint, both ways",
+      "name": "stickyMasonryColumns > follows the width once it is more than the margin past a breakpoint, both ways",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.sticky-masonry-columns-is-a-function-of-the-width-and-the-previous-count-alone-and-ignores-a-fixed-252377d2",
+      "file": "src/utils/__tests__/masonryLayout.test.ts",
+      "symbol": "stickyMasonryColumns > is a function of the width and the previous count alone, and ignores a fixed count",
+      "name": "stickyMasonryColumns > is a function of the width and the previous count alone, and ignores a fixed count",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.sticky-masonry-columns-is-resolve-masonry-columns-before-the-first-measure-and-away-from-every-773d4e62",
+      "file": "src/utils/__tests__/masonryLayout.test.ts",
+      "symbol": "stickyMasonryColumns > is resolveMasonryColumns before the first measure, and away from every breakpoint",
+      "name": "stickyMasonryColumns > is resolveMasonryColumns before the first measure, and away from every breakpoint",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.sticky-masonry-columns-keeps-the-count-a-scrollbar-wide-wobble-across-a-breakpoint-would-flip",
+      "file": "src/utils/__tests__/masonryLayout.test.ts",
+      "symbol": "stickyMasonryColumns > keeps the count a scrollbar-wide wobble across a breakpoint would flip",
+      "name": "stickyMasonryColumns > keeps the count a scrollbar-wide wobble across a breakpoint would flip",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.sticky-masonry-columns-wobbles-of-a-scrollbar-at-every-default-breakpoint-keep-one-count",
+      "file": "src/utils/__tests__/masonryLayout.test.ts",
+      "symbol": "stickyMasonryColumns > wobbles of a scrollbar at every default breakpoint keep one count",
+      "name": "stickyMasonryColumns > wobbles of a scrollbar at every default breakpoint keep one count",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.masonry-grid-at-a-breakpoint-edge-keeps-3-columns-while-the-width-wobbles-by-a-scrollbar-below-768-f06fcaad",
+      "file": "tests/masonry-grid.spec.ts",
+      "symbol": "MasonryGrid at a breakpoint edge > keeps 3 columns while the width wobbles by a scrollbar below 768, and 2 above it",
+      "name": "MasonryGrid at a breakpoint edge > keeps 3 columns while the width wobbles by a scrollbar below 768, and 2 above it",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.masonry-grid-at-a-breakpoint-edge-leaves-the-count-alone-away-from-every-edge",
+      "file": "tests/masonry-grid.spec.ts",
+      "symbol": "MasonryGrid at a breakpoint edge > leaves the count alone away from every edge",
+      "name": "MasonryGrid at a breakpoint edge > leaves the count alone away from every edge",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.masonry-grid-before-its-first-measure-server-markup-811-gives-every-tile-a-height-and-a-place-at-692e594e",
+      "file": "tests/masonry-grid.spec.ts",
+      "symbol": "MasonryGrid before its first measure (server markup, #811) > gives every tile a height and a place at the smallest breakpoint's column count",
+      "name": "MasonryGrid before its first measure (server markup, #811) > gives every tile a height and a place at the smallest breakpoint's column count",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.masonry-grid-before-its-first-measure-server-markup-811-scales-with-the-grids-width",
+      "file": "tests/masonry-grid.spec.ts",
+      "symbol": "MasonryGrid before its first measure (server markup, #811) > scales with the grid's width",
+      "name": "MasonryGrid before its first measure (server markup, #811) > scales with the grid's width",
+      "origin": {
+        "by": "agent"
+      }
+    }
+  ],
+  "updated": [],
+  "candidateDeletes": [],
+  "suggestedLinks": [],
+  "suggestedDeletes": []
+}

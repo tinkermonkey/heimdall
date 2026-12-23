@@ -1,0 +1,14 @@
+id: changeset-1798052832826-r0dg0ursx
+name: extract-0da63c4..45cc083
+description: As-built record of the MasonryGrid column hysteresis and pre-measure fallback (#811), to verify the masonry-grid-measure-811 plan.
+created: 2026-12-23T19:07:12.862Z
+modified: 2026-12-23T19:08:40.073Z
+status: recorded
+baseSnapshot: v2:sha256:850615f6f637efb4e0df00d72994d3b3db1902d9a199de7e4dd558b81a0386d9
+origin:
+  kind: extract
+purpose: verification
+verifies: changeset-1798052498406-yzp644cx2
+scope:
+  since: origin/main
+  codeCommit: 45cc08300035ff8121f9189d834ca21ad84ee874
