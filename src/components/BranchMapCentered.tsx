@@ -1,4 +1,4 @@
-import React, { Fragment, useCallback, useEffect, useId, useMemo, useRef, useState } from 'react'
+import React, { useCallback, useEffect, useId, useMemo, useRef, useState } from 'react'
 import { useControllable } from '../hooks/useControllable'
 import { bandPosition, inNoDrag, useBranchMapViewport, useCanvasMeasure } from '../hooks/useBranchMapViewport'
 import { layerPaletteColor } from '../utils/layered/buildLayeredIndex'
@@ -863,8 +863,16 @@ export const CenteredBranchMap = React.forwardRef<HTMLDivElement, BranchMapCente
                       // The whole head takes the click and the hover: its mark, its label's box and the gap between them, kept inside its column.
                       const hit = headHitRect({ x: n.x, y: n.y, half: headHalf }, n.box, lane.columnWidth, index.lineReach)
                       return (
-                        <Fragment key={n.id}>
-                          {/* Beside the head, not in it: the head's own bounds stay what is drawn. */}
+                        <g
+                          key={n.id}
+                          className={`branch-map-centered__head branch-map-centered__lane--${lane.line.status}${dim(lane.id)}`}
+                          style={{ color }}
+                          data-head-id={n.id}
+                          data-sub-workstream={isSub ? '' : undefined}
+                          onClick={pick(lane.id)}
+                          {...hoverProps(lane.id)}
+                        >
+                          {/* First in the head, behind its mark and text: a click on the head's own box reaches the head, and the label's text takes no pointer events. */}
                           <rect
                             className="branch-map-centered__head-hit"
                             data-head-hit-id={n.id}
@@ -872,26 +880,15 @@ export const CenteredBranchMap = React.forwardRef<HTMLDivElement, BranchMapCente
                             y={r1(hit.y)}
                             width={r1(hit.width)}
                             height={r1(hit.height)}
-                            onClick={pick(lane.id)}
-                            {...hoverProps(lane.id)}
                           />
-                          <g
-                            className={`branch-map-centered__head branch-map-centered__lane--${lane.line.status}${dim(lane.id)}`}
-                            style={{ color }}
-                            data-head-id={n.id}
-                            data-sub-workstream={isSub ? '' : undefined}
-                            onClick={pick(lane.id)}
-                            {...hoverProps(lane.id)}
-                          >
-                            <rect className="branch-map-centered__head-mark" x={r1(n.x - headHalf)} y={r1(n.y - headHalf)} width={headHalf * 2} height={headHalf * 2} rx={1.5} />
-                            <text className="branch-map-centered__label branch-map-centered__label--head">
-                              <Runs lines={lines} x={x} top={top} lineHeight={lh} anchor={anchor} />
-                            </text>
-                            <text className="branch-map-centered__meta branch-map-centered__label" x={r1(x)} y={r1(top + lines.length * lh + 8)} dominantBaseline="central" textAnchor={anchor}>
-                              {meta}
-                            </text>
-                          </g>
-                        </Fragment>
+                          <rect className="branch-map-centered__head-mark" x={r1(n.x - headHalf)} y={r1(n.y - headHalf)} width={headHalf * 2} height={headHalf * 2} rx={1.5} />
+                          <text className="branch-map-centered__label branch-map-centered__label--head">
+                            <Runs lines={lines} x={x} top={top} lineHeight={lh} anchor={anchor} />
+                          </text>
+                          <text className="branch-map-centered__meta branch-map-centered__label" x={r1(x)} y={r1(top + lines.length * lh + 8)} dominantBaseline="central" textAnchor={anchor}>
+                            {meta}
+                          </text>
+                        </g>
                       )
                     }
                     const item = index.items.get(n.id)

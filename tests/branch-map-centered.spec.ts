@@ -264,6 +264,25 @@ test.describe('BranchMap, centered layout', () => {
     })
   }
 
+  // The head itself is the click target (#800): a plain click on it, at its centre, reaches the head on every head,
+  // whether the centre falls on the mark, the label's box or the gap between (Playwright's actionability check passes).
+  for (const [name, query] of [['the default sample', ''], ['subs', '&data=subs'], ['a dense period, 600px', '&fold=0&data=dense&layoutwidth=600']] as const) {
+    test(`clicking a head selects its line, on every head (${name})`, async ({ page }) => {
+      await page.setViewportSize({ width: 1280, height: 1400 })
+      await open(page, query)
+      const ids = await map(page).locator('[data-head-id]').evaluateAll((els) => els.map((el) => el.getAttribute('data-head-id')!))
+      expect(ids.length).toBeGreaterThan(0)
+      for (const id of ids) {
+        await map(page).locator(`[data-head-id="${id}"]`).click()
+        const lane = id.replace(/-h\d*$/, '')
+        await expect(map(page).locator(`[data-line-id="${lane}"]`), `${id}: its line is selected`).toHaveAttribute('aria-pressed', 'true')
+        // A second click on a selected head clears it, so the next head starts from none.
+        await map(page).locator(`[data-head-id="${id}"]`).click()
+        await expect(selection(page)).toHaveText('selected none')
+      }
+    })
+  }
+
   // A head's label text takes no pointer events (#800): where its characters cross another lane's line (a narrow
   // layout), that line takes the click and the hover, not the head. The point goes to the crossed lane (its line, or
   // its own head when that lane's head sits there), never to the head whose label it is.
@@ -376,7 +395,7 @@ test.describe('BranchMap, centered layout', () => {
 
     test('clicking its head selects the sub-workstream’s line', async ({ page }) => {
       await open(page, '&data=subs')
-      await map(page).locator('[data-head-hit-id="bus-h0"]').click()
+      await map(page).locator('[data-head-id="bus-h0"]').click()
       await expect(selection(page)).toHaveText('selected bus')
     })
 
