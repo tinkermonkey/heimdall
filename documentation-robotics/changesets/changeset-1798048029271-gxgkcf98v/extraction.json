@@ -1,0 +1,34 @@
+{
+  "version": 1,
+  "changesetId": "changeset-1798048029271-gxgkcf98v",
+  "changesetName": "extract-00a3698..1457532",
+  "gitHead": "14575323fae03ff7ad2d0028ae23cb00f3257ca5",
+  "since": "origin/main",
+  "base": "00a36986bfae7163c920087cb3e8433fc127799e",
+  "layers": null,
+  "writtenAt": "2026-12-23T17:47:19.116Z",
+  "staged": [
+    {
+      "id": "testing.testcasesketch.table-states-scroll-margin-under-a-sticky-header-785-a-click-on-a-row-scrolled-under-a-sticky-749f39df",
+      "file": "tests/table-states.spec.ts",
+      "symbol": "Table states > scroll margin under a sticky header (#785) > a click on a row scrolled under a sticky header lands on the row",
+      "name": "Table states > scroll margin under a sticky header (#785) > a click on a row scrolled under a sticky header lands on the row",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.table-states-scroll-margin-under-a-sticky-header-785-a-row-takes-the-headers-height-as-its-scroll-26aca8cf",
+      "file": "tests/table-states.spec.ts",
+      "symbol": "Table states > scroll margin under a sticky header (#785) > a row takes the header's height as its scroll margin",
+      "name": "Table states > scroll margin under a sticky header (#785) > a row takes the header's height as its scroll margin",
+      "origin": {
+        "by": "agent"
+      }
+    }
+  ],
+  "updated": [],
+  "candidateDeletes": [],
+  "suggestedLinks": [],
+  "suggestedDeletes": []
+}

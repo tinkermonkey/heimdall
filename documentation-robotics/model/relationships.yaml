@@ -18635,6 +18635,24 @@
   layer: testing
   targetLayer: ux
   category: structural
+- source: testing.testcasesketch.table-states-scroll-margin-under-a-sticky-header-785-a-click-on-a-row-scrolled-under-a-sticky-749f39df
+  target: ux.librarycomponent.table
+  predicate: tests
+  layer: testing
+  targetLayer: ux
+  category: structural
+- source: testing.testcasesketch.table-states-scroll-margin-under-a-sticky-header-785-a-plain-tables-row-takes-the-headers-height-as-82009e39
+  target: ux.librarycomponent.table
+  predicate: tests
+  layer: testing
+  targetLayer: ux
+  category: structural
+- source: testing.testcasesketch.table-states-scroll-margin-under-a-sticky-header-785-a-selectable-tables-row-takes-the-headers-27172659
+  target: ux.librarycomponent.table
+  predicate: tests
+  layer: testing
+  targetLayer: ux
+  category: structural
 - source: testing.testcasesketch.table-states-selection-across-pages-select-all-selects-the-rendered-rows-and-leaves-the-first-pages-fd942943
   target: ux.librarycomponent.table
   predicate: tests
@@ -36648,6 +36666,21 @@
   category: structural
 - source: testing.testcoveragetarget.table-states-snapshots
   target: testing.testcasesketch.table-states-loading-snapshots-with-reduced-motion-section-matches-the-snapshot-in-both-canvases
+  predicate: composes
+  layer: testing
+  category: structural
+- source: testing.testcoveragetarget.table-states-snapshots
+  target: testing.testcasesketch.table-states-scroll-margin-under-a-sticky-header-785-a-click-on-a-row-scrolled-under-a-sticky-749f39df
+  predicate: composes
+  layer: testing
+  category: structural
+- source: testing.testcoveragetarget.table-states-snapshots
+  target: testing.testcasesketch.table-states-scroll-margin-under-a-sticky-header-785-a-plain-tables-row-takes-the-headers-height-as-82009e39
+  predicate: composes
+  layer: testing
+  category: structural
+- source: testing.testcoveragetarget.table-states-snapshots
+  target: testing.testcasesketch.table-states-scroll-margin-under-a-sticky-header-785-a-selectable-tables-row-takes-the-headers-27172659
   predicate: composes
   layer: testing
   category: structural

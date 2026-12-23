@@ -23,7 +23,7 @@ technology.artifact.agent-skills-bundle:
   type: artifact
   layer_id: technology
   name: Agent Skills Bundle
-  description: "agent-skills/: Claude Code skills documenting every exported component for coding agents in consumer repos; shipped inside the npm package (files: dist, agent-skills)."
+  description: "agent-skills/: Claude Code skills documenting every exported component for coding agents in consumer repos; shipped inside the npm package (files: dist, agent-skills, CHANGELOG.md). The skills also carry the test-facing upgrade notes for 0.26/0.27 (#785)."
   attributes:
     artifactType: file
   source_reference:
@@ -32,8 +32,8 @@ technology.artifact.agent-skills-bundle:
       - file: agent-skills/heimdall-graph/SKILL.md
   metadata:
     created_at: 2026-11-24T19:01:20.530Z
-    updated_at: 2026-11-24T19:01:20.530Z
-    version: 1
+    updated_at: 2026-12-23T17:56:52.596Z
+    version: 2
 technology.artifact.base-stylesheet:
   id: 889aeb6e-8f92-4f1d-86e7-52e1f781f626
   path: technology.artifact.base-stylesheet
@@ -295,7 +295,7 @@ technology.artifact.heimdall-ui-package:
   type: artifact
   layer_id: technology
   name: Heimdall UI Package
-  description: "The published @tinkermonkey/heimdall-ui npm package (0.13.0): the full component library exported from src/index.ts, built one module per source file (dist/, with type declarations) plus the default full stylesheet and opt-in base and per-component sheets."
+  description: "The published @tinkermonkey/heimdall-ui npm package (0.13.0): the full component library exported from src/index.ts, built one module per source file (dist/, with type declarations) plus the default full stylesheet and opt-in base and per-component sheets, and CHANGELOG.md, so an app upgrading reads the migration notes from node_modules (#785)."
   attributes:
     artifactType: library
   source_reference:
@@ -305,8 +305,8 @@ technology.artifact.heimdall-ui-package:
         symbol: name
   metadata:
     created_at: 2026-09-18T14:33:14.088Z
-    updated_at: 2026-09-18T14:33:14.088Z
-    version: 1
+    updated_at: 2026-12-23T17:56:52.596Z
+    version: 2
 technology.artifact.install-preflight-script:
   id: f9f411fe-f3f5-45b1-b35c-92678b380a5f
   path: technology.artifact.install-preflight-script

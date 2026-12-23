@@ -1,0 +1,19 @@
+id: changeset-1798047623198-x7qm6t80r
+name: upgrade-notes-table-scroll-margin-785
+description: |-
+  Apps can upgrade to 0.27 without surprises (#785): Table rows scroll clear of an app's sticky header, CHANGELOG.md ships in the package, and the test-facing 0.26/0.27 changes are written down.
+
+  **In scope:**
+  - `ux.librarycomponent.table`: its rows take `scroll-margin-top: var(--table-header-height)`, built from the header's own padding and type variables (a selectable table adds its checkbox's 3px), so a row scrolled into view (Playwright, `scrollIntoView`, keyboard) lands below an app's sticky `.table__header`.
+  - `motivation.constraint.package-ships-esm-dist-and-agent-skills-only`, `technology.artifact.heimdall-ui-package`, `technology.artifact.agent-skills-bundle`, `technology.technologyfunction.published-package-verification`: `files` also holds `CHANGELOG.md`; `check:package` fails when it does not ship.
+  - Three `testing.testcasesketch` elements, under `table-states-snapshots`: a click on a row scrolled under the header lands on the row, and a plain and a selectable table's row scroll margin equals the header's height.
+  - Docs only, not modelled: `Upgrading` notes in the released 0.26.0 and 0.27.0 sections of `CHANGELOG.md`, and notes in the overlays, inputs, graph and data-display agent skills.
+
+  **Done when:** `npm run build && npm run check:package` pass with CHANGELOG.md in the tarball, the Table spec cases fail without the CSS and pass with it, and no other baseline moves.
+created: 2026-12-23T17:40:23.220Z
+modified: 2026-12-23T17:56:54.981Z
+status: committed
+baseSnapshot: v2:sha256:184946b7df146bf4473403d04a2579481f32b289a6c4d827c760c6d756e2a7e1
+origin:
+  kind: plan
+purpose: plan
