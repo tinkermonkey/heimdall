@@ -1,0 +1,18 @@
+id: changeset-1798046904154-cj0t7d4ky
+name: image-tile-615
+description: |-
+  New ImageTile component (#615): an image at its own ratio with a hover/focus action toolbar, caption, status tag and busy bar.
+
+  **In scope:**
+  - New `ux.librarycomponent.image-tile` (category heimdall-data-display): focusable `<figure>`; WAI-ARIA toolbar of Buttons drawn on shell tokens; single-key shortcuts only while the tile has focus, declared with `aria-keyshortcuts`; `<figcaption>` caption; status tag as a Chip; 3px indeterminate ProgressBar while busy; Icon fallback for a broken image; first tap selects under `(hover: none)`; `width`/`height` set `aspect-ratio`.
+  - Composes Button, Chip, ProgressBar and Icon; satisfies the two-surface principle; aggregated by `ux.uxlibrary.heimdall-ui`.
+  - Tests: Vitest cases (shortcuts, toolbar keys, aria-keyshortcuts, fallback, busy bar, first-tap select) and Playwright cases on a test page.
+
+  **Out of scope:** MasonryGrid (#614), `badge`/`corner`/`outlined`/`below`/`children` props pending a decision.
+created: 2026-12-23T17:28:24.182Z
+modified: 2026-12-23T17:52:43.473Z
+status: committed
+baseSnapshot: v2:sha256:d5eaac954b6d1b74856cafb655ff2abd9417795502417b7ff8b96b7552d51006
+origin:
+  kind: plan
+purpose: plan
