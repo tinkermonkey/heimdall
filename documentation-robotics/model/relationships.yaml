@@ -19877,6 +19877,11 @@
   layer: testing
   category: structural
 - source: testing.testcoveragemodel.heimdall-ui-test-coverage
+  target: testing.testcoveragetarget.chip-unit-tests
+  predicate: composes
+  layer: testing
+  category: structural
+- source: testing.testcoveragemodel.heimdall-ui-test-coverage
   target: testing.testcoveragetarget.compound-graph-with-cards-and-wrapped-labels
   predicate: composes
   layer: testing
@@ -22625,6 +22630,37 @@
   category: structural
 - source: testing.testcoveragetarget.chat-markdown-hydration
   target: ux.librarycomponent.chat-markdown-content
+  predicate: covers
+  layer: testing
+  targetLayer: ux
+  category: structural
+- source: testing.testcoveragetarget.chip-unit-tests
+  target: testing.testcasesketch.chip-a-disabled-pressable-chip-renders-the-disabled-attribute
+  predicate: composes
+  layer: testing
+  category: structural
+- source: testing.testcoveragetarget.chip-unit-tests
+  target: testing.testcasesketch.chip-accent-adds-chip-accent-to-either-form
+  predicate: composes
+  layer: testing
+  category: structural
+- source: testing.testcoveragetarget.chip-unit-tests
+  target: testing.testcasesketch.chip-forwards-the-ref-to-the-span-or-the-button
+  predicate: composes
+  layer: testing
+  category: structural
+- source: testing.testcoveragetarget.chip-unit-tests
+  target: testing.testcasesketch.chip-renders-a-button-of-type-button-with-on-click-and-calls-it
+  predicate: composes
+  layer: testing
+  category: structural
+- source: testing.testcoveragetarget.chip-unit-tests
+  target: testing.testcasesketch.chip-renders-a-span-without-on-click-as-before
+  predicate: composes
+  layer: testing
+  category: structural
+- source: testing.testcoveragetarget.chip-unit-tests
+  target: ux.librarycomponent.chip
   predicate: covers
   layer: testing
   targetLayer: ux
@@ -33691,6 +33727,16 @@
   category: structural
 - source: testing.testcoveragetarget.primitive-components
   target: testing.testcasesketch.integration-primitive-components-chip-component-inferred-form-ignores-variant
+  predicate: composes
+  layer: testing
+  category: structural
+- source: testing.testcoveragetarget.primitive-components
+  target: testing.testcasesketch.integration-primitive-components-chip-component-pressable-form-takes-the-focus-ring-and-blocks-a-3873c95a
+  predicate: composes
+  layer: testing
+  category: structural
+- source: testing.testcoveragetarget.primitive-components
+  target: testing.testcasesketch.integration-primitive-components-chip-component-pressable-form-visual-snapshot-theme-canvas
   predicate: composes
   layer: testing
   category: structural

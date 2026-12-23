@@ -1,0 +1,18 @@
+id: changeset-1798043239100-hhfvg93gh
+name: chip-pressable-617
+description: |-
+  Chip gets a pressable form (#617).
+
+  **In scope:**
+  - `ux.librarycomponent.chip`: `onClick` makes it a `<button type="button">` with hover (neutral lift), `:focus-visible` ring (`--focus-ring`) and `disabled`; new `accent` prop draws an amber border; without `onClick` it stays a `<span>`, unchanged. No `as` prop.
+  - `ux.librarycomponent.lineage-rail`: keeps its span chip by routing the node's click through `onClickCapture`, so it does not become a button.
+  - Tests: Vitest unit cases (both forms) and Playwright cases on the primitives test page (focus ring, disabled, screenshots).
+
+  **Out of scope:** an `as` prop, other chip forms changing look.
+created: 2026-12-23T16:27:19.123Z
+modified: 2026-12-23T16:41:39.627Z
+status: committed
+baseSnapshot: v2:sha256:0501667695efbbea31054c6cea14f7d500fd716aaed90dc580e8b85e1fb64277
+origin:
+  kind: plan
+purpose: plan

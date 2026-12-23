@@ -1,0 +1,79 @@
+{
+  "version": 1,
+  "changesetId": "changeset-1798044073573-uvio3100r",
+  "changesetName": "extract-chip-pressable-617-as-built",
+  "gitHead": "b2b4cf96ae186395fd77b7e6e5687074cac4b023",
+  "since": "origin/main",
+  "base": "50282a0c11b372dc8118459893bc05a63b379ef5",
+  "layers": null,
+  "writtenAt": "2026-12-23T16:41:14.344Z",
+  "staged": [
+    {
+      "id": "testing.testcasesketch.chip-a-disabled-pressable-chip-renders-the-disabled-attribute",
+      "file": "src/components/__tests__/Chip.test.tsx",
+      "symbol": "Chip > a disabled pressable chip renders the disabled attribute",
+      "name": "Chip > a disabled pressable chip renders the disabled attribute",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.chip-accent-adds-chip-accent-to-either-form",
+      "file": "src/components/__tests__/Chip.test.tsx",
+      "symbol": "Chip > accent adds chip--accent to either form",
+      "name": "Chip > accent adds chip--accent to either form",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.chip-forwards-the-ref-to-the-span-or-the-button",
+      "file": "src/components/__tests__/Chip.test.tsx",
+      "symbol": "Chip > forwards the ref to the span or the button",
+      "name": "Chip > forwards the ref to the span or the button",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.chip-renders-a-button-of-type-button-with-on-click-and-calls-it",
+      "file": "src/components/__tests__/Chip.test.tsx",
+      "symbol": "Chip > renders a button of type button with onClick and calls it",
+      "name": "Chip > renders a button of type button with onClick and calls it",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.chip-renders-a-span-without-on-click-as-before",
+      "file": "src/components/__tests__/Chip.test.tsx",
+      "symbol": "Chip > renders a span without onClick, as before",
+      "name": "Chip > renders a span without onClick, as before",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.integration-primitive-components-chip-component-pressable-form-takes-the-focus-ring-and-blocks-a-3873c95a",
+      "file": "tests/primitives.spec.ts",
+      "symbol": "integration: Primitive Components > Chip component - pressable form takes the focus ring and blocks a press when disabled",
+      "name": "integration: Primitive Components > Chip component - pressable form takes the focus ring and blocks a press when disabled",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.integration-primitive-components-chip-component-pressable-form-visual-snapshot-theme-canvas",
+      "file": "tests/primitives.spec.ts",
+      "symbol": "integration: Primitive Components > Chip component - pressable form visual snapshot, ${theme} canvas",
+      "name": "integration: Primitive Components > Chip component - pressable form visual snapshot, ${theme} canvas",
+      "origin": {
+        "by": "agent"
+      }
+    }
+  ],
+  "updated": [],
+  "candidateDeletes": [],
+  "suggestedLinks": [],
+  "suggestedDeletes": []
+}

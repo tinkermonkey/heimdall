@@ -519,7 +519,7 @@ ux.librarycomponent.chip:
   type: librarycomponent
   layer_id: ux
   name: Chip
-  description: Inline tag for statuses, identifiers, versions, environments and inferred values. The default form's status dot is optional, for plain labels.
+  description: Inline tag for statuses, identifiers, versions, environments and inferred values. The default form's status dot is optional, for plain labels. With onClick it is a pressable button (hover lift, focus ring, disabled); `accent` draws an amber border.
   attributes:
     type: display
     category: heimdall-primitives
@@ -531,8 +531,8 @@ ux.librarycomponent.chip:
         symbol: Chip
   metadata:
     created_at: 2026-11-23T16:44:48.923Z
-    updated_at: 2026-11-23T16:44:48.923Z
-    version: 1
+    updated_at: 2026-12-23T16:41:37.330Z
+    version: 2
 ux.librarycomponent.command-palette:
   id: c299d3d7-540a-493c-b1ae-e315b7bb4659
   path: ux.librarycomponent.command-palette
