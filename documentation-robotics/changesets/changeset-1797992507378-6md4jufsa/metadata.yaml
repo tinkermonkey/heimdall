@@ -1,0 +1,15 @@
+id: changeset-1797992507378-6md4jufsa
+name: house-milestones-2026-12-22-reached-0-27-0
+description: |-
+  Heimdall v0.27.0 was published on 2026-12-22 (tag v0.27.0, release PR #780) and House reached the milestone that day, so its `product.milestone` moves from active to completed, with "Reached on 2026-12-22." in its documentation, as #727 did for 0.26.0.
+
+  **In scope:** `product.milestone.n-0-27-0-components-the-apps-asked-for` (status and documentation). `0.28.0 — GraphCanvas controls a mouse can reach` is already mirrored (PR #780) and stays active.
+
+  **Done when:** status is completed; `model_validate` has 0 errors.
+created: 2026-12-23T02:21:47.405Z
+modified: 2026-12-23T02:21:57.992Z
+status: committed
+baseSnapshot: v2:sha256:5d0e5725bcfcddb2df30a98cb4fd8b0e6a84e1cb1f346f1ad79628b60edc1ac5
+origin:
+  kind: plan
+purpose: plan
