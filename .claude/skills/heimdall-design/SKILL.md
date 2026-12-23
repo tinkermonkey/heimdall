@@ -69,11 +69,11 @@ Tokens: `--status-ok`, `--status-warn`, `--status-error` (each with `-bg` and `-
 
 ## Radius, shadows, motion
 
-- Radius tokens: `--radius-sm` 4px, `--radius-md` 6px, `--radius-lg` 8px, `--radius-xl` 12px. Chips take `--radius-sm` (4px); buttons and inputs `--radius-md` (6px); cards and panels `--radius-lg` (8px); modals only `--radius-xl` (10–12px; the token is 12px). No pills except env badges and status dots (`--radius-full`).
+- Radius tokens: `--radius-sm` 4px, `--radius-md` 6px, `--radius-lg` 8px, `--radius-xl` 12px. Chips take `--radius-sm` (4px); buttons and inputs `--radius-md` (6px); cards and panels `--radius-lg` (8px); modals only `--radius-xl` (10–12px; the token is 12px). No pills except status dots and the version chip (`--radius-full`).
 - Shadows almost never. Cards use a border only (`1px solid rgb(var(--canvas-border))`). Modal: `var(--shadow-modal)`; toast: `var(--shadow-toast)`.
 - Hover: the background lifts one neutral step, never a color tint.
 - Animations: 80–180ms ease for hovers and modals. No bouncy easing, no transforms on press, no ripples.
-- Status pulse (live indicator): `1.6s ease-out infinite`, scale 0.6 to 1.4 and opacity 0.5 to 0 on an absolutely-positioned glow circle behind a solid dot (see `Badge.css`, `Statusbar.css`).
+- Status pulse (live indicator): `1.6s ease-out infinite`, scale 0.6 to 1.4 and opacity 0.5 to 0 on an absolutely-positioned glow circle behind a solid dot (`StatusBadge`, `Statusbar`; `Badge` pulses the dot itself).
 
 ## Icons
 
@@ -92,14 +92,14 @@ Use the real component, never a hand-written class. The class names are BEM-styl
 | Need | Component | Notes |
 |---|---|---|
 | Button | `<Button variant="primary\|accent\|secondary\|ghost\|danger\|link" size="sm\|md" icon>` | 34px (`md`) or 28px (`sm`) tall, 13px / 12px text, `--radius-md` |
-| Chip, tag | `<Chip variant={StatusColor} form="default\|id-tag\|version\|env\|inferred">` | mono 11px, `--radius-sm`; `variant` defaults to `neutral` |
-| Status dot | `<Badge color>` / `<StatusBadge color pulse>` | `color` defaults to `cyan` |
+| Chip, tag | `<Chip variant={StatusColor} form="default\|id-tag\|version\|env\|inferred">` | mono 11px, `--radius-sm` (the `version` form is a pill, `env` is `--radius-md`); `variant` defaults to `neutral` |
+| Status dot | `<Badge color pulse>` (the dot), `<StatusBadge color pulse>` (dot with a halo) | `color` defaults to `cyan` |
 | Stat tile | `<StatGrid columns={4}>` of `<StatTile label value delta color>` | 14px gap; 2px colored left bar; `color` defaults to `cyan`, set `emerald`, `amber`, `rose`, `violet` or `neutral` for meaning |
 | Panel, card | `<Panel title subtitle headerAction footer>` | border only, `--radius-lg` |
 | Table | `<Table columns data>` | mono 10.5px uppercase headers, 13px cells |
 | Text field | `<TextInput>`, `<TextArea>`, `<NumberInput>`, `<Select>`, wrapped in `<Field>` | focus ring is `var(--focus-ring)`; `error` prop for the rose state |
 | Tabs | `<TabBar>` | active tab has a 2px `--accent-primary` bottom border |
-| Nav | `<NavItem>` inside `<Sidebar>` | active state as under Color |
+| Nav | `<Sidebar sections activeItemId>` for the standard nav; `<NavItem>` only to build a custom nav column | active state as under Color |
 | Detail pane | `<DetailDrawer open>` (non-modal, over the right edge of its positioned parent), `<Drawer open>` (modal, with backdrop) | |
 | Empty state | `<EmptyState>` | copy per Content and voice |
 
