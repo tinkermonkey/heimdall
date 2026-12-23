@@ -35,7 +35,7 @@
  * 2. **Bus.** Only for capacity (step 3; Austin, 2026-12-14, replacing #443's trigger of more than 4 ends
  *    of one direction and class): a side that cannot hold its ends once ends have turned round its corners
  *    buses them, one port per side, direction (in or out) and slot class (#554: tree, fan, relational,
- *    route). Groups given in by the caller keep theirs. A bus shares the hub's port only:
+ *    route). A bus shares the hub's port only:
  *    each member keeps its own side at its other end. The same holds for a side whose ends the router
  *    could not reach from their own ports (`busEnds`): the layout plans again with that side bused (#590,
  *    "bus rather than cross a node"), so no router takes an end off its planned side to draw an edge.
@@ -417,16 +417,6 @@ export function planPorts(input: PortPlanInput): PortPlan {
       sides[ei] = y2 < y1 ? [sideToward(dc, 0), sideToward(0, -dr)] : [sideToward(0, dr), sideToward(-dc, 0)]
     }
   }
-
-  // A given group's members share their hub's side: the first member's.
-  const groupSide = new Map<number, PortSide>()
-  edgeEnds.forEach((e, ei) => {
-    const g = groups[ei], sd = sides[ei]
-    if (!e || g === undefined || !sd) return
-    const at = hubEnd(ei) === e[0] ? 0 : 1
-    const known = groupSide.get(g)
-    if (known === undefined) groupSide.set(g, sd[at]); else sd[at] = known
-  })
 
   // Ends per node side, keyed node * 4 + side.
   const key = (node: number, side: number) => node * 4 + side

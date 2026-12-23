@@ -482,8 +482,6 @@ function runOrthogonalLayout(
     if (share) share.cold = cold
     return cold
   }
-  // No bus group is declared before routing: the port plan declares the hub buses (#587).
-  const noBusGroups = (): Array<number | undefined> => edges.map(() => undefined)
   // Route order: structural edges, then relational, then navigation routes; longest first within
   // a class (Manhattan distance at the base pitch), ties by edge index. Bus members route together.
   const routeOrder = (c: Int32Array, r: Int32Array, g: Array<number | undefined>): number[] =>
@@ -689,8 +687,6 @@ function runOrthogonalLayout(
     // The nodes the input anchors to their snapped cell: a sketch's positioned nodes, and pins that
     // got the cell they snap to (a contested pin may have had to take a neighbouring one).
     const anchorsHere = [...Array(n).keys()].filter(i => (sketch ? positioned[i] : pinned[i]) && (() => { const [c, r] = snap(i); return col[i] === c && row[i] === r })())
-
-    groups = noBusGroups()
 
     // Two routers. Up to EXACT_ROUTE_MAX_EDGES edges, on the base pitch, the lattice router: edges
     // one at a time by A* over exact lane and port lines, each seeing every route before it, so it
