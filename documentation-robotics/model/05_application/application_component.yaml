@@ -60,6 +60,24 @@ application.applicationcomponent.heimdall-ui-library-module:
     created_at: 2026-11-23T16:47:22.576Z
     updated_at: 2026-11-23T16:47:22.576Z
     version: 1
+application.applicationcomponent.install-preflight-checker:
+  id: 8936d936-53ab-45a8-8799-0c86f243e091
+  path: application.applicationcomponent.install-preflight-checker
+  spec_node_id: application.applicationcomponent
+  type: applicationcomponent
+  layer_id: application
+  name: Install Preflight Checker
+  description: scripts/check-install.mjs taken as the repo tooling component that stops `npm run test:unit` before Vitest when this checkout has no node_modules of its own or lacks a package package-lock.json pins (#784); a package at another version only warns. A git worktree has no node_modules of its own and Node resolves the main checkout's, which may be an older install without a devDependency the tests need (jsdom). It runs as pretest:unit and never installs; CI runs npm ci first. The published package does not ship it. Wired to its tests through the application layer as the Playwright image checker is.
+  attributes:
+    type: internal
+  source_reference:
+    provenance: manual
+    locations:
+      - file: scripts/check-install.mjs
+  metadata:
+    created_at: 2026-12-23T16:26:47.830Z
+    updated_at: 2026-12-23T16:26:47.830Z
+    version: 1
 application.applicationcomponent.playwright-browser-launch-checker:
   id: c197fd78-9464-4cfd-9f65-1367fec1765c
   path: application.applicationcomponent.playwright-browser-launch-checker

@@ -6135,6 +6135,42 @@ testing.testcasesketch.expect-section-passes-when-changelog-md-has-the-section-w
     created_at: 2026-12-22T13:48:22.400Z
     updated_at: 2026-12-22T13:48:22.400Z
     version: 1
+testing.testcasesketch.expected-versions-skips-a-package-the-lockfile-has-no-entry-for:
+  id: bb1e66e4-d96c-41f8-a3e5-79418b1eb710
+  path: testing.testcasesketch.expected-versions-skips-a-package-the-lockfile-has-no-entry-for
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: expectedVersions > skips a package the lockfile has no entry for
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: scripts/check-install.test.mjs
+        symbol: expectedVersions > skips a package the lockfile has no entry for
+  metadata:
+    created_at: 2026-12-23T16:30:46.125Z
+    updated_at: 2026-12-23T16:30:46.125Z
+    version: 1
+testing.testcasesketch.expected-versions-takes-dependencies-and-dev-dependencies-at-the-version-the-lockfile-pins:
+  id: 4a08b4e8-213b-4621-a7a6-431688d17036
+  path: testing.testcasesketch.expected-versions-takes-dependencies-and-dev-dependencies-at-the-version-the-lockfile-pins
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: expectedVersions > takes dependencies and devDependencies at the version the lockfile pins
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: scripts/check-install.test.mjs
+        symbol: expectedVersions > takes dependencies and devDependencies at the version the lockfile pins
+  metadata:
+    created_at: 2026-12-23T16:30:46.125Z
+    updated_at: 2026-12-23T16:30:46.125Z
+    version: 1
 testing.testcasesketch.extend-bounding-box-by-circles-covers-several-circles-at-once-and-skips-non-finite-ones:
   id: 3147d1ff-7030-4993-bc2f-c9c540b07204
   path: testing.testcasesketch.extend-bounding-box-by-circles-covers-several-circles-at-once-and-skips-non-finite-ones
@@ -7255,6 +7291,24 @@ testing.testcasesketch.find-problems-fails-a-workflow-that-runs-the-suite-or-the
     created_at: 2026-12-22T19:33:06.709Z
     updated_at: 2026-12-22T19:33:06.709Z
     version: 1
+testing.testcasesketch.find-problems-fails-naming-a-package-that-is-not-installed:
+  id: ffa689a4-8ee3-4768-a122-d21d75802ee7
+  path: testing.testcasesketch.find-problems-fails-naming-a-package-that-is-not-installed
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: findProblems > fails naming a package that is not installed
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: scripts/check-install.test.mjs
+        symbol: findProblems > fails naming a package that is not installed
+  metadata:
+    created_at: 2026-12-23T16:34:23.490Z
+    updated_at: 2026-12-23T16:34:23.490Z
+    version: 1
 testing.testcasesketch.find-problems-fails-when-no-workflow-uses-the-image:
   id: 63dd231a-3488-438b-aaaf-e8957985168b
   path: testing.testcasesketch.find-problems-fails-when-no-workflow-uses-the-image
@@ -7272,6 +7326,42 @@ testing.testcasesketch.find-problems-fails-when-no-workflow-uses-the-image:
   metadata:
     created_at: 2026-12-22T19:33:06.709Z
     updated_at: 2026-12-22T19:33:06.709Z
+    version: 1
+testing.testcasesketch.find-problems-fails-when-the-lockfile-pins-none-of-the-dependencies-rather-than-passing-an-empty-39085457:
+  id: c5b61f56-6775-41ad-ad93-18eb90ec7ba8
+  path: testing.testcasesketch.find-problems-fails-when-the-lockfile-pins-none-of-the-dependencies-rather-than-passing-an-empty-39085457
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: findProblems > fails when the lockfile pins none of the dependencies, rather than passing an empty check
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: scripts/check-install.test.mjs
+        symbol: findProblems > fails when the lockfile pins none of the dependencies, rather than passing an empty check
+  metadata:
+    created_at: 2026-12-23T16:34:23.490Z
+    updated_at: 2026-12-23T16:34:23.490Z
+    version: 1
+testing.testcasesketch.find-problems-fails-when-there-is-no-node-modules-of-its-own:
+  id: f6c2f671-cbef-4c88-a3df-558668ce44cb
+  path: testing.testcasesketch.find-problems-fails-when-there-is-no-node-modules-of-its-own
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: findProblems > fails when there is no node_modules of its own
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: scripts/check-install.test.mjs
+        symbol: findProblems > fails when there is no node_modules of its own
+  metadata:
+    created_at: 2026-12-23T16:30:46.125Z
+    updated_at: 2026-12-23T16:30:46.125Z
     version: 1
 testing.testcasesketch.find-problems-leaves-a-workflow-that-runs-no-browsers-alone:
   id: 129c9888-2999-4f0c-a037-df1709b4e6bc
@@ -7309,6 +7399,42 @@ testing.testcasesketch.find-problems-names-both-versions-and-the-file-when-a-tag
     created_at: 2026-12-22T19:33:06.709Z
     updated_at: 2026-12-22T19:33:06.709Z
     version: 1
+testing.testcasesketch.find-problems-only-warns-about-a-package-at-another-version-naming-the-pinned-one:
+  id: f54b2f16-34ea-4780-a5c7-c5b2f58c9505
+  path: testing.testcasesketch.find-problems-only-warns-about-a-package-at-another-version-naming-the-pinned-one
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: findProblems > only warns about a package at another version, naming the pinned one
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: scripts/check-install.test.mjs
+        symbol: findProblems > only warns about a package at another version, naming the pinned one
+  metadata:
+    created_at: 2026-12-23T16:34:23.490Z
+    updated_at: 2026-12-23T16:34:23.490Z
+    version: 1
+testing.testcasesketch.find-problems-passes-when-every-package-is-installed-at-the-pinned-version:
+  id: 47b03280-6969-48e7-9f2a-a1f8f8692b60
+  path: testing.testcasesketch.find-problems-passes-when-every-package-is-installed-at-the-pinned-version
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: findProblems > passes when every package is installed at the pinned version
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: scripts/check-install.test.mjs
+        symbol: findProblems > passes when every package is installed at the pinned version
+  metadata:
+    created_at: 2026-12-23T16:30:46.126Z
+    updated_at: 2026-12-23T16:30:46.126Z
+    version: 1
 testing.testcasesketch.find-problems-passes-when-the-pin-the-install-and-every-tag-agree:
   id: a65c59e3-687b-42eb-b671-e9f80dad7152
   path: testing.testcasesketch.find-problems-passes-when-the-pin-the-install-and-every-tag-agree
@@ -7344,6 +7470,24 @@ testing.testcasesketch.find-problems-reports-every-workflow-that-differs:
   metadata:
     created_at: 2026-12-22T19:33:06.709Z
     updated_at: 2026-12-22T19:33:06.709Z
+    version: 1
+testing.testcasesketch.find-problems-shortens-a-long-list:
+  id: ef729059-54c1-4b26-8cd8-472fad6fffe5
+  path: testing.testcasesketch.find-problems-shortens-a-long-list
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: findProblems > shortens a long list
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: scripts/check-install.test.mjs
+        symbol: findProblems > shortens a long list
+  metadata:
+    created_at: 2026-12-23T16:30:46.126Z
+    updated_at: 2026-12-23T16:30:46.126Z
     version: 1
 testing.testcasesketch.finite-positions-puts-a-node-without-a-finite-position-back-where-it-started:
   id: 861d3835-6e49-4f9e-9bc9-bb3750c49436
@@ -36554,6 +36698,24 @@ testing.testcasesketch.main-check-validates-the-fragments-and-writes-nothing:
     created_at: 2026-12-22T13:48:22.401Z
     updated_at: 2026-12-22T13:48:22.401Z
     version: 1
+testing.testcasesketch.main-does-not-read-a-node-modules-in-a-directory-above-the-checkout:
+  id: eba944e4-bb3a-4d3c-97fc-422b8a528f2d
+  path: testing.testcasesketch.main-does-not-read-a-node-modules-in-a-directory-above-the-checkout
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: main > does not read a node_modules in a directory above the checkout
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: scripts/check-install.test.mjs
+        symbol: main > does not read a node_modules in a directory above the checkout
+  metadata:
+    created_at: 2026-12-23T16:34:23.490Z
+    updated_at: 2026-12-23T16:34:23.490Z
+    version: 1
 testing.testcasesketch.main-expect-none-fails-naming-the-fragments-left-with-the-recovery-after-a-pushed-tag:
   id: 00690560-7407-47f9-8614-f965cfabc929
   path: testing.testcasesketch.main-expect-none-fails-naming-the-fragments-left-with-the-recovery-after-a-pushed-tag
@@ -36698,6 +36860,42 @@ testing.testcasesketch.main-expect-section-rejects-options-it-does-not-use:
     created_at: 2026-12-22T13:59:35.897Z
     updated_at: 2026-12-22T13:59:35.897Z
     version: 1
+testing.testcasesketch.main-fails-when-a-dev-dependency-is-missing-from-the-checkout-own-node-modules:
+  id: 01698fc9-cb68-48f1-b783-e4fa64fbe0fc
+  path: testing.testcasesketch.main-fails-when-a-dev-dependency-is-missing-from-the-checkout-own-node-modules
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: main > fails when a devDependency is missing from the checkout own node_modules
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: scripts/check-install.test.mjs
+        symbol: main > fails when a devDependency is missing from the checkout own node_modules
+  metadata:
+    created_at: 2026-12-23T16:30:46.126Z
+    updated_at: 2026-12-23T16:30:46.126Z
+    version: 1
+testing.testcasesketch.main-fails-with-the-npm-ci-message-in-a-checkout-with-no-node-modules:
+  id: 9903f7ed-9915-4f9e-9852-40f3fa876174
+  path: testing.testcasesketch.main-fails-with-the-npm-ci-message-in-a-checkout-with-no-node-modules
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: main > fails with the npm ci message in a checkout with no node_modules
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: scripts/check-install.test.mjs
+        symbol: main > fails with the npm ci message in a checkout with no node_modules
+  metadata:
+    created_at: 2026-12-23T16:30:46.126Z
+    updated_at: 2026-12-23T16:30:46.126Z
+    version: 1
 testing.testcasesketch.main-options-gathers-for-package-jsons-version-dated-today:
   id: 9197120b-7feb-47a6-9a71-68d14470767b
   path: testing.testcasesketch.main-options-gathers-for-package-jsons-version-dated-today
@@ -36806,6 +37004,24 @@ testing.testcasesketch.main-options-takes-a-version-and-a-date:
     created_at: 2026-12-22T13:48:22.401Z
     updated_at: 2026-12-22T13:48:22.401Z
     version: 1
+testing.testcasesketch.main-passes-when-the-install-matches-the-lockfile:
+  id: a880bcf8-9d5e-4822-a695-d8d995e60804
+  path: testing.testcasesketch.main-passes-when-the-install-matches-the-lockfile
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: main > passes when the install matches the lockfile
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: scripts/check-install.test.mjs
+        symbol: main > passes when the install matches the lockfile
+  metadata:
+    created_at: 2026-12-23T16:30:46.126Z
+    updated_at: 2026-12-23T16:30:46.126Z
+    version: 1
 testing.testcasesketch.main-returns-0-and-says-so-when-everything-matches-and-ignores-non-yaml-files:
   id: 53813547-ade1-4e7a-838e-45ce60b86a7a
   path: testing.testcasesketch.main-returns-0-and-says-so-when-everything-matches-and-ignores-non-yaml-files
@@ -36859,6 +37075,24 @@ testing.testcasesketch.main-throws-a-clear-error-when-playwright-test-is-not-ins
   metadata:
     created_at: 2026-12-22T19:33:06.709Z
     updated_at: 2026-12-22T19:33:06.709Z
+    version: 1
+testing.testcasesketch.main-warns-and-still-passes-when-a-package-is-at-another-version:
+  id: 61ea8b04-e48a-4a00-aff2-9917838b93c6
+  path: testing.testcasesketch.main-warns-and-still-passes-when-a-package-is-at-another-version
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: main > warns, and still passes, when a package is at another version
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: scripts/check-install.test.mjs
+        symbol: main > warns, and still passes, when a package is at another version
+  metadata:
+    created_at: 2026-12-23T16:34:23.490Z
+    updated_at: 2026-12-23T16:34:23.490Z
     version: 1
 testing.testcasesketch.map-canvas-pin-popover-inside-a-modal-the-first-escape-closes-only-the-pin-popover-the-second-e5147256:
   id: 54d9c053-9011-4903-8742-41ced186afd2

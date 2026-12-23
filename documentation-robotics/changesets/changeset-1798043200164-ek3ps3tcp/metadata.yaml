@@ -1,0 +1,15 @@
+id: changeset-1798043200164-ek3ps3tcp
+name: 784-install-preflight
+description: |-
+  Repo tooling (#784): `npm run test:unit` runs a preflight (`scripts/check-install.mjs`, as `pretest:unit`) that fails at once, saying to run `npm ci` in this checkout, when it has no node_modules of its own or lacks a package package-lock.json pins; a package at another version only warns. A worktree otherwise resolves the main checkout's older install, which lacks `jsdom`.
+
+  **In scope:** an `Install Preflight Checker` application component and function, the script artifact that realizes it, its Vitest coverage target and test sketches; the `npm test / npm run test:unit` process and automated test execution access the script; Vitest's and that process's descriptions name it.
+
+  **Done when:** the model has these elements wired like the Playwright image checker; no package element changes.
+created: 2026-12-23T16:26:40.193Z
+modified: 2026-12-23T16:36:33.756Z
+status: committed
+baseSnapshot: v2:sha256:0501667695efbbea31054c6cea14f7d500fd716aaed90dc580e8b85e1fb64277
+origin:
+  kind: plan
+purpose: plan
