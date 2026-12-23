@@ -176,11 +176,15 @@ test.describe('Table states', () => {
     const header = (page: Page) => page.locator('[data-testid="sticky-table"] thead th').first()
     const row = (page: Page) => page.locator('[data-testid="sticky-table"] tbody tr[data-row-key="l_15"]')
 
-    test('a row takes the header\'s height as its scroll margin', async ({ page }) => {
-      const headerHeight = (await header(page).boundingBox())!.height
-      const margin = await row(page).evaluate((el) => parseFloat(getComputedStyle(el).scrollMarginTop))
-      expect(margin).toBeCloseTo(headerHeight, 0)
-    })
+    // A selectable table's header holds the select-all checkbox, whose own margin makes the header taller.
+    for (const [kind, testId] of [['a plain', 'sticky-table'], ['a selectable', 'pages-table']]) {
+      test(`${kind} table's row takes the header's height as its scroll margin`, async ({ page }) => {
+        const th = page.locator(`[data-testid="${testId}"] thead th`).first()
+        const headerHeight = (await th.boundingBox())!.height
+        const margin = await page.locator(`[data-testid="${testId}"] tbody tr`).first().evaluate((el) => parseFloat(getComputedStyle(el).scrollMarginTop))
+        expect(margin).toBeCloseTo(headerHeight, 1)
+      })
+    }
 
     test('a click on a row scrolled under a sticky header lands on the row', async ({ page }) => {
       // scrollIntoView honours scroll-margin-top, as Playwright's own scroll-into-view and keyboard
@@ -188,7 +192,8 @@ test.describe('Table states', () => {
       await row(page).evaluate((el) => el.scrollIntoView({ block: 'start' }))
       const headerBox = (await header(page).boundingBox())!
       const rowBox = (await row(page).boundingBox())!
-      expect(rowBox.y).toBeGreaterThanOrEqual(headerBox.y + headerBox.height - 0.5)
+      // Scroll offsets snap to whole pixels, so the row can land up to half a pixel above the margin.
+      expect(rowBox.y).toBeGreaterThanOrEqual(headerBox.y + headerBox.height - 1)
 
       await page.mouse.click(rowBox.x + rowBox.width / 2, rowBox.y + rowBox.height / 2)
       await expect(page.getByTestId('sticky-clicked')).toHaveText('Clicked: l_15')

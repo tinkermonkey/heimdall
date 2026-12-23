@@ -27,6 +27,7 @@ Components the apps asked for: `RadioGroup`, `Pagination`, `Disclosure` and `Sho
 - Tests that find a `HierarchyRow` with `getByRole('button')`, or check `aria-pressed`: use `getByRole('treeitem')` and `aria-selected`. The tree is one tab stop with a roving tabindex, so a test that Tabs from row to row must use the arrow keys (#670).
 - Tests that look for a `Tooltip` card inside its wrapper (`wrapper.querySelector('[role="tooltip"]')`): query `document`, or pass `portal={false}`. The card hides 100ms after the pointer leaves, not at once: assert with a retrying `expect` (#665).
 - Tests that press Escape once to close a `Modal` or `Drawer` and an open panel, `Popover` or `CommandPalette` inside it: the first Escape closes only the panel, the second the dialog (#676, #744).
+- Code with an Escape handler on an ancestor of a `Popover`: the overlay stack listens on `document`, so your handler runs first. `stopPropagation()` there keeps the `Popover` open, and without it your handler also fires on the Escape that closes the `Popover` (#744).
 - Tests that count a `Table`'s container children, or `getByRole('status')`, while it loads: a visually hidden `role="status"` element follows the `<table>` while `loading` is set (#663).
 - Tests that expect `Table` select-all to replace the selection: it adds or removes only the rendered rows and keeps other selected keys (#663).
 - Code that reads a `--shell-*-h` variable's computed text as pixels: it is a `calc()` with the safe-area inset, so read it through `var()` as a length, or measure the element (#743).
