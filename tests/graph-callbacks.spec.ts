@@ -127,10 +127,12 @@ test.describe('GraphCanvas onToggleCollapse', () => {
     await expect(control).toBeVisible()
     await countControlRemovals(page)
 
-    // Rest on the gap between the node and the control, just past the node's edge at mid-height: it is the bridge
-    // hit area alone that holds the control there.
+    // Rest on the gap between the node and the control, midway between the node's edge and the control at mid-height
+    // (so the point stays off the button at any fit scale): it is the bridge hit area alone that holds the control there.
     const nodeBox = (await page.locator('[data-testid="graph-node-parent"]').boundingBox())!
-    const gap = { x: nodeBox.x + nodeBox.width + 2, y: nodeBox.y + nodeBox.height / 2 }
+    const controlBox = (await control.boundingBox())!
+    const nodeRight = nodeBox.x + nodeBox.width
+    const gap = { x: nodeRight + (controlBox.x - nodeRight) / 2, y: nodeBox.y + nodeBox.height / 2 }
     await page.mouse.move(gap.x, gap.y, { steps: 12 })
     await page.waitForTimeout(100)
     expect(await page.evaluate(([x, y]) => document.elementFromPoint(x, y)?.getAttribute('class'), [gap.x, gap.y])).toBe('graph-collapse-control-gap')
