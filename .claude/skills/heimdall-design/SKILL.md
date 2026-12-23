@@ -69,7 +69,7 @@ Tokens: `--status-ok`, `--status-warn`, `--status-error` (each with `-bg` and `-
 
 ## Radius, shadows, motion
 
-- Radius tokens: `--radius-sm` 4px, `--radius-md` 6px, `--radius-lg` 8px, `--radius-xl` 12px. Chips, buttons and inputs take 4–6px; cards and panels 8px (`--radius-lg`); modals only 10–12px (`--radius-xl`). No pills except env badges and status dots (`--radius-full`).
+- Radius tokens: `--radius-sm` 4px, `--radius-md` 6px, `--radius-lg` 8px, `--radius-xl` 12px. Chips take `--radius-sm` (4px); buttons and inputs `--radius-md` (6px); cards and panels `--radius-lg` (8px); modals only `--radius-xl` (10–12px; the token is 12px). No pills except env badges and status dots (`--radius-full`).
 - Shadows almost never. Cards use a border only (`1px solid rgb(var(--canvas-border))`). Modal: `var(--shadow-modal)`; toast: `var(--shadow-toast)`.
 - Hover: the background lifts one neutral step, never a color tint.
 - Animations: 80–180ms ease for hovers and modals. No bouncy easing, no transforms on press, no ripples.

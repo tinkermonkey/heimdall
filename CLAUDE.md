@@ -167,7 +167,7 @@ Icon spec: Lucide-style outline, 24×24 viewBox, `strokeWidth={1.75}`, `currentC
 - Body default: 14px (`text-sm`); page H1: 24px (IDE density, not typical web)
 - Mono eyebrows: 10–11px, `letter-spacing: 0.06–0.12em`, uppercase, `canvas-fg-3` color
 
-**Radius:** 4–6px chips/buttons/inputs (`rounded-sm`), 8px cards/panels (`rounded-md`), 10–12px modals only (`rounded-lg`). No pills except env badges and dots.
+**Radius:** 4px `--radius-sm` and 6px `--radius-md` for chips, buttons and inputs, 8px `--radius-lg` for cards/panels, 10–12px `--radius-xl` for modals only (`--radius-xl` is 12px). Tailwind's `rounded-sm/md/lg/xl` map to the same tokens. No pills except env badges and dots.
 
 **Shadows:** almost never. Modal: `shadow-modal` (`0 24px 64px -16px rgba(0,0,0,0.55)`). Cards use border only.
 
