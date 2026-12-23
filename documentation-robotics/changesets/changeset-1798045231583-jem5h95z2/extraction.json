@@ -1,0 +1,126 @@
+{
+  "version": 1,
+  "changesetId": "changeset-1798045231583-jem5h95z2",
+  "changesetName": "extract-7cc960d..861c16d",
+  "gitHead": "107a2eb5b1fcd103766e681234e93d269403e9bf",
+  "since": "origin/main",
+  "base": "7cc960d3941a812b4592a2a73e44d226fe49aae7",
+  "layers": null,
+  "writtenAt": "2026-12-23T17:10:30.721Z",
+  "staged": [
+    {
+      "id": "testing.testcasesketch.head-hit-rect-collapses-to-nothing-in-a-column-no-wider-than-the-hit-half-width",
+      "file": "src/components/branchMapHeadHit.test.ts",
+      "symbol": "headHitRect > collapses to nothing in a column no wider than the hit half-width",
+      "name": "headHitRect > collapses to nothing in a column no wider than the hit half-width",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.head-hit-rect-keeps-the-vertical-extent-whatever-the-column",
+      "file": "src/components/branchMapHeadHit.test.ts",
+      "symbol": "headHitRect > keeps the vertical extent whatever the column",
+      "name": "headHitRect > keeps the vertical extent whatever the column",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.head-hit-rect-leaves-the-rect-whole-at-the-narrowest-column-that-still-holds-the-label",
+      "file": "src/components/branchMapHeadHit.test.ts",
+      "symbol": "headHitRect > leaves the rect whole at the narrowest column that still holds the label",
+      "name": "headHitRect > leaves the rect whole at the narrowest column that still holds the label",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.head-hit-rect-never-reaches-the-next-column-whatever-the-width",
+      "file": "src/components/branchMapHeadHit.test.ts",
+      "symbol": "headHitRect > never reaches the next column, whatever the width",
+      "name": "headHitRect > never reaches the next column, whatever the width",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.head-hit-rect-spans-the-mark-and-the-label-box-in-a-column-with-room",
+      "file": "src/components/branchMapHeadHit.test.ts",
+      "symbol": "headHitRect > spans the mark and the label box in a column with room",
+      "name": "headHitRect > spans the mark and the label box in a column with room",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.head-hit-rect-stops-a-line-hit-half-width-short-of-the-next-column-on-the-label-side",
+      "file": "src/components/branchMapHeadHit.test.ts",
+      "symbol": "headHitRect > stops a line hit half-width short of the next column, on the label side",
+      "name": "headHitRect > stops a line hit half-width short of the next column, on the label side",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.head-hit-rect-stops-short-of-the-previous-column-on-the-mark-side-too",
+      "file": "src/components/branchMapHeadHit.test.ts",
+      "symbol": "headHitRect > stops short of the previous column on the mark side too",
+      "name": "headHitRect > stops short of the previous column on the mark side too",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.head-hit-rect-takes-the-label-to-the-left-of-the-line-the-same-way",
+      "file": "src/components/branchMapHeadHit.test.ts",
+      "symbol": "headHitRect > takes the label to the left of the line the same way",
+      "name": "headHitRect > takes the label to the left of the line the same way",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.branch-map-centered-layout-a-heads-hit-area-stays-off-the-neighbouring-columns-lines-in-a-narrow-fe45983a",
+      "file": "tests/branch-map-centered.spec.ts",
+      "symbol": "BranchMap, centered layout > a head's hit area stays off the neighbouring columns' lines in a narrow layout (${layoutWidth}px)",
+      "name": "BranchMap, centered layout > a head's hit area stays off the neighbouring columns' lines in a narrow layout (400px)",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "application.applicationfunction.centered-branch-map-head-hit-rect",
+      "file": "src/components/branchMapHeadHit.ts",
+      "symbol": "headHitRect",
+      "name": "Centered Branch Map Head Hit Rect",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.head-hit-rect-stops-short-by-the-line-reach-when-lines-are-drawn-heavier-than-their-hit-stroke",
+      "file": "src/components/branchMapHeadHit.test.ts",
+      "symbol": "headHitRect > stops short by the line reach when lines are drawn heavier than their hit stroke",
+      "name": "headHitRect > stops short by the line reach when lines are drawn heavier than their hit stroke",
+      "origin": {
+        "by": "agent"
+      }
+    }
+  ],
+  "updated": [],
+  "candidateDeletes": [],
+  "suggestedLinks": [
+    "application.applicationfunction.centered-branch-map-view::depends-on::application.applicationfunction.centered-branch-map-head-hit-rect",
+    "testing.testcasesketch.head-hit-rect-collapses-to-nothing-in-a-column-no-wider-than-the-hit-half-width::tests::application.applicationfunction.centered-branch-map-head-hit-rect",
+    "testing.testcasesketch.head-hit-rect-keeps-the-vertical-extent-whatever-the-column::tests::application.applicationfunction.centered-branch-map-head-hit-rect",
+    "testing.testcasesketch.head-hit-rect-leaves-the-rect-whole-at-the-narrowest-column-that-still-holds-the-label::tests::application.applicationfunction.centered-branch-map-head-hit-rect",
+    "testing.testcasesketch.head-hit-rect-never-reaches-the-next-column-whatever-the-width::tests::application.applicationfunction.centered-branch-map-head-hit-rect",
+    "testing.testcasesketch.head-hit-rect-spans-the-mark-and-the-label-box-in-a-column-with-room::tests::application.applicationfunction.centered-branch-map-head-hit-rect",
+    "testing.testcasesketch.head-hit-rect-stops-a-line-hit-half-width-short-of-the-next-column-on-the-label-side::tests::application.applicationfunction.centered-branch-map-head-hit-rect",
+    "testing.testcasesketch.head-hit-rect-stops-short-by-the-line-reach-when-lines-are-drawn-heavier-than-their-hit-stroke::tests::application.applicationfunction.centered-branch-map-head-hit-rect",
+    "testing.testcasesketch.head-hit-rect-stops-short-of-the-previous-column-on-the-mark-side-too::tests::application.applicationfunction.centered-branch-map-head-hit-rect",
+    "testing.testcasesketch.head-hit-rect-takes-the-label-to-the-left-of-the-line-the-same-way::tests::application.applicationfunction.centered-branch-map-head-hit-rect"
+  ],
+  "suggestedDeletes": []
+}

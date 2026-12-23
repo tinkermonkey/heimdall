@@ -1,0 +1,14 @@
+id: changeset-1798045231583-jem5h95z2
+name: extract-7cc960d..861c16d
+description: As-built record of the head hit rect clamp (#782) since main, to verify the branchmap-head-hit-column-782 plan.
+created: 2026-12-23T17:00:31.632Z
+modified: 2026-12-23T17:11:00.882Z
+status: recorded
+baseSnapshot: v2:sha256:e82c2bfa8f3cbb1bd68ecf83bbb16f137516d924d2ac031c4f9ca514d9f9f213
+origin:
+  kind: extract
+purpose: verification
+verifies: changeset-1798044694521-06rrh6its
+scope:
+  since: origin/main
+  codeCommit: 861c16d6464ed82a6cfd4abe490113e5dcea2ffd

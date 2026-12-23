@@ -1365,6 +1365,25 @@ testing.testcasesketch.branch-map-centered-layout-a-click-in-the-gap-between-a-h
     created_at: 2026-12-22T19:01:07.922Z
     updated_at: 2026-12-22T19:01:07.922Z
     version: 1
+testing.testcasesketch.branch-map-centered-layout-a-heads-hit-area-stays-off-the-neighbouring-columns-lines-in-a-narrow-18993ef7:
+  id: 71f1846e-5682-4884-8113-805a7c2b6966
+  path: testing.testcasesketch.branch-map-centered-layout-a-heads-hit-area-stays-off-the-neighbouring-columns-lines-in-a-narrow-18993ef7
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: BranchMap, centered layout > a head's hit area stays off the neighbouring columns' lines in a narrow layout (${layoutWidth}px)
+  description: "Run at layoutwidth 400 and 600 on the dense sample: no head's hit rect covers another lane's line, a point on that line at the head's height does not hit the head, and some rect is narrower than the label's 54px reach."
+  attributes:
+    status: automated
+  source_reference:
+    provenance: manual
+    locations:
+      - file: tests/branch-map-centered.spec.ts
+        symbol: BranchMap, centered layout > a head's hit area stays off the neighbouring columns' lines in a narrow layout (${layoutWidth}px)
+  metadata:
+    created_at: 2026-12-23T17:01:01.644Z
+    updated_at: 2026-12-23T17:01:01.644Z
+    version: 1
 testing.testcasesketch.branch-map-centered-layout-a-pointer-in-the-gap-between-a-heads-mark-and-its-label-hovers-the-head:
   id: a7cbd5dd-6c1b-46c6-a857-4efb7a20ca40
   path: testing.testcasesketch.branch-map-centered-layout-a-pointer-in-the-gap-between-a-heads-mark-and-its-label-hovers-the-head
@@ -11584,6 +11603,168 @@ testing.testcasesketch.grid-axis-with-pins-a-channel-packs-its-tracks-before-it-
   metadata:
     created_at: 2026-12-14T15:31:13.667Z
     updated_at: 2026-12-14T15:31:13.667Z
+    version: 1
+testing.testcasesketch.head-hit-rect-collapses-to-nothing-in-a-column-no-wider-than-the-hit-half-width:
+  id: c081316b-d69d-4476-9faf-42f0ecafd1d8
+  path: testing.testcasesketch.head-hit-rect-collapses-to-nothing-in-a-column-no-wider-than-the-hit-half-width
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: headHitRect > collapses to nothing in a column no wider than the hit half-width
+  attributes:
+    status: automated
+  source_reference:
+    provenance: manual
+    locations:
+      - file: src/components/branchMapHeadHit.test.ts
+        symbol: headHitRect > collapses to nothing in a column no wider than the hit half-width
+  metadata:
+    created_at: 2026-12-23T17:01:01.644Z
+    updated_at: 2026-12-23T17:01:01.644Z
+    version: 1
+testing.testcasesketch.head-hit-rect-keeps-the-vertical-extent-whatever-the-column:
+  id: 25cae964-caac-4007-8622-073033025140
+  path: testing.testcasesketch.head-hit-rect-keeps-the-vertical-extent-whatever-the-column
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: headHitRect > keeps the vertical extent whatever the column
+  attributes:
+    status: automated
+  source_reference:
+    provenance: manual
+    locations:
+      - file: src/components/branchMapHeadHit.test.ts
+        symbol: headHitRect > keeps the vertical extent whatever the column
+  metadata:
+    created_at: 2026-12-23T17:01:01.644Z
+    updated_at: 2026-12-23T17:01:01.644Z
+    version: 1
+testing.testcasesketch.head-hit-rect-leaves-the-rect-whole-at-the-narrowest-column-that-still-holds-the-label:
+  id: 793a0442-8ef8-4b7b-b487-a073e18c6377
+  path: testing.testcasesketch.head-hit-rect-leaves-the-rect-whole-at-the-narrowest-column-that-still-holds-the-label
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: headHitRect > leaves the rect whole at the narrowest column that still holds the label
+  attributes:
+    status: automated
+  source_reference:
+    provenance: manual
+    locations:
+      - file: src/components/branchMapHeadHit.test.ts
+        symbol: headHitRect > leaves the rect whole at the narrowest column that still holds the label
+  metadata:
+    created_at: 2026-12-23T17:01:01.644Z
+    updated_at: 2026-12-23T17:01:01.644Z
+    version: 1
+testing.testcasesketch.head-hit-rect-never-reaches-the-next-column-whatever-the-width:
+  id: 720b54fb-ee06-40d8-ad1f-24abd3681c78
+  path: testing.testcasesketch.head-hit-rect-never-reaches-the-next-column-whatever-the-width
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: headHitRect > never reaches the next column, whatever the width
+  attributes:
+    status: automated
+  source_reference:
+    provenance: manual
+    locations:
+      - file: src/components/branchMapHeadHit.test.ts
+        symbol: headHitRect > never reaches the next column, whatever the width
+  metadata:
+    created_at: 2026-12-23T16:58:02.452Z
+    updated_at: 2026-12-23T16:58:02.452Z
+    version: 1
+testing.testcasesketch.head-hit-rect-spans-the-mark-and-the-label-box-in-a-column-with-room:
+  id: 55367f69-d554-4c05-9991-c210a06c8007
+  path: testing.testcasesketch.head-hit-rect-spans-the-mark-and-the-label-box-in-a-column-with-room
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: headHitRect > spans the mark and the label box in a column with room
+  attributes:
+    status: automated
+  source_reference:
+    provenance: manual
+    locations:
+      - file: src/components/branchMapHeadHit.test.ts
+        symbol: headHitRect > spans the mark and the label box in a column with room
+  metadata:
+    created_at: 2026-12-23T16:58:02.452Z
+    updated_at: 2026-12-23T16:58:02.452Z
+    version: 1
+testing.testcasesketch.head-hit-rect-stops-a-line-hit-half-width-short-of-the-next-column-on-the-label-side:
+  id: d9b5abc1-84c8-4ed6-819e-1da000d26a5f
+  path: testing.testcasesketch.head-hit-rect-stops-a-line-hit-half-width-short-of-the-next-column-on-the-label-side
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: headHitRect > stops a line hit half-width short of the next column, on the label side
+  attributes:
+    status: automated
+  source_reference:
+    provenance: manual
+    locations:
+      - file: src/components/branchMapHeadHit.test.ts
+        symbol: headHitRect > stops a line hit half-width short of the next column, on the label side
+  metadata:
+    created_at: 2026-12-23T16:58:02.452Z
+    updated_at: 2026-12-23T16:58:02.452Z
+    version: 1
+testing.testcasesketch.head-hit-rect-stops-short-by-the-line-reach-when-lines-are-drawn-heavier-than-their-hit-stroke:
+  id: c75964ef-fd79-43c0-a41c-0ea67eb45b4c
+  path: testing.testcasesketch.head-hit-rect-stops-short-by-the-line-reach-when-lines-are-drawn-heavier-than-their-hit-stroke
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: headHitRect > stops short by the line reach when lines are drawn heavier than their hit stroke
+  attributes:
+    status: automated
+  source_reference:
+    provenance: manual
+    locations:
+      - file: src/components/branchMapHeadHit.test.ts
+        symbol: headHitRect > stops short by the line reach when lines are drawn heavier than their hit stroke
+  metadata:
+    created_at: 2026-12-23T17:10:18.072Z
+    updated_at: 2026-12-23T17:10:18.072Z
+    version: 1
+testing.testcasesketch.head-hit-rect-stops-short-of-the-previous-column-on-the-mark-side-too:
+  id: 7b46cea8-ded3-4bd2-bcee-0e5684bfffec
+  path: testing.testcasesketch.head-hit-rect-stops-short-of-the-previous-column-on-the-mark-side-too
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: headHitRect > stops short of the previous column on the mark side too
+  attributes:
+    status: automated
+  source_reference:
+    provenance: manual
+    locations:
+      - file: src/components/branchMapHeadHit.test.ts
+        symbol: headHitRect > stops short of the previous column on the mark side too
+  metadata:
+    created_at: 2026-12-23T17:01:01.644Z
+    updated_at: 2026-12-23T17:01:01.644Z
+    version: 1
+testing.testcasesketch.head-hit-rect-takes-the-label-to-the-left-of-the-line-the-same-way:
+  id: c0ea7274-3192-4c1a-936b-bb3df0ca612f
+  path: testing.testcasesketch.head-hit-rect-takes-the-label-to-the-left-of-the-line-the-same-way
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: headHitRect > takes the label to the left of the line the same way
+  attributes:
+    status: automated
+  source_reference:
+    provenance: manual
+    locations:
+      - file: src/components/branchMapHeadHit.test.ts
+        symbol: headHitRect > takes the label to the left of the line the same way
+  metadata:
+    created_at: 2026-12-23T17:01:01.644Z
+    updated_at: 2026-12-23T17:01:01.644Z
     version: 1
 testing.testcasesketch.held-pin-of-is-the-smallest-id-other-than-the-dragged-node-whatever-the-order-of-the-nodes:
   id: 4ebba0bf-3b14-43e1-968f-915fb2b65bb7

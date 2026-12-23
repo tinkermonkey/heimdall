@@ -207,6 +207,25 @@ testing.testcoveragetarget.centered-branch-map-fold-tests:
     created_at: 2026-12-09T21:15:25.266Z
     updated_at: 2026-12-09T21:15:25.266Z
     version: 1
+testing.testcoveragetarget.centered-branch-map-head-hit-rect:
+  id: 49d7c112-6d63-4297-9781-bdcfe2d6bf22
+  path: testing.testcoveragetarget.centered-branch-map-head-hit-rect
+  spec_node_id: testing.testcoveragetarget
+  type: testcoveragetarget
+  layer_id: testing
+  name: Centered Branch Map Head Hit Rect
+  description: "Vitest tests src/components/branchMapHeadHit.test.ts: the rect spans the mark and label box in a column with room, stops short of the neighbouring column's line on both sides, collapses in a column no wider than the line's reach, and keeps its vertical extent."
+  attributes:
+    targetType: library
+    priority: medium
+  source_reference:
+    provenance: manual
+    locations:
+      - file: src/components/branchMapHeadHit.test.ts
+  metadata:
+    created_at: 2026-12-23T16:58:02.452Z
+    updated_at: 2026-12-23T16:58:02.452Z
+    version: 1
 testing.testcoveragetarget.centered-branch-map-layout-tests:
   id: 4a33b8f8-cf88-49ac-a2ac-a5db815a9bd5
   path: testing.testcoveragetarget.centered-branch-map-layout-tests
@@ -271,7 +290,7 @@ testing.testcoveragetarget.centered-branch-map-view-tests:
   type: testcoveragetarget
   layer_id: testing
   name: Centered Branch Map View Tests
-  description: "Playwright spec tests/branch-map-centered.spec.ts on ?example=branch-map-centered: folded, all-history, sub-workstream, weighted (width=tasks), dense-period (data=dense) and House-snapshot (data=house, through the House adapter) baselines in light and dark, plus selection, keyboard, fold control, fit to width, and a click and a hover in the gap between a workstream head's mark and its label."
+  description: "Playwright spec tests/branch-map-centered.spec.ts on ?example=branch-map-centered: folded, all-history, sub-workstream, weighted (width=tasks), dense-period (data=dense) and House-snapshot (data=house, through the House adapter) baselines in light and dark, plus selection, keyboard, fold control, fit to width, a click and a hover in the gap between a workstream head's mark and its label, and, in a narrow layout (layoutwidth=400 and 600), that a head's hit area stays off the neighbouring columns' lines."
   attributes:
     targetType: library
     priority: high
@@ -281,8 +300,8 @@ testing.testcoveragetarget.centered-branch-map-view-tests:
       - file: tests/branch-map-centered.spec.ts
   metadata:
     created_at: 2026-12-10T02:02:21.317Z
-    updated_at: 2026-12-22T19:15:05.828Z
-    version: 2
+    updated_at: 2026-12-23T17:10:57.423Z
+    version: 3
 testing.testcoveragetarget.changelog-gather-script-tests:
   id: c3e03989-ed64-4a15-b319-279bdd546400
   path: testing.testcoveragetarget.changelog-gather-script-tests
