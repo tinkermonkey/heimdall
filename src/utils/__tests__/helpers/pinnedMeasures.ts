@@ -19,7 +19,7 @@ import type { OrthogonalLayoutEdge, OrthogonalLayoutResult } from '../../orthogo
 /** What a measure reads of a run: where every node sits, and the base cell pitch of its axes. */
 export type Placement = Pick<OrthogonalLayoutResult, 'positions' | 'cell'>
 
-/** A drag: the node dragged and where it is dropped (its top-left-origin position, as GraphCanvas pins it). */
+/** A drag: the node dragged and where it is dropped (a position in the layout's own coordinates, the cell-centre anchors it reports and GraphCanvas pins). */
 export interface Drag {
   kind: 'node-11' | 'hub-drop' | 'leaf-drop' | 'by'
   dragged: string
@@ -110,6 +110,10 @@ export function pinnedDragOf(ids: readonly string[], edges: readonly Pick<Orthog
 }
 
 const lineKey = (v: number) => Math.round(v * 2) / 2
+/**
+ * A node kept its exact place. Deliberately exact (1e-6), not the half pixel `MOVE_EPSILON` the move checks allow: the loop reads a
+ * node that kept its coordinate this way when it decides which nodes a line took with it, so the two are not made one.
+ */
 const stayed = (before: Placement, after: Placement, id: string) => {
   const a = before.positions.get(id)!, b = after.positions.get(id)!
   return Math.abs(a.x - b.x) < 1e-6 && Math.abs(a.y - b.y) < 1e-6
@@ -250,15 +254,25 @@ export function pinnedGapGrowth(before: Placement, after: Placement, dragged: st
   return worst
 }
 
-/** Nodes that overlap another by area (touching boxes do not overlap). */
+/** An overlap of this much or less on an axis is touching, not overlapping: the layout leaves nodes exactly adjacent and float error can read a ~1e-11 px "overlap" (the loop's `OVERLAP_EPSILON_PX`). */
+const OVERLAP_EPSILON = 0.5
+
+/** Nodes that overlap another by more than half a pixel on both axes (boxes centred on their positions; touching boxes do not overlap). */
 export function boxOverlaps(nodes: readonly Pick<LayoutNode, 'id' | 'width' | 'height'>[], positions: ReadonlyMap<string, Point>): number {
   let n = 0
   for (let i = 0; i < nodes.length; i++) for (let j = i + 1; j < nodes.length; j++) {
     const a = positions.get(nodes[i].id), b = positions.get(nodes[j].id)
     if (!a || !b) continue
-    if (Math.abs(a.x - b.x) < (nodes[i].width + nodes[j].width) / 2 && Math.abs(a.y - b.y) < (nodes[j].height + nodes[i].height) / 2) n++
+    const dx = (nodes[i].width + nodes[j].width) / 2 - Math.abs(a.x - b.x)
+    const dy = (nodes[i].height + nodes[j].height) / 2 - Math.abs(a.y - b.y)
+    if (dx > OVERLAP_EPSILON && dy > OVERLAP_EPSILON) n++
   }
   return n
+}
+
+/** Every edge has a route of at least two finite points (the loop reads a drag whose run drops a route as not measurable, and the check fails). */
+export function routesOk(routes: readonly (readonly Point[])[], edgeCount: number): boolean {
+  return routes.length === edgeCount && routes.every(r => r.length >= 2 && r.every(p => Number.isFinite(p.x) && Number.isFinite(p.y)))
 }
 
 /** The nodes a still re-run moved: ids whose position differs by more than half a pixel, or is gone (`pinned-still-held`). */

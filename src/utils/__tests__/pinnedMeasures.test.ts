@@ -1,7 +1,7 @@
 import { describe, it, expect } from 'vitest'
 import type { Point } from '../graph'
 import {
-  boxOverlaps, heldPinOf, pinAt, pinnedDragOf, pinnedDragViolations, pinnedGapGrowth, pinsMoved, stillMoved,
+  boxOverlaps, heldPinOf, pinAt, pinnedDragOf, pinnedDragViolations, pinnedGapGrowth, pinsMoved, routesOk, stillMoved,
   type Placement,
 } from './helpers/pinnedMeasures'
 import { coldRun, scenarioOf } from './helpers/pinnedScenarios'
@@ -44,10 +44,22 @@ describe('pinnedGapGrowth (pinned-drag-gap)', () => {
     expect(g.ratio).toBeCloseTo(111 / 222, 10)
   })
 
-  it('does not count a gap that opened between lines a node left (that node changed cell, not the gap)', () => {
-    // f jumps to the first row's line: row three keeps only e, so the gaps beside it are not clean.
-    const g = pinnedGapGrowth(before, place(CELL, { ...GRID, e: [0, 600], f: [222, 0], z: [700, 700] }), 'z', 'a')
-    expect(g.ratio).toBe(0)
+  it('does not count a gap beside a line that changed cell (that line jumped, the gap did not open)', () => {
+    // Four rows; the second row's two nodes jump to y = 500, past the rows below. Read as a gap, the second line sits 386 px
+    // further from the first than it did; it is a line that changed cell, and is left out.
+    const rows = place(CELL, { a: [0, 0], b: [222, 0], c: [0, 114], d: [222, 114], e: [0, 228], f: [222, 228], g: [0, 342], h: [222, 342], z: [600, 600] })
+    const jumped = place(CELL, { a: [0, 0], b: [222, 0], c: [0, 500], d: [222, 500], e: [0, 228], f: [222, 228], g: [0, 342], h: [222, 342], z: [700, 700] })
+    expect(pinnedDragViolations(rows, jumped, 'z', 'a').changedIds?.sort()).toEqual(['c', 'd'])
+    expect(pinnedGapGrowth(rows, jumped, 'z', 'a')).toEqual({ ratio: 0, px: 0, axis: null })
+  })
+
+  it('does not count a gap beside a line that split (a node left on the old coordinate while the rest of its line was pushed)', () => {
+    // The third row's e and f are pushed 100 px down, e2 stays where it was (it changed no cell, so it is not "changed"), and the
+    // fourth row is pushed with them. Read from e2 the fourth row opened a 100 px gap; the third row is not one line any more.
+    const rows = place(CELL, { a: [0, 0], b: [222, 0], c: [0, 114], d: [222, 114], e: [0, 228], f: [222, 228], e2: [444, 228], g: [0, 342], h: [222, 342], z: [600, 600] })
+    const split = place(CELL, { a: [0, 0], b: [222, 0], c: [0, 114], d: [222, 114], e: [0, 328], f: [222, 328], e2: [444, 228], g: [0, 442], h: [222, 442], z: [700, 700] })
+    expect(pinnedDragViolations(rows, split, 'z', 'a')).toMatchObject({ changedCells: 0, violations: 0 })
+    expect(pinnedGapGrowth(rows, split, 'z', 'a')).toEqual({ ratio: 0, px: 0, axis: null })
   })
 })
 
@@ -67,13 +79,28 @@ describe('pinnedDragViolations (pinned-drag-held)', () => {
     expect(v).toMatchObject({ toward: 3, changedCells: 0, violations: 3 })
   })
 
-  it('allows one node to change cell (the one the drop landed on) and counts the second', () => {
-    // b lands on d's row and d on b's: two nodes swapped rows.
-    const one = pinnedDragViolations(before, place(CELL, { ...GRID, b: [222, 114], d: [222, 0], z: [700, 700] }), 'z', 'a')
-    expect(one.changedCells).toBeGreaterThanOrEqual(1)
-    const two = pinnedDragViolations(before, place(CELL, { ...GRID, b: [444, 0], c: [0, 342], z: [700, 700] }), 'z', 'a')
-    expect(two.changedCells).toBeGreaterThanOrEqual(2)
-    expect(two.violations).toBeGreaterThanOrEqual(1)
+  it('allows one node to change cell (the one the drop landed on)', () => {
+    // d leaves its row for a free one below the rest: the only node that changed cell.
+    const one = pinnedDragViolations(before, place(CELL, { ...GRID, d: [222, 342], z: [700, 700] }), 'z', 'a')
+    expect(one).toMatchObject({ changedCells: 1, toward: 0, violations: 0 })
+    expect(one.changedIds).toEqual(['d'])
+  })
+
+  it('counts the second node that changed cell', () => {
+    // d leaves its row, and b its column.
+    const two = pinnedDragViolations(before, place(CELL, { ...GRID, d: [222, 342], b: [444, 0], z: [700, 700] }), 'z', 'a')
+    expect(two).toMatchObject({ changedCells: 2, toward: 0, violations: 1 })
+    expect(two.changedIds?.sort()).toEqual(['b', 'd'])
+  })
+
+  it('reads a line that jumped past a line of two nodes as the one node that changed cell, not as the two it passed', () => {
+    // Rows of one node (p), then two (q1, q2). p jumps from the first row to below the second, which is pushed a little:
+    // p is the node that changed cell. Without the ordering pass nothing reads as changed.
+    const rows = place(CELL, { h: [0, 0], p: [200, 114], q1: [400, 228], q2: [600, 228], z: [900, 900] })
+    const after = place(CELL, { h: [0, 0], p: [200, 300], q1: [400, 250], q2: [600, 250], z: [950, 950] })
+    const v = pinnedDragViolations(rows, after, 'z', 'h')
+    expect(v.changedIds).toEqual(['p'])
+    expect(v).toMatchObject({ changedCells: 1, toward: 0, violations: 0 })
   })
 
   it('counts every node that moved when the held pin itself moved (the drawing slid)', () => {
@@ -123,6 +150,24 @@ describe('boxOverlaps', () => {
     expect(boxOverlaps(nodes, at(99, 0))).toBe(1)
     expect(boxOverlaps(nodes, at(100, 0))).toBe(0)
     expect(boxOverlaps(nodes, at(0, 20))).toBe(0)
+  })
+  it('reads half a pixel of overlap (float error, or boxes laid exactly adjacent) as touching', () => {
+    expect(boxOverlaps(nodes, at(99.5, 0))).toBe(0)
+    expect(boxOverlaps(nodes, at(99.4, 0))).toBe(1)
+    expect(boxOverlaps(nodes, at(100 - 1e-11, 0))).toBe(0)
+  })
+})
+
+describe('routesOk', () => {
+  const route = [{ x: 0, y: 0 }, { x: 10, y: 0 }]
+  it('is true when every edge has a route of two finite points', () => {
+    expect(routesOk([route, route], 2)).toBe(true)
+  })
+  it('is false when a route is dropped, empty, a single point or not finite', () => {
+    expect(routesOk([route], 2)).toBe(false)
+    expect(routesOk([route, []], 2)).toBe(false)
+    expect(routesOk([route, [{ x: 0, y: 0 }]], 2)).toBe(false)
+    expect(routesOk([route, [{ x: 0, y: 0 }, { x: NaN, y: 0 }]], 2)).toBe(false)
   })
 })
 

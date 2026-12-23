@@ -5,7 +5,7 @@ import specAll from '../fixtures/pinned-measures/spec-all.json'
 import specStructuralAll from '../fixtures/pinned-measures/spec-structural-all.json'
 import sitemap500 from '../fixtures/pinned-measures/sitemap-500.json'
 import {
-  boxOverlaps, heldPinOf, pinAt, pinnedDragOf, pinnedDragViolations, pinnedGapGrowth, pinsMoved, node11Drag, stillMoved,
+  boxOverlaps, heldPinOf, pinAt, pinnedDragOf, pinnedDragViolations, pinnedGapGrowth, pinsMoved, node11Drag, routesOk, stillMoved,
   type Drag, type DragViolations, type GapGrowth,
 } from './pinnedMeasures'
 
@@ -93,6 +93,8 @@ export interface DragMeasures {
   violations: DragViolations
   /** Boxes that overlap in the drag's output (`pinned-drag-held` adds these to the violations). */
   overlaps: number
+  /** Every edge is routed in the drag's output (the loop fails `pinned-drag-held` when one is not). */
+  routed: boolean
   /** `pinned-drag-gap`: the widest growth of a gap between lines of held nodes, in pitches of its axis. */
   gap: GapGrowth
   /** Pins other than the dragged node that sit more than half a pixel from where they were fed. */
@@ -107,6 +109,7 @@ export function measureDrag(s: Scenario, drag: Drag, before: OrthogonalLayoutRes
     drag, run, held,
     violations: pinnedDragViolations(before, run, drag.dragged, held),
     overlaps: boxOverlaps(s.nodes, run.positions),
+    routed: routesOk(run.routes, s.edges.length),
     gap: pinnedGapGrowth(before, run, drag.dragged, held),
     pinsMoved: pinsMoved(fed.filter(n => n.id !== drag.dragged), run.positions),
   }
@@ -151,7 +154,7 @@ export function hubDropRun(s: Scenario): DragMeasures {
 /**
  * A changed node set over a drawn layout (#623): every node pinned at `run`'s output, then one node removed (the middle
  * one by sorted id, with its edges), or three added unpinned (copies of the first node, each joined by an edge copied from the
- * first edge to a node picked by sorted id, `ids[i * 7]`, as the loop's scaling probe does). The pins fed, and the layout.
+ * first edge to a node picked by sorted id, `sorted[(i * 7) % length]`, as the loop's scaling probe does). The pins fed, and the layout.
  */
 export function removeNode(s: Scenario, run: OrthogonalLayoutResult): { fed: PageNode[]; run: OrthogonalLayoutResult; removed: string } {
   const sorted = [...s.ids].sort()

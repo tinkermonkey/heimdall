@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest'
-import { pinnedDragOf, pinsMoved } from './helpers/pinnedMeasures'
+import { node11Drag, pinnedDragOf, pinsMoved } from './helpers/pinnedMeasures'
 import {
   addNodes, coldRun, dragChain, hubDropRun, measureDrag, removeNode, scenarioOf, stillRerun,
   type DragMeasures, type FixtureName, type Scenario,
@@ -22,7 +22,8 @@ import {
 const TIMEOUT = 120_000
 const GAP_BAR = 1 // pinned-drag-gap: a drag opens no gap wider than a row or column of its own (Austin, 2026-12-14)
 
-const held = (m: DragMeasures) => m.violations.violations + m.overlaps
+/** `pinned-drag-held` as the loop reads it: the violations and the box overlaps; a drag that leaves an edge unrouted is not measurable and fails it. */
+const held = (m: DragMeasures) => (m.routed ? m.violations.violations + m.overlaps : NaN)
 
 describe('pinned drag measures: #607, a leaf dragged on the star at the narrow cards', () => {
   // The scenario of the loop's #607 run: the third of four drags on star@narrow, each fed at the last run's output with
@@ -32,6 +33,8 @@ describe('pinned drag measures: #607, a leaf dragged on the star at the narrow c
   let chain: DragMeasures[]
   const run = () => (chain ??= dragChain(s, steps))
 
+  // On main's layout n361 lands out along the fan, not between the hub and its fan where #607's drop was; the leaf drop
+  // below puts a leaf between them at these cards, which is the geometry #607 is about.
   it('pinned-drag-gap: n361 dragged by (132, -32) opens no gap beyond a row (main 0.00; #607 saw 29.3 pitches, 59.2 on 2026-12-12 main)', { timeout: TIMEOUT }, () => {
     const m = run()[2]
     expect(m.drag.dragged).toBe('n361')
@@ -53,6 +56,15 @@ describe('pinned drag measures: #607, a leaf dragged on the star at the narrow c
   it('pinned-still-held: a still re-run of the last drag moves nothing', { timeout: TIMEOUT }, () => {
     expect(stillRerun(s, run()[2].run)).toEqual([])
   })
+
+  it('pinned-drag-gap: a leaf dropped between the hub and its fan opens no gap beyond a row, holds every pin', { timeout: TIMEOUT }, () => {
+    const drag = pinnedDragOf(s.ids, s.edges, 'leaf-drop', coldRun(s))
+    expect(drag).not.toBeNull()
+    const m = measureDrag(s, drag!)
+    expect(m.gap.ratio).toBeLessThanOrEqual(GAP_BAR)
+    expect(held(m)).toBe(0)
+    expect(stillRerun(s, m.run)).toEqual([])
+  })
 })
 
 describe('pinned drag measures: #622, the hub dropped (and #607, a leaf dropped) on the loop fixtures', () => {
@@ -62,6 +74,13 @@ describe('pinned drag measures: #622, the hub dropped (and #607, a leaf dropped)
 
   describe.each(fixtures)('%s at the default cards (138 x 30)', name => {
     const s = scenarioOf(name, 'default')
+
+    it('pinned-drag-gap: the 11th node moved by (140, 60) opens no gap beyond a row, holds every pin', { timeout: TIMEOUT }, () => {
+      const m = measureDrag(s, node11Drag(s.ids, coldRun(s)))
+      expect(m.drag.kind).toBe('node-11')
+      expect(m.gap.ratio).toBeLessThanOrEqual(GAP_BAR)
+      expect(held(m)).toBe(0)
+    })
 
     it('pinned-drag-gap@hub-drop: dropping the hub opens no gap beyond a row (#622)', { timeout: TIMEOUT }, () => {
       const m = hubDropRun(s)
@@ -99,7 +118,7 @@ describe('pinned drag measures: #623, pins that move when the node set changes',
   // #623 saw star +3 400, sitemap-500 +3 464, spec/structural/all -1 24, spec/all -1 55.
   const memo = new Map<string, number>()
   const movedBy = (s: Scenario, change: 'remove-1' | 'add-3'): number => {
-    const key = `${s.name}:${change}`
+    const key = `${s.name}@${s.cards}:${change}`
     let n = memo.get(key)
     if (n === undefined) {
       const base = hubDropRun(s).run

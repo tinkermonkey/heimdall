@@ -39,12 +39,14 @@ types, the metadata its judges read) is dropped: about 130 KB for the four.
 
 - **#607** (`star`, narrow): the third of four drags, each fed at the last drag's output with every node pinned: `n10` by
   (140, 60), `n144` by (-414, -193), `n361` by (132, -32). The loop's rng seeds the order from the node and profile
-  counts; the three drags are what it picked.
+  counts; the three drags are what it picked. Also its leaf drop (`pinnedDragOf(…, 'leaf-drop')`): a leaf dropped between
+  the hub and its fan, the geometry the issue is about, which main's cold layout no longer puts n361 in.
 - **#622** (`spec-all`, `sitemap-500`, default): the hub dropped into the bottom row, half a column right of the lowest leaf:
-  `api.operation` on spec/all, `p141` on sitemap-500 (`pinnedDragOf(…, 'hub-drop')`).
+  `api.operation` on spec/all, `p141` on sitemap-500 (`pinnedDragOf(…, 'hub-drop')`). Every fixture at the default cards
+  also gets the loop's first drag, the 11th node by (140, 60), and a leaf drop.
 - **#623** (default): from the hub drop's output, every node pinned, then one node removed (the middle id of the sorted ids)
   or three added unpinned (copies of the first node, each joined by an edge copied from the first edge to the node at
-  `sorted[i * 7]`). The count is the pinned nodes placed more than half a pixel from their pin.
+  `sorted[(i * 7) % length]`). The count is the pinned nodes placed more than half a pixel from their pin.
 
 ## The issues' numbers and main's
 
@@ -61,7 +63,7 @@ reproduce them exactly on those commits, which is how the port was checked:
 | #623 sitemap-500, 3 added | 464 | 464 | 0 |
 | #623 spec/structural/all, 1 removed | 24 | 24 | 0 |
 | #623 spec/all, 1 removed | 55 | 55 | 0 |
-| #623 spec/all, 3 added | 0 | 0 | **10** |
+| #623 spec/all, 3 added | not reported | 0 (at 92968b8) | **10** |
 
 Main moved on between the filing and this test: channel-path routing (#629, 587) bused the star's hub fan and snapped
 the drops onto the rows that were already there, and a later page-map change stopped sitemap-500's additions moving
