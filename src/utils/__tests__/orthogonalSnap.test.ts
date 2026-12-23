@@ -458,8 +458,8 @@ describe('orthogonalLayout re-run of a sketch of its own channel output, given t
   const edges: OrthogonalLayoutEdge[] = motivationIntra.edges.map(([source, target]) => ({ source, target }))
   const sketchOf = (nodes: LayoutNode[], res: OrthogonalLayoutResult) => nodes.map(nd => ({ ...nd, ...res.positions.get(nd.id)! }))
 
-  // Its rows sit 146 and 162 apart at default cards, which reads as a uniform grid: the drawn grid was skipped, and the
-  // lattice router redrew it (9 nodes moved at default cards, 3 at narrow).
+  // Its rows sit 146 and 162 apart at default cards, which reads as a uniform grid: the drawn grid was skipped, and it was
+  // redrawn on a uniform pitch, by the lattice router at default cards (9 nodes moved) and the channel router at narrow (3).
   it.each(profiles)('keeps every node of a sketch of its cold output (%s cards)', (_, size) => {
     const nodes = cards(motivationIntra, size)
     const cold = orthogonalLayout(nodes, edges)
@@ -471,6 +471,17 @@ describe('orthogonalLayout re-run of a sketch of its own channel output, given t
       expect(again.stats.heldPin).toBeUndefined()
       expect(moved(cold, again)).toEqual([])
     }
+  }, 30_000)
+
+  // A node dropped exactly onto another's place under scope 'auto': not a sketch (two nodes on one cell), laid out
+  // cold as without the drawn grid. Holding the dropped node's input place shifted every node 162 px (PR #795 review).
+  it('lays out a stacked auto-scope input as without holding a sketch node', () => {
+    const nodes = cards(motivationIntra, profiles[0][1])
+    const cold = orthogonalLayout(nodes, edges)
+    const stacked = sketchOf(nodes, cold).map((nd, i, all) => (i === 0 ? { ...nd, x: all[1].x, y: all[1].y } : nd))
+    const again = orthogonalLayout(stacked, edges, { scope: 'auto', drawnGrid: cold.grid })
+    expect(again.stats.sketch).toBe(false)
+    expect(moved(cold, again, nodes[0].id)).toEqual([])
   }, 30_000)
 
   // A drag's output (the grid it drew passed back) re-run as a sketch: read on the drawn grid but held by no cell, its

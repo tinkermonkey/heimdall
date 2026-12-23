@@ -737,7 +737,9 @@ function runOrthogonalLayout(
     const anchored = firstPin >= 0 || sketch
     const rect = !anchored || rectSnap || latticeInput
     // A pin held on the grid it sits on: the routes keep to the room that grid's channels have (#596).
-    const hold = held >= 0 ? held : sketchHeld
+    // Only a sketch placed as one, its held node on the cell it snapped to: under scope 'auto' input with two nodes
+    // on one cell is laid out cold, and holding a node there would shift the whole drawing (PR #795 review).
+    const hold = held >= 0 ? held : sketch && sketchHeld >= 0 && anchorsHere.includes(sketchHeld) ? sketchHeld : -1
     const room = rect && anchored && hold >= 0 ? heldRoom(col, row, sx, sy) : undefined
     const { routing, groups: channelGroups, hubOf: channelHubOf, stacked: channelStacked } = channelRoutingOf(col, row, room)
     const pw = Math.max(sx.pitch ?? cw, maxW + 2 * clearance + Math.max(lanes, routing.tracksV) * laneSpacing)
