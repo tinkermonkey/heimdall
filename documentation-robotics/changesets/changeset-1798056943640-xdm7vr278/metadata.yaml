@@ -1,0 +1,10 @@
+id: changeset-1798056943640-xdm7vr278
+name: house-milestones-2026-12-23-release-0-28-0
+description: "Mirror House milestones into DR for the 0.28.0 release (#790). Updates `0.28.0 — GraphCanvas controls a mouse can reach` to House's current definition and criteria (status stays active: active → active; House marks it reached after the publish). Adds `Components the image board needs` (active), and `0.27.0 — Components the apps asked for` precedes 0.28.0. No other element changes."
+created: 2026-12-23T20:15:43.679Z
+modified: 2026-12-23T20:18:09.241Z
+status: committed
+baseSnapshot: v2:sha256:7f0b7a071afb05e330ae75734ea0e04e7b3aa04420355edefc489cefe4e4f0ce
+origin:
+  kind: plan
+purpose: plan
