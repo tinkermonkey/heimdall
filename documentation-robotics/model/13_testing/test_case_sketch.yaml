@@ -1276,6 +1276,42 @@ testing.testcasesketch.batch-links-widths-within-one-step-share-a-path-drawn-at-
     created_at: 2026-11-24T19:01:20.537Z
     updated_at: 2026-11-24T19:01:20.537Z
     version: 1
+testing.testcasesketch.box-overlaps-counts-boxes-that-share-area-not-boxes-that-touch:
+  id: 386bc18c-001e-483b-b24a-2ba04c93742c
+  path: testing.testcasesketch.box-overlaps-counts-boxes-that-share-area-not-boxes-that-touch
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: boxOverlaps > counts boxes that share area, not boxes that touch
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: src/utils/__tests__/pinnedMeasures.test.ts
+        symbol: boxOverlaps > counts boxes that share area, not boxes that touch
+  metadata:
+    created_at: 2026-12-23T15:43:05.901Z
+    updated_at: 2026-12-23T15:43:05.901Z
+    version: 1
+testing.testcasesketch.box-overlaps-reads-half-a-pixel-of-overlap-float-error-or-boxes-laid-exactly-adjacent-as-touching:
+  id: 8c41254b-6b54-4f98-ac41-593fd44e3ac8
+  path: testing.testcasesketch.box-overlaps-reads-half-a-pixel-of-overlap-float-error-or-boxes-laid-exactly-adjacent-as-touching
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: boxOverlaps > reads half a pixel of overlap (float error, or boxes laid exactly adjacent) as touching
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: src/utils/__tests__/pinnedMeasures.test.ts
+        symbol: boxOverlaps > reads half a pixel of overlap (float error, or boxes laid exactly adjacent) as touching
+  metadata:
+    created_at: 2026-12-23T15:56:16.642Z
+    updated_at: 2026-12-23T15:56:16.642Z
+    version: 1
 testing.testcasesketch.branch-map-centered-layout-a-click-in-the-gap-between-a-heads-mark-and-its-label-selects-its-line:
   id: a901aa02-8931-422e-ac19-a54f656c24b8
   path: testing.testcasesketch.branch-map-centered-layout-a-click-in-the-gap-between-a-heads-mark-and-its-label-selects-its-line
@@ -11370,6 +11406,24 @@ testing.testcasesketch.grid-axis-with-pins-a-channel-packs-its-tracks-before-it-
   metadata:
     created_at: 2026-12-14T15:31:13.667Z
     updated_at: 2026-12-14T15:31:13.667Z
+    version: 1
+testing.testcasesketch.held-pin-of-is-the-smallest-id-other-than-the-dragged-node-whatever-the-order-of-the-nodes:
+  id: 4ebba0bf-3b14-43e1-968f-915fb2b65bb7
+  path: testing.testcasesketch.held-pin-of-is-the-smallest-id-other-than-the-dragged-node-whatever-the-order-of-the-nodes
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: heldPinOf > is the smallest id other than the dragged node, whatever the order of the nodes
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: src/utils/__tests__/pinnedMeasures.test.ts
+        symbol: heldPinOf > is the smallest id other than the dragged node, whatever the order of the nodes
+  metadata:
+    created_at: 2026-12-23T15:43:05.901Z
+    updated_at: 2026-12-23T15:43:05.901Z
     version: 1
 testing.testcasesketch.hierarchy-key-action-arrow-down-and-arrow-up-move-one-row-and-stop-at-the-ends:
   id: 285edb95-44a8-4f67-ae5b-83f093b3da85
@@ -41482,6 +41536,638 @@ testing.testcasesketch.pause-on-hover-and-focus-pauses-one-toast-without-holding
     created_at: 2026-12-22T01:38:33.758Z
     updated_at: 2026-12-22T01:38:33.758Z
     version: 1
+testing.testcasesketch.pin-at-pins-every-placed-node-at-its-position-and-moves-the-dragged-one-to-the-drop:
+  id: c0b6133d-402c-4065-be1f-14e5060f068f
+  path: testing.testcasesketch.pin-at-pins-every-placed-node-at-its-position-and-moves-the-dragged-one-to-the-drop
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: pinAt > pins every placed node at its position and moves the dragged one to the drop
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: src/utils/__tests__/pinnedMeasures.test.ts
+        symbol: pinAt > pins every placed node at its position and moves the dragged one to the drop
+  metadata:
+    created_at: 2026-12-23T15:43:05.901Z
+    updated_at: 2026-12-23T15:43:05.901Z
+    version: 1
+testing.testcasesketch.pinned-drag-measures-607-a-leaf-dragged-on-the-star-at-the-narrow-cards-pinned-drag-gap-a-leaf-5d466f1c:
+  id: 839787a5-37c8-4cce-8bc3-cc44007088ad
+  path: testing.testcasesketch.pinned-drag-measures-607-a-leaf-dragged-on-the-star-at-the-narrow-cards-pinned-drag-gap-a-leaf-5d466f1c
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: "pinned drag measures: #607, a leaf dragged on the star at the narrow cards > pinned-drag-gap: a leaf dropped between the hub and its fan opens no gap beyond a row, holds every pin"
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: src/utils/__tests__/orthogonalPinnedMeasures.test.ts
+        symbol: "pinned drag measures: #607, a leaf dragged on the star at the narrow cards > pinned-drag-gap: a leaf dropped between the hub and its fan opens no gap beyond a row, holds every pin"
+  metadata:
+    created_at: 2026-12-23T15:56:16.641Z
+    updated_at: 2026-12-23T15:56:16.641Z
+    version: 1
+testing.testcasesketch.pinned-drag-measures-607-a-leaf-dragged-on-the-star-at-the-narrow-cards-pinned-drag-gap-each-of-the-f543b583:
+  id: 9ddc9027-0dc1-4e79-9756-de0c491c80e9
+  path: testing.testcasesketch.pinned-drag-measures-607-a-leaf-dragged-on-the-star-at-the-narrow-cards-pinned-drag-gap-each-of-the-f543b583
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: "pinned drag measures: #607, a leaf dragged on the star at the narrow cards > pinned-drag-gap: each of the three drags opens no gap beyond a row"
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: src/utils/__tests__/orthogonalPinnedMeasures.test.ts
+        symbol: "pinned drag measures: #607, a leaf dragged on the star at the narrow cards > pinned-drag-gap: each of the three drags opens no gap beyond a row"
+  metadata:
+    created_at: 2026-12-23T15:43:05.900Z
+    updated_at: 2026-12-23T15:43:05.900Z
+    version: 1
+testing.testcasesketch.pinned-drag-measures-607-a-leaf-dragged-on-the-star-at-the-narrow-cards-pinned-drag-gap-n361-b0f3da53:
+  id: 2570dba7-3212-45c4-bbc5-55173b366260
+  path: testing.testcasesketch.pinned-drag-measures-607-a-leaf-dragged-on-the-star-at-the-narrow-cards-pinned-drag-gap-n361-b0f3da53
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: "pinned drag measures: #607, a leaf dragged on the star at the narrow cards > pinned-drag-gap: n361 dragged by (132, -32) opens no gap beyond a row (main 0.00; #607 saw 29.3 pitches, 59.2 on 2026-12-12 main)"
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: src/utils/__tests__/orthogonalPinnedMeasures.test.ts
+        symbol: "pinned drag measures: #607, a leaf dragged on the star at the narrow cards > pinned-drag-gap: n361 dragged by (132, -32) opens no gap beyond a row (main 0.00; #607 saw 29.3 pitches, 59.2 on 2026-12-12 main)"
+  metadata:
+    created_at: 2026-12-23T15:43:05.900Z
+    updated_at: 2026-12-23T15:43:05.900Z
+    version: 1
+testing.testcasesketch.pinned-drag-measures-607-a-leaf-dragged-on-the-star-at-the-narrow-cards-pinned-drag-held-every-pin-30260647:
+  id: 8755ab29-8ddd-4902-883f-7be549a91d77
+  path: testing.testcasesketch.pinned-drag-measures-607-a-leaf-dragged-on-the-star-at-the-narrow-cards-pinned-drag-held-every-pin-30260647
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: "pinned drag measures: #607, a leaf dragged on the star at the narrow cards > pinned-drag-held: every pin holds through the three drags, no boxes overlap"
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: src/utils/__tests__/orthogonalPinnedMeasures.test.ts
+        symbol: "pinned drag measures: #607, a leaf dragged on the star at the narrow cards > pinned-drag-held: every pin holds through the three drags, no boxes overlap"
+  metadata:
+    created_at: 2026-12-23T15:43:05.900Z
+    updated_at: 2026-12-23T15:43:05.900Z
+    version: 1
+testing.testcasesketch.pinned-drag-measures-607-a-leaf-dragged-on-the-star-at-the-narrow-cards-pinned-still-held-a-still-358cf738:
+  id: 008b8355-f062-4972-a444-f35b3fbdd4e2
+  path: testing.testcasesketch.pinned-drag-measures-607-a-leaf-dragged-on-the-star-at-the-narrow-cards-pinned-still-held-a-still-358cf738
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: "pinned drag measures: #607, a leaf dragged on the star at the narrow cards > pinned-still-held: a still re-run of the last drag moves nothing"
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: src/utils/__tests__/orthogonalPinnedMeasures.test.ts
+        symbol: "pinned drag measures: #607, a leaf dragged on the star at the narrow cards > pinned-still-held: a still re-run of the last drag moves nothing"
+  metadata:
+    created_at: 2026-12-23T15:43:05.900Z
+    updated_at: 2026-12-23T15:43:05.900Z
+    version: 1
+testing.testcasesketch.pinned-drag-measures-607-a-leaf-dragged-on-the-star-at-the-narrow-cards-pins-moved-no-pin-but-the-c0632666:
+  id: 073d8c83-3917-4104-8039-4e74e42069dc
+  path: testing.testcasesketch.pinned-drag-measures-607-a-leaf-dragged-on-the-star-at-the-narrow-cards-pins-moved-no-pin-but-the-c0632666
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: "pinned drag measures: #607, a leaf dragged on the star at the narrow cards > pins moved: no pin but the dragged one moves in n361's drag (#607 saw 397 move)"
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: src/utils/__tests__/orthogonalPinnedMeasures.test.ts
+        symbol: "pinned drag measures: #607, a leaf dragged on the star at the narrow cards > pins moved: no pin but the dragged one moves in n361's drag (#607 saw 397 move)"
+  metadata:
+    created_at: 2026-12-23T15:43:05.900Z
+    updated_at: 2026-12-23T15:43:05.900Z
+    version: 1
+testing.testcasesketch.pinned-drag-measures-622-the-hub-dropped-and-607-a-leaf-dropped-on-the-loop-fixtures-s-at-the-2a79539f:
+  id: 92aa4bea-1f2c-46b0-9e02-643c74c2e29d
+  path: testing.testcasesketch.pinned-drag-measures-622-the-hub-dropped-and-607-a-leaf-dropped-on-the-loop-fixtures-s-at-the-2a79539f
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: "pinned drag measures: #622, the hub dropped (and #607, a leaf dropped) on the loop fixtures > %s at the default cards (138 x 30) > pinned-drag-gap: dropping a leaf between the hub and its fan opens no gap beyond a row, holds every pin (#607)"
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: src/utils/__tests__/orthogonalPinnedMeasures.test.ts
+        symbol: "pinned drag measures: #622, the hub dropped (and #607, a leaf dropped) on the loop fixtures > %s at the default cards (138 x 30) > pinned-drag-gap: dropping a leaf between the hub and its fan opens no gap beyond a row, holds every pin (#607)"
+  metadata:
+    created_at: 2026-12-23T15:43:05.900Z
+    updated_at: 2026-12-23T15:43:05.900Z
+    version: 1
+testing.testcasesketch.pinned-drag-measures-622-the-hub-dropped-and-607-a-leaf-dropped-on-the-loop-fixtures-s-at-the-70d20ace:
+  id: baa7535f-7508-40d4-b26e-c0beca5b3036
+  path: testing.testcasesketch.pinned-drag-measures-622-the-hub-dropped-and-607-a-leaf-dropped-on-the-loop-fixtures-s-at-the-70d20ace
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: "pinned drag measures: #622, the hub dropped (and #607, a leaf dropped) on the loop fixtures > %s at the default cards (138 x 30) > pinned-still-held: a still re-run of the hub drop moves nothing"
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: src/utils/__tests__/orthogonalPinnedMeasures.test.ts
+        symbol: "pinned drag measures: #622, the hub dropped (and #607, a leaf dropped) on the loop fixtures > %s at the default cards (138 x 30) > pinned-still-held: a still re-run of the hub drop moves nothing"
+  metadata:
+    created_at: 2026-12-23T15:43:05.901Z
+    updated_at: 2026-12-23T15:43:05.901Z
+    version: 1
+testing.testcasesketch.pinned-drag-measures-622-the-hub-dropped-and-607-a-leaf-dropped-on-the-loop-fixtures-s-at-the-bfafe6f4:
+  id: f05a839a-c5d7-4d41-8f8d-4386f900501b
+  path: testing.testcasesketch.pinned-drag-measures-622-the-hub-dropped-and-607-a-leaf-dropped-on-the-loop-fixtures-s-at-the-bfafe6f4
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: "pinned drag measures: #622, the hub dropped (and #607, a leaf dropped) on the loop fixtures > %s at the default cards (138 x 30) > pinned-drag-held: the hub drop holds every pin, no boxes overlap"
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: src/utils/__tests__/orthogonalPinnedMeasures.test.ts
+        symbol: "pinned drag measures: #622, the hub dropped (and #607, a leaf dropped) on the loop fixtures > %s at the default cards (138 x 30) > pinned-drag-held: the hub drop holds every pin, no boxes overlap"
+  metadata:
+    created_at: 2026-12-23T15:43:05.901Z
+    updated_at: 2026-12-23T15:43:05.901Z
+    version: 1
+testing.testcasesketch.pinned-drag-measures-622-the-hub-dropped-and-607-a-leaf-dropped-on-the-loop-fixtures-s-at-the-cae51f71:
+  id: 0eaa0fb4-ee55-4576-8edf-720d83c7ec24
+  path: testing.testcasesketch.pinned-drag-measures-622-the-hub-dropped-and-607-a-leaf-dropped-on-the-loop-fixtures-s-at-the-cae51f71
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: "pinned drag measures: #622, the hub dropped (and #607, a leaf dropped) on the loop fixtures > %s at the default cards (138 x 30) > pinned-drag-gap@hub-drop: dropping the hub opens no gap beyond a row (#622)"
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: src/utils/__tests__/orthogonalPinnedMeasures.test.ts
+        symbol: "pinned drag measures: #622, the hub dropped (and #607, a leaf dropped) on the loop fixtures > %s at the default cards (138 x 30) > pinned-drag-gap@hub-drop: dropping the hub opens no gap beyond a row (#622)"
+  metadata:
+    created_at: 2026-12-23T15:43:05.901Z
+    updated_at: 2026-12-23T15:43:05.901Z
+    version: 1
+testing.testcasesketch.pinned-drag-measures-622-the-hub-dropped-and-607-a-leaf-dropped-on-the-loop-fixtures-s-at-the-e878a104:
+  id: 05d56528-7d96-4dd0-b80e-77459c839a07
+  path: testing.testcasesketch.pinned-drag-measures-622-the-hub-dropped-and-607-a-leaf-dropped-on-the-loop-fixtures-s-at-the-e878a104
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: "pinned drag measures: #622, the hub dropped (and #607, a leaf dropped) on the loop fixtures > %s at the default cards (138 x 30) > pinned-drag-gap: the 11th node moved by (140, 60) opens no gap beyond a row, holds every pin"
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: src/utils/__tests__/orthogonalPinnedMeasures.test.ts
+        symbol: "pinned drag measures: #622, the hub dropped (and #607, a leaf dropped) on the loop fixtures > %s at the default cards (138 x 30) > pinned-drag-gap: the 11th node moved by (140, 60) opens no gap beyond a row, holds every pin"
+  metadata:
+    created_at: 2026-12-23T15:56:16.641Z
+    updated_at: 2026-12-23T15:56:16.641Z
+    version: 1
+testing.testcasesketch.pinned-drag-measures-622-the-hub-dropped-and-607-a-leaf-dropped-on-the-loop-fixtures-the-hub-is-the-816994ae:
+  id: 70315ad3-7def-4788-8cc4-af37c8948b3e
+  path: testing.testcasesketch.pinned-drag-measures-622-the-hub-dropped-and-607-a-leaf-dropped-on-the-loop-fixtures-the-hub-is-the-816994ae
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: "pinned drag measures: #622, the hub dropped (and #607, a leaf dropped) on the loop fixtures > the hub is the node #622 drops: spec/all drops api.operation, sitemap-500 drops p141"
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: src/utils/__tests__/orthogonalPinnedMeasures.test.ts
+        symbol: "pinned drag measures: #622, the hub dropped (and #607, a leaf dropped) on the loop fixtures > the hub is the node #622 drops: spec/all drops api.operation, sitemap-500 drops p141"
+  metadata:
+    created_at: 2026-12-23T15:43:05.901Z
+    updated_at: 2026-12-23T15:43:05.901Z
+    version: 1
+testing.testcasesketch.pinned-drag-measures-623-pins-that-move-when-the-node-set-changes-s-pins-moved-adding-three-nodes-b74e288e:
+  id: c83938f1-5f6f-4d6a-9b57-bd468460794f
+  path: testing.testcasesketch.pinned-drag-measures-623-pins-that-move-when-the-node-set-changes-s-pins-moved-adding-three-nodes-b74e288e
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: "pinned drag measures: #623, pins that move when the node set changes > %s > pins moved: adding three nodes moves no pin"
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: src/utils/__tests__/orthogonalPinnedMeasures.test.ts
+        symbol: "pinned drag measures: #623, pins that move when the node set changes > %s > pins moved: adding three nodes moves no pin"
+  metadata:
+    created_at: 2026-12-23T15:43:05.901Z
+    updated_at: 2026-12-23T15:43:05.901Z
+    version: 1
+testing.testcasesketch.pinned-drag-measures-623-pins-that-move-when-the-node-set-changes-s-pins-moved-removing-one-node-d6ab05f3:
+  id: d3dbe8c0-8de9-4bb6-9f50-4335d23c5573
+  path: testing.testcasesketch.pinned-drag-measures-623-pins-that-move-when-the-node-set-changes-s-pins-moved-removing-one-node-d6ab05f3
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: "pinned drag measures: #623, pins that move when the node set changes > %s > pins moved: removing one node moves no pin"
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: src/utils/__tests__/orthogonalPinnedMeasures.test.ts
+        symbol: "pinned drag measures: #623, pins that move when the node set changes > %s > pins moved: removing one node moves no pin"
+  metadata:
+    created_at: 2026-12-23T15:43:05.901Z
+    updated_at: 2026-12-23T15:43:05.901Z
+    version: 1
+testing.testcasesketch.pinned-drag-measures-623-pins-that-move-when-the-node-set-changes-spec-all-three-nodes-added-known-b5a4c752:
+  id: e0e1f658-f315-4b0a-9e6e-a5f3dc27ff87
+  path: testing.testcasesketch.pinned-drag-measures-623-pins-that-move-when-the-node-set-changes-spec-all-three-nodes-added-known-b5a4c752
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: "pinned drag measures: #623, pins that move when the node set changes > spec-all, three nodes added (known bad: 10 pins move) > pins moved: adding three nodes moves no more pins than it does today (10)"
+  description: "Known-bad ceiling (#623): three nodes added to spec/all move no more than the 10 pins they move on main. Guards against getting worse; the fix tightens it to 0."
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: src/utils/__tests__/orthogonalPinnedMeasures.test.ts
+        symbol: "pinned drag measures: #623, pins that move when the node set changes > spec-all, three nodes added (known bad: 10 pins move) > pins moved: adding three nodes moves no more pins than it does today (10)"
+  metadata:
+    created_at: 2026-12-23T15:43:05.901Z
+    updated_at: 2026-12-23T15:43:05.901Z
+    version: 1
+testing.testcasesketch.pinned-drag-measures-623-pins-that-move-when-the-node-set-changes-spec-all-three-nodes-added-known-fb2ce5f4:
+  id: cfe2c85f-6700-40e4-b15e-a7c5fb0d7c07
+  path: testing.testcasesketch.pinned-drag-measures-623-pins-that-move-when-the-node-set-changes-spec-all-three-nodes-added-known-fb2ce5f4
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: "pinned drag measures: #623, pins that move when the node set changes > spec-all, three nodes added (known bad: 10 pins move) > pins moved: adding three nodes moves no pin"
+  description: "Known-bad (#623): the bar, no pin moves when three nodes are added to spec/all. It is an it.fails: on main 10 pins move, so the test passes only while the defect stands; when the fix lands vitest fails it, and it is deleted."
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: src/utils/__tests__/orthogonalPinnedMeasures.test.ts
+        symbol: "pinned drag measures: #623, pins that move when the node set changes > spec-all, three nodes added (known bad: 10 pins move) > pins moved: adding three nodes moves no pin"
+  metadata:
+    created_at: 2026-12-23T15:43:05.901Z
+    updated_at: 2026-12-23T15:43:05.901Z
+    version: 1
+testing.testcasesketch.pinned-drag-of-drops-the-hub-into-the-bottom-row-half-a-column-right-of-the-lowest-leftmost-leaf:
+  id: 3fb939c7-32a4-4eb2-9e99-f34381e6dcf2
+  path: testing.testcasesketch.pinned-drag-of-drops-the-hub-into-the-bottom-row-half-a-column-right-of-the-lowest-leftmost-leaf
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: pinnedDragOf > drops the hub into the bottom row, half a column right of the lowest, leftmost leaf
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: src/utils/__tests__/pinnedMeasures.test.ts
+        symbol: pinnedDragOf > drops the hub into the bottom row, half a column right of the lowest, leftmost leaf
+  metadata:
+    created_at: 2026-12-23T15:43:05.901Z
+    updated_at: 2026-12-23T15:43:05.901Z
+    version: 1
+testing.testcasesketch.pinned-drag-of-drops-the-hubs-lowest-degree-neighbour-half-a-column-right-of-the-hub-between-the-0ad9d27b:
+  id: f841fab6-11da-4abe-b0a3-fc6d22986e48
+  path: testing.testcasesketch.pinned-drag-of-drops-the-hubs-lowest-degree-neighbour-half-a-column-right-of-the-hub-between-the-0ad9d27b
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: pinnedDragOf > drops the hub's lowest-degree neighbour half a column right of the hub, between the hub and its row
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: src/utils/__tests__/pinnedMeasures.test.ts
+        symbol: pinnedDragOf > drops the hub's lowest-degree neighbour half a column right of the hub, between the hub and its row
+  metadata:
+    created_at: 2026-12-23T15:43:05.901Z
+    updated_at: 2026-12-23T15:43:05.901Z
+    version: 1
+testing.testcasesketch.pinned-drag-of-finds-no-drag-in-a-graph-without-a-hub:
+  id: 4310b06c-6e83-4732-8b65-bec875a8fee5
+  path: testing.testcasesketch.pinned-drag-of-finds-no-drag-in-a-graph-without-a-hub
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: pinnedDragOf > finds no drag in a graph without a hub
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: src/utils/__tests__/pinnedMeasures.test.ts
+        symbol: pinnedDragOf > finds no drag in a graph without a hub
+  metadata:
+    created_at: 2026-12-23T15:43:05.901Z
+    updated_at: 2026-12-23T15:43:05.901Z
+    version: 1
+testing.testcasesketch.pinned-drag-violations-pinned-drag-held-allows-one-node-to-change-cell-the-one-the-drop-landed-on:
+  id: 955cdb0b-fef1-4177-bad0-2167b3fc19e9
+  path: testing.testcasesketch.pinned-drag-violations-pinned-drag-held-allows-one-node-to-change-cell-the-one-the-drop-landed-on
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: pinnedDragViolations (pinned-drag-held) > allows one node to change cell (the one the drop landed on)
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: src/utils/__tests__/pinnedMeasures.test.ts
+        symbol: pinnedDragViolations (pinned-drag-held) > allows one node to change cell (the one the drop landed on)
+  metadata:
+    created_at: 2026-12-23T15:56:16.642Z
+    updated_at: 2026-12-23T15:56:16.642Z
+    version: 1
+testing.testcasesketch.pinned-drag-violations-pinned-drag-held-counts-a-dropped-node-as-lost:
+  id: b3555962-67b4-4450-a93b-32cda5e0668f
+  path: testing.testcasesketch.pinned-drag-violations-pinned-drag-held-counts-a-dropped-node-as-lost
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: pinnedDragViolations (pinned-drag-held) > counts a dropped node as lost
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: src/utils/__tests__/pinnedMeasures.test.ts
+        symbol: pinnedDragViolations (pinned-drag-held) > counts a dropped node as lost
+  metadata:
+    created_at: 2026-12-23T15:43:05.901Z
+    updated_at: 2026-12-23T15:43:05.901Z
+    version: 1
+testing.testcasesketch.pinned-drag-violations-pinned-drag-held-counts-every-node-that-moved-when-the-held-pin-itself-moved-274f7a62:
+  id: a77d4751-6b07-407b-a350-cc0b30cc69e2
+  path: testing.testcasesketch.pinned-drag-violations-pinned-drag-held-counts-every-node-that-moved-when-the-held-pin-itself-moved-274f7a62
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: pinnedDragViolations (pinned-drag-held) > counts every node that moved when the held pin itself moved (the drawing slid)
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: src/utils/__tests__/pinnedMeasures.test.ts
+        symbol: pinnedDragViolations (pinned-drag-held) > counts every node that moved when the held pin itself moved (the drawing slid)
+  metadata:
+    created_at: 2026-12-23T15:43:05.901Z
+    updated_at: 2026-12-23T15:43:05.901Z
+    version: 1
+testing.testcasesketch.pinned-drag-violations-pinned-drag-held-counts-the-pins-of-a-column-pulled-back-toward-the-held-pin-2c276d7b:
+  id: ab99d9ff-a7cd-4943-80ee-af578adaccac
+  path: testing.testcasesketch.pinned-drag-violations-pinned-drag-held-counts-the-pins-of-a-column-pulled-back-toward-the-held-pin-2c276d7b
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: pinnedDragViolations (pinned-drag-held) > counts the pins of a column pulled back toward the held pin, though the column kept its cell
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: src/utils/__tests__/pinnedMeasures.test.ts
+        symbol: pinnedDragViolations (pinned-drag-held) > counts the pins of a column pulled back toward the held pin, though the column kept its cell
+  metadata:
+    created_at: 2026-12-23T15:43:05.902Z
+    updated_at: 2026-12-23T15:43:05.902Z
+    version: 1
+testing.testcasesketch.pinned-drag-violations-pinned-drag-held-counts-the-second-node-that-changed-cell:
+  id: 6110ef17-a264-4ee0-affa-1ba686d5b93e
+  path: testing.testcasesketch.pinned-drag-violations-pinned-drag-held-counts-the-second-node-that-changed-cell
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: pinnedDragViolations (pinned-drag-held) > counts the second node that changed cell
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: src/utils/__tests__/pinnedMeasures.test.ts
+        symbol: pinnedDragViolations (pinned-drag-held) > counts the second node that changed cell
+  metadata:
+    created_at: 2026-12-23T15:56:16.642Z
+    updated_at: 2026-12-23T15:56:16.642Z
+    version: 1
+testing.testcasesketch.pinned-drag-violations-pinned-drag-held-passes-a-drag-that-moved-only-the-dragged-node-and-pushed-a-4992bb8c:
+  id: 9759dbd7-0314-495f-bf76-b6eb860e8d89
+  path: testing.testcasesketch.pinned-drag-violations-pinned-drag-held-passes-a-drag-that-moved-only-the-dragged-node-and-pushed-a-4992bb8c
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: pinnedDragViolations (pinned-drag-held) > passes a drag that moved only the dragged node and pushed a row away from the held pin
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: src/utils/__tests__/pinnedMeasures.test.ts
+        symbol: pinnedDragViolations (pinned-drag-held) > passes a drag that moved only the dragged node and pushed a row away from the held pin
+  metadata:
+    created_at: 2026-12-23T15:43:05.902Z
+    updated_at: 2026-12-23T15:43:05.902Z
+    version: 1
+testing.testcasesketch.pinned-drag-violations-pinned-drag-held-reads-a-line-that-jumped-past-a-line-of-two-nodes-as-the-0f85a705:
+  id: 63af1949-c0d6-452b-b98e-8f1be4c01de5
+  path: testing.testcasesketch.pinned-drag-violations-pinned-drag-held-reads-a-line-that-jumped-past-a-line-of-two-nodes-as-the-0f85a705
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: pinnedDragViolations (pinned-drag-held) > reads a line that jumped past a line of two nodes as the one node that changed cell, not as the two it passed
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: src/utils/__tests__/pinnedMeasures.test.ts
+        symbol: pinnedDragViolations (pinned-drag-held) > reads a line that jumped past a line of two nodes as the one node that changed cell, not as the two it passed
+  metadata:
+    created_at: 2026-12-23T15:56:16.642Z
+    updated_at: 2026-12-23T15:56:16.642Z
+    version: 1
+testing.testcasesketch.pinned-gap-growth-pinned-drag-gap-does-not-count-a-gap-beside-a-line-that-changed-cell-that-line-df7089bf:
+  id: d4050248-9197-48be-9416-7ab990f08c95
+  path: testing.testcasesketch.pinned-gap-growth-pinned-drag-gap-does-not-count-a-gap-beside-a-line-that-changed-cell-that-line-df7089bf
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: pinnedGapGrowth (pinned-drag-gap) > does not count a gap beside a line that changed cell (that line jumped, the gap did not open)
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: src/utils/__tests__/pinnedMeasures.test.ts
+        symbol: pinnedGapGrowth (pinned-drag-gap) > does not count a gap beside a line that changed cell (that line jumped, the gap did not open)
+  metadata:
+    created_at: 2026-12-23T15:56:16.642Z
+    updated_at: 2026-12-23T15:56:16.642Z
+    version: 1
+testing.testcasesketch.pinned-gap-growth-pinned-drag-gap-does-not-count-a-gap-beside-a-line-that-split-a-node-left-on-the-56c6535a:
+  id: 9cc7849c-9e0b-4915-9f93-12dea20b3540
+  path: testing.testcasesketch.pinned-gap-growth-pinned-drag-gap-does-not-count-a-gap-beside-a-line-that-split-a-node-left-on-the-56c6535a
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: pinnedGapGrowth (pinned-drag-gap) > does not count a gap beside a line that split (a node left on the old coordinate while the rest of its line was pushed)
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: src/utils/__tests__/pinnedMeasures.test.ts
+        symbol: pinnedGapGrowth (pinned-drag-gap) > does not count a gap beside a line that split (a node left on the old coordinate while the rest of its line was pushed)
+  metadata:
+    created_at: 2026-12-23T15:56:16.642Z
+    updated_at: 2026-12-23T15:56:16.642Z
+    version: 1
+testing.testcasesketch.pinned-gap-growth-pinned-drag-gap-measures-columns-against-the-column-pitch-not-the-row-pitch:
+  id: bf74aa34-f2b3-4db3-aa4a-a410db29eb84
+  path: testing.testcasesketch.pinned-gap-growth-pinned-drag-gap-measures-columns-against-the-column-pitch-not-the-row-pitch
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: pinnedGapGrowth (pinned-drag-gap) > measures columns against the column pitch, not the row pitch
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: src/utils/__tests__/pinnedMeasures.test.ts
+        symbol: pinnedGapGrowth (pinned-drag-gap) > measures columns against the column pitch, not the row pitch
+  metadata:
+    created_at: 2026-12-23T15:43:05.902Z
+    updated_at: 2026-12-23T15:43:05.902Z
+    version: 1
+testing.testcasesketch.pinned-gap-growth-pinned-drag-gap-reads-a-drag-that-opens-nothing-as-0:
+  id: 35fab3b2-58f3-4ac1-b7ac-d894cbc15377
+  path: testing.testcasesketch.pinned-gap-growth-pinned-drag-gap-reads-a-drag-that-opens-nothing-as-0
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: pinnedGapGrowth (pinned-drag-gap) > reads a drag that opens nothing as 0
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: src/utils/__tests__/pinnedMeasures.test.ts
+        symbol: pinnedGapGrowth (pinned-drag-gap) > reads a drag that opens nothing as 0
+  metadata:
+    created_at: 2026-12-23T15:43:05.902Z
+    updated_at: 2026-12-23T15:43:05.902Z
+    version: 1
+testing.testcasesketch.pinned-gap-growth-pinned-drag-gap-reads-a-gap-wider-than-the-bar-one-pitch-as-more-than-1:
+  id: 61a3c6a2-bef0-43fa-9372-7c0b580fd8dd
+  path: testing.testcasesketch.pinned-gap-growth-pinned-drag-gap-reads-a-gap-wider-than-the-bar-one-pitch-as-more-than-1
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: pinnedGapGrowth (pinned-drag-gap) > reads a gap wider than the bar (one pitch) as more than 1
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: src/utils/__tests__/pinnedMeasures.test.ts
+        symbol: pinnedGapGrowth (pinned-drag-gap) > reads a gap wider than the bar (one pitch) as more than 1
+  metadata:
+    created_at: 2026-12-23T15:43:05.902Z
+    updated_at: 2026-12-23T15:43:05.902Z
+    version: 1
+testing.testcasesketch.pinned-gap-growth-pinned-drag-gap-reads-a-row-pushed-88-px-on-a-114-px-pitch-as-88-114-of-a-row:
+  id: 5bca0a21-45f1-4df8-bd40-16189667e203
+  path: testing.testcasesketch.pinned-gap-growth-pinned-drag-gap-reads-a-row-pushed-88-px-on-a-114-px-pitch-as-88-114-of-a-row
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: pinnedGapGrowth (pinned-drag-gap) > reads a row pushed 88 px on a 114 px pitch as 88 / 114 of a row
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: src/utils/__tests__/pinnedMeasures.test.ts
+        symbol: pinnedGapGrowth (pinned-drag-gap) > reads a row pushed 88 px on a 114 px pitch as 88 / 114 of a row
+  metadata:
+    created_at: 2026-12-23T15:43:05.902Z
+    updated_at: 2026-12-23T15:43:05.902Z
+    version: 1
+testing.testcasesketch.pins-moved-counts-the-pinned-nodes-the-result-placed-more-than-half-a-pixel-away-and-ones-it-dropped:
+  id: 2d0e71f2-1124-4275-adfa-7c6d25414d55
+  path: testing.testcasesketch.pins-moved-counts-the-pinned-nodes-the-result-placed-more-than-half-a-pixel-away-and-ones-it-dropped
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: pinsMoved > counts the pinned nodes the result placed more than half a pixel away, and ones it dropped
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: src/utils/__tests__/pinnedMeasures.test.ts
+        symbol: pinsMoved > counts the pinned nodes the result placed more than half a pixel away, and ones it dropped
+  metadata:
+    created_at: 2026-12-23T15:43:05.902Z
+    updated_at: 2026-12-23T15:43:05.902Z
+    version: 1
+testing.testcasesketch.pins-moved-does-not-count-an-unpinned-node-wherever-it-landed:
+  id: d2c1a453-8bb6-4e92-98e9-e3931cb4f2b9
+  path: testing.testcasesketch.pins-moved-does-not-count-an-unpinned-node-wherever-it-landed
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: pinsMoved > does not count an unpinned node, wherever it landed
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: src/utils/__tests__/pinnedMeasures.test.ts
+        symbol: pinsMoved > does not count an unpinned node, wherever it landed
+  metadata:
+    created_at: 2026-12-23T15:43:05.902Z
+    updated_at: 2026-12-23T15:43:05.902Z
+    version: 1
 testing.testcasesketch.place-edge-labels-drops-a-pill-with-no-clear-position:
   id: 4007b8db-312b-4a01-8ebc-17f8a7c397cb
   path: testing.testcasesketch.place-edge-labels-drops-a-pill-with-no-clear-position
@@ -44556,6 +45242,42 @@ testing.testcasesketch.route-lane-gutters-vertical-the-gutter-runs-above-or-belo
     created_at: 2026-11-24T19:01:20.535Z
     updated_at: 2026-11-24T19:01:20.535Z
     version: 1
+testing.testcasesketch.routes-ok-is-false-when-a-route-is-dropped-empty-a-single-point-or-not-finite:
+  id: 02f96177-4b00-460a-a8fb-d9732d53118b
+  path: testing.testcasesketch.routes-ok-is-false-when-a-route-is-dropped-empty-a-single-point-or-not-finite
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: routesOk > is false when a route is dropped, empty, a single point or not finite
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: src/utils/__tests__/pinnedMeasures.test.ts
+        symbol: routesOk > is false when a route is dropped, empty, a single point or not finite
+  metadata:
+    created_at: 2026-12-23T15:56:16.642Z
+    updated_at: 2026-12-23T15:56:16.642Z
+    version: 1
+testing.testcasesketch.routes-ok-is-true-when-every-edge-has-a-route-of-two-finite-points:
+  id: d81e75dd-a790-4a12-bdb7-69b5ffa7afe5
+  path: testing.testcasesketch.routes-ok-is-true-when-every-edge-has-a-route-of-two-finite-points
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: routesOk > is true when every edge has a route of two finite points
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: src/utils/__tests__/pinnedMeasures.test.ts
+        symbol: routesOk > is true when every edge has a route of two finite points
+  metadata:
+    created_at: 2026-12-23T15:56:16.642Z
+    updated_at: 2026-12-23T15:56:16.642Z
+    version: 1
 testing.testcasesketch.row-menu-keeps-open-default-open-and-on-open-change-off-the-root-element:
   id: 8ca243bb-e2a3-4206-84f8-484e61eec90e
   path: testing.testcasesketch.row-menu-keeps-open-default-open-and-on-open-change-off-the-root-element
@@ -47149,6 +47871,42 @@ testing.testcasesketch.static-sites-server-render-hydration-mobile-hydrates-with
     created_at: 2026-11-24T19:01:20.584Z
     updated_at: 2026-11-24T19:01:20.584Z
     version: 1
+testing.testcasesketch.still-moved-pinned-still-held-counts-a-node-the-re-run-dropped-as-moved:
+  id: 1aada420-674e-4551-a42c-c81beb349a14
+  path: testing.testcasesketch.still-moved-pinned-still-held-counts-a-node-the-re-run-dropped-as-moved
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: stillMoved (pinned-still-held) > counts a node the re-run dropped as moved
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: src/utils/__tests__/pinnedMeasures.test.ts
+        symbol: stillMoved (pinned-still-held) > counts a node the re-run dropped as moved
+  metadata:
+    created_at: 2026-12-23T15:43:05.902Z
+    updated_at: 2026-12-23T15:43:05.902Z
+    version: 1
+testing.testcasesketch.still-moved-pinned-still-held-reads-half-a-pixel-as-still-and-anything-beyond-as-moved:
+  id: c3ee185c-3f84-4012-9a88-afee69711217
+  path: testing.testcasesketch.still-moved-pinned-still-held-reads-half-a-pixel-as-still-and-anything-beyond-as-moved
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: stillMoved (pinned-still-held) > reads half a pixel as still and anything beyond as moved
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: src/utils/__tests__/pinnedMeasures.test.ts
+        symbol: stillMoved (pinned-still-held) > reads half a pixel as still and anything beyond as moved
+  metadata:
+    created_at: 2026-12-23T15:43:05.902Z
+    updated_at: 2026-12-23T15:43:05.902Z
+    version: 1
 testing.testcasesketch.strict-mode-keeps-the-order-a-popover-in-a-modal-closes-first-the-modal-on-the-second-escape:
   id: 33d57ca0-6f2c-42d6-8250-5361cf4ce818
   path: testing.testcasesketch.strict-mode-keeps-the-order-a-popover-in-a-modal-closes-first-the-modal-on-the-second-escape
@@ -48264,6 +49022,25 @@ testing.testcasesketch.table-states-selection-across-pages-the-header-is-indeter
   metadata:
     created_at: 2026-12-22T01:09:57.506Z
     updated_at: 2026-12-22T01:09:57.506Z
+    version: 1
+testing.testcasesketch.the-gap-measure-on-a-real-layout-reads-the-star-at-the-narrow-cards-the-607-graph-with-its-bottom-02cc22db:
+  id: 8977712c-cc8a-4947-bda5-77c03ad6cc89
+  path: testing.testcasesketch.the-gap-measure-on-a-real-layout-reads-the-star-at-the-narrow-cards-the-607-graph-with-its-bottom-02cc22db
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: "the gap measure on a real layout > reads the star at the narrow cards (the #607 graph) with its bottom row pushed five rows down as 5 pitches"
+  description: "Runs the orthogonal layout once (star at the narrow cards, cold) and shifts its bottom row by five pitches by hand: the gap measure reads 5, so it is not vacuous on a real layout."
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: src/utils/__tests__/pinnedMeasures.test.ts
+        symbol: "the gap measure on a real layout > reads the star at the narrow cards (the #607 graph) with its bottom row pushed five rows down as 5 pitches"
+  metadata:
+    created_at: 2026-12-23T15:43:05.902Z
+    updated_at: 2026-12-23T15:43:05.902Z
     version: 1
 testing.testcasesketch.theme-override-ships-after-the-tokens:
   id: a6c96738-6811-4d8f-ab25-edfcde9f6a8f

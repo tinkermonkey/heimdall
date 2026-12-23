@@ -1,0 +1,14 @@
+id: changeset-1798040501756-r9fhtmmbj
+name: extract-c032ece..d206d1c
+description: "As-built record of #786 (test-only): which of the helper and test symbols the change added are elements the model should carry (test case sketches), for verifying against plan pinned-drag-measures-786."
+created: 2026-12-23T15:41:41.784Z
+modified: 2026-12-23T16:02:59.019Z
+status: recorded
+baseSnapshot: v2:sha256:fc81ee4ea2123586c4b173afbb14655c47863bc27bb876c25c8bccc47a133518
+origin:
+  kind: extract
+purpose: verification
+verifies: changeset-1798039539397-cxdk219ax
+scope:
+  since: c032ece6
+  codeCommit: d206d1c164d10656559adc794ffb03fa0956418d

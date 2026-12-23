@@ -1957,6 +1957,25 @@ testing.testcoveragetarget.orthogonal-layout-class-and-fit-extents:
     created_at: 2026-12-13T03:25:00.040Z
     updated_at: 2026-12-13T03:25:00.040Z
     version: 1
+testing.testcoveragetarget.orthogonal-pinned-measures-tests:
+  id: 8697eb27-ce91-4aab-87a2-b7dfa81390bf
+  path: testing.testcoveragetarget.orthogonal-pinned-measures-tests
+  spec_node_id: testing.testcoveragetarget
+  type: testcoveragetarget
+  layer_id: testing
+  name: Orthogonal Pinned Measures Tests
+  description: "Vitest unit tests src/utils/__tests__/orthogonalPinnedMeasures.test.ts (#786): how far a pinned drag or hub drop opens the orthogonal layout (in column or row pitches) and how many pins move after a drag, a node added or removed, and a still re-run, on pathological/star, spec/all, spec/structural/all and sitemap-500 (fixtures/pinned-measures). Today's defects (#607, #622, #623) are recorded as known-bad: it.fails for the bar and a ceiling on today's number, so each orthogonal fix flips its own test. The measures are the helper src/utils/__tests__/helpers/pinnedMeasures.ts, itself tested on hand-built geometry in pinnedMeasures.test.ts."
+  attributes:
+    targetType: application-component
+    priority: high
+  source_reference:
+    provenance: manual
+    locations:
+      - file: src/utils/__tests__/orthogonalPinnedMeasures.test.ts
+  metadata:
+    created_at: 2026-12-23T15:25:45.848Z
+    updated_at: 2026-12-23T15:25:45.848Z
+    version: 1
 testing.testcoveragetarget.orthogonal-port-plan:
   id: 12b5da8b-55d6-44a9-a776-68bd206b01fc
   path: testing.testcoveragetarget.orthogonal-port-plan

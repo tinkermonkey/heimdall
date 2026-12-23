@@ -1,0 +1,14 @@
+id: changeset-1798041353432-8yk36ctvm
+name: extract-c032ece..3d0f2de
+description: As-built extraction of the code at 3d0f2de, files changed since origin/main. Staged by codebase_extract.
+created: 2026-12-23T15:55:53.464Z
+modified: 2026-12-23T16:02:59.029Z
+status: recorded
+baseSnapshot: v2:sha256:fc81ee4ea2123586c4b173afbb14655c47863bc27bb876c25c8bccc47a133518
+origin:
+  kind: extract
+purpose: verification
+verifies: changeset-1798039539397-cxdk219ax
+scope:
+  since: origin/main
+  codeCommit: 3d0f2de4fc2c2a0774620bf08e4ede84877a46fb
