@@ -703,6 +703,27 @@ ux.librarycomponent.drawer:
     created_at: 2026-11-23T16:44:48.924Z
     updated_at: 2026-12-22T21:20:13.622Z
     version: 6
+ux.librarycomponent.drop-zone:
+  id: 3ce4f908-4f17-44ab-8e10-48b85d49c873
+  path: ux.librarycomponent.drop-zone
+  spec_node_id: ux.librarycomponent
+  type: librarycomponent
+  layer_id: ux
+  name: DropZone
+  description: "Drop target overlay over useFileDrop. While a file is dragged over the window (or over `target`, an element) it draws an amber dashed overlay with a label (fixed over the window, or over the target's rectangle), fades in over 120ms (none under reduced motion), and passes pointer events through. It renders through the overlay portal host (resolveOverlayHost) at z-index 1100, above Modal and CommandPalette. A visually hidden polite status region speaks the label while the drag lasts. Takes useFileDrop's options (accept, maxBytes, multiple, onFiles, onRejected, enabled, target) plus label. Always pair it with a file-picker button: dragging is not available from the keyboard (#616)."
+  attributes:
+    type: input
+    category: heimdall-inputs
+    label: DropZone
+  source_reference:
+    provenance: manual
+    locations:
+      - file: src/components/DropZone.tsx
+        symbol: DropZone
+  metadata:
+    created_at: 2026-12-23T17:40:17.638Z
+    updated_at: 2026-12-23T17:40:17.638Z
+    version: 1
 ux.librarycomponent.empty-state:
   id: 67d7d3fb-c67f-4825-b752-4dc90c471de5
   path: ux.librarycomponent.empty-state

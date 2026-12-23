@@ -1,0 +1,718 @@
+{
+  "version": 1,
+  "changesetId": "changeset-1798048201931-tqwholcjc",
+  "changesetName": "extract-00a3698..5b9f722",
+  "gitHead": "17594d46e597e444f1051114f3bf2d8b52a13aeb",
+  "since": "origin/main",
+  "base": "00a36986bfae7163c920087cb3e8433fc127799e",
+  "layers": null,
+  "writtenAt": "2026-12-23T17:59:06.321Z",
+  "staged": [
+    {
+      "id": "testing.testcasesketch.drop-zone-element-follows-the-element-when-the-page-scrolls-during-the-drag",
+      "file": "src/components/__tests__/DropZone.test.tsx",
+      "symbol": "DropZone (element) > follows the element when the page scrolls during the drag",
+      "name": "DropZone (element) > follows the element when the page scrolls during the drag",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.drop-zone-element-shows-the-overlay-for-a-drag-over-the-element-placed-on-its-rectangle-and-not-for-9965bafd",
+      "file": "src/components/__tests__/DropZone.test.tsx",
+      "symbol": "DropZone (element) > shows the overlay for a drag over the element, placed on its rectangle, and not for one outside it",
+      "name": "DropZone (element) > shows the overlay for a drag over the element, placed on its rectangle, and not for one outside it",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.drop-zone-window-announces-the-label-in-a-polite-status-region-that-is-there-before-the-drag-and-4678859c",
+      "file": "src/components/__tests__/DropZone.test.tsx",
+      "symbol": "DropZone (window) > announces the label in a polite status region that is there before the drag, and clears it after",
+      "name": "DropZone (window) > announces the label in a polite status region that is there before the drag, and clears it after",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.drop-zone-window-draws-no-overlay-until-a-file-is-dragged-over-and-an-empty-status-region",
+      "file": "src/components/__tests__/DropZone.test.tsx",
+      "symbol": "DropZone (window) > draws no overlay until a file is dragged over, and an empty status region",
+      "name": "DropZone (window) > draws no overlay until a file is dragged over, and an empty status region",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.drop-zone-window-hides-the-overlay-after-a-drop-and-passes-the-files-on",
+      "file": "src/components/__tests__/DropZone.test.tsx",
+      "symbol": "DropZone (window) > hides the overlay after a drop and passes the files on",
+      "name": "DropZone (window) > hides the overlay after a drop and passes the files on",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.drop-zone-window-hides-the-overlay-from-assistive-technology-since-the-status-region-says-it",
+      "file": "src/components/__tests__/DropZone.test.tsx",
+      "symbol": "DropZone (window) > hides the overlay from assistive technology, since the status region says it",
+      "name": "DropZone (window) > hides the overlay from assistive technology, since the status region says it",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.drop-zone-window-removes-its-overlay-and-status-region-on-unmount",
+      "file": "src/components/__tests__/DropZone.test.tsx",
+      "symbol": "DropZone (window) > removes its overlay and status region on unmount",
+      "name": "DropZone (window) > removes its overlay and status region on unmount",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.drop-zone-window-renders-nothing-while-enabled-is-false-and-nothing-reacts",
+      "file": "src/components/__tests__/DropZone.test.tsx",
+      "symbol": "DropZone (window) > renders nothing while enabled is false, and nothing reacts",
+      "name": "DropZone (window) > renders nothing while enabled is false, and nothing reacts",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.drop-zone-window-shows-the-label-on-an-overlay-while-a-file-is-dragged-over-then-removes-it-on-leave",
+      "file": "src/components/__tests__/DropZone.test.tsx",
+      "symbol": "DropZone (window) > shows the label on an overlay while a file is dragged over, then removes it on leave",
+      "name": "DropZone (window) > shows the label on an overlay while a file is dragged over, then removes it on leave",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.drop-zone-window-stays-away-for-a-drag-that-carries-no-files",
+      "file": "src/components/__tests__/DropZone.test.tsx",
+      "symbol": "DropZone (window) > stays away for a drag that carries no files",
+      "name": "DropZone (window) > stays away for a drag that carries no files",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.drop-zone-window-uses-drop-files-here-without-a-label",
+      "file": "src/components/__tests__/DropZone.test.tsx",
+      "symbol": "DropZone (window) > uses \"Drop files here\" without a label",
+      "name": "DropZone (window) > uses \"Drop files here\" without a label",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.use-file-drop-accept-max-bytes-and-multiple-calls-on-rejected-alone-when-nothing-passed-and-does-9dd7b0cd",
+      "file": "src/hooks/__tests__/useFileDrop.test.tsx",
+      "symbol": "useFileDrop: accept, maxBytes and multiple > calls onRejected alone when nothing passed, and does not need an onRejected",
+      "name": "useFileDrop: accept, maxBytes and multiple > calls onRejected alone when nothing passed, and does not need an onRejected",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.use-file-drop-accept-max-bytes-and-multiple-reads-the-latest-options-and-callbacks-without-b97a8869",
+      "file": "src/hooks/__tests__/useFileDrop.test.tsx",
+      "symbol": "useFileDrop: accept, maxBytes and multiple > reads the latest options and callbacks without listening again",
+      "name": "useFileDrop: accept, maxBytes and multiple > reads the latest options and callbacks without listening again",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.use-file-drop-accept-max-bytes-and-multiple-takes-every-file-when-multiple-is-on",
+      "file": "src/hooks/__tests__/useFileDrop.test.tsx",
+      "symbol": "useFileDrop: accept, maxBytes and multiple > takes every file when multiple is on",
+      "name": "useFileDrop: accept, maxBytes and multiple > takes every file when multiple is on",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.use-file-drop-accept-max-bytes-and-multiple-takes-one-file-when-multiple-is-off-and-turns-the-rest-19a22684",
+      "file": "src/hooks/__tests__/useFileDrop.test.tsx",
+      "symbol": "useFileDrop: accept, maxBytes and multiple > takes one file when multiple is off and turns the rest away as `too-many`",
+      "name": "useFileDrop: accept, maxBytes and multiple > takes one file when multiple is off and turns the rest away as `too-many`",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.use-file-drop-accept-max-bytes-and-multiple-turns-away-a-file-of-another-type-as-type-and-calls-on-d4695725",
+      "file": "src/hooks/__tests__/useFileDrop.test.tsx",
+      "symbol": "useFileDrop: accept, maxBytes and multiple > turns away a file of another type as `type`, and calls onFiles only for the rest",
+      "name": "useFileDrop: accept, maxBytes and multiple > turns away a file of another type as `type`, and calls onFiles only for the rest",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.use-file-drop-accept-max-bytes-and-multiple-turns-away-a-file-over-max-bytes-as-size",
+      "file": "src/hooks/__tests__/useFileDrop.test.tsx",
+      "symbol": "useFileDrop: accept, maxBytes and multiple > turns away a file over maxBytes as `size`",
+      "name": "useFileDrop: accept, maxBytes and multiple > turns away a file over maxBytes as `size`",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.use-file-drop-cleanup-removes-every-listener-it-added-when-it-unmounts-and-later-events-do-nothing",
+      "file": "src/hooks/__tests__/useFileDrop.test.tsx",
+      "symbol": "useFileDrop: cleanup > removes every listener it added when it unmounts, and later events do nothing",
+      "name": "useFileDrop: cleanup > removes every listener it added when it unmounts, and later events do nothing",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.use-file-drop-cleanup-removes-the-element-listeners-from-the-element",
+      "file": "src/hooks/__tests__/useFileDrop.test.tsx",
+      "symbol": "useFileDrop: cleanup > removes the element listeners from the element",
+      "name": "useFileDrop: cleanup > removes the element listeners from the element",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.use-file-drop-drags-a-drop-hands-the-files-over-ends-the-drag-even-with-enters-still-counted-and-is-b7dd6ec2",
+      "file": "src/hooks/__tests__/useFileDrop.test.tsx",
+      "symbol": "useFileDrop: drags > a drop hands the files over, ends the drag even with enters still counted, and is cancelled",
+      "name": "useFileDrop: drags > a drop hands the files over, ends the drag even with enters still counted, and is cancelled",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.use-file-drop-drags-a-drop-with-no-files-calls-nothing",
+      "file": "src/hooks/__tests__/useFileDrop.test.tsx",
+      "symbol": "useFileDrop: drags > a drop with no files calls nothing",
+      "name": "useFileDrop: drags > a drop with no files calls nothing",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.use-file-drop-drags-counts-enters-and-leaves-so-crossing-between-children-does-not-end-the-drag",
+      "file": "src/hooks/__tests__/useFileDrop.test.tsx",
+      "symbol": "useFileDrop: drags > counts enters and leaves, so crossing between children does not end the drag",
+      "name": "useFileDrop: drags > counts enters and leaves, so crossing between children does not end the drag",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.use-file-drop-drags-ignores-a-drag-that-carries-no-files-text-a-link-a-tile-inside-the-page",
+      "file": "src/hooks/__tests__/useFileDrop.test.tsx",
+      "symbol": "useFileDrop: drags > ignores a drag that carries no files: text, a link, a tile inside the page",
+      "name": "useFileDrop: drags > ignores a drag that carries no files: text, a link, a tile inside the page",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.use-file-drop-drags-lets-a-file-drag-drop-dragover-is-cancelled-with-a-copy-effect-so-the-browser-148633aa",
+      "file": "src/hooks/__tests__/useFileDrop.test.tsx",
+      "symbol": "useFileDrop: drags > lets a file drag drop: dragover is cancelled with a copy effect, so the browser does not open the file",
+      "name": "useFileDrop: drags > lets a file drag drop: dragover is cancelled with a copy effect, so the browser does not open the file",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.use-file-drop-drags-never-goes-below-zero-when-a-leave-arrives-without-its-enter",
+      "file": "src/hooks/__tests__/useFileDrop.test.tsx",
+      "symbol": "useFileDrop: drags > never goes below zero when a leave arrives without its enter",
+      "name": "useFileDrop: drags > never goes below zero when a leave arrives without its enter",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.use-file-drop-element-mode-an-element-zone-takes-the-drop-and-a-window-zone-on-the-same-page-does-befc4b8f",
+      "file": "src/hooks/__tests__/useFileDrop.test.tsx",
+      "symbol": "useFileDrop: element mode > an element zone takes the drop, and a window zone on the same page does not take it again",
+      "name": "useFileDrop: element mode > an element zone takes the drop, and a window zone on the same page does not take it again",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.use-file-drop-element-mode-does-not-fall-back-to-the-window-when-the-ref-holds-no-element",
+      "file": "src/hooks/__tests__/useFileDrop.test.tsx",
+      "symbol": "useFileDrop: element mode > does not fall back to the window when the ref holds no element",
+      "name": "useFileDrop: element mode > does not fall back to the window when the ref holds no element",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.use-file-drop-element-mode-ignores-a-drag-a-drop-and-a-paste-outside-the-element",
+      "file": "src/hooks/__tests__/useFileDrop.test.tsx",
+      "symbol": "useFileDrop: element mode > ignores a drag, a drop and a paste outside the element",
+      "name": "useFileDrop: element mode > ignores a drag, a drop and a paste outside the element",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.use-file-drop-element-mode-reacts-to-a-drag-over-the-element-and-its-children-counting-enters-7a36d7df",
+      "file": "src/hooks/__tests__/useFileDrop.test.tsx",
+      "symbol": "useFileDrop: element mode > reacts to a drag over the element and its children, counting enters across them",
+      "name": "useFileDrop: element mode > reacts to a drag over the element and its children, counting enters across them",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.use-file-drop-element-mode-takes-a-paste-while-focus-is-inside-the-element",
+      "file": "src/hooks/__tests__/useFileDrop.test.tsx",
+      "symbol": "useFileDrop: element mode > takes a paste while focus is inside the element",
+      "name": "useFileDrop: element mode > takes a paste while focus is inside the element",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.use-file-drop-enabled-listens-for-nothing-while-enabled-is-false",
+      "file": "src/hooks/__tests__/useFileDrop.test.tsx",
+      "symbol": "useFileDrop: enabled > listens for nothing while enabled is false",
+      "name": "useFileDrop: enabled > listens for nothing while enabled is false",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.use-file-drop-enabled-turning-it-off-ends-a-drag-in-progress-and-turning-it-on-listens-again",
+      "file": "src/hooks/__tests__/useFileDrop.test.tsx",
+      "symbol": "useFileDrop: enabled > turning it off ends a drag in progress, and turning it on listens again",
+      "name": "useFileDrop: enabled > turning it off ends a drag in progress, and turning it on listens again",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.use-file-drop-paste-checks-a-pasted-file-against-accept-max-bytes-and-multiple-like-a-dropped-one",
+      "file": "src/hooks/__tests__/useFileDrop.test.tsx",
+      "symbol": "useFileDrop: paste > checks a pasted file against accept, maxBytes and multiple like a dropped one",
+      "name": "useFileDrop: paste > checks a pasted file against accept, maxBytes and multiple like a dropped one",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.use-file-drop-paste-hands-over-pasted-files-and-cancels-the-paste",
+      "file": "src/hooks/__tests__/useFileDrop.test.tsx",
+      "symbol": "useFileDrop: paste > hands over pasted files and cancels the paste",
+      "name": "useFileDrop: paste > hands over pasted files and cancels the paste",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.use-file-drop-paste-ignores-a-paste-while-a-text-input-a-textarea-or-an-editable-element-has-focus",
+      "file": "src/hooks/__tests__/useFileDrop.test.tsx",
+      "symbol": "useFileDrop: paste > ignores a paste while a text input, a textarea or an editable element has focus",
+      "name": "useFileDrop: paste > ignores a paste while a text input, a textarea or an editable element has focus",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.use-file-drop-paste-ignores-a-paste-with-focus-in-a-text-field-even-when-the-event-is-aimed-at-the-b8e398fc",
+      "file": "src/hooks/__tests__/useFileDrop.test.tsx",
+      "symbol": "useFileDrop: paste > ignores a paste with focus in a text field even when the event is aimed at the page",
+      "name": "useFileDrop: paste > ignores a paste with focus in a text field even when the event is aimed at the page",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.use-file-drop-paste-leaves-a-paste-with-no-files-alone-so-text-still-pastes",
+      "file": "src/hooks/__tests__/useFileDrop.test.tsx",
+      "symbol": "useFileDrop: paste > leaves a paste with no files alone, so text still pastes",
+      "name": "useFileDrop: paste > leaves a paste with no files alone, so text still pastes",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.use-file-drop-paste-takes-a-paste-while-focus-is-on-a-control-that-holds-no-text",
+      "file": "src/hooks/__tests__/useFileDrop.test.tsx",
+      "symbol": "useFileDrop: paste > takes a paste while focus is on a control that holds no text",
+      "name": "useFileDrop: paste > takes a paste while focus is on a control that holds no text",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.accepts-file-matches-a-mime-type-exactly-and-a-wildcard-by-its-type",
+      "file": "src/utils/__tests__/fileDrop.test.ts",
+      "symbol": "acceptsFile > matches a MIME type exactly and a wildcard by its type",
+      "name": "acceptsFile > matches a MIME type exactly and a wildcard by its type",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.accepts-file-matches-an-extension-against-the-end-of-the-name",
+      "file": "src/utils/__tests__/fileDrop.test.ts",
+      "symbol": "acceptsFile > matches an extension against the end of the name",
+      "name": "acceptsFile > matches an extension against the end of the name",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.accepts-file-takes-a-file-that-matches-any-token-whatever-the-case-and-spacing",
+      "file": "src/utils/__tests__/fileDrop.test.ts",
+      "symbol": "acceptsFile > takes a file that matches any token, whatever the case and spacing",
+      "name": "acceptsFile > takes a file that matches any token, whatever the case and spacing",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.accepts-file-takes-every-file-without-an-accept-string-or-with-a-blank-one",
+      "file": "src/utils/__tests__/fileDrop.test.ts",
+      "symbol": "acceptsFile > takes every file without an accept string, or with a blank one",
+      "name": "acceptsFile > takes every file without an accept string, or with a blank one",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.has-files-is-false-for-text-a-link-and-a-drag-with-nothing",
+      "file": "src/utils/__tests__/fileDrop.test.ts",
+      "symbol": "hasFiles > is false for text, a link and a drag with nothing",
+      "name": "hasFiles > is false for text, a link and a drag with nothing",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.has-files-is-true-when-the-drag-carries-files-with-or-without-other-types",
+      "file": "src/utils/__tests__/fileDrop.test.ts",
+      "symbol": "hasFiles > is true when the drag carries Files, with or without other types",
+      "name": "hasFiles > is true when the drag carries Files, with or without other types",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.is-text-field-leaves-out-inputs-that-hold-focus-without-taking-text",
+      "file": "src/utils/__tests__/fileDrop.test.ts",
+      "symbol": "isTextField > leaves out inputs that hold focus without taking text",
+      "name": "isTextField > leaves out inputs that hold focus without taking text",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.is-text-field-takes-a-textarea-and-the-input-types-a-person-types-into",
+      "file": "src/utils/__tests__/fileDrop.test.ts",
+      "symbol": "isTextField > takes a textarea and the input types a person types into",
+      "name": "isTextField > takes a textarea and the input types a person types into",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.is-text-field-takes-an-editable-element-or-one-inside-it-and-nothing-else",
+      "file": "src/utils/__tests__/fileDrop.test.ts",
+      "symbol": "isTextField > takes an editable element, or one inside it, and nothing else",
+      "name": "isTextField > takes an editable element, or one inside it, and nothing else",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.partition-files-does-not-spend-the-single-place-on-a-file-that-was-rejected",
+      "file": "src/utils/__tests__/fileDrop.test.ts",
+      "symbol": "partitionFiles > does not spend the single place on a file that was rejected",
+      "name": "partitionFiles > does not spend the single place on a file that was rejected",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.partition-files-rejects-a-file-of-the-wrong-type-as-type",
+      "file": "src/utils/__tests__/fileDrop.test.ts",
+      "symbol": "partitionFiles > rejects a file of the wrong type as `type`",
+      "name": "partitionFiles > rejects a file of the wrong type as `type`",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.partition-files-rejects-a-file-over-max-bytes-as-size-and-one-exactly-at-it-passes",
+      "file": "src/utils/__tests__/fileDrop.test.ts",
+      "symbol": "partitionFiles > rejects a file over maxBytes as `size`, and one exactly at it passes",
+      "name": "partitionFiles > rejects a file over maxBytes as `size`, and one exactly at it passes",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.partition-files-reports-the-type-before-the-size-for-a-file-that-fails-both",
+      "file": "src/utils/__tests__/fileDrop.test.ts",
+      "symbol": "partitionFiles > reports the type before the size for a file that fails both",
+      "name": "partitionFiles > reports the type before the size for a file that fails both",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.partition-files-takes-a-list-with-no-files",
+      "file": "src/utils/__tests__/fileDrop.test.ts",
+      "symbol": "partitionFiles > takes a list with no files",
+      "name": "partitionFiles > takes a list with no files",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.partition-files-takes-everything-for-a-multiple-drop-with-no-limits",
+      "file": "src/utils/__tests__/fileDrop.test.ts",
+      "symbol": "partitionFiles > takes everything for a multiple drop with no limits",
+      "name": "partitionFiles > takes everything for a multiple drop with no limits",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.partition-files-takes-the-first-file-that-passes-when-multiple-is-off-and-rejects-the-rest-as-too-30a05dc6",
+      "file": "src/utils/__tests__/fileDrop.test.ts",
+      "symbol": "partitionFiles > takes the first file that passes when multiple is off and rejects the rest as `too-many`",
+      "name": "partitionFiles > takes the first file that passes when multiple is off and rejects the rest as `too-many`",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.element-mode-a-drop-on-the-element-is-taken-one-outside-it-is-not-paste-needs-focus-inside",
+      "file": "tests/drop-zone.spec.ts",
+      "symbol": "element mode > a drop on the element is taken; one outside it is not; paste needs focus inside",
+      "name": "element mode > a drop on the element is taken; one outside it is not; paste needs focus inside",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.element-mode-matches-the-snapshot-in-both-canvases",
+      "file": "tests/drop-zone.spec.ts",
+      "symbol": "element mode > matches the snapshot in both canvases",
+      "name": "element mode > matches the snapshot in both canvases",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.element-mode-the-overlay-covers-the-element-and-nothing-else-a-drag-elsewhere-does-nothing",
+      "file": "tests/drop-zone.spec.ts",
+      "symbol": "element mode > the overlay covers the element and nothing else; a drag elsewhere does nothing",
+      "name": "element mode > the overlay covers the element and nothing else; a drag elsewhere does nothing",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.phone-width-the-overlay-fills-the-window-with-its-label-readable-both-canvases",
+      "file": "tests/drop-zone.spec.ts",
+      "symbol": "phone width > the overlay fills the window with its label readable; both canvases",
+      "name": "phone width > the overlay fills the window with its label readable; both canvases",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.window-mode-a-drag-that-carries-text-not-a-file-opens-nothing-and-is-not-cancelled",
+      "file": "tests/drop-zone.spec.ts",
+      "symbol": "window mode > a drag that carries text, not a file, opens nothing and is not cancelled",
+      "name": "window mode > a drag that carries text, not a file, opens nothing and is not cancelled",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.window-mode-a-drop-hands-the-file-over-closes-the-overlay-and-is-cancelled-so-the-browser-does-not-cf5cee73",
+      "file": "tests/drop-zone.spec.ts",
+      "symbol": "window mode > a drop hands the file over, closes the overlay and is cancelled so the browser does not open it",
+      "name": "window mode > a drop hands the file over, closes the overlay and is cancelled so the browser does not open it",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.window-mode-crossing-from-one-element-to-another-does-not-hide-the-overlay-enters-and-leaves-are-cc0d3dfb",
+      "file": "tests/drop-zone.spec.ts",
+      "symbol": "window mode > crossing from one element to another does not hide the overlay: enters and leaves are counted",
+      "name": "window mode > crossing from one element to another does not hide the overlay: enters and leaves are counted",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.window-mode-matches-the-snapshot-in-both-canvases",
+      "file": "tests/drop-zone.spec.ts",
+      "symbol": "window mode > matches the snapshot in both canvases",
+      "name": "window mode > matches the snapshot in both canvases",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.window-mode-no-overlay-until-a-file-is-dragged-over-it-covers-the-window-and-goes-when-the-drag-1f731d2b",
+      "file": "tests/drop-zone.spec.ts",
+      "symbol": "window mode > no overlay until a file is dragged over; it covers the window and goes when the drag leaves",
+      "name": "window mode > no overlay until a file is dragged over; it covers the window and goes when the drag leaves",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.window-mode-paste-an-image-on-the-clipboard-is-taken-text-fields-keep-their-paste",
+      "file": "tests/drop-zone.spec.ts",
+      "symbol": "window mode > paste: an image on the clipboard is taken; text fields keep their paste",
+      "name": "window mode > paste: an image on the clipboard is taken; text fields keep their paste",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.window-mode-the-file-picker-beside-it-sends-its-file-through-the-same-handler",
+      "file": "tests/drop-zone.spec.ts",
+      "symbol": "window mode > the file picker beside it sends its file through the same handler",
+      "name": "window mode > the file picker beside it sends its file through the same handler",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.window-mode-the-overlay-is-an-amber-dashed-box-on-a-scrim-of-the-canvas-above-the-page-and-lets-85ebe457",
+      "file": "tests/drop-zone.spec.ts",
+      "symbol": "window mode > the overlay is an amber dashed box on a scrim of the canvas, above the page, and lets pointer events through",
+      "name": "window mode > the overlay is an amber dashed box on a scrim of the canvas, above the page, and lets pointer events through",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.window-mode-the-status-region-announces-the-label-while-the-drag-lasts-and-is-empty-after",
+      "file": "tests/drop-zone.spec.ts",
+      "symbol": "window mode > the status region announces the label while the drag lasts, and is empty after",
+      "name": "window mode > the status region announces the label while the drag lasts, and is empty after",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.window-mode-limits-accept-a-file-of-another-type-is-rejected-as-type",
+      "file": "tests/drop-zone.spec.ts",
+      "symbol": "window mode: limits > accept: a file of another type is rejected as `type`",
+      "name": "window mode: limits > accept: a file of another type is rejected as `type`",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.window-mode-limits-enabledfalse-no-overlay-no-live-region-the-browser-keeps-the-drop",
+      "file": "tests/drop-zone.spec.ts",
+      "symbol": "window mode: limits > enabled=false: no overlay, no live region, the browser keeps the drop",
+      "name": "window mode: limits > enabled=false: no overlay, no live region, the browser keeps the drop",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.window-mode-limits-max-bytes-a-file-over-the-limit-is-rejected-as-size",
+      "file": "tests/drop-zone.spec.ts",
+      "symbol": "window mode: limits > maxBytes: a file over the limit is rejected as `size`",
+      "name": "window mode: limits > maxBytes: a file over the limit is rejected as `size`",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.window-mode-limits-multiple-off-the-first-file-is-taken-and-the-rest-are-rejected-as-too-many",
+      "file": "tests/drop-zone.spec.ts",
+      "symbol": "window mode: limits > multiple off: the first file is taken and the rest are rejected as `too-many`",
+      "name": "window mode: limits > multiple off: the first file is taken and the rest are rejected as `too-many`",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.window-mode-limits-multiple-on-every-file-is-taken",
+      "file": "tests/drop-zone.spec.ts",
+      "symbol": "window mode: limits > multiple on: every file is taken",
+      "name": "window mode: limits > multiple on: every file is taken",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.window-mode-motion-the-overlay-fades-in-over-120ms-and-not-at-all-when-the-person-asks-for-less-081d8d04",
+      "file": "tests/drop-zone.spec.ts",
+      "symbol": "window mode: motion > the overlay fades in over 120ms, and not at all when the person asks for less motion",
+      "name": "window mode: motion > the overlay fades in over 120ms, and not at all when the person asks for less motion",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "ux.librarycomponent.drop-zone",
+      "file": "src/components/DropZone.tsx",
+      "symbol": "DropZone",
+      "name": "DropZone",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "application.applicationfunction.use-file-drop",
+      "file": "src/hooks/useFileDrop.ts",
+      "symbol": "useFileDrop",
+      "name": "useFileDrop",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.use-file-drop-drags-that-something-else-stops-or-starts-ends-the-drag-on-a-drop-even-when-a-handler-bfce0192",
+      "file": "src/hooks/__tests__/useFileDrop.test.tsx",
+      "symbol": "useFileDrop: drags that something else stops or starts > ends the drag on a drop even when a handler further in stops it from bubbling",
+      "name": "useFileDrop: drags that something else stops or starts > ends the drag on a drop even when a handler further in stops it from bubbling",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.use-file-drop-drags-that-something-else-stops-or-starts-ignores-a-drag-that-began-in-the-page-such-d7227192",
+      "file": "src/hooks/__tests__/useFileDrop.test.tsx",
+      "symbol": "useFileDrop: drags that something else stops or starts > ignores a drag that began in the page, such as an image carried as a file, until it ends",
+      "name": "useFileDrop: drags that something else stops or starts > ignores a drag that began in the page, such as an image carried as a file, until it ends",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.use-file-drop-drags-that-something-else-stops-or-starts-keeps-the-count-when-a-handler-further-in-f7063847",
+      "file": "src/hooks/__tests__/useFileDrop.test.tsx",
+      "symbol": "useFileDrop: drags that something else stops or starts > keeps the count when a handler further in stops a leave from bubbling",
+      "name": "useFileDrop: drags that something else stops or starts > keeps the count when a handler further in stops a leave from bubbling",
+      "origin": {
+        "by": "agent"
+      }
+    }
+  ],
+  "updated": [],
+  "candidateDeletes": [],
+  "suggestedLinks": [],
+  "suggestedDeletes": []
+}
