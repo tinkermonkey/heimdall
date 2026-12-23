@@ -173,7 +173,9 @@ test.describe('GraphCanvas onToggleCollapse', () => {
         // The node is taller than the control, so its corners lie outside the control's band.
         expect(nodeBox.height).toBeGreaterThan(controlBox.height)
         const right = nodeBox.x + nodeBox.width
-        const cornerY = corner === 'top' ? nodeBox.y + 3 : nodeBox.y + nodeBox.height - 3
+        // A few percent in from the corner, so the point stays inside the bridge at any fit zoom.
+        const inset = nodeBox.height * 0.06
+        const cornerY = corner === 'top' ? nodeBox.y + inset : nodeBox.y + nodeBox.height - inset
         const target = await centreOf(control)
 
         // Start inside the node at that corner.
