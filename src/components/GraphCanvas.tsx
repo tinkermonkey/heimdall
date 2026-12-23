@@ -5041,6 +5041,7 @@ export const GraphCanvas = React.forwardRef<HTMLDivElement, GraphCanvasProps>(
                         x={nodeRect.x}
                         y={nodeRect.y}
                         nodeWidth={nodeRect.width}
+                        nodeHeight={nodeRect.height}
                         bridgeGap
                       />
                     );

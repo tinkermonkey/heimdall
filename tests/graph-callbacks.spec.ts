@@ -151,6 +151,52 @@ test.describe('GraphCanvas onToggleCollapse', () => {
     expect(await controlRemovals(page)).toBe(0)
   })
 
+  // tinkermonkey/heimdall#777: the gap strip only covered the control's 24-unit band, so for a node taller than that a
+  // pointer leaving the node's right edge above or below the band crossed bare canvas and the control unmounted.
+  // The strip now runs the node's full height; the pointer then slides along it to the control's band.
+  for (const corner of ['top', 'bottom'] as const) {
+    test(`GraphCollapseControl stays when the pointer leaves a tall node from its ${corner}-right corner, and a mouse click toggles`, async ({ page }) => {
+      await open(page, '&tall=1')
+      const node = page.locator('[data-testid="graph-node-parent"]')
+      await node.hover()
+      const control = page.locator('[data-testid="graph-collapse-control-parent"]')
+      await expect(control).toBeVisible()
+      await countControlRemovals(page)
+
+      const nodeBox = (await node.boundingBox())!
+      const controlBox = (await control.boundingBox())!
+      // The node is taller than the control, so its corners lie outside the control's band.
+      expect(nodeBox.height).toBeGreaterThan(controlBox.height)
+      const right = nodeBox.x + nodeBox.width
+      const cornerY = corner === 'top' ? nodeBox.y + 3 : nodeBox.y + nodeBox.height - 3
+      const target = await centreOf(control)
+      // Inside the strip: past the node's right edge, short of the control.
+      const stripX = right + (controlBox.x - right) / 2
+
+      // Inside the node at that corner, then out across its right edge there (not at mid-height).
+      await page.mouse.move(right - 3, cornerY, { steps: 4 })
+      await page.mouse.move(stripX, cornerY, { steps: 4 })
+      await page.waitForTimeout(100)
+      await expect(control).toBeVisible()
+
+      // Down (or up) the strip to the control's height, then across onto the control.
+      await page.mouse.move(stripX, target.y, { steps: 12 })
+      await page.waitForTimeout(100)
+      await expect(control).toBeVisible()
+      await page.mouse.move(target.x, target.y, { steps: 8 })
+      await page.waitForTimeout(100)
+      await expect(control).toBeVisible()
+      // onNodeHover still reads the pointer on the node only: the control is held by its own state.
+      const hovers = (await page.evaluate(() => window.__graphHovers))!
+      expect(hovers.slice(hovers.indexOf('parent'))).toEqual(['parent', null])
+
+      await page.mouse.down()
+      await page.mouse.up()
+      expect(await calls(page)).toEqual([{ type: 'toggle', nodeId: 'parent' }])
+      expect(await controlRemovals(page)).toBe(0)
+    })
+  }
+
   test('GraphCollapseControl goes when the pointer leaves the control and its node together', async ({ page }) => {
     await open(page)
     const node = page.locator('[data-testid="graph-node-parent"]')

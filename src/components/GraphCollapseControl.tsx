@@ -14,8 +14,11 @@ export interface GraphCollapseControlProps {
   y: number;
   /** Node width for positioning offset */
   nodeWidth: number;
-  /** Draw an invisible hit area from the node's right edge to the control, so the pointer crosses the gap
-   *  between them while still over the control's layer (GraphCanvas keeps the control mounted off that). */
+  /** Node height. With `bridgeGap`, the hit area runs this far down the node's right edge (never less than the
+   *  control's own height), so the pointer can leave a node taller than the control at any height. */
+  nodeHeight?: number;
+  /** Draw an invisible hit area down the node's right edge and across the gap to the control, so the pointer
+   *  reaches the control while still over the control's layer (GraphCanvas keeps the control mounted off that). */
   bridgeGap?: boolean;
 }
 
@@ -36,6 +39,7 @@ export const GraphCollapseControl = React.forwardRef<
       x,
       y,
       nodeWidth,
+      nodeHeight = CONTROL_SIZE,
       bridgeGap = false,
     },
     ref,
@@ -73,6 +77,8 @@ export const GraphCollapseControl = React.forwardRef<
     // - controlY centers the 24px control vertically (center_y - half_control_size)
     const controlX = x + nodeWidth / 2 + CONTROL_OFFSET;
     const controlY = y - CONTROL_SIZE / 2;
+    // The bridge is the node's full height (at least the control's), centred on the same mid-height.
+    const bridgeHeight = Math.max(nodeHeight, CONTROL_SIZE);
 
     return (
       <>
@@ -80,9 +86,9 @@ export const GraphCollapseControl = React.forwardRef<
           <rect
             className="graph-collapse-control-gap"
             x={x + nodeWidth / 2}
-            y={controlY}
+            y={y - bridgeHeight / 2}
             width={CONTROL_OFFSET}
-            height={CONTROL_SIZE}
+            height={bridgeHeight}
           />
         )}
         <foreignObject
