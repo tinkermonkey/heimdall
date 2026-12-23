@@ -124,6 +124,78 @@ testing.testcasesketch.a-node-with-very-many-children-builds-the-forest-and-its-
     created_at: 2026-12-21T15:52:24.113Z
     updated_at: 2026-12-21T15:52:24.113Z
     version: 1
+testing.testcasesketch.accepts-file-matches-a-mime-type-exactly-and-a-wildcard-by-its-type:
+  id: 5f643441-70f1-41fc-9f7f-582f8a3c4f7f
+  path: testing.testcasesketch.accepts-file-matches-a-mime-type-exactly-and-a-wildcard-by-its-type
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: acceptsFile > matches a MIME type exactly and a wildcard by its type
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: src/utils/__tests__/fileDrop.test.ts
+        symbol: acceptsFile > matches a MIME type exactly and a wildcard by its type
+  metadata:
+    created_at: 2026-12-23T17:50:53.886Z
+    updated_at: 2026-12-23T17:50:53.886Z
+    version: 1
+testing.testcasesketch.accepts-file-matches-an-extension-against-the-end-of-the-name:
+  id: 9790bdcd-c6ee-4eef-8b22-149b92d230f3
+  path: testing.testcasesketch.accepts-file-matches-an-extension-against-the-end-of-the-name
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: acceptsFile > matches an extension against the end of the name
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: src/utils/__tests__/fileDrop.test.ts
+        symbol: acceptsFile > matches an extension against the end of the name
+  metadata:
+    created_at: 2026-12-23T17:50:53.886Z
+    updated_at: 2026-12-23T17:50:53.886Z
+    version: 1
+testing.testcasesketch.accepts-file-takes-a-file-that-matches-any-token-whatever-the-case-and-spacing:
+  id: 5ebff960-80d3-4ae8-8b08-1d48b4a208cf
+  path: testing.testcasesketch.accepts-file-takes-a-file-that-matches-any-token-whatever-the-case-and-spacing
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: acceptsFile > takes a file that matches any token, whatever the case and spacing
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: src/utils/__tests__/fileDrop.test.ts
+        symbol: acceptsFile > takes a file that matches any token, whatever the case and spacing
+  metadata:
+    created_at: 2026-12-23T17:50:53.886Z
+    updated_at: 2026-12-23T17:50:53.886Z
+    version: 1
+testing.testcasesketch.accepts-file-takes-every-file-without-an-accept-string-or-with-a-blank-one:
+  id: 642029e8-82f2-4098-b485-a38fd34dfbfb
+  path: testing.testcasesketch.accepts-file-takes-every-file-without-an-accept-string-or-with-a-blank-one
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: acceptsFile > takes every file without an accept string, or with a blank one
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: src/utils/__tests__/fileDrop.test.ts
+        symbol: acceptsFile > takes every file without an accept string, or with a blank one
+  metadata:
+    created_at: 2026-12-23T17:50:53.886Z
+    updated_at: 2026-12-23T17:50:53.886Z
+    version: 1
 testing.testcasesketch.adjacency-matrix-aggregatelayer-a-cross-layer-cell-toggles-the-layer-pair-filter-a-diagonal-cell-or-56bd1c22:
   id: 36a53389-609e-4095-ac9e-65325f9d55c8
   path: testing.testcasesketch.adjacency-matrix-aggregatelayer-a-cross-layer-cell-toggles-the-layer-pair-filter-a-diagonal-cell-or-56bd1c22
@@ -6048,6 +6120,204 @@ testing.testcasesketch.drawn-grid-for-passes-the-grid-back-when-every-node-is-pi
     created_at: 2026-12-14T21:14:34.305Z
     updated_at: 2026-12-14T21:14:34.305Z
     version: 1
+testing.testcasesketch.drop-zone-element-follows-the-element-when-the-page-scrolls-during-the-drag:
+  id: 6f8499dc-71d4-4dbb-b285-c65179e8e866
+  path: testing.testcasesketch.drop-zone-element-follows-the-element-when-the-page-scrolls-during-the-drag
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: DropZone (element) > follows the element when the page scrolls during the drag
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: src/components/__tests__/DropZone.test.tsx
+        symbol: DropZone (element) > follows the element when the page scrolls during the drag
+  metadata:
+    created_at: 2026-12-23T17:50:53.884Z
+    updated_at: 2026-12-23T17:50:53.884Z
+    version: 1
+testing.testcasesketch.drop-zone-element-shows-the-overlay-for-a-drag-over-the-element-placed-on-its-rectangle-and-not-for-9965bafd:
+  id: b0193c17-e2ab-4ac8-a634-dc0acc11e0a9
+  path: testing.testcasesketch.drop-zone-element-shows-the-overlay-for-a-drag-over-the-element-placed-on-its-rectangle-and-not-for-9965bafd
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: DropZone (element) > shows the overlay for a drag over the element, placed on its rectangle, and not for one outside it
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: src/components/__tests__/DropZone.test.tsx
+        symbol: DropZone (element) > shows the overlay for a drag over the element, placed on its rectangle, and not for one outside it
+  metadata:
+    created_at: 2026-12-23T17:50:53.884Z
+    updated_at: 2026-12-23T17:50:53.884Z
+    version: 1
+testing.testcasesketch.drop-zone-window-announces-the-label-in-a-polite-status-region-that-is-there-before-the-drag-and-4678859c:
+  id: e742bbdb-c381-4d93-920f-095f0207bb4b
+  path: testing.testcasesketch.drop-zone-window-announces-the-label-in-a-polite-status-region-that-is-there-before-the-drag-and-4678859c
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: DropZone (window) > announces the label in a polite status region that is there before the drag, and clears it after
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: src/components/__tests__/DropZone.test.tsx
+        symbol: DropZone (window) > announces the label in a polite status region that is there before the drag, and clears it after
+  metadata:
+    created_at: 2026-12-23T17:50:53.884Z
+    updated_at: 2026-12-23T17:50:53.884Z
+    version: 1
+testing.testcasesketch.drop-zone-window-draws-no-overlay-until-a-file-is-dragged-over-and-an-empty-status-region:
+  id: c9365ef9-2842-4bab-b0c2-0f79f27363f6
+  path: testing.testcasesketch.drop-zone-window-draws-no-overlay-until-a-file-is-dragged-over-and-an-empty-status-region
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: DropZone (window) > draws no overlay until a file is dragged over, and an empty status region
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: src/components/__tests__/DropZone.test.tsx
+        symbol: DropZone (window) > draws no overlay until a file is dragged over, and an empty status region
+  metadata:
+    created_at: 2026-12-23T17:50:53.884Z
+    updated_at: 2026-12-23T17:50:53.884Z
+    version: 1
+testing.testcasesketch.drop-zone-window-hides-the-overlay-after-a-drop-and-passes-the-files-on:
+  id: 789b1fa5-997c-4fb0-b29d-4981da94d31d
+  path: testing.testcasesketch.drop-zone-window-hides-the-overlay-after-a-drop-and-passes-the-files-on
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: DropZone (window) > hides the overlay after a drop and passes the files on
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: src/components/__tests__/DropZone.test.tsx
+        symbol: DropZone (window) > hides the overlay after a drop and passes the files on
+  metadata:
+    created_at: 2026-12-23T17:50:53.884Z
+    updated_at: 2026-12-23T17:50:53.884Z
+    version: 1
+testing.testcasesketch.drop-zone-window-hides-the-overlay-from-assistive-technology-since-the-status-region-says-it:
+  id: 6676d9b2-6279-4505-893f-75f58998894d
+  path: testing.testcasesketch.drop-zone-window-hides-the-overlay-from-assistive-technology-since-the-status-region-says-it
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: DropZone (window) > hides the overlay from assistive technology, since the status region says it
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: src/components/__tests__/DropZone.test.tsx
+        symbol: DropZone (window) > hides the overlay from assistive technology, since the status region says it
+  metadata:
+    created_at: 2026-12-23T17:50:53.884Z
+    updated_at: 2026-12-23T17:50:53.884Z
+    version: 1
+testing.testcasesketch.drop-zone-window-removes-its-overlay-and-status-region-on-unmount:
+  id: e9639fa4-bf5d-4bb5-ab2c-1e67a5815692
+  path: testing.testcasesketch.drop-zone-window-removes-its-overlay-and-status-region-on-unmount
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: DropZone (window) > removes its overlay and status region on unmount
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: src/components/__tests__/DropZone.test.tsx
+        symbol: DropZone (window) > removes its overlay and status region on unmount
+  metadata:
+    created_at: 2026-12-23T17:50:53.884Z
+    updated_at: 2026-12-23T17:50:53.884Z
+    version: 1
+testing.testcasesketch.drop-zone-window-renders-nothing-while-enabled-is-false-and-nothing-reacts:
+  id: 09ded33a-0e04-418f-959a-0aeb63e5eac4
+  path: testing.testcasesketch.drop-zone-window-renders-nothing-while-enabled-is-false-and-nothing-reacts
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: DropZone (window) > renders nothing while enabled is false, and nothing reacts
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: src/components/__tests__/DropZone.test.tsx
+        symbol: DropZone (window) > renders nothing while enabled is false, and nothing reacts
+  metadata:
+    created_at: 2026-12-23T17:50:53.884Z
+    updated_at: 2026-12-23T17:50:53.884Z
+    version: 1
+testing.testcasesketch.drop-zone-window-shows-the-label-on-an-overlay-while-a-file-is-dragged-over-then-removes-it-on-leave:
+  id: 82a0a437-b0b1-40d8-b271-7d00f3a66bed
+  path: testing.testcasesketch.drop-zone-window-shows-the-label-on-an-overlay-while-a-file-is-dragged-over-then-removes-it-on-leave
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: DropZone (window) > shows the label on an overlay while a file is dragged over, then removes it on leave
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: src/components/__tests__/DropZone.test.tsx
+        symbol: DropZone (window) > shows the label on an overlay while a file is dragged over, then removes it on leave
+  metadata:
+    created_at: 2026-12-23T17:50:53.884Z
+    updated_at: 2026-12-23T17:50:53.884Z
+    version: 1
+testing.testcasesketch.drop-zone-window-stays-away-for-a-drag-that-carries-no-files:
+  id: 2dbe053d-36dc-4d1e-b652-d48b83808a16
+  path: testing.testcasesketch.drop-zone-window-stays-away-for-a-drag-that-carries-no-files
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: DropZone (window) > stays away for a drag that carries no files
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: src/components/__tests__/DropZone.test.tsx
+        symbol: DropZone (window) > stays away for a drag that carries no files
+  metadata:
+    created_at: 2026-12-23T17:50:53.884Z
+    updated_at: 2026-12-23T17:50:53.884Z
+    version: 1
+testing.testcasesketch.drop-zone-window-uses-drop-files-here-without-a-label:
+  id: 6c0c9f44-eb81-44e0-98c9-d5aa1f0caaec
+  path: testing.testcasesketch.drop-zone-window-uses-drop-files-here-without-a-label
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: DropZone (window) > uses "Drop files here" without a label
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: src/components/__tests__/DropZone.test.tsx
+        symbol: DropZone (window) > uses "Drop files here" without a label
+  metadata:
+    created_at: 2026-12-23T17:50:53.884Z
+    updated_at: 2026-12-23T17:50:53.884Z
+    version: 1
 testing.testcasesketch.edge-curves-hit-their-endpoints-and-report-unit-tangents:
   id: ea8cf1a1-2c4b-4779-84d4-afc6c12614e8
   path: testing.testcasesketch.edge-curves-hit-their-endpoints-and-report-unit-tangents
@@ -6065,6 +6335,60 @@ testing.testcasesketch.edge-curves-hit-their-endpoints-and-report-unit-tangents:
   metadata:
     created_at: 2026-11-24T19:01:20.537Z
     updated_at: 2026-11-24T19:01:20.537Z
+    version: 1
+testing.testcasesketch.element-mode-a-drop-on-the-element-is-taken-one-outside-it-is-not-paste-needs-focus-inside:
+  id: a866702a-5869-4792-a630-ce557cecfeae
+  path: testing.testcasesketch.element-mode-a-drop-on-the-element-is-taken-one-outside-it-is-not-paste-needs-focus-inside
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: element mode > a drop on the element is taken; one outside it is not; paste needs focus inside
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: tests/drop-zone.spec.ts
+        symbol: element mode > a drop on the element is taken; one outside it is not; paste needs focus inside
+  metadata:
+    created_at: 2026-12-23T17:50:53.886Z
+    updated_at: 2026-12-23T17:50:53.886Z
+    version: 1
+testing.testcasesketch.element-mode-matches-the-snapshot-in-both-canvases:
+  id: 099648ee-3a32-400a-8e7a-bf94d67b3caa
+  path: testing.testcasesketch.element-mode-matches-the-snapshot-in-both-canvases
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: element mode > matches the snapshot in both canvases
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: tests/drop-zone.spec.ts
+        symbol: element mode > matches the snapshot in both canvases
+  metadata:
+    created_at: 2026-12-23T17:50:53.886Z
+    updated_at: 2026-12-23T17:50:53.886Z
+    version: 1
+testing.testcasesketch.element-mode-the-overlay-covers-the-element-and-nothing-else-a-drag-elsewhere-does-nothing:
+  id: 06166aed-b4fe-4d28-b288-22b78c631f1f
+  path: testing.testcasesketch.element-mode-the-overlay-covers-the-element-and-nothing-else-a-drag-elsewhere-does-nothing
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: element mode > the overlay covers the element and nothing else; a drag elsewhere does nothing
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: tests/drop-zone.spec.ts
+        symbol: element mode > the overlay covers the element and nothing else; a drag elsewhere does nothing
+  metadata:
+    created_at: 2026-12-23T17:50:53.886Z
+    updated_at: 2026-12-23T17:50:53.886Z
     version: 1
 testing.testcasesketch.emphasis-builds-labels-and-arrowheads:
   id: e0b7c18f-66ce-46e7-a142-fa9e899b6eba
@@ -11914,6 +12238,42 @@ testing.testcasesketch.grid-axis-with-pins-a-channel-packs-its-tracks-before-it-
   metadata:
     created_at: 2026-12-14T15:31:13.667Z
     updated_at: 2026-12-14T15:31:13.667Z
+    version: 1
+testing.testcasesketch.has-files-is-false-for-text-a-link-and-a-drag-with-nothing:
+  id: 7716a804-4be5-4ded-b7b3-d9bd7c68bf21
+  path: testing.testcasesketch.has-files-is-false-for-text-a-link-and-a-drag-with-nothing
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: hasFiles > is false for text, a link and a drag with nothing
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: src/utils/__tests__/fileDrop.test.ts
+        symbol: hasFiles > is false for text, a link and a drag with nothing
+  metadata:
+    created_at: 2026-12-23T17:50:53.886Z
+    updated_at: 2026-12-23T17:50:53.886Z
+    version: 1
+testing.testcasesketch.has-files-is-true-when-the-drag-carries-files-with-or-without-other-types:
+  id: 533b54c8-3fae-43bc-ad97-109c6cc918ae
+  path: testing.testcasesketch.has-files-is-true-when-the-drag-carries-files-with-or-without-other-types
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: hasFiles > is true when the drag carries Files, with or without other types
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: src/utils/__tests__/fileDrop.test.ts
+        symbol: hasFiles > is true when the drag carries Files, with or without other types
+  metadata:
+    created_at: 2026-12-23T17:50:53.886Z
+    updated_at: 2026-12-23T17:50:53.886Z
     version: 1
 testing.testcasesketch.head-hit-rect-collapses-to-nothing-in-a-column-no-wider-than-the-hit-half-width:
   id: c081316b-d69d-4476-9faf-42f0ecafd1d8
@@ -32251,6 +32611,60 @@ testing.testcasesketch.is-plain-link-click-is-true-for-a-plain-primary-click-and
     created_at: 2026-12-21T22:05:08.676Z
     updated_at: 2026-12-21T22:05:08.676Z
     version: 1
+testing.testcasesketch.is-text-field-leaves-out-inputs-that-hold-focus-without-taking-text:
+  id: 3ca72e49-849a-4fe6-a0ba-36b02b777df5
+  path: testing.testcasesketch.is-text-field-leaves-out-inputs-that-hold-focus-without-taking-text
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: isTextField > leaves out inputs that hold focus without taking text
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: src/utils/__tests__/fileDrop.test.ts
+        symbol: isTextField > leaves out inputs that hold focus without taking text
+  metadata:
+    created_at: 2026-12-23T17:50:53.886Z
+    updated_at: 2026-12-23T17:50:53.886Z
+    version: 1
+testing.testcasesketch.is-text-field-takes-a-textarea-and-the-input-types-a-person-types-into:
+  id: dc73b41e-a9fd-4649-b0a1-3514fc865091
+  path: testing.testcasesketch.is-text-field-takes-a-textarea-and-the-input-types-a-person-types-into
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: isTextField > takes a textarea and the input types a person types into
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: src/utils/__tests__/fileDrop.test.ts
+        symbol: isTextField > takes a textarea and the input types a person types into
+  metadata:
+    created_at: 2026-12-23T17:50:53.886Z
+    updated_at: 2026-12-23T17:50:53.886Z
+    version: 1
+testing.testcasesketch.is-text-field-takes-an-editable-element-or-one-inside-it-and-nothing-else:
+  id: b48dd246-e5a0-4357-8100-3f67f7593904
+  path: testing.testcasesketch.is-text-field-takes-an-editable-element-or-one-inside-it-and-nothing-else
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: isTextField > takes an editable element, or one inside it, and nothing else
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: src/utils/__tests__/fileDrop.test.ts
+        symbol: isTextField > takes an editable element, or one inside it, and nothing else
+  metadata:
+    created_at: 2026-12-23T17:50:53.886Z
+    updated_at: 2026-12-23T17:50:53.886Z
+    version: 1
 testing.testcasesketch.is-today-with-a-fixed-today-a-yyyy-mm-dd-string-names-the-day-in-every-timezone:
   id: 05e6c999-67ca-4ebb-ac68-3b7fd8d1b954
   path: testing.testcasesketch.is-today-with-a-fixed-today-a-yyyy-mm-dd-string-names-the-day-in-every-timezone
@@ -42488,6 +42902,132 @@ testing.testcasesketch.parse-fragment-rejects-s:
     created_at: 2026-12-22T13:48:22.399Z
     updated_at: 2026-12-22T13:48:22.399Z
     version: 1
+testing.testcasesketch.partition-files-does-not-spend-the-single-place-on-a-file-that-was-rejected:
+  id: 99f5556f-2c5b-4219-82bc-83bab9416e2f
+  path: testing.testcasesketch.partition-files-does-not-spend-the-single-place-on-a-file-that-was-rejected
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: partitionFiles > does not spend the single place on a file that was rejected
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: src/utils/__tests__/fileDrop.test.ts
+        symbol: partitionFiles > does not spend the single place on a file that was rejected
+  metadata:
+    created_at: 2026-12-23T17:50:53.886Z
+    updated_at: 2026-12-23T17:50:53.886Z
+    version: 1
+testing.testcasesketch.partition-files-rejects-a-file-of-the-wrong-type-as-type:
+  id: 6271a2a7-da2f-4141-a1dc-083682aa2faf
+  path: testing.testcasesketch.partition-files-rejects-a-file-of-the-wrong-type-as-type
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: partitionFiles > rejects a file of the wrong type as `type`
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: src/utils/__tests__/fileDrop.test.ts
+        symbol: partitionFiles > rejects a file of the wrong type as `type`
+  metadata:
+    created_at: 2026-12-23T17:50:53.886Z
+    updated_at: 2026-12-23T17:50:53.886Z
+    version: 1
+testing.testcasesketch.partition-files-rejects-a-file-over-max-bytes-as-size-and-one-exactly-at-it-passes:
+  id: 01ce0071-4e24-4946-a742-6982d38eeccd
+  path: testing.testcasesketch.partition-files-rejects-a-file-over-max-bytes-as-size-and-one-exactly-at-it-passes
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: partitionFiles > rejects a file over maxBytes as `size`, and one exactly at it passes
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: src/utils/__tests__/fileDrop.test.ts
+        symbol: partitionFiles > rejects a file over maxBytes as `size`, and one exactly at it passes
+  metadata:
+    created_at: 2026-12-23T17:50:53.886Z
+    updated_at: 2026-12-23T17:50:53.886Z
+    version: 1
+testing.testcasesketch.partition-files-reports-the-type-before-the-size-for-a-file-that-fails-both:
+  id: 5ed85c86-e1fc-415d-a1ec-231f41472c3c
+  path: testing.testcasesketch.partition-files-reports-the-type-before-the-size-for-a-file-that-fails-both
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: partitionFiles > reports the type before the size for a file that fails both
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: src/utils/__tests__/fileDrop.test.ts
+        symbol: partitionFiles > reports the type before the size for a file that fails both
+  metadata:
+    created_at: 2026-12-23T17:50:53.886Z
+    updated_at: 2026-12-23T17:50:53.886Z
+    version: 1
+testing.testcasesketch.partition-files-takes-a-list-with-no-files:
+  id: d95d9a91-062c-42a5-bc45-35b4df538457
+  path: testing.testcasesketch.partition-files-takes-a-list-with-no-files
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: partitionFiles > takes a list with no files
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: src/utils/__tests__/fileDrop.test.ts
+        symbol: partitionFiles > takes a list with no files
+  metadata:
+    created_at: 2026-12-23T17:50:53.886Z
+    updated_at: 2026-12-23T17:50:53.886Z
+    version: 1
+testing.testcasesketch.partition-files-takes-everything-for-a-multiple-drop-with-no-limits:
+  id: 3e27db6a-696c-49b4-934a-df13dfc8ae6c
+  path: testing.testcasesketch.partition-files-takes-everything-for-a-multiple-drop-with-no-limits
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: partitionFiles > takes everything for a multiple drop with no limits
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: src/utils/__tests__/fileDrop.test.ts
+        symbol: partitionFiles > takes everything for a multiple drop with no limits
+  metadata:
+    created_at: 2026-12-23T17:50:53.886Z
+    updated_at: 2026-12-23T17:50:53.886Z
+    version: 1
+testing.testcasesketch.partition-files-takes-the-first-file-that-passes-when-multiple-is-off-and-rejects-the-rest-as-too-30a05dc6:
+  id: 621fbfbd-efcf-4341-894b-6297551d3469
+  path: testing.testcasesketch.partition-files-takes-the-first-file-that-passes-when-multiple-is-off-and-rejects-the-rest-as-too-30a05dc6
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: partitionFiles > takes the first file that passes when multiple is off and rejects the rest as `too-many`
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: src/utils/__tests__/fileDrop.test.ts
+        symbol: partitionFiles > takes the first file that passes when multiple is off and rejects the rest as `too-many`
+  metadata:
+    created_at: 2026-12-23T17:50:53.886Z
+    updated_at: 2026-12-23T17:50:53.886Z
+    version: 1
 testing.testcasesketch.pause-on-hover-and-focus-holds-a-toast-while-the-pointer-is-over-it-and-resumes-with-the-time-that-bc523e6a:
   id: 9cb75f60-e31b-4bc0-8770-5b6d6e538cfe
   path: testing.testcasesketch.pause-on-hover-and-focus-holds-a-toast-while-the-pointer-is-over-it-and-resumes-with-the-time-that-bc523e6a
@@ -42541,6 +43081,24 @@ testing.testcasesketch.pause-on-hover-and-focus-pauses-one-toast-without-holding
   metadata:
     created_at: 2026-12-22T01:38:33.758Z
     updated_at: 2026-12-22T01:38:33.758Z
+    version: 1
+testing.testcasesketch.phone-width-the-overlay-fills-the-window-with-its-label-readable-both-canvases:
+  id: d9cc6199-caf8-42d4-af4a-6ff37a93073a
+  path: testing.testcasesketch.phone-width-the-overlay-fills-the-window-with-its-label-readable-both-canvases
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: phone width > the overlay fills the window with its label readable; both canvases
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: tests/drop-zone.spec.ts
+        symbol: phone width > the overlay fills the window with its label readable; both canvases
+  metadata:
+    created_at: 2026-12-23T17:50:53.886Z
+    updated_at: 2026-12-23T17:50:53.886Z
     version: 1
 testing.testcasesketch.pin-at-pins-every-placed-node-at-its-position-and-moves-the-dragged-one-to-the-drop:
   id: c0b6133d-402c-4065-be1f-14e5060f068f
@@ -52560,6 +53118,546 @@ testing.testcasesketch.use-dropdown-menu-keyboard-position-still-lands-on-the-fi
     created_at: 2026-12-21T22:05:08.676Z
     updated_at: 2026-12-21T22:05:08.676Z
     version: 1
+testing.testcasesketch.use-file-drop-accept-max-bytes-and-multiple-calls-on-rejected-alone-when-nothing-passed-and-does-9dd7b0cd:
+  id: 3b6574c1-867a-4148-8e92-97d61b5e4a37
+  path: testing.testcasesketch.use-file-drop-accept-max-bytes-and-multiple-calls-on-rejected-alone-when-nothing-passed-and-does-9dd7b0cd
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: "useFileDrop: accept, maxBytes and multiple > calls onRejected alone when nothing passed, and does not need an onRejected"
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: src/hooks/__tests__/useFileDrop.test.tsx
+        symbol: "useFileDrop: accept, maxBytes and multiple > calls onRejected alone when nothing passed, and does not need an onRejected"
+  metadata:
+    created_at: 2026-12-23T17:50:53.884Z
+    updated_at: 2026-12-23T17:50:53.884Z
+    version: 1
+testing.testcasesketch.use-file-drop-accept-max-bytes-and-multiple-reads-the-latest-options-and-callbacks-without-b97a8869:
+  id: c96375e4-fb6b-4539-b4af-aeee3d3407ae
+  path: testing.testcasesketch.use-file-drop-accept-max-bytes-and-multiple-reads-the-latest-options-and-callbacks-without-b97a8869
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: "useFileDrop: accept, maxBytes and multiple > reads the latest options and callbacks without listening again"
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: src/hooks/__tests__/useFileDrop.test.tsx
+        symbol: "useFileDrop: accept, maxBytes and multiple > reads the latest options and callbacks without listening again"
+  metadata:
+    created_at: 2026-12-23T17:50:53.884Z
+    updated_at: 2026-12-23T17:50:53.884Z
+    version: 1
+testing.testcasesketch.use-file-drop-accept-max-bytes-and-multiple-takes-every-file-when-multiple-is-on:
+  id: da2c5cce-e1b8-47fc-a730-9404726a17f2
+  path: testing.testcasesketch.use-file-drop-accept-max-bytes-and-multiple-takes-every-file-when-multiple-is-on
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: "useFileDrop: accept, maxBytes and multiple > takes every file when multiple is on"
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: src/hooks/__tests__/useFileDrop.test.tsx
+        symbol: "useFileDrop: accept, maxBytes and multiple > takes every file when multiple is on"
+  metadata:
+    created_at: 2026-12-23T17:50:53.884Z
+    updated_at: 2026-12-23T17:50:53.884Z
+    version: 1
+testing.testcasesketch.use-file-drop-accept-max-bytes-and-multiple-takes-one-file-when-multiple-is-off-and-turns-the-rest-19a22684:
+  id: cd757620-d119-47d3-aba9-d074f4c46d9b
+  path: testing.testcasesketch.use-file-drop-accept-max-bytes-and-multiple-takes-one-file-when-multiple-is-off-and-turns-the-rest-19a22684
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: "useFileDrop: accept, maxBytes and multiple > takes one file when multiple is off and turns the rest away as `too-many`"
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: src/hooks/__tests__/useFileDrop.test.tsx
+        symbol: "useFileDrop: accept, maxBytes and multiple > takes one file when multiple is off and turns the rest away as `too-many`"
+  metadata:
+    created_at: 2026-12-23T17:50:53.884Z
+    updated_at: 2026-12-23T17:50:53.884Z
+    version: 1
+testing.testcasesketch.use-file-drop-accept-max-bytes-and-multiple-turns-away-a-file-of-another-type-as-type-and-calls-on-d4695725:
+  id: 1aaa69f7-5b1a-46a9-9fed-b5dab19a48a5
+  path: testing.testcasesketch.use-file-drop-accept-max-bytes-and-multiple-turns-away-a-file-of-another-type-as-type-and-calls-on-d4695725
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: "useFileDrop: accept, maxBytes and multiple > turns away a file of another type as `type`, and calls onFiles only for the rest"
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: src/hooks/__tests__/useFileDrop.test.tsx
+        symbol: "useFileDrop: accept, maxBytes and multiple > turns away a file of another type as `type`, and calls onFiles only for the rest"
+  metadata:
+    created_at: 2026-12-23T17:50:53.884Z
+    updated_at: 2026-12-23T17:50:53.884Z
+    version: 1
+testing.testcasesketch.use-file-drop-accept-max-bytes-and-multiple-turns-away-a-file-over-max-bytes-as-size:
+  id: 048e260d-6b16-4e67-b452-5a67a4f4587d
+  path: testing.testcasesketch.use-file-drop-accept-max-bytes-and-multiple-turns-away-a-file-over-max-bytes-as-size
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: "useFileDrop: accept, maxBytes and multiple > turns away a file over maxBytes as `size`"
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: src/hooks/__tests__/useFileDrop.test.tsx
+        symbol: "useFileDrop: accept, maxBytes and multiple > turns away a file over maxBytes as `size`"
+  metadata:
+    created_at: 2026-12-23T17:50:53.885Z
+    updated_at: 2026-12-23T17:50:53.885Z
+    version: 1
+testing.testcasesketch.use-file-drop-cleanup-removes-every-listener-it-added-when-it-unmounts-and-later-events-do-nothing:
+  id: 931bfea6-961d-4a5d-91f2-2e485f572041
+  path: testing.testcasesketch.use-file-drop-cleanup-removes-every-listener-it-added-when-it-unmounts-and-later-events-do-nothing
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: "useFileDrop: cleanup > removes every listener it added when it unmounts, and later events do nothing"
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: src/hooks/__tests__/useFileDrop.test.tsx
+        symbol: "useFileDrop: cleanup > removes every listener it added when it unmounts, and later events do nothing"
+  metadata:
+    created_at: 2026-12-23T17:50:53.885Z
+    updated_at: 2026-12-23T17:50:53.885Z
+    version: 1
+testing.testcasesketch.use-file-drop-cleanup-removes-the-element-listeners-from-the-element:
+  id: 26b30724-31f4-4aa0-8403-6a4ebb547e21
+  path: testing.testcasesketch.use-file-drop-cleanup-removes-the-element-listeners-from-the-element
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: "useFileDrop: cleanup > removes the element listeners from the element"
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: src/hooks/__tests__/useFileDrop.test.tsx
+        symbol: "useFileDrop: cleanup > removes the element listeners from the element"
+  metadata:
+    created_at: 2026-12-23T17:50:53.885Z
+    updated_at: 2026-12-23T17:50:53.885Z
+    version: 1
+testing.testcasesketch.use-file-drop-drags-a-drop-hands-the-files-over-ends-the-drag-even-with-enters-still-counted-and-is-b7dd6ec2:
+  id: 1269191b-224d-4d5e-a822-d502eaa519de
+  path: testing.testcasesketch.use-file-drop-drags-a-drop-hands-the-files-over-ends-the-drag-even-with-enters-still-counted-and-is-b7dd6ec2
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: "useFileDrop: drags > a drop hands the files over, ends the drag even with enters still counted, and is cancelled"
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: src/hooks/__tests__/useFileDrop.test.tsx
+        symbol: "useFileDrop: drags > a drop hands the files over, ends the drag even with enters still counted, and is cancelled"
+  metadata:
+    created_at: 2026-12-23T17:50:53.885Z
+    updated_at: 2026-12-23T17:50:53.885Z
+    version: 1
+testing.testcasesketch.use-file-drop-drags-a-drop-with-no-files-calls-nothing:
+  id: d93432ac-3412-42a5-9968-eae41751c572
+  path: testing.testcasesketch.use-file-drop-drags-a-drop-with-no-files-calls-nothing
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: "useFileDrop: drags > a drop with no files calls nothing"
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: src/hooks/__tests__/useFileDrop.test.tsx
+        symbol: "useFileDrop: drags > a drop with no files calls nothing"
+  metadata:
+    created_at: 2026-12-23T17:50:53.885Z
+    updated_at: 2026-12-23T17:50:53.885Z
+    version: 1
+testing.testcasesketch.use-file-drop-drags-counts-enters-and-leaves-so-crossing-between-children-does-not-end-the-drag:
+  id: ee39b443-c705-4b56-88f5-e13ad2f2b5a3
+  path: testing.testcasesketch.use-file-drop-drags-counts-enters-and-leaves-so-crossing-between-children-does-not-end-the-drag
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: "useFileDrop: drags > counts enters and leaves, so crossing between children does not end the drag"
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: src/hooks/__tests__/useFileDrop.test.tsx
+        symbol: "useFileDrop: drags > counts enters and leaves, so crossing between children does not end the drag"
+  metadata:
+    created_at: 2026-12-23T17:50:53.885Z
+    updated_at: 2026-12-23T17:50:53.885Z
+    version: 1
+testing.testcasesketch.use-file-drop-drags-ignores-a-drag-that-carries-no-files-text-a-link-a-tile-inside-the-page:
+  id: 319299ce-6abf-4c37-83cb-64c23034b8a5
+  path: testing.testcasesketch.use-file-drop-drags-ignores-a-drag-that-carries-no-files-text-a-link-a-tile-inside-the-page
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: "useFileDrop: drags > ignores a drag that carries no files: text, a link, a tile inside the page"
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: src/hooks/__tests__/useFileDrop.test.tsx
+        symbol: "useFileDrop: drags > ignores a drag that carries no files: text, a link, a tile inside the page"
+  metadata:
+    created_at: 2026-12-23T17:50:53.885Z
+    updated_at: 2026-12-23T17:50:53.885Z
+    version: 1
+testing.testcasesketch.use-file-drop-drags-lets-a-file-drag-drop-dragover-is-cancelled-with-a-copy-effect-so-the-browser-148633aa:
+  id: f31a1f28-62ef-4722-8e3b-ae39b3e7ccaf
+  path: testing.testcasesketch.use-file-drop-drags-lets-a-file-drag-drop-dragover-is-cancelled-with-a-copy-effect-so-the-browser-148633aa
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: "useFileDrop: drags > lets a file drag drop: dragover is cancelled with a copy effect, so the browser does not open the file"
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: src/hooks/__tests__/useFileDrop.test.tsx
+        symbol: "useFileDrop: drags > lets a file drag drop: dragover is cancelled with a copy effect, so the browser does not open the file"
+  metadata:
+    created_at: 2026-12-23T17:50:53.885Z
+    updated_at: 2026-12-23T17:50:53.885Z
+    version: 1
+testing.testcasesketch.use-file-drop-drags-never-goes-below-zero-when-a-leave-arrives-without-its-enter:
+  id: 2d44059c-0156-4076-b6c5-3703451c3714
+  path: testing.testcasesketch.use-file-drop-drags-never-goes-below-zero-when-a-leave-arrives-without-its-enter
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: "useFileDrop: drags > never goes below zero when a leave arrives without its enter"
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: src/hooks/__tests__/useFileDrop.test.tsx
+        symbol: "useFileDrop: drags > never goes below zero when a leave arrives without its enter"
+  metadata:
+    created_at: 2026-12-23T17:50:53.885Z
+    updated_at: 2026-12-23T17:50:53.885Z
+    version: 1
+testing.testcasesketch.use-file-drop-drags-that-something-else-stops-or-starts-ends-the-drag-on-a-drop-even-when-a-handler-bfce0192:
+  id: f954a7e8-8459-45b2-82a6-edb89b2a43f0
+  path: testing.testcasesketch.use-file-drop-drags-that-something-else-stops-or-starts-ends-the-drag-on-a-drop-even-when-a-handler-bfce0192
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: "useFileDrop: drags that something else stops or starts > ends the drag on a drop even when a handler further in stops it from bubbling"
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: src/hooks/__tests__/useFileDrop.test.tsx
+        symbol: "useFileDrop: drags that something else stops or starts > ends the drag on a drop even when a handler further in stops it from bubbling"
+  metadata:
+    created_at: 2026-12-23T17:59:13.347Z
+    updated_at: 2026-12-23T17:59:13.347Z
+    version: 1
+testing.testcasesketch.use-file-drop-drags-that-something-else-stops-or-starts-ignores-a-drag-that-began-in-the-page-such-d7227192:
+  id: fb220d3d-15fb-4cc2-8d2d-c7e5a45a94b3
+  path: testing.testcasesketch.use-file-drop-drags-that-something-else-stops-or-starts-ignores-a-drag-that-began-in-the-page-such-d7227192
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: "useFileDrop: drags that something else stops or starts > ignores a drag that began in the page, such as an image carried as a file, until it ends"
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: src/hooks/__tests__/useFileDrop.test.tsx
+        symbol: "useFileDrop: drags that something else stops or starts > ignores a drag that began in the page, such as an image carried as a file, until it ends"
+  metadata:
+    created_at: 2026-12-23T17:59:13.348Z
+    updated_at: 2026-12-23T17:59:13.348Z
+    version: 1
+testing.testcasesketch.use-file-drop-drags-that-something-else-stops-or-starts-keeps-the-count-when-a-handler-further-in-f7063847:
+  id: 55fb838e-ef9f-4943-949a-8359828fcc62
+  path: testing.testcasesketch.use-file-drop-drags-that-something-else-stops-or-starts-keeps-the-count-when-a-handler-further-in-f7063847
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: "useFileDrop: drags that something else stops or starts > keeps the count when a handler further in stops a leave from bubbling"
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: src/hooks/__tests__/useFileDrop.test.tsx
+        symbol: "useFileDrop: drags that something else stops or starts > keeps the count when a handler further in stops a leave from bubbling"
+  metadata:
+    created_at: 2026-12-23T17:59:13.348Z
+    updated_at: 2026-12-23T17:59:13.348Z
+    version: 1
+testing.testcasesketch.use-file-drop-element-mode-an-element-zone-takes-the-drop-and-a-window-zone-on-the-same-page-does-befc4b8f:
+  id: 0753d041-0019-4dd5-a15f-ebdd3fbd38c7
+  path: testing.testcasesketch.use-file-drop-element-mode-an-element-zone-takes-the-drop-and-a-window-zone-on-the-same-page-does-befc4b8f
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: "useFileDrop: element mode > an element zone takes the drop, and a window zone on the same page does not take it again"
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: src/hooks/__tests__/useFileDrop.test.tsx
+        symbol: "useFileDrop: element mode > an element zone takes the drop, and a window zone on the same page does not take it again"
+  metadata:
+    created_at: 2026-12-23T17:50:53.885Z
+    updated_at: 2026-12-23T17:50:53.885Z
+    version: 1
+testing.testcasesketch.use-file-drop-element-mode-does-not-fall-back-to-the-window-when-the-ref-holds-no-element:
+  id: eb32b7b6-6894-4bca-af67-d6a24e3184d8
+  path: testing.testcasesketch.use-file-drop-element-mode-does-not-fall-back-to-the-window-when-the-ref-holds-no-element
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: "useFileDrop: element mode > does not fall back to the window when the ref holds no element"
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: src/hooks/__tests__/useFileDrop.test.tsx
+        symbol: "useFileDrop: element mode > does not fall back to the window when the ref holds no element"
+  metadata:
+    created_at: 2026-12-23T17:50:53.885Z
+    updated_at: 2026-12-23T17:50:53.885Z
+    version: 1
+testing.testcasesketch.use-file-drop-element-mode-ignores-a-drag-a-drop-and-a-paste-outside-the-element:
+  id: 7397cc94-cfbf-4186-90a8-c05bbb585c9c
+  path: testing.testcasesketch.use-file-drop-element-mode-ignores-a-drag-a-drop-and-a-paste-outside-the-element
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: "useFileDrop: element mode > ignores a drag, a drop and a paste outside the element"
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: src/hooks/__tests__/useFileDrop.test.tsx
+        symbol: "useFileDrop: element mode > ignores a drag, a drop and a paste outside the element"
+  metadata:
+    created_at: 2026-12-23T17:50:53.885Z
+    updated_at: 2026-12-23T17:50:53.885Z
+    version: 1
+testing.testcasesketch.use-file-drop-element-mode-reacts-to-a-drag-over-the-element-and-its-children-counting-enters-7a36d7df:
+  id: 263f7956-0f5d-4c38-8134-b798ee38bb28
+  path: testing.testcasesketch.use-file-drop-element-mode-reacts-to-a-drag-over-the-element-and-its-children-counting-enters-7a36d7df
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: "useFileDrop: element mode > reacts to a drag over the element and its children, counting enters across them"
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: src/hooks/__tests__/useFileDrop.test.tsx
+        symbol: "useFileDrop: element mode > reacts to a drag over the element and its children, counting enters across them"
+  metadata:
+    created_at: 2026-12-23T17:50:53.885Z
+    updated_at: 2026-12-23T17:50:53.885Z
+    version: 1
+testing.testcasesketch.use-file-drop-element-mode-takes-a-paste-while-focus-is-inside-the-element:
+  id: fbe770cd-eccd-4b67-8acc-268cfb20dea7
+  path: testing.testcasesketch.use-file-drop-element-mode-takes-a-paste-while-focus-is-inside-the-element
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: "useFileDrop: element mode > takes a paste while focus is inside the element"
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: src/hooks/__tests__/useFileDrop.test.tsx
+        symbol: "useFileDrop: element mode > takes a paste while focus is inside the element"
+  metadata:
+    created_at: 2026-12-23T17:50:53.885Z
+    updated_at: 2026-12-23T17:50:53.885Z
+    version: 1
+testing.testcasesketch.use-file-drop-enabled-listens-for-nothing-while-enabled-is-false:
+  id: c3a26747-13a1-4854-b8e5-4793407558da
+  path: testing.testcasesketch.use-file-drop-enabled-listens-for-nothing-while-enabled-is-false
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: "useFileDrop: enabled > listens for nothing while enabled is false"
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: src/hooks/__tests__/useFileDrop.test.tsx
+        symbol: "useFileDrop: enabled > listens for nothing while enabled is false"
+  metadata:
+    created_at: 2026-12-23T17:50:53.885Z
+    updated_at: 2026-12-23T17:50:53.885Z
+    version: 1
+testing.testcasesketch.use-file-drop-enabled-turning-it-off-ends-a-drag-in-progress-and-turning-it-on-listens-again:
+  id: 9e10b1b2-9fb5-4ccb-ba6c-1afbfad373d4
+  path: testing.testcasesketch.use-file-drop-enabled-turning-it-off-ends-a-drag-in-progress-and-turning-it-on-listens-again
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: "useFileDrop: enabled > turning it off ends a drag in progress, and turning it on listens again"
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: src/hooks/__tests__/useFileDrop.test.tsx
+        symbol: "useFileDrop: enabled > turning it off ends a drag in progress, and turning it on listens again"
+  metadata:
+    created_at: 2026-12-23T17:50:53.885Z
+    updated_at: 2026-12-23T17:50:53.885Z
+    version: 1
+testing.testcasesketch.use-file-drop-paste-checks-a-pasted-file-against-accept-max-bytes-and-multiple-like-a-dropped-one:
+  id: 44156bb1-3873-41c5-a276-9738f755fc74
+  path: testing.testcasesketch.use-file-drop-paste-checks-a-pasted-file-against-accept-max-bytes-and-multiple-like-a-dropped-one
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: "useFileDrop: paste > checks a pasted file against accept, maxBytes and multiple like a dropped one"
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: src/hooks/__tests__/useFileDrop.test.tsx
+        symbol: "useFileDrop: paste > checks a pasted file against accept, maxBytes and multiple like a dropped one"
+  metadata:
+    created_at: 2026-12-23T17:50:53.885Z
+    updated_at: 2026-12-23T17:50:53.885Z
+    version: 1
+testing.testcasesketch.use-file-drop-paste-hands-over-pasted-files-and-cancels-the-paste:
+  id: 8c580e60-0a21-4fce-8a99-92a859164fe2
+  path: testing.testcasesketch.use-file-drop-paste-hands-over-pasted-files-and-cancels-the-paste
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: "useFileDrop: paste > hands over pasted files and cancels the paste"
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: src/hooks/__tests__/useFileDrop.test.tsx
+        symbol: "useFileDrop: paste > hands over pasted files and cancels the paste"
+  metadata:
+    created_at: 2026-12-23T17:50:53.885Z
+    updated_at: 2026-12-23T17:50:53.885Z
+    version: 1
+testing.testcasesketch.use-file-drop-paste-ignores-a-paste-while-a-text-input-a-textarea-or-an-editable-element-has-focus:
+  id: b7129651-404d-4fba-9c01-ab2cb253d590
+  path: testing.testcasesketch.use-file-drop-paste-ignores-a-paste-while-a-text-input-a-textarea-or-an-editable-element-has-focus
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: "useFileDrop: paste > ignores a paste while a text input, a textarea or an editable element has focus"
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: src/hooks/__tests__/useFileDrop.test.tsx
+        symbol: "useFileDrop: paste > ignores a paste while a text input, a textarea or an editable element has focus"
+  metadata:
+    created_at: 2026-12-23T17:50:53.885Z
+    updated_at: 2026-12-23T17:50:53.885Z
+    version: 1
+testing.testcasesketch.use-file-drop-paste-ignores-a-paste-with-focus-in-a-text-field-even-when-the-event-is-aimed-at-the-b8e398fc:
+  id: a7fc8398-55fd-4cbc-9292-05f703580505
+  path: testing.testcasesketch.use-file-drop-paste-ignores-a-paste-with-focus-in-a-text-field-even-when-the-event-is-aimed-at-the-b8e398fc
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: "useFileDrop: paste > ignores a paste with focus in a text field even when the event is aimed at the page"
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: src/hooks/__tests__/useFileDrop.test.tsx
+        symbol: "useFileDrop: paste > ignores a paste with focus in a text field even when the event is aimed at the page"
+  metadata:
+    created_at: 2026-12-23T17:50:53.885Z
+    updated_at: 2026-12-23T17:50:53.885Z
+    version: 1
+testing.testcasesketch.use-file-drop-paste-leaves-a-paste-with-no-files-alone-so-text-still-pastes:
+  id: c0c45cf0-8bd2-4297-8ddb-02b48f63c8b2
+  path: testing.testcasesketch.use-file-drop-paste-leaves-a-paste-with-no-files-alone-so-text-still-pastes
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: "useFileDrop: paste > leaves a paste with no files alone, so text still pastes"
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: src/hooks/__tests__/useFileDrop.test.tsx
+        symbol: "useFileDrop: paste > leaves a paste with no files alone, so text still pastes"
+  metadata:
+    created_at: 2026-12-23T17:50:53.886Z
+    updated_at: 2026-12-23T17:50:53.886Z
+    version: 1
+testing.testcasesketch.use-file-drop-paste-takes-a-paste-while-focus-is-on-a-control-that-holds-no-text:
+  id: d6ae2c6c-a4f2-4ebd-ad40-bfcc10204dd1
+  path: testing.testcasesketch.use-file-drop-paste-takes-a-paste-while-focus-is-on-a-control-that-holds-no-text
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: "useFileDrop: paste > takes a paste while focus is on a control that holds no text"
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: src/hooks/__tests__/useFileDrop.test.tsx
+        symbol: "useFileDrop: paste > takes a paste while focus is on a control that holds no text"
+  metadata:
+    created_at: 2026-12-23T17:50:53.886Z
+    updated_at: 2026-12-23T17:50:53.886Z
+    version: 1
 testing.testcasesketch.use-layered-graph-asynchronous-layout-is-opt-in-synchronous-by-default-as-before:
   id: b6436ea9-b41f-42e8-9981-4e999d170bcf
   path: testing.testcasesketch.use-layered-graph-asynchronous-layout-is-opt-in-synchronous-by-default-as-before
@@ -53261,6 +54359,276 @@ testing.testcasesketch.use-toast-treats-an-id-that-is-gone-as-nothing-to-do:
   metadata:
     created_at: 2026-12-22T01:38:33.759Z
     updated_at: 2026-12-22T01:38:33.759Z
+    version: 1
+testing.testcasesketch.window-mode-a-drag-that-carries-text-not-a-file-opens-nothing-and-is-not-cancelled:
+  id: 384fd5c0-8eba-4f92-b141-f63a2faabca1
+  path: testing.testcasesketch.window-mode-a-drag-that-carries-text-not-a-file-opens-nothing-and-is-not-cancelled
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: window mode > a drag that carries text, not a file, opens nothing and is not cancelled
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: tests/drop-zone.spec.ts
+        symbol: window mode > a drag that carries text, not a file, opens nothing and is not cancelled
+  metadata:
+    created_at: 2026-12-23T17:50:53.886Z
+    updated_at: 2026-12-23T17:50:53.886Z
+    version: 1
+testing.testcasesketch.window-mode-a-drop-hands-the-file-over-closes-the-overlay-and-is-cancelled-so-the-browser-does-not-cf5cee73:
+  id: 13c052d9-1114-48e4-88a5-47c58ca7367b
+  path: testing.testcasesketch.window-mode-a-drop-hands-the-file-over-closes-the-overlay-and-is-cancelled-so-the-browser-does-not-cf5cee73
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: window mode > a drop hands the file over, closes the overlay and is cancelled so the browser does not open it
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: tests/drop-zone.spec.ts
+        symbol: window mode > a drop hands the file over, closes the overlay and is cancelled so the browser does not open it
+  metadata:
+    created_at: 2026-12-23T17:50:53.886Z
+    updated_at: 2026-12-23T17:50:53.886Z
+    version: 1
+testing.testcasesketch.window-mode-crossing-from-one-element-to-another-does-not-hide-the-overlay-enters-and-leaves-are-cc0d3dfb:
+  id: c76928ad-482d-425d-971a-de5d8500ca95
+  path: testing.testcasesketch.window-mode-crossing-from-one-element-to-another-does-not-hide-the-overlay-enters-and-leaves-are-cc0d3dfb
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: "window mode > crossing from one element to another does not hide the overlay: enters and leaves are counted"
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: tests/drop-zone.spec.ts
+        symbol: "window mode > crossing from one element to another does not hide the overlay: enters and leaves are counted"
+  metadata:
+    created_at: 2026-12-23T17:50:53.886Z
+    updated_at: 2026-12-23T17:50:53.886Z
+    version: 1
+testing.testcasesketch.window-mode-limits-accept-a-file-of-another-type-is-rejected-as-type:
+  id: 81ee70a0-582c-4ea5-8a16-4445e972a95b
+  path: testing.testcasesketch.window-mode-limits-accept-a-file-of-another-type-is-rejected-as-type
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: "window mode: limits > accept: a file of another type is rejected as `type`"
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: tests/drop-zone.spec.ts
+        symbol: "window mode: limits > accept: a file of another type is rejected as `type`"
+  metadata:
+    created_at: 2026-12-23T17:50:53.887Z
+    updated_at: 2026-12-23T17:50:53.887Z
+    version: 1
+testing.testcasesketch.window-mode-limits-enabledfalse-no-overlay-no-live-region-the-browser-keeps-the-drop:
+  id: 2ad96437-370a-4ac1-b27e-572dd967fb6b
+  path: testing.testcasesketch.window-mode-limits-enabledfalse-no-overlay-no-live-region-the-browser-keeps-the-drop
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: "window mode: limits > enabled=false: no overlay, no live region, the browser keeps the drop"
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: tests/drop-zone.spec.ts
+        symbol: "window mode: limits > enabled=false: no overlay, no live region, the browser keeps the drop"
+  metadata:
+    created_at: 2026-12-23T17:50:53.887Z
+    updated_at: 2026-12-23T17:50:53.887Z
+    version: 1
+testing.testcasesketch.window-mode-limits-max-bytes-a-file-over-the-limit-is-rejected-as-size:
+  id: d1004393-f2b8-44d8-954b-baed64cc3f70
+  path: testing.testcasesketch.window-mode-limits-max-bytes-a-file-over-the-limit-is-rejected-as-size
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: "window mode: limits > maxBytes: a file over the limit is rejected as `size`"
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: tests/drop-zone.spec.ts
+        symbol: "window mode: limits > maxBytes: a file over the limit is rejected as `size`"
+  metadata:
+    created_at: 2026-12-23T17:50:53.887Z
+    updated_at: 2026-12-23T17:50:53.887Z
+    version: 1
+testing.testcasesketch.window-mode-limits-multiple-off-the-first-file-is-taken-and-the-rest-are-rejected-as-too-many:
+  id: 6d082692-ac41-496b-8d21-da04ff9d142c
+  path: testing.testcasesketch.window-mode-limits-multiple-off-the-first-file-is-taken-and-the-rest-are-rejected-as-too-many
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: "window mode: limits > multiple off: the first file is taken and the rest are rejected as `too-many`"
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: tests/drop-zone.spec.ts
+        symbol: "window mode: limits > multiple off: the first file is taken and the rest are rejected as `too-many`"
+  metadata:
+    created_at: 2026-12-23T17:50:53.887Z
+    updated_at: 2026-12-23T17:50:53.887Z
+    version: 1
+testing.testcasesketch.window-mode-limits-multiple-on-every-file-is-taken:
+  id: 5806329d-045d-45c1-a4ab-db45e2116ea4
+  path: testing.testcasesketch.window-mode-limits-multiple-on-every-file-is-taken
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: "window mode: limits > multiple on: every file is taken"
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: tests/drop-zone.spec.ts
+        symbol: "window mode: limits > multiple on: every file is taken"
+  metadata:
+    created_at: 2026-12-23T17:50:53.887Z
+    updated_at: 2026-12-23T17:50:53.887Z
+    version: 1
+testing.testcasesketch.window-mode-matches-the-snapshot-in-both-canvases:
+  id: cd816538-0609-4921-be77-caa50d2342dd
+  path: testing.testcasesketch.window-mode-matches-the-snapshot-in-both-canvases
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: window mode > matches the snapshot in both canvases
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: tests/drop-zone.spec.ts
+        symbol: window mode > matches the snapshot in both canvases
+  metadata:
+    created_at: 2026-12-23T17:50:53.886Z
+    updated_at: 2026-12-23T17:50:53.886Z
+    version: 1
+testing.testcasesketch.window-mode-motion-the-overlay-fades-in-over-120ms-and-not-at-all-when-the-person-asks-for-less-081d8d04:
+  id: b06eeee5-1ddf-4419-a3ae-4246390cec1a
+  path: testing.testcasesketch.window-mode-motion-the-overlay-fades-in-over-120ms-and-not-at-all-when-the-person-asks-for-less-081d8d04
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: "window mode: motion > the overlay fades in over 120ms, and not at all when the person asks for less motion"
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: tests/drop-zone.spec.ts
+        symbol: "window mode: motion > the overlay fades in over 120ms, and not at all when the person asks for less motion"
+  metadata:
+    created_at: 2026-12-23T17:50:53.887Z
+    updated_at: 2026-12-23T17:50:53.887Z
+    version: 1
+testing.testcasesketch.window-mode-no-overlay-until-a-file-is-dragged-over-it-covers-the-window-and-goes-when-the-drag-1f731d2b:
+  id: 08bf6bbc-b195-4244-8918-971a2c7343b8
+  path: testing.testcasesketch.window-mode-no-overlay-until-a-file-is-dragged-over-it-covers-the-window-and-goes-when-the-drag-1f731d2b
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: window mode > no overlay until a file is dragged over; it covers the window and goes when the drag leaves
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: tests/drop-zone.spec.ts
+        symbol: window mode > no overlay until a file is dragged over; it covers the window and goes when the drag leaves
+  metadata:
+    created_at: 2026-12-23T17:50:53.887Z
+    updated_at: 2026-12-23T17:50:53.887Z
+    version: 1
+testing.testcasesketch.window-mode-paste-an-image-on-the-clipboard-is-taken-text-fields-keep-their-paste:
+  id: fb5d29d8-f9fa-499d-b147-4b0ac4cac505
+  path: testing.testcasesketch.window-mode-paste-an-image-on-the-clipboard-is-taken-text-fields-keep-their-paste
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: "window mode > paste: an image on the clipboard is taken; text fields keep their paste"
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: tests/drop-zone.spec.ts
+        symbol: "window mode > paste: an image on the clipboard is taken; text fields keep their paste"
+  metadata:
+    created_at: 2026-12-23T17:50:53.887Z
+    updated_at: 2026-12-23T17:50:53.887Z
+    version: 1
+testing.testcasesketch.window-mode-the-file-picker-beside-it-sends-its-file-through-the-same-handler:
+  id: b12ce1ae-2d1e-4661-af96-bd7d4eb5e025
+  path: testing.testcasesketch.window-mode-the-file-picker-beside-it-sends-its-file-through-the-same-handler
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: window mode > the file picker beside it sends its file through the same handler
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: tests/drop-zone.spec.ts
+        symbol: window mode > the file picker beside it sends its file through the same handler
+  metadata:
+    created_at: 2026-12-23T17:50:53.887Z
+    updated_at: 2026-12-23T17:50:53.887Z
+    version: 1
+testing.testcasesketch.window-mode-the-overlay-is-an-amber-dashed-box-on-a-scrim-of-the-canvas-above-the-page-and-lets-85ebe457:
+  id: f3a624d2-d19c-4a27-80f8-5004ef8877ae
+  path: testing.testcasesketch.window-mode-the-overlay-is-an-amber-dashed-box-on-a-scrim-of-the-canvas-above-the-page-and-lets-85ebe457
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: window mode > the overlay is an amber dashed box on a scrim of the canvas, above the page, and lets pointer events through
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: tests/drop-zone.spec.ts
+        symbol: window mode > the overlay is an amber dashed box on a scrim of the canvas, above the page, and lets pointer events through
+  metadata:
+    created_at: 2026-12-23T17:50:53.887Z
+    updated_at: 2026-12-23T17:50:53.887Z
+    version: 1
+testing.testcasesketch.window-mode-the-status-region-announces-the-label-while-the-drag-lasts-and-is-empty-after:
+  id: 1b592e88-a3e5-44ef-b3b7-0a9b3a14330b
+  path: testing.testcasesketch.window-mode-the-status-region-announces-the-label-while-the-drag-lasts-and-is-empty-after
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: window mode > the status region announces the label while the drag lasts, and is empty after
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: tests/drop-zone.spec.ts
+        symbol: window mode > the status region announces the label while the drag lasts, and is empty after
+  metadata:
+    created_at: 2026-12-23T17:50:53.887Z
+    updated_at: 2026-12-23T17:50:53.887Z
     version: 1
 testing.testcasesketch.without-comments-drops-comment-lines-and-trailing-comments-keeps-a-inside-a-word:
   id: 11bbaef3-b99e-4819-8d9e-f53f3ac9cf25

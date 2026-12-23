@@ -205,6 +205,28 @@ motivation.requirement.every-public-export-is-documented-for-agents:
     created_at: 2026-11-23T16:44:40.170Z
     updated_at: 2026-11-23T16:44:40.170Z
     version: 1
+motivation.requirement.file-drops-and-pastes-are-validated-and-announced:
+  id: 388996a6-0526-43ac-a8d4-fa48539f7721
+  path: motivation.requirement.file-drops-and-pastes-are-validated-and-announced
+  spec_node_id: motivation.requirement
+  type: requirement
+  layer_id: motivation
+  name: File Drops and Pastes Are Validated and Announced
+  description: "Decision #616 (Austin, 2026-12-23): a file dragged onto the window or one element, or an image pasted, reaches the app through one hook, useFileDrop, and one overlay, DropZone. Props: accept (the input accept syntax), maxBytes, multiple, onFiles, onRejected (names the reason: type, size or too-many), enabled, and target (a ref that scopes it to one element). Drag events are depth-counted so children do not flicker the overlay; only drags that carry files from outside the page react; paste is ignored while a text field has focus; the overlay is announced through a live region. Dragging cannot be done from the keyboard, so docs pair it with a file-picker button."
+  attributes:
+    requirementType: functional
+    priority: medium
+  source_reference:
+    provenance: manual
+    locations:
+      - file: src/hooks/useFileDrop.ts
+        symbol: useFileDrop
+      - file: src/components/DropZone.tsx
+        symbol: DropZone
+  metadata:
+    created_at: 2026-12-23T17:40:17.638Z
+    updated_at: 2026-12-23T17:40:17.638Z
+    version: 1
 motivation.requirement.galaxy-canvases-keep-separate-layout-state:
   id: 225a7729-5976-44df-badd-a182e6196be5
   path: motivation.requirement.galaxy-canvases-keep-separate-layout-state

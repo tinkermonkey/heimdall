@@ -1,6 +1,6 @@
 ---
 name: heimdall-inputs
-description: Heimdall component guide for Inputs: TextInput, TextArea, NumberInput, Select, TriState, Checkbox, RadioGroup, Radio, Field, FilterDropdown, EntityPicker, KeyValueEditor, OrderedList, RelationshipBuilder
+description: Heimdall component guide for Inputs: TextInput, TextArea, NumberInput, Select, TriState, Checkbox, RadioGroup, Radio, Field, FilterDropdown, EntityPicker, KeyValueEditor, OrderedList, RelationshipBuilder, DropZone, and the useFileDrop hook
 ---
 
 Import all components from `@tinkermonkey/heimdall-ui`. Import the CSS once at your app entry point:
@@ -966,3 +966,76 @@ const match = (q: string) =>
 - Column labels (`Source`, `Predicate`, `Target`) and picker placeholders are fixed.
 - `predicate` should be one of `predicates`; an empty string shows the `Select relation type...` placeholder.
 - Layout is a fixed three-column grid with no responsive collapse; give it enough width.
+
+---
+
+## DropZone
+
+A drop target for files and pasted images, over the whole window or over one element. While a file is dragged over, an amber dashed overlay covers the target with a label, and a visually hidden status region says the label to screen readers. `DropZone` is `useFileDrop` plus that overlay: it takes the hook's options and adds `label`. Use the hook alone (below) to draw something else.
+
+```tsx
+import { DropZone } from '@tinkermonkey/heimdall-ui'
+import type { RejectedFile } from '@tinkermonkey/heimdall-ui'
+```
+
+### Props
+
+| Prop | Type | Default | Description |
+| ---- | ---- | ------- | ----------- |
+| `onFiles` | `(files: File[]) => void` | required | The files that passed `accept`, `maxBytes` and `multiple`, from a drop or a paste. Not called when none passed |
+| `onRejected` | `(rejected: RejectedFile[]) => void` | — | The files turned away, each `{ file, reason }` with `reason` `'type'`, `'size'` or `'too-many'`. Not called when none were |
+| `accept` | `string` | — | What to take, in the `<input accept>` syntax: MIME types (`image/png`), type wildcards (`image/*`) and extensions (`.pdf`), comma-separated, case-insensitive. Omitted: every file |
+| `maxBytes` | `number` | — | The largest file to take, in bytes. A larger one is rejected as `size`. Omitted: no limit |
+| `multiple` | `boolean` | `false` | Take more than one file at a time. Off, the first file that passes is taken and each later one that would pass is rejected as `too-many` |
+| `enabled` | `boolean` | `true` | While false nothing is listened for and nothing is rendered; the browser handles a dropped file as it always does (it opens it) |
+| `target` | `RefObject<HTMLElement \| null>` | — | Listen on, and cover, this element instead of the window. A paste is taken while focus is inside it |
+| `label` | `string` | `'Drop files here'` | The overlay text and what the status region announces while a file is dragged over |
+
+### Usage
+
+```tsx
+// The whole window: an image search that takes a dropped or pasted image
+<DropZone
+  accept="image/*"
+  maxBytes={10 * 1024 * 1024}
+  label="Drop to find similar images"
+  onFiles={([file]) => searchByImage(file)}
+  onRejected={([first]) => toast({ title: 'Not added', message: rejectionText(first) })}
+/>
+<Button onClick={() => pickerInput.current?.click()}>Choose an image</Button>
+<input ref={pickerInput} type="file" accept="image/*" hidden onChange={(e) => e.target.files?.[0] && searchByImage(e.target.files[0])} />
+```
+
+```tsx
+// One element: the ref goes on the element, and the element takes focus for paste
+const area = useRef<HTMLDivElement>(null)
+
+<div ref={area} tabIndex={0} role="group" aria-label="Photos">…</div>
+<DropZone target={area} multiple accept=".jpg,.png,.webp" onFiles={addPhotos} />
+```
+
+### useFileDrop
+
+```ts
+function useFileDrop(options: UseFileDropOptions): { dragging: boolean }
+```
+
+Takes `onFiles`, `onRejected`, `accept`, `maxBytes`, `multiple`, `enabled` and `target`, as in the table above, and returns `{ dragging }`: true while a drag that carries files is over the window or the target. Use it for a different overlay, or none:
+
+```tsx
+const { dragging } = useFileDrop({ onFiles, accept: 'image/*' })
+return <div data-dragging={dragging || undefined}>…</div>
+```
+
+### Gotchas
+
+- **Always pair it with a file-picker button.** Dragging cannot be done from the keyboard, so the keyboard path is a button that opens an `<input type="file">` and sends its files through the same handler. A drop zone alone is not accessible.
+- Only a drag that carries files reacts (`dataTransfer.types` includes `Files`). Dragging text, a link, a tile or an image inside the page (a drag that began in the page) leaves the page alone: no overlay, no `preventDefault`. A drop handler that calls `stopPropagation` does not leave the overlay up.
+- Enters and leaves are counted, so moving from one child to the next does not hide the overlay. A drop, `enabled` turning false and unmounting each end the drag.
+- A paste is ignored while an `<input>` that takes text, a `<textarea>` or a `contenteditable` element has focus, so people can still paste text. A paste with no files is left alone, so text pastes everywhere else.
+- Each file is checked for its type, then its size, then the `multiple` limit; `onFiles` gets those that passed and `onRejected` the rest, both in one call per drop or paste.
+- The overlay lets pointer events through, so it never takes the drop. It is fixed over the window (z-index 195: above Popover 190, just under Modal 200, so an open dialog stays on top) or, with `target`, over the target's rectangle, which it follows while the page scrolls. The target needs no `position`.
+- With `target`, listeners go on the element, so a drag that leaves it ends the drag, and a paste arrives only while focus is inside it (give it `tabIndex={0}`, a `role` such as `group` and an `aria-label`, so the focus stop has a name). A `target` ref with no element listens for nothing; it never falls back to the window.
+- A window zone and an element zone can share a page: the element takes a drop over it, and the window zone, which sees the drop's `preventDefault`, does not deliver it again.
+- The overlay fades in over 120ms and not at all under `prefers-reduced-motion: reduce`.
+- Keep `label` short and in the sentence case of the rest of the interface; it is read aloud as it is.

@@ -1,0 +1,15 @@
+id: changeset-1798049185735-88mlukjy6
+name: file-drop-616-z-index
+description: |-
+  Correct the DropZone description after Austin's ruling on #616: the overlay sits at z-index 195, just under Modal (200), not at 1100.
+
+  **In scope:** `ux.librarycomponent.drop-zone` description.
+
+  **Done when:** the description names 195 and the layers it sits among.
+created: 2026-12-23T18:06:25.794Z
+modified: 2026-12-23T18:06:40.021Z
+status: committed
+baseSnapshot: v2:sha256:7abc5ee2f33d461174b367f8638c430688abfa1a6c7ec610149b42e27187ed9f
+origin:
+  kind: plan
+purpose: plan
