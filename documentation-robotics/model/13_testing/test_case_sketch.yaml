@@ -50587,6 +50587,66 @@ testing.testcasesketch.table-states-loading-snapshots-with-reduced-motion-sectio
     created_at: 2026-12-22T01:09:57.506Z
     updated_at: 2026-12-22T01:09:57.506Z
     version: 1
+testing.testcasesketch.table-states-scroll-margin-under-a-sticky-header-785-a-click-on-a-row-scrolled-under-a-sticky-749f39df:
+  id: 6c381837-c749-4c77-94d7-7cc7c5862c02
+  path: testing.testcasesketch.table-states-scroll-margin-under-a-sticky-header-785-a-click-on-a-row-scrolled-under-a-sticky-749f39df
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: Table states > scroll margin under a sticky header (#785) > a click on a row scrolled under a sticky header lands on the row
+  description: In a window scrolled so a middle row sits at the top (scrollIntoView, block start), the app-sticky header does not cover the row, and a click at the row's centre reaches onRowClick.
+  attributes:
+    status: automated
+    implementationFormat: automated
+  source_reference:
+    provenance: manual
+    locations:
+      - file: tests/table-states.spec.ts
+        symbol: Table states > scroll margin under a sticky header (#785) > a click on a row scrolled under a sticky header lands on the row
+  metadata:
+    created_at: 2026-12-23T17:55:03.610Z
+    updated_at: 2026-12-23T17:55:03.610Z
+    version: 1
+testing.testcasesketch.table-states-scroll-margin-under-a-sticky-header-785-a-plain-tables-row-takes-the-headers-height-as-82009e39:
+  id: 39c787c5-2955-4533-a6e3-11610d9351a5
+  path: testing.testcasesketch.table-states-scroll-margin-under-a-sticky-header-785-a-plain-tables-row-takes-the-headers-height-as-82009e39
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: Table states > scroll margin under a sticky header (#785) > a plain table's row takes the header's height as its scroll margin
+  description: A row's computed scroll-margin-top equals the header's rendered height in a table without a select column.
+  attributes:
+    status: automated
+    implementationFormat: automated
+  source_reference:
+    provenance: manual
+    locations:
+      - file: tests/table-states.spec.ts
+        symbol: Table states > scroll margin under a sticky header (#785) > a plain table's row takes the header's height as its scroll margin
+  metadata:
+    created_at: 2026-12-23T17:55:03.610Z
+    updated_at: 2026-12-23T17:55:03.610Z
+    version: 1
+testing.testcasesketch.table-states-scroll-margin-under-a-sticky-header-785-a-selectable-tables-row-takes-the-headers-27172659:
+  id: 0fb13989-1487-4b37-8542-07f175cdcc42
+  path: testing.testcasesketch.table-states-scroll-margin-under-a-sticky-header-785-a-selectable-tables-row-takes-the-headers-27172659
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: Table states > scroll margin under a sticky header (#785) > a selectable table's row takes the header's height as its scroll margin
+  description: The same in a selectable table, whose header is taller for the select-all checkbox.
+  attributes:
+    status: automated
+    implementationFormat: automated
+  source_reference:
+    provenance: manual
+    locations:
+      - file: tests/table-states.spec.ts
+        symbol: Table states > scroll margin under a sticky header (#785) > a selectable table's row takes the header's height as its scroll margin
+  metadata:
+    created_at: 2026-12-23T17:55:03.610Z
+    updated_at: 2026-12-23T17:55:03.610Z
+    version: 1
 testing.testcasesketch.table-states-selection-across-pages-select-all-selects-the-rendered-rows-and-leaves-the-first-pages-fd942943:
   id: 444c0a2a-a553-4d78-816c-830748a50067
   path: testing.testcasesketch.table-states-selection-across-pages-select-all-selects-the-rendered-rows-and-leaves-the-first-pages-fd942943

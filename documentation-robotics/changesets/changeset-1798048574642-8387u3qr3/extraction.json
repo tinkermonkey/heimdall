@@ -1,0 +1,43 @@
+{
+  "version": 1,
+  "changesetId": "changeset-1798048574642-8387u3qr3",
+  "changesetName": "extract-00a3698..84b7431",
+  "gitHead": "84b7431bf1635aa2ee52fbe32480614dbbae01d5",
+  "since": "origin/main",
+  "base": "00a36986bfae7163c920087cb3e8433fc127799e",
+  "layers": null,
+  "writtenAt": "2026-12-23T17:56:27.000Z",
+  "staged": [
+    {
+      "id": "testing.testcasesketch.table-states-scroll-margin-under-a-sticky-header-785-a-click-on-a-row-scrolled-under-a-sticky-749f39df",
+      "file": "tests/table-states.spec.ts",
+      "symbol": "Table states > scroll margin under a sticky header (#785) > a click on a row scrolled under a sticky header lands on the row",
+      "name": "Table states > scroll margin under a sticky header (#785) > a click on a row scrolled under a sticky header lands on the row",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.table-states-scroll-margin-under-a-sticky-header-785-a-plain-tables-row-takes-the-headers-height-as-82009e39",
+      "file": "tests/table-states.spec.ts",
+      "symbol": "Table states > scroll margin under a sticky header (#785) > a plain table's row takes the header's height as its scroll margin",
+      "name": "Table states > scroll margin under a sticky header (#785) > a plain table's row takes the header's height as its scroll margin",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.table-states-scroll-margin-under-a-sticky-header-785-a-selectable-tables-row-takes-the-headers-27172659",
+      "file": "tests/table-states.spec.ts",
+      "symbol": "Table states > scroll margin under a sticky header (#785) > a selectable table's row takes the header's height as its scroll margin",
+      "name": "Table states > scroll margin under a sticky header (#785) > a selectable table's row takes the header's height as its scroll margin",
+      "origin": {
+        "by": "agent"
+      }
+    }
+  ],
+  "updated": [],
+  "candidateDeletes": [],
+  "suggestedLinks": [],
+  "suggestedDeletes": []
+}

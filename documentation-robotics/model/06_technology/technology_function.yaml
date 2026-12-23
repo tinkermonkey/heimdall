@@ -55,15 +55,15 @@ technology.technologyfunction.published-package-verification:
   type: technologyfunction
   layer_id: technology
   name: Published Package Verification
-  description: "npm run check:package (scripts/check-package-exports.mjs), run in CI and before publishing: every exports/main/types path is in the npm pack file list, the tarball holds only dist/ and agent-skills/, declarations import no unpublished source, dependencies stay external, and no JS module imports CSS."
+  description: "npm run check:package (scripts/check-package-exports.mjs), run in CI and before publishing: every exports/main/types path is in the npm pack file list, the tarball holds only dist/, agent-skills/ and CHANGELOG.md and does hold CHANGELOG.md (#785), declarations import no unpublished source, dependencies stay external, and no JS module imports CSS."
   source_reference:
     provenance: extracted
     locations:
       - file: scripts/check-package-exports.mjs
   metadata:
     created_at: 2026-11-24T19:01:20.530Z
-    updated_at: 2026-11-24T19:01:20.530Z
-    version: 1
+    updated_at: 2026-12-23T17:56:52.596Z
+    version: 2
 technology.technologyfunction.release-changelog-gathering:
   id: d5ed79c5-6b3b-4a3e-9e3b-041f75e76175
   path: technology.technologyfunction.release-changelog-gathering

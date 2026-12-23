@@ -165,4 +165,46 @@ test.describe('Table states', () => {
       await expect(selectAll(page)).toBeChecked()
     })
   })
+
+  test.describe('scroll margin under a sticky header (#785)', () => {
+    test.beforeEach(async ({ page }) => {
+      // A window shorter than the long table, so a row has to be scrolled to.
+      await open(page)
+      await page.setViewportSize({ width: 800, height: 600 })
+    })
+
+    const header = (page: Page) => page.locator('[data-testid="sticky-table"] thead th').first()
+    const row = (page: Page) => page.locator('[data-testid="sticky-table"] tbody tr[data-row-key="l_15"]')
+
+    // A selectable table's header holds the select-all checkbox, whose own margin makes the header taller.
+    const marginEqualsHeader = async (page: Page, testId: string) => {
+      const headerHeight = (await page.locator(`[data-testid="${testId}"] thead th`).first().boundingBox())!.height
+      const margin = await page
+        .locator(`[data-testid="${testId}"] tbody tr`)
+        .first()
+        .evaluate((el) => parseFloat(getComputedStyle(el).scrollMarginTop))
+      expect(margin).toBeCloseTo(headerHeight, 1)
+    }
+
+    test("a plain table's row takes the header's height as its scroll margin", async ({ page }) => {
+      await marginEqualsHeader(page, 'sticky-table')
+    })
+
+    test("a selectable table's row takes the header's height as its scroll margin", async ({ page }) => {
+      await marginEqualsHeader(page, 'pages-table')
+    })
+
+    test('a click on a row scrolled under a sticky header lands on the row', async ({ page }) => {
+      // scrollIntoView honours scroll-margin-top, as Playwright's own scroll-into-view and keyboard
+      // focus do: without the margin the row's top edge goes to the window's top, under the header.
+      await row(page).evaluate((el) => el.scrollIntoView({ block: 'start' }))
+      const headerBox = (await header(page).boundingBox())!
+      const rowBox = (await row(page).boundingBox())!
+      // Scroll offsets snap to whole pixels, so the row can land up to half a pixel above the margin.
+      expect(rowBox.y).toBeGreaterThanOrEqual(headerBox.y + headerBox.height - 1)
+
+      await page.mouse.click(rowBox.x + rowBox.width / 2, rowBox.y + rowBox.height / 2)
+      await expect(page.getByTestId('sticky-clicked')).toHaveText('Clicked: l_15')
+    })
+  })
 })

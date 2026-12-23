@@ -12,6 +12,30 @@
   overflow: clip;
   min-width: 0;
   min-height: 0;
+
+  /* The header's height, built from the pieces the header is drawn with, so the two cannot drift.
+     Rows scroll clear of it (`scroll-margin-top`), for an app that makes `.table__header` sticky: a
+     row scrolled into view lands below the header, not under it (#785). An app that restyles the
+     header's padding or type sets these (on the table, by `className` or `style`; `--table-header-line-height`
+     stays a unitless number), not the height. */
+  --table-header-padding-y: 10px;
+  --table-header-font-size: 10.5px;
+  --table-header-line-height: 1.5;
+  --table-header-border-width: 1px;
+  --table-header-height: calc(
+    2 * var(--table-header-padding-y) + var(--table-header-border-width) +
+      var(--table-header-font-size) * var(--table-header-line-height)
+  );
+}
+
+/* The select-all checkbox's own margin makes its header line taller than the text's, so a selectable
+   table's header is this much taller than the formula above says. */
+.table:has(.table__header--checkbox) {
+  --table-header-select-extra: 3px;
+  --table-header-height: calc(
+    2 * var(--table-header-padding-y) + var(--table-header-border-width) +
+      var(--table-header-font-size) * var(--table-header-line-height) + var(--table-header-select-extra)
+  );
 }
 
 .table__head {
@@ -21,13 +45,14 @@
 .table__header {
   text-align: left;
   font-family: var(--font-mono);
-  font-size: 10.5px;
+  font-size: var(--table-header-font-size);
+  line-height: var(--table-header-line-height);
   text-transform: uppercase;
   letter-spacing: 0.08em;
   color: rgb(var(--canvas-fg-3));
   font-weight: var(--font-weight-medium);
-  padding: 10px 14px;
-  border-bottom: 1px solid rgb(var(--canvas-border));
+  padding: var(--table-header-padding-y) 14px;
+  border-bottom: var(--table-header-border-width) solid rgb(var(--canvas-border));
   cursor: default;
 }
 
@@ -56,6 +81,8 @@
 
 .table__row {
   transition: background 80ms ease-out;
+  /* A row scrolled into view (scrollIntoView, Playwright, keyboard focus) stops below a sticky header. */
+  scroll-margin-top: var(--table-header-height);
 }
 
 .table__row:hover {
