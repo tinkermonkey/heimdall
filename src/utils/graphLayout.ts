@@ -906,7 +906,7 @@ export function finitePositions(
 // which is the opposite of what a graph with real community structure
 // wants for readability (the layout loop's design note on clustering, which
 // is set aside but still the fullest account of why:
-// https://github.com/tinkermonkey/heimdall-layout-loop/blob/0c5e48c798624430c6decc819f0ea051f761366e/docs/layout-loop-design.md#L718).
+// https://github.com/tinkermonkey/heimdall-layout-loop/blob/0c5e48c798624430c6decc819f0ea051f761366e/docs/layout-loop-design.md#L705).
 // clusteredForceLayout() is strictly additive/opt-in: it doesn't
 // change forceLayout()'s behavior for any existing caller, and is only
 // reached if a caller explicitly chooses it (GraphCanvas's

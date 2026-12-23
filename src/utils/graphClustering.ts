@@ -10,8 +10,8 @@
 // Determinism is required (not just nice-to-have): Heimdall's unit tests and
 // Playwright baselines compare a layout against a stored result, so the same
 // input must give the same clusters on every run; and an incremental or
-// pinned re-layout starts from the clusters the last layout drew, so a small
-// change to the input must not reshuffle them. This implementation never
+// pinned re-layout holds nodes where the last layout put them, so a small
+// change to the input must not reshuffle the clusters and pull them apart. This implementation never
 // uses Math.random or wall-clock time, always iterates nodes/communities in
 // a fixed order (the order `nodeIds` was passed in, or ascending numeric
 // index derived from it), and breaks every tie by preferring the lowest

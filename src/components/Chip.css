@@ -150,7 +150,7 @@ body.dark-canvas .chip--id-tag {
   border-color: var(--white-overlay-lg);
 }
 
-/* Environment pill form */
+/* Environment form (6px radius, not a pill) */
 .chip--env {
   font-family: var(--font-mono);
   font-size: 11px;
