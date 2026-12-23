@@ -1,0 +1,47 @@
+{
+  "version": 1,
+  "changesetId": "changeset-1798045006479-ltdyo4exs",
+  "changesetName": "extract-798-review",
+  "gitHead": "c4add6a49366d684a498be7a1ebafbe15111c8af",
+  "since": "origin/main",
+  "base": "50282a0c11b372dc8118459893bc05a63b379ef5",
+  "layers": null,
+  "writtenAt": "2026-12-23T16:57:28.055Z",
+  "staged": [
+    {
+      "id": "testing.testcasesketch.graph-canvas-on-toggle-collapse-graph-collapse-control-stays-through-a-corner-exit-after-a-zoom-and-261d7ceb",
+      "file": "tests/graph-callbacks.spec.ts",
+      "symbol": "GraphCanvas onToggleCollapse > GraphCollapseControl stays through a corner exit after a zoom and a pan",
+      "name": "GraphCanvas onToggleCollapse > GraphCollapseControl stays through a corner exit after a zoom and a pan",
+      "origin": {
+        "by": "agent"
+      }
+    }
+  ],
+  "updated": [
+    {
+      "id": "testing.testcasesketch.collapse-control-corridor-holds-the-nodes-full-height-from-its-right-edge-to-the-controls-far-edge",
+      "fields": [
+        "source_reference"
+      ],
+      "values": {
+        "source_reference": {
+          "provenance": "manual",
+          "locations": [
+            {
+              "file": "src/components/GraphCollapseControl.test.ts",
+              "symbol": "collapseControlCorridor"
+            },
+            {
+              "file": "src/components/GraphCollapseControl.test.ts",
+              "symbol": "collapseControlCorridor > holds the node's full height from its right edge to the control's far edge"
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "candidateDeletes": [],
+  "suggestedLinks": [],
+  "suggestedDeletes": []
+}

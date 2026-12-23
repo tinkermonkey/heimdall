@@ -3592,6 +3592,25 @@ testing.testcasesketch.clustered-view-bubble-packing-integration:
     created_at: 2026-09-18T14:40:56.955Z
     updated_at: 2026-09-18T14:40:56.955Z
     version: 1
+testing.testcasesketch.collapse-control-corridor-holds-the-nodes-full-height-from-its-right-edge-to-the-controls-far-edge:
+  id: d6681b44-4796-4b8c-9f56-879168b5e3da
+  path: testing.testcasesketch.collapse-control-corridor-holds-the-nodes-full-height-from-its-right-edge-to-the-controls-far-edge
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: collapseControlCorridor > holds the node's full height from its right edge to the control's far edge
+  description: "The pure corridor geometry: a point is inside from the node's right edge to the control's far edge, over the node's full height (never under the control's own height), and outside past either end (#798)."
+  attributes:
+    status: automated
+  source_reference:
+    provenance: manual
+    locations:
+      - file: src/components/GraphCollapseControl.test.ts
+        symbol: collapseControlCorridor > holds the node's full height from its right edge to the control's far edge
+  metadata:
+    created_at: 2026-12-23T16:45:40.900Z
+    updated_at: 2026-12-23T16:57:43.190Z
+    version: 2
 testing.testcasesketch.color-literal-check-rejects-a-component-literal:
   id: 62a5dedc-efed-44dc-83ec-695af391db75
   path: testing.testcasesketch.color-literal-check-rejects-a-component-literal
@@ -10159,6 +10178,25 @@ testing.testcasesketch.graph-canvas-on-toggle-collapse-graph-collapse-control-is
     created_at: 2026-12-04T17:51:12.635Z
     updated_at: 2026-12-04T17:51:12.635Z
     version: 1
+testing.testcasesketch.graph-canvas-on-toggle-collapse-graph-collapse-control-leaves-an-edge-in-its-corridor-hoverable-and-3fa0324a:
+  id: 540eaebd-4c7f-4a4d-b241-263c09b9a9a4
+  path: testing.testcasesketch.graph-canvas-on-toggle-collapse-graph-collapse-control-leaves-an-edge-in-its-corridor-hoverable-and-3fa0324a
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: GraphCanvas onToggleCollapse > GraphCollapseControl leaves an edge in its corridor hoverable and selectable
+  description: With the control showing, an outgoing edge that crosses the corridor beside a tall node reports onEdgeHover and onEdgeSelect, shows the edge's pointer cursor, and a press on it fires no onBackgroundClick and starts no pan; the control stays through the move and goes once the pointer leaves the corridor (#798).
+  attributes:
+    status: automated
+  source_reference:
+    provenance: manual
+    locations:
+      - file: tests/graph-callbacks.spec.ts
+        symbol: GraphCanvas onToggleCollapse > GraphCollapseControl leaves an edge in its corridor hoverable and selectable
+  metadata:
+    created_at: 2026-12-23T16:45:40.900Z
+    updated_at: 2026-12-23T16:45:40.900Z
+    version: 1
 testing.testcasesketch.graph-canvas-on-toggle-collapse-graph-collapse-control-reports-the-node-id-and-the-caller-collapses-93d1251e:
   id: ea361877-d10f-491a-8ba3-ceed1f29db80
   path: testing.testcasesketch.graph-canvas-on-toggle-collapse-graph-collapse-control-reports-the-node-id-and-the-caller-collapses-93d1251e
@@ -10177,6 +10215,25 @@ testing.testcasesketch.graph-canvas-on-toggle-collapse-graph-collapse-control-re
     created_at: 2026-12-04T17:51:12.635Z
     updated_at: 2026-12-04T17:51:12.635Z
     version: 1
+testing.testcasesketch.graph-canvas-on-toggle-collapse-graph-collapse-control-stays-through-a-corner-exit-after-a-zoom-and-261d7ceb:
+  id: 71e4c002-d140-459b-a67e-3e61b9962f5f
+  path: testing.testcasesketch.graph-canvas-on-toggle-collapse-graph-collapse-control-stays-through-a-corner-exit-after-a-zoom-and-261d7ceb
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: GraphCanvas onToggleCollapse > GraphCollapseControl stays through a corner exit after a zoom and a pan
+  description: "After a wheel zoom and a pan, leaving a tall node at its bottom-right corner straight to its control keeps the control mounted and a real click fires onToggleCollapse: the corridor is mapped through the current zoom and pan, not the fit framing (#798)."
+  attributes:
+    status: automated
+  source_reference:
+    provenance: manual
+    locations:
+      - file: tests/graph-callbacks.spec.ts
+        symbol: GraphCanvas onToggleCollapse > GraphCollapseControl stays through a corner exit after a zoom and a pan
+  metadata:
+    created_at: 2026-12-23T16:56:25.012Z
+    updated_at: 2026-12-23T16:56:25.012Z
+    version: 1
 testing.testcasesketch.graph-canvas-on-toggle-collapse-graph-collapse-control-stays-when-the-pointer-leaves-a-tall-node-8e7da833:
   id: 50b59c21-c9d9-4453-a2dd-13aee6ffb693
   path: testing.testcasesketch.graph-canvas-on-toggle-collapse-graph-collapse-control-stays-when-the-pointer-leaves-a-tall-node-8e7da833
@@ -10184,7 +10241,7 @@ testing.testcasesketch.graph-canvas-on-toggle-collapse-graph-collapse-control-st
   type: testcasesketch
   layer_id: testing
   name: GraphCanvas onToggleCollapse > GraphCollapseControl stays when the pointer leaves a tall node at either right corner
-  description: Leaving a node taller than the control at its top or bottom right corner, in a straight line to the control or sliding along the edge to it, keeps the control mounted, and a real click fires onToggleCollapse with the node id (#777). Run for both corners and both paths.
+  description: "Leaving a node taller than the control at its top or bottom right corner, in a straight line to the control or sliding along the edge to it, keeps the control mounted (the corridor's pointer-move check holds it), and a real click fires onToggleCollapse with the node id (#777, #798). Run for both corners and both paths."
   attributes:
     status: automated
   source_reference:
@@ -10194,8 +10251,8 @@ testing.testcasesketch.graph-canvas-on-toggle-collapse-graph-collapse-control-st
         symbol: GraphCanvas onToggleCollapse > GraphCollapseControl stays when the pointer leaves a tall node at its ${corner}-right corner ${how}, and a mouse click toggles
   metadata:
     created_at: 2026-12-23T15:22:23.562Z
-    updated_at: 2026-12-23T15:22:23.562Z
-    version: 1
+    updated_at: 2026-12-23T16:51:13.866Z
+    version: 2
 testing.testcasesketch.graph-canvas-on-toggle-collapse-graph-collapse-control-stays-while-the-pointer-moves-from-its-node-c2de8f73:
   id: 293c158d-134b-4cc7-b729-0c45805e8236
   path: testing.testcasesketch.graph-canvas-on-toggle-collapse-graph-collapse-control-stays-while-the-pointer-moves-from-its-node-c2de8f73

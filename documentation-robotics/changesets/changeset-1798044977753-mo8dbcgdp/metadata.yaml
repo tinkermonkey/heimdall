@@ -1,0 +1,10 @@
+id: changeset-1798044977753-mo8dbcgdp
+name: graph-collapse-control-pointer-corridor-798-review
+description: "#798 review follow-up: a zoom-and-pan corridor test sketch, and the corridor geometry sketch's source symbol resolves to its test case."
+created: 2026-12-23T16:56:17.797Z
+modified: 2026-12-23T16:57:45.352Z
+status: committed
+baseSnapshot: v2:sha256:b481737a8e992ed437762cb7df18e83276d03eac62f7ba75064a565b575fe927
+origin:
+  kind: plan
+purpose: plan

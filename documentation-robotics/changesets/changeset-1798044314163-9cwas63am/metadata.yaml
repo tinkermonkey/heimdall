@@ -1,0 +1,10 @@
+id: changeset-1798044314163-9cwas63am
+name: graph-collapse-control-pointer-corridor-798
+description: "#798: GraphCanvas keeps a node's collapse control open with a pointer-move check over the node's corridor (full node height, right edge to the control's far edge, in screen space through zoom/pan) instead of an invisible rectangle that captures pointer events. Replaces the bridgeGap rect of #773/#777."
+created: 2026-12-23T16:45:14.198Z
+modified: 2026-12-23T16:51:16.061Z
+status: committed
+baseSnapshot: v2:sha256:df0e859455fdeba21f3d4a17970b59b6b8fbf8ca94ad54eb68b9fb430187ae29
+origin:
+  kind: plan
+purpose: plan
