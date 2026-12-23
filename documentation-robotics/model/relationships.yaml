@@ -746,6 +746,11 @@
   predicate: realizes
   layer: application
   category: structural
+- source: application.applicationcomponent.install-preflight-checker
+  target: application.applicationfunction.install-preflight-checking
+  predicate: assigned-to
+  layer: application
+  category: structural
 - source: application.applicationcomponent.playwright-browser-launch-checker
   target: application.applicationfunction.playwright-browser-launch-checking
   predicate: assigned-to
@@ -4738,6 +4743,12 @@
   layer: technology
   targetLayer: application
   category: structural
+- source: technology.artifact.install-preflight-script
+  target: application.applicationcomponent.install-preflight-checker
+  predicate: realizes
+  layer: technology
+  targetLayer: application
+  category: structural
 - source: technology.artifact.legacy-css-forwarder
   target: technology.artifact.bundled-stylesheet
   predicate: depends-on
@@ -4787,6 +4798,11 @@
   category: structural
 - source: technology.technologyfunction.automated-test-execution
   target: technology.artifact.galaxy-drag-benchmark-script
+  predicate: accesses
+  layer: technology
+  category: structural
+- source: technology.technologyfunction.automated-test-execution
+  target: technology.artifact.install-preflight-script
   predicate: accesses
   layer: technology
   category: structural
@@ -4973,6 +4989,11 @@
   category: structural
 - source: technology.technologyprocess.npm-run-build-vite-build
   target: technology.artifact.vite
+  predicate: accesses
+  layer: technology
+  category: structural
+- source: technology.technologyprocess.npm-test-npm-run-testunit
+  target: technology.artifact.install-preflight-script
   predicate: accesses
   layer: technology
   category: structural
@@ -7306,6 +7327,18 @@
   layer: testing
   targetLayer: application
   category: structural
+- source: testing.testcasesketch.expected-versions-skips-a-package-the-lockfile-has-no-entry-for
+  target: application.applicationfunction.install-preflight-checking
+  predicate: tests
+  layer: testing
+  targetLayer: application
+  category: structural
+- source: testing.testcasesketch.expected-versions-takes-dependencies-and-dev-dependencies-at-the-version-the-lockfile-pins
+  target: application.applicationfunction.install-preflight-checking
+  predicate: tests
+  layer: testing
+  targetLayer: application
+  category: structural
 - source: testing.testcasesketch.extend-bounding-box-by-rects-grows-to-take-in-a-centre-anchored-rect-past-the-box
   target: application.applicationfunction.extend-bounding-box-by-rects
   predicate: tests
@@ -7708,8 +7741,26 @@
   layer: testing
   targetLayer: application
   category: structural
+- source: testing.testcasesketch.find-problems-fails-naming-a-package-that-is-not-installed
+  target: application.applicationfunction.install-preflight-checking
+  predicate: tests
+  layer: testing
+  targetLayer: application
+  category: structural
 - source: testing.testcasesketch.find-problems-fails-when-no-workflow-uses-the-image
   target: application.applicationfunction.playwright-image-version-checking
+  predicate: tests
+  layer: testing
+  targetLayer: application
+  category: structural
+- source: testing.testcasesketch.find-problems-fails-when-the-lockfile-pins-none-of-the-dependencies-rather-than-passing-an-empty-39085457
+  target: application.applicationfunction.install-preflight-checking
+  predicate: tests
+  layer: testing
+  targetLayer: application
+  category: structural
+- source: testing.testcasesketch.find-problems-fails-when-there-is-no-node-modules-of-its-own
+  target: application.applicationfunction.install-preflight-checking
   predicate: tests
   layer: testing
   targetLayer: application
@@ -7726,6 +7777,18 @@
   layer: testing
   targetLayer: application
   category: structural
+- source: testing.testcasesketch.find-problems-only-warns-about-a-package-at-another-version-naming-the-pinned-one
+  target: application.applicationfunction.install-preflight-checking
+  predicate: tests
+  layer: testing
+  targetLayer: application
+  category: structural
+- source: testing.testcasesketch.find-problems-passes-when-every-package-is-installed-at-the-pinned-version
+  target: application.applicationfunction.install-preflight-checking
+  predicate: tests
+  layer: testing
+  targetLayer: application
+  category: structural
 - source: testing.testcasesketch.find-problems-passes-when-the-pin-the-install-and-every-tag-agree
   target: application.applicationfunction.playwright-image-version-checking
   predicate: tests
@@ -7734,6 +7797,12 @@
   category: structural
 - source: testing.testcasesketch.find-problems-reports-every-workflow-that-differs
   target: application.applicationfunction.playwright-image-version-checking
+  predicate: tests
+  layer: testing
+  targetLayer: application
+  category: structural
+- source: testing.testcasesketch.find-problems-shortens-a-long-list
+  target: application.applicationfunction.install-preflight-checking
   predicate: tests
   layer: testing
   targetLayer: application
@@ -13629,6 +13698,12 @@
   layer: testing
   targetLayer: application
   category: structural
+- source: testing.testcasesketch.main-does-not-read-a-node-modules-in-a-directory-above-the-checkout
+  target: application.applicationfunction.install-preflight-checking
+  predicate: tests
+  layer: testing
+  targetLayer: application
+  category: structural
 - source: testing.testcasesketch.main-expect-none-fails-naming-the-fragments-left-with-the-recovery-after-a-pushed-tag
   target: application.applicationfunction.changelog-gathering
   predicate: tests
@@ -13677,6 +13752,18 @@
   layer: testing
   targetLayer: application
   category: structural
+- source: testing.testcasesketch.main-fails-when-a-dev-dependency-is-missing-from-the-checkout-own-node-modules
+  target: application.applicationfunction.install-preflight-checking
+  predicate: tests
+  layer: testing
+  targetLayer: application
+  category: structural
+- source: testing.testcasesketch.main-fails-with-the-npm-ci-message-in-a-checkout-with-no-node-modules
+  target: application.applicationfunction.install-preflight-checking
+  predicate: tests
+  layer: testing
+  targetLayer: application
+  category: structural
 - source: testing.testcasesketch.main-options-gathers-for-package-jsons-version-dated-today
   target: application.applicationfunction.changelog-gathering
   predicate: tests
@@ -13713,6 +13800,12 @@
   layer: testing
   targetLayer: application
   category: structural
+- source: testing.testcasesketch.main-passes-when-the-install-matches-the-lockfile
+  target: application.applicationfunction.install-preflight-checking
+  predicate: tests
+  layer: testing
+  targetLayer: application
+  category: structural
 - source: testing.testcasesketch.main-returns-0-and-says-so-when-everything-matches-and-ignores-non-yaml-files
   target: application.applicationfunction.playwright-image-version-checking
   predicate: tests
@@ -13727,6 +13820,12 @@
   category: structural
 - source: testing.testcasesketch.main-throws-a-clear-error-when-playwright-test-is-not-installed
   target: application.applicationfunction.playwright-image-version-checking
+  predicate: tests
+  layer: testing
+  targetLayer: application
+  category: structural
+- source: testing.testcasesketch.main-warns-and-still-passes-when-a-package-is-at-another-version
+  target: application.applicationfunction.install-preflight-checking
   predicate: tests
   layer: testing
   targetLayer: application
@@ -20103,6 +20202,11 @@
   category: structural
 - source: testing.testcoveragemodel.heimdall-ui-test-coverage
   target: testing.testcoveragetarget.inspector-panel-and-kvgrid
+  predicate: composes
+  layer: testing
+  category: structural
+- source: testing.testcoveragemodel.heimdall-ui-test-coverage
+  target: testing.testcoveragetarget.install-preflight-script-tests
   predicate: composes
   layer: testing
   category: structural
@@ -27954,6 +28058,77 @@
   predicate: covers
   layer: testing
   targetLayer: ux
+  category: structural
+- source: testing.testcoveragetarget.install-preflight-script-tests
+  target: testing.testcasesketch.expected-versions-skips-a-package-the-lockfile-has-no-entry-for
+  predicate: composes
+  layer: testing
+  category: structural
+- source: testing.testcoveragetarget.install-preflight-script-tests
+  target: testing.testcasesketch.expected-versions-takes-dependencies-and-dev-dependencies-at-the-version-the-lockfile-pins
+  predicate: composes
+  layer: testing
+  category: structural
+- source: testing.testcoveragetarget.install-preflight-script-tests
+  target: testing.testcasesketch.find-problems-fails-naming-a-package-that-is-not-installed
+  predicate: composes
+  layer: testing
+  category: structural
+- source: testing.testcoveragetarget.install-preflight-script-tests
+  target: testing.testcasesketch.find-problems-fails-when-the-lockfile-pins-none-of-the-dependencies-rather-than-passing-an-empty-39085457
+  predicate: composes
+  layer: testing
+  category: structural
+- source: testing.testcoveragetarget.install-preflight-script-tests
+  target: testing.testcasesketch.find-problems-fails-when-there-is-no-node-modules-of-its-own
+  predicate: composes
+  layer: testing
+  category: structural
+- source: testing.testcoveragetarget.install-preflight-script-tests
+  target: testing.testcasesketch.find-problems-only-warns-about-a-package-at-another-version-naming-the-pinned-one
+  predicate: composes
+  layer: testing
+  category: structural
+- source: testing.testcoveragetarget.install-preflight-script-tests
+  target: testing.testcasesketch.find-problems-passes-when-every-package-is-installed-at-the-pinned-version
+  predicate: composes
+  layer: testing
+  category: structural
+- source: testing.testcoveragetarget.install-preflight-script-tests
+  target: testing.testcasesketch.find-problems-shortens-a-long-list
+  predicate: composes
+  layer: testing
+  category: structural
+- source: testing.testcoveragetarget.install-preflight-script-tests
+  target: testing.testcasesketch.main-does-not-read-a-node-modules-in-a-directory-above-the-checkout
+  predicate: composes
+  layer: testing
+  category: structural
+- source: testing.testcoveragetarget.install-preflight-script-tests
+  target: testing.testcasesketch.main-fails-when-a-dev-dependency-is-missing-from-the-checkout-own-node-modules
+  predicate: composes
+  layer: testing
+  category: structural
+- source: testing.testcoveragetarget.install-preflight-script-tests
+  target: testing.testcasesketch.main-fails-with-the-npm-ci-message-in-a-checkout-with-no-node-modules
+  predicate: composes
+  layer: testing
+  category: structural
+- source: testing.testcoveragetarget.install-preflight-script-tests
+  target: testing.testcasesketch.main-passes-when-the-install-matches-the-lockfile
+  predicate: composes
+  layer: testing
+  category: structural
+- source: testing.testcoveragetarget.install-preflight-script-tests
+  target: testing.testcasesketch.main-warns-and-still-passes-when-a-package-is-at-another-version
+  predicate: composes
+  layer: testing
+  category: structural
+- source: testing.testcoveragetarget.install-preflight-script-tests
+  target: application.applicationfunction.install-preflight-checking
+  predicate: covers
+  layer: testing
+  targetLayer: application
   category: structural
 - source: testing.testcoveragetarget.kanban-board
   target: testing.testcasesketch.integration-kanban-board-component-accessibility-should-announce-card-moves

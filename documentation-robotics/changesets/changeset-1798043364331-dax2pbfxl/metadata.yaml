@@ -1,0 +1,14 @@
+id: changeset-1798043364331-dax2pbfxl
+name: extract-884d9bb..0cf8e49
+description: "As-built record of #784: the install preflight script, its tests and the pretest:unit hook."
+created: 2026-12-23T16:29:24.400Z
+modified: 2026-12-23T16:36:33.824Z
+status: recorded
+baseSnapshot: v2:sha256:0501667695efbbea31054c6cea14f7d500fd716aaed90dc580e8b85e1fb64277
+origin:
+  kind: extract
+purpose: verification
+verifies: changeset-1798043200164-ek3ps3tcp
+scope:
+  since: origin/main
+  codeCommit: 0cf8e49f8c02baf5f2100484e9d10650b10fca38
