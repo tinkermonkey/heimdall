@@ -27,6 +27,21 @@ product.milestone.centered-branch-map-for-one-project:
     created_at: 2026-12-13T13:53:39.817Z
     updated_at: 2026-12-13T13:53:39.817Z
     version: 1
+product.milestone.components-the-image-board-needs:
+  id: cac53194-a06e-414d-877b-f109b97bc415
+  path: product.milestone.components-the-image-board-needs
+  spec_node_id: product.milestone
+  type: milestone
+  layer_id: product
+  name: Components the image board needs
+  description: heimdall-ui gains the components and fixes image-board asked for, so the image board is built from released Heimdall parts.
+  attributes:
+    status: active
+    documentation: "heimdall-ui gains the components and fixes image-board asked for, so the image board is built from released Heimdall parts. Done when: ShellLayout runs without a sidebar, with the canvas's own padding and scrolling turned off when asked; MasonryGrid, ImageTile and DropZone ship in heimdall-ui; RowMenu, Select, BottomSheet, Chip and LineageRail take the changes asked for; image-board uses the released components. GitHub milestone 16."
+  metadata:
+    created_at: 2026-12-23T20:15:52.908Z
+    updated_at: 2026-12-23T20:15:52.908Z
+    version: 1
 product.milestone.compound-layout-and-card-node:
   id: c223011c-a1bd-4bbf-887b-b312ccfaf3c8
   path: product.milestone.compound-layout-and-card-node
@@ -289,14 +304,14 @@ product.milestone.n-0-28-0-graph-canvas-controls-a-mouse-can-reach:
   type: milestone
   layer_id: product
   name: 0.28.0 — GraphCanvas controls a mouse can reach
-  description: "Heimdall 0.28.0: GraphCanvas's hover-revealed controls stay reachable by a real mouse from anywhere on their node, starting with the tall-node gap left after #773."
+  description: "Heimdall 0.28.0: GraphCanvas's hover controls stay reachable by a real mouse (#777, #798), the image board's components ship, orthogonal holds a sketch on its drawn grid (#633), apps get upgrade notes for 0.26 and 0.27, and Heimdall stops depending on the layout loop until it is revamped."
   attributes:
     status: active
-    documentation: "Heimdall 0.28.0: GraphCanvas's hover-revealed controls stay reachable by a real mouse from anywhere on their node, starting with the tall-node gap left after #773. Done when: a node's collapse control stays while the mouse leaves the node from any point on its side and moves onto the control (#777); Heimdall v0.28.0 published to npm, with its changelog section. GitHub milestone 19."
+    documentation: "Heimdall 0.28.0: GraphCanvas's hover controls stay reachable by a real mouse (#777, #798), the image board's components ship, orthogonal holds a sketch on its drawn grid (#633), apps get upgrade notes for 0.26 and 0.27, and Heimdall stops depending on the layout loop until it is revamped. Done when: a node's collapse control stays while the mouse leaves the node from any point on its side and moves onto the control (#777); apps upgrading from 0.25 can follow written notes for the 0.26 and 0.27 changes their tests will meet (#785); Heimdall's issues, tests and DR model no longer depend on the layout loop; the image board's components (Image gallery parts, Smaller component fixes) are built, or moved past 0.28.0 by Austin (Orthogonal keeps pins and sketches in place moved past it on 2026-12-23: #633 ships in 0.28.0, #623 waits on its gate); Heimdall v0.28.0 published to npm, with its changelog section. GitHub milestone 19."
   metadata:
     created_at: 2026-12-22T21:34:57.094Z
-    updated_at: 2026-12-22T21:34:57.094Z
-    version: 1
+    updated_at: 2026-12-23T20:18:09.093Z
+    version: 2
 product.milestone.organic-without-stranded-outliers:
   id: c5325fc5-cd18-4ac0-8bb1-2b2396ab0b08
   path: product.milestone.organic-without-stranded-outliers

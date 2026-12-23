@@ -4330,6 +4330,11 @@
   layer: product
   targetLayer: motivation
   category: structural
+- source: product.milestone.n-0-27-0-components-the-apps-asked-for
+  target: product.milestone.n-0-28-0-graph-canvas-controls-a-mouse-can-reach
+  predicate: precedes
+  layer: product
+  category: structural
 - source: product.milestone.orthogonal-grid-and-bus-trunks
   target: product.milestone.n-0-23-0-orthogonal-grid-and-bus-trunks
   predicate: precedes
