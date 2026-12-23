@@ -11,12 +11,17 @@
 // cold runs. A full run takes several minutes; the fixtures and where they came from are in
 // scripts/bench-layout/fixtures/README.md.
 //
+// The exit code is 0 however many measurements are OVER (read the table); it is 1 only for a bad argument or a fixture that
+// did not run. A measurement's first run is the first call in a fresh worker, so it includes JIT warm-up: --runs 1 reads
+// higher than the median of three.
+//
 // The engines are the TypeScript in src/utils, bundled by esbuild into the workers, so it times the code in this checkout.
 import { build } from 'esbuild'
 import { execFileSync } from 'node:child_process'
 import { readFileSync } from 'node:fs'
 import os from 'node:os'
 import path from 'node:path'
+import { pathToFileURL } from 'node:url'
 import { FIXTURES, FRAME_BUDGET_MS, FRAME_CAP_MS, RUN_CAP_MS, TIMED_RUNS, budgetFor, selectSuite } from './bench-layout/suite.mjs'
 import { startWorker } from './bench-layout/worker.mjs'
 import { failureNote, formatTable, summarize } from './bench-layout/report.mjs'
@@ -24,7 +29,7 @@ import { failureNote, formatTable, summarize } from './bench-layout/report.mjs'
 const root = path.resolve(import.meta.dirname, '..')
 const USAGE = 'usage: bench-layout.mjs [--engine <name>[,<name>]] [--fixture <part of a name>[,...]] [--runs <n>] [--cards default]'
 
-function parseArgs(argv) {
+export function parseArgs(argv) {
   const opt = { engine: [], fixture: [], runs: [String(TIMED_RUNS)], cards: ['all'] }
   const seen = new Set()
   for (let i = 0; i < argv.length; i += 2) {
@@ -74,12 +79,13 @@ const git = (...args) => {
  * still running at FRAME_CAP_MS does too (a frame that slow is already far past one 60 fps frame; the loop does the same):
  * the stopped measurement is a row of its own, "at least" the time it ran.
  */
-function runJob(job, code, runs, cards, { nodes, edges }) {
+export function runJob(job, code, runs, cards, { nodes, edges }) {
   return new Promise(resolve => {
     const rows = []
     const worker = startWorker({ ...job, code, runs, cards, path: FIXTURES[job.fixture] })
     let timer
     let inFrame = false
+    let current = { measure: 'cold', budgetMs: job.budgetMs ?? budgetFor(nodes) }
     let startedAt = performance.now()
     const finish = result => {
       clearTimeout(timer)
@@ -96,7 +102,7 @@ function runJob(job, code, runs, cards, { nodes, edges }) {
       const base = { engine: job.engine, fixture: job.fixture, nodes, edges, runsMs: [ms], lowerBound: true, over: true }
       rows.push(inFrame
         ? { ...base, measure: 'pinned drag frame', medianMs: ms, budgetMs: FRAME_BUDGET_MS }
-        : { ...base, measure: rows.length ? 'next measurement' : 'cold', medianMs: ms, budgetMs: job.budgetMs ?? budgetFor(nodes) })
+        : { ...base, ...current, medianMs: ms })
       finish({})
     }
     const rearm = () => arm(RUN_CAP_MS, stopped)
@@ -105,6 +111,10 @@ function runJob(job, code, runs, cards, { nodes, edges }) {
       if (msg.type === 'row') {
         rows.push(msg.row)
         rearm()
+      } else if (msg.type === 'measure-start') {
+        current = { measure: msg.measure, budgetMs: msg.budgetMs }
+      } else if (msg.type === 'note') {
+        process.stderr.write(`\n[bench] ${msg.text}\n[bench] ... `)
       } else if (msg.type === 'frame-start') {
         inFrame = true
         arm(FRAME_CAP_MS, stopped)
@@ -160,4 +170,4 @@ async function main() {
   }
 }
 
-await main()
+if (process.argv[1] && import.meta.url === pathToFileURL(path.resolve(process.argv[1])).href) await main()

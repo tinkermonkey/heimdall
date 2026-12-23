@@ -25,22 +25,28 @@ async function measure({ code, engine, fixture, path, budgetMs: ownBudget, runs,
   const n = ids.length
   const budgetMs = ownBudget ?? budgetFor(n)
   const row = (measure, t, budget, extra = {}) => post({ engine, fixture, nodes: n, edges: raw.edges.length, measure, medianMs: t.medianMs, runsMs: t.runsMs, early: Boolean(t.early), budgetMs: budget, over: isOver(t.medianMs, budget), ...extra })
+  // Says which measurement is running, so a stop (scripts/bench-layout.mjs) names it and its budget.
+  const begin = (measure, budget) => post({ type: 'measure-start', measure, budgetMs: budget })
   const plain = () => raw.edges.map(([source, target]) => ({ source, target }))
 
   if (engine === 'force' || engine === 'force-clustered') {
     const layout = engine === 'force' ? L.forceLayout : L.clusteredForceLayout
+    begin('cold', budgetMs)
     row('cold', timeRuns(() => timed(() => layout(circle(ids), plain())), budgetMs, runs), budgetMs)
   } else if (engine === 'organic') {
+    begin('cold', budgetMs)
     row('cold', timeRuns(() => timed(() => L.organicLayout(circle(ids), plain(), { minimumNodeDistance: 24 })), budgetMs, runs), budgetMs)
   } else if (engine === 'radial-tree') {
     const edges = raw.edges.map(([source, target]) => ({ source, target, structural: true }))
     const forest = L.buildStructuralForest(ids, edges)
     const nodes = ids.map(id => ({ id, x: 0, y: 0, ...CARD }))
     const dims = new Map(ids.map(id => [id, CARD]))
+    begin('cold', budgetMs)
     row('cold', timeRuns(() => timed(() => L.radialTreeLayout(nodes, dims, forest)), budgetMs, runs), budgetMs)
   } else if (engine === 'orthogonal') {
     const scenario = profile => L.scenarioFromFixture(fixture, raw, profile)
     const s = scenario('default')
+    begin('cold', budgetMs)
     const cold = timeRuns(() => timed(() => s.layout(s.nodes, s.edges)), budgetMs, runs)
     row('cold', cold, budgetMs)
     // Every node pinned at the first cold run's output with one dragged: what GraphCanvas lays out after the first draw.
@@ -48,12 +54,17 @@ async function measure({ code, engine, fixture, path, budgetMs: ownBudget, runs,
     const pinnedBudget = pinnedBudgetFor(cold.medianMs)
     for (const kind of PINNED_DRAGS) {
       const drag = kind === 'node-11' ? L.node11Drag(s.ids, cold.first) : L.pinnedDragOf(s.ids, s.edges, kind, cold.first)
-      if (!drag) continue
+      if (!drag) {
+        post({ type: 'note', text: `${fixture}: no ${kind} drag (no node fits it), not measured` })
+        continue
+      }
       const fed = L.pinAt(s.nodes, cold.first.positions, drag)
+      begin(`pinned ${kind}`, pinnedBudget)
       row(`pinned ${kind}`, timeRuns(() => timed(() => s.layout(fed, s.edges)), budgetMs, runs), pinnedBudget, { pinnedOf: cold.medianMs })
     }
     for (const profile of cards === 'default' ? [] : EXTRA_CARD_PROFILES) {
       const p = scenario(profile)
+      begin(`cold @${profile}`, budgetMs)
       row(`cold @${profile}`, timeRuns(() => timed(() => p.layout(p.nodes, p.edges)), budgetMs, runs), budgetMs)
     }
   } else if (engine === 'galaxy') {
@@ -76,6 +87,7 @@ async function galaxy(L, raw, budgetMs, runs, row, post) {
   const opts = { aspectRatio: 1280 / 800 }
   let warm
   let placed
+  post({ type: 'measure-start', measure: 'cold', budgetMs })
   const cold = timeRuns(() => {
     warm = edges.map(e => ({ ...e }))
     const t = timed(() => L.galaxyLayout(nodes, warm, opts))
@@ -97,7 +109,7 @@ async function galaxy(L, raw, budgetMs, runs, row, post) {
     frames.push(t.ms)
     post({ type: 'frame', frame })
   }
-  row('pinned drag frame', { medianMs: median(frames), runsMs: frames }, FRAME_BUDGET_MS, { frameOf: target })
+  row('pinned drag frame', { medianMs: median(frames), runsMs: frames }, FRAME_BUDGET_MS, { frameOf: target, frames: true })
 }
 
 if (!isMainThread && workerData?.engine) {

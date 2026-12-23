@@ -133,7 +133,7 @@ export function median(values) {
 
 /**
  * Times `run()` up to `runs` times and returns the median. More runs only matter near the budget: when the first run is
- * past 3x `budgetMs` the verdict cannot change, so it stands alone (the loop's medianRuns). `run` returns its own ms
+ * past 3x `budgetMs` it is treated as over and stands alone (the loop's medianRuns). `run` returns its own ms
  * and may return a `result` the caller keeps from the first run.
  */
 export function timeRuns(run, budgetMs, runs = TIMED_RUNS) {
