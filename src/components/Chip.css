@@ -184,3 +184,34 @@ body.dark-canvas .chip--inferred {
   background-color: transparent;
   color: rgb(var(--canvas-fg-3));
 }
+
+/* ---- Accent: an amber border marks one chip among several (image-board's best guess) ----
+   Doubled class so it outranks the variant colours, including body.dark-canvas .chip--neutral. */
+.chip.chip--accent,
+body.dark-canvas .chip.chip--accent {
+  border-color: rgb(var(--accent-primary));
+}
+
+/* ---- Pressable: onClick renders a <button>, so the browser's button defaults are reset to the
+   chip's own and it gains the states a control needs. Hover lifts the fill one neutral step: a wash
+   of the canvas foreground (dark on light canvas, light on dark), so every variant keeps its hue. ---- */
+.chip--pressable {
+  margin: 0;
+  line-height: inherit;
+  cursor: pointer;
+  transition: box-shadow 120ms ease, border-color 120ms ease;
+}
+
+.chip--pressable:not(:disabled):hover {
+  background-image: linear-gradient(rgb(var(--canvas-fg-1) / 0.06), rgb(var(--canvas-fg-1) / 0.06));
+}
+
+.chip--pressable:focus-visible {
+  outline: none;
+  box-shadow: var(--focus-ring);
+}
+
+.chip--pressable:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}

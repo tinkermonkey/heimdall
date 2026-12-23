@@ -271,8 +271,11 @@ import { Chip } from '@tinkermonkey/heimdall-ui'
 | `variant` | `'emerald' \| 'amber' \| 'rose' \| 'cyan' \| 'violet' \| 'neutral'` | `'neutral'` | Semantic color; only used when `form='default'` |
 | `form` | `'default' \| 'id-tag' \| 'version' \| 'env' \| 'inferred'` | `'default'` | Visual style |
 | `dot` | `boolean` | `true` | Leading status dot; only used when `form='default'`. `false` for plain labels (kinds, domains) |
+| `accent` | `boolean` | `false` | Amber border, to mark one chip among several (a best guess). Works on the span and the button |
+| `onClick` | `MouseEventHandler<HTMLElement>` | — | Makes the chip pressable: renders a `<button type="button">` instead of a `<span>`, with hover, focus-visible and disabled states |
+| `disabled` | `boolean` | — | Blocks `onClick` and fades the chip. Only has an effect with `onClick` |
 | `children` | `ReactNode` | required | Label text |
-| `...spanProps` | | | Remaining props spread onto the root `<span>` |
+| `...htmlProps` | | | Remaining props spread onto the root `<span>`, or the `<button>` with `onClick` |
 
 ### Usage
 
@@ -292,8 +295,18 @@ import { Chip } from '@tinkermonkey/heimdall-ui'
 <Chip form="inferred">life.organism</Chip>
 ```
 
+```tsx
+// Pressable: onClick makes it a button. accent marks a best guess.
+<Chip dot={false} onClick={() => search('ocean')}>ocean</Chip>
+<Chip dot={false} accent onClick={() => search('sunset')}>sunset</Chip>
+<Chip dot={false} disabled onClick={() => search('night')}>night</Chip>
+```
+
 ### Gotchas
 
+- A chip is a `<span>` unless it has `onClick`; there is no `as` prop. With `onClick` it is a `<button type="button">` that takes the focus ring on keyboard focus and lifts one neutral step on hover (every variant keeps its hue). `disabled` fades it and blocks the click; it does nothing on a span.
+- `accent` outranks the variant's border colour in both canvases; on the `amber` variant it shows no difference.
+- A control inside a pressable chip (a close button, say) is a button inside a button, which is invalid HTML: give such a chip no `onClick`.
 - `variant` is ignored for every `form` other than `'default'`.
 - `form='default'` and `form='env'` always render a leading 6px dot; there is no prop to hide it. The other forms have no dot.
 - `version` is fully rounded (one of the few allowed pills); `env` uses 6px radius; `inferred` has a dashed border and no fill, for values derived rather than asserted.

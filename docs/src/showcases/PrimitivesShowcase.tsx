@@ -211,8 +211,20 @@ export function ChipShowcase() {
           <Chip form="env">development</Chip>
         </DemoRow>
       </ShowcaseSection>
+      <ShowcaseSection label="Pressable" description="onClick makes the chip a button: it lifts one neutral step on hover, draws the focus ring on keyboard focus and fades when disabled. Without onClick it is a span, as above. accent draws an amber border, to mark one chip among several, such as a best guess.">
+        <DemoRow>
+          <Chip dot={false} onClick={() => undefined}>ocean</Chip>
+          <Chip dot={false} accent onClick={() => undefined}>sunset (best guess)</Chip>
+          <Chip variant="emerald" onClick={() => undefined}>running</Chip>
+          <Chip form="id-tag" onClick={() => undefined}>cls_4f3a</Chip>
+          <Chip dot={false} disabled onClick={() => undefined}>disabled</Chip>
+        </DemoRow>
+      </ShowcaseSection>
       <ShowcaseSection label="Props">
         <PropsTable>
+          <PropRow name="onClick" type="MouseEventHandler<HTMLElement>" description="Makes the chip pressable: renders a <button type='button'> with hover, focus-visible and disabled states instead of a <span>" />
+          <PropRow name="disabled" type="boolean" description="Blocks onClick and fades the chip. Only has an effect with onClick; a span has no disabled state" />
+          <PropRow name="accent" type="boolean" def="false" description="Amber border, on either element" />
           <PropRow name="variant" type="'cyan' | 'emerald' | 'amber' | 'violet' | 'rose' | 'neutral'" def="'neutral'" description="Color scheme; only applies to form='default'" />
           <PropRow name="form" type="'default' | 'id-tag' | 'version' | 'env'" def="'default'" description="Visual style. 'default' shows a status dot + semantic color; 'id-tag' is a muted identifier label; 'version' is a pill; 'env' is an environment badge with a dot" />
           <PropRow name="children" type="ReactNode" description="Label content" />
